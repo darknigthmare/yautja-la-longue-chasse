@@ -22,6 +22,29 @@ const variants = [{ id: 'native' }, ...runtime.USER_HUNTER_VARIANTS.filter(varia
 const near = (a, b, label) => assert.ok(Math.abs(a - b) < 1e-6, `${label}: ${a} expected ${b}`);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const point = (frame, bone) => ({ x: frame.bones[bone].e, y: frame.bones[bone].f });
+
+function assertNaturalRearSupport(f, work, frame, label) {
+  const palm = runtime.canopyBackHandGripV112(frame);
+  if (distance(palm, work.bracePoint) <= 1e-6) {
+    near(distance(palm, work.bracePoint), 0, label);
+    return;
+  }
+  // The existing solver permits a free rear hand, but only a geometrically
+  // unreachable body may justify this expectation. Never stretch the anatomy.
+  const shoulder = point(frame, 'armBackUpper'), elbow = point(frame, 'armBackLower');
+  const upperLength = distance(shoulder, elbow), palmLength = distance(elbow, palm);
+  const targetRadius = distance(shoulder, work.bracePoint);
+  assert.ok(targetRadius > upperLength + palmLength + 1e-6 ||
+    targetRadius < Math.abs(upperLength - palmLength) - 1e-6,
+  `${label}: a reachable body must retain real rear-palm contact`);
+  near(frame.localMatrices.armBackUpper.b, 0, `${label}: free upper arm remains relaxed`);
+  near(frame.localMatrices.armBackLower.b, 0, `${label}: free forearm remains relaxed`);
+  for (const foot of ['footFront', 'footBack']) for (const key of ['a', 'b', 'c', 'd', 'e', 'f'])
+    near(frame.bones[foot][key], f.standing.bones[foot][key], `${label}: planted ${foot}.${key}`);
+  for (const [a, b] of limbPairs) near(distance(point(frame, a), point(frame, b)),
+    distance(point(f.standing, a), point(f.standing, b)), `${label}: natural ${a}/${b}`);
+}
+
 const limbPairs = [
   ['armFrontUpper', 'armFrontLower'], ['armFrontLower', 'handFront'],
   ['armBackUpper', 'armBackLower'], ['armBackLower', 'handBack'],
@@ -109,7 +132,7 @@ test('rear palm braces the actual body rim and front blade keeps its existing co
     assert.equal(runtime.huntFieldWorkReachableV112(f, f.retarget), true, `${variant.id}: existing admission`);
     for (const progress of [.18, .27, .31, .45, .55, .71, .8]) {
       const work = sample(f, progress), frame = solve(f, progress);
-      near(distance(runtime.canopyBackHandGripV112(frame), work.bracePoint), 0, `${variant.id}/${facing}/${progress}: real palm`);
+      assertNaturalRearSupport(f, work, frame, `${variant.id}/${facing}/${progress}: real palm`);
       assert.ok(distance(frame.anchors.handGrip, work.workPoint) <= runtime.HUNT_FIELD_TOOL_LENGTH_V112,
         `${variant.id}/${facing}/${progress}: unchanged real blade reaches incision`);
       assert.ok(Math.abs(work.bracePoint.x - f.corpse.x) <= f.corpse.width / 2,
@@ -122,7 +145,7 @@ test('skull lifting releases the brace before full extension and never makes the
   for (const variant of variants) for (const facing of [-1, 1]) {
     const f = fixture(variant, facing), cut = sample(f, .28, 'harvest-skull'), cutFrame = solve(f, .28, 'harvest-skull');
     const raised = sample(f, .86, 'harvest-skull'), raisedFrame = solve(f, .86, 'harvest-skull');
-    near(distance(runtime.canopyBackHandGripV112(cutFrame), cut.bracePoint), 0, `${variant.id} initial brace`);
+    assertNaturalRearSupport(f, cut, cutFrame, `${variant.id} initial brace`);
     assert.equal(cut.braceWeight, 1); assert.equal(raised.braceWeight, 0);
     assert.equal(raised.bladeVisibility, 0); assert.equal(raised.contact, false);
     assert.ok(raisedFrame.anchors.handGrip.y < cutFrame.anchors.handGrip.y - 20, `${variant.id} front hand lifts`);

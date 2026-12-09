@@ -8,6 +8,7 @@ import { build } from 'esbuild';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createCadetMentorQaCampaignV25 } from './fixtures/cadet-mentors-v25/campaign.mjs';
+import { PRE_V3_EXPEDITION_MEMBER_IDS, EXPECTED_NATIVE_APPRENTICE_IDS_V3 } from './fixtures/apprentice-native-v3/identities.mjs';
 
 // Invoke the native component handlers with controlled hook state, then render
 // their actual elements with React SSR. This is not a browser or pixel test.
@@ -375,37 +376,46 @@ test('V28 installed and temporary patients share one deduplicated gallery that r
   assert.doesNotMatch(sceneRender(save).html, /data-companion-avatar="saketh"/);
 });
 
-test('V28 medical gallery bounds all 35 profile identities to five authored positions per page', () => {
+test('V28 medical gallery paginates the 35 existing profiles and eighteen native apprentices with at most five patients per page', () => {
   // Controlled view data exercises capacity and event handling. Eligibility
   // and actual temporary admission are exercised separately above.
   const patients = view.EXPEDITION_MEMBERS.map(member => ({ id: member.id,
     definition: view.companionResidenceDefinition(member.id), location: 'medical', avatarRoomId: 'soins' }));
-  assert.equal(patients.length, 35);
+  const expectedIds = [...PRE_V3_EXPEDITION_MEMBER_IDS, ...EXPECTED_NATIVE_APPRENTICE_IDS_V3];
+  assert.deepEqual(patients.map(patient => patient.id).sort(), expectedIds.sort(),
+    'every previous hunter and each new apprentice has exactly one medical identity');
+  for (const patient of patients) assert.equal(patient.definition?.id, patient.id);
+  const pageCount = Math.ceil(expectedIds.length / 5);
+  assert.equal(pageCount, 11);
   const props = { patients, site: 'clan', save: fresh() }, driver = native(scene.CompanionMedicalGalleryV28, props);
   const seen = new Set(); let stopped = 0;
   const event = { stopPropagation: () => { stopped++; } };
-  for (let page = 0; page < 7; page++) {
+  for (let page = 0; page < pageCount; page++) {
     const output = render(() => driver.render());
     const rows = [...output.html.matchAll(/data-companion-medical="([^"]+)" data-companion-medical-x="([^"]+)" data-companion-medical-y="([^"]+)"/g)];
-    assert.equal(rows.length, 5);
+    assert.equal(rows.length, Math.min(5, patients.length - page * 5));
+    assert.deepEqual(rows.map(row => row[1]), patients.slice(page * 5, (page + 1) * 5).map(patient => patient.id),
+      'pagination preserves the exact roster order, including the final three patients');
     const x = rows.map(row => Number(row[2])).sort((a, b) => a - b);
     for (let index = 1; index < x.length; index++) assert.ok(x[index] - x[index - 1] >= 160,
       'the intended 160px patient/label rectangles do not overlap');
     for (const row of rows) { assert.equal(seen.has(row[1]), false); seen.add(row[1]); }
     const controls = element(output, 'data-companion-medical-page', page + 1);
     assert.ok(controls);
+    assert.equal(controls.props['data-companion-medical-pages'], pageCount);
     if (page === 0) {
       for (const handler of ['onPointerDown', 'onPointerUp', 'onKeyDown', 'onKeyUp', 'onClick']) controls.props[handler](event);
       assert.equal(stopped, 5, 'gallery controls do not bubble into world movement');
     }
     assert.equal(button(output, 'data-companion-medical-previous').disabled, page === 0);
     const next = button(output, 'data-companion-medical-next');
-    assert.equal(next.disabled, page === 6); if (page < 6) next.onClick(event);
+    assert.equal(next.disabled, page === pageCount - 1); if (page < pageCount - 1) next.onClick(event);
   }
-  assert.equal(seen.size, 35);
+  assert.deepEqual([...seen].sort(), expectedIds,
+    'every exact identity appears once across all eleven pages');
   const last = render(() => driver.render());
   button(last, 'data-companion-medical-previous').onClick(event);
-  assert.ok(element(render(() => driver.render()), 'data-companion-medical-page', 6));
+  assert.ok(element(render(() => driver.render()), 'data-companion-medical-page', pageCount - 1));
   const afterCare = render(() => driver.render({ ...props, patients: patients.slice(0, 1) }));
   assert.equal((afterCare.html.match(/data-companion-medical=/g) ?? []).length, 1);
   assert.doesNotMatch(afterCare.html, /data-companion-medical-pages=/);

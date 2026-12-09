@@ -1,5 +1,6 @@
 import type { ArmorTintId, DreadStyleId, DreadTintId, HunterAppearance, LaserColorId } from "../types";
 import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
+import { isNativeApprenticeV3 } from "./apprenticeNativeV3";
 import { isRareHuntCompanionV1 } from "./rareHuntCompanionsV1";
 import { knownYoungBloodProfileV1 } from "./knownYoungBloodCompanionsV1";
 import { applyCompanionArmorDyesV22, normalizeCompanionArmorDyesV22,
@@ -57,7 +58,7 @@ const exact = (obj: Record<string, unknown>, fields: readonly string[]) =>
   Reflect.ownKeys(obj).length === fields.length && fields.every(field => Object.hasOwn(obj, field));
 
 export const isOriginalYautjaWardrobeEligibleV21 = (id: unknown): id is string =>
-  typeof id === "string" && (isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id) ||
+  typeof id === "string" && (isAcolyteCandidateV1(id) || isNativeApprenticeV3(id) || isRareHuntCompanionV1(id) ||
     !!knownYoungBloodProfileV1(id)?.sourceStatus.startsWith("original"));
 
 export function normalizeCompanionWardrobeStyleV21(value: unknown): CompanionWardrobeStyleV21 | null {

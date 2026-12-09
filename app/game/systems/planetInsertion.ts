@@ -5,6 +5,8 @@ import type { ClanShipOperationsState } from './clanShipOperations';
 import type { CompanionResidenceState } from './companionResidence';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './acolyteProfilesV1';
+import { NATIVE_APPRENTICES_V3, NATIVE_APPRENTICE_ATTACK_V3, NATIVE_APPRENTICE_HEALTH_V3,
+  isNativeApprenticeV3, nativeApprenticeAppearanceV3, nativeApprenticeLoadoutV3 } from './apprenticeNativeV3';
 import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, isRareHuntCompanionV1 } from './rareHuntCompanionsV1';
 import { HISTORICAL_YOUNG_BLOODS_V1, historicalYoungBloodV1, historicalYoungBloodAppearanceV1,
   historicalYoungBloodLoadoutV1, isHistoricalYoungBloodV1 } from './historicalYoungBloodsV1';
@@ -38,6 +40,7 @@ const FIELD_CREW = [
     invitation: 'Accepte son appel de Serekh-9, réalise une nouvelle chasse, réussis ses trois épreuves et installe une alcôve de cadet sur cette coque.' },
   { id: 'cadet-cendre', name: 'Vrakh-Sen', role: 'Acolyte du rempart', color: '#ae7868',
     invitation: 'Accepte son appel de Cinder-12, réalise une nouvelle chasse, accomplis ses trois épreuves et installe une alcôve de cadet sur cette coque.' },
+  ...NATIVE_APPRENTICES_V3.map(({ id, name, role, color, invitation }) => ({ id, name, role, color, invitation })),
   { id: 'serpent-vanguard', name: 'Sevrak', role: 'Vétéran du Serpent (création originale)', color: '#b3a079',
     invitation: 'Atteins Elite, accomplis les dossiers de ruines et de canopée, accepte une nouvelle chasse de ruche puis l’accord personnel du Serpent.' },
   { id: 'cinder-warden', name: 'Cendre-de-Fer', role: 'Veilleur original du confinement', color: '#a2a3a0',
@@ -67,6 +70,7 @@ export const EXPEDITION_MEMBER_SIZE = Object.freeze({ width: 64, height: 112 });
 export const EXPEDITION_MEMBER_HEALTH: Readonly<Record<ExpeditionMemberId, number>> = Object.freeze({
   karhek: 100, saketh: 120, 'cold-trace': 90, 'ash-scar': 135, 'lance-fendue': 125,
   'cadet-sable': 78, 'cadet-cendre': 92,
+  ...NATIVE_APPRENTICE_HEALTH_V3,
   'serpent-vanguard': rareHuntCompanionProfileV1('serpent-vanguard')!.health,
   'cinder-warden': rareHuntCompanionProfileV1('cinder-warden')!.health,
   'avp-scar-memory': knownYoungBloodProfileV1('avp-scar-memory')!.health,
@@ -101,6 +105,7 @@ export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { coo
   'cold-trace': { cooldown: 1.3, damage: 8 }, 'ash-scar': { cooldown: 2.1, damage: 15 },
   'lance-fendue': { cooldown: 1.75, damage: 11 },
   'cadet-sable': { cooldown: 2.15, damage: 5 }, 'cadet-cendre': { cooldown: 2.4, damage: 6 },
+  ...NATIVE_APPRENTICE_ATTACK_V3,
   'serpent-vanguard': { ...rareHuntCompanionProfileV1('serpent-vanguard')!.attack },
   'cinder-warden': { ...rareHuntCompanionProfileV1('cinder-warden')!.attack },
   'avp-scar-memory': { ...knownYoungBloodProfileV1('avp-scar-memory')!.attack },
@@ -139,6 +144,7 @@ export const EXPEDITION_CARE_COST = Object.freeze({ recovering: 20, missing: 60 
 /** Original campaign characters use existing modular parts, never a named film likeness. */
 export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppearance {
   if (isAcolyteCandidateV1(id)) return acolyteAppearanceV1(id);
+  if (isNativeApprenticeV3(id)) return nativeApprenticeAppearanceV3(id);
   if (isRareHuntCompanionV1(id)) return rareHuntAppearanceV1(id);
   if (isKnownYoungBloodV1(id)) return knownYoungBloodAppearanceV1(id);
   if (isHistoricalYoungBloodV1(id)) return historicalYoungBloodAppearanceV1(id);
@@ -154,6 +160,7 @@ export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppear
 
 export function expeditionMemberLoadout(id: ExpeditionMemberId): Loadout {
   if (isAcolyteCandidateV1(id)) return acolyteLoadoutV1(id);
+  if (isNativeApprenticeV3(id)) return nativeApprenticeLoadoutV3(id);
   if (isRareHuntCompanionV1(id)) return rareHuntLoadoutV1(id);
   if (isKnownYoungBloodV1(id)) return knownYoungBloodLoadoutV1(id);
   if (isHistoricalYoungBloodV1(id)) return historicalYoungBloodLoadoutV1(id);
@@ -256,7 +263,7 @@ export function recruitExpeditionMember(roster: ExpeditionRoster | null | undefi
   clan?: ClanShipOperationsState | null, residence?: CompanionResidenceState | null): ExpeditionRoster {
   if (!owner || !expeditionMember(id)) throw new TypeError('Recrutement de triade invalide.');
   if (isExpeditionCrewId(id)) {
-    const authoredPilot = id === 'lance-fendue' || isAcolyteCandidateV1(id) ||
+    const authoredPilot = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isNativeApprenticeV3(id) ||
       isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id) || isHistoricalYoungBloodV1(id);
     const agreed = authoredPilot
       ? residence?.ownerCreatedAt === owner && residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')

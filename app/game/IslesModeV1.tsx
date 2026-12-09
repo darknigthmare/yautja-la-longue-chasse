@@ -33,6 +33,7 @@ import {buildIslesHunterAppearanceV269,type IslesHunterPresentationFrameV269} fr
 import {createIslesRemoteHuntersV269,type IslesRemoteHunterInputV269} from "./isles/islesRemoteHunterV269";
 import {createIslesRemoteAudioV270,type IslesRemoteAudioPeerV270} from "./isles/islesRemoteAudioV270";
 import {publishIslesVocalOnsetV272} from "./isles/islesVocalOnsetV272";
+import {createIslesFrameSchedulerV277} from "./isles/islesFrameSchedulerV277";
 import {createYautjaMaskOpticsV270,type YautjaMaskFlashCauseV270} from "./biomaskOpticsV270";
 import {createIslesWorldClockV269} from "./isles/islesWorldClockV269";
 import {createIslesNetClientV1,islesRoomUrlV1} from "./isles/islesNetClientV1";
@@ -361,7 +362,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let faceCue:{cue:YautjaVocalCue;at:number;receipt:YautjaVocalReceipt|null}|null=null;
     let cloakChangedAt=-100,cloakFromAmount=0,cloakRupture:YautjaCloakRupture="manual";
     let leap=freshPredatorLeapState(),leapPreview=previewIslesLeapV268(actor,map,movement,0);
-    let pausedNow=false,footstepAt=0,aiming=false,hunterDeadFor=0;
+    let pausedNow=false,aiming=false,hunterDeadFor=0;
     const accessibility=normalizeHuntAccessibilityV112(hunter.settings.huntAccessibility);
     let holdToggles=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
     let aimTarget:IslesArsenalTargetV268|undefined;
@@ -726,7 +727,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let gamepadCodes=new Set<string>(),gamepadNeedsNeutral=true,gamepadPauseWasHeld=false;
     let rotation = 0, zoom = cameraTuning.defaultZoom, yaw = viewBasisV1(0, cameraTuning).yaw, zoomShown = cameraTuning.zoomHalfHeights[zoom];
     let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0;
-    let acc = 0, last = performance.now(), raf = 0, stopped = false, seconds = 0;
+    let acc = 0, last = performance.now(), stopped = false, seconds = 0;
+    const frameSchedulerV277 = createIslesFrameSchedulerV277();
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
 
@@ -1798,6 +1800,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
 
     const frame = (now: number) => {
       if (stopped) return;
+      const frameStartedAtV277 = performance.now();
       if(networkVocal&&networkVocal.time()===null)stopNetworkVocal();
       pollGamepad();
       const dt = pausedNow?0:Math.min(0.25, Math.max(0,(now - last) / 1000));
@@ -1859,9 +1862,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       frames++;
       if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
       if (now - lastHud > 100) publish(now);
-      raf = requestAnimationFrame(frame);
+      frameSchedulerV277.schedule(frame, performance.now() - frameStartedAtV277);
     };
-    raf = requestAnimationFrame(frame);
+    frameSchedulerV277.schedule(frame);
 
     if (process.env.NEXT_PUBLIC_ISLES_V1_QA === "1" && navigator.webdriver) {
       // Browser QA hooks (scripts/qa-isles-browser-v1.mjs); absent for players.
@@ -1943,7 +1946,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       onRemoteChange=()=>{};
       prepareAtRack.current = () => {};
       window.clearTimeout(mapTimer);
-      cancelAnimationFrame(raf);
+      frameSchedulerV277.dispose();
       observer.disconnect();
       pauseRef.current=()=>{};commandRef.current=()=>{};stopNetworkVocal();remoteAudio.dispose();vocals.dispose();audio.dispose();maskOptics.clear();
       document.removeEventListener("visibilitychange",visibility);

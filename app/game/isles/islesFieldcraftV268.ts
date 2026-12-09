@@ -270,12 +270,13 @@ export function stepIslesFieldcraftV268(state:IslesFieldcraftV268,input:IslesFie
   return {...result(state,stepped.accepted,op?stepped.message:dropped?"Carcasse déposée avant déplacement ou combat.":"",changed,0,state.rites.honorDelta-beforeHonor),witnesses};
 }
 
-const labels:Record<HuntRiteActionV77,string>={analyze:"Analyser",mark:"Marquer",flay:"Dépecer",hang:"Suspendre",carry:"Porter la carcasse",drop:"Déposer la carcasse",leave:"Laisser",erase:"Effacer la trace","harvest-hide":"Prélever la peau","harvest-tissue":"Prélever le tissu","harvest-bone":"Prélever l’os secondaire","harvest-skull":"Prélever le crâne et la colonne"};
+const labels:Record<HuntRiteActionV77,string>={analyze:"Analyser",mark:"Marquer",flay:"Dépecer",hang:"Suspendre",carry:"Porter la carcasse",drop:"Déposer la carcasse",leave:"Laisser",erase:"Effacer la trace","harvest-hide":"Prélever la peau","harvest-tissue":"Prélever le tissu","harvest-bone":"Prélever l’os secondaire","harvest-skull":"Prélever le crâne et la colonne",
+  "harvest-head":"Séparer la tête pour préparation ultérieure","harvest-spine":"Prélever la colonne seule","harvest-limb":"Prélever un avant-bras de trophée"};
 export function islesFieldcraftViewV268(state:IslesFieldcraftV268,input:IslesFieldcraftInputV268){
   const context=contextFor(state,input),activeBodies=new Set(context.prey.map(p=>p.id));
   const nearest=state.rites.corpses.filter(c=>activeBodies.has(c.id)&&!c.erased&&bodyFor(state,c.id)&&distance(bodyFor(state,c.id)!.position,input.actor)<=88/PX)
     .sort((a,b)=>distance(bodyFor(state,a.id)!.position,input.actor)-distance(bodyFor(state,b.id)!.position,input.actor))[0];
-  const actions=nearest?HUNT_RITE_ACTIONS_V77.filter(action=>action!=="harvest-skull"||
+  const actions=nearest?HUNT_RITE_ACTIONS_V77.filter(action=>!["harvest-skull","harvest-head","harvest-spine","harvest-limb"].includes(action)||
     anatomyPartsV112(nearest.sourceEnemyId).some(part=>part.action===action&&anatomyPartEligibleV112(part,nearest))).map(action=>{
     const support=input.supports?.filter(s=>s.suitable&&distance(s,input.actor)<=180/PX).sort((a,b)=>distance(a,input.actor)-distance(b,input.actor))[0];
     const projected=action==="hang"?hangingProjection(state,input,nearest.id,support?.id):{rites:state.rites,context,restore:(r:RitesOfHuntV77)=>r};

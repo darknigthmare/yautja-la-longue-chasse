@@ -102,6 +102,8 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
             gesture={!disabled&&gesture?.specimenId===item.id?gesture:undefined}/>
           <div className={styles.specimenIdentity}><h3>{item.label}</h3><p>{speciesLabelV112(item.speciesId)} · qualité {item.quality}/100</p>
             <p>{item.massKg.toFixed(1)} kg · {item.volumeUnits.toFixed(1)} volumes · <strong>{SPECIMEN_STAGE_LABELS_V112[item.stage]}</strong></p>
+            {item.methodV281&&<p data-specimen-method-v281={item.methodV281}>Prélèvement {item.methodV281==='quick'?'rapide':'soigné'}.
+              {' '}Le nettoyage prépare cette même pièce ; il ne répare pas les dégâts de la prise.</p>}
             </div>
           <ConservationStagesV271 item={item} job={job}/>
           {job?<div className={styles.work}>

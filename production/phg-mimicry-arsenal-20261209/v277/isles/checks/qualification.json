@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "qualification": "PROVISIONAL_AWAITING_ISOLATED_BROWSER_CI",
+  "sourceBaselineCommit": "86fa64f75eca9a109f620591c6a9b9fdddac4679",
+  "tests": {
+    "status": "PASS",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/isles-frame-scheduler-v277.test.mjs scripts/qa-isles-v273-render-profile.test.mjs scripts/qa-isles-three-cost-v274.test.mjs"
+  },
+  "lint": {
+    "status": "PASS",
+    "scope": [
+      "app/game/isles/islesFrameSchedulerV277.ts",
+      "tests/isles-frame-scheduler-v277.test.mjs",
+      "scripts/qa-isles-v273-render-profile-instrument.mjs",
+      "scripts/qa-isles-three-cost-v277.mjs",
+      "scripts/qa-isles-continuation-v277.mjs"
+    ]
+  },
+  "sourceSha256": {
+    "app/game/IslesModeV1.tsx": "3eef19ed2286fdd57f4a8cb47c99006135b48936c1cde3b2f4d5201b60f12e21",
+    "app/game/isles/islesFrameSchedulerV277.ts": "74697d55754fcb3cd68391a0adc1b247aaa3371017eae26e6ddeef25d68ec905",
+    "scripts/qa-isles-v273-render-profile-instrument.mjs": "9ee03956db018ee6f7f993463ffff042cfeaff0775ab5c1cb267d1079e239855",
+    "scripts/qa-isles-three-cost-v277.mjs": "8ff4d0a74d9da373a404f3095670fef9dcbfb0509b892bc4efd1d098c9ef9579",
+    "scripts/qa-isles-continuation-v277.mjs": "fa971898d46776605761535486f01d60a5a8ec3c094120129f69e3229e734bd8",
+    "tests/isles-frame-scheduler-v277.test.mjs": "e40ec8fc9c30d5839abb05f436dcf3527fb0eab5399533e8d6e6f2043564b7e2",
+    "tests/fixtures/isles-native-assets-v277.json": "0f4aaf99051918aa531f076ea038de8774f562bc30973d25af93ff8667ebf0ba"
+  },
+  "thresholdsUnchanged": {
+    "voiceStartAgeMs": 250,
+    "poseFreshMs": 750,
+    "maskFlashDurationMs": 560
+  },
+  "attempts": [
+    {
+      "path": "receiver-baseline/verification.json",
+      "status": "FAIL",
+      "passed": 2,
+      "failed": 1,
+      "notReached": 10,
+      "mappedStartAgesMs": [
+        208.4,
+        446.7
+      ]
+    },
+    {
+      "path": "profile-baseline-visible/verification.json",
+      "status": "DIAGNOSTIC_INCOMPLETE",
+      "completedRenders": 24,
+      "reason": "Shared HuntMimicryControls source and CSS changed during the run. Raw measurements are retained, not an accepted comparison.",
+      "medianDetailedFrameMs": 200.45,
+      "medianPreUploadAndPassPreparationMs": 166.95
+    },
+    {
+      "path": "receiver-data-prototype/verification.json",
+      "status": "REJECTED_PROTOTYPE",
+      "passed": 1,
+      "failed": 1,
+      "notReached": 11,
+      "reason": "DataTexture CPU copy did not resolve delayed reception. Product experiment was removed, islesSceneV1 restored byte-for-byte.",
+      "mappedStartAgeMs": 423.8
+    },
+    {
+      "path": "receiver-yield/verification.json",
+      "status": "INCOMPLETE_RENDERER_CRASH",
+      "passed": 1,
+      "failed": 1,
+      "notReached": 11,
+      "reason": "Renderer crashed before the audio probe could be observed. No latency gain or gate closure is claimed."
+    }
+  ],
+  "nextEvidence": "Run scripts/qa-isles-continuation-v277.mjs in isolated CI with the original receiver13 and multiclient21 assertions."
+}

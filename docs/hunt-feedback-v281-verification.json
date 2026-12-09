@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "version": "V281",
+  "status": "functional-and-native-rendering-evidence-recorded",
+  "scope": "Rapid/careful field harvest, raw carry and hanging work, native rigs and restored V278-V280 presentation",
+  "nativeConsolidated": {
+    "status": "partial-infrastructure-failures",
+    "files": 25,
+    "testEntriesFailed": 2,
+    "report": "../production/hunt-feedback-v281/native-tests.tap",
+    "blockedFiles": [
+      {
+        "test": "tests/harvest-inventory-v112.test.mjs",
+        "cause": "SIGKILL before assertions"
+      },
+      {
+        "test": "tests/hunt-carcass-transport-v277.test.mjs",
+        "cause": "esbuild service stopped before assertions"
+      }
+    ],
+    "testsPassed": 184,
+    "assertionFailuresReported": 0,
+    "appliesTo": "Pre-main-integration source, before the final high-support regression was added",
+    "blockedFilesResolvedBy": "postMergeVerification"
+  },
+  "browser": {
+    "preliminary": {
+      "status": "pass",
+      "checks": 7,
+      "report": "../production/hunt-feedback-v281/browser-preliminary/report.json",
+      "appliesTo": "Exact source hashes in that earlier report; not a certification of later source revisions"
+    },
+    "latestAttempt": {
+      "status": "partial-before-browser-crash",
+      "checksPassed": 3,
+      "report": "../production/hunt-feedback-v281/browser-latest-attempt/report.json"
+    },
+    "nativePoses": {
+      "status": "browser-crash-no-image",
+      "report": "../production/hunt-feedback-v281/native-visual-attempt/report.json"
+    }
+  },
+  "staticChecks": {
+    "targetedLint": "UI, inventory/anatomy/rites and presentation modules passed in small groups; HuntCanvas complete lint did not finish",
+    "typecheck": "Local compiler did not finish. First remote run found one exhaustive-label error in Isles, now corrected. See current PR checks for the full rerun.",
+    "build": "Not executed in this sparse resource-constrained checkout"
+  },
+  "knownBaseline": {
+    "test": "tests/hunt-fieldwork-presentation-v272.test.mjs",
+    "failures": 2,
+    "anatomy": "series03-green-axe-warrior",
+    "description": "Support-hand assertions fail identically with HEAD solver; V281 preserves the existing free-hand fallback rather than stretching limbs."
+  },
+  "artStatus": "Existing native textures reused; no new generated asset or artistic 1:1 approval claimed",
+  "initialBaseCommit": "86fa64f75eca9a109f620591c6a9b9fdddac4679",
+  "integratedMainCommit": "0165053d205959a1992e29d0fce58ea30dd5cf54",
+  "integrationCommit": "179cf16062aa30dcbc1f3fe9ad8ad6a1146c23b2",
+  "postMergeVerification": {
+    "status": "pass",
+    "files": 5,
+    "testsPassed": 71,
+    "testsFailed": 0,
+    "report": "../production/hunt-feedback-v281/post-merge-tests.tap",
+    "command": "../production/hunt-feedback-v281/post-merge-command.json",
+    "scope": [
+      "native V281 end-to-end harvest and hanging work",
+      "V281 rig and high-support reach regressions",
+      "inventory and save compatibility",
+      "native corpse transport",
+      "live Reserve capture versus corpses"
+    ]
+  },
+  "nativeHandlerEarlierAttempt": {
+    "status": "SIGKILL-before-assertions",
+    "test": "tests/hunt-harvest-runtime-v111.test.mjs",
+    "report": "../production/hunt-feedback-v281/harvest-handler-final-attempt.tap",
+    "supersededBy": "nativeHandlerPostMerge"
+  },
+  "nativeHandlerPostMerge": {
+    "status": "pass",
+    "files": 1,
+    "testsPassed": 36,
+    "testsFailed": 0,
+    "report": "../production/hunt-feedback-v281/native-handler-post-merge.tap",
+    "command": "../production/hunt-feedback-v281/native-handler-post-merge-command.json"
+  },
+  "postMergeDistinctTests": {
+    "status": "pass",
+    "files": 6,
+    "passed": 107,
+    "failed": 0
+  },
+  "sourceSha256": "../production/hunt-feedback-v281/source-sha256.json",
+  "reviewedAt": "2026-12-09T23:33:07+01:00",
+  "nativeNodeVisual": {
+    "status": "pass-with-documented-limits",
+    "report": "../production/hunt-feedback-v281/native-node-visual/report.json",
+    "engine": "Skia Canvas 4.0.0, CPU, no browser",
+    "poses": 8,
+    "sourceHashes": 853,
+    "verifiedTextures": 54,
+    "video": {
+      "file": "../production/hunt-feedback-v281/native-node-visual/03-head-quick-careful-native.mp4",
+      "seconds": 7,
+      "fps": 12
+    },
+    "limits": [
+      "Controlled scenes; no whole-hunt or browser approval",
+      "Raw suspended body uses the existing dark fallback until flaying completes",
+      "Two inspection hand targets exceed reach; physical rig lengths and actual held-piece attachment are preserved"
+    ]
+  },
+  "compatibilityVerification": {
+    "status": "targeted-pass",
+    "testsPassed": 20,
+    "scope": "19 Isles tests plus one accessibility duration test covering legacy/quick/careful at three tool conditions",
+    "command": "../production/hunt-feedback-v281/compatibility-command.json",
+    "report": "../production/hunt-feedback-v281/compatibility-tests.tap",
+    "limitations": "Full local accessibility attempts ended in SIGKILL before the changed duration scenario; final focused replay passed"
+  },
+  "localDistinctTargetedTests": {
+    "passed": 127,
+    "excludesInterruptedFullFileAttempts": true
+  },
+  "firstRemoteCampaignRun": {
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48418582465",
+    "head": "4d4fe9352896df78bb26d2557717ba36241d60b0",
+    "typecheck": "TS2739: exhaustive Isles action labels missed harvest-head, harvest-spine and harvest-limb; corrected",
+    "v281TestsPassed": 75,
+    "v111TestsPassed": 56,
+    "v112TestsPassed": 284,
+    "v112TestsFailed": 1,
+    "v112Failure": "Legacy duration assertion compared to default Quick method; corrected and extended to nine method/tool combinations"
+  },
+  "currentRemoteChecks": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/310/checks"
+}

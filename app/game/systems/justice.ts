@@ -34,8 +34,16 @@ export interface JusticeProgress {
   intervention:{ stage:JusticeStage; jurisdictionId:JusticeJurisdictionId|null; remainingBudget:number; cooldownTicks:number };
 }
 const jurisdictionIds=JUSTICE_JURISDICTIONS.map(j=>j.id);
-export const JUSTICE_PREDATION_CASES_V2 = ["predation-bp01", "predation-bp02", "predation-bp03", "predation-bp04"] as const;
+export const JUSTICE_PREDATION_CASES_V2 = ["predation-bp01", "predation-bp02", "predation-bp03", "predation-bp04",
+  "predation-native01", "predation-native02", "predation-native03", "predation-native04"] as const;
 export type JusticePredationCaseV2 = typeof JUSTICE_PREDATION_CASES_V2[number];
+/** Identity belongs to the victim's dossier, never to its phenotype or a generic faction tag. */
+export const JUSTICE_PREDATION_SUBJECTS_V3: Readonly<Record<JusticePredationCaseV2, string>> = {
+  "predation-bp01": "Khar-Zek", "predation-bp02": "Tha-Ra", "predation-bp03": "Rekh-Or", "predation-bp04": "Yss-Kel",
+  "predation-native01": "Tharak-Vel", "predation-native02": "Sha-Rek", "predation-native03": "Orvash-Kel", "predation-native04": "Keshra-Tal",
+};
+export const justicePredationSubjectV3 = (id: string): string | null => Object.hasOwn(JUSTICE_PREDATION_SUBJECTS_V3, id)
+  ? JUSTICE_PREDATION_SUBJECTS_V3[id as JusticePredationCaseV2] : null;
 const incidentKinds:readonly JusticeIncidentKind[]=["ritual-trophy-resale","false-accusation","detention-escape","yautja-premeditated-assault","yautja-murder"];
 const incidentIds=["ritual-trophy-case","falsified-mark-case","custody-escape-case", ...JUSTICE_PREDATION_CASES_V2] as const;
 const declarations:readonly JusticeDeclaration[]=["recognized","exiled","accused","bad-blood","conditional"];
@@ -49,7 +57,7 @@ export function normalizeJusticeProgress(value:unknown):JusticeProgress{
   const p=defaultJusticeProgress();if(!record(value)||value.version!==1)return p;
   if(JUSTICE_ORIGIN_CHOICES.some(c=>c.id===value.originChoice))p.originChoice=value.originChoice as JusticeOriginChoice;
   if(declarations.includes(value.declaration as JusticeDeclaration))p.declaration=value.declaration as JusticeDeclaration;
-  if(Array.isArray(value.incidents))for(const raw of value.incidents.slice(0,8)){
+  if(Array.isArray(value.incidents))for(const raw of value.incidents.slice(0,incidentIds.length)){
     if(!record(raw)||!incidentIds.includes(raw.id as typeof incidentIds[number])||!incidentKinds.includes(raw.kind as JusticeIncidentKind)||!jurisdiction(raw.jurisdictionId)||p.incidents.some(i=>i.id===raw.id))continue;
     const kind=raw.kind as JusticeIncidentKind;const id=raw.id as string;
     if((id==="ritual-trophy-case"&&kind!=="ritual-trophy-resale")||(id==="falsified-mark-case"&&kind!=="false-accusation")||(id==="custody-escape-case"&&kind!=="detention-escape"))continue;
@@ -58,7 +66,7 @@ export function normalizeJusticeProgress(value:unknown):JusticeProgress{
     const resolution=resolutions.includes(raw.resolution as JusticeResolution)?raw.resolution as JusticeResolution:null;
     p.incidents.push({id,kind,jurisdictionId:raw.jurisdictionId,actualOffender:kind==="false-accusation"?"unknown":"player",resolved:raw.resolved===true&&resolution!==null,resolution:raw.resolved===true?resolution:null});
   }
-  if(Array.isArray(value.evidence))for(const raw of value.evidence.slice(0,12)){
+  if(Array.isArray(value.evidence))for(const raw of value.evidence.slice(0,JUSTICE_PREDATION_CASES_V2.length+4)){
     if(!record(raw)||typeof raw.id!=="string"||p.evidence.some(e=>e.id===raw.id))continue;
     const incident=p.incidents.find(i=>i.id===raw.incidentId);if(!incident)continue;
     const valid = (raw.id==="cargo-recording"&&incident.kind==="ritual-trophy-resale"&&raw.kind==="cargo-recording"&&raw.reliability==="authentic") ||
@@ -78,7 +86,7 @@ export function normalizeJusticeProgress(value:unknown):JusticeProgress{
   if(Array.isArray(value.identifications))for(const raw of value.identifications.slice(0,10)){
     if(record(raw)&&jurisdiction(raw.jurisdictionId)&&(raw.source==="transponder"||raw.source==="biomask")&&!p.identifications.some(i=>i.jurisdictionId===raw.jurisdictionId))p.identifications.push({jurisdictionId:raw.jurisdictionId,source:raw.source});
   }
-  if(Array.isArray(value.warrants))for(const raw of value.warrants.slice(0,8)){
+  if(Array.isArray(value.warrants))for(const raw of value.warrants.slice(0,incidentIds.length)){
     if(!record(raw)||raw.authority!=="citadel-enforcers"||raw.policy!=="capture-alive"||p.warrants.some(w=>w.id===raw.id))continue;
     const incident=p.incidents.find(i=>i.id===raw.incidentId);if(!incident||raw.id!=="warrant-"+incident.id)continue;
     // A warrant needs both a transmitted allegation and an identified subject.

@@ -28,6 +28,7 @@ const pointerCallback = pointerAttribute.slice("onPointerDown={".length, -1);
 const blurCallback = nativeSlice("    const onBlur = () => {", "    pauseForHostRef.current=onBlur;");
 const stopVocalsDeclaration = source.match(/^    const stopVocals = .*;$/m)?.[0];
 assert.ok(stopVocalsDeclaration, "the real audio, face and mask release remains identifiable");
+const previewLifecycleV277 = nativeSlice("    let publishedMimicryPreviewV277:", "    const stopVocals =");
 const presentationGateComment = source.match(/^    \/\/ (?:A|The) presentation gate never advances/m)?.[0];
 assert.ok(presentationGateComment, "the initialization guard ends at the presentation gate");
 const resumeGuard = nativeSlice("    const invalidResume =", presentationGateComment);
@@ -59,11 +60,24 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     const nativeMimicryAudioV275 = createMimicryAudioV275({});
     const mimicryAudioV275 = { ...nativeMimicryAudioV275,
       stop: () => { mimicryStops++; nativeMimicryAudioV275.stop(); } };
+    let previewOutputStopsV277 = 0, previewOutputDisposalsV277 = 0, previewDisplayV277 = null;
+    const setMimicryPreviewStateV277 = next => { previewDisplayV277 = next; };
+    // Real preview controller, with a controlled output port because this
+    // lifecycle VM has no WebAudio. Its native stop/publication slice is below.
+    const mimicryPreviewV277 = createMimicryPreviewV277({availableClipIds: ['yautja-click'],
+      createYautjaVocalAudio: () => ({setSpatial() {}, cue: () => ({duration: 1.1, time: () => 0}),
+        stop() { previewOutputStopsV277++; }, dispose() { previewOutputDisposalsV277++; }}),
+    });
+    ${previewLifecycleV277}
+    const previewBeforeV277 = mimicryPreviewV277.toggle('yautja-click',
+      {nowSeconds: 1, paused: true, alive: true, hidden: false});
+    publishMimicryPreviewV277(previewBeforeV277);
     ${stopVocalsDeclaration}
     const setUi = () => {}, emitPersistence = () => {}, persistHuntRef = {current: null};
     ${blurCallback}
     onBlur();
-    return { lastObservedPaused, mimicryStops };
+    return { lastObservedPaused, mimicryStops, previewBeforeV277, previewDisplayV277,
+      previewOutputStopsV277, previewOutputDisposalsV277 };
   }
   export function nativeResumeGateV4(game, mission, snapshotText, retryText) {
     const resumeSnapshot = snapshotText === null ? null : JSON.parse(snapshotText);
@@ -391,6 +405,10 @@ test("the actual blur callback clears selected point, pending commands and held 
   const before = plain(activeScout(f)), energy = f.state.player.energy;
   const blurred = m.nativeBlurV4(f.state, f.mission, f.input);
   assert.equal(blurred.mimicryStops, 1, "native focus loss stops the mimicry audio player exactly once");
+  assert.equal(blurred.previewBeforeV277.status, "playing");
+  assert.equal(blurred.previewDisplayV277.status, "idle", "the native blur callback also clears the separate paused audition");
+  assert.equal(blurred.previewOutputStopsV277, 1);
+  assert.equal(blurred.previewOutputDisposalsV277, 1);
   assert.equal(blurred.lastObservedPaused, true);
   assert.equal(f.state.paused, true); assert.equal(f.state.scoutTargetV4, undefined); assert.equal(f.state.scoutTargetPreviewsV4, undefined);
   assert.equal(f.input.scoutCommandV1, null); assert.equal(f.input.pressed.size, 0); assert.equal(f.input.keyboardHeld.size, 0); assert.equal(f.input.touchHeld.size, 0);

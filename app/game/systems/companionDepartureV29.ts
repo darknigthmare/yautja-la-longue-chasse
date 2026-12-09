@@ -3,6 +3,8 @@ import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations }
 import { isHistoricalYoungBloodV1, historicalYoungBloodGateV1 } from './historicalYoungBloodsV1';
 import { isKnownYoungBloodV1, knownYoungBloodGateV1 } from './knownYoungBloodCompanionsV1';
 import { isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
+import { isNativeApprenticeV3 } from './apprenticeNativeV3';
+import { apprenticeDepartureGateV3 } from './apprenticeDepartureV3';
 import { expeditionMember, inspectExpeditionRoster, isExpeditionCrewId, type ExpeditionMemberId } from './planetInsertion';
 import { companionBerthCapacity, companionCareOfferV28, companionHasRecruitment, companionRecruitmentDefinition,
   companionResidenceDefinition, createCompanionResidence, evaluateCompanionResidenceCampaign,
@@ -112,6 +114,10 @@ export function companionDepartureOfferV29(context: CompanionDepartureContextV29
   }
   if (state.loyalty?.some(arc => arc.id === identity.id && arc.status === 'independent'))
     return report('independent', 'Ce chasseur a choisi une alliance indépendante : une affectation ne le réintègre pas automatiquement dans la triade.');
+  if (isNativeApprenticeV3(identity.id)) {
+    const apprenticeGate = apprenticeDepartureGateV3(save, identity.id);
+    if (apprenticeGate) return report('unavailable', apprenticeGate);
+  }
   if (!recruited) {
     if (legacyMember) return report('unrecruited', 'Ce partenaire peut accepter son recrutement depuis le briefing.');
     const contact = state.contacts.find(candidate => candidate.id === identity.id);

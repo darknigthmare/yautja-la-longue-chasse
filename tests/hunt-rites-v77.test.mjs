@@ -12,7 +12,7 @@ test('a rite is timed while threats remain live; pause freezes identity and dama
  const step=stepHuntRiteV77(active,.05,context).state;assert.equal(step.corpses[0].flayed,false);assert.equal(step.operation.elapsed,.05);
  const hit=stepHuntRiteV77(step,.05,{...context,health:99});assert.equal(hit.state.operation,null);assert.equal(hit.state.corpses[0].flayed,false);assert.deepEqual(hit.state.completedEventIds,[]);
  assert.equal(stepHuntRiteV77(active,5,context).state,active);assert.equal(stepHuntRiteV77(active,NaN,context).state,active);});
-test('flaying requires the acquired tool; suspension requires completed work and a real higher mass-bearing support',()=>{const {state,context}=scene();assert(!startHuntRiteV77(state,'guard-a','flay',{...context,flayingToolOwned:false}).accepted);
+test('flaying requires the acquired tool; suspension requires the carried body and a real higher mass-bearing support',()=>{const {state,context}=scene();assert(!startHuntRiteV77(state,'guard-a','flay',{...context,flayingToolOwned:false}).accepted);
  assert(!startHuntRiteV77(state,'guard-a','hang',context,{supportId:'beam-a'}).accepted);const done=complete(state,'flay',context);
  for(const supports of[[],[{...context.supports[0],suitable:false}],[{...context.supports[0],maximumMass:0}],[{...context.supports[0],y:590}]])assert(!startHuntRiteV77(done,'guard-a','hang',{...context,supports},{supportId:'beam-a'}).accepted);
  const carried=startHuntRiteV77(done,'guard-a','carry',context);assert(carried.accepted);const hanging=complete(carried.state,'hang',context,{supportId:'beam-a'});assert.deepEqual(hanging.corpses[0].hangingAt,{x:435,y:460});assert(!startHuntRiteV77(hanging,'guard-a','flay',context).accepted);

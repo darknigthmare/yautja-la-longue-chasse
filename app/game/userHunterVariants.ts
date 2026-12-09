@@ -6,6 +6,7 @@ import type { HunterAppearance } from "./types";
 import { normalizeHexV146 } from "./hunterPiecesV146.ts";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { fitUserHunterForeignPartV251 } from "./userHunterPartFitV251";
+import { modularBiomaskFitKeyV1, resolveBiomaskFitV1 } from "./biomaskFitProfilesV1";
 
 /** Each anatomy segment stays present. Equipment can be replaced or removed independently. */
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
@@ -352,6 +353,25 @@ export function hunterAppearanceHasMask(appearance: Pick<HunterAppearance, "user
     : appearance.biomaskId !== null;
 }
 
+type UserHunterBiomaskAppearanceV1 = Pick<HunterAppearance, "userVariant" | "biomaskFitsV1">;
+
+function resolveUserHunterBiomaskFitV1(appearance: UserHunterBiomaskAppearanceV1,
+  parts: readonly UserHunterPart[], variantId: string) {
+  const mask = parts.find(part => part.slot === "mask");
+  const head = parts.find(part => part.slot === "head");
+  if (!mask || !head) return null;
+  const key = modularBiomaskFitKeyV1(mask.id, head.id, variantId);
+  return { ...resolveBiomaskFitV1(key, mask.placement, appearance.biomaskFitsV1),
+    placement: mask.placement, maskPartId: mask.id, headPartId: head.id, variantId };
+}
+
+/** A borrowed head selects its own mask fit, even when the body preset stays unchanged. */
+export function userHunterBiomaskFitV1(appearance: UserHunterBiomaskAppearanceV1) {
+  const selected = normalizeUserHunterVariant(appearance.userVariant);
+  return selected ? resolveUserHunterBiomaskFitV1(appearance,
+    userHunterVariantParts(appearance), selected.variantId) : null;
+}
+
 const BIND = solveHunterRig({ pose: "idle", facing: 1, phase: 0, aimAngle: 0 });
 const PARENTS: Readonly<Record<HunterRigBoneId, HunterRigBoneId | null>> = {
   root: null, pelvis: "root", torso: "pelvis", head: "torso", armBackUpper: "torso", armBackLower: "armBackUpper",
@@ -413,11 +433,13 @@ function variantBindFrame(variantId: string): HunterRigFrame {
   return bind;
 }
 export interface UserHunterLayer { readonly part: UserHunterPart; readonly matrix: AffineMatrix }
-export function userHunterVariantLayers(appearance: Pick<HunterAppearance, "userVariant">, frame: HunterRigFrame,
+export function userHunterVariantLayers(appearance: UserHunterBiomaskAppearanceV1, frame: HunterRigFrame,
   maskWorn = true, renderedWeaponEntryIds: readonly string[] = []): readonly UserHunterLayer[] {
   const targetFrame = retargetUserHunterRigFrame(appearance, frame);
   const variant = userHunterVariantById(appearance.userVariant?.variantId);
-  return userHunterVariantParts(appearance, maskWorn)
+  const parts = userHunterVariantParts(appearance, maskWorn);
+  const maskFit = variant ? resolveUserHunterBiomaskFitV1(appearance, parts, variant.id) : null;
+  return parts
     .filter(part => !part.carriedWeaponEntryId || !renderedWeaponEntryIds.includes(part.carriedWeaponEntryId))
     .map(part => {
       const sourceFrame = variantBindFrame(part.variantId);
@@ -431,8 +453,16 @@ export function userHunterVariantLayers(appearance: Pick<HunterAppearance, "user
         const carried = transformPoint(matrix, source);
         matrix = { ...matrix, e: matrix.e + shoulder.x - carried.x, f: matrix.f + shoulder.y - carried.y };
       }
+      // The correction belongs to the source mask before its animated head
+      // transform. Canvas and DOM then share the same reflection and pivot.
+      if (part.slot === "mask" && maskFit && maskFit.status !== "inherited") {
+        matrix = multiplyAffine(matrix, maskFit.matrix);
+        return { part: maskFit.settings.depthOffset === 0 ? part
+          : { ...part, z: part.z + maskFit.settings.depthOffset }, matrix };
+      }
       return { part, matrix };
-    });
+    })
+    .sort((a, b) => a.part.z - b.part.z || USER_HUNTER_SLOTS.indexOf(a.part.slot) - USER_HUNTER_SLOTS.indexOf(b.part.slot));
 }
 
 /** Draw a native transparent component using the exact same transform as the DOM preview. */

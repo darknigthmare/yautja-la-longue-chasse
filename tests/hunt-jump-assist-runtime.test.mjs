@@ -17,6 +17,7 @@ const bundled = await build({
     contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
 export { clearHuntScoutTargetV4, hunterAppearanceHasMask, makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { boardingNativeHuntLifecycleV14, attachBoardingNativeHuntLifecycleV14, boardingNativePersistenceV13, checkpointBoardingNativeHuntV14, persistencePayloadFor, ritePersistenceKeyV77, huntPodRecoveryPersistenceKey, medicompPersistenceKey, heritageFieldMarkerV152, heritageFieldHuntsV152 }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112"; export {interruptPredatorLeap} from "./systems/predatorLeapHunt";
 export { createMimicryAudioV275 } from "./systems/mimicryAudioV275";
+export { createMimicryPreviewV277 } from "./systems/mimicryPreviewV277";
 export { resolveMimicryProgramV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
 export { normalizeMimicryProgramV275 } from "./systems/mimicryProgramV275";`,
     resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
@@ -72,6 +73,9 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     // This movement-only VM has no AudioContext. Observe the lifecycle boundary;
     // the dedicated vocal suite verifies the actual channel stop/dispose.
     stoppedVoices: 0, stopVocals() { environment.stoppedVoices += 1; },
+    publishedMimicryPreviewV277: null, previewDisplayV277: null,
+    previewOutputStopsV277: 0, previewOutputDisposalsV277: 0,
+    setMimicryPreviewStateV277(next) { environment.previewDisplayV277 = next; },
     // The production factory owns a real controller, with no audio output in
     // this movement VM. Restart must dispose it and construct a fresh one.
     sceneAudioFactoryRefV275: { current: undefined }, vocalFactoryRef: { current: undefined },
@@ -102,6 +106,18 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
   };
   environment.makeMimicryAudioV275 = lifecycle("makeMimicryAudioV275", environment);
   environment.mimicryAudioV275 = environment.makeMimicryAudioV275();
+  // The actual preview controller and actual stop/publication callbacks run
+  // here. Only the output port is controlled: this movement VM has no WebAudio.
+  environment.mimicryPreviewV277 = runtime.createMimicryPreviewV277({
+    availableClipIds: environment.frozenMimicryClipIdsV275,
+    createYautjaVocalAudio: () => ({ setSpatial() {},
+      cue: () => ({ duration: 1.1, time: () => 0 }),
+      stop() { environment.previewOutputStopsV277++; },
+      dispose() { environment.previewOutputDisposalsV277++; },
+    }),
+  });
+  environment.publishMimicryPreviewV277 = lifecycle("publishMimicryPreviewV277", environment);
+  environment.stopMimicryPreviewV277 = lifecycle("stopMimicryPreviewV277", environment);
   environment.heritageFieldActive=lifecycle("heritageFieldActive",environment);
   environment.attachHeritageField=lifecycle("attachHeritageField",environment);
   environment.attachNativeBoardingPersistenceV13=lifecycle("attachNativeBoardingPersistenceV13",environment);
@@ -117,6 +133,19 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     blur: lifecycle("onBlur", environment), restart: lifecycle("restart", environment),
     poll: () => runtime.pollGamepad(input),
   };
+}
+function beginPausedPreviewV277(f) {
+  f.environment.game.paused = true;
+  const preview = f.environment.mimicryPreviewV277.toggle("yautja-click",
+    { nowSeconds: 1, paused: true, alive: true, hidden: false });
+  assert.equal(preview.status, "playing", "a real preview controller owns a live output before interruption");
+  f.environment.publishMimicryPreviewV277(preview);
+}
+function assertPreviewReleasedV277(f) {
+  assert.equal(f.environment.mimicryPreviewV277.state().status, "idle");
+  assert.equal(f.environment.previewDisplayV277.status, "idle", "the native publication callback clears the visible audition");
+  assert.equal(f.environment.previewOutputStopsV277, 1);
+  assert.equal(f.environment.previewOutputDisposalsV277, 1);
 }
 const jumps = state => state.soundEvents.filter(sound => sound === "jump").length;
 const pad = () => ({ index: 2, connected: true, axes: [0, 0], buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })) });
@@ -250,19 +279,24 @@ test("stepGame clears pending jump on pause and requires release before acceptin
 });
 
 test("focus loss clears all input devices and ignores held A until neutral on return", () => {
-  const f = fixture(); const controller = pad(); browser.pads = [null, null, controller];
-  f.poll(); f.down(); f.input.touchHeld.add("jump");
-  controller.buttons[0].pressed = true; f.poll();
-  f.blur();
-  assert.equal(f.environment.stoppedVoices, 1);
-  assert.equal(f.state.paused, true);
-  assert.equal(f.state.jumpAssist.requiresRelease, true);
-  for (const field of ["keyboardHeld", "touchHeld", "gamepadHeld", "pressed"]) assert.equal(f.input[field].size, 0);
-  f.input.pressed.add("pause"); f.step();
-  f.step(); assert.equal(jumps(f.state), 0);
-  controller.buttons[0].pressed = false; f.step();
-  controller.buttons[0].pressed = true; f.step();
-  assert.equal(jumps(f.state), 1);
+  for (const pausedBeforeBlur of [false, true]) {
+    const f = fixture(); const controller = pad(); browser.pads = [null, null, controller];
+    f.poll(); f.down(); f.input.touchHeld.add("jump");
+    controller.buttons[0].pressed = true; f.poll();
+    if (pausedBeforeBlur) beginPausedPreviewV277(f);
+    assert.equal(f.state.paused, pausedBeforeBlur, "exercise both active focus loss and an already-paused audition");
+    f.blur();
+    if (pausedBeforeBlur) assertPreviewReleasedV277(f);
+    assert.equal(f.environment.stoppedVoices, 1);
+    assert.equal(f.state.paused, true);
+    assert.equal(f.state.jumpAssist.requiresRelease, true);
+    for (const field of ["keyboardHeld", "touchHeld", "gamepadHeld", "pressed"]) assert.equal(f.input[field].size, 0);
+    f.input.pressed.add("pause"); f.step();
+    f.step(); assert.equal(jumps(f.state), 0);
+    controller.buttons[0].pressed = false; f.step();
+    controller.buttons[0].pressed = true; f.step();
+    assert.equal(jumps(f.state), 1);
+  }
 });
 
 test("real retry handler clears buffered and held inputs while preserving acquired traversal", () => {
@@ -272,7 +306,9 @@ test("real retry handler clears buffered and held inputs while preserving acquir
   f.down(); f.state.jumpAssist.bufferSeconds = 0.1;
   f.input.touchHeld.add("jump"); f.input.gamepadHeld.add("jump");
   const previousMimicryAudio = f.environment.mimicryAudioV275;
+  beginPausedPreviewV277(f);
   f.restart();
+  assertPreviewReleasedV277(f);
   const restarted = f.environment.game;
   assert.equal(previousMimicryAudio.stats().disposed, true, "checkpoint retry closes the old native device controller");
   assert.notEqual(f.environment.mimicryAudioV275, previousMimicryAudio);
@@ -301,7 +337,9 @@ test("real retry without checkpoint resets the guide from the new hunt and keeps
     f.environment.guideLearning = { ...f.environment.guideLearning, distance: 500, jumped: true, resumed: true };
     f.environment.openingHint = { id: "stale-hint" };
     const previousMimicryAudio = f.environment.mimicryAudioV275;
+    beginPausedPreviewV277(f);
     f.restart();
+    assertPreviewReleasedV277(f);
     const restarted = f.environment.game;
     assert.equal(previousMimicryAudio.stats().disposed, true, "a fresh hunt also closes the old native device controller");
     assert.notEqual(f.environment.mimicryAudioV275, previousMimicryAudio);

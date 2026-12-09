@@ -96,6 +96,21 @@ jobs:
         run: |
           node scripts/build-hunt-mechanics-workbook.mjs --check
           python3 scripts/verify-hunt-mechanics-workbook-v111.py
+      - name: Exercise V281 trophy methods, native contacts, source parts and recovered carry timing
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-rite-methods-v281.test.mjs
+          tests/hunt-fieldwork-presentation-v281.test.mjs
+          tests/hunt-fieldwork-presentation-v272.test.mjs
+          tests/hunt-trophy-methods-native-v281.test.mjs
+          tests/hunt-trophy-parts-v281.test.mjs
+          tests/hunt-carcass-carry-native-v278.test.mjs
+          tests/hunt-carcass-carry-presentation-v278.test.mjs
+          tests/hunt-suspension-timing-v279.test.mjs
+          tests/hunt-trophy-cue-v278.test.mjs
+          tests/hunt-trophy-cue-v279.test.mjs
+          tests/isles-fieldcraft-v268.test.mjs
       - name: Cloud account, archive, controller and response bounds (offline fixtures)
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test --test-reporter=spec tests/cloud*.test.mjs

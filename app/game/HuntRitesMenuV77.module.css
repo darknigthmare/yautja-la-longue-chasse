@@ -5,6 +5,11 @@
 .action{display:flex;flex-direction:column;min-width:0}
 .action>button{width:100%;height:auto;flex:1}
 .action>small{margin-top:5px;overflow-wrap:anywhere}
+.methods{grid-column:1/-1;padding:9px;border:1px solid #59634c;background:#18271f}
+.methods>strong{display:block;margin-bottom:7px}
+.methods>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.methods button[aria-pressed="true"]{border-color:#edcc87;background:#43533b;color:#fff4d5}
+.methods>small{margin-top:6px}
 .root [data-rite-progress-v112]>strong{display:block;margin-bottom:7px}
 .root [data-rite-progress-v112]>span{display:block;margin-bottom:8px}
 .root [data-rite-progress-v112]>button{width:100%;margin-top:8px}

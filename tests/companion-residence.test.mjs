@@ -17,8 +17,10 @@ const mobility = qa.load('app/game/systems/mobility/ledger.ts');
 const bracers = qa.load('app/game/systems/companionBracerV24.ts');
 const trophyUsageV147 = qa.load('app/game/systems/trophyUsagesV147.ts');
 const harvestV112 = qa.load('app/game/systems/harvestInventoryV112.ts');
+const nativeApprentices = qa.load('app/game/systems/apprenticeNativeV3.ts');
 const REGULAR_PILOT_IDS = residence.COMPANION_PILOT_IDS.filter(id =>
-  !rare.isRareHuntCompanionV1(id) && !known.isKnownYoungBloodV1(id) && !historic.isHistoricalYoungBloodV1(id));
+  !rare.isRareHuntCompanionV1(id) && !known.isKnownYoungBloodV1(id) && !historic.isHistoricalYoungBloodV1(id) &&
+  !nativeApprentices.isNativeApprenticeV3(id));
 const saves = qa.load('app/game/save.ts');
 const triad = qa.load('app/game/systems/planetInsertion.ts');
 const ops = qa.load('app/game/systems/clanShipOperations.ts');
@@ -269,7 +271,12 @@ test('fresh and historical campaigns stay empty; discovery does not construct a 
   assert.equal(Object.hasOwn(noRoute, 'companionResidence'), false);
   assert.equal(JSON.stringify(initial), before);
   const discovered = perform(travelled(), { type: 'discover' });
-  assert.deepEqual(discovered.companionResidence.contacts.map(contact => contact.id).sort(), [...REGULAR_PILOT_IDS].sort(), 'rare hunters remain locked before Elite');
+  assert.deepEqual([...REGULAR_PILOT_IDS].sort(),
+    ['breche', 'cadet-cendre', 'cadet-sable', 'eclisse', 'lance-fendue', 'opale', 'rhazor', 'silex']);
+  assert.deepEqual(discovered.companionResidence.contacts.map(contact => contact.id).sort(), [...REGULAR_PILOT_IDS].sort(),
+    'rare hunters require Elite; the eighteen new pupils require their own completed camp lessons and active agreement');
+  assert.deepEqual(residence.COMPANION_PILOT_IDS.filter(nativeApprentices.isNativeApprenticeV3),
+    [...nativeApprentices.NATIVE_APPRENTICE_IDS_V3]);
   assert.equal(discovered.companionResidence.members.length, 0);
   assert.deepEqual(presence(discovered), []);
   assert.equal(personal.SHIP_INTERIOR_25D_ROOM_ORDER.length, 8);

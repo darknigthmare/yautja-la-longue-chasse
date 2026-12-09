@@ -5,6 +5,15 @@ on:
     paths:
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/GameClient.tsx'
+      - 'app/game/IslesModeV1.tsx'
+      - 'app/game/isles/islesFrameSchedulerV277.ts'
+      - 'scripts/qa-isles-continuation-v277.mjs'
+      - 'scripts/qa-isles-multiclient-v272.mjs'
+      - 'scripts/qa-isles-vocal-v272.mjs'
+      - 'scripts/qa-isles-runtime-observer-v272.mjs'
+      - 'scripts/qa-isles-runtime-observer-v277.test.mjs'
+      - 'scripts/qa-isles-v273-render-profile-instrument.mjs'
+      - 'tests/fixtures/isles-native-assets-v277.json'
       - 'app/game/HuntFieldAudioContextV275.tsx'
       - 'app/game/components/HuntMimicryControlsV275*'
       - 'app/game/systems/mimicry*'
@@ -15,6 +24,7 @@ on:
       - 'app/game/systems/adultHydraSprite.ts'
       - 'tests/*v275.test.mjs'
       - 'tests/*v276.test.mjs'
+      - 'tests/*v277.test.mjs'
       - 'tests/helpers/mimicry-native-writer-v276.mjs'
       - 'tests/game-client-ship-flow.test.mjs'
       - 'scripts/test-phg-continuation-v276.mjs'
@@ -112,6 +122,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -158,6 +169,9 @@ jobs:
           app/game/systems/adultHydraSprite.ts app/game/save.ts app/game/types.ts
           scripts/qa-hunt-weapon-effects-v276.mjs scripts/test-phg-continuation-v276.mjs
           tests/hunt-weapon-effects-native-v276.test.mjs tests/hunt-weapon-effects-v276.test.mjs
+          app/game/systems/mimicryPreviewV277.ts app/game/components/HuntMimicryControlsV275.tsx
+          app/game/isles/islesFrameSchedulerV277.ts app/game/IslesModeV1.tsx
+          tests/mimicry-preview-v277.test.mjs tests/phg-disc-recovery-native-v277.test.mjs
           --max-warnings=0
       - name: Check the combat and arsenal UI dependency graphs in separate processes
         run: |
@@ -220,6 +234,8 @@ jobs:
           tests/field-gadgets-v1.test.mjs
       - name: Exercise PHG mimicry devices, durable programmes, thermal payloads and campaign writes
         run: node scripts/test-phg-continuation-v276.mjs
+      - name: Exercise long-frame scheduling and cancellation without changing network budgets
+        run: node --test --test-reporter=spec tests/isles-frame-scheduler-v277.test.mjs
       - name: Verify the generated gameplay register matches production code
         run: |
           node production/modular-weapons-20261207/gameplay/export-profiles.mjs
@@ -246,6 +262,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -287,7 +304,7 @@ jobs:
           NODE
       - name: Exercise campaign programming and local device management
         env:
-          QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v276
+          QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v277
         run: node scripts/qa-hunt-mimicry-management-v276.mjs
       - name: Check real Canvas pixels in every vision
         run: node scripts/qa-hunt-weapon-effects-v276.mjs
@@ -295,9 +312,80 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: phg-native-ui-v276
+          name: phg-native-ui-v277
           path: |
-            ${{ runner.temp }}/phg-native-ui-v276/
+            ${{ runner.temp }}/phg-native-ui-v277/
             production/phg-mimicry-arsenal-20261209/v276/weapon-effects/
+          if-no-files-found: warn
+          retention-days: 30
+
+  isles-network-v277:
+    name: The Isles V277 native ${{ matrix.scenario }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [receiver, multiclient]
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /types/
+            /docs/**/*.md
+            /docs/**/*.json
+            /content/**/*.json
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Materialize the exact native Isles assets
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const {assets} = JSON.parse(readFileSync('tests/fixtures/isles-native-assets-v277.json', 'utf8'));
+          if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
+            throw new Error('Invalid bounded Isles asset list');
+          execFileSync('git', ['sparse-checkout', 'add', '--stdin'], {input: assets.map(path => '/public' + path).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit']});
+          NODE
+      - name: Install locked dependencies and browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          import {chromium} from 'playwright-core';
+          const executable = chromium.executablePath();
+          appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + executable + '\nCHROMIUM_EXECUTABLE_PATH=' + executable + '\n');
+          NODE
+      - name: Verify the native probes remain additive
+        run: >-
+          node --test scripts/qa-isles-v273-render-profile.test.mjs
+          scripts/qa-isles-three-cost-v274.test.mjs
+          scripts/qa-isles-runtime-observer-v277.test.mjs
+      - name: Exercise the unchanged voice, pose and biomask freshness gates
+        env:
+          ISLES_CONTINUATION_REPORT_DIR: ${{ runner.temp }}/isles-v277-${{ matrix.scenario }}
+        run: node scripts/qa-isles-continuation-v277.mjs --case=${{ matrix.scenario }}
+      - name: Preserve native reports, screenshots and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isles-v277-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/isles-v277-${{ matrix.scenario }}/
           if-no-files-found: warn
           retention-days: 30

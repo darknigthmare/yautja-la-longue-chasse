@@ -3,6 +3,7 @@ import { createNurseryPrologue, normalizeNurseryCheckpoint, type NurseryState, t
 import { keepsNurseryOpening } from "./nurseryOpening";
 import { birthProfileForPreludeV1, replayBirthPreludeV1 } from "./birthOriginsV1";
 import { birthClanIdentityV2, sameBirthClanIdentityV2 } from './birthClansV2';
+import { replayChildhoodChaptersV3 } from './childhoodChaptersV3';
 import { trainingArchetypeV214 } from "../trainingArchetypesV214";
 import { startFirstShockO6 } from "./originFirstShockO6";
 import type { SaveGame } from "../types";
@@ -33,7 +34,9 @@ export function normalizeNurseryCampaign(value: unknown): NurseryCampaignProgres
   if (birth?.version === 2) {
     const profile = birthProfileForPreludeV1(birth.identity.originId, undefined, birth);
     const route = profile && replayBirthPreludeV1(profile, birth);
-    if (!route || !['loading', 'prompt'].includes(checkpoint.phase) && !route.continued) return null;
+    const childhood = birth.chaptersV3 && replayChildhoodChaptersV3(birth.identity, birth.chaptersV3);
+    if (!route || birth.chaptersV3 && !childhood || !['loading', 'prompt'].includes(checkpoint.phase) &&
+      (!route.continued || childhood && childhood.phase !== 'complete')) return null;
   }
   const chronicle = normalizeClanChronicle(value.chronicle);
   if (chronicle.legacyRecognition !== null) return null;
@@ -62,7 +65,8 @@ function birthRouteMatches(save: SaveGame, checkpoint: NurseryState): boolean {
     (!save.originV151 || !sameBirthClanIdentityV2(entry.identity, birthClanIdentityV2(save.originV151.originId, save.appearance)))) return false;
   const profile = birthProfileForPreludeV1(save.originV151?.originId, trainingArchetypeV214(save.appearance).key, entry);
   const route = profile && replayBirthPreludeV1(profile, entry);
-  return !!route && (["loading", "prompt"].includes(checkpoint.phase) || route.continued);
+  const childhood = entry.version === 2 && entry.chaptersV3 && replayChildhoodChaptersV3(entry.identity, entry.chaptersV3);
+  return !!route && (["loading", "prompt"].includes(checkpoint.phase) || route.continued && (!childhood || childhood.phase === 'complete'));
 }
 
 /** Nonterminal observations cannot mint completion, rewards or adult statistics. */

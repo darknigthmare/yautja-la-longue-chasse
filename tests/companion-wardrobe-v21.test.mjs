@@ -106,7 +106,13 @@ test("V21 panel renders in SSR with explicit restrictions and actual hunt + quar
   assert.match(page,/stationId === 'appearance-forge'/);
   assert.match(quarters,/companionWardrobeAppearanceV21/);
   assert.match(canvas,/frozenCompanionWardrobesV21/);
-  assert.match(canvas,/const base = expeditionMemberAppearance\(member.id\)/);
-  assert.match(canvas,/acolyteBracerAppearanceV24\(companionWardrobeAppearanceV21\(base,/);
+  const nativeActors = canvas.slice(canvas.indexOf('const nativeRigActorsV3:'),
+    canvas.indexOf('queueProducedArsenalRuntime(look, kit, bank, queueImage);'));
+  assert.match(nativeActors,/game\.insertion\.companions\.map\(member => \(\{ member \}\)\)/);
+  assert.match(nativeActors,/const base = member \? expeditionMemberAppearance\(member.id\) : actor.appearance!/);
+  assert.match(nativeActors,/const look = member \? acolyteBracerAppearanceV24\(companionWardrobeAppearanceV21\(base,/);
+  assert.match(nativeActors,/companionWardrobeForV21\(\{ wardrobesV21: frozenCompanionWardrobesV21 \}, member.id\)/);
+  assert.match(nativeActors,/member \? expeditionMemberLoadout\(member.id\)/);
+  assert.match(nativeActors,/if \(member\) assets.insertionCompanions\[member.id\] = \{ appearance: look, loadout: kit, assets: bank \}/);
   assert.match(game,/companionWardrobesV21=\{activeMissionSave.companionResidence\?\.wardrobesV21\s*\?\?\s*\[\]\}/);
 });

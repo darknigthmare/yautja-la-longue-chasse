@@ -17,6 +17,7 @@ const report = { schemaVersion: 4, verifiedOn: "2026-12-08", status: "RUNNING",
   scope: "Actual HuntScoutOrdersV1/HuntScoutTargetV4, native target/command/flight functions and extracted production pointer/blur/Escape handlers; synthetic quiet mission, manually stepped simulation.",
   limitations: ["The full HuntCanvas React lifecycle and campaign are not mounted.",
     "Persistence emissions from the production blur handler are a no-op in this isolated fixture.",
+    "Native audio and preview controllers are bound without output ports; this scout fixture does not qualify audible playback.",
     "The browser dispatches a blur event; operating-system focus transitions are not exercised.",
     "A native Falconer sprite is rendered, but this test does not certify art or canon fidelity."],
   assertions: [], browserErrors: [], failedRequests: [], screenshots: [], sourceHashes: {} };
@@ -41,7 +42,7 @@ let state,input,save,handlers,commandCount=0,sceneKeys=[],lastSpriteDrawn=false;
 const plain=value=>JSON.parse(JSON.stringify(value));
 function currentScout(){return state.player.weaponMechanics.scoutsV1[kind];}
 function setup(){
-  if(handlers){window.removeEventListener('blur',handlers.onBlur);window.removeEventListener('keydown',handlers.onKeyDown);}
+  if(handlers){window.removeEventListener('blur',handlers.onBlur);window.removeEventListener('keydown',handlers.onKeyDown);handlers.dispose();}
   save=defaultSave('2026-12-08T12:00:00.000Z');
   save.loadout.weaponIds=['wristblades','recon-drone'];
   save.inventory.weaponUpgrades['recon-drone']=0;
@@ -150,9 +151,11 @@ function nativeAdapter(source) {
   const updatePointer = matchSource(source, /const updatePointerScreen = useCallback\(\s*([\s\S]*?),\s*\[\],\s*\);/, "pointer-coordinate");
   const pointer = matchSource(source, /onPointerMove=\{updatePointerScreen\}\s*onPointerDown=\{([\s\S]*?)\}\s*onPointerUp=/, "pointer-down");
   const blur = matchSource(source, /(const onBlur = \(\) => \{[\s\S]*?\n    \};)\s*pauseForHostRef\.current=onBlur;/, "blur");
+  const stopVocals = matchSource(source, /^    (const stopVocals = .*;)$/m, "owned audio release");
+  const previewLifecycle = matchSource(source, /(let publishedMimicryPreviewV277:[\s\S]*?)\n    const stopVocals =/, "preview release and publication");
   const keyboard = matchSource(source, /(const onGameplayKeyDown = \(event: KeyboardEvent\) => \{[\s\S]*?\n    \};)\s*scoutTargetActionRefV4\.current/, "Escape");
   const request = matchSource(source, /(scoutTargetActionRefV4\.current = request => \{[\s\S]*?\n    \};)\s*window\.addEventListener\("keydown"/, "target-action");
-  report.productionEventHandlerHashes = Object.fromEntries(Object.entries({ updatePointer, pointer, blur, keyboard, request })
+  report.productionEventHandlerHashes = Object.fromEntries(Object.entries({ updatePointer, pointer, blur, keyboard, request, stopVocals, previewLifecycle })
     .map(([name, value]) => [name, sha256(value)]));
   return `
 export {makeGameState,stepGame,issueHuntScoutCommandV1,updateReconDrone,huntScoutWorldV1,
@@ -162,13 +165,19 @@ export function createScoutTargetReviewHandlersV4(game,input,mission,loadout,run
   const setUi=callbacks.render,pressAction=callbacks.pressAction,beginTouchHold=callbacks.beginTouchHold,onKeyDown=callbacks.sceneKey;
   const externallyPausedRef={current:false},openingActive=false,persistHuntRef={current:undefined},emitPersistence=()=>{};
   let lastObservedPaused=false;
+  const vocalAudio=null,mimicryAudioV275=createMimicryAudioV275({});
+  const mimicryPreviewV277=createMimicryPreviewV277({availableClipIds:game.mimicryAvailableClipIdsV275});
+  const setMimicryPreviewStateV277=()=>{};
+  ${previewLifecycle}
+  ${stopVocals}
   const updatePointerScreen=(${updatePointer});
   const onPointerDown=(${pointer});
   ${blur}
   ${keyboard}
   ${request}
   return {onPointerMove:updatePointerScreen,onPointerDown,onBlur,onKeyDown:onGameplayKeyDown,
-    request:request=>scoutTargetActionRefV4.current(request)};
+    request:request=>scoutTargetActionRefV4.current(request),
+    dispose:()=>{mimicryPreviewV277.dispose();mimicryAudioV275.dispose();}};
 }
 `;
 }
