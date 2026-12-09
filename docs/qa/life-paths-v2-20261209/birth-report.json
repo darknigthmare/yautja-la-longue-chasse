@@ -1,0 +1,72 @@
+{
+  "softwareCanvas": true,
+  "scope": "Real NurseryPrologueScreen and real nursery sprites, fixture checkpoint callback; real save writer tested separately. Six original locations, no full new-game flow.",
+  "reports": [
+    {
+      "clan": "canopy",
+      "preparation": true,
+      "reloadIdentityAndPreparation": true,
+      "threeGestures": true,
+      "nativeNurseryHandoff": true,
+      "imageLoaded": true,
+      "verifiedCanvasArt": "plate",
+      "viewport": "1280x900"
+    },
+    {
+      "clan": "arid",
+      "preparation": true,
+      "reloadIdentityAndPreparation": true,
+      "threeGestures": true,
+      "nativeNurseryHandoff": true,
+      "imageLoaded": true,
+      "verifiedCanvasArt": "plate",
+      "viewport": "1280x900"
+    },
+    {
+      "clan": "basalt",
+      "preparation": true,
+      "reloadIdentityAndPreparation": true,
+      "threeGestures": true,
+      "nativeNurseryHandoff": true,
+      "imageLoaded": true,
+      "verifiedCanvasArt": "plate",
+      "viewport": "1280x900"
+    },
+    {
+      "clan": "crags",
+      "preparation": true,
+      "reloadIdentityAndPreparation": true,
+      "threeGestures": true,
+      "nativeNurseryHandoff": true,
+      "imageLoaded": true,
+      "verifiedCanvasArt": "plate",
+      "viewport": "1280x900"
+    },
+    {
+      "clan": "cavern",
+      "preparation": true,
+      "reloadIdentityAndPreparation": true,
+      "threeGestures": true,
+      "nativeNurseryHandoff": true,
+      "imageLoaded": true,
+      "verifiedCanvasArt": "plate",
+      "viewport": "1280x900"
+    },
+    {
+      "clan": "marsh",
+      "preparation": true,
+      "reloadIdentityAndPreparation": true,
+      "threeGestures": true,
+      "nativeNurseryHandoff": true,
+      "imageLoaded": true,
+      "verifiedCanvasArt": "plate",
+      "viewport": "390x844"
+    }
+  ],
+  "pageErrors": [],
+  "refusedSaveKeepsPosition": true,
+  "arrowsDoNotChoose": true,
+  "mobileNoOverflow": true,
+  "keyboardPreparation": true,
+  "touchPreparationAndWaiting": true
+}

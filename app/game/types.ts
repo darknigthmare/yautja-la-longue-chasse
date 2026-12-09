@@ -868,6 +868,10 @@ export interface GameSettings {
 export interface SaveGame {
   /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
   lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
+  /** Individual apprentices and replayed training, separate from a ship berth. */
+  apprenticeMentorshipV2?: import("./systems/apprenticeMentorshipV2").ApprenticeMentorshipStateV2 | null;
+  /** Deliberate predation and its causal judicial record. */
+  badBloodPredationV2?: import("./systems/badBloodPredationV2").BadBloodPredationStateV2 | null;
   pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
   prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;

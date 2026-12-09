@@ -13,7 +13,9 @@ import { NURSERY_CONTROL_ACTIONS, sampleNurseryControls, type NurseryTouchAction
 import { advanceNurseryFrame, createNurseryFrameAdapter, createNurseryPrologue, enableNurseryCohort, enableNurseryOpening, getNurseryPresentation,
   normalizeNurseryCheckpoint, type NurseryCompletionReceipt, type NurseryState } from "./systems/nurseryPrologue";
 import { nurseryOpeningCue } from "./systems/nurseryOpening";
-import { actBirthPreludeV1, birthOriginProfileV1, enableBirthPreludeV1, replayBirthPreludeV1, type BirthCommandV1 } from "./systems/birthOriginsV1";
+import { actBirthPreludeV1, birthProfileForPreludeV1, birthMovementBlockV2, enableBirthPreludeV1, replayBirthPreludeV1, type BirthCommandV1 } from "./systems/birthOriginsV1";
+import { drawBirthClanV2 } from "./birthClanRenderingV2";
+import type { HunterAppearance } from "./types";
 import type { OriginIdV151 } from "./systems/originsV151";
 import { NURSERY_COHORT_CHOICES, NURSERY_COHORT_STOPS, nurseryCohortInteraction } from "./systems/nurseryCohortV172";
 import styles from "./NurseryPrologueScreen.module.css";
@@ -22,6 +24,7 @@ import { enableNurseryContinuityV72, nurseryStoryCardV72, skipNurseryContextV72,
 
 export interface NurseryPrologueScreenProps {
   originId?: OriginIdV151;
+  appearance?: Partial<HunterAppearance>;
   trainingKey?: TrainingArchetypeKeyV214;
   checkpoint?: unknown;
   hunterName?: string;
@@ -63,7 +66,7 @@ const TOUCH_ACTIONS = [
 export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps) {
   const [initial] = useState(() => enableBirthPreludeV1(enableNurseryOpening(enableNurseryCohort(enableNurseryContinuityV72(
     normalizeNurseryCheckpoint(props.checkpoint) ?? createNurseryPrologue({ readyMode: props.readyMode }),
-  ))), props.originId));
+  ))), props.originId, props.appearance));
   const adapterRef = useRef(createNurseryFrameAdapter(initial));
   const latestRef = useRef(props);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -84,7 +87,21 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [phase, setPhase] = useState(initial.phase);
   const [birthProgress, setBirthProgress] = useState(initial.opening?.birthPreludeV1);
-  const birthProfile = useMemo(() => birthOriginProfileV1(props.originId, props.trainingKey), [props.originId, props.trainingKey]);
+  const birthProfile = useMemo(() => birthProfileForPreludeV1(props.originId, props.trainingKey, birthProgress), [props.originId, props.trainingKey, birthProgress]);
+  const [clanBackdrop, setClanBackdrop] = useState<HTMLImageElement | null>(null);
+  const birthVisualRef = useRef({ clan: '', x: 0, stamp: 0 });
+  const clanImageSrc = birthProfile?.clan?.imageSrc;
+  const birthTrainingKey = birthProfile?.identity
+    ? `${birthProfile.identity.body}-${birthProfile.identity.build}` as TrainingArchetypeKeyV214 : props.trainingKey;
+  useEffect(() => {
+    if (!clanImageSrc) return;
+    let active = true;
+    const image = new Image();
+    image.onload = () => { if (active && image.naturalWidth > 0) setClanBackdrop(image); };
+    image.onerror = () => { if (active) setClanBackdrop(null); };
+    image.src = clanImageSrc;
+    return () => { active = false; };
+  }, [clanImageSrc]);
   const birthView = birthProfile && birthProgress ? replayBirthPreludeV1(birthProfile, birthProgress) : null;
   const birthPending = !!birthProgress && !birthView?.continued && (phase === "loading" || phase === "prompt");
   const [cohortCheckpoint, setCohortCheckpoint] = useState(initial.cohortV172);
@@ -120,7 +137,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   const birthAct = useCallback((command: BirthCommandV1) => {
     if (pausedRef.current || latestRef.current.externallyPaused) return;
     const state = adapterRef.current.state;
-    const profile = birthOriginProfileV1(latestRef.current.originId, latestRef.current.trainingKey);
+    const profile = birthProfileForPreludeV1(latestRef.current.originId, latestRef.current.trainingKey, state.opening?.birthPreludeV1);
     if (state.phase !== "prompt" || !profile || !state.opening?.birthPreludeV1) return;
     const progress = actBirthPreludeV1(profile, state.opening.birthPreludeV1, command);
     if (!progress) return;
@@ -174,11 +191,11 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   }, [props.soundEnabled, props.masterVolume, props.effectsVolume, effectivePaused]);
   useEffect(() => {
     let active = true;
-    Promise.all([loadNurseryArt(trainingNurseryArtV214(props.trainingKey)), loadNurseryContinuityArtV72(trainingYouthArtV214(props.trainingKey).actors.player)]).then(([result, continuityArt]) => {
+    Promise.all([loadNurseryArt(trainingNurseryArtV214(birthTrainingKey)), loadNurseryContinuityArtV72(trainingYouthArtV214(birthTrainingKey).actors.player)]).then(([result, continuityArt]) => {
       if (active) { setBank({ ...result, ...continuityArt }); setArtError(""); }
     }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Les images de la nurserie n’ont pas pu être chargées."); } });
     return () => { active = false; };
-  }, [loadAttempt, props.trainingKey]);
+  }, [loadAttempt, birthTrainingKey]);
   useEffect(() => {
     if (effectivePaused) {
       clearInput();
@@ -219,14 +236,14 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     const canvas = canvasRef.current; const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     let frameId = 0, lastUi = 0, lastCheckpointTick = adapterRef.current.state.tick, previousPadPause = false, hadPad = false, padWasActive = false;
-    let birthMove = 0, birthConfirm = false, birthAlternate = false;
+    let birthMove = 0, birthConfirm = false, birthAlternate = false, birthWait = false;
     const render = (timestamp: number) => {
       let pad: Gamepad | null = null;
       try { pad = Array.from(navigator.getGamepads?.() ?? []).find(candidate => candidate?.connected && candidate.mapping === "standard") ?? null; } catch { /* Keyboard and touch remain available. */ }
       if (hadPad && !pad) pause();
       hadPad = Boolean(pad);
-      const currentBirthProfile = birthOriginProfileV1(latestRef.current.originId, latestRef.current.trainingKey);
       const currentBirth = adapterRef.current.state.opening?.birthPreludeV1;
+      const currentBirthProfile = birthProfileForPreludeV1(latestRef.current.originId, latestRef.current.trainingKey, currentBirth);
       const currentBirthView = currentBirthProfile && currentBirth ? replayBirthPreludeV1(currentBirthProfile, currentBirth) : null;
       const birthBlocks = !!currentBirth && !currentBirthView?.continued && adapterRef.current.state.phase === "prompt";
       const sample = sampleNurseryControls(codesRef.current, touchRef.current, latestRef.current.bindings, pad,
@@ -239,7 +256,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       if (blocked) armedRef.current = false;
       else if (sample.neutral && releaseCodesRef.current.size === 0) armedRef.current = true;
       if (birthBlocks && !blocked && armedRef.current && currentBirthView) {
-        const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade;
+        const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade, wait = !!sample.actions.dodge;
         if (currentBirthView.choice === null) {
           if (alternate && !birthAlternate) birthAct("choose-b");
           else if (confirm && !birthConfirm) birthAct("choose-a");
@@ -248,9 +265,11 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         } else {
           if (move && move !== birthMove) birthAct(move < 0 ? "left" : "right");
           if (confirm && !birthConfirm) birthAct("act");
+          if (alternate && !birthAlternate && currentBirthProfile?.clan) birthAct("prepare");
+          if (wait && !birthWait && currentBirthProfile?.clan) birthAct("wait");
         }
-        birthMove = move; birthConfirm = confirm; birthAlternate = alternate;
-      } else { birthMove = 0; birthConfirm = false; birthAlternate = false; }
+        birthMove = move; birthConfirm = confirm; birthAlternate = alternate; birthWait = wait;
+      } else { birthMove = 0; birthConfirm = false; birthAlternate = false; birthWait = false; }
       const result = advanceNurseryFrame(adapterRef.current, armedRef.current && !birthBlocks ? sample.actions : {}, {
         assetsReady: bank !== null, pageVisible: !document.hidden, paused: blocked || !armedRef.current || birthBlocks,
         nextChapterReady: latestRef.current.nextChapterReady,
@@ -260,6 +279,14 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       const drawBirthView = currentBirthProfile && result.state.opening?.birthPreludeV1
         ? replayBirthPreludeV1(currentBirthProfile, result.state.opening.birthPreludeV1) : null;
       if (birthBlocks && drawBirthView && currentBirthProfile) {
+        if (currentBirthProfile.clan) {
+          const visual = birthVisualRef.current;
+          if (visual.clan !== currentBirthProfile.clan.id) { visual.clan = currentBirthProfile.clan.id; visual.x = drawBirthView.x; }
+          const delta = Math.min(50, Math.max(0, timestamp - visual.stamp)); visual.stamp = timestamp;
+          const walking = Math.abs(drawBirthView.x - visual.x) > .015;
+          visual.x = reducedMotion ? drawBirthView.x : visual.x + Math.sign(drawBirthView.x - visual.x) * Math.min(Math.abs(drawBirthView.x - visual.x), delta / 150);
+          drawBirthClanV2(ctx, currentBirthProfile, drawBirthView, bank, clanBackdrop, visual.x, walking, timestamp / 16.67, reducedMotion);
+        } else {
         drawNurseryScene(ctx, { ...presentation, camera: { shot: "arena", progress: 1, blur: 0 },
           groundBlade: { ...presentation.groundBlade, visible: false }, opening: undefined, cohort: undefined,
           actors: [{ ...presentation.actors[0], x: 128 + drawBirthView.x * 88, facing: drawBirthView.facing,
@@ -273,7 +300,12 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           ctx.fillRect(x - 25, 422, 50, 7); ctx.fillText(String(index + 1), x, 461);
         });
         ctx.restore();
+        }
       } else drawNurseryScene(ctx, presentation, bank, reducedMotion);
+      canvas.dataset.birthArt = birthBlocks && currentBirthProfile?.clan ? clanBackdrop?.complete && clanBackdrop.naturalWidth > 0 ? "plate" : "geometry" : "legacy";
+      canvas.dataset.birthClan = birthBlocks ? currentBirthProfile?.clan?.id ?? "legacy-courtyard" : "none";
+      canvas.dataset.birthPrepared = birthBlocks ? String(drawBirthView?.prepared ?? false) : "";
+      canvas.dataset.birthWeather = birthBlocks ? String(drawBirthView?.weatherPhase ?? "") : "";
       canvas.dataset.birthOrigin = birthBlocks ? currentBirthProfile?.originId ?? "invalid" : "none";
       canvas.dataset.birthPosition = birthBlocks ? String(drawBirthView?.x ?? "") : "";
       canvas.dataset.birthStep = birthBlocks ? String(drawBirthView?.step ?? "") : "";
@@ -334,7 +366,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     };
     frameId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frameId);
-  }, [bank, birthAct, checkpoint, pause, reducedMotion, resume, submitCompletion]);
+  }, [bank, clanBackdrop, birthAct, checkpoint, pause, reducedMotion, resume, submitCompletion]);
 
   const setTouch = (action: NurseryTouchAction, down: boolean, event?: ReactPointerEvent<HTMLButtonElement>) => {
     if (down) {
@@ -390,7 +422,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         }} />
       {(!bank || phase === "loading") && <div className={styles.prompt} role="status"><p>{artError ? "Le prologue attend ses images." : "Chargement de la nurserie et de l'accueil du clan…"}</p>{artError && <><p className={styles.error}>{artError}</p><button type="button" onClick={() => setLoadAttempt(value => value + 1)}>Réessayer le chargement</button><button type="button" onClick={() => void exit()}>Retour au menu</button></>}</div>}
       {birthPending && bank && birthProfile && <div className={styles.birthMemory} hidden={effectivePaused} data-birth-memory={birthProfile.originId}>
-        <p className={styles.storyChapter}>Naissance · mémoire du foyer</p><h2>{birthProfile.title}</h2>
+        <p className={styles.storyChapter}>Naissance · {birthProfile.clan?.name ?? "mémoire du foyer"}</p><h2>{birthProfile.title}</h2>
         <p>{birthProfile.birth}</p><p className={styles.birthUpbringing}>{birthProfile.upbringing}</p>
       </div>}
       {storyCard && bank && !birthPending && <div className={styles.story} hidden={effectivePaused} data-nursery-story-card={storyCard.id}>
@@ -450,13 +482,23 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         {birthView?.choice === null && birthProfile && birthProfile.approaches.map((approach, index) =>
           <button type="button" key={approach.label} data-birth-choice={index} onClick={() => birthAct(index === 0 ? "choose-a" : "choose-b")}>{approach.label}</button>)}
         {birthView?.choice !== null && birthView && !birthView.complete && <>
-          <button type="button" data-birth-move="left" disabled={birthView.x === 0} onClick={() => birthAct("left")}>←</button>
-          <button type="button" data-birth-move="right" disabled={birthView.x === 8} onClick={() => birthAct("right")}>→</button>
+          <button type="button" data-birth-move="left" disabled={birthView.x === 0 || !!birthProfile && !!birthMovementBlockV2(birthProfile, birthView, "left")} onClick={() => birthAct("left")}>←</button>
+          <button type="button" data-birth-move="right" disabled={birthView.x === 8 || !!birthProfile && !!birthMovementBlockV2(birthProfile, birthView, "right")} onClick={() => birthAct("right")}>→</button>
           <button type="button" data-birth-act disabled={!birthProfile || birthView.x !== birthProfile.approaches[birthView.choice].stations[birthView.step]} onClick={() => birthAct("act")}>Accomplir le geste au repère</button>
+          {birthProfile?.clan && <>
+            <button type="button" data-birth-prepare disabled={birthView.prepared || birthView.x !== birthProfile.clan.featureX}
+              onClick={() => birthAct("prepare")}>{birthProfile.clan.preparation}</button>
+            <button type="button" data-birth-wait onClick={() => birthAct("wait")}>Observer et attendre</button>
+          </>}
         </>}
         {birthView?.complete && <button type="button" data-birth-continue onClick={() => birthAct("continue")}>Rejoindre la nurserie</button>}
       </div>
-      <p className={styles.cohortKeys}>Une pression par appui · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)} ou stick · Entrée / A : premier choix et geste · touche Lame / Y : second choix.</p>
+      {birthProfile?.clan && birthView && !birthView.complete && <p className={styles.birthTerrain} role="status" data-birth-terrain>
+        {birthMovementBlockV2(birthProfile, birthView, "right") ?? birthMovementBlockV2(birthProfile, birthView, "left") ??
+          (birthView.prepared ? birthProfile.clan.prepared : `Appui marqué : ${birthProfile.clan.preparation}.`)}
+        {birthProfile.clan.timed && ` ${birthProfile.clan.cycle[birthView.weatherPhase ?? 0]}.`}
+      </p>}
+      <p className={styles.cohortKeys}>Une pression par appui · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)} ou stick · Entrée / A : premier choix et geste · touche Lame / Y : second choix{birthProfile?.clan && " puis préparer le passage · Esquive / B : observer et attendre"}.</p>
     </div>}
     {opening && bank && !effectivePaused && <div className={styles.cohort} data-nursery-opening-panel>
       <div>

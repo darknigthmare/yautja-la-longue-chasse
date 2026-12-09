@@ -6,6 +6,10 @@ import { conquestReceiptR2M037 } from './warConquestR2M037';
 import { inspectCompanionResidence } from './companionResidence';
 import { normalizeHeritageV152 } from './heritageV152';
 import { normalizeClanLeaderV212 } from './clanLeaderV212';
+import { activeLifeActivitiesV2 } from './lifeActivitiesV2';
+import { inspectApprenticeMentorshipV2, apprenticeTrustV2 } from './apprenticeMentorshipV2';
+import { apprenticeProfileV2 } from './apprenticeRosterV2';
+import { birthClanV2 } from './birthClansV2';
 import { LIFE_PATHS_V1, LIFE_PATH_MISSIONS_V1, lifePathMissionV1, type LifePathIdV1, type LifePathMissionV1 } from './lifePathContentV1';
 export { LIFE_PATHS_V1, LIFE_PATH_MISSIONS_V1, LIFE_PATH_IDS_V1, lifePathMissionV1 } from './lifePathContentV1';
 export type { LifePathIdV1, LifePathMissionV1 } from './lifePathContentV1';
@@ -151,6 +155,7 @@ function residenceOf(save: SaveGame) { return inspectCompanionResidence(save.com
 const leadsClan = (save: SaveGame) => normalizeClanLeaderV212(save.clanLeaderV212, save.createdAt)?.leads === true;
 function pathReasons(save: SaveGame, path: LifePathIdV1): string[] {
   const social = getHunterSocialStandingV1(save), rank = campaignRank(save), reasons: string[] = [];
+  if (activeLifeActivitiesV2(save).some(activity => activity !== 'career')) reasons.push('Termine la séance ou la traque engagée avant une autre opération.');
   if (campaignClosed(save)) reasons.push('Cette vie de chasseur est close. La chronique demeure consultable.');
   if (!social.personalHuntsAllowed) reasons.push('Résous la détention avant une sortie.');
   if (!chronicleRankAtLeast(rank, 'blooded')) reasons.push('Ton rite Blooded doit être reconnu avant ces responsabilités.');
@@ -159,8 +164,9 @@ function pathReasons(save: SaveGame, path: LifePathIdV1): string[] {
   if (path === 'exile' && social.exile === 'none') reasons.push('Aucun exil volontaire ni bannissement n’est inscrit.');
   if (['enforcer', 'mentor', 'adjutant', 'federation'].includes(path) && !social.clanOfficeAllowed) reasons.push(...social.reasons);
   if (path === 'enforcer' && save.statistics.missionsCompleted < 3) reasons.push('Accomplis trois chasses avant l’épreuve du conseil.');
-  if (path === 'mentor' && !residenceOf(save)?.members.some(m => ['cadet-sable', 'cadet-cendre'].includes(m.id) && m.relation === 'active'))
-    reasons.push('Un des deux cadets doit avoir accepté ton mentorat dans les lieux de compagnons.');
+  if (path === 'mentor' && !residenceOf(save)?.members.some(m => ['cadet-sable', 'cadet-cendre'].includes(m.id) && m.relation === 'active') &&
+      !inspectApprenticeMentorshipV2(save.apprenticeMentorshipV2, save.createdAt).state?.activeId)
+    reasons.push('Choisis un des vingt apprentis et établis son accord dans le cercle de formation. Les deux cadets de bord gardent leur recrutement propre.');
   if (path === 'adjutant' && !getChronicleFunctions(save.prologue?.chronicle).includes('adjutant')) reasons.push('Ramène ton premier pack et reçois la nomination Adjutant de ton instructeur.');
   if (path === 'federation') {
     if (!leadsClan(save)) reasons.push('Deviens chef de ton clan par une des trois voies existantes.');
@@ -186,7 +192,7 @@ function missionReasons(save: SaveGame, state: LifePathsStateV1 | null, mission:
 function retirementGate(save: SaveGame, state: LifePathsStateV1 | null) {
   const testament = normalizeHeritageV152(save.heritageV152, save.createdAt)?.testament;
   const reason = campaignClosed(save) ? 'Cette chronique est déjà close.'
-    : state?.active ? 'Termine ou abandonne l’opération en cours.'
+    : state?.active || activeLifeActivitiesV2(save).length > 0 ? 'Termine ou abandonne l’opération en cours.'
     : getHunterSocialStandingV1(save).detained ? 'Résous la détention avant de transmettre ta charge.'
     : !chronicleRankAtLeast(campaignRank(save), 'elder') ? 'La retraite volontaire s’ouvre au rang Elder.'
     : !testament || testament.trigger !== 'elder-retirement' ? 'Scelle d’abord le legs de retraite au mausolée.'
@@ -206,20 +212,33 @@ function federationView(save: SaveGame, state: LifePathsStateV1 | null) {
 export function getLifePathViewV1(save: SaveGame) {
   const inspection = inspectLifePathsV1(save.lifePathsV1, save.createdAt), state = inspection.state;
   const social = getHunterSocialStandingV1(save), rank = campaignRank(save), federation = federationView(save, state);
+  const childhood = save.prologue?.checkpoint?.opening?.birthPreludeV1;
+  const birthClan = childhood?.version === 2 ? birthClanV2(childhood.identity.clanId) : null;
   const roles: string[] = [];
   if (getChronicleFunctions(save.prologue?.chronicle).includes('adjutant')) roles.push('Adjutant');
   if (completed(state, 'EN-01')) roles.push(social.clanOfficeAllowed ? 'Enforcer mandaté' : 'Enforcer · mandat suspendu');
   if (leadsClan(save)) roles.push('Chef de clan');
   if (state?.federationName) roles.push(federation.mandate ? 'Chef de fédération' : 'Fédération · mandat suspendu');
-  const apprentices = (['cadet-sable', 'cadet-cendre'] as const).filter(id => residenceOf(save)?.members.some(m => m.id === id)).map(id => {
+  const apprentices: { id: string; name: string; stage: string; trust: number; priorCourse?: { stage: string; trust: number } }[] = (['cadet-sable', 'cadet-cendre'] as const).filter(id => residenceOf(save)?.members.some(m => m.id === id)).map(id => {
     const missions = LIFE_PATH_MISSIONS_V1.filter(m => m.apprenticeId === id);
     const steps = missions.filter(m => completed(state, m.id)).length;
     const failures = missions.reduce((n, m) => n + (state?.failureCounts[m.id] ?? 0), 0);
-    return { id, name: id === 'cadet-sable' ? 'Saar-Kesh' : 'Vrakh-Sen',
+    return { id: id as string, name: id === 'cadet-sable' ? 'Saar-Kesh' : 'Vrakh-Sen',
       stage: ['Apprentissage consenti', 'Lecture de piste', 'Responsabilité collective', 'Discipline autonome · rite Blooded distinct'][steps],
       trust: Math.max(0, Math.min(100, 40 + steps * 20 - Math.min(30, failures * 5))) };
   });
-  if (apprentices.length) roles.push(social.clanTrainingAllowed && residenceOf(save)?.members.some(m => apprentices.some(a => a.id === m.id) && m.relation === 'active')
+  const mentorship = inspectApprenticeMentorshipV2(save.apprenticeMentorshipV2, save.createdAt).state;
+  for (const record of mentorship?.records ?? []) {
+    const profile = apprenticeProfileV2(record.id)!;
+    const pupil = { id: record.id, name: profile.name,
+      stage: ['Accord personnel', 'Lecture et repères', 'Responsabilité du partenaire', 'Prêt pour une épreuve personnelle · rite distinct'][record.lessons.length],
+      trust: apprenticeTrustV2(profile, record) };
+    if (mentorship?.activeId !== record.id) pupil.stage += ' · accord suspendu';
+    const index = apprentices.findIndex(item => item.id === record.id);
+    if (index >= 0) apprentices[index] = { ...pupil, priorCourse: { stage: apprentices[index].stage, trust: apprentices[index].trust } };
+    else apprentices.push(pupil);
+  }
+  if (apprentices.length) roles.push(social.clanTrainingAllowed && (mentorship?.activeId || residenceOf(save)?.members.some(m => apprentices.some(a => a.id === m.id) && m.relation === 'active'))
     ? 'Mentor' : 'Mentorat officiel suspendu');
   const lockedReason = inspection.status === 'future-version' ? 'Cette archive provient d’une version plus récente. Elle reste intacte.'
     : inspection.status === 'invalid-save' ? 'Le journal de vie doit être récupéré avant une nouvelle action.' : null;
@@ -228,6 +247,7 @@ export function getLifePathViewV1(save: SaveGame) {
   return { state, revision: state?.revision ?? 0, lockedReason,
     identity: { name: save.profile.hunterName, rank: rank ? CHRONICLE_RANK_LABELS[rank] : 'Reconnaissance à établir',
       origin: originV151(save.originV151?.originId)?.title ?? 'Origine historique conservée',
+      birthClan: birthClan ? `${birthClan.name} · ${birthClan.place}` : null,
       status: social.badBlood ? 'Bad Blood' : social.exile !== 'none' ? 'Exilé' : social.accused ? 'Accusé · dossier ouvert' : social.conditional ? 'Liberté sous conditions' : 'Chasseur reconnu',
       lifeStage: state?.retirement ? 'Retraite · chronique close' : save.hardcoreV155?.death ? 'Mort en chasse' : save.blackGodV162?.sacrifice ? 'Héritage après le sacrifice'
         : rank === 'youngling' ? 'Naissance et enfance' : rank === 'unblooded' || rank === 'young-blood' ? 'Formation' : rank === 'elder' || rank === 'ancient' ? 'Ancienneté et transmission' : 'Vie de chasseur', roles },

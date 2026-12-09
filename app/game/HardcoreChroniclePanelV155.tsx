@@ -1,4 +1,5 @@
 "use client";
+import LifeMemoryV2 from './LifeMemoryV2';
 import { useState } from "react";
 import type { BiomaskId, SaveGame, WeaponId } from "./types";
 import { MISSION_BY_ID } from "./data";
@@ -41,6 +42,7 @@ export default function HardcoreChroniclePanelV155({ save, busy, onClose, onMain
         <dt>Légende</dt><dd>{RANK_LABELS[save.profile.rankId] ?? save.profile.rankId} · {save.profile.honor} d’honneur · {save.trophies.length} trophée(s) · {save.statistics.missionsCompleted} chasse(s) réussie(s)</dd>
         {testament && <><dt>Legs scellé</dt><dd data-hardcore-testament={testament.trigger}>{heritageMaskLabelV152(testament.maskId)} au mausolée · {heritageWeaponLabelV152(testament.weaponId)} aux Archives des Lignées</dd></>}
       </dl>
+      <LifeMemoryV2 save={save} />
       {closed ? <>
         <p>Cette chronique est en lecture seule. Ses sauvegardes sont conservées. Une nouvelle partie créée dans un emplacement libre peut recevoir ce legs une seule fois (« Descendant de … »).</p>
       </> : <>

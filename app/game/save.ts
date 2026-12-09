@@ -36,6 +36,9 @@ import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 }
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
 import { inspectLifePathsV1, lifePathsSuccessorV1, retiredLifeWriteAllowedV1 } from "./systems/lifePathsV1";
+import { inspectApprenticeMentorshipV2, apprenticeMentorshipSuccessorV2 } from "./systems/apprenticeMentorshipV2";
+import { inspectBadBloodPredationV2, badBloodPredationSuccessorV2, predationJusticeConsistentV2 } from "./systems/badBloodPredationV2";
+import { lifeActivitiesCompatibleV2, lifeActivityWriteAllowedV2 } from "./systems/lifeActivitiesV2";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
 import { inspectMountRidesV156 } from "./systems/mobility/mountRidingV156";
 import { inspectTrophyTutorialV6 } from "./systems/trophyTutorialV6";
@@ -1534,6 +1537,20 @@ export function normalizeSave(value: unknown): SaveGame {
           : source.lifePathsV1 as SaveGame["lifePathsV1"];
       })(),
     }),
+    ...(source.apprenticeMentorshipV2 === undefined ? {} : {
+      apprenticeMentorshipV2: (() => {
+        const inspected = inspectApprenticeMentorshipV2(source.apprenticeMentorshipV2, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.apprenticeMentorshipV2 as SaveGame["apprenticeMentorshipV2"];
+      })(),
+    }),
+    ...(source.badBloodPredationV2 === undefined ? {} : {
+      badBloodPredationV2: (() => {
+        const inspected = inspectBadBloodPredationV2(source.badBloodPredationV2, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.badBloodPredationV2 as SaveGame["badBloodPredationV2"];
+      })(),
+    }),
     ...(source.blackGodV162 === undefined ? {} : {
       blackGodV162: source.blackGodV162 === null ? null : normalizeBlackGodV162(source.blackGodV162, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -2047,6 +2064,12 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   }
   const lifePaths = inspectLifePathsV1(value.lifePathsV1, typeof value.createdAt === "string" ? value.createdAt : "");
   if (lifePaths.status === "future-version" || lifePaths.status === "invalid-save") return { save: null, failure: lifePaths.status };
+  const apprentices = inspectApprenticeMentorshipV2(value.apprenticeMentorshipV2, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (apprentices.status === "future-version" || apprentices.status === "invalid-save") return { save: null, failure: apprentices.status };
+  const predation = inspectBadBloodPredationV2(value.badBloodPredationV2, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (predation.status === "future-version" || predation.status === "invalid-save") return { save: null, failure: predation.status };
+  if (!lifeActivitiesCompatibleV2(value as unknown as SaveGame) || !predationJusticeConsistentV2(value as unknown as SaveGame))
+    return { save: null, failure: "invalid-save" };
   if (lifePaths.state?.retirement) {
     const testament = normalizeHeritageV152(value.heritageV152, String(value.createdAt))?.testament;
     if (!testament || testament.trigger !== "elder-retirement" || testament.id !== lifePaths.state.retirement.testamentId ||
@@ -2612,6 +2635,8 @@ function persistCampaign(
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
+      if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||
+          !lifeActivityWriteAllowedV2(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueTransportSuccessorR1EG(previous, requested)) return failed("save-conflict", previous);

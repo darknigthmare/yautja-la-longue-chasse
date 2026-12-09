@@ -1,5 +1,7 @@
 # Une vie de Yautja — raccord jouable des parcours V1
 
+> Évolution du même chantier : [livraison V2 — enfance par foyer, vingt apprentis et prédation Bad Blood](life-paths-v2-delivery-20261209.md). Le présent document conserve l’état de la V1 ; les nouvelles fonctionnalités et leur qualification sont décrites dans l’addendum V2.
+
 ## Objet de cette livraison
 
 Demande du 9 décembre 2026 : vérifier et développer le parcours de la naissance à la transmission, ainsi que les voies Bad Blood, exilé, Enforcer, mentor, Adjutant et chef de fédération.

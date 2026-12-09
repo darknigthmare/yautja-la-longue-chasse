@@ -1,14 +1,19 @@
 import type { TrainingArchetypeKeyV214 } from "../trainingArchetypesV214";
 import type { OriginIdV151 } from "./originsV151";
 import type { NurseryState } from "./nurseryPrologue";
+import type { HunterAppearance } from '../types';
+import { birthClanIdentityV2, birthClanV2, normalizeBirthClanIdentityV2, sameBirthClanIdentityV2,
+  type BirthClanIdentityV2, type BirthClanV2 } from './birthClansV2';
 
 /** Original childhood scenes of the playable clan. A body preset is not a
  * canonical subspecies, age at birth, morality or biological life expectancy.
- * Identity is derived from the campaign; only played commands are checkpointed. */
+ * V1 identity remains derived from the campaign; V2 locks the childhood identity
+ * together with its played commands, independently of later cosmetic changes. */
 export const BIRTH_ORIGIN_IDS_V1 = ["O1", "O2", "O3", "O4", "O5", "O6"] as const;
-export const BIRTH_COMMANDS_V1 = ["choose-a", "choose-b", "left", "right", "act", "continue"] as const;
+export const BIRTH_COMMANDS_V1 = ["choose-a", "choose-b", "left", "right", "act", "continue", "prepare", "wait"] as const;
 export type BirthCommandV1 = typeof BIRTH_COMMANDS_V1[number];
-export type BirthPreludeV1 = { version: 1; journal: BirthCommandV1[] };
+export type BirthPreludeV1 = { version: 1; journal: BirthCommandV1[] } |
+  { version: 2; identity: BirthClanIdentityV2; journal: BirthCommandV1[] };
 type Body = "classic" | "elder" | "feral" | "huntress" | "super" | "young";
 type BirthApproach = { label: string; stations: readonly [number, number, number]; gestures: readonly [string, string, string]; reply: string };
 type OriginBirth = { title: string; birth: string; childhood: string; guide: string; approaches: readonly [BirthApproach, BirthApproach] };
@@ -67,7 +72,7 @@ const BODIES: Record<Body, { label: string; start: number; offset: number; upbri
   young: { label: "Gabarit fin", start: 2, offset: -1, upbringing: "Les prises basses sont rapprochées pour l’exercice. Ce gabarit ne fixe ni ton courage ni ta vie future." },
 };
 
-export type BirthOriginProfileV1 = OriginBirth & { originId: OriginIdV151; body: Body; bodyLabel: string; start: number; upbringing: string; provenance: "original-game-childhood" };
+export type BirthOriginProfileV1 = OriginBirth & { originId: OriginIdV151; body: Body; bodyLabel: string; start: number; upbringing: string; provenance: "original-game-childhood"; clan?: BirthClanV2; identity?: BirthClanIdentityV2 };
 export function birthOriginProfileV1(origin: unknown, trainingKey?: TrainingArchetypeKeyV214): BirthOriginProfileV1 | null {
   if (!(BIRTH_ORIGIN_IDS_V1 as readonly unknown[]).includes(origin)) return null;
   const rawBody = trainingKey?.split("-")[0] ?? "classic";
@@ -84,26 +89,62 @@ export function birthOriginProfileV1(origin: unknown, trainingKey?: TrainingArch
 export const createBirthPreludeV1 = (): BirthPreludeV1 => ({ version: 1, journal: [] });
 /** Only a new loading checkpoint enters this scene. Mid-prologue and legacy
  * adult saves are never rewound to manufacture a childhood. */
-export function enableBirthPreludeV1(state: NurseryState, origin: unknown): NurseryState {
+export function enableBirthPreludeV1(state: NurseryState, origin: unknown, appearance?: Partial<HunterAppearance>): NurseryState {
   if (!birthOriginProfileV1(origin) || !state.opening || state.opening.birthPreludeV1 ||
       state.phase !== "loading" || state.tick !== 0 || state.attempt !== 1) return state;
-  return { ...state, opening: { ...state.opening, birthPreludeV1: createBirthPreludeV1() } };
+  return { ...state, opening: { ...state.opening, birthPreludeV1: appearance ? {
+    version: 2, identity: birthClanIdentityV2(origin as OriginIdV151, appearance), journal: [],
+  } : createBirthPreludeV1() } };
 }
 export function normalizeBirthPreludeV1(raw: unknown): BirthPreludeV1 | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const value = raw as Record<string, unknown>;
-  if (value.version !== 1 || !Array.isArray(value.journal) || value.journal.length > 256 ||
-      !value.journal.every(action => (BIRTH_COMMANDS_V1 as readonly unknown[]).includes(action))) return null;
-  return { version: 1, journal: [...value.journal] as BirthCommandV1[] };
+  if ((value.version !== 1 && value.version !== 2) || !Array.isArray(value.journal) || value.journal.length > 256 ||
+      !value.journal.every(action => (BIRTH_COMMANDS_V1 as readonly unknown[]).includes(action)) ||
+      value.version === 1 && value.journal.some(action => action === 'prepare' || action === 'wait')) return null;
+  if (value.version === 1) return { version: 1, journal: [...value.journal] as BirthCommandV1[] };
+  const identity = normalizeBirthClanIdentityV2(value.identity);
+  return identity ? { version: 2, identity, journal: [...value.journal] as BirthCommandV1[] } : null;
 }
-export type BirthPreludeViewV1 = { x: number; facing: -1 | 1; choice: 0 | 1 | null; step: number; complete: boolean; continued: boolean; message: string };
-const begin = (profile: BirthOriginProfileV1): BirthPreludeViewV1 => ({ x: profile.start, facing: 1, choice: null, step: 0, complete: false, continued: false, message: profile.childhood });
+
+/** V1 replays its historical courtyard. V2 replays the locked birthplace even
+ * when the adult's equipment or visual preset changes later in the campaign. */
+export function birthProfileForPreludeV1(origin: unknown, trainingKey: TrainingArchetypeKeyV214 | undefined,
+  raw: unknown): BirthOriginProfileV1 | null {
+  const state = normalizeBirthPreludeV1(raw);
+  if (!state || state.version === 1) return birthOriginProfileV1(origin, trainingKey);
+  if (state.identity.originId !== origin) return null;
+  const source = birthOriginProfileV1(origin, `${state.identity.body}-${state.identity.build}` as TrainingArchetypeKeyV214);
+  if (!source) return null;
+  const clan = birthClanV2(state.identity.clanId), index = Number(state.identity.originId.slice(1)) - 1;
+  return { ...source, identity: state.identity, clan, start: index % 2,
+    title: `${source.title} · ${clan.place}`,
+    childhood: `${source.childhood.replaceAll('dans la cour', 'sur le parcours du foyer').replaceAll('Dans la cour', 'Au foyer')} ${clan.atmosphere}`,
+    upbringing: `${clan.name} — ${clan.lineage}. Les supports d’exercice sont adaptés à ton enfance.${source.body === 'elder' ? ' Les traits de lignée ancienne ne donnent ici ni âge d’Elder ni rang hérité.' : ''}`,
+    approaches: source.approaches.map((approach, choice) => ({ ...approach,
+      stations: [1 + (index + choice) % 2, 5 + (index + choice) % 2, 7 + (index % 2)] as const,
+      gestures: approach.gestures.map((gesture, step) => `${clan.gestures[step]} · ${gesture.toLocaleLowerCase('fr')}`) as unknown as readonly [string, string, string],
+      reply: `${approach.reply} Tu quittes ${clan.place.toLocaleLowerCase('fr')} avec ${source.guide}. La cohorte interclans t’accueille ensuite pour la suite de l’apprentissage.`,
+    })) as unknown as readonly [BirthApproach, BirthApproach] };
+}
+export type BirthPreludeViewV1 = { x: number; facing: -1 | 1; choice: 0 | 1 | null; step: number; complete: boolean; continued: boolean; message: string; prepared?: boolean; weatherPhase?: number };
+const begin = (profile: BirthOriginProfileV1): BirthPreludeViewV1 => ({ x: profile.start, facing: 1, choice: null, step: 0, complete: false, continued: false, message: profile.childhood,
+  ...(profile.clan ? { prepared: false, weatherPhase: (Number(profile.originId.slice(1)) + 1) % 4 } : {}) });
 function advance(profile: BirthOriginProfileV1, run: BirthPreludeViewV1, command: BirthCommandV1): BirthPreludeViewV1 | null {
   if (run.continued) return null;
   if (run.complete) return command === "continue" ? { ...run, continued: true } : null;
   if (run.choice === null) return command === "choose-a" || command === "choose-b"
     ? { ...run, choice: command === "choose-a" ? 0 : 1, message: "Rejoins le premier repère, puis accomplis le geste choisi." } : null;
+  if (profile.clan && command === 'prepare') {
+    if (run.prepared || run.x !== profile.clan.featureX) return null;
+    return { ...run, prepared: true, message: profile.clan.prepared };
+  }
+  if (profile.clan && command === 'wait') {
+    return { ...run, weatherPhase: ((run.weatherPhase ?? 0) + 1) % 4,
+      message: profile.clan.cycle[((run.weatherPhase ?? 0) + 1) % 4] + '. Le guide reste à portée.' };
+  }
   if (command === "left" || command === "right") {
+    if (birthMovementBlockV2(profile, run, command)) return null;
     const x = run.x + (command === "left" ? -1 : 1);
     return x < 0 || x > 8 ? null : { ...run, x, facing: command === "left" ? -1 : 1 };
   }
@@ -113,10 +154,21 @@ function advance(profile: BirthOriginProfileV1, run: BirthPreludeViewV1, command
   return { ...run, step, complete: step === 3,
     message: step === 3 ? approach.reply : approach.gestures[run.step] + " : accompli. Rejoins le repère suivant." };
 }
+/** Scene and controls share the exact same crossing condition. Waiting never
+ * injures a child; the supervised route refuses an unsafe step in place. */
+export function birthMovementBlockV2(profile: BirthOriginProfileV1, run: BirthPreludeViewV1, direction: 'left' | 'right'): string | null {
+  if (!profile.clan) return null;
+  const next = run.x + (direction === 'left' ? -1 : 1), clan = profile.clan;
+  if (Math.min(run.x, next) !== clan.gateX || Math.max(run.x, next) !== clan.gateX + 1) return null;
+  if (!run.prepared) return clan.barrier;
+  if (clan.timed && (run.weatherPhase ?? 0) > 1) return `${clan.cycle[run.weatherPhase!]} : attends au dernier appui.`;
+  return null;
+}
 /** A completion is reconstructed from spatial commands, never accepted as a flag. */
 export function replayBirthPreludeV1(profile: BirthOriginProfileV1, raw: unknown): BirthPreludeViewV1 | null {
   const state = normalizeBirthPreludeV1(raw);
-  if (!state) return null;
+  if (!state || state.version === 2 && (!profile.identity || !sameBirthClanIdentityV2(state.identity, profile.identity)) ||
+    state.version === 1 && profile.identity) return null;
   let run = begin(profile);
   for (const command of state.journal) { const next = advance(profile, run, command); if (!next) return null; run = next; }
   return run;
@@ -124,6 +176,24 @@ export function replayBirthPreludeV1(profile: BirthOriginProfileV1, raw: unknown
 export function actBirthPreludeV1(profile: BirthOriginProfileV1, raw: unknown, command: BirthCommandV1): BirthPreludeV1 | null {
   const state = normalizeBirthPreludeV1(raw), run = replayBirthPreludeV1(profile, raw);
   if (!state || !run || !advance(profile, run, command)) return null;
+  if (state.version === 2) {
+    const nextRun = advance(profile, run, command)!;
+    const journal = [...state.journal, command];
+    // Remove only loops since the latest permanent gesture. Position + weather
+    // must match: waiting can never change a crossing by deleting its history.
+    if (command === 'left' || command === 'right' || command === 'wait') {
+      const milestone = Math.max(-1, ...state.journal.map((entry, index) =>
+        ['choose-a', 'choose-b', 'act', 'prepare', 'continue'].includes(entry) ? index : -1));
+      for (let length = milestone + 1; length <= state.journal.length; length++) {
+        const candidate = replayBirthPreludeV1(profile, { ...state, journal: state.journal.slice(0, length) });
+        if (candidate && candidate.x === nextRun.x && candidate.weatherPhase === nextRun.weatherPhase &&
+          candidate.prepared === nextRun.prepared && candidate.step === nextRun.step) {
+          return { ...state, journal: state.journal.slice(0, length) };
+        }
+      }
+    }
+    return journal.length <= 256 ? { ...state, journal } : null;
+  }
   // Only unfinished movement can cancel out. This keeps exploration unbounded
   // without growing the save or ever erasing a choice or a completed gesture.
   const last = state.journal.at(-1);
@@ -134,10 +204,12 @@ export function actBirthPreludeV1(profile: BirthOriginProfileV1, raw: unknown, c
 }
 export function keepsBirthPreludeV1(previous: BirthPreludeV1 | undefined, next: BirthPreludeV1 | undefined): boolean {
   if (!previous) return true;
+  if (!next || next.version !== previous.version || previous.version === 2 &&
+    (next.version !== 2 || !sameBirthClanIdentityV2(previous.identity, next.identity))) return false;
   // The chosen approach and every completed spatial gesture are immutable.
   // A return step may compact the pending segment before the next gesture.
   const milestone = Math.max(previous.journal.lastIndexOf("act"), previous.journal.lastIndexOf("continue"),
-    previous.journal.lastIndexOf("choose-a"), previous.journal.lastIndexOf("choose-b"));
+    previous.journal.lastIndexOf("choose-a"), previous.journal.lastIndexOf("choose-b"), previous.journal.lastIndexOf("prepare"));
   return !!next && next.journal.length > milestone && previous.journal.slice(0, milestone + 1)
     .every((command, i) => command === next.journal[i]);
 }
