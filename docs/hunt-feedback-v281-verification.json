@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "V281",
-  "status": "implementation-complete-verification-partial",
+  "status": "functional-and-native-rendering-evidence-recorded",
   "scope": "Rapid/careful field harvest, raw carry and hanging work, native rigs and restored V278-V280 presentation",
   "nativeConsolidated": {
     "status": "partial-infrastructure-failures",
@@ -42,7 +42,7 @@
   },
   "staticChecks": {
     "targetedLint": "UI, inventory/anatomy/rites and presentation modules passed in small groups; HuntCanvas complete lint did not finish",
-    "typecheck": "Not established: full and targeted compiler attempts exhausted memory or exited SIGKILL",
+    "typecheck": "Local compiler did not finish. First remote run found one exhaustive-label error in Isles, now corrected. See current PR checks for the full rerun.",
     "build": "Not executed in this sparse resource-constrained checkout"
   },
   "knownBaseline": {
@@ -91,5 +91,46 @@
     "failed": 0
   },
   "sourceSha256": "../production/hunt-feedback-v281/source-sha256.json",
-  "reviewedAt": "2026-12-09T23:11:46+01:00"
+  "reviewedAt": "2026-12-09T23:33:07+01:00",
+  "nativeNodeVisual": {
+    "status": "pass-with-documented-limits",
+    "report": "../production/hunt-feedback-v281/native-node-visual/report.json",
+    "engine": "Skia Canvas 4.0.0, CPU, no browser",
+    "poses": 8,
+    "sourceHashes": 853,
+    "verifiedTextures": 54,
+    "video": {
+      "file": "../production/hunt-feedback-v281/native-node-visual/03-head-quick-careful-native.mp4",
+      "seconds": 7,
+      "fps": 12
+    },
+    "limits": [
+      "Controlled scenes; no whole-hunt or browser approval",
+      "Raw suspended body uses the existing dark fallback until flaying completes",
+      "Two inspection hand targets exceed reach; physical rig lengths and actual held-piece attachment are preserved"
+    ]
+  },
+  "compatibilityVerification": {
+    "status": "targeted-pass",
+    "testsPassed": 20,
+    "scope": "19 Isles tests plus one accessibility duration test covering legacy/quick/careful at three tool conditions",
+    "command": "../production/hunt-feedback-v281/compatibility-command.json",
+    "report": "../production/hunt-feedback-v281/compatibility-tests.tap",
+    "limitations": "Full local accessibility attempts ended in SIGKILL before the changed duration scenario; final focused replay passed"
+  },
+  "localDistinctTargetedTests": {
+    "passed": 127,
+    "excludesInterruptedFullFileAttempts": true
+  },
+  "firstRemoteCampaignRun": {
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48418582465",
+    "head": "4d4fe9352896df78bb26d2557717ba36241d60b0",
+    "typecheck": "TS2739: exhaustive Isles action labels missed harvest-head, harvest-spine and harvest-limb; corrected",
+    "v281TestsPassed": 75,
+    "v111TestsPassed": 56,
+    "v112TestsPassed": 284,
+    "v112TestsFailed": 1,
+    "v112Failure": "Legacy duration assertion compared to default Quick method; corrected and extended to nine method/tool combinations"
+  },
+  "currentRemoteChecks": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/310/checks"
 }

@@ -188,7 +188,7 @@ test("real settings callback preserves freshly confirmed inventory and successiv
   assert.equal(saveRef.current.settings.huntAccessibility.ritualTiming,"unlimited");assert.equal(saveRef.current.settings.effectsVolume,.2);
 });
 
-test("flaying duration preview and real menu match the timed operation for sharp, worn and blunt tools",()=>{
+test("flaying keeps legacy timing and matches quick/careful previews for sharp, worn and blunt tools",()=>{
   for(const condition of [100,40,0]){
     const multiplier=api.flayingToolWorkMultiplierV112(condition);
     const proof={id:"duration-prey",sourceEnemyId:"hell-hound-stalker",label:"Proie de contrôle",kind:"beast",
@@ -201,21 +201,31 @@ test("flaying duration preview and real menu match the timed operation for sharp
       {flayingToolOwned:true,toolWorkMultiplier:multiplier,acceptSpecimen:()=>true});
     assert.ok(preview);assert.equal(preview.open,true);assert.equal(preview.canFlay,true);
     const expected=api.RITE_DURATIONS_V77.flay*Math.max(1,Math.min(1.65,multiplier));
-    assert.ok(Math.abs(preview.flaySeconds-expected)<1e-9,"preview must expose the actual worn-tool duration");
+    assert.ok(Math.abs(preview.flaySeconds-expected)<1e-9,"legacy preview must retain the actual worn-tool duration");
+    const quick=preview.flayMethodsV281.find(entry=>entry.method==="quick");
+    assert.ok(quick);assert.equal(quick.available,true,quick.reason);
     const markup=renderToStaticMarkup(createElement(api.HuntRitesMenuV77,{menu:preview,onOpen(){},onClose(){},onAction(){}}));
     const label=/Dépecer · (\d+(?:[,.]\d+)?) s/.exec(markup);
     assert.ok(label,"the real corpse menu must display the flaying duration");
-    assert.equal(Number(label[1].replace(",",".")),Number(expected.toFixed(1)));
-    const started=api.startHuntRiteV77(state,proof.id,"flay",context);assert.equal(started.accepted,true,started.message);state=started.state;
-    const step=.01;let elapsed=0;
-    while(state.operation&&elapsed<7){
-      if(elapsed+step<expected-1e-8)assert.equal(state.corpses[0].flayed,false);
-      state=api.stepHuntRiteV77(state,step,context).state;elapsed+=step;
+    assert.equal(Number(label[1].replace(",",".")),Number(quick.seconds.toFixed(1)),"the default Quick button must use its selected method preview");
+    for(const [method,factor] of [[undefined,1],["quick",.62],["careful",1.7]]){
+      const methodPreview=method?preview.flayMethodsV281.find(entry=>entry.method===method):null;
+      if(method){assert.ok(methodPreview);assert.equal(methodPreview.available,true,methodPreview.reason);}
+      const seconds=methodPreview?.seconds??preview.flaySeconds;
+      assert.ok(Math.abs(seconds-expected*factor)<1e-9,`${method??"legacy"} preview must include tool condition and method timing`);
+      const started=api.startHuntRiteV77(state,proof.id,"flay",context,method?{methodV281:method}:{});
+      assert.equal(started.accepted,true,started.message);assert.equal(started.state.operation.methodV281,method);
+      let working=started.state,elapsed=0;
+      const step=.01,maximumTicks=Math.ceil(seconds/step)+1;
+      for(let tick=0;working.operation&&tick<maximumTicks;tick++){
+        working=api.stepHuntRiteV77(working,step,context).state;elapsed+=step;
+        if(elapsed<seconds-1e-8)assert.equal(working.corpses[0].flayed,false,"a method must not finish before its previewed duration");
+      }
+      assert.equal(working.operation,null);assert.equal(working.corpses[0].flayed,true);
+      assert.ok(elapsed+1e-8>=seconds&&elapsed<=seconds+step+1e-8,
+        `${method??"legacy"} completion must occur at the previewed duration within one fixed tick`);
+      assert.equal(working.completedEventIds.filter(id=>id==="flay:"+proof.id).length,1);
     }
-    assert.equal(state.operation,null);assert.equal(state.corpses[0].flayed,true);
-    assert.ok(elapsed+1e-8>=preview.flaySeconds&&elapsed<=preview.flaySeconds+step+1e-8,
-      "completion must occur at the previewed duration within one fixed tick");
-    assert.equal(state.completedEventIds.filter(id=>id==="flay:"+proof.id).length,1);
   }
 });
 

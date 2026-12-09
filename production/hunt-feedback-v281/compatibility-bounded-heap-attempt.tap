@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: old and future profiles receive safe defaults without input latches or grants
+ok 1 - old and future profiles receive safe defaults without input latches or grants
+  ---
+  duration_ms: 22.418364
+  type: 'test'
+  ...
+# Subtest: accessibility settings survive ordinary save export/import
+ok 2 - accessibility settings survive ordinary save export/import
+  ---
+  duration_ms: 14.368338
+  type: 'test'
+  ...
+# Subtest: malformed flags and duplicate/out-of-range gamepad buttons normalize safely
+ok 3 - malformed flags and duplicate/out-of-range gamepad buttons normalize safely
+  ---
+  duration_ms: 0.566541
+  type: 'test'
+  ...
+# Subtest: every controller rebind is a permutation retaining all twelve actions
+ok 4 - every controller rebind is a permutation retaining all twelve actions
+  ---
+  duration_ms: 5.725524
+  type: 'test'
+  ...
+# Subtest: hold latches use rising edges, release cleanly and reset while a physical button remains held
+ok 5 - hold latches use rising edges, release cleanly and reset while a physical button remains held
+  ---
+  duration_ms: 0.305272
+  type: 'test'
+  ...
+# Subtest: standard timing is unchanged, generous timing accepts later, unlimited timing still requires correct glyph
+ok 6 - standard timing is unchanged, generous timing accepts later, unlimited timing still requires correct glyph
+  ---
+  duration_ms: 0.63378
+  type: 'test'
+  ...
+# Subtest: press confirmation is one explicit event, never an automatic stream
+ok 7 - press confirmation is one explicit event, never an automatic stream
+  ---
+  duration_ms: 0.370706
+  type: 'test'
+  ...
+# Subtest: hold confirmation needs sustained input and never carries into next glyph
+ok 8 - hold confirmation needs sustained input and never carries into next glyph
+  ---
+  duration_ms: 0.571425
+  type: 'test'
+  ...
+# Subtest: toggle confirmation can disarm and requires a fresh arm on every glyph
+ok 9 - toggle confirmation can disarm and requires a fresh arm on every glyph
+  ---
+  duration_ms: 0.335626
+  type: 'test'
+  ...
+# Subtest: ready phase never advances a confirmation, even when armed
+ok 10 - ready phase never advances a confirmation, even when armed
+  ---
+  duration_ms: 0.318514
+  type: 'test'
+  ...
+# Subtest: production controller polling uses remapped actions and held jump/aim
+ok 11 - production controller polling uses remapped actions and held jump/aim
+  ---
+  duration_ms: 1.009715
+  type: 'test'
+  ...
+# Subtest: real fixed-step input keeps vertical axes physical while grip and aim can latch
+ok 12 - real fixed-step input keeps vertical axes physical while grip and aim can latch
+  ---
+  duration_ms: 32.410995
+  type: 'test'
+  ...
+# Subtest: pause and focus loss disarm production hold toggles and pending confirmations
+ok 13 - pause and focus loss disarm production hold toggles and pending confirmations
+  ---
+  duration_ms: 10.046353
+  type: 'test'
+  ...
+# Subtest: production snapshot uses the selected timing scale and unlimited meter stays static
+ok 14 - production snapshot uses the selected timing scale and unlimited meter stays static
+  ---
+  duration_ms: 6.913916
+  type: 'test'
+  ...
+# Subtest: real cue meter distinguishes finite progress from an explicitly unlimited static band
+ok 15 - real cue meter distinguishes finite progress from an explicitly unlimited static band
+  ---
+  duration_ms: 10.365167
+  type: 'test'
+  ...
+# Subtest: tests/hunt-accessibility-v112.test.mjs
+not ok 1 - tests/hunt-accessibility-v112.test.mjs
+  ---
+  duration_ms: 7269.408916
+  type: 'test'
+  location: '/workspace/scratch/ca73ac7f3d23/yautja-gore-v281/tests/hunt-accessibility-v112.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: the fieldcraft kit copies real tool ownership and improved capacity without changing campaign storage
+ok 17 - the fieldcraft kit copies real tool ownership and improved capacity without changing campaign storage
+  ---
+  duration_ms: 15.059338
+  type: 'test'
+  ...
+# Subtest: armor upgrades add trophy slots while preserving the established separate kilogram and volume limits
+ok 18 - armor upgrades add trophy slots while preserving the established separate kilogram and volume limits
+  ---
+  duration_ms: 7.436306
+  type: 'test'
+  ...
+# Subtest: Wristcomp uses established scan costs, blocks lost masks and cover, and pins an observed fixed position
+ok 19 - Wristcomp uses established scan costs, blocks lost masks and cover, and pins an observed fixed position
+  ---
+  duration_ms: 1.990106
+  type: 'test'
+  ...
+# Subtest: tracks come from actual movement on a supporting material, age out and respect height and cover
+ok 20 - tracks come from actual movement on a supporting material, age out and respect height and cover
+  ---
+  duration_ms: 1.779315
+  type: 'test'
+  ...
+# Subtest: boue follows the shared pickup and washing reducer; pause preserves every live state
+ok 21 - boue follows the shared pickup and washing reducer; pause preserves every live state
+  ---
+  duration_ms: 5.714338
+  type: 'test'
+  ...
+# Subtest: only an active real defeat creates a worksite; revival removes its visual override
+ok 22 - only an active real defeat creates a worksite; revival removes its visual override
+  ---
+  duration_ms: 1.28479
+  type: 'test'
+  ...
+# Subtest: anatomy remains species-specific and real accumulated damage reduces harvested quality
+ok 23 - anatomy remains species-specific and real accumulated damage reduces harvested quality
+  ---
+  duration_ms: 4.003629
+  type: 'test'
+  ...
+# Subtest: all human trophy choices require catalogued worthy human anatomy in the Isles menu and commands
+ok 24 - all human trophy choices require catalogued worthy human anatomy in the Isles menu and commands
+  ---
+  duration_ms: 7.025921
+  type: 'test'
+  ...
+# Subtest: work has real duration, pauses exactly, and damage interrupts without item or tool wear
+ok 25 - work has real duration, pauses exactly, and damage interrupts without item or tool wear
+  ---
+  duration_ms: 2.725562
+  type: 'test'
+  ...
+# Subtest: anatomical work refuses blocked or high bodies and interrupts on another committed action
+ok 26 - anatomical work refuses blocked or high bodies and interrupts on another committed action
+  ---
+  duration_ms: 0.78965
+  type: 'test'
+  ...
+# Subtest: dropping and retrieving a specimen keeps its identity, honors 3D reach and never repeats extraction
+ok 27 - dropping and retrieving a specimen keeps its identity, honors 3D reach and never repeats extraction
+  ---
+  duration_ms: 2.578971
+  type: 'test'
+  ...
+# Subtest: shared mass and volume capacity leave an unavailable part on its body without charging wear
+ok 28 - shared mass and volume capacity leave an unavailable part on its body without charging wear
+  ---
+  duration_ms: 10.301304
+  type: 'test'
+  ...
+# Subtest: hanging requires an actual elevated anchor and a carried prepared body, never northern z
+ok 29 - hanging requires an actual elevated anchor and a carried prepared body, never northern z
+  ---
+  duration_ms: 4.295034
+  type: 'test'
+  ...
+# Subtest: a support that ceases to be elevated interrupts hanging without duplicate body or completion
+ok 30 - a support that ceases to be elevated interrupts hanging without duplicate body or completion
+  ---
+  duration_ms: 1.868016
+  type: 'test'
+  ...
+# Subtest: protected prey requires explicit dishonor and witnesses add fear once on real sight
+ok 31 - protected prey requires explicit dishonor and witnesses add fear once on real sight
+  ---
+  duration_ms: 2.610544
+  type: 'test'
+  ...
+# Subtest: witness receipts require facing the actual worksite beyond immediate proximity
+ok 32 - witness receipts require facing the actual worksite beyond immediate proximity
+  ---
+  duration_ms: 1.083939
+  type: 'test'
+  ...
+# Subtest: death deposits only carried field items once; reaching the lair delivers once and persists only durable stock
+ok 33 - death deposits only carried field items once; reaching the lair delivers once and persists only durable stock
+  ---
+  duration_ms: 1.472031
+  type: 'test'
+  ...
+# Subtest: tool sharpening is an explicit safe-lair action and cannot grant ownership
+ok 34 - tool sharpening is an explicit safe-lair action and cannot grant ownership
+  ---
+  duration_ms: 1.181127
+  type: 'test'
+  ...
+# Subtest: local profile migration keeps valid delivered stock, rejects forged anatomy and leaves old profiles unchanged
+ok 35 - local profile migration keeps valid delivered stock, rejects forged anatomy and leaves old profiles unchanged
+  ---
+  duration_ms: 2.473944
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 34
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10396.73232

@@ -3,13 +3,14 @@
   "description": "Final reviewed source bytes; excludes evidence and documentation to avoid self-references.",
   "integratedMainCommit": "0165053d205959a1992e29d0fce58ea30dd5cf54",
   "files": {
-    ".github/workflows/gameplay-cloud-v94.yml": "1c36504619481d6a14cb4895d1052ef2bb453247f3ba85b34161ecc3300306bc",
+    ".github/workflows/gameplay-cloud-v94.yml": "e89cbe3d6827fe036c2d35d6f1237cabd1270eaf1b4c26e1ca8ef5b07e80578c",
     "app/game/ConservationPanelV112.tsx": "c6fea22c41e1216ed9e80f7635446f2cecb04a57938740e1deb2309b4c8ce1a3",
     "app/game/ConservationSpecimenV271.tsx": "1dd6355fc8133d0113d567fccf933213813acc3931111dc2259232ce7c26e721",
     "app/game/FieldPackV112.tsx": "32a7380cb18cf10c9288e5d97686c692684a98658f6e014c908847d4fe5ac0eb",
     "app/game/HuntCanvas.tsx": "80ba736efd4afed17a71dca23871b5e659124183e8c497547a58795fe8135da4",
     "app/game/HuntRitesMenuV77.module.css": "6b01da0a042ed69422bfaa4a3af5119295141d95c9b1bf4959d0e0e8b0518b27",
     "app/game/HuntRitesMenuV77.tsx": "63df22ff721c49756835e7c6dc315c220e97f18534491031654596b16b4bf89a",
+    "app/game/isles/islesFieldcraftV268.ts": "8454acd627fc1400337ed5477a17b840cfe65aec1987ea44b175ce42002f9011",
     "app/game/systems/anatomyHarvestV112.ts": "7c9f4979694f268ce3aca7e59fc211a8287df8f388371b507a76ffa41d4c10a3",
     "app/game/systems/harvestInventoryV112.ts": "e93c4a7c6b5279e0ae603f87dc9c24daa0edcf8353dcf0fef917596567edc6dc",
     "app/game/systems/huntCarcassCarryPresentationV278.ts": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa",
@@ -26,6 +27,7 @@
     "app/game/systems/huntTrophyPartsV281.ts": "7e5b10b267a6275967a7f6d7a0ca53b6aed1f21c5c5274695d2921179e288400",
     "app/game/systems/ritesOfHuntV77.ts": "216c43c1e9f183207f8a4e0918132305d5a87f81556b873a793cfe8a127cd918",
     "scripts/qa-hunt-carry-visibility-v278.mjs": "e14a8a83bf94064b378734dfcc8adeecb01da6b403bf569136bb0b5a063930c9",
+    "scripts/qa-hunt-trophy-gestures-node-v281.mjs": "6da7daa78646365de2a5f0ff294e7d0e817408944212a5d6d17f7a2115cca7ab",
     "scripts/qa-hunt-trophy-gestures-v281.mjs": "f1332773f4b201fd78ee024dbc9396b50f8ad9838d17c4749c81b01660ac8740",
     "scripts/qa-hunt-trophy-methods-v281.mjs": "a1828d1bc432bb832758614e882aeb18181cd6570fff08c4f2bdd8bd3b09cd84",
     "tests/browser/hunt-carry-image-comparison-v278.mjs": "072be6c55b68244352f7463bb317badcae88f648cd4acf41efa6320df18305a3",
@@ -33,6 +35,7 @@
     "tests/browser/hunt-trophy-gestures-v281.fixture.jsx": "26ee61897a4023a60ed4c09a523dede4b9fca266a04f101c9fa0328ae38e7141",
     "tests/browser/hunt-trophy-methods-v281.fixture.jsx": "ce63d5f1234fe48b8d6d4c2408314092cc1dc0e1a507c081d44bfead3cbbe6f1",
     "tests/carcass-anatomy-v112.test.mjs": "afcae67775060de8b963cfe4b30c0ca4a19f94cd7bc4412d0cabf236a09d38be",
+    "tests/hunt-accessibility-v112.test.mjs": "6a44bba82464d670b8f8fe8c111154a63f7dc955dd34bcb25516a53ee49a130b",
     "tests/hunt-carcass-carry-native-v278.test.mjs": "3efaa53987290c05ef2cb76d219198c9a1c24b541e6f713014bab5982cbb2c71",
     "tests/hunt-carcass-carry-presentation-v278.test.mjs": "b870d4fd30d2462291b7c8278f3e2ef8e9c9022dd4b88991e37a5ce1507cc89f",
     "tests/hunt-fieldwork-presentation-v281.test.mjs": "b7c6859f544bf8a3847d26cc2f163cf6b4e4c5bd92d27d253a4c199ce100691d",
@@ -44,6 +47,7 @@
     "tests/hunt-trophy-cue-v278.test.mjs": "fb85b1a4ae1a02f1092739b0973421cbca2063dd1a78098f8542b50dcba21fcf",
     "tests/hunt-trophy-cue-v279.test.mjs": "6f98fd5600c27856483ca1d4aae1d987bdf81293bb3a7c041de17e168b3f008b",
     "tests/hunt-trophy-methods-native-v281.test.mjs": "64d019863990172fa1052444c82e056a586054cfe7c1295909e2f1eb4371fd39",
-    "tests/hunt-trophy-parts-v281.test.mjs": "42a4f51275a11f04aa7032f4f610c78783cfaa70fcd3ac9ab6b0634163117597"
+    "tests/hunt-trophy-parts-v281.test.mjs": "42a4f51275a11f04aa7032f4f610c78783cfaa70fcd3ac9ab6b0634163117597",
+    "tests/isles-fieldcraft-v268.test.mjs": "f97396fd9da3faf0cd202dd56d82aa92028f10e0fc5323893ded457124e21984"
   }
 }

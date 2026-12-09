@@ -109,6 +109,7 @@ jobs:
           tests/hunt-suspension-timing-v279.test.mjs
           tests/hunt-trophy-cue-v278.test.mjs
           tests/hunt-trophy-cue-v279.test.mjs
+          tests/isles-fieldcraft-v268.test.mjs
       - name: Cloud account, archive, controller and response bounds (offline fixtures)
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test --test-reporter=spec tests/cloud*.test.mjs

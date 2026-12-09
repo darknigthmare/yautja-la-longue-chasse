@@ -53,6 +53,9 @@ humains déjà explicitement répertoriées** pour le crâne. Le nom d'une créa
 ou une catégorie humanoïde ne suffit pas à lui inventer des os humains.
 Les règles de proie digne, protégée et attribuée à un compagnon sont conservées.
 Les peaux, tissus et os des espèces déjà répertoriées gardent leur catalogue.
+Le menu de The Isles possède aussi les trois nouveaux libellés ; les quatre
+prises humaines y partagent le filtre anatomique, sans apparaître sur une
+bête, un synthétique, une identité inconnue ou une proie inadmissible.
 
 Toutes les pièces reviennent au stade **brut**. Le sac précise le mode de prise
 et le nettoyage à effectuer au poste. Le même identifiant traverse le dépôt,
@@ -150,6 +153,21 @@ Les résultats et limites exacts sont consignés dans
 [`hunt-feedback-v281-verification.json`](hunt-feedback-v281-verification.json).
 Le workflow de campagne appelle désormais les nouveaux tests de méthodes,
 contacts, pièces, portage et hissage en plus de ses vérifications existantes.
+
+Une preuve supplémentaire utilise les fonctions réelles du jeu dans Skia
+Canvas, sans navigateur : deux planches de huit poses au total et un comparatif
+rapide/soigné de sept secondes, à 12 images/s. Elle conserve les horloges de
+production, les 15 pièces du chasseur et les 54 textures vérifiées. Les images,
+la vidéo, les mesures et les empreintes des 853 sources sont dans
+`production/hunt-feedback-v281/native-node-visual/`.
+
+Cette preuve montre aussi les limites actuelles : la carcasse suspendue encore
+brute utilise la silhouette de secours avant la fin du dépeçage. Deux poses
+d'inspection demandent une position de main au-delà de sa portée ; le rig
+conserve sa longueur et la pièce reste attachée à la main réellement résolue.
+Il reste donc un travail artistique de tenue et de lisibilité, ainsi qu'une
+validation du navigateur et d'une chasse complète. L'export technique à
+12 images/s n'est pas une mesure de la fréquence du jeu.
 
 Les anciens guides externes épinglés `game-feel`, `save-systems` et
 `custom-engines` n'étaient pas accessibles pendant cette reprise. Les guides
