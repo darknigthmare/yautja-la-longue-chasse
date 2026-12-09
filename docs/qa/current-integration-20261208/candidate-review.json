@@ -1,536 +1,397 @@
 {
-  "status": "VERIFIED_CANDIDATE_AWAITING_INDEPENDENT_ADMISSION",
-  "checkedAtUtc": "2026-12-09T01:18:35.956645+00:00",
-  "source": {
-    "publishedCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
-    "localSnapshot": "bf253220dd681729dd1ba664483f2ef5a41466c7",
-    "tree": "88802f9f1b0a13a20df2a06a625c62ae0acd2d7d",
-    "parents": [
-      "0ebb5c5723720ccd52d500d888c87d929b1e1cf2"
-    ],
-    "remoteGitObjectVerified": true
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "reviewer": "independent subagent /root/protheses_lore",
+  "status": "FAVORABLE_FOR_ADMISSION_WITHIN_DECLARED_SCOPE",
+  "admissionPerformed": false,
+  "candidateRewritten": false,
+  "sourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+  "sourceTree": "70a657e55b6998a7d56b8c379fd4665a9a6a7471",
+  "localEquivalentCommit": "6d2310ed4241b97d3d48cc2d775566f5836683b6",
+  "officialRun": {
+    "id": 48288457857,
+    "head_sha": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+    "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48288457857"
   },
-  "workflow": {
-    "runId": 48203031102,
-    "jobId": 147959915809,
-    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48203031102/job/147959915809",
-    "generationOnly": true,
-    "jobConclusion": "success",
-    "browserJob": "skipped",
-    "admissionStep": "skipped"
+  "officialArtifact": {
+    "id": 16275877597,
+    "name": "asset-raccords-runtime-1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+    "size_in_bytes": 1218667,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16275877597",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16275877597/zip",
+    "expired": false,
+    "created_at": "2026-12-09T11:12:58Z",
+    "expires_at": "2027-01-08T11:12:58Z",
+    "updated_at": "2026-12-09T11:12:58Z",
+    "digest": "sha256:2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0",
+    "workflow_run": {
+      "id": 48288457857,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "head_sha": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1"
+    },
+    "zip": {
+      "bytes": 1218667,
+      "sha256": "2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0"
+    },
+    "zipCrcValid": true,
+    "safeUniqueRegularZipEntries": true,
+    "members": [
+      {
+        "path": "qa-asset-raccords-20261120/catalogue-presence.json",
+        "bytes": 604820,
+        "sha256": "02c922fbfedd4d8349c720707c5c1ecdc5e336bfa730bc5bf157ecfa6678567d"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
+        "bytes": 820737,
+        "sha256": "cc0f1d9a8a022318f1b59b4db5818eb161dee034d38028490d85a79ec84aabdc"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/consolidation-regressions.log",
+        "bytes": 9038,
+        "sha256": "e754303c0c03f66e59c97c456e36fac79a41ec3a860b00a4ee8f48549624da6a"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/current-source-check.log",
+        "bytes": 300,
+        "sha256": "e8bd599b99cc9adb061a5c3240260494f630b35367d54037afd8600207a4072e"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/materialization-candidate.json",
+        "bytes": 670583,
+        "sha256": "81bee36c17fc4836c3ad61ad858be161ecfcab7f71aa10ae8cdff672efcd7ac5"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/materialization-catalogue.json",
+        "bytes": 820737,
+        "sha256": "cc0f1d9a8a022318f1b59b4db5818eb161dee034d38028490d85a79ec84aabdc"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+        "bytes": 1437,
+        "sha256": "35985efbed810d4ab293eee74fac2548f2e1b662f21ebd9f5e56e7c61a6f0d08"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/runtime-generator.log",
+        "bytes": 262,
+        "sha256": "aa6106a080424d38aad2dcf3458f6e55b8e6e8c2b68bad13e611b326b1c9791d"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+        "bytes": 1161889,
+        "sha256": "3de888cf962fbdf022e7cabf1b38a133294fb4cd8a8e7f31c52a74bae5da552f"
+      },
+      {
+        "path": "qa-asset-raccords-20261120/runtime-reproduction.log",
+        "bytes": 184,
+        "sha256": "681e2cf3a3bdb74be7e7d3404a72e785aa9e701ff915ddd12673cc84b51354c1"
+      },
+      {
+        "path": "qa-bible-final-20261203/runtime-materialization.json",
+        "bytes": 775079,
+        "sha256": "01d5e798511acbab8ec47711abeb9e909825ef59884f061e0cbd831a8656105d"
+      }
+    ]
   },
-  "archive": {
-    "artifactId": 16235404157,
-    "path": "/tmp/yautja-runtime-candidate-8b17/runtime-candidate-8b17.zip",
-    "bytes": 1024900,
-    "sha256": "ebf447054dbdd470da277cb9675cb4d0c6e3297655221dc0bdd4a4a49f37b223",
-    "matchesApiDigest": true,
-    "zipCRC": "PASS"
+  "jobLog": {
+    "jobId": 148249291383,
+    "bytes": 54776,
+    "sha256": "0881c0a476c648434b9f90a9d668578c51049016322e4bcb54a34fe816f571de",
+    "embeddedReceiptExactlyMatchesArtifact": true
   },
   "candidate": {
-    "path": "/tmp/yautja-runtime-candidate-8b17/runtime-inputs.candidate.json",
-    "artifactPath": "/tmp/yautja-runtime-candidate-8b17/artifact/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
-    "bytes": 1147437,
-    "sha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f",
-    "gitBlob": "1929cbe8ac2ffbaef768b8c92ae9dbf7f5e2a529",
-    "files": 5879,
-    "inputBytes": 2422652137,
-    "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
-    "exactReproduction": {
-      "status": "PASS",
-      "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
-      "bytes": 1147437,
-      "sha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f"
-    },
-    "receiptPath": "/tmp/yautja-runtime-candidate-8b17/artifact/qa-asset-raccords-20261120/runtime-generator-receipt.json"
+    "bytes": 1161889,
+    "sha256": "3de888cf962fbdf022e7cabf1b38a133294fb4cd8a8e7f31c52a74bae5da552f",
+    "gitBlob": "0023b1dedb18b2348b29cb420f238d0aeb917832",
+    "files": 5958,
+    "entryBytes": 2435314598
   },
-  "comparisonTo0ebb": {
-    "previousCandidateSha256": "a8fe7bce2e4db984e13f29ca98fb1f8f7099444ef9ccb7bbdeb720c04afd64b4",
-    "previousFiles": 5879,
-    "previousInputBytes": 2422648463,
-    "added": 0,
+  "comparison": {
+    "status": "PASS_INDEPENDENT_GIT_BYTES_AND_SCOPE",
+    "sourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+    "sourceTree": "70a657e55b6998a7d56b8c379fd4665a9a6a7471",
+    "priorGenerationCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
+    "candidateFiles": 5958,
+    "allCandidateEntriesAreRegularGitBlobs": true,
+    "unchangedRowsAndExactGitObjects": 5798,
+    "directlyRehashedAddedOrChanged": 160,
+    "added": 79,
+    "changed": 81,
     "removed": 0,
-    "modified": 2,
-    "unchanged": 5877,
-    "inputBytesDelta": 3674,
-    "changes": [
+    "appFiles": 2728,
+    "allCurrentAppFilesCovered": true,
+    "declaredSourceInputs": 2412,
+    "allDeclaredSourcesCovered": true,
+    "addedSourceDeclarations": [
+      "tests/hunt-blood-motion-preference-v277.test.mjs",
+      "tests/hunt-carcass-transport-v277.test.mjs",
+      "tests/hunt-ritual-visibility-v277.test.mjs",
+      "tests/isles-optics-clock-v272.test.mjs",
+      "tests/isles-presentation-v269.test.mjs",
+      "tests/isles-remote-audio-dispatch-v272.test.mjs",
+      "tests/isles-remote-hunter-v269.test.mjs",
+      "tests/isles-shadow-reuse-v274.test.mjs",
+      "tests/isles-vision-render-v272.test.mjs",
+      "tests/isles-vocal-onset-v272.test.mjs"
+    ],
+    "removedSourceDeclarations": [],
+    "historicalNativeRowsUnchanged": 2649,
+    "historicalNativeBytesUnchanged": 2328091363,
+    "historicalProductionDocumentRowsAlsoUnchanged": 77,
+    "uniqueExplicitNativePinsVerified": 782,
+    "explicitNativePinBytes": 1053659461,
+    "currentSourceFingerprint": {
+      "files": 6097,
+      "bytes": 198795653,
+      "inventorySha256": "961d6a4034f6f4ba97f461e560b281ec45c186660689abd23e8200ff3fdf9fb7",
+      "verifiedAgainstActualGitBlobs": true
+    },
+    "totalUniqueGitBlobsRehashed": 6130,
+    "totalGitBytesStreamed": 211224675,
+    "candidateRowsCoveredByIndependentRehashIncludingSourceFingerprint": 3197,
+    "historicalAdmissionTreesUnchanged": {
+      "docs/qa/current-integration-20261208": "6b5f88ff3901fec99e12dd4a946c343d4597fb49",
+      "docs/qa/current-integration-20261103": "938ab6c0835b2364371929d3e38afaf741af3d74"
+    },
+    "admittedInventorySelfReference": false,
+    "admissionPerformed": false
+  },
+  "gitRetention": {
+    "sourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+    "publishedHeads": [
       {
-        "path": "scripts/build-production-v94.mjs",
-        "change": "modified",
-        "before": {
-          "path": "scripts/build-production-v94.mjs",
-          "bytes": 6309,
-          "sha256": "e77d484bb273329a3b1ccab557249c3ac324726709241e2b69ec1486265793c6"
-        },
-        "after": {
-          "path": "scripts/build-production-v94.mjs",
-          "bytes": 9926,
-          "sha256": "998cd6915e0dc64c34ccfb0e96eae431094a099c7cb259bfd1b2997d0673febd"
-        },
-        "currentGitBlob": "0c12255c5ba65161900f59329fa10f0dca72a087",
-        "previousGitBlob": "47e6dff2b929fab318af421908afd09113a4a0a2",
-        "verifiedAgainstExactGitBytes": true
+        "number": 231,
+        "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+        "retainedInAncestry": true,
+        "gitExit": 0
       },
       {
-        "path": "vercel.json",
-        "change": "modified",
-        "before": {
-          "path": "vercel.json",
-          "bytes": 250,
-          "sha256": "7ae7f3c2be3923179d75748d481668c55b6b66ef1e6fa99737f3b529a1dfc832"
-        },
-        "after": {
-          "path": "vercel.json",
-          "bytes": 307,
-          "sha256": "b0f476540795eed742b2c617a1fa192717369bfe1f5fdbf4672f8428cfed7728"
-        },
-        "currentGitBlob": "1300d89aea06fd1f3a9f73103f4784a682b026d2",
-        "previousGitBlob": "6ec664f49bac9c14a1a6f1cd0123d5ae5be2c93e",
-        "verifiedAgainstExactGitBytes": true
+        "number": 252,
+        "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 264,
+        "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 265,
+        "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 266,
+        "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 267,
+        "head": "22e58da314d0621ce5165ef22e4e1cbd7e0afbb4",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 268,
+        "head": "582cfbdae292e6f0556a55760891b437371b55db",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 269,
+        "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 270,
+        "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 278,
+        "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 279,
+        "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 280,
+        "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 281,
+        "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 282,
+        "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 283,
+        "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 284,
+        "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 285,
+        "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 287,
+        "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 288,
+        "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 289,
+        "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 290,
+        "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 292,
+        "head": "f42716b0187e5d555828020953809e407c070e6e",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 293,
+        "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 294,
+        "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 295,
+        "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+        "retainedInAncestry": true,
+        "gitExit": 0
+      },
+      {
+        "number": 296,
+        "head": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+        "retainedInAncestry": true,
+        "gitExit": 0
       }
     ],
-    "removedPaths": [],
-    "everyUnchangedEntryHasSameGitObject": true
-  },
-  "nativeConservation": {
-    "previousPublicAndArtSourceFilesUnchanged": 2649,
-    "previousPublicAndArtSourceBytesUnchanged": 2328091363,
-    "currentPublicAndArtSourceFiles": 2649,
-    "newNativeCandidateEntries": [],
-    "entireNativeGitTreesUnchanged": true,
-    "entireBadlandsPackageGitTreeUnchanged": true,
-    "officialUniquePinsVerified": 782,
-    "officialUniquePinnedBytes": 1053659461,
-    "pinSets": {
-      "V111_immutable": {
-        "files": 458,
-        "bytes": 799176813
-      },
-      "V112_assets_provenance": {
-        "files": 57,
-        "bytes": 42093069
-      },
-      "V113_assets_provenance": {
-        "files": 20,
-        "bytes": 4303126
-      },
-      "V113_originalRuntimeInputs": {
-        "files": 676,
-        "bytes": 1029324649
-      }
-    },
-    "fullNativeGitTreeChanges": [],
-    "nativeBinaryMaterializedLocally": false
-  },
-  "buildPolicy": {
-    "changedInputs": [
-      "scripts/build-production-v94.mjs",
-      "vercel.json"
-    ],
-    "pipelineTestPath": "tests/production-pipeline-v94.test.mjs",
-    "pipelineTestsInSeparateSourceFingerprint": true,
-    "qualification": "Exact source bytes only. This inventory job runs no Next compilation and cannot establish that the Vercel timeout or memory failures are resolved."
-  },
-  "historicalConservation": {
-    "protectedInventories": [
-      {
-        "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
-        "bytes": 630955,
-        "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
-        "gitBlob": "9864243b7bd6f9675a4a40f6d7466f167afd3b13",
-        "unchangedAgainst0ebbAdmission": true
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
-        "bytes": 1147437,
-        "sha256": "a8fe7bce2e4db984e13f29ca98fb1f8f7099444ef9ccb7bbdeb720c04afd64b4",
-        "gitBlob": "f697e573a05374d7955d99c65eb6aaded86a6b75",
-        "unchangedAgainst0ebbAdmission": true
-      }
-    ],
-    "allHistoricalQaPathsOutsideAdmissionFolderUnchanged": 2656,
-    "V111V112V113PinDocumentsUnchanged": true,
-    "fourteenAdmissionFilesUnchanged": {
-      "docs/qa/current-integration-20261208/README.md": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "a5c90e6302ee3cd4ee90859dcc9972bcff410555"
-      },
-      "docs/qa/current-integration-20261208/admission.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "7fd87ef6fac182b96348ca394bea05435d6a2065"
-      },
-      "docs/qa/current-integration-20261208/candidate-review.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "f4089875920c8d9ca37ea216d56499a6848242cd"
-      },
-      "docs/qa/current-integration-20261208/current-source-check.log": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "610224545f845e16e6cb677fd4585a49886fd0e4"
-      },
-      "docs/qa/current-integration-20261208/history/e106/README.md": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "005f89ecb3d9ffba88e93b8fdb57880471517a53"
-      },
-      "docs/qa/current-integration-20261208/history/e106/admission.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "b45e9a7d8c5c19d5d5265f31f0250bc03f118bbe"
-      },
-      "docs/qa/current-integration-20261208/history/e106/candidate-review.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "f626e88eae064da738a4d340de0b92723cc5c788"
-      },
-      "docs/qa/current-integration-20261208/history/e106/current-source-check.log": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "d740b01e8f88766be39e499736a8b59114e8460f"
-      },
-      "docs/qa/current-integration-20261208/history/e106/runtime-generator-receipt.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "18ea740e802fe2c618e507c03590ee047572b499"
-      },
-      "docs/qa/current-integration-20261208/history/e106/runtime-inputs.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "5f29712a21680be700e28c96ac6a4fd156bf6bb2"
-      },
-      "docs/qa/current-integration-20261208/history/e106/runtime-reproduction.log": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "546e53b5c5b36986f8ef052a2990cf397ee0ef4f"
-      },
-      "docs/qa/current-integration-20261208/runtime-generator-receipt.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "15f86f6a19c2bbf71a6781873b661519aec68717"
-      },
-      "docs/qa/current-integration-20261208/runtime-inputs.json": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "f697e573a05374d7955d99c65eb6aaded86a6b75"
-      },
-      "docs/qa/current-integration-20261208/runtime-reproduction.log": {
-        "mode": "100644",
-        "type": "blob",
-        "gitBlob": "ddea0daf5e8c0171773d44a13e1ab138cfcbb7e8"
-      }
-    },
-    "currentAdmittedInventoryStillExact0ebbCandidate": true,
-    "archivedE106FilesStillExactOriginalObjects": true,
-    "entireAdmissionFolderExcludedFromCandidate": true,
-    "remoteDiffGuardSucceeded": true
-  },
-  "sourceCheck": {
-    "result": "PASS_CURRENT_SOURCE_INPUTS",
-    "sourceRef": "8b177415d661cca53073d1ec717e96ab036472a1",
-    "files": 5979,
-    "bytes": 197378742,
-    "inventorySha256": "b8f6ae401a80eda362b125333091541733806a5c654d96e37ffb5be83bc08658",
-    "currentSourceCovered": true,
-    "runtimeExecuted": false,
-    "historicalInventoryRewritten": false,
-    "independentlyReproducedFromExactGitBytes": true,
-    "independentInventory": "/tmp/yautja-runtime-candidate-8b17/git-source-inputs.json"
-  },
-  "scope": {
-    "everyTrackedAppFileIncluded": 2700,
-    "allCandidatePathsAreRegularGitBlobs": true,
-    "sourceDeclarationAndImportClosureUnchanged": true,
-    "changedTrackedOutsideV113Inventory": [
-      {
-        "path": "docs/qa/current-integration-20261208/README.md",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "005f89ecb3d9ffba88e93b8fdb57880471517a53"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "a5c90e6302ee3cd4ee90859dcc9972bcff410555"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/admission.json",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "b45e9a7d8c5c19d5d5265f31f0250bc03f118bbe"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "7fd87ef6fac182b96348ca394bea05435d6a2065"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/candidate-review.json",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "f626e88eae064da738a4d340de0b92723cc5c788"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "f4089875920c8d9ca37ea216d56499a6848242cd"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/current-source-check.log",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "d740b01e8f88766be39e499736a8b59114e8460f"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "610224545f845e16e6cb677fd4585a49886fd0e4"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/history/e106/README.md",
-        "kind": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "005f89ecb3d9ffba88e93b8fdb57880471517a53"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/history/e106/admission.json",
-        "kind": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "b45e9a7d8c5c19d5d5265f31f0250bc03f118bbe"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/history/e106/candidate-review.json",
-        "kind": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "f626e88eae064da738a4d340de0b92723cc5c788"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/history/e106/current-source-check.log",
-        "kind": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "d740b01e8f88766be39e499736a8b59114e8460f"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/history/e106/runtime-generator-receipt.json",
-        "kind": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "18ea740e802fe2c618e507c03590ee047572b499"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/history/e106/runtime-inputs.json",
-        "kind": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "5f29712a21680be700e28c96ac6a4fd156bf6bb2"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/history/e106/runtime-reproduction.log",
-        "kind": "added",
-        "before": null,
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "546e53b5c5b36986f8ef052a2990cf397ee0ef4f"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "18ea740e802fe2c618e507c03590ee047572b499"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "15f86f6a19c2bbf71a6781873b661519aec68717"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "5f29712a21680be700e28c96ac6a4fd156bf6bb2"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "f697e573a05374d7955d99c65eb6aaded86a6b75"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "546e53b5c5b36986f8ef052a2990cf397ee0ef4f"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "ddea0daf5e8c0171773d44a13e1ab138cfcbb7e8"
-        },
-        "inPreviousCandidate": false
-      },
-      {
-        "path": "tests/production-pipeline-v94.test.mjs",
-        "kind": "modified",
-        "before": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "fd3b8ff4e96205ae926d8c6025d4665f31faf008"
-        },
-        "after": {
-          "mode": "100644",
-          "type": "blob",
-          "gitBlob": "1bbb58a0ec0cf73e5af01a45d7d6afbc5b57f7ca"
-        },
-        "inPreviousCandidate": false
-      }
-    ],
-    "interpretation": "V113 covers all current app sources, preserved native inputs and explicitly declared qualification sources. It is not a whole-repository or full Badlands package inventory. The separate current-source fingerprint is reproduced from exact Git blobs; the immutable tree identifies the complete repository."
-  },
-  "artifactFiles": [
-    {
-      "path": "qa-asset-raccords-20261120/catalogue-presence.json",
-      "bytes": 604820,
-      "sha256": "2b0e41a91100c7cad9bb344c47673999d166cdf7ff893c55a050050314216dd7"
-    },
-    {
-      "path": "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
-      "bytes": 820737,
-      "sha256": "a25f8b82a8a39ac34215af8da1365d13117f7f9c2e2bf608c2d6ee791abcd12e"
-    },
-    {
-      "path": "qa-asset-raccords-20261120/current-source-check.log",
-      "bytes": 300,
-      "sha256": "853178dcd7fb3d6b372d1a07f748c7c8ff206f1836837a2ebb765b731ea66dfc"
-    },
-    {
-      "path": "qa-asset-raccords-20261120/materialization-catalogue.json",
-      "bytes": 820737,
-      "sha256": "a25f8b82a8a39ac34215af8da1365d13117f7f9c2e2bf608c2d6ee791abcd12e"
-    },
-    {
-      "path": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
-      "bytes": 1437,
-      "sha256": "b07efb76bc0fd1bfdf036f0b23ee17da8afac92af6f8898bb602869a4f26f6a7"
-    },
-    {
-      "path": "qa-asset-raccords-20261120/runtime-generator.log",
-      "bytes": 262,
-      "sha256": "f5c23d6cfee9e5e80ca627dd503c04088fedaeda4bbc5eb46b4db3faf952fe9f"
-    },
-    {
-      "path": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
-      "bytes": 1147437,
-      "sha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f"
-    },
-    {
-      "path": "qa-asset-raccords-20261120/runtime-reproduction.log",
-      "bytes": 184,
-      "sha256": "a2c2dc3715dd8682a0caa49c0cbafb1944364211a489d2d6ae397a3612c6c3d4"
-    },
-    {
-      "path": "qa-bible-final-20261203/runtime-materialization.json",
-      "bytes": 775077,
-      "sha256": "199ba86a79f9bc4840584eb642b2f009f1a36482611bc415c976cf452e9135a3"
+    "all26PublishedHeadsRetained": true,
+    "preparedCandidate": {
+      "commit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+      "deltaFromBase": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+      "filesAddedOrModified": 768,
+      "allPresent": true,
+      "sameGitBlobs": 764,
+      "changedByConsolidation": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/isles/islesRealtimeV1.ts",
+        "app/game/isles/islesSceneV1.ts"
+      ],
+      "missing": [],
+      "isAncestorOfPublishedSource": false
     }
-  ],
-  "materializationReports": [
-    {
-      "path": "qa-bible-final-20261203/runtime-materialization.json",
-      "files": 3083,
-      "bytes": 1352904301,
-      "allReportedGitBlobsMatchExactTree": true,
-      "overlappingCandidateEntriesMatch": 3083,
-      "sourceCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
-      "humanArtReview": false,
-      "canonCertified": false
-    },
-    {
-      "path": "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
-      "files": 2502,
-      "bytes": 2097536071,
-      "allReportedGitBlobsMatchExactTree": true,
-      "overlappingCandidateEntriesMatch": 2483,
-      "sourceCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
-      "humanArtReview": false,
-      "canonCertified": false
-    },
-    {
-      "path": "qa-asset-raccords-20261120/materialization-catalogue.json",
-      "files": 2502,
-      "bytes": 2097536071,
-      "allReportedGitBlobsMatchExactTree": true,
-      "overlappingCandidateEntriesMatch": 2483,
-      "sourceCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
-      "humanArtReview": false,
-      "canonCertified": false
-    }
-  ],
-  "limits": {
-    "localFullRuntimeRegeneration": false,
-    "gameplayExecuted": false,
-    "browserExecuted": false,
-    "buildExecuted": false,
-    "artisticCertification": false,
-    "historicalReceiptsRewritten": false,
-    "admissionWritten": false
   },
-  "evidenceDirectory": "/tmp/yautja-runtime-candidate-8b17"
+  "officialChecks": {
+    "receiptAndScopeGuardTests": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0
+    },
+    "consolidationRegressions": {
+      "tests": 76,
+      "pass": 76,
+      "fail": 0,
+      "skipped": 0,
+      "log": {
+        "bytes": 9038,
+        "sha256": "e754303c0c03f66e59c97c456e36fac79a41ec3a860b00a4ee8f48549624da6a"
+      }
+    },
+    "generatorExitCode": 0,
+    "reproductionExact": true,
+    "nativeBrowserJobSkipped": true,
+    "currentAdmissionRequirementStepSkippedInCandidateMode": true
+  },
+  "v17Boundary": {
+    "appSourcesIncluded": [
+      "app/game/data/shipBoardingArtV17.json",
+      "app/game/shipBoardingArtV17.ts",
+      "app/game/systems/shipBoardingAtmosphereV17.ts",
+      "app/game/systems/shipBoardingProtectionV17.ts"
+    ],
+    "declaredInventoryExclusions": [
+      "public/game/ships/boarding-v17/captive-brace-01.png",
+      "public/game/ships/boarding-v17/captive-brace-02.png",
+      "public/game/ships/boarding-v17/breach-vacuum.png",
+      "public/game/ships/boarding-v17/breach-fire.png",
+      "public/game/ships/boarding-v17/breach-cryo.png",
+      "scripts/qa-ship-boarding-v17.mjs",
+      "scripts/fixtures/ship-boarding-v17.tsx",
+      "tests/ship-boarding-atmosphere-v17.test.mjs",
+      "tests/ship-boarding-hazard-resume-v17.test.mjs",
+      "tests/ship-boarding-protection-v17.test.mjs",
+      "production/ship-boarding-v2-20261207/art-v17/manifest.json"
+    ],
+    "judgment": "The candidate satisfies the narrow declared app-plus-explicit-input contract. It does not freeze all V17 assets or qualification recipes. A complete V17 freeze requires expanded declarations and a newly generated official candidate.",
+    "targetedPhysicalSignatureTestIncluded": true,
+    "artApproval": "pending-human-review"
+  },
+  "limits": [
+    "This opinion reviews the exact official candidate and its declared scope; it does not itself admit an inventory.",
+    "The official 76 targeted regressions do not qualify a full browser campaign, production build, deployment, all artwork or hardware.",
+    "The current-source fingerprint independently hashes all 6097 declared source-scope Git blobs; no runtime behavior is inferred from hashing.",
+    "All 26 published source heads are ancestors. The prepared commit 140c0a88 is not an ancestor; its 768 changed-file contents are retained, 764 exactly and four reconciled by integration.",
+    "Earlier V273/V277 69-test evidence remains attached to its own 94bd52a57 source, and V274 local evidence remains targeted. The official 76-test artifact is source-bound to 1e3f1ed4.",
+    "Before any replacement, preserve the prior 8b177 inventory and its admission/proof files byte-for-byte; the 20261103 historical admission remains untouched."
+  ]
 }
