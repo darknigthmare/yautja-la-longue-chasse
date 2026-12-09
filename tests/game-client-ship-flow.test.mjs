@@ -1243,6 +1243,42 @@ test("failed campaign storage never creates an orphan autosave owner", () => {
 });
 
 
+test("the native checkpoint adapter confirms only the current write and preserves the older receipt across quota refusal", () => {
+  const { environment, launch, autosave } = fieldSupplyFixture();
+  environment.persistActiveHunt = autosave;
+  const checkpoint = callback("persistActiveHuntCheckpoint", environment);
+  launch();
+  const session = environment.activeHuntSessionRef.current;
+  assert.ok(session, "the real departure and arrival mounted the hunt");
+  const storage = environment.window.localStorage, key = environment.ACTIVE_HUNT_STORAGE_KEY;
+  const setItem = storage.setItem.bind(storage);
+  let quota = false;
+  storage.setItem = (name, value) => {
+    if (name === key && quota) throw new DOMException("Full", "QuotaExceededError");
+    setItem(name, value);
+  };
+  const snapshot = environment.nativeSnapshot(environment.makeNativeArsenal());
+  assert.equal(checkpoint({ elapsed: 12, snapshot, retryCheckpoint: null }), true);
+  const first = session.lastPersisted, previousBytes = storage.getItem(key);
+  assert.ok(first);
+  assert.equal(first.sequence, 1);
+  quota = true;
+  const pending = { elapsed: 24, snapshot, retryCheckpoint: null };
+  assert.equal(checkpoint(pending), false, "an older confirmed receipt cannot acknowledge a failed current write");
+  assert.equal(environment.activeHuntWriteFailureRef.current, "write-failed");
+  assert.equal(session.lastPersisted, first, "the old receipt remains available to existing recovery callers");
+  assert.equal(session.sequence, first.sequence);
+  assert.equal(storage.getItem(key), previousBytes);
+  quota = false;
+  assert.equal(checkpoint(pending), true);
+  assert.equal(environment.activeHuntWriteFailureRef.current, null);
+  const loaded = environment.loadActiveHuntSave();
+  assert.equal(loaded.failure, null);
+  assert.equal(loaded.save.sequence, first.sequence + 1);
+  assert.equal(loaded.save.configuration.elapsedSeconds, pending.elapsed);
+  assert.equal(session.lastPersisted.sequence, loaded.save.sequence);
+});
+
 test("terminal reward storage precedes hunt retirement and quota failure preserves recovery", () => {
   const { environment, observations, launch, finish } = fixture();
   launch();

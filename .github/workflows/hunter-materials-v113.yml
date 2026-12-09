@@ -79,6 +79,8 @@ jobs:
             /public/game/imports/v85/drive-latest/skin_default_ps_exclusive.png
             /public/game/imports/v85/drive-latest/skin_shatter_demon_provisoire.png
             /public/game/imports/v85/drive-latest/skin_shatter_demon_revision_mrblack.png
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Check genuine original file bytes, PNG signatures and material categories
         run: python3 scripts/validate-phg-materials-v113.py
       - name: Check save compatibility, 3 renderers, and both physical services

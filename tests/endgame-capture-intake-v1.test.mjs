@@ -87,7 +87,7 @@ test('explicit origin captures require a known Nivalis-K source; other species a
   assert.equal(E.actEndgameV213(undefined, originStart, { ...context, huntedOrigins: ['Terre'] }).ok, false);
   for (const command of [
     { ...originStart, captive: 'civilian' }, { ...originStart, captive: 'mercenary' },
-    { ...start, missionId: 'swamp-hydra' }, { ...start, intakeRules: 'reserve-v2' },
+    { ...start, missionId: 'swamp-hydra' }, { ...start, intakeRules: 'reserve-v3' },
   ]) assert.equal(E.actEndgameV213(undefined, command, context).ok, false);
   for (const completed of [0, -1, 0.5, Number.NaN])
     assert.equal(E.actEndgameV213(undefined, start, { ...context, huntCompletions: { 'ice-cryostalker': completed } }).ok, false);
@@ -181,7 +181,7 @@ test('normalization replays the proof and rejects altered identity, view, comple
     value => { value.captureIntakeV1.active.actions.push('spare'); },
     value => { value.captureIntakeV1.active.missionOrdinal = 2; },
     value => { value.captureIntakeV1.active.captureId = 'borrowed'; },
-    value => { value.captureIntakeV1.version = 2; },
+    value => { value.captureIntakeV1.version = 3; },
     value => { value.captureIntakeV1.pending = clone(state.captureIntakeV1.pending); },
   ]) { const forged = clone(active); mutate(forged); assert.equal(E.normalizeEndgameV213(forged, owner), undefined); }
   for (const mutate of [

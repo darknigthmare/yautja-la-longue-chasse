@@ -30,6 +30,8 @@ jobs:
             /docs/Yautja_ClanWar_V151_Quatre_Modes_Verrou.xlsx
             /docs/Yautja_ClanWar_V152_RTS_Deux_Onglets.xlsx
             /public/game/assets/v15/trophies/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

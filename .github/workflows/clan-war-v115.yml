@@ -77,6 +77,8 @@ jobs:
             /tests/clan-war-beacon-v121.test.mjs
             /tests/clan-war-wind-extraction-v122.test.mjs
             /tests/clan-war-rts-report-log-v123.test.mjs
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

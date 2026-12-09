@@ -94,6 +94,7 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     frozenPreyContinuityV1: null, frozenBoardingCaptivesV10: [], frozenPlayerRecoverySpeedV1: 1,
     frozenSupportSortieV2: undefined, frozenFieldSupplyFlightV3: undefined,
     frozenPlayerInjuryModeV1: "standard", frozenPlayerTraumaEnabledV1: false,
+    frozenReserveCaptureV2: undefined,
     frozenNativeBoardingV13: false, nativeDecisionNotifiedV13: false,
     setOpeningHint(hint) { environment.openingHint = hint; },
     // The optional hound is absent from this movement fixture.

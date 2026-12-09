@@ -1,0 +1,58 @@
+{
+  "baseCommit": "5ea6c7ac5ab75a9f8e260f8630662b085b685aa6",
+  "executedLocalCommit": "fcd8b98ac0a83e584131f70265d0875e2ffb2bd9",
+  "executedLocalTree": "c4c2092bb3d37b7a54f9c166fe215ddfe431805f",
+  "browserReport": "browser-attempt6/report.json",
+  "browserReportSha256": "21a433281cc5c24ee7ec213e171bc5f579f8354e053bd3c9d3cde59cd5d4e750",
+  "sourceHashesVerifiedAgainstCurrentWorkingTree": 906,
+  "sourceMismatches": [],
+  "runtimeChangesSinceExecutedCommit": [
+    ".github/workflows/sys02-route-return.yml",
+    ".github/workflows/yautja-cadet-training-v23.yml",
+    "app/globals.css",
+    "scripts/qa-ship-interior-25d.mjs",
+    "scripts/runtime-v113-inputs.json",
+    "tests/game-client-active-hunt.test.mjs",
+    "tests/game-client-solo-v70-integration.test.mjs",
+    "tests/game-client-solo-v90-integration.test.mjs",
+    "tests/homeworld-excel-publication-original-v112.test.mjs"
+  ],
+  "browserChecks": 39,
+  "browserPageErrors": [],
+  "browserMissingResources": [],
+  "nativeAssetHashes": 154,
+  "newDistinctTests": 91,
+  "localTestGroups": [
+    {
+      "log": "validation/integrated-catalogue-panel-tests.log",
+      "tests": 24
+    },
+    {
+      "log": "validation/integrated-source-deployment-tests.log",
+      "tests": 31
+    },
+    {
+      "log": "validation/integrated-physical-writer-tests.log",
+      "tests": 36
+    }
+  ],
+  "publicationNote": "The publication retains the tested Reserve implementation, adds its reports/evidence and preserves the two upstream commits listed under integrationRefresh. Remote Git tree identity is checked before creating or updating the branch.",
+  "publicationBaseCommit": "f394b320820891b47d95173e8d775486f92fd851",
+  "integrationRefresh": {
+    "localMergeCommit": "2fb5840e2001a3da7cdf3386c2e08e6244ccf739",
+    "upstreamSourceAndHarnessPaths": [
+      ".github/workflows/sys02-route-return.yml",
+      ".github/workflows/yautja-cadet-training-v23.yml",
+      "app/globals.css",
+      "scripts/qa-ship-interior-25d.mjs",
+      "scripts/runtime-v113-inputs.json",
+      "tests/game-client-active-hunt.test.mjs",
+      "tests/game-client-solo-v70-integration.test.mjs",
+      "tests/game-client-solo-v90-integration.test.mjs",
+      "tests/homeworld-excel-publication-original-v112.test.mjs"
+    ],
+    "reserveRuntimeChanges": [],
+    "browserSourceMismatchesAfterRefresh": [],
+    "reason": "Two upstream commits were retained after the local runs. They add Amengi manifest scan declarations to Tailwind and adjust unrelated harness/evidence files. All 906 executed browser inputs and the Reserve implementation are byte-identical."
+  }
+}

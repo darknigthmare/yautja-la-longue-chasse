@@ -2,6 +2,8 @@
 
 Base : `main`, commit `86fa64f75eca9a109f620591c6a9b9fdddac4679`, après fusion des PR #302 et #291. Cette continuation conserve les programmes de campagne, les captures acquises, les dispositifs physiques et l'arsenal intégré en V275/V276.
 
+La continuation est ensuite raccordée à `0165053d205959a1992e29d0fce58ea30dd5cf54`, qui intègre la PR #305 de capture, déploiement et persistance de la Réserve. Les contrôles CI de V277 doivent porter sur cet assemblage ; les relevés locaux ci-dessous restent attachés à leur source initiale.
+
 ## Programmer et écouter avec les commandes du jeu
 
 Dans la pause, les deux programmes possèdent maintenant des boutons « Voix précédente » et « Voix suivante ». La navigation native à la manette atteint ces boutons ; le menu déroulant reste disponible au clavier et au pointeur. Le cycle saute les captures non acquises et passe par la même écriture de campagne que les autres réglages. Un échec de sauvegarde conserve le programme confirmé.

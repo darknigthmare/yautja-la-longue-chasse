@@ -31,6 +31,8 @@ jobs:
             /scripts/qa-clan-war-v115-multitab-v151.mjs
             /public/game/assets/v15/trophies/manifest.json
             /docs/clan-war-v152/Yautja_OuterOps_Inspection_V153.xlsx
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

@@ -19,7 +19,7 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
   target: string; cue: "charge" | "guard" | "danger" | "escape" | null; opening: boolean;
   actions: readonly string[]; blocked: boolean; onAction: (action: string) => void; spareLabel?: string;
   finishLabel?: string; defenselessAtDecision?: boolean; unarmedAtDecision?: boolean; captureMethod?: "net"; hasBiomask?: boolean;
-  targetArt?: { src: string; width: number; height: number; groundY: number };
+  targetArt?: { src: string; width: number; height: number; groundY: number; kind?: 'image' | 'sheet'; columns?: number; rows?: number; frame?: number };
 }) {
   const onGround = phase === "down" || phase === "identified" || phase === "secured";
   const carverSurrenders = sourceId === "T-CT-04A" && phase === "decision";
@@ -62,8 +62,12 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
             {!unarmedAtDecision && <path className={styles.droppedWeapon} d={kneeling ? "M37 -4 L58 -4 L70 -7 L58 -10 L37 -10 Z"
               : "M36 -5 L81 -5 L81 -9 L59 -9 L59 -12 L46 -12 L46 -9 L36 -9 Z"} />}
           </g> : targetArt
-          ? <image className={styles.body} data-earth-duel-native-target={targetArt.src} href={targetArt.src} x={-targetArt.width / 2} y={-targetArt.groundY}
-            width={targetArt.width} height={targetArt.height} preserveAspectRatio="xMidYMid meet" />
+          ? targetArt.kind === 'sheet' ? <svg className={styles.body} data-earth-duel-native-target={targetArt.src}
+            x={-targetArt.width / 2} y={-targetArt.groundY} width={targetArt.width} height={targetArt.height}
+            viewBox={`${((targetArt.frame ?? 0) % (targetArt.columns ?? 1)) * 256} ${Math.floor((targetArt.frame ?? 0) / (targetArt.columns ?? 1)) * 256} 256 256`}>
+              <image href={targetArt.src} width={(targetArt.columns ?? 1) * 256} height={(targetArt.rows ?? 1) * 256} preserveAspectRatio="none" />
+            </svg> : <image className={styles.body} data-earth-duel-native-target={targetArt.src} href={targetArt.src} x={-targetArt.width / 2} y={-targetArt.groundY}
+              width={targetArt.width} height={targetArt.height} preserveAspectRatio="xMidYMid meet" />
           : hasSprite
           ? <image href={`/game/earth/hunts/${sourceId}/${pose}.webp`} x="-89" y="-116" width="178" height="120" preserveAspectRatio="xMidYMax meet" />
           : <g className={styles.body}><path d="M-20 0 L-16 -60 Q0 -80 16 -60 L20 0 Z" /></g>}

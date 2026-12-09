@@ -1,0 +1,13 @@
+✔ manual overwrite confirmation pins the revision originally displayed (294.974958ms)
+✔ session tree is unmounted synchronously before an owner-changing transaction starts (32.915586ms)
+✔ manual checkpoint calls storage with confirmed revision, and stale sessions never call it (325.984638ms)
+✔ returning to main menu refuses a failed checkpoint and invalidates callbacks before exit (138.63589ms)
+✔ clan-war menu exit keeps its actual hero owner until the live raid allows leaving (138.195729ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2254.717618

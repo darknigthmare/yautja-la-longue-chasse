@@ -10,6 +10,8 @@ import {
   HUNT_CAPTIVES_V221, arenaHuntV213, endgameEncounterViewV213, captiveAvailableV218, endgameTitlesV213, endgameTrialAccessV213, huntCapturesLeftV221, type CaptiveIdV213, type EndgameCommandV213, type EndgameContextV213, type EndgameV213,
 } from "./systems/endgameV213";
 import styles from "./ClanLeaderPanelV212.module.css";
+import { ENDGAME_CAPTURE_SOURCES_V2, endgameMissionCaptureSourceV2 } from './systems/endgameCaptureSourcesV2';
+import { endgameCaptureArtV2 } from './systems/endgameCaptureArtV2';
 
 /** V213 — fin de jeu : réserve, Warlord, Adjudicator, Philosopher. */
 type PendingWriteV1 = { kind: "source"; command: EndgameCommandV213 } | { kind: "intake"; command: ReserveCommand };
@@ -20,6 +22,7 @@ function EndgameDuelV213({ hunt, view: encounter, type, state, hasBiomask, disab
   state: EndgameV213 | null | undefined; hasBiomask: boolean; disabled: boolean;
   onCommand: (command: EndgameCommandV213) => void;
 }) {
+  const captive = type === "capture" ? state?.capture?.captive : undefined;
   let view = encounter;
   if (type === "capture" && state?.capture) view = endgameEncounterViewV213(state.capture.captive, view);
   if (type === "arena" && state?.arena) view = endgameEncounterViewV213(state.arena.captive, view);
@@ -30,8 +33,9 @@ function EndgameDuelV213({ hunt, view: encounter, type, state, hasBiomask, disab
     <p role="status">{view.phase === "duel" ? earthHuntCue(hunt, view) : view.lastEvent}</p>
     <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={view.phase} target={hunt.target} opening={view.opening}
       actions={actions} blocked={disabled} captureMethod={hunt.captureMethod}
-      targetArt={type === "capture" && state?.capture?.captive === "cryostalker" && state.captureIntakeV1?.active
-        ? { src: "/game/sprites/cryostalker.webp", width: 232, height: 128, groundY: 115.5 } : undefined}
+      targetArt={type === "capture" && captive && state?.captureIntakeV1?.active
+        ? { ...endgameCaptureArtV2(captive), width: captive === 'cryostalker' ? 232 : 168, height: captive === 'cryostalker' ? 128 : 168,
+          groundY: captive === 'cryostalker' ? 115.5 : 155 } : undefined}
       hasBiomask={hasBiomask}
       unarmedAtDecision={!!unarmed} defenselessAtDecision={hunt.duel?.defenselessAtDecision}
       spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
@@ -96,13 +100,14 @@ export default function EndgamePanelV213({ state, ctx, disabled: externalDisable
     {ctx.reserveCeded && <>
       <p>Réserve : {s?.reserve.length ?? 0} captif(s) lâché(s) · {s?.wildReserve?.length ?? 0} bête(s) du monde natal · à bord : {(s?.hold.length ?? 0) + Number(Boolean(s?.captureIntakeV1?.pending))}{s?.dishonor ? ` · actes contre des proies sans défense : ${s.dishonor}` : ""}</p>
       {onIntakeCommand && !s?.capture && !s?.intrusion && !s?.arena && <div className={styles.foundation}>
-        <p><strong>Caissons des mondes Réserve</strong> · Traque un Cryostalker sur Nivalis-K, ramène-le vivant puis choisis son admission en stase.</p>
-        <button type="button" data-reserve-intake-start-v1="origin"
-          disabled={disabled || !captiveAvailableV218("cryostalker", ctx) || Boolean(s?.captureIntakeV1?.active || s?.captureIntakeV1?.pending || intake?.issue)}
-          title={!captiveAvailableV218("cryostalker", ctx) ? "Chasse d’abord sur Nivalis-K." : undefined}
-          onClick={() => send({ type: "capture-start", captive: "cryostalker", intakeRules: "reserve-v1" })}>
-          Traquer pour la stase · Cryostalker
-        </button>
+        <p><strong>Caissons des mondes Réserve</strong> · Repars sur une piste ouverte, immobilise un individu admissible et ramène-le vivant. Ces rencontres répétables conservent les cibles de quête et les personnages uniques dans leurs propres missions.</p>
+        {Object.values(ENDGAME_CAPTURE_SOURCES_V2).filter(source => source.admissible).map(source => <button key={source.captive} type="button"
+          data-reserve-intake-start-v1={source.captive === 'cryostalker' ? 'origin' : undefined} data-reserve-intake-start-v2={source.captive}
+          disabled={disabled || !captiveAvailableV218(source.captive, ctx) || Boolean(s?.captureIntakeV1?.active || s?.captureIntakeV1?.pending || intake?.issue)}
+          title={!captiveAvailableV218(source.captive, ctx) ? `Chasse d’abord sur ${source.origin}.` : undefined}
+          onClick={() => send({ type: "capture-start", captive: source.captive, intakeRules: "reserve-v2" })}>
+          Traquer pour la stase · {source.label} · {source.origin}
+        </button>)}
         {s?.captureIntakeV1?.pending && <p>Une prise attend encore son admission. Elle reste à bord pendant cette attente.</p>}
       </div>}
       {onIntakeCommand && <ReserveHuntIntakePanelV1 intake={intake} blocked={disabled} onAdmit={admit} />}
@@ -117,10 +122,10 @@ export default function EndgamePanelV213({ state, ctx, disabled: externalDisable
           <div key={m} className={styles.paths}>
             <button type="button" disabled={disabled || !!s?.capture || !!s?.intrusion || !!s?.arena} onClick={() => send({ type: "hunt-capture", missionId: m })}>
               Traquer au filet · {RESERVE_CAPTIVES_V213[id].hunt.target} ({RESERVE_CAPTIVES_V213[id].origin} · {huntCapturesLeftV221(s, ctx, m)}){onIntakeCommand && m === "ice-cryostalker" ? " · Roche-Voilée" : ""}</button>
-            {onIntakeCommand && m === "ice-cryostalker" && <button type="button" data-reserve-intake-start-v1="mission"
+            {onIntakeCommand && endgameMissionCaptureSourceV2(m) && <button type="button" data-reserve-intake-start-v1={m === 'ice-cryostalker' ? 'mission' : undefined} data-reserve-intake-mission-v2={m}
               disabled={disabled || !!s?.capture || !!s?.intrusion || !!s?.arena || Boolean(s?.captureIntakeV1?.active || s?.captureIntakeV1?.pending || intake?.issue)}
-              onClick={() => send({ type: "hunt-capture", missionId: m, intakeRules: "reserve-v1" })}>
-              Traquer pour la stase · Cryostalker · piste de chasse
+              onClick={() => send({ type: "hunt-capture", missionId: m, intakeRules: "reserve-v2" })}>
+              Traquer pour la stase · {endgameMissionCaptureSourceV2(m)!.label} · piste de chasse
             </button>}
           </div>)}
       </div>}

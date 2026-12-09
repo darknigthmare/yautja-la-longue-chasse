@@ -42,6 +42,9 @@ export function endgameCaptureIntakeSuccessorV1(previousSave: SaveGame, nextSave
   const after = normalizeEndgameV213(nextSave.endgameV213, nextSave.createdAt);
   if (previousSave.endgameV213 != null && !before || !after?.captureIntakeV1) return false;
   const oldLedger = before?.captureIntakeV1, ledger = after.captureIntakeV1;
+  // The format upgrade shares the same permanent sequence and cannot be undone
+  // by a later V1 caller, admission retry or unrelated campaign write.
+  if (oldLedger?.version === 2 && ledger.version !== 2) return false;
   const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
   if (same(oldLedger, ledger)) return !oldLedger?.active || same(before?.capture, after.capture);
   if (ledger.revision !== (oldLedger?.revision ?? 0) + 1 || ledger.lastCommand.expectedRevision !== (oldLedger?.revision ?? 0)) return false;

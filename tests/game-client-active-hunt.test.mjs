@@ -83,7 +83,12 @@ test("GameClient resumes exact normalized configuration without applying a resul
   assert.match(source, /const resumeActiveHunt = useCallback[\s\S]*?setSelectedMission\(mission\)[\s\S]*?setHuntResumePayload/);
   assert.match(source, /resumeSnapshot=\{huntResumePayload\?\.snapshot \?\? null\}/);
   assert.match(source, /resumeRetryCheckpoint=/);
-  assert.match(source, /onPersistHunt=\{persistActiveHunt\}/);
+  assert.match(source, /onPersistHunt=\{persistActiveHuntCheckpoint\}/);
+  const checkpointAdapter = source.match(
+    /const persistActiveHuntCheckpoint = useCallback[\s\S]*?(?=\n\n  const mountArrivalHunt)/,
+  )?.[0];
+  assert.ok(checkpointAdapter);
+  assert.match(checkpointAdapter, /const sidecar = persistActiveHunt\(payload\)/);
   assert.match(source, /onSuspendHunt=\{suspendActiveHunt\}/);
   assert.match(source, /onInvalidateHunt=\{invalidateActiveHuntPersistence\}/);
   assert.match(source, /onResumeFailure=\{rejectActiveHuntResume\}/);

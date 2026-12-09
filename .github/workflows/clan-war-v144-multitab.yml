@@ -54,6 +54,8 @@ jobs:
             /public/game/assets/v136/gauntlets/
             /public/game/assets/v139/rig-gauntlets/
             /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
