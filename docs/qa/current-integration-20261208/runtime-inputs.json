@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 6576,
-  "bytes": 2756490763,
+  "bytes": 2756492535,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -20325,8 +20325,8 @@
     },
     {
       "path": "docs/gameplay/reserve-capture-and-deployment-v2-validation-20261209.md",
-      "bytes": 44850,
-      "sha256": "4fca3eb94b9e03875a7b14e1125c37f6e7a6ef1bbb5f0236edfdba9714ca7511"
+      "bytes": 46602,
+      "sha256": "e12dc4f2aa1847e8132c12a5287353c2ed3dc8a035cc548c9b043e8a88ab7128"
     },
     {
       "path": "docs/gameplay/reserve-capture-coverage-v2-20261209.md",
@@ -32315,8 +32315,8 @@
     },
     {
       "path": "tests/hunt-support-native-v4.test.mjs",
-      "bytes": 29659,
-      "sha256": "21bfecb7bf3e4e5ac7cdf740cc859b61d57fb72cd4a11bfc3d0acaa2acda67dd"
+      "bytes": 29679,
+      "sha256": "d2291a506f54349f11e966dc04516bd07520647e451b8abf0f5069f9fc60b20e"
     },
     {
       "path": "tests/hunt-support-recovery-v2.test.mjs",
