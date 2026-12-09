@@ -6663,6 +6663,151 @@
       ]
     },
     {
+      "id": "arsenal-alpha-sickle-phg",
+      "label": "PHG — faucille Alpha",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "alpha-sickle-phg",
+      "sourceAssetId": "alpha-sickle-phg",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5dd887856cad92e73f7b7918432e81ac06363f57.jpeg"
+      ],
+      "sourceReferenceIds": [
+        "v275-alpha-sickle-phg-reference"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "alpha-sickle-phg",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#ccb794",
+            "secondary": "#3a2a1c",
+            "accent": "#e0d2ba"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-elder-sword-phg",
+      "label": "PHG — Elder Sword",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "elder-sword-phg",
+      "sourceAssetId": "elder-sword-phg",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
+      ],
+      "sourceReferenceIds": [
+        "v275-elder-sword-phg-reference"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "elder-sword-phg",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#757168",
+            "secondary": "#201c18",
+            "accent": "#c8cfc5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-city-wrist-launcher-phg",
+      "label": "City Hunter PHG — Wrist Launcher",
+      "origin": "produced-arsenal",
+      "family": "wrist-cannon",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "city-wrist-launcher-phg",
+      "sourceAssetId": "city-wrist-launcher-phg",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
+      ],
+      "sourceReferenceIds": [
+        "v275-city-wrist-launcher-phg-reference"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "city-wrist-launcher-phg",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#433f36",
+            "secondary": "#12110e",
+            "accent": "#8d8676"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-oni-chain-whip-phg",
+      "label": "Oni PHG — Chain Whip",
+      "origin": "produced-arsenal",
+      "family": "whip",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "oni-chain-whip-phg",
+      "sourceAssetId": "oni-chain-whip-phg",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/4/f/4f73d94b67c64e450a0e7dcaa9fb7f7b04194f8d.jpeg"
+      ],
+      "sourceReferenceIds": [
+        "v275-oni-chain-whip-phg-reference"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "oni-chain-whip-phg",
+          "channel": "reference",
+          "label": "Arme · enroulé",
+          "colors": {
+            "primary": "#292422",
+            "secondary": "#0f0d0c",
+            "accent": "#ede8e6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-feral-crossbolt-gun-phg",
+      "label": "Feral PHG — Crossbolt Gun",
+      "origin": "produced-arsenal",
+      "family": "spear-gun",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "feral-crossbolt-gun-phg",
+      "sourceAssetId": "feral-crossbolt-gun-phg",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg"
+      ],
+      "sourceReferenceIds": [
+        "v275-feral-crossbolt-gun-phg-reference"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "feral-crossbolt-gun-phg",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#282120",
+            "secondary": "#110b08",
+            "accent": "#b89f89"
+          }
+        }
+      ]
+    },
+    {
       "id": "arsenal-accessory-city-plasmacaster-effect",
       "label": "City Hunter — effet de tir du canon",
       "origin": "produced-arsenal",

@@ -846,7 +846,8 @@ def include_phg_arsenal_v275(result, root=ROOT):
                 or receipt.get("boundsAlphaMinimum") != 128 or receipt.get("alphaBounds") != asset.get("bounds")
                 or receipt.get("byteIdenticalToGeneratedSource") is not True):
             raise ValueError(f"Stale PHG V275 generation receipt: {ident}")
-    verify_native_files(payload, root)
+    # Exhaustive PNG coverage is checked after every production lot is merged.
+    # This payload owns only the five additive PHG records.
     combined = {**result}
     for field in ("assets", "entries"):
         previous = unique_by(result[field], "id", "historical PHG " + field)

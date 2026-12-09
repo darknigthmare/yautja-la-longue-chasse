@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "method": "opaque-pixel-weighted-clusters-v2",
-  "sourceCatalogueSha256": "cbec0167628d195f0e7b1550c84c7fd0afa9fb476d32c4b95818d36cc68a3248",
+  "sourceCatalogueSha256": "b469490b5aaf33bc1e6c70921b9f67e6f03128f2c3b966c28035094462551e12",
   "sourceLabelCatalogueSha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",
   "sampler": {
     "path": "scripts/build-yautja-color-library.py",
     "sha256": "89e834d50f8377b213867ac9b000933f8a9bd1f7683accdeb10dab4f582b00a3"
   },
-  "palettes": 237,
-  "modelPaletteCount": 230,
+  "palettes": 242,
+  "modelPaletteCount": 235,
   "accessoryPaletteCount": 7,
-  "sampleCount": 252,
-  "sourceAssetCount": 250,
+  "sampleCount": 257,
+  "sourceAssetCount": 255,
   "samples": [
     {
       "paletteId": "arsenal-ahab-engineer-gun",
@@ -4968,6 +4968,111 @@
       "sourceUrls": [
         "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-emissary-2/",
         "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-alpha-sickle-phg",
+      "sampleId": "alpha-sickle-phg",
+      "modelId": "alpha-sickle-phg",
+      "assetId": "alpha-sickle-phg",
+      "path": "/assets/produced-arsenal/alpha-sickle-phg.png",
+      "sha256": "4212f0844acf0fd3c3d36eb62503f03ed8c67df745ad8c3bf65aebd2d4f9168c",
+      "bytes": 1092594,
+      "width": 1942,
+      "height": 809,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "v275-alpha-sickle-phg-reference"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/5/5dd887856cad92e73f7b7918432e81ac06363f57.jpeg"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-elder-sword-phg",
+      "sampleId": "elder-sword-phg",
+      "modelId": "elder-sword-phg",
+      "assetId": "elder-sword-phg",
+      "path": "/assets/produced-arsenal/elder-sword-phg.png",
+      "sha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+      "bytes": 746180,
+      "width": 2172,
+      "height": 724,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "v275-elder-sword-phg-reference"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-city-wrist-launcher-phg",
+      "sampleId": "city-wrist-launcher-phg",
+      "modelId": "city-wrist-launcher-phg",
+      "assetId": "city-wrist-launcher-phg",
+      "path": "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "bytes": 1755081,
+      "width": 1774,
+      "height": 887,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "v275-city-wrist-launcher-phg-reference"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-oni-chain-whip-phg",
+      "sampleId": "oni-chain-whip-phg",
+      "modelId": "oni-chain-whip-phg",
+      "assetId": "oni-chain-whip-phg",
+      "path": "/assets/produced-arsenal/oni-chain-whip-phg.png",
+      "sha256": "ae9f7910084fe926cd04f937c1525526b81d308f6e709750245e07bbfdc5a323",
+      "bytes": 1467672,
+      "width": 2172,
+      "height": 724,
+      "role": "main",
+      "state": "coiled",
+      "referenceIds": [
+        "v275-oni-chain-whip-phg-reference"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/4/f/4f73d94b67c64e450a0e7dcaa9fb7f7b04194f8d.jpeg"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-feral-crossbolt-gun-phg",
+      "sampleId": "feral-crossbolt-gun-phg",
+      "modelId": "feral-crossbolt-gun-phg",
+      "assetId": "feral-crossbolt-gun-phg",
+      "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "sha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "bytes": 1059562,
+      "width": 2172,
+      "height": 724,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "v275-feral-crossbolt-gun-phg-reference"
+      ],
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg"
       ],
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"

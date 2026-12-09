@@ -154,3 +154,51 @@ test("arsenal CI retains all five PHG V275 PNGs and their additive production so
     assert.deepEqual(uncoveredInputs(inputs, patterns), [], `PHG V275 changes omitted from CI trigger ${index + 1}`);
   }
 });
+
+
+test("PHG source composition preserves historical records before exhaustive PNG validation", () => {
+  const script = String.raw`
+import copy, importlib.util, json, shutil, sys, tempfile
+from pathlib import Path
+root = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location("produced_arsenal", root / "scripts/build-produced-arsenal-manifest.py")
+builder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(builder)
+owner = Path("production/phg-mimicry-arsenal-20261209/art")
+installed = json.loads((root / "app/game/data/producedArsenal.json").read_text())
+payload = json.loads((root / owner / "compiled-arsenal.json").read_text())
+new_ids = {row["id"] for row in payload["assets"]}
+historical = copy.deepcopy(installed)
+for field in ("assets", "entries"):
+    historical[field] = [row for row in historical[field] if row["id"] not in new_ids]
+before = copy.deepcopy(historical)
+with tempfile.TemporaryDirectory(prefix="phg-arsenal-composition-") as temporary:
+    fixture = Path(temporary)
+    (fixture / owner).mkdir(parents=True)
+    for name in ("compiled-arsenal.json", "generation-review.json"):
+        shutil.copyfile(root / owner / name, fixture / owner / name)
+    catalogue_path = fixture / "app/game/data/producedArsenal.json"
+    catalogue_path.parent.mkdir(parents=True)
+    catalogue_path.write_text(json.dumps(installed))
+    native = fixture / "public/assets/produced-arsenal"
+    native.mkdir(parents=True)
+    # The complete folder contains earlier lots too. A lot-level check must not
+    # mistake their presence for unregistered files or erase their records.
+    (native / (historical["assets"][0]["id"] + ".png")).write_bytes(b"historical-fixture")
+    for asset in payload["assets"]:
+        shutil.copyfile(root / "public" / asset["src"].lstrip("/"), native / (asset["id"] + ".png"))
+    combined = builder.include_phg_arsenal_v275(historical, fixture)
+    assert combined == installed, "The additive source must retain every installed record and its order"
+    assert historical == before, "Composition must not mutate any historical row"
+    # Full coverage remains strict at the completed-catalogue boundary. This
+    # deliberately partial fixture must still be rejected by that final check.
+    try:
+        builder.verify_native_files(combined, fixture)
+    except ValueError as error:
+        assert "PNG coverage mismatch" in str(error)
+    else:
+        raise AssertionError("Final native coverage must reject missing historical PNGs")
+`;
+  const result = spawnSync("python3", ["-c", script, root], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
