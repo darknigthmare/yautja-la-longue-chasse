@@ -9,12 +9,13 @@ import http from "node:http";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import ts from "typescript";
-import { build } from "esbuild";
+import { build, stop as stopBundler } from "esbuild";
 import { chromium } from "playwright-core";
 import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
+import { gameClientCaptureWriteSourceV1 } from "../tests/helpers/game-client-capture-write-v1.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const output = path.join(root, "outputs/qa-culture-v20-20261206/leader/browser");
+const output = path.resolve(root, process.env.YAUTJA_CULTURE_LEADER_OUTPUT ?? "outputs/qa-culture-v20-20261206/leader/browser");
 const hash = value => createHash("sha256").update(value).digest("hex");
 const gameClient = await fs.readFile(path.join(root, "app/game/GameClient.tsx"), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", gameClient, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -56,13 +57,18 @@ seed = saves.normalizeSave({ ...seed, clanLeaderV212: leader });
 assert.equal(seed.profile.rankId, "elder");
 
 const entrySource = `
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 import { createRoot } from 'react-dom/client';
 import ClanLeaderPanel from './app/game/ClanLeaderPanelV212';
 import { actClanLeaderV212 } from './app/game/systems/clanLeaderV212';
 import { getChronicleRank } from './app/game/systems/clanChronicle';
 import { isExplorationMission } from './app/game/systems/explorationProgress';
 import { tribunalBlocksChroniclePromotionV147 } from './app/game/systems/honorTribunalV147';
+import { confirmedMainlineYearV1 } from './app/game/systems/galacticChronologyV1';
+import { historicalDepartureOnArrivalV1 } from './app/game/systems/historicalDepartureV1';
+import { temporalDepartureWarningV1, temporalDeparturePreflightBlockV1, temporalHistoricalSaveIntegrityV1,
+  temporalConsentMatchesV1, temporalWarningFingerprintV1 } from './app/game/systems/temporalDepartureWarningV1';
+import { inspectSpaceRoutesV159 } from './app/game/systems/spaceRoutesV159';
 import { loadSaveWithStatus, writeSaveWithStatus as durableWrite, replaceSaveWithStatus,
   reconcileSaveWrite as durableReconcile } from './app/game/save';
 const seed = ${JSON.stringify(seed)};
@@ -93,6 +99,9 @@ function Fixture() {
   const [failure, setSaveFailure] = useState(null), [notice, setToast] = useState('');
   const sessionAliveRef = useRef(true), activeHuntSessionRef = useRef(null), pendingSocialWriteRef = useRef(null);
   const pendingTrophyCommitRef = useRef(null), pendingTerminalRunRef = useRef(null);
+  const pendingTemporalRouteRefV1 = useRef(null), pendingTemporalProgressionRefV1 = useRef(null);
+  const [, setPendingTemporalProgressionV1] = useState(null);
+  ${gameClientCaptureWriteSourceV1}
   // The chronicle is the admitted screen; no active hunt, overlay or archive transfer.
   const entry = { ownerCreatedAt: initial.createdAt }, screen = 'clan-chronicle', gameFocusedV89 = true;
   const settingsOpen = false, archiveTransferBusy = false, archiveRecoveryIssue = null, campaignSaveBusy = false, resumableHunt = null;
@@ -128,8 +137,9 @@ createRoot(document.getElementById('root')).render(<Fixture/>);
 const bundle = await build({external:['/game/*'], absWorkingDir: root, stdin: { contents: entrySource, resolveDir: root, loader: "tsx", sourcefile: "culture-leader-v20-fixture.tsx" },
   outfile: "culture-leader-v20.js", bundle: true, write: false, metafile: true, format: "esm", platform: "browser", jsx: "automatic",
   define: { "process.env.NODE_ENV": '"development"' }, logLevel: "silent" });
+await stopBundler();
 const sourceFiles = [...new Set([...Object.keys(bundle.metafile.inputs).filter(file => !file.startsWith("node_modules/") && file !== "culture-leader-v20-fixture.tsx"),
-  "app/game/GameClient.tsx", "tests/helpers/homeworld-scene-ssr-v78.mjs", "scripts/qa-culture-leader-v20-20261206.mjs"])].sort();
+  "app/game/GameClient.tsx", "tests/helpers/game-client-capture-write-v1.mjs", "tests/helpers/homeworld-scene-ssr-v78.mjs", "scripts/qa-culture-leader-v20-20261206.mjs"])].sort();
 const hashes = () => Promise.all(sourceFiles.map(async file => [file, hash(await fs.readFile(path.resolve(root, file)))])).then(Object.fromEntries);
 const report = { scope: "Real ClanLeaderPanel/EarthDuelScene; extracted GameClient context, availability, command and persistSocialProgress callbacks; actual writer/reconciliation/reader. GameClient navigation is not mounted.",
   fixtures: "Elder eligibility, initial honor, subsequent honor changes and admitted chronicle screen are prepared. Three written hives are played with real reducers. No tribunal judgment or earning of the regained honor is claimed.",
@@ -151,7 +161,13 @@ const server = http.createServer((req, res) => {
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 let browser;
 try {
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || "/tmp/chromium", headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const shared = await fs.statfs("/dev/shm").catch(() => null);
+  const sharedAvailableBytes = shared ? shared.bavail * shared.bsize : null;
+  const useSharedMemory = sharedAvailableBytes !== null && sharedAvailableBytes >= 256 * 1024 * 1024;
+  report.sharedMemory = { mode: useSharedMemory ? "dev-shm" : "temporary-directory", availableBytesAtLaunch: sharedAvailableBytes };
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || "/tmp/chromium", headless: true,
+    ...(useSharedMemory ? { ignoreDefaultArgs: ["--disable-dev-shm-usage"] } : {}),
+    args: ["--no-sandbox", ...(useSharedMemory ? [] : ["--disable-dev-shm-usage"])] });
   report.browserVersion = browser.version();
   const url = "http://127.0.0.1:" + server.address().port;
   for (const width of [1100, 390]) {

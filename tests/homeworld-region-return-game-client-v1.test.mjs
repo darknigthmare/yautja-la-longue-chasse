@@ -16,18 +16,30 @@ const campaign = qa.load("app/game/systems/homeworldCampaignActsV1.ts");
 const chronology = qa.load("app/game/systems/galacticChronologyV1.ts");
 const source = fs.readFileSync("app/game/GameClient.tsx", "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-function callback(name, environment) {
+function clientDeclaration(name) {
   let declaration;
   const visit = node => {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node;
+    if (ts.isVariableDeclaration(node) && (node.name.getText(ast) === name ||
+        ts.isArrayBindingPattern(node.name) && node.name.elements.some(element =>
+          ts.isBindingElement(element) && element.name.getText(ast) === name))) declaration = node;
     else ts.forEachChild(node, visit);
   };
   visit(ast);
   assert.ok(declaration, `actual ${name} callback exists`);
-  const compiled = ts.transpileModule(`return (${declaration.initializer.arguments[0].getText(ast)});`,
+  return declaration;
+}
+function actualValue(node, environment) {
+  const compiled = ts.transpileModule(`return (${node.getText(ast)});`,
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } });
   return new Function(...Object.keys(environment), compiled.outputText)(...Object.values(environment));
 }
+function callback(name, environment) {
+  return actualValue(clientDeclaration(name).initializer.arguments[0], environment);
+}
+const captureChangeFunction = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "reserveIntakeStateChangedV1");
+assert.ok(captureChangeFunction, "the actual capture-ledger change detector exists");
+const captureRefInitializer = clientDeclaration("reserveCapturePendingUpdateRefV1").initializer;
+const captureStateInitializer = clientDeclaration("reserveCaptureWritePendingV1").initializer;
 const OWNER = "2026-12-09T08:00:00.000Z";
 const FIRST_AT = "2026-12-09T09:00:00.000Z";
 const RETRY_AT = "2026-12-09T10:00:00.000Z";
@@ -87,6 +99,23 @@ function client(initial = saves.defaultSave(OWNER), regionId = REGION, campaignS
     setToast: message => toasts.push(message),
     setRegionHuntV1: value => { closed.push(value); env.regionHuntV1 = value; },
   };
+  // Only React hook storage is supplied here; the capture lock and change
+  // detector execute the actual GameClient declarations and callback.
+  let renderedCapturePending;
+  const captureHooks = {
+    useRef: current => ({ current }),
+    useState(initialValue) {
+      renderedCapturePending = initialValue;
+      return [initialValue, next => {
+        renderedCapturePending = typeof next === "function" ? next(renderedCapturePending) : next;
+      }];
+    },
+  };
+  env.reserveCapturePendingUpdateRefV1 = actualValue(captureRefInitializer, captureHooks);
+  [, env.setReserveCaptureWritePendingV1] = actualValue(captureStateInitializer, captureHooks);
+  Object.defineProperty(env, "reserveCaptureWritePendingV1", { enumerable: true, get: () => renderedCapturePending });
+  env.reserveIntakeStateChangedV1 = actualValue(captureChangeFunction, {});
+  env.trackReserveCaptureWriteV1 = callback("trackReserveCaptureWriteV1", env);
   env.persistSocialProgress = callback("persistSocialProgress", env);
   return { env, clock, disk, bytes, writes, saveFailures, published, closed, toasts,
     complete: callback("completeRegionHuntV1", env),

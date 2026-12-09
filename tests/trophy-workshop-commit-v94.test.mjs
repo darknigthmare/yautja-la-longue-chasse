@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
+import { attachGameClientCaptureWriteV1 } from './helpers/game-client-capture-write-v1.mjs';
 const bundled = await build({stdin: {contents: `
 export * from './app/game/systems/trophyWorkshopCommitV94';
 export * from './app/game/save';
@@ -115,7 +116,7 @@ const rescueHelpers=runInNewContext(ts.transpileModule(`${nativeFunction('rescue
  {compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText,rescueDependencies);
 for(const name of ['persist','persistNursery','persistSocialProgress','go','launchMission','resetProgress','confirmCompleteImport','confirmImport','saveManagedCheckpoint','returnToMainMenu','persistExplorationProgress','completeMission','exportComplete','readArchiveFile','openPit','openMap','openStationScreen','openHomeworldService'])test(`actual ${name} cannot discard or overwrite an unconfirmed rite`,async()=>{
  const messages=[],pending={current:{}};
- const env={...rescueDependencies,...rescueHelpers,pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:a.defaultSave(owner)},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)};
+ const env=attachGameClientCaptureWriteV1({...rescueDependencies,...rescueHelpers,pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:a.defaultSave(owner)},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)});
  // These callbacks check campaign access before they reach the rite guard.
  env.blackGodStatusV162 = a.blackGodStatusV162;
  env.tribunalAccessV147 = a.tribunalAccessV147;
@@ -144,7 +145,7 @@ test('checkpoint and title import affordances explain that a trophy receipt bloc
  const visit=node=>{if(ts.isVariableDeclaration(node)&&node.name.getText(tree)==='checkpointBlockedReason')initializer=node.initializer;ts.forEachChild(node,visit);};
  visit(tree);assert.ok(initializer,'the actual checkpoint explanation exists');
  const code=ts.transpileModule(`(${initializer.getText(tree)})`,{compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText;
- const reason=changes=>runInNewContext(code,{screen:'trophies',badlandsNativePlayingV1:false,pendingTrophyCommit:null,pendingHuntResult:null,saveFailure:null,...changes});
+ const reason=changes=>runInNewContext(code,attachGameClientCaptureWriteV1({screen:'trophies',badlandsNativePlayingV1:false,pendingTrophyCommit:null,pendingHuntResult:null,saveFailure:null,...changes}));
  assert.equal(reason({pendingTrophyCommit:{}}),'Un rite attend sa sauvegarde : réessayez ou exportez son résultat avant de quitter.');
  assert.equal(reason({}),null,'no pending rite or other active guard leaves checkpoints available');
  assert.match(reason({screen:'badlands-native',badlandsNativePlayingV1:true,pendingTrophyCommit:{}}),/rapport de la sortie Badlands/,

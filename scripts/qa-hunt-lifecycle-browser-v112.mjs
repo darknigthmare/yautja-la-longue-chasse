@@ -14,10 +14,13 @@ import ts from 'typescript';
 import sharp from 'sharp';
 import {chromium} from 'playwright-core';
 import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
+import {gameClientCaptureWriteSourceV1} from '../tests/helpers/game-client-capture-write-v1.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=path.resolve(root,process.env.YAUTJA_HUNT_LIFECYCLE_OUTPUT??'outputs/qa-hunt-lifecycle-v112');
 await fs.mkdir(out,{recursive:true});
 const native=createPinnedNativePublicServerV94({root});
-const runtimeSourceSha256={};
+const runtimeSourceSha256={
+ 'tests/helpers/game-client-capture-write-v1.mjs':createHash('sha256').update(await fs.readFile(path.join(root,'tests/helpers/game-client-capture-write-v1.mjs'))).digest('hex'),
+};
 function extractCallback(ast,name){
  let expression;
  const visit=node=>{if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name){
@@ -207,6 +210,9 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'const screen="trophies",settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false;\n'+
     'const pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null},pendingTerminalWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},missionSettlementRef={current:false};\n'+
     'const pendingTemporalProgressionRefV1={current:null},setPendingTemporalProgressionV1=value=>{pendingTemporalProgressionRefV1.current=value;};\n'+
+    'const useRef=current=>({current}),useCallback=callback=>callback;\n'+
+    'const useState=initialValue=>{let value=initialValue;return [value,next=>{value=typeof next==="function"?next(value):next;}];};\n'+
+    gameClientCaptureWriteSourceV1+'\n'+
     '// Fixture admits one owned encounter; no whole-GameClient session claim.\n'+
     'const checkHuntSessionForSettlement=()=>sessionAliveRef.current&&activeHuntSessionRef.current!==null,isExplorationMission=()=>false,reconcileHuntWrite=()=>null,explorationWriteFailure=()=>null;\n'+
     'const setPendingHuntResult=value=>{window.__huntLifecycleV112.pendingResult=value;},setHuntResumePayload=()=>{},setHuntRuntimeSave=()=>{},setResumableHunt=()=>{},setLastRewardSummary=()=>{},setSelectedMission=()=>{},playSound=()=>{};\n'+

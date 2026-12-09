@@ -8,6 +8,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import {build} from "esbuild";
 import {Linter} from "eslint";
+import {attachGameClientCaptureWriteV1,gameClientCaptureWriteSourceV1} from "./helpers/game-client-capture-write-v1.mjs";
 const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";export {huntCargoWasExtractedV1} from "./app/game/systems/huntRetreatV1";
 export {confirmedMainlineYearV1} from "./app/game/systems/galacticChronologyV1";
 export {historicalDepartureOnArrivalV1} from "./app/game/systems/historicalDepartureV1";
@@ -42,7 +43,7 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   const root=fileURLToPath(new URL("../",import.meta.url));
   const runtimeSourceSha256={};
   const load=vm.runInNewContext(`(()=>{${extractor.getText(harnessAst)};return ${loaders[0].getText(harnessAst)};})()`,
-    {assert,ts,path,root,fs:{readFile},createHash,runtimeSourceSha256});
+    {assert,ts,path,root,fs:{readFile},createHash,runtimeSourceSha256,gameClientCaptureWriteSourceV1});
   const generated=await load({path:"hunt-lifecycle-callbacks-v112"});
   assert.equal(runtimeSourceSha256["app/game/GameClient.tsx"],createHash("sha256").update(source).digest("hex"),
     "The harness diagnostic fingerprints the actual GameClient source it extracts");
@@ -163,6 +164,7 @@ function recoveryHarness(){
     writeSaveWithStatus(next){writes.push(next);return {save:next,persisted:confirm,failure:confirm?null:"write-failed"};},
     isExplorationMission:()=>false,reconcileHuntWrite:()=>null,explorationWriteFailure:()=>assert.fail("no active hunt"),
   };
+  attachGameClientCaptureWriteV1(bindings);
   bindings.persistSocialProgress=callback("persistSocialProgress",bindings);
   const handler=callback("performConservationActionV112",bindings);
   return {handler,saveRef,pendingSocialWriteRef,writes,toasts,reactSaves,setConfirm:x=>{confirm=x;},reconciles:()=>reconciles};

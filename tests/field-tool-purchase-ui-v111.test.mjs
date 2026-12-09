@@ -3,6 +3,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import {attachGameClientCaptureWriteV1} from "./helpers/game-client-capture-write-v1.mjs";
 import {homeworldQaModelV64} from "../scripts/homeworld-qa-model-v64.mjs";
 const {confirmedMainlineYearV1} = homeworldQaModelV64(process.cwd(), ["galacticChronologyV1.ts"]);
 import {purchaseFieldToolV111} from "../app/game/systems/fieldToolsV111.ts";
@@ -86,7 +87,7 @@ function persistenceHarness() {
   const sessionAliveRef={current:true},pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null};
   const activeHuntSessionRef={current:null},writes=[],toasts=[],reactSaves=[],failures=[],sounds=[];
   let confirmWrite=false,reconcileStatus="confirmed";
-  const persist=callback("persistSocialProgress",{
+  const persist=callback("persistSocialProgress",attachGameClientCaptureWriteV1({
     confirmedMainlineYearV1,saveRef,pendingSocialWriteRef,sessionAliveRef,pendingTrophyCommitRef,pendingTerminalRunRef,activeHuntSessionRef,
     setToast:value=>toasts.push(value),setSaveFailure:value=>failures.push(value),setSave:value=>reactSaves.push(value),
     reconcileSaveWrite(attempt,owner) {
@@ -99,7 +100,7 @@ function persistenceHarness() {
     },
     isExplorationMission:()=>false,reconcileHuntWrite:()=>null,
     explorationWriteFailure:()=>assert.fail("no active exploration was provided"),
-  });
+  }));
   const handler=callback("purchasePermanentFieldTool",{
     saveRef,purchaseFieldToolV111,persistSocialProgress:persist,setToast:value=>toasts.push(value),playSound:value=>sounds.push(value),
   });

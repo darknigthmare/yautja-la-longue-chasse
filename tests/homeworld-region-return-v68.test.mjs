@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import ts from 'typescript';
 import { build } from 'esbuild';
+import { attachGameClientCaptureWriteV1 } from './helpers/game-client-capture-write-v1.mjs';
 
 const bundle = await build({ stdin: { contents: `
 export { confirmedMainlineYearV1 } from './app/game/systems/galacticChronologyV1';
@@ -76,6 +77,7 @@ function fixture() {
     writeSaveWithStatus(save) { const result = api.writeSaveWithStatus(save, storage, key); writes.push(result); return result; },
     reconcileSaveWrite(attempt, owner) { return api.reconcileSaveWrite(attempt, owner, storage, key); },
   };
+  attachGameClientCaptureWriteV1(root);
   for (const name of ['persist', 'persistSocialProgress', 'commitHomeworldRegionV68', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'reachCityHomeworldRegionV68']) root[name] = callback('GameClient.tsx', name, root);
   assert.equal(root.openHomeworldRegionV68('ash-marches'), true);
   const walking = structuredClone(root.saveRef.current.homeworldRegionV68);

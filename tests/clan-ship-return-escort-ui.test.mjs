@@ -5,6 +5,7 @@ import ts from 'typescript';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { qa, escort, motion, docking, saves, clone, fixture, started, medicalApproach, medical, located, act, action, point, walk, settle } from './helpers/clan-ship-return-escort-fixture.mjs';
+import { attachGameClientCaptureWriteV1 } from './helpers/game-client-capture-write-v1.mjs';
 
 // Real components in SSR and real GameClient callbacks/persistence below.
 // Hydration, movement inputs and pixels are covered by the separate browser recipe.
@@ -122,6 +123,7 @@ function client(initial) {
     reconcileSaveWrite: (attempt, owner) => saves.reconcileSaveWrite(attempt, owner, disk),
     setSaveFailure: value => { state.failure = value; }, setSave: save => state.published.push(save), setToast: value => state.toasts.push(value),
   };
+  attachGameClientCaptureWriteV1(env);
   env.persistSocialProgress = callback('persistSocialProgress', env);
   return { env, state, disk, values, run: (command, observation) => callback('commitClanShipReturnEscort', env)(action(env.saveRef.current, command), observation),
     retry: () => callback('retryClanShipReturnEscort', env)() };

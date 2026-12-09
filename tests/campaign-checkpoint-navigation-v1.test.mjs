@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
+import { attachGameClientCaptureWriteV1 } from "./helpers/game-client-capture-write-v1.mjs";
 
 // Execute the actual owning callbacks and JSX admission expressions. Only the
 // asynchronous checkpoint writer, React setters and clinical boundary are
@@ -43,7 +44,7 @@ function client(overrides = {}) {
   const catalog = { slots: [{ id: "owned-slot", status: "ready", ownerCreatedAt: owner, revision: 7 }] };
   const pending = [], writes = [], messages = [], busyTransitions = [];
   let checkpointKind = null, legacyBusy = false, clinicalCalls = 0;
-  const environment = {
+  const environment = attachGameClientCaptureWriteV1({
     screen: "deck", badlandsNativePlayingV1: false,
     pendingTrophyCommitRef: { current: null }, sessionAliveRef: { current: true }, hydrated: true,
     campaignOperationRef: { current: false }, archiveTransferBusy: false, pendingHuntResult: null,
@@ -69,7 +70,7 @@ function client(overrides = {}) {
     playerProstheticsSavePatchV1: () => null,
     persistSocialProgress: () => assert.fail("A clinical write must not run while a checkpoint owns the transaction"),
     ...overrides,
-  };
+  });
   Object.defineProperties(environment, {
     campaignCheckpointKind: { enumerable: true, get: () => checkpointKind },
     campaignSaveBusy: { enumerable: true, get: () => {

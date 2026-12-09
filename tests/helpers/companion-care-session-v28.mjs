@@ -10,18 +10,22 @@ import ts from 'typescript';
 // storage I/O are supplied by the harness. This is not a browser or hydration test.
 const root = process.cwd(), filename = path.join(root, 'app/game/GameClient.tsx');
 const source = ts.createSourceFile(filename, fs.readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const callbackNames = ['persistSocialProgress', 'commitCompanionResidence', 'companionBriefingActiveV29',
+const callbackNames = ['trackReserveCaptureWriteV1', 'persistSocialProgress', 'commitCompanionResidence', 'companionBriefingActiveV29',
   'recruitExpeditionHunter', 'assignExpeditionHunter', 'reserveExpeditionHunter', 'go',
   'commitClanShipAction',
   'visitCompanionDestinationV29', 'visitCompanionCareV28', 'visitCompanionPreparationV29'];
-const declarations = new Map(), referenced = new Set();
+const declarations = new Map(), captureDeclarations = new Map(), referenced = new Set();
+const captureBindingNames = ['reserveCapturePendingUpdateRefV1', 'reserveCaptureWritePendingV1'];
 function recordIdentifiers(node) {
   if (ts.isIdentifier(node)) referenced.add(node.text);
   ts.forEachChild(node, recordIdentifiers);
 }
 const nativeHelpers = source.statements.filter(statement => ts.isFunctionDeclaration(statement)
-  && statement.name?.text === 'rescueRecoveryOwnsSceneR1EH');
-assert.equal(nativeHelpers.length, 1, 'the native recovery scene guard must exist exactly once');
+  && ['rescueRecoveryOwnsSceneR1EH', 'reserveIntakeStateChangedV1'].includes(statement.name?.text));
+assert.equal(nativeHelpers.filter(statement => statement.name.text === 'rescueRecoveryOwnsSceneR1EH').length, 1,
+  'the native recovery scene guard must exist exactly once');
+assert.equal(nativeHelpers.filter(statement => statement.name.text === 'reserveIntakeStateChangedV1').length, 1,
+  'the native capture-ledger change detector must exist exactly once');
 nativeHelpers.forEach(recordIdentifiers);
 function visit(node) {
   if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && callbackNames.includes(node.name.text)) {
@@ -29,14 +33,26 @@ function visit(node) {
     declarations.set(node.name.text, node.getText(source));
     recordIdentifiers(node);
   }
+  if (ts.isVariableDeclaration(node)) {
+    for (const name of captureBindingNames) {
+      if (node.name.getText(source) === name || ts.isArrayBindingPattern(node.name) && node.name.elements.some(element =>
+          ts.isBindingElement(element) && element.name.getText(source) === name)) {
+        assert.equal(captureDeclarations.has(name), false, `ambiguous native capture binding ${name}`);
+        captureDeclarations.set(name, node.getText(source));
+        recordIdentifiers(node);
+      }
+    }
+  }
   ts.forEachChild(node, visit);
 }
 visit(source);
 assert.equal(declarations.size, callbackNames.length, 'all native callbacks must exist');
+assert.equal(captureDeclarations.size, captureBindingNames.length, 'all native capture hook bindings must exist');
 const imports = source.statements.filter(ts.isImportDeclaration).flatMap(statement => {
   const clause = statement.importClause;
   if (!clause?.namedBindings || !ts.isNamedImports(clause.namedBindings)) return [];
-  const selected = clause.namedBindings.elements.filter(element => referenced.has(element.name.text) && element.name.text !== 'useCallback');
+  const selected = clause.namedBindings.elements.filter(element => referenced.has(element.name.text)
+    && !['useCallback', 'useRef', 'useState'].includes(element.name.text));
   if (!selected.length) return [];
   const specifier = statement.moduleSpecifier.text;
   return [`import ${clause.isTypeOnly ? 'type ' : ''}{${selected.map(element => element.getText(source)).join(',')}} from ${JSON.stringify(
@@ -44,6 +60,7 @@ const imports = source.statements.filter(ts.isImportDeclaration).flatMap(stateme
 });
 const closure = [
   'sessionAliveRef', 'saveRef', 'pendingTrophyCommitRef', 'pendingTerminalRunRef', 'pendingSocialWriteRef',
+  'reserveCapturePendingUpdateRefV1', 'reserveCaptureWritePendingV1', 'setReserveCaptureWritePendingV1',
   'pendingTemporalRouteRefV1', 'pendingTemporalProgressionRefV1', 'activeHuntSessionRef',
   'setToast', 'setSaveFailure', 'setSave', 'setPendingTemporalProgressionV1', 'reconcileHuntWrite',
   'entry', 'screen', 'badlandsNativePlayingV1', 'gameFocusedV89', 'settingsOpen', 'archiveTransferBusy', 'archiveRecoveryIssue',
@@ -52,6 +69,20 @@ const closure = [
 ];
 const compiled = await build({ stdin: { contents: `${imports.join('\n')}
 ${nativeHelpers.map(statement => statement.getText(source)).join('\n')}
+export function createCaptureWriteBindings() {
+  let renderedCapturePending;
+  const useRef = current => ({ current });
+  const useState = initialValue => {
+    renderedCapturePending = initialValue;
+    return [initialValue, next => {
+      renderedCapturePending = typeof next === 'function' ? next(renderedCapturePending) : next;
+    }];
+  };
+  ${captureBindingNames.map(name => `const ${captureDeclarations.get(name)};`).join('\n')}
+  return {reserveCapturePendingUpdateRefV1, setReserveCaptureWritePendingV1,
+    get reserveCaptureWritePendingV1() { return renderedCapturePending; },
+    set reserveCaptureWritePendingV1(next) { setReserveCaptureWritePendingV1(next); }};
+}
 export function attachNativeCallbacks(bindings) {
   const {${closure.join(',')}} = bindings;
   const useCallback = callback => callback;
@@ -178,7 +209,7 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
   const fleetWritten = api.progression.writeShipProgressionWithStatus(fleet, loaded.save, storage);
   assert.equal(fleetWritten.persisted, true, fleetWritten.failure);
   writes.length = 0;
-  const bindings = {
+  const bindings = Object.assign(api.createCaptureWriteBindings(), {
     sessionAliveRef: { current: true }, saveRef: { current: loaded.save },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },
     pendingTemporalRouteRefV1: { current: null }, pendingTemporalProgressionRefV1: { current: null }, activeHuntSessionRef: { current: null },
@@ -191,7 +222,7 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
     warHeroExitReadyRef: { current: true }, setScreen: destination => destinations.push(destination),
     setHubLocation: () => {}, setTrophyTutorialOpen: () => {}, playSound: () => {},
     setSelectedShipId: shipId => selectedShips.push(shipId),
-  };
+  });
   const personalRoom = availability === 'missing' ? 'launch-airlock' : 'medical-bay';
   const point = personalPatient ? api.personal.SHIP_INTERIOR_25D_ROOMS[personalRoom].station.approach
     : api.clan.CLAN_SHIP_INTERIOR_ROOMS[roomId].servicePoint;

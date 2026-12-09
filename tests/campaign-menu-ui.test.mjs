@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
 import ts from 'typescript';
+import { attachGameClientCaptureWriteV1 } from './helpers/game-client-capture-write-v1.mjs';
 const client=fs.readFileSync('app/game/GameClient.tsx','utf8');
 const front=fs.readFileSync('app/game/CampaignFrontEnd.tsx','utf8');
 function callback(source,name,environment){const ast=ts.createSourceFile('component.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let declaration;const visit=node=>{if(ts.isVariableDeclaration(node)&&node.name.getText(ast)===name)declaration=node;else ts.forEachChild(node,visit);};visit(ast);assert(declaration);const text=declaration.initializer.arguments[0].getText(ast);return vm.runInNewContext(ts.transpileModule(`(${text})`,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,environment);}
@@ -25,11 +26,13 @@ test('session tree is unmounted synchronously before an owner-changing transacti
 });
 test('manual checkpoint calls storage with confirmed revision, and stale sessions never call it',async()=>{
  const calls=[];const environment={screen:'homeworld',pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},hydrated:true,campaignOperationRef:{current:false},archiveTransferBusy:false,pendingHuntResult:null,saveFailure:null,campaignCatalog:{slots:[{id:1,status:'ready',ownerCreatedAt:'A',revision:9}]},entry:{slotId:1},saveRef:{current:{createdAt:'A'}},campaignLocation:'homeworld',campaignMenuSceneKey:'homeworld:ash-marches',setCampaignSaveMessage(){},setCampaignCheckpointKind(){},setCampaignCatalog(){},async saveCampaignCheckpoint(id,options){calls.push({id,options});return{ok:false,catalog:{},message:'save-conflict'};}};
+ attachGameClientCaptureWriteV1(environment);
  const save=callback(client,'saveManagedCheckpoint',environment);assert.equal(await save('manual',1,7),false);assert.equal(calls[0].options.expectedRevision,7);assert.equal(calls[0].options.location,'homeworld');assert.equal(calls[0].options.menuSceneKey,'homeworld:ash-marches');environment.sessionAliveRef.current=false;assert.equal(await save('manual',2,9),false);assert.equal(calls.length,1);environment.sessionAliveRef.current=true;const receipt={};environment.pendingTrophyCommitRef.current=receipt;assert.equal(await save('manual',2,9),false);assert.equal(calls.length,1);assert.equal(environment.pendingTrophyCommitRef.current,receipt);
 });
 test('returning to main menu refuses a failed checkpoint and invalidates callbacks before exit',async()=>{
  const order=[];let confirmed=false;
  const environment={screen:'homeworld',warHeroExitReadyRef:{current:true},nurseryPersistenceHealthyRef:{current:false},pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},activeHuntSessionRef:{current:{runId:'A'}},archiveSelectionRef:{current:0},checkpointBlockedReason:null,setCampaignSaveMessage(message){order.push(message);},setSettingsOpen(){},async saveManagedCheckpoint(){return confirmed;},onMainMenu(){assert.equal(environment.sessionAliveRef.current,false);assert.equal(environment.activeHuntSessionRef.current,null);order.push('menu');}};
+ attachGameClientCaptureWriteV1(environment);
  const back=callback(client,'returnToMainMenu',environment);await back();assert.equal(environment.sessionAliveRef.current,true);assert.deepEqual(order,[]);confirmed=true;const receipt={};environment.pendingTrophyCommitRef.current=receipt;await back();assert.match(order.pop(),/Rite non confirmé/);assert.deepEqual(order,[]);assert.equal(environment.sessionAliveRef.current,true);assert.equal(environment.pendingTrophyCommitRef.current,receipt);environment.pendingTrophyCommitRef.current=null;await back();assert.deepEqual(order,['menu']);assert.equal(environment.archiveSelectionRef.current,1);
 });
 
@@ -39,6 +42,7 @@ test('clan-war menu exit keeps its actual hero owner until the live raid allows 
   pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},activeHuntSessionRef:{current:{runId:'owned-raid'}},archiveSelectionRef:{current:0},checkpointBlockedReason:null,
   setToast(message){events.push(['blocked',message]);},setCampaignSaveMessage(){throw Error('No trophy or checkpoint refusal is expected');},setSettingsOpen(){},
   async saveManagedCheckpoint(){events.push(['checkpoint']);return true;},onMainMenu(){events.push(['menu']);}};
+ attachGameClientCaptureWriteV1(environment);
  const back=callback(client,'returnToMainMenu',environment);
  await back();assert.equal(events.length,1);assert.equal(events[0][0],'blocked');assert.match(events[0][1],/raid en pause/);
  assert.equal(environment.sessionAliveRef.current,true);assert.equal(environment.activeHuntSessionRef.current.runId,'owned-raid');assert.equal(environment.archiveSelectionRef.current,0);

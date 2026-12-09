@@ -7,6 +7,7 @@ import { build } from "esbuild";
 import ts from "typescript";
 import { mergeExplorationProgress, isExplorationMission } from "../app/game/systems/explorationProgress.ts";
 import { deliverHarvestV112 } from "../app/game/systems/harvestInventoryV112.ts";
+import { attachGameClientCaptureWriteV1 } from "./helpers/game-client-capture-write-v1.mjs";
 
 const source = await readFile(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -193,6 +194,7 @@ function fixture() {
   environment.selectedMission = environment.MISSIONS.find(item => item.id === MISSION_ID);
   environment.entry = { ownerCreatedAt: environment.save.createdAt };
   environment.saveRef = { current: environment.save };
+  attachGameClientCaptureWriteV1(environment);
   for (const name of ['isJsonObject', 'huntConfiguration', 'normalizeHuntConfiguration', 'explorationWriteFailure', 'rescuePhysicalActivityRefusalR1EE']) environment[name] = namedFunction(name, environment);
   environment.clearHuntSession = callback("clearHuntSession", environment);
   environment.reconcileHuntWrite = callback("reconcileHuntWrite", environment);

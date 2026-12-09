@@ -3,11 +3,13 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { attachGameClientCaptureWriteV1 } from "./helpers/game-client-capture-write-v1.mjs";
 
 const qa = homeworldSceneSsrV78();
 const api = Object.assign({}, ...[
   "clanChronicle", "honorTribunalV147", "homeworldContractsV68", "homeworldRegionsV68",
   "minorArcsV160", "originsV151", "residenceV149", "residenceLifeV150",
+  "galacticChronologyV1", "historicalDepartureV1", "temporalDepartureWarningV1", "spaceRoutesV159",
 ].map(name => qa.load("app/game/systems/" + name + ".ts")), qa.load("app/game/save.ts"));
 
 const source = readFileSync(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
@@ -59,12 +61,15 @@ function fixture(originId) {
     ...api, entry: { ownerCreatedAt: OWNER }, sessionAliveRef: { current: true },
     saveRef: { current: initial.save }, pendingSocialWriteRef: { current: null },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
+    pendingTemporalProgressionRefV1: { current: null },
+    setPendingTemporalProgressionV1: value => { env.pendingTemporalProgressionRefV1.current = value; },
     activeHuntSessionRef: { current: null }, setSaveFailure() {},
     setSave: () => trace.push(["publish"]),
     setToast: message => trace.push(["notice", message]),
     writeSaveWithStatus: save => api.writeSaveWithStatus(save, storage, KEY),
     reconcileSaveWrite: (attempt, owner) => api.reconcileSaveWrite(attempt, owner, storage, KEY),
   };
+  attachGameClientCaptureWriteV1(env);
   for (const name of handlers) {
     assert(bodies.has(name), name);
     env[name] = new Function(...Object.keys(env), bodies.get(name))(...Object.values(env));

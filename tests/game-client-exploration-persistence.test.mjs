@@ -4,6 +4,7 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 import ts from "typescript";
+import { attachGameClientCaptureWriteV1 } from "./helpers/game-client-capture-write-v1.mjs";
 
 const source = await readFile(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -65,7 +66,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     encounterRun: 0, runId: "pilot-run", sequence: 0, startedAt: "2026-08-31T09:01:00.000Z",
     configuration: {}, lastPersisted: null, lastAttempted: null,
   };
-  const environment = {
+  const environment = attachGameClientCaptureWriteV1({
     ...real,
     sessionAliveRef: { current: true },
     pendingTrophyCommitRef: { current: null },
@@ -97,7 +98,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     setHuntRuntimeSave: (save) => observed.runtimeUpdates.push(save),
     setPendingHuntResult() {}, setHuntResumePayload() {}, setResumableHunt() {},
     setSelectedMission() {}, setScreen() {}, setLastResult() {}, setLastRewardSummary() {}, setToast() {}, playSound() {},
-  };
+  });
   for (const name of ["explorationWriteFailure", "reconcileHuntWrite", "clearHuntSession", "checkHuntSessionForSettlement", "persistActiveHunt", "persistExplorationProgress", "persist", "completeMission"]) {
     environment[name] = productionFunction(name, environment);
   }

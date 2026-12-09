@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
+import { attachGameClientCaptureWriteV1 } from './helpers/game-client-capture-write-v1.mjs';
 
 // Production campaign/scout/storage code and the real GameClient callbacks.
 // Only browser storage and React publication are represented by fixtures.
@@ -177,6 +178,7 @@ function client(kind = FALCONER, withSupplies = false) {
     clearActiveHuntSave: options => active.clearActiveHuntSave({ ...options, storage: disk }),
     clearHuntSession: () => assert.fail('managed corruption must offer a choice before any automatic deletion'),
   };
+  attachGameClientCaptureWriteV1(env);
   env.explorationWriteFailure = native('explorationWriteFailure', env);
   env.persistSocialProgress = native('persistSocialProgress', env);
   env.retireArrivalRecovery = native('retireArrivalRecovery', env);

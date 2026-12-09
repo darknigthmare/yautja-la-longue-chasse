@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import ts from "typescript";
 import { build } from "esbuild";
+import { gameClientCaptureWriteSourceV1 } from "./helpers/game-client-capture-write-v1.mjs";
 
 // Execute the actual GameClient owner callbacks in the same realm as their
 // production dependencies. Only React notifications and the unrelated screen
@@ -45,6 +46,13 @@ export { pendingSpaceTravelContactV1 } from "./app/game/systems/spaceTravelBoard
 export { spacePersonalShipV159 } from "./app/game/systems/spaceRoutesV159";
 export { writeCampaign, loadSaveWithStatus, SAVE_STORAGE_KEY };
 export function owner(save, storage, options = {}) {
+  const useRef = current => ({ current });
+  const useCallback = callback => callback;
+  const useState = initial => {
+    let value = initial;
+    return [value, next => { value = typeof next === "function" ? next(value) : next; }];
+  };
+  ${gameClientCaptureWriteSourceV1}
   const saveRef = { current: save };
   const entry = { ownerCreatedAt: options.ownerCreatedAt ?? save.createdAt };
   const sessionAliveRef = { current: options.alive !== false };

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
+import { attachGameClientCaptureWriteV1 } from './helpers/game-client-capture-write-v1.mjs';
 
 // Execute the actual React callbacks and production storage boundary in one
 // realm. Only the browser Storage implementation and React setters are fixtures.
@@ -16,6 +17,11 @@ const docking = qa.load('app/game/systems/clanShipDocking.ts');
 const tribunal = qa.load('app/game/systems/honorTribunalV147.ts');
 const fieldSupply = qa.load('app/game/systems/fieldSupplyV3.ts');
 const fieldCampaign = qa.load('app/game/fieldSupplyCampaignV3.ts');
+const { getChronicleRank } = qa.load('app/game/systems/clanChronicle.ts');
+const { confirmedMainlineYearV1 } = qa.load('app/game/systems/galacticChronologyV1.ts');
+const { historicalDepartureOnArrivalV1 } = qa.load('app/game/systems/historicalDepartureV1.ts');
+const temporal = qa.load('app/game/systems/temporalDepartureWarningV1.ts');
+const { inspectSpaceRoutesV159 } = qa.load('app/game/systems/spaceRoutesV159.ts');
 const source = fs.readFileSync('app/game/GameClient.tsx', 'utf8');
 const ast = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, environment) {
@@ -60,12 +66,15 @@ function client(initial = fixture()) {
   const published = [], toasts = [], blocked = [];
   const env = {
     ...facilities, ...bridge, ...fieldSupply, ...fieldCampaign, equipProducedArsenal: arsenal.equipProducedArsenal,
-    tribunalAccessV147: tribunal.tribunalAccessV147,
+    ...temporal, confirmedMainlineYearV1, historicalDepartureOnArrivalV1, inspectSpaceRoutesV159, getChronicleRank,
+    tribunalAccessV147: tribunal.tribunalAccessV147, tribunalBlocksChroniclePromotionV147: tribunal.tribunalBlocksChroniclePromotionV147,
     saveRef: { current: written.save }, sessionAliveRef: { current: true }, entry: { ownerCreatedAt: OWNER },
     supportServiceDraftRef: { current: null }, screen: 'clan-ship', gameFocusedV89: true,
     settingsOpen: false, trophyWorkshop: null, archiveTransferBusy: false, archiveRecoveryIssue: null,
-    campaignSaveBusy: false, resumableHunt: null, activeHuntSessionRef: { current: null },
+    campaignSaveBusy: false, resumableHunt: null, pendingHuntResult: null, activeHuntSessionRef: { current: null },
     pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null }, pendingSocialWriteRef: { current: null },
+    pendingTemporalProgressionRefV1: { current: null },
+    setPendingTemporalProgressionV1: value => { env.pendingTemporalProgressionRefV1.current = value; },
     isExplorationMission: () => assert.fail('no hunt active'), explorationWriteFailure: () => assert.fail('no hunt write'),
     reconcileHuntWrite: () => assert.fail('no sidecar needed'),
     writeSaveWithStatus: save => saves.writeSaveWithStatus(save, disk),
@@ -73,6 +82,7 @@ function client(initial = fixture()) {
     setSave: save => published.push(save), setSaveFailure: () => {}, setToast: message => toasts.push(message),
     setSupportServiceWriteBlockedV2: value => blocked.push(value),
   };
+  attachGameClientCaptureWriteV1(env);
   env.persistSocialProgress = callback('persistSocialProgress', env);
   env.flushHuntSupportServiceV2 = callback('flushHuntSupportServiceV2', env);
   // Recreate only closures whose dependencies change, just as React does.

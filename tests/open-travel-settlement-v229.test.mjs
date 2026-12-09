@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { attachGameClientCaptureWriteV1 } from "./helpers/game-client-capture-write-v1.mjs";
 
 const qa = homeworldSceneSsrV78();
 const saves = qa.load("app/game/save.ts");
@@ -124,6 +125,7 @@ function fixture(initial = seed()) {
     writeSaveWithStatus(value) { observations.writes++; observations.updates.push(structuredClone(value)); return saves.writeSaveWithStatus(value, disk); },
     reconcileSaveWrite(attempt, owner) { return saves.reconcileSaveWrite(attempt, owner, disk); },
   };
+  attachGameClientCaptureWriteV1(environment);
   for (const name of ["persistSocialProgress", "canCommitOpenTravelV229", "commitHomeworldRegionV68", "openHomeworldRegionV68", "onWildsReportV229"])
     environment[name] = callback(name, environment);
   return { disk, observations, environment, current: () => environment.saveRef.current };
