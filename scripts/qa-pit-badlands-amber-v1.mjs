@@ -32,6 +32,15 @@ try {
   const native = readFileSync(path.join(root, "public", assetPath));
   assert.equal(digest(native), declaration.sha256);
   report.asset = { path: assetPath, bytes: native.length, sha256: digest(native), status: declaration.status };
+  const crystalPath = "/game/badlands-expansion-20261209/amber-stalactite.png";
+  const crystalDeclarationPath = "dlc/predator-badlands/runtime/expansion-sprites-20261209.json";
+  const crystalDeclaration = JSON.parse(readFileSync(path.join(root, crystalDeclarationPath), "utf8")).sprites.find(item => item.path === crystalPath);
+  assert.ok(crystalDeclaration, "The exact crystal required by the arena bank must be declared");
+  assert.equal(crystalDeclaration.status, "generated-review-pending");
+  const crystal = readFileSync(path.join(root, "public", crystalPath));
+  assert.equal(crystal.length, crystalDeclaration.bytes);
+  assert.equal(digest(crystal), crystalDeclaration.sha256);
+  report.requiredAssets = [report.asset, { path: crystalPath, bytes: crystal.length, sha256: digest(crystal), status: crystalDeclaration.status }];
   const fixture = "tests/browser/pit-badlands-preview-v1.fixture.tsx";
   const bundle = await build({ absWorkingDir: root, entryPoints: [fixture], bundle: true, write: false, outdir: "out",
     jsx: "automatic", platform: "browser", target: "es2022", metafile: true,
@@ -40,7 +49,7 @@ try {
   const js = bundle.outputFiles.find(file => file.path.endsWith(".js"));
   const css = bundle.outputFiles.find(file => file.path.endsWith(".css"));
   assert.ok(js && css);
-  const sourcePaths = [...new Set(["scripts/qa-pit-badlands-amber-v1.mjs", declarationPath,
+  const sourcePaths = [...new Set(["scripts/qa-pit-badlands-amber-v1.mjs", declarationPath, crystalDeclarationPath,
     ...Object.keys(bundle.metafile.inputs).filter(file => !file.startsWith("node_modules/"))])].sort();
   report.sourceHashes = Object.fromEntries(sourcePaths.map(file => [file, digest(readFileSync(path.join(root, file)))]));
   report.bundleSha256 = digest(js.contents);
@@ -48,7 +57,7 @@ try {
   server = createServer((request, response) => {
     const url = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
     const data = url === "/" ? html : url === "/fixture.js" ? js.contents : url === "/fixture.css" ? css.contents
-      : url === assetPath && deliverImage ? native : null;
+      : url === assetPath && deliverImage ? native : url === crystalPath ? crystal : null;
     const status = data === null ? 404 : 200;
     report.http.push({ path: url, status, bytes: data?.length ?? 0 });
     response.writeHead(status, { "Cache-Control": "no-store", "Content-Type": url.endsWith(".png") ? "image/png"
@@ -70,6 +79,7 @@ try {
   const canvas = page.locator('[data-pit-stage-preview="arena-badlands-amber-cave"]');
   await page.waitForFunction(() => document.querySelector("[data-pit-stage-preview]")?.dataset.previewStatus === "ready");
   assert.equal(await canvas.getAttribute("data-preview-planes"), "P0,P4");
+  assert.equal(report.http.filter(row => row.status === 200 && row.path === crystalPath).length, 1);
   const pixels = await canvas.evaluate(element => {
     const values = element.getContext("2d").getImageData(0, 0, element.width, element.height).data;
     const colors = new Set(); let opaque = 0;
@@ -81,7 +91,7 @@ try {
   });
   assert.ok(pixels.distinctSamples > 64 && pixels.opaqueSamples > 100);
   await canvas.screenshot({ path: path.join(output, "native-panorama.png") });
-  report.checks.push({ name: "Native PNG is decoded over HTTP and the actual renderer draws exactly P0 and P4", passed: true, pixels });
+  report.checks.push({ name: "Both required native PNGs decode over HTTP and the match preview draws exactly P0 and P4", passed: true, pixels });
   deliverImage = false;
   await page.reload();
   await page.waitForFunction(() => document.querySelector("[data-pit-stage-preview]")?.dataset.previewStatus === "failed");
@@ -94,6 +104,8 @@ try {
   await page.waitForFunction(() => document.querySelector("[data-pit-stage-preview]")?.dataset.previewStatus === "ready");
   assert.equal(await canvas.getAttribute("data-preview-planes"), "P0,P4");
   assert.equal(report.http.filter(row => row.status === 200 && row.path === assetPath).length, 2);
+  // The successful crystal can remain in the document's decoded-image cache on retry.
+  assert.ok(report.http.filter(row => row.status === 200 && row.path === crystalPath).length >= 2);
   assert.deepEqual(report.http.filter(row => row.status >= 400 && row.path !== assetPath), []);
   assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []);
   report.checks.push({ name: "The real retry button reloads the exact panorama and restores native readiness", passed: true });

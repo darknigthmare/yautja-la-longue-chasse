@@ -8857,7 +8857,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <p>Le Littoral des Strates prolonge le Désert de Verre sur Yautja Prime. Tu peux aussi partir depuis son seuil dans le monde natal. Ton chasseur, tes armes et tes équipements restent ceux de ta campagne.</p>
                   {badlandsBaseDepartureRefusalV1(save) && <p>{badlandsBaseDepartureRefusalV1(save)}</p>}
                   {save.badlandsNativeV1 && <p>{save.badlandsNativeV1.victories} retour(s) réussi(s) · {save.badlandsNativeV1.scans} scan(s) conservé(s) dans le journal Badlands.</p>}
-                  <button type="button" className="button" data-badlands-native-open disabled={hubLocation !== "homeworld" || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || !!activeHuntSessionRef.current || !!badlandsBaseDepartureRefusalV1(save)}
+                  <button type="button" className="button" data-badlands-native-open disabled={hubLocation !== "homeworld" || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || badlandsNativePlayingV1 || !!badlandsBaseDepartureRefusalV1(save)}
                     onClick={() => startBadlandsNativeV1("armory")}>Préparer la chasse sur Yautja Prime</button>
                 </ArmorySection>
                 <ProducedArsenalSection save={save} onEquip={selectProducedArsenal}

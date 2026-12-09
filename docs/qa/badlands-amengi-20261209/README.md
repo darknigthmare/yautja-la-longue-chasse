@@ -41,6 +41,10 @@ Après reproduction des échecs, la commande cœur exacte du workflow passe à *
 
 Le [point de contrôle des corrections](ci-followup-20261209.json) conserve les chemins, empreintes et résultats avant relance GitHub. Les images, le PDF, le ZIP et la galerie sont inchangés par ces corrections. Les résultats distants ultérieurs se consultent sur la PR.
 
+Le passage suivant a confirmé le contrôle TypeScript et les suites réserve/pigments, puis révélé les recettes navigateur suivantes. Le serveur PIT sert maintenant les **deux PNG réels** nécessaires au chargeur : panorama et stalactite. La recette passe ses trois contrôles, y compris le panorama volontairement absent puis le vrai bouton de réessai, sans augmenter les délais. La recette Alien Base distingue les 30 profils historiques des 4 profils côtiers et vérifie que le filtre historique conserve ces derniers ; ses cinq tests associés passent. Sa portée reste le DOM avec images placeholders.
+
+Le bouton de départ Badlands lit désormais un état React pour son affichage désactivé ; le contrôle de session active reste dans le handler au moment de l’action. Les dix tests d’intégration passent. La tentative locale de lint complet du très grand `GameClient` a été arrêtée par la limite de ressources (code 137) ; aucun succès local de lint global n’est déclaré. La relance GitHub du correctif assure ce contrôle.
+
 ## Commandes de reprise
 
 ```sh

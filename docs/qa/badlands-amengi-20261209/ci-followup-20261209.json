@@ -79,5 +79,61 @@
     "public/game/amengi-v1/index.html": "8658531ddb40fbfb585ee8ff75a3db5ced5947f787703ca315d3957df70de34d"
   },
   "productionGuardsPreserved": true,
-  "animationsOrPlayableAmengiMissionsAdded": false
+  "animationsOrPlayableAmengiMissionsAdded": false,
+  "followupRounds": [
+    {
+      "previousPublishedHead": "7046d197f6b424bd77c13e0d038eaa3998eeae4f",
+      "previousRemoteState": {
+        "success": 18,
+        "knownFailures": 4,
+        "inProgress": 1
+      },
+      "changes": {
+        "app/game/GameClient.tsx": "Render the armory button disabled state from React state; retain the active-session ref guard inside the launch handler.",
+        "scripts/qa-alien-base-archive-v1.mjs": "Scope historical counters and filters to their region and verify the four coastal entries separately.",
+        "scripts/qa-pit-badlands-amber-v1.mjs": "Serve the actual stalactite PNG as well as the panorama; verify both source hashes and preserve the missing-panorama retry scenario."
+      },
+      "checks": {
+        "nativeIntegrationTests": {
+          "passed": 10,
+          "failed": 0
+        },
+        "alienBaseArchiveTests": {
+          "passed": 5,
+          "failed": 0
+        },
+        "alienBaseBrowser": {
+          "passed": true,
+          "scope": "DOM and navigation with placeholder images; no actual sprite fidelity claim",
+          "historicalProfiles": 30,
+          "historicalFilteredProfiles": 6,
+          "coastalProfiles": 4,
+          "archiveProfiles": 6
+        },
+        "pitBitmapBrowser": {
+          "passed": true,
+          "checks": 3,
+          "distinctSampledColours": 3319,
+          "opaqueSamples": 5345,
+          "realAssets": [
+            "amber-cave.png",
+            "amber-stalactite.png"
+          ],
+          "missingImageThenRetryVerified": true,
+          "timeoutsIncreased": false
+        },
+        "localFullGameClientLint": {
+          "passed": false,
+          "exitCode": 137,
+          "reason": "Process killed by local resource limit; full lint result must come from the subsequent GitHub run."
+        }
+      },
+      "sourceSha256": {
+        "app/game/GameClient.tsx": "333cb916c33e3071dee3aa0126cc003d1f7898ae0525993c4fd995995b58e78d",
+        "scripts/qa-alien-base-archive-v1.mjs": "1b43cbd69d1f7a58b94b8a38ba43e69434774a4199827dec85ad197deb0fb282",
+        "scripts/qa-pit-badlands-amber-v1.mjs": "26fd3b738db0a4a28266978a9990a328d51baa390d5269752e9be0f5e5327b5e"
+      },
+      "sourceArtOrOfflineDocumentsChanged": false
+    }
+  ]
 }

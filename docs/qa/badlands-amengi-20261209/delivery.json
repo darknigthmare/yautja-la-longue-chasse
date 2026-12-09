@@ -112,7 +112,7 @@
     }
   ],
   "sourceSha256": {
-    "app/game/GameClient.tsx": "a648607b08cfe9a94532b29ef19e2870d120cecf0704e25755e8610745d0ec25",
+    "app/game/GameClient.tsx": "333cb916c33e3071dee3aa0126cc003d1f7898ae0525993c4fd995995b58e78d",
     "app/game/HomeworldHub.tsx": "eb139ecfd00e9161c7c323a2f8d68f327f9f0fbc6c86664ea7b8bd9a4ad5947c",
     "app/game/BadlandsNativeHuntV1.tsx": "18a6d27b15cca814c116d954bfcce4893b5ea9305ddcc9bc3ff5b12140a48184",
     "app/game/HuntCanvas.tsx": "90d65180ee2f3efce2eee4af5f07dfe264c2a66d01b9e4d3c1abb7f643e8a929",
@@ -145,7 +145,9 @@
     "tests/helpers/companion-care-session-v28.mjs": "2c39d060a79adb89285a3d36052dc1e47aa6fe7007383d9029388068bf3c495d",
     "tests/hunter-equipment-colors.test.mjs": "8ff4677e6ac09b9acddee28fe61e326282146e77633caf89a74db3ee336e466d",
     "tests/pit-arena-extensions.test.mjs": "13de5be89657764ebb0ba2c75efd7f47d3be444f8e4328fe8861a45b024564bf",
-    "tests/reserve-hunt-routing-v1.test.mjs": "12cc457218538b09f716e3f5d9b7bd6a30fc04df36ebe8da14260039abf0f3eb"
+    "tests/reserve-hunt-routing-v1.test.mjs": "12cc457218538b09f716e3f5d9b7bd6a30fc04df36ebe8da14260039abf0f3eb",
+    "scripts/qa-alien-base-archive-v1.mjs": "1b43cbd69d1f7a58b94b8a38ba43e69434774a4199827dec85ad197deb0fb282",
+    "scripts/qa-pit-badlands-amber-v1.mjs": "26fd3b738db0a4a28266978a9990a328d51baa390d5269752e9be0f5e5327b5e"
   },
   "limitations": [
     "No full Vinext application build or general TypeScript pass claimed in the incomplete dependency environment.",
@@ -195,5 +197,6 @@
     "alphaAudit": "art-source/amengi/20261209/technical-audit.json",
     "manualReview": "Primary references, generated revisions, PDF text and atlas pages, and browser captures examined by agents. Human final art approval not claimed."
   },
-  "ciCorrectionCheckpoint": "docs/qa/badlands-amengi-20261209/ci-followup-20261209.json"
+  "ciCorrectionCheckpoint": "docs/qa/badlands-amengi-20261209/ci-followup-20261209.json",
+  "ciCorrectionRounds": 2
 }
