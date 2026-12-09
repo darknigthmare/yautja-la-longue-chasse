@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { waitForReserveDeploymentPauseV1 } from './lib/qa-reserve-deployment-browser-v1.mjs';
 import { homeworldSceneSsrV78 } from '../tests/helpers/homeworld-scene-ssr-v78.mjs';
 import { reserveIntakeCampaignV1, RESERVE_INTAKE_FIXTURE_V1 } from '../tests/helpers/reserve-intake-campaign-v1.mjs';
 
@@ -38,7 +39,7 @@ const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/r
 await stopBundler();
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const sourceHashes = {}, assetHashes = {}, bundleHashes = {};
-for (const name of new Set(['scripts/qa-reserve-intake-browser.mjs', 'tests/helpers/reserve-intake-campaign-v1.mjs',
+for (const name of new Set(['scripts/qa-reserve-intake-browser.mjs', 'scripts/lib/qa-reserve-deployment-browser-v1.mjs', 'tests/helpers/reserve-intake-campaign-v1.mjs',
   'tests/helpers/homeworld-scene-ssr-v78.mjs', 'package.json', 'package-lock.json', 'tsconfig.json',
   ...Object.keys(bundle.metafile.inputs).filter(name => /^(?:app|tests|public)\//.test(name))])) {
   sourceHashes[name] = hash(await fs.readFile(path.join(root, name)));
@@ -105,6 +106,25 @@ const fieldState = () => page.evaluate(() => {
   const node = document.querySelector('[data-reserve-managed-field]');
   return node ? { ...node.dataset } : { fieldPhase: window.__reserveIntakeQa.save.reserveHuntV1?.active?.phase };
 });
+async function resumeField() {
+  await page.waitForFunction(() => {
+    const field = document.querySelector('[data-reserve-managed-field]');
+    if (!field) return false;
+    if (field.dataset.fieldPaused === 'false') return true;
+    const name = field.dataset.fieldDeploymentActive === 'true' ? 'Continuer le déploiement' : 'Reprendre la chasse';
+    return [...field.querySelectorAll('button')].some(button => button.textContent.trim() === name && !button.disabled);
+  }, null, { timeout: 30000 });
+  const state = await fieldState();
+  if (state.fieldPaused === 'true') {
+    const name = state.fieldDeploymentActive === 'true' ? 'Continuer le déploiement' : 'Reprendre la chasse';
+    try { await page.getByRole('button', { name, exact: true }).click({ timeout: 3000 }); }
+    catch (error) {
+      // Resource readiness may have resumed a new departure before the click.
+      if ((await fieldState()).fieldPaused !== 'false') throw error;
+    }
+  }
+  await page.waitForFunction(() => document.querySelector('[data-reserve-managed-field]')?.dataset.fieldPaused === 'false');
+}
 async function apply(input = {}) {
   const desired = new Set();
   if (input.move < 0) desired.add('ArrowLeft'); if (input.move > 0) desired.add('ArrowRight');
@@ -184,14 +204,28 @@ try {
   await page.locator('[data-reserve-managed-field]').waitFor();
   check('desktop: the real deployment retains the captured identity under habitat-v4',
     (await read()).save.reserveHuntV1.active.prey[0].id === captureId && (await read()).save.reserveHuntV1.active.hybrid.habitat.version === 3);
-  await page.getByRole('button', { name: 'Reprendre la chasse', exact: true }).click();
+  const departure = (await read()).save.reserveHuntV1.active;
+  assert.ok(departure.deploymentV1, 'the new departure owns its real deployment timeline');
+  // The recapture journey now observes the whole native deployment; the two
+  // explicit skip cases remain covered by the hybrid/continuation recipes.
+  await waitForReserveDeploymentPauseV1(page);
+  await resumeField();
+  await page.waitForFunction(({ runId, readyTick }) => {
+    const field = document.querySelector('[data-reserve-managed-field]');
+    const confirmed = window.__reserveIntakeQa.save.reserveHuntV1.active;
+    return field?.dataset.runId === runId && field.dataset.fieldDeploymentActive === 'false'
+      && field.dataset.fieldPhase === 'hunt' && field.dataset.fieldPaused === 'false'
+      && Number(field.dataset.fieldTick) >= readyTick && confirmed?.runId === runId && confirmed.tick >= readyTick;
+  }, { runId: departure.runId, readyTick: departure.deploymentV1.readyTick });
+  assert.deepEqual((await read()).save.reserveHuntV1.active.deploymentV1, departure.deploymentV1,
+    'the confirmed handoff preserves the original deployment manifest');
   await drive('capture', state => Number(state.fieldCaptured) === 1);
   await screenshot('desktop-field-recapture', page.locator('[data-reserve-managed-field]'));
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.querySelector('[data-reserve-managed-field]')?.dataset.fieldPaused === 'true');
   check('desktop: real keyboard movement, stun attacks and securing inputs recapture the same animal',
     (await read()).save.reserveHuntV1.active.prey[0].status === 'captured' && (await read()).save.reserveHuntV1.active.prey[0].id === captureId);
-  await page.getByRole('button', { name: 'Reprendre la chasse', exact: true }).click();
+  await resumeField();
   await drive('return', state => state.fieldPhase === 'returned');
   await page.getByRole('button', { name: 'Archiver et préparer la prochaine chasse', exact: true }).waitFor();
   const returned = (await read()).save;

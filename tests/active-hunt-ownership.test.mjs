@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { build } from "esbuild";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 const bundled = await build({
   entryPoints: [fileURLToPath(new URL("../app/game/systems/activeHuntSave.ts", import.meta.url))],
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
@@ -25,6 +27,123 @@ function fixture(initial = candidate()) {
     removeItem(key) { calls.push(["remove", key]); values.delete(key); } };
   return { initial, values, calls, storage };
 }
+
+const campaignSource = ts.createSourceFile("GameClient.tsx", await readFile(
+  new URL("../app/game/GameClient.tsx", import.meta.url), "utf8",
+), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const callbackNames = ["reconcileHuntWrite", "persistActiveHunt", "persistActiveHuntCheckpoint"];
+const callbackInitializers = new Map();
+function inspectCampaignCallbacks(node) {
+  if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && callbackNames.includes(node.name.text)) {
+    assert(node.initializer && ts.isCallExpression(node.initializer));
+    assert.equal(node.initializer.expression.getText(campaignSource), "useCallback");
+    callbackInitializers.set(node.name.text, node.initializer.getText(campaignSource));
+  }
+  ts.forEachChild(node, inspectCampaignCallbacks);
+}
+inspectCampaignCallbacks(campaignSource);
+assert.equal(callbackInitializers.size, callbackNames.length, "exercise the real campaign callback bodies");
+const campaignCallbacks = ts.transpileModule(callbackNames.map(name =>
+  `const ${name} = ${callbackInitializers.get(name)};`,
+).join("\n") + `\nexports.callbacks = {${callbackNames.join(",")}};`, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  fileName: "GameClient.active-hunt-checkpoint.tsx", reportDiagnostics: true,
+});
+assert.deepEqual((campaignCallbacks.diagnostics ?? []).filter(d => d.category === ts.DiagnosticCategory.Error), []);
+
+function campaignCheckpoint(f) {
+  const initial = loadActiveHuntSave({ storage: f.storage }).save;
+  assert(initial);
+  const session = { current: { ownerSaveCreatedAt: initial.ownerSaveCreatedAt,
+    missionId: initial.missionId, difficultyId: initial.difficultyId, encounterRun: initial.encounterRun,
+    runId: initial.runId, sequence: initial.sequence, startedAt: initial.startedAt,
+    configuration: initial.configuration, lastPersisted: initial, lastAttempted: null } };
+  const alive = { current: true }, failure = { current: null }, exports = {};
+  const environment = {
+    exports, useCallback: callback => callback, sessionAliveRef: alive,
+    activeHuntSessionRef: session, activeHuntWriteFailureRef: failure,
+    ACTIVE_HUNT_SAVE_VERSION, ACTIVE_HUNT_RUNTIME_REVISION,
+    loadActiveHuntSave: () => loadActiveHuntSave({ storage: f.storage }),
+    writeActiveHuntSave: value => writeActiveHuntSave(value, { storage: f.storage }),
+  };
+  // The native JSON boundary checks the real Object prototype. Keep the
+  // extracted callbacks in the same realm as the actual writer.
+  new Function(...Object.keys(environment), campaignCallbacks.outputText +
+    "\n//# sourceURL=GameClient.active-hunt-checkpoint.tsx")(...Object.values(environment));
+  return { ...exports.callbacks, session, alive, failure };
+}
+const checkpointPayload = () => ({ elapsed: 75, snapshot: { elapsed: 75, player: { health: 72 } }, retryCheckpoint: { relay: 1 } });
+
+test("the campaign checkpoint acknowledgement requires the current exact native write and readback", () => {
+  const f = fixture(), c = campaignCheckpoint(f), payload = checkpointPayload();
+  assert.equal(c.persistActiveHuntCheckpoint(payload), true);
+  const durable = loadActiveHuntSave({ storage: f.storage }).save;
+  assert.equal(durable.sequence, 9); assert.equal(c.session.current.sequence, 9);
+  assert.equal(c.failure.current, null);
+  assert.deepEqual(durable.snapshot, payload.snapshot);
+  assert.equal(durable.configuration.elapsedSeconds, payload.elapsed);
+  assert.equal(durable.ownerSaveCreatedAt, f.initial.ownerSaveCreatedAt);
+  assert.deepEqual(c.session.current.lastPersisted, durable);
+});
+
+test("a quota refusal cannot acknowledge the previous autosave as the new checkpoint", () => {
+  const f = fixture(), c = campaignCheckpoint(f), before = f.values.get(ACTIVE_HUNT_STORAGE_KEY);
+  f.storage.setItem = () => { throw new Error("quota"); };
+  assert.equal(c.persistActiveHuntCheckpoint(checkpointPayload()), false);
+  assert.equal(c.failure.current, "write-failed");
+  assert.equal(c.session.current.sequence, 8);
+  assert.equal(f.values.get(ACTIVE_HUNT_STORAGE_KEY), before);
+  assert.deepEqual(c.persistActiveHunt(checkpointPayload()), f.initial,
+    "explicit suspension still has its last confirmed autosave");
+  assert.equal(c.session.current.lastPersisted.sequence, 8);
+});
+
+test("an unconfirmed write stays refused until its exact bytes can be reconciled and the retry is confirmed", () => {
+  const f = fixture(), c = campaignCheckpoint(f), get = f.storage.getItem, set = f.storage.setItem;
+  let wrote = false, denyReadback = true;
+  f.storage.setItem = (key, value) => { set(key, value); if (key === ACTIVE_HUNT_STORAGE_KEY) wrote = true; };
+  f.storage.getItem = key => {
+    if (key === ACTIVE_HUNT_STORAGE_KEY && wrote && denyReadback) throw new Error("readback denied");
+    return get(key);
+  };
+  assert.equal(c.persistActiveHuntCheckpoint(checkpointPayload()), false);
+  assert.equal(c.failure.current, "write-failed");
+  assert.equal(c.session.current.sequence, 8);
+  assert.equal(JSON.parse(f.values.get(ACTIVE_HUNT_STORAGE_KEY)).sequence, 9);
+  denyReadback = false;
+  assert.equal(c.persistActiveHuntCheckpoint(checkpointPayload()), true);
+  assert.equal(c.session.current.sequence, 10, "the actual attempted sequence is reconciled before retry");
+  assert.equal(loadActiveHuntSave({ storage: f.storage }).save.sequence, 10);
+  assert.equal(f.calls.some(call => call[0] === "remove"), false);
+});
+
+test("campaign checkpoint refusals preserve another owner, another run, newer bytes and unavailable sessions", () => {
+  for (const [replacement, expectedFailure] of [
+    [candidate({ ownerSaveCreatedAt: "2026-08-03T10:00:00.000Z" }), "stale-run"],
+    [candidate({ runId: "another-native-run" }), "stale-run"],
+    [candidate({ sequence: 9 }), "stale-sequence"],
+    [candidate({ runtimeRevision: ACTIVE_HUNT_RUNTIME_REVISION + 1 }), "protected-save"],
+  ]) {
+    const f = fixture(), c = campaignCheckpoint(f), bytes = JSON.stringify(replacement);
+    f.values.set(ACTIVE_HUNT_STORAGE_KEY, bytes);
+    assert.equal(c.persistActiveHuntCheckpoint(checkpointPayload()), false);
+    assert.equal(c.failure.current, expectedFailure);
+    assert.equal(f.values.get(ACTIVE_HUNT_STORAGE_KEY), bytes);
+    assert.deepEqual(f.calls, []);
+  }
+  for (const mode of ["inactive", "missing", "read-denied"]) {
+    const f = fixture(), c = campaignCheckpoint(f), bytes = f.values.get(ACTIVE_HUNT_STORAGE_KEY);
+    if (mode === "inactive") c.alive.current = false;
+    if (mode === "missing") c.session.current = null;
+    if (mode === "read-denied") f.storage.getItem = key => {
+      if (key === ACTIVE_HUNT_STORAGE_KEY) throw new Error("read denied");
+      return null;
+    };
+    assert.equal(c.persistActiveHuntCheckpoint(checkpointPayload()), false, mode);
+    assert.equal(f.values.get(ACTIVE_HUNT_STORAGE_KEY), bytes, mode);
+    assert.deepEqual(f.calls, [], mode);
+  }
+});
 
 test("resume claims a fresh identity while preserving the recoverable hunt payload", () => {
   const f = fixture(); const expected = loadActiveHuntSave({ storage: f.storage }).save;

@@ -1,7 +1,7 @@
 /** Habitat-v2 adds a deliberate, avoidable diving strike and rival tree routes.
  * It builds on the frozen habitat-v1 geometry without rewriting older sorties. */
 import type { ReserveHuntFieldV1, ReserveHuntInputV1, ReserveFieldPreyV1 } from './reserveHuntSimulationV1';
-import { reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
+import { reservePreyNaturalWeaponsV2, reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
 import { reserveHuntTacticalContactsV1 } from './reserveHuntTacticsV1';
 import { beginReserveHuntHabitatTraversalV1, exposeReserveHuntHabitatActorV1, reserveHabitatSightLineV1 } from './reserveHuntHabitatV1';
 import { reserveHuntHabitatSceneForRulesV1 } from './reserveHuntHabitatWorldsV2';
@@ -129,7 +129,7 @@ function impact(field: ReserveHuntFieldV1, action: ReserveDiveActionV1, services
   if (hit) {
     if (action.kind === 'stun') services.stun(target, stunGain(field));
     else {
-      if (field.draft.doctrine === 'clan' && (target.status === 'stunned' || field.draft.preyArmament === 'disarmed' && reservePreyV1(target.definitionId)?.species !== 'alien')) field.honorIncidents++;
+      if (field.draft.doctrine === 'clan' && (target.status === 'stunned' || field.draft.preyArmament === 'disarmed' && !reservePreyNaturalWeaponsV2(target.definitionId))) field.honorIncidents++;
       services.damage(target, 55);
     }
     exposeReserveHuntHabitatActorV1(field, target.id, 90);
@@ -183,7 +183,7 @@ export function reserveHuntDiveEvasionGoalV1(field: ReserveHuntFieldV1, prey: Re
   const h = field.hybrid!, action = h.canopy?.dive, at = h.actors[prey.id];
   const modern = h.habitat?.version === 3;
   if (!action || action.resolved || action.targetId !== prey.id || action.sceneId !== at.sceneId || !seesHunter || alert < 45
-    || reservePreyV1(prey.definitionId)?.species === 'alien' || !at.grounded || !modern && Math.abs(at.z) > .1) return null;
+    || reservePreyNaturalWeaponsV2(prey.definitionId) || !reservePreyV1(prey.definitionId)?.speed || !at.grounded || !modern && Math.abs(at.z) > .1) return null;
   const scene = reserveHuntSceneV2(field.worldId, at.sceneId)!;
   const points = [{ x: action.landing.x, y: action.landing.y - 110 }, { x: action.landing.x, y: action.landing.y + 110 },
     { x: action.landing.x - 110, y: action.landing.y }, { x: action.landing.x + 110, y: action.landing.y }];

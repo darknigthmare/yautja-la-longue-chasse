@@ -97,6 +97,8 @@ import { normalizeGameReserveV66, gameReserveV66Supported } from "./systems/game
 import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserveSurvey";
 import { normalizeReserveHuntV1, reserveHuntSuccessor } from "./systems/reserveHuntV1";
 import { reserveHuntIntakeFutureVersionV1, reserveHuntIntakeHasProofV1, reserveHuntIntakeSaveValidV1 } from "./systems/reserveHuntIntakeV1";
+import { normalizeReserveCaptureIntakeV2, reserveCaptureIntakeFutureVersionV2, reserveCaptureIntakeHasProofV2, reserveCaptureIntakeSaveValidV2, reserveCaptureIntakeSuccessorV2 } from "./systems/reserveCaptureIntakeV2";
+import { normalizeReserveCaptureExpeditionV2, reserveCaptureExpeditionSaveValidV2, reserveCaptureExpeditionSuccessorV2 } from "./systems/reserveCaptureExpeditionV2";
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159, spacePersonalShipV159 } from "./systems/spaceRoutesV159";
@@ -1725,6 +1727,12 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.reserveHuntV1 === undefined ? {} : {
       reserveHuntV1: normalizeReserveHuntV1(source.reserveHuntV1, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
+    ...(source.reserveCaptureIntakeV2 === undefined ? {} : {
+      reserveCaptureIntakeV2: normalizeReserveCaptureIntakeV2(source.reserveCaptureIntakeV2, validIsoDate(source.createdAt, fallback.createdAt)),
+    }),
+    ...(source.reserveCaptureExpeditionV2 === undefined ? {} : {
+      reserveCaptureExpeditionV2: normalizeReserveCaptureExpeditionV2(source.reserveCaptureExpeditionV2, validIsoDate(source.createdAt, fallback.createdAt)),
+    }),
     ...(source.reserveSurvey === undefined ? {} : {
       reserveSurvey: normalizeReserveSurvey(source.reserveSurvey, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -1868,7 +1876,7 @@ export function reconcileSaveWrite(
 
 function inspectSavePayload(value: unknown): SaveImportParseResult {
   const result = inspectSavePayloadContent(value);
-  return !result.save && reserveHuntIntakeHasProofV1(value) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
+  return !result.save && (reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value)) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
 }
 
 function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
@@ -2371,7 +2379,9 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (value.lastLooks !== undefined && !isLastLooksLedger(value.lastLooks)) return { save: null, failure: "invalid-save" };
   if (isRecord(value.reserveHuntV1) && Number(value.reserveHuntV1.version) > 1) return { save: null, failure: "future-version" };
   if (reserveHuntIntakeFutureVersionV1(value)) return { save: null, failure: "future-version" };
+  if (reserveCaptureIntakeFutureVersionV2(value)) return { save: null, failure: "future-version" };
   if (!reserveHuntIntakeSaveValidV1(value)) return { save: null, failure: "invalid-save" };
+  if (!reserveCaptureIntakeSaveValidV2(value) || !reserveCaptureExpeditionSaveValidV2(value)) return { save: null, failure: "invalid-save" };
   if (value.reserveHuntV1 != null && !normalizeReserveHuntV1(value.reserveHuntV1, campaignOwner)) {
     return { save: null, failure: "invalid-save" };
   }
@@ -2774,6 +2784,7 @@ function persistCampaign(
         return failed("save-conflict", previous);
       }
       if (!endgameCaptureIntakeSuccessorV1(previous, requested)) return failed("save-conflict", previous);
+      if (!reserveCaptureIntakeSuccessorV2(previous, requested) || !reserveCaptureExpeditionSuccessorV2(previous, requested)) return failed("save-conflict", previous);
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
         const access = hull && earthOkavangoAccessV171(previous, hull.shipId);

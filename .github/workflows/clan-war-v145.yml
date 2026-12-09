@@ -216,6 +216,8 @@ jobs:
             /tests/clan-war-production-pr75-v145.test.mjs
             /tests/clan-war-session-v85.test.mjs
             /tests/clan-war-production-pr75-v144.test.mjs
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Use Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: {node-version: '22'}

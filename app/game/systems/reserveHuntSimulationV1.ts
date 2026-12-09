@@ -1,9 +1,10 @@
 import type { Loadout } from '../types';
 import { isShipId, type ShipId } from '../shipCatalogue';
 import type { ReserveHuntDraftV1 } from './reserveHuntV1';
-import { reservePreyV1, reservePreyLabelV1, reserveWorldV1, type ReserveTransportV1 } from './reserveHuntCatalogueV1';
+import { reservePreyNaturalWeaponsV2, reservePreyContainmentV2, reservePreyV1, reservePreyLabelV1, reserveWorldV1, type ReserveTransportV1 } from './reserveHuntCatalogueV1';
 import { stepReserveHuntFieldV2, reserveHuntFieldValidV2, type ReserveHybridStateV2, type ReserveSquadOrderV2 } from './reserveHuntSimulationV2';
 import { reserveHuntRecoveryValidV1, type ReserveHuntRecoveryV1 } from './reserveHuntMedicalV1';
+import type { ReserveHuntDeploymentStateV1 } from './reserveHuntDeploymentV1';
 
 export const RESERVE_HUNT_HZ_V1 = 30;
 export interface ReserveHuntInputV1 {
@@ -38,6 +39,8 @@ export interface ReserveHuntFieldV1 {
   hybrid?: ReserveHybridStateV2;
   /** Frozen at departure; injury recovery never changes a live run's physics. */
   recoveryV1?: ReserveHuntRecoveryV1;
+  /** Explicitly frozen on new airdrop departures; absent on every older replay. */
+  deploymentV1?: ReserveHuntDeploymentStateV1;
 }
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 const approach = (at: number, target: number, speed: number) => at + clamp(target - at, -speed, speed);
@@ -128,7 +131,7 @@ export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: Reserv
       if (target && range > 0) {
         p.cooldown = ranges.cooldown; p.cloak = false;
         if (input.attack === 'lethal') {
-          if (s.draft.doctrine === 'clan' && (target.status === 'stunned' || s.draft.preyArmament === 'disarmed' && reservePreyV1(target.definitionId)?.species !== 'alien')) s.honorIncidents += 1;
+          if (s.draft.doctrine === 'clan' && (target.status === 'stunned' || s.draft.preyArmament === 'disarmed' && !reservePreyNaturalWeaponsV2(target.definitionId))) s.honorIncidents += 1;
           target.hp = Math.max(0, target.hp - ranges.lethalDamage);
           if (!target.hp) { target.status = 'dead'; s.lastEvent = `${reservePreyLabelV1(target.definitionId, target.id)} a été abattu. Cet individu ne reviendra pas en stase.`; }
         } else {
@@ -140,7 +143,7 @@ export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: Reserv
     for (const prey of s.prey) {
       if (prey.status === 'stunned' && input.capture && Math.abs(prey.x - p.x) <= 85) {
         prey.captureTicks += 1;
-        if (prey.captureTicks >= 45) { prey.status = 'captured'; s.lastEvent = `${reservePreyLabelV1(prey.definitionId, prey.id)} sécurisé vivant. Le caisson sera transféré après ton retour.`; }
+        if (prey.captureTicks >= 45) { prey.status = 'captured'; s.lastEvent = `${reservePreyLabelV1(prey.definitionId, prey.id)} sécurisé ${reservePreyContainmentV2(prey.definitionId)}. Le caisson sera transféré après ton retour.`; }
       } else if (prey.status !== 'captured') prey.captureTicks = 0;
     }
     if (input.extract && Math.abs(p.x - world.returnX) <= 75) {
@@ -163,7 +166,7 @@ export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: Reserv
     const allies = s.supports.filter(actor => actor.status === 'active' && Math.abs(actor.x - prey.x) < 400);
     const target = allies.sort((a, b) => Math.abs(a.x - prey.x) - Math.abs(b.x - prey.x))[0];
     const targetX = target && (!hunterVisible || Math.abs(target.x - prey.x) < Math.abs(p.x - prey.x)) ? target.x : hunterVisible ? p.x : null;
-    const natural = def.species === 'alien', armed = natural || s.draft.preyArmament === 'original';
+    const natural = def.species === 'alien' || def.species === 'flora', armed = def.damage > 0 && (natural || s.draft.preyArmament === 'original');
     if (targetX !== null && armed && Math.abs(targetX - prey.x) <= def.range) {
       prey.facing = targetX >= prey.x ? 1 : -1;
       if (prey.cooldown === 0) {
@@ -211,6 +214,7 @@ export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: Reserv
 /** Structural import validation; the authoritative writer also replays each input batch. */
 export function reserveHuntFieldValidV1(value: unknown): value is ReserveHuntFieldV1 {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  if ((value as ReserveHuntFieldV1).deploymentV1 !== undefined && !(value as ReserveHuntFieldV1).hybrid) return false;
   const medical = (value as ReserveHuntFieldV1).recoveryV1;
   if (medical !== undefined && !reserveHuntRecoveryValidV1(medical, (value as ReserveHuntFieldV1).runId)) return false;
   if ('hybrid' in value && (value as ReserveHuntFieldV1).hybrid !== undefined) return reserveHuntFieldValidV2(value);

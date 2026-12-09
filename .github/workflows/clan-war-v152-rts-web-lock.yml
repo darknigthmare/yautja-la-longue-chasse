@@ -40,6 +40,8 @@ jobs:
             /tests/clan-war-rts-web-lock-v152.test.mjs
             /scripts/qa-clan-war-rts-two-tabs-v152.mjs
             /docs/Yautja_ClanWar_V152_RTS_Deux_Onglets.xlsx
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

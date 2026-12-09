@@ -1,8 +1,11 @@
 import { advanceEarthHunt, createEarthHunt, readEarthHuntAction, type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction } from './earthFieldHunts';
+import { endgameCaptureEligibleSourceV2, endgameMissionCaptureSourceV2,
+  type EndgameCaptureEligibleIdV2, type EndgameCaptureEligibleSourceV2, type EndgameCaptureMissionIdV2 } from './endgameCaptureSourcesV2';
 
 /** Versioned, individually witnessed captures. Legacy type counters are not an
  * admission source. The hunt is passed in, avoiding a runtime Endgame cycle. */
 export const ENDGAME_CAPTURE_INTAKE_RULES_V1 = 'reserve-v1' as const;
+export const ENDGAME_CAPTURE_INTAKE_RULES_V2 = 'reserve-v2' as const;
 export const ENDGAME_CAPTURE_MAX_ACTIONS_V1 = 128;
 export const ENDGAME_CAPTURE_MAX_SEQUENCE_V1 = 1_000_000;
 export const ENDGAME_CAPTURE_MAX_REVISION_V1 = 1_000_000_000;
@@ -56,6 +59,37 @@ export interface EndgameCaptureIntakeV1 {
   lastCommand: EndgameCaptureIntakeLastCommandV1;
 }
 
+export type EndgameCaptureStartV2 =
+  | { type: 'capture-start'; captive: EndgameCaptureEligibleIdV2; intakeRules: 'reserve-v2' }
+  | { type: 'hunt-capture'; missionId: EndgameCaptureMissionIdV2; intakeRules: 'reserve-v2' };
+export type EndgameCaptureSourceCommand = EndgameCaptureSourceCommandV1 | EndgameCaptureStartV2;
+export interface EndgameCaptureAttemptV2 extends Omit<EndgameCaptureAttemptV1, 'version' | 'captive' | 'origin' | 'startCommand'> {
+  version: 2;
+  captive: EndgameCaptureEligibleIdV2;
+  origin: EndgameCaptureEligibleSourceV2['origin'];
+  species: EndgameCaptureEligibleSourceV2['species'];
+  reserveDefinitionId: EndgameCaptureEligibleSourceV2['reserveDefinitionId'];
+  startCommand: EndgameCaptureStartV2;
+}
+export interface EndgameCaptureReceiptV2 extends EndgameCaptureAttemptV2 {
+  outcome: 'captured';
+}
+export type EndgameCaptureAttempt = EndgameCaptureAttemptV1 | EndgameCaptureAttemptV2;
+export type EndgameCaptureReceipt = EndgameCaptureReceiptV1 | EndgameCaptureReceiptV2;
+export type EndgameCaptureIntakeLastCommand =
+  | { type: 'source'; expectedRevision: number; command: EndgameCaptureSourceCommand }
+  | Extract<EndgameCaptureIntakeLastCommandV1, { type: 'admit-reserve' }>;
+/** The watermark survives the schema upgrade. Later V1 calls still produce V1
+ * proofs, but cannot downgrade a register which has already used V2. */
+export interface EndgameCaptureIntakeV2 extends Omit<EndgameCaptureIntakeV1, 'version' | 'active' | 'pending' | 'lastCommand'> {
+  version: 2;
+  active: EndgameCaptureAttempt | null;
+  pending: EndgameCaptureReceipt | null;
+  lastCommand: EndgameCaptureIntakeLastCommand;
+}
+export type EndgameCaptureIntake = EndgameCaptureIntakeV1 | EndgameCaptureIntakeV2;
+export type EndgameCaptureHuntV2 = (captive: EndgameCaptureEligibleIdV2) => EarthFieldHunt;
+
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
@@ -79,6 +113,21 @@ export function readEndgameCaptureSourceCommandV1(raw: unknown): EndgameCaptureS
     return action && action !== 'finish' ? { type: 'capture', action } : null;
   }
   return raw.type === 'capture-release' && exact(raw, ['type']) ? { type: 'capture-release' } : null;
+}
+
+/** V1 retains its original species/rules contract; V2 explicitly opts into the
+ * approved source roster. No arbitrary opponent or historical counter fits. */
+export function readEndgameCaptureSourceCommandV2(raw: unknown): EndgameCaptureSourceCommand | null {
+  const legacy = readEndgameCaptureSourceCommandV1(raw);
+  if (legacy) return legacy;
+  if (!record(raw) || raw.intakeRules !== ENDGAME_CAPTURE_INTAKE_RULES_V2) return null;
+  if (raw.type === 'capture-start' && exact(raw, ['type', 'captive', 'intakeRules'])) {
+    const source = endgameCaptureEligibleSourceV2(raw.captive);
+    return source ? { type: 'capture-start', captive: source.captive, intakeRules: ENDGAME_CAPTURE_INTAKE_RULES_V2 } : null;
+  }
+  if (raw.type === 'hunt-capture' && exact(raw, ['type', 'missionId', 'intakeRules']) && endgameMissionCaptureSourceV2(raw.missionId))
+    return { type: 'hunt-capture', missionId: raw.missionId as EndgameCaptureMissionIdV2, intakeRules: ENDGAME_CAPTURE_INTAKE_RULES_V2 };
+  return null;
 }
 
 export function readEndgameCaptureReserveCommandV1(raw: unknown): EndgameCaptureReserveCommandV1 | null {
@@ -165,5 +214,75 @@ export function normalizeEndgameCaptureIntakeV1(raw: unknown, owner: string, hun
     lastCommand = { type: 'admit-reserve', captureId: raw.lastCommand.captureId as string, expectedRevision: previous, reserveCommand };
   } else return null;
   return { version: 1, ownerCreatedAt: owner, revision: raw.revision, issuedSequence: raw.issuedSequence,
+    closedThrough: raw.closedThrough, active, pending, lastCommand };
+}
+
+function readAttemptV2(raw: unknown, owner: string, huntFor: EndgameCaptureHuntV2, captured: boolean): EndgameCaptureAttempt | EndgameCaptureReceipt | null {
+  if (record(raw) && raw.version === 1) return readAttempt(raw, owner, huntFor('cryostalker'), captured);
+  const keys = ['version', 'ownerCreatedAt', 'captureId', 'sequence', 'captive', 'origin', 'species', 'reserveDefinitionId',
+    'method', 'startCommand', 'missionOrdinal', 'actions'];
+  if (!record(raw) || !exact(raw, captured ? [...keys, 'outcome'] : keys) || raw.version !== 2 || raw.ownerCreatedAt !== owner ||
+      !integer(raw.sequence) || raw.sequence < 1 || raw.sequence > ENDGAME_CAPTURE_MAX_SEQUENCE_V1 ||
+      raw.captureId !== endgameCaptureIdV1(owner, raw.sequence) || raw.method !== 'net' || !Array.isArray(raw.actions) ||
+      captured && raw.outcome !== 'captured') return null;
+  const source = endgameCaptureEligibleSourceV2(raw.captive);
+  if (!source || raw.origin !== source.origin || raw.species !== source.species || raw.reserveDefinitionId !== source.reserveDefinitionId) return null;
+  const startCommand = readEndgameCaptureSourceCommandV2(raw.startCommand);
+  if (!startCommand || startCommand.type !== 'capture-start' && startCommand.type !== 'hunt-capture' ||
+      startCommand.intakeRules !== ENDGAME_CAPTURE_INTAKE_RULES_V2) return null;
+  if (startCommand.type === 'hunt-capture') {
+    if (endgameMissionCaptureSourceV2(startCommand.missionId)?.captive !== source.captive || !integer(raw.missionOrdinal) || raw.missionOrdinal < 1) return null;
+  } else if (startCommand.captive !== source.captive || raw.missionOrdinal !== undefined) return null;
+  const actions = raw.actions as EarthHuntAction[];
+  const view = replayEndgameCaptureActionsV1(huntFor(source.captive), actions);
+  if (!view || (captured ? view.phase !== 'honored' : !['duel', 'decision'].includes(view.phase))) return null;
+  const attempt: EndgameCaptureAttemptV2 = { version: 2, ownerCreatedAt: owner, captureId: raw.captureId as string,
+    sequence: raw.sequence, captive: source.captive, origin: source.origin, species: source.species, reserveDefinitionId: source.reserveDefinitionId,
+    method: 'net', startCommand, ...(startCommand.type === 'hunt-capture' ? { missionOrdinal: raw.missionOrdinal as number } : {}), actions: [...actions] };
+  return captured ? { ...attempt, outcome: 'captured' } : attempt;
+}
+
+/** Union reader: a V1 proof is preserved byte for byte in its canonical form. */
+export function normalizeEndgameCaptureReceiptV2(raw: unknown, owner: string, huntFor: EndgameCaptureHuntV2): EndgameCaptureReceipt | null {
+  return readAttemptV2(raw, owner, huntFor, true) as EndgameCaptureReceipt | null;
+}
+
+/** V2 accepts both proof generations while retaining one active OR one pending
+ * individual. No journal pruning or identity reset accompanies the upgrade. */
+export function normalizeEndgameCaptureIntakeV2(raw: unknown, owner: string, huntFor: EndgameCaptureHuntV2): EndgameCaptureIntake | null {
+  if (record(raw) && raw.version === 1) return normalizeEndgameCaptureIntakeV1(raw, owner, huntFor('cryostalker'));
+  if (!record(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'issuedSequence', 'closedThrough', 'active', 'pending', 'lastCommand']) ||
+      raw.version !== 2 || raw.ownerCreatedAt !== owner || !integer(raw.revision) || raw.revision < 1 || raw.revision > ENDGAME_CAPTURE_MAX_REVISION_V1 ||
+      !integer(raw.issuedSequence) || raw.issuedSequence < 1 || raw.issuedSequence > ENDGAME_CAPTURE_MAX_SEQUENCE_V1 ||
+      !integer(raw.closedThrough) || raw.closedThrough > raw.issuedSequence || raw.revision < raw.issuedSequence ||
+      raw.active === undefined || raw.pending === undefined || raw.active !== null && raw.pending !== null || !record(raw.lastCommand)) return null;
+  const active = raw.active === null ? null : readAttemptV2(raw.active, owner, huntFor, false) as EndgameCaptureAttempt | null;
+  const pending = raw.pending === null ? null : normalizeEndgameCaptureReceiptV2(raw.pending, owner, huntFor);
+  if (raw.active !== null && !active || raw.pending !== null && !pending) return null;
+  const open = active ?? pending;
+  if (open && raw.revision >= ENDGAME_CAPTURE_MAX_REVISION_V1) return null;
+  if (open ? open.sequence !== raw.issuedSequence || raw.closedThrough !== raw.issuedSequence - 1 : raw.closedThrough !== raw.issuedSequence) return null;
+  const previous = raw.lastCommand.expectedRevision;
+  if (!integer(previous) || previous !== raw.revision - 1) return null;
+  let lastCommand: EndgameCaptureIntakeLastCommand;
+  if (raw.lastCommand.type === 'source') {
+    if (!exact(raw.lastCommand, ['type', 'expectedRevision', 'command'])) return null;
+    const command = readEndgameCaptureSourceCommandV2(raw.lastCommand.command);
+    if (!command) return null;
+    if (active && (active.actions.length === 0 ? !same(command, active.startCommand)
+      : command.type !== 'capture' || command.action !== active.actions.at(-1))) return null;
+    if (pending && (command.type !== 'capture' || command.action !== 'spare')) return null;
+    if (!open && (command.type !== 'capture' && command.type !== 'capture-release' ||
+        command.type === 'capture' && command.action === 'spare')) return null;
+    lastCommand = { type: 'source', expectedRevision: previous, command };
+  } else if (raw.lastCommand.type === 'admit-reserve') {
+    if (open || !exact(raw.lastCommand, ['type', 'captureId', 'expectedRevision', 'reserveCommand']) ||
+        raw.lastCommand.captureId !== endgameCaptureIdV1(owner, raw.issuedSequence)) return null;
+    const reserveCommand = readEndgameCaptureReserveCommandV1(raw.lastCommand.reserveCommand);
+    if (!reserveCommand || reserveCommand.ownerCreatedAt !== owner || reserveCommand.captureId !== raw.lastCommand.captureId ||
+        reserveCommand.expectedSourceRevision !== previous) return null;
+    lastCommand = { type: 'admit-reserve', captureId: raw.lastCommand.captureId as string, expectedRevision: previous, reserveCommand };
+  } else return null;
+  return { version: 2, ownerCreatedAt: owner, revision: raw.revision, issuedSequence: raw.issuedSequence,
     closedThrough: raw.closedThrough, active, pending, lastCommand };
 }

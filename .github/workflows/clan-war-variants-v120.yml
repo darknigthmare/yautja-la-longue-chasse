@@ -43,6 +43,8 @@ jobs:
             /app/game/ClanWarVariantAtlasV120.module.css
             /tests/clan-war-variants-v120.test.mjs
             /scripts/export-clan-war-variants-v120.mjs
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Node.js 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

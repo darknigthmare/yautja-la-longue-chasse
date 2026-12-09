@@ -1,50 +1,44 @@
 {
   "schemaVersion": 1,
   "status": "INDEPENDENT_V113_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-09T18:09:01.514263+00:00",
-  "sourceCommit": "11ddb605df8698a5f81353f47e667a9f1053d62c",
-  "sourceTree": "4628631e9d9359a38be1db4e25deefd31d930fbf",
-  "runId": 48369047515,
-  "generatorJobId": 148535875228,
-  "artifactId": 16316306598,
-  "zipBytes": 1288880,
-  "zipSha256": "0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b",
+  "reviewedAtUtc": "2026-12-09T20:40:26.550874+00:00",
+  "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "sourceTree": "10ce62940cfa596d709a130ead817e1a6b0f513a",
+  "runId": 48399067061,
+  "generatorJobId": 148643422431,
+  "artifactId": 16331487941,
+  "officialRunSummaryVerified": true,
+  "zipBytes": 1296526,
+  "zipSha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174",
   "zipDigestMatchesApi": true,
   "zipCRC": "PASS",
   "candidate": {
-    "bytes": 1264471,
-    "sha256": "76dc2861701837d9baf68da2c4396b3aed627c030c5e3fe504b8960968851a53",
-    "gitBlob": "efad4ffc1bd8b08a56b44e7d1a1ec7d22403f470",
-    "files": 6507,
-    "entryBytes": 2755307965
+    "bytes": 1276845,
+    "sha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8",
+    "gitBlob": "dc5cbd6eb25bfd960f06714c5c9097fcf1328d2e",
+    "files": 6576,
+    "entryBytes": 2756493416
   },
   "comparisonToPreviousAdmission": {
-    "sourceCommit": "75986d47b3a8289c64871f8a7d14359f618188c0",
-    "admissionSourceCommit": "5ea6c7ac5ab75a9f8e260f8630662b085b685aa6",
-    "candidateSha256": "42235f2078d3424872fa0f1f1232e836430c9c7611dd8b7feb4e04821889f0ea",
-    "unchangedRowsAndExactGitObjects": 6498,
-    "added": [
-      ".github/workflows/sys02-route-return.yml",
-      ".github/workflows/yautja-cadet-training-v23.yml",
-      "scripts/qa-ship-interior-25d.mjs"
-    ],
+    "sourceCommit": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
+    "admissionSourceCommit": "8fad777cccb34a430369cee40e979e81003ea377",
+    "candidateSha256": "24157f750c96d3221c400494ccfad67cab7c6bb178088a2f7c057a6652003b83",
+    "unchangedRowsAndExactGitObjects": 6573,
+    "added": [],
     "removed": [],
     "changed": [
-      "app/globals.css",
-      "scripts/runtime-v113-inputs.json",
-      "tests/game-client-active-hunt.test.mjs",
-      "tests/game-client-solo-v70-integration.test.mjs",
-      "tests/game-client-solo-v90-integration.test.mjs",
-      "tests/homeworld-excel-publication-original-v112.test.mjs"
+      ".github/workflows/clan-war-v131.yml",
+      ".github/workflows/reserve-hunt-tactics.yml",
+      "scripts/qa-reserve-continuation-browser.mjs"
     ],
-    "deltaGitBlobsHashed": 9,
-    "deltaBytesHashed": 493490,
+    "deltaGitBlobsHashed": 3,
+    "deltaBytesHashed": 87405,
     "nativeUnchanged": 2939,
     "nativeAdded": [],
     "nativeChanged": []
   },
   "historicalSourcesPreserved": {
-    "comparisonSource": "5ea6c7ac5ab75a9f8e260f8630662b085b685aa6",
+    "comparisonSource": "8fad777cccb34a430369cee40e979e81003ea377",
     "files": [
       "docs/qa/current-integration-20261103/README.md",
       "docs/qa/current-integration-20261103/dressing-assets-correction.log",
@@ -101,6 +95,24 @@
       "docs/qa/current-integration-20261208/history/0ebb/runtime-generator-receipt.json",
       "docs/qa/current-integration-20261208/history/0ebb/runtime-inputs.json",
       "docs/qa/current-integration-20261208/history/0ebb/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/README.md",
+      "docs/qa/current-integration-20261208/history/11ddb605/admission.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-11ddb605.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/root-review.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-reproduction.log",
       "docs/qa/current-integration-20261208/history/1c60a7b9/README.md",
       "docs/qa/current-integration-20261208/history/1c60a7b9/admission.json",
       "docs/qa/current-integration-20261208/history/1c60a7b9/ancestry-f10d72cb-addendum.json",
@@ -132,6 +144,23 @@
       "docs/qa/current-integration-20261208/history/1e3f1ed4/runtime-generator.log",
       "docs/qa/current-integration-20261208/history/1e3f1ed4/runtime-inputs.json",
       "docs/qa/current-integration-20261208/history/1e3f1ed4/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/75986d47/README.md",
+      "docs/qa/current-integration-20261208/history/75986d47/admission.json",
+      "docs/qa/current-integration-20261208/history/75986d47/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/75986d47/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/75986d47/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/75986d47/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/75986d47/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/75986d47/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/history/75986d47/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/75986d47/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/history/75986d47/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/75986d47/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/75986d47/root-review.json",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-reproduction.log",
       "docs/qa/current-integration-20261208/history/8b177415/README.md",
       "docs/qa/current-integration-20261208/history/8b177415/admission.json",
       "docs/qa/current-integration-20261208/history/8b177415/candidate-review.json",
@@ -139,6 +168,25 @@
       "docs/qa/current-integration-20261208/history/8b177415/runtime-generator-receipt.json",
       "docs/qa/current-integration-20261208/history/8b177415/runtime-inputs.json",
       "docs/qa/current-integration-20261208/history/8b177415/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/README.md",
+      "docs/qa/current-integration-20261208/history/9a09e65a/admission.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-11ddb605.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-9a09e65a.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/root-review.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-reproduction.log",
       "docs/qa/current-integration-20261208/history/e106/README.md",
       "docs/qa/current-integration-20261208/history/e106/admission.json",
       "docs/qa/current-integration-20261208/history/e106/candidate-review.json",
@@ -146,9 +194,12 @@
       "docs/qa/current-integration-20261208/history/e106/runtime-generator-receipt.json",
       "docs/qa/current-integration-20261208/history/e106/runtime-inputs.json",
       "docs/qa/current-integration-20261208/history/e106/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/official-artifact-11ddb605.zip",
       "docs/qa/current-integration-20261208/official-artifact-1c60a7b9.zip",
       "docs/qa/current-integration-20261208/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/official-artifact-2bb340e4.zip",
       "docs/qa/current-integration-20261208/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/official-artifact-9a09e65a.zip",
       "docs/qa/current-integration-20261208/post-admission-v274/README.md",
       "docs/qa/current-integration-20261208/post-admission-v274/eslint.log",
       "docs/qa/current-integration-20261208/post-admission-v274/historical-cli.json",
@@ -186,19 +237,19 @@
     "receiptsRewritten": false
   },
   "sourceHeadAncestry": {
-    "previousPrHeads": 31,
-    "currentPrHeads": 31,
+    "previousPrHeads": 32,
+    "currentPrHeads": 32,
     "checks": [
       {
         "category": "baseline-source",
         "number": null,
-        "head": "75986d47b3a8289c64871f8a7d14359f618188c0",
+        "head": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
         "retainedInAncestry": true
       },
       {
         "category": "baseline-admission",
         "number": null,
-        "head": "5ea6c7ac5ab75a9f8e260f8630662b085b685aa6",
+        "head": "8fad777cccb34a430369cee40e979e81003ea377",
         "retainedInAncestry": true
       },
       {
@@ -388,6 +439,12 @@
         "retainedInAncestry": true
       },
       {
+        "category": "previous-pr-heads",
+        "number": 303,
+        "head": "bc55e901d88b70425b4fd972efa10d09cccb39b7",
+        "retainedInAncestry": true
+      },
+      {
         "category": "current-pr-heads",
         "number": 231,
         "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
@@ -571,39 +628,70 @@
         "category": "current-pr-heads",
         "number": 302,
         "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 303,
+        "head": "5995d718ede15852bba072e5a8230fa580f45224",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "original-pr303-head",
+        "number": 303,
+        "head": "a3f9c1a2054df576b8a467bb629535aec6d6b1aa",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "intermediate-pr303-head",
+        "number": 303,
+        "head": "ce52ceb70b89c2f97ca4cde29efc7a7146452a22",
         "retainedInAncestry": true
       }
-    ]
+    ],
+    "originalPr303Head": "a3f9c1a2054df576b8a467bb629535aec6d6b1aa",
+    "intermediatePr303Head": "ce52ceb70b89c2f97ca4cde29efc7a7146452a22",
+    "previousPr303Head": "bc55e901d88b70425b4fd972efa10d09cccb39b7",
+    "currentPr303Head": "5995d718ede15852bba072e5a8230fa580f45224"
   },
   "sourceDeclaration": {
-    "declaredFiles": 2899,
+    "declaredFiles": 2950,
     "allCovered": true,
+    "appFiles": 2793,
     "allCurrentAppFilesCovered": true
   },
   "sourceFingerprint": {
-    "files": 6224,
-    "bytes": 200709771,
-    "sha256": "703a3e434cba9030b4c361890e063fafbc3e5001cabb895fb603fa6e00c5b618",
-    "matchesOfficialLog": true
-  },
-  "audioTransition": {
-    "historicalSlots": [
-      56,
-      57,
-      78
-    ],
-    "currentSlots": 81,
-    "originalRecordings": 38,
-    "copiedNativeCaptures": 3,
-    "reproducedExactBytes": true
+    "files": 6257,
+    "bytes": 201521677,
+    "sha256": "c56369be619e14f3fde50ae71e7000fba6213d0e9cc658ff3a893ac0e5d4dbcd",
+    "matchesOfficialLog": true,
+    "specificationGitBlob": "4b512e28324a652732af8fa5c47de0eb4dd008ca",
+    "independentInventoryFile": "secondary-source-inputs.json.gz",
+    "independentInventoryGzipSha256": "e6609b8c1004ca66afdfd098f0be388b7f72cf18f0f357d1026068e0e7b832c0"
   },
   "generatorReceiptPreserved": {
     "bytes": 1437,
-    "sha256": "6259f3e9ec2cca35eabaef03904c75f28145f633cb7351f2d3eb5c8c8a3faa2f",
+    "sha256": "22765c75a610a16defe72827d48f43d64536f6ca2aa61c0462f682bffb5ea644",
     "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
     "admission": "pending-independent-review"
   },
-  "scope": "Independent official ZIP and exact Git-byte review. Unchanged admitted resources retain their exact prior Git objects; every added or changed input is rehashed from the final source. Historical receipts remain unmodified. Admission remains a separate decision; production builds, integrated browser journeys, hardware and human 1:1 art certification are separate gates.",
+  "reviewSpecification": {
+    "bytes": 1254,
+    "sha256": "dd5c92da7888fd6fc4b75d105bd5a52b0c3dd2803623cb820336acd899b0a2d3",
+    "allowedChangedPaths": [
+      ".github/workflows/clan-war-v131.yml",
+      ".github/workflows/reserve-hunt-tactics.yml",
+      "scripts/qa-reserve-continuation-browser.mjs"
+    ],
+    "allGitChangesCovered": true
+  },
+  "reviewExecution": {
+    "githubRunId": "48400276828",
+    "githubRunAttempt": "1",
+    "workflowCommit": "82f5892301215acad3aca2cd63f05471d00ff5e5",
+    "method": "Independent Python Git-byte review; no generator or source application code executed"
+  },
+  "scope": "Exact official artifact and Git-byte review. Unchanged admitted resources retain exact prior regular Git objects; every explicitly authorized changed input and the complete current-source fingerprint are independently rehashed. Historical receipts remain unchanged. Admission, full application CI, integrated browser journeys, deployment, physical hardware and human visual 1:1 review remain separate.",
   "runtimeExecutedByThisReview": false,
   "artworkCertified": false,
   "historicalNativeRematerialized": false

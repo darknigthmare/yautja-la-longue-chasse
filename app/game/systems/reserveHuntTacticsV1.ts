@@ -4,6 +4,7 @@
 import type { ReserveHuntFieldV1, ReserveFieldPreyV1, ReserveFieldSupportV1 } from './reserveHuntSimulationV1';
 import type { ReserveHybridMotionV2, ReserveHybridTrackV2 } from './reserveHuntSimulationV2';
 import { reservePreyV1 } from './reserveHuntCatalogueV1';
+import { reserveHuntDeploymentActorV1, reserveHuntDeploymentHeightV1, reserveHuntDeploymentActiveV1 } from './reserveHuntDeploymentV1';
 import { reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, exposeReserveHuntHabitatActorV1, reserveHuntPreyShelterGoalV1, updateReserveHuntHabitatPreyV1, reserveHuntHabitatActorElevatedV1 } from './reserveHuntHabitatV1';
 import { reserveHuntDiveEvasionGoalV1, tryReserveHuntRivalLeapV1 } from './reserveHuntCanopyV1';
 import { reserveHuntWorldV2, reserveHuntSceneV2, reserveScenePointClearV2, type ReservePointV2, type ReserveHuntSceneV2 } from './reserveHuntWorldsV2';
@@ -63,6 +64,8 @@ const profile = (prey: ReserveFieldPreyV1): TacticalProfile => {
   if (prey.definitionId === 'khar-vek') return { role: 'netmaster', kind: 'net', sight: 600, hearing: 1.1, scent: 0, windup: 24, recovery: 58, reach: 270, retreatAt: .2 };
   if (prey.definitionId === 'cryo-slate') return { role: 'heavy', kind: 'slam', sight: 420, hearing: 1.3, scent: 130, windup: 27, recovery: 58, reach: 112, retreatAt: .2 };
   if (prey.definitionId === 'nivalis-cryostalker') return { role: 'beast', kind: 'charge', sight: 440, hearing: 1.4, scent: 150, windup: 26, recovery: 46, reach: 240, retreatAt: .2 };
+  if (def.species === 'flora') return { role: 'heavy', kind: 'slam', sight: 240, hearing: 1.2, scent: 100, windup: 30, recovery: 60, reach: def.range, retreatAt: 0 };
+  if (def.species === 'yautja') return { role: 'stalker', kind: 'blade', sight: 620, hearing: 1.1, scent: 0, windup: 18, recovery: 38, reach: 100, retreatAt: .25 };
   if (def.species === 'alien') return { role: 'beast', kind: 'charge', sight: 450, hearing: 1.4, scent: prey.definitionId === 'hound-obsidian' ? 230 : 140, windup: 24, recovery: 42, reach: 260, retreatAt: .2 };
   if (prey.definitionId === 'ilya-rhen') return { role: 'sniper', kind: 'shot', sight: 650, hearing: .9, scent: 0, windup: 30, recovery: 65, reach: def.range, retreatAt: .45 };
   return { role: 'human', kind: 'burst', sight: 520, hearing: 1, scent: 0, windup: 21, recovery: 48, reach: def.range, retreatAt: .35 };
@@ -208,7 +211,7 @@ export function reserveHuntKnownTrailV1(field: ReserveHuntFieldV1): (ReservePoin
 type SensedTarget = { actor: ReserveHuntFieldV1['player'] | ReserveFieldSupportV1; motion: ReserveHybridMotionV2; id: string; player: boolean; source: 'vision' | 'scent' };
 function sense(field: ReserveHuntFieldV1, prey: ReserveFieldPreyV1, state: ReserveTacticalPreyV1, config: TacticalProfile): SensedTarget | null {
   const h = field.hybrid!, own = h.actors[prey.id], scene = reserveHuntSceneV2(field.worldId, own.sceneId)!;
-  const candidates: Omit<SensedTarget, 'source'>[] = field.supports.filter(actor => actor.status === 'active' && h.actors[actor.id].sceneId === own.sceneId)
+  const candidates: Omit<SensedTarget, 'source'>[] = field.supports.filter(actor => !reserveHuntDeploymentActiveV1(field) && actor.status === 'active' && h.actors[actor.id].sceneId === own.sceneId)
     .map(actor => ({ actor, motion: h.actors[actor.id], id: actor.id, player: false }));
   if (field.phase === 'hunt' && !reserveHuntArrivalProtectedV1(field) && h.sceneId === own.sceneId) candidates.push({ actor: field.player, motion: h.player, id: 'player', player: true });
   candidates.sort((a, b) => distance(a.actor, prey) - distance(b.actor, prey));
@@ -314,7 +317,8 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
     const at = h.actors[prey.id], state = tactics.prey[prey.id], def = reservePreyV1(prey.definitionId)!, config = profile(prey);
     if (prey.cooldown > 0) prey.cooldown -= 1;
     if (prey.status === 'descending') {
-      at.z = 380 * (1 - clamp(field.tick / prey.landTick, 0, 1));
+      const deployment = reserveHuntDeploymentActorV1(field, prey.id);
+      at.z = deployment ? reserveHuntDeploymentHeightV1(deployment, field.tick) : 380 * (1 - clamp(field.tick / prey.landTick, 0, 1));
       if (field.tick >= prey.landTick) { prey.status = 'active'; at.z = 0; at.grounded = true; }
     }
     if (prey.status === 'stunned' && field.tick >= prey.stunnedUntil) { prey.status = 'active'; prey.stun = 40; prey.captureTicks = 0; }
@@ -332,7 +336,7 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
     }
     const scene = reserveHuntSceneV2(field.worldId, at.sceneId)!, before = { x: prey.x, y: prey.y };
     const sensed = sense(field, prey, state, config);
-    const armed = def.species === 'alien' || field.draft.preyArmament === 'original';
+    const armed = def.damage > 0 && (def.species === 'alien' || def.species === 'flora' || field.draft.preyArmament === 'original');
     const retreat = !armed || prey.hp / def.maxHealth <= config.retreatAt;
     const canopyMotion = h.habitat && !state.attack && (tryReserveHuntRivalLeapV1(field, prey, state.lastKnown,
       sensed ? { x: sensed.actor.x, y: sensed.actor.y, sceneId: sensed.motion.sceneId } : null)
@@ -399,7 +403,7 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
       }
     } else {
       state.lastKnown = null; state.intent = 'unaware';
-      const natural = def.species === 'alien', late = field.tick >= h.preyEscapeTick - 2700;
+      const natural = def.species === 'alien' || def.species === 'flora', late = field.tick >= h.preyEscapeTick - 2700;
       if (elevated) state.intent = 'search';
       else if (natural && !late) {
         const homeScene = reserveHuntSceneV2(field.worldId, state.home.sceneId)!;

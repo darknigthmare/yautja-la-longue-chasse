@@ -83,6 +83,8 @@ jobs:
             /package-lock.json
             /eslint.config.mjs
             /tsconfig.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - uses: actions/setup-node@v4
         with:
           node-version: "22.13.0"

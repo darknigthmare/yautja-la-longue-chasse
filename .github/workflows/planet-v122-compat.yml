@@ -29,6 +29,8 @@ jobs:
             /tests/planet-v122-compat.test.mjs
             /tests/planet-generator-v115.test.mjs
             /tests/planet-strategy-v114.test.mjs
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

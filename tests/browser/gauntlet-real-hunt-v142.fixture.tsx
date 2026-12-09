@@ -74,7 +74,7 @@ function Fixture(){
     const write=writeActiveHuntSave(sidecar);
     if(write.persisted){state.sequence++;audit.events.push({type:"persist",sequence:state.sequence,gauntletId:configuration.gauntletVariantId});}
     else {setError("Persist fail: "+write.failure);audit.errors.push(write.failure??"unknown");}
-    return write.save;
+    return write.persisted ? write.save : null;
   }
   const suspend=(payload:HuntPersistencePayload)=>{
     const sidecar=persist(payload);
@@ -131,7 +131,7 @@ function Fixture(){
       reducedGore={true} screenShake={false} highContrastVision={false}
       resumeSnapshot={resume?.snapshot??null}
       resumeRetryCheckpoint={resume?.retryCheckpoint??null}
-      onPersistHunt={persist}
+      onPersistHunt={payload=>persist(payload)!==null}
       onSuspendHunt={suspend}
       onFinish={()=>{audit.events.push({type:"finished"});setStage("completed");}}
       onAbort={()=>{audit.events.push({type:"aborted"});setStage("completed");}}

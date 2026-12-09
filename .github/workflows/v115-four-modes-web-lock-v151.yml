@@ -40,6 +40,8 @@ jobs:
             /tests/browser/clan-war-v151-four-modes.fixture.tsx
             /scripts/qa-clan-war-v115-multitab-v151.mjs
             /docs/Yautja_ClanWar_V151_Quatre_Modes_Verrou.xlsx
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Use Node.js 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

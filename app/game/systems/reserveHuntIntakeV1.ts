@@ -1,17 +1,20 @@
 /** One future, played source capture can be admitted to the managed Reserve.
  * Historical species counters are deliberately not individual capture proof. */
 import type { SaveGame } from '../types';
-import { normalizeEndgameV213, readEndgameCaptureReceiptV1 } from './endgameV213';
+import { normalizeEndgameV213, readEndgameCaptureReceiptV2 } from './endgameV213';
 import { readEndgameCaptureReserveCommandV1 } from './endgameCaptureIntakeV1';
-import { reservePreyLabelV1, reservePreyV1, RESERVE_STASIS_CAPACITY_V1, type ReserveArtV1 } from './reserveHuntCatalogueV1';
+import { reservePreyLabelV1, reservePreyV1, reserveEndgamePreyIdV2, RESERVE_HUNT_CAPTURE_PREY_V1, RESERVE_STASIS_CAPACITY_V1, type ReserveArtV1 } from './reserveHuntCatalogueV1';
+import { normalizeReserveCaptureIntakeV2, reserveCaptureIntakeSaveValidV2 } from './reserveCaptureIntakeV2';
+import { reserveCaptureDefinitionV2 } from './reserveCaptureCatalogueV2';
 
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 export const RESERVE_SOURCE_PREY_ID_V1 = 'nivalis-cryostalker';
 
 export interface ReserveHuntIntakeViewV1 {
+  pendingCaptures?: NonNullable<ReserveHuntIntakeViewV1['pending']>[];
   pending: null | {
     captureId: string; name: string; origin: string; description: string; art: ReserveArtV1;
-    available: boolean; reason: string | null; sourceRevision: number;
+    available: boolean; reason: string | null; sourceRevision: number; containment?: 'alive' | 'intact';
   };
   issue: string | null;
 }
@@ -31,10 +34,11 @@ export function reserveHuntIntakeHasProofV1(raw: unknown): boolean {
   if (!record(raw)) return false;
   if (record(raw.endgameV213) && Object.hasOwn(raw.endgameV213, 'captureIntakeV1')) return true;
   if (!record(raw.reserveHuntV1)) return false;
-  if (record(raw.reserveHuntV1.lastCommand) && raw.reserveHuntV1.lastCommand.type === 'admit-capture') return true;
+  if (record(raw.reserveHuntV1.lastCommand) && raw.reserveHuntV1.lastCommand.type === 'admit-capture' &&
+      typeof raw.reserveHuntV1.lastCommand.captureId === 'string' && raw.reserveHuntV1.lastCommand.captureId.startsWith('capture:endgame:')) return true;
   const captives = raw.reserveHuntV1.captives;
   if (Array.isArray(captives) && captives.some(captive => record(captive) &&
-    (captive.definitionId === RESERVE_SOURCE_PREY_ID_V1 ||
+    (RESERVE_HUNT_CAPTURE_PREY_V1.some(definition => definition.id === captive.definitionId) ||
       typeof captive.id === 'string' && captive.id.startsWith('capture:endgame:') ||
       record(captive.provenance) && captive.provenance.kind === 'endgame-capture'))) return true;
   const histories = raw.reserveHuntV1.history;
@@ -45,7 +49,7 @@ export function reserveHuntIntakeHasProofV1(raw: unknown): boolean {
 
 export function reserveHuntIntakeFutureVersionV1(raw: unknown): boolean {
   if (!record(raw)) return false;
-  const future = (value: unknown) => record(value) && Number(value.version) > 1;
+  const future = (value: unknown) => record(value) && Number(value.version) > 2;
   if (record(raw.endgameV213) && Object.hasOwn(raw.endgameV213, 'captureIntakeV1')) {
     const ledger = raw.endgameV213.captureIntakeV1;
     if (Number(raw.endgameV213.version) > 1 || future(ledger) ||
@@ -60,6 +64,7 @@ export function reserveHuntIntakeFutureVersionV1(raw: unknown): boolean {
  * Source consumption survives the trimming of Reserve reports and dead stock. */
 export function reserveHuntIntakeSaveValidV1(raw: unknown): boolean {
   if (!record(raw)) return false;
+  if (!reserveCaptureIntakeSaveValidV2(raw)) return false;
   if (!reserveHuntIntakeHasProofV1(raw)) return true;
   if (typeof raw.createdAt !== 'string' || !Number.isFinite(Date.parse(raw.createdAt))) return false;
   const source = normalizeEndgameV213(raw.endgameV213, raw.createdAt), ledger = source?.captureIntakeV1;
@@ -76,8 +81,8 @@ export function reserveHuntIntakeSaveValidV1(raw: unknown): boolean {
   for (const captive of raw.reserveHuntV1.captives) {
     if (!record(captive) || !record(captive.provenance)) return false;
     if (captive.provenance.kind !== 'endgame-capture') continue;
-    const receipt = readEndgameCaptureReceiptV1(captive.provenance.receipt, raw.createdAt);
-    if (!receipt || captive.id !== receipt.captureId || captive.definitionId !== RESERVE_SOURCE_PREY_ID_V1 ||
+    const receipt = readEndgameCaptureReceiptV2(captive.provenance.receipt, raw.createdAt);
+    if (!receipt || captive.id !== receipt.captureId || captive.definitionId !== reserveEndgamePreyIdV2(receipt.captive) ||
         receipt.sequence > ledger.closedThrough || sourceIds.has(receipt.captureId)) return false;
     // The latest closed attempt cannot be both an abandonment and an admission.
     if (receipt.sequence === ledger.issuedSequence && ledger.lastCommand?.type !== 'admit-reserve') return false;
@@ -104,14 +109,26 @@ export function reserveHuntIntakeViewV1(
     issue: 'Le registre de capture ne correspond plus à la stase. Conserve la sauvegarde et restaure une copie valide.' };
   const ledger = normalizeEndgameV213(save.endgameV213, save.createdAt)?.captureIntakeV1;
   const receipt = ledger?.pending;
-  if (!ledger || !receipt) return { pending: null, issue: null };
-  const definition = reservePreyV1(RESERVE_SOURCE_PREY_ID_V1)!;
   const reason = accessReason ?? (save.endgameV213?.capture || save.endgameV213?.intrusion || save.endgameV213?.arena ?
     'Termine la rencontre en cours avant de transférer cette prise.' : phase !== 'planning' ? 'Termine et archive la sortie Réserve avant ce transfert.' :
+    save.reserveCaptureExpeditionV2 && save.reserveCaptureExpeditionV2.status !== 'settled' ? 'Termine le retour de l’expédition de capture.' :
     stasisUsed >= RESERVE_STASIS_CAPACITY_V1 ? 'Stase pleine — la prise reste à bord.' : null);
-  return { issue: null, pending: {
-    captureId: receipt.captureId, name: reservePreyLabelV1(definition.id, receipt.captureId), origin: receipt.origin,
+  const pendingCaptures: NonNullable<ReserveHuntIntakeViewV1['pending']>[] = [];
+  if (ledger && receipt) {
+    const definition = reservePreyV1(reserveEndgamePreyIdV2(receipt.captive))!;
+    pendingCaptures.push({ captureId: receipt.captureId, name: reservePreyLabelV1(definition.id, receipt.captureId), origin: receipt.origin,
     description: 'Immobilisé au filet et embarqué vivant. L’admission conserve ce même individu.',
     art: definition.art, available: reason === null, reason, sourceRevision: ledger.revision,
-  } };
+    });
+  }
+  const fieldLedger = normalizeReserveCaptureIntakeV2(save.reserveCaptureIntakeV2, save.createdAt);
+  for (const fieldReceipt of fieldLedger?.pending ?? []) {
+    const profile = reserveCaptureDefinitionV2(fieldReceipt.profileSource, fieldReceipt.profileDefinitionId)!;
+    const containment = profile.bodyKind === 'synthetic' || profile.bodyKind === 'flora' ? 'intact' as const : 'alive' as const;
+    pendingCaptures.push({ captureId: fieldReceipt.captureId, name: reservePreyLabelV1(profile.id, fieldReceipt.captureId),
+      origin: fieldReceipt.origin, description: containment === 'alive' ? 'Immobilisé au filet, sécurisé et embarqué vivant. L’admission conserve cet individu.' :
+        'Neutralisé au filet, sécurisé et embarqué intact. Le caisson conserve cette unité et sa provenance.',
+      art: profile.art, containment, available: reason === null, reason, sourceRevision: fieldLedger!.revision });
+  }
+  return { issue: null, pending: pendingCaptures[0] ?? null, ...(pendingCaptures.length > 1 ? { pendingCaptures } : {}) };
 }
