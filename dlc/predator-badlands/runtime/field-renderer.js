@@ -33,10 +33,22 @@
     for(let i=8;i<width;i+=9){ctx.beginPath();ctx.moveTo(x+i,bottom);ctx.lineTo(x+i+12,bottom-height);ctx.stroke();}
     ctx.restore();
   }
-  function world(ctx, s, cam, lane, sprite, hasArt) {
+  function world(ctx, s, cam, lane, sprite, hasArt, options={}) {
     if (!s?.huntKit) return;
     const h = s.huntKit, l = K.layout(s), p = s.player, t = s.elapsed;
     ctx.save(); ctx.font = '12px system-ui';
+    if(options.coastProps) {
+      if(hasArt('amengi_guard_left'))sprite('amengi_guard_left',700-cam*.22,430,280,-1,160);
+      if(hasArt('amengi_guard_right'))sprite('amengi_guard_right',910-cam*.22,430,280,-1,160);
+      if(hasArt('coastal_skeleton'))sprite('coastal_skeleton',390-cam*.65,lane(1)-56,110,-1,535);
+    }
+    if(options.trophyProps && hasArt('trophy_wall'))sprite('trophy_wall',800-cam*.18,425,300,-1,720);
+    for (const a of l.swingAnchors||[]) {
+      const x=a.x-cam,y=lane(a.depth)-a.z;
+      ctx.globalAlpha=a.depth===p.depth?.95:.36;
+      if(hasArt('grapple_anchor'))sprite('grapple_anchor',x,y+6,30,-1,32);
+      if(a.depth===p.depth && Math.abs(a.x-p.x)<620){ctx.fillStyle='#ffca93';ctx.fillText('B · BALANCIER',x-40,y-35);}
+    }
     for (const a of l.anchors) {
       const x = a.x - cam, y = lane(a.depth) - 74;
       ctx.globalAlpha = a.depth === p.depth ? .95 : .45;
@@ -49,20 +61,26 @@
     ctx.globalAlpha = 1;
     for (const o of l.obstacles) {
       if (o.id.startsWith('coastal-')) coastalSlab(ctx,o.x-cam,lane(o.depth),o.height,o.width);
+      else if(hasArt('amber_pillar'))sprite('amber_pillar',o.x-cam+o.width/2,lane(o.depth),o.height,-1,o.width);
       else crystal(ctx, o.x - cam + o.width / 2, lane(o.depth), o.height, o.width, false);
     }
     for (const c of h.crystals) {
       const a = l.stalactites.find(v => v.id === c.id);
       if (!a || c.phase === 'spent') continue;
       const x = a.x - cam, y = lane(a.depth) - c.z;
-      ctx.save(); ctx.translate(x, y); ctx.scale(1, -1);
-      crystal(ctx, 0, 0, 68, 23, c.phase === 'warning'); ctx.restore();
+      ctx.save();
+      if(hasArt('amber_stalactite')) {
+        if(c.phase==='warning'){ctx.shadowBlur=12;ctx.shadowColor='#ffbd69';}
+        sprite('amber_stalactite',x,y,84,-1,37);
+      } else {ctx.translate(x,y);ctx.scale(1,-1);crystal(ctx,0,0,68,23,c.phase==='warning');}
+      ctx.restore();
       if (c.phase === 'warning') {
         ctx.fillStyle = '#ff68314a';ctx.beginPath();ctx.ellipse(x,lane(a.depth),45,9,0,0,Math.PI*2);ctx.fill();
         ctx.fillStyle = '#ffdf9a';ctx.fillText('CHUTE IMMINENTE',x-54,lane(a.depth)-16);
       }
     }
     for (const b of h.blades.dropped) {
+      if(s.shots.some(shot=>shot.kind==='wristblade'&&shot.depth===b.depth&&Math.abs(shot.end-b.x)<1&&shot.ttl>0))continue;
       const x = b.x - cam, y = lane(b.depth);
       if (hasArt('wristblade_dart')) {
         ctx.save();ctx.translate(x,y-5);ctx.rotate(-.25);sprite('wristblade_dart',0,0,13,-1,36);ctx.restore();
@@ -74,9 +92,19 @@
     }
     for (const trap of h.traps) {
       const x = trap.x - cam, y = lane(trap.depth);
-      ctx.save(); ctx.globalAlpha = trap.arm > 0 ? .4 : .85;ctx.shadowColor='#ff2110';ctx.shadowBlur=14;
-      triangle(ctx,x,y-6,32,'#ff432d',Math.PI);ctx.restore();
-      ctx.fillStyle = '#ffac85';ctx.fillText(trap.arm > 0 ? 'ARMEMENT' : 'PIÈGE ARMÉ',x-34,y+19);
+      const inactive=['spent','disarmed'].includes(trap.phase),held=trap.phase==='holding',target=held?s.enemies[trap.targetIndex]:null;
+      ctx.save();ctx.globalAlpha=inactive?.65:1;
+      if(hasArt('energy_snare'))sprite('energy_snare',x,y,24,-1,42);
+      else triangle(ctx,x,y-6,20,inactive?'#897263':'#ff432d',Math.PI);
+      if(!inactive) {
+        const cx=target?target.x-cam:x,height=held?145:90,r=held?73:44;
+        ctx.globalAlpha=trap.arm>0?.3:.85;ctx.shadowColor='#ff3119';ctx.shadowBlur=10;
+        ctx.beginPath();ctx.moveTo(cx-r,y-7);ctx.lineTo(cx,y-height);ctx.lineTo(cx+r,y-7);ctx.closePath();
+        ctx.fillStyle=held?'#ff3b2425':'#ff3b2410';ctx.fill();ctx.strokeStyle='#ff633f';ctx.lineWidth=1.7;ctx.stroke();
+      }
+      ctx.restore();ctx.fillStyle='#ffbf95';
+      const label=inactive?'U · RÉCUPÉRER':held?`CONTENTION ${trap.hold.toFixed(1)} s · C LIBÉRER`:trap.arm>0?'ARMEMENT':'SNARE ARMÉ · C DÉSACTIVER';
+      ctx.fillText(label,x-55,y+22);
     }
     if (l.supply) {
       sprite('gear_case',l.supply.x-cam,lane(l.supply.depth),57);
@@ -110,7 +138,9 @@
     // The positions, deaths and phase all come from the simulation. Whole-sprite
     // body movement is presentation; it is not a claimed skeletal animation.
     for (const a of [...actors].sort((a,b)=>b.depth-a.depth || Number(a.alive)-Number(b.alive))) {
-      const art=a.id==='lizard'&&hasArt('prime_lizard_screen')?'prime_lizard_screen':a.kind;
+      let art=a.id==='lizard'&&hasArt('prime_lizard_screen')?'prime_lizard_screen':a.kind;
+      if(a.id==='scorpion' && a.action==='strike' && hasArt('prime_scorpion_strike'))art='prime_scorpion_strike';
+      if(a.id==='lizard' && a.action==='strike' && hasArt('prime_lizard_strike'))art='prime_lizard_strike';
       if (!hasArt(art)) continue;
       const height=a.id==='lizard'?79:a.id==='scorpion'?51:34;
       const width=a.id==='lizard'?167:a.id==='scorpion'?100:48;
@@ -154,12 +184,14 @@
   function sword(ctx,s,x,y,sprite,hasArt) {
     const h=s.huntKit,p=s.player,f=p.facing;
     const pose=typeof K.swordPose==='function'?K.swordPose(s):(h.sword==='deployed'?1:0);
+    const tonfa=typeof K.tonfaPose==='function'?K.tonfaPose(s):0;
+    const blade=hasArt('sword_deployed')?'sword_deployed':'plasma_sword';
     const grip=Math.min(1,pose/.4),ease=grip*grip*(3-2*grip);
     ctx.save();ctx.translate(x+f*(-14+32*ease),y-36-7*ease);ctx.scale(f,1);
-    ctx.rotate(Math.PI/2+(-.72-Math.PI/2)*ease);
+    ctx.rotate(Math.PI/2+(-.72-Math.PI/2)*ease-tonfa*1.55*ease);
     if (pose<.16 && hasArt('folded_sword')) {
       sprite('folded_sword',0,5,14,-1,35);
-    } else if (hasArt('plasma_sword')) {
+    } else if (hasArt(blade)) {
       const open=Math.max(0,Math.min(1,(pose-.16)/.84));
       const energized=h.sword==='deployed' && !h.swordTransition;
       ctx.filter=energized?'none':'grayscale(1) brightness(.78)';
@@ -167,10 +199,18 @@
       if (sprite.segment && open<1) {
         // The hinge pivot is the seam in the existing deployed sprite. The
         // animation is a game adaptation; the exact film timing is unverified.
-        sprite.segment('plasma_sword',[0,0,.58,1],-5,-12,44,20);
+        const seam=blade==='sword_deployed'?.61:.58;
+        sprite.segment(blade,[0,0,seam,1],-5,-12,44,20);
         ctx.translate(39,-2);ctx.rotate((1-open)*Math.PI);
-        sprite.segment('plasma_sword',[.58,0,.42,1],0,-10,32,20);
-      } else sprite('plasma_sword',33,8,24,-1,76);
+        sprite.segment(blade,[seam,0,1-seam,1],0,-10,32,20);
+      } else {
+        sprite(blade,33,8,24,-1,76-tonfa*10);
+        if(energized && blade==='sword_deployed') {
+          // Thin edge energy follows the physical blade; the metal body stays visible.
+          ctx.strokeStyle='#ff583c';ctx.lineWidth=1.2;ctx.shadowBlur=6;
+          ctx.beginPath();ctx.moveTo(18,3);ctx.quadraticCurveTo(34,-1,47,3);ctx.quadraticCurveTo(61,1,70,-7);ctx.stroke();
+        }
+      }
     }
     ctx.restore();
   }
@@ -179,7 +219,10 @@
     const p=s.player,h=s.huntKit,f=p.facing;
     ctx.save();
     if (s.expedition?.tunic && hasArt('tunic')) {
-      ctx.globalAlpha=.96;sprite('tunic',x,y-28,60,f,42);ctx.globalAlpha=1;
+      ctx.globalAlpha=.96;
+      if(sprite.warp)sprite.warp('tunic',x,y-28,60,f,42,h.motion?.clothAngle||0);
+      else sprite('tunic',x,y-28,60,f,42);
+      ctx.globalAlpha=1;
     }
     if(K.capabilities(s).sword) sword(ctx,s,x,y,sprite,hasArt);
     const held=s.gear[p.selected];
@@ -192,8 +235,14 @@
       ctx.restore();
     }
     if(h.blades.stuck) {
-      ctx.strokeStyle='#ddd0ac';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+f*20,y-43);
-      ctx.lineTo(x+(h.blades.stuck.x-p.x),y-44);ctx.stroke();
+      const end=x+(h.blades.stuck.x-p.x);
+      if(hasArt('wristblade_dart'))sprite('wristblade_dart',end-f*31,y-37,12,-f,76);
+      else {ctx.strokeStyle='#ddd0ac';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+f*20,y-43);ctx.lineTo(end,y-44);ctx.stroke();}
+    }
+    if(h.gesture) {
+      const v=h.gesture.elapsed/h.gesture.duration,pulse=Math.sin(Math.PI*Math.min(1,v*1.5));
+      ctx.globalAlpha=pulse*.8;ctx.fillStyle='#a5e94e';ctx.shadowBlur=5;ctx.shadowColor='#93d435';
+      ctx.beginPath();ctx.ellipse(x+f*7,y-56,2,1.3,0,0,Math.PI*2);ctx.fill();
     }
     ctx.restore();
   }
@@ -201,7 +250,7 @@
     if(!s?.huntKit)return;const h=s.huntKit,p=s.player;ctx.save();
     if(h.grapple) {
       ctx.strokeStyle='#ff4424';ctx.lineWidth=2;ctx.shadowColor='#ff2e10';ctx.shadowBlur=12;
-      ctx.beginPath();ctx.moveTo(p.x-cam,lane(p.depth)-p.z-48);ctx.lineTo(h.grapple.x-cam,lane(h.grapple.depth)-74);ctx.stroke();ctx.shadowBlur=0;
+      ctx.beginPath();ctx.moveTo(p.x-cam,lane(p.depth)-p.z-48);ctx.lineTo(h.grapple.x-cam,lane(h.grapple.depth)-(h.grapple.mode==='swing'?h.grapple.z:74));ctx.stroke();ctx.shadowBlur=0;
     }
     if(h.scan.ttl>0) {
       ctx.fillStyle='#d2380d0b';ctx.fillRect(0,0,1280,720);

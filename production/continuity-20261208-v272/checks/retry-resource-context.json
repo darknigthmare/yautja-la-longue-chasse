@@ -1,0 +1,19 @@
+{
+  "scope": "System memory sampled before and after the final compiler-only retry; child-process peak RSS from getrusage, not a GPU or target-device benchmark.",
+  "heapMiB": 2048,
+  "memoryBeforeKiB": {
+    "MemTotal": 10206448,
+    "MemFree": 4311784,
+    "MemAvailable": 4341952,
+    "Shmem": 4771504
+  },
+  "memoryAfterKiB": {
+    "MemTotal": 10206448,
+    "MemFree": 4181592,
+    "MemAvailable": 4220896,
+    "Shmem": 4781228
+  },
+  "maxRssKiB": 2170180,
+  "elapsedSeconds": 25.309,
+  "exitCode": 0
+}

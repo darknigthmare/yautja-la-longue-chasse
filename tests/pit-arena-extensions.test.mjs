@@ -23,7 +23,8 @@ test("explicit reviewed duel IDs extend, but never replace, the eight historical
     assert.equal(api.getPitArenaExtension(id, number + 1), null);
     assert.deepEqual(api.PIT_ARENAS[id], { ...extension, palette: { ...extension.palette }, layers: [] });
     assert.equal(extension.implementedSectors, 1);
-    assert.equal(extension.interactivePropsImplemented, false);
+    // Only the amber cave implements training props; other extensions stay neutral.
+    assert.equal(extension.interactivePropsImplemented, id === panoramaId, id);
     assert.equal(extension.transitionsImplemented, false);
     assert.equal(extension.competitiveHazards, false);
     for (const key of ["width", "height", "groundY", "leftWall", "rightWall", "spawnX"])

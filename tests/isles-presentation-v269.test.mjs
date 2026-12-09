@@ -171,8 +171,17 @@ test('real loopback WS service and browser clients replicate profile, poses and 
 test('receiver limits expensive appearance churn and rapid cue floods without allocating more state',()=>{
   const s=store();assert.equal(s.appearance('a',packet(2),10),false);assert.equal(s.view('a',10).revision,1);
   assert.ok(s.appearance('a',packet(2),300));assert.ok(s.presentation('a',{...pose(1,10),revision:2},1000));
-  for(let i=2;i<100;i++)assert.equal(s.presentation('a',{...pose(i,10.01,{faceCue:{seq:i,cue:'roar'}}),revision:2},1001),false);
-  assert.equal(s.view('a',1001).faceCue,null);assert.ok(s.presentation('a',{...pose(100,10.1),revision:2},1100));assert.equal(s.size(),1);
+  assert.equal(s.view('a',1000).faceCue,null,'the first cue-free pose spends no cue budget');
+  assert.equal(s.presentation('a',{...pose(2,10.01,{faceCue:{seq:2,cue:'roar'}}),revision:2},1001),false);
+  const admitted=s.view('a',1001).faceCue;assert.equal(admitted.seq,2,'one real cue can follow the cue-free pose even while publication is paced');
+  for(let i=3;i<100;i++){
+    assert.equal(s.presentation('a',{...pose(i,10.01,{faceCue:{seq:i,cue:'roar'}}),revision:2},1001),false);
+    assert.deepEqual(s.view('a',1001).faceCue,admitted,'the other 97 cue IDs cannot replace the admitted cue in this arrival slot');
+  }
+  assert.ok(s.presentation('a',{...pose(100,10.1,{faceCue:{seq:99,cue:'roar'}}),revision:2},1100));
+  assert.deepEqual(s.view('a',1100).faceCue,admitted,'the last refused flood ID stays consumed after the window opens');
+  assert.equal(s.presentation('a',{...pose(101,10.101,{faceCue:{seq:100,cue:'click'}}),revision:2},1101),false);
+  assert.equal(s.view('a',1101).faceCue.seq,100,'a duplicate pose cannot spend the next new-cue slot');assert.equal(s.size(),1);
 });
 
 test('real room rejects spoofed IDs, old revisions, out-of-order frames, unknown URLs and oversized websocket payloads',async()=>{

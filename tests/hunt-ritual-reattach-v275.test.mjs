@@ -54,7 +54,20 @@ function finish(f) {
   for (let count = 0; count < 200 && f.state.huntRites.operation; count++) f.tick();
   assert.equal(f.state.huntRites.operation, null); r.syncCarcassTransportV112(f.state);
 }
-function complete(f, action) { start(f, action); finish(f); }
+function complete(f, action) {
+  start(f, action); finish(f);
+  if (action === 'carry') {
+    // Transport now follows the real actor over simulation time. This fixture
+    // intentionally reacquires a just-detached body before its fall is stepped;
+    // let that native transport reach the grip before testing a new hoist.
+    const actor = r.riteContextV77(f.state).actor;
+    const atGrip = () => Math.hypot(f.enemy.x + f.enemy.width / 2 - actor.x - f.state.player.facing * 38,
+      f.enemy.y + f.enemy.height - actor.y) < 1e-8;
+    for (let count = 0; count < 20 && !atGrip() && f.state.huntRites.carryingCorpseId === 'body'; count++) f.tick();
+    assert.equal(f.state.huntRites.carryingCorpseId, 'body', 'the native carry remains admitted');
+    assert.ok(atGrip(), 'native transport reaches its grip within the bounded setup time');
+  }
+}
 function staged() { const f = fixture(); complete(f, 'analyze'); complete(f, 'flay'); complete(f, 'carry'); complete(f, 'hang'); return f; }
 function detach(f, nextSupportId = 'reattach-tree') {
   const original = f.state.world.climbables;

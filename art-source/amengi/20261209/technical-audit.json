@@ -1,0 +1,864 @@
+{
+  "schema": "yautja.amengi.technical-audit.v2",
+  "date": "2026-12-09",
+  "count": 20,
+  "rows": [
+    {
+      "id": "AME-P01",
+      "file": "AME-P01.png",
+      "sha256": "5e73f816335cf1494218c86243ff1d4f82f9f633bbbf38ef95a8cd4ed62fd953",
+      "bytes": 2070037,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1092634,
+      "nonTransparentPixels": 480230,
+      "alphaFractionZero": 0.694678,
+      "boundsAlpha1": [
+        0,
+        19,
+        1010,
+        1536
+      ],
+      "boundsAlpha16": [
+        133,
+        39,
+        888,
+        1506
+      ],
+      "boundsAlpha128": [
+        134,
+        40,
+        887,
+        1506
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 30,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-P02",
+      "file": "AME-P02.png",
+      "sha256": "b52435c7cc4e044863060e40d5a6a86a37756a95c03bdce46e2bfa40e3f3aa20",
+      "bytes": 2211350,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1064664,
+      "nonTransparentPixels": 508200,
+      "alphaFractionZero": 0.676895,
+      "boundsAlpha1": [
+        0,
+        3,
+        1008,
+        1536
+      ],
+      "boundsAlpha16": [
+        172,
+        5,
+        886,
+        1523
+      ],
+      "boundsAlpha128": [
+        173,
+        6,
+        886,
+        1522
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 5,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-P03",
+      "file": "AME-P03.png",
+      "sha256": "7d4f8bdab6110b984b6859882acde3851e7228a93c311b6c62fd51215f081620",
+      "bytes": 2695395,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 823053,
+      "nonTransparentPixels": 749811,
+      "alphaFractionZero": 0.523283,
+      "boundsAlpha1": [
+        0,
+        4,
+        1008,
+        1536
+      ],
+      "boundsAlpha16": [
+        22,
+        38,
+        992,
+        1512
+      ],
+      "boundsAlpha128": [
+        23,
+        39,
+        992,
+        1511
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 22,
+      "appearanceFamily": "boss-films-1987",
+      "revised": true
+    },
+    {
+      "id": "AME-P04",
+      "file": "AME-P04.png",
+      "sha256": "574222391deadf91088127f0af576ef01c9551ff32111aefab1561ff500a26dc",
+      "bytes": 2219235,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1029076,
+      "nonTransparentPixels": 543788,
+      "alphaFractionZero": 0.654269,
+      "boundsAlpha1": [
+        0,
+        17,
+        1010,
+        1536
+      ],
+      "boundsAlpha16": [
+        114,
+        38,
+        882,
+        1508
+      ],
+      "boundsAlpha128": [
+        115,
+        39,
+        882,
+        1507
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 28,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-P05",
+      "file": "AME-P05.png",
+      "sha256": "e2e255a8605c9184ca7276f994a90b628500f50c1d1f8e612505581cab67e297",
+      "bytes": 2696010,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 784936,
+      "nonTransparentPixels": 787928,
+      "alphaFractionZero": 0.499049,
+      "boundsAlpha1": [
+        53,
+        40,
+        1020,
+        1536
+      ],
+      "boundsAlpha16": [
+        58,
+        56,
+        969,
+        1508
+      ],
+      "boundsAlpha128": [
+        59,
+        57,
+        968,
+        1507
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 28,
+      "appearanceFamily": "alpha-neca-remains",
+      "revised": true
+    },
+    {
+      "id": "AME-P06",
+      "file": "AME-P06.png",
+      "sha256": "6f21109339036e8986bd9c8f964da675771c22670ab4eb4e945f0325d5b887f2",
+      "bytes": 2414780,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 960785,
+      "nonTransparentPixels": 612079,
+      "alphaFractionZero": 0.610851,
+      "boundsAlpha1": [
+        0,
+        27,
+        1014,
+        1518
+      ],
+      "boundsAlpha16": [
+        114,
+        32,
+        932,
+        1515
+      ],
+      "boundsAlpha128": [
+        115,
+        33,
+        932,
+        1515
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 21,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-P07",
+      "file": "AME-P07.png",
+      "sha256": "64ec82205b6c3d6a25ad78c64de4c245e4c6e90e12114ce0693d85ae43162d97",
+      "bytes": 2328785,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1000822,
+      "nonTransparentPixels": 572042,
+      "alphaFractionZero": 0.636305,
+      "boundsAlpha1": [
+        0,
+        19,
+        1021,
+        1526
+      ],
+      "boundsAlpha16": [
+        162,
+        56,
+        961,
+        1507
+      ],
+      "boundsAlpha128": [
+        163,
+        57,
+        960,
+        1506
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 29,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-P08",
+      "file": "AME-P08.png",
+      "sha256": "87b7b74d436a95f2a1d457b2862280795554cbe4174e260afbf31001fc5bcdc3",
+      "bytes": 2590957,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 849301,
+      "nonTransparentPixels": 723563,
+      "alphaFractionZero": 0.539971,
+      "boundsAlpha1": [
+        0,
+        15,
+        1024,
+        1536
+      ],
+      "boundsAlpha16": [
+        38,
+        75,
+        972,
+        1498
+      ],
+      "boundsAlpha128": [
+        39,
+        76,
+        972,
+        1497
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 38,
+      "appearanceFamily": "boss-films-1987",
+      "revised": true
+    },
+    {
+      "id": "AME-P09",
+      "file": "AME-P09.png",
+      "sha256": "894b93d7bfa31ea2829d3d43a8f3b7ce06371410fdfbd45729404797eb378c3b",
+      "bytes": 2413302,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 942091,
+      "nonTransparentPixels": 630773,
+      "alphaFractionZero": 0.598965,
+      "boundsAlpha1": [
+        0,
+        31,
+        1002,
+        1520
+      ],
+      "boundsAlpha16": [
+        131,
+        34,
+        828,
+        1516
+      ],
+      "boundsAlpha128": [
+        132,
+        34,
+        827,
+        1515
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 20,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-P10",
+      "file": "AME-P10.png",
+      "sha256": "964801dcd3d83a7645b64c2360210c436497d2a0d8be2a34c78ea3d642a74720",
+      "bytes": 2636035,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 791552,
+      "nonTransparentPixels": 781312,
+      "alphaFractionZero": 0.503255,
+      "boundsAlpha1": [
+        0,
+        7,
+        1008,
+        1536
+      ],
+      "boundsAlpha16": [
+        43,
+        82,
+        992,
+        1515
+      ],
+      "boundsAlpha128": [
+        44,
+        82,
+        991,
+        1515
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 21,
+      "appearanceFamily": "alpha-neca-remains",
+      "revised": true
+    },
+    {
+      "id": "AME-I01",
+      "file": "AME-I01.png",
+      "sha256": "663be0cb8a47acaf6ccfdac09f05c4611359c160562779cfcff5fe3ef4b006d3",
+      "bytes": 2205110,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 963854,
+      "nonTransparentPixels": 609010,
+      "alphaFractionZero": 0.612802,
+      "boundsAlpha1": [
+        0,
+        17,
+        1021,
+        1536
+      ],
+      "boundsAlpha16": [
+        159,
+        78,
+        859,
+        1492
+      ],
+      "boundsAlpha128": [
+        160,
+        79,
+        858,
+        1492
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 44,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-I02",
+      "file": "AME-I02.png",
+      "sha256": "c802c75f3faceb79617e5c8db2146175bc4e3941fd2f9f4b49704db0b5414bb3",
+      "bytes": 2244828,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1043315,
+      "nonTransparentPixels": 529549,
+      "alphaFractionZero": 0.663322,
+      "boundsAlpha1": [
+        0,
+        19,
+        1020,
+        1536
+      ],
+      "boundsAlpha16": [
+        8,
+        66,
+        992,
+        1506
+      ],
+      "boundsAlpha128": [
+        9,
+        67,
+        991,
+        1505
+      ],
+      "borderMaxAlpha": 3,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 8,
+      "appearanceFamily": "boss-films-1987",
+      "revised": true
+    },
+    {
+      "id": "AME-I03",
+      "file": "AME-I03.png",
+      "sha256": "a04224b716f959f8206e394dad0cca0e152b4ea1615112f0935d7a0e07af54e0",
+      "bytes": 1949831,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1159003,
+      "nonTransparentPixels": 413861,
+      "alphaFractionZero": 0.736874,
+      "boundsAlpha1": [
+        0,
+        15,
+        986,
+        1536
+      ],
+      "boundsAlpha16": [
+        129,
+        43,
+        885,
+        1505
+      ],
+      "boundsAlpha128": [
+        130,
+        44,
+        884,
+        1504
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 31,
+      "appearanceFamily": "boss-films-1987",
+      "revised": true
+    },
+    {
+      "id": "AME-I04",
+      "file": "AME-I04.png",
+      "sha256": "6a19e42121bede124a234365bafea6f75fd12fa2396fb1cd9a27d1dc3d20b486",
+      "bytes": 2135498,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1058837,
+      "nonTransparentPixels": 514027,
+      "alphaFractionZero": 0.67319,
+      "boundsAlpha1": [
+        0,
+        0,
+        1010,
+        1536
+      ],
+      "boundsAlpha16": [
+        70,
+        92,
+        959,
+        1457
+      ],
+      "boundsAlpha128": [
+        71,
+        93,
+        959,
+        1457
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 65,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-I05",
+      "file": "AME-I05.png",
+      "sha256": "518c7ce98bf6c92fc6433004ab51ff69f98252cf37ce3bd19dd62686b1ad182d",
+      "bytes": 2173436,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 934283,
+      "nonTransparentPixels": 638581,
+      "alphaFractionZero": 0.594001,
+      "boundsAlpha1": [
+        0,
+        23,
+        1000,
+        1510
+      ],
+      "boundsAlpha16": [
+        155,
+        44,
+        917,
+        1507
+      ],
+      "boundsAlpha128": [
+        156,
+        44,
+        916,
+        1507
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 29,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-I06",
+      "file": "AME-I06.png",
+      "sha256": "2e6ecee56c9678de45627e1dfacd243f697ce33eef74b58149468183cbcb9ebb",
+      "bytes": 2204642,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 984868,
+      "nonTransparentPixels": 587996,
+      "alphaFractionZero": 0.626162,
+      "boundsAlpha1": [
+        0,
+        0,
+        1006,
+        1516
+      ],
+      "boundsAlpha16": [
+        169,
+        27,
+        967,
+        1506
+      ],
+      "boundsAlpha128": [
+        170,
+        27,
+        966,
+        1505
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 27,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-I07",
+      "file": "AME-I07.png",
+      "sha256": "4acc72a329cf4595c754785196b5ca5e160158c5d040a661e9692b5a088693c2",
+      "bytes": 2443791,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 929483,
+      "nonTransparentPixels": 643381,
+      "alphaFractionZero": 0.590949,
+      "boundsAlpha1": [
+        0,
+        37,
+        1012,
+        1536
+      ],
+      "boundsAlpha16": [
+        68,
+        63,
+        936,
+        1488
+      ],
+      "boundsAlpha128": [
+        69,
+        64,
+        935,
+        1487
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 48,
+      "appearanceFamily": "alpha-neca-remains",
+      "revised": true
+    },
+    {
+      "id": "AME-I08",
+      "file": "AME-I08.png",
+      "sha256": "cb1d03811e7f41c7a14bc7c0c2c60dba2e1bd7c6b490ff5309baf23fb9fcff82",
+      "bytes": 2091147,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 1100716,
+      "nonTransparentPixels": 472148,
+      "alphaFractionZero": 0.699816,
+      "boundsAlpha1": [
+        0,
+        27,
+        1006,
+        1536
+      ],
+      "boundsAlpha16": [
+        48,
+        73,
+        976,
+        1486
+      ],
+      "boundsAlpha128": [
+        49,
+        74,
+        975,
+        1485
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 48,
+      "appearanceFamily": "alpha-neca-remains",
+      "revised": true
+    },
+    {
+      "id": "AME-I09",
+      "file": "AME-I09.png",
+      "sha256": "2f3c99cb2aecfefe0f42b1a26febb597a12c8c2bd301858b3e795e4806f96695",
+      "bytes": 2143321,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 990779,
+      "nonTransparentPixels": 582085,
+      "alphaFractionZero": 0.62992,
+      "boundsAlpha1": [
+        0,
+        47,
+        1008,
+        1536
+      ],
+      "boundsAlpha16": [
+        172,
+        56,
+        888,
+        1491
+      ],
+      "boundsAlpha128": [
+        173,
+        57,
+        887,
+        1491
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 45,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    },
+    {
+      "id": "AME-I10",
+      "file": "AME-I10.png",
+      "sha256": "822ca87b69af9029f5072c23c8fdba72c90382bc08fce93299f09c862425e391",
+      "bytes": 2420703,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "transparentPixels": 748672,
+      "nonTransparentPixels": 824192,
+      "alphaFractionZero": 0.475993,
+      "boundsAlpha1": [
+        0,
+        9,
+        1014,
+        1528
+      ],
+      "boundsAlpha16": [
+        32,
+        18,
+        988,
+        1498
+      ],
+      "boundsAlpha128": [
+        33,
+        19,
+        988,
+        1498
+      ],
+      "borderMaxAlpha": 1,
+      "borderPixelsAlpha16": 0,
+      "borderPixelsAlpha128": 0,
+      "minimumMarginAlpha16": 18,
+      "appearanceFamily": "badlands-statues",
+      "revised": false
+    }
+  ],
+  "totalBytes": 46288193,
+  "uniqueSha256": 20,
+  "allRGBA": true,
+  "allHaveRealTransparency": true,
+  "allVisibleEdgesInsideAlpha16": true,
+  "tightMarginsUnder24": [
+    "AME-P02",
+    "AME-P03",
+    "AME-P06",
+    "AME-P09",
+    "AME-P10",
+    "AME-I02",
+    "AME-I10"
+  ],
+  "humanArtValidated": false,
+  "fidelityValidated": false,
+  "pixelEditsPerformed": false
+}

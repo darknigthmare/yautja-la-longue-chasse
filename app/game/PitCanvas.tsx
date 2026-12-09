@@ -783,6 +783,7 @@ function drawArena(
   canvas.dataset.pitFighterPositions = JSON.stringify(state.fighters.map(fighter => ({ x: Number(fighter.x.toFixed(2)), y: Number(fighter.y.toFixed(2)) })));
   canvas.dataset.pitForwardThrowV109 = JSON.stringify(state.sourceThrowV109 ?? null);
   canvas.dataset.pitBackwardThrowV112 = JSON.stringify(state.sourceThrowV112 ?? null);
+  canvas.dataset.pitBadlandsCrystals = JSON.stringify(state.badlandsDestructionV1 ?? null);
   canvas.dataset.pitFighterFacingsV112 = JSON.stringify(state.fighters.map(fighter => fighter.facing));
   canvas.dataset.pitSimulationFrameV109 = String(state.frame);
   canvas.dataset.pitFighterHealthV109 = JSON.stringify(state.fighters.map(fighter => fighter.health));
@@ -5121,6 +5122,9 @@ function PitDuelScreen({
         ) : null}
       </div> : null}
 
+        {combat.badlandsDestructionV1 && <p className={styles.selectionNotice} data-pit-badlands-training>
+          Caverne ambrée · {combat.badlandsDestructionV1.broken}/3 stalactites brisées. Sautez et frappez deux fois un cristal ; quittez sa marque au sol avant la chute. Recommencer restaure les trois cristaux.
+        </p>}
         {trainingRules && !playbackReplay && !bonusTrial && showTrainingTools ? (
           <aside className={styles.trainingTools} aria-label="Laboratoire d’entraînement" inert={terminal || menuOpen}>
             <div className={styles.labHeading}><strong>LABORATOIRE · {trainingPaused ? "SIMULATION GELÉE" : "60 TICKS / SECONDE"}</strong><button type="button" className={styles.utilityButton} onClick={toggleTrainingTools}>Fermer le laboratoire</button></div>

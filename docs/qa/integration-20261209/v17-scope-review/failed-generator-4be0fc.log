@@ -1,0 +1,18 @@
+node:internal/fs/promises:1028
+  const result = await PromisePrototypeThen(
+                 ^
+
+Error: ENOENT: no such file or directory, lstat '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/art-source/predator-badlands/screen-20261209/generation.json'
+    at async Object.lstat (node:internal/fs/promises:1028:18)
+    at async regular (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:23:16)
+    at async visit (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:37:5)
+    at async collectRecipeInputsV113 (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:65:35)
+    at async snapshotRuntimeV113 (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:111:8)
+    at async file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:129:44 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/art-source/predator-badlands/screen-20261209/generation.json'
+}
+
+Node.js v22.23.5

@@ -113,7 +113,7 @@ try {
   await page.getByRole('button', { name: /Engager la chasse/ }).click();
   await resume(); await waitState('fieldPhase', 'hunt');
   const rules = await page.evaluate(() => window.__reserveQa.save.reserveHuntV1.active.hybrid);
-  check('The actual console freezes motion habitat v2, canopy and rescue rules together', rules.habitat.version === 2 && rules.canopy.version === 1 && rules.rescue.version === 1);
+  check('The actual console freezes all-sector habitat v3, canopy and rescue rules together', rules.habitat.version === 3 && rules.canopy.version === 1 && rules.rescue.version === 1);
   await padPress(2);
   check('The remapped gamepad button produces a real jump', Number((await state()).fieldZ) > 0);
   check('The jump prompt displays the configured gamepad button', (await page.locator('[data-control-prompt="jump"]').textContent()).includes('X / Carré'));

@@ -10,7 +10,8 @@ export const PIT_BADLANDS_AMBER_CAVE_V1 = {
   leftWall: 54, rightWall: 906, spawnX: [300, 660], competitiveHazards: false,
   palette: { sky: '#1e120c', ground: '#3a2415', accent: '#e5b05c' },
   layers: [], gameplayProfile: 'neutral-duel-v1', implementedSectors: 1,
-  interactivePropsImplemented: false, transitionsImplemented: false,
+  interactivePropsImplemented: true, transitionsImplemented: false,
+  trainingProps: 'three-destructible-amber-crystals-v1',
   sourceInterpretation: 'screen-reference-2d-adaptation',
 } as const;
 

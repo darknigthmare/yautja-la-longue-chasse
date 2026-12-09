@@ -1,0 +1,1704 @@
+{
+  "schema": "yautja.amengi-generations.v1",
+  "date": "2026-12-09",
+  "requestedCount": 20,
+  "deliveredCount": 20,
+  "tool": "image_gen.imagegen",
+  "sourceScope": "Three visual reference families: twelve statue-derived designs, four Boss Films 1987 adaptations, four Alpha NECA remains adaptations. All twenty are original living-body reconstructions.",
+  "assets": [
+    {
+      "id": "AME-P01",
+      "name": "Éclaireur des cendres",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P01.png",
+      "sha256": "5e73f816335cf1494218c86243ff1d4f82f9f633bbbf38ef95a8cd4ed62fd953",
+      "bytes": 2070037,
+      "prompt": "art-source/amengi/20261209/prompts/AME-P01.prompt.txt",
+      "promptSha256": "3565907b781d07b8fbf9e360cd365c5498e194cd9072d112d776818f0059810a",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-48f6a251-2203-4553-ae7e-42bd262a3608.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-P02",
+      "name": "Sentinelle des failles",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P02.png",
+      "sha256": "b52435c7cc4e044863060e40d5a6a86a37756a95c03bdce46e2bfa40e3f3aa20",
+      "bytes": 2211350,
+      "prompt": "art-source/amengi/20261209/prompts/AME-P02.prompt.txt",
+      "promptSha256": "1911c4d2a4795cbce4c5e42293812909a6a2135863d8c8e9e3dcd438d2745d04",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-cb1882bd-d447-4d48-b676-2d9111a81b0c.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-P03",
+      "name": "Récupérateur de reliques",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P03.png",
+      "sha256": "7d4f8bdab6110b984b6859882acde3851e7228a93c311b6c62fd51215f081620",
+      "bytes": 2695395,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-P03.prompt.txt",
+      "promptSha256": "7564ee72a18c2f3dcb51c6ed90dbe43754841a10f964919c6311c70ac037dc53",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-e0a48a53-6050-4de7-8142-021f9bb012ac.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P03.png",
+          "sha256": "398d8c9a74078b510f2e04d368f260687a7b0fd05e65706c1a8475df11a9f35e",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "boss-maquette",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-costume-set",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2975/content_originalpredatorset2.jpg?1395801343=",
+          "sha256": "7080b02b573e871d904db537fa10b30b3d8faa45fbc9a0c016f7507ef972c8ab",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-head",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête arrondie déportée en avant, grands lobes oculaires organiques latéraux, cou long, thorax ramifié et avant-bras allongés ; différence nette avec le dessin initial. Sac de récupération chargé, corde, courroies rapiécées et outil crochu conservés ; silhouette penchée et membres allongés. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "boss-films-1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "boss-maquette",
+        "boss-costume-set",
+        "boss-head"
+      ],
+      "previousVersion": {
+        "id": "AME-P03",
+        "name": "Récupérateur de reliques",
+        "era": "present",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P03.png",
+        "sha256": "398d8c9a74078b510f2e04d368f260687a7b0fd05e65706c1a8475df11a9f35e",
+        "bytes": 2604573,
+        "prompt": "art-source/amengi/20261209/prompts/AME-P03.prompt.txt",
+        "promptSha256": "c261a5ed079c0f009fdcfd85654550f15a6ddd2f55bc7fe6cb2e772588d5b7bf",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-b26cbfea-5dc9-46ee-bf22-04b8b6438e9c.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P03.png",
+          "filename": "AME-P03.png",
+          "sha256": "398d8c9a74078b510f2e04d368f260687a7b0fd05e65706c1a8475df11a9f35e",
+          "bytes": 2604573,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-maquette.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "bytes": 24741,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-head.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "bytes": 165898,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-P04",
+      "name": "Sapeur des citernes",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P04.png",
+      "sha256": "574222391deadf91088127f0af576ef01c9551ff32111aefab1561ff500a26dc",
+      "bytes": 2219235,
+      "prompt": "art-source/amengi/20261209/prompts/AME-P04.prompt.txt",
+      "promptSha256": "9b0a5b04eaa9d5ffb5f72d61ec6cde4b0b4a61f7375e5d062449066ddc0392a5",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-1db91ccc-c262-4570-9c72-7e33594ec169.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-P05",
+      "name": "Porte-carapace",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P05.png",
+      "sha256": "e2e255a8605c9184ca7276f994a90b628500f50c1d1f8e612505581cab67e297",
+      "bytes": 2696010,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-P05.prompt.txt",
+      "promptSha256": "7adf13d389ded26842f871ae4a091e7662627c2b9a2138579c1212adcef33ea2",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-844c5d31-2e88-4d6a-8edf-482e1c2f89c3.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P05.png",
+          "sha256": "37477ac2e25913f296252528ecb238de09d86234992be985a9b174d3c7b73739",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "neca-alpha-1",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-2",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-5",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515755.jpg",
+          "sha256": "99120555076307dbc6b43fbebc6b6f46f8d61859e8d6e40a5dea43bd64626831",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-10",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/5157510.jpg",
+          "sha256": "c35026747b7c5ce3d05388fc6169b133f2324c2dfc106e5a038604a4e50e3f38",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête sombre plus verticale, yeux en amande, quille centrale nervurée et arches latérales proches de la dépouille NECA ; thorax sombre ramifié. Aucun Yautja blanc ni dreadlocks visible. Grand bouclier réparé, hachoir court crochu, tissu ocre déchiré et corde conservés ; torse sombre ramifié visible. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "alpha-neca-remains",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "neca-alpha-1",
+        "neca-alpha-2",
+        "neca-alpha-5",
+        "neca-alpha-10"
+      ],
+      "previousVersion": {
+        "id": "AME-P05",
+        "name": "Porte-carapace",
+        "era": "present",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P05.png",
+        "sha256": "37477ac2e25913f296252528ecb238de09d86234992be985a9b174d3c7b73739",
+        "bytes": 2782703,
+        "prompt": "art-source/amengi/20261209/prompts/AME-P05.prompt.txt",
+        "promptSha256": "026d726c4284600538e006dff92ac7b04b1e2e2865d0d0891681985f91bdcb02",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-fc6e95b8-927d-4a14-81e3-fed4b14d9f13.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P05.png",
+          "filename": "AME-P05.png",
+          "sha256": "37477ac2e25913f296252528ecb238de09d86234992be985a9b174d3c7b73739",
+          "bytes": 2782703,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-2.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "bytes": 301337,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-1.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "bytes": 567100,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-P06",
+      "name": "Guetteur voilé",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P06.png",
+      "sha256": "6f21109339036e8986bd9c8f964da675771c22670ab4eb4e945f0325d5b887f2",
+      "bytes": 2414780,
+      "prompt": "art-source/amengi/20261209/prompts/AME-P06.prompt.txt",
+      "promptSha256": "ca5110986b867bebe1589406784d7c902da579982260c556f1875100d5161753",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-0ed2f498-b1b0-4435-9d33-bd800faa2469.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-P07",
+      "name": "Soigne-mue",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P07.png",
+      "sha256": "64ec82205b6c3d6a25ad78c64de4c245e4c6e90e12114ce0693d85ae43162d97",
+      "bytes": 2328785,
+      "prompt": "art-source/amengi/20261209/prompts/AME-P07.prompt.txt",
+      "promptSha256": "fe3f106119ab142a5a5ab1bf6e81f4861edce90456dcef09ebb697a9ee87471e",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-148f96d1-d68e-4682-b2f5-ca9daa3907dd.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-P08",
+      "name": "Maître des tunnels",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P08.png",
+      "sha256": "87b7b74d436a95f2a1d457b2862280795554cbe4174e260afbf31001fc5bcdc3",
+      "bytes": 2590957,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-P08.prompt.txt",
+      "promptSha256": "d741ff20e98c6b33c8eede6fe7683f93b299b3db2ed08778ccaf196f06b548a7",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-12c74eae-f526-44e0-a349-39c550f52b3c.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P08.png",
+          "sha256": "5a2252183189baadcd12806fbe0f3f644cd048076cb67edb2b082900397edb72",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "boss-maquette",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-costume-set",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2975/content_originalpredatorset2.jpg?1395801343=",
+          "sha256": "7080b02b573e871d904db537fa10b30b3d8faa45fbc9a0c016f7507ef972c8ab",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-head",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête arrondie déportée en avant, grands lobes oculaires organiques latéraux, cou long, thorax ramifié et avant-bras allongés ; différence nette avec le dessin initial. Deux pioches, cape courte usée, corde et insigne brisé conservés ; jambes fortement fléchies. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "boss-films-1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "boss-maquette",
+        "boss-costume-set",
+        "boss-head"
+      ],
+      "previousVersion": {
+        "id": "AME-P08",
+        "name": "Maître des tunnels",
+        "era": "present",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P08.png",
+        "sha256": "5a2252183189baadcd12806fbe0f3f644cd048076cb67edb2b082900397edb72",
+        "bytes": 2558541,
+        "prompt": "art-source/amengi/20261209/prompts/AME-P08.prompt.txt",
+        "promptSha256": "4576b856a636fffa089d808885561017d6b2d11a0a8f5057f1fae996ee414613",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-bc447a35-3a30-46d4-88a9-20559bebff06.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P08.png",
+          "filename": "AME-P08.png",
+          "sha256": "5a2252183189baadcd12806fbe0f3f644cd048076cb67edb2b082900397edb72",
+          "bytes": 2558541,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-maquette.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "bytes": 24741,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-head.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "bytes": 165898,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-P09",
+      "name": "Archiviste dissident",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P09.png",
+      "sha256": "894b93d7bfa31ea2829d3d43a8f3b7ce06371410fdfbd45729404797eb378c3b",
+      "bytes": 2413302,
+      "prompt": "art-source/amengi/20261209/prompts/AME-P09.prompt.txt",
+      "promptSha256": "08b43744f0d76a23db7a1b566cd09cf424e120db149d7ae3f760f833af009495",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-f5f4bbb3-4d35-44a3-89ba-a609fcf6eba3.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-P10",
+      "name": "Prétendant de cendre",
+      "era": "present",
+      "master": "public/game/amengi-v1/AME-P10.png",
+      "sha256": "964801dcd3d83a7645b64c2360210c436497d2a0d8be2a34c78ea3d642a74720",
+      "bytes": 2636035,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-P10.prompt.txt",
+      "promptSha256": "c51c6935412b1d8ee4cf20ee5f771bb4303ca754c6739aa21795119cfae9d7ed",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-08516d22-4ec0-4278-92a2-a739875bc5a9.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P10.png",
+          "sha256": "925708daeda72bd24d4424e38f74469a9711219d133cd6ff8cd7c6c482b70f25",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "neca-alpha-1",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-2",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-5",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515755.jpg",
+          "sha256": "99120555076307dbc6b43fbebc6b6f46f8d61859e8d6e40a5dea43bd64626831",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-10",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/5157510.jpg",
+          "sha256": "c35026747b7c5ce3d05388fc6169b133f2324c2dfc106e5a038604a4e50e3f38",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête sombre plus verticale, yeux en amande, quille centrale nervurée et arches latérales proches de la dépouille NECA ; thorax sombre ramifié. Aucun Yautja blanc ni dreadlocks visible. Manteau rouille déchiré, médaillon fendu, armure réparée et couperet sur hampe conservés ; haute crête remplacée. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "alpha-neca-remains",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "neca-alpha-1",
+        "neca-alpha-2",
+        "neca-alpha-5",
+        "neca-alpha-10"
+      ],
+      "previousVersion": {
+        "id": "AME-P10",
+        "name": "Prétendant de cendre",
+        "era": "present",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P10.png",
+        "sha256": "925708daeda72bd24d4424e38f74469a9711219d133cd6ff8cd7c6c482b70f25",
+        "bytes": 2652078,
+        "prompt": "art-source/amengi/20261209/prompts/AME-P10.prompt.txt",
+        "promptSha256": "bde1f529d0156a9a872e08cf5a7bde62055f7eda5d48aeb5a17c19727333bea2",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-222b56cb-4a44-471e-a96f-4d4f3f3ae000.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-P10.png",
+          "filename": "AME-P10.png",
+          "sha256": "925708daeda72bd24d4424e38f74469a9711219d133cd6ff8cd7c6c482b70f25",
+          "bytes": 2652078,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-2.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "bytes": 301337,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-1.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "bytes": 567100,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-I01",
+      "name": "Garde de procession",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I01.png",
+      "sha256": "663be0cb8a47acaf6ccfdac09f05c4611359c160562779cfcff5fe3ef4b006d3",
+      "bytes": 2205110,
+      "prompt": "art-source/amengi/20261209/prompts/AME-I01.prompt.txt",
+      "promptSha256": "f4b5299909fc6368504f56b915c2a463ac466660b904753e7ea4f3fccb1f66c1",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-af8a4d35-0555-4b09-8c38-fb89eeb96ef1.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-I02",
+      "name": "Lancier des fosses",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I02.png",
+      "sha256": "c802c75f3faceb79617e5c8db2146175bc4e3941fd2f9f4b49704db0b5414bb3",
+      "bytes": 2244828,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-I02.prompt.txt",
+      "promptSha256": "4051eb8d233941c7aba7f7723d30122c8c92489b1015502473e45ab7f398ea3e",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-25844d56-29f8-491a-a96d-c6febc894f4c.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I02.png",
+          "sha256": "91e25580d58c90ca7601dd5d26d5ac734a64a3e83e1ff476c22985af7cdf8370",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "boss-maquette",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-costume-set",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2975/content_originalpredatorset2.jpg?1395801343=",
+          "sha256": "7080b02b573e871d904db537fa10b30b3d8faa45fbc9a0c016f7507ef972c8ab",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-head",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête arrondie déportée en avant, grands lobes oculaires organiques latéraux, cou long, thorax ramifié et avant-bras allongés ; différence nette avec le dessin initial. Lance tenue à deux mains et tabard rouge court conservés ; armure propre ; marge de hampe serrée sans coupe observée. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "boss-films-1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "boss-maquette",
+        "boss-costume-set",
+        "boss-head"
+      ],
+      "previousVersion": {
+        "id": "AME-I02",
+        "name": "Lancier des fosses",
+        "era": "ancestral",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I02.png",
+        "sha256": "91e25580d58c90ca7601dd5d26d5ac734a64a3e83e1ff476c22985af7cdf8370",
+        "bytes": 2188938,
+        "prompt": "art-source/amengi/20261209/prompts/AME-I02.prompt.txt",
+        "promptSha256": "8d92cb6c7976dc8190a988880eab6d23b8e8295e0c2b8975b9c0ebce71b8ddf5",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-ca9614c1-3427-44a4-8d82-94976b7ead7f.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I02.png",
+          "filename": "AME-I02.png",
+          "sha256": "91e25580d58c90ca7601dd5d26d5ac734a64a3e83e1ff476c22985af7cdf8370",
+          "bytes": 2188938,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-maquette.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "bytes": 24741,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-head.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "bytes": 165898,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-I03",
+      "name": "Vigile à faisceau",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I03.png",
+      "sha256": "a04224b716f959f8206e394dad0cca0e152b4ea1615112f0935d7a0e07af54e0",
+      "bytes": 1949831,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-I03.prompt.txt",
+      "promptSha256": "703040219e57dc1404d2793888840c8c716297949880e72e04bc7086896d0ffa",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-90b72b7e-e18b-49fb-a470-0bbfc4ad5cc8.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I03.png",
+          "sha256": "82e61b2571580444869b97074c52cedebca5c81b12ae8f60ee476745f050e486",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "boss-maquette",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-costume-set",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2975/content_originalpredatorset2.jpg?1395801343=",
+          "sha256": "7080b02b573e871d904db537fa10b30b3d8faa45fbc9a0c016f7507ef972c8ab",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "boss-head",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "sourceId": "amengi-boss-steve-johnson-2014",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête arrondie déportée en avant, grands lobes oculaires organiques latéraux, cou long, thorax ramifié et avant-bras allongés ; différence nette avec le dessin initial. Fusil ancien, petit réservoir dorsal et tabard bleu-vert conservés ; long cou et torse étroit ramifié. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "boss-films-1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "boss-maquette",
+        "boss-costume-set",
+        "boss-head"
+      ],
+      "previousVersion": {
+        "id": "AME-I03",
+        "name": "Vigile à faisceau",
+        "era": "ancestral",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I03.png",
+        "sha256": "82e61b2571580444869b97074c52cedebca5c81b12ae8f60ee476745f050e486",
+        "bytes": 2017895,
+        "prompt": "art-source/amengi/20261209/prompts/AME-I03.prompt.txt",
+        "promptSha256": "f716e107a2141095654dbfa5e620746d9be0877ddf2b6fc6f95503e59df658c1",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-9aa2c17a-67f5-4e24-a2fb-8b0052098ff2.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I03.png",
+          "filename": "AME-I03.png",
+          "sha256": "82e61b2571580444869b97074c52cedebca5c81b12ae8f60ee476745f050e486",
+          "bytes": 2017895,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-maquette.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2967/content_predator-original-design-3.jpg?1395801040=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "f0db1d99608710defd9b4c814938ad2ce6f5ede6c2a5f4ebb473109964471108",
+          "bytes": 24741,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "boss-head.jpg",
+          "url": "https://assets.stanwinstonschool.com/ckeditor_assets/pictures/2970/content_predator-original-design-van-damme-5.jpg?1395801153=",
+          "sourcePage": "https://www.stanwinstonschool.com/blog/the-original-predator-suit-jean-claude-van-damme",
+          "sha256": "c76c26bffbdc6c76d0a6a64dc87b0bf96d0fe439c9a6be29fb2dd417c26b2f95",
+          "bytes": 165898,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-I04",
+      "name": "Rabatteur d’arène",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I04.png",
+      "sha256": "6a19e42121bede124a234365bafea6f75fd12fa2396fb1cd9a27d1dc3d20b486",
+      "bytes": 2135498,
+      "prompt": "art-source/amengi/20261209/prompts/AME-I04.prompt.txt",
+      "promptSha256": "0be95e656d7bde61c6847411f90b7e31448b6f192c475e14b5d53a0a5ae10d2a",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-3014f214-fce3-4086-b9e5-45fa122949fe.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-I05",
+      "name": "Maître des entraves",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I05.png",
+      "sha256": "518c7ce98bf6c92fc6433004ab51ff69f98252cf37ce3bd19dd62686b1ad182d",
+      "bytes": 2173436,
+      "prompt": "art-source/amengi/20261209/prompts/AME-I05.prompt.txt",
+      "promptSha256": "00efdee2030793852dbfdfd5756bf8702c00a5e2841ea8b524022906362b20fb",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-cd5ab9b3-3913-4bd3-98f8-64a73d6612eb.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-I06",
+      "name": "Technicien des forges",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I06.png",
+      "sha256": "2e6ecee56c9678de45627e1dfacd243f697ce33eef74b58149468183cbcb9ebb",
+      "bytes": 2204642,
+      "prompt": "art-source/amengi/20261209/prompts/AME-I06.prompt.txt",
+      "promptSha256": "4222bc30e29a2a4084be00ecbd796bce961de72790f964a7a2a936c740135a67",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-4ab16926-a976-4498-9228-3795c55a8715.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-I07",
+      "name": "Assaillant de carapace",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I07.png",
+      "sha256": "4acc72a329cf4595c754785196b5ca5e160158c5d040a661e9692b5a088693c2",
+      "bytes": 2443791,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-I07.prompt.txt",
+      "promptSha256": "9e242fcfb08b1041346a606f878cf3fcd5fbfabce2f116294882669abdb19e20",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-5e746b39-4278-4930-bc67-4cc29654b515.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I07.png",
+          "sha256": "f96e39ca0d62619e6079805c758c9a915fa75e26d6c375dff78ca0d6a6798dfc",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "neca-alpha-1",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-2",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-5",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515755.jpg",
+          "sha256": "99120555076307dbc6b43fbebc6b6f46f8d61859e8d6e40a5dea43bd64626831",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-10",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/5157510.jpg",
+          "sha256": "c35026747b7c5ce3d05388fc6169b133f2324c2dfc106e5a038604a4e50e3f38",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête sombre plus verticale, yeux en amande, quille centrale nervurée et arches latérales proches de la dépouille NECA ; thorax sombre ramifié. Aucun Yautja blanc ni dreadlocks visible. Massue, épaules larges, tabard bordeaux et protection étroite de l’avant-bras conservés ; torse vivant sombre exposé. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "alpha-neca-remains",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "neca-alpha-1",
+        "neca-alpha-2",
+        "neca-alpha-5",
+        "neca-alpha-10"
+      ],
+      "previousVersion": {
+        "id": "AME-I07",
+        "name": "Assaillant de carapace",
+        "era": "ancestral",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I07.png",
+        "sha256": "f96e39ca0d62619e6079805c758c9a915fa75e26d6c375dff78ca0d6a6798dfc",
+        "bytes": 2533282,
+        "prompt": "art-source/amengi/20261209/prompts/AME-I07.prompt.txt",
+        "promptSha256": "f69b739920f2a8e7f9e7d9d2653c46168206356131179d66c59fa2a8a9fe0a54",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-5d74cf1a-3e59-4f71-8165-24a4fe44b6b6.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I07.png",
+          "filename": "AME-I07.png",
+          "sha256": "f96e39ca0d62619e6079805c758c9a915fa75e26d6c375dff78ca0d6a6798dfc",
+          "bytes": 2533282,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-2.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "bytes": 301337,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-1.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "bytes": 567100,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-I08",
+      "name": "Champion de la cour",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I08.png",
+      "sha256": "cb1d03811e7f41c7a14bc7c0c2c60dba2e1bd7c6b490ff5309baf23fb9fcff82",
+      "bytes": 2091147,
+      "prompt": "art-source/amengi/20261209/revision-2/prompts/AME-I08.prompt.txt",
+      "promptSha256": "b4150451b2cc7d5e14776dcd87d13dfdf38e0225cdc6f8f6393709672563b591",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-68d3b6ca-9c85-47a8-b3e5-e66f9c5e6716.png",
+      "referenceAssets": [
+        {
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I08.png",
+          "sha256": "aab71725dabae966cab501a8a9041bb5c02bf53878ac8ac44151d6106624f0f7",
+          "nature": "Original character pose, identity and equipment; anatomy revised using primary references."
+        },
+        {
+          "id": "neca-alpha-1",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-2",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-5",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515755.jpg",
+          "sha256": "99120555076307dbc6b43fbebc6b6f46f8d61859e8d6e40a5dea43bd64626831",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        },
+        {
+          "id": "neca-alpha-10",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/5157510.jpg",
+          "sha256": "c35026747b7c5ce3d05388fc6169b133f2324c2dfc106e5a038604a4e50e3f38",
+          "sourceId": "amengi-neca-alpha-product-2020",
+          "nature": "Primary visual reference or identified reproduction, not redistributed."
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Tête sombre plus verticale, yeux en amande, quille centrale nervurée et arches latérales proches de la dépouille NECA ; thorax sombre ramifié. Aucun Yautja blanc ni dreadlocks visible. Deux lames courbes, armure asymétrique et tabard bordeaux conservés ; tête et thorax changés. Personnage entier et équipements visibles ; cadrage approximativement trois-quarts droit.",
+      "appearanceFamily": "alpha-neca-remains",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "referenceImageIds": [
+        "neca-alpha-1",
+        "neca-alpha-2",
+        "neca-alpha-5",
+        "neca-alpha-10"
+      ],
+      "previousVersion": {
+        "id": "AME-I08",
+        "name": "Champion de la cour",
+        "era": "ancestral",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I08.png",
+        "sha256": "aab71725dabae966cab501a8a9041bb5c02bf53878ac8ac44151d6106624f0f7",
+        "bytes": 2086725,
+        "prompt": "art-source/amengi/20261209/prompts/AME-I08.prompt.txt",
+        "promptSha256": "1025b2bb205ea5091cc0ae2336a702bb92a50771280dbaea774569dd225b7516",
+        "generator": "image_gen.imagegen",
+        "generationOutput": "exec-f315e5ee-d7e0-48e4-b2db-52376e7c8504.png",
+        "referenceAssets": [
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+            "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          },
+          {
+            "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+            "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+            "nature": "Generated project statue, internal visual reference; not a film frame"
+          }
+        ],
+        "transparentBackgroundRequested": true,
+        "sourceStatus": "generated-review-pending",
+        "humanArtValidated": false,
+        "fidelityValidated": false,
+        "animationReady": false,
+        "pixelEditsPerformed": false,
+        "reviewNotes": "Anatomie et costume vivants originaux. Silhouette conservée ; marge étroite sur certaines extrémités, audit technique séparé.",
+        "appearanceFamily": "badlands-statues",
+        "sourceIds": [
+          "amengi-dan-ama-2025",
+          "amengi-yard-environments-2026"
+        ],
+        "referenceImageIds": [
+          "yard-statues-concept-2"
+        ],
+        "revision": 1,
+        "superseded": true
+      },
+      "generationMode": "reference-image-edit",
+      "revision": 2,
+      "generationReferenceProvenance": [
+        {
+          "role": "prior-generated-character-role-and-equipment-reference",
+          "path": "art-source/amengi/20261209/statue-first-pass/AME-I08.png",
+          "filename": "AME-I08.png",
+          "sha256": "aab71725dabae966cab501a8a9041bb5c02bf53878ac8ac44151d6106624f0f7",
+          "bytes": 2086725,
+          "inspectedBeforeEdit": true,
+          "url": null
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-2.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515752.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "3433f51485e295ae6532f4d61043ce5070bac62658f0c7f3f891c0a95bf04510",
+          "bytes": 301337,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        },
+        {
+          "role": "primary-photographic-anatomical-reference",
+          "filename": "neca-alpha-1.jpg",
+          "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515751.jpg",
+          "sourcePage": "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/",
+          "sha256": "2265f006902238342b578536af4fb7c61d7a6f37ab4795cdd66baaa59a106bce",
+          "bytes": 567100,
+          "inspectedBeforeEdit": true,
+          "imageModified": false,
+          "distributed": false
+        }
+      ]
+    },
+    {
+      "id": "AME-I09",
+      "name": "Prélat des registres",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I09.png",
+      "sha256": "2f3c99cb2aecfefe0f42b1a26febb597a12c8c2bd301858b3e795e4806f96695",
+      "bytes": 2143321,
+      "prompt": "art-source/amengi/20261209/prompts/AME-I09.prompt.txt",
+      "promptSha256": "8870ae17b595804ed245a4756efdcbf9850d12763e3ccba3e5064ce5abd00225",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-510086a5-eaa7-4138-8def-d3c12f773d62.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    },
+    {
+      "id": "AME-I10",
+      "name": "Régent de la fosse",
+      "era": "ancestral",
+      "master": "public/game/amengi-v1/AME-I10.png",
+      "sha256": "822ca87b69af9029f5072c23c8fdba72c90382bc08fce93299f09c862425e391",
+      "bytes": 2420703,
+      "prompt": "art-source/amengi/20261209/prompts/AME-I10.prompt.txt",
+      "promptSha256": "dfb53b50a473f024a8dd75176b5c488f60b4239e306a52c1188716ab288d7498",
+      "generator": "image_gen.imagegen",
+      "generationOutput": "exec-831988f8-0faf-4bfc-bd9b-713ced28e86f.png",
+      "referenceAssets": [
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-left.png",
+          "sha256": "aac600d3a8de9e8f38ec36ccfb10c8c0f898819de5f89886e9de4f2ba5d2fc03",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        },
+        {
+          "path": "public/game/badlands-expansion-20261209/amengi-guard-right.png",
+          "sha256": "d6a2d1c4ffde3799079fedb44d02fc5532f9980678b6f9af8e6f8c1e350f9ed8",
+          "nature": "Generated project statue, internal visual reference; not a film frame"
+        }
+      ],
+      "transparentBackgroundRequested": true,
+      "sourceStatus": "generated-review-pending",
+      "humanArtValidated": false,
+      "fidelityValidated": false,
+      "animationReady": false,
+      "pixelEditsPerformed": false,
+      "reviewNotes": "Première silhouette statuaire conservée sans modification ; corps vivant et détails d’équipement originaux. Validation artistique finale en attente.",
+      "appearanceFamily": "badlands-statues",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "referenceImageIds": [
+        "yard-statues-concept-2"
+      ]
+    }
+  ],
+  "limitations": [
+    "Vingt poses fixes ; aucune animation, rig ou mission jouable certifiée par cette génération.",
+    "Les familles décrivent des références artistiques ; aucune caste ou sous-espèce canonique.",
+    "Corps vivants, tissus non montrés, équipement et identités sont des créations du projet.",
+    "Les photographies de référence ne sont pas redistribuées ; leurs URLs et empreintes sont documentées.",
+    "Validation artistique finale humaine et fidélité 1:1 non acquises."
+  ],
+  "revision": 2,
+  "appearanceFamilies": [
+    {
+      "id": "badlands-statues",
+      "label": "Silhouettes issues des statues",
+      "count": 12,
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "imageIds": [
+        "yard-statues-concept-2"
+      ],
+      "features": [
+        "Port de tête dressé ; crâne étroit à crête développé dans les adaptations internes.",
+        "Thorax rythmé, épaules organiques, traces des drapés cérémoniels.",
+        "Corps vivant articulé et pieds lisibles reconstruits pour le jeu."
+      ],
+      "certainty": {
+        "statueIdentity": "director-attested",
+        "composition": "production-concept-observed",
+        "fineFaceDetails": "project-reconstruction",
+        "livingBody": "project-reconstruction"
+      },
+      "forbiddenClaims": [
+        "Une statue à grande échelle prouve la taille biologique.",
+        "La crête interne est une anatomie de film résolue à 1:1."
+      ],
+      "imageIdsRole": "audited-morphology-evidence",
+      "generationReferenceImageIds": [],
+      "shortLabel": "Statues Badlands",
+      "description": "Port dressé et construction thoracique issus des statues du projet, rapprochées des concepts de Badlands. Les détails du vivant sont reconstruits."
+    },
+    {
+      "id": "boss-films-1987",
+      "label": "Silhouettes issues du costume Boss Films",
+      "count": 4,
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "imageIds": [
+        "boss-maquette",
+        "boss-costume-set",
+        "boss-head"
+      ],
+      "features": [
+        "Crâne ovoïde déporté en avant du thorax.",
+        "Grandes masses oculaires latérales, jonction de cou développée.",
+        "Thorax étroit à structures costales et membres allongés."
+      ],
+      "certainty": {
+        "historicalDesign": "primary-making-of-observed",
+        "necaDesignLineage": "creator-attested",
+        "livingAmengiAdaptation": "project-invention"
+      },
+      "forbiddenClaims": [
+        "Ce costume apparaît comme le Predator final en 1987.",
+        "Il était déjà nommé Amengi pendant le tournage de 1987.",
+        "Le rouge du vêtement d’effets est la couleur canonique."
+      ],
+      "imageIdsRole": "audited-morphology-evidence",
+      "generationReferenceImageIds": [
+        "boss-maquette",
+        "boss-head"
+      ],
+      "shortLabel": "Boss Films 1987",
+      "description": "Tête ovoïde avancée, grands yeux latéraux, cou développé et thorax étroit issus du costume abandonné de Boss Films. Adaptation vivante originale pour le jeu."
+    },
+    {
+      "id": "alpha-neca-remains",
+      "label": "Silhouettes issues de la carapace et du masque Alpha",
+      "count": 4,
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "imageIds": [
+        "neca-alpha-1",
+        "neca-alpha-2",
+        "neca-alpha-5",
+        "neca-alpha-10"
+      ],
+      "features": [
+        "Grandes surfaces oculaires en amande et forte nervure médiane.",
+        "Arcs de carapace thoracique brun rouge/noir.",
+        "Tête naturelle et tissus vivants reconstruits sans casque trophée porté."
+      ],
+      "certainty": {
+        "externalShellMotifs": "licensed-figure-observed",
+        "trophyOrigin": "licensed-insert-attested",
+        "missingLivingTissues": "project-reconstruction",
+        "fullAmengiAnatomy": "not-certified"
+      },
+      "forbiddenClaims": [
+        "La peau blanche et les dreadlocks d’Alpha sont de l’anatomie Amengi.",
+        "Les ouvertures entre plaques sont des trous dans un corps vivant.",
+        "Le masque seul prouve toute l’anatomie originelle."
+      ],
+      "imageIdsRole": "audited-morphology-evidence",
+      "generationReferenceImageIds": [
+        "neca-alpha-2",
+        "neca-alpha-1"
+      ],
+      "shortLabel": "Restes Alpha NECA",
+      "description": "Nervure médiane, yeux en amande et arches de carapace d’après les restes portés par Alpha NECA. Les tissus vivants absents de la référence sont reconstruits."
+    }
+  ],
+  "appearanceReferenceLedger": "art-source/amengi/20261209/appearance-references.json",
+  "revisionSummary": {
+    "retained": 12,
+    "revised": 8,
+    "originalMastersArchived": 8,
+    "canonicalCasteClaim": false,
+    "biologicalSubspeciesClaim": false,
+    "humanArtValidated": false,
+    "fidelityValidated": false
+  }
+}

@@ -70,7 +70,7 @@ test('motion rules are chosen once at launch; the default and existing habitats 
   for (const field of [old, modern]) assert(simulation.reserveHuntFieldValidV1(JSON.parse(JSON.stringify(field))));
   assert.throws(() => habitat.enableReserveHuntHabitatV1(initial, 99), /Version/);
   assert.throws(() => habitat.enableReserveHuntHabitatV1(step(initial), 2), /lancement/);
-  for (const invalid of [0, 3, 99, '2', null]) {
+  for (const invalid of [0, 4, 99, '2', null]) {
     const candidate = structuredClone(modern); candidate.hybrid.habitat.version = invalid;
     assert.equal(simulation.reserveHuntFieldValidV1(candidate), false);
   }

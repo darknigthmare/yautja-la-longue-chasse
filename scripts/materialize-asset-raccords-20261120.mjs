@@ -10,6 +10,7 @@ import {setTimeout as pause} from 'node:timers/promises';
 import {tmpdir} from 'node:os';
 import {CURRENT_RUNTIME_INVENTORY_20261208, HISTORICAL_RUNTIME_INVENTORY_20261103,
   runtimeCandidateReceipt20261208, runtimeCandidateLog20261208} from './lib/runtime-candidate-receipt-20261208.mjs';
+import {declaredRuntimeSourceInputs, materializeExactGitInputs} from './lib/exact-runtime-materialization-20261209.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'outputs/qa-asset-raccords-20261120');
@@ -35,35 +36,7 @@ async function writeReport(name, value) {
   await fs.writeFile(path.join(output, name), JSON.stringify(value, null, 2) + '\n');
 }
 async function materialize(files, immutable = new Map(), scope) {
-  const ordered = [...new Set(files)].sort();
-  assert.ok(ordered.length > 0 && ordered.every(local), 'Only explicit local Git paths may be materialized.');
-  assert.equal(git(['config', '--bool', '--default', 'false', '--get', 'core.sparseCheckoutCone']), 'false');
-  const tree = trackedTree();
-  for (const file of ordered) {
-    const entry = tree.get(file);
-    assert.ok(entry && entry.type === 'blob' && ['100644', '100755'].includes(entry.mode), 'Missing regular HEAD blob: ' + file);
-  }
-  execFileSync('git', ['sparse-checkout', 'add', '--stdin'], {
-    cwd: root, input: ordered.map(file => '/' + file).join('\n') + '\n',
-    stdio: ['pipe', 'inherit', 'inherit'],
-  });
-  const rows = [];
-  for (const file of ordered) {
-    const absolute = path.join(root, file), info = await fs.lstat(absolute);
-    assert.ok(info.isFile() && !info.isSymbolicLink(), file);
-    assert.equal(await fs.realpath(absolute), absolute, 'Materialized input traverses a symlink: ' + file);
-    const raw = await fs.readFile(absolute), fingerprint = {path: file, bytes: raw.length, sha256: sha(raw), gitBlob: blob(raw)};
-    assert.equal(fingerprint.gitBlob, tree.get(file).id, 'Working bytes differ from exact checkout: ' + file);
-    const pin = immutable.get(file);
-    if (pin) {
-      assert.equal(fingerprint.bytes, pin.bytes, 'Published public input size changed: ' + file);
-      assert.equal(fingerprint.sha256, pin.sha256, 'Published public input changed: ' + file);
-    }
-    rows.push(fingerprint);
-  }
-  const report = {schemaVersion: 1, sourceCommit, scope, files: rows.length,
-    bytes: rows.reduce((sum, row) => sum + row.bytes, 0), substituteAssets: false,
-    immutablePublicPinsVerified: immutable.size, humanArtReview: false, entries: rows};
+  const report = await materializeExactGitInputs({root, sourceCommit, files, immutable, scope});
   await writeReport('materialization-' + mode + '.json', report);
   console.log(JSON.stringify({sourceCommit, mode, files: report.files, bytes: report.bytes,
     immutablePublicPinsVerified: immutable.size, substituteAssets: false}));
@@ -351,6 +324,11 @@ if (mode === 'runtime') {
       absentInventories.push(inventoryPath);
     }
   }
+  // The retained inventory cannot enumerate inputs introduced by this HEAD.
+  // Hydrate the exact current declaration before the official generator traces
+  // its source closure; it still verifies public pins and never admits itself.
+  await materialize(declaredRuntimeSourceInputs({root, sourceCommit}), new Map(),
+    'Exact sourceInputs declared at this HEAD, including newly declared paths; official snapshot public pins and admission checks remain required.');
   const command = [path.join(root, 'scripts/snapshot-runtime-v113.mjs'), '--write', file];
   const startedAt = new Date().toISOString();
   const result = spawnSync(process.execPath, command, {cwd: root, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024});

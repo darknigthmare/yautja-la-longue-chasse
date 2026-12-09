@@ -5,6 +5,7 @@ import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, t
 import { hunterWristbladeRegistrationMatrix } from "./hunterVisuals";
 import { GAUNTLET_FRONT_ARM_V145 } from "./systems/gauntletRigSpritesV139";
 import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./modularWeapons";
+import { badlandsEquipmentEraV1, isBadlandsArsenalModelV1 } from "./systems/badlandsEquipmentEraV1";
 
 /** A model is durable identity; its source images, views and revisions are not inventory items. */
 export type ProducedArsenalSelections = Partial<Record<WeaponId | GearId, string>>;
@@ -418,7 +419,7 @@ export function producedArsenalMuzzlePoint(
   return transformPoint(multiplyAffine(modelMatrix, producedArsenalRigPlacement(visual).sourceToRig), muzzle);
 }
 
-export type EquipProducedArsenalFailure = "unknown-item" | "locked" | "capacity-exceeded";
+export type EquipProducedArsenalFailure = "unknown-item" | "locked" | "capacity-exceeded" | "era-unavailable";
 export type EquipProducedArsenalResult = { readonly ok: true; readonly save: SaveGame; readonly failure: null }
   | { readonly ok: false; readonly save: SaveGame; readonly failure: EquipProducedArsenalFailure };
 
@@ -431,6 +432,8 @@ export function equipProducedArsenal(save: SaveGame, entryId: string): EquipProd
     ? save.inventory.unlockedWeaponIds.includes(binding.id)
     : save.inventory.unlockedGearIds.includes(binding.id);
   if (!unlocked) return { ok: false, save, failure: "locked" };
+  if (isBadlandsArsenalModelV1(entryId) && !badlandsEquipmentEraV1(save).available)
+    return { ok: false, save, failure: "era-unavailable" };
   let loadout: Loadout;
   const selections:ProducedArsenalSelections={...normalizeProducedArsenalSelections(save.appearance.producedArsenalSelections),[binding.id]:entry.id};
   if (binding.kind === "weapon") {

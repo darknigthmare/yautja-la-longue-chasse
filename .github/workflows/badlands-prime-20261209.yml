@@ -2,14 +2,31 @@ name: Badlands Prime — native assets, expedition and save continuity
 
 on:
   pull_request:
-    branches: [main, integration/all-prs-prosthetics-20261208]
+    branches: [main, integration/all-prs-prosthetics-20261208, feature/badlands-screen-fidelity-20261209]
     paths:
       - 'dlc/predator-badlands/**'
       - 'public/game/dlc/predator-badlands/index.html'
       - 'public/game/badlands-codex-20261209/**'
       - 'public/game/badlands-screen-20261209/**'
+      - 'public/game/badlands-expansion-20261209/**'
+      - 'public/game/badlands-continuation-20261209/**'
+      - 'public/game/amengi-v1/**'
+      - 'public/game/assets/v15/trophies/manifest.json'
       - 'art-source/predator-badlands/screen-20261209/**'
+      - 'art-source/predator-badlands/expansion-20261209/**'
+      - 'art-source/predator-badlands/continuation-20261209/**'
+      - 'art-source/amengi/20261209/**'
+      - 'docs/campagne/amengi/**'
       - 'app/game/data/badlandsScreenAssets20261209.json'
+      - 'app/game/data/badlandsExpansionAssets20261209.json'
+      - 'app/game/data/badlandsContinuationAssets20261209.json'
+      - 'app/game/data/amengiSprites20261209.json'
+      - 'app/dev/client.tsx'
+      - 'app/game/badlandsFaunaV1.ts'
+      - 'app/game/Mobility*.tsx'
+      - 'app/game/systems/mobility/*.ts'
+      - 'app/game/Badlands*.tsx'
+      - 'app/game/systems/badlands*.ts'
       - 'app/game/systems/recentSpriteLibraryV85.ts'
       - 'app/game/HomeworldHub.tsx'
       - 'app/game/HuntCanvas.tsx'
@@ -22,9 +39,17 @@ on:
       - 'scripts/qa-pit-badlands-amber-v1.mjs'
       - 'scripts/materialize-dlc-build-inputs.mjs'
       - 'scripts/build-badlands-screen-assets.mjs'
+      - 'scripts/build-badlands-expansion-assets.mjs'
+      - 'scripts/build-badlands-continuation-assets.mjs'
+      - 'scripts/build-amengi-*'
+      - 'scripts/qa-amengi-guide-v1.py'
+      - 'scripts/templates/amengi-guide-v1.html'
+      - 'scripts/qa-badlands*.mjs'
+      - 'tests/badlands*.test.mjs'
       - 'tests/pit-badlands*.test.mjs'
       - 'tests/hunter-dread-inertia-v1.test.mjs'
       - 'tests/dlc-build-inputs.test.mjs'
+      - 'tests/recent-source-species-v85.test.mjs'
       - 'tests/browser/pit-badlands-preview-v1.fixture.tsx'
       - 'package*.json'
       - '.github/workflows/badlands-prime-20261209.yml'
@@ -78,7 +103,18 @@ jobs:
             /public/game/dlc/predator-badlands/index.html
             /public/game/badlands-codex-20261209/
             /public/game/badlands-screen-20261209/
+            /public/game/badlands-expansion-20261209/
+            /public/game/badlands-continuation-20261209/
+            /public/game/amengi-v1/
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
             /art-source/predator-badlands/screen-20261209/
+            /art-source/predator-badlands/expansion-20261209/
+            /art-source/predator-badlands/continuation-20261209/
+            /art-source/amengi/20261209/
+            /docs/campagne/amengi/
+            /docs/recent-approved-hunters-v85-sources.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -102,9 +138,14 @@ jobs:
           dlc/predator-badlands/v0.2.0/tests/test_core.mjs
           dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs
           dlc/predator-badlands/runtime/tests/prime-motion.test.mjs
+          dlc/predator-badlands/runtime/tests/expansion-motion.test.mjs
           dlc/predator-badlands/runtime/tests/roles.test.mjs
           tests/hunter-dread-inertia-v1.test.mjs tests/pit-badlands-amber-cave-v1.test.mjs
+          tests/pit-badlands-destruction-v1.test.mjs
+          tests/badlands-base-integration-v1.test.mjs
           tests/pit-arena-extensions.test.mjs tests/dlc-build-inputs.test.mjs
+      - name: Keep the twenty Amengi out of the Yautja body selector
+        run: node --test --test-name-pattern='twenty Amengi' tests/recent-source-species-v85.test.mjs
       - name: Install the pinned native image and Python browser verifiers
         run: |
           python3 -m venv "$RUNNER_TEMP/badlands-python"
@@ -112,6 +153,10 @@ jobs:
       - name: Verify every new original and export, then reproduce the exact distributed HTML
         run: |
           node scripts/build-badlands-screen-assets.mjs --check
+          node scripts/build-badlands-expansion-assets.mjs --check
+          node scripts/build-badlands-continuation-assets.mjs --check
+          node scripts/build-amengi-assets-v1.mjs --check
+          python3 scripts/build-amengi-guide-v1.py --check
           "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/check_codex_assets.py
           python3 dlc/predator-badlands/runtime/build.py --check
       - name: Install the Chromium versions selected by the pinned verifiers
@@ -126,6 +171,9 @@ jobs:
       - name: Play the expedition through real controls at desktop and 390 pixels
         run: |
           "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/test_codex_player.py 2>&1 | tee outputs/qa-badlands-20261209/expedition.log
+      - name: Review the offline Amengi guide at desktop and mobile sizes
+        run: |
+          AMENGI_QA_OUTPUT=outputs/qa-badlands-20261209/amengi "$RUNNER_TEMP/badlands-python/bin/python" scripts/qa-amengi-guide-v1.py
       - name: Confirm that qualification preserved every tracked source and native byte
         run: git diff --exit-code
       - name: Preserve source identity, real observations and native captures

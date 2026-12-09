@@ -43,7 +43,8 @@ for (const phase of ['insertion', 'hunt', 'extraction', 'returned', 'incapacitat
     const screens = [];
     const current = { reserveHuntV1: { active: { phase } }, planetArrival: { status: 'complete' } };
     const before = JSON.stringify(current);
-    const environment = { saveRef: { current }, setScreen: value => screens.push(value), setToast() {} };
+    const environment = { screen: 'reserve-command', badlandsNativePlayingV1: false,
+      saveRef: { current }, setScreen: value => screens.push(value), setToast() {} };
 
     assert.equal(callback('mountArrivalHunt', environment)({}, {}), false);
     callback('resumeActiveHunt', environment)();

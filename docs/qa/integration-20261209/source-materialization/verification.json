@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "TARGETED_TESTS_PASS_OFFICIAL_CANDIDATE_PENDING",
+  "failedSourceCommit": "4be0fc43143527d56f9b1b6400baa9640f840259",
+  "failedRunId": 48281112313,
+  "failure": "A newly declared tracked Badlands provenance file was absent from the sparse checkout.",
+  "nodeTests": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "heapMiB": 768,
+    "scope": "Real isolated temporary Git sparse checkouts and existing receipt/fingerprint bounds; not full runtime generation."
+  },
+  "eslint": "PASS",
+  "unchangedRequirements": [
+    "official V113 generator",
+    "public byte pins",
+    "regular Git blobs",
+    "exact HEAD bytes",
+    "independent admission"
+  ],
+  "files": [
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "bytes": 26013,
+      "sha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b"
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "bytes": 4680,
+      "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb"
+    },
+    {
+      "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+      "bytes": 14550,
+      "sha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e"
+    },
+    {
+      "path": "docs/qa/integration-20261209/source-materialization/tests.log",
+      "bytes": 1841,
+      "sha256": "f6951f2680902d443aab419dbc8437bb35531649e1b23cf62021c7614ddc4e63"
+    },
+    {
+      "path": "docs/qa/integration-20261209/source-materialization/eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -95,7 +95,7 @@ const measureAerialFrame=async(label)=>{
   const box=selector=>{const r=document.querySelector(selector)?.getBoundingClientRect();return r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom}:null;};
   return{width:innerWidth,height:innerHeight,phase:document.querySelector('[data-reserve-managed-field]')?.dataset.divePhase,
    viewport:box('[data-reserve-terrain-viewport]'),hunter:box('[data-reserve-hunter] [data-hunter-rig]'),
-   hud:box('[data-reserve-target]'),landing:box('[data-reserve-dive-marker] ellipse')};
+   hud:box('[data-reserve-target]'),landing:box('[data-reserve-dive-marker] [data-footprint-mode], [data-reserve-dive-marker] ellipse')};
  });
  aerialMetrics.push({label,...metric});
  const {viewport:v,hunter:h,hud,landing:l}=metric;
@@ -160,7 +160,7 @@ try {
  await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor({timeout:25000});
  check('New sortie freezes the V2 layout and charges only once',await page.evaluate(({marks,cost})=>window.__reserveQa.view.state.active.hybrid.version===2&&window.__reserveQa.save.profile.clanMarks===marks-cost,beforeLaunch));
  check('New sortie freezes tactical rules with the same manifest',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.tactics.version===1&&window.__reserveQa.view.state.lastCommand.encounterRules==='tactics-v1'));
- check('New sortie freezes habitat, canopy and rescue rules in the same launch receipt',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.habitat.version===2&&window.__reserveQa.view.state.active.hybrid.canopy.version===1&&window.__reserveQa.view.state.active.hybrid.rescue.version===1&&window.__reserveQa.view.state.lastCommand.terrainRules==='habitat-v3'&&window.__reserveQa.view.state.lastCommand.rescueRules==='support-rescue-v1'));
+ check('New sortie freezes habitat, canopy and rescue rules in the same launch receipt',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.habitat.version===3&&window.__reserveQa.view.state.active.hybrid.canopy.version===1&&window.__reserveQa.view.state.active.hybrid.rescue.version===1&&window.__reserveQa.view.state.lastCommand.terrainRules==='habitat-v4'&&window.__reserveQa.view.state.lastCommand.rescueRules==='support-rescue-v1'));
  check('Active terrain replaces the preparation masthead',await page.locator('[data-reserve-terrain-active="true"]').count()===1&&await page.getByText('LA LONGUE CHASSE / INTENDANCE',{exact:true}).count()===0);
  check('Scene starts paused until native resources are ready',(await getState()).fieldPaused==='true');
  const mapCheckpoint=await page.evaluate(()=>({field:JSON.stringify(window.__reserveQa.view.state.active),bytes:localStorage.getItem('reserve-qa')}));

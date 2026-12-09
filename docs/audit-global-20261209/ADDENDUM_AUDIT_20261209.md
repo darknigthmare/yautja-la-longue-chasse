@@ -1,5 +1,7 @@
 # Audit jeu, bible et Excel — reprise du 9 décembre 2026
 
+Cette première passe est conservée avec ses références historiques. L’[actualisation des 26 PR sources](ADDENDUM_26_PR_20261209.md) décrit les nouveaux lots Badlands/Amengi, habitat Réserve, V277 et optiques V272–V273, sans réécrire les 68 lignes de campagne ni les dix priorités ci-dessous.
+
 ## État retenu et correction majeure
 
 **Les 442 éditions de biomask ne manquent pas au dépôt.** L’ancien workflow V24 excluait leur répertoire du checkout sparse et son rapport assimilait absence locale et absence Git. L’arbre exact `b0c64bb598737da206af4458fe145f2de8c39362` contient chacun de leurs 442 chemins équipables. Après hydratation des seuls chemins du registre, le contrôle du 9 décembre vérifie **475 masques, 487 fichiers distincts, tous décodables avec alpha et pixels visibles**, soit **54 836 108 octets**. Aucun fichier manquant ou invalide n’est observé. [Manifeste complet et empreintes](BIOMASK_FILES_VERIFIED_20261209.json).

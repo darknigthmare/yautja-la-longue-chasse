@@ -1,4 +1,5 @@
 import { PIT_CAMPAIGN_RIVAL_FIGHTERS, type PitCampaignRivalId } from './pitCampaignRivals';
+import { BADLANDS_CRYSTAL_ARENA_V1, createPitBadlandsDestructionV1, clonePitBadlandsDestructionV1, stepPitBadlandsDestructionV1, validPitBadlandsDestructionV1, type PitBadlandsDestructionV1 } from './pitBadlandsDestructionV1';
 import { PIT_DLC_ARENAS, PIT_DLC_STAGE_IDS, type PitDlcStageId } from "./pitDlcCatalogue";
 import {PIT_WORKBOOK_COMBAT_RECIPE_V112, PIT_WORKBOOK_COMBAT_STATE_VERSION_V112, PIT_WORKBOOK_BACKWARD_THROW_V112, PIT_WORKBOOK_BACKWARD_THROW_LANDING_AGE_V112, isPitWorkbookRecipeV112 as isPitWorkbookRecipe, usesPitWorkbookMechanicsV112 as usesPitWorkbookMechanicsV106, usesPitWorkbookDevicesV112 as usesPitWorkbookDevicesV109, usesPitWorkbookForwardThrowV112, getPitWorkbookCombatMoveV112, getPitWorkbookBackwardThrowPositionV112, getPitWorkbookBackwardThrowActionFrameV112, type PitWorkbookRecipeV112 as PitWorkbookRecipe, type PitWorkbookCombatMoveKeyV112, type PitWorkbookBackwardThrowStateV112} from './pitWorkbookCombatV112';
 import {getPitWorkbookMinePlacementV107, getPitWorkbookShurikenLaunchV107, projectPitWorkbookDeviceAnchorV107} from './pitWorkbookDeviceSourceV107';
@@ -315,6 +316,8 @@ export interface PitCombatState {
   arenaId: PitArenaDefinition["id"];
   rules: PitCombatRules;
   stageJourney?: PitStageJourneyState;
+  /** Optional training props; absent historical snapshots keep their neutral cave. */
+  badlandsDestructionV1?: PitBadlandsDestructionV1;
   houndVariantId?: PitHoundVariantId;
   fighters: [PitFighterState, PitFighterState];
   techniqueEffects: PitTechniqueEffectState[];
@@ -588,6 +591,7 @@ export function createPitCombatState(
     transitionFramesRemaining: 0,
     arenaId,
     rules: { mode: options.mode ?? "match", ...(options.stageJourney ? { stageJourney: options.stageJourney } : {}), ...(options.normalMoves ? {normalMoves: options.normalMoves} : {}), ...(options.trackerTechnique ? { trackerTechnique: options.trackerTechnique } : {}) },
+    ...(arenaId === BADLANDS_CRYSTAL_ARENA_V1 && options.mode === 'training' ? { badlandsDestructionV1: createPitBadlandsDestructionV1() } : {}),
     ...(options.stageJourney ? { stageJourney: createPitStageJourney(options.stageJourney) } : {}),
     ...(options.houndVariantId ? { houndVariantId: options.houndVariantId } : {}),
     fighters: ([leftId, rightId] as const).map((id, slot) => freshFighter(slot as 0 | 1, id, 0,
@@ -621,6 +625,7 @@ function cloneState(state: PitCombatState): PitCombatState {
     ...state,
     rules: { ...state.rules },
     ...(state.stageJourney ? { stageJourney: { ...state.stageJourney } } : {}),
+    ...(state.badlandsDestructionV1 ? { badlandsDestructionV1: clonePitBadlandsDestructionV1(state.badlandsDestructionV1) } : {}),
     fighters: [cloneFighter(state.fighters[0]), cloneFighter(state.fighters[1])],
     techniqueEffects: state.techniqueEffects.map((effect) => ({ ...effect })),
     ...(state.workbookDevicesV107 ? {workbookDevicesV107: state.workbookDevicesV107.map(device => ({...device}))} : {}),
@@ -2502,7 +2507,22 @@ export function stepPitCombat(
   current: PitCombatState,
   inputs: readonly [PitInput, PitInput] = [{}, {}],
 ): PitCombatState {
-  return stepPitCombatInternal(current, inputs, false, true, true, true, true, true, true, true);
+  const state = stepPitCombatInternal(current, inputs, false, true, true, true, true, true, true, true);
+  if (state.badlandsDestructionV1 && state.frame > current.frame) {
+    const boxes = state.fighters.map(getPitFighterBoxes);
+    const contacts: { token: string; box: PitBox }[] = [];
+    state.fighters.forEach((fighter, slot) => {
+      const box = boxes[slot].hitbox;
+      if (box && fighter.action?.kind === 'attack') contacts.push({ token: `m:${slot}:${state.frame - fighter.action.frame}`, box });
+    });
+    for (const effect of state.techniqueEffects) {
+      const technique = getPitTechniqueDefinitionForEffect(state, effect);
+      if (effect.phase === 'active' && technique.damageScale > 0 && technique.device !== 'hound' && technique.device !== 'drone')
+        contacts.push({ token: `p:${effect.ownerSlot}:${effect.id}`, box: getPitTechniqueCollisionBoxV106(state, effect) });
+    }
+    stepPitBadlandsDestructionV1(state, contacts, boxes.map(box => box.hurtbox));
+  }
+  return state;
 }
 
 /** Published V59–V91 engine V10: native Feral muzzle, shared imported hunters. */
@@ -3019,6 +3039,7 @@ export function deserializePitCombat(serialized: string): PitCombatState {
     !isArenaId(candidate.arenaId) ||
     !isRecord(candidate.rules) ||
     !PIT_COMBAT_MODES.includes(candidate.rules.mode as PitCombatMode) ||
+    !validPitBadlandsDestructionV1(candidate.badlandsDestructionV1, candidate.arenaId, candidate.rules.mode) ||
     (candidate.rules.normalMoves !== undefined && !isPitWorkbookRecipe(candidate.rules.normalMoves)) ||
     ((candidate.version === PIT_WORKBOOK_NORMALS_STATE_VERSION_V104) !== (candidate.rules.normalMoves === PIT_WORKBOOK_NORMALS_RECIPE_V104)) ||
     ((candidate.version === PIT_WORKBOOK_COMBAT_STATE_VERSION_V105) !== (candidate.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V105)) ||

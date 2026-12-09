@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-09T10:55:00Z",
+  "status": "CURRENT_SOURCE_HEADS_FOR_CANDIDATE_PREPARATION",
+  "firstRemoteCandidate": "4be0fc43143527d56f9b1b6400baa9640f840259",
+  "localCommitBeforeAdditionalEvidenceAndGate": "1db12c046776c653ea6c431b53e362de84555e46",
+  "sourcePullRequests": [
+    {
+      "number": 231,
+      "title": "V180–V186 — Yautja 19 morphotypes, 406 variantes sourcées et corps comparés",
+      "head": "feature/yautja-customization-v180-20261129",
+      "head_sha": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "base": "main",
+      "draft": false,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/231"
+    },
+    {
+      "number": 252,
+      "title": "Raccorder la personnalisation, les campagnes et 800 décors aux essais natifs",
+      "head": "codex/bible-consolidation-20261203",
+      "head_sha": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+      "base": "main",
+      "draft": false,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/252"
+    },
+    {
+      "number": 264,
+      "title": "Masques : corriger 46 faux manquants et tracer 3 reprises artistiques",
+      "head": "fix/biomask-inventory-reconciliation-20261207",
+      "head_sha": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "base": "main",
+      "draft": false,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/264"
+    },
+    {
+      "number": 265,
+      "title": "Reprise Yautja : 34 personnages modulaires et filets détachables",
+      "head": "feat/user-variants-continuation-20261207",
+      "head_sha": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/265"
+    },
+    {
+      "number": 266,
+      "title": "Couleurs Yautja : 844 palettes, nuances fines et apparence du Pit",
+      "head": "feat/universal-yautja-colors-20261207",
+      "head_sha": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/266"
+    },
+    {
+      "number": 267,
+      "title": "[WIP] Yautja : continuité V271 et lot V272/V273 préparé",
+      "head": "feat/yautja-face-stealth-audio-20261207",
+      "head_sha": "22e58da314d0621ce5165ef22e4e1cbd7e0afbb4",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267"
+    },
+    {
+      "number": 268,
+      "title": "Arsenal : 63 kits natifs et coups articulés synchronisés",
+      "head": "feat/yautja-arsenal-continuation-20261207",
+      "head_sha": "582cfbdae292e6f0556a55760891b437371b55db",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/268"
+    },
+    {
+      "number": 269,
+      "title": "[WIP V25] Yautja — mentorat, exercices mobiles et écosystème",
+      "head": "docs/ownership-customization-alignment-20261207",
+      "head_sha": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "base": "main",
+      "draft": false,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/269"
+    },
+    {
+      "number": 270,
+      "title": "Abordage spatial V17 : avaries lisibles et captif à couvert",
+      "head": "feature/ship-boarding-sabotage-escape-v2-20261207",
+      "head_sha": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/270"
+    },
+    {
+      "number": 278,
+      "title": "feat(SYS-02): secours, accueil au clan et retour à la coque — WIP",
+      "head": "feature/sys02-voyages-continuite-20261208",
+      "head_sha": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/278"
+    },
+    {
+      "number": 279,
+      "title": "[WIP V25] Yautja — équipement d'Acolyte, durabilité authentifiée et réparation de clan",
+      "head": "feature/acolyte-modular-wardrobe-v21-20261208",
+      "head_sha": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/279"
+    },
+    {
+      "number": 280,
+      "title": "[WIP V22] Inventaire de production 1:1 — huit domaines, sprites modulaires et export CSV",
+      "head": "feature/customization-art-readiness-v22-20261208",
+      "head_sha": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/280"
+    },
+    {
+      "number": 281,
+      "title": "[WIP V23] Compagnons — maîtrise de combat gagnée par vraie loyauté et intégrée en chasse",
+      "head": "feature/companion-cooperation-combat-v23-20261208",
+      "head_sha": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/281"
+    },
+    {
+      "number": 282,
+      "title": "[WIP V24.1] Biomasks — fichiers réels et PHG (formes, teintes, warpaints)",
+      "head": "feature/biomask-source-file-audit-v24-20261208",
+      "head_sha": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/282"
+    },
+    {
+      "number": 283,
+      "title": "[WIP V25.1] Triade tactique + plafond commun de maîtrise/loyauté",
+      "head": "feature/companion-tactical-orders-v25-20261208",
+      "head_sha": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/283"
+    },
+    {
+      "number": 284,
+      "title": "[WIP V26.1] Compagnons — préflight commun maîtrise terrain + loyauté, combat plafonné",
+      "head": "feature/companion-loyalty-mastery-integration-v26-20261208",
+      "head_sha": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/284"
+    },
+    {
+      "number": 285,
+      "title": "[WIP V29] Compagnons — préparer l’embarquement après les soins · 242 tests",
+      "head": "feature/companion-melee-kit-v27-20261208",
+      "head_sha": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/285"
+    },
+    {
+      "number": 287,
+      "title": "Compléter les soutiens de chasse : volière, drones, mallette Wolf et chaîne",
+      "head": "feat/drones-hounds-gadgets-20261208",
+      "head_sha": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/287"
+    },
+    {
+      "number": 288,
+      "title": "docs(bible): 19 systèmes et trois opérations transversales — R4–R7",
+      "head": "docs/systemes-carriere-rangs-chronologie-r4-20261208",
+      "head_sha": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/288"
+    },
+    {
+      "number": 289,
+      "title": "feat(réserves): préparation, traque, canopée et couverts",
+      "head": "feat/reserve-hunt-preparation-20261208",
+      "head_sha": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/289"
+    },
+    {
+      "number": 290,
+      "title": "[WIP] V270–V276 : dépeçage, trophées articulés, sang, mimicry et médicomp",
+      "head": "feat/hunt-rituals-mimicry-medicomp-20261208",
+      "head_sha": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/290"
+    },
+    {
+      "number": 292,
+      "title": "fix: présence modulaire, identité des corps et accessoires Yautja V250–V253",
+      "head": "fix/freeroam-modular-presence-20261208",
+      "head_sha": "f42716b0187e5d555828020953809e407c070e6e",
+      "base": "main",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/292"
+    },
+    {
+      "number": 293,
+      "title": "feat(badlands): Héritages de Prime, codex sourcé et arsenal",
+      "head": "feat/badlands-codex-gameplay-20261209",
+      "head_sha": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+      "base": "main",
+      "draft": false,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/293"
+    },
+    {
+      "number": 294,
+      "title": "Badlands : captures finales, skiff pilotable et chaîne de prédation",
+      "head": "feature/badlands-screen-fidelity-20261209",
+      "head_sha": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+      "base": "integration/all-prs-prosthetics-20261208",
+      "draft": false,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/294"
+    },
+    {
+      "number": 295,
+      "title": "Réserves : habitat des 28 secteurs, secours et commandes persistantes",
+      "head": "feat/reserve-hunt-continuation-20261209",
+      "head_sha": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "base": "integration/all-prs-prosthetics-20261208",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/295"
+    },
+    {
+      "number": 296,
+      "title": "Badlands : côte jouable, skiff et vingt Amengi pour deux campagnes",
+      "head": "feature/badlands-amengi-campaigns-20261209",
+      "head_sha": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+      "base": "feature/badlands-screen-fidelity-20261209",
+      "draft": true,
+      "state": "open",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/296"
+    }
+  ],
+  "additionalPreparedCandidate": {
+    "pr": 267,
+    "commit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+    "purpose": "Retain complete V272/V273 sources, tests and provenance alongside the published branch ancestry."
+  },
+  "scope": "Selected source heads plus consolidation corrections. Official generation, independent admission and global integration checks remain required. No artistic 1:1 approval is inferred."
+}

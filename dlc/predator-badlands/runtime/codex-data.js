@@ -2,10 +2,10 @@
 (() => {
   'use strict';
   globalThis.BADLANDS_CODEX = Object.freeze({
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-12-09",
   "title": "Codex — Predator: Badlands",
-  "fidelity": "screen-reference-based-review-pending",
+  "fidelity": "screen-and-production-reference-based-review-pending",
   "sources": [
     {
       "id": "weta-project",
@@ -240,7 +240,8 @@
       "remainingWork": [
         "Revue continue des sources et séparation entre faits, règles jouables et créations originales."
       ],
-      "referenceNotes": "Les 20 captures sont inventoriées par nom, dimensions et empreinte, sans être redistribuées."
+      "referenceNotes": "21 sources web, 20 captures fournies et 7 images de production inventoriées par type, nom, dimensions et empreinte ; aucune image brute de ces références n’est redistribuée.",
+      "productionReferenceIds": []
     },
     {
       "id": "yautja_prime",
@@ -262,13 +263,14 @@
       "remainingWork": [
         "Échelles métriques et géographie complète non établies."
       ],
-      "referenceNotes": "La géologie est décrite par The Yard, pas inférée du seul aspect des colonnes."
+      "referenceNotes": "La géologie est décrite par The Yard, pas inférée du seul aspect des colonnes.",
+      "productionReferenceIds": []
     },
     {
       "id": "coastal_badlands",
       "title": "Littoral aride de Yautja Prime",
       "category": "Cartes",
-      "summary": "Falaises profondes, strates en lames inclinées, brume ocre et mer sont documentées. La carte latérale conserve ces repères ; les quatre plans de déplacement et les collisions sont des adaptations jouables.",
+      "summary": "Falaises profondes, strates inclinées, brume ocre et mer documentent le littoral. Le lecteur compose désormais un fond sans statues ni ossement avec deux gardiens et un squelette séparés. Les quatre plans de déplacement, la profondeur des couches et les collisions sont adaptés au jeu.",
       "provenance": "confirmed",
       "sourceIds": [
         "yard-environments",
@@ -285,16 +287,22 @@
         "badlands-screen-16"
       ],
       "assetIds": [
-        "prime-coast"
+        "prime-coast-layered",
+        "amengi_guard_left",
+        "amengi_guard_right",
+        "coastal_skeleton"
       ],
       "remainingWork": [
-        "Composition adaptée à la caméra du jeu, sans correspondance pixel par pixel.",
-        "Statues et squelette restent peints dans le décor, sans objets séparés."
+        "Composition adaptée à la caméra du jeu, sans correspondance pixel par pixel ni échelle métrique confirmée.",
+        "Les props sont des images planes ; leur séparation ne fournit pas de volumes ou de faces cachées."
       ],
       "sceneIds": [
         "bl_coast",
         "bl_fauna",
         "bl_serpent"
+      ],
+      "productionReferenceIds": [
+        "badlands-production-yard-environments-05"
       ]
     },
     {
@@ -318,10 +326,12 @@
       "assetIds": [
         "prime_beetle",
         "prime_scorpion",
-        "prime_lizard_screen"
+        "prime_lizard_screen",
+        "prime_scorpion_strike",
+        "prime_lizard_strike"
       ],
       "remainingWork": [
-        "Pas de cycles articulés complets ni de mise à mort image par image.",
+        "Deux poses supplémentaires ne forment pas des cycles articulés complets ni une mise à mort image par image.",
         "Anatomie cachée, compte des yeux et prolongements à confirmer.",
         "Revue artistique humaine des reconstructions."
       ],
@@ -330,13 +340,14 @@
         "bl_fauna"
       ],
       "referenceNotes": "Les captures 01–03 précisent les silhouettes finales. Le scarabée garde sa forme globale ; le lézard de concept est conservé comme variante distincte.",
-      "gameplayNotes": "Observer les deux prédations à proximité, ou scanner leurs restes au bon plan, avant de rejoindre l’abri. Déplacement et attaque sont simulés ; le rendu déplace des sprites entiers."
+      "gameplayNotes": "Observer les deux prédations à proximité, ou scanner leurs restes au bon plan, avant de rejoindre l’abri. Les acteurs approchent et attaquent au contact. Deux poses de frappe originales alternent avec les sprites existants ; les morts et l’observation sont sauvegardées.",
+      "productionReferenceIds": []
     },
     {
       "id": "skiff",
       "title": "Skiff / hoverbike de surface",
       "category": "Vaisseau",
-      "summary": "Les captures finales montrent la nacelle centrale sombre, sa lumière blanche et quatre longues pointes latérales. Ce hoverbike est distinct du vaisseau spatial. Le skiff côtier devient pilotable dans Le rivage des anciens.",
+      "summary": "Les captures finales montrent la nacelle sombre, sa lumière blanche et quatre longues pointes latérales. Ce hoverbike est distinct du vaisseau spatial. Il est pilotable sur le littoral avec une nouvelle pose assise de Dek, créée pour le jeu.",
       "provenance": "adaptation",
       "sourceIds": [
         "yard-environments",
@@ -349,24 +360,26 @@
         "badlands-screen-07"
       ],
       "assetIds": [
-        "prime_skiff"
+        "prime_skiff",
+        "dek_skiff_seated"
       ],
       "remainingWork": [
-        "Pilote superposé : aucun rig assis complet.",
+        "Pose assise en image fixe ; aucun rig du pilote ni transition articulée de montée/descente.",
         "Vues profil/dos, accès au siège et animations mécaniques à documenter.",
         "Aucune conduite de vaisseau spatial créée."
       ],
       "sceneIds": [
         "bl_coast"
       ],
-      "referenceNotes": "Karl Lindberg identifie son design comme le hoverbike de Njohrr. Les vues finales 06–07 ne montrent pas tout son arrière ni ses commandes.",
-      "gameplayNotes": "Montée et descente, accélération, freinage et changement entre les deux plans centraux ; collision des strates. Descendre pour examiner les relevés. Vitesse et commandes sont propres au jeu."
+      "referenceNotes": "Les vues finales 06–07 fixent la silhouette du véhicule. La pose dek_skiff_seated dérive du personnage généré, pas d’une nouvelle capture filmée. Karl Lindberg identifie son design comme le hoverbike de Njohrr.",
+      "gameplayNotes": "Montée et descente, accélération, freinage et changement entre les deux plans centraux ; collision des strates. Descendre pour examiner les relevés. Vitesse et commandes sont propres au jeu.",
+      "productionReferenceIds": []
     },
     {
       "id": "serpent_skeleton",
       "title": "Squelette côtier allongé",
       "category": "Faune",
-      "summary": "Un squelette allongé figure dans le décor côtier. Il appartient à l’image du littoral et ne forme pas encore un objet indépendant. Son espèce et son aspect vivant ne sont pas établis par les références consultées.",
+      "summary": "Un ossement allongé figure dans le concept côtier de production. Il devient un prop séparé du fond dans le lecteur ; son espèce et son aspect vivant ne sont pas établis.",
       "provenance": "confirmed",
       "sourceIds": [
         "yard-film",
@@ -376,16 +389,19 @@
       "gameplayStatus": "partial-implementation",
       "screenReferenceIds": [],
       "assetIds": [
-        "prime-coast"
+        "coastal_skeleton"
       ],
       "remainingWork": [
-        "Ossement indépendant, collisions et inspection détaillée non produits.",
-        "Espèce et anatomie vivante non confirmées."
+        "Prop décoratif séparé, sans os manipulables ni collision anatomique indépendante.",
+        "Espèce, vues cachées et anatomie vivante non confirmées."
       ],
       "sceneIds": [
         "bl_coast"
       ],
-      "referenceNotes": "Squelette documenté par les comparaisons VFX du premier lot ; les nouvelles captures ne donnent pas sa planche anatomique."
+      "referenceNotes": "La planche de concept yard-environments-05 montre l’ossement partiellement enseveli au premier plan. Le relevé du jeu ne vaut pas identification biologique.",
+      "productionReferenceIds": [
+        "badlands-production-yard-environments-05"
+      ]
     },
     {
       "id": "living_serpent",
@@ -409,13 +425,14 @@
       "sceneIds": [
         "bl_serpent"
       ],
-      "referenceNotes": "Seules les proportions osseuses inspirent cette invention. Serpent des strates est un nom du jeu."
+      "referenceNotes": "Seules les proportions osseuses inspirent cette invention. Serpent des strates est un nom du jeu.",
+      "productionReferenceIds": []
     },
     {
       "id": "entrance_statues",
       "title": "Deux statues monumentales Amengi",
       "category": "Cartes",
-      "summary": "Le réalisateur identifie les deux statues comme Amengi. Leurs grandes silhouettes à bras multiples et leurs lances sont documentées ; elles ne sont pas étiquetées statues yautja.",
+      "summary": "Le réalisateur identifie les deux gardiens comme Amengi. Le lecteur affiche maintenant deux statues indépendantes à longue lance, reconstruites depuis une planche de concept de production ; elles restent des silhouettes planes.",
       "provenance": "confirmed",
       "sourceIds": [
         "director-amengi",
@@ -426,21 +443,26 @@
       "gameplayStatus": "implemented",
       "screenReferenceIds": [],
       "assetIds": [
-        "prime-coast"
+        "amengi_guard_left",
+        "amengi_guard_right"
       ],
       "remainingWork": [
-        "Pas de sculptures indépendantes ni de vues complètes sous tous les angles."
+        "Les concepts présentent des variantes ; aucune sculpture finale complète ou vue arrière métrée n’est disponible.",
+        "Props 2D et poses reconstituées, sans modèle volumétrique ou certification 1:1."
       ],
       "sceneIds": [
         "bl_coast"
       ],
-      "referenceNotes": "Identification Amengi par le réalisateur ; bras multiples, lances et taille monumentale par les images de production."
+      "referenceNotes": "Identification Amengi par le réalisateur. La référence géométrique de ce lot est le concept yard-environments-05, explicitement distinct d’un plan final du film.",
+      "productionReferenceIds": [
+        "badlands-production-yard-environments-05"
+      ]
     },
     {
       "id": "grapple",
       "title": "Grappin énergétique",
       "category": "Armes",
-      "summary": "Les captures montrent l’ancre cylindrique à griffes, la ligne rouge tendue et le rappel au-dessus de la mer. Le jeu utilise cette ancre pour une traction progressive entre points accessibles ; portée, énergie et contraintes restent adaptées.",
+      "summary": "Les captures montrent l’ancre cylindrique à griffes, le fil rouge tendu et le rappel au-dessus de la mer. Le lecteur conserve la traction progressive et ajoute un balancier autour d’ancrages élevés, avec commande du mouvement et inertie au lâcher.",
       "provenance": "adaptation",
       "sourceIds": [
         "weta-weapons"
@@ -456,17 +478,18 @@
         "grapple_anchor"
       ],
       "remainingWork": [
-        "Aucun balancier libre, rappel vertical continu ni corde physique complète.",
-        "Comparer le fil animé à une séquence complète du film."
+        "Balancier à longueur contrainte et ancrages prédéfinis ; pas de corde libre ou de collision segment par segment.",
+        "Altitude, portée, énergie et dynamique sont adaptées, sans mesure du mouvement filmé."
       ],
       "referenceNotes": "L’ancre visible est distincte du Grappling Cannon de Wētā. Les trois plans montrent ancrage, ligne et traversée.",
-      "gameplayNotes": "Ancrages fixes du gameplay ; traction progressive bloquée par les obstacles."
+      "gameplayNotes": "G active la traction, B le balancier ; A/D entretiennent le mouvement, B ou saut lâchent la ligne. Les obstacles et le plan de déplacement conditionnent l’accrochage. Une énergie initiale et une inertie sauvegardable sont des règles du jeu.",
+      "productionReferenceIds": []
     },
     {
       "id": "tunic",
       "title": "Tunique noire modulaire",
       "category": "Personnalisation",
-      "summary": "Tunique noire courte sans manches, maille grossière et pans latéraux ouverts, documentée par le double numérique de Dek et la figurine Hot Toys. Le sprite vide est modulaire ; les parties masquées par l’armure et l’alignement sur l’avatar sont adaptés au jeu.",
+      "summary": "La tunique noire modulaire se superpose à Dek. Une déformation visuelle amortie accompagne désormais accélération et arrêt dans le lecteur ; les parties cachées et l’alignement restent adaptés.",
       "provenance": "adaptation",
       "sourceIds": [
         "yard-creatures",
@@ -481,15 +504,17 @@
         "dek_unarmed"
       ],
       "remainingWork": [
-        "Overlay statique du lecteur, sans simulation textile ni nouveau vêtement articulé du vestiaire natif.",
+        "Déformation d’une image plane, sans tissu simulé, collisions de pans ou nouvelle pièce de vestiaire articulée native.",
         "Vue arrière complète, coutures cachées et compatibilité avec tous les rigs à produire."
-      ]
+      ],
+      "productionReferenceIds": [],
+      "gameplayNotes": "Le lecteur conserve l’option de superposition. L’angle visuel est piloté par la vitesse et revient au repos ; aucun effet de protection n’est ajouté."
     },
     {
       "id": "plasma_sword",
       "title": "Épée repliable et tranchant rouge",
       "category": "Armes",
-      "summary": "Épée matérielle à charnière et tranchant rouge ; au repos elle reste repliée à la hanche. Le jeu ajoute ouverture et fermeture progressives, avec attaque bloquée pendant la transition. Les durées et la pose sont adaptées.",
+      "summary": "Épée matérielle à charnière et tranchant rouge, repliée à la hanche au repos. Un nouveau sprite de lame s’appuie sur les photos du prop fabriqué. Le lecteur ajoute une prise de type tonfa à portée et cadence distinctes ; la transition verrouille les attaques.",
       "provenance": "confirmed",
       "sourceIds": [
         "weta-project",
@@ -502,16 +527,19 @@
       "gameplayStatus": "implemented",
       "screenReferenceIds": [],
       "assetIds": [
-        "plasma_sword",
+        "sword_deployed",
         "folded_sword"
       ],
       "remainingWork": [
         "Animation complète du bras, de la prise et du verrou mécanique non réalisée.",
-        "Charnière adaptée à partir des segments du sprite, à comparer au mouvement final.",
-        "Pas de nouvelle posture de combat tonfa."
+        "Pliage par découpe/rotation du sprite ; la conversion visuelle ne fournit pas un nouveau rig ni un enchaînement du film."
       ],
-      "referenceNotes": "Adam Anderson décrit le pliage en deux et la conversion possible en tonfa ; ce dernier maniement n’est pas encore simulé.",
-      "gameplayNotes": "Ouverture 0,55 s et fermeture 0,40 s : valeurs du jeu. Interpolation du prop, énergie éteinte pendant la transition, port à la hanche au repos."
+      "referenceNotes": "Wētā montre le prop ouvert, fermé et en détail. Adam Anderson décrit une épée pliable pouvant se convertir en tonfa ; cette attestation ne fixe pas le timing ou les coups du jeu.",
+      "gameplayNotes": "Ouverture 0,55 s, fermeture 0,40 s et transition de prise 0,32 s : valeurs du jeu. T change la prise. Le tonfa utilise une portée maximale de 88 unités, un intervalle entre attaques multiplié par 0,72 et des dégâts multipliés par 0,75. Énergie éteinte pendant les transitions, port à la hanche au repos.",
+      "productionReferenceIds": [
+        "badlands-production-weta-project-09",
+        "badlands-production-weta-project-10"
+      ]
     },
     {
       "id": "nearby_planet",
@@ -529,13 +557,14 @@
       "remainingWork": [
         "Plan où le disque et sa position sont lisibles avant de créer le décor céleste."
       ],
-      "referenceNotes": "Capture 05 inspectée mais insuffisante."
+      "referenceNotes": "Capture 05 inspectée mais insuffisante.",
+      "productionReferenceIds": []
     },
     {
       "id": "cave",
       "title": "Grotte de cristaux ambrés",
       "category": "Cartes",
-      "summary": "Grande cavité sombre, cristaux ambrés partiellement translucides et profondeurs verticales documentés. La palette n’est pas un jaune uniforme ; le chemin jouable est adapté au jeu.",
+      "summary": "Grande cavité sombre et cristaux ambre partiellement translucides documentés par The Yard. Des modules de pilier et de stalactite séparés enrichissent le parcours ; sa topologie, ses impacts et ses chutes sont adaptés au jeu.",
       "provenance": "confirmed",
       "sourceIds": [
         "yard-environments",
@@ -545,18 +574,25 @@
       "gameplayStatus": "implemented",
       "screenReferenceIds": [],
       "assetIds": [
-        "amber-cave"
+        "amber-cave",
+        "amber_stalactite",
+        "amber_pillar"
       ],
       "remainingWork": [
         "Tracé et piliers adaptés ; pas de reconstruction volumétrique complète.",
-        "Les cristaux destructibles du lecteur ne rendent pas tous les éléments peints destructibles."
+        "Seuls les éléments désignés sont destructibles ; les cristaux peints dans le fond ne le sont pas."
       ],
       "sceneIds": [
         "bl_cave",
         "pred_crystal_cave",
         "pred_trial_exit"
       ],
-      "referenceNotes": "The Yard : cavité de taille cathédrale, cristaux ambre sombre partiellement translucides, ouverture lumineuse horizontale."
+      "referenceNotes": "The Yard : cavité de taille cathédrale, cristaux ambre sombre partiellement translucides, ouverture lumineuse horizontale.",
+      "productionReferenceIds": [
+        "badlands-production-yard-environments-11",
+        "badlands-production-yard-environments-12"
+      ],
+      "gameplayNotes": "Les stalactites du lecteur se fragilisent, avertissent puis chutent. Les modules séparés améliorent leur lecture sans transformer tout le décor en simulation physique."
     },
     {
       "id": "pit_cave",
@@ -578,7 +614,11 @@
         "Pas de nouvelle introduction de Dek livrée."
       ],
       "nativeArenaId": "arena-badlands-amber-cave",
-      "referenceNotes": "Arène native du premier lot : fond et bande de sol. Ce lot n’ajoute pas de nouveaux plans de parallaxe."
+      "referenceNotes": "Arène native du premier lot : fond et bande de sol. Ce lot n’ajoute pas de nouveaux plans de parallaxe.",
+      "productionReferenceIds": [
+        "badlands-production-yard-environments-11",
+        "badlands-production-yard-environments-12"
+      ]
     },
     {
       "id": "biomask_triangle",
@@ -597,13 +637,14 @@
         "Capture du scan pour proportions, apparition, suivi et disparition.",
         "Réticule actuel adapté au gameplay."
       ],
-      "referenceNotes": "Aucune des 20 captures ne montre le HUD triangulaire avec assez de netteté. Le signal orange 18 ne remplit pas ce rôle."
+      "referenceNotes": "Aucune des 20 captures ne montre le HUD triangulaire avec assez de netteté. Le signal orange 18 ne remplit pas ce rôle.",
+      "productionReferenceIds": []
     },
     {
       "id": "dreadlocks",
       "title": "Dreadlocks — mouvement et inertie",
       "category": "Personnalisation",
-      "summary": "Inertie lors des accélérations, freinages, changements de direction et réceptions ; remise au repos après téléportation ou longue interruption. L’amélioration concerne les personnages articulés des scènes natives HuntCanvas et HomeworldHub. Le sprite de Dek du lecteur Badlands conserve sa coiffure dessinée.",
+      "summary": "L’inertie existante des personnages articulés natifs est conservée. Le lecteur ajoute à Dek une déformation visuelle amortie de régions de chevelure, liée aux accélérations et aux arrêts.",
       "provenance": "adaptation",
       "sourceIds": [
         "hottoys-dek"
@@ -613,10 +654,12 @@
       "screenReferenceIds": [],
       "assetIds": [],
       "remainingWork": [
-        "Coiffure peinte du sprite Dek toujours statique dans le lecteur Badlands.",
-        "Pas de nouvelle simulation individuelle de chaque mèche."
+        "Mouvement de régions découpées de l’image, sans simulation de chaque mèche ni collisions individuelles.",
+        "Pas de nouveau rig complet de Dek créé dans ce lot."
       ],
-      "referenceNotes": "Physique sur les rigs natifs déjà articulés. Les nouveaux assets consultables ne créent pas de rig."
+      "referenceNotes": "Les rigs natifs HuntCanvas et HomeworldHub et le sprite du lecteur emploient des solutions distinctes. Les nouveaux angles visuels ne sont pas une capture de mouvement du film.",
+      "productionReferenceIds": [],
+      "gameplayNotes": "L’inertie visuelle de chevelure et de tunique suit le déplacement ; la pause conserve l’état et l’arrêt laisse le mouvement s’amortir."
     },
     {
       "id": "wrist_release",
@@ -627,19 +670,20 @@
       "sourceIds": [
         "weta-weapons"
       ],
-      "artStatus": "partial-reference",
+      "artStatus": "generated-review-pending",
       "gameplayStatus": "implemented",
       "screenReferenceIds": [
         "badlands-screen-12",
         "badlands-screen-13",
         "badlands-screen-19"
       ],
-      "assetIds": [],
+      "assetIds": ["wristblade_dart"],
       "remainingWork": [
-        "Nouveau sprite isolé wristblade_dart non livré.",
+        "La pièce isolée est générée depuis les captures 12–13 et utilisée au sol ; revue artistique en attente.",
         "Animation de déverrouillage, chargeur et insertion exacte dans le gantelet non reconstitués."
       ],
-      "referenceNotes": "Les captures 12–13 et 19 ne prouvent pas tout le mécanisme de recharge. La nouvelle génération de lame isolée n’a pas abouti ; le rendu existant est conservé."
+      "referenceNotes": "Les captures 12–13 et 19 ne prouvent pas tout le mécanisme de recharge. Le lot continuation livre une pièce isolée ; les vues cachées restent interprétées.",
+      "productionReferenceIds": []
     },
     {
       "id": "wrist_launch",
@@ -650,24 +694,25 @@
       "sourceIds": [
         "weta-weapons"
       ],
-      "artStatus": "partial-reference",
+      "artStatus": "generated-review-pending",
       "gameplayStatus": "implemented",
       "screenReferenceIds": [
         "badlands-screen-12",
         "badlands-screen-13"
       ],
-      "assetIds": [],
+      "assetIds": ["wristblade_dart"],
       "remainingWork": [
-        "Nouveau sprite de lame et animation complète de départ/récupération non produits.",
+        "Animation complète des mains au départ et à la récupération encore à produire ; la lame possède désormais son image indépendante.",
         "Aucune reproduction certifiée de la balistique du film."
       ],
-      "referenceNotes": "Le rendu existant reste utilisé ; aucun nouveau projectile isolé n’est compté dans ce lot."
+      "referenceNotes": "L’image indépendante rejoint le lot continuation ; elle ne constitue pas un relevé de la balistique du film.",
+      "productionReferenceIds": []
     },
     {
       "id": "trophy_room",
       "title": "Vaisseau — salle des trophées",
       "category": "Vaisseau",
-      "summary": "Les concepts de Benjamin Last et les photos du décor de Ra Vincent documentent la salle des trophées. Le jeu conserve l’intérieur nervuré et les supports à crânes ; espèces et disposition de certains trophées restent adaptées.",
+      "summary": "La salle est documentée par Benjamin Last et les photos du décor de Ra Vincent. Le lecteur sépare maintenant un module de mur à trophées et un fond d’intérieur nervuré ; la composition reste une adaptation de jeu.",
       "provenance": "adaptation",
       "sourceIds": [
         "benjamin-last-ship",
@@ -677,18 +722,23 @@
       "gameplayStatus": "implemented",
       "screenReferenceIds": [],
       "assetIds": [
-        "kwei-trophy-room"
+        "trophy-room-layered",
+        "trophy_wall"
       ],
       "remainingWork": [
-        "Comparer chaque trophée au plan final avant identification d’espèce.",
-        "Décor du premier lot conservé, sans nouvelle collection de crânes séparés."
+        "Le mur est un module en image, pas une collection de crânes manipulables séparément.",
+        "Comparer chaque trophée au plan final avant identification d’espèce."
       ],
       "sceneIds": [
         "bl_ship",
         "pred_trophy_room",
         "pred_gear_check",
         "wy_trophy_deck"
-      ]
+      ],
+      "productionReferenceIds": [
+        "badlands-production-ra-vincent-09"
+      ],
+      "referenceNotes": "La photo de plateau ra-vincent-09 fixe les trois travées, les nervures et les grandes masses. Les marqueurs techniques ne sont pas reproduits ; l’éclairage final et les espèces ne sont pas déduits."
     },
     {
       "id": "dangerous_toy",
@@ -715,7 +765,8 @@
         "bl_trial"
       ],
       "referenceNotes": "Objet distinct du Net Ball et du piège triangulaire. La fonction mémorielle est rapportée au SDCC ; la capture 14 précise son aspect.",
-      "gameplayNotes": "Exercice sans blessure ni perte de rang ; signal sonore original produit pour le jeu."
+      "gameplayNotes": "Exercice sans blessure ni perte de rang ; signal sonore original produit pour le jeu.",
+      "productionReferenceIds": []
     },
     {
       "id": "cockpit",
@@ -747,7 +798,8 @@
         "pred_navigation",
         "wy_cockpit"
       ],
-      "referenceNotes": "La capture 15 prime pour la composition finale. Le concept circulaire initial reste dans l’historique ; le siège symbiotique proposé ne devient pas du canon."
+      "referenceNotes": "La capture 15 prime pour la composition finale. Le concept circulaire initial reste dans l’historique ; le siège symbiotique proposé ne devient pas du canon.",
+      "productionReferenceIds": []
     },
     {
       "id": "prey_hologram",
@@ -775,47 +827,58 @@
       "sceneIds": [
         "bl_cockpit"
       ],
-      "referenceNotes": "Interface et routes adaptées ; les inscriptions floues ne sont pas traduites et le menu n’est pas déclaré Codex canonique."
+      "referenceNotes": "Interface et routes adaptées ; les inscriptions floues ne sont pas traduites et le menu n’est pas déclaré Codex canonique.",
+      "productionReferenceIds": []
     },
     {
       "id": "dek_ritual_intro",
-      "title": "The PIT — introduction inspirée du geste de Dek",
+      "title": "Introduction inspirée du geste de Dek",
       "category": "The PIT",
-      "summary": "Le gros plan montre la main sur les wristblades et le sang vert. Il fournit une référence du geste décrit à l’arrivée du père. L’introduction The PIT complète reste à produire et ne constitue pas un rite universel établi.",
+      "summary": "Le gros plan de la main sur les wristblades et du sang vert documente un instant du geste décrit à l’arrivée du père. Le lecteur propose une courte interprétation optionnelle de l’accueil ; elle n’établit pas un rite universel.",
       "provenance": "adaptation",
       "sourceIds": [],
-      "artStatus": "source-inspected",
-      "gameplayStatus": "reference-only",
+      "artStatus": "partial-generated-review-pending",
+      "gameplayStatus": "partial-implementation",
       "screenReferenceIds": [
         "badlands-screen-19"
       ],
-      "assetIds": [],
-      "remainingWork": [
-        "Séquence temporelle complète puis animation du corps, des mains et du gantelet.",
-        "Synchronisation avec entrée d’adversaire et option d’introduction The PIT."
+      "assetIds": [
+        "dek_unarmed"
       ],
-      "referenceNotes": "Capture 19 : un instant, pas les gestes avant/après ni leur rythme. Le contexte narratif est celui décrit par le joueur."
+      "remainingWork": [
+        "Geste du lecteur obtenu par transformation de régions du sprite, sans chorégraphie complète des mains, du corps et du gantelet.",
+        "Timing complet et geste du film non reconstitués.",
+        "Introduction native The PIT à distinguer du geste optionnel du lecteur."
+      ],
+      "referenceNotes": "Capture 19 : un instant, pas les gestes avant/après ni leur rythme. Le contexte narratif reste celui décrit par le joueur.",
+      "productionReferenceIds": [],
+      "gameplayNotes": "I déclenche le geste dans les scènes compatibles et hors proximité d’un ennemi. Déplacement ou attaque l’interrompent. Aucun dommage volontaire, bonus de rang ou récompense n’est attaché à ce geste."
     },
     {
       "id": "triangle_trap",
       "title": "Piège énergétique — Energy Snare",
       "category": "Armes",
-      "summary": "L’accessoire fermé est documenté sous le nom Energy Snare par Hot Toys : centre circulaire et quatre lobes courbes, porté à la taille. Le jeu adapte un piège rouge qui s’arme puis inflige des dégâts. Le champ triangulaire final et l’immobilisation restent à compléter.",
+      "summary": "L’objet fermé est documenté sous le nom Energy Snare par Hot Toys : centre circulaire et quatre lobes courbes. Un nouveau sprite reprend cette silhouette. Le lecteur adapte un champ rouge qui contient temporairement une cible, peut être désactivé puis récupéré.",
       "provenance": "adaptation",
       "sourceIds": [
         "hottoys-njohrr-snare",
         "gear-secondary"
       ],
-      "artStatus": "partial-reference",
+      "artStatus": "generated-review-pending",
       "gameplayStatus": "implemented",
       "screenReferenceIds": [],
-      "assetIds": [],
-      "remainingWork": [
-        "Source de produit acquise pour l’objet fermé ; aucun nouveau sprite de piège n’est généré dans ce lot.",
-        "Obtenir une vue finale du dispositif déployé et du champ triangulaire.",
-        "Immobilisation, désarmement et animation complète non implémentés."
+      "assetIds": [
+        "energy_snare"
       ],
-      "referenceNotes": "La galerie licenciée montre un prototype de l’objet fermé, pas un plan final du film. Il reste distinct du Net Ball et du cylindre mémoriel. Aucune capture du lot ne montre nettement son champ de contention."
+      "remainingWork": [
+        "Champ triangulaire final et animation complète de déploiement toujours non vérifiés sur une source primaire nette.",
+        "Contention, portée, durée et récupération sont des mécaniques du jeu ; le prototype de figurine ne les établit pas."
+      ],
+      "referenceNotes": "Galerie Hot Toys/Sideshow : prototype de l’objet fermé, pas plan final du film. Le Snare est distinct du Net Ball et du cylindre mémoriel. La fixation magnétique appartient à la figurine.",
+      "productionReferenceIds": [
+        "badlands-production-njohrr-view13"
+      ],
+      "gameplayNotes": "Le champ neutralise temporairement déplacement et préparation d’attaque de sa cible, sans infliger automatiquement les anciens dégâts du piège. C désactive un champ accessible ; U récupère le dispositif proche désactivé et rend une cellule. Stock maximal de deux dispositifs. Les durées de 4 s et 1,6 s selon la cible sont adaptées."
     },
     {
       "id": "energy_shield",
@@ -839,7 +902,8 @@
         "Déploiement complet et raccord exact de l’attache au bras non animés.",
         "Revue de perspective, détourage et lisibilité à taille de jeu."
       ],
-      "referenceNotes": "La capture 20 remplace l’incertitude du premier lot. Le concept Wētā bleu reste une étape de design."
+      "referenceNotes": "La capture 20 remplace l’incertitude du premier lot. Le concept Wētā bleu reste une étape de design.",
+      "productionReferenceIds": []
     },
     {
       "id": "ship_events",
@@ -869,7 +933,8 @@
         "bl_cockpit"
       ],
       "referenceNotes": "Captures 16–17 : face du vaisseau en approche. Capture 18 : pictogramme orange illisible, sans traduction inventée.",
-      "gameplayNotes": "Signal sonore synthétisé pour le jeu, sans voix ou réplique du film."
+      "gameplayNotes": "Signal sonore synthétisé pour le jeu, sans voix ou réplique du film.",
+      "productionReferenceIds": []
     }
   ],
   "provenanceLabels": {
@@ -890,7 +955,7 @@
     "implemented": "Intégré dans le périmètre décrit",
     "partial-implementation": "Intégration partielle, limites décrites"
   },
-  "auditStage": "final-screen-references-20261209",
+  "auditStage": "expansion-production-references-20261209",
   "screenReferencePolicy": {
     "kind": "user-supplied-film-frames",
     "suppliedAt": "2026-12-09",
@@ -1258,6 +1323,169 @@
       ],
       "assetIds": [
         "red_shield"
+      ]
+    }
+  ],
+  "productionReferencePolicy": {
+    "kind": "primary-production-images-and-licensed-product",
+    "reviewedAt": "2026-12-09",
+    "distribution": "metadata-only-no-raw-production-images-bundled",
+    "filmFinalStatus": "mixed-types-explicitly-labeled",
+    "note": "Sept images de production issues de sources déjà enregistrées, distinctes des 20 captures du joueur. Concepts, photos de props, photo de plateau et prototype de figurine ne valent pas certification de la forme ou du mouvement final. Les poses nouvelles dérivées des sprites sont des adaptations du jeu."
+  },
+  "productionReferences": [
+    {
+      "id": "badlands-production-yard-environments-05",
+      "title": "Deux statues et squelette côtier — concept de production",
+      "sourceId": "yard-environments",
+      "sourceUrl": "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
+      "imageUrl": "https://theyard-vfx.com/wp-content/uploads/2026/04/TheYardArt_PredatorBadlands_BeachStatues_Concepts-2.webp",
+      "kind": "production-concept",
+      "originalFilename": "yard-environments-05.webp",
+      "sha256": "3d561db4f6653a5e3aa2ded341cb2449539e4c919a6647eaa3974aa11f53a214",
+      "width": 1920,
+      "height": 1080,
+      "distributed": false,
+      "observed": "Deux statues drapées à longue lance flanquent un passage. Un squelette serpentin distinct est posé au premier plan gauche, vertèbres et côtes partiellement ensevelies.",
+      "limitations": "Concept de composition. Les silhouettes varient dans la planche voisine ; ni l’arrière des statues ni une anatomie complète du squelette ne sont établis.",
+      "entryIds": [
+        "entrance_statues",
+        "serpent_skeleton"
+      ],
+      "assetIds": [
+        "amengi_guard_left",
+        "amengi_guard_right",
+        "coastal_skeleton"
+      ]
+    },
+    {
+      "id": "badlands-production-weta-project-09",
+      "title": "Épée physique ouverte et repliée",
+      "sourceId": "weta-project",
+      "sourceUrl": "https://www.wetaworkshop.com/projects/predator-badlands",
+      "imageUrl": "https://www.wetaworkshop.com/web/image/133194-786da094/1.webp",
+      "kind": "manufactured-prop-photo",
+      "originalFilename": "weta-project-09.webp",
+      "sha256": "7059c5a39588e7a6e7711c37a25e072f030c7845bdee689cbf537d0816495bc8",
+      "width": 1536,
+      "height": 1920,
+      "distributed": false,
+      "observed": "Manche ivoire sculpté, corps métallique sombre, demi-lame courbe articulée à mi-longueur ; au repos la pointe revient vers la garde.",
+      "limitations": "Le prop fixe les formes visibles, pas un timing, une attaque ni un mode tonfa filmé.",
+      "entryIds": [
+        "plasma_sword"
+      ],
+      "assetIds": [
+        "sword_deployed"
+      ]
+    },
+    {
+      "id": "badlands-production-weta-project-10",
+      "title": "Détail du corps mécanique de la lame",
+      "sourceId": "weta-project",
+      "sourceUrl": "https://www.wetaworkshop.com/projects/predator-badlands",
+      "imageUrl": "https://www.wetaworkshop.com/web/image/133193-6b25684e/2.webp",
+      "kind": "manufactured-prop-photo",
+      "originalFilename": "weta-project-10.webp",
+      "sha256": "c17e5a7b5ebade2494094d1c8539b77b976bd051ce9bfa43f1e08233c75ce20f",
+      "width": 1536,
+      "height": 1920,
+      "distributed": false,
+      "observed": "Ouverture allongée dans la lame, tubes fins, bagues et petits inserts cuivrés ; tranchant brossé et surface sombre patinée.",
+      "limitations": "Gros plan sans échelle absolue ni VFX final.",
+      "entryIds": [
+        "plasma_sword"
+      ],
+      "assetIds": [
+        "sword_deployed"
+      ]
+    },
+    {
+      "id": "badlands-production-ra-vincent-09",
+      "title": "Trophy Room — photo du plateau",
+      "sourceId": "ra-vincent-production",
+      "sourceUrl": "https://www.ravincentworkshop.com/predator-badlands/",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1767992409679-62SLOV1SCLY8N4ABX2AJ/Screenshot+2025-10-30+at+3.15.57%E2%80%AFPM.png",
+      "kind": "production-set-photo",
+      "originalFilename": "ra-vincent-09.png",
+      "sha256": "d41f6140a78336a384c8984c8952010215eaabf73be61afe70d4c0cb0d021931",
+      "width": 2262,
+      "height": 1282,
+      "distributed": false,
+      "observed": "Trois travées de trophées derrière un piédestal central, parois nervurées, inscriptions lumineuses rouges au plafond et anneau lumineux jaune.",
+      "limitations": "Photo de plateau avec marques techniques visibles ; le classement biologique de chaque crâne et l’éclairage final ne sont pas déduits.",
+      "entryIds": [
+        "trophy_room"
+      ],
+      "assetIds": [
+        "trophy_wall"
+      ]
+    },
+    {
+      "id": "badlands-production-yard-environments-11",
+      "title": "Grotte — colonnes et profondeur",
+      "sourceId": "yard-environments",
+      "sourceUrl": "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
+      "imageUrl": "https://theyard-vfx.com/wp-content/uploads/2026/04/TheYardArt_PredatorBadlands_CaveConcept-1.webp",
+      "kind": "production-concept",
+      "originalFilename": "yard-environments-11.webp",
+      "sha256": "65f7cf161df0d153b8df1ea9db89f6469323cb6ba713bb25e00d02079118b09a",
+      "width": 1920,
+      "height": 1080,
+      "distributed": false,
+      "observed": "Grandes lames cristallines obliques, voûte très haute et plusieurs couches de brume ; appuis fragmentés au premier plan.",
+      "limitations": "Planche de concept à éclairage froid. Le texte de production décrit des cristaux ambre sombre partiellement translucides ; le destructible est une adaptation du jeu.",
+      "entryIds": [
+        "cave",
+        "pit_cave"
+      ],
+      "assetIds": [
+        "amber_stalactite",
+        "amber_pillar"
+      ]
+    },
+    {
+      "id": "badlands-production-yard-environments-12",
+      "title": "Grotte — duel et échelle des cristaux",
+      "sourceId": "yard-environments",
+      "sourceUrl": "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
+      "imageUrl": "https://theyard-vfx.com/wp-content/uploads/2026/04/TheYardArt_PredatorBadlands_CaveConcept-2.webp",
+      "kind": "production-concept",
+      "originalFilename": "yard-environments-12.webp",
+      "sha256": "df4a249003f037b27b49f50669075835af7ff32e946c8b338e79ad5bada6d55b",
+      "width": 1920,
+      "height": 1080,
+      "distributed": false,
+      "observed": "Deux chasseurs donnent l’échelle de colonnes aiguës, d’un passage étroit et des pointes suspendues dans un grand volume.",
+      "limitations": "Vue de concept, pas géométrie métrée ou collision du film. Couleur de surface et lumière ambiante doivent être distinguées.",
+      "entryIds": [
+        "cave",
+        "pit_cave"
+      ],
+      "assetIds": [
+        "amber_stalactite",
+        "amber_pillar"
+      ]
+    },
+    {
+      "id": "badlands-production-njohrr-view13",
+      "title": "Energy Snare fermé — prototype licencié Hot Toys",
+      "sourceId": "hottoys-njohrr-snare",
+      "sourceUrl": "https://www.sideshow.com/collectibles/predator-njohrr-hot-toys-915273",
+      "imageUrl": "https://www.sideshow.com/cdn-cgi/image/quality=90,f=auto/https:/www.sideshow.com/storage/product-images/915273/hot-toys-predator-njohrr-sixth-scale-figure-gallery-69739b3dcf9b5.jpg",
+      "kind": "licensed-product-prototype",
+      "originalFilename": "njohrr-view13.jpg",
+      "sha256": "c765eb28b495c7ecb7262e844d9e6eed97e6e9a0b7e502d88a2e10f146dab26f",
+      "width": 2143,
+      "height": 1500,
+      "distributed": false,
+      "observed": "Petit dispositif métallique doré et argenté à centre circulaire et quatre lobes courbes, montré parmi les accessoires et à la taille.",
+      "limitations": "Prototype de figurine. Le champ énergétique déployé, son triangle et son animation ne sont pas montrés. La fixation magnétique appartient au jouet.",
+      "entryIds": [
+        "triangle_trap"
+      ],
+      "assetIds": [
+        "energy_snare"
       ]
     }
   ]

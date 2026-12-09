@@ -234,9 +234,37 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(-facing, 1);
-    ctx.drawImage(sources[name], sx, sy, width, sh, -width * scale / 2, -sh * scale, width * scale, sh * scale);
+    const w=width*scale,h=sh*scale,paint=()=>ctx.drawImage(sources[name],sx,sy,width,sh,-w/2,-h,w,h);
+    const motion=state?.huntKit?.motion,gesture=state?.huntKit?.gesture;
+    const hair=name==='dek_unarmed'?(motion?.dreadAngle||0)*facing:0;
+    const greeting=name==='dek_unarmed'&&gesture?Math.sin(Math.PI*gesture.elapsed/gesture.duration):0;
+    if(Math.abs(hair)>.0005 || greeting>.001) {
+      // Limited source regions provide layered 2D motion. These are neither a
+      // skeletal rig nor new hand/mandible poses; untouched pixels stay fixed.
+      const regions=[];
+      if(Math.abs(hair)>.0005)regions.push({angle:hair,pivot:[.4,.03],points:[[.37,0],[.7,.02],[.89,.23],[.85,.31],[.78,.28],[.71,.17],[.57,.09],[.38,.035]]});
+      if(greeting>.001)regions.push({angle:-1.6*greeting,pivot:[.22,.36],points:[[.23,.35],[.27,.39],[.2,.5],[.18,.57],[.07,.59],[0,.54],[.06,.48],[.13,.41]]});
+      const path=points=>{points.forEach(([u,v],i)=>{const a=-w/2+u*w,b=-h+v*h;if(i)ctx.lineTo(a,b);else ctx.moveTo(a,b);});ctx.closePath();};
+      ctx.save();ctx.beginPath();ctx.rect(-w/2,-h,w,h);for(const r of regions)path(r.points);ctx.clip('evenodd');paint();ctx.restore();
+      for(const r of regions) {
+        const px=-w/2+r.pivot[0]*w,py=-h+r.pivot[1]*h;
+        ctx.save();ctx.translate(px,py);ctx.rotate(r.angle);ctx.translate(-px,-py);ctx.beginPath();path(r.points);ctx.clip();paint();ctx.restore();
+      }
+    } else paint();
     ctx.restore();
   }
+  sprite.warp=(name,x,y,height,facing,maxWidth,angle)=>{
+    if(!frames[name])return;
+    if(Math.abs(angle)<.0005){sprite(name,x,y,height,facing,maxWidth);return;}
+    const [sx,sy,sw,sh]=frames[name].rect,scale=Math.min(height/sh,maxWidth/sw),w=sw*scale,h=sh*scale;
+    ctx.save();ctx.translate(x,y);ctx.scale(-facing,1);
+    for(let i=0;i<12;i++){
+      const t=i/12,fall=Math.max(0,(t-.4)/.6),shift=-angle*facing*h*fall*fall;
+      const sourceHeight=Math.min(sh*(1-t),sh/12+1);
+      ctx.drawImage(sources[name],sx,sy+sh*t,sw,sourceHeight,-w/2+shift,-h+h*t,w,sourceHeight*scale);
+    }
+    ctx.restore();
+  };
   sprite.segment = (name, region, x, y, width, height) => {
     if (!frames[name]) return;
     const [sx,sy,sw,sh]=frames[name].rect,[rx,ry,rw,rh]=region;
@@ -289,7 +317,10 @@
     const bg = ctx.createLinearGradient(0,0,0,720); bg.addColorStop(0,env === 'YAUTJA' ? '#3d221e' : env === 'SPACE' ? '#0c132d' : '#203a30'); bg.addColorStop(1,'#030b07'); ctx.fillStyle = bg; ctx.fillRect(0,0,1280,720);
     const cam = state ? Math.max(0, Math.min(spec.width - 1280,state.player.x - 420)) : 0;
     const namedBackdrop = spec.backdrop || ({pred_crystal_cave:'amber-cave',pred_trial_exit:'amber-cave',pred_trophy_room:'kwei-trophy-room',pred_gear_check:'kwei-trophy-room',wy_trophy_deck:'kwei-trophy-room',pred_hunt_atlas:'kwei-cockpit',pred_navigation:'kwei-cockpit',wy_cockpit:'kwei-cockpit',pred_father:'prime-coast',pred_return:'prime-coast',pred_njohrr:'prime-coast'}[spec.id]);
-    const backdrop = (namedBackdrop==='kwei-cockpit' && backgrounds['kwei-cockpit-screen']) || backgrounds[namedBackdrop || {GENNA: 'genna', LAB: 'lab', BASE: 'lab', YAUTJA: 'clan'}[env]];
+    const coastProps=namedBackdrop==='prime-coast' && backgrounds['prime-coast-layered'] && frames.amengi_guard_left && frames.amengi_guard_right && frames.coastal_skeleton;
+    const trophyProps=namedBackdrop==='kwei-trophy-room' && backgrounds['trophy-room-layered'] && frames.trophy_wall;
+    const backdrop = (coastProps&&backgrounds['prime-coast-layered']) || (trophyProps&&backgrounds['trophy-room-layered']) ||
+      (namedBackdrop==='kwei-cockpit' && backgrounds['kwei-cockpit-screen']) || backgrounds[namedBackdrop || {GENNA: 'genna', LAB: 'lab', BASE: 'lab', YAUTJA: 'clan'}[env]];
     if (backdrop) {
       const scale = Math.max(1280 / backdrop.width, 720 / backdrop.height);
       const width = backdrop.width * scale, height = backdrop.height * scale;
@@ -301,7 +332,7 @@
     if (!state) return;
     Field.arrival(ctx,state,sprite,name=>Boolean(frames[name]));
     drawScenery(spec, cam);
-    Field.world(ctx,state,cam,lane,sprite,name=>Boolean(frames[name]));
+    Field.world(ctx,state,cam,lane,sprite,name=>Boolean(frames[name]),{coastProps:Boolean(coastProps),trophyProps:Boolean(trophyProps)});
     ctx.font='13px system-ui';
     for(let d=3;d>=0;d--) {
       const y=lane(d);ctx.strokeStyle = d===state.player.depth?'#dba36b66':'#b89c6822';ctx.lineWidth=d===state.player.depth?2:1;ctx.beginPath();ctx.moveTo(0,y+8);ctx.lineTo(1280,y+8);ctx.stroke();
@@ -324,24 +355,31 @@
           const p = state.player;
           const carrying = carryThia && state.companions.some(c => c.id === 'Thia');
           const mounted=state.huntKit?.skiff?.mounted;
-          const name = playerArt(state, spec, !mounted && Boolean(input.left || input.right), carrying);
-          const bottom=y-p.z-(mounted?35:0),height=mounted?83:name === 'power_loader' ? 142 : spec.environment === 'SPACE' ? 120 : 108;
+          const seated=mounted && frames.dek_skiff_seated;
+          const name = seated?'dek_skiff_seated':playerArt(state, spec, !mounted && Boolean(input.left || input.right), carrying);
+          const bottom=y-p.z-(mounted?(seated?30:35):0),height=mounted?(seated?88:83):name === 'power_loader' ? 142 : spec.environment === 'SPACE' ? 120 : 108;
           ctx.save();
-          if (mounted) {
+          if (mounted && !seated) {
             // The cockpit occludes the legs; the upper-body source is still the
             // existing whole sprite, not a new fully articulated riding pose.
             ctx.beginPath();ctx.rect(x-80,y-180,160,119);ctx.clip();
             ctx.translate(x,bottom);ctx.rotate(p.facing*.12);ctx.translate(-x,-bottom);
           }
-          sprite(name, x, bottom, height, p.facing);
+          sprite(name, x, bottom, height, p.facing,seated?100:height*1.9);
           if (spec.environment !== 'SPACE') {
-            if (mounted) {ctx.translate(x,bottom);ctx.scale(.77,.77);Field.player(ctx,state,0,0,sprite,name=>Boolean(frames[name]));}
+            if (mounted && !seated) {ctx.translate(x,bottom);ctx.scale(.77,.77);Field.player(ctx,state,0,0,sprite,name=>Boolean(frames[name]));}
+            else if(seated) { /* Clothing and seated limbs belong to this explicit keypose. */ }
             else Field.player(ctx,state,x,bottom,sprite,name=>Boolean(frames[name]));
           }
           ctx.restore();
         }
       }
-      for(const shot of state.shots) if(shot.depth===d){ctx.strokeStyle=shot.kind==='plasma'?'#ff3e25':'#e6c39a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(shot.x-cam,y-43);ctx.lineTo(shot.end-cam,y-43);ctx.stroke();}
+      for(const shot of state.shots) if(shot.depth===d){
+        if(shot.kind==='wristblade'&&frames.wristblade_dart&&sources.wristblade_dart){
+          const progress=Math.max(0,Math.min(1,1-shot.ttl/.2));
+          sprite('wristblade_dart',shot.x+(shot.end-shot.x)*progress-cam,y-37,12,shot.end>=shot.x?-1:1,76);
+        }else{ctx.strokeStyle=shot.kind==='plasma'?'#ff3e25':'#e6c39a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(shot.x-cam,y-43);ctx.lineTo(shot.end-cam,y-43);ctx.stroke();}
+      }
       for(const hit of state.hits) if(hit.depth===d){ctx.strokeStyle='#d2ed9a';ctx.beginPath();ctx.arc(hit.x-cam,y-45,10+30*(.3-hit.ttl),0,Math.PI*2);ctx.stroke();}
     }
     Field.overlay(ctx,state,cam,lane);
@@ -355,7 +393,7 @@
     if(state&&!blocked()) {const phase=state.phase,announced=state.expedition?.arrivalAnnounced;state=G.step(state,dt,input);if(state.phase!==phase){clearInput();persist();showEvent();}if(!announced&&state.expedition?.arrivalAnnounced)arrivalCue();autosave+=dt;if(autosave>5&&['play','exit'].includes(state.phase)){persist();autosave=0;}}
     draw();updateHud();requestAnimationFrame(loop);
   }
-  const actions={KeyQ:'depth',Space:'jump',KeyE:'interact',KeyV:'cycle',KeyY:'skiff-toggle',KeyR:'reload',KeyH:'heal',KeyM:'scan',KeyG:'grapple',KeyL:'toy-parry',Digit1:'sword-toggle',Digit2:'grapple',Digit3:'shield-toggle',Digit4:'triangle-trap',Digit5:'blade-throw',Digit6:'blade-strike',Digit7:'blade-detach',Digit8:'blade-recover',Digit9:'blade-reload',Digit0:'crystal-strike'};
+  const actions={KeyQ:'depth',Space:'jump',KeyE:'interact',KeyV:'cycle',KeyY:'skiff-toggle',KeyR:'reload',KeyH:'heal',KeyM:'scan',KeyG:'grapple',KeyB:'grapple-swing',KeyT:'sword-style',KeyC:'trap-disarm',KeyU:'trap-recover',KeyI:'greeting',KeyL:'toy-parry',Digit1:'sword-toggle',Digit2:'grapple',Digit3:'shield-toggle',Digit4:'triangle-trap',Digit5:'blade-throw',Digit6:'blade-strike',Digit7:'blade-detach',Digit8:'blade-recover',Digit9:'blade-reload',Digit0:'crystal-strike'};
   const held={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyF:'fire'};
   window.addEventListener('keydown',e=>{
     unlockAudio();
@@ -391,10 +429,10 @@
   function openKit() {
     if(!state||!$('menu').hidden)return;clearInput();const c=Kit.capabilities(state);
     $('kitReadout').textContent=Kit.summary(state)||'Équipement synthétique : arme, scanner et réparation.';
-    const tech=new Set(['grapple','shield-toggle','triangle-trap','blade-throw','blade-strike','blade-detach','blade-recover','blade-reload']);
+    const tech=new Set(['grapple','grapple-swing','shield-toggle','triangle-trap','trap-disarm','trap-recover','blade-throw','blade-strike','blade-detach','blade-recover','blade-reload']);
     for(const b of document.querySelectorAll('[data-kit-action]')) {
       const a=b.dataset.kitAction;
-      b.disabled=(tech.has(a)&&!c.tech)||(a==='sword-toggle'&&!c.sword)||(a==='scan'&&!c.scan)||(a==='rearm'&&!c.rearm)||(a==='crystal-strike'&&!c.cave)||(a==='skiff-toggle'&&!Kit.layout(state).skiff)||(a.startsWith('toy-')&&!c.toy)||(a==='tunic-toggle'&&(!state.expedition||!frames.tunic));
+      b.disabled=(tech.has(a)&&!c.tech)||(['sword-toggle','sword-style'].includes(a)&&!c.sword)||(a==='greeting'&&!c.greeting)||(a==='scan'&&!c.scan)||(a==='rearm'&&!c.rearm)||(a==='crystal-strike'&&!c.cave)||(a==='skiff-toggle'&&!Kit.layout(state).skiff)||(a.startsWith('toy-')&&!c.toy)||(a==='tunic-toggle'&&(!state.expedition||!frames.tunic));
     }
     $('kitPanel').hidden=false;$('closeKit').focus();
   }

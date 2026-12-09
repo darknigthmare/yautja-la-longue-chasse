@@ -1,6 +1,7 @@
 import { reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
 import { updateReserveHuntHabitatPlayerV1, recordReserveHuntHabitatMotionV1, reserveHuntHabitatValidV1, reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, type ReserveHuntHabitatStateV1 } from './reserveHuntHabitatV1';
 import { updateReserveHuntCanopyPlayerV1, reserveHuntCanopyBusyV1, reserveHuntCanopyValidV1, type ReserveHuntCanopyStateV1 } from './reserveHuntCanopyV1';
+import { reserveHuntHabitatBodyClearV2 } from './reserveHuntHabitatGeometryV2';
 import { reserveHuntRescueIntentV1, updateReserveHuntRescueV1, reserveHuntRescueValidV1, reserveHuntSupportEvacuatingV1,
   RESERVE_SUPPORT_RESCUE_RULES_V1, type ReserveHuntRescueStateV1 } from './reserveHuntRescueV1';
 import { reserveHuntTacticalContactsV1, reserveHuntArrivalProtectedV1, recordReserveHuntTacticalStimuliV1, stepReserveHuntTacticsV1, observeReserveHuntTacticsV1, reserveHuntKnownTrailV1, reserveHuntTacticsValidV1, type ReserveHuntTacticsStateV1 } from './reserveHuntTacticsV1';
@@ -699,6 +700,16 @@ function motionValid(value: unknown, field: ReserveHuntFieldV1, player = false):
     && integer(value.jumpBufferUntil, 0, field.tick + 4) && integer(value.coyoteUntil, 0, field.tick + 3)
     && number(value.aimX, -1, 1) && number(value.aimY, -1, 1) && Math.hypot(value.aimX, value.aimY) >= .99 && Math.hypot(value.aimX, value.aimY) <= 1.01;
 }
+/** Native jumping still moves against ground footprints. Only a versioned
+ * habitat pose may cross above a blocker; the detailed validators below then
+ * prove its perch, traversal or dive. Read imported extension shapes defensively
+ * because those detailed checks have not run yet. */
+function hasElevatedHabitatPose(value: unknown, actorId: string): boolean {
+  if (!record(value) || !record(value.habitat) || value.habitat.version !== 3 || !record(value.habitat.actors)) return false;
+  const state = value.habitat.actors[actorId];
+  return record(state) && (typeof state.perchId === 'string' || record(state.traversal))
+    || actorId === 'player' && record(value.canopy) && record(value.canopy.dive);
+}
 /** Hybrid import validation first checks the real scene coordinates and state,
  * then reuses every existing V1 manifest/status/loadout bound with neutral legacy
  * coordinates. The temporary projection is never written back to the save. */
@@ -711,7 +722,8 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
     || !motionValid(h.player, f, true) || h.player.sceneId !== h.sceneId || !record(h.actors)
     || !number(f.player.x, 18, scene.width - 18) || !number(f.player.y, 18, scene.height - 18)
     || scene.mode === 'side' && f.player.y !== scene.height / 2
-    || !reserveScenePointClearV2(scene, f.player, f.player.mounted ? 34 : 18)) return false;
+    || (hasElevatedHabitatPose(h, 'player') ? !reserveHuntHabitatBodyClearV2(scene, { ...f.player, z: f.hybrid!.player.z }, f.player.mounted ? 34 : 18)
+      : !reserveScenePointClearV2(scene, f.player, f.player.mounted ? 34 : 18))) return false;
   const ids = [...f.prey, ...f.supports].map(actor => record(actor) ? actor.id : null);
   if (ids.some(id => typeof id !== 'string') || new Set(ids).size !== ids.length
     || Object.keys(h.actors).length !== ids.length || !ids.every(id => typeof id === 'string' && Object.hasOwn(h.actors as object, id))) return false;
@@ -721,7 +733,8 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
     const actorScene = reserveHuntSceneV2(f.worldId, state.sceneId)!;
     if (!number(actor.x, 18, actorScene.width - 18) || !number(actor.y, 18, actorScene.height - 18)
       || actorScene.mode === 'side' && actor.y !== actorScene.height / 2
-      || !reserveScenePointClearV2(actorScene, actor, 'kind' in actor && actor.kind === 'mount' ? 34 : 18)) return false;
+      || (hasElevatedHabitatPose(h, actor.id) ? !reserveHuntHabitatBodyClearV2(actorScene, { ...actor, z: state.z }, 'kind' in actor && actor.kind === 'mount' ? 34 : 18)
+        : !reserveScenePointClearV2(actorScene, actor, 'kind' in actor && actor.kind === 'mount' ? 34 : 18))) return false;
   }
   if (!Array.isArray(h.visitedSceneIds) || h.visitedSceneIds.length < 1 || h.visitedSceneIds.length > world.scenes.length
     || new Set(h.visitedSceneIds).size !== h.visitedSceneIds.length || !h.visitedSceneIds.includes(h.sceneId) || !h.visitedSceneIds.includes(world.entrySceneId)

@@ -76,3 +76,18 @@ test('Yautja provider refuses explicit creature IDs including historical queries
   }
  }
 });
+
+test('twenty Amengi stay visible in the source catalogue and cannot replace a Yautja body',()=>{
+ const amengi=library.RECENT_SPRITE_ASSETS_V85.filter(asset=>asset.packId==='amengi-20261209');
+ assert.equal(amengi.length,20);
+ assert.equal(amengi.filter(asset=>asset.groupId==='amengi-paria').length,10);
+ assert.equal(amengi.filter(asset=>asset.groupId==='amengi-regime').length,10);
+ for(const asset of amengi){
+  assert.equal(library.recentSpriteByIdV85(asset.id).src,asset.src);
+  for(const key of ['assetId','identityId']){
+   const query={[key]:key==='assetId'?asset.id:asset.identityId,includeHistorical:true};
+   assert.equal(library.findImportedYautjaArtV85(query),null,asset.id);
+   assert.deepEqual(library.importedYautjaArtVariantsV85(query),[],asset.id);
+  }
+ }
+});

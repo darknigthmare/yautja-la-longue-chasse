@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "status": "TARGETED_INTEGRATION_TESTS_PASS",
+  "sourceCommit": "94bd52a57dbb571f6382a68923d9041c64fff967",
+  "sourceTree": "f84add1fdf4b8b0118d24533be87af6395fb7322",
+  "treeIdenticalTo": "b499a033303d1faabfbd30b6c97cc9604fc5a2c2",
+  "reviewedBranches": {
+    "267PublishedPartialHead": "df102694e1115ea9f83a9ede9d80c85b98ae21d1",
+    "267CompleteCandidate": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+    "290V277Head": "8d82b8977787bfda693502f35849f412cec5a3fe"
+  },
+  "scope": "Read-only merge review and existing Node behavioral tests for V272/V273 Isles, V277 hunt feedback and preserved Feral/captive physical signatures. No production source or test was edited.",
+  "command": [
+    "node",
+    "--max-old-space-size=768",
+    "--experimental-strip-types",
+    "--test",
+    "--test-isolation=none",
+    "--test-concurrency=1",
+    "tests/isles-optics-clock-v272.test.mjs",
+    "tests/isles-vocal-onset-v272.test.mjs",
+    "tests/isles-remote-audio-dispatch-v272.test.mjs",
+    "tests/isles-vision-render-v272.test.mjs",
+    "tests/isles-presentation-v269.test.mjs",
+    "tests/isles-remote-hunter-v269.test.mjs",
+    "tests/hunt-carcass-transport-v277.test.mjs",
+    "tests/hunt-ritual-visibility-v277.test.mjs",
+    "tests/hunt-blood-motion-preference-v277.test.mjs",
+    "tests/hunt-physical-signatures-integration-v1.test.mjs"
+  ],
+  "tests": 69,
+  "passed": 69,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "exitCode": 0,
+  "durationMs": 18193.524942,
+  "log": {
+    "path": "tests.log",
+    "bytes": 8268,
+    "sha256": "6a7bc337c783b31c4fdcf853ccf25d072f785094c688894864554105166ad58c",
+    "copiedWithoutRewrite": true,
+    "observedTemporaryLogLastWriteAtUtc": "2026-12-09T10:42:14.506607+00:00"
+  },
+  "fingerprintMethod": "Exact Git blobs of the tested commit, not the later V274 checkout. The later V274 delta and observed source modification time are recorded separately.",
+  "selectedSourceFingerprints": [
+    {
+      "path": "app/game/EarthCongoVoiceBank.tsx",
+      "bytes": 11819,
+      "sha256": "9d1e9ba69b1d9b32cc0f9ce9c207b74e1aa02dd6d58402330a190ce8d28ac164",
+      "gitBlob": "d241e4ddb17de76d2c93a712990a45810337b96f"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 897717,
+      "sha256": "1fbffb2b5123b6b1ee352d34deec7782bdede2008787190df32727c7a6111e1d",
+      "gitBlob": "9d8d313a297514c66b19095141224d9e3aae23c3"
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "bytes": 202952,
+      "sha256": "cb3bdccfcdd6e4f5de4dfd45594ec56cf1d149cbecc08492de46f241b82a3191",
+      "gitBlob": "dc4b417a450629db9677ddba360d3aadcd2d52f8"
+    },
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "bytes": 9655,
+      "sha256": "c41f1cb249080b61b8c0381c30a33a3238cd17997331d95b59ad9549a0ba89e7",
+      "gitBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed"
+    },
+    {
+      "path": "app/game/hunterVisionV269.ts",
+      "bytes": 5701,
+      "sha256": "3686b9bf29cbca97d01a9794588497b5edbefc7591e3f31990322aad74469dde",
+      "gitBlob": "6eeea1aebec70adbec218baa1e40b40dc0ebca49"
+    },
+    {
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "bytes": 21352,
+      "sha256": "cd872ff9985917bf2983656b744b7ec35ea7166675053520c93f9e0a5f33482b",
+      "gitBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1"
+    },
+    {
+      "path": "app/game/isles/islesNetClientV1.ts",
+      "bytes": 9523,
+      "sha256": "27a14974ca3d5b1ae491e3eaa36dd81ad96ab2ba2790e89d7a13ba07b905b662",
+      "gitBlob": "f11ef06c844e4459625f57634b74660cb6b345e0"
+    },
+    {
+      "path": "app/game/isles/islesRealtimeV1.ts",
+      "bytes": 34948,
+      "sha256": "1caa318d359e58f068e94e36e979e8821d3b7c3bc198b14169e14c97e23f88a5",
+      "gitBlob": "a9358db751133c631937b31278f607592ba8b054"
+    },
+    {
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "bytes": 5643,
+      "sha256": "acba1b5aa9c0b0ba6a89062d7c4ff1ed86f938e99d50b4be8a4d7603a6b9a411",
+      "gitBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796"
+    },
+    {
+      "path": "app/game/isles/islesSceneV1.ts",
+      "bytes": 86572,
+      "sha256": "b850d71a3a68442bdd48335640800bc753151ca146a1115a5b1c5571c3066f83",
+      "gitBlob": "f9802a5bd7768ed291c4f2198c005278c43059e9"
+    },
+    {
+      "path": "app/game/isles/islesVisionV268.ts",
+      "bytes": 3470,
+      "sha256": "29751b7a6ebd4142071482161ca19396dc961268b3536d92af86dcacd91fd1ed",
+      "gitBlob": "9c5d240cee93d89d6305c0657377eb917d1de096"
+    },
+    {
+      "path": "app/game/isles/islesVocalOnsetV272.ts",
+      "bytes": 955,
+      "sha256": "6fbd6be2b4bb601902cd82f3043161421c9efe4f6016b83bf5b6d8f36eda32a7",
+      "gitBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556"
+    },
+    {
+      "path": "app/game/shipBoardingArtV17.ts",
+      "bytes": 8056,
+      "sha256": "276eb3abb4b4f2338b75877eb5fc44beeb782b1402a52978d263dd519e4b9476",
+      "gitBlob": "559e8d518585e667db70332d8b1d3cf01c9a6b0f"
+    },
+    {
+      "path": "app/game/systems/carcassTransportV277.ts",
+      "bytes": 1233,
+      "sha256": "b1743287769de3034f41a6a3c91d8dc1b46206a523db2d800bfccb851d1d9fb1",
+      "gitBlob": "72a0b7c5a8411cbcb33ce9c447a596b4fde5f623"
+    },
+    {
+      "path": "app/game/systems/huntBloodV270.ts",
+      "bytes": 20202,
+      "sha256": "389c96d80983bda4a2613b76258dd67f78be888cd9ec3c36ae3a8436ead9fb72",
+      "gitBlob": "191dc35a28a8cbe7026fac85e3a8c07d2dc82b9c"
+    },
+    {
+      "path": "app/game/systems/huntRitualPresentationV270.ts",
+      "bytes": 25415,
+      "sha256": "cf3acd38d871da6bd76b5eaca202aee7b74fa2ef2fae72dcd67e66e16f1d2e6d",
+      "gitBlob": "5c1830a1ddfe102810ee150f20322a1e739d8466"
+    },
+    {
+      "path": "app/game/visionCanvas.ts",
+      "bytes": 15066,
+      "sha256": "0d31026a06b5ae01a52a7a1652e21e5ca80b28271c6b16311b54bd090027ec97",
+      "gitBlob": "b4c54ac352790dd36ab1bc7d928347c4140a791a"
+    },
+    {
+      "path": "tests/hunt-blood-motion-preference-v277.test.mjs",
+      "bytes": 5312,
+      "sha256": "40aea1b887eb40cb966be549820df8323f55cff565e690cfc686ab18c976e993",
+      "gitBlob": "c32bc5091989a5ead80fe83752837702af6c2e5b"
+    },
+    {
+      "path": "tests/hunt-carcass-transport-v277.test.mjs",
+      "bytes": 8350,
+      "sha256": "309da324fd2ef3c97875ab8a9bc3cf1b85e58dd6db28f0021f712aff7e61f561",
+      "gitBlob": "baf02dc68b2a0a67a7fa0e5ee53880d5d69a3df6"
+    },
+    {
+      "path": "tests/hunt-physical-signatures-integration-v1.test.mjs",
+      "bytes": 11038,
+      "sha256": "7b9bd860869696cf97d4c895ae83ec43c8f40535e0b229a3ffa686e9f82810ab",
+      "gitBlob": "12bda1659da99584897b33fe5fcd5792101c78bd"
+    },
+    {
+      "path": "tests/hunt-ritual-visibility-v277.test.mjs",
+      "bytes": 4638,
+      "sha256": "af4bfb23d48e0c87eb23c34a1111ae35ce7fca7fd9ba180c3a494c8e22335973",
+      "gitBlob": "8ebf425ce0d01b31c9e2efa5b1211cbd82a899e9"
+    },
+    {
+      "path": "tests/isles-optics-clock-v272.test.mjs",
+      "bytes": 13439,
+      "sha256": "7f380a8fe3984e260987ff861a9e9ac3ca3714235b15414c51372e1465d4007e",
+      "gitBlob": "99d2b027698a7a950f8181d012183e1deb02049f"
+    },
+    {
+      "path": "tests/isles-presentation-v269.test.mjs",
+      "bytes": 21016,
+      "sha256": "4db92b17d359ea41f8bc4d4cd2cc7359ee5c6082fd9debcfa245450b226453c3",
+      "gitBlob": "aafadef8037a73a7d035585d9b8206e86b4bb60a"
+    },
+    {
+      "path": "tests/isles-remote-audio-dispatch-v272.test.mjs",
+      "bytes": 20293,
+      "sha256": "5e77f973ee032bf83cc27e3d68b89fa56273568c7a0718c1859c2a1a0045806d",
+      "gitBlob": "4106190f85d64f872a691d669d41c2d1a1873695"
+    },
+    {
+      "path": "tests/isles-remote-hunter-v269.test.mjs",
+      "bytes": 6772,
+      "sha256": "6d235cd2a7a94c3e89f3eacd3d60daea1a2e92b5c9def2783815b6b63180616c",
+      "gitBlob": "dd16488cbc30463b42fbc7ea57b002a748273c07"
+    },
+    {
+      "path": "tests/isles-vision-render-v272.test.mjs",
+      "bytes": 8561,
+      "sha256": "3d369c5f083c64f814257da2c31f5caef14a145b41309ac5f7e25093ce864cab",
+      "gitBlob": "0ec9e14615224db538db5ad354d67882f969f5fd"
+    },
+    {
+      "path": "tests/isles-vocal-onset-v272.test.mjs",
+      "bytes": 5684,
+      "sha256": "e781435f3cdda64fff2540aabdac319ddf5d059a687708f70d93c821d4ef931c",
+      "gitBlob": "5869b9361d400745b4bbdd0370ada63dd6cfc952"
+    }
+  ],
+  "reviewFindings": [
+    "HuntCanvas preserves V17 and V277 imports and both pre-existing physical-signature corrections.",
+    "The V273 bindHunterMask call retains the existing performanceOwner identity and reads maskOpticsNow from that same owner.",
+    "The Isles traffic loop retains hour filtering and the actual helicopter model while adding the moving flag.",
+    "The V277 corpse foreground pass retains each dead actor physical signature and restores its clipping context; tool operations remain behind the hunter hands.",
+    "The V277 carry helper advances the existing corpse only during the timed simulation sync; collision and zero-time sync guards are retained.",
+    "EarthCongoVoiceBank terminal-media preservation is independent of Isles remote vocal onset and optical clocks."
+  ],
+  "laterV274ReadOnlyReview": {
+    "sourceCommit": "45568dbefd633b69b86dc290e1411f4ad8187819",
+    "changedProductionFiles": [
+      "app/game/isles/islesSceneV1.ts"
+    ],
+    "source": {
+      "path": "app/game/isles/islesSceneV1.ts",
+      "bytes": 87400,
+      "sha256": "dbe74df8c4b1aec222c7c5498ff47ad139ef1e0dcaaf033979989626dff865d6",
+      "gitBlob": "5f41774bbf83f3d97da4b9f12e0a3026a4e0f354"
+    },
+    "observedWorkingSourceLastWriteAtUtc": "2026-12-09T10:43:03.830147+00:00",
+    "status": "READ_ONLY_NO_BLOCKING_DEFECT_IDENTIFIED",
+    "executedTests": 0,
+    "inherits69TestPassClaim": false,
+    "reasoning": [
+      "The scene explicitly configures PCFShadowMap; visible castShadow nodes determine whether the hidden native groups change its caster set.",
+      "Native modular planes have castShadow=false. A visible future shadow-casting child prevents the optimization.",
+      "Only the final pass automatic shadow update is disabled; the prior autoUpdate value is restored in finally for every outcome.",
+      "The background-pass finally restores the default framebuffer, background sampler and visibility. Explicit shadowMap.needsUpdate requests are not assigned or cleared by this patch."
+    ],
+    "usefulPendingChecks": [
+      "Background then final render: automatic shadow refresh once when no hidden caster changes.",
+      "Visible shadow-casting accessory: both ordinary shadow refreshes retained.",
+      "Background or final render throws: default target, visibility, sampler and original autoUpdate restored as applicable.",
+      "Non-refracting and spectral modes: existing render behavior retained.",
+      "Explicit needsUpdate and the next image remain controlled by the renderer; no optimization state leaks to later frames."
+    ]
+  },
+  "limits": [
+    "No browser, GPU, acoustic latency, campaign completion, production build, global TypeScript or artistic qualification was executed in this review.",
+    "The 69 tests include controlled canvas/transport fixtures; real function behavior is exercised but this is not a full native-browser journey.",
+    "The later V274 shadow delta was reviewed separately without executing its pending qualification tests.",
+    "This is a selected-source fingerprint record, not a replacement for the official V113 runtime inventory."
+  ]
+}

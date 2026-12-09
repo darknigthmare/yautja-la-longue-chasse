@@ -171,6 +171,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
           <p className={styles.intro}>Teste les ajouts récents ou explore les vaisseaux, Homeworld et les chasses. Les parcours guidés ouvrent une scène jouable et indiquent les gestes à vérifier.</p>
           <p className={styles.intro}><Link href="/dev/face-fx" prefetch={false} data-dev-face-fx>Atelier Visage / VFX / SFX Yautja · comparer les mandibules, lentilles et camouflages</Link></p>
           <p className={styles.intro}><Link href="/dev/vision" prefetch={false} data-dev-vision>Atelier des visions · comparer les sprites, la chaleur et le refroidissement</Link></p>
+          <p className={styles.intro}><a href="/game/amengi-v1/index.html" data-dev-amengi>Dossier Amengi · vingt personnages, deux campagnes et bible de production</a></p>
         </div>
         <aside className={styles.sessionCard}>
           <span className={styles.sessionIcon} aria-hidden="true">↺</span>

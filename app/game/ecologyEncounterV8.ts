@@ -170,6 +170,10 @@ export function ecologyV8RuntimeProfile(
       "fr",
     );
   const ranged = includesMarker(semantic, RANGED_MARKERS);
+  if (enemy.distribution === 'badlands' && enemy.singleSpriteV1) {
+    return runtimeProfile(enemy, 'beast', enemy.singleSpriteV1.width, enemy.singleSpriteV1.height,
+      6 + enemy.threat, 'ground', 'melee', enemy.threat === 1 ? 'territorial' : 'predator');
+  }
   if (enemy.category === "bad-blood") {
     return runtimeProfile(
       enemy,

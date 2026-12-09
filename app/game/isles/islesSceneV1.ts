@@ -1114,7 +1114,10 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const painter=entity.id==="me"?modularPainter:slot.painter;
       if(painter&&slot.modular&&entity.hunterFrame){
         painter.render({...entity.hunterFrame,visionMode:vision,mud:entity.signature?.mud,alive:entity.signature?.alive??entity.alive,deadFor:entity.signature?.deadFor??entity.deadFor});(entity.id==="me"?hunterTexture:slot.texture)!.needsUpdate=true;
-        if(slot.opticsTexture)slot.opticsTexture.needsUpdate=true;
+        // The shader ignores this separate layer while its emission is off.
+        // Upload every positive frame so moving lenses cannot reuse stale texels.
+        const opticsIntensity=painter.maskOpticsIntensity??0;
+        if(slot.opticsTexture&&opticsIntensity>0)slot.opticsTexture.needsUpdate=true;
         slot.frame=entity.hunterFrame;slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);
         setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
         const appearance=entity.hunterKit?.appearance??options.hunter?.appearance;
@@ -1125,7 +1128,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         cloakUniforms.uIslesCloak.value=effect.cloakAmount;cloakUniforms.uIslesCloakDistortion.value=effect.refractionPx;cloakUniforms.uIslesCloakTime.value=state.seconds;
         cloakUniforms.uIslesCloakStyle.value=["classic-1987","surface-2010","upgrade-2018","feral-2022"].indexOf(profile);cloakUniforms.uIslesCloakEdge.value.set(effect.edgeColor);
         cloakUniforms.uIslesCloakEdgeStrength.value=effect.edgePulse;
-        cloakUniforms.uIslesOpticsEnabled.value=slot.opticsTexture&&(painter.maskOpticsIntensity??0)>0?1:0;
+        cloakUniforms.uIslesOpticsEnabled.value=slot.opticsTexture&&opticsIntensity>0?1:0;
       }
       if(slot.houndSprite){slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);slot.houndSprite.scale.x=(Math.sin(entity.facing-state.yaw)>=0?1:-1)*(slot.houndNativeFacing??1);}
       if (slot.hunter && !slot.modular) {
@@ -1142,16 +1145,33 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }
     lastSeconds = state.seconds;
     const refracting=vision==="normal"?[...pool.values()].filter(slot=>slot.object.visible&&slot.modular&&(slot.cloak?.uIslesCloak.value??0)>.001):[];
-    if(refracting.length){
-      for(const slot of refracting)slot.object.visible=false;
-      // Even a disabled sampler cannot remain bound to the active framebuffer.
-      // The visible, non-cloaked native hunters still share this shader program.
-      for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=null;
-      renderer.setRenderTarget(cloakScene);renderer.render(scene,view);renderer.setRenderTarget(null);
-      for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=cloakScene.texture;
-      for(const slot of refracting)slot.object.visible=true;
+    const shadowAutoUpdate=renderer.shadowMap.autoUpdate;
+    try{
+      if(refracting.length){
+        // Native planes do not cast shadows. Reuse this image's background
+        // shadows only while hiding these groups leaves every caster unchanged.
+        // A future visible accessory that casts a shadow keeps both updates.
+        let canReuseShadows=true;
+        for(const slot of refracting)slot.object.traverseVisible(node=>{if(node.castShadow)canReuseShadows=false;});
+        for(const slot of refracting)slot.object.visible=false;
+        // Even a disabled sampler cannot remain bound to the active framebuffer.
+        // The visible, non-cloaked native hunters still share this shader program.
+        for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=null;
+        try{
+          renderer.setRenderTarget(cloakScene);renderer.render(scene,view);
+        }finally{
+          renderer.setRenderTarget(null);
+          for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=cloakScene.texture;
+          for(const slot of refracting)slot.object.visible=true;
+        }
+        // Keep explicit needsUpdate requests intact; only the automatic second
+        // update is redundant. Never carry this decision into the next image.
+        if(canReuseShadows)renderer.shadowMap.autoUpdate=false;
+      }
+      renderer.render(scene, view);
+    }finally{
+      renderer.shadowMap.autoUpdate=shadowAutoUpdate;
     }
-    renderer.render(scene, view);
   }
 
   return {
