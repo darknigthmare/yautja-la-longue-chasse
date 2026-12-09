@@ -35,6 +35,7 @@ import { isFuturePathObjectsV158, normalizePathObjectsV158 } from "./systems/pat
 import { isFutureHeritageV152, keepsHeritageLineageV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, recordHardcoreDeathV155 } from "./systems/hardcoreV155";
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
+import { inspectLifePathsV1, lifePathsSuccessorV1, retiredLifeWriteAllowedV1 } from "./systems/lifePathsV1";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
 import { inspectMountRidesV156 } from "./systems/mobility/mountRidingV156";
 import { inspectTrophyTutorialV6 } from "./systems/trophyTutorialV6";
@@ -1525,6 +1526,13 @@ export function normalizeSave(value: unknown): SaveGame {
       hardcoreV155: source.hardcoreV155 === null ? null : normalizeHardcoreV155(source.hardcoreV155, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
     // V162: written only once the Black God trial has been attempted; old saves keep their exact shape.
+    ...(source.lifePathsV1 === undefined ? {} : {
+      lifePathsV1: (() => {
+        const inspected = inspectLifePathsV1(source.lifePathsV1, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.lifePathsV1 as SaveGame["lifePathsV1"];
+      })(),
+    }),
     ...(source.blackGodV162 === undefined ? {} : {
       blackGodV162: source.blackGodV162 === null ? null : normalizeBlackGodV162(source.blackGodV162, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -2028,6 +2036,14 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (value.blackGodV162 !== undefined && value.blackGodV162 !== null) {
     if (isFutureBlackGodV162(value.blackGodV162)) return { save: null, failure: "future-version" };
     if (typeof value.createdAt !== "string" || !normalizeBlackGodV162(value.blackGodV162, value.createdAt)) return { save: null, failure: "invalid-save" };
+  }
+  const lifePaths = inspectLifePathsV1(value.lifePathsV1, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (lifePaths.status === "future-version" || lifePaths.status === "invalid-save") return { save: null, failure: lifePaths.status };
+  if (lifePaths.state?.retirement) {
+    const testament = normalizeHeritageV152(value.heritageV152, String(value.createdAt))?.testament;
+    if (!testament || testament.trigger !== "elder-retirement" || testament.id !== lifePaths.state.retirement.testamentId ||
+        Date.parse(lifePaths.state.retirement.at) < Date.parse(testament.sealedAt))
+      return { save: null, failure: "invalid-save" };
   }
   // A newer or foreign route log cannot be silently dropped during import/export.
   if (value.spaceRoutesV159 !== undefined && value.spaceRoutesV159 !== null) {
@@ -2581,6 +2597,8 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
+        return failed("save-conflict", previous);
       if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueTransportSuccessorR1EG(previous, requested)) return failed("save-conflict", previous);

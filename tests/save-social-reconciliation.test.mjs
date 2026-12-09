@@ -6,7 +6,10 @@ import { build, transform } from "esbuild";
 import ts from "typescript";
 
 const bundled = await build({
-  stdin: { contents: 'export * from "./app/game/save"; export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1";',
+  stdin: { contents: `export * from "./app/game/save";
+    export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1";
+    export { actLifePathV1, inspectLifePathsV1 } from "./app/game/systems/lifePathsV1";
+    export { sealHeritageTestamentV152 } from "./app/game/systems/heritageV152";`,
     resolveDir: fileURLToPath(new URL("../", import.meta.url)), loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
 });
@@ -322,4 +325,95 @@ test("GameClient refuses social writes while preserving a pending trophy receipt
   component.setPendingTrophy(null);
   assert.equal(component.act({ homeworld: scenario.next.homeworld }), true);
   assert.deepEqual(component.save.homeworld.evidenceIds, ["suspect-trophy"]);
+});
+
+function adultCareerScenario() {
+  const storage = memoryStorage(), original = defaultSave(owner);
+  original.profile = { ...original.profile, rankId: "elder", acquiredRankIdV166: "elder", honor: 12500 };
+  original.statistics = { ...original.statistics, missionsCompleted: 3 };
+  const result = writeSaveWithStatus(original, storage, key);
+  assert.equal(result.persisted, true, result.failure);
+  return { storage, initial: result.save };
+}
+function careerUpdate(save, command, now = "2026-12-03T10:00:00.000Z") {
+  const result = api.actLifePathV1(save, { ...command, expectedRevision: save.lifePathsV1?.revision ?? 0 }, now);
+  assert.equal(result.ok, true, result.message);
+  return { lifePathsV1: result.state };
+}
+
+test("pre-career campaigns keep the field absent across normalize, import and unrelated durable social changes", () => {
+  const { storage, initial } = adultCareerScenario();
+  const portable = api.parseSaveImport(api.exportSave(initial));
+  assert.ok(portable.save, portable.failure);
+  for (const save of [initial, api.normalizeSave(initial), portable.save]) {
+    assert.equal(Object.hasOwn(save, "lifePathsV1"), false);
+    assert.equal(api.inspectLifePathsV1(save.lifePathsV1, owner).status, "absent");
+  }
+  const component = mount(initial, api, storage, key);
+  assert.equal(component.act({ homeworld: { ...initial.homeworld, visitedDistrictIds: ["port"] } }), true);
+  assert.equal(Object.hasOwn(component.save, "lifePathsV1"), false);
+  assert.equal(Object.hasOwn(JSON.parse(storage.getItem(key)), "lifePathsV1"), false);
+  assert.equal(component.save.createdAt, owner);
+});
+
+test("GameClient durably starts, resumes and settles a real career outing while distinguishing uncertain field gestures", () => {
+  const { storage, initial } = adultCareerScenario();
+  let component = mount(initial, api, storage, key);
+  const start = careerUpdate(component.save, { type: "start", missionId: "EN-01" });
+  storage.faults.readback = true;
+  assert.equal(component.act(start), false);
+  assert.equal(component.save.lifePathsV1, undefined);
+  const writes = storage.primaryWrites;
+  assert.equal(component.act(structuredClone(start)), true);
+  assert.equal(storage.primaryWrites, writes, "confirmation does not duplicate the start");
+  assert.equal(component.save.lifePathsV1.revision, 1);
+
+  const wait = careerUpdate(component.save, { type: "field", action: "wait" });
+  const staleMove = careerUpdate(component.save, { type: "field", action: "right" });
+  storage.faults.readback = true;
+  assert.equal(component.act(wait), false);
+  const storedWait = storage.getItem(key), fieldWrites = storage.primaryWrites;
+  assert.equal(component.act(staleMove), false, "a different gesture is recomputed after reconciliation");
+  assert.equal(storage.getItem(key), storedWait); assert.equal(storage.primaryWrites, fieldWrites);
+  assert.deepEqual(component.save.lifePathsV1.active.history, ["wait"]);
+
+  // Reload the actual persisted journal, then walk EN-01 through all three
+  // objectives and back to the entrance using public inputs.
+  component = mount(loadSaveWithStatus(storage, key).save, api, storage, key);
+  const route = ["right", "right", "right", "interact", "right", "right", "up", "up", "interact",
+    "left", "left", "left", "up", "interact", "left", "left", "down", "down", "down", "extract"];
+  for (const action of route)
+    assert.equal(component.act(careerUpdate(component.save, { type: "field", action })), true);
+  assert.deepEqual(component.save.lifePathsV1.completed, []);
+  assert.equal(component.act(careerUpdate(component.save, { type: "settle" })), true);
+  assert.equal(component.save.lifePathsV1.active, null);
+  assert.deepEqual(component.save.lifePathsV1.completed.map(r => r.missionId), ["EN-01"]);
+  const restored = loadSaveWithStatus(storage, key).save;
+  assert.deepEqual(restored.lifePathsV1, component.save.lifePathsV1);
+  assert.deepEqual(restored.profile, initial.profile);
+  assert.equal(api.actLifePathV1(restored, { type: "settle", expectedRevision: restored.lifePathsV1.revision }).ok, false);
+});
+
+test("GameClient confirms an uncertain retirement once and reload cannot reopen its sealed chronicle", () => {
+  const scenario = adultCareerScenario();
+  const seal = api.sealHeritageTestamentV152(scenario.initial, { trigger: "elder-retirement", weaponId: "combistick" }, "2026-12-02T10:00:00.000Z");
+  assert.equal(seal.ok, true, seal.reason);
+  const sealed = writeSaveWithStatus({ ...scenario.initial, heritageV152: seal.state }, scenario.storage, key);
+  assert.equal(sealed.persisted, true, sealed.failure);
+  const component = mount(sealed.save, api, scenario.storage, key);
+  const retirement = careerUpdate(component.save, { type: "retire", acknowledge: true });
+  scenario.storage.faults.readback = true;
+  assert.equal(component.act(retirement), false);
+  assert.equal(component.save.lifePathsV1, undefined);
+  const writes = scenario.storage.primaryWrites;
+  assert.equal(component.act(structuredClone(retirement)), true);
+  assert.equal(scenario.storage.primaryWrites, writes);
+  const loaded = loadSaveWithStatus(scenario.storage, key).save;
+  assert.deepEqual(loaded.lifePathsV1, component.save.lifePathsV1);
+  assert.equal(loaded.lifePathsV1.retirement.testamentId, seal.state.testament.id);
+  assert.equal(api.actLifePathV1(loaded, { type: "start", missionId: "EN-01", expectedRevision: loaded.lifePathsV1.revision }).ok, false);
+  const immutable = scenario.storage.getItem(key);
+  assert.equal(component.act({ profile: { ...component.save.profile, honor: 13000 } }), false);
+  assert.equal(scenario.storage.getItem(key), immutable);
+  assert.deepEqual(loaded.heritageV152, sealed.save.heritageV152);
 });

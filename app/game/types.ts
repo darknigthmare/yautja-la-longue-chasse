@@ -866,6 +866,8 @@ export interface GameSettings {
 }
 
 export interface SaveGame {
+  /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
+  lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
   pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
   prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;

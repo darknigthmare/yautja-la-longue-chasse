@@ -492,6 +492,8 @@ import { tribunalAccessV147, tribunalBlocksChroniclePromotionV147, tribunalClanS
 import { bindTribunalReparationDepartureV147 } from "./systems/tribunalReparationSaveV147";
 import { settleTribunalReparationHuntV147 } from "./systems/tribunalReparationHuntV147";
 import { advanceJusticeTime, applyJusticeAction, getJusticeStatus, getJusticeRouteControl, type JusticeProgress, type JusticeJurisdictionId } from "./systems/justice";
+import { getHunterSocialStandingV1 } from "./systems/hunterSocialStandingV1";
+import { actLifePathV1, lifePathRetiredV1, type LifePathCommandV1 } from "./systems/lifePathsV1";
 
 import { normalizeHomeworldExpeditionProof, type HomeworldExpeditionProof } from "./systems/homeworldExpedition";
 import { useHunterGauntletV133 } from "./systems/useHunterGauntletV133";
@@ -506,6 +508,8 @@ const JusticePanel = React.lazy(() => import("./JusticePanel"));
 const HonorTribunalPanelV147 = React.lazy(() => import("./HonorTribunalPanelV147"));
 const LastLooksArchive = React.lazy(() => import("./LastLooksPanel").then(m => ({ default: m.LastLooksArchive })));
 const ClanChroniclePanel = React.lazy(() => import("./ClanChroniclePanel"));
+const LifePathsPanelV1 = React.lazy(() => import("./LifePathsPanelV1"));
+const LifeChronicleClosedV1 = React.lazy(() => import("./LifeChronicleClosedV1"));
 const ClanWarPanelV85 = React.lazy(() => import("./ClanWarPanelV85"));
 const WarpEpochsPanelV165 = React.lazy(() => import("./WarpEpochsPanelV165"));
 const ClanWarGauntletLockerV132 = React.lazy(() => import("./ClanWarGauntletLockerV132"));
@@ -1232,6 +1236,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [badlandsNativeReturnV1, setBadlandsNativeReturnV1] = useState<"homeworld" | "armory">("armory");
   const [screen, setScreen] = useState<Screen>(entry.location === "new-game" ? "customization" : entry.location === "mission" ? "title" : entry.location === 'rescue-transport' ? 'map' : entry.location);
   const [chronicleReturnScreen, setChronicleReturnScreen] = useState<"deck" | "title" | "homeworld">("deck");
+  const [lifePathsOpen, setLifePathsOpen] = useState(false);
   const [legacyVisitR2, setLegacyVisitR2] = useState<{
     scene: LegacySceneR2; site: LegacySiteR2; siteLabel: string; from: "deck" | "homeworld-region-v68" | "trophies";
   } | null>(null);
@@ -1605,6 +1610,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         if (compatibility.compatible && normalizedConfiguration) {
           setResumableHunt(candidate);
         }
+      }
+      if (loadedSave.lifePathsV1?.active) {
+        setLifePathsOpen(true); setNewGamePhase(null); setScreen("clan-chronicle");
+        setChronicleReturnScreen(entry.location === "homeworld" ? "homeworld" : "deck");
       }
       setCampaignCatalog(loadCampaignSlots());
       setHydrated(true);
@@ -2558,7 +2567,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "codex" | "badlandsNativeV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "codex" | "badlandsNativeV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (pendingTrophyCommitRef.current) {
@@ -2568,7 +2577,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (pending) {
       const recovered = reconcileSaveWrite(pending.attempt, current.createdAt);
@@ -2815,13 +2824,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
     pendingHuntResult, persistSocialProgress, playerWorkshopPresenceV1, resumableHunt, screen, settingsOpen]);
 
-  const elderRiteAvailable = useCallback(() => sessionAliveRef.current &&
+  const elderRiteAvailable = useCallback((allowLifeOperation = false) => sessionAliveRef.current &&
     saveRef.current.createdAt === entry.ownerCreatedAt && screen === "clan-chronicle" &&
+    (allowLifeOperation || !saveRef.current.lifePathsV1?.active) &&
     gameFocusedV89 && !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy &&
     !pendingTemporalRouteRefV1.current && !pendingTemporalProgressionRefV1.current &&
     !resumableHunt && !activeHuntSessionRef.current,
   [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
     resumableHunt, screen, settingsOpen]);
+
+  const onLifePathActionV1 = useCallback((command: LifePathCommandV1): boolean => {
+    if (!lifePathsOpen || !elderRiteAvailable(true)) return false;
+    const outcome = actLifePathV1(saveRef.current, command);
+    if (!outcome.ok) { setToast(outcome.message); return false; }
+    if (!persistSocialProgress({ lifePathsV1: outcome.state })) return false;
+    if (command.type !== "field") setToast(outcome.message);
+    return true;
+  }, [elderRiteAvailable, lifePathsOpen, persistSocialProgress]);
 
   const onEliteRecognitionCommandV174 = useCallback((command: EliteRecognitionCommand) => {
     if (!elderRiteAvailable()) return { ok: false, message: "Rouvre la salle depuis le dossier de la campagne active." };
@@ -2838,6 +2857,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const onClanLeaderCommandV212 = useCallback((command: ClanLeaderCommandV212) => {
     if (!elderRiteAvailable()) return { ok: false, message: "Rouvre le dossier depuis la campagne active." };
     const current = saveRef.current;
+    const standing = getHunterSocialStandingV1(current);
+    if (!standing.clanOfficeAllowed) return { ok: false, message: standing.reasons[0] ?? "Le clan doit reconnaître ta situation avant une charge officielle." };
     const outcome = actClanLeaderV212(current.clanLeaderV212, command, clanLeaderContextV212(current));
     if (!outcome.ok) return outcome;
     return persistSocialProgress({ clanLeaderV212: outcome.state })
@@ -4122,6 +4143,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     persistSocialProgress(update), [persistSocialProgress]);
 
   const openGameReserveV66 = useCallback((fresh = false, version: GameReserveChoiceV109 = 1): boolean => {
+    if (saveRef.current.lifePathsV1?.active) { setToast("Termine l’opération de vie ou confirme son repli avant de partir en réserve."); return false; }
     if (saveRef.current.reserveHuntV1?.active) return false;
     const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
     if (rescueRefusal) { setToast(rescueRefusal); return false; }
@@ -4190,6 +4212,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen, arrivalMessage?: string) => {
+      if (saveRef.current.lifePathsV1?.active && next !== "clan-chronicle") {
+        setLifePathsOpen(true); setScreen("clan-chronicle");
+        setToast("Reprends l’opération de vie, confirme son retour ou ordonne le repli avant de changer de lieu."); return;
+      }
       if (screen === "badlands-native" && badlandsNativePlayingV1 && next !== "badlands-native") { setToast("Termine la sortie ou abandonne depuis sa pause, puis enregistre le rapport avant de quitter."); return; }
       if (saveRef.current.reserveHuntV1?.active && next !== "reserve-command") {
         setScreen("reserve-command"); setToast("Rapporte les survivants et confirme le bilan de réserve avant de changer de destination."); return;
@@ -7041,6 +7067,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (settingsOpen) { setSettingsOpen(false); setResetArmed(false); setImportCandidate(null); setCompleteImportPlan(null); ++archiveSelectionRef.current; setArchiveTransferBusy(false); }
     else if (trophyTutorialOpen) closeTrophyTutorial();
     else if (pendingHuntResult) setToast("Le résultat attend sa vérification. Réessayez avant de quitter cette chasse.");
+    else if (screen === "clan-chronicle" && saveRef.current.lifePathsV1?.active) setSettingsOpen(true);
     else if (screen === "clan-chronicle") go(chronicleReturnScreen);
     else if (screen === "legacy-finale-r2") closeLegacyFinaleR2();
     else if (screen === "clan-war" || screen === "sprite-library") go(archiveReturnV85);
@@ -7374,6 +7401,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     </main>
   );
 
+  // Voluntary retirement closes this hunter's active slot, preserving the
+  // same sealed testament used by the existing lineage selection.
+  if (lifePathRetiredV1(save)) return (
+    <main className="game-shell" ref={gameShellRef} data-game-screen="life-retired"
+      data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
+      <section className="screen panel-screen"><div className="screen-safe">
+        <Suspense fallback={<DeferredGameScreen />}>
+          <LifeChronicleClosedV1 save={save} onMainMenu={onMainMenu} onExport={exportCampaign} exportMessage={saveTransferMessage} />
+        </Suspense>
+      </div></section>
+    </main>
+  );
+
   // The recovery journal takes over the same received hunter. Keeping the old
   // E receipt in the save must not mount its clan avatar behind this scene.
   if (rescueRecoverySceneR1EH && rescueRecoveryReadoutR1EH) return (
@@ -7559,6 +7599,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           {nurseryChapterError && <div role="status" className="save-transfer"><p>{nurseryChapterError}</p><button type="button" onClick={() => { setNurseryChapterError(null); setNurseryChapterLoadAttempt(value => value + 1); }}>Réessayer le chargement de la cité</button></div>}
           <Suspense fallback={<DeferredGameScreen />}>
             <NurseryPrologueScreen key={save.createdAt} trainingKey={trainingKey} hunterName={save.profile.hunterName} checkpoint={save.prologue.checkpoint}
+              originId={save.originV151?.source === "creation" ? save.originV151.originId : undefined}
               bindings={save.settings.controlBindings} nextChapterReady={nurseryNextChapterReady}
               externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
@@ -7672,6 +7713,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "clan-chronicle" && (
         <section className="screen panel-screen" inert={settingsOpen || temporalDecisionOpen}>
           <div className="screen-safe">
+            <div className="physical-deck-toolbar">
+              <button type="button" className="ghost-button" disabled={campaignSaveBusy || archiveTransferBusy}
+                onClick={() => setSettingsOpen(true)}>Pause / réglages</button>
+              <button type="button" className="ghost-button" disabled={campaignSaveBusy || archiveTransferBusy}
+                onClick={() => { void returnToMainMenu(); }}>Menu · progression conservée</button>
+            </div>
+            <button type="button" className="ghost-button" data-life-path-entry-v1
+              disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !!save.lifePathsV1?.active}
+              onClick={() => setLifePathsOpen(value => !value)}>
+              {lifePathsOpen ? "Consulter les rites et les rangs" : save.lifePathsV1?.active ? "Reprendre l’opération de vie" : "Vie, fonctions et alliances"}
+            </button>
             {!!rankChronologyAlertV1.length && <aside data-rank-temporal-preview-v1
               style={{padding:14,margin:"8px 0 16px",background:"#242822",
                 border:"1px solid #b79d68",borderRadius:8,color:"#ece0be"}}>
@@ -7692,6 +7744,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 Un futur rang ou une mission modifiant réellement l’année devra respecter le même contrôle.</p>
             </aside>}
             <Suspense fallback={<DeferredGameScreen />}>
+              {lifePathsOpen ? <LifePathsPanelV1 save={save} onAction={onLifePathActionV1}
+                disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89}
+                onClose={() => {
+                  if (saveRef.current.lifePathsV1?.active) { setToast("Consigne le retour ou prépare le repli avant de fermer l’opération. Le menu permet de sauvegarder et reprendre plus tard."); return; }
+                  setLifePathsOpen(false);
+                }}
+                onNavigate={destination => {
+                  if (!elderRiteAvailable()) { setToast("Consigne le retour ou prépare le repli avant de changer d’activité."); return; }
+                  if (destination === "clan-chronicle") { setLifePathsOpen(false); return; }
+                  const returnScreen = chronicleReturnScreen === "homeworld" ? "homeworld" : "deck";
+                  if (destination === "clan-war") { setSpaceWarPlanetId(null); setArchiveReturnV85(returnScreen); go("clan-war"); }
+                  else if (destination === "reserve") go("reserve-command");
+                  else {
+                    if (destination === "justice") setJusticeJurisdiction("homeworld");
+                    openStationScreen(destination, returnScreen);
+                  }
+                }} /> : <>
               <LastLooksArchive />
               <ClanChroniclePanel save={save} onGameReserveV66={openGameReserveV66} onReserveCommand={() => go("reserve-command")} onClose={() => go(chronicleReturnScreen)}
                 reserveSurveyPanel={<ReserveSurveyPanel save={save} onOrder={orderReserveSurvey}
@@ -7706,13 +7775,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 onPassageCommand={onElderPassageCommand} onMentoringCommand={onElderMentoringCommand} onAssemblyCommand={onElderAssemblyCommand} onMasteryCommand={onEliteMasteryCommand}
                 onOpenCradle={campaignSaveBusy || archiveTransferBusy || archiveRecoveryIssue || resumableHunt
                   ? undefined : () => go("buried-cradle-briefing")} />
+              </>}
             </Suspense>
-            <p className="source-badge">
+            {!lifePathsOpen && <p className="source-badge">
               <button type="button" className="ghost-button" data-warp-entry-v165
                 onClick={() => { setWarpReturnScreen("clan-chronicle"); go("warp-epochs"); }}>
                 Warp · expéditions temporelles
               </button>
-            </p>
+            </p>}
           </div>
         </section>
       )}
@@ -7803,6 +7873,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <button type="button" className="ghost-button" onClick={() => {
                   setJusticeJurisdiction("homeworld"); openStationScreen("justice", "homeworld");
                 }}>Dossier · {getJusticeStatus(save.justice).label}</button>
+                <button type="button" className="ghost-button" data-life-homeworld-entry-v1
+                  disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt}
+                  onClick={() => { setLifePathsOpen(true); setChronicleReturnScreen("homeworld"); go("clan-chronicle"); }}>
+                  Vie, fonctions et alliances
+                </button>
                 {(canEnterQuatza(save, "triad") || quatzaMaskCeremonyReadyL03(save) || !!save.bloodedTempleV174 || templeAvailableV174(save)) && <button type="button" className="ghost-button" data-open-quatza-homeworld
                   disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt}
                   onClick={() => { setChronicleReturnScreen("homeworld"); go("clan-chronicle"); }}>
@@ -8198,6 +8273,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </button>
                 <button type="button" className="ghost-button" onClick={() => { setChronicleReturnScreen("deck"); go("clan-chronicle"); }}>
                   Dossier de campagne
+                </button>
+                <button type="button" className="ghost-button" data-life-deck-entry-v1
+                  disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt}
+                  onClick={() => { setLifePathsOpen(true); setChronicleReturnScreen("deck"); go("clan-chronicle"); }}>
+                  Vie, fonctions et alliances
                 </button>
                 <button type="button" className="ghost-button" data-reserve-orbital-entry
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt}

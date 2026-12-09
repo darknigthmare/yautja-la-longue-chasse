@@ -202,8 +202,44 @@ test("V147 exile: honour of the current rank, Bad Blood, no city or clan ship, o
   const second = playTrial(m, tribunal, infractionId, {}, ctx({ honor: 1800 }));
   assert.equal(second.verdict.outcome, "exile");
   assert.equal(second.verdict.definitive, true);
+  assert.equal(second.declaration, "exiled", "the later theft expels membership without inventing a new Bad Blood verdict");
+  assert.equal(second.tribunal.exile.sanctionDeclaration, "exiled");
+  assert.equal(m.tribunalExileDeclarationV147(second.tribunal), "exiled");
+  assert.deepEqual(m.normalizeHonorTribunalV147(JSON.parse(JSON.stringify(second.tribunal))), second.tribunal);
   assert.equal(m.applyTribunalActionV147(second.tribunal, { type: "surrender" }, ctx()).ok, false);
   assert.equal(m.tribunalStatusV147(second.tribunal).definitiveExile, true);
+});
+
+test("new exile declarations preserve historical verdicts and cannot launder a grave offence", async () => {
+  const m = await bundle;
+  const recorded = record(m, null, "kill-yautja-outside-duel");
+  const sentenced = playTrial(m, recorded.tribunal, recorded.infractionId);
+  assert.equal(sentenced.tribunal.exile.sanctionDeclaration, "bad-blood");
+  const legacy = structuredClone(sentenced.tribunal);
+  delete legacy.exile.sanctionDeclaration;
+  const original = JSON.stringify(legacy);
+  const restored = m.normalizeHonorTribunalV147(JSON.parse(original));
+  assert.equal(m.tribunalExileDeclarationV147(restored), "bad-blood");
+  assert.equal(JSON.stringify(restored), original, "no new declaration is backfilled into the archive");
+  const damaged = structuredClone(sentenced.tribunal);
+  damaged.exile.sanctionDeclaration = "exiled";
+  assert.equal(m.normalizeHonorTribunalV147(damaged), null);
+  damaged.exile.sanctionDeclaration = "unknown";
+  assert.equal(m.normalizeHonorTribunalV147(damaged), null);
+});
+
+test("returning from this tribunal does not erase a Bad Blood declaration that preceded its case", async () => {
+  const m = await bundle;
+  const recorded = record(m, null, "kill-yautja-outside-duel");
+  const sentenced = playTrial(m, recorded.tribunal, recorded.infractionId, {}, ctx({ declaration: "bad-blood" }));
+  assert.equal(sentenced.tribunal.exile.previousDeclaration, "bad-blood");
+  const restored = m.normalizeHonorTribunalV147(JSON.parse(JSON.stringify(sentenced.tribunal)));
+  assert.equal(restored.exile.previousDeclaration, "bad-blood");
+  const surrendered = m.applyTribunalActionV147(restored, { type: "surrender" }, ctx({ declaration: "bad-blood" }));
+  const completed = m.applyTribunalActionV147(withHuntReturn(m, surrendered.tribunal), { type: "complete-reparation" }, ctx({ declaration: "bad-blood", now: RETURNED }));
+  assert.equal(completed.ok, true, completed.message);
+  assert.equal(completed.declaration, "bad-blood");
+  assert.equal(completed.tribunal.exile, null);
 });
 
 test("V147 save: field only when present, rank frozen in the profile, future version refused", async () => {
@@ -348,7 +384,10 @@ test("V147 campaign resume, berth actions and rank writes enforce the same rulin
     assert.ok(declaration !== -1, handler);
     assert.match(client.slice(declaration, declaration + 420), /!tribunalAccessV147\(current\.tribunalV147\)\.clanShip/);
   }
-  assert.match(hub, /if \(clanShipClosed\)[\s\S]+data-clan-ship-action=\{departure \?\? undefined\}/);
+  // The rescue return already had a restricted recovery exit in PR291; it does
+  // not reopen clan services. Match that existing compound gate explicitly.
+  assert.match(hub, /const recoveryDepartureOnly = rescueArrival && clanShipClosed && !!rescueRecovery/);
+  assert.match(hub, /if \(clanShipClosed && !recoveryDepartureOnly\)[\s\S]+data-clan-ship-action=\{departure \?\? undefined\}/);
 });
 
 test("a case with no supporting accusation is acquitted without loss, freeze or invented contrary proof", async () => {
