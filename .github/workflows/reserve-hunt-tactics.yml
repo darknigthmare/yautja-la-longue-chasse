@@ -16,12 +16,88 @@ on:
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/ReserveCapture*.tsx'
+      - 'app/game/ReserveCapture*.module.css'
+      - 'app/game/reserveArtFrameV1.ts'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/systems/reserveCapture*.ts'
+      - 'app/game/systems/huntCapture*.ts'
+      - 'app/game/systems/endgameCapture*.ts'
+      - 'app/game/data.ts'
+      - 'app/game/systems/amengiCampaignV1.ts'
+      - 'app/game/systems/amengiNativeHuntV1.ts'
+      - 'app/game/systems/lifeActivitiesV2.ts'
+      - 'app/game/systems/arsenal.ts'
+      - 'app/game/systems/huntDeviceRecoveryV276.ts'
+      - 'app/game/systems/phgWeaponBurnV275.ts'
+      - 'app/game/systems/mimicryTrapsV275.ts'
+      - 'app/game/systems/mimicryProgramV275.ts'
+      - 'app/game/systems/mimicryProfileV276.ts'
+      - 'app/game/systems/motionDetectorV275.ts'
+      - 'app/game/systems/weaponModelGameplay.ts'
+      - 'public/game/amengi-v1/runtime/AME-P01.webp'
+      - 'public/game/amengi-v1/runtime/AME-P02.webp'
+      - 'public/game/amengi-v1/runtime/AME-P03.webp'
+      - 'public/game/amengi-v1/runtime/AME-P04.webp'
+      - 'public/game/amengi-v1/runtime/AME-P05.webp'
+      - 'public/game/amengi-v1/runtime/AME-P06.webp'
+      - 'public/game/amengi-v1/runtime/AME-P07.webp'
+      - 'public/game/amengi-v1/runtime/AME-P08.webp'
+      - 'public/game/amengi-v1/runtime/AME-P09.webp'
+      - 'public/game/amengi-v1/runtime/AME-P10.webp'
+      - 'public/game/amengi-v1/runtime/AME-I01.webp'
+      - 'public/game/amengi-v1/runtime/AME-I02.webp'
+      - 'public/game/amengi-v1/runtime/AME-I03.webp'
+      - 'public/game/amengi-v1/runtime/AME-I04.webp'
+      - 'public/game/amengi-v1/runtime/AME-I05.webp'
+      - 'public/game/amengi-v1/runtime/AME-I06.webp'
+      - 'public/game/amengi-v1/runtime/AME-I07.webp'
+      - 'public/game/amengi-v1/runtime/AME-I08.webp'
+      - 'public/game/amengi-v1/runtime/AME-I09.webp'
+      - 'public/game/amengi-v1/runtime/AME-I10.webp'
+      - 'public/game/amengi-v1/runtime/manifest.json'
+      - 'public/game/amengi-v1/production-v2/manifest.json'
+      - 'app/game/ecologyV8.ts'
+      - 'app/game/ecologyEncounterV8.ts'
+      - 'app/game/badlandsFaunaV1.ts'
+      - 'app/game/enemyRosterV7.ts'
+      - 'app/game/homeworldHuntAssetsV242.ts'
+      - 'app/game/systems/openWorldLifeV227.ts'
+      - 'app/game/systems/homeworldHuntsV242.ts'
+      - 'app/game/systems/homeworldYouthMotionV74.ts'
+      - 'app/game/data/homeworldYouthMotionArtV74.json'
+      - 'app/game/isles/islesFaunaV1.ts'
+      - 'app/game/data/islesLivingWorldV1.json'
+      - 'app/game/data/islesFreeHuntV1.json'
+      - 'app/game/data/islesModelsV1.json'
+      - 'app/game/clanWarBibleV6Source.json'
+      - 'app/game/systems/clanWarCombatArtV235.ts'
+      - 'app/game/systems/gameReserveV66.ts'
+      - 'app/game/systems/gameReserveExpeditionV107.ts'
+      - 'app/game/systems/gameReserveExpeditionV108.ts'
+      - 'app/game/systems/gameReserveExpeditionV109.ts'
+      - 'app/game/systems/gameReserveGrandHunt.ts'
+      - 'app/game/systems/gameReserveGrandHuntData.ts'
+      - 'app/game/systems/gameReserveLookoutV104.ts'
+      - 'app/game/data/clanWar*ArtV*.json'
+      - 'app/game/data/clanWarVisualAssetsV235.json'
+      - 'app/game/data/clanWarTacticalEffectsV236.json'
+      - 'public/game/sprites/v8/ecology/**'
+      - 'public/game/sprites/v7/enemies/**'
+      - 'public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png'
+      - 'tests/reserve-capture-*.test.mjs'
+      - 'tests/hunt-capture-v2.test.mjs'
+      - 'tests/game-client-reserve-capture-v2.test.mjs'
+      - 'tests/helpers/reserve-capture-runtime-v2.mjs'
+      - 'tests/browser/reserve-capture-v2.fixture.tsx'
+      - 'scripts/qa-reserve-capture-browser-v2.mjs'
+      - 'scripts/qa-reserve-capture-worker-v2.mjs'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
       - 'app/game/systems/endgameCaptureIntakeV1.ts'
       - 'tests/reserve-hunt-*.test.mjs'
-      - 'tests/endgame-capture-intake-v1.test.mjs'
+      - 'tests/endgame-capture-intake-v*.test.mjs'
       - 'tests/endgame-v213.test.mjs'
       - 'tests/endgame-hunted-origins-v218.test.mjs'
       - 'tests/endgame-hunt-captures-v221.test.mjs'
@@ -89,12 +165,88 @@ on:
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/ReserveCapture*.tsx'
+      - 'app/game/ReserveCapture*.module.css'
+      - 'app/game/reserveArtFrameV1.ts'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/systems/reserveCapture*.ts'
+      - 'app/game/systems/huntCapture*.ts'
+      - 'app/game/systems/endgameCapture*.ts'
+      - 'app/game/data.ts'
+      - 'app/game/systems/amengiCampaignV1.ts'
+      - 'app/game/systems/amengiNativeHuntV1.ts'
+      - 'app/game/systems/lifeActivitiesV2.ts'
+      - 'app/game/systems/arsenal.ts'
+      - 'app/game/systems/huntDeviceRecoveryV276.ts'
+      - 'app/game/systems/phgWeaponBurnV275.ts'
+      - 'app/game/systems/mimicryTrapsV275.ts'
+      - 'app/game/systems/mimicryProgramV275.ts'
+      - 'app/game/systems/mimicryProfileV276.ts'
+      - 'app/game/systems/motionDetectorV275.ts'
+      - 'app/game/systems/weaponModelGameplay.ts'
+      - 'public/game/amengi-v1/runtime/AME-P01.webp'
+      - 'public/game/amengi-v1/runtime/AME-P02.webp'
+      - 'public/game/amengi-v1/runtime/AME-P03.webp'
+      - 'public/game/amengi-v1/runtime/AME-P04.webp'
+      - 'public/game/amengi-v1/runtime/AME-P05.webp'
+      - 'public/game/amengi-v1/runtime/AME-P06.webp'
+      - 'public/game/amengi-v1/runtime/AME-P07.webp'
+      - 'public/game/amengi-v1/runtime/AME-P08.webp'
+      - 'public/game/amengi-v1/runtime/AME-P09.webp'
+      - 'public/game/amengi-v1/runtime/AME-P10.webp'
+      - 'public/game/amengi-v1/runtime/AME-I01.webp'
+      - 'public/game/amengi-v1/runtime/AME-I02.webp'
+      - 'public/game/amengi-v1/runtime/AME-I03.webp'
+      - 'public/game/amengi-v1/runtime/AME-I04.webp'
+      - 'public/game/amengi-v1/runtime/AME-I05.webp'
+      - 'public/game/amengi-v1/runtime/AME-I06.webp'
+      - 'public/game/amengi-v1/runtime/AME-I07.webp'
+      - 'public/game/amengi-v1/runtime/AME-I08.webp'
+      - 'public/game/amengi-v1/runtime/AME-I09.webp'
+      - 'public/game/amengi-v1/runtime/AME-I10.webp'
+      - 'public/game/amengi-v1/runtime/manifest.json'
+      - 'public/game/amengi-v1/production-v2/manifest.json'
+      - 'app/game/ecologyV8.ts'
+      - 'app/game/ecologyEncounterV8.ts'
+      - 'app/game/badlandsFaunaV1.ts'
+      - 'app/game/enemyRosterV7.ts'
+      - 'app/game/homeworldHuntAssetsV242.ts'
+      - 'app/game/systems/openWorldLifeV227.ts'
+      - 'app/game/systems/homeworldHuntsV242.ts'
+      - 'app/game/systems/homeworldYouthMotionV74.ts'
+      - 'app/game/data/homeworldYouthMotionArtV74.json'
+      - 'app/game/isles/islesFaunaV1.ts'
+      - 'app/game/data/islesLivingWorldV1.json'
+      - 'app/game/data/islesFreeHuntV1.json'
+      - 'app/game/data/islesModelsV1.json'
+      - 'app/game/clanWarBibleV6Source.json'
+      - 'app/game/systems/clanWarCombatArtV235.ts'
+      - 'app/game/systems/gameReserveV66.ts'
+      - 'app/game/systems/gameReserveExpeditionV107.ts'
+      - 'app/game/systems/gameReserveExpeditionV108.ts'
+      - 'app/game/systems/gameReserveExpeditionV109.ts'
+      - 'app/game/systems/gameReserveGrandHunt.ts'
+      - 'app/game/systems/gameReserveGrandHuntData.ts'
+      - 'app/game/systems/gameReserveLookoutV104.ts'
+      - 'app/game/data/clanWar*ArtV*.json'
+      - 'app/game/data/clanWarVisualAssetsV235.json'
+      - 'app/game/data/clanWarTacticalEffectsV236.json'
+      - 'public/game/sprites/v8/ecology/**'
+      - 'public/game/sprites/v7/enemies/**'
+      - 'public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png'
+      - 'tests/reserve-capture-*.test.mjs'
+      - 'tests/hunt-capture-v2.test.mjs'
+      - 'tests/game-client-reserve-capture-v2.test.mjs'
+      - 'tests/helpers/reserve-capture-runtime-v2.mjs'
+      - 'tests/browser/reserve-capture-v2.fixture.tsx'
+      - 'scripts/qa-reserve-capture-browser-v2.mjs'
+      - 'scripts/qa-reserve-capture-worker-v2.mjs'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
       - 'app/game/systems/endgameCaptureIntakeV1.ts'
       - 'tests/reserve-hunt-*.test.mjs'
-      - 'tests/endgame-capture-intake-v1.test.mjs'
+      - 'tests/endgame-capture-intake-v*.test.mjs'
       - 'tests/endgame-v213.test.mjs'
       - 'tests/endgame-hunted-origins-v218.test.mjs'
       - 'tests/endgame-hunt-captures-v221.test.mjs'
@@ -256,6 +408,81 @@ jobs:
             /dlc/prey-2022/v0.6.0/assets/icons/
             /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
             /public/**/*.json
+            /public/game/sprites/v8/ecology/
+            /public/game/sprites/v7/enemies/
+            /public/game/sprites/v4/
+            /public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png
+            /public/game/amengi-v1/runtime/AME-P01.webp
+            /public/game/amengi-v1/runtime/AME-P02.webp
+            /public/game/amengi-v1/runtime/AME-P03.webp
+            /public/game/amengi-v1/runtime/AME-P04.webp
+            /public/game/amengi-v1/runtime/AME-P05.webp
+            /public/game/amengi-v1/runtime/AME-P06.webp
+            /public/game/amengi-v1/runtime/AME-P07.webp
+            /public/game/amengi-v1/runtime/AME-P08.webp
+            /public/game/amengi-v1/runtime/AME-P09.webp
+            /public/game/amengi-v1/runtime/AME-P10.webp
+            /public/game/amengi-v1/runtime/AME-I01.webp
+            /public/game/amengi-v1/runtime/AME-I02.webp
+            /public/game/amengi-v1/runtime/AME-I03.webp
+            /public/game/amengi-v1/runtime/AME-I04.webp
+            /public/game/amengi-v1/runtime/AME-I05.webp
+            /public/game/amengi-v1/runtime/AME-I06.webp
+            /public/game/amengi-v1/runtime/AME-I07.webp
+            /public/game/amengi-v1/runtime/AME-I08.webp
+            /public/game/amengi-v1/runtime/AME-I09.webp
+            /public/game/amengi-v1/runtime/AME-I10.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-02-hooked.webp
+            /public/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-03-pierced.webp
+            /public/game/assets/v19/biome-decor/jungle/haz/haz-spectral-flare-tripwire-05-unstable.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-02-high-narrow.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-05-tiered.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-03-forked.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-04-broken.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-04-crater.webp
+            /public/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-03-ridge.webp
+            /public/game/hud/field/target-searching.webp
+            /public/game/hud/v202/objective-traquer.webp
+            /public/game/rituals/v270/flayed-human.png
+            /public/game/rituals/v270/human-skull.png
+            /public/game/interface/v213/biomasks/jungle.webp
+            /public/game/vfx/v209/oseris-iv/ambiance.webp
+            /public/game/vfx/v209/oseris-iv/annonce-attaque.webp
+            /public/game/vfx/v209/oseris-iv/impact.webp
+            /public/game/vfx/v209/oseris-iv/mort-boss.webp
+            /public/game/vfx/v209/oseris-iv/extraction.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-05-tiered.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-04-interrupted.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-04-broken.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-05-paired.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-03-cluster.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-05-evidence.webp
+            /public/game/hud/field/cloak-off.webp
+            /public/game/hud/field/endurance.webp
+            /public/game/hud/field/chronometer.webp
+            /public/game/hud/field/integrity.webp
+            /public/game/hud/field/energy.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-04-fallen.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-04-interrupted.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-02-pair.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-04-broken.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-02-high-narrow.webp
+            /public/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-05-tiered.webp
+            /public/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-03-forked.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-03-cluster.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-04-fallen.webp
+            /public/game/assets/v15/trophies/trophy-vey.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-03-cluster.webp
+            /public/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-02-pair.webp
+            /public/game/backgrounds/jungle-multiscreen-v6.png
+            /public/game/assets/v2/environments/jungle/climbables/vine-ladder.webp
+            /public/game/sprites/bad-blood.webp
+            /public/game/sprites/v6/ships-atlas.png
+            /public/game/sprites/v6/prey-atlas.png
+            /public/game/sprites/v6/ranks-lasers-atlas.png
+            /public/game/sprites/v6/masks-trophies-atlas.png
+            /public/game/hud/v202/objective-extraire.webp
+            /public/game/sprites/mercenary.webp
             /public/game/sprites/v7/enemies/fauna/
             /public/game/sprites/v7/enemies/humanoid-badblood/
             /public/game/assets/v3/actors/yautja/hunter/
@@ -366,6 +593,16 @@ jobs:
             tests/reserve-hunt-habitat-campaign-v4.test.mjs \
             tests/reserve-hunt-habitat-renderer-v2.test.mjs \
             tests/endgame-capture-intake-v1.test.mjs \
+            tests/endgame-capture-intake-v2.test.mjs \
+            tests/reserve-hunt-intake-v2.test.mjs \
+            tests/reserve-hunt-deployment-v1.test.mjs \
+            tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-capture-catalogue-v2.test.mjs \
+            tests/reserve-capture-intake-v2.test.mjs \
+            tests/reserve-capture-expedition-v2.test.mjs \
+            tests/reserve-capture-native-equipment-v2.test.mjs \
+            tests/reserve-capture-panel-renderer-v2.test.mjs \
+            tests/hunt-capture-v2.test.mjs \
             tests/reserve-hunt-intake-campaign-v1.test.mjs \
             tests/reserve-hunt-intake-renderer-v1.test.mjs \
             tests/endgame-v213.test.mjs \
@@ -404,6 +641,7 @@ jobs:
             tests/homeworld-build5-origin-residence-integration.test.mjs \
             tests/clan-ship-return-escort-ui.test.mjs \
             tests/hunt-support-recovery-v2.test.mjs \
+            tests/game-client-reserve-capture-v2.test.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/shared-callback-tests.log
       - name: Lint the reserve integration and verification sources
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -438,6 +676,21 @@ jobs:
             app/game/systems/reserveHuntCanopyV1.ts \
             app/game/systems/reserveHuntControlsV3.ts \
             app/game/systems/reserveHuntRescueV1.ts \
+            app/game/systems/reserveHuntDeploymentV1.ts \
+            app/game/systems/reserveCapture*.ts \
+            app/game/systems/huntCapture*V2.ts \
+            app/game/systems/endgameCaptureArtV2.ts \
+            app/game/systems/endgameCaptureSourcesV2.ts \
+            app/game/HuntCanvas.tsx \
+            app/game/ReserveCaptureExpeditionPanelV2.tsx \
+            app/game/ReserveCaptureExpeditionRunV2.tsx \
+            app/game/ReserveHuntDeploymentSceneV1.tsx \
+            app/game/reserveArtFrameV1.ts \
+            tests/game-client-reserve-capture-v2.test.mjs \
+            tests/helpers/reserve-capture-runtime-v2.mjs \
+            tests/browser/reserve-capture-v2.fixture.tsx \
+            scripts/qa-reserve-capture-browser-v2.mjs \
+            scripts/qa-reserve-capture-worker-v2.mjs \
             tests/reserve-hunt-renderer-v2.test.mjs \
             tests/reserve-hunt-routing-v1.test.mjs \
             tests/save-social-reconciliation.test.mjs \
@@ -456,6 +709,16 @@ jobs:
             tests/reserve-hunt-habitat-campaign-v4.test.mjs \
             tests/reserve-hunt-habitat-renderer-v2.test.mjs \
             tests/endgame-capture-intake-v1.test.mjs \
+            tests/endgame-capture-intake-v2.test.mjs \
+            tests/reserve-hunt-intake-v2.test.mjs \
+            tests/reserve-hunt-deployment-v1.test.mjs \
+            tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-capture-catalogue-v2.test.mjs \
+            tests/reserve-capture-intake-v2.test.mjs \
+            tests/reserve-capture-expedition-v2.test.mjs \
+            tests/reserve-capture-native-equipment-v2.test.mjs \
+            tests/reserve-capture-panel-renderer-v2.test.mjs \
+            tests/hunt-capture-v2.test.mjs \
             tests/reserve-hunt-intake-campaign-v1.test.mjs \
             tests/reserve-hunt-intake-renderer-v1.test.mjs \
             tests/helpers/reserve-rescue-campaign-v1.mjs \
@@ -487,6 +750,7 @@ jobs:
             tests/homeworld-region-return-v68.test.mjs \
             tests/hunt-support-game-client-v2.test.mjs \
             tests/hunt-support-recovery-v2.test.mjs \
+            tests/game-client-reserve-capture-v2.test.mjs \
             tests/open-travel-settlement-v229.test.mjs \
             tests/ship-boarding-campaign-owner-v15.test.mjs \
             tests/trophy-workshop-commit-v94.test.mjs \
@@ -524,6 +788,12 @@ jobs:
         env:
           RESERVE_INTAKE_QA_OUTPUT: outputs/reserve-hunt-intake-v1
         run: node scripts/qa-reserve-intake-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/intake-browser.log
+      - name: Exercise all-source capture and saved cinematic deployment
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          RESERVE_CAPTURE_QA_OUTPUT: outputs/reserve-capture-v2
+        run: node scripts/qa-reserve-capture-browser-v2.mjs 2>&1 | tee outputs/reserve-hunt-tactics/capture-v2-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -535,5 +805,6 @@ jobs:
             outputs/reserve-hunt-continuation-v3/
             outputs/reserve-hunt-habitat-v4/
             outputs/reserve-hunt-intake-v1/
+            outputs/reserve-capture-v2/
           retention-days: 14
           if-no-files-found: warn

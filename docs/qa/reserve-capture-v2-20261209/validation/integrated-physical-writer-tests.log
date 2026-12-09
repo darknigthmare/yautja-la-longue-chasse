@@ -1,0 +1,44 @@
+✔ real GameClient callbacks persist start, native checkpoints, terminal return and one intake settlement (21230.712049ms)
+✔ quota departure retains its exact candidate and signature, including customization, and blocks navigation (433.471418ms)
+✔ readback failure confirms a real checkpoint without another primary write or regenerated command (265.146611ms)
+✔ real terminal return survives quota with its original report and cannot settle before confirmation (407.062771ms)
+✔ real intake settlement survives quota without duplicating or admitting its individual (238.41636ms)
+✔ real terminal return survives readback with its original report and cannot settle before confirmation (449.342602ms)
+✔ real intake settlement survives readback without duplicating or admitting its individual (183.279591ms)
+✔ real active session owns navigation and refuses unproven menu/checkpoint exits (577.158263ms)
+✔ real terminal session owns navigation and refuses unproven menu/checkpoint exits (920.171592ms)
+✔ confirmed suspension uses its exact run, revision and checksum only after the retry render (358.844332ms)
+✔ capture programming uses the native writer while the real wrapper retains every bootstrap input (491.131194ms)
+✔ capture pre-writer candidate blocks the native programme route until its exact retry (321.49276ms)
+✔ capture quota candidate blocks the native programme route until its exact retry (343.980574ms)
+✔ a refused programme keeps its native receipt and confirms through the same capture callback (187.29287ms)
+✔ a capture checkpoint reconciles the exact accepted programme before writing its own source command (235.045812ms)
+✔ all 528 open profiles mount and restore their initial physical body in the real Canvas engine (17817.531345ms)
+✔ real Canvas inputs produce one live net/secure/board witness and a restorable terminal session (1680.333573ms)
+✔ a marine-only shark is played in real water and the same body reaches its aquatic transport (1338.236959ms)
+✔ a harmless flying eagle preserves flight, zero damage and native projected speed through capture (985.13577ms)
+✔ raw terminal imports cannot discard native shape, source restraint or actual ship departure (78.03149ms)
+✔ a durable source checkpoint cannot restore spent charges or replace the already secured witness (15.593129ms)
+✔ unchanged active or terminal session freezes the actual body, equipment, ownership and concurrent scenes (522.773984ms)
+✔ raw active/terminal imports retain their mounting prerequisites and cannot own another physical scene (207.302779ms)
+✔ an empty native return closes its batch forever and the next real capture owns batch identity 2, sequence 1 (1271.354826ms)
+✔ settled imports must retain the latest batch head and its exact terminal receipt (1128.509388ms)
+✔ the native damage resolver consumes second wind and a failed dedicated return records only its real medical/wear consequences (1060.290937ms)
+✔ a native net, securing and complete dropship produce one source body, then the actual Reserve recapture keeps its identity (17219.281887ms)
+✔ human, hostile Yautja, Amengi alien, synthetic, flora and harmless fauna keep their own source profile through real capture and admission (4919.318069ms)
+✔ source acceptance and stasis admission retry the same exact proposals after quota and lost confirmation (1047.418782ms)
+✔ neither half of an admission can be persisted independently, nor can a legacy source counter supply an individual (1067.811521ms)
+✔ full stasis leaves the played source receipt on board, and receipt capacity bounds further physical departures (12773.381125ms)
+✔ future, missing, aliased or tampered source proofs preserve the primary instead of falling back to an old backup (1832.846689ms)
+✔ ordinary reads and rendering never mint, consume or rename a source receipt (1970.093283ms)
+✔ the latest source head still binds the profile after its receipt has been admitted (1042.581216ms)
+✔ a paid physical detector refunds once through the native recovery ledger and cannot be cloned into a source checkpoint (17985.311107ms)
+✔ the source net retains its paid projectile identity through flight and records restraint only at native collision (711.560995ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126708.864563

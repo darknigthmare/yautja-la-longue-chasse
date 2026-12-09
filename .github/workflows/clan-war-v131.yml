@@ -188,6 +188,8 @@ jobs:
             /app/game/sound.ts
             /docs/Yautja_Gauntlets_V132_Arsenal_Clans.xlsx
             /docs/Yautja_Gauntlets_V133_Arsenal_Clans.xlsx
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Use Node.js 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: {node-version: '22'}

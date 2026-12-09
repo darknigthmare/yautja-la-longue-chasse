@@ -84,6 +84,8 @@ jobs:
             /public/game/assets/v16/franchise-trophies/manifest.json
             /public/game/assets/v17/enemy-trophies/manifest.json
             /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Use Node 22 and package cache
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

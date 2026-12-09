@@ -93,6 +93,8 @@ jobs:
             /package-lock.json
             /eslint.config.mjs
             /public/game/planets/earth/ne_110m_land.geojson
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Node 22
         uses: actions/setup-node@v4
         with:
@@ -226,6 +228,8 @@ jobs:
             /next.config.ts
             /tsconfig.json
             /postcss.config.mjs
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Node 22
         uses: actions/setup-node@v4
         with:

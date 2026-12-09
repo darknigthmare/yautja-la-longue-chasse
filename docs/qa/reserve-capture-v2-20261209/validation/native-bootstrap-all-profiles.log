@@ -1,0 +1,32 @@
+✖ all 522 open profiles mount and restore their initial physical body in the real Canvas engine (7609.367351ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12175.348573
+
+✖ failing tests:
+
+test at tests/reserve-capture-expedition-v2.test.mjs:34:1
+✖ all 522 open profiles mount and restore their initial physical body in the real Canvas engine (7609.367351ms)
+  AssertionError [ERR_ASSERTION]: source-hunt-ecology-v8-oseris-iv--canopy-razorwing
+  + actual - expected
+  
+  + 'jungle-vey:1'
+  - 'reserve-capture:2026-12-09T15:00:00.000Z:1'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/cd3bf84d4652/yautja-reserve/tests/reserve-capture-expedition-v2.test.mjs:85:59)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'jungle-vey:1',
+    expected: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

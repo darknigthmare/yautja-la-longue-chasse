@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { waitForReserveDeploymentPauseV1 } from './lib/qa-reserve-deployment-browser-v1.mjs';
 import { homeworldSceneSsrV78 } from '../tests/helpers/homeworld-scene-ssr-v78.mjs';
 import { reserveRescueCampaignV1, playReserveRescueInjuryV1 } from '../tests/helpers/reserve-rescue-campaign-v1.mjs';
 
@@ -44,7 +45,7 @@ const url = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ ...(process.env.RESERVE_QA_CHROMIUM ? { executablePath: process.env.RESERVE_QA_CHROMIUM } : {}), headless: true,
   args: ['--no-sandbox', '--disable-gpu', '--renderer-process-limit=1', '--js-flags=--max-old-space-size=512'] });
 const checks = [], errors = [], missing = [], metrics = [], sourceHashes = {};
-for (const name of ['scripts/qa-reserve-continuation-browser.mjs', 'tests/helpers/reserve-rescue-campaign-v1.mjs',
+for (const name of ['scripts/qa-reserve-continuation-browser.mjs', 'scripts/lib/qa-reserve-deployment-browser-v1.mjs', 'tests/helpers/reserve-rescue-campaign-v1.mjs',
   ...Object.keys(bundle.metafile.inputs).filter(name => /^app\/game\/(?:systems\/)?[Rr]eserveHunt/.test(name) || /^tests\/(?:browser|helpers)\/reserve-hunt/.test(name))]) {
   sourceHashes[name] = createHash('sha256').update(await fs.readFile(path.join(root, name))).digest('hex');
 }
@@ -65,7 +66,11 @@ async function openPage(seed = null) {
 const field = () => page.locator('[data-reserve-managed-field]');
 const state = () => field().evaluate(node => ({ ...node.dataset }));
 const waitState = (key, value) => page.waitForFunction(({ key, value }) => document.querySelector('[data-reserve-managed-field]')?.dataset[key] === value, { key, value });
-const resume = () => page.getByRole('button', { name: 'Reprendre la chasse', exact: true }).click({ timeout: 30000 });
+const resume = async () => {
+  const name = (await state()).fieldDeploymentActive === 'true' ? 'Continuer le déploiement' : 'Reprendre la chasse';
+  await page.getByRole('button', { name, exact: true }).click({ timeout: 30000 });
+  await waitState('fieldPaused', 'false');
+};
 const pause = async () => { await page.keyboard.press('Escape'); await waitState('fieldPaused', 'true'); };
 const pad = async (id, index = 0, held = []) => {
   const polls = await page.evaluate(({ id, index, held }) => {
@@ -111,7 +116,19 @@ try {
   await page.getByRole('button', { name: /^Chasse sans restriction/ }).click();
   await page.getByRole('button', { name: 'Préparer le départ →' }).click();
   await page.getByRole('button', { name: /Engager la chasse/ }).click();
+  await page.locator('[data-reserve-deployment-v1]').waitFor();
+  const departure = await page.evaluate(() => ({ runId: window.__reserveQa.save.reserveHuntV1.active.runId,
+    manifest: window.__reserveQa.save.reserveHuntV1.active.deploymentV1, traceIndex: window.__commandTrace.length }));
+  // Keep this explicit skip regression alongside the complete native airdrops
+  // in the hybrid and intake journeys. Both paths use only the real UI.
+  await waitForReserveDeploymentPauseV1(page, { skip: true });
   await resume(); await waitState('fieldPhase', 'hunt');
+  const deployed = await page.evaluate(start => ({ field: window.__reserveQa.save.reserveHuntV1.active,
+    skips: window.__commandTrace.slice(start).filter(entry => entry.command.type === 'deployment-skip') }), departure.traceIndex);
+  check('The official deployment skip is confirmed once with the same run and frozen manifest',
+    deployed.skips.length === 1 && deployed.skips[0].persisted && deployed.field.runId === departure.runId &&
+    JSON.stringify(deployed.field.deploymentV1) === JSON.stringify(departure.manifest) &&
+    deployed.field.tick >= departure.manifest.readyTick && deployed.field.phase === 'hunt');
   const rules = await page.evaluate(() => window.__reserveQa.save.reserveHuntV1.active.hybrid);
   check('The actual console freezes all-sector habitat v3, canopy and rescue rules together', rules.habitat.version === 3 && rules.canopy.version === 1 && rules.rescue.version === 1);
   await padPress(2);

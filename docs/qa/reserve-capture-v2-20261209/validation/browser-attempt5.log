@@ -1,0 +1,45 @@
+READY: real clan foundation and personal V161 ship; owned netgun is an explicit prerequisite
+PASS desktop-physical-capture-and-full-airdrop: the played campaign reopens unchanged
+PASS desktop: an excluded individual remains inspectable with a disabled departure and explicit reason
+PASS desktop: refused departure preserves the campaign and locks the return while the same command waits
+PASS desktop: exact departure retry creates one owned native expedition
+PASS desktop: the capture objective guides the carried individual toward the actual extraction on the left
+PASS desktop: real movement, net-slot input and hand-reach interaction secure the living native creature
+PASS desktop: reload restores the same carried identity, net proof and consumed charges
+PASS desktop: physical return supplies a native boarding proof and a body/charge report before settlement
+PASS desktop: the dedicated sortie grants no model-mission completion, honor or marks
+PASS desktop: settlement queues one identified individual without admitting it automatically
+PASS desktop: admission consumes that source and creates exactly one matching stasis occupant
+PASS desktop: the manifest contains the real captive, real loadout crate and player, without invented supports
+PASS desktop-prey-freefall: the actual body intersects both the sequence and browser viewport
+PASS desktop: pausing freezes the deployment clock
+PASS desktop-prey-braking: the actual body intersects both the sequence and browser viewport
+PASS desktop: native blur handling freezes the same airborne sequence
+PASS desktop: mid-air reload preserves the frozen timeline and manifest
+PASS desktop-cargo-parachute: the actual body intersects both the sequence and browser viewport
+PASS desktop: the equipped loadout crate opens its parachute before the hunter lands
+PASS desktop-hunter-parachute: the actual body intersects both the sequence and browser viewport
+PASS desktop-hunter-landing-ready: the actual body intersects both the sequence and browser viewport
+PASS desktop: player contact keeps the preparation interval before granting control
+PASS desktop: the native hunter takes control with the same captured individual and equipment
+PASS mobile-readback-reduced-motion-and-skip: the played campaign reopens unchanged
+PASS mobile: the real pending capture fits the viewport
+PASS mobile: failed readback retains the visible source while the primary already contains its single admitted captive
+PASS mobile: reconciliation confirms the exact admission without a second primary write
+PASS mobile: reduced-motion deployment uses the same canonical manifest and fewer visual movements
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Target crashed 
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Réessayer et reprendre', exact: true }) to be visible[22m
+
+    at /workspace/scratch/cd3bf84d4652/yautja-reserve/scripts/qa-reserve-capture-browser-v2.mjs:372:127 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Réessayer et reprendre', exact: true }) to be visible"
+  ],
+  name: 'Error'
+}
+
+Node.js v24.22.3

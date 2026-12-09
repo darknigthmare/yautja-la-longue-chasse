@@ -37,6 +37,8 @@ jobs:
             /package-lock.json
             /eslint.config.mjs
             /tsconfig.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Use Node.js 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
