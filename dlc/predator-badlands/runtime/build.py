@@ -41,8 +41,8 @@ def build():
         data = base64.b64encode(image.read_bytes()).decode("ascii")
         sheets.append({"frames": {k: {field: f[field] for field in ("rect", "label", "notes") if field in f} for k, f in frames.items()},
                        "image": "data:image/webp;base64," + data})
-    extra_index = RUNTIME / "new-sprites.json"
-    if extra_index.exists():
+    for extra_name in ["new-sprites.json", "screen-sprites-20261209.json"]:
+        extra_index = RUNTIME / extra_name
         extra = json.loads(extra_index.read_text())
         for item in (extra if isinstance(extra, list) else extra["sprites"]):
             if item["id"] in keys:
@@ -62,6 +62,12 @@ def build():
         if image.exists():
             data = base64.b64encode(image.read_bytes()).decode("ascii")
             backdrops[name] = "data:image/webp;base64," + data
+    screen_backdrops = json.loads((RUNTIME / "screen-backdrops-20261209.json").read_text())
+    for item in screen_backdrops["backdrops"]:
+        if item["id"] in backdrops:
+            raise ValueError(f"Duplicate backdrop key {item['id']}")
+        data = base64.b64encode((RUNTIME / item["runtime"]["path"]).read_bytes()).decode("ascii")
+        backdrops[item["id"]] = "data:image/webp;base64," + data
     code += "globalThis.BADLANDS_BACKDROPS = " + json.dumps(backdrops) + ";\n"
     for name in ["hunt-kit.js", "expedition.js", "codex-data.js", "field-renderer.js"]:
         code += (RUNTIME / name).read_text() + "\n"

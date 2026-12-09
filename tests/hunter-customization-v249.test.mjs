@@ -57,7 +57,7 @@ test("coverage accounts for all source categories and never promotes a fixed stu
   assert.equal(real.reduce((sum, item) => sum + item.referenceCount, 0), new Set(api.HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181.map(part => part.id)).size);
   for (const item of real) {
     assert.equal(item.referenceCount, item.runtimeModuleCount + item.modularReferenceCount + item.arsenalReferenceCount
-      + item.tintStudyCount + item.materialStudyCount + item.referenceOnlyCount);
+      + item.accessoryReferenceCount + item.tintStudyCount + item.materialStudyCount + item.referenceOnlyCount);
     assert.ok(item.missingArtCount >= 0 && item.missingArtCount <= item.referenceOnlyCount);
   }
 });

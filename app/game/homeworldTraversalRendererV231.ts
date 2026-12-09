@@ -2,6 +2,7 @@
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
 import { drawTraversalAvatarV246, drawTraversalFootHunterV246, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
 import { traversalTransportPilotVisibilityV252 } from './homeworldTraversalProfilesV252';
+import { traversalOccupantLayersV253 } from './homeworldTraversalOccupantV253';
 import { traversalTransportArtV246, traversalTransportGeometryV246, traversalMountedPoseV246 } from './homeworldTraversalRiderV246';
 import {
   capitalPlacesForV231, enemyDefV227, hazardActiveV225,
@@ -673,6 +674,7 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
   const transport = art ? sprite(art.src) : null;
   if (transport && art) {
     const geometry = traversalTransportGeometryV246(art, transport.naturalWidth, transport.naturalHeight, heading, zoom, p);
+    const occupantLayers = traversalOccupantLayersV253(modelId, mode);
     const pilotVisibility = traversalTransportPilotVisibilityV252(modelId, mode);
     const visibleRider = pilotVisibility === 'visible' ? rider : undefined;
     const morphology = visibleRider ? hunterWorldMorphologyV1(visibleRider.visual.appearance) : null;
@@ -680,12 +682,23 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
       visibleRider.reducedMotion, morphology!.heightScale, morphology!.widthScale) : null;
     drawGroundShadow(g, p, 36 * zoom);
     let selected = 0, ready = 0;
+    const tracePolygon = (polygon: readonly Vec[]) => polygon.forEach((point, index) => {
+      const world = geometry.point(point);
+      if (index === 0) g.moveTo(world.x, world.y); else g.lineTo(world.x, world.y);
+      if (index === polygon.length - 1) g.closePath();
+    });
+    const clipInterior = () => {
+      if (!occupantLayers?.interiorClip.length) return;
+      g.beginPath(); tracePolygon(occupantLayers.interiorClip); g.clip();
+    };
     const drawRider = (pass: 'far' | 'near' | 'grip') => {
       if (!rider || !pose) return;
+      g.save(); clipInterior();
       const result = drawTraversalAvatarV246(g, rider.visual, pose.frame, true, pass);
+      g.restore();
       selected += result.selected; ready += result.ready;
     };
-    drawRider('far');
+    if (occupantLayers?.farPass !== 'after-transport') drawRider('far');
     const drawTransport = () => {
       g.save(); g.translate(p.x, p.y);
       if (art.mode === 'overhead') { g.scale(geometry.zoom, geometry.zoom * .8); g.rotate(geometry.rotation);
@@ -695,16 +708,13 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
       g.restore();
     };
     drawTransport();
+    if (occupantLayers?.farPass === 'after-transport') drawRider('far');
     drawRider('near');
     if (pose && art.foreground?.length) {
       // Reuse the exact source pixels for the near saddle rim, foot straps or
       // control pedestal. These surfaces occlude the pilot before the hands.
       g.save(); g.beginPath();
-      for (const polygon of art.foreground) polygon.forEach((point, index) => {
-        const world = geometry.point(point);
-        if (index === 0) g.moveTo(world.x, world.y); else g.lineTo(world.x, world.y);
-        if (index === polygon.length - 1) g.closePath();
-      });
+      for (const polygon of art.foreground) tracePolygon(polygon);
       g.clip(); drawTransport(); g.restore();
     }
     if (pose && (art.mode === 'overhead' || art.calibration === 'profile-sockets')) {
@@ -712,6 +722,7 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
       // authored supports to the rider's elevated grip and fitted stirrups.
       // Profile control extensions also accommodate the selected rider's stature.
       g.save(); g.strokeStyle = mode === 'mount' ? '#725542' : '#a9aaa0'; g.lineWidth = Math.max(.8, 1.25 * zoom);
+      clipInterior();
       for (const [sockets, contacts] of [[art.hands, ['handFront', 'handBack']], [art.feet, ['footFront', 'footBack']]] as const) {
         sockets?.forEach((socket, index) => {
           const anchor = geometry.point(socket), contact = pose.contacts[contacts[index]];
@@ -721,6 +732,14 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
       g.restore();
     }
     drawRider('grip');
+    if (pose && occupantLayers?.reflections.length) {
+      // These small observed glass patches sit in front of every body/equipment
+      // pass. Their declared opacity does not duplicate the whole source chair.
+      for (const layer of occupantLayers.reflections) {
+        g.save(); clipInterior(); g.beginPath(); tracePolygon(layer.polygon); g.clip();
+        g.globalAlpha *= layer.opacity; drawTransport(); g.restore();
+      }
+    }
     if (pose) rider?.report?.(selected, ready, Math.max(...Object.values(pose.contactError)), art.calibration);
     else if (rider) rider.report?.(0, 0, 0, `${art.calibration}:${pilotVisibility}`);
     return art.mode === 'overhead' ? 'native' : 'catalogue';

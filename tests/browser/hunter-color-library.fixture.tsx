@@ -4,12 +4,16 @@ import { createRoot } from "react-dom/client";
 import HunterColorLibrary from "../../app/game/HunterColorLibrary";
 import { HunterRigPreview } from "../../app/game/HunterRigPreview";
 import UserHunterVariantEditor from "../../app/game/UserHunterVariantEditor";
-import { USER_HUNTER_VARIANTS, selectUserHunterVariant, userHunterVariantParts } from "../../app/game/userHunterVariants";
-import { userHunterColorDescriptor, userHunterHasColors } from "../../app/game/userHunterColors";
+import { USER_HUNTER_VARIANTS, selectUserHunterVariant, userHunterVariantParts, userHunterVariantLayers } from "../../app/game/userHunterVariants";
+import { userHunterPartNeedsComposedSurfaceV251 } from "../../app/game/userHunterPartCanvasV251";
+import { mountedBodyProfileLayers } from "../../app/game/mountedBodyProfiles";
+import { feralBackpackSelectedV253 } from "../../app/game/hunterFeralBackpackV253";
+import { solveHunterRig } from "../../app/game/hunterRig";
 import { normalizeHunterAppearanceV146, defaultSave, loadSave, writeSaveWithStatus } from "../../app/game/save";
 import type { HunterAppearance, SaveGame } from "../../app/game/types";
 
 const KEY = "yautja-hunter-color-library-review";
+const PREVIEW_FRAME = solveHunterRig({ pose: "idle", phase: 0, facing: 1 });
 function initialSave(): SaveGame {
   const url = new URL(location.href);
   if (url.searchParams.has("reset")) {
@@ -39,7 +43,14 @@ function Fixture() {
     }
   };
   const parts = userHunterVariantParts(save.appearance);
-  const expectedColored = parts.filter(part => userHunterHasColors(userHunterColorDescriptor(save.appearance, part))).length;
+  // Match this fixture's visible idle layers (all armor, mask on, no weapons or
+  // mounted profile), including the registered native painted-surface owner.
+  // Counting selected parts or the retired color-layer marker misses V251.
+  const visibleLayers = mountedBodyProfileLayers(userHunterVariantLayers(save.appearance, PREVIEW_FRAME, true), PREVIEW_FRAME, null, 0)
+    .filter(layer => !feralBackpackSelectedV253(save.appearance) || layer.part.slot !== "backpack");
+  const expectedLayers = visibleLayers.map(layer => layer.renderKey).sort();
+  const expectedPainted = visibleLayers.filter(layer => userHunterPartNeedsComposedSurfaceV251(layer.part, save.appearance))
+    .map(layer => layer.renderKey).sort();
   return <main data-library-fixture>
     <header className="fixture-header"><h1>Nuancier Yautja · vérification des interactions</h1>
       <label>Personnage observé
@@ -64,7 +75,8 @@ function Fixture() {
         </details>
       </aside>
     </div>
-    <output hidden data-fixture-state data-expected-colored={expectedColored}>{JSON.stringify({ appearance: save.appearance,
+    <output hidden data-fixture-state data-expected-layers={JSON.stringify(expectedLayers)}
+      data-expected-painted={JSON.stringify(expectedPainted)}>{JSON.stringify({ appearance: save.appearance,
       loadout: save.loadout, inventory: save.inventory, changeCalls, disabled, parts: parts.map(part => ({ id: part.id, slot: part.slot,
         placement: part.placement, bone: part.bone, z: part.z })), storage: localStorage.getItem(KEY) })}</output>
   </main>;

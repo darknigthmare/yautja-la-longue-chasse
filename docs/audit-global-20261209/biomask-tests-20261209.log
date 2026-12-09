@@ -1,0 +1,22 @@
+✔ V24 tracks the exact union of 33 historical masks and 442 source editions without certifying their art (3.274596ms)
+✔ V24 preserves every source edition's exact work, edition and source instead of labelling it Elder original (4.986682ms)
+✔ V24 makes inherited V3 shells and conceptual masks explicit without minting film equipment (1.310521ms)
+✔ V24 file auditor checks real PNG/WebP bytes, alpha, hashes, missing status and emits a reproducible manifest (17225.638655ms)
+✔ V24 provides only exact anchored paths for hydrating its live image catalogue (274.151085ms)
+✔ V24 is connected to Dev inventory with filters and never creates an acquisition endpoint (1.258786ms)
+✔ V24.1 cross-checks official PHG shapes, mask tints, warpaints and compatibility as different things (0.611439ms)
+✔ V24.1 PHG reconciliation appears in the actual Dev page as references, not grants (0.688881ms)
+✔ V24 distinguishes an omitted tracked image from a genuinely absent source file (136.319504ms)
+✔ V24 does not claim absence from Git when repository evidence is unavailable (14.058661ms)
+✔ source assemblies cover Exalted, Dark, AVP trio, Jungle and City with no false 1:1 sprites (1.634874ms)
+✔ fourteen newer actors have 168 separate modular part requirements, zero source-fidelity claims (0.429771ms)
+✔ historic Jungle and City use existing game presets, not newly invented film-like masks (0.336874ms)
+✔ Dev page references correct existing file and does not claim animation certificates (0.790629ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20884.658044

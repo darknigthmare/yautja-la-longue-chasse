@@ -276,6 +276,20 @@ export function playerLimbNeedsCareV1(limb: PlayerLimbV1): boolean {
   return limb.prosthesis ? limb.prosthesis.damaged : limb.condition !== "sound";
 }
 
+/** Read-only triage for the workshop. A fresh wound takes precedence over a
+ * stabilized one; within that group, an unreconstructed loss is shown first.
+ * This presentation choice does not rewrite the V1 movement/recovery contract
+ * already frozen by an active hunt. */
+export function playerProstheticsCareSlotV1(raw: unknown, ownerCreatedAt: string): PlayerBodySlotV1 | null {
+  const state = inspectPlayerProstheticsV1(raw, ownerCreatedAt).state;
+  if (!state) return null;
+  const unresolved = PLAYER_BODY_SLOTS_V1.filter(id => playerLimbNeedsCareV1(state.limbs[id]));
+  const fresh = unresolved.filter(id => !state.limbs[id].stabilized);
+  const candidates = fresh.length ? fresh : unresolved;
+  return candidates.find(id => state.limbs[id].condition === "missing" && !state.limbs[id].prosthesis)
+    ?? candidates[0] ?? null;
+}
+
 export function playerLimbStatusV1(limb: PlayerLimbV1): string {
   if (limb.prosthesis) return limb.prosthesis.damaged ? "Prothèse endommagée" : "Fonction restaurée";
   return { sound: "Fonctionnel", injured: "Blessé", disabled: "Fonction diminuée", missing: "Membre perdu · assistance disponible" }[limb.condition];

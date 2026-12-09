@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import {
   emptyPlayerProstheticsV1, inspectPlayerProstheticsV1, PLAYER_BODY_LABELS_V1, PLAYER_BODY_SLOTS_V1,
   PLAYER_PROSTHESIS_MODELS_V1, playerLimbNeedsCareV1, playerLimbStatusV1, playerProsthesisFitsV1,
-  playerProsthesisModelV1, playerProstheticsEffectsV1, playerWorkshopLocationV1, quotePlayerProsthesisV1,
+  playerProsthesisModelV1, playerProstheticsCareSlotV1, playerProstheticsEffectsV1, playerWorkshopLocationV1, quotePlayerProsthesisV1,
   type PlayerBodySlotV1, type PlayerInjuryModeV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1,
 } from "./systems/playerProstheticsV1";
 import styles from "./ProstheticsWorkshopPanelV1.module.css";
@@ -32,7 +32,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
   const uid = useId();
   const commandSequence = useRef(0);
   const inFlight = useRef(false);
-  const [selected, setSelected] = useState<PlayerBodySlotV1>("left-arm");
+  const [selected, setSelected] = useState<PlayerBodySlotV1>(() => playerProstheticsCareSlotV1(raw, ownerCreatedAt) ?? "left-arm");
   const [acknowledgedSlot, setAcknowledgedSlot] = useState<PlayerBodySlotV1 | null>(null);
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);

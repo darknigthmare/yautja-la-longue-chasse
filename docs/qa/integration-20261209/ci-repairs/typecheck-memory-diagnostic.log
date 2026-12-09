@@ -1,0 +1,25 @@
+app/game/PitMasksBrokenLesson.tsx(4,19): error TS2307: Cannot find module '../../content/the-pit/les-masques-brises/poses.v209.json' or its corresponding type declarations.
+app/game/PitMasksBrokenPrologue.tsx(10,27): error TS2307: Cannot find module '../../content/the-pit/les-masques-brises/art-index.v1.json' or its corresponding type declarations.
+app/game/PitMasksBrokenPrologue.tsx(13,40): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/game/PitMasksBrokenPrologue.tsx(94,38): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/game/PitMasksBrokenPrologue.tsx(94,73): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(6,23): error TS2307: Cannot find module '../../../content/the-pit/les-masques-brises/extension.v1.json' or its corresponding type declarations.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(7,17): error TS2307: Cannot find module '../../../content/the-pit/les-masques-brises/art-index.v1.json' or its corresponding type declarations.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(14,46): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(15,79): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(26,46): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(47,20): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(51,11): error TS2322: Type 'unknown' is not assignable to type 'ReactNode'.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(51,52): error TS2339: Property 'publicPath' does not exist on type '{}'.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(56,21): error TS2339: Property 'portrait' does not exist on type '{}'.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(56,64): error TS2339: Property 'portrait' does not exist on type '{}'.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(60,50): error TS7006: Parameter 'id' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(67,31): error TS7006: Parameter 'act' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenCatalog.tsx(69,29): error TS7006: Parameter 'id' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenPosePreview.tsx(4,19): error TS2307: Cannot find module '../../../content/the-pit/les-masques-brises/poses.v209.json' or its corresponding type declarations.
+app/pit-lab/expansion/PitMasksBrokenPosePreview.tsx(15,26): error TS7006: Parameter 'action' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenPosePreview.tsx(16,36): error TS7006: Parameter 'action' implicitly has an 'any' type.
+app/pit-lab/expansion/PitMasksBrokenPosePreview.tsx(28,26): error TS7006: Parameter 'frame' implicitly has an 'any' type.
+vite.config.ts(3,27): error TS2307: Cannot find module './.openai/hosting.json' or its corresponding type declarations.
+vite.config.ts(4,23): error TS2307: Cannot find module './build/sites-vite-plugin' or its corresponding type declarations.
+{"code":2,"usage":{"userCPUTime":256624414,"systemCPUTime":17661002,"maxRSS":4080180,"sharedMemorySize":0,"unsharedDataSize":0,"unsharedStackSize":0,"minorPageFault":1095262,"majorPageFault":0,"swappedOut":0,"fsRead":14344,"fsWrite":8,"ipcSent":0,"ipcReceived":0,"signalsCount":0,"voluntaryContextSwitches":34463,"involuntaryContextSwitches":9850},"memory":{"rss":4145205248,"heapTotal":3962535936,"heapUsed":3814438056,"external":34528752,"arrayBuffers":212115}}

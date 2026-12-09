@@ -49,9 +49,14 @@ export interface HuntBloodParticleV270 {
   /** Cosmetic cooling clock, independent from visible/emissive colour. */
   fluid?: HuntFluidV270; age?: number;
   /** The impact's actual surface, not the global scene floor. */
+  surfaceX?: number;
   surfaceY?: number;
   surfaceId?: string;
   surfaceOffsetX?: number;
+  surfaceOffsetY?: number;
+  /** Outward normal of the contacted box face. Legacy deposits use (0,-1). */
+  surfaceNormalX?: number;
+  surfaceNormalY?: number;
   spread?: number;
 }
 export const HUNT_BLOOD_LIMIT_V270 = 240;
@@ -103,6 +108,78 @@ export function appendHuntBloodV270(previous: readonly HuntBloodParticleV270[], 
 }
 export interface HuntBloodSurfaceV270 { id?: string; x: number; y: number; width: number; height?: number; collision?: string }
 export interface HuntBloodWorldV270 { floorY: number; platforms?: readonly HuntBloodSurfaceV270[] }
+interface HuntBloodImpactV275 {
+  time: number; x: number; y: number; normalX: number; normalY: number;
+  support?: HuntBloodSurfaceV270;
+}
+function bloodSurfaceNormalV275(particle: HuntBloodParticleV270): { x: number; y: number } {
+  const x = particle.surfaceNormalX, y = particle.surfaceNormalY;
+  return x === 0 && (y === -1 || y === 1) || y === 0 && (x === -1 || x === 1)
+    ? { x: x!, y: y! } : { x: 0, y: -1 };
+}
+function validBloodSurfaceV275(surface: HuntBloodSurfaceV270): boolean {
+  return surface.collision !== 'none' && [surface.x, surface.y, surface.width].every(Number.isFinite) && surface.width > 0;
+}
+/** Sweep the existing small fleck bounds over this simulation step. Only solid
+ * rectangles have sides/undersides; one-way and legacy ledges retain top-only
+ * contact. The earliest face wins, independently of platform array order. */
+function firstBloodImpactV275(old: HuntBloodParticleV270, next: HuntBloodParticleV270,
+  world: HuntBloodWorldV270): HuntBloodImpactV275 | null {
+  const dx = next.x - old.x, dy = next.y - old.y, radius = Math.min(4, old.radius);
+  let hit: HuntBloodImpactV275 | null = null;
+  const consider = (time: number, x: number, y: number, normalX: number, normalY: number,
+    support?: HuntBloodSurfaceV270) => {
+    if (time < 0 || time > 1 || ![time, x, y].every(Number.isFinite) || hit && time >= hit.time) return;
+    hit = { time, x, y, normalX, normalY, support };
+  };
+  if (dy >= 0 && next.y + radius >= world.floorY) {
+    const time = dy > 0 ? clamp((world.floorY - old.y - radius) / dy, 0, 1) : 0;
+    consider(time, old.x + dx * time, world.floorY, 0, -1);
+  }
+  for (const support of world.platforms ?? []) {
+    if (!validBloodSurfaceV275(support)) continue;
+    const left = support.x, right = left + support.width, top = support.y;
+    if (dy > 0 && old.y <= top && next.y + radius >= top) {
+      const time = clamp((top - old.y - radius) / dy, 0, 1), x = old.x + dx * time;
+      if (x + radius >= left && x - radius <= right) consider(time, clamp(x, left, right), top, 0, -1, support);
+    }
+    if (support.collision !== 'solid' || !Number.isFinite(support.height) || support.height! <= 0) continue;
+    const bottom = top + support.height!;
+    if (dy < 0 && old.y >= bottom && next.y - radius <= bottom) {
+      const time = clamp((bottom + radius - old.y) / dy, 0, 1), x = old.x + dx * time;
+      if (x + radius >= left && x - radius <= right) consider(time, clamp(x, left, right), bottom, 0, 1, support);
+    }
+    if (dx > 0 && old.x <= left && next.x + radius >= left) {
+      const time = clamp((left - old.x - radius) / dx, 0, 1), y = old.y + dy * time;
+      if (y + radius >= top && y - radius <= bottom) consider(time, left, clamp(y, top, bottom), -1, 0, support);
+    }
+    if (dx < 0 && old.x >= right && next.x - radius <= right) {
+      const time = clamp((right + radius - old.x) / dx, 0, 1), y = old.y + dy * time;
+      if (y + radius >= top && y - radius <= bottom) consider(time, right, clamp(y, top, bottom), 1, 0, support);
+    }
+  }
+  return hit;
+}
+/** Follow the same face when an authored support moves or changes size. A
+ * removed face releases its old stain rather than leaving a floating mark. */
+function moveAttachedBloodV275(particle: HuntBloodParticleV270, support?: HuntBloodSurfaceV270): boolean {
+  if (!support || !validBloodSurfaceV275(support)) return false;
+  const normal = bloodSurfaceNormalV275(particle), offsetX = particle.surfaceOffsetX, offsetY = particle.surfaceOffsetY;
+  const solid = support.collision === 'solid' && Number.isFinite(support.height) && support.height! > 0;
+  if (normal.y === -1 || normal.y === 1) {
+    if (normal.y === 1 && !solid || offsetX === undefined || !Number.isFinite(offsetX) ||
+      offsetX < -particle.radius || offsetX > support.width + particle.radius) return false;
+    particle.surfaceX = support.x + offsetX;
+    particle.surfaceY = support.y + (normal.y === 1 ? support.height! : 0);
+  } else {
+    if (!solid || offsetY === undefined || !Number.isFinite(offsetY) || offsetY < 0 || offsetY > support.height!) return false;
+    particle.surfaceX = support.x + (normal.x === 1 ? support.width : 0);
+    particle.surfaceY = support.y + offsetY;
+  }
+  particle.x = particle.surfaceX + normal.x * .5;
+  particle.y = particle.surfaceY + normal.y * .5;
+  return true;
+}
 export function stepHuntBloodV270(particles: readonly HuntBloodParticleV270[], delta: number, world: HuntBloodWorldV270): HuntBloodParticleV270[] {
   if (!Number.isFinite(delta) || delta <= 0 || !Number.isFinite(world.floorY)) return particles.slice();
   const dt = Math.min(delta, .1);
@@ -111,21 +188,20 @@ export function stepHuntBloodV270(particles: readonly HuntBloodParticleV270[], d
   // Newest stains survive a crowded scene; old blood is cosmetic, never a save key.
   for (let index = particles.length - 1; index >= 0; index--) {
     const old = particles[index];
-    if (![old.x, old.y, old.life, old.velocityX, old.velocityY, old.radius].every(Number.isFinite)) continue;
+    if (![old.x, old.y, old.life, old.velocityX, old.velocityY, old.radius].every(Number.isFinite) || old.radius <= 0) continue;
     const particle = { ...old, life: old.life - dt, previousX: old.x, previousY: old.y, age: (old.age ?? 0) + dt,
       hasSettled: old.hasSettled || old.settled };
     if (particle.life <= 0) continue;
     if (particle.settled && particle.surfaceId) {
-      const support = world.platforms?.find(p => p.id === particle.surfaceId && p.collision !== 'none' &&
-        [p.x, p.y, p.width].every(Number.isFinite) && p.width > 0);
-      const offset = particle.surfaceOffsetX;
-      if (support && offset !== undefined && Number.isFinite(offset) && offset >= -particle.radius && offset <= support.width + particle.radius) {
-        particle.x = support.x + offset; particle.y = support.y - .5; particle.surfaceY = support.y;
-      } else {
+      const support = world.platforms?.find(p => p.id === particle.surfaceId);
+      if (!moveAttachedBloodV275(particle, support)) {
         // A broken ledge cannot leave a hovering stain. It becomes a short drop
         // from the last real point, without resetting its remaining lifetime.
-        particle.settled = false; particle.surfaceId = undefined; particle.surfaceOffsetX = undefined;
-        particle.surfaceY = undefined; particle.life = Math.min(particle.life, .8);
+        particle.settled = false; particle.surfaceId = undefined;
+        particle.surfaceOffsetX = undefined; particle.surfaceOffsetY = undefined;
+        particle.surfaceX = undefined; particle.surfaceY = undefined;
+        particle.surfaceNormalX = undefined; particle.surfaceNormalY = undefined;
+        particle.life = Math.min(particle.life, .8);
         particle.velocityX = 0; particle.velocityY = 8;
       }
     }
@@ -133,21 +209,14 @@ export function stepHuntBloodV270(particles: readonly HuntBloodParticleV270[], d
       particle.velocityY += 720 * dt;
       particle.x += particle.velocityX * dt;
       particle.y += particle.velocityY * dt;
-      let surfaceY = world.floorY;
-      let support: HuntBloodSurfaceV270 | undefined;
-      let hitX = particle.x;
-      if (particle.velocityY >= 0) for (const platform of world.platforms ?? []) {
-        if (platform.collision === 'none' || ![platform.x, platform.y, platform.width].every(Number.isFinite) || platform.width <= 0) continue;
-        if (old.y + particle.radius > platform.y + .5 || particle.y + particle.radius < platform.y || platform.y > surfaceY) continue;
-        const crossing = clamp((platform.y - old.y - particle.radius) / Math.max(.001, particle.y - old.y), 0, 1);
-        const crossingX = old.x + (particle.x - old.x) * crossing;
-        if (crossingX + particle.radius < platform.x || crossingX - particle.radius > platform.x + platform.width) continue;
-        surfaceY = platform.y; support = platform; hitX = crossingX;
-      }
-      if (particle.velocityY >= 0 && particle.y + particle.radius >= surfaceY) {
-        particle.x = hitX;
-        particle.y = surfaceY - .5; particle.surfaceY = surfaceY;
-        particle.surfaceId = support?.id; particle.surfaceOffsetX = support ? hitX - support.x : undefined;
+      const hit = firstBloodImpactV275(old, particle, world);
+      if (hit) {
+        particle.x = hit.x + hit.normalX * .5; particle.y = hit.y + hit.normalY * .5;
+        particle.surfaceX = hit.x; particle.surfaceY = hit.y;
+        particle.surfaceNormalX = hit.normalX; particle.surfaceNormalY = hit.normalY;
+        particle.surfaceId = hit.support?.id;
+        particle.surfaceOffsetX = hit.support ? hit.x - hit.support.x : undefined;
+        particle.surfaceOffsetY = hit.support ? hit.y - hit.support.y : undefined;
         particle.velocityX = 0; particle.velocityY = 0; particle.settled = true;
         // Splatters last briefly on the real ledge, while reduced gore keeps only small impact dots.
         if (!particle.hasSettled) particle.life = particle.maxLife = particle.reduced ? .18 : 2.2 + Math.min(1.3, particle.radius * .3);
@@ -213,6 +282,10 @@ export function drawHuntBloodV270(context: CanvasRenderingContext2D, particles: 
           context.shadowColor = particle.color; context.shadowBlur = glow;
           context.fillStyle = particle.settled && !glow ? particle.dark ?? particle.color : particle.color;
           context.translate(particle.x, particle.y);
+          if (particle.settled) {
+            const normal = bloodSurfaceNormalV275(particle);
+            if (normal.x || normal.y > 0) context.rotate(Math.atan2(normal.x, -normal.y));
+          }
           if (reducedGore) {
             context.beginPath();
             if (particle.settled) context.ellipse(0, 0, Math.min(1.2, radius), .6, 0, 0, Math.PI * 2);

@@ -23,6 +23,7 @@ const bundle = await build({
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
+    export * from "./app/game/hunterFeralBackpackV253.ts";
     export * from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/visionCanvas.ts";
     export * from "./app/game/hunterEquipmentColors.ts";

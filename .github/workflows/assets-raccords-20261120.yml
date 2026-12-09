@@ -2,7 +2,7 @@ name: Current asset raccords - equipment and physical supports
 
 on:
   push:
-    branches: [qualification/runtime-candidate-20261208]
+    branches: [qualification/runtime-candidate-20261208, qualification/runtime-candidate-20261209-consolidation-25]
   pull_request:
     branches: [main]
     paths:
@@ -67,7 +67,7 @@ env:
   ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
   NEXT_TELEMETRY_DISABLED: '1'
   ASSET_RACCORDS_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
-  RUNTIME_CANDIDATE_ONLY: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/qualification/runtime-candidate-20261208') || (github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
+  RUNTIME_CANDIDATE_ONLY: ${{ (github.event_name == 'push' && (github.ref == 'refs/heads/qualification/runtime-candidate-20261208' || github.ref == 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25')) || (github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
 
 jobs:
   runtime-candidate:
@@ -149,7 +149,7 @@ jobs:
         run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
 
   verify:
-    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/qualification/runtime-candidate-20261208') && !(github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
+    if: ${{ !(github.event_name == 'push' && (github.ref == 'refs/heads/qualification/runtime-candidate-20261208' || github.ref == 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25')) && !(github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
     name: Equipment continuity, physical support bindings and native browser evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 45

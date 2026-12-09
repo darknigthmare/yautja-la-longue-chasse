@@ -12,6 +12,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
 const built = await build({ stdin: { resolveDir: root, loader: "ts", contents: `
   export * from './app/game/hunterGoldenAngelScabbardV252';
+  export * from './app/game/hunterFeralBackpackV253';
   export * from './app/game/hunterMountedPose';
   export * from './app/game/hunterMountedCarry';
   export * from './app/game/mountedGripHands';
@@ -88,6 +89,7 @@ function dimensions(props) {
     for (const src of [frame.src, ...(frame.foregroundSrc ? [frame.foregroundSrc] : [])])
       result.set(src, { width: frame.width, height: frame.height });
   for (const visual of [retained.sheath, retained.sword]) result.set(visual.src, visual);
+  for (const visual of m.feralBackpackAssetsV253(props.appearance)) result.set(visual.src, visual);
   for (const visual of m.mountedGripHandAssets(props.appearance)) result.set(visual.src, visual);
   for (const visual of m.mountedBodyProfileAssets(props.appearance)) result.set(visual.src, visual);
   const frame = m.solveMountedHunterPose({ appearance: props.appearance, anchors: props.mount.clips[0].frames[0].anchors,
@@ -161,6 +163,30 @@ test("removing the equipped sword cancels its pending preload and an old image c
   delayedHandlers.forEach(handler => handler?.());
   await new Promise(resolve => setImmediate(resolve)); h.render();
   assert.equal(h.status(), "ready");
+  h.unmount();
+});
+
+test("the actual mounted preloader waits for Feral, rejects wrong dimensions, retries and cancels its removed selection", async () => {
+  const visual = m.feralBackpackSourceV253();
+  const appearance = m.selectFeralBackpackV253(selected, m.FERAL_BACKPACK_V253.referenceId);
+  const h = harness({ mount, appearance, weaponIds: ["sword"] });
+  assert.equal(h.requests.filter(image => image.src === visual.src).length, 1);
+  await finish(h.requests.filter(image => image.src !== visual.src), h.props); h.render();
+  assert.equal(h.status(), "loading");
+  await finish(h.requests.filter(image => image.src === visual.src), h.props, { src: visual.src, kind: "wrong-size" });
+  h.render(); assert.equal(h.status(), "error");
+  const start = h.requests.length; h.retry();
+  await finish(h.requests.slice(start), h.props); h.render(); assert.equal(h.status(), "ready");
+  const currentRequests = h.requests.length;
+  h.render({ ...h.props, cycleMs: 120, appearance: { ...appearance } });
+  assert.equal(h.requests.length, currentRequests, "animation does not reload the same accessory");
+  const old = [...h.requests], after = h.requests.length;
+  h.render({ ...h.props, appearance: m.clearFeralBackpackV253(appearance) });
+  assert.ok(old.every(image => image.onload === null && image.onerror === null));
+  const retainedRequests = h.requests.slice(after);
+  assert.ok(retainedRequests.every(image => image.src !== visual.src));
+  await finish(retainedRequests, h.props); h.render(); assert.equal(h.status(), "ready");
+  assert.equal(m.feralBackpackSelectedV253(appearance), true, "loading and removal do not mutate the previous selection");
   h.unmount();
 });
 

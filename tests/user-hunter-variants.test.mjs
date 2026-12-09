@@ -63,6 +63,7 @@ const bundle = await build({
     export { markVisionImageImmutable } from "./app/game/visionCanvas.ts";
     export { userHunterSlotVisionV269, withHunterVisionPartV269 } from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
+    export * from "./app/game/hunterFeralBackpackV253.ts";
     export { hunterWristbladeRegistrationMatrix } from "./app/game/hunterVisuals.ts";
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { default as HomeworldModularHunter } from "./app/game/HomeworldModularHunter.tsx";

@@ -107,6 +107,9 @@ export function applyPhgBodyReferenceV177(appearance: HunterAppearance, id: stri
     bodyMorphId: reference.closestRuntimeMorph, phgBodyReferenceIdV177: reference.id };
   // The chosen PHG identity replaces a previously selected film / figure profile.
   delete next.morphologyProfileIdV185;
+  // An explicit valid native reference must actually replace the modular body
+  // that would otherwise hide its rig and invalidate the reference on reload.
+  delete next.userVariant;
   // Keep the draft and persisted appearance on the same supported anatomy.
   if (next.bodyBuildIdV180 && !hunterBuildAllowedV180(next.bodyMorphId, next.bodyBuildIdV180)) {
     delete next.bodyBuildIdV180;

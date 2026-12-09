@@ -1,0 +1,16 @@
+✔ the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed (361.716749ms)
+ℹ 24 actual renderer cases; other-weapon matrices match the same actor without the sword
+✔ Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack (694.325841ms)
+ℹ 24 actual Hunt/DOM/traversal combinations, source-accurate image dimensions and actor alpha
+✔ switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy (97.124651ms)
+✔ the actual loader adds only the calibrated sheath for its carried model and deduplicates retained images (0.856257ms)
+✔ production DOM and traversal layers keep the same secondary sword without suppressing another hand model (165.816915ms)
+✔ a valid owned two-weapon campaign keeps its active rifle and Golden selection through actual normalization (12.861249ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5406.357332

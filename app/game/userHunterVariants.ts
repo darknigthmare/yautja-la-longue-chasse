@@ -1,8 +1,10 @@
 import manifest from "./data/userHunterVariants.json";
+import feralBackpackSpecV253 from "./data/feralBackpackV253.json";
 import { HUNTER_RIG_BIND_POINTS, HUNTER_RIG_BONE_ORDER, multiplyAffine, transformPoint, relativeBoneMatrix, solveHunterRig,
   type AffineMatrix, type HunterRigBoneId, type HunterRigFrame } from "./hunterRig";
 import type { HunterAppearance } from "./types";
 import { normalizeHexV146 } from "./hunterPiecesV146.ts";
+import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { fitUserHunterForeignPartV251 } from "./userHunterPartFitV251";
 
 /** Each anatomy segment stays present. Equipment can be replaced or removed independently. */
@@ -278,12 +280,12 @@ export function selectUserHunterVariant(appearance: HunterAppearance, variantId:
   if (variantId === null) {
     const next = { ...appearance };
     delete next.userVariant;
-    return next;
+    return reconcileHunterBodyIdentityV253(next, null);
   }
   if (!userHunterVariantById(variantId)) return appearance;
   const slotColors = normalizeUserHunterSlotColors(appearance.userVariant?.slotColors);
-  return { ...appearance, presetId: "custom", userVariant: { variantId, partOverrides: {},
-    ...(Object.keys(slotColors).length ? { slotColors } : {}) } };
+  return reconcileHunterBodyIdentityV253({ ...appearance, presetId: "custom", userVariant: { variantId, partOverrides: {},
+    ...(Object.keys(slotColors).length ? { slotColors } : {}) } }, variantId);
 }
 /** Colours follow the slot across part changes, without touching its shape or equipment selection. */
 export function selectUserHunterSlotColors(appearance: HunterAppearance, key: UserHunterSlot,
@@ -312,7 +314,16 @@ export function selectUserHunterPart(appearance: HunterAppearance, key: UserHunt
   const overrides = { ...selected.partOverrides };
   if (partId === undefined) delete overrides[key];
   else overrides[key] = partId;
-  return { ...appearance, presetId: "custom", userVariant: normalizeUserHunterVariant({ ...selected, partOverrides: overrides }) };
+  const next: HunterAppearance = { ...appearance, presetId: "custom", userVariant: normalizeUserHunterVariant({ ...selected, partOverrides: overrides }) };
+  // An explicit valid backpack choice takes over this slot from the separate
+  // Feral accessory. Other official references and stored part choices survive.
+  if (key === "backpack" && next.officialSelectionsV181?.dos === feralBackpackSpecV253.referenceId) {
+    const official = { ...next.officialSelectionsV181 };
+    delete official.dos;
+    if (Object.keys(official).length) next.officialSelectionsV181 = official;
+    else delete next.officialSelectionsV181;
+  }
+  return next;
 }
 
 /** Both renderers consume this same ordered selection; removing the mask never removes the head. */

@@ -74,9 +74,9 @@ test('the actual producer wrapper dependencies are declared while admission outp
   assert.ok(inputs.every(file => !file.startsWith('docs/qa/current-integration-20261208/')));
 });
 
-test('only the dedicated qualification branch or explicit dispatch disables admission and browser jobs', async () => {
+test('only the two exact qualification branches or explicit dispatch disable admission and browser jobs', async () => {
   const workflow = await readFile(path.join(root, '.github/workflows/assets-raccords-20261120.yml'), 'utf8');
-  assert.match(workflow, /push:\n    branches: \[qualification\/runtime-candidate-20261208\]/);
+  assert.match(workflow, /push:\n    branches: \[qualification\/runtime-candidate-20261208, qualification\/runtime-candidate-20261209-consolidation-25\]/);
   const candidate = workflow.match(/^  RUNTIME_CANDIDATE_ONLY: (\$\{\{.*\}\})$/m)?.[1];
   const verify = workflow.match(/^  verify:\n    if: (\$\{\{.*\}\})$/m)?.[1];
   const admission = workflow.match(/name: Require the committed current inventory to match the official generator\n        if: (\$\{\{.*\}\})\n        run: ([^\n]+)/)?.slice(1);
@@ -85,10 +85,15 @@ test('only the dedicated qualification branch or explicit dispatch disables admi
   const evaluate = (expression, scope) => runInNewContext(expression.slice(3, -2), scope);
   for (const [event_name, ref, candidate_only, generationOnly] of [
     ['push', 'refs/heads/qualification/runtime-candidate-20261208', false, true],
+    ['push', 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25', false, true],
+    ['push', 'refs/heads/qualification/runtime-candidate-unlisted', true, false],
+    ['push', 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25-extra', true, false],
     ['push', 'refs/heads/main', true, false],
     ['pull_request', 'refs/pull/291/merge', true, false],
+    ['pull_request', 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25', true, false],
     ['workflow_dispatch', 'refs/heads/qualification/runtime-candidate-20261208', true, true],
     ['workflow_dispatch', 'refs/heads/qualification/runtime-candidate-20261208', false, false],
+    ['workflow_dispatch', 'refs/heads/qualification/runtime-candidate-20261209-consolidation-25', false, false],
   ]) {
     const scope = {github: {event_name, ref}, inputs: {candidate_only}, cancelled: () => false};
     assert.equal(evaluate(candidate, scope), generationOnly);

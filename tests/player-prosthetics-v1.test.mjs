@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   emptyPlayerProstheticsV1, inspectPlayerProstheticsV1, normalizePlayerProstheticsV1,
   transactPlayerProstheticsV1, recordPlayerSevereInjuryV1, playerTraumaFromFailedHuntV1,
-  playerProstheticsEffectsV1, playerProstheticsSavePatchV1, quotePlayerProsthesisV1,
+  playerProstheticsCareSlotV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, quotePlayerProsthesisV1,
 } from "../app/game/systems/playerProstheticsV1.ts";
 
 const owner = "2026-12-08T10:00:00.000Z";
@@ -149,6 +149,35 @@ test("failed-hunt bridge requires failure plus spent second wind and never inven
   assert.equal(playerTraumaFromFailedHuntV1({ ...result, outcome: "success" }, "a"), null);
   assert.equal(playerTraumaFromFailedHuntV1({ ...result, secondWindUsed: false }, "a"), null);
   assert.equal(playerTraumaFromFailedHuntV1(result, "a", true), null);
+});
+
+test("workshop triage directs care to a fresh reserve trauma without rewriting recovery or clinical history", () => {
+  const severe = act(null, { action: "set-mode", mode: "severe" }).state;
+  const missing = wound(severe, { slot: "right-arm", severity: "severed" });
+  const stabilized = act(missing, { action: "stabilize", slot: "right-arm" }).state;
+  const returned = wound(stabilized, { id: "reserve-trauma", sessionId: "reserve-2", missionId: "reserve:desert",
+    slot: "torso", source: "severe-incapacitation" });
+  const serialized = JSON.stringify(returned);
+  assert.equal(playerProstheticsCareSlotV1(returned, owner), "torso");
+  assert.equal(JSON.stringify(returned), serialized, "opening a diagnosis must not change the medical dossier");
+  assert.equal(playerProstheticsEffectsV1(returned).moveSpeedMultiplier, .97, "triage preserves the existing V1 recovery multiplier");
+  const restored = act(returned, { action: "restore", slot: "torso" }, { clanMarks: 0 });
+  assert.equal(restored.ok, true);
+  assert.equal(restored.clanMarks, 0);
+  assert.equal(playerProstheticsCareSlotV1(JSON.parse(JSON.stringify(restored.state)), owner), "right-arm");
+  const reconstructed = act(restored.state, { action: "restore", slot: "right-arm" }, { clanMarks: 0 });
+  assert.equal(reconstructed.ok, true);
+  assert.equal(reconstructed.state.limbs["right-arm"].condition, "missing");
+  assert.equal(playerProstheticsCareSlotV1(reconstructed.state, owner), null, "a functioning reconstruction needs no new operation");
+  assert.equal(reconstructed.state.traumas.length, returned.traumas.length);
+});
+
+test("triage never invents wounds for legacy, foreign or unsupported dossiers", () => {
+  const injured = wound(null, { slot: "torso" });
+  assert.equal(playerProstheticsCareSlotV1(undefined, owner), null);
+  assert.equal(playerProstheticsCareSlotV1(injured, at), null);
+  assert.equal(playerProstheticsCareSlotV1({ ...injured, version: 2 }, owner), null);
+  assert.equal(playerProstheticsCareSlotV1({ ...injured, revision: NaN }, owner), null);
 });
 
 test("future, malformed and foreign dossiers reject writes rather than overwriting recoverable data", () => {

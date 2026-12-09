@@ -1,6 +1,7 @@
 /** Source-pixel driver stations. Does not change catalogue eligibility or ownership. */
 import previous from './data/homeworldTraversalProfilesV251.json';
 import additions from './data/homeworldTraversalProfilesV252.json';
+import occupiedSeats from './data/homeworldTraversalProfilesV253.json';
 
 type Point = { x: number; y: number };
 export interface TraversalProfileArtV252 {
@@ -19,7 +20,7 @@ export interface TraversalProfileArtV252 {
 }
 
 const profiles = new Map<string, TraversalProfileArtV252>();
-for (const source of [...previous.profiles, ...additions.profiles]) {
+for (const source of [...previous.profiles, ...additions.profiles, ...occupiedSeats.profiles]) {
   const point = ([x, y]: readonly number[]): Point => ({ x: x / source.sourceDimensions[0], y: y / source.sourceDimensions[1] });
   profiles.set(`${source.kind}:${source.id}`, {
     src: source.src, mode: 'profile', width: source.width, height: 110,

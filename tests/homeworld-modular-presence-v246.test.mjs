@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { homeworldRigMotionV1, homeworldIdleBreathV1 } from "../app/game/homeworldRigMotionV1.ts";
-import { hunterWorldMorphologyV1, scaleHunterGroundPlacementV1, HUNTER_WORLD_STATURE_V1 } from "../app/game/hunterWorldMorphologyV1.ts";
 import { solveHunterRig, relativeBoneMatrix } from "../app/game/hunterRig.ts";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const bind = solveHunterRig({ pose: "idle", phase: 0, facing: 1 });
 const qa = homeworldSceneSsrV78();
+// V253 reads the installed modular-body catalog (JSON and TS imports).
+// Use the existing source loader, as the rendered scene below already does.
+const { hunterWorldMorphologyV1, scaleHunterGroundPlacementV1, HUNTER_WORLD_STATURE_V1 } =
+  qa.load("app/game/hunterWorldMorphologyV1.ts");
 const appearance = { presetId: "custom", bodyMorphId: "classic", dreadStyleId: "classic", skinId: "ochre-mottle",
   dreadTintId: "obsidian", biomaskId: null, armorStyleId: "classic", armorTintId: "bronze", trophyAdornmentId: "none" };
 

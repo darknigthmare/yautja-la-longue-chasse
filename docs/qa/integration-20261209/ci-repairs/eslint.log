@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+/workspace/scratch/54049391b320/yautja/scripts/qa-hunter-color-library.mjs
+  96:11  warning  'chromaticsV113' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  96:27  warning  'piecesV146' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  96:39  warning  'presetId' is assigned a value but never used        @typescript-eslint/no-unused-vars
+
+✖ 3 problems (0 errors, 3 warnings)
+

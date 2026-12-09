@@ -1,6 +1,8 @@
 import { reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
 import { updateReserveHuntHabitatPlayerV1, recordReserveHuntHabitatMotionV1, reserveHuntHabitatValidV1, reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, type ReserveHuntHabitatStateV1 } from './reserveHuntHabitatV1';
 import { updateReserveHuntCanopyPlayerV1, reserveHuntCanopyBusyV1, reserveHuntCanopyValidV1, type ReserveHuntCanopyStateV1 } from './reserveHuntCanopyV1';
+import { reserveHuntRescueIntentV1, updateReserveHuntRescueV1, reserveHuntRescueValidV1, reserveHuntSupportEvacuatingV1,
+  RESERVE_SUPPORT_RESCUE_RULES_V1, type ReserveHuntRescueStateV1 } from './reserveHuntRescueV1';
 import { reserveHuntTacticalContactsV1, reserveHuntArrivalProtectedV1, recordReserveHuntTacticalStimuliV1, stepReserveHuntTacticsV1, observeReserveHuntTacticsV1, reserveHuntKnownTrailV1, reserveHuntTacticsValidV1, type ReserveHuntTacticsStateV1 } from './reserveHuntTacticsV1';
 import { reserveHuntFieldValidV1, reserveHuntInputValidV1, type ReserveHuntFieldV1, type ReserveHuntInputV1, type ReserveFieldPreyV1, type ReserveFieldSupportV1 } from './reserveHuntSimulationV1';
 import {
@@ -41,6 +43,8 @@ export interface ReserveHybridStateV2 {
   habitat?: ReserveHuntHabitatStateV1;
   /** Habitat-v2 encounter extension; habitat-v1 remains byte-compatible. */
   canopy?: ReserveHuntCanopyStateV1;
+  /** Support rescue is separately frozen at launch; historic returns stay exact. */
+  rescue?: ReserveHuntRescueStateV1;
 }
 
 export const RESERVE_HYBRID_PHYSICS_V2 = {
@@ -380,7 +384,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
   const h = field.hybrid!, p = field.player, state = h.player;
   const canopyBusy = reserveHuntCanopyBusyV1(field);
   const scene = reserveHuntSceneV2(field.worldId, h.sceneId)!, world = reserveHuntWorldV2(field.worldId)!;
-  const mount = field.supports.find(actor => actor.kind === 'mount' && actor.status === 'active');
+  const mount = field.supports.find(actor => actor.kind === 'mount' && actor.status === 'active' && !reserveHuntSupportEvacuatingV1(field, actor.id));
   if (!mount || h.actors[mount.id].sceneId !== h.sceneId) p.mounted = false;
   if (p.cooldown > 0) p.cooldown -= 1;
   if (field.tick > h.comboUntil) h.combo = 0;
@@ -427,10 +431,11 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
     }
     const transitioning = h.transition && field.tick - h.transition.tick < RESERVE_HYBRID_PHYSICS_V2.transitionTicks;
     if (!transitioning) {
-      const priorityCapture = !!input.capture && field.prey.some(prey => reserveHuntCanCaptureV2(field, prey.id));
-      const priorityReturn = !!input.extract && h.sceneId === world.extraction.sceneId && distance(p, world.extraction) <= world.extraction.radius && state.grounded && state.z < 1;
+      const rescueIntent = reserveHuntRescueIntentV1(field, input);
+      const priorityCapture = !rescueIntent && !!input.capture && field.prey.some(prey => reserveHuntCanCaptureV2(field, prey.id));
+      const priorityReturn = !rescueIntent && !!input.extract && h.sceneId === world.extraction.sceneId && distance(p, world.extraction) <= world.extraction.radius && state.grounded && state.z < 1;
       const canopyMotion = updateReserveHuntCanopyPlayerV1(field, input, { stun: (prey, amount) => stun(field, prey, amount), damage: (prey, amount) => damageActor(field, prey, amount) });
-      const habitatMotion = canopyMotion || updateReserveHuntHabitatPlayerV1(field, input, !priorityCapture && !priorityReturn);
+      const habitatMotion = canopyMotion || updateReserveHuntHabitatPlayerV1(field, input, !priorityCapture && !priorityReturn && !rescueIntent);
       if (!habitatMotion) {
         const sx = input.move ?? 0, sy = scene.mode === 'side' ? 0 : input.moveY ?? 0;
         let dx: number = sx, dy: number = sy;
@@ -460,9 +465,9 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
       }
       if (canopyMotion) applyHazard(field, p, state, true);
       const dodging = h.dodgeUntil > field.tick, traversing = !!h.habitat?.actors.player.traversal || reserveHuntCanopyBusyV1(field);
-      const captureIntent = !traversing && !!input.capture && field.prey.some(prey => reserveHuntCanCaptureV2(field, prey.id));
-      const returnIntent = !traversing && !!input.extract && h.sceneId === world.extraction.sceneId && distance(p, world.extraction) <= world.extraction.radius && state.grounded && (!h.habitat || state.z < 1);
-      if (!habitatMotion && !captureIntent && !returnIntent && input.interact && !state.previousInteract && state.grounded && state.z < 1 && field.tick - state.lastPortalTick >= 24) {
+      const captureIntent = !rescueIntent && !traversing && !!input.capture && field.prey.some(prey => reserveHuntCanCaptureV2(field, prey.id));
+      const returnIntent = !rescueIntent && !traversing && !!input.extract && h.sceneId === world.extraction.sceneId && distance(p, world.extraction) <= world.extraction.radius && state.grounded && (!h.habitat || state.z < 1);
+      if (!rescueIntent && !habitatMotion && !captureIntent && !returnIntent && input.interact && !state.previousInteract && state.grounded && state.z < 1 && field.tick - state.lastPortalTick >= 24) {
         const portal = [...scene.portals].sort((a, b) => distance(a, p) - distance(b, p))[0];
         if (portal && distance(portal, p) <= portal.radius) {
           if (p.mounted && portal.clearance === 'footOnly') field.lastEvent = 'Passage étroit. Descends de la monture : elle prendra le circuit large pour te rejoindre.';
@@ -508,7 +513,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
         }
       }
       for (const prey of field.prey) {
-        if (!traversing && input.capture && reserveHuntCanCaptureV2(field, prey.id)) {
+        if (!rescueIntent && !traversing && input.capture && reserveHuntCanCaptureV2(field, prey.id)) {
           prey.captureTicks += 1;
           if (prey.captureTicks >= 45) { prey.status = 'captured'; field.lastEvent = `${reservePreyLabelV1(prey.definitionId, prey.id)} sécurisé vivant. Le caisson sera transféré après ton retour.`; }
         } else if (prey.status !== 'captured') prey.captureTicks = 0;
@@ -600,7 +605,8 @@ function updateSupports(field: ReserveHuntFieldV1): void {
     if (actor.status === 'down') { physics(actor, state, reserveHuntSceneV2(field.worldId, state.sceneId)!); continue; }
     if (actor.status !== 'active' || p.mounted && actor.kind === 'mount') continue;
     const scene = reserveHuntSceneV2(field.worldId, state.sceneId)!;
-    const retreat = field.phase === 'extraction';
+    const evacuating = reserveHuntSupportEvacuatingV1(field, actor.id);
+    const retreat = field.phase === 'extraction' || evacuating;
     const threats = field.prey.filter(prey => prey.status === 'active' && h.actors[prey.id].sceneId === state.sceneId && distance(prey, actor) <= (h.order === 'track' ? 700 : 250)
       && lineClear(scene, actor, prey, 4) && (actor.kind === 'hound' && distance(prey, actor) <= 190 || reserveHuntHabitatCanSeeV1(field, actor, state.z, prey.id))).sort((a, b) => distance(a, actor) - distance(b, actor));
     const threat = threats[0];
@@ -621,13 +627,16 @@ function updateSupports(field: ReserveHuntFieldV1): void {
     }
     if (actor.kind === 'mount') goal = mountedGoal(field, goal);
     if (goal.sceneId !== state.sceneId || distance(actor, goal) > (retreat ? 22 : 42)) {
-      navigate(field, actor, state, goal, actor.kind === 'hound' ? 235 : actor.kind === 'mount' ? 260 : 205, actor.kind === 'mount');
+      const speed = (actor.kind === 'hound' ? 235 : actor.kind === 'mount' ? 260 : 205) * (evacuating ? RESERVE_SUPPORT_RESCUE_RULES_V1.retreatSpeed : 1);
+      navigate(field, actor, state, goal, speed, actor.kind === 'mount');
     }
     const currentScene = reserveHuntSceneV2(field.worldId, state.sceneId)!;
     physics(actor, state, currentScene); applyHazard(field, actor, state);
     if (!actor.hp) { actor.status = 'down'; continue; }
     if (retreat && state.sceneId === world.extraction.sceneId && distance(actor, world.extraction) <= world.extraction.radius && state.grounded) {
-      actor.status = 'extracted'; state.z = 0; continue;
+      actor.status = 'extracted'; state.z = 0;
+      if (evacuating) field.lastEvent = `${actor.name} a rejoint la navette. Les soins complets attendent le retour.`;
+      continue;
     }
     if (!retreat && threat && actor.kind !== 'mount' && h.actors[threat.id].sceneId === state.sceneId && actor.cooldown === 0
       && reserveHybridCanHitV2(currentScene, actor, state.z, threat, h.actors[threat.id].z, actor.kind === 'hound' ? 65 : 85)) {
@@ -642,6 +651,7 @@ function updateSupports(field: ReserveHuntFieldV1): void {
 export function stepReserveHuntFieldV2(previous: ReserveHuntFieldV1, input: ReserveHuntInputV1 = {}): ReserveHuntFieldV1 {
   if (!reserveHuntInputValidV1(input)) throw new TypeError('Commandes de terrain invalides.');
   if (input.dive !== undefined && !previous.hybrid?.canopy) throw new TypeError('Cette sortie ne possède pas les règles d’embuscade.');
+  if (input.rescue !== undefined && !previous.hybrid?.rescue) throw new TypeError('Cette sortie ne possède pas les règles de secours du groupe.');
   if (!previous.hybrid) throw new TypeError('Terrain hybride absent.');
   if (previous.phase === 'returned' || previous.phase === 'incapacitated') return previous;
   const field = structuredClone(previous);
@@ -651,6 +661,7 @@ export function stepReserveHuntFieldV2(previous: ReserveHuntFieldV1, input: Rese
   if (field.hybrid!.habitat) recordReserveHuntHabitatMotionV1(field, previous);
   updatePrey(field);
   updateSupports(field);
+  updateReserveHuntRescueV1(field, previous, input);
   if (field.hybrid!.habitat) recordReserveHuntHabitatMotionV1(field, previous);
   addTracks(field);
   if (field.hybrid!.tactics) { recordReserveHuntTacticalStimuliV1(field, previous); observeReserveHuntTacticsV1(field); }
@@ -696,7 +707,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   const f = value as unknown as ReserveHuntFieldV1, h = value.hybrid;
   const world = reserveHuntWorldV2(f.worldId), scene = reserveHuntSceneV2(f.worldId, h.sceneId);
   if (!world || !scene || !integer(f.tick, 0, 10_000_000) || !exact(h, ['version', 'sceneId', 'player', 'actors', 'visitedSceneIds', 'transition', 'order', 'holdPosition', 'scanUntil', 'scanCooldownUntil',
-    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks', ...(Object.hasOwn(h, 'tactics') ? ['tactics'] : []), ...(Object.hasOwn(h, 'habitat') ? ['habitat'] : []), ...(Object.hasOwn(h, 'canopy') ? ['canopy'] : [])]) || h.version !== 2
+    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks', ...(Object.hasOwn(h, 'tactics') ? ['tactics'] : []), ...(Object.hasOwn(h, 'habitat') ? ['habitat'] : []), ...(Object.hasOwn(h, 'canopy') ? ['canopy'] : []), ...(Object.hasOwn(h, 'rescue') ? ['rescue'] : [])]) || h.version !== 2
     || !motionValid(h.player, f, true) || h.player.sceneId !== h.sceneId || !record(h.actors)
     || !number(f.player.x, 18, scene.width - 18) || !number(f.player.y, 18, scene.height - 18)
     || scene.mode === 'side' && f.player.y !== scene.height / 2
@@ -741,6 +752,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   if (Object.hasOwn(h, 'tactics') && !reserveHuntTacticsValidV1(f, h.tactics)) return false;
   if (Object.hasOwn(h, 'habitat') && !reserveHuntHabitatValidV1(f, h.habitat)) return false;
   if (Object.hasOwn(h, 'canopy') && !reserveHuntCanopyValidV1(f, h.canopy)) return false;
+  if (Object.hasOwn(h, 'rescue') && !reserveHuntRescueValidV1(f, h.rescue)) return false;
   const legacy: ReserveHuntFieldV1 = { ...f, player: { ...f.player, x: 120, y: 438 },
     prey: f.prey.map(prey => ({ ...prey, x: 120, y: 438 })), supports: f.supports.map(actor => ({ ...actor, x: 120, y: 438 })) };
   delete legacy.hybrid;

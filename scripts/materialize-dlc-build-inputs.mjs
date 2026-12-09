@@ -22,12 +22,17 @@ export const BADLANDS_BUILD_INPUTS_20261209 = Object.freeze([
   "dlc/predator-badlands/v0.2.0/styles/badlands.css",
   ...["build.py", "index.template.html", "sprites.css", "codex.css", "sprites.json", "sprites.webp",
     "supplement.json", "supplement.webp", "new-sprites.json", "new-backdrops.json",
+    "screen-sprites-20261209.json", "screen-backdrops-20261209.json",
     "expedition-data.js", "hunt-kit.js", "expedition.js", "codex-data.js", "field-renderer.js",
     "roles.js", "browser.js", "backdrops", "sprite-sheets"].map(file => "dlc/predator-badlands/runtime/" + file),
 ]);
 export const BADLANDS_PUBLIC_INPUTS_20261209 = Object.freeze([
   "public/game/dlc/predator-badlands/index.html",
   "public/game/badlands-codex-20261209/amber-cave.png",
+]);
+export const BADLANDS_SCREEN_PRODUCER_INPUTS_20261209 = Object.freeze([
+  "scripts/build-badlands-screen-assets.mjs",
+  "art-source/predator-badlands/screen-20261209/generation.json",
 ]);
 const git = (root, args) => execFileSync("git", args, { cwd: root, maxBuffer: 32 * 1024 * 1024 });
 const hash = (algorithm, bytes) => createHash(algorithm).update(bytes).digest("hex");
@@ -64,9 +69,20 @@ export function planDlcBuildInputs(root = projectRoot) {
   }
   for (const input of preyInputs) add(input);
   for (const input of BADLANDS_BUILD_INPUTS_20261209) add(input);
-  // The catalogue still cannot select arbitrary public paths. These two native
+  // The catalogue still cannot select arbitrary public paths. These native
   // delivery files are explicit, regular Git blobs verified like every DLC input.
   for (const file of BADLANDS_PUBLIC_INPUTS_20261209) addTrackedFile(file);
+  for (const file of BADLANDS_SCREEN_PRODUCER_INPUTS_20261209) addTrackedFile(file);
+  // The screen exporter reads this source declaration, not its derived runtime
+  // manifests. Restore only its named PNG masters in the versioned art folder.
+  // Reading from HEAD keeps an edited local declaration from widening the plan.
+  const screenSource = JSON.parse(git(root, ["show", sourceCommit + ":" + BADLANDS_SCREEN_PRODUCER_INPUTS_20261209[1]]));
+  assert.ok(Array.isArray(screenSource.assets), "Badlands screen asset declaration is required");
+  for (const asset of screenSource.assets) {
+    assert.ok(typeof asset?.path === "string" && /^\/game\/badlands-screen-20261209\/[a-z0-9]+(?:-[a-z0-9]+)*\.png$/.test(asset.path),
+      "Badlands screen master must stay in its versioned PNG folder: " + asset?.path);
+    addTrackedFile("public" + asset.path);
+  }
   for (const pack of catalogue) {
     const rootPath = local(pack.sourceRoot);
     add(rootPath + "/" + local(pack.entry));

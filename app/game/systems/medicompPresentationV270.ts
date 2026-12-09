@@ -3,6 +3,8 @@ import {
   type HunterRigFrame, type HunterRigInput, type RigPoint,
 } from '../hunterRig.ts';
 import { CANOPY_BACK_HAND_GRIP_V112 } from './canopyGripPresentationV112.ts';
+import { withHunterVisionPartV269 } from '../hunterVisionV269.ts';
+import { withVisionSignature } from '../visionCanvas.ts';
 
 /** Existing gameplay durations. The sub-phases below are an authored adaptation,
  * not a claim that the 1987 shot lasts 1.9 seconds. */
@@ -174,48 +176,60 @@ export function drawMedicompV270(
   if (treatment.settle <= 0) return;
   const kit = medicompKitAnchorV270(frame), wound = medicompWoundAnchorV270(frame);
   const scale = Math.hypot(frame.bones.root.a, frame.bones.root.b);
-  context.save(); context.globalAlpha *= treatment.settle;
-  context.translate(kit.x, kit.y); context.scale(frame.facing * scale, scale);
-  // Body, hinge, opening lid and actual sliding tray use independent transforms.
-  context.lineWidth = 2; context.strokeStyle = '#b7b1a3'; context.fillStyle = '#373b36';
-  context.beginPath(); context.roundRect(-26, -8, 52, 23, 3); context.fill(); context.stroke();
-  context.fillStyle = '#101b14'; context.fillRect(-21, -6, 42, 14);
-  context.save(); context.translate(-26, -8); context.rotate(-treatment.kitOpen * 1.12);
-  context.fillStyle = '#4c4a3e'; context.fillRect(0, -6, 51, 6); context.strokeRect(0, -6, 51, 6);
-  context.strokeStyle = '#c9c1a8'; context.beginPath(); context.moveTo(6, -4); context.lineTo(45, -4); context.stroke(); context.restore();
-  context.fillStyle = '#54574c'; context.strokeStyle = '#c9c1a8';
-  context.fillRect(-21 + treatment.drawer * 22, 6, 40, 8); context.strokeRect(-21 + treatment.drawer * 22, 6, 40, 8);
-  context.fillStyle = '#b5c775';
-  for (let i = 0; i < 3; i++) context.fillRect(-16 + i * 10 + treatment.drawer * 22, 8, 5, 3);
-  context.restore();
+  // Both pieces are mechanical. Reuse the carried-metal signatures instead of
+  // inheriting the warm skin and technology signal of the surrounding hunter.
+  withHunterVisionPartV269(context, 'armor', () => {
+    context.save(); context.globalAlpha *= treatment.settle;
+    context.translate(kit.x, kit.y); context.scale(frame.facing * scale, scale);
+    // Body, hinge, opening lid and actual sliding tray use independent transforms.
+    context.lineWidth = 2; context.strokeStyle = '#b7b1a3'; context.fillStyle = '#373b36';
+    context.beginPath(); context.roundRect(-26, -8, 52, 23, 3); context.fill(); context.stroke();
+    context.fillStyle = '#101b14'; context.fillRect(-21, -6, 42, 14);
+    context.save(); context.translate(-26, -8); context.rotate(-treatment.kitOpen * 1.12);
+    context.fillStyle = '#4c4a3e'; context.fillRect(0, -6, 51, 6); context.strokeRect(0, -6, 51, 6);
+    context.strokeStyle = '#c9c1a8'; context.beginPath(); context.moveTo(6, -4); context.lineTo(45, -4); context.stroke(); context.restore();
+    context.fillStyle = '#54574c'; context.strokeStyle = '#c9c1a8';
+    context.fillRect(-21 + treatment.drawer * 22, 6, 40, 8); context.strokeRect(-21 + treatment.drawer * 22, 6, 40, 8);
+    context.fillStyle = '#b5c775';
+    for (let i = 0; i < 3; i++) context.fillRect(-16 + i * 10 + treatment.drawer * 22, 8, 5, 3);
+    context.restore();
+  });
 
   const hand = frame.anchors.handGrip, direction = Math.atan2(wound.y - hand.y, wound.x - hand.x);
   // Tool follows the actual grip. It never stretches to disguise a distant hand.
-  context.save(); context.globalAlpha *= treatment.settle * treatment.toolVisibility;
-  context.translate(hand.x, hand.y); context.rotate(direction); context.scale(scale, scale);
-  context.strokeStyle = '#d1d1b5'; context.fillStyle = '#555b47'; context.lineWidth = 2.4;
-  context.beginPath(); context.ellipse(-4, 0, 7, 4, 0, 0, Math.PI * 2); context.fill(); context.stroke();
-  const gap = 2.2 + (1 - treatment.toolClosure) * 4;
-  for (const side of [-1, 1]) {
-    context.beginPath(); context.moveTo(-2, side * 3); context.lineTo(10, side * gap);
-    context.lineTo(20, side * gap * .5); context.lineTo(23, side * 1.2); context.stroke();
-  }
-  context.strokeStyle = '#baaa72'; context.lineWidth = 1.4;
-  context.beginPath(); context.moveTo(2, -3); context.lineTo(4, 2); context.lineTo(6, -2); context.lineTo(8, 3); context.stroke();
-  for (let i = 0; i < 4; i++) { context.beginPath(); context.moveTo(8 + i * 2.2, 1); context.lineTo(9 + i * 2.2, 3); context.stroke(); }
-  context.restore();
+  withHunterVisionPartV269(context, 'blade', () => {
+    context.save(); context.globalAlpha *= treatment.settle * treatment.toolVisibility;
+    context.translate(hand.x, hand.y); context.rotate(direction); context.scale(scale, scale);
+    context.strokeStyle = '#d1d1b5'; context.fillStyle = '#555b47'; context.lineWidth = 2.4;
+    context.beginPath(); context.ellipse(-4, 0, 7, 4, 0, 0, Math.PI * 2); context.fill(); context.stroke();
+    const gap = 2.2 + (1 - treatment.toolClosure) * 4;
+    for (const side of [-1, 1]) {
+      context.beginPath(); context.moveTo(-2, side * 3); context.lineTo(10, side * gap);
+      context.lineTo(20, side * gap * .5); context.lineTo(23, side * 1.2); context.stroke();
+    }
+    context.strokeStyle = '#baaa72'; context.lineWidth = 1.4;
+    context.beginPath(); context.moveTo(2, -3); context.lineTo(4, 2); context.lineTo(6, -2); context.lineTo(8, 3); context.stroke();
+    for (let i = 0; i < 4; i++) { context.beginPath(); context.moveTo(8 + i * 2.2, 1); context.lineTo(9 + i * 2.2, 3); context.stroke(); }
+    context.restore();
+  });
 
   if (treatment.contact > 0) {
     context.save(); context.globalAlpha *= treatment.contact;
     context.translate(wound.x, wound.y); context.scale(scale, scale);
-    context.strokeStyle = '#a0b3a5'; context.lineWidth = 2;
-    context.beginPath(); context.moveTo(-3, -6); context.lineTo(3, 5); context.stroke();
+    withHunterVisionPartV269(context, 'skin', () => {
+      context.strokeStyle = '#a0b3a5'; context.lineWidth = 2;
+      context.beginPath(); context.moveTo(-3, -6); context.lineTo(3, 5); context.stroke();
+    });
     if (options.blood !== false) {
-      // Low-volume fluorescent residue at treatment contact, not healing damage.
-      context.globalAlpha *= .75 * (1 - treatment.toolClosure * .35);
-      context.fillStyle = '#bcff36'; context.shadowColor = '#8aff26'; context.shadowBlur = 7 * scale;
-      context.beginPath(); context.ellipse(-2, 1, 2.7, 4.5, -.4, 0, Math.PI * 2); context.fill();
-      context.shadowBlur = 0;
+      // Fresh fluid has the same signature as the scene's emitted blood. Its
+      // visible glow does not turn it into powered Yautja equipment.
+      withVisionSignature(context, { material: 'water', heat: .72, electrical: 0, predtech: 0 }, () => {
+        // Low-volume fluorescent residue at treatment contact, not healing damage.
+        context.globalAlpha *= .75 * (1 - treatment.toolClosure * .35);
+        context.fillStyle = '#bcff36'; context.shadowColor = '#8aff26'; context.shadowBlur = 7 * scale;
+        context.beginPath(); context.ellipse(-2, 1, 2.7, 4.5, -.4, 0, Math.PI * 2); context.fill();
+        context.shadowBlur = 0;
+      });
     }
     context.restore();
   }

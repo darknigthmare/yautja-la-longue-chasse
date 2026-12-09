@@ -249,7 +249,7 @@ test('un troisième coup au bord d’une branche conserve l’appui du rival et 
 test('le validateur refuse faux appuis, liaisons forgées, coordonnées et échéances impossibles', () => {
   let moving = place(ready(), terrain.trees[0]); moving = step(moving, { interact: true }); moving = step(moving, {}, 10);
   const bad = change => { const candidate = structuredClone(moving); change(candidate); assert.equal(v1.reserveHuntFieldValidV1(candidate), false); };
-  bad(f => { f.hybrid.habitat.version = 2; });
+  bad(f => { f.hybrid.habitat.version = 99; });
   bad(f => { f.hybrid.habitat.actors.ghost = structuredClone(f.hybrid.habitat.actors.player); });
   bad(f => { f.hybrid.habitat.actors.player.traversal.treeId = 'ghost'; });
   bad(f => { f.hybrid.habitat.actors.player.traversal.toPerchId = terrain.perches.at(-1).id; });

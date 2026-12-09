@@ -13,7 +13,7 @@ const { outputFiles } = await build({
 });
 const api = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64"));
 const rows = api.hunterCustomizationCoverageV249();
-const columns = ["slot", "referenceCount", "runtimeModuleCount", "modularReferenceCount", "arsenalReferenceCount", "tintStudyCount", "materialStudyCount", "referenceOnlyCount", "producedStudyCount", "missingArtCount"];
+const columns = ["slot", "referenceCount", "runtimeModuleCount", "modularReferenceCount", "arsenalReferenceCount", "accessoryReferenceCount", "tintStudyCount", "materialStudyCount", "referenceOnlyCount", "producedStudyCount", "missingArtCount"];
 const csv = [columns.join(","), ...rows.map(row => columns.map(key => row[key]).join(","))].join("\n") + "\n";
 const target = new URL("../docs/customisation-yautja-v249-coverage.csv", import.meta.url);
 if (process.argv.includes("--check")) {
@@ -23,5 +23,5 @@ const totals = Object.fromEntries(columns.slice(1).map(key => [key, rows.reduce(
 console.log(JSON.stringify({ slots: rows.length, profiles: api.HUNTER_MORPHOLOGY_PROFILES_V185.length,
   modularVariants: api.USER_HUNTER_VARIANTS.length, modularPartRecords: api.USER_HUNTER_PARTS.length,
   accessoryCollections: api.USER_HUNTER_ACCESSORY_COLLECTIONS.length, totals,
-  note: "Source catalog records; modularReferenceCount and arsenalReferenceCount count exact live links once per source, including multi-part kits or multiple models. producedStudyCount counts only remaining unlinked studies. No human 1:1 validation is inferred. Unlinked art is not proof that no asset exists in another catalog.",
+  note: "Source catalog records; modularReferenceCount, arsenalReferenceCount and accessoryReferenceCount count exact live links once per source, including multi-part kits or multiple models. Accessories retain their own body attachments without becoming weapon models. producedStudyCount counts only remaining unlinked studies. No human 1:1 validation is inferred. Unlinked art is not proof that no asset exists in another catalog.",
 }, null, 2));

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-09",
+  "scope": "Dated revision of the actual XLSX; no native Excel execution.",
+  "source": {
+    "path": "docs/audit-global-20261208/AUDIT_PRIORITES_YAUTJA_REPRISE_20261208.xlsx",
+    "sha256": "ec83aa4a15567e5cd0ca171c1e031d6d4323d874266206d81c13e6ee29fdd878"
+  },
+  "result": {
+    "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+    "sha256": "31ae71be0b43bbc52295a82f9d4842d89e499e1a7a85b5c2b1acdca301c4e82c",
+    "bytes": 25544
+  },
+  "checks": {
+    "sheet_order_preserved": true,
+    "historical_campaign_sheet_values_preserved": true,
+    "campaign_rows_preserved": 68,
+    "formulas_preserved": 4,
+    "formula_caches": {
+      "missions": 68,
+      "connected": 67,
+      "partial": 1,
+      "priorities": 10
+    },
+    "sensitivity": {
+      "computed": {
+        "missions": 68,
+        "connected": 67,
+        "partial": 1,
+        "priorities": 10
+      },
+      "changedCounts": [
+        66,
+        2
+      ],
+      "restored": true,
+      "campaignRowsPreserved": 68,
+      "formulasPreserved": 4,
+      "nativeExcelExecution": false
+    },
+    "historic_native_links_preserved": 52,
+    "new_native_links": 10,
+    "total_native_links": 62,
+    "formula_checker": "passed",
+    "style_checker": "passed",
+    "rendered_and_reviewed": [
+      "Priorités!B2:E19",
+      "Constats!B5:F10",
+      "Sources!B60:G70"
+    ],
+    "native_excel_execution": false
+  },
+  "calculation_settings": {
+    "calcMode": "autoNoTable",
+    "iterate": "1",
+    "iterateCount": "100",
+    "iterateDelta": "0.001"
+  },
+  "historical_workbooks_unmodified": true,
+  "no_new_artistic_certification": true
+}

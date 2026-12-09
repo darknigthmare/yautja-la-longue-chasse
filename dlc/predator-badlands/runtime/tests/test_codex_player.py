@@ -130,6 +130,8 @@ def test_codex_player():
                 check("Expedition starts at coast intro", snap(page)["scene"] == "bl_coast" and snap(page)["phase"] == "intro")
                 page.locator("#confirm").click()
                 page.keyboard.press("1")
+                check("Sword deployment begins with a timed hinge transition", snap(page)["huntKit"]["swordTransition"] is not None)
+                until(page, "s.huntKit.sword === 'deployed' && !s.huntKit.swordTransition")
                 check("Keyboard unfolds actual plasma sword", snap(page)["huntKit"]["sword"] == "deployed")
                 page.keyboard.press("m")
                 check("Scanner yields actual nearby targets", bool(snap(page)["huntKit"]["scan"]["targets"]))
@@ -171,7 +173,7 @@ def test_codex_player():
                 }""")
                 check("Expedition uses the modular unarmed player art", role == "dek_unarmed")
                 page.locator("#confirm").click(); page.keyboard.press("1")
-                until(page, "s.huntKit.events.every(e => s.elapsed - e.time > .5)")
+                until(page, "!s.huntKit.swordTransition && s.huntKit.events.every(e => s.elapsed - e.time > .5)")
                 page.locator("#pause").click(); page.wait_for_timeout(80)
                 visible = snap(page)
                 check("Sword deploys with tunic removed and no transient effects",
@@ -179,7 +181,7 @@ def test_codex_player():
                     not visible["huntKit"]["shield"] and visible["huntKit"]["scan"]["ttl"] == 0)
                 capture_coast_actor(page, "12_unarmed_base_sword_deployed")
                 page.locator("#confirm").click(); page.keyboard.press("1")
-                until(page, "s.huntKit.events.every(e => s.elapsed - e.time > .5)")
+                until(page, "!s.huntKit.swordTransition && s.huntKit.events.every(e => s.elapsed - e.time > .5)")
                 page.locator("#pause").click(); page.wait_for_timeout(80)
                 visible = snap(page)
                 check("Sword folds with tunic removed and no transient effects",
@@ -220,6 +222,62 @@ def test_codex_player():
                   return nodes.length>=98 && nodes.every(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>180));
                 }"""))
                 page.locator("#closeCodex").click()
+
+                load(page, "bl_coast")
+                page.locator("#confirm").click(); walk(page, 330)
+                check("Contextual skiff control appears at the vehicle", page.locator("#vehicleButton").is_visible())
+                page.locator("#vehicleButton").click()
+                check("Pointer control mounts the actual coastal skiff", snap(page)["huntKit"]["skiff"]["mounted"])
+                capture(page, "14_skiff_mounted")
+                route = page.evaluate("BADLANDS_HUNT_KIT.layout(BADLANDS_DEBUG.snapshot()).skiff")
+                stop_x = route["obstacles"][0]["x"] - route["radius"]
+                page.keyboard.down("d")
+                try:
+                    until(page, f"s.huntKit.skiff.x >= {stop_x-.01}", timeout=6000)
+                finally:
+                    page.keyboard.up("d")
+                check("Coastal stratum stops vehicle at its physical radius", abs(snap(page)["huntKit"]["skiff"]["x"]-stop_x)<.001)
+                page.keyboard.press("q")
+                check("Skiff changes to a free parallel route", snap(page)["huntKit"]["skiff"]["depth"] == 2)
+                page.keyboard.down("d")
+                try:
+                    until(page, "s.huntKit.skiff.x >= 1460", timeout=4000)
+                finally:
+                    page.keyboard.up("d")
+                until(page, "s.huntKit.skiff.speed === 0")
+                page.locator("#pause").click()
+                mounted=snap(page);page.wait_for_timeout(250)
+                check("Pause freezes the vehicle and its pilot together", snap(page)==mounted)
+                capture(page, "15_skiff_parallel_route")
+                page.locator("#save").click()
+                load(page)
+                page.locator('[data-resume="expedition"]').click()
+                check("Saved vehicle and mounted pilot restore together", snap(page)["huntKit"]["skiff"]["mounted"] and
+                    snap(page)["huntKit"]["skiff"]["x"]==mounted["huntKit"]["skiff"]["x"] and
+                    snap(page)["player"]["x"]==snap(page)["huntKit"]["skiff"]["x"])
+                page.keyboard.press("y")
+                check("Keyboard dismounts onto a distinct ground position", not snap(page)["huntKit"]["skiff"]["mounted"] and
+                    abs(snap(page)["player"]["x"]-snap(page)["huntKit"]["skiff"]["x"])>=90)
+
+                load(page, "bl_fauna")
+                page.locator("#confirm").click(); lane(page, 2); walk(page, 760)
+                until(page, "s.huntKit.ecology.phase === 'feeding'", timeout=7000)
+                page.locator("#pause").click()
+                check("Predation leaves two live actors and the beetle body", sum(a["alive"] for a in snap(page)["huntKit"]["ecology"]["actors"])==2)
+                capture(page, "16_scorpion_predation")
+                frozen=snap(page);page.wait_for_timeout(250)
+                check("Pause preserves animal positions and attack phase", snap(page)==frozen)
+                page.locator("#confirm").click()
+                until(page, "s.huntKit.ecology.phase === 'complete'", timeout=7000)
+                check("Both witnessed predations are recorded", snap(page)["huntKit"]["ecology"]["observedKills"]==2 and
+                    sum(a["alive"] for a in snap(page)["huntKit"]["ecology"]["actors"])==1)
+                capture(page, "17_lizard_predation")
+                page.keyboard.down("d")
+                try:
+                    until(page, "s.phase === 'outcome'", timeout=5000)
+                finally:
+                    page.keyboard.up("d")
+                check("Fauna objective follows observation and traversal", snap(page)["phase"]=="outcome" and snap(page)["event"]=="food-chain-observed")
 
                 load(page, "bl_cave")
                 page.locator("#confirm").click()
@@ -268,6 +326,9 @@ def test_codex_player():
                 until(page, "s.expedition.arrivalAnnounced === true", timeout=5000)
                 arrival_at = snap(page)["expedition"]["arrivalAt"]
                 check("Cockpit announcement occurs after three simulation seconds", 3 <= arrival_at < 3.1)
+                # Inspect the visible contact after its fade-in, not its first
+                # almost-transparent animation frame.
+                until(page, f"s.elapsed >= {arrival_at + 3}")
                 capture(page, "11_cockpit_arrival")
                 page.locator("#pause").click()
                 frozen = snap(page)
@@ -305,6 +366,7 @@ def test_codex_player():
                 check("390px touch strip scan is functional", snap(page)["huntKit"]["scan"]["ttl"] > 0)
                 page.locator("#touchKit").click()
                 page.locator('[data-kit-action="sword-toggle"]').click()
+                until(page, "s.huntKit.sword === 'deployed' && !s.huntKit.swordTransition")
                 check("390px arsenal button operates sword", snap(page)["huntKit"]["sword"] == "deployed")
                 check("390px page has no horizontal document overflow", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                 capture(page, "07_mobile_coast")

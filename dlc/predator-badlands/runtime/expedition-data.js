@@ -7,11 +7,11 @@
     provenance: 'original-creature-inspired-by-coastal-skeleton'};
   const rows = [
     ['bl_coast', 'Le rivage des anciens', 'Littoral salin · Yautja Prime', 'YAUTJA', 'collect',
-      'Relever les traces du rivage sur les quatre plans, puis rejoindre le passage.',
+      'Relever les traces du rivage sur les quatre plans. Le skiff côtier permet de parcourir les deux plans centraux ; descendre pour examiner les relevés.',
       'Les statues Amengi et le grand squelette rejoignent les relevés du chasseur.', 'prime-coast', []],
-    ['bl_fauna', 'Une proie en cache une autre', 'Strates côtières · Yautja Prime', 'YAUTJA', 'survive',
-      'Observer la chaîne de prédation, puis traverser le rivage jusqu’à l’abri.',
-      'Le scarabée, le scorpion et le lézard ont chacun leur place dans cette chaîne.', 'prime-coast', []],
+    ['bl_fauna', 'Une proie en cache une autre', 'Strates côtières · Yautja Prime', 'YAUTJA', 'observe',
+      'Approcher la faune au troisième plan. Observer les deux prédations, ou scanner leurs traces sur place, puis traverser jusqu’à l’abri.',
+      'Les deux prédations ont été observées ou leurs traces relevées. Le chasseur rejoint l’abri avec son relevé.', 'prime-coast', []],
     ['bl_cave', 'La faille ambrée', 'Caverne cristalline · Yautja Prime', 'YAUTJA', 'interact',
       'Franchir les trois repères. Scanner les cristaux, essayer le grappin et éviter les éclats.',
       'La traversée ouvre un passage vers le lieu d’entraînement.', 'amber-cave', []],

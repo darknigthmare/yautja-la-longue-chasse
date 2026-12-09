@@ -9,7 +9,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createServer} from 'node:http';
 import {fileURLToPath} from 'node:url';
-import {build} from 'esbuild';
+import {build,stop} from 'esbuild';
 import ts from 'typescript';
 import sharp from 'sharp';
 import {chromium} from 'playwright-core';
@@ -17,8 +17,9 @@ import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-2
 const root=fileURLToPath(new URL('../',import.meta.url)),out=path.resolve(root,process.env.YAUTJA_HUNT_LIFECYCLE_OUTPUT??'outputs/qa-hunt-lifecycle-v112');
 await fs.mkdir(out,{recursive:true});
 const native=createPinnedNativePublicServerV94({root});
-function extractCallback(source,name){
- const ast=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let expression;
+const runtimeSourceSha256={};
+function extractCallback(ast,name){
+ let expression;
  const visit=node=>{if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name){
   assert.ok(node.initializer&&ts.isCallExpression(node.initializer),name);expression=node.initializer.arguments[0];
  }ts.forEachChild(node,visit);};visit(ast);
@@ -33,14 +34,17 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const resolveDir=path.join(root,'app/game');
    if(args.path==='hunt-lifecycle-native-v112'){
     let source=await fs.readFile(path.join(resolveDir,'HuntCanvas.tsx'),'utf8');
+    runtimeSourceSha256['app/game/HuntCanvas.tsx']=createHash('sha256').update(source).digest('hex');
     const marker='    const fixedStep = 1 / 60;';
     assert.equal(source.split(marker).length,2,'One production lifecycle instrumentation point');
     source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun});\n'+marker);
     return{loader:'tsx',resolveDir,contents:source+'\nexport const __qaApiV112={makeEnemy,damageEnemy,createDropShipArrival};\n'};
    }
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
+   runtimeSourceSha256['app/game/GameClient.tsx']=createHash('sha256').update(source).digest('hex');
+   const callbackAst=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
    const names=['persistSocialProgress','performConservationActionV112','completeMission'];
-   const declarations=names.map(name=>'const '+name+'='+extractCallback(source,name)+';').join('\n');
+   const declarations=names.map(name=>'const '+name+'='+extractCallback(callbackAst,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
     'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite} from "./save";\n'+
     'import {huntCargoWasExtractedV1} from "./systems/huntRetreatV1";\n'+
@@ -72,7 +76,9 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     declarations+'\nreturn {completeMission,performConservationActionV112,resetSettlement(){missionSettlementRef.current=false;}};\n}'};
   });
  }}]});
+await stop(); // The native compiler is no longer needed while Chromium runs the produced bundle.
 const js=bundle.outputFiles.find(file=>file.path.endsWith('.js')),css=bundle.outputFiles.find(file=>file.path.endsWith('.css'));assert.ok(js);
+const bundleSha256=Object.fromEntries(bundle.outputFiles.map(file=>[path.basename(file.path),createHash('sha256').update(file.contents).digest('hex')]));
 const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chasse V112 : cycle monté</title><link rel="stylesheet" href="/fixture.css"><style>body{margin:0;background:#101916;color:#e3e9df;font:15px system-ui}main>header,main>#lifecycle-status{padding:12px}h1{font-size:20px}canvas{max-width:100%;height:auto}button:focus-visible{outline:3px solid #ffdd88}button{cursor:pointer}</style><body><div id="root"></div><script src="/fixture.js"></script></body></html>';
 let fallbackRequests=0;
 const server=createServer(async(req,res)=>{
@@ -84,14 +90,18 @@ const server=createServer(async(req,res)=>{
   else{fallbackRequests++;res.writeHead(404);res.end();}
  }catch{res.writeHead(404);res.end();}
 });
-let browser;const results=[],errors=[],captures=[];
-const scenario=async(name,fn)=>{try{await fn();results.push({name,status:'PASS'});console.log('PASS '+name);}catch(error){results.push({name,status:'FAIL',error:String(error.stack??error)});console.error('FAIL '+name+': '+error.message);}};
+let browser,page;const results=[],errors=[],captures=[];
+const scenario=async(name,fn)=>{try{await fn();results.push({name,status:'PASS'});console.log('PASS '+name);}catch(error){
+ const observed=await page?.evaluate(()=>({state:window.__huntLifecycleV112?.state?.(),
+  buttons:[...document.querySelectorAll('button')].map(button=>({text:button.textContent,disabled:button.disabled})).slice(0,60)})).catch(failure=>({diagnosticFailure:String(failure)}));
+ results.push({name,status:'FAIL',error:String(error.stack??error),observed});console.error('FAIL '+name+': '+error.message);
+}};
 try{
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const address=server.address();assert.ok(address&&typeof address==='object');
  const executablePath=process.env.CHROMIUM_EXECUTABLE_PATH??process.env.AUDIT_CHROME_EXECUTABLE;
  browser=await chromium.launch(executablePath?{executablePath,args:['--no-sandbox','--disable-dev-shm-usage']}:process.env.AUDIT_CHROME_CHANNEL?{channel:process.env.AUDIT_CHROME_CHANNEL}:{});
- const page=await browser.newPage({viewport:{width:1120,height:900}});page.setDefaultTimeout(12000);
+ page=await browser.newPage({viewport:{width:1120,height:900}});page.setDefaultTimeout(12000);
  native.observe(page,'http://127.0.0.1:'+address.port);
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+address.port+'/',{waitUntil:'domcontentloaded',timeout:60000});await page.bringToFront();
@@ -151,7 +161,9 @@ try{
    state:window.__huntLifecycleV112?.state?.()??null,
    buttons:[...document.querySelectorAll('button')].map(button=>({text:button.textContent,disabled:button.disabled})).slice(0,40),
   })).catch(failure=>({diagnosticFailure:String(failure)}));
-  console.error('V112_LIFECYCLE_BOOTSTRAP_FAILURE '+JSON.stringify({runtimeCommit:native.evidence().sourceCommit,observed,browserErrors:errors,nativeAssets:native.evidence()}));
+  const failure={runtimeCommit:native.evidence().sourceCommit,runtimeSourceSha256,bundleSha256,observed,browserErrors:errors,nativeAssets:native.evidence()};
+  await fs.writeFile(path.join(out,'bootstrap-failure.json'),JSON.stringify(failure,null,2)+'\n');
+  console.error('V112_LIFECYCLE_BOOTSTRAP_FAILURE '+JSON.stringify({runtimeCommit:failure.runtimeCommit,observed,browserErrors:errors,diagnostic:'bootstrap-failure.json'}));
   throw error;
  }
  await scenario('mounted briefing owns input and freezes the native simulation until consent',async()=>{
@@ -317,7 +329,7 @@ try{
   await page.evaluate(()=>window.__huntLifecycleV112.menuPad(3,false));await frame();
  });
  try{await native.ready(page);native.assertSuccessful();}catch(error){errors.push(String(error));}
- const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
+ const report={schemaVersion:1,release:'V112',runtimeSourceSha256,bundleSha256,nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);assert.equal(results.filter(row=>row.status!=='PASS').length,0);assert.equal(results.length,12);
 }finally{await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

@@ -76,3 +76,61 @@ visuel complet vers le poste médical reste à vérifier sur la branche intégr�
 Le contrôle global `tsc --noEmit --incremental false` a été tenté dans le
 worktree, puis interrompu par le système avec le code 137 sans diagnostic ;
 aucun succès de typecheck global n’est donc revendiqué ici.
+
+## Complément du 9 décembre 2026 — ouvrir le diagnostic sur la blessure
+
+Le panneau ouvrait toujours le bras gauche, y compris au retour d’une Réserve
+avec un traumatisme du tronc. Le joueur rencontrait alors d’abord une zone saine
+et sa proposition de remplacement volontaire. À chaque ouverture, le diagnostic
+sélectionne désormais une zone qui nécessite effectivement un soin. Une blessure
+non stabilisée passe avant une blessure stabilisée ; à état équivalent, une perte
+de membre encore sans reconstruction est prioritaire. Après traitement et
+réouverture, le diagnostic suit la prochaine zone à soigner. Les choix manuels
+restent conservés tant que le panneau reste ouvert.
+
+`playerProstheticsCareSlotV1` ne fait qu’examiner le dossier validé. Ouvrir le
+panneau ne dépense aucune marque, ne change pas l’historique et ne modifie pas
+les facteurs de déplacement V1. Cette séparation conserve le contrat déjà figé
+par une sortie des Réserves en cours. Un dossier étranger, invalide ou d’une
+version future ne fournit aucune blessure déduite.
+
+### Référence culturelle vérifiée
+
+La rubrique **Bionic DLC Pack** du [site officiel d’IllFonic](https://predator.illfonic.com/),
+consultée le **9 décembre 2026**, décrit des chasseurs survivant à leurs blessures
+et nécessitant des prothèses cybernétiques. Ce précédent de *Predator: Hunting
+Grounds* appuie la reconstruction après blessure. Il n’établit pas une interdiction
+universelle des augmentations volontaires. La défiance traditionaliste locale,
+son exemption Bad Blood et son absence d’effet sur le rang restent des règles
+originales de ce clan dans le jeu.
+
+### Vérification du complément
+
+- **31 tests de comportement réussis** : dossier médical, accès situés,
+  transactions, persistance et continuité médicale des deux terrains des Réserves.
+- **13 contrôles dans Chromium 158 réussis** avec le panneau React réel, les
+  vrais résolveurs de proximité et le writer de campagne : zone blessée à
+  l’ouverture, zone restante après réouverture, choix manuel, refus hors poste,
+  soin gratuit, pose élective au clan, paiement, honneur/rang et rechargement.
+- ESLint ciblé et contrôle du diff réussis. La capture du résultat a été examinée.
+
+Les positions et les blessures de la recette du panneau sont des données de
+départ déclarées. Ces résultats ne remplacent ni un trajet complet du GameClient,
+ni la qualification de la compilation de production, ni l’examen artistique
+des sprites de prothèses encore `reference-only`.
+
+Preuves : [vérification et empreintes](evidence/prosthetics-triage-20261209/verification.json),
+[rapport navigateur](evidence/prosthetics-triage-20261209/report.json),
+[journal des 31 tests](evidence/prosthetics-triage-20261209/tests.log),
+[capture du résultat](evidence/prosthetics-triage-20261209/clan-panel-result.png).
+
+```sh
+node --experimental-strip-types --test --test-concurrency=1 tests/player-prosthetics-v1.test.mjs tests/player-prosthetics-campaign-v1.test.mjs tests/reserve-hunt-medical-v1.test.mjs
+node scripts/qa-player-prosthetics-panel-v1.mjs
+node_modules/.bin/eslint app/game/ProstheticsWorkshopPanelV1.tsx app/game/systems/playerProstheticsV1.ts tests/player-prosthetics-v1.test.mjs scripts/qa-player-prosthetics-panel-v1.mjs
+```
+
+La recette navigateur accepte `CHROMIUM_EXECUTABLE` et
+`YAUTJA_QA_CHROMIUM_PACKAGE` pour utiliser le runtime provisionné ; la seconde
+variable pointe vers son module d’entrée JavaScript lorsque le paquet utilise
+uniquement des exports ESM.

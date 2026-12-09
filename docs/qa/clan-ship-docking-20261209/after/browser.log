@@ -1,0 +1,24 @@
+PASS Legacy campaign migrates through the real main menu to the personal deck
+PASS A held gamepad confirmation advances only one docking stage
+PASS Dock and board preserve the selected personal hull
+PASS Keyboard movement follows the real floor and stops at the wall without crossing a door
+PASS Gamepad analog movement controls the hunter without selecting an outer menu button
+PASS Pointer movement follows a collision-safe path across the hangar
+PASS Choosing a room hands focus to walking and a fresh key interrupts the guided route
+PASS Retargeting a guided route takes effect immediately and Stop cancels it before a doorway
+PASS A physical doorway is reached before saving and held confirmation cannot fall through the passage
+PASS A distant room target walks through adjacent doors instead of teleporting
+PASS The rendered hunter stops at a real fixture and pointer navigation goes around it
+PASS The archive service requires walking into reach and a separate interaction
+locator.click: Target crashed 
+Call log:
+[2m  - waiting for locator('[data-interior-interact]')[22m
+
+    at interact (/workspace/scratch/54049391b320/yautja/scripts/qa-clan-ship-browser.mjs:183:67)
+    at /workspace/scratch/54049391b320/yautja/scripts/qa-clan-ship-browser.mjs:444:13
+    at async check (/workspace/scratch/54049391b320/yautja/scripts/qa-clan-ship-browser.mjs:88:11)
+    at async file:///workspace/scratch/54049391b320/yautja/scripts/qa-clan-ship-browser.mjs:437:3 {
+  log: [ "  - waiting for locator('[data-interior-interact]')" ],
+  name: 'Error'
+}
+{"passed":false,"checks":13,"output":"/workspace/scratch/54049391b320/yautja/outputs/qa-clan-ship-20261209-after","missingAssets":1,"missingAssetPaths":["/game/ship-interior/v21/console-navigation.webp"]}

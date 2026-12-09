@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-09",
+  "status": "LOCAL_INTEGRATION_PREPARED_REMOTE_QUALIFICATION_PENDING",
+  "previousIntegrationHead": "b0c64bb598737da206af4458fe145f2de8c39362",
+  "localMergedHead": "8ede58f567779ba1f728babbff3266a0b33d5d14",
+  "sourcePullRequests": [
+    {
+      "number": 231,
+      "base": "main",
+      "head": "feature/yautja-customization-v180-20261129",
+      "head_sha": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "draft": false,
+      "title": "V180–V186 — Yautja 19 morphotypes, 406 variantes sourcées et corps comparés",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/231"
+    },
+    {
+      "number": 252,
+      "base": "main",
+      "head": "codex/bible-consolidation-20261203",
+      "head_sha": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+      "draft": false,
+      "title": "Raccorder la personnalisation, les campagnes et 800 décors aux essais natifs",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/252"
+    },
+    {
+      "number": 264,
+      "base": "main",
+      "head": "fix/biomask-inventory-reconciliation-20261207",
+      "head_sha": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "draft": false,
+      "title": "Masques : corriger 46 faux manquants et tracer 3 reprises artistiques",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/264"
+    },
+    {
+      "number": 265,
+      "base": "main",
+      "head": "feat/user-variants-continuation-20261207",
+      "head_sha": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "draft": true,
+      "title": "Reprise Yautja : 34 personnages modulaires et filets détachables",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/265"
+    },
+    {
+      "number": 266,
+      "base": "main",
+      "head": "feat/universal-yautja-colors-20261207",
+      "head_sha": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "draft": true,
+      "title": "Couleurs Yautja : 844 palettes, nuances fines et apparence du Pit",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/266"
+    },
+    {
+      "number": 267,
+      "base": "main",
+      "head": "feat/yautja-face-stealth-audio-20261207",
+      "head_sha": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+      "draft": true,
+      "title": "[WIP] Yautja V271 : visions, visages, optiques et continuité réseau",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267"
+    },
+    {
+      "number": 268,
+      "base": "main",
+      "head": "feat/yautja-arsenal-continuation-20261207",
+      "head_sha": "582cfbdae292e6f0556a55760891b437371b55db",
+      "draft": true,
+      "title": "Arsenal : 63 kits natifs et coups articulés synchronisés",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/268"
+    },
+    {
+      "number": 269,
+      "base": "main",
+      "head": "docs/ownership-customization-alignment-20261207",
+      "head_sha": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "draft": false,
+      "title": "[WIP V25] Yautja — mentorat, exercices mobiles et écosystème",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/269"
+    },
+    {
+      "number": 270,
+      "base": "main",
+      "head": "feature/ship-boarding-sabotage-escape-v2-20261207",
+      "head_sha": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+      "draft": true,
+      "title": "Abordage spatial V17 : avaries lisibles et captif à couvert",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/270"
+    },
+    {
+      "number": 278,
+      "base": "main",
+      "head": "feature/sys02-voyages-continuite-20261208",
+      "head_sha": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+      "draft": true,
+      "title": "feat(SYS-02): secours, accueil au clan et retour à la coque — WIP",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/278"
+    },
+    {
+      "number": 279,
+      "base": "main",
+      "head": "feature/acolyte-modular-wardrobe-v21-20261208",
+      "head_sha": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "draft": true,
+      "title": "[WIP V25] Yautja — équipement d'Acolyte, durabilité authentifiée et réparation de clan",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/279"
+    },
+    {
+      "number": 280,
+      "base": "main",
+      "head": "feature/customization-art-readiness-v22-20261208",
+      "head_sha": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "draft": true,
+      "title": "[WIP V22] Inventaire de production 1:1 — huit domaines, sprites modulaires et export CSV",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/280"
+    },
+    {
+      "number": 281,
+      "base": "main",
+      "head": "feature/companion-cooperation-combat-v23-20261208",
+      "head_sha": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "draft": true,
+      "title": "[WIP V23] Compagnons — maîtrise de combat gagnée par vraie loyauté et intégrée en chasse",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/281"
+    },
+    {
+      "number": 282,
+      "base": "main",
+      "head": "feature/biomask-source-file-audit-v24-20261208",
+      "head_sha": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "draft": true,
+      "title": "[WIP V24.1] Biomasks — fichiers réels et PHG (formes, teintes, warpaints)",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/282"
+    },
+    {
+      "number": 283,
+      "base": "main",
+      "head": "feature/companion-tactical-orders-v25-20261208",
+      "head_sha": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "draft": true,
+      "title": "[WIP V25.1] Triade tactique + plafond commun de maîtrise/loyauté",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/283"
+    },
+    {
+      "number": 284,
+      "base": "main",
+      "head": "feature/companion-loyalty-mastery-integration-v26-20261208",
+      "head_sha": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "draft": true,
+      "title": "[WIP V26.1] Compagnons — préflight commun maîtrise terrain + loyauté, combat plafonné",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/284"
+    },
+    {
+      "number": 285,
+      "base": "main",
+      "head": "feature/companion-melee-kit-v27-20261208",
+      "head_sha": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+      "draft": true,
+      "title": "[WIP V29] Compagnons — préparer l’embarquement après les soins · 242 tests",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/285"
+    },
+    {
+      "number": 287,
+      "base": "main",
+      "head": "feat/drones-hounds-gadgets-20261208",
+      "head_sha": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+      "draft": true,
+      "title": "Compléter les soutiens de chasse : volière, drones, mallette Wolf et chaîne",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/287"
+    },
+    {
+      "number": 288,
+      "base": "main",
+      "head": "docs/systemes-carriere-rangs-chronologie-r4-20261208",
+      "head_sha": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+      "draft": true,
+      "title": "docs(bible): 19 systèmes et trois opérations transversales — R4–R7",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/288"
+    },
+    {
+      "number": 289,
+      "base": "main",
+      "head": "feat/reserve-hunt-preparation-20261208",
+      "head_sha": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+      "draft": true,
+      "title": "feat(réserves): préparation, traque, canopée et couverts",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/289"
+    },
+    {
+      "number": 290,
+      "base": "main",
+      "head": "feat/hunt-rituals-mimicry-medicomp-20261208",
+      "head_sha": "16c05dc941aa4b8bcd0e7367a39f794fac069699",
+      "draft": true,
+      "title": "[WIP] V270–V276 : dépeçage, trophées articulés, sang, mimicry et médicomp",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/290"
+    },
+    {
+      "number": 292,
+      "base": "main",
+      "head": "fix/freeroam-modular-presence-20261208",
+      "head_sha": "f42716b0187e5d555828020953809e407c070e6e",
+      "draft": true,
+      "title": "fix: présence modulaire, identité des corps et accessoires Yautja V250–V253",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/292"
+    },
+    {
+      "number": 293,
+      "base": "main",
+      "head": "feat/badlands-codex-gameplay-20261209",
+      "head_sha": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+      "draft": false,
+      "title": "feat(badlands): Héritages de Prime, codex sourcé et arsenal",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/293"
+    },
+    {
+      "number": 294,
+      "base": "integration/all-prs-prosthetics-20261208",
+      "head": "feature/badlands-screen-fidelity-20261209",
+      "head_sha": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+      "draft": false,
+      "title": "Badlands : captures finales, skiff pilotable et chaîne de prédation",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/294"
+    },
+    {
+      "number": 295,
+      "base": "integration/all-prs-prosthetics-20261208",
+      "head": "feat/reserve-hunt-continuation-20261209",
+      "head_sha": "74482ac07b59309b05470c64a6704ae48e640e2b",
+      "draft": true,
+      "title": "Réserves : secours physique, couverts et commandes persistantes",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/295"
+    }
+  ],
+  "sourceHeadAncestryVerified": true,
+  "scope": "25 source PR heads plus integration corrections. Local evidence is scoped per report; no main merge, successful production build, complete game or artistic 1:1 approval is asserted by this preparation record.",
+  "localResults": {
+    "medical": {
+      "testsPassed": 31,
+      "componentBrowserChecks": 13,
+      "proof": "docs/gameplay/evidence/prosthetics-triage-20261209/verification.json"
+    },
+    "regionalReturn": {
+      "testsPassed": 49,
+      "newRealCallbackCases": 11,
+      "componentBrowserChecks": 10,
+      "proof": "docs/gameplay/evidence/homeworld-region-return-20261209/verification.json"
+    },
+    "physicalVisionIntegration": {
+      "testsPassed": 3,
+      "proof": "docs/gameplay/evidence/physical-signatures-20261209/verification.json"
+    },
+    "pipeline": {
+      "testsPassed": 30,
+      "proof": "docs/qa/integration-20261209/ci-repairs/manifest.json"
+    },
+    "biomaskAudit": {
+      "testsPassed": 14,
+      "imagesDecoded": 487,
+      "catalogueEntries": 475,
+      "proof": "docs/audit-global-20261209/BIOMASK_AUDIT_VERIFICATION_20261209.json"
+    },
+    "saveAndModularPresence": {
+      "testsPassed": 37
+    },
+    "gauntletsAndPigments": {
+      "pigmentBrowserScenarios": 17,
+      "gauntletFamilies": 6,
+      "proof": "docs/qa/integration-20261209/ci-repairs/manifest.json"
+    },
+    "renderHarnesses": {
+      "wristSide": 5,
+      "goldenAngel": 6
+    },
+    "docking": {
+      "completedChecksPassed": 12,
+      "completeRecipePassed": false,
+      "remaining": "Renderer crashed during the next scenario; preserve failing report and rerun remotely.",
+      "proof": "docs/qa/clan-ship-docking-20261209/verification.json"
+    },
+    "fullTypecheck": {
+      "passed": false,
+      "remaining": "Local process killed by the execution host, exit -9 after 109.686 s, peak measured RSS 3561676 KiB; no successful typecheck claim."
+    },
+    "officialRuntimeInventory": {
+      "status": "AWAITING_OFFICIAL_GENERATION_AND_INDEPENDENT_ADMISSION"
+    },
+    "productionBuildAndDeployment": {
+      "status": "AWAITING_NEW_REMOTE_HEAD"
+    },
+    "huntLifecycle": {
+      "passed": false,
+      "remaining": "Native image loading did not finish in the local sparse clone before the unchanged60-second readiness bound. No browser JS or native HTTP errors; full remote run required.",
+      "proof": "docs/qa/integration-20261209/lifecycle-bootstrap-local.json"
+    }
+  },
+  "artisticReview": "No new validated status granted. Supplied or generated imagery remains subject to source-specific visual review."
+}

@@ -8,7 +8,9 @@ on:
       - 'tests/homeworld-*.test.mjs'
       - 'tests/helpers/**'
       - 'tests/browser/homeworld-hunts-v243.fixture.tsx'
+      - 'tests/browser/homeworld-region-return*.fixture.tsx'
       - 'scripts/qa-homeworld-hunts-v243.mjs'
+      - 'scripts/qa-homeworld-region-return-v1.mjs'
       - 'public/game/homeworld/**'
       - 'package*.json'
       - '.github/workflows/homeworld-hunts-v243.yml'
@@ -84,9 +86,15 @@ jobs:
             tests/homeworld-hunts-v242.test.mjs \
             tests/homeworld-hunt-campaign-v242.test.mjs \
             tests/homeworld-instance-aware-navigation-v242.test.mjs \
+            tests/homeworld-region-return-game-client-v1.test.mjs \
             | tee outputs/homeworld-v243/tests.tap
       - name: Bundle the real Garage and traversal fixture
         run: node scripts/qa-homeworld-hunts-v243.mjs /tmp/homeworld-qa-v243
+      - name: Verify the regional debrief refuses to close before acknowledgement
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+          YAUTJA_REGION_RETURN_QA_OUTPUT: outputs/homeworld-v243/region-return
+        run: node scripts/qa-homeworld-region-return-v1.mjs
       - name: Verify tests preserved the committed sources
         run: git diff --exit-code
       - uses: actions/upload-artifact@v4

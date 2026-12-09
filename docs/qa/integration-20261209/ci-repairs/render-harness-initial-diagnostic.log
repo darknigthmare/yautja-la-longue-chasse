@@ -1,0 +1,65 @@
+✖ the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed (13.192508ms)
+✖ Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack (2.239677ms)
+✖ switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy (2.194938ms)
+✔ the actual loader adds only the calibrated sheath for its carried model and deduplicates retained images (1.801875ms)
+✔ production DOM and traversal layers keep the same secondary sword without suppressing another hand model (163.647194ms)
+✔ a valid owned two-weapon campaign keeps its active rifle and Golden selection through actual normalization (12.978433ms)
+✔ anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit (34.607389ms)
+✔ both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms (319.202877ms)
+ℹ 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+✔ complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters (474.251615ms)
+ℹ 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+✔ inspection shows each model's actions and computed upgrade values, including distinct Viper wrists (41.369698ms)
+✔ support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions (17.704995ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 8
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9009.415303
+
+✖ failing tests:
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:176:1
+✖ the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed (13.192508ms)
+  ReferenceError [Error]: modularWeaponMeleePose is not defined
+      at drawHunterHandWeapon (evalmachine.<anonymous>:318:24)
+      at drawHunterLayeredParts (evalmachine.<anonymous>:681:9)
+      at evalmachine.<anonymous>:529:14
+      at withHunterVisionSignalsV269 (eval at <anonymous> (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:51:1), <anonymous>:321139:57)
+      at Object.drawHunterLayered (evalmachine.<anonymous>:523:5)
+      at render (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:141:11)
+      at TestContext.<anonymous> (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:180:58)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:201:1
+✖ Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack (2.239677ms)
+  ReferenceError [Error]: modularWeaponMeleePose is not defined
+      at drawHunterHandWeapon (evalmachine.<anonymous>:318:24)
+      at drawHunterLayeredParts (evalmachine.<anonymous>:681:9)
+      at evalmachine.<anonymous>:529:14
+      at withHunterVisionSignalsV269 (eval at <anonymous> (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:51:1), <anonymous>:321139:57)
+      at Object.drawHunterLayered (evalmachine.<anonymous>:523:5)
+      at render (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:141:11)
+      at TestContext.<anonymous> (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:206:63)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:245:1
+✖ switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy (2.194938ms)
+  ReferenceError [Error]: modularWeaponMeleePose is not defined
+      at drawHunterHandWeapon (evalmachine.<anonymous>:318:24)
+      at drawHunterLayeredParts (evalmachine.<anonymous>:681:9)
+      at evalmachine.<anonymous>:529:14
+      at withHunterVisionSignalsV269 (eval at <anonymous> (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:51:1), <anonymous>:321139:57)
+      at Object.drawHunterLayered (evalmachine.<anonymous>:523:5)
+      at render (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:141:11)
+      at TestContext.<anonymous> (file:///workspace/scratch/54049391b320/yautja/tests/golden-angel-scabbard-render-v252.test.mjs:247:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)

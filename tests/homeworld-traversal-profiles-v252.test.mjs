@@ -24,6 +24,7 @@ const m = loaded.exports;
 const base = m.defaultSave('2026-12-08T00:00:00.000Z').appearance;
 const source = JSON.parse(readFileSync(root + 'app/game/data/homeworldTraversalProfilesV252.json', 'utf8'));
 const previous = JSON.parse(readFileSync(root + 'app/game/data/homeworldTraversalProfilesV251.json', 'utf8'));
+const successor = JSON.parse(readFileSync(root + 'app/game/data/homeworldTraversalProfilesV253.json', 'utf8'));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 function assetBytes(src) {
   try { return readFileSync(root + 'public' + src); }
@@ -93,7 +94,10 @@ test('complete machine review distinguishes the open Burrower from closed cabins
   assert.equal(m.MOBILITY_CATALOGUE.find(entry => entry.id === 'tracker_drone_sled').acquisitionMode, 'non-pilotable');
   for (const entry of source.vehicleSourceReview) {
     if (entry.status === 'deferred' && entry.pilotVisibility === 'visible') {
-      assert.equal(m.traversalTransportArtV246(entry.id, 'vehicle').calibration, 'catalogue-preview');
+      const registeredLater = successor.profiles.find(profile => profile.id === entry.id);
+      const current = m.traversalTransportArtV246(entry.id, 'vehicle');
+      assert.equal(current.calibration, registeredLater ? 'profile-sockets' : 'catalogue-preview');
+      if (registeredLater) assert.equal(current.src, entry.src, 'Later registration retains this historical source identity');
       assert.ok(entry.reason.length > 30, `${entry.id}: unresolved station remains explained`);
     }
     if (entry.status === 'source-excluded') assert.equal(m.traversalTransportArtV246(entry.id, 'vehicle'), null);

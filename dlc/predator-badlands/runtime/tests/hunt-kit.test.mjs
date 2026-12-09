@@ -46,10 +46,13 @@ test('folded sword does no damage; deploying, attacking and unequipping have rea
   assert.equal(s.huntKit.sword, 'folded');
   const hp = e.hp;
   assert.equal(G.attack(s), false); assert.equal(e.hp, hp);
-  G.action(s, 'sword-toggle'); assert.equal(s.huntKit.sword, 'deployed');
+  G.action(s, 'sword-toggle'); assert.equal(G.attack(s), false);
+  seconds(G, s, .6); assert.equal(s.huntKit.sword, 'deployed');
+  const energy = s.huntKit.energy;
   assert.equal(G.attack(s), true); assert.equal(e.hp, hp - G.weapon(s).damage);
-  assert.equal(s.huntKit.energy, 98);
-  G.action(s, 'cycle'); assert.equal(s.huntKit.sword, 'folded');
+  assert.equal(s.huntKit.energy, energy - 2);
+  G.action(s, 'cycle'); assert.equal(G.attack(s), false);
+  seconds(G, s, .4); assert.equal(s.huntKit.sword, 'folded');
 });
 
 test('holding fire cannot bypass a folded sword through the legacy step closure', () => {
@@ -60,7 +63,7 @@ test('holding fire cannot bypass a folded sword through the legacy step closure'
 
 test('sword attacks require front, same lane, range and clear line', () => {
   const {G} = engine(), s = play(G), e = nearEnemy(s, {front: false});
-  G.action(s, 'sword-toggle'); const hp = e.hp;
+  G.action(s, 'sword-toggle'); seconds(G, s, .6); const hp = e.hp;
   G.attack(s); assert.equal(e.hp, hp);
   s.player.cooldown = 0; s.player.facing = -1; G.attack(s); assert.ok(e.hp < hp);
   const hp2 = e.hp;
@@ -106,6 +109,30 @@ test('successful grapple reaches the authored anchor and never teleports through
   s.player.x = 850; s.player.depth = 0;
   seconds(G, s, 2, {right: true}); assert.equal(s.player.x, 884);
   seconds(G, s, .2, {left: true}); assert.ok(s.player.x < 884);
+});
+
+test('expedition interiors have no grapple route or scan anchors while outdoor and historical routes remain', () => {
+  const {G, H} = engine();
+  for (const scene of ['bl_ship', 'bl_cockpit']) {
+    const s = play(G, scene, 'expedition');
+    assert.equal(H.capabilities(s).tech, true, 'Other equipment remains available indoors');
+    assert.equal(H.layout(s).anchors.length, 0);
+    const energy = s.huntKit.energy;
+    G.action(s, 'grapple');
+    assert.equal(s.huntKit.grapple, null); assert.equal(s.huntKit.energy, energy);
+    G.action(s, 'scan');
+    assert.equal(s.huntKit.scan.targets.some(target => target.kind === 'anchor'), false);
+    s.huntKit.grapple = {anchorId: 'anchor-1', x: 500, depth: 1};
+    const restored = G.restore(G.serialize(s));
+    assert.equal(restored.huntKit.grapple, null, 'Old indoor grapples are cleared on restore');
+  }
+  for (const [campaign, scene] of [['expedition', 'bl_coast'], ['expedition', 'bl_cave'],
+    ['predator', 'pred_crystal_cave'], ['predator', 'pred_trophy_room']]) {
+    const s = play(G, scene, campaign);
+    assert.equal(H.layout(s).anchors.length, 4, `${scene} keeps its authored route`);
+    G.action(s, 'grapple');
+    assert.equal(s.huntKit.grapple?.anchorId, 'anchor-1', `${scene} still starts a grapple`);
+  }
 });
 
 test('changing lanes cannot place the player inside a solid cave column', () => {
@@ -188,16 +215,20 @@ test('stalactite requires two hits and a warning before a single symmetric impac
 test('extended sword damage preserves the scripted Kalisk regeneration and objective event', () => {
   const {G} = engine(), s = play(G, 'pred_den'), e = nearEnemy(s);
   G.action(s, 'sword-toggle');
+  seconds(G, s, .6);
   for (let i = 0; i < 50 && s.phase === 'play'; ++i) {s.player.cooldown = 0; s.huntKit.energy = 100; G.attack(s);}
   assert.equal(s.phase, 'outcome'); assert.equal(s.event, 'kalisk-regenerated'); assert.equal(e.hp, e.maxHp);
 });
 
-test('ecological sequence advances beetle → scorpion → lizard once in simulation time', () => {
-  const {G} = engine(), s = play(G, 'pred_father'); s.enemies = [];
+test('ecological sequence advances through actual approaches and contact strikes once in simulation time', () => {
+  const {G} = engine(), s = play(G, 'bl_fauna', 'expedition');
   assert.equal(s.huntKit.ecology.stage, 0);
-  seconds(G, s, 4.1); assert.equal(s.huntKit.ecology.stage, 1);
-  seconds(G, s, 4.1); assert.equal(s.huntKit.ecology.stage, 2);
-  assert.deepEqual(Array.from(s.huntKit.events, e => e.kind), ['scorpion-hunts-beetle', 'lizard-hunts-scorpion']);
+  seconds(G, s, 9); assert.equal(s.huntKit.ecology.phase, 'idle', 'opening cannot consume an unseen encounter');
+  s.player.x = 700; s.player.depth = 2;
+  seconds(G, s, 3.5); assert.equal(s.huntKit.ecology.stage, 1);
+  seconds(G, s, 5); assert.equal(s.huntKit.ecology.stage, 2);
+  assert.deepEqual(Array.from(s.huntKit.events, e => e.kind).filter(k => k.includes('-hunts-')), ['scorpion-hunts-beetle', 'lizard-hunts-scorpion']);
+  assert.equal(s.huntKit.ecology.observedKills, 2);
 });
 
 test('intro, outcomes, death, finish and explicit pause freeze every kit clock', () => {
@@ -306,6 +337,7 @@ test('cave pillars obstruct hostile movement and incoming attacks as well as the
 test('Kalisk observation never kills the target, including direct attacks and restore', () => {
   const {G} = engine(), s = play(G, 'bl_kalisk', 'expedition'), e = nearEnemy(s);
   G.action(s, 'sword-toggle');
+  seconds(G, s, .6);
   for (let i = 0; i < 80; ++i) {
     s.player.cooldown = 0; s.huntKit.energy = 100; G.attack(s);
     assert.ok(e.hp >= e.maxHp * .45); assert.equal(s.phase, 'play');
@@ -429,7 +461,7 @@ for (const campaign of historicalCampaigns) for (const spec of campaign.scenes) 
         s.player.x = x; s.player.depth = enemy.depth; s.player.facing = Math.sign(enemy.x - x);
         s.player.cooldown = 0;
         const id = s.gear[s.player.selected], ammo = s.ammo[id];
-        if (id === 'plasma_sword' && s.huntKit.sword === 'folded') G.action(s, 'sword-toggle');
+        if (id === 'plasma_sword' && s.huntKit.sword === 'folded') {G.action(s, 'sword-toggle'); seconds(G, s, .6);}
         if (G.weapon(s).kind === 'ranged' && ammo.loaded === 0) {
           G.action(s, 'reload'); assert.ok(s.player.reload > 0, 'reload must use remaining real reserves');
           s.player.x = spec.width - 100; s.player.depth = 3; seconds(G, s, 1.3);

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "v185-feral-prey-screen-dos-feral-camo-reveal-backpack-magnetique",
+  "slot": "dos",
+  "label": "Feral Camo Reveal — backpack magnétique",
+  "source": {
+    "assetId": "feral-backpack-camo-r2",
+    "src": "/assets/produced-arsenal/feral-backpack-camo-r2.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+    "registrationPoint": { "x": 510, "y": 373 },
+    "registrationDescription": "Centre visible du disque supérieur, utilisé comme repère de dessin ; aucune face de fixation cachée n'est déduite.",
+    "clipBounds": { "x": 134, "y": 96, "width": 752, "height": 1360 },
+    "opaqueBounds": { "x": 136, "y": 98, "width": 748, "height": 1356 },
+    "sourceUrl": "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive"
+  },
+  "mount": {
+    "ownerBone": "torso",
+    "replacesUserSlot": "backpack",
+    "heightPerShoulderToPelvis": 1.35,
+    "shoulderOffsetXRatio": 0.04,
+    "shoulderOffsetYRatio": 0.16,
+    "minimumShoulderToPelvis": 24,
+    "z": -9,
+    "status": "working-registration"
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "limits": [
+    "La source représente le dos du paquetage ; les autres perspectives ne sont pas produites.",
+    "L'adaptation garde les proportions de la source et suit le torse, sans modifier l'anatomie, les collisions ou l'emport.",
+    "Le camouflage et la transparence sont ceux du propriétaire du rendu, sans camouflage autonome du paquetage.",
+    "Les pixels faibles du halo extérieur au rectangle retenu ne participent pas au calque porté ; tous les pixels source d'alpha au moins 128 sont conservés."
+  ]
+}

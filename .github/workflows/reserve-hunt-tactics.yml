@@ -22,6 +22,8 @@ on:
       - 'tests/helpers/ship-receipt-v161.mjs'
       - 'scripts/qa-reserve-hybrid-browser.mjs'
       - 'scripts/qa-reserve-canopy-legacy.mjs'
+      - 'scripts/qa-reserve-continuation-browser.mjs'
+      - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
       - '.github/workflows/reserve-hunt-tactics.yml'
   pull_request:
     paths:
@@ -44,6 +46,8 @@ on:
       - 'tests/helpers/ship-receipt-v161.mjs'
       - 'scripts/qa-reserve-hybrid-browser.mjs'
       - 'scripts/qa-reserve-canopy-legacy.mjs'
+      - 'scripts/qa-reserve-continuation-browser.mjs'
+      - 'tests/helpers/reserve-rescue-campaign-v1.mjs'
       - '.github/workflows/reserve-hunt-tactics.yml'
   workflow_dispatch:
 permissions:
@@ -252,17 +256,22 @@ jobs:
             tests/reserve-hunt-habitat-campaign-v1.test.mjs \
             tests/reserve-hunt-canopy-v1.test.mjs \
             tests/reserve-hunt-canopy-campaign-v1.test.mjs \
+            tests/reserve-hunt-controls-v3.test.mjs \
+            tests/reserve-hunt-habitat-motion-v2.test.mjs \
+            tests/reserve-hunt-rescue-v1.test.mjs \
+            tests/reserve-hunt-rescue-campaign-v1.test.mjs \
             tests/game-reserve-v66.test.mjs \
             tests/clan-war-gauntlets-v133.test.mjs \
             tests/gauntlet-mission-v141.test.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/node-tests.log
-      - name: Lint the changed canopy integration and verification sources
+      - name: Lint the reserve integration and verification sources
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 8
         run: |
           node_modules/.bin/eslint \
             app/game/ReserveHuntCommandV1.tsx \
             app/game/ReserveHuntFieldV2.tsx \
+            app/game/ReserveHuntTacticalMapV2.tsx \
             app/game/ReserveHuntHabitatLayerV1.tsx \
             app/game/ReserveHuntCanopyOverlayV1.tsx \
             app/game/systems/reserveHuntV1.ts \
@@ -273,6 +282,8 @@ jobs:
             app/game/systems/reserveHuntHabitatV1.ts \
             app/game/systems/reserveHuntHabitatWorldsV1.ts \
             app/game/systems/reserveHuntCanopyV1.ts \
+            app/game/systems/reserveHuntControlsV3.ts \
+            app/game/systems/reserveHuntRescueV1.ts \
             tests/reserve-hunt-renderer-v2.test.mjs \
             tests/reserve-hunt-medical-v1.test.mjs \
             tests/reserve-hunt-habitat-worlds-v1.test.mjs \
@@ -280,9 +291,15 @@ jobs:
             tests/reserve-hunt-habitat-campaign-v1.test.mjs \
             tests/reserve-hunt-canopy-v1.test.mjs \
             tests/reserve-hunt-canopy-campaign-v1.test.mjs \
+            tests/reserve-hunt-controls-v3.test.mjs \
+            tests/reserve-hunt-habitat-motion-v2.test.mjs \
+            tests/reserve-hunt-rescue-v1.test.mjs \
+            tests/reserve-hunt-rescue-campaign-v1.test.mjs \
+            tests/helpers/reserve-rescue-campaign-v1.mjs \
             tests/browser/reserve-hunt-v2.fixture.tsx \
             scripts/qa-reserve-hybrid-browser.mjs \
             scripts/qa-reserve-canopy-legacy.mjs \
+            scripts/qa-reserve-continuation-browser.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/eslint.log
       - name: Install the Chromium headless shell pinned by playwright-core
         id: browser-install
@@ -299,6 +316,12 @@ jobs:
         run: |
           mkdir -p outputs/reserve-hunt-tactics
           node scripts/qa-reserve-hybrid-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/browser.log
+      - name: Exercise remapped controls, interruption saves and physical rescue
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_CONTINUATION_QA_OUTPUT: outputs/reserve-hunt-continuation-v3
+        run: node scripts/qa-reserve-continuation-browser.mjs 2>&1 | tee outputs/reserve-hunt-tactics/continuation-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -307,5 +330,6 @@ jobs:
           path: |
             outputs/reserve-hunt-tactics/
             outputs/reserve-hunt-hybrid-v2/
+            outputs/reserve-hunt-continuation-v3/
           retention-days: 14
           if-no-files-found: warn

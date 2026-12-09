@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "verifiedOn": "2026-12-09",
+  "checkoutBase": "8ede58f567779ba1f728babbff3266a0b33d5d14",
+  "workingTreeChangesIncluded": true,
+  "scope": "Actual GameClient callbacks executed with production save reducers/writer/reconciliation; separate browser contract checks on the actual regional component. Controlled Storage/clock/React setters and explicit browser result/acknowledgement fixtures. No played regional victory or complete browser GameClient journey claimed.",
+  "tests": {
+    "total": 49,
+    "passed": 49,
+    "failed": 0,
+    "newCallbackCases": 11,
+    "adjacentExistingCases": 38,
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/homeworld-region-return-game-client-v1.test.mjs",
+      "tests/homeworld-region-hunt-save-v1.test.mjs",
+      "tests/homeworld-region-hunt-v1.test.mjs",
+      "tests/homeworld-campaign-acts-v1.test.mjs"
+    ]
+  },
+  "browser": {
+    "passed": true,
+    "checks": 10,
+    "runtimeErrors": [],
+    "version": "158.0.8127.0",
+    "command": [
+      "node",
+      "scripts/qa-homeworld-region-return-v1.mjs"
+    ],
+    "environment": {
+      "CHROMIUM_EXECUTABLE": "/tmp/chromium",
+      "YAUTJA_QA_CHROMIUM_PACKAGE": "/tmp/yautja-review-tools/node_modules/@sparticuz/chromium/build/index.js",
+      "YAUTJA_REGION_RETURN_QA_OUTPUT": "/tmp/yautja-qa-homeworld-region-return-20261209-final"
+    }
+  },
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "36303de6cd6894567cd076279cb8eaefdfa1bb7bca607058b8ba40fbe7ffebc0",
+    "app/game/HomeworldRegionHuntV1.tsx": "cb94febc85590a95c1eacbd70a2606a5ca865f38360969819f53acb004a1bfba",
+    "app/game/save.ts": "a79257dba3d3d92f28f13422918b1ecfc55d576ce65a4bdc6aefd2071aecf957",
+    "app/game/systems/homeworldRegionHuntLedgerV1.ts": "32f4d119ed89c3b76bd48ceb76d45223cb8db0740355b98fb7ef6bd44a39297c",
+    "app/game/systems/homeworldCampaignActsV1.ts": "4497f96c6ca069e05df695b09fd19ef01de923de150f765fc88333801c589a17",
+    "app/game/systems/homeworldRegionHuntV1.ts": "0419921076108eff762da022bc49886e0c20dda5277a23b9d54bc039ad8887ab",
+    "tests/homeworld-region-return-game-client-v1.test.mjs": "ac559c08f9566a35a8d5b295c5add53f9485698d37e17d49fb4cf560a8a412c3",
+    "tests/homeworld-region-hunt-save-v1.test.mjs": "aaa06d0c6f5c4f6f0cc784e0076d39d51886e6cb0cfac64dd26950ec8b14bbe3",
+    "tests/homeworld-region-hunt-v1.test.mjs": "b2c9ca4cf65ae37b764df9141055a57ce9ed95a17aed38ab4d7d36138c3f291d",
+    "tests/homeworld-campaign-acts-v1.test.mjs": "7ab36820db074922653468e0f89c5dac8de39a3d3b2f26d3b3516b254a3a13dd",
+    "scripts/qa-homeworld-region-return-v1.mjs": "4f573a848c60ca86c635f25ba6937d133c292ad8d035ddecc43b5a0a59389136",
+    "tests/browser/homeworld-region-return-v1.fixture.tsx": "d6cebb597311c8d47af4c7aeccafb26bb13aca51db3329f59347b38f1c49efa1",
+    "tests/browser/homeworld-region-return-result-source-v1.fixture.tsx": "141a5e4dc9d5b4eb8ef4cb94f582a2a5702963d2bb5f5e19b4483aca00ddfaa8"
+  },
+  "callbackSourceSha256": {
+    "persistSocialProgress": "6feb4815eae1d96d333821031a14746842f8de5a4013c4a2d7080b47f6048bba",
+    "completeRegionHuntV1": "7e7cc15f55e82bd7ec2c9aed4f34277cb5199d7170a8d5fcd76e33491fd506a5"
+  },
+  "artifactSha256": {
+    "browser-report.json": "9f7a83505574dcc0da58bcd3f3ea8839e89cda91396ccf876b5818f64ac46898",
+    "report-refused-retry.png": "a22a1ec4c989f7bf674c1e5f11f93ec87ecbe699a4433de2cbd63a7863b74b2a",
+    "tests.log": "68daa90a58ec9821dd492eeb02971748a363a42c19c974995d0dcb851295b1eb",
+    "browser.log": "2b1c8504ff2ef202cd63f41761ebe7f89dee549ce8e0ac4f63f2c48bbe7a32b8"
+  },
+  "limitations": [
+    "Pending unsaved debrief remains in memory; tab closure recovery is not introduced.",
+    "Browser fixture replaces only the regional HuntCanvas import and controls the onComplete acknowledgement.",
+    "No complete gameplay, art fidelity or Next production-build claim.",
+    "GameClient lint at default Node heap exhausted memory; the integrated higher-heap gate is separate."
+  ]
+}

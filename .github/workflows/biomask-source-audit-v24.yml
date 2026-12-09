@@ -12,6 +12,10 @@ on:
       - "app/dev/lore-inventory.tsx"
       - "scripts/audit-biomask-customization-v24.mjs"
       - "tests/biomask-customization-audit-v24.test.mjs"
+      - "tests/biomask-file-evidence-v24.test.mjs"
+      - "app/game/biomaskEditions.ts"
+      - "app/game/data/biomaskEditions*.json"
+      - "public/game/customisation/biomasks/**"
       - "docs/gameplay/reconciliation-biomasks-asset-audit-v24.md"
       - ".github/workflows/biomask-source-audit-v24.yml"
 
@@ -71,12 +75,17 @@ jobs:
           cache: npm
       - name: Install checked-in dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Hydrate the exact image paths from the live selectable catalogue
+        run: |
+          node scripts/audit-biomask-customization-v24.mjs --list-sparse-paths > "$RUNNER_TEMP/biomask-v24-paths.txt"
+          git sparse-checkout add --stdin < "$RUNNER_TEMP/biomask-v24-paths.txt"
       - name: Audit actual PNG/WebP bytes and source bindings
-        run: node scripts/audit-biomask-customization-v24.mjs --check --report outputs/qa-biomasks-v24/manifest.json
+        run: node scripts/audit-biomask-customization-v24.mjs --check --require-materialized --report outputs/qa-biomasks-v24/manifest.json
       - name: Run selectable masks and PHG source distinction tests
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/biomask-customization-audit-v24.test.mjs
+          tests/biomask-file-evidence-v24.test.mjs
           tests/known-hunter-modular-art-v1.test.mjs
       - name: Upload evidence manifest even on test failure
         if: always()

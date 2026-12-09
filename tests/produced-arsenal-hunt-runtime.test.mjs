@@ -27,6 +27,7 @@ const bundle = await build({
     export { triggerHuntFaceCue, bindHunterMask, pulseHunterMask } from "./app/game/huntFacePerformance.ts";
     export { normalizeYautjaEffectsPreferences } from "./app/game/biomaskStealthEffectsV267.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
+    export * from "./app/game/hunterFeralBackpackV253.ts";
     export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
       useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect,
       stepArsenalFieldGadgetsV1 } from "./app/game/systems/arsenal.ts";
@@ -172,6 +173,24 @@ test("the runtime loads only equipped native models, their states and pairs", ()
   const caster = runtime.producedArsenalRuntimeVisuals(appearance, fixture("plasma-caster").loadout);
   assert.ok(caster.some(visual => visual.role === "effect"));
   assert.ok(!caster.some(visual => visual.role === "support"), "an uncalibrated support is not fetched without a rendering use");
+});
+
+test("the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding", () => {
+  const runtime = nativeRuntime(), source = m.feralBackpackSourceV253();
+  const appearance = { officialSelectionsV181: { dos: m.FERAL_BACKPACK_V253.referenceId } };
+  const loadout = { weaponIds: [], gearIds: [] }, before = JSON.stringify({ appearance, loadout });
+  const assets = Array.from(runtime.producedArsenalRuntimeVisuals(appearance, loadout));
+  assert.deepEqual(assets.map(asset => asset.id), [source.id]);
+  assert.equal(assets[0].role, undefined, "the accessory must not be relabelled as a weapon main visual");
+  const bank = { hunterProducedArsenal: {} }, requests = [];
+  runtime.queueProducedArsenalRuntime(appearance, loadout, bank, (src, assign) => requests.push({ src, assign }));
+  assert.equal(requests.length, 1);
+  requests[0].assign({ naturalWidth: source.width, naturalHeight: source.height });
+  assert.ok(bank.hunterProducedArsenal[source.id]);
+  requests[0].assign({ naturalWidth: source.width - 1, naturalHeight: source.height });
+  assert.equal(bank.hunterProducedArsenal[source.id], null);
+  assert.equal(JSON.stringify({ appearance, loadout }), before);
+  assert.equal(runtime.producedArsenalRuntimeVisuals({}, loadout).length, 0);
 });
 
 test("the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried", () => {

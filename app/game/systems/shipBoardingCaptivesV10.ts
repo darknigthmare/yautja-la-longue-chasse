@@ -6,6 +6,8 @@ import { BOARDING_RETURN_CLIMB_SPEED_V7, boardingReturnHazardDamageV7, stepBoard
   type BoardingReturnBodyV7, type BoardingReturnWorldV7 } from "./shipBoardingReturnPhysicsV7";
 import { boardingDeckClimbingV16, planBoardingDeckNavigationV16,
   stepBoardingDeckIntentV16 } from "./shipBoardingDeckNavigationV16";
+import { planBoardingCaptiveProtectionV17,
+  type BoardingProtectionContextV17 } from "./shipBoardingProtectionV17";
 
 /** Authored ORIGINAL encounters only. This is not a claim that a captive
  * exists aboard any film/NECA ship. A class without a contract has NONE.
@@ -129,6 +131,7 @@ export function stepBoardingCaptivesV10(
   captives:BoardingCaptiveActorV10[], world:WorldBlueprint,
   player:{x:number;y:number;width:number;height:number},
   elapsed:number,dtRaw:number,
+  protectionContext?:BoardingProtectionContextV17,
 ):void {
   const dt=clamp(Number.isFinite(dtRaw)?dtRaw:0,0,.1);
   if(!dt)return;
@@ -138,9 +141,12 @@ export function stepBoardingCaptivesV10(
     const me=captive.x+captive.width/2,leader=player.x+player.width/2;
     const body={...captive,climbing:boardingDeckClimbingV16(captive,world,
       BOARDING_RETURN_CLIMB_SPEED_V7.up,BOARDING_RETURN_CLIMB_SPEED_V7.down)};
-    const route=captive.status==="freed"?planBoardingDeckNavigationV16(body,{
-      centerX:leader-75,supportX:leader,feetY:player.y+player.height,
-    },world):null;
+    const protection=protectionContext?planBoardingCaptiveProtectionV17(
+      captive,world,player,elapsed,protectionContext):null;
+    const protecting=protection&&protection.kind!=="brace";
+    const goal=protecting?{centerX:protection.centerX,supportX:protection.centerX,feetY:protection.feetY}
+      :{centerX:leader-75,supportX:leader,feetY:player.y+player.height};
+    const route=captive.status==="freed"?planBoardingDeckNavigationV16(body,goal,world):null;
     if(route&&(route.kind==="ladder"||body.climbing)){
       const step=stepBoardingDeckIntentV16(body,world,dt,route,{
         speed:115,upSpeed:BOARDING_RETURN_CLIMB_SPEED_V7.up,

@@ -9,7 +9,9 @@ on:
       - 'app/game/ShipBoarding*'
       - 'app/game/shipBoarding*'
       - 'app/game/data/shipBoardingArtV16.json'
+      - 'app/game/data/shipBoardingArtV17.json'
       - 'public/game/ships/boarding-v16/**'
+      - 'public/game/ships/boarding-v17/**'
       - 'app/game/systems/huntInsertion.ts'
       - 'app/game/systems/shipBoarding*'
       - 'app/game/systems/platformCollision.ts'
@@ -36,11 +38,14 @@ on:
       - 'scripts/qa-ship-boarding-v15.mjs'
       - 'scripts/qa-ship-boarding-v16.mjs'
       - 'scripts/fixtures/ship-boarding-v16.tsx'
+      - 'scripts/qa-ship-boarding-v17.mjs'
+      - 'scripts/fixtures/ship-boarding-v17.tsx'
       - 'scripts/qa-skinning-canopy-durable-browser-20261109.mjs'
       - 'tests/gauntlet-mission-v141.test.mjs'
       - 'tests/hunt-exploration-save-runtime.test.mjs'
       - 'tests/hunt-jump-assist-runtime.test.mjs'
       - 'scripts/qa-hunt-lifecycle-browser-v112.mjs'
+      - 'tests/hunt-physical-signatures-integration-v1.test.mjs'
       - 'scripts/fixtures/ship-boarding-v15.tsx'
       - 'scripts/fixtures/ship-boarding-campaign-v15.ts'
       - '.github/workflows/ship-boarding-v2.yml'
@@ -80,6 +85,7 @@ jobs:
             /scripts/native-asset-origin-v1.mjs
             /scripts/qa-ship-boarding-v15.mjs
             /scripts/qa-ship-boarding-v16.mjs
+            /scripts/qa-ship-boarding-v17.mjs
             /scripts/qa-skinning-canopy-durable-browser-20261109.mjs
             /scripts/qa-hunt-lifecycle-browser-v112.mjs
             /scripts/fixtures/ship-boarding-v12.tsx
@@ -87,6 +93,7 @@ jobs:
             /scripts/fixtures/ship-boarding-v14.tsx
             /scripts/fixtures/ship-boarding-v15.tsx
             /scripts/fixtures/ship-boarding-v16.tsx
+            /scripts/fixtures/ship-boarding-v17.tsx
             /scripts/fixtures/ship-boarding-campaign-v15.ts
             /content/the-pit/les-masques-brises/
             /public/game/ship-interior/
@@ -94,6 +101,7 @@ jobs:
             /public/game/ships/v13/
             /public/game/ships/v14/
             /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
             /public/game/assets/v15/trophies/manifest.json
             /public/game/assets/v14/hunter-kit/manifest.json
             /public/game/assets/v16/franchise-trophies/manifest.json
@@ -130,6 +138,10 @@ jobs:
           tests/ship-boarding-campaign-owner-v15.test.mjs
           tests/ship-boarding-deck-navigation-v16.test.mjs
           tests/ship-boarding-art-v16.test.mjs
+          tests/ship-boarding-atmosphere-v17.test.mjs
+          tests/ship-boarding-protection-v17.test.mjs
+          tests/ship-boarding-hazard-resume-v17.test.mjs
+          tests/hunt-physical-signatures-integration-v1.test.mjs
           tests/platform-collision.test.mjs
           tests/space-travel-boarding-v1.test.mjs
       - name: Verify that planetary retreat and enemy-hull retreat never mix
@@ -149,6 +161,10 @@ jobs:
           app/game/HuntCanvas.tsx
           app/game/ShipBoardingV1.tsx
           app/game/shipBoardingArtV16.ts
+          app/game/shipBoardingArtV17.ts
+          app/game/ShipBoardingNativeHudV13.tsx
+          app/game/systems/shipBoardingAtmosphereV17.ts
+          app/game/systems/shipBoardingProtectionV17.ts
           app/game/systems/shipBoardingDeckNavigationV16.ts
           app/game/systems/shipBoardingFollowerNavigationV12.ts
           app/game/systems/shipBoardingCaptivesV10.ts
@@ -159,12 +175,17 @@ jobs:
           scripts/qa-ship-boarding-v15.mjs
           scripts/qa-ship-boarding-v16.mjs
           scripts/fixtures/ship-boarding-v16.tsx
+          scripts/qa-ship-boarding-v17.mjs
+          scripts/fixtures/ship-boarding-v17.tsx
           scripts/qa-skinning-canopy-durable-browser-20261109.mjs
           scripts/qa-hunt-lifecycle-browser-v112.mjs
           tests/ship-boarding-campaign-settlement-v15.test.mjs
           tests/ship-boarding-campaign-owner-v15.test.mjs
           tests/ship-boarding-deck-navigation-v16.test.mjs
           tests/ship-boarding-art-v16.test.mjs
+          tests/ship-boarding-atmosphere-v17.test.mjs
+          tests/ship-boarding-protection-v17.test.mjs
+          tests/ship-boarding-hazard-resume-v17.test.mjs
           tests/gauntlet-mission-v141.test.mjs
           tests/hunt-exploration-save-runtime.test.mjs
           tests/hunt-jump-assist-runtime.test.mjs

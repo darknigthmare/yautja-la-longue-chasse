@@ -60,6 +60,13 @@ function nextParallelismV94(configured) {
   return {value:explicit?String(value):'2',policy:explicit?'explicit-bounded-tasks':configured===undefined?'default-two-tasks':'invalid-module-limit-replaced'};
 }
 
+function nextNativePoolV94(configured) {
+  // Next's SWC minifier queues all chunks independently of Webpack's module
+  // parallelism. Keep native transform/minify tasks within the builder's RAM.
+  const explicit=/^[12]$/.test(configured??'');
+  return {value:explicit?configured:'1',policy:explicit?'explicit-bounded-native-tasks':configured===undefined?'default-one-native-task':'invalid-native-limit-replaced'};
+}
+
 /** A short Node process reports limits only; it allocates no test workload,
  * runs no compiler and enables neither GC tracing nor heap snapshots. */
 export function probeProductionMemoryV94(env,execArgv=[],spawn=spawnSync) {
@@ -90,15 +97,17 @@ function nextMemoryV94(env,execArgv,probeMemory) {
   const partition=partitionMemoryOptionsV94(env.NODE_OPTIONS);
   // The remote explicit heap was 8384 MiB in an 8192 MiB container. Replace
   // conflicting memory options only if a second probe proves a lower heap;
-  // 3 GiB old-space must not raise Node 24's smaller native/local defaults.
+  // 4 GiB old-space leaves room for the native compiler and permits the real
+  // TypeScript CLI graph, which exceeded the previous 3 GiB cap in four CI jobs.
+  // Smaller native/local defaults and explicit lower budgets remain untouched.
   // This bounds JS heap, not native/buffer RSS or all workers combined.
-  if(baseline?.heapLimitMiB>3072) {
+  if(baseline?.heapLimitMiB>4096) {
     if(partition!==null) {
-      const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,'--max-old-space-size=3072'].filter(Boolean).join(' ')};
+      const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,'--max-old-space-size=4096'].filter(Boolean).join(' ')};
       const candidate=probeMemory(candidateEnv,[]);
       diagnostic.candidate=candidate;
       if(candidate&&candidate.heapLimitMiB<baseline.heapLimitMiB) {
-        diagnostic.policy=explicit?'conditional-old-space-3072-replaced-explicit':'conditional-old-space-3072';
+        diagnostic.policy=explicit?'conditional-old-space-4096-replaced-explicit':'conditional-old-space-4096';
         return {env:candidateEnv,execArgv:[],diagnostic};
       }
     }
@@ -153,9 +162,11 @@ export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,
     let stepEnv=env,stepArgs=step.args;
     if(step.id==='next') {
       const parallelism=nextParallelismV94(env.NEXT_WEBPACK_PARALLELISM);
-      const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:parallelism.value},execArgv,probeMemory);
+      const nativePool=nextNativePoolV94(env.UV_THREADPOOL_SIZE);
+      const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:parallelism.value,UV_THREADPOOL_SIZE:nativePool.value},execArgv,probeMemory);
       stepEnv=memory.env;stepArgs=[...memory.execArgv,...step.args];
       log(`[production] Parallélisme des modules Webpack : ${stepEnv.NEXT_WEBPACK_PARALLELISM} (${parallelism.policy})`);
+      log(`[production] Pool natif Node/SWC : ${stepEnv.UV_THREADPOOL_SIZE} (${nativePool.policy})`);
       log(`[production] Configuration mémoire Next : ${JSON.stringify(memory.diagnostic)}`);
       if(memory.refused) {
         log('[production] Impossible de confirmer le budget mémoire transmis au Worker Next.');

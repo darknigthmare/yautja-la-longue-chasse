@@ -4527,6 +4527,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // `campaignStepId`: the five-act campaign step this trail serves (homeworldCampaignActsV1), fixed at departure.
   const [regionHuntV1, setRegionHuntV1] = useState<{ owner: string; regionId: string; seed: number; campaignStepId: string | null;
     reusedTerrainR5A: boolean; rider: HomeworldHuntRiderV1 | null } | null>(null);
+  const regionHuntSessionRefV1 = useRef<typeof regionHuntV1>(null);
+  const regionHuntReturnRefV1 = useRef<{
+    result: HomeworldRegionHuntResultV1; playedAt: string; baseHomeworld: HomeworldProgress;
+    homeworld: HomeworldProgress; campaignMessage: string | null; writeAttempt: SaveWriteResult | null;
+  } | null>(null);
   const regionHuntActiveV1 = regionHuntV1 !== null && regionHuntV1.owner === save.createdAt;
   const startRegionHuntV1 = useCallback((regionId: string): boolean => {
     const current = saveRef.current;
@@ -4545,37 +4550,69 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const freshSeed = homeworldRegionHuntSeedV1(`${current.createdAt}:${regionId}:${attempts}`);
     const route = chooseHomeworldRegionTrailR5A(current.homeworld.regionHuntsV1, regionId, HOMEWORLD_REGION_IDS_V1, freshSeed);
     if (!route) { setToast("Le registre régional ne peut pas déterminer un sentier valide."); return false; }
-    setRegionHuntV1({ owner: current.createdAt, regionId, seed: route.seed,
+    const nextHunt = { owner: current.createdAt, regionId, seed: route.seed,
       reusedTerrainR5A: route.reusedTerrain,
       campaignStepId: homeworldCampaignHuntStepForRegionV1(current.homeworld, regionId),
       // Mount trail: best-suited recruited mount (BOND ≥ 50) when the riding licence is held; never a default animal.
       // Licence: « Licence des enclos », granted by Act I of the Homeworld campaign.
-      rider: homeworldHuntRiderForRegionV1(current.mountsV153, homeworldCampaignHasRidingLicenceV1(current.homeworld), regionId) });
+      rider: homeworldHuntRiderForRegionV1(current.mountsV153, homeworldCampaignHasRidingLicenceV1(current.homeworld), regionId) };
+    regionHuntSessionRefV1.current = nextHunt;
+    regionHuntReturnRefV1.current = null;
+    setRegionHuntV1(nextHunt);
     return true;
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, regionHuntV1, resumableHunt, screen, settingsOpen, setRegionHuntV1]);
-  const completeRegionHuntV1 = useCallback((result: HomeworldRegionHuntResultV1) => {
+  const completeRegionHuntV1 = useCallback((result: HomeworldRegionHuntResultV1): boolean => {
     const hunt = regionHuntV1;
-    setRegionHuntV1(null);
     const current = saveRef.current;
-    if (!hunt || !sessionAliveRef.current || current.createdAt !== hunt.owner || result.regionId !== hunt.regionId) return;
+    if (!hunt || regionHuntSessionRefV1.current !== hunt || !sessionAliveRef.current ||
+        current.createdAt !== hunt.owner || result.regionId !== hunt.regionId) return false;
     const name = HOMEWORLD_REGIONS.find(region => region.id === result.regionId)?.name ?? result.regionId;
-    const playedAt = new Date().toISOString();
-    const ledger = recordHomeworldRegionHuntV1(current.homeworld.regionHuntsV1, result,
-      { seed: hunt.seed, at: playedAt }, HOMEWORLD_REGION_IDS_V1);
-    // The campaign step (if any) is written in the same homeworld write as the regional ledger.
-    const campaignV1 = hunt.campaignStepId
-      ? recordHomeworldCampaignHuntV1(current.homeworld, hunt.campaignStepId, result, { seed: hunt.seed, at: playedAt }) : null;
-    if (!ledger || !persistSocialProgress({ homeworld: { ...current.homeworld, regionHuntsV1: ledger,
-      ...(campaignV1?.ok && campaignV1.ledger ? { campaignActsV1: campaignV1.ledger } : {}) } })) {
-      setToast(`${name} : résultat de chasse non enregistré. La sauvegarde précédente est conservée.`); return;
+    let pending = regionHuntReturnRefV1.current;
+    if (pending && JSON.stringify(pending.result) !== JSON.stringify(result)) return false;
+    const socialBefore = pendingSocialWriteRef.current;
+    const awaitingOwnWrite = !!pending?.writeAttempt && socialBefore?.attempt === pending.writeAttempt;
+    // Another social callback may already have confirmed this exact return.
+    // Its receipt is atomic with any campaign step, so never count it again.
+    const alreadyConfirmed = !!pending &&
+      JSON.stringify(current.homeworld.regionHuntsV1?.[result.regionId] ?? null) ===
+      JSON.stringify(pending.homeworld.regionHuntsV1?.[result.regionId] ?? null);
+    if (!pending || (!awaitingOwnWrite && !alreadyConfirmed &&
+        JSON.stringify(pending.baseHomeworld) !== JSON.stringify(current.homeworld))) {
+      const playedAt = pending?.playedAt ?? new Date().toISOString();
+      const ledger = recordHomeworldRegionHuntV1(current.homeworld.regionHuntsV1, result,
+        { seed: hunt.seed, at: playedAt }, HOMEWORLD_REGION_IDS_V1);
+      if (!ledger) return false;
+      // Freeze the entire return write, including its timestamp. The social
+      // writer can then recognize an earlier write whose acknowledgement was
+      // lost, instead of incrementing this same hunt a second time on retry.
+      const campaign = hunt.campaignStepId
+        ? recordHomeworldCampaignHuntV1(current.homeworld, hunt.campaignStepId, result, { seed: hunt.seed, at: playedAt }) : null;
+      pending = { result: { ...result }, playedAt, baseHomeworld: current.homeworld,
+        homeworld: { ...current.homeworld, regionHuntsV1: ledger,
+        ...(campaign?.ok && campaign.ledger ? { campaignActsV1: campaign.ledger } : {}) },
+        campaignMessage: campaign?.message ?? null, writeAttempt: null };
+      regionHuntReturnRefV1.current = pending;
     }
-    if (campaignV1) { setToast(campaignV1.message); return; }
-    const entryV1 = ledger[result.regionId];
+    if (!alreadyConfirmed && !persistSocialProgress({ homeworld: pending.homeworld })) {
+      const socialAfter = pendingSocialWriteRef.current;
+      if (socialAfter && socialAfter !== socialBefore) pending.writeAttempt = socialAfter.attempt;
+      // Keep uncertain bytes frozen until the writer reconciles them. Once
+      // resolved, the next retry rebases on any other confirmed social change
+      // without changing this report's result or original timestamp.
+      setToast(`${name} : rapport conservé à l’écran. Réessaie l’enregistrement avant de quitter.`);
+      return false;
+    }
+    regionHuntSessionRefV1.current = null;
+    regionHuntReturnRefV1.current = null;
+    setRegionHuntV1(null);
+    if (pending.campaignMessage) { setToast(pending.campaignMessage); return true; }
+    const entryV1 = pending.homeworld.regionHuntsV1?.[result.regionId];
     const kept = result.outcome !== "trophy-taken" && entryV1?.trophyId ? " Le trophée déjà pris reste acquis." : "";
     const marks = result.dishonour > 0 ? ` Marques de déshonneur : ${result.dishonour}.` : "";
     setToast(result.outcome === "trophy-taken" ? `${name} : trophée pris et consigné au registre des chasses.${marks}`
       : result.outcome === "withdrawn" ? `${name} : retrait du sentier consigné (tentative ${entryV1?.attempts ?? 1}).${kept}${marks}`
         : `${name} : chute sur le sentier consignée (tentative ${entryV1?.attempts ?? 1}).${kept}${marks}`);
+    return true;
   }, [persistSocialProgress, regionHuntV1, setRegionHuntV1]);
   const [regionalLoopNoticeM014, setRegionalLoopNoticeM014] = useState("");
   const showRegionalLoopM014 = useMemo(() => regionalLoopAdmissionM014(save), [save]);
@@ -10170,7 +10207,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<p role="status">Le sentier de chasse se dessine…</p>}>
           <HomeworldRegionHuntFromSaveV1 key={regionHuntV1.owner + ":" + regionHuntV1.regionId + ":" + regionHuntV1.seed} save={save}
             regionId={regionHuntV1.regionId} seed={regionHuntV1.seed} reusedTerrainR5A={regionHuntV1.reusedTerrainR5A} campaignStepId={regionHuntV1.campaignStepId} rider={regionHuntV1.rider} onSound={playGameplaySound}
-            onComplete={completeRegionHuntV1} onExit={() => setRegionHuntV1(null)} />
+            onComplete={completeRegionHuntV1} onExit={() => {
+              regionHuntSessionRefV1.current = null; regionHuntReturnRefV1.current = null; setRegionHuntV1(null);
+            }} />
         </Suspense>
       )}
 

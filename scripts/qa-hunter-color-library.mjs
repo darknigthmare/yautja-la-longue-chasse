@@ -100,8 +100,14 @@ const geometry = value => {
 async function ready() {
   await page.waitForFunction(() => {
     const root = document.querySelector("[data-fixture-rig]"), state = document.querySelector("[data-fixture-state]");
-    return root?.querySelector('[data-user-variant-status="modular"]')
-      && root.querySelectorAll("[data-user-part-colored]").length === Number(state?.getAttribute("data-expected-colored"));
+    if (!root?.querySelector('[data-user-variant-status="modular"]') || !state) return false;
+    const layers = [...root.querySelectorAll("[data-mounted-body-layer]")]
+      .map(layer => layer.getAttribute("data-mounted-body-layer")).sort();
+    const painted = [...root.querySelectorAll('[data-user-painted-surface-v251="ready"]')]
+      .map(canvas => canvas.closest("[data-mounted-body-layer]")?.getAttribute("data-mounted-body-layer")).sort();
+    return JSON.stringify(layers) === state.getAttribute("data-expected-layers")
+      && JSON.stringify(painted) === state.getAttribute("data-expected-painted")
+      && !root.querySelector('[data-user-painted-surface-v251="loading"]');
   });
   assert.ok(await page.locator("[data-fixture-rig] img").evaluateAll(async images =>
     (await Promise.all(images.map(image => image.decode().then(() => image.naturalWidth > 0, () => false)))).every(Boolean)));

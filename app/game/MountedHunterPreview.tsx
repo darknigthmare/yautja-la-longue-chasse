@@ -6,6 +6,7 @@ import { HunterRigPreview } from "./HunterRigPreview";
 import { solveMountedHunterPose } from "./hunterMountedPose";
 import { mountedHunterCarryLayers } from "./hunterMountedCarry";
 import { goldenAngelScabbardAssetsV252 } from "./hunterGoldenAngelScabbardV252";
+import { feralBackpackAssetsV253 } from "./hunterFeralBackpackV253";
 import { mountedGripHandAssets, mountedHunterUsesGrip } from "./mountedGripHands";
 import { mountedBodyProfileAssets } from "./mountedBodyProfiles";
 import { mountedActionClipId, mountedCompositionBounds, sampleUserMountAnimation, type MountedRiderAction, type UserMountAnimation } from "./userHunterMountAnimations";
@@ -47,6 +48,7 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
     ...mountedHunterCarryLayers(appearance, scabbardAssets.length ? weaponIds.filter(id => id !== "sword") : weaponIds, pose.frame)
       .map(asset => ({ id: asset.assetId, src: asset.src, width: asset.placement.width, height: asset.placement.height })),
     ...scabbardAssets.map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
+    ...feralBackpackAssetsV253(appearance).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
     ...mountedGripHandAssets(appearance).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
     ...(bodyProfile ? mountedBodyProfileAssets(appearance).map(asset => ({ id: asset.sourcePartId, src: asset.src, width: asset.width, height: asset.height })) : []),
   ]);

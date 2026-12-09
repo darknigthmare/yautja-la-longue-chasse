@@ -22,9 +22,11 @@ import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } f
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
-  selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
+  selectedProducedArsenal, type ProducedArsenalAsset, type ProducedArsenalVisual } from "./producedArsenal";
 import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./modularWeapons";
 import { modularWeaponMeleePose } from "./systems/modularWeaponMeleePose";
+import { feralBackpackAssetsV253, feralBackpackSelectedV253, feralBackpackV253,
+  drawFeralBackpackLayerV253 } from "./hunterFeralBackpackV253";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
 import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
@@ -79,7 +81,10 @@ import { appendHuntBloodV270, createHuntBloodBurstV270, stepHuntBloodV270, drawH
   type HuntBloodParticleV270 } from "./systems/huntBloodV270";
 import { describeSuspendedCorpseV270, drawSuspendedCorpseV270, drawArticulatedTrophyV270,
   drawRiggedCampaignTrophyV270, drawFlayedHumanBodyV270, HUMAN_SKULL_ART_V270 } from "./systems/huntRitualPresentationV270";
-import { boardingArtRuntimeUrlsV16, drawBoardingCaptivesV16, drawBoardingMechanismsV16 } from "./shipBoardingArtV16";
+import { boardingArtRuntimeUrlsV16, drawBoardingMechanismsV16 } from "./shipBoardingArtV16";
+import { boardingArtRuntimeUrlsV17, drawBoardingAtmosphereV17, drawBoardingCaptivesV17 } from "./shipBoardingArtV17";
+import { boardingBreachRegionsV17 } from "./systems/shipBoardingAtmosphereV17";
+import { planBoardingCaptiveProtectionV17, type BoardingProtectionContextV17 } from "./systems/shipBoardingProtectionV17";
 import type { ShipBoardingDeckV1 } from "./systems/shipBoardingV1";
 import { describeHuntSuspensionV271, solveHuntSuspensionRigV271, drawHuntSuspensionV271 } from "./systems/huntSuspensionPresentationV271";
 import { sampleHuntCameraShakeV272 } from "./systems/huntCameraFeedbackV272";
@@ -1020,8 +1025,8 @@ function selectedHandWeapon(
 function producedArsenalRuntimeVisuals(
   appearance: HunterAppearance,
   loadout: Loadout,
-): readonly ProducedArsenalVisual[] {
-  const visuals = new Map<string, ProducedArsenalVisual>();
+): readonly ProducedArsenalAsset[] {
+  const visuals = new Map<string, ProducedArsenalAsset>();
   for (const equipmentId of [...loadout.weaponIds, ...loadout.gearIds]) {
     const entry = selectedProducedArsenal(appearance, equipmentId);
     for (const visual of entry?.visuals ?? []) {
@@ -1033,6 +1038,7 @@ function producedArsenalRuntimeVisuals(
     }
   }
   for (const visual of goldenAngelScabbardAssetsV252(appearance, loadout.weaponIds)) visuals.set(visual.id, visual);
+  for (const visual of feralBackpackAssetsV253(appearance)) visuals.set(visual.id, visual);
   return [...visuals.values()];
 }
 
@@ -1062,7 +1068,9 @@ function queueUserHunterVariantRuntime(
   bank: AssetBank,
   queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
 ): void {
+  const replacesBackpack = feralBackpackSelectedV253(appearance);
   for (const part of userHunterVariantParts(appearance)) {
+    if (replacesBackpack && part.slot === "backpack") continue;
     queueImage(part.src, image => {
       bank.hunterUserVariants[part.id] = image && image.naturalWidth > 0 && image.naturalHeight > 0 ? image : null;
     });
@@ -1071,7 +1079,8 @@ function queueUserHunterVariantRuntime(
 
 /** Use one appearance for rendering and shot anchors when a source fails to load. The saved choice stays untouched. */
 function hunterAppearanceForLoadedVariant(appearance: HunterAppearance, bank: AssetBank): HunterAppearance {
-  const parts = userHunterVariantParts(appearance);
+  const replacesBackpack = feralBackpackSelectedV253(appearance);
+  const parts = userHunterVariantParts(appearance).filter(part => !replacesBackpack || part.slot !== "backpack");
   if (!parts.length || parts.every(part => bank.hunterUserVariants[part.id])) return appearance;
   const fallback = { ...appearance };
   delete fallback.userVariant;
@@ -5985,6 +5994,7 @@ function drawUserHunterInHunt(
   alpha: number,
   reducedMotion: boolean,
 ): boolean {
+  const replacesBackpack = feralBackpackSelectedV253(appearance);
   const producedCaster = loadout.weaponIds.includes("plasma-caster") ? producedArsenalVisualFor(appearance, "plasma-caster") : null;
   const renderedCasterEntry = producedCaster ? selectedProducedArsenal(appearance, "plasma-caster") : null;
   const blades = loadout.weaponIds.includes("wristblades") ? producedArsenalVisualsFor(appearance, "wristblades") : [];
@@ -5995,6 +6005,7 @@ function drawUserHunterInHunt(
   const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn, renderedCasterEntry ? [renderedCasterEntry.id] : [])
     .filter(layer => !blades.some(visual => modularWeaponKit(visual.id)?.includesHousing
       && layer.part.slot === (producedArsenalWristbladeBone(visual) === "armFrontLower" ? "gauntlet-front" : "gauntlet-back")))
+    .filter(layer => !replacesBackpack || layer.part.slot !== "backpack")
     .filter(layer => !handsBusy || layer.part.slot !== "shield" && layer.part.slot !== "held-trophy");
   if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
   frame = retargetUserHunterRigFrame(appearance, frame);
@@ -6007,6 +6018,10 @@ function drawUserHunterInHunt(
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
     draw: () => drawLayer(layer) }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
+  const backpack = feralBackpackV253(appearance, frame);
+  if (backpack) add(backpack.z,
+    () => { withHunterVisionPartV269(context, userHunterSlotVisionV269("backpack"), () =>
+      drawFeralBackpackLayerV253(context, backpack, assets.hunterProducedArsenal[backpack.visual.id])); });
   const player = state.player;
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
     { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!handsBusy });
@@ -6175,6 +6190,7 @@ function drawHunterLayeredParts(
     reducedMotion,
   );
   if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
+  const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
   const medicomp = sampleMedicompV270(player.medicompTreatment, { reducedMotion });
   const suspension = currentHuntSuspensionV271(state, player);
@@ -6197,6 +6213,8 @@ function drawHunterLayeredParts(
   context.save();
   context.globalAlpha = alpha;
 
+  if (backpack) withHunterVisionPartV269(context, userHunterSlotVisionV269("backpack"), () =>
+    drawFeralBackpackLayerV253(context, backpack, assets.hunterProducedArsenal[backpack.visual.id]));
   for (const layer of scabbard?.layers ?? [])
     drawGoldenAngelScabbardLayerV252(context, layer, assets.hunterProducedArsenal[layer.visual.id]);
 
@@ -7756,6 +7774,7 @@ function renderGame(
   }
 
   if (state.nativeBoardingV13) {
+    drawBoardingAtmosphereV17(context, state, assets.environmentProps, reducedMotion);
     withVisionSignature(context, { material: "technology" }, () =>
       drawBoardingMechanismsV16(context, state, boardingDecksV16, assets.environmentProps, reducedMotion));
   }
@@ -8719,7 +8738,9 @@ function renderGame(
     drawCanopyNavigationMarkersV112(context, currentCanopyNavigationV112(state).markers);
     drawPredatorLeapPreview(context, predatorLeapPreview(state), state.player.stamina);
   }
-  drawBoardingCaptivesV16(context, state, assets.environmentProps, "ground", reducedMotion);
+  const protectionV17 = boardingProtectionContextV17(state);
+  drawBoardingCaptivesV17(context, state, assets.environmentProps, "ground", reducedMotion,
+    protectionV17 ? actor => planBoardingCaptiveProtectionV17(actor, state.world, state.player, state.elapsed, protectionV17) : undefined);
   withVisionSignature(context, { material: "yautja" }, () => drawHuntCompanions(context, state, assets));
   withVisionSignature(context, { material: "fauna" }, () => drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147, assets.huntSupportV1 ?? {}));
   const facePerformance = getHuntFacePerformance(state);
@@ -8797,7 +8818,7 @@ function renderGame(
     drawHuntFieldGadgetsV1(context, assets.huntSupportV1 ?? {}, state,
       solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip);
     drawHuntScoutTargetV4(context, state);
-    drawBoardingCaptivesV16(context, state, assets.environmentProps, "carried", reducedMotion);
+    drawBoardingCaptivesV17(context, state, assets.environmentProps, "carried", reducedMotion);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -9788,7 +9809,12 @@ function ritePersistenceKeyV77(state:RitesOfHuntV77):string {
   return state.corpses.length+':'+state.completedEventIds.length+':'+state.corpses.reduce((count,c)=>count+c.witnesses.length,0)+':'+(state.carryingCorpseId??'')+':'+state.corpses.map(c=>c.supportId??'').join(',');
 }
 function updateHuntRitesV77(state:GameState,delta:number):void {
-  const feedbackBefore = { operation: state.huntRites.operation, completedEventIds: state.huntRites.completedEventIds };
+  const hangingCorpse = state.huntRites.operation?.action === "hang"
+    ? state.huntRites.corpses.find(corpse => corpse.id === state.huntRites.operation?.corpseId) : undefined;
+  const feedbackBefore = { operation: state.huntRites.operation, completedEventIds: state.huntRites.completedEventIds,
+    // Transport mutates physical anchors below; keep the actual prior attachment
+    // so a completed re-hoist can latch audibly without a second ritual receipt.
+    corpses: hangingCorpse ? [{ id: hangingCorpse.id, supportId: hangingCorpse.supportId }] : undefined };
   syncCarcassTransportV112(state);
   state.huntRites=stepFieldStashesV112(state.huntRites,state.world,delta);
   state.huntRites=followRiteCorpseAnchorsV77(state.huntRites,state.enemies);
@@ -11140,6 +11166,9 @@ function playerHeal(state: GameState, busy: boolean): void {
     remainingSeconds: MEDICOMP_PHASE_SECONDS.preparation,
     interrupted: false,
   };
+  // Admission has cleared active movement. Plant the feet before this tick's
+  // displacement instead of carrying residual running inertia into the grip.
+  player.velocityX = 0;
   player.aiming = false;
   forceDecloak(state);
 }
@@ -14768,8 +14797,14 @@ function updateProjectiles(
 }
 
 function updateGoreParticles(state: GameState, delta: number): void {
+  if (!state.goreParticles.length) return;
+  // Use the same intact cover geometry as projectiles. Prefix its identifiers
+  // so a nearby platform cannot inherit a stain from a destroyed cover.
+  const surfaces = [...state.world.platforms, ...state.world.covers
+    .filter(cover => !state.brokenPillarIds.has(cover.id))
+    .map(cover => ({ ...cover, id: `cover:${cover.id}`, collision: "solid" }))];
   state.goreParticles = stepHuntBloodV270(state.goreParticles, delta,
-    { floorY: state.world.floorY, platforms: state.world.platforms });
+    { floorY: state.world.floorY, platforms: surfaces });
 }
 
 function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | null {
@@ -15656,6 +15691,15 @@ function boardingNativeCommitKeyV13(escape: BoardingEscapeStateV2): string {
     `${escape.captivesV10?.map(actor => `${actor.id}:${actor.status}`).join(",")}`;
 }
 
+/** Threat decisions and their display read the same native bodies, intact
+ * cover and active atmosphere. No tactical state is added to an archive. */
+function boardingProtectionContextV17(state: GameState): BoardingProtectionContextV17 | undefined {
+  return state.nativeBoardingV13 ? {
+    enemies: state.enemies, projectiles: state.projectiles, brokenCoverIds: state.brokenPillarIds,
+    unsafeAreas: boardingBreachRegionsV17(state.boardingReturnV13?.escape, state.world),
+  } : undefined;
+}
+
 function stepBoardingNativeReturnV13(
   state: GameState, mission: MissionDefinition, difficulty: DifficultyId,
   input: BoardingNativeInputV13, delta: number, finish: (result: MissionResult) => void,
@@ -16018,7 +16062,7 @@ function stepHuntSimulation(
   if (state.boardingCaptivesV10?.length)
     stepBoardingCaptivesV10(state.boardingCaptivesV10.filter(actor =>
       boardingNativePassengerOnDeckV13(state.boardingReturnV13, "captive", actor.id)),
-    state.world,state.player,state.elapsed,delta);
+    state.world,state.player,state.elapsed,delta,boardingProtectionContextV17(state));
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -16991,7 +17035,7 @@ export default function HuntCanvas({
     if (frozenNativeBoardingV13) {
       const hasAuthoredCaptive = frozenBoardingCaptivesV10.some(actor =>
         actor.id === "barge-ecorcheuse-captive-01" && actor.origin === "project-original");
-      for (const url of boardingArtRuntimeUrlsV16(hasAuthoredCaptive)) {
+      for (const url of [...boardingArtRuntimeUrlsV16(hasAuthoredCaptive), ...boardingArtRuntimeUrlsV17(hasAuthoredCaptive)]) {
         queueImage(url, image => { assets.environmentProps[url] = image; });
       }
     }
@@ -17440,7 +17484,8 @@ export default function HuntCanvas({
         lastTime = performance.now();
         accumulator = 0;
         setAssetsReady(true);
-        const selectedUserParts = userHunterVariantParts(appearance);
+        const replacesBackpack = feralBackpackSelectedV253(appearance);
+        const selectedUserParts = userHunterVariantParts(appearance).filter(part => !replacesBackpack || part.slot !== "backpack");
         setUserVariantStatus(selectedUserParts.length ? selectedUserParts.every(part => assets.hunterUserVariants[part.id])
           ? "modular" : "asset-error-legacy-fallback" : "legacy");
         setSurfaceShipReady(Boolean(assets.insertionShip));

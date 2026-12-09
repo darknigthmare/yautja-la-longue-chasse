@@ -1,0 +1,30 @@
+PASS native anatomy and dedicated ritual sprites load without missing files
+PASS six native treatment moments render, with one painful cry and one charge
+PASS reduced motion and gore keep the treatment legible through the same simulation
+PASS the native clamp returns to its open tray at 1.64 seconds and is stowed before the kit closes at 1.82 seconds
+PASS native V274 medicomp keeps its rear palm on the kit and fingers above held props (medicomp-palm-and-fingers)
+PASS native V274 medicomp keeps its rear palm on the kit and fingers above held props (medicomp-custom-left)
+PASS native V274 medicomp keeps its rear palm on the kit and fingers above held props (medicomp-grip-reduced)
+PASS six native hauling phases connect both hands to the admitted socket and finish with one attached body
+PASS the left-facing custom shield anatomy frees both hauling hands and restores its shield after the actual receipt
+PASS reduced-motion hauling holds the same two grips while the admitted body continues to its socket
+PASS actual cloak buffers preserve pixels at both lateral hauling guides during native decloaking
+PASS the hanging body moves while the cable anchor and final length remain fixed
+PASS reduced motion suppresses pendulum oscillation without changing the support
+PASS native V274 suspended extraction moves the drip to the visible neck before its final receipt
+PASS human and exact Cryostalker spines animate independently from their rigid heads
+PASS reduced-motion trophies retain their native silhouette at both sampled times
+PASS the admitted human extraction lifts a skull once and removes the head from its suspended body
+PASS native V272 skull extraction braces, releases and lifts with synchronized cut sounds (1)
+PASS native V272 skull extraction braces, releases and lifts with synchronized cut sounds (-1)
+PASS native V272 reduced-motion flaying keeps both grips fixed across all three authored cuts
+PASS two genuine custom anatomies keep feet planted and free both hands for incision and skull lifting
+PASS four fluid families render separately and only Yautja blood emits light
+PASS falling blood settles on the ledge and floor at their actual surface height
+PASS reduced feedback uses at most three stationary impact dots per fluid
+PASS V275 native simulation stops blood on solid walls, ceilings and intact cover, follows supports and releases destroyed cover
+PASS native V273 suspended sprite articulates its forearms and preserves paused frames (reduced=false)
+PASS native V273 suspended sprite articulates its forearms and preserves paused frames (reduced=true)
+PASS native V273 trophy spine follows gravity through both wrist rotations and facings (reduced=false)
+PASS native V273 trophy spine follows gravity through both wrist rotations and facings (reduced=true)
+{"status":"pass","checks":29,"assets":115,"output":"/workspace/scratch/1c0b76eab9eb/yautja-gore/production/hunt-feedback-v275/qa"}

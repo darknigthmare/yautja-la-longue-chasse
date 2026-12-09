@@ -173,16 +173,17 @@ test("selecting a locked family's art does not bypass the existing campaign equi
   assert.deepEqual(result.save.loadout, locked.loadout);
 });
 
-test("coverage counts each arsenal reference once, retaining five unattached fixed studies and 251 outstanding records", () => {
+test("coverage counts each arsenal reference once, separates the Feral accessory and retains five unattached fixed studies", () => {
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
   assert.equal(total("referenceCount"), 406);
   assert.equal(total("arsenalReferenceCount"), 44);
   assert.equal(total("modularReferenceCount"), 6);
+  assert.equal(total("accessoryReferenceCount"), 1);
   assert.equal(total("runtimeModuleCount"), 72);
-  assert.equal(total("referenceOnlyCount"), 256);
+  assert.equal(total("referenceOnlyCount"), 255);
   assert.equal(total("producedStudyCount"), 5);
-  assert.equal(total("missingArtCount"), 251);
+  assert.equal(total("missingArtCount"), 250);
   const warrior = api.references.find(reference => reference.id === warriorId);
   const one = api.hunterCustomizationCoverageV249([warrior, warrior], []);
   assert.equal(one.reduce((sum, row) => sum + row.arsenalReferenceCount, 0), 1);

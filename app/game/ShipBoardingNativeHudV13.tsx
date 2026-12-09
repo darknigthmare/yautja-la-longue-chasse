@@ -5,6 +5,7 @@ import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import type { BoardingNativeInputV13 } from "./systems/shipBoardingNativeSessionV13";
 import { expeditionMember } from "./systems/planetInsertion";
 import { BOARDING_CAPTIVE_DEFINITIONS_V10 } from "./systems/shipBoardingCaptivesV10";
+import { BOARDING_BREACH_LABELS_V17, boardingAtmosphereV17 } from "./systems/shipBoardingAtmosphereV17";
 import styles from "./ShipBoardingV1.module.css";
 
 type Intent = keyof BoardingNativeInputV13;
@@ -93,17 +94,39 @@ export default function ShipBoardingNativeHudV13({ state, checkpointError, pause
   const crewPending = crew.some(member => member.status !== "embarked" && member.status !== "left-behind");
   const captivesPending = captives.some(actor => !["embarked", "left-behind", "dead"].includes(actor.status));
   const canAct = state.status === "running" && !checkpointError && !paused;
+  const atmosphere = boardingAtmosphereV17(state);
+  const valveDirection = atmosphere.nearestValve?.direction === "here" ? "à cette position · au plancher"
+    : atmosphere.nearestValve?.direction === "left" ? "à gauche" : "à droite";
   return <aside className={styles.nativeBar} aria-label="Retour au vaisseau" data-boarding-native-hud-v13
-    data-sabotage-armed={armed} data-hatch-sealed={state.hatchSealed} data-boarding-native-status={state.status}>
+    data-sabotage-armed={armed} data-hatch-sealed={state.hatchSealed} data-boarding-native-status={state.status}
+    data-boarding-open-breaches={atmosphere.active.length} data-boarding-atmosphere-state={atmosphere.state}>
     <div className={styles.nativeHeading}>
       <div><p className={styles.eyebrow}>{state.hatchSealed ? "Désamarrage" : "Retour au vaisseau"}</p>
         <strong>{state.hatchSealed ? "Éloigne ton navire de la coque" : targetLabel + " · " + direction}</strong></div>
       <div className={styles.nativeReadings}>
-        <span>Atmosphère <strong>{Math.ceil(state.oxygenPercent)} %</strong></span>
+        <span>Réserve respiratoire <strong>{Math.ceil(state.oxygenPercent)} %</strong></span>
         <span data-boarding-native-clock>{armed ? "Rupture dans " + timeLabel(state.secondsLeft)
           : state.reactorDisarmedV5 ? "Réacteur désarmé" : preparing ? "Sabotage à armer" : "Coque intacte"}</span>
       </div>
     </div>
+    {(atmosphere.active.length > 0 || state.reactorDisarmedV5 || atmosphere.state === "recovering") && !state.hatchSealed &&
+      <div className={styles.nativeAtmosphere} data-boarding-atmosphere-v17>
+        <p><strong>{atmosphere.active.length > 0
+          ? `${atmosphere.active.length} compartiment${atmosphere.active.length > 1 ? "s" : ""} dangereux`
+          : "Brèches isolées"}</strong>
+          {state.reactorDisarmedV5 && atmosphere.active.length > 0 && " · Le désarmement n’a pas fermé les fuites."}
+          {atmosphere.state === "recovering" && " · Réserve respiratoire en récupération."}</p>
+        {atmosphere.active.length > 0 && <ul aria-label="Compartiments à isoler">
+          {atmosphere.active.map(breach => <li key={breach.id} data-boarding-breach-v17={breach.id}
+            data-breach-kind={breach.kind} data-breach-exposed={atmosphere.exposed.some(item => item.id === breach.id)}>
+            {BOARDING_BREACH_LABELS_V17[breach.kind]}
+            {atmosphere.exposed.some(item => item.id === breach.id) ? " · exposition en cours" : " · fuite active"}
+          </li>)}
+        </ul>}
+        {atmosphere.nearestValve && <p data-boarding-nearest-valve>
+          Vanne la plus proche : {valveDirection}. Maintiens l’interaction pour isoler le compartiment.
+        </p>}
+      </div>}
     {checkpointError && <div role="alert" className={styles.honorWarning}>
       La sauvegarde a refusé le point de reprise. La simulation est suspendue ; la dernière archive confirmée reste conservée.
       <button type="button" className={styles.secondary} onClick={() => pulse("retryCheckpoint")}>Réessayer la sauvegarde</button>

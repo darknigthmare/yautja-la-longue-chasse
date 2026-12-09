@@ -390,3 +390,18 @@ border:2px solid #66877f;border-radius:4px;padding:8px 11px;font:inherit;cursor:
 .escapeCaptiveRigV10[data-captive-status="dead"]{opacity:.28;filter:grayscale(1);}
 
 .shell[data-reduced-motion="true"] * { animation: none !important; transition: none !important; }
+
+/* V17: pressure remains actionable after disarming the reactor. Static colour
+   and text remain readable with reduced motion and do not cover the Canvas. */
+.nativeAtmosphere {
+  border-inline-start: 3px solid #d5a56d;
+  background: #312a2070;
+  padding: 8px 12px;
+  color: #ead9bc;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.nativeAtmosphere p { margin: 0; }
+.nativeAtmosphere ul { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 4px 0; padding: 0; list-style: none; }
+.nativeAtmosphere li[data-breach-exposed="true"] { color: #ffbf9b; font-weight: 700; }
+.nativeAtmosphere [data-boarding-nearest-valve] { color: #d7e5df; }

@@ -132,14 +132,32 @@ test("V24 file auditor checks real PNG/WebP bytes, alpha, hashes, missing status
       assert.equal(entry.sourceWork,source.sourceWork);
       assert.equal(entry.sourceUrl,source.sourceUrl);
       assert.deepEqual(entry.sourceEdition,source.sourceEdition);
-      assert.ok(["missing","present-alpha","present-no-alpha"].includes(entry.thumbnail.status),entry.id);
-      assert.ok(["missing","present-alpha","present-no-alpha"].includes(entry.rig.status),entry.id);
+      const evidenceStatuses=["missing","missing-unverified","tracked-not-materialized","present-alpha","present-no-alpha"];
+      assert.ok(evidenceStatuses.includes(entry.thumbnail.status),entry.id);
+      assert.ok(evidenceStatuses.includes(entry.rig.status),entry.id);
       assert.equal(entry.sourceFidelityCertified,false);
       assert.equal(entry.animationCertified,false);
     }
     const counted=report.statusCounts;
     assert.equal(Object.values(counted).reduce((a,b)=>a+b,0),report.uniquePaths);
+    assert.equal(report.schemaVersion,2);
+    assert.ok(["available","unavailable"].includes(report.repository.status));
+    assert.equal(report.trackedNotMaterializedPaths.length,counted["tracked-not-materialized"]??0);
+    assert.equal(report.unverifiedMissingPaths.length,counted["missing-unverified"]??0);
+    assert.equal(report.missingPaths.length,counted.missing??0);
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test("V24 provides only exact anchored paths for hydrating its live image catalogue",()=>{
+  const stdout=execFileSync(process.execPath,[
+    fileURLToPath(new URL("../scripts/audit-biomask-customization-v24.mjs",import.meta.url)),
+    "--list-sparse-paths",
+  ],{cwd:root,encoding:"utf8",timeout:120_000});
+  const actual=stdout.trim().split("\n");
+  const expected=[...new Set(registry.flatMap(mask=>[mask.thumbnailPath,mask.rigPath]))]
+    .sort().map(url=>"/public"+url);
+  assert.deepEqual(actual,expected);
+  assert.ok(actual.every(value=>/^\/public\/game\/[A-Za-z0-9._/-]+\.(png|webp)$/i.test(value)));
 });
 
 test("V24 is connected to Dev inventory with filters and never creates an acquisition endpoint",()=>{

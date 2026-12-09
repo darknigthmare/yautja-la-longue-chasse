@@ -16,14 +16,33 @@ const bundle = await build({
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { defaultSave, normalizeSave } from "./app/game/save.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/modularWeapons.ts";
+    export { modularWeaponMeleePose } from "./app/game/systems/modularWeaponMeleePose.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
+    export * from "./app/game/hunterFeralBackpackV253.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
+    export * from "./app/game/hunterVisionV269.ts";
+    export * from "./app/game/visionCanvas.ts";
+    export * from "./app/game/hunterEquipmentColors.ts";
+    export * from "./app/game/hunterNativeColorCanvas.ts";
+    export * from "./app/game/huntFacePerformance.ts";
+    export * from "./app/game/systems/medicompPresentationV270.ts";
+    export * from "./app/game/systems/huntFieldPresentationV112.ts";
+    export * from "./app/game/systems/huntFieldworkPresentationV272.ts";
+    export * from "./app/game/systems/huntSuspensionPresentationV271.ts";
+    export * from "./app/game/hunterLeapPose.ts";
+    export { predatorLeapState } from "./app/game/systems/predatorLeapHunt.ts";
+    export { buildHuntFieldGadgetContextV1 } from "./app/game/huntFieldGadgetBridgeV1.ts";
+    export { carcassSupportsForWorldV112 } from "./app/game/systems/carcassSupportsV112.ts";
+    export { flayingToolWorkMultiplierV112, toolConditionAfterUsesV112 } from "./app/game/systems/harvestInventoryV112.ts";
+    export { riteOperationSecondsV77, createRitesOfHuntV77, registerRitePreyV77, startHuntRiteV77, stepHuntRiteV77 } from "./app/game/systems/ritesOfHuntV77.ts";
+    export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export { hunterNativeArmorAsset } from "./app/game/hunterNativeOutfits.ts";
     export { HUNTER_BODY_PART_IDS, HUNTER_GAUNTLET_HINGE, hunterArmorPlate, hunterMaskRigPlacement } from "./app/game/hunterVisuals.ts";
     export { gauntletFrontArmMatrixV145 } from "./app/game/systems/gauntletRigSpritesV139.ts";
-    export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim } from "./app/game/systems/huntSystems.ts";
+    export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio } from "./app/game/systems/huntSystems.ts";
     export { traversalAvatarLayersV246 } from "./app/game/homeworldTraversalAvatarV246.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
@@ -35,9 +54,12 @@ const m = loaded.exports;
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
-  "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer",
-  "drawHunterHandWeapon", "drawHunterWristCannon", "drawUserHunterInHunt", "drawHunterLayered",
-  "solvePlayerRigFrame", "producedArsenalRuntimeVisuals"];
+  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
+  "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "drawHarvestedSkullInHandV270",
+  "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",
+  "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon", "drawHunterWristCannon",
+  "drawHunterWeaponMechanisms", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts",
+  "solvePlayerRigFrame", "producedArsenalRuntimeVisuals", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -58,9 +80,6 @@ const runtime = runInNewContext(`${code}\n({${names.join(",")}})`, {
   drawPaintedUserHunterLayerV251(context, image) { context.recordBody(image.id); },
   drawFallbackCharacter(context) { context.recordBody("native-body"); },
   drawHunterBeltLoadout() {}, drawWrappedLayerV145() {}, drawMarksV146() {},
-  currentHuntFieldWorkV112: state => state.fixtureFieldWork ?? null,
-  solveHuntFieldWorkRigV112: input => m.solveHunterRig(input),
-  drawHuntFieldWorkV112(context) { context.recordBody("field-work"); },
 });
 const sources = m.goldenAngelScabbardSourcesV252();
 const identity = () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
@@ -80,6 +99,9 @@ function recorder() {
     scale(x, y) { this.transform(x, 0, 0, y, 0, 0); },
     beginPath() { path = []; }, moveTo(x, y) { path.push({ x, y }); }, lineTo(x, y) { path.push({ x, y }); },
     closePath() {}, rect(x, y, width, height) { path.push({ x, y }, { x: x + width, y }, { x: x + width, y: y + height }, { x, y: y + height }); },
+    // Record anatomy/source draws above; the real field-work painter also
+    // exercises Canvas primitive operations without creating source images.
+    fillRect() {}, strokeRect() {}, fill() {}, stroke() {}, setLineDash() {},
     clip() { clips.push({ matrix: { ...matrix }, points: [...path] }); },
     recordBody(id) { events.push({ kind: "body", id }); },
     drawImage(image, x, y, width, height) {
@@ -98,13 +120,14 @@ function fixture(body = "native", facing = 1, activeSlot = 0, pose = "idle") {
     trophyAdornmentId: "none", producedArsenalSelections: { sword: "golden-angel-sword", rifle: "broken-tusk-rifle-neca" } };
   if (body !== "native") appearance = m.selectUserHunterVariant(appearance, body);
   const loadout = { ...save.loadout, armorId: "scout", weaponIds: ["rifle", "sword"], gearIds: [] };
-  const state = { elapsed: .37, trophyExtracting: pose === "extract", trophyExtraction: .4, trophyVictory: null,
+  const state = { elapsed: .37, phase: "target", mud: { thermalVisibility: 1 },
+    trophyExtracting: pose === "extract", trophyExtraction: .4, trophyVictory: null,
     trophyCarried: false, projectiles: [], damageTaken: 0,
     player: { x: 300, y: 350, width: 72, height: 116, grounded: true,
       climbing: pose === "climb", velocityX: pose === "run" ? 180 : 0, velocityY: 0,
       aiming: true, facing, aimAngle: facing === 1 ? .35 : Math.PI - .35,
       activeWeaponSlot: activeSlot, weaponAmmo: [8, -1], weaponCooldown: 0,
-      maskOn: false, maxHealth: 100, gauntletOpen: 0 } };
+      maskOn: false, health: 100, maxHealth: 100, gauntletOpen: 0, melee: m.createHuntMeleeState() } };
   const frame = runtime.solvePlayerRigFrame(state);
   const assets = {
     hunterProducedArsenal: Object.fromEntries(runtime.producedArsenalRuntimeVisuals(appearance, loadout).map(visual => [visual.id, fakeImage(visual)])),
@@ -121,6 +144,35 @@ function render(f) {
 }
 function matching(draws, id) { return draws.filter(draw => draw.image.id === id); }
 function matrixClose(a, b) { for (const key of ["a", "b", "c", "d", "e", "f"]) assert.ok(Math.abs(a[key] - b[key]) < 1e-8, key); }
+
+function beginFieldWork(f) {
+  const { player } = f.state, runId = "scabbard-render", missionId = "jungle-vey";
+  const proof = { id: "scabbard-prey", sourceEnemyId: "hell-hound-stalker", label: "Fixture prey",
+    kind: "beast", defeated: true, active: true, health: 0, worthy: true, protectedPrey: false,
+    defeatedAt: 0, x: player.x + player.width / 2 + 20, y: player.y + player.height };
+  const context = { runId, missionId, actor: { x: player.x + player.width / 2, y: player.y + player.height },
+    health: player.health, suspended: false, flayingToolOwned: true, prey: [proof], supports: [], grounded: true, climbing: false };
+  const advance = (state, seconds) => {
+    for (let remaining = seconds; remaining > 1e-8;) {
+      const step = Math.min(1 / 60, remaining);
+      state = m.stepHuntRiteV77(state, step, context).state; remaining -= step;
+    }
+    return state;
+  };
+  const registered = m.registerRitePreyV77(m.createRitesOfHuntV77(runId, missionId), proof, context);
+  assert.equal(registered.accepted, true);
+  const analysis = m.startHuntRiteV77(registered.state, proof.id, "analyze", context);
+  assert.equal(analysis.accepted, true);
+  const analyzed = advance(analysis.state, m.riteOperationSecondsV77("analyze", proof.sourceEnemyId));
+  assert.equal(analyzed.corpses[0].analyzed, true);
+  const operation = m.startHuntRiteV77(analyzed, proof.id, "flay", context);
+  assert.equal(operation.accepted, true);
+  f.state.huntRites = advance(operation.state, m.riteOperationSecondsV77("flay", proof.sourceEnemyId) / 2);
+  f.state.enemies = [{ id: proof.id, archetype: proof.sourceEnemyId, alive: false, active: true, health: 0, width: 40, height: 60 }];
+  const work = runtime.currentHuntFieldWorkV112(f.state);
+  assert.ok(work && work.action === "flay" && work.progress > 0 && work.progress < 1,
+    "The actual admitted rite must own the field-work pose and occupied-hand guard");
+}
 
 test("the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed", t => {
   let cases = 0;
@@ -147,6 +199,50 @@ test("the actual native and modular Hunt renderers keep the other active firearm
   t.diagnostic(`${cases} actual renderer cases; other-weapon matrices match the same actor without the sword`);
 });
 
+test("Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack", t => {
+  const backpackSource = m.feralBackpackSourceV253();
+  let cases = 0;
+  for (const body of ["native", "observations-spiked-tail", "observations-hornhead"])
+    for (const facing of [-1, 1]) for (const pose of ["idle", "run", "climb", "extract"]) {
+      const base = fixture(body, facing, 0, pose), previous = render(base);
+      const appearance = m.selectFeralBackpackV253(base.appearance, m.FERAL_BACKPACK_V253.referenceId);
+      const f = { ...base, appearance, assets: { ...base.assets,
+        // The real loader also prepares a selected mask while it is not worn.
+        // Remove only the replaced backpack below, not unrelated hidden assets.
+        hunterUserVariants: Object.fromEntries(m.userHunterVariantParts(appearance).map(part => [part.id, fakeImage(part)])),
+        hunterProducedArsenal: { ...base.assets.hunterProducedArsenal, [backpackSource.id]: fakeImage(backpackSource) } } };
+      const replaced = m.userHunterVariantParts(appearance).filter(part => part.slot === "backpack");
+      for (const part of replaced) delete f.assets.hunterUserVariants[part.id];
+      assert.strictEqual(runtime.hunterAppearanceForLoadedVariant(appearance, f.assets), appearance,
+        "a missing hidden backpack must not replace the chosen anatomy by its native fallback");
+      const requested = [];
+      runtime.queueUserHunterVariantRuntime(appearance, f.assets, src => requested.push(src));
+      for (const part of replaced) assert.ok(!requested.includes(part.src), "a replaced source is not queued");
+      const canvas = render(f), draws = matching(canvas.draws, backpackSource.id);
+      assert.equal(draws.length, 1, `${body}/${facing}/${pose}`);
+      assert.equal(draws[0].alpha, .73);
+      assert.equal(draws[0].clips.length, 1);
+      assert.ok(canvas.events.findIndex(event => event.id === backpackSource.id)
+        < canvas.events.findIndex(event => event.kind === "body"));
+      for (const part of replaced) assert.ok(!canvas.events.some(event => event.id === part.id));
+      const rifle = m.producedArsenalVisualFor(appearance, "rifle");
+      matrixClose(matching(canvas.draws, rifle.id)[0].matrix, matching(previous.draws, rifle.id)[0].matrix);
+      assert.equal(matching(canvas.draws, rifle.id)[0].clips.length, 0, "dorsal clipping does not leak into the rifle");
+      assert.equal(matching(canvas.draws, sources.sheath.id).length, 1);
+      assert.equal(matching(canvas.draws, sources.sword.id).length, 1);
+      const input = runtime.solvePlayerRigFrame(f.state);
+      const traversal = m.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["rifle", "sword"] }, input, true);
+      assert.equal(traversal.filter(layer => layer.backpack).length, 1);
+      for (const part of replaced) assert.ok(!traversal.some(layer => layer.id === part.id));
+      const markup = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance, weaponIds: ["rifle", "sword"],
+        armorId: "scout", rigFrame: input, mountedCarry: true, facing, layerVisibility: "near" }));
+      assert.equal([...markup.matchAll(/data-feral-backpack-v253=/g)].length, 1);
+      for (const part of replaced) assert.ok(!markup.includes(`src="${part.src}"`));
+      cases++;
+    }
+  t.diagnostic(`${cases} actual Hunt/DOM/traversal combinations, source-accurate image dimensions and actor alpha`);
+});
+
 test("switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy", () => {
   for (const body of ["native", "observations-spiked-tail", "observations-bone-crown"]) {
     const f = fixture(body, -1, 1), drawn = render(f);
@@ -161,7 +257,7 @@ test("switching the real active slot draws the sword, while climbing, extraction
       assert.equal(matching(stowed.draws, sources.sword.id)[0].clips.length, 1, `${pose} leaves only the retained hilt`);
     }
     for (const activeSlot of [0, 1]) {
-      const occupied = fixture(body, 1, activeSlot); occupied.state.fixtureFieldWork = { phase: "application" };
+      const occupied = fixture(body, 1, activeSlot); beginFieldWork(occupied);
       const stowed = render(occupied);
       assert.deepEqual(stowed.draws.map(draw => draw.image.id), [sources.sheath.id, sources.sword.id], "field work frees both hands through its existing guard");
     }

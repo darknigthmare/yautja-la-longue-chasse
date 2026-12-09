@@ -18,7 +18,7 @@ export interface ReserveHabitatActorV1 {
   exposedUntil: number; movingUntil: number; canopyUntil: number;
   shelter: { sceneId: string; coverId: string; until: number } | null;
 }
-export interface ReserveHuntHabitatStateV1 { version: 1; actors: Record<string, ReserveHabitatActorV1> }
+export interface ReserveHuntHabitatStateV1 { version: 1 | 2; actors: Record<string, ReserveHabitatActorV1> }
 export interface ReserveHuntCoverReadoutV1 {
   id: string; label: string; kind: ReserveHabitatCoverV1['kind']; concealed: boolean;
   reason: 'hidden' | 'moving' | 'exposed' | 'too-high' | 'none'; revealTicks: number;
@@ -41,11 +41,12 @@ const perchOf = (sceneId: string, id: string | null) => reserveHuntHabitatSceneV
 const inCover = (point: ReservePointV2, z: number, cover: ReserveHabitatCoverV1) => point.x >= cover.x + 10 && point.x <= cover.x + cover.width - 10
   && point.y >= cover.y + 10 && point.y <= cover.y + cover.height - 10 && z >= cover.minZ && z <= cover.maxZ;
 
-export function enableReserveHuntHabitatV1(field: ReserveHuntFieldV1): ReserveHuntFieldV1 {
+export function enableReserveHuntHabitatV1(field: ReserveHuntFieldV1, version: 1 | 2 = 1): ReserveHuntFieldV1 {
+  if (version !== 1 && version !== 2) throw new TypeError('Version de végétation inconnue.');
   if (!field.hybrid?.tactics || field.tick !== 0 || field.phase !== 'insertion') throw new TypeError('Les règles de végétation se choisissent au lancement tactique.');
   if (field.hybrid.habitat) return structuredClone(field);
   const next = structuredClone(field);
-  next.hybrid!.habitat = { version: 1, actors: Object.fromEntries(actors(next).map(entry => [entry.id, actorState()])) };
+  next.hybrid!.habitat = { version, actors: Object.fromEntries(actors(next).map(entry => [entry.id, actorState()])) };
   return next;
 }
 export function reserveHuntActorCoverV1(field: ReserveHuntFieldV1, actorId: string): ReserveHuntCoverReadoutV1 | null {
@@ -68,7 +69,10 @@ export function reserveHuntHabitatCanSeeV1(field: ReserveHuntFieldV1, observer: 
   const cover = reserveHuntHabitatSceneV1(target.motion.sceneId)!.covers.find(cover => cover.id === readout.id)!;
   const range = distance(observer, target.actor), sameCover = inCover(observer, observerZ, cover);
   const above = observerZ - target.motion.z >= 95 && !['canopy', 'wreckage', 'rocks'].includes(cover.kind);
-  const revealRange = readout.reason === 'moving' ? 170 : above ? 270 : 52 + (1 - cover.density) * 90;
+  const stillRange = above ? 270 : 52 + (1 - cover.density) * 90;
+  const revealRange = readout.reason === 'moving'
+    ? field.hybrid.habitat.version === 2 ? Math.max(170, stillRange) : 170
+    : stillRange;
   return range <= revealRange || sameCover && range <= 100;
 }
 /** Interpolated projectile/sight height over the existing physical footprints.
@@ -194,9 +198,13 @@ export function exposeReserveHuntHabitatActorV1(field: ReserveHuntFieldV1, actor
 export function recordReserveHuntHabitatMotionV1(field: ReserveHuntFieldV1, previous: ReserveHuntFieldV1): void {
   const h = field.hybrid!, habitat = h.habitat;
   if (!habitat || !previous.hybrid?.habitat) return;
+  // Version 1 keeps its historical 60-unit/s cutoff. New departures register
+  // real walking, including the slow human profiles (48–58 units/s), while
+  // ignoring numerical corrections smaller than .01 authored unit.
+  const movementEpsilon = habitat.version === 2 ? .01 : 2;
   for (const entry of actors(field)) {
     const before = actorById(previous, entry.id)!, state = habitat.actors[entry.id];
-    if (before.motion.sceneId === entry.motion.sceneId && (distance(entry.actor, before.actor) > 2 || Math.abs(entry.motion.z - before.motion.z) > 2)) state.movingUntil = field.tick + 6;
+    if (before.motion.sceneId === entry.motion.sceneId && (distance(entry.actor, before.actor) > movementEpsilon || Math.abs(entry.motion.z - before.motion.z) > movementEpsilon)) state.movingUntil = field.tick + 6;
     if (entry.actor.hp < before.actor.hp) exposeReserveHuntHabitatActorV1(field, entry.id, 90);
     if (!before.motion.grounded && entry.motion.grounded && field.phase === 'hunt') exposeReserveHuntHabitatActorV1(field, entry.id, 24);
     if (state.shelter && (state.shelter.until <= field.tick || state.shelter.sceneId !== entry.motion.sceneId)) state.shelter = null;
@@ -268,7 +276,7 @@ function pointValid(point: unknown, scene: ReserveHuntSceneV2): point is Habitat
 }
 const near = (a: number, b: number) => Math.abs(a - b) < .00001;
 export function reserveHuntHabitatValidV1(field: ReserveHuntFieldV1, value: unknown): value is ReserveHuntHabitatStateV1 {
-  if (!field.hybrid?.tactics || !record(value) || !exact(value, ['version', 'actors']) || value.version !== 1 || !record(value.actors)) return false;
+  if (!field.hybrid?.tactics || !record(value) || !exact(value, ['version', 'actors']) || value.version !== 1 && value.version !== 2 || !record(value.actors)) return false;
   const entries = actors(field);
   if (Object.keys(value.actors).length !== entries.length || !entries.every(entry => Object.hasOwn(value.actors as object, entry.id))) return false;
   for (const entry of entries) {

@@ -19,7 +19,8 @@ const HuntCanvas = lazy(() => import("./HuntCanvas"));
  * active-hunt slot, mission progress or rewards: the owner decides what the
  * result means for the save.
  *
- * `onComplete` fires exactly once, when the player leaves the debrief.
+ * `onComplete` acknowledges durable storage before leaving the debrief.
+ * A refused write keeps the same result available for an explicit retry.
  * `onExit` lets the player turn back from the briefing before any fighting; it
  * reports no result. Main thread, client component. It imports no `react-dom`
  * API, so a host may lazy-mount it from a server-rendered tree.
@@ -49,7 +50,7 @@ export interface HomeworldRegionHuntV1Props {
   highContrastVision?: boolean;
   onSound?(sound: GameSfxId): void;
   onMusicContext?(context: GameMusicContext | null): void;
-  onComplete(result: HomeworldRegionHuntResultV1): void;
+  onComplete(result: HomeworldRegionHuntResultV1): boolean;
   onExit?(): void;
 }
 
@@ -84,6 +85,7 @@ export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
   const [result, setResult] = useState<HomeworldRegionHuntResultV1 | null>(null);
   const settled = useRef(false);
   const reported = useRef(false);
+  const [reportFailed, setReportFailed] = useState(false);
   const controlActionIds = hunt?.briefing.controlActionIds;
   const controls = useMemo(() => {
     const entries = controlBindingsForContext("hunt", props.controlBindings);
@@ -106,7 +108,19 @@ export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
   const report = () => {
     if (reported.current || !result) return;
     reported.current = true;
-    onComplete(result);
+    let accepted = false;
+    try { accepted = onComplete(result) === true; }
+    catch {
+      // An interrupted host write is unconfirmed, just like an explicit
+      // refusal. Keep this exact report available for the player's retry.
+      accepted = false;
+    }
+    finally {
+      if (!accepted) {
+        reported.current = false;
+        setReportFailed(true);
+      }
+    }
   };
 
   if (!hunt || hunt.errors.length > 0) {
@@ -155,8 +169,13 @@ export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
             <dd>{result.outcome === "trophy-taken" && result.dishonour <= briefing.campaign.maxDishonour
               ? `${briefing.campaign.stepTitle} : condition remplie` : `${briefing.campaign.stepTitle} : étape encore ouverte`}</dd></div>}
         </dl>
+        {reportFailed && <p className={styles.lead} role="alert" data-homeworld-region-hunt-save-refused>
+          Le rapport n’a pas pu être enregistré. Ton résultat reste ici ; réessaie l’enregistrement avant de quitter.
+        </p>}
         <div className={styles.actions}>
-          <button type="button" className={styles.primary} data-homeworld-region-hunt-continue onClick={report} autoFocus>Reprendre le sentier</button>
+          <button type="button" className={styles.primary} data-homeworld-region-hunt-continue onClick={report} autoFocus>
+            {reportFailed ? "Réessayer l’enregistrement" : "Reprendre le sentier"}
+          </button>
         </div>
       </div>
     </section>;
@@ -176,7 +195,7 @@ export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
         Sentier déjà reconnu : tu retrouves la même topographie, les passages,
         les crevasses et les repères de ta sortie précédente. Le nouveau combat
         suit encore ses règles propres ; ce relevé de terrain ne prouve ni la
-        position actuelle ni les blessures d'une proie.
+        position actuelle ni les blessures d’une proie.
       </p>}
       <div className={styles.trail} role="img"
         aria-label={`Relevé du sentier : ${briefing.terrain.map((segment) => segment.label).join(", ")}`}>

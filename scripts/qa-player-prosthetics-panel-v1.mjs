@@ -108,7 +108,8 @@ try {
   report.fixture = { owner: initial.createdAt, marks: initial.profile.clanMarks, honor: initial.profile.honor,
     rank: initial.profile.rankId, receiptCount: initial.prostheticsV1.receipts.length, mode: initial.prostheticsV1.mode,
     wounds: { rightArm: initial.prostheticsV1.limbs["right-arm"].condition, torso: initial.prostheticsV1.limbs.torso.condition } };
-  await panel.getByRole("button", { name: /Bras droit/ }).click();
+  check("Opening the workshop selects the existing lost arm, without proposing a healthy elective limb first",
+    await panel.getByRole("button", { name: /Bras droit/ }).getAttribute("aria-pressed") === "true");
   const reconstruct = panel.getByRole("button", { name: "Poser une reconstruction · gratuit", exact: true });
   check("Remote fixture: the original panel refuses reconstruction outside native proximity", await reconstruct.isDisabled());
   await page.getByRole("button", { name: "Fixture poste navire", exact: true }).click();
@@ -121,7 +122,11 @@ try {
     repaired.profile.clanMarks === initial.profile.clanMarks && repaired.profile.honor === initial.profile.honor &&
     repaired.profile.rankId === initial.profile.rankId && repaired.prostheticsV1.traditionalistStanding === 0 &&
     repaired.prostheticsV1.receipts.at(-1).locationId === "ship-medbay");
-  await panel.getByRole("button", { name: /Tronc/ }).click();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await panel.waitFor();
+  check("Reopening after reconstruction selects the remaining torso trauma without changing the saved history",
+    await panel.getByRole("button", { name: /Tronc/ }).getAttribute("aria-pressed") === "true" &&
+    JSON.stringify((await disk()).prostheticsV1) === JSON.stringify(repaired.prostheticsV1));
   await panel.getByRole("button", { name: "Restaurer les fonctions · gratuit", exact: true }).click();
   await page.waitForFunction(key => JSON.parse(localStorage.getItem(key)).prostheticsV1.limbs.torso.condition === "sound", saveKey);
   check("The second serious wound is treated through the original panel and writer", (await disk()).prostheticsV1.receipts.length === initial.prostheticsV1.receipts.length + 2);
@@ -130,6 +135,8 @@ try {
   const elective = panel.getByRole("button", { name: "Poser · 40 marques", exact: true });
   check("Ship fixture: elective implantation stays forbidden even with consent", await elective.isDisabled());
   await page.getByRole("button", { name: "Fixture poste clan", exact: true }).click();
+  check("A station update preserves the player's manual diagnosis choice",
+    await panel.getByRole("button", { name: /Bras gauche/ }).getAttribute("aria-pressed") === "true");
   check("Clan fixture: native proximity enables the consented elective operation", await elective.isEnabled() &&
     await page.locator('[data-qa-presence="homeworld-interior"]').isVisible());
   await elective.click();

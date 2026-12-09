@@ -3,6 +3,7 @@ import { HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181, typ
 import { HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } from "./hunterOfficialPartArtV215";
 import { hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
 import { hunterOfficialArsenalLinksV251 } from "./hunterOfficialArsenalLinksV251";
+import { feralBackpackReferenceV253 } from "./hunterFeralBackpackV253";
 import type { HunterOfficialSlotV181 } from "./types";
 
 export interface HunterCustomizationCoverageV249 {
@@ -13,6 +14,8 @@ export interface HunterCustomizationCoverageV249 {
   readonly modularReferenceCount: number;
   /** Exact source-to-model links with main art in the produced arsenal. */
   readonly arsenalReferenceCount: number;
+  /** Source accessories with their own measured body attachment, without a weapon binding. */
+  readonly accessoryReferenceCount: number;
   readonly tintStudyCount: number;
   readonly materialStudyCount: number;
   readonly referenceOnlyCount: number;
@@ -29,7 +32,9 @@ export function hunterCustomizationCoverageV249(
   const studies = new Set(studyReferenceIds);
   const modular = new Set(entries.filter(entry => hunterOfficialModularPartV250(entry.id)).map(entry => entry.id));
   const arsenal = new Set(entries.filter(entry => !modular.has(entry.id) && hunterOfficialArsenalLinksV251(entry.id).length).map(entry => entry.id));
-  const unlinked = (id: string) => !modular.has(id) && !arsenal.has(id);
+  const accessories = new Set(entries.filter(entry => !modular.has(entry.id) && !arsenal.has(entry.id)
+    && feralBackpackReferenceV253(entry.id)).map(entry => entry.id));
+  const unlinked = (id: string) => !modular.has(id) && !arsenal.has(id) && !accessories.has(id);
   return HUNTER_OFFICIAL_SLOTS_V181.map(slot => {
     const parts = entries.filter(entry => entry.slot === slot);
     return {
@@ -38,6 +43,7 @@ export function hunterCustomizationCoverageV249(
       runtimeModuleCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "reuse-module").length,
       modularReferenceCount: parts.filter(entry => modular.has(entry.id)).length,
       arsenalReferenceCount: parts.filter(entry => arsenal.has(entry.id)).length,
+      accessoryReferenceCount: parts.filter(entry => accessories.has(entry.id)).length,
       tintStudyCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "teinte-interpretee").length,
       materialStudyCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "etude-materiau-local").length,
       referenceOnlyCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "reference-a-illustrer").length,

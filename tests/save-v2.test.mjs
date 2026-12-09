@@ -12,6 +12,7 @@ import {
   loadoutForPreset,
 } from "../app/game/hunterLore.ts";
 import { MISSION_BY_ID } from "../app/game/data.ts";
+import { CONTROL_ACTION_IDS } from "../app/game/systems/controlBindings.ts";
 import { REFERENCE_BIOMASKS_V62, PRESERVED_BIOMASKS_V62 } from "../app/game/biomaskCatalogueV62.ts";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -168,7 +169,7 @@ test("v1 saves migrate to the current schema without losing legacy trophy data",
 
 test("keyboard bindings persist custom keys and repair malformed profiles", () => {
   const source = defaultSave("2026-01-01T00:00:00.000Z");
-  assert.equal(Object.keys(source.settings.controlBindings).length, 76);
+  assert.deepEqual(Object.keys(source.settings.controlBindings).sort(), [...CONTROL_ACTION_IDS].sort());
   assert.deepEqual(source.settings.controlBindings["hunt.houndOrder"], ["KeyT"]);
   // The track survey of the Wristcomp (lot XIII) has its own key.
   assert.deepEqual(source.settings.controlBindings["hunt.wristcompTrack"], ["KeyG"]);
@@ -210,6 +211,11 @@ test("campaign load and portable import retain old custom X controls when the po
   source.settings.controlBindings = { ...source.settings.controlBindings,
     "hunt.toggleCloak": ["KeyX"], "hunt.interact": ["KeyF"] };
   delete source.settings.controlBindings["hunt.podSelfDestruct"];
+  // This is a profile from before the later leap/vision actions existed.
+  // Keeping the current default vision on F would create an unrelated,
+  // explicitly conflicting profile instead of testing legacy migration.
+  delete source.settings.controlBindings["hunt.leap"];
+  delete source.settings.controlBindings["hunt.cycleVision"];
   const values = new Map([[SAVE_STORAGE_KEY, JSON.stringify(source)]]);
   const storage = { getItem: key => values.get(key) ?? null,
     setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };

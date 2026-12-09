@@ -265,6 +265,29 @@ try {
     const r = await page.evaluate(() => window.huntFeedbackQA.bloodSheet(true, true));
     assert.ok(r.evidence.every(e => e.count <= 3 && e.stationary)); return capture('species-blood-reduced', r);
   });
+  await check('V275 native simulation stops blood on solid walls, ceilings and intact cover, follows supports and releases destroyed cover', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.bloodSurfaceSheetV275());
+    const byName = Object.fromEntries(r.samples.map(sample => [sample.scenario, sample]));
+    assert.ok(r.samples.every(sample => sample.pauseStable && sample.paintStable && sample.count === 1));
+    for (const name of ['wall', 'moving', 'cover', 'destroyed-cover']) {
+      assert.equal(byName[name].impact.settled, true);
+      assert.equal(byName[name].impact.x, 1099.5);
+      assert.deepEqual([byName[name].impact.surfaceNormalX, byName[name].impact.surfaceNormalY], [-1, 0]);
+    }
+    assert.deepEqual([byName.ceiling.result.surfaceNormalX, byName.ceiling.result.surfaceNormalY], [0, 1]);
+    assert.equal(byName.ceiling.result.y, 370.5);
+    assert.equal(byName['one-way'].result.settled, undefined);
+    assert.ok(byName['one-way'].result.x > 1124);
+    assert.equal(byName.moving.result.x - byName.moving.impact.x, 20);
+    assert.equal(byName.moving.result.y - byName.moving.impact.y, 15);
+    assert.equal(byName.cover.result.surfaceId, 'cover:qa-blood-obstacle');
+    assert.equal(byName['destroyed-cover'].result.settled, false);
+    assert.equal(byName['destroyed-cover'].result.surfaceId, undefined);
+    assert.ok(byName['destroyed-cover'].result.y > byName['destroyed-cover'].impact.y);
+    assert.ok(byName['destroyed-cover'].result.life <= .8);
+    assert.equal(byName['destroyed-cover'].result.maxLife, byName['destroyed-cover'].impact.maxLife);
+    return capture('blood-surfaces-native-v275', r);
+  });
   for (const reduced of [false, true]) await check(`native V273 suspended sprite articulates its forearms and preserves paused frames (reduced=${reduced})`, async () => {
     const r = await page.evaluate(reduced => window.huntFeedbackQA.suspendedArticulationSheetV273(reduced), reduced);
     assert.ok(r.samples.every(sample => sample.pauseStable && sample.stateUnchanged));

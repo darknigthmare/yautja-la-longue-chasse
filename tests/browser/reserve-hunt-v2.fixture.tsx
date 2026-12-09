@@ -9,6 +9,7 @@ import { runReserveHuntCommand, getReserveHuntView, type ReserveHuntCommandV1 as
 import type { ReserveHuntInputV1 } from '../../app/game/systems/reserveHuntSimulationV1';
 import { recruitExpeditionMember, assignExpeditionMember } from '../../app/game/systems/planetInsertion';
 import { recruitHoundV147, emptyHuntingHoundsV147 } from '../../app/game/systems/huntingHoundsV147';
+import { normalizeHuntAccessibilityV112, rebindHuntGamepadV112 } from '../../app/game/systems/huntAccessibilityV112';
 import * as worlds from '../../app/game/systems/reserveHuntWorldsV2';
 import { reserveHuntDriverV2 } from '../helpers/reserve-hunt-driver-v2.mjs';
 import type { SaveGame } from '../../app/game/types';
@@ -53,6 +54,9 @@ function initialSave() {
   // Established legacy fixture, not a way to award ranks or companions in play.
   state.prologue = null;
   state.profile = { ...state.profile, rankId: 'elite', acquiredRankIdV166: 'elite', hunterName: 'Darknigthmare', clanMarks: 3000 };
+  if (new URLSearchParams(location.search).has('controls')) {
+    state.settings = { ...state.settings, huntAccessibility: rebindHuntGamepadV112(normalizeHuntAccessibilityV112(state.settings.huntAccessibility), 'jump', 2) };
+  }
   // A separate established loadout exercises the real downward net projectile.
   // It is fixed before the campaign's initial write, never injected mid-hunt.
   if (new URLSearchParams(location.search).has('canopy')) {

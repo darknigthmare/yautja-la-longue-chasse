@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "verifiedOn": "2026-12-09",
+  "checkoutBase": "8ede58f567779ba1f728babbff3266a0b33d5d14",
+  "workingTreeChangesIncluded": true,
+  "scope": "Actual native/modular HuntCanvas painters and V17 captive painter with the real spectral adapter. Only final Canvas raster and image sample are controlled. No browser journey or PNG/art fidelity claim.",
+  "tests": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "command": [
+      "node",
+      "--max-old-space-size=768",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/hunt-physical-signatures-integration-v1.test.mjs"
+    ]
+  },
+  "cases": [
+    "Feral native/modular: normal, thermal, electro, predtech; one dorsal draw, incoming alpha retained, containing signature and Canvas restored.",
+    "V17 protective brace/shelter: living fauna response in all four modes, no fallback duplication or physical state mutation.",
+    "Missing V17 images and dead bodies retain V16 alive/corpse classification and prior opacity."
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "e64371dba9662e8056faff5d964bbcf649064b0c3a936032169b3f8c681efdaf",
+    "app/game/shipBoardingArtV17.ts": "276eb3abb4b4f2338b75877eb5fc44beeb782b1402a52978d263dd519e4b9476",
+    "app/game/shipBoardingArtV16.ts": "840c0351812aabec04c5e410244a80fbf59633e792ec85e96bb160a8ca81a236",
+    "app/game/hunterFeralBackpackV253.ts": "f4eb3e9edb852404b3c2c77e51a75e1976ffeaa95ea752ca23d2a9ea5dcbd2c9",
+    "app/game/hunterVisionV269.ts": "3686b9bf29cbca97d01a9794588497b5edbefc7591e3f31990322aad74469dde",
+    "app/game/visionCanvas.ts": "0d31026a06b5ae01a52a7a1652e21e5ca80b28271c6b16311b54bd090027ec97",
+    "app/game/visionMaterials.ts": "443a1406e21df541e5af6111f68e7900afde84e5a92d6efcd3c154ca3dde1bc6",
+    "tests/hunt-physical-signatures-integration-v1.test.mjs": "7b9bd860869696cf97d4c895ae83ec43c8f40535e0b229a3ffa686e9f82810ab"
+  },
+  "artifactSha256": {
+    "tests.log": "294de888a8b5d1feb8853e6efa9912bbcc8348caaf0c9bed0f828f58bc54d8d0"
+  },
+  "limitations": [
+    "One representative image pixel replaces the final browser raster; original artwork is not measured.",
+    "Global lint/typecheck and source-bound browser evidence are separate integrated gates."
+  ]
+}
