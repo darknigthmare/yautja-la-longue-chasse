@@ -1,0 +1,68 @@
+name: Recover frozen Reserve admission after local executor outage
+on:
+  push:
+    branches:
+      - recovery/admit-reserve-f33a2902-20261209
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: reserve-admission-recovery-5995d718
+  cancel-in-progress: false
+jobs:
+  review-and-admit:
+    if: github.repository == 'darknigthmare/yautja-la-longue-chasse' && github.ref == 'refs/heads/recovery/admit-reserve-f33a2902-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the frozen source without native assets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f33a290298953607253ce9e1543f8b97ed10cfeb
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/qa/current-integration-20261208/
+            /docs/qa/current-integration-20261103/runtime-inputs.json
+          persist-credentials: true
+      - name: Preserve the pinned recovery tools and materialize source files only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --filter=blob:none --no-tags origin "$GITHUB_SHA"
+          git show "$GITHUB_SHA:tools/recovery-5995/prepare-remote-source.py" > "$RUNNER_TEMP/prepare-remote-source.py"
+          python "$RUNNER_TEMP/prepare-remote-source.py" \
+            --source f33a290298953607253ce9e1543f8b97ed10cfeb \
+            --recovery-ref "$GITHUB_SHA" \
+            --backup-dir "$RUNNER_TEMP/recovery-tools" \
+            --save .github/workflows/recover-reserve-admission-5995.yml \
+            --save tools/recovery-5995/download.py \
+            --save tools/recovery-5995/root-review.py \
+            --save tools/recovery-5995/secondary-review.py \
+            --save tools/recovery-5995/admit.py \
+            --save tools/recovery-5995/spec.json
+          mkdir -p /tmp/reserve-recovery
+          cp "$RUNNER_TEMP/recovery-tools/tools/recovery-5995/spec.json" /tmp/reserve-recovery/spec.json
+      - name: Download and verify the exact official candidate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python "$RUNNER_TEMP/recovery-tools/tools/recovery-5995/download.py"
+      - name: Root independent Git byte review
+        run: python "$RUNNER_TEMP/recovery-tools/tools/recovery-5995/root-review.py"
+      - name: Second independent Git and source fingerprint review
+        run: python "$RUNNER_TEMP/recovery-tools/tools/recovery-5995/secondary-review.py" --repo . --evidence-dir /tmp/reserve-recovery
+      - name: Execute the original source fingerprint checker on frozen HEAD
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee /tmp/reserve-recovery/source-check-recovery.log
+      - name: Archive the previous evidence and publish only the admission directory
+        run: python "$RUNNER_TEMP/recovery-tools/tools/recovery-5995/admit.py"
+      - name: Preserve recovery evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reserve-frozen-admission-f33a2902-${{ github.run_id }}
+          path: /tmp/reserve-recovery/
+          if-no-files-found: warn
+          retention-days: 30
