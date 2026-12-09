@@ -9,13 +9,17 @@ import * as THREE from "three";
 const harnessKey = "isles-vision-render-v272", renderers = [];
 class RendererStub {
   shadowMap = {}; info = {render: {calls: 0}}; width = 1; height = 1; ratio = 1;
+  calls = []; context = {isContextLost: () => false};
   constructor() { renderers.push(this); }
   setClearColor() {}
   setPixelRatio(value) { this.ratio = value; }
   setSize(width, height) { this.width = width; this.height = height; }
   getDrawingBufferSize(value) { return value.set(this.width * this.ratio, this.height * this.ratio); }
+  getContext() { return this.context; }
+  // Observe the native upload boundary; this fixture does not execute WebGL.
+  initTexture(texture) { assert.equal(texture.isTexture, true); this.calls.push({kind: "upload", texture}); }
   setRenderTarget() {}
-  render(scene, camera) { this.scene = scene; this.camera = camera; this.info.render.calls++; }
+  render(scene, camera) { this.calls.push({kind: "render"}); this.scene = scene; this.camera = camera; this.info.render.calls++; }
   dispose() {}
 }
 class LoaderStub { async loadAsync() { throw Error("No network model belongs to this fixture"); } }
@@ -29,7 +33,8 @@ const bundle = await build({stdin: {contents: 'export {createIslesSceneV1} from 
         ? "export const GLTFLoader=runtime.GLTFLoader;"
         : Object.keys(THREE).map(name => `export const ${name}=runtime.${name};`).join("\n")), loader: "js"}));
   }}]});
-const {createIslesSceneV1} = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+const namedBundle = bundle.outputFiles[0].text + "\n//# sourceURL=yautja-test://isles-vision-render-v272.bundle.mjs\n";
+const {createIslesSceneV1} = await import("data:text/javascript;base64," + Buffer.from(namedBundle).toString("base64"));
 delete globalThis[Symbol.for(harnessKey)];
 
 const camera = {pitchDegrees: 35, distance: 100, cutawayRadius: 2, cutawayMinDepth: 1, cutawayFeetMargin: .1};
@@ -104,9 +109,15 @@ test("production native attachment receives each observer vision and keeps the s
     await new Promise(resolve => setImmediate(resolve));
     const me = entity("me", "yautja", {hunterFrame: {seconds: 1, pose: "idle"}});
     for (const vision of ["normal", "thermal", "electro", "predtech", "normal"]) {
+      const callStart = renderer.calls.length;
       scene.render(state([me], vision));
       const plane = meshes(actor(renderer, me)).find(mesh => mesh.name === "native-modular-hunter"); assert.ok(plane);
       assert.equal(plane.material.map.image, painter.canvas); assert.equal(frames.at(-1).visionMode, vision);
+      const calls = renderer.calls.slice(callStart), firstRender = calls.findIndex(call => call.kind === "render");
+      assert.ok(firstRender > 0, "visible native textures are uploaded before the first scene draw");
+      assert.ok(calls.slice(0, firstRender).some(call => call.kind === "upload" && call.texture === plane.material.map),
+        "the uploaded texture is the real native hunter CanvasTexture");
+      assert.ok(calls.slice(firstRender).every(call => call.kind !== "upload"), "native uploads do not interleave scene draws");
       const shader = {uniforms: {}, vertexShader: THREE.ShaderLib.basic.vertexShader, fragmentShader: THREE.ShaderLib.basic.fragmentShader};
       plane.material.onBeforeCompile(shader, renderer);
       assert.equal(shader.uniforms.uIslesVision.value, ["normal", "thermal", "electro", "predtech"].indexOf(vision));
