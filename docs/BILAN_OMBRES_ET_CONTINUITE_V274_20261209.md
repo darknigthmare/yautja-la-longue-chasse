@@ -8,7 +8,7 @@ La recette visuelle conserve **106 empreintes RGBA sur 106**, sur **24 états**.
 
 Les vérifications ciblées passent : **69 tests Node**, TypeScript strict sur les **deux cibles modifiées**, sept contrôles de rendu et comparaison des quatre profils complets. Les recettes de réception vocale et de deux clients restent en échec : les événements concernés arrivent après leur fenêtre de restitution. La couverture globale reste donc **partielle**.
 
-La publication du code V272/V273, auparavant bloquée au déplacement de référence Git, a été récupérée par l'API Contents. Les dix fichiers applicatifs ont été relus à distance et correspondent exactement au candidat complet `140c0a8873b95b6241c02d0fb33c09c3d48b7599`. Le suivi de publication complémentaire figure plus bas ; aucune réussite de ces dix écritures ne vaut publication implicite de toutes les preuves binaires.
+Le code, les recettes et les preuves V272/V273 et V274 sont maintenant réunis sur la branche de la PR. Après les dix fichiers applicatifs et les 34 recettes, tests et documents, les **724 fichiers de preuves historiques** puis les **149 ajouts initiaux V274** ont été publiés et relus. L'arbre du dépôt entier correspond exactement au point de reprise complet vérifié. Le vérificateur a ensuite été rendu indépendant de la présence locale des anciens commits préparés, grâce à une archive source dont l'empreinte est obligatoire.
 
 ## Périmètre et correction
 
@@ -137,7 +137,11 @@ Le [rapport de code](../production/continuity-20261209-v274/checks/verification.
 node scripts/verify-continuity-evidence-v274.mjs --check-only
 ```
 
-Le code de sortie 2 signifie une intégrité valide avec une couverture partielle, 1 un problème d'intégrité et 0 la réussite de tous les critères déclarés. Le résultat de ce lot est `integrity: PASS` et `coverage: PARTIAL`, avec neuf critères réussis sur onze. Les six tests propres à l'agrégateur passent séparément des 69 tests précédents.
+Le code de sortie 2 signifie une intégrité valide avec une couverture partielle, 1 un problème d'intégrité et 0 la réussite de tous les critères déclarés. Le résultat de ce lot est `integrity: PASS` et `coverage: PARTIAL`, avec neuf critères réussis sur onze. Les **huit tests propres à l'agrégateur** passent séparément des 69 tests précédents.
+
+Le vérificateur dispose d'une [archive exacte de la scène V273](../production/continuity-20261209-v274/source-baseline/islesSceneV1.v273.ts.txt), de 69 908 octets, dont le SHA-256 doit être `a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113`. Si le commit `140c` existe localement, son contenu doit également correspondre. Sinon, l'archive vérifiée suffit : un clone ordinaire n'a pas besoin de télécharger ce commit pour contrôler les preuves V274. Le mode `--check-only` reste strictement en lecture seule et ne déclenche aucun fetch.
+
+Deux tests réels vérifient le rejet d'une archive altérée d'un octet et l'acceptation d'une archive valide dans un dépôt Git ne contenant pas le commit historique, sans mutation de ce dépôt. L'inventaire contient désormais **138 fichiers** ; les 137 précédents sont inchangés. Cette amélioration concerne la reproductibilité du contrôle, sans nouvelle exécution des pixels, profils, recettes réseau ou tests TypeScript.
 
 ## Publication et reprise
 
@@ -145,7 +149,22 @@ L'autorisation de publier sur la branche de la [PR en brouillon #267](https://gi
 
 L'essai unique de déplacement vers le candidat complet `140c` a encore renvoyé `Action failed`, sans déplacement réel. L'API Contents a ensuite publié les dix fichiers applicatifs V272/V273 en dix commits séquentiels, vérifiés après chaque écriture. Au commit **`2eb80518ae49d7ac47dc6f885c7413e272923c1f`**, les dix blobs distants correspondent exactement au candidat testé. La preuve se trouve dans [contents-recovery.json](../production/continuity-20261209-v274/publication/contents-recovery.json).
 
-La publication complémentaire des 34 fichiers de recettes, tests et documentation V272/V273 puis de la scène V274 est suivie séparément dans [contents-recipes-v273-and-scene-v274.json](../production/continuity-20261209-v274/publication/contents-recipes-v273-and-scene-v274.json). Cette distinction évite de confondre code effectivement placé sur la branche, objets Git préparés et preuves binaires accessibles dans le lot complet. Le statut courant de la branche et les liens de reprise sont également reportés dans la PR. Elle reste en brouillon.
+Les 34 fichiers de recettes, tests et documentation V272/V273 puis la scène V274 ont ensuite été publiés et vérifiés au commit `85bee1344bf3c63d9c4b41519ce747ab6cfb8e39`. Leur preuve distincte est [contents-recipes-v273-and-scene-v274.json](../production/continuity-20261209-v274/publication/contents-recipes-v273-and-scene-v274.json).
+
+La publication Git Data d'une capture isolée a fonctionné sur la branche de diagnostic. La restauration des preuves a donc poursuivi par lots bornés, avec attente explicite du HEAD et sans forçage :
+
+| Étape auditée | Résultat |
+| --- | --- |
+| Preuves historiques V272/V273 | **724/724 chemins**, modes et blobs exacts, en **51 lots**. HEAD `f10d72cb06e7c9e42d7ba8edee81cf3c0d1553f8`. |
+| Comparaison du dépôt entier après restauration historique | Identique à `140c`, avec uniquement la scène V274 déjà publiée comme différence. |
+| Dossier V274 initial | **149/149 ajouts**, en **11 lots**. HEAD `089f652b295b6d31a51a6a0d1b3d8297b5ba5ec7`. |
+| Arbre intégral après ces deux phases | **`5e4afeab32f88076b89dc6a3b2ad97d557311f6a`**, identique au point de reprise préparé `a32cc3dbdb81b87a5c4bab4a04953c0e50745760`. |
+
+Les contrôles portent sur l'arbre Git canonique, les parents des commits et le véritable HEAD distant, puis sur l'ensemble des chemins et des fichiers applicatifs. Les journaux détaillés sont [l'audit historique](../production/continuity-20261209-v274/publication/historical-evidence-final-verification-v274.json) et [l'audit V274](../production/continuity-20261209-v274/publication/v274-core-final-verification.json). Les incidents locaux de préparation et leurs reprises sont conservés dans les journaux ; aucun lot déjà publié n'a été rejoué.
+
+Une tentative supplémentaire de rattacher les anciens commits préparés par un commit à arbre identique a renvoyé `Action failed`. Git a confirmé l'absence de déplacement de référence. **Tous les contenus étaient déjà publiés**, mais cet essai de rattachement d'historique n'a pas abouti ; sa cause n'est pas exposée par l'API. La [trace de cette tentative](../production/continuity-20261209-v274/publication/history-attachment-v274.json) distingue ces deux faits. L'ancien historique préparé est conservé dans les références du bundle de reprise. L'archive source vérifiée décrite plus haut permet de contrôler V274 depuis la branche publiée sans dépendre de cet historique supplémentaire.
+
+Le bilan final, les journaux de publication et le complément de reproductibilité sont publiés à la suite de ces instantanés audités. Le statut courant de la branche et les liens de reprise figurent dans la PR. Elle reste en brouillon, avec les deux critères de continuité sous charge encore ouverts.
 
 SHA-256 du fichier de scène testé :
 
