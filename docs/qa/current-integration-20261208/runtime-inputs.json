@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6504,
-  "bytes": 2755235943,
+  "files": 6507,
+  "bytes": 2755307965,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -119,9 +119,19 @@
       "sha256": "da82322af9edcfb2504617707c5e9fa07c46f02062b773fdfb91a22e330572b7"
     },
     {
+      "path": ".github/workflows/sys02-route-return.yml",
+      "bytes": 24176,
+      "sha256": "8c126f90b84cfe0da99ad57da12e7c984af13940060e7f07f279aaa327adc6bc"
+    },
+    {
       "path": ".github/workflows/the-predator-2018-art-lot01.yml",
       "bytes": 4313,
       "sha256": "485e010a98e781adff3ab379aff5d9b798cdcd79f2b8ac556775d086033e48ad"
+    },
+    {
+      "path": ".github/workflows/yautja-cadet-training-v23.yml",
+      "bytes": 6389,
+      "sha256": "63b5323857fcabade3c39a8963c299332707403f245d0fc84e97738ab53906c8"
     },
     {
       "path": ".github/workflows/yautja-canonical-heroes-v20.yml",
@@ -13865,8 +13875,8 @@
     },
     {
       "path": "app/globals.css",
-      "bytes": 144435,
-      "sha256": "28d7745b1cd821b34a76d293b1fa12bae71eeaf72d7c2c784729a9a34004d7eb"
+      "bytes": 144557,
+      "sha256": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d"
     },
     {
       "path": "app/layout.tsx",
@@ -30589,6 +30599,11 @@
       "sha256": "a843f1e0db9502eb2bbf4c89e0b29b89a8da67dd7902dbd2167fc6a507aebfa0"
     },
     {
+      "path": "scripts/qa-ship-interior-25d.mjs",
+      "bytes": 40112,
+      "sha256": "7b9138cb42dd3ad35f51e8aa650edff4d8241516a7cfce4cb18ed1b7d1bae1da"
+    },
+    {
       "path": "scripts/qa-skinning-canopy-durable-browser-20261109.mjs",
       "bytes": 59946,
       "sha256": "5fa4b47d83dae5a101b6e3b5918865118c5d131440482775573348c135ef9207"
@@ -30695,8 +30710,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 241982,
-      "sha256": "78bf514fe7247c82a93217158349b5d3946cec9067e3b1a13fb49fe9aeca3433"
+      "bytes": 242125,
+      "sha256": "9f03210fc8e9db01a6289ef4fada2b2c951df932e334747869b98632453979d7"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -31250,8 +31265,8 @@
     },
     {
       "path": "tests/game-client-active-hunt.test.mjs",
-      "bytes": 12211,
-      "sha256": "c43ee75a1a66e012f9e7f12c8c08aea584ee8927e458e568266bf8bae20696b2"
+      "bytes": 13021,
+      "sha256": "a68fa49b6a7423d41fd5cff4cfb9ab4cd71a6b8f47f45f16ec2d1a4ef3311f9d"
     },
     {
       "path": "tests/game-client-exploration-persistence.test.mjs",
@@ -31265,13 +31280,13 @@
     },
     {
       "path": "tests/game-client-solo-v70-integration.test.mjs",
-      "bytes": 12512,
-      "sha256": "cac5374f1ec7567bfe2b8f6e5724a1a4cf90a356a6f8c2f73102ff6f365efcff"
+      "bytes": 12534,
+      "sha256": "01207d2f034738471c3177bb0a0ff8f71d40d379bf27ccc507946591fc3bc996"
     },
     {
       "path": "tests/game-client-solo-v90-integration.test.mjs",
-      "bytes": 7537,
-      "sha256": "7daba6880ff785cc9c625a9545008667e735b5c556e6f058ad5316f7327549fb"
+      "bytes": 7559,
+      "sha256": "b6daf4f163c4259c5e7e658756a03663d6b11a91e7f64b500e9c6d9a0540b96b"
     },
     {
       "path": "tests/game-reserve-biomes-persistence-v109.test.mjs",
@@ -31695,8 +31710,8 @@
     },
     {
       "path": "tests/homeworld-excel-publication-original-v112.test.mjs",
-      "bytes": 2791,
-      "sha256": "d37dfa3dd4d5d49d487cfa1e3517b1592b15f952b81ae17db06a3e439b7fa5b7"
+      "bytes": 3017,
+      "sha256": "01eb41f004b91e9c7fef20d823f280aa6efae95d70de2dd4be99ac738fb9057e"
     },
     {
       "path": "tests/homeworld-forge-fire-v113.test.mjs",
