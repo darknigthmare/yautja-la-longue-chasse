@@ -8259,7 +8259,12 @@ function ritePersistenceKeyV77(state:RitesOfHuntV77):string {
   return state.corpses.length+':'+state.completedEventIds.length+':'+state.corpses.reduce((count,c)=>count+c.witnesses.length,0)+':'+(state.carryingCorpseId??'')+':'+state.corpses.map(c=>c.supportId??'').join(',');
 }
 function updateHuntRitesV77(state:GameState,delta:number):void {
-  const feedbackBefore = { operation: state.huntRites.operation, completedEventIds: state.huntRites.completedEventIds };
+  const hangingCorpse = state.huntRites.operation?.action === "hang"
+    ? state.huntRites.corpses.find(corpse => corpse.id === state.huntRites.operation?.corpseId) : undefined;
+  const feedbackBefore = { operation: state.huntRites.operation, completedEventIds: state.huntRites.completedEventIds,
+    // Transport mutates physical anchors below; keep the actual prior attachment
+    // so a completed re-hoist can latch audibly without a second ritual receipt.
+    corpses: hangingCorpse ? [{ id: hangingCorpse.id, supportId: hangingCorpse.supportId }] : undefined };
   syncCarcassTransportV112(state);
   state.huntRites=stepFieldStashesV112(state.huntRites,state.world,delta);
   state.huntRites=followRiteCorpseAnchorsV77(state.huntRites,state.enemies);
@@ -12431,8 +12436,14 @@ function updateProjectiles(
 }
 
 function updateGoreParticles(state: GameState, delta: number): void {
+  if (!state.goreParticles.length) return;
+  // Use the same intact cover geometry as projectiles. Prefix its identifiers
+  // so a nearby platform cannot inherit a stain from a destroyed cover.
+  const surfaces = [...state.world.platforms, ...state.world.covers
+    .filter(cover => !state.brokenPillarIds.has(cover.id))
+    .map(cover => ({ ...cover, id: `cover:${cover.id}`, collision: "solid" }))];
   state.goreParticles = stepHuntBloodV270(state.goreParticles, delta,
-    { floorY: state.world.floorY, platforms: state.world.platforms });
+    { floorY: state.world.floorY, platforms: surfaces });
 }
 
 function pollGamepad(input: InputHub): "focus-lost" | "gamepad-disconnected" | null {

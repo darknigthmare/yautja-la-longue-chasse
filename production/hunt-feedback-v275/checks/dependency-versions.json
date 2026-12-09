@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "packages": [
+    {
+      "package": "next",
+      "installed": "16.3.5",
+      "locked": "16.3.5",
+      "matches": true
+    },
+    {
+      "package": "react",
+      "installed": "19.2.8",
+      "locked": "19.2.8",
+      "matches": true
+    },
+    {
+      "package": "react-dom",
+      "installed": "19.2.8",
+      "locked": "19.2.8",
+      "matches": true
+    },
+    {
+      "package": "typescript",
+      "installed": "5.9.3",
+      "locked": "5.9.3",
+      "matches": true
+    },
+    {
+      "package": "playwright-core",
+      "installed": "1.63.0",
+      "locked": "1.63.0",
+      "matches": true
+    },
+    {
+      "package": "esbuild",
+      "installed": "0.28.1",
+      "locked": "0.28.1",
+      "matches": true
+    }
+  ],
+  "lockSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+}

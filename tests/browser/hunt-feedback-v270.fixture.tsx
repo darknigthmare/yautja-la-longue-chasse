@@ -667,6 +667,71 @@ function bloodSheet(reducedMotion = false, reducedGore = false, settled = false)
   return { png: canvas.toDataURL(), evidence };
 }
 
+/** Exercise collisions through stepGame, including the cover list assembled by
+ * HuntCanvas. Only the initial trajectories and small obstacle layout are QA
+ * fixtures; flight, attachment, destruction and paint are production code. */
+function bloodSurfaceSheetV275() {
+  begin(1200, 900, 'SANG · IMPACTS SUR LES MURS ET LES PLAFONDS',
+    'Simulation native : premier contact, traces orientées, support mobile et couverture détruite.');
+  const samples = [];
+  for (const [index, scenario] of ['wall', 'ceiling', 'one-way', 'moving', 'cover', 'destroyed-cover'].entries()) {
+    const f = newGame(), g = f.game;
+    g.phase = 'tracking';
+    const ceiling = scenario === 'ceiling', cover = scenario.endsWith('cover');
+    const obstacle = { id: 'qa-blood-obstacle', x: ceiling ? 1040 : 1100, y: 350,
+      width: ceiling ? 150 : 24, height: ceiling ? 20 : 160,
+      material: 'metal', routeId: 'forest-floor', collision: scenario === 'one-way' ? 'one-way' : 'solid',
+      noiseMultiplier: 1, trackPersistence: 1, protection: .8, approach: 'either', destructible: true };
+    g.world = { ...g.world, floorY: 624, platforms: cover ? [] : [obstacle], covers: cover ? [obstacle] : [] };
+    const source = scenario === 'ceiling' || scenario === 'cover' ? 'yautja' : 'human';
+    const particle = createHuntBloodBurstV270({ x: ceiling ? 1100 : 1060, y: ceiling ? 400 : 420,
+      source, intensity: 'drip', seed: 275 })[0];
+    Object.assign(particle, { radius: 3, spread: 2.8, velocityX: ceiling ? 0 : 900,
+      velocityY: ceiling ? -900 : 0, life: 3, maxLife: 3 });
+    g.goreParticles = [particle];
+    f.tick(1, .1);
+    const impact = { ...g.goreParticles[0] };
+    if (scenario === 'moving') {
+      g.world.platforms = [{ ...obstacle, x: obstacle.x + 20, y: obstacle.y + 15 }];
+      f.tick();
+    } else if (scenario === 'destroyed-cover') {
+      g.brokenPillarIds.add(obstacle.id); f.tick(1, .05);
+    }
+    const result = { ...g.goreParticles[0] }, beforePause = JSON.stringify(g.goreParticles);
+    g.paused = true; f.tick(3, .1);
+    const pauseStable = beforePause === JSON.stringify(g.goreParticles);
+    const x = 12 + index % 3 * 396, y = 82 + Math.floor(index / 3) * 402;
+    const title = ['MUR SOLIDE', 'SOUS LE PLAFOND', 'PLATEFORME TRAVERSABLE',
+      'PAROI DÉPLACÉE', 'COUVERTURE INTACTE', 'COUVERTURE DÉTRUITE'][index];
+    const detail = ['La projection reste du côté de l’impact', 'La trace épouse le dessous',
+      'La projection traverse le côté libre', 'La trace suit le support',
+      'Même obstacle que les projectiles', 'La trace tombe sans renouveler sa durée'][index];
+    card(x, y, 384, 390, title, detail);
+    const paint = () => {
+      context.save(); context.beginPath(); context.rect(x + 12, y + 34, 360, 312); context.clip();
+      context.translate(x + 12, y + 36); context.scale(1.9, 1.9); context.translate(-1030, -340);
+      context.fillStyle = '#303d36';
+      for (const surface of [...g.world.platforms, ...g.world.covers]) {
+        if (g.brokenPillarIds.has(surface.id)) continue;
+        context.fillRect(surface.x, surface.y, surface.width, surface.height);
+        context.strokeStyle = '#677668'; context.lineWidth = .6;
+        context.strokeRect(surface.x, surface.y, surface.width, surface.height);
+      }
+      context.strokeStyle = '#819175'; context.lineWidth = .7; context.setLineDash([2, 4]);
+      context.beginPath(); context.moveTo(particle.x, particle.y); context.lineTo(impact.x, impact.y);
+      context.stroke(); context.setLineDash([]);
+      drawHuntBloodV270(context, g.goreParticles); context.restore();
+    };
+    paint();
+    const first = digest([x + 12, y + 34, 360, 312]);
+    context.fillStyle = '#15231d'; context.fillRect(x + 12, y + 34, 360, 312); paint();
+    samples.push({ scenario, source, impact, result, pauseStable,
+      paintStable: first === digest([x + 12, y + 34, 360, 312]),
+      count: g.goreParticles.length });
+  }
+  return { png: canvas.toDataURL(), samples };
+}
+
 /** Capture the matrices actually painted by the native suspended-body path.
  * No separate drawing model is used for the elbow attachment evidence. */
 function suspendedArticulationSheetV273(reducedMotion = false) {
@@ -795,6 +860,6 @@ const qa = {
     flayed: [bank.flayedHumanV270.naturalWidth, bank.flayedHumanV270.naturalHeight],
     humanSkull: [bank.humanSkullV270.naturalWidth, bank.humanSkullV270.naturalHeight] }; },
   medicalSheet, medicalTailSheet, medicalGripSheetV274, haulingSheet, haulingCloakSheet, suspendedSheet, suspendedDripSheetV274, trophiesSheet, harvestSheet, fieldAnatomySheet, fieldworkContactSheetV272, bloodSheet,
-  suspendedArticulationSheetV273, trophyGravitySheetV273, ritualMotionFrameV273,
+  suspendedArticulationSheetV273, trophyGravitySheetV273, ritualMotionFrameV273, bloodSurfaceSheetV275,
 };
 (window as unknown as { huntFeedbackQA: typeof qa }).huntFeedbackQA = qa;

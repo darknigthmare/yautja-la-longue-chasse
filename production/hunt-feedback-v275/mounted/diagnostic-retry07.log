@@ -1,0 +1,43 @@
+2026-12-09T08:20:28.726Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --user-data-dir=/tmp/playwright_chromiumdev_profile-SlfahF --remote-debugging-pipe --no-startup-window
+2026-12-09T08:20:28.735Z pw:browser <launched> pid=31
+2026-12-09T08:20:28.804Z pw:browser [pid=31][err] [1209/092028.804135:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-09T08:20:28.952Z pw:browser [pid=31][err] [1209/092028.951745:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+2026-12-09T08:20:30.250Z pw:browser [pid=31][err] [1209/092030.250160:INFO:CONSOLE:21364] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:35765/fixture.js (21364)
+PASS native component finishes loading its requested artwork and admits through its real briefing button
+2026-12-09T08:20:45.324Z pw:browser [pid=31][err] [1209/092045.320695:WARNING:../services/audio/sync_reader.cc:154] ASR: No room in socket buffer.: Broken pipe (32)
+2026-12-09T08:20:45.350Z pw:browser [pid=31] <gracefully close start>
+2026-12-09T08:20:45.384Z pw:browser [pid=31] <process did exit: exitCode=0, signal=null>
+2026-12-09T08:20:45.385Z pw:browser [pid=31] starting temporary directories cleanup
+2026-12-09T08:20:45.391Z pw:browser [pid=31] finished temporary directories cleanup
+2026-12-09T08:20:45.391Z pw:browser [pid=31] <gracefully close end>
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "native component finishes loading its requested artwork and admits through its real briefing button",
+      "status": "pass"
+    },
+    {
+      "name": "keyboard Medicomp enters preparation; actual pause freezes treatment and Canvas without consuming its charge",
+      "status": "fail"
+    }
+  ],
+  "assets": 151,
+  "missing": [],
+  "errors": [
+    "Chromium renderer crashed"
+  ],
+  "out": "/workspace/scratch/1c0b76eab9eb/yautja-gore/production/hunt-feedback-v275/mounted/attempt07"
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForTimeout: Page crashed
+    at /workspace/scratch/1c0b76eab9eb/yautja-gore/scripts/qa-hunt-feedback-mounted-v275.mjs:118:16
+    at async check (/workspace/scratch/1c0b76eab9eb/yautja-gore/scripts/qa-hunt-feedback-mounted-v275.mjs:99:28)
+    at async file:///workspace/scratch/1c0b76eab9eb/yautja-gore/scripts/qa-hunt-feedback-mounted-v275.mjs:113:3 {
+  log: []
+}
+
+Node.js v24.22.3

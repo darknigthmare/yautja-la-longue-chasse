@@ -192,7 +192,11 @@ export function stepHuntRiteV77(state:RitesOfHuntV77,delta:number,context:RiteLi
   const elapsed=operation.elapsed+delta/(actualDuration/duration);
   if(elapsed+1e-9<duration)return result({...next,operation:{...operation,elapsed}},false,'Geste en cours.');
   const eventId=operation.action+':'+corpse.id;
-  if(state.completedEventIds.includes(eventId))return result({...next,operation:null},false,'Geste déjà confirmé.');
+  const alreadyCompleted=state.completedEventIds.includes(eventId);
+  // A vanished support can release an already staged body. Hauling that same
+  // body onto a valid socket is physical work again, not a second ritual claim.
+  // Admission and every work tick above still require the carried real corpse.
+  if(alreadyCompleted&&operation.action!=='hang')return result({...next,operation:null},false,'Geste déjà confirmé.');
   const changed={...corpse,witnesses:[...corpse.witnesses],witnessFear:[...(corpse.witnessFear??corpse.witnesses.map(()=>8))]};
   if(operation.action==='analyze')changed.analyzed=true;
   if(operation.action==='mark')changed.marked=true;
@@ -210,10 +214,10 @@ export function stepHuntRiteV77(state:RitesOfHuntV77,delta:number,context:RiteLi
   if(operation.action.startsWith('harvest-')&&(!specimen||context.acceptSpecimen?.(specimen)!==true))
     return result({...next,operation:null},false,'Emport changé : partie conservée sur la carcasse, aucun coût ni prélèvement.');
   const specimensV112=specimen?[...(state.specimensV112??[]),specimen]:(state.specimensV112??[]);
-  const violation=(operation.action==='flay'||operation.action==='hang')&&(corpse.protectedPrey||!corpse.worthy);
+  const violation=!alreadyCompleted&&(operation.action==='flay'||operation.action==='hang')&&(corpse.protectedPrey||!corpse.worthy);
   const honorDelta=state.honorDelta+(violation?-15:0);
-  return result({...next,operation:null,honorDelta,specimensV112,carryingCorpseId:operation.action==='hang'||operation.action==='erase'&&state.carryingCorpseId===corpse.id?null:state.carryingCorpseId??null,corpses:state.corpses.map(c=>c.id===changed.id?changed:c),completedEventIds:[...state.completedEventIds,eventId]},true,
-    violation?'Violation du Code enregistrée ; aucun rang ou butin accordé.':'Geste inscrit dans la trace de cette chasse.');
+  return result({...next,operation:null,honorDelta,specimensV112,carryingCorpseId:operation.action==='hang'||operation.action==='erase'&&state.carryingCorpseId===corpse.id?null:state.carryingCorpseId??null,corpses:state.corpses.map(c=>c.id===changed.id?changed:c),completedEventIds:alreadyCompleted?state.completedEventIds:[...state.completedEventIds,eventId]},true,
+    alreadyCompleted?'Carcasse raccrochée ; la trace du rite reste conservée.':violation?'Violation du Code enregistrée ; aucun rang ou butin accordé.':'Geste inscrit dans la trace de cette chasse.');
 }
 export function discoverHuntRiteV77(state:RitesOfHuntV77,corpseId:string,witness:{id:string;kind:RitePreyProofV77['kind'];position:RitePointV77;alive:boolean;lineOfSight:boolean},
   context:RiteLiveContextV77):RiteResultV77 {
