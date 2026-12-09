@@ -16,6 +16,7 @@ const bundle = await build({
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { defaultSave, normalizeSave } from "./app/game/save.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export { modularWeaponMeleePose } from "./app/game/systems/modularWeaponMeleePose.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
@@ -58,7 +59,7 @@ const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PAR
   "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "drawHarvestedSkullInHandV270",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",
   "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon", "drawHunterWristCannon",
-  "drawHunterWeaponMechanisms", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts",
+  "drawHunterWeaponMechanisms", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275",
   "solvePlayerRigFrame", "producedArsenalRuntimeVisuals", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||

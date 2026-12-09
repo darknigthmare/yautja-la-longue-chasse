@@ -105,7 +105,7 @@ try {
     returned.prostheticsV1.limbs.torso.condition === "sound" && await sidecar() === null, returned.prostheticsV1);
   check("The actual serious injury is repairable with no money", returned.profile.clanMarks === 0);
   await capture("02-native-return");
-  await page.getByRole("button", { name: "Retour au vaisseau", exact: true }).click();
+  await page.locator(".debrief-screen").getByRole("button", { name: "Retour au vaisseau", exact: true }).click();
   const ship = page.locator('[data-ship-interior="2.5d"]');
   await ship.waitFor(); await page.bringToFront();
   await page.locator('[data-ship-plan-toggle]').click();

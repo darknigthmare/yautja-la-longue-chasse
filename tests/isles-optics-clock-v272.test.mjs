@@ -4,7 +4,7 @@ import {build, transform} from 'esbuild';
 import {readFile} from 'node:fs/promises';
 import ts from 'typescript';
 
-const bundle = await build({stdin: {contents: 'export * from "./app/game/isles/islesHunterPresentationV269";export * from "./app/game/isles/islesRemoteHunterV269";export * from "./app/game/huntFacePerformance";',
+const bundle = await build({stdin: {contents: 'export * from "./app/game/isles/islesHunterPresentationV269";export * from "./app/game/isles/islesRemoteHunterV269";export * from "./app/game/huntFacePerformance";export {weaponModelChargeRatio} from "./app/game/systems/weaponModelGameplay";export {selectedProducedArsenal} from "./app/game/producedArsenal";',
   resolveDir: process.cwd(), loader: 'ts'}, bundle: true, write: false, platform: 'node', format: 'esm', logLevel: 'silent'});
 const M = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const session = 'native-optics-clock-v272';
@@ -140,7 +140,8 @@ test('the actual layered-body render guard preserves the factory optical clock a
   let observed = null;
   const scope = {
     bindHunterMask: M.bindHunterMask, clearHunterMask: M.clearHunterMask, getHuntFacePerformance: M.getHuntFacePerformance,
-    externalHunterFrames: {has: () => true}, hunterDeathVisionAtV269: new WeakMap(), hunterWeaponChargeRatio: () => 0,
+    externalHunterFrames: {has: () => true}, hunterDeathVisionAtV269: new WeakMap(),
+    weaponModelChargeRatio: M.weaponModelChargeRatio, selectedProducedArsenal: M.selectedProducedArsenal,
     withHunterVisionSignalsV269: (_context, _signature, paint) => paint(),
     drawHunterLayeredParts: (_context, state) => { observed = M.sampleHunterMask(state, {now: state.elapsed, automatic: false}); },
   };

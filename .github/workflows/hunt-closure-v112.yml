@@ -256,7 +256,8 @@ jobs:
           import {readFileSync,lstatSync} from 'node:fs';
           import {createHash} from 'node:crypto';
           import {RUNTIME_AUDIO_ADMISSION_20261208 as previousAudio} from './scripts/lib/runtime-audio-admission-20261208.mjs';
-          import {RUNTIME_AUDIO_GENERATION_20261208 as audio, runtimeAudioRecordingPins20261208, verifyRuntimeAudioGeneration20261208} from './scripts/lib/runtime-audio-generation-20261208.mjs';
+          import {RUNTIME_AUDIO_GENERATION_20261208 as generatedAudio} from './scripts/lib/runtime-audio-generation-20261208.mjs';
+          import {RUNTIME_AUDIO_MIMICRY_20261209 as audio, runtimeAudioRecordingPins20261209, verifyRuntimeAudioMimicry20261209} from './scripts/lib/runtime-audio-mimicry-20261209.mjs';
           const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
           const rawGit=(...args)=>execFileSync('git',args,{maxBuffer:8*1024*1024});
           const ensureCommit=commit=>{
@@ -270,25 +271,31 @@ jobs:
           const trackedCatalog = 'public/audio/manifest.json';
           const current = JSON.parse(readFileSync('docs/qa/current-integration-20261103/runtime-inputs.json','utf8'));
           // Verify the historical captures and 57-slot release separately from
-          // the current 78-slot producer. Never rewrite either archived receipt.
+          // the 78-slot producer and current 81-slot publication. Never rewrite an archived receipt.
           const releaseCatalog = current.entries.find(asset => asset.path === trackedCatalog);
           assert.deepEqual(releaseCatalog,{path:trackedCatalog,bytes:previousAudio.current.bytes,sha256:previousAudio.current.sha256});
           const originalCatalog=index.assets.find(asset=>asset.path===trackedCatalog);
           const originalSource=index.repinnedChanges.findLast(change=>change.after?.gitBlob===originalCatalog.gitBlob).sourceRef;
-          for(const commit of [originalSource,previousAudio.historicalCommit,previousAudio.sourceCommit,audio.sourceCommit])ensureCommit(commit);
+          for(const commit of [originalSource,previousAudio.historicalCommit,previousAudio.sourceCommit,generatedAudio.sourceCommit,audio.sourceParent,audio.sourceCommit])ensureCommit(commit);
           const originalBytes=rawGit('show',originalSource+':'+trackedCatalog);
           assert.equal(originalBytes.length,originalCatalog.bytes);
           assert.equal(createHash('sha256').update(originalBytes).digest('hex'),originalCatalog.sha256);
           assert.equal(git('rev-parse',originalSource+':'+trackedCatalog),originalCatalog.gitBlob);
           assert.equal(git('rev-parse','HEAD:'+trackedCatalog),audio.current.gitBlob);
           const currentAudioBytes=rawGit('show','HEAD:'+trackedCatalog);
-          const recordingPins=runtimeAudioRecordingPins20261208(currentAudioBytes);
+          assert.equal(git('rev-parse',audio.sourceParent+':'+trackedCatalog),generatedAudio.current.gitBlob);
+          const generatedAudioBytes=rawGit('show',audio.sourceParent+':'+trackedCatalog);
+          const recordingPins=runtimeAudioRecordingPins20261209(currentAudioBytes,generatedAudioBytes);
+          const copiedRecordings=new Map(audio.recordings.map(row=>[row.path,row]));
+          for(const producer of [audio.script,audio.sound])assert.equal(git('rev-parse','HEAD:'+producer.path),producer.gitBlob);
           const assets = index.assets.map(asset => asset.path === trackedCatalog
             ? {path:trackedCatalog,...audio.current}
             : asset);
           for(const pin of recordingPins){
-            const gitBlob=git('rev-parse',audio.sourceCommit+':'+pin.path);
+            const origin=copiedRecordings.get(pin.path);
+            const gitBlob=git('rev-parse',(origin?audio.sourceCommit:generatedAudio.sourceCommit)+':'+pin.path);
             assert.equal(git('rev-parse','HEAD:'+pin.path),gitBlob,'The current recording must preserve its producer source');
+            if(origin)assert.equal(git('rev-parse',audio.sourceParent+':'+origin.originPath),gitBlob,'Copied Congo audio must retain its original native blob');
             const existing=assets.find(asset=>asset.path===pin.path);
             if(existing)assert.deepEqual(existing,{...pin,gitBlob});
             else assets.push({...pin,gitBlob});
@@ -309,10 +316,15 @@ jobs:
             assert.equal(createHash('sha256').update(raw).digest('hex'),asset.sha256,asset.path);
             assert.equal(execFileSync('git',['hash-object','--',asset.path],{encoding:'utf8'}).trim(),asset.gitBlob,asset.path);
           }
-          const audioReceipt=await verifyRuntimeAudioGeneration20261208({
-            historicalPin:{path:trackedCatalog,bytes:previousAudio.previous.bytes,sha256:previousAudio.previous.sha256},
-            historicalBytes:rawGit('show',previousAudio.historicalCommit+':'+trackedCatalog),
-            previousBytes:rawGit('show',previousAudio.sourceCommit+':'+trackedCatalog),
+          const audioReceipt=await verifyRuntimeAudioMimicry20261209({
+            previousInput:{
+              historicalPin:{path:trackedCatalog,bytes:previousAudio.previous.bytes,sha256:previousAudio.previous.sha256},
+              historicalBytes:rawGit('show',previousAudio.historicalCommit+':'+trackedCatalog),
+              previousBytes:rawGit('show',previousAudio.sourceCommit+':'+trackedCatalog),
+              currentBytes:generatedAudioBytes,headGitBlob:generatedAudio.current.gitBlob,
+              scriptBytes:rawGit('show',generatedAudio.sourceCommit+':'+generatedAudio.script.path),
+              soundBytes:rawGit('show',generatedAudio.sourceCommit+':'+generatedAudio.sound.path),
+            },
             currentBytes:readFileSync(trackedCatalog),headGitBlob:git('rev-parse','HEAD:'+trackedCatalog),
             scriptBytes:rawGit('show',audio.sourceCommit+':'+audio.script.path),
             soundBytes:rawGit('show',audio.sourceCommit+':'+audio.sound.path),

@@ -64,6 +64,23 @@ test("the 81-slot publication is tied to its exact PR parent, producer and three
   }
 });
 
+test("the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings", async () => {
+  const workflow = await fs.readFile(path.join(root, ".github/workflows/hunt-closure-v112.yml"), "utf8");
+  const step = workflow.slice(workflow.indexOf("- name: Materialize and verify the original assets actually used by this recipe"));
+  const body = step.match(/node --input-type=module <<'NODE'\n([\s\S]*?)\n          NODE/)?.[1].replace(/^          /gm, "");
+  assert.ok(body, "the production workflow's actual Node materializer is present");
+  const halves = body.split("execFileSync('git',['sparse-checkout','add','--stdin']");
+  assert.equal(halves.length, 2, "run the real preflight before any checkout mutation");
+  const observed = JSON.parse(execFileSync(process.execPath, ["--input-type=module"], {
+    cwd: root, encoding: "utf8", timeout: 60000,
+    input: halves[0] + "\nconsole.log(JSON.stringify({recordings:recordingPins.length,manifest:assets.find(row=>row.path===trackedCatalog),source:audio.sourceCommit,oldAssets:index.assets.length,preparedAssets:seen.size}));\n",
+  }));
+  assert.equal(observed.recordings, 41);
+  assert.deepEqual(observed.manifest, { path: admission.path, ...admission.current });
+  assert.equal(observed.source, admission.sourceCommit);
+  assert.ok(observed.preparedAssets >= observed.oldAssets);
+});
+
 test("both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified", async t => {
   const receipt = await verifyRuntimeAudioMimicry20261209(await mounted(t));
   assert.equal(receipt.generation.slots, 81); assert.equal(receipt.generation.preservedSlots, 78);
