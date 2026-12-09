@@ -41,6 +41,7 @@ function Fixture(){
  if(callbacks.current===null)callbacks.current=makeGameClientCallbacksV112({
   saveRef,sessionAliveRef,activeHuntSessionRef,setSave:recordSave,setScreen:value=>setScreen(value==='debrief'?'workshop':value),setToast:value=>{audit.toasts.push(value);setStatus(value);},
   setSaveFailure:value=>{audit.failure=value;},setLastResult:value=>{lastResult.current=value;},clearHuntSession:()=>{audit.clears++;activeHuntSessionRef.current=null;},
+  setLastMedicalReturnRunIdV1:value=>{audit.lastMedicalReturnRunIdV1=value;},
  });
  window.__onHuntLifecycleMountV112=handle=>{
   audit.mounts++;audit.runtime=handle;

@@ -1,6 +1,7 @@
 "use client";
 import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1 } from "./systems/playerProstheticsV1";
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
+import PlayerMedicalReturnNoticeV1 from "./PlayerMedicalReturnNoticeV1";
 import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
 import { preySectorLabelR4 } from "./systems/huntPreyIntersectorR4";
 import { settlePitCareerWin } from "./systems/pitCampaignCareerSave";
@@ -1298,6 +1299,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [chromaticFacilityV115, setChromaticFacilityV115] =
     useState<ChromaticFacilityV115>("ship");
   const [lastResult, setLastResult] = useState<MissionResult | null>(null);
+  const [lastMedicalReturnRunIdV1, setLastMedicalReturnRunIdV1] = useState<string | null>(null);
   const [lastRewardSummary, setLastRewardSummary] =
     useState<RewardSummary | null>(null);
   const [lastPitReplay, setLastPitReplay] = useState<PitReplay | null>(null);
@@ -6185,7 +6187,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setHuntRuntimeSave(null);
         setResumableHunt(null);
       }
-      if (returnToDeck) {
+      // A new serious wound deserves a visible handoff to the physical care
+      // station even when the hunter abandons. Ordinary returns keep their route.
+      if (returnToDeck && medicalV1.reason !== "recorded") {
         setLastResult(null);
         setLastRewardSummary(null);
         setSelectedMission(null);
@@ -6193,6 +6197,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         void playSound("ui");
         return;
       }
+      setLastMedicalReturnRunIdV1(session.runId);
       setLastResult(result);
       setLastRewardSummary({
         honor: next.profile.honor - current.profile.honor,
@@ -10116,6 +10121,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 value={`+${lastRewardSummary?.clanMarks ?? 0}`}
               />
             </div>
+            <PlayerMedicalReturnNoticeV1 state={save.prostheticsV1} ownerCreatedAt={save.createdAt}
+              identity={lastMedicalReturnRunIdV1 ? { sessionId: lastMedicalReturnRunIdV1,
+                missionId: lastResult.missionId, completedAt: lastResult.completedAt } : null}
+              persisted={!saveFailure && !pendingHuntResult} />
             {lastResult.insertionOutcome?.plan.team === 'triad' && <section aria-label="Bilan de la triade" className="source-badge">
               <h2>Retour de la triade</h2>
               {lastResult.insertionOutcome.members.map(member => <p key={member.id}>{expeditionMember(member.id)?.name} : {lastResult.insertionOutcome?.leftBehind.includes(member.id)

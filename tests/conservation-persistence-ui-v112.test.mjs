@@ -69,6 +69,7 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   const callbacks=runtime.makeGameClientCallbacksV112({saveRef,sessionAliveRef:{current:true},activeHuntSessionRef,
     setSave:value=>{saveRef.current=value;},setScreen:value=>{observed.screen=value;},setToast:value=>observed.toasts.push(value),
     setSaveFailure:value=>{observed.failure=value;},setLastResult:value=>{observed.result=value;},
+    setLastMedicalReturnRunIdV1:value=>{observed.lastMedicalReturnRunIdV1=value;},
     clearHuntSession:()=>{observed.clears++;activeHuntSessionRef.current=null;}});
   const result={missionId:mission.id,difficultyId:"hunter",outcome:"success",score:80,kills:1,scans:1,elapsedSeconds:60,
     completedObjectiveIds:mission.objectives.map(objective=>objective.id),honorEvents:[],trophyQuality:"worthy",secondWindUsed:false,

@@ -1,5 +1,8 @@
 # Atelier de reconstruction et blessures persistantes — 8 décembre 2026
 
+Suivi du 9 décembre : [bilan natif de retour et qualification du coup joué jusqu'au soin](atelier-reconstruction-retour-v1-20261209.md).
+Les résultats historiques ci-dessous conservent leurs bases et leurs limites.
+
 ## But
 
 Donner aux prothèses un service physique et une raison dans la vie du chasseur :

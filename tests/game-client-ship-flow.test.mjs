@@ -139,6 +139,7 @@ function fixture() {
     setHuntRuntimeSave(value) { observations.huntRuntimeSave = value; }, setSelectedMission() {},
     setPendingHuntResult(value) { observations.pendingResult = value; },
     setLastResult(value) { observations.lastResult = value; }, setLastRewardSummary(value) { observations.lastRewardSummary = value; }, setToast(value) { observations.toast = value; },
+    setLastMedicalReturnRunIdV1(value) { observations.lastMedicalReturnRunIdV1 = value; },
     setNewGamePhase() {}, setSelectedShipId(value) { observations.selectedShipId = value; },
     setScreen(screen) { observations.screen = screen; environment.screen = screen; },
     persist(save) { environment.save = save; },

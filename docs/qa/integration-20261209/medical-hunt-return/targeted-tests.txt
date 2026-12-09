@@ -1,0 +1,47 @@
+✔ ship: exact clinical reload passes despite legitimate save timestamp and play time changes (7.352484ms)
+✔ ship: clinical and profile regressions fail with the same marks and receipt count (1.549883ms)
+✔ ship: missing medical dossier and a changed balance are rejected (0.429847ms)
+✔ clan: exact clinical reload passes despite legitimate save timestamp and play time changes (0.969551ms)
+✔ clan: clinical and profile regressions fail with the same marks and receipt count (1.160271ms)
+✔ clan: missing medical dossier and a changed balance are rejected (0.449203ms)
+✔ both native recipes use the complete comparison and preserve the CI check names (1.435105ms)
+✔ absent expected evidence cannot qualify an absent result (0.138362ms)
+✔ city reconstruction requires the actual treatment point, its interior and the campaign owner (4805.536017ms)
+✔ ship medical access is derived from native geometry; a room name or remote shortcut is insufficient (1.521369ms)
+✔ campaign write atomically persists the implant and its exact price, then survives reload (39.321471ms)
+✔ campaign writer refuses an unpaired price, dropped history or older medical revision (15.06313ms)
+✔ a failed durable write leaves the previous balance and medical history available (5.34013ms)
+✔ future and invalid dossiers remain recoverable and are refused by import and ordinary writes (2.761671ms)
+✔ medical failure settlement uses the counted live hunt lease and the same campaign transaction (11.386611ms)
+✔ fresh movement targets stay bounded on every frame and invalid old values retain full mobility (0.569743ms)
+✔ the exact confirmed sortie reports reconstruction; an unrelated identity cannot claim its wound (13.088765ms)
+✔ an unconfirmed writer result exposes no saved clinical diagnosis (9.165797ms)
+✔ legacy, foreign, invalid and future medical records produce no return claim (0.879939ms)
+✔ standard and assisted medical returns offer care while preserving the natural arm (0.817466ms)
+✔ stabilization and actual free treatment update the same return without deleting the loss or history (2.863533ms)
+✔ the actual GameClient callback keeps an ordinary abandonment on its direct deck route (271.055526ms)
+✔ the actual GameClient callback gives a newly recorded wound its native debrief (118.112264ms)
+✔ an unconfirmed native return retains its lease and blocks medical changes until retry confirms it (201.415132ms)
+✔ legacy campaigns gain neither invented wounds, implants nor retrospective penalties (5.891246ms)
+✔ severe trauma requires explicit campaign evidence; protected encounters and ordinary hits cause no persistent damage (1.241923ms)
+✔ medical reconstruction has zero cost and zero cultural penalty, including at the ship's medbay (1.443107ms)
+✔ free treatment can recover a disabled natural member without forcing an implant (0.42062ms)
+✔ elective replacement needs the real clan workshop, explicit consent and enough marks (1.04726ms)
+✔ Bad Blood elective choice records its motive without traditionalist penalty (0.639568ms)
+✔ a repeated command cannot charge twice, and reusing its identity for a different action is refused (0.400196ms)
+✔ recovery choices have an idempotent identity and cannot be changed through an old receipt (0.386ms)
+✔ repairs keep elective origin but never repeat its cost or cultural consequence (0.470728ms)
+✔ limb loss is opt-in and its free replacement never pretends that the natural limb regenerated (0.591283ms)
+✔ one severe event per encounter, bounded movement effects, stabilization and assisted recovery (1.217878ms)
+✔ failed-hunt bridge requires failure plus spent second wind and never invents anatomical dismemberment (0.230127ms)
+✔ workshop triage directs care to a fresh reserve trauma without rewriting recovery or clinical history (1.035922ms)
+✔ triage never invents wounds for legacy, foreign or unsupported dossiers (0.26953ms)
+✔ future, malformed and foreign dossiers reject writes rather than overwriting recoverable data (1.199982ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7414.598712

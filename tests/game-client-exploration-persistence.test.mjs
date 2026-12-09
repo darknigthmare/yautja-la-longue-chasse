@@ -97,6 +97,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     setHuntRuntimeSave: (save) => observed.runtimeUpdates.push(save),
     setPendingHuntResult() {}, setHuntResumePayload() {}, setResumableHunt() {},
     setSelectedMission() {}, setScreen() {}, setLastResult() {}, setLastRewardSummary() {}, setToast() {}, playSound() {},
+    setLastMedicalReturnRunIdV1(value) { observed.lastMedicalReturnRunIdV1 = value; },
   };
   for (const name of ["explorationWriteFailure", "reconcileHuntWrite", "clearHuntSession", "checkHuntSessionForSettlement", "persistActiveHunt", "persistExplorationProgress", "persist", "completeMission"]) {
     environment[name] = productionFunction(name, environment);

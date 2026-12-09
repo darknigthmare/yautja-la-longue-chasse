@@ -1,0 +1,76 @@
+{
+  "schema": "yautja-audit-workbook-verification-reprise2/v1",
+  "date": "2026-12-09",
+  "timezone": "Europe/Paris",
+  "sourceCommit": "421688b0a9f614d7d25589a84ac86c98ffd0bbea",
+  "method": "Édition avec @oai/artifact-tool ; conservation contrôlée dans le ZIP/XML ; liens natifs restaurés et ajoutés sans formule HYPERLINK ; aucune ouverture dans Excel natif.",
+  "workbook": {
+    "name": "AUDIT_PRIORITES_YAUTJA_REPRISE2_20261209.xlsx",
+    "sourcePath": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+    "sourceSha256": "4863549c13704fba76cf63c9f3e904159bcdf0ae3c666c0fe1264deb13c10ff3",
+    "sha256": "2d6181d9a28c80040068dc357b0bb79b2ee7eec317fdde29bc03ab493b5241ae",
+    "sizeBytes": 37664
+  },
+  "preservation": {
+    "sourceSha256": "4863549c13704fba76cf63c9f3e904159bcdf0ae3c666c0fe1264deb13c10ff3",
+    "outputSha256": "2d6181d9a28c80040068dc357b0bb79b2ee7eec317fdde29bc03ab493b5241ae",
+    "sizeBytes": 37664,
+    "historicalCampaignCellsUnchanged": true,
+    "historicalUpdateCellsUnchanged": true,
+    "historicalSourceCellsUnchanged": true,
+    "historicalFormulasPreserved": 5,
+    "historicalNativeHyperlinksPreserved": 73,
+    "newNativeHyperlinks": 17,
+    "newNativeHyperlinkTargetsVerified": true
+  },
+  "calculation": {
+    "finalCounts": {
+      "missions": 68,
+      "connected": 67,
+      "partial": 1,
+      "priorities": 10
+    },
+    "switchedCounts": {
+      "connected": 66,
+      "partial": 2
+    },
+    "restoredHistoricalState": true,
+    "errors": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}",
+    "sourceWorkbook": "4863549c13704fba76cf63c9f3e904159bcdf0ae3c666c0fe1264deb13c10ff3",
+    "authoredRange": {
+      "Priorites": "B10:E19",
+      "Constats": "B6:F15",
+      "Sources": "B72:G88",
+      "Actualisation": "B78:F84"
+    },
+    "newLinks": 17
+  },
+  "savedChecks": {
+    "calculationDefaults": true,
+    "worksheetXmlOrderAndErrorCache": true,
+    "formulaChecksInAuthoredRanges": true,
+    "styleAndAuthoredProse": true
+  },
+  "visuallyReviewed": [
+    "Priorités!B2:E19",
+    "Constats!B5:F10",
+    "Constats!B11:F15",
+    "Sources!B72:G88",
+    "Actualisation!B78:F84"
+  ],
+  "gameplayTestExecutedByThisAudit": false,
+  "newArtisticCertification": false,
+  "limits": [
+    "Les preuves de gameplay 06ce895 sont des reçus historiques relus.",
+    "Les conditions initiales déclarées ne sont pas transformées en parcours joués.",
+    "Aucun résultat ultérieur de CI, fusion, Vercel ou gameplay n’est déduit."
+  ],
+  "sourceReferences": {
+    "checkedPaths": 31,
+    "sourceHashesMatched": 19,
+    "missingPaths": 0,
+    "mismatches": 0,
+    "commit": "421688b0a9f614d7d25589a84ac86c98ffd0bbea",
+    "method": "Les 31 chemins ont été lus par git show à la source épinglée. Les 17 références nouvelles et les deux classeurs historiques correspondent à leurs SHA-256 déclarés."
+  }
+}

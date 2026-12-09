@@ -179,6 +179,7 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
     setHuntResumePayload(value){environment.huntResumePayload=value;},
     setHuntRuntimeSave(value){environment.huntRuntimeSave=value;},
     setPendingHuntResult(){},setLastResult(){},setLastRewardSummary(){},setSelectedMission(){},
+    setLastMedicalReturnRunIdV1(value){environment.lastMedicalReturnRunIdV1=value;},
     setResumableHunt(){},setNewGamePhase(){},setScreen(){},
   };
   const evaluate=expression=>runInNewContext(ts.transpileModule(`(${expression})`,{

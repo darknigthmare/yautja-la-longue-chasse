@@ -1,0 +1,63 @@
+{
+  "recordedAt": "2026-12-09T13:26:43.218484+00:00",
+  "sourceBaseCommit": "d8ab85e806eeb00680ec248f9a2e9c0793b7e6dd",
+  "sourceState": "Working-tree sources tested before their explicit commit; exact bytes below.",
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "c955bd1e31b2810e776f5508fb458352114ca9041d61e2d836d085c83a87c88e",
+    "app/game/PlayerMedicalReturnNoticeV1.tsx": "e49f9020f2f15144562e1c425af31f5bccb396f395d4638c21ff3d776ec4895a",
+    "app/game/systems/playerProstheticsReturnV1.ts": "c0e1445051943cbc413c58f42ae28d82e1e69ef10abc2b615d322accdc94d452",
+    "scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs": "2fe9c3c8cd7cc40c7caba76f2d5506be47df97f2c7f171fffdfdc09e184fa9ec",
+    "scripts/qa-player-prosthetics-hunt-return-v1.mjs": "1e2a3241c03a620c583cd4407aece37c3e95f93a5a06a79fa3f3cca8d6a9b2a8",
+    "tests/player-prosthetics-return-v1.test.mjs": "d9f44bf446bb30ab5d87edcb33a4c76fd8aa57cbdbb3d0a41533f9c9af413b5f",
+    ".github/workflows/player-prosthetics-v1.yml": "9dbc014a9240febd647ae81273e32c9e5b20ace66e7270f4c132babeb9099079",
+    "scripts/runtime-v113-inputs.json": "54872373d63df198ad58adc4727c325f5aaea100e41caf9682f15f7b46657882",
+    "scripts/qa-hunt-lifecycle-browser-v112.mjs": "e8800dda25aca9a3e3ca2b7c4583fd54acbb80f56ad87f59b3c074a3b969e51b",
+    "tests/browser/hunt-lifecycle-v112.fixture.jsx": "7905adc99dbdf62a1d8224501beb60e33515a98c82dd6fa16f8100966c939dc3",
+    "tests/conservation-persistence-ui-v112.test.mjs": "7abdf20dfb398737e44795b8fdcd350deab9fe0e677aec6091bc6aa0d806aff0",
+    "tests/game-client-exploration-persistence.test.mjs": "ad8fb39a487677d8db01f7a7ed169077dc532477c2d558387a0a04de62aa3560",
+    "tests/game-client-ship-flow.test.mjs": "443aa4b843a8bf4961ad90d14a796127b46149280a73b9a19b30d9703f91ed91",
+    "tests/gauntlet-mission-resume-v142.test.mjs": "53a86619e415ece8c6eb08fee737fdc2d0263c767638f6c770c62fcf3ecf633b"
+  },
+  "targetedTests": {
+    "passed": true,
+    "tests": 39,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/player-prosthetics-return-v1.test.mjs tests/player-prosthetics-v1.test.mjs tests/player-prosthetics-browser-reload-v1.test.mjs tests/player-prosthetics-campaign-v1.test.mjs",
+    "log": "targeted-tests.txt",
+    "logSha256": "93008f8a6ce604ff0ecccf57953970a9aeab41694f1c938950154e8f498c3629"
+  },
+  "staticChecks": {
+    "targetedEslint": true,
+    "strictTypeScriptNewModules": true,
+    "workflowYamlAndEmbeddedPython": true,
+    "v113InputsOrderedAndUnique": true,
+    "diffWhitespace": true,
+    "v113AutomaticRecipeDependencies": true
+  },
+  "browser": {
+    "passed": false,
+    "status": "not-qualified",
+    "diagnostic": "browser-attempt07-failed.json",
+    "reason": "Original GameClient esbuild child received SIGKILL before the browser opened. The initial uninjured fixture alone passed."
+  },
+  "limitations": [
+    "Callback tests use controlled React setters, storage and unrelated reward services.",
+    "No browser, Next build, hydration, full campaign or art qualification is claimed here."
+  ],
+  "callbackRegressions": {
+    "passed": false,
+    "completedPassingChecks": 37,
+    "completedSuites": [
+      "conservation-persistence-ui-v112",
+      "game-client-exploration-persistence",
+      "gauntlet-mission-resume-v142"
+    ],
+    "incompleteSuite": "game-client-ship-flow",
+    "diagnostic": "SIGKILL confirmed on the isolated TAP run; no individual ship-flow result was reported.",
+    "logs": {
+      "callback-regressions.txt": "cbb7c9e89b1247e2065944b20cb735990993f5f11981ebecf5941626d8f336bb",
+      "ship-flow-sigkill.txt": "0df01ee54937b4ca44494b5cb145fcaba6d558d565224d6db7ae61d94eaefbb5"
+    }
+  }
+}
