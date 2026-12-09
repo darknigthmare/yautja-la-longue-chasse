@@ -1,29 +1,29 @@
-# Inventaire courant admis — consolidation de 26 PR, 9 décembre 2026
+# Inventaire courant admis — consolidation de 29 PR, 9 décembre 2026
 
-L’inventaire courant est le fichier brut produit par le générateur officiel sur `1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1`, arbre `70a657e55b6998a7d56b8c379fd4665a9a6a7471`. Son admission repose sur deux revues indépendantes des octets Git et de l’artefact, conservées sans réécriture.
+L’inventaire courant reproduit exactement le fichier brut du générateur officiel sur `1c60a7b943be65499cb09dd8760c19ca86dc5269`, arbre `b86b4b4b78dec7caf6169543e1fffbbd03761373`. Deux revues indépendantes vérifient les octets Git, les empreintes, la déclaration de sources et l’ascendance des PR retenues.
 
-## Production et contrôles
+## Production officielle
 
-- [Exécution officielle 48288457857](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48288457857), tentative 1 : succès sous Node 22.23.5.
-- Artefact `16275877597`, archive brute `official-artifact-1e3f1ed4.zip` : 1 218 667 octets, SHA-256 `2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0`.
-- `runtime-inputs.json` : 5 958 entrées, 2 435 314 598 octets inventoriés ; JSON de 1 161 889 octets, SHA-256 `3de888cf962fbdf022e7cabf1b38a133294fb4cd8a8e7f31c52a74bae5da552f`.
-- 79 entrées ajoutées, 81 modifiées, aucune retirée, 5 798 identiques. Les 160 entrées nouvelles ou modifiées ont été recalculées depuis les blobs Git exacts par les deux revues.
-- Les 2 649 entrées natives historiques, représentant 2 328 091 363 octets, sont inchangées ; 782 épingles natives explicites ont également été vérifiées.
-- Empreinte indépendante des sources courantes : 6 097 fichiers, 198 795 653 octets, SHA-256 `961d6a4034f6f4ba97f461e560b281ec45c186660689abd23e8200ff3fdf9fb7`.
-- Générateur, reproduction exacte et contrôle des sources : succès. Tests des reçus et du périmètre : 16/16. Régressions croisées de consolidation : 76/76, sans test ignoré.
+- [Exécution 48330693307](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48330693307) : succès sur le SHA indiqué, tentative 1.
+- Artefact `16298556770`, archive `official-artifact-1c60a7b9.zip` : 1,242,183 octets ; SHA-256 `67276b0e1e5e0164bfdb4f938284d8fef374429ee53604e161dce0007bbd5819`.
+- Inventaire : 6,136 entrées, 2,469,934,933 octets inventoriés ; JSON de 1,194,588 octets, SHA-256 `8692fc2e2aa0ed568c089df6e10beaec5dffb4362022e95ea80a32ffa282a1bf`.
+- 178 entrées ajoutées, 53 modifiées, aucune retirée, 5905 identiques avec le même objet Git. Les 231 entrées nouvelles ou modifiées ont été recalculées depuis les blobs de la source exacte.
+- Empreinte indépendante des sources : 6,167 fichiers, 199,759,957 octets ; SHA-256 `b3daf3e3e6f5fe1e81741be2d84e704e2af3311ab4138017ca406deeb64c1009`. La valeur correspond au journal officiel.
 
-## Ascendance et conservation
+Les journaux bruts de génération, de reproduction, de contrôle des sources et des régressions sont conservés. Le reçu garde son statut `CANDIDATE_GENERATED_NOT_ADMITTED` et `pending-independent-review`, car il décrit la génération. La décision ultérieure est portée uniquement par `admission.json`.
 
-Les 26 têtes publiées gelées sont ancêtres de la source officielle. La publication supplémentaire de la PR 267, `f10d72cb06e7c9e42d7ba8edee81cf3c0d1553f8`, ne contient que 723 preuves de production déjà présentes avec les mêmes blobs, modes et types dans cette source. Son rattachement ajoute une ascendance sans modifier l’arbre candidat ; voir `ancestry-f10d72cb-addendum.json`.
+## Conservation et ascendance
 
-Le candidat préparatoire `140c0a88` n’est pas un ancêtre distant : ses 768 fichiers ajoutés ou modifiés sont conservés, 764 exactement et quatre adaptés lors de la résolution d’intégration. Cette distinction est documentée dans les revues.
+Les 29 têtes de PR gelées jusqu’à #300 sont ancêtres de cette source. Les parcours de vie, la capture pour la Réserve et les soins partagent leurs protections de sauvegarde sans retirer les précédentes fonctionnalités.
 
-Les sept anciens fichiers courants sont archivés octet pour octet dans `history/8b177415/`, depuis les blobs Git d’origine. Les archives `history/0ebb/` et `history/e106/`, ainsi que l’inventaire historique du 3 novembre, sont conservées. Le dossier d’admission est exclu des entrées du générateur pour éviter toute autoréférence.
+Les 15 anciens fichiers courants sont archivés octet pour octet dans `history/1e3f1ed4/`. Les archives antérieures, `post-admission-v274/` et l’inventaire historique du 3 novembre restent inchangés. Le dossier courant d’admission est exclu du générateur pour éviter toute autoréférence.
 
-Le reçu du générateur conserve son statut brut `CANDIDATE_GENERATED_NOT_ADMITTED` et `pending-independent-review` : il décrit l’étape de génération. La décision ultérieure est portée uniquement par `admission.json`.
+## Portée de la décision
 
-## Portée exacte
+Cette admission valide le contrat V113 déclaré. Les contrôles applicatifs de la PR doivent encore passer sur le commit d’admission, notamment la reproduction de l’inventaire courant. Les parcours navigateur, le build et le déploiement conservent leurs preuves distinctes. Aucun statut de fidélité artistique 1:1 n’est accordé par ce contrôle technique.
 
-Cette admission couvre le contrat V113 déclaré. Elle ne constitue pas un succès de tous les workflows, du build de production, du déploiement, d’une campagne jouée, ni une validation artistique humaine 1:1. Les vérifications ordinaires de la PR doivent encore passer sur le commit d’admission, notamment `snapshot-runtime-v113.mjs --check`.
+Le périmètre V17 conserve 11 exclusions de déclaration, énumérées dans `admission.json`. L’admission ne présente pas ces fichiers comme gelés par V113. Les résultats des anciennes sources restent dans leurs archives, avec leurs propres limitations.
 
-Le périmètre V17 contient ses quatre sources applicatives déclarées mais pas ses cinq PNG, sa recette navigateur, sa fixture, ses trois suites dédiées ni son manifeste de provenance. Ces limites sont explicites dans `candidate-review.json` ; un gel complet de V17 nécessiterait de nouvelles déclarations et une nouvelle génération officielle.
+## Parcours médical vérifié séparément
+
+La preuve clinique native est conservée dans [clinical-6e95ebd5](clinical-6e95ebd5/README.md), avec son ZIP officiel, ses rapports et ses limites. Son exécution demeure attachée à 6e95ebd5 ; les 2 548 entrées vérifiées sont identiques à la source courante. Elle ne remplace pas le workflow de la PR sur le commit d’admission.

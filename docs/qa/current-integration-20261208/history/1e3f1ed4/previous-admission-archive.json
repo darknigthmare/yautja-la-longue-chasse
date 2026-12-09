@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+  "previousGenerationSource": "8b177415d661cca53073d1ec717e96ab036472a1",
+  "files": [
+    {
+      "path": "docs/qa/current-integration-20261208/README.md",
+      "archive": "history/8b177415/README.md",
+      "bytes": 2736,
+      "sha256": "47cfa6bfaf908c8b26a5513c39ef6af1541dec8ff61c2e0b550fd1a7d452befc",
+      "gitBlob": "86dbe2abfe17128704a0878052dc01311a7a86b3"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "archive": "history/8b177415/admission.json",
+      "bytes": 14274,
+      "sha256": "7c7b32576ab3ae686da186c1eff615fc31bbd25d6a30ce88d297e86a01a3ae70",
+      "gitBlob": "09a334a88321f21ac95218370e6abe275a6bd267"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/candidate-review.json",
+      "archive": "history/8b177415/candidate-review.json",
+      "bytes": 18920,
+      "sha256": "240ad6f70b4b7e7991543d7941d77f32a6409f4daec944856be5c107fd116fdb",
+      "gitBlob": "a52013ddc7bf0b8b85fcac8b393e57d2679caef0"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/current-source-check.log",
+      "archive": "history/8b177415/current-source-check.log",
+      "bytes": 300,
+      "sha256": "853178dcd7fb3d6b372d1a07f748c7c8ff206f1836837a2ebb765b731ea66dfc",
+      "gitBlob": "181cdfeeaeee329f37d358445d7e6f6f6b1f7c49"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "archive": "history/8b177415/runtime-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "b07efb76bc0fd1bfdf036f0b23ee17da8afac92af6f8898bb602869a4f26f6a7",
+      "gitBlob": "2c051d538354c61630927e668f8c6e5155920d5e"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "archive": "history/8b177415/runtime-inputs.json",
+      "bytes": 1147437,
+      "sha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f",
+      "gitBlob": "1929cbe8ac2ffbaef768b8c92ae9dbf7f5e2a529"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "archive": "history/8b177415/runtime-reproduction.log",
+      "bytes": 184,
+      "sha256": "a2c2dc3715dd8682a0caa49c0cbafb1944364211a489d2d6ae397a3612c6c3d4",
+      "gitBlob": "ec864a013c8ab549f15dee9624e6bd839e05295f"
+    }
+  ]
+}

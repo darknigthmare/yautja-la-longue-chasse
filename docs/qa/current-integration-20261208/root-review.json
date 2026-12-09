@@ -1,1174 +1,250 @@
 {
   "schemaVersion": 1,
-  "status": "INDEPENDENT_ROOT_BYTE_REVIEW_PASS",
-  "sourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
-  "sourceTree": "70a657e55b6998a7d56b8c379fd4665a9a6a7471",
-  "runId": 48288457857,
-  "artifactId": 16275877597,
-  "zipCRC": "PASS",
-  "zipDigestMatchesApi": true,
-  "zipBytes": 1218667,
-  "zipSha256": "2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0",
-  "candidateBytes": 1161889,
-  "candidateSha256": "3de888cf962fbdf022e7cabf1b38a133294fb4cd8a8e7f31c52a74bae5da552f",
-  "candidateGitBlob": "0023b1dedb18b2348b29cb420f238d0aeb917832",
-  "files": 5958,
-  "inputBytes": 2435314598,
-  "comparisonToPreviousAdmission": {
-    "sourceCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
-    "previousCandidateSha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f",
-    "added": [
-      ".github/workflows/homeworld-hunts-v243.yml",
-      "app/game/BadlandsNativeHuntV1.tsx",
-      "app/game/FeralBackpackLayerV253.tsx",
-      "app/game/badlandsFaunaV1.ts",
-      "app/game/data/amengiSprites20261209.json",
-      "app/game/data/badlandsContinuationAssets20261209.json",
-      "app/game/data/badlandsExpansionAssets20261209.json",
-      "app/game/data/badlandsScreenAssets20261209.json",
-      "app/game/data/feralBackpackV253.json",
-      "app/game/data/homeworldTraversalProfilesV253.json",
-      "app/game/data/shipBoardingArtV17.json",
-      "app/game/homeworldTraversalOccupantV253.ts",
-      "app/game/hunterBodyIdentityV253.ts",
-      "app/game/hunterFeralBackpackV253.ts",
-      "app/game/isles/islesVocalOnsetV272.ts",
-      "app/game/shipBoardingArtV17.ts",
-      "app/game/systems/badlandsBaseIntegrationV1.ts",
-      "app/game/systems/badlandsEquipmentEraV1.ts",
-      "app/game/systems/badlandsNativeHuntV1.ts",
-      "app/game/systems/badlandsNativeProgressV1.ts",
-      "app/game/systems/carcassTransportV277.ts",
-      "app/game/systems/mobility/badlandsCoastalSkiffV1.ts",
-      "app/game/systems/pitBadlandsDestructionV1.ts",
-      "app/game/systems/reserveHuntControlsV3.ts",
-      "app/game/systems/reserveHuntHabitatGeometryV2.ts",
-      "app/game/systems/reserveHuntHabitatWorldsV2.ts",
-      "app/game/systems/reserveHuntRescueV1.ts",
-      "app/game/systems/shipBoardingAtmosphereV17.ts",
-      "app/game/systems/shipBoardingProtectionV17.ts",
-      "art-source/predator-badlands/screen-20261209/generation.json",
-      "dlc/predator-badlands/runtime/backdrops/kwei-cockpit-screen.webp",
-      "dlc/predator-badlands/runtime/browser.js",
-      "dlc/predator-badlands/runtime/build.py",
-      "dlc/predator-badlands/runtime/codex-data.js",
-      "dlc/predator-badlands/runtime/codex.css",
-      "dlc/predator-badlands/runtime/expedition-data.js",
-      "dlc/predator-badlands/runtime/field-renderer.js",
-      "dlc/predator-badlands/runtime/hunt-kit.js",
-      "dlc/predator-badlands/runtime/index.template.html",
-      "dlc/predator-badlands/runtime/screen-backdrops-20261209.json",
-      "dlc/predator-badlands/runtime/screen-sprites-20261209.json",
-      "dlc/predator-badlands/runtime/sprite-sheets/grapple_anchor.webp",
-      "dlc/predator-badlands/runtime/sprite-sheets/kwei_ship_front_screen.webp",
-      "dlc/predator-badlands/runtime/sprite-sheets/prime_lizard_screen.webp",
-      "dlc/predator-badlands/runtime/sprite-sheets/prime_scorpion.webp",
-      "dlc/predator-badlands/runtime/sprite-sheets/prime_skiff.webp",
-      "dlc/predator-badlands/runtime/sprite-sheets/red_shield.webp",
-      "dlc/predator-badlands/runtime/sprite-sheets/trial_cylinder.webp",
-      "dlc/predator-badlands/runtime/tests/check_codex_assets.py",
-      "dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
-      "dlc/predator-badlands/runtime/tests/prime-motion.test.mjs",
-      "docs/BADLANDS_SCREEN_REFERENCES_20261209.md",
-      "docs/BADLANDS_SCREEN_SCOPE_20261209.md",
-      "public/game/badlands-screen-20261209/grapple-anchor.png",
-      "public/game/badlands-screen-20261209/kwei-cockpit-screen.png",
-      "public/game/badlands-screen-20261209/kwei-ship-front-screen.png",
-      "public/game/badlands-screen-20261209/prime-lizard-screen.png",
-      "public/game/badlands-screen-20261209/prime-scorpion.png",
-      "public/game/badlands-screen-20261209/prime-skiff.png",
-      "public/game/badlands-screen-20261209/red-shield.png",
-      "public/game/badlands-screen-20261209/trial-cylinder.png",
-      "scripts/build-badlands-screen-assets.mjs",
-      "scripts/lib/exact-runtime-materialization-20261209.mjs",
-      "scripts/qa-homeworld-region-return-v1.mjs",
-      "scripts/serve-isles-room-v1.mjs",
-      "tests/browser/homeworld-region-return-result-source-v1.fixture.tsx",
-      "tests/browser/homeworld-region-return-v1.fixture.tsx",
-      "tests/homeworld-region-return-game-client-v1.test.mjs",
-      "tests/hunt-blood-motion-preference-v277.test.mjs",
-      "tests/hunt-carcass-transport-v277.test.mjs",
-      "tests/hunt-physical-signatures-integration-v1.test.mjs",
-      "tests/hunt-ritual-visibility-v277.test.mjs",
-      "tests/isles-optics-clock-v272.test.mjs",
-      "tests/isles-presentation-v269.test.mjs",
-      "tests/isles-remote-audio-dispatch-v272.test.mjs",
-      "tests/isles-remote-hunter-v269.test.mjs",
-      "tests/isles-shadow-reuse-v274.test.mjs",
-      "tests/isles-vision-render-v272.test.mjs",
-      "tests/isles-vocal-onset-v272.test.mjs"
-    ],
-    "removed": [],
-    "changed": [
-      ".github/workflows/badlands-prime-20261209.yml",
-      "app/dev/client.tsx",
-      "app/game/EarthCongoVoiceBank.tsx",
-      "app/game/EnemyBestiaryV8.tsx",
-      "app/game/GameClient.tsx",
-      "app/game/HomeworldHub.tsx",
-      "app/game/HomeworldRegionHuntV1.tsx",
-      "app/game/HuntCanvas.tsx",
-      "app/game/HunterOfficialVariantArchiveV181.tsx",
-      "app/game/HunterPieceForgeV146.tsx",
-      "app/game/HunterRigPreview.tsx",
-      "app/game/IslesModeV1.tsx",
-      "app/game/MobilityDrivingYard.tsx",
-      "app/game/MobilityGarage.tsx",
-      "app/game/MountedHunterPreview.tsx",
-      "app/game/PitCanvas.tsx",
-      "app/game/ProducedArsenalSection.tsx",
-      "app/game/ProstheticsWorkshopPanelV1.tsx",
-      "app/game/ReserveHuntCanopyOverlayV1.module.css",
-      "app/game/ReserveHuntCanopyOverlayV1.tsx",
-      "app/game/ReserveHuntCommandV1.tsx",
-      "app/game/ReserveHuntFieldV2.module.css",
-      "app/game/ReserveHuntFieldV2.tsx",
-      "app/game/ReserveHuntHabitatLayerV1.module.css",
-      "app/game/ReserveHuntHabitatLayerV1.tsx",
-      "app/game/ReserveHuntTacticalMapV2.module.css",
-      "app/game/ReserveHuntTacticalMapV2.tsx",
-      "app/game/ShipBoardingNativeHudV13.tsx",
-      "app/game/ShipBoardingV1.module.css",
-      "app/game/UserHunterPaintedSurfaceV251.tsx",
-      "app/game/ecologyEncounterV8.ts",
-      "app/game/ecologyV8.ts",
-      "app/game/homeworldTraversalAvatarV246.ts",
-      "app/game/homeworldTraversalProfilesV252.ts",
-      "app/game/homeworldTraversalRendererV231.ts",
-      "app/game/huntFacePerformance.ts",
-      "app/game/hunterCustomizationCoverageV249.ts",
-      "app/game/hunterMorphologyAssetsV250.ts",
-      "app/game/hunterOfficialVariantsV181.ts",
-      "app/game/hunterWorldMorphologyV1.ts",
-      "app/game/isles/islesHunterPresentationV269.ts",
-      "app/game/isles/islesNetClientV1.ts",
-      "app/game/isles/islesRealtimeV1.ts",
-      "app/game/isles/islesRemoteHunterV269.ts",
-      "app/game/isles/islesSceneV1.ts",
-      "app/game/isles/islesVisionV268.ts",
-      "app/game/phgCustomizationReferencesV177.ts",
-      "app/game/pitArenaRendering.ts",
-      "app/game/producedArsenal.ts",
-      "app/game/save.ts",
-      "app/game/systems/huntBloodV270.ts",
-      "app/game/systems/huntFieldFeedbackV112.ts",
-      "app/game/systems/huntRitualPresentationV270.ts",
-      "app/game/systems/medicompPresentationV270.ts",
-      "app/game/systems/mobility/course.ts",
-      "app/game/systems/mobility/ledger.ts",
-      "app/game/systems/pitArenaExtensions.ts",
-      "app/game/systems/pitBadlandsArenaV1.ts",
-      "app/game/systems/pitCombat.ts",
-      "app/game/systems/playerProstheticsV1.ts",
-      "app/game/systems/recentSpriteLibraryV85.ts",
-      "app/game/systems/reserveHuntCanopyV1.ts",
-      "app/game/systems/reserveHuntHabitatV1.ts",
-      "app/game/systems/reserveHuntSimulationV1.ts",
-      "app/game/systems/reserveHuntSimulationV2.ts",
-      "app/game/systems/reserveHuntV1.ts",
-      "app/game/systems/ritesOfHuntV77.ts",
-      "app/game/systems/shipBoardingCaptivesV10.ts",
-      "app/game/types.ts",
-      "app/game/userHunterVariants.ts",
-      "dlc/predator-badlands/runtime/tests/test_codex_player.py",
-      "scripts/build-production-v94.mjs",
-      "scripts/materialize-asset-raccords-20261120.mjs",
-      "scripts/materialize-dlc-build-inputs.mjs",
-      "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-      "scripts/qa-pit-badlands-amber-v1.mjs",
-      "scripts/runtime-v113-inputs.json",
-      "tests/dlc-build-inputs.test.mjs",
-      "tests/pit-badlands-amber-cave-v1.test.mjs",
-      "tests/runtime-candidate-receipt-20261208.test.mjs",
-      "vercel.json"
-    ],
-    "unchangedEntriesVerifiedAgainstGit": 5798,
-    "changedAndAddedGitBytesVerified": [
-      {
-        "path": ".github/workflows/homeworld-hunts-v243.yml",
-        "bytes": 4759,
-        "sha256": "ad2370379ec2ee07dfc55311b7173a09eef3b2d1d4c19b6a897e336e2167793c",
-        "gitBlob": "3789f6a775ce4e0b1f423d8bec0cdcc84414593d"
-      },
-      {
-        "path": "app/game/BadlandsNativeHuntV1.tsx",
-        "bytes": 9817,
-        "sha256": "18a6d27b15cca814c116d954bfcce4893b5ea9305ddcc9bc3ff5b12140a48184",
-        "gitBlob": "f97562630370336997b3b1f3d0fa20a673c227be"
-      },
-      {
-        "path": "app/game/FeralBackpackLayerV253.tsx",
-        "bytes": 1331,
-        "sha256": "06eb05c9e06541c9e008d7b1c3d98669d60e1a04c6b5e6026118824010ad2604",
-        "gitBlob": "ea3941472a6ddf6ca16ad50f2d50ffd10606480b"
-      },
-      {
-        "path": "app/game/badlandsFaunaV1.ts",
-        "bytes": 2081,
-        "sha256": "a46ab284f775371aa441a8afce5654ee4a915f58e0e27e40f931adc9eb0e3de8",
-        "gitBlob": "c97c29639929cbb3eef81bc7bd622eb2895a0060"
-      },
-      {
-        "path": "app/game/data/amengiSprites20261209.json",
-        "bytes": 76545,
-        "sha256": "40849d83f882c7849dc570fcce69c332922efabc0fa8c3fef707c415135d48de",
-        "gitBlob": "e174ef3ce2027351ee7bcb687b1b3e2a02ed5021"
-      },
-      {
-        "path": "app/game/data/badlandsContinuationAssets20261209.json",
-        "bytes": 2848,
-        "sha256": "9d563eac59ec420c3e002d3bc8a7b5493ae4cdddeb209f1531955508ac596a66",
-        "gitBlob": "69302f6008507188a9bad2f475266e0783159636"
-      },
-      {
-        "path": "app/game/data/badlandsExpansionAssets20261209.json",
-        "bytes": 33744,
-        "sha256": "6a8f5edead008a8c14a55759fc3e2b0a233d8ff384da44d8e62f44f17edf27ae",
-        "gitBlob": "78f2c1c905bb8108d394d8a54935c0edc7fb796f"
-      },
-      {
-        "path": "app/game/data/badlandsScreenAssets20261209.json",
-        "bytes": 19846,
-        "sha256": "a057525a4c04f40ee705dc6f563bc26d336a33ca86d180a0b6da124dae4dacae",
-        "gitBlob": "fd28bf79466eebd474e84f56a2ca985396a57a46"
-      },
-      {
-        "path": "app/game/data/feralBackpackV253.json",
-        "bytes": 1797,
-        "sha256": "731c94afe8a290d86c22b933ef433626a3d5f330d9be509bcffb8ba7502de5ad",
-        "gitBlob": "3c007957be1bb40bac7ef9bd94af47f9b4058aab"
-      },
-      {
-        "path": "app/game/data/homeworldTraversalProfilesV253.json",
-        "bytes": 7083,
-        "sha256": "81573a6c23dd0fc0aec14cdf49dc73da40de70546c863f8497377b18244243e1",
-        "gitBlob": "2542c51a6b57b26223d9ad3a3961b26dc5ed2cdd"
-      },
-      {
-        "path": "app/game/data/shipBoardingArtV17.json",
-        "bytes": 2292,
-        "sha256": "a35ea2c7881433300700d5f7ebf3b5d3aa8e6df5f22641afbf3e2563dbea0dab",
-        "gitBlob": "5318ffa223b6e03b8beb8d4ef9aa1827c59b60e6"
-      },
-      {
-        "path": "app/game/homeworldTraversalOccupantV253.ts",
-        "bytes": 1560,
-        "sha256": "0d685413481035e3139258431de2b732150f1e8e0fe449b136032c2c6bf611fd",
-        "gitBlob": "284bbfd78de3d2412fead0f7d57cc4e8f95c54ee"
-      },
-      {
-        "path": "app/game/hunterBodyIdentityV253.ts",
-        "bytes": 1936,
-        "sha256": "0968f1a44426f3b81d6d77b9ce49e4648eba0fb41a3c3f44b365dcb1def0c1d7",
-        "gitBlob": "76f662dec51f06594cb562f8fa7dc6ee2648c5c3"
-      },
-      {
-        "path": "app/game/hunterFeralBackpackV253.ts",
-        "bytes": 6337,
-        "sha256": "f4eb3e9edb852404b3c2c77e51a75e1976ffeaa95ea752ca23d2a9ea5dcbd2c9",
-        "gitBlob": "8f316d931141db18a713f1be28d14b4417887a66"
-      },
-      {
-        "path": "app/game/isles/islesVocalOnsetV272.ts",
-        "bytes": 955,
-        "sha256": "6fbd6be2b4bb601902cd82f3043161421c9efe4f6016b83bf5b6d8f36eda32a7",
-        "gitBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556"
-      },
-      {
-        "path": "app/game/shipBoardingArtV17.ts",
-        "bytes": 8056,
-        "sha256": "276eb3abb4b4f2338b75877eb5fc44beeb782b1402a52978d263dd519e4b9476",
-        "gitBlob": "559e8d518585e667db70332d8b1d3cf01c9a6b0f"
-      },
-      {
-        "path": "app/game/systems/badlandsBaseIntegrationV1.ts",
-        "bytes": 2794,
-        "sha256": "aa757bc81900418226c3c30e3575cb5100e33e6e6a2def01da57e084f267976a",
-        "gitBlob": "0e4f6dab094593931ce6b9366189bb90839bc109"
-      },
-      {
-        "path": "app/game/systems/badlandsEquipmentEraV1.ts",
-        "bytes": 1314,
-        "sha256": "909b328e4b534b313302d8f30676178938f571619f6f0d8fd7dde096342f56d4",
-        "gitBlob": "2962669004eae7f82907f07ff82b3d1905ba52ab"
-      },
-      {
-        "path": "app/game/systems/badlandsNativeHuntV1.ts",
-        "bytes": 6998,
-        "sha256": "4f388820f37ee8d3c34c03d852059ad5af9ee0dfcf9bb7453264b370f08c224c",
-        "gitBlob": "75c05ade8fd25d363c65ee154d341e7237b2e159"
-      },
-      {
-        "path": "app/game/systems/badlandsNativeProgressV1.ts",
-        "bytes": 4755,
-        "sha256": "0d347667d80c1dd2f1d9d20b6c8949ad401d35944d3d21d39e82a6c01bdc78ae",
-        "gitBlob": "693121cd28ce868fb91ea39ec1be9ade52960338"
-      },
-      {
-        "path": "app/game/systems/carcassTransportV277.ts",
-        "bytes": 1233,
-        "sha256": "b1743287769de3034f41a6a3c91d8dc1b46206a523db2d800bfccb851d1d9fb1",
-        "gitBlob": "72a0b7c5a8411cbcb33ce9c447a596b4fde5f623"
-      },
-      {
-        "path": "app/game/systems/mobility/badlandsCoastalSkiffV1.ts",
-        "bytes": 1206,
-        "sha256": "ee9f5bae5d59282be007e1d70e328bf96a35b295636701f8d0da3c213122d3aa",
-        "gitBlob": "54e1e66b9c800c69216774242d41cb4827796c85"
-      },
-      {
-        "path": "app/game/systems/pitBadlandsDestructionV1.ts",
-        "bytes": 5796,
-        "sha256": "456ef61f6aefed32d43baee26f4c4b5bff9496fb9ce7dca80dd44b635e4f17c3",
-        "gitBlob": "a456b5429af2b0c8f66db7bac17c426c1b4666f9"
-      },
-      {
-        "path": "app/game/systems/reserveHuntControlsV3.ts",
-        "bytes": 5269,
-        "sha256": "8ff7b7b7a483f82c66e1e5faa9d856a62450d7fc893101f9ce4776604fd0cc66",
-        "gitBlob": "db0c116e352e04ce838d04dbb3595edb02c60321"
-      },
-      {
-        "path": "app/game/systems/reserveHuntHabitatGeometryV2.ts",
-        "bytes": 6436,
-        "sha256": "76db97bcf2b8e5258ebcec1207fe994524142b1e0f87fd671b799bd92385770d",
-        "gitBlob": "98f6561f3629878e9165d975be7c32998dfd686a"
-      },
-      {
-        "path": "app/game/systems/reserveHuntHabitatWorldsV2.ts",
-        "bytes": 11202,
-        "sha256": "6654cf5708fdfb15e9618db23d8c759bb8d334a04b3a43e59d3d4d8fb5d85ded",
-        "gitBlob": "c6e668a2f09f2f9bb4aa515f7de32f5ca56be05d"
-      },
-      {
-        "path": "app/game/systems/reserveHuntRescueV1.ts",
-        "bytes": 10779,
-        "sha256": "e84f5ff1d66c66cc7e25f56ad18447079d320f837543baa03d474632219d4bd7",
-        "gitBlob": "9b3761a33e2818481ca9825042d32bac5b9bda14"
-      },
-      {
-        "path": "app/game/systems/shipBoardingAtmosphereV17.ts",
-        "bytes": 3055,
-        "sha256": "483f5de6213aee169e2ac624d007d3c04264ef51b0f1806e0845601e48a09570",
-        "gitBlob": "d7c86c08c8de68abe813f2c9ec03854abdc6607f"
-      },
-      {
-        "path": "app/game/systems/shipBoardingProtectionV17.ts",
-        "bytes": 10853,
-        "sha256": "22aafc788b1a16dfbe3453e9fa347a253d7388968708fa26660f642664f70b79",
-        "gitBlob": "bbb9a0f89b50eee5b846f4cc462292a0513f11c5"
-      },
-      {
-        "path": "art-source/predator-badlands/screen-20261209/generation.json",
-        "bytes": 20144,
-        "sha256": "1bd87d92c7a5d86e4c7d044c9d496b7c83dd5609bd53f195bdca090300f9efbd",
-        "gitBlob": "455e1141e8a3db73f09c89eb9e4719e6294dc68b"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/backdrops/kwei-cockpit-screen.webp",
-        "bytes": 186932,
-        "sha256": "70a11b78b2a91b807eeb99f733ba409c48c93c70b1a616cf10d1bed5693fc32f",
-        "gitBlob": "0c04123c0cc0813e53b16782fe29decd5ec66a6a"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/browser.js",
-        "bytes": 34071,
-        "sha256": "68d4f9874d922b383de9500ac8d5fdffb600cfe0ff0749b311d5c8489e734cf0",
-        "gitBlob": "6b82cfb01e98eed1617a0a097a622021a252525a"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/build.py",
-        "bytes": 5008,
-        "sha256": "f071ef0e6d14e0b2e5ac2ab2c446735db0aae38cb7df17cd6aae61a4f6a7dd89",
-        "gitBlob": "7870d6c2ce301468d2b250022059bee12c39d04b"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/codex-data.js",
-        "bytes": 66989,
-        "sha256": "8870a1bb20a3137dbdebda9eb780549333c42c49525b5ee8f42339bfc755a79f",
-        "gitBlob": "ac86026c8e2528796cd3ece439e949436f82c71f"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/codex.css",
-        "bytes": 6643,
-        "sha256": "7831ab95cf3e2ae34a1dceec4a6bd84a96489c3b2036332fdfe6c460b091c6d3",
-        "gitBlob": "16cbe951a26340aa8f1d63383d93f9c55ef0ee1d"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/expedition-data.js",
-        "bytes": 4844,
-        "sha256": "e195f6048f3719b0fae2b37b1df7fcd9ac8d4c99217bfaaf5646173212174a97",
-        "gitBlob": "8fe55ee234a3e494a56f63e3ed19d4901f050f43"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/field-renderer.js",
-        "bytes": 16737,
-        "sha256": "1420d685966d9a258627838347ec0901efe8376cf2300376674ef7edc8219cbd",
-        "gitBlob": "0a9c814149430c7bb377be3c4129a565c3a4d874"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/hunt-kit.js",
-        "bytes": 58233,
-        "sha256": "9dfeebaa0aecc9723df0144234ac532e046dd088cb6e75f48925d62dd0db57e6",
-        "gitBlob": "1583f5990af2aaf034e35af44ebd2c468fce64dc"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/index.template.html",
-        "bytes": 8164,
-        "sha256": "aa9595e51c6b102d930434c2c484732b272b30cbb172537c2b6c4eff3ade6f78",
-        "gitBlob": "ce08e38ec81f7c6469e42e7d21574c8b4005b5c1"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/screen-backdrops-20261209.json",
-        "bytes": 3830,
-        "sha256": "ab7050a5254c5576ec33599fdb1294b7d7f9fb66f7932b603a3b98cbe72609a8",
-        "gitBlob": "b58f1dd60ec81dba6032092e8e5738a94fc7ea01"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/screen-sprites-20261209.json",
-        "bytes": 23596,
-        "sha256": "65bc758269e663e6651ffd8b97ce56d637d6f67f1e48deaf2c63b82c36b69355",
-        "gitBlob": "8a20bdaf63e252ca560ffe4da98600f8d96c25a3"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/sprite-sheets/grapple_anchor.webp",
-        "bytes": 106026,
-        "sha256": "bbfe1369394d0f37ed649eae0105f3bee77734c3994a07a837e0d0639f2e66c0",
-        "gitBlob": "26d2cefd294ac8f14d7b622e006b4fe1f49a546e"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/sprite-sheets/kwei_ship_front_screen.webp",
-        "bytes": 64942,
-        "sha256": "8e6d1458e9117b86d20effca17e2b697a8d17569c37d4d40163e6119b3ce7869",
-        "gitBlob": "c5119bed9f382edeb15d684bba566281d67bfe9b"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_lizard_screen.webp",
-        "bytes": 60134,
-        "sha256": "a6f28cede49d7a419401552e35a0fddd83ca7336cc1c90970ea9cd6738a17849",
-        "gitBlob": "5ed6b0ffbb91a77f459b373bbf1554f8686cbe5a"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_scorpion.webp",
-        "bytes": 183004,
-        "sha256": "630e6acb22672bea77a86f055ffc09ae7615453ee9e51dde90d54ff398a6bd5f",
-        "gitBlob": "c919c79aa539dbc245801873f6f6766ae6a145e8"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_skiff.webp",
-        "bytes": 47254,
-        "sha256": "bc3cab099d16a989097b088ed4dae79dc87d2a1c61e7efa1178ad6a565b79385",
-        "gitBlob": "c683857234a77332058ebf81c29d2168da0b67c1"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/sprite-sheets/red_shield.webp",
-        "bytes": 120472,
-        "sha256": "583f43a6b4023b744f8857d0fc422b61011e4e23501734fb24628974ff250e19",
-        "gitBlob": "1418b81d7982a9eaa51d49b999ad6efb1043c18e"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/sprite-sheets/trial_cylinder.webp",
-        "bytes": 141744,
-        "sha256": "6209fcf104a93b6334a1b80546f80eb390a37238a026b90059280766f5e5f49c",
-        "gitBlob": "9f79e1f5942fb521050138e0d328896434f7069c"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/tests/check_codex_assets.py",
-        "bytes": 8017,
-        "sha256": "9116081916cfbfa42971e4657332424ebebc0d3a0f25866ca57aec7ed9c09158",
-        "gitBlob": "f51dbb4c438a23bc7f726d34468aeddf4901a3c9"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
-        "bytes": 26371,
-        "sha256": "7abc9c09ab753a4da1bb3fa1fa574b979267aa8fdca5042e59ba0512881effdf",
-        "gitBlob": "d34127e670f835999ed0257646b6c3b4b68f7c71"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/tests/prime-motion.test.mjs",
-        "bytes": 12390,
-        "sha256": "fa79af2276914871becfc24777797abef1bdb625762d9d851eed9a27a76a6482",
-        "gitBlob": "e29fd797c83bad9d71069030e5a1b0547f607a38"
-      },
-      {
-        "path": "docs/BADLANDS_SCREEN_REFERENCES_20261209.md",
-        "bytes": 26231,
-        "sha256": "e2c3aa47a28c63ef90acf2f48e3bef9e99bf5d3093cb812c32880f843155ee95",
-        "gitBlob": "def3b1bf934b4c03fdb9a6a26620ff1672b8817a"
-      },
-      {
-        "path": "docs/BADLANDS_SCREEN_SCOPE_20261209.md",
-        "bytes": 17759,
-        "sha256": "68e1698a16ea550ff23ad52ab3efc7a9d551e70d7a2f2e1bb1d51e816744640c",
-        "gitBlob": "d1a16a7e6fa19c449cc6e37a6e8d3ab626cadd10"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/grapple-anchor.png",
-        "bytes": 814299,
-        "sha256": "67a7cfb3d72b37d38a1c44ff93e9abc6d3b3a5b89b523a4e28494cec7c3452f3",
-        "gitBlob": "0f5c45efdac1608263cdac4a1f7e5a8041aa6c38"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/kwei-cockpit-screen.png",
-        "bytes": 2187884,
-        "sha256": "cdf4d699ac31bdc4878285dae636bbdf21a906daa997d9f026b4a50fd022482b",
-        "gitBlob": "11bf931707b3bce37f3821ad2564ec40712f6ff6"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/kwei-ship-front-screen.png",
-        "bytes": 923195,
-        "sha256": "00ee627edbe4143a51b674d6c65b0a8d98aaef2b451fce2e32d122e3596ef4cd",
-        "gitBlob": "234c54cf76e41e25b2626f81a1199e67a23d1b3a"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/prime-lizard-screen.png",
-        "bytes": 973767,
-        "sha256": "e39d85a72a6160e8868eae1e715fdcf8c40cc88b0b4aa63893807ca6df73a5fd",
-        "gitBlob": "f812308a9dda2198d271dd3ea22688da18ca90dc"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/prime-scorpion.png",
-        "bytes": 1013099,
-        "sha256": "5e94ee6928c5088e10d124ce508c077b575090542fcdec1bc369338df1a0c059",
-        "gitBlob": "7fd3e3452c97b5e52a8f9b59bf9d4d9ddaf02b6a"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/prime-skiff.png",
-        "bytes": 789355,
-        "sha256": "61a588aef4df60ba33ca442360a2f7fd8d38658afa0194e8544a0878eb787763",
-        "gitBlob": "9b58a7a03a524ede8238df4d57fae91b0c591682"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/red-shield.png",
-        "bytes": 1925092,
-        "sha256": "8ce73b8b1a0a9945bf16fe4cf8112e9a1cad312f838ecf51afa11123e3a82004",
-        "gitBlob": "a5013a51edb8374d53b5094c3df99fdb3f7d5114"
-      },
-      {
-        "path": "public/game/badlands-screen-20261209/trial-cylinder.png",
-        "bytes": 2252385,
-        "sha256": "d3a2787d41afcb2675764eb02fcfe94f0606b6275d551e4bf84fcfa0aad1ced8",
-        "gitBlob": "ebbc475251984622f121f9386abcd3d408885fd7"
-      },
-      {
-        "path": "scripts/build-badlands-screen-assets.mjs",
-        "bytes": 6037,
-        "sha256": "802c59e3fdc0964502823d6eed66794013994d9757cd939d74cbfc4cbc746f15",
-        "gitBlob": "af416295756f6b98e9d4f51832114b949c0ccaaa"
-      },
-      {
-        "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
-        "bytes": 4680,
-        "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
-        "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7"
-      },
-      {
-        "path": "scripts/qa-homeworld-region-return-v1.mjs",
-        "bytes": 9308,
-        "sha256": "4f573a848c60ca86c635f25ba6937d133c292ad8d035ddecc43b5a0a59389136",
-        "gitBlob": "891711c0a9d2a049a15630d883b0978b329cf00b"
-      },
-      {
-        "path": "scripts/serve-isles-room-v1.mjs",
-        "bytes": 11166,
-        "sha256": "06da4e0c73f9eafea07856e7c9f0b3b0497d708775b359f6e2323791c4d11bea",
-        "gitBlob": "67546e71c00851a9d7136ed91a2ffaf79fc6dcec"
-      },
-      {
-        "path": "tests/browser/homeworld-region-return-result-source-v1.fixture.tsx",
-        "bytes": 580,
-        "sha256": "141a5e4dc9d5b4eb8ef4cb94f582a2a5702963d2bb5f5e19b4483aca00ddfaa8",
-        "gitBlob": "4ec891859895f4c9ac2241eabd871df292e4d1e3"
-      },
-      {
-        "path": "tests/browser/homeworld-region-return-v1.fixture.tsx",
-        "bytes": 2273,
-        "sha256": "d6cebb597311c8d47af4c7aeccafb26bb13aca51db3329f59347b38f1c49efa1",
-        "gitBlob": "1d9bb2d1f6f0eb8b659da111063b08fb9af1d490"
-      },
-      {
-        "path": "tests/homeworld-region-return-game-client-v1.test.mjs",
-        "bytes": 15950,
-        "sha256": "ac559c08f9566a35a8d5b295c5add53f9485698d37e17d49fb4cf560a8a412c3",
-        "gitBlob": "5bd6234bf22854fe569b76c687c19cb2caf55a1c"
-      },
-      {
-        "path": "tests/hunt-blood-motion-preference-v277.test.mjs",
-        "bytes": 5312,
-        "sha256": "40aea1b887eb40cb966be549820df8323f55cff565e690cfc686ab18c976e993",
-        "gitBlob": "c32bc5091989a5ead80fe83752837702af6c2e5b"
-      },
-      {
-        "path": "tests/hunt-carcass-transport-v277.test.mjs",
-        "bytes": 8350,
-        "sha256": "309da324fd2ef3c97875ab8a9bc3cf1b85e58dd6db28f0021f712aff7e61f561",
-        "gitBlob": "baf02dc68b2a0a67a7fa0e5ee53880d5d69a3df6"
-      },
-      {
-        "path": "tests/hunt-physical-signatures-integration-v1.test.mjs",
-        "bytes": 11038,
-        "sha256": "7b9bd860869696cf97d4c895ae83ec43c8f40535e0b229a3ffa686e9f82810ab",
-        "gitBlob": "12bda1659da99584897b33fe5fcd5792101c78bd"
-      },
-      {
-        "path": "tests/hunt-ritual-visibility-v277.test.mjs",
-        "bytes": 4638,
-        "sha256": "af4bfb23d48e0c87eb23c34a1111ae35ce7fca7fd9ba180c3a494c8e22335973",
-        "gitBlob": "8ebf425ce0d01b31c9e2efa5b1211cbd82a899e9"
-      },
-      {
-        "path": "tests/isles-optics-clock-v272.test.mjs",
-        "bytes": 13439,
-        "sha256": "7f380a8fe3984e260987ff861a9e9ac3ca3714235b15414c51372e1465d4007e",
-        "gitBlob": "99d2b027698a7a950f8181d012183e1deb02049f"
-      },
-      {
-        "path": "tests/isles-presentation-v269.test.mjs",
-        "bytes": 21016,
-        "sha256": "4db92b17d359ea41f8bc4d4cd2cc7359ee5c6082fd9debcfa245450b226453c3",
-        "gitBlob": "aafadef8037a73a7d035585d9b8206e86b4bb60a"
-      },
-      {
-        "path": "tests/isles-remote-audio-dispatch-v272.test.mjs",
-        "bytes": 20293,
-        "sha256": "5e77f973ee032bf83cc27e3d68b89fa56273568c7a0718c1859c2a1a0045806d",
-        "gitBlob": "4106190f85d64f872a691d669d41c2d1a1873695"
-      },
-      {
-        "path": "tests/isles-remote-hunter-v269.test.mjs",
-        "bytes": 6772,
-        "sha256": "6d235cd2a7a94c3e89f3eacd3d60daea1a2e92b5c9def2783815b6b63180616c",
-        "gitBlob": "dd16488cbc30463b42fbc7ea57b002a748273c07"
-      },
-      {
-        "path": "tests/isles-shadow-reuse-v274.test.mjs",
-        "bytes": 8518,
-        "sha256": "8cd71a21e671056a2f6e29677e095318e9c1ab85c3cc647113c3dac6d7f5304e",
-        "gitBlob": "90387e5fa81b028a8769cb45ff05efd20931bca2"
-      },
-      {
-        "path": "tests/isles-vision-render-v272.test.mjs",
-        "bytes": 8561,
-        "sha256": "3d369c5f083c64f814257da2c31f5caef14a145b41309ac5f7e25093ce864cab",
-        "gitBlob": "0ec9e14615224db538db5ad354d67882f969f5fd"
-      },
-      {
-        "path": "tests/isles-vocal-onset-v272.test.mjs",
-        "bytes": 5684,
-        "sha256": "e781435f3cdda64fff2540aabdac319ddf5d059a687708f70d93c821d4ef931c",
-        "gitBlob": "5869b9361d400745b4bbdd0370ada63dd6cfc952"
-      },
-      {
-        "path": ".github/workflows/badlands-prime-20261209.yml",
-        "bytes": 9152,
-        "sha256": "e778086d1fe5e4e93df0b40b6a70b0765a97b069972b1c0f496a17e711da960a",
-        "gitBlob": "269921de368f5f3d53d5ff748321976a385d9296"
-      },
-      {
-        "path": "app/dev/client.tsx",
-        "bytes": 11862,
-        "sha256": "32a342d4391b3ae3673f18c73fb2df4f1f5619669c90ed894654a63745f431e2",
-        "gitBlob": "49461f17dcffd5914e2a0b6b5530d3b1a6a1ef33"
-      },
-      {
-        "path": "app/game/EarthCongoVoiceBank.tsx",
-        "bytes": 11819,
-        "sha256": "9d1e9ba69b1d9b32cc0f9ce9c207b74e1aa02dd6d58402330a190ce8d28ac164",
-        "gitBlob": "d241e4ddb17de76d2c93a712990a45810337b96f"
-      },
-      {
-        "path": "app/game/EnemyBestiaryV8.tsx",
-        "bytes": 10717,
-        "sha256": "257a347ad827e754f9c25a872b893a08f417bbb8ff2927218f74ded56dd8b19d",
-        "gitBlob": "1c697974c4380d61bb15f058fbd0abd0c04b2a67"
-      },
-      {
-        "path": "app/game/GameClient.tsx",
-        "bytes": 666409,
-        "sha256": "a899903f2010cb2b0156e241069399e36c39322e142f4fda07ca73442723ee12",
-        "gitBlob": "8d040deec01649d277de097821e75cdebccc5108"
-      },
-      {
-        "path": "app/game/HomeworldHub.tsx",
-        "bytes": 253854,
-        "sha256": "eb139ecfd00e9161c7c323a2f8d68f327f9f0fbc6c86664ea7b8bd9a4ad5947c",
-        "gitBlob": "d224c09f7773fb7d228a6feff19307b3bfdec17b"
-      },
-      {
-        "path": "app/game/HomeworldRegionHuntV1.tsx",
-        "bytes": 13685,
-        "sha256": "cb94febc85590a95c1eacbd70a2606a5ca865f38360969819f53acb004a1bfba",
-        "gitBlob": "aa8f1332c1f592f2a5954cf13b025616c6631316"
-      },
-      {
-        "path": "app/game/HuntCanvas.tsx",
-        "bytes": 897717,
-        "sha256": "1fbffb2b5123b6b1ee352d34deec7782bdede2008787190df32727c7a6111e1d",
-        "gitBlob": "9d8d313a297514c66b19095141224d9e3aae23c3"
-      },
-      {
-        "path": "app/game/HunterOfficialVariantArchiveV181.tsx",
-        "bytes": 22163,
-        "sha256": "75212d5838e3c7b5d41d6aa2e5550bcc14571aa5d72e8426b79556246e4a767d",
-        "gitBlob": "f6905df3dfc0de4c373a25f50f066610a299bae1"
-      },
-      {
-        "path": "app/game/HunterPieceForgeV146.tsx",
-        "bytes": 72912,
-        "sha256": "1a5098fb389c22a9d90f2292031b83001c765a5ef468fb1821256e1a05610d33",
-        "gitBlob": "69edfa502f798aa24d1ff6773b0cb690ef1ad3ac"
-      },
-      {
-        "path": "app/game/HunterRigPreview.tsx",
-        "bytes": 64784,
-        "sha256": "05d17c64cfbf8bc4299e327e6c1eb061172663e520055d65b13c48b0a67be2e5",
-        "gitBlob": "f1d0a59a6b383064ed34d1c033306a718aff73a2"
-      },
-      {
-        "path": "app/game/IslesModeV1.tsx",
-        "bytes": 202952,
-        "sha256": "cb3bdccfcdd6e4f5de4dfd45594ec56cf1d149cbecc08492de46f241b82a3191",
-        "gitBlob": "dc4b417a450629db9677ddba360d3aadcd2d52f8"
-      },
-      {
-        "path": "app/game/MobilityDrivingYard.tsx",
-        "bytes": 23258,
-        "sha256": "8524b8be86eb66a2a86dabe0194c701832f914993794ce38d0e573b593830f70",
-        "gitBlob": "a1af0902f4b5c9d731ea7756d572965c0b17691f"
-      },
-      {
-        "path": "app/game/MobilityGarage.tsx",
-        "bytes": 53363,
-        "sha256": "832c4be632015edcfd6f97f61e3e806bf33353362685967dee4e0c235e1ed2ed",
-        "gitBlob": "7ffe84c705049edbaf940738259737ebe7087dff"
-      },
-      {
-        "path": "app/game/MountedHunterPreview.tsx",
-        "bytes": 10463,
-        "sha256": "0f765fa24f6332fc3a1cecce1497e0cdfaa136b78a663931c60ddf2c955f6daf",
-        "gitBlob": "8f34fa05d26eafe98671458d99e74a002ed6017d"
-      },
-      {
-        "path": "app/game/PitCanvas.tsx",
-        "bytes": 345660,
-        "sha256": "d783dcee03bd61f2163ee135bb34ecc9ddea3e92e569052b87ef0172a93edb4d",
-        "gitBlob": "75d0f9d737ca3d8ebfbf6e322a28ec91bc77503b"
-      },
-      {
-        "path": "app/game/ProducedArsenalSection.tsx",
-        "bytes": 9059,
-        "sha256": "deff27701639f9c66151cd5d4a5e773fec64b03570a2f52bee78f714c796313c",
-        "gitBlob": "51ac4c176885bd4856799fd2b6cbcd68d139f557"
-      },
-      {
-        "path": "app/game/ProstheticsWorkshopPanelV1.tsx",
-        "bytes": 10892,
-        "sha256": "f576bd0778d65d7bba4dba85b62bcd7cb3a0150c847c4fdddad7ad2a4c46c6b2",
-        "gitBlob": "1b236b1fa8887a3b7cdf7476f0b95e3f43286136"
-      },
-      {
-        "path": "app/game/ReserveHuntCanopyOverlayV1.module.css",
-        "bytes": 915,
-        "sha256": "84c747e6a60d5541a13acffa4449e401bc65015e8320ee854711c977cce862d0",
-        "gitBlob": "afcb7d232eed292bc23e0dfd02cb5c90ddd5c855"
-      },
-      {
-        "path": "app/game/ReserveHuntCanopyOverlayV1.tsx",
-        "bytes": 5037,
-        "sha256": "78e39fc2bc9ddf32e9791c19207a8e5a19652e551b90cd5b4eb546cf830939e5",
-        "gitBlob": "9237cd4c152fa789c25e6d56e81e3fddffd03ae4"
-      },
-      {
-        "path": "app/game/ReserveHuntCommandV1.tsx",
-        "bytes": 45623,
-        "sha256": "83019d244b3bc593bd1a16c71370b4f8c1cec4e668a344ea5929fdcbe1054406",
-        "gitBlob": "b8f11db0a233a5600861273d1d779a2e3468a44f"
-      },
-      {
-        "path": "app/game/ReserveHuntFieldV2.module.css",
-        "bytes": 38001,
-        "sha256": "e6dea54ac273997038b215946074ac4df06417937d6aa87bd4002d3572a417fb",
-        "gitBlob": "3e7b35a0c9a785c82fd8f2f21ec4cbcf0d9de6d0"
-      },
-      {
-        "path": "app/game/ReserveHuntFieldV2.tsx",
-        "bytes": 99716,
-        "sha256": "e70a0568f1892a3fd9915d7c464cb12edb587291d4fa12b845937d8f5b5fd225",
-        "gitBlob": "e9d4e299d532a43d5554e9ec5d152de888a46a04"
-      },
-      {
-        "path": "app/game/ReserveHuntHabitatLayerV1.module.css",
-        "bytes": 1641,
-        "sha256": "85e0693ca8a2d04b482e1c5366c4a25a996c9a98cb75dbee5bb3c61ea282bea7",
-        "gitBlob": "96684ff9fd8e7d05acb3ad7474bbc50f25dd06ab"
-      },
-      {
-        "path": "app/game/ReserveHuntHabitatLayerV1.tsx",
-        "bytes": 9719,
-        "sha256": "4d01607a2b511f8c5a2cf7b77e591cfd9e8c366dc2e88834693bb394442eb028",
-        "gitBlob": "0b5ea1ea62ea753a63d9abf4fa62371d97cc1c63"
-      },
-      {
-        "path": "app/game/ReserveHuntTacticalMapV2.module.css",
-        "bytes": 3560,
-        "sha256": "3d49550a2ab55b40b5b36aab1fd36e5e628094772c87747f36f7540f441e82b3",
-        "gitBlob": "316e21e2c301844ee0af59b5dac0d52706b6d262"
-      },
-      {
-        "path": "app/game/ReserveHuntTacticalMapV2.tsx",
-        "bytes": 7900,
-        "sha256": "2ab0850198ca7fcda0e3c75a82fb8820c70a7dd31a84f7796e1014cf732b3198",
-        "gitBlob": "015c64096248ff1be5b8642410d858a86f70a06b"
-      },
-      {
-        "path": "app/game/ShipBoardingNativeHudV13.tsx",
-        "bytes": 12525,
-        "sha256": "cc9d679b9b16403e73b7c54b99884c70c77b594c1c7a984bcb652b9189b2138a",
-        "gitBlob": "741a52450ea9427e88bc719442c43452beadfa8b"
-      },
-      {
-        "path": "app/game/ShipBoardingV1.module.css",
-        "bytes": 27243,
-        "sha256": "f92b318ff207e023b879a62059c98c3cc13cf200bad5d0cd4ee15bd938ed5d56",
-        "gitBlob": "839e33c5fd1638833468884631ad1afa88cf79a0"
-      },
-      {
-        "path": "app/game/UserHunterPaintedSurfaceV251.tsx",
-        "bytes": 4131,
-        "sha256": "ef7cb4fd1e4c52043537dce3eda1c9cff9ea4d2a5e0205611c1b7eb6b9987d29",
-        "gitBlob": "ad350f5b06e226226d21501d1127f5cc198b7c6a"
-      },
-      {
-        "path": "app/game/ecologyEncounterV8.ts",
-        "bytes": 10942,
-        "sha256": "1ec880d5942300871fa1f98a0b4b31b71e7f0a455c1ee387543e3231028cc573",
-        "gitBlob": "5ea686a7c5f4e19001beb664ea0cc543d8532679"
-      },
-      {
-        "path": "app/game/ecologyV8.ts",
-        "bytes": 48420,
-        "sha256": "b0d80a52defadd019591933408a753bc281cb683d7eec07a3dc77cc2e71b0339",
-        "gitBlob": "286ae2e230f6f2edfefcdf85aa8d4dded001d029"
-      },
-      {
-        "path": "app/game/homeworldTraversalAvatarV246.ts",
-        "bytes": 22163,
-        "sha256": "d09d1d96d362a635fb9b6d64e24b4795d4c8e3cbeea1fdd5cf950d014865a2a4",
-        "gitBlob": "c96e3e34ff7f63d29e9799a21217e75ba510cee1"
-      },
-      {
-        "path": "app/game/homeworldTraversalProfilesV252.ts",
-        "bytes": 2524,
-        "sha256": "79c98f96aa5c9c0153b09f4fa4cc7a00657a12f51ca272bc210ce9c4593aa20c",
-        "gitBlob": "fb4686fdd62e25fce10446091679ca5fe86615ed"
-      },
-      {
-        "path": "app/game/homeworldTraversalRendererV231.ts",
-        "bytes": 107091,
-        "sha256": "2c514a80d70725bc5aa32d56abbbd12275ba24706622b821b201dce4dd81e4e1",
-        "gitBlob": "e86a62b914c4a02082ee17b3f57b8af0aaadc59e"
-      },
-      {
-        "path": "app/game/huntFacePerformance.ts",
-        "bytes": 9655,
-        "sha256": "c41f1cb249080b61b8c0381c30a33a3238cd17997331d95b59ad9549a0ba89e7",
-        "gitBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed"
-      },
-      {
-        "path": "app/game/hunterCustomizationCoverageV249.ts",
-        "bytes": 3589,
-        "sha256": "a39e363a7ab38a87fc84c3a3c748c7352919b3c341e6bea79124264bc9060751",
-        "gitBlob": "6cc55088f3082df6c8b90b3df98c769baec57132"
-      },
-      {
-        "path": "app/game/hunterMorphologyAssetsV250.ts",
-        "bytes": 660,
-        "sha256": "9193f9916ac6514716e5abc4a17135b340bc87252321de43c7efab2392ea867b",
-        "gitBlob": "68c1724ed790ca74bbcf54665669888355bd282c"
-      },
-      {
-        "path": "app/game/hunterOfficialVariantsV181.ts",
-        "bytes": 134661,
-        "sha256": "c7b41f833967617aaaa98136074d354593308962d2d9f914a9f527cdccc0010d",
-        "gitBlob": "c2b652834763dd762c4e5c8c2a40ff5952b6a982"
-      },
-      {
-        "path": "app/game/hunterWorldMorphologyV1.ts",
-        "bytes": 3673,
-        "sha256": "ea9969db925a4609d615289ae4d54bc25e4183533b2fdbed6d810c05c65d609c",
-        "gitBlob": "e35b0f9c9df22fabba14550323a430923cad0bd6"
-      },
-      {
-        "path": "app/game/isles/islesHunterPresentationV269.ts",
-        "bytes": 21352,
-        "sha256": "cd872ff9985917bf2983656b744b7ec35ea7166675053520c93f9e0a5f33482b",
-        "gitBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1"
-      },
-      {
-        "path": "app/game/isles/islesNetClientV1.ts",
-        "bytes": 9523,
-        "sha256": "27a14974ca3d5b1ae491e3eaa36dd81ad96ab2ba2790e89d7a13ba07b905b662",
-        "gitBlob": "f11ef06c844e4459625f57634b74660cb6b345e0"
-      },
-      {
-        "path": "app/game/isles/islesRealtimeV1.ts",
-        "bytes": 34948,
-        "sha256": "1caa318d359e58f068e94e36e979e8821d3b7c3bc198b14169e14c97e23f88a5",
-        "gitBlob": "a9358db751133c631937b31278f607592ba8b054"
-      },
-      {
-        "path": "app/game/isles/islesRemoteHunterV269.ts",
-        "bytes": 5643,
-        "sha256": "acba1b5aa9c0b0ba6a89062d7c4ff1ed86f938e99d50b4be8a4d7603a6b9a411",
-        "gitBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796"
-      },
-      {
-        "path": "app/game/isles/islesSceneV1.ts",
-        "bytes": 87400,
-        "sha256": "dbe74df8c4b1aec222c7c5498ff47ad139ef1e0dcaaf033979989626dff865d6",
-        "gitBlob": "5f41774bbf83f3d97da4b9f12e0a3026a4e0f354"
-      },
-      {
-        "path": "app/game/isles/islesVisionV268.ts",
-        "bytes": 3470,
-        "sha256": "29751b7a6ebd4142071482161ca19396dc961268b3536d92af86dcacd91fd1ed",
-        "gitBlob": "9c5d240cee93d89d6305c0657377eb917d1de096"
-      },
-      {
-        "path": "app/game/phgCustomizationReferencesV177.ts",
-        "bytes": 18898,
-        "sha256": "572b1f91487944404e2e9290448815dba21540fe8bda05f1452dab2c507617a3",
-        "gitBlob": "e2d330babb7e5f0993e261b78db72201cca0a42f"
-      },
-      {
-        "path": "app/game/pitArenaRendering.ts",
-        "bytes": 53174,
-        "sha256": "2b74e944f96498b73ed1e68d525729668ce9dda9ef93792e530a60664e9bf6d5",
-        "gitBlob": "a4a7dd5a2732fbf1f7ac5bb90413ff210d8fb356"
-      },
-      {
-        "path": "app/game/producedArsenal.ts",
-        "bytes": 26883,
-        "sha256": "5026e9a86fa7f7ff252b720a9eb0fbdc8bdd7a6aba6d3983ca7fbff10ce49b5d",
-        "gitBlob": "1bc4af36fa11cc68c90318b4a5adcc97c4f5bef7"
-      },
-      {
-        "path": "app/game/save.ts",
-        "bytes": 174574,
-        "sha256": "32272f1fc1fb10fafb0aa171bb89226cd6c2b826ef090433a7132351040a4bac",
-        "gitBlob": "1c197bd7b69a051b50991ad9228ce35d2d05ffc2"
-      },
-      {
-        "path": "app/game/systems/huntBloodV270.ts",
-        "bytes": 20202,
-        "sha256": "389c96d80983bda4a2613b76258dd67f78be888cd9ec3c36ae3a8436ead9fb72",
-        "gitBlob": "191dc35a28a8cbe7026fac85e3a8c07d2dc82b9c"
-      },
-      {
-        "path": "app/game/systems/huntFieldFeedbackV112.ts",
-        "bytes": 2121,
-        "sha256": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457",
-        "gitBlob": "20639059faf01962ae69296bc898d19436a64fba"
-      },
-      {
-        "path": "app/game/systems/huntRitualPresentationV270.ts",
-        "bytes": 25415,
-        "sha256": "cf3acd38d871da6bd76b5eaca202aee7b74fa2ef2fae72dcd67e66e16f1d2e6d",
-        "gitBlob": "5c1830a1ddfe102810ee150f20322a1e739d8466"
-      },
-      {
-        "path": "app/game/systems/medicompPresentationV270.ts",
-        "bytes": 14242,
-        "sha256": "52e504b973afefd657cf1edd245dc9954fd619019a4628e16e4c98d78f7c2268",
-        "gitBlob": "c224c1bbe2da1566f06b6e4c08856969da42872d"
-      },
-      {
-        "path": "app/game/systems/mobility/course.ts",
-        "bytes": 13065,
-        "sha256": "3bf648c3ba46e97042100e87e78d2388d67e420f0bf55502ba11121cbf857b00",
-        "gitBlob": "be89d23f9e031b14c7099728a888d50e788e04f2"
-      },
-      {
-        "path": "app/game/systems/mobility/ledger.ts",
-        "bytes": 57373,
-        "sha256": "10f8a40b16ca6cc106d2b55bba32ae8a7ce18f097a2414714ff48fdde2547e3c",
-        "gitBlob": "75271f6ee2fbb455e864dd45696f2dea12082b23"
-      },
-      {
-        "path": "app/game/systems/pitArenaExtensions.ts",
-        "bytes": 6217,
-        "sha256": "542b55876367376f8f1a3bf9c52c67b88ea36f81ad948e4282bbaa107c9a411c",
-        "gitBlob": "fa0f91ad2de53538469749e054768a916619ad04"
-      },
-      {
-        "path": "app/game/systems/pitBadlandsArenaV1.ts",
-        "bytes": 2021,
-        "sha256": "675522ffb32d89c648d9bdb384cadb4834245405f7ab8030ba6d001955849785",
-        "gitBlob": "7d9f496e3aa99bb6f8549a95916dbab219e26c0b"
-      },
-      {
-        "path": "app/game/systems/pitCombat.ts",
-        "bytes": 174378,
-        "sha256": "79cbd41e4afbbf9f740e0338ba16359e743ac0b7569aeb57f6ad06557f5397f9",
-        "gitBlob": "ff6781ecefce9d02bda5bb88b4469e86ccd31d7c"
-      },
-      {
-        "path": "app/game/systems/playerProstheticsV1.ts",
-        "bytes": 30723,
-        "sha256": "7e7d641aa410c495b6b0e4ab561192d3e04d95c08a887fd39e62ffbf7671f6ec",
-        "gitBlob": "e822464366ccc469170b32c2836a68d41fb8ede3"
-      },
-      {
-        "path": "app/game/systems/recentSpriteLibraryV85.ts",
-        "bytes": 27085,
-        "sha256": "3b6430115739a4be34855ff66dc6766463cbf32c12a8675c798ec1e3ad24d483",
-        "gitBlob": "d355394bc6c8adce0b359e1de473cfd3e24c5ceb"
-      },
-      {
-        "path": "app/game/systems/reserveHuntCanopyV1.ts",
-        "bytes": 24312,
-        "sha256": "993f83ff6d5376d985511b336082aca256072ca4798e9e48292b0f3f4048eba3",
-        "gitBlob": "d5bc0fef6df500a3c6bb2a62497765fb60b6eaa7"
-      },
-      {
-        "path": "app/game/systems/reserveHuntHabitatV1.ts",
-        "bytes": 31561,
-        "sha256": "856a4d942fd418e112d846bc069301163e667cd95343b689c6fe7867834e7cbc",
-        "gitBlob": "ecd7e29386e126f93031fd8b02bc0cb25c013f24"
-      },
-      {
-        "path": "app/game/systems/reserveHuntSimulationV1.ts",
-        "bytes": 19172,
-        "sha256": "4a4ae2059a99aa19075364a4899894aa7716dfe6c6ce7c951126f22a4cff4cf8",
-        "gitBlob": "27e42c43645d6e59808e6836a54fb1a62c85cc2c"
-      },
-      {
-        "path": "app/game/systems/reserveHuntSimulationV2.ts",
-        "bytes": 55548,
-        "sha256": "0f81e1cc1fd18704deb8177760853d7866b765d5a53bf00a04ec450abc0a8571",
-        "gitBlob": "a794956fa6348e9c6ccd48e905ce61ca5ae23aae"
-      },
-      {
-        "path": "app/game/systems/reserveHuntV1.ts",
-        "bytes": 39637,
-        "sha256": "10641dc182486eaab2472e612f29bb07c5bfc1df09311f41a123d06f0221bb20",
-        "gitBlob": "9fad7e84a59251ef9d4d55604abef32d88452aa3"
-      },
-      {
-        "path": "app/game/systems/ritesOfHuntV77.ts",
-        "bytes": 26664,
-        "sha256": "e8f5c222c3ed3b60784243279f116fd4a7054c5ec822456ce9fe981afe8700e3",
-        "gitBlob": "ac42c33693f01ea22ae940b0543b18e45c200974"
-      },
-      {
-        "path": "app/game/systems/shipBoardingCaptivesV10.ts",
-        "bytes": 17395,
-        "sha256": "8445b16f332e4ff66330b5c1e95fdb181eec883b1cb64dd80b79bc7d0813d7aa",
-        "gitBlob": "5601b17f80ebb23a73a2e8d4663251f4d8311f72"
-      },
-      {
-        "path": "app/game/types.ts",
-        "bytes": 40016,
-        "sha256": "c65efbaf713580008eadb86755cde7d2ad885a1399d34674c8ba32a9af41b970",
-        "gitBlob": "9b2f14196a0ed097843621cd1ca4aef7f664cffc"
-      },
-      {
-        "path": "app/game/userHunterVariants.ts",
-        "bytes": 31711,
-        "sha256": "97c792bcaa5f47b357a36f41c854a1a0f6d9f52c75d7e6c1213e70a0462b6793",
-        "gitBlob": "250d132655e101724a8875732cafde5430d3a306"
-      },
-      {
-        "path": "dlc/predator-badlands/runtime/tests/test_codex_player.py",
-        "bytes": 28932,
-        "sha256": "537f171f1c2f6f363475c05b865a51d1863e3a6be41d3c94f3c896c5d3d8be50",
-        "gitBlob": "0f069b01ad493075ac67a64bdee7e147192ee654"
-      },
-      {
-        "path": "scripts/build-production-v94.mjs",
-        "bytes": 10712,
-        "sha256": "f6d122c9fa5a94df3d380e8ea4553ee5d05b68d1c8161f62f7471f6951691246",
-        "gitBlob": "cdb642cf54bae4f0475a3f65110f7784857488ce"
-      },
-      {
-        "path": "scripts/materialize-asset-raccords-20261120.mjs",
-        "bytes": 26013,
-        "sha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
-        "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71"
-      },
-      {
-        "path": "scripts/materialize-dlc-build-inputs.mjs",
-        "bytes": 10516,
-        "sha256": "904659bebbd480e3082911937d65396188b5fd0e9c63879f0786b3975d2dad4e",
-        "gitBlob": "b21c6f31f71bce0fe0dd1cc026b1f1f53545dc08"
-      },
-      {
-        "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-        "bytes": 29684,
-        "sha256": "14fe5c997ab30cb13c79a19e807e464b6f64542eff6a5e5ae2d10ce7ae01ce17",
-        "gitBlob": "39860aa2405c3b12d5c62381ee5e15aaf0663d6a"
-      },
-      {
-        "path": "scripts/qa-pit-badlands-amber-v1.mjs",
-        "bytes": 8993,
-        "sha256": "26fd3b738db0a4a28266978a9990a328d51baa390d5269752e9be0f5e5327b5e",
-        "gitBlob": "92ddc9ff8b8be1049bcd1dd7ae808c5fe7fe4481"
-      },
-      {
-        "path": "scripts/runtime-v113-inputs.json",
-        "bytes": 212638,
-        "sha256": "f5a76e2b5889aff9e975e7933f57d9eef71a4c13f1293469ff88aa786646edc5",
-        "gitBlob": "014beac92aa67c4e77d2e5d8a3ce8834a7c35b8c"
-      },
-      {
-        "path": "tests/dlc-build-inputs.test.mjs",
-        "bytes": 13345,
-        "sha256": "8f7bbc38f76d8a43cef6803e88ae23ffa55513652fd2998a404bbbddaeafe6b0",
-        "gitBlob": "b7e25235713b2af75c5d508d7f82d75f29a9d852"
-      },
-      {
-        "path": "tests/pit-badlands-amber-cave-v1.test.mjs",
-        "bytes": 5183,
-        "sha256": "246d9f6c6db7c71fae657b8eca95d1c233d63adc845536976aeb3e30cc258ce9",
-        "gitBlob": "b1ffe76be1239a3f189dd654892957f22508e2fd"
-      },
-      {
-        "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
-        "bytes": 14550,
-        "sha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
-        "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec"
-      },
-      {
-        "path": "vercel.json",
-        "bytes": 381,
-        "sha256": "4c86ef487763c88115c2399cb67b5e1e262ed04ae02e0441a2a9b3a42cfb3c5c",
-        "gitBlob": "f118bbff4be4fbeda58670155377728b639c09fe"
-      }
-    ]
+  "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
+  "sourceCommit": "1c60a7b943be65499cb09dd8760c19ca86dc5269",
+  "sourceTree": "b86b4b4b78dec7caf6169543e1fffbbd03761373",
+  "workflowRunId": "48330693307",
+  "zip": {
+    "bytes": 1242183,
+    "sha256": "67276b0e1e5e0164bfdb4f938284d8fef374429ee53604e161dce0007bbd5819",
+    "crc": "PASS"
   },
-  "previousNativeEntries": 2649,
-  "previousNativeEntriesChanged": [],
-  "protectedInventoriesVerified": [
+  "candidate": {
+    "bytes": 1194588,
+    "sha256": "8692fc2e2aa0ed568c089df6e10beaec5dffb4362022e95ea80a32ffa282a1bf",
+    "gitBlob": "55a0dabe474632b009b5bf3441805c0125674999",
+    "files": 6136,
+    "entryBytes": 2469934933
+  },
+  "baselineSourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+  "unchangedRowsAndGitObjects": 5905,
+  "added": 178,
+  "changed": 53,
+  "removed": 0,
+  "directlyHashed": 231,
+  "hashedBytes": 41639812,
+  "historicalFilesUnchanged": 75,
+  "nativeChanged": [
+    "public/audio/manifest.json"
+  ],
+  "nativeAdded": [
+    "public/assets/produced-arsenal/alpha-sickle-phg.png",
+    "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+    "public/assets/produced-arsenal/elder-sword-phg.png",
+    "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+    "public/assets/produced-arsenal/oni-chain-whip-phg.png",
+    "public/assets/produced-arsenal/previews/alpha-sickle-phg.webp",
+    "public/assets/produced-arsenal/previews/city-wrist-launcher-phg.webp",
+    "public/assets/produced-arsenal/previews/elder-sword-phg.webp",
+    "public/assets/produced-arsenal/previews/feral-crossbolt-gun-phg.webp",
+    "public/assets/produced-arsenal/previews/manifest.json",
+    "public/assets/produced-arsenal/previews/oni-chain-whip-phg.webp",
+    "public/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3",
+    "public/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3",
+    "public/audio/sfx/mimicry-congo-releve/releve-voix.mp3",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-base.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-lid.png",
+    "public/game/prologue/v47/arena.png",
+    "public/game/prologue/v47/red-moon.png",
+    "public/game/prologue/v72/clan-arrival-corridor.png",
+    "public/game/prologue/v72/clan-audience-hall.png",
+    "public/game/prologue/v72/clan-chief-seated.png",
+    "public/game/prologue/v72/clan-door-veil.png",
+    "public/game/prologue/v72/nursery-exit.png",
+    "public/game/sprites/cryostalker.webp",
+    "public/game/training/v214/classic-balanced/nursery-left.png",
+    "public/game/training/v214/classic-balanced/nursery-right.png",
+    "public/game/training/v214/classic-balanced/youth-left.png",
+    "public/game/training/v214/classic-balanced/youth-right.png"
+  ],
+  "allAppFilesCovered": 2752,
+  "declaredInputsCovered": 2557,
+  "sourceHeads": [
     {
-      "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
-      "bytes": 630955,
-      "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
-      "gitBlob": "9864243b7bd6f9675a4a40f6d7466f167afd3b13"
+      "number": 231,
+      "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "retainedInAncestry": true,
+      "gitExit": 0
     },
     {
-      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
-      "bytes": 1147437,
-      "sha256": "6cd82b739ac64f02a5c0028cf62679c1ab3ee60e257d4a2423b7599d6e95b99f",
-      "gitBlob": "1929cbe8ac2ffbaef768b8c92ae9dbf7f5e2a529"
+      "number": 252,
+      "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 264,
+      "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 265,
+      "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 266,
+      "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 267,
+      "head": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 268,
+      "head": "582cfbdae292e6f0556a55760891b437371b55db",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 269,
+      "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 270,
+      "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 278,
+      "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 279,
+      "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 280,
+      "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 281,
+      "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 282,
+      "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 283,
+      "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 284,
+      "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 285,
+      "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 287,
+      "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 288,
+      "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 289,
+      "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 290,
+      "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 292,
+      "head": "f42716b0187e5d555828020953809e407c070e6e",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 293,
+      "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 294,
+      "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 295,
+      "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 296,
+      "head": "040f73cfe36bdf6be2bf7eb52fdd63cbe4d50a86",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 298,
+      "head": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 299,
+      "head": "a17400c39c648524de5febb160fbd6954a6adaec",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 300,
+      "head": "9c9a8da95fe61ed4db066f41cc4d37da05bd7c6a",
+      "retainedInAncestry": true
     }
   ],
-  "admissionAndHistoricalTreesUnchangedAgainst4be": true,
-  "admissionFolderExcludedFromInventory": true,
-  "currentSourceFingerprintIndependentlyReproduced": {
-    "files": 6097,
-    "bytes": 198795653,
-    "sha256": "961d6a4034f6f4ba97f461e560b281ec45c186660689abd23e8200ff3fdf9fb7"
-  },
-  "generatorReceiptPreservesPendingStatus": true,
-  "scope": "Declared current V113 inputs and separate current-source fingerprint only. No global browser, build or artistic qualification inferred."
+  "receiptPreservedRaw": true,
+  "scope": "Official declared-input artifact and source ancestry only. Full application CI, native journeys, deployment and human art approval remain separate.",
+  "sourceCheckLog": "{\"result\":\"PASS_CURRENT_SOURCE_INPUTS\",\"sourceRef\":\"1c60a7b943be65499cb09dd8760c19ca86dc5269\",\"files\":6167,\"bytes\":199759957,\"inventorySha256\":\"b3daf3e3e6f5fe1e81741be2d84e704e2af3311ab4138017ca406deeb64c1009\",\"currentSourceCovered\":true,\"runtimeExecuted\":false,\"historicalInventoryRewritten\":false}\n",
+  "consolidationSummary": "(9.746318ms)\n\u2714 a fresh public onset after stalled pose publication reaches the real receiver with its current pose first (6.551391ms)\n\u2714 a recent pose rejected by the unchanged 75ms send cadence does not suppress the new voice (4.005198ms)\n\u2714 a stop remains immediate with an old pose and cannot invoke a frame sampler (2.137367ms)\n\u2714 a stopped or absent transport owns no deferred onset and cannot replay it after reopening (4.703939ms)\n\u2714 the 81-slot publication is tied to its exact PR parent, producer and three unchanged native Congo captures (34.53978ms)\n\u2714 the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (966.432341ms)\n\u2714 both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (289.987593ms)\n\u2714 the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (2.257344ms)\n\u2714 a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (390.77334ms)\n\u2714 the additive transition still rejects corruption in any of the original 38 recordings (287.762355ms)\n\u2139 tests 82\n\u2139 suites 0\n\u2139 pass 82\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 13643.261223\n"
 }
