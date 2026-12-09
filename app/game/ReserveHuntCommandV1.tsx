@@ -18,6 +18,7 @@ import ReserveHuntTerrainMapV2 from "./ReserveHuntTerrainMapV2";
 import ReserveHuntIntakePanelV1, { type ReserveHuntCommandResponseV1 } from "./ReserveHuntIntakePanelV1";
 import { reserveHuntWorldV2 } from "./systems/reserveHuntWorldsV2";
 import styles from "./ReserveHuntCommandV1.module.css";
+import { reserveArtNativeFrameStyleV1 } from './reserveArtFrameV1';
 
 const STEPS = [
   { id: "world", label: "Monde", title: "Choisis le terrain de chasse", description: "Des pistes ouvertes, des passages verticaux et des zones d’affrontement. Chaque réserve possède ses propres itinéraires." },
@@ -31,8 +32,8 @@ type StepId = typeof STEPS[number]["id"];
 type SpeciesFilter = "all" | ReserveSpeciesV1;
 type View = ReturnType<typeof getReserveHuntView>;
 type CrewRow = View["allies"][number] | View["hounds"][number] | View["mounts"][number];
-type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "admit-capture"; captureId: string; expectedSourceRevision: number } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1"; terrainRules: "habitat-v4"; rescueRules: "support-rescue-v1"; medicalRules: "recovery-v1" } | { type: "archive" } | { type: "restock" };
-const SPECIES_LABELS: Record<ReserveSpeciesV1, string> = { human: "Humain", alien: "Extraterrestre", yautja: "Yautja ennemi" };
+type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "admit-capture"; captureId: string; expectedSourceRevision: number } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1"; terrainRules: "habitat-v4"; rescueRules: "support-rescue-v1"; medicalRules: "recovery-v1"; deploymentRules: "airdrop-v1" } | { type: "archive" } | { type: "restock" };
+const SPECIES_LABELS: Record<ReserveSpeciesV1, string> = { human: "Humain", alien: "Extraterrestre", yautja: "Yautja ennemi", synthetic: "Synthétique", flora: "Flore offensive" };
 const BIOME_LABELS = { jungle: "Jungle", desert: "Canyons arides", ice: "Monde glaciaire" };
 const EQUIPMENT = [
   { id: "standard", name: "Arsenal équipé", icon: "mask", text: "Emporte l’armure et les armes de ta configuration actuelle. Le camouflage reste disponible." },
@@ -68,6 +69,8 @@ function Icon({ kind, className }: { kind: string; className?: string }) {
 function NativePortrait({ art, name }: { art?: ReserveArtV1; name: string }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   if (!art || failedSrc === art.src) return <span className={styles.portrait} aria-hidden="true"><ConsoleSigil /></span>;
+  const nativeStyle = reserveArtNativeFrameStyleV1(art, 256, 192);
+  if (nativeStyle) return <span className={styles.portrait}><span role="img" aria-label={name} style={{ ...nativeStyle, display: 'block', margin: 'auto' }} /></span>;
   const columns = Math.max(1, art.columns ?? 1), rows = Math.max(1, art.rows ?? 1), frame = art.frame ?? 0;
   return <span className={styles.portrait}>
     <Image unoptimized src={art.src} alt={name} width={columns * 256} height={rows * 192}
@@ -135,12 +138,13 @@ function HuntDebrief({ view, onArchive }: { view: View; onArchive: () => void })
 
 /** Preparation is rendered from the campaign owner. Commands never claim success
  * until the parent acknowledges its real persistence; local state is UI-only. */
-export default function ReserveHuntCommandV1({ save, context, onCommand, onClose, onLegacy, fieldSlot, blocked = false }: {
+export default function ReserveHuntCommandV1({ save, context, onCommand, onClose, onLegacy, onCaptureExpedition, fieldSlot, blocked = false }: {
   save: SaveGame;
   context?: ReserveHuntContextV1;
   onCommand: (command: ReserveCommand) => ReserveHuntCommandResponseV1;
   onClose: () => void;
   onLegacy?: () => void;
+  onCaptureExpedition?: () => void;
   fieldSlot?: ReactNode;
   blocked?: boolean;
 }) {
@@ -228,6 +232,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     data-reserve-command-revision={view.state.revision} data-reserve-terrain-active={terrainActive} onKeyDown={handleKey}>
     <div className={styles.commandBody} inert={Boolean(pendingCommand)}>
     {terrainActive ? <h1 id={titleId} className={styles.srOnly}>Réserve · {world.name}</h1> : header}
+    {!active && onCaptureExpedition && <div className={styles.actions}><button type="button" disabled={locked || blocked} onClick={onCaptureExpedition}>Partir capturer une proie</button></div>}
     {locked ? <div className={styles.locked}>
       <div className={styles.lockedArt}><Icon kind="lock" /></div><div><p className={styles.eyebrow}>DROIT D’INTENDANCE</p><h2>Une réserve se mérite.</h2>
         <p>{view.accessReason}</p><ul><li>Reconnaissance Elite de la campagne.</li><li>Coordonnées de réserve acquises selon ton parcours.</li><li>Vaisseau personnel disponible pour le déploiement.</li></ul>
@@ -413,9 +418,10 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     <ClanWarCommandOverlay open={confirm && !active && !locked && !pendingCommand} onClose={() => setConfirm(false)} title="Autoriser le déploiement" eyebrow="DERNIÈRE TRANSMISSION AVANT LARGAGE" kind="dialog">
       <div className={styles.confirmBox}><h3>{world.name} · {currentDoctrine.name}</h3><p>{view.quote.preyCount} proie(s) et {selectedCrew.length} allié(s). {currentEquipment.name}. {draft.headStartSeconds} secondes d’avance. Le départ engage <strong>{format(view.quote.cost)} marques</strong> {wild ? "et la capacité de rapatriement de la proie." : "et les caissons sélectionnés."}</p>
         <p className={styles.note}>Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi. Les prises, blessures et évasions seront rapprochées au retour.</p>
+        <p className={styles.note}>Les proies sont larguées en premier. Leur avance choisie s’ajoute à la descente du paquetage et de ton groupe. Passer la séquence fait avancer la même simulation jusqu’à ton atterrissage.</p>
         <p className={styles.note}>Récupération : {view.medical.modeLabel}. Une mise hors combat laisse un traumatisme du tronc, sans perte de membre. Les soins essentiels sont gratuits au retour.</p>
         {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules: 'habitat-v4', rescueRules: 'support-rescue-v1', medicalRules: 'recovery-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
+        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules: 'habitat-v4', rescueRules: 'support-rescue-v1', medicalRules: 'recovery-v1', deploymentRules: 'airdrop-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
       </div>
     </ClanWarCommandOverlay>
     </div>

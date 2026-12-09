@@ -168,6 +168,10 @@ import { actClanLeaderV212, type ClanLeaderCommandV212 } from "./systems/clanLea
 import { actEndgameV213, type EndgameCommandV213 } from "./systems/endgameV213";
 import { endgameContextFromSaveV213 as endgameContextV213 } from "./systems/endgameCampaignV213";
 import { getReserveHuntView, runReserveHuntCommand, type ReserveHuntCommandV1 } from "./systems/reserveHuntV1";
+import { reserveCaptureExpeditionReadoutV2, reserveCaptureCheckpointCommandV2, reserveCaptureFinishCommandV2,
+  runReserveCaptureExpeditionCommandV2, type ReserveCaptureExpeditionCommandV2 } from "./systems/reserveCaptureExpeditionV2";
+import type { ReserveCaptureSourceV2 } from "./systems/reserveCaptureCatalogueV2";
+import type { HuntCaptureResultV2 } from "./systems/huntCaptureV2";
 import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAccessV163, normalizeQueenHuntV163,
   playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
 import type { QueenDescentAction } from './systems/queenDescent';
@@ -564,6 +568,8 @@ const EndgamePanelV213 = React.lazy(() => import("./EndgamePanelV213"));
 const ReserveHuntCommandV1 = React.lazy(() => import("./ReserveHuntCommandV1"));
 const ReserveHuntFieldV1 = React.lazy(() => import("./ReserveHuntFieldV1"));
 const ReserveHuntFieldV2 = React.lazy(() => import("./ReserveHuntFieldV2"));
+const ReserveCaptureExpeditionPanelV2 = React.lazy(() => import("./ReserveCaptureExpeditionPanelV2"));
+const ReserveCaptureExpeditionRunV2 = React.lazy(() => import("./ReserveCaptureExpeditionRunV2"));
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
@@ -674,9 +680,10 @@ const STABLE_BOOT_TIME = "2026-07-18T00:00:00.000Z";
  * a readback from another action could replay the capture against newer state. */
 function reserveIntakeStateChangedV1(proposed: SaveGame | undefined, current: SaveGame): boolean {
   return !!proposed && proposed.createdAt === current.createdAt &&
-    JSON.stringify(proposed.endgameV213?.captureIntakeV1 ?? null) !==
-    JSON.stringify(current.endgameV213?.captureIntakeV1 ?? null);
+    JSON.stringify([proposed.endgameV213?.captureIntakeV1 ?? null, proposed.reserveCaptureExpeditionV2 ?? null, proposed.reserveCaptureIntakeV2 ?? null]) !==
+    JSON.stringify([current.endgameV213?.captureIntakeV1 ?? null, current.reserveCaptureExpeditionV2 ?? null, current.reserveCaptureIntakeV2 ?? null]);
 }
+type ReserveCaptureCheckpointHandoffV2 = { runId: string; revision: number; checksum: string };
 
 /** Focus changes must update native disabled controls as well as action guards.
  * This store never writes progression when the browser loses or regains focus. */
@@ -1282,6 +1289,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setReserveCaptureWritePendingV1(updateSerialized !== null);
   }, []);
   const reserveFieldExitRef = useRef<{ saveAndExit(): void } | null>(null);
+  const [captureExpeditionOpenV2, setCaptureExpeditionOpenV2] = useState(false);
+  const [captureExpeditionWritePendingV2, setCaptureExpeditionWritePendingV2] = useState(false);
+  const [captureExpeditionMessageV2, setCaptureExpeditionMessageV2] = useState("");
+  const [captureExpeditionFailureV2, setCaptureExpeditionFailureV2] = useState("");
+  const [captureExpeditionExitRevisionV2, setCaptureExpeditionExitRevisionV2] = useState(0);
+  const captureExpeditionCandidateRefV2 = useRef<{ commandKey: string; command: ReserveCaptureExpeditionCommandV2; update: Partial<SaveGame>; message: string } | null>(null);
+  const captureExpeditionFinishRefV2 = useRef<HuntCaptureResultV2 | null>(null);
+  const captureExpeditionSuspendRefV2 = useRef(false);
   const nurseryPersistenceHealthyRef = useRef(true);
   const [nurseryNextChapterReady, setNurseryNextChapterReady] = useState(false);
   const [nurseryChapterError, setNurseryChapterError] = useState<string | null>(null);
@@ -1607,6 +1622,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       // menu bookmark. Reopen the available intervention/repli on reload.
       if (activeSpaceRescuePresenceR1EF(loadedSave)?.interventionActive) {
         setHubLocation('deck'); setNewGamePhase(null); setScreen('map');
+      }
+      if (loadedSave.reserveCaptureExpeditionV2 && loadedSave.reserveCaptureExpeditionV2.status !== "settled") {
+        setNewGamePhase(null); setScreen("reserve-command"); setCaptureExpeditionOpenV2(true);
       }
       setSaveLoadIssue(loaded.failure);
       // Never discard a real hunt merely because its campaign could not be read.
@@ -2667,7 +2685,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "customizationV146" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "reserveCaptureExpeditionV2" | "reserveCaptureIntakeV2" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (current.amengiCampaignV1?.activeRun && update.amengiCampaignV1 === undefined) {
@@ -2680,7 +2698,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, apprenticeMentorshipV2: update.apprenticeMentorshipV2, badBloodPredationV2: update.badBloodPredationV2, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, amengiCampaignV1: update.amengiCampaignV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, apprenticeMentorshipV2: update.apprenticeMentorshipV2, badBloodPredationV2: update.badBloodPredationV2, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, amengiCampaignV1: update.amengiCampaignV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, customizationV146: update.customizationV146, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, reserveCaptureExpeditionV2: update.reserveCaptureExpeditionV2, reserveCaptureIntakeV2: update.reserveCaptureIntakeV2, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (reserveCapturePendingUpdateRefV1.current !== null && reserveCapturePendingUpdateRefV1.current !== updateSerialized) {
       setToast("Le geste de capture attend sa confirmation. Réessaie son enregistrement avant une autre action.");
@@ -2929,7 +2947,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "medbay" ||
         !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
-        pendingHuntResult || resumableHunt || activeHuntSessionRef.current || current.planetArrival || current.planetArrivalRun || current.spaceBoardingResumeV4 || current.reserveHuntV1?.active)
+        pendingHuntResult || resumableHunt || activeHuntSessionRef.current || current.planetArrival || current.planetArrivalRun || current.spaceBoardingResumeV4 || current.reserveHuntV1?.active ||
+        current.reserveCaptureExpeditionV2 && current.reserveCaptureExpeditionV2.status !== "settled")
       return { ok: false, message: "L’intervention attend la fin de la chasse et la disponibilité du dossier." };
     const rescueRefusal = rescuePhysicalActivityRefusalR1EE(current);
     if (rescueRefusal) return { ok: false, message: rescueRefusal };
@@ -2946,6 +2965,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const elderRiteAvailable = useCallback((allowLifeOperation = false) => sessionAliveRef.current &&
     saveRef.current.createdAt === entry.ownerCreatedAt && screen === "clan-chronicle" &&
+    !(saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") &&
     (allowLifeOperation || !activeLifeActivityV2(saveRef.current)) &&
     gameFocusedV89 && !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy &&
     !pendingTemporalRouteRefV1.current && !pendingTemporalProgressionRefV1.current &&
@@ -4301,6 +4321,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     persistSocialProgress(update), [persistSocialProgress]);
 
   const openGameReserveV66 = useCallback((fresh = false, version: GameReserveChoiceV109 = 1): boolean => {
+    if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") {
+      setToast("Clôture le retour de l’expédition de capture avant de préparer une autre réserve."); return false;
+    }
     if (activeLifeActivityV2(saveRef.current)) { setToast("Termine l’opération de vie ou confirme son repli avant de partir en réserve."); return false; }
     if (saveRef.current.reserveHuntV1?.active) return false;
     const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
@@ -4338,7 +4361,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "reserve-command" ||
         !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
-        resumableHunt || activeHuntSessionRef.current || current.spaceBoardingResumeV4 || current.planetArrival || current.planetArrivalRun || pendingHuntResult) {
+        resumableHunt || activeHuntSessionRef.current || current.spaceBoardingResumeV4 || current.planetArrival || current.planetArrivalRun || pendingHuntResult ||
+        current.reserveCaptureExpeditionV2 && current.reserveCaptureExpeditionV2.status !== "settled") {
       return { ok: false, message: "La console est en pause. Reviens dans la campagne active avant de poursuivre." };
     }
     const rescueRefusal = rescuePhysicalActivityRefusalR1EE(current);
@@ -4373,6 +4397,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (reserveCapturePendingUpdateRefV1.current !== null) {
         setToast("Confirme l’enregistrement de la capture avant de changer de lieu.");
         return;
+      }
+      if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled" && next !== "reserve-command") {
+        setScreen("reserve-command"); setToast("Reprends l’expédition de capture, ou suspends-la depuis sa pause avant de quitter."); return;
       }
       if (activeLifeActivityV2(saveRef.current) && next !== "clan-chronicle") {
         setLifePathsOpen(true); setScreen("clan-chronicle");
@@ -4748,7 +4775,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     regionHuntV1, badlandsNativePlayingV1, resumableHunt, hubLocation, go]);
   const startAmengiCampaignV1 = useCallback((origin: "homeworld" | "armory" | "badlands-native" | "mausoleum"): boolean => {
     const current = saveRef.current;
-    if (reserveCapturePendingUpdateRefV1.current !== null || activeLifeActivityV2(current)) {
+    if (reserveCapturePendingUpdateRefV1.current !== null || activeLifeActivityV2(current) ||
+        current.reserveCaptureExpeditionV2 && current.reserveCaptureExpeditionV2.status !== "settled") {
       setToast("Confirme l’activité ou la capture engagée avant de suivre le récit Amengi."); return false;
     }
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== origin ||
@@ -6959,6 +6987,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [trophyWorkshop, retryTrophyWorkshopSave, trophyRecovery]);
 
   const resetProgress = useCallback(() => {
+    if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setToast("Clôture le retour de l’expédition de capture avant de remplacer la campagne."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setToast("Confirme l’enregistrement de la capture avant de remplacer la campagne."); return; }
     if (pendingTrophyCommitRef.current) { setToast("La réinitialisation est bloquée tant que le rite attend sa sauvegarde. Confirmez-le ou exportez le résultat avant de quitter."); return; }
     if (!sessionAliveRef.current) return;
@@ -7058,6 +7087,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveTransferBusy, downloadArchiveFile]);
 
   const readArchiveFile = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setSaveTransferMessage("L’expédition de capture conserve son point de reprise. Clôture son retour avant un import."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setSaveTransferMessage("Confirme l’enregistrement de la capture avant de préparer un import."); return; }
     if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Rite en attente : confirmez sa sauvegarde avant de préparer un import."); return; }
     const file = event.currentTarget.files?.[0];
@@ -7098,6 +7128,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveTransferBusy, screen]);
 
   const confirmCompleteImport = useCallback(async () => {
+    if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setSaveTransferMessage("Clôture le retour de l’expédition de capture avant de remplacer les archives."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setSaveTransferMessage("Confirme l’enregistrement de la capture avant de remplacer les archives."); return; }
     if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Confirmez le rite en attente avant de remplacer les archives."); return; }
     if (!sessionAliveRef.current || !completeImportPlan || screen !== "title" || archiveTransferBusy) return;
@@ -7143,6 +7174,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [downloadArchiveFile]);
 
   const confirmImport = useCallback(() => {
+    if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setSaveTransferMessage("Clôture le retour de l’expédition de capture avant de remplacer la campagne."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setSaveTransferMessage("Confirme l’enregistrement de la capture avant de remplacer la campagne."); return; }
     if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Confirmez le rite en attente avant de remplacer la campagne."); return; }
     if (!sessionAliveRef.current || !importCandidate || screen !== "title" || archiveTransferBusy) return;
@@ -7226,8 +7258,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     : pendingHuntResult || saveFailure ? "La progression principale attend sa sauvegarde. Réessayez avant de créer un checkpoint."
     : ["homeworld-expedition", "glass-desert-expedition"].includes(screen) ? "Rapportez ou quittez l’expédition avant de sauvegarder son retour. Une expédition non rapportée n’est pas un checkpoint."
     : screen === "mission" ? "Suspendez la chasse depuis sa pause pour enregistrer un checkpoint manuel ou changer de partie." : null;
-  const saveManagedCheckpoint = useCallback(async (kind: "manual" | "auto", index?: number, expectedRevision?: number): Promise<boolean> => {
+  const saveManagedCheckpoint = useCallback(async (kind: "manual" | "auto", index?: number, expectedRevision?: number, captureCheckpoint?: ReserveCaptureCheckpointHandoffV2): Promise<boolean> => {
     if (reserveCapturePendingUpdateRefV1.current !== null) return false;
+    const capture = saveRef.current.reserveCaptureExpeditionV2;
+    if (capture && capture.status !== "settled" && (capture.status !== "active" || !captureCheckpoint || captureCheckpoint.runId !== capture.config.sourceRunId ||
+        captureCheckpoint.revision !== capture.revision || captureCheckpoint.checksum !== capture.snapshot?.checksum || capture.lastCommand.type !== "checkpoint")) return false;
     if ((screen === "badlands-native" || screen === "amengi-campaign") && badlandsNativePlayingV1) return false;
     if (pendingTrophyCommitRef.current || !sessionAliveRef.current || !hydrated || campaignOperationRef.current || archiveTransferBusy || pendingHuntResult || (saveFailure && !((screen === "prologue" || screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90") && nurseryPersistenceHealthyRef.current))) return false;
     const catalog = kind === "manual" ? campaignCatalog : loadCampaignSlots();
@@ -7249,23 +7284,120 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const latestCampaignCheckpointRef = useRef(saveManagedCheckpoint);
   useEffect(() => { latestCampaignCheckpointRef.current = saveManagedCheckpoint; }, [saveManagedCheckpoint]);
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") return;
     const timer = window.setTimeout(() => { void latestCampaignCheckpointRef.current("auto"); }, 0);
     return () => window.clearTimeout(timer);
   }, [campaignLocation, hydrated]);
-  const returnToMainMenu = useCallback(async () => {
+  const returnToMainMenu = useCallback(async (captureCheckpoint?: ReserveCaptureCheckpointHandoffV2) => {
     if (reserveCapturePendingUpdateRefV1.current !== null) { setCampaignSaveMessage("Confirme l’enregistrement de la capture avant de quitter son dossier."); return; }
+    const capture = saveRef.current.reserveCaptureExpeditionV2;
+    if (capture && capture.status !== "settled" && (capture.status !== "active" || !captureCheckpoint || captureCheckpoint.runId !== capture.config.sourceRunId ||
+        captureCheckpoint.revision !== capture.revision || captureCheckpoint.checksum !== capture.snapshot?.checksum || capture.lastCommand.type !== "checkpoint")) {
+      setCampaignSaveMessage("Suspends l’expédition de capture depuis sa pause pour conserver son point de reprise avant de quitter."); return;
+    }
     if ((screen === "badlands-native" || screen === "amengi-campaign") && badlandsNativePlayingV1) { setToast("Termine ou abandonne la sortie Badlands puis enregistre son rapport."); return; }
     if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}
     if (pendingTrophyCommitRef.current) { setCampaignSaveMessage("Rite non confirmé : réessayez sa sauvegarde ou exportez son résultat avant de quitter."); return; }
     if (!sessionAliveRef.current) { onMainMenu(); return; }
     if (checkpointBlockedReason && !((screen === "prologue" || screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90") && nurseryPersistenceHealthyRef.current)) { setCampaignSaveMessage(checkpointBlockedReason); return; }
     setSettingsOpen(true);
-    if (!(await saveManagedCheckpoint("auto"))) return;
+    if (!(await saveManagedCheckpoint("auto", undefined, undefined, captureCheckpoint))) return;
     // Invalidate synchronous and delayed child callbacks BEFORE removing the tree.
     sessionAliveRef.current = false; activeHuntSessionRef.current = null; ++archiveSelectionRef.current;
     onMainMenu();
   }, [checkpointBlockedReason, onMainMenu, saveManagedCheckpoint, screen, badlandsNativePlayingV1]);
+
+  const commitCaptureExpeditionV2 = useCallback((command: ReserveCaptureExpeditionCommandV2): boolean => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "reserve-command") return false;
+    const commandKey = JSON.stringify(command), retained = captureExpeditionCandidateRefV2.current;
+    if (retained && retained.commandKey !== commandKey) return false;
+    let candidate = retained;
+    if (!candidate) {
+      const result = runReserveCaptureExpeditionCommandV2(current, command);
+      if (!result.ok) { setCaptureExpeditionFailureV2(result.message); return false; }
+      candidate = { commandKey, command, update: result.update, message: result.message };
+      captureExpeditionCandidateRefV2.current = candidate;
+    }
+    if (archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || !persistSocialProgress(candidate.update)) {
+      setCaptureExpeditionWritePendingV2(true);
+      setCaptureExpeditionFailureV2("L’enregistrement de cette expédition attend sa confirmation. Réessaie la même opération avant de reprendre ou de quitter.");
+      return false;
+    }
+    captureExpeditionCandidateRefV2.current = null;
+    setCaptureExpeditionWritePendingV2(false); setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2(candidate.message);
+    return true;
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, persistSocialProgress, screen]);
+
+  const launchCaptureExpeditionV2 = useCallback((profileSource: ReserveCaptureSourceV2, profileDefinitionId: string) => {
+    const current = saveRef.current;
+    if (settingsOpen || !gameFocusedV89 || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || captureExpeditionCandidateRefV2.current ||
+        reserveCapturePendingUpdateRefV1.current !== null || current.reserveHuntV1?.active || resumableHunt || activeHuntSessionRef.current || pendingHuntResult ||
+        current.spaceBoardingResumeV4 || current.planetArrival || current.planetArrivalRun) return;
+    const refusal = rescuePhysicalActivityRefusalR1EE(current), ship = shipReceiptV161(current);
+    if (refusal || !ship.receipt) { setCaptureExpeditionFailureV2(refusal ?? ship.reason ?? "Le départ attend un vaisseau personnel acquis."); return; }
+    const revision = current.reserveCaptureExpeditionV2?.revision ?? 0, batch = (current.reserveCaptureIntakeV2?.batches.hunt ?? 0) + 1;
+    captureExpeditionFinishRefV2.current = null; captureExpeditionSuspendRefV2.current = false;
+    commitCaptureExpeditionV2({ type: "start", expectedRevision: revision, commandId: `capture-start:${batch}:${revision}`, profileSource, profileDefinitionId });
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, commitCaptureExpeditionV2, gameFocusedV89, pendingHuntResult, resumableHunt, settingsOpen]);
+
+  const checkpointCaptureExpeditionV2 = useCallback((payload: HuntPersistencePayload): boolean => {
+    const session = saveRef.current.reserveCaptureExpeditionV2;
+    if (!session || session.status !== "active" || captureExpeditionCandidateRefV2.current) return false;
+    if (session.snapshot?.checksum === payload.snapshot.checksum && session.elapsed === payload.elapsed) return true;
+    return commitCaptureExpeditionV2(reserveCaptureCheckpointCommandV2(session, payload));
+  }, [commitCaptureExpeditionV2]);
+  const finishCaptureExpeditionV2 = useCallback((result: HuntCaptureResultV2) => {
+    const session = saveRef.current.reserveCaptureExpeditionV2;
+    if (!session || session.status !== "active") { captureExpeditionFinishRefV2.current = null; return; }
+    captureExpeditionFinishRefV2.current = result;
+    if (captureExpeditionCandidateRefV2.current) return;
+    if (commitCaptureExpeditionV2(reserveCaptureFinishCommandV2(session, result))) captureExpeditionFinishRefV2.current = null;
+  }, [commitCaptureExpeditionV2]);
+  const exitCaptureExpeditionV2 = useCallback(() => {
+    const session = saveRef.current.reserveCaptureExpeditionV2;
+    if (!session || session.status !== "active" || !session.snapshot || captureExpeditionCandidateRefV2.current) return;
+    // Let the confirmed write clear saveFailure in React before the menu uses
+    // that render's checkpoint guard; retry must not call its stale closure.
+    setCaptureExpeditionExitRevisionV2(revision => revision + 1);
+  }, []);
+  useEffect(() => {
+    if (!captureExpeditionExitRevisionV2 || !captureExpeditionSuspendRefV2.current || captureExpeditionWritePendingV2 || captureExpeditionFailureV2 || saveFailure) return;
+    const session = saveRef.current.reserveCaptureExpeditionV2;
+    if (!session || session.status !== "active" || !session.snapshot || captureExpeditionCandidateRefV2.current) return;
+    captureExpeditionSuspendRefV2.current = false;
+    void returnToMainMenu({ runId: session.config.sourceRunId, revision: session.revision, checksum: String(session.snapshot.checksum) });
+  }, [captureExpeditionExitRevisionV2, captureExpeditionFailureV2, captureExpeditionWritePendingV2, returnToMainMenu, saveFailure]);
+  const suspendCaptureExpeditionV2 = useCallback((payload: HuntPersistencePayload) => {
+    captureExpeditionSuspendRefV2.current = true;
+    if (checkpointCaptureExpeditionV2(payload)) exitCaptureExpeditionV2();
+  }, [checkpointCaptureExpeditionV2, exitCaptureExpeditionV2]);
+  const retryCaptureExpeditionV2 = useCallback(() => {
+    const candidate = captureExpeditionCandidateRefV2.current;
+    if (candidate && !commitCaptureExpeditionV2(candidate.command)) return;
+    if (captureExpeditionFinishRefV2.current) finishCaptureExpeditionV2(captureExpeditionFinishRefV2.current);
+    if (!captureExpeditionCandidateRefV2.current && captureExpeditionSuspendRefV2.current) exitCaptureExpeditionV2();
+  }, [commitCaptureExpeditionV2, exitCaptureExpeditionV2, finishCaptureExpeditionV2]);
+  const settleCaptureExpeditionV2 = useCallback(() => {
+    const session = saveRef.current.reserveCaptureExpeditionV2;
+    if (settingsOpen || !gameFocusedV89 || !session || session.status !== "terminal" || captureExpeditionCandidateRefV2.current) return;
+    commitCaptureExpeditionV2({ type: "settle", expectedRevision: session.revision, commandId: `capture-settle:${session.config.sourceBatch}:${session.revision}` });
+  }, [commitCaptureExpeditionV2, gameFocusedV89, settingsOpen]);
+  const commitCaptureMimicryProgramV2 = useCallback((program: MimicryProgramV275): boolean => {
+    const current = saveRef.current, session = current.reserveCaptureExpeditionV2;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "reserve-command" ||
+        !session || session.status !== "active" || settingsOpen || !gameFocusedV89 || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
+        captureExpeditionCandidateRefV2.current || captureExpeditionFinishRefV2.current || captureExpeditionSuspendRefV2.current ||
+        reserveCapturePendingUpdateRefV1.current !== null) return false;
+    // Keep the native programme receipt and reconciliation boundary. A source
+    // command will use writeCampaignAfterMimicryV276 before its own write.
+    return commitMimicryProgramV276(program);
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, commitMimicryProgramV276,
+    entry.ownerCreatedAt, gameFocusedV89, screen, settingsOpen]);
+  const captureExpeditionSessionV2 = save.reserveCaptureExpeditionV2 ?? null;
+  const captureExpeditionOwnsSceneV2 = !!captureExpeditionSessionV2 && captureExpeditionSessionV2.status !== "settled";
+  const captureExpeditionReadoutV2 = useMemo(() => screen === "reserve-command" && (captureExpeditionOpenV2 || captureExpeditionOwnsSceneV2)
+    ? reserveCaptureExpeditionReadoutV2(save) : null, [save, screen, captureExpeditionOpenV2, captureExpeditionOwnsSceneV2]);
   useEffect(() => {
     if (!hydrated || !sessionAliveRef.current) return;
     const timer = window.setInterval(() => {
@@ -7273,7 +7405,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       // rotation here would suspend the yard while its pending frames flush,
       // turning an ordinary autosave into a refused drive command. Continue
       // captures this newer workspace; manual saves and menu exit stay intact.
-      if (!document.hidden && !(screen === "mobility" && saveRef.current.mobilityV1?.active) && !(screen === "reserve-command" && saveRef.current.reserveHuntV1?.active)) {
+      if (!document.hidden && !(screen === "mobility" && saveRef.current.mobilityV1?.active) && !(screen === "reserve-command" && saveRef.current.reserveHuntV1?.active) &&
+          !(saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled")) {
         void saveManagedCheckpoint("auto");
       }
     }, 30000);
@@ -7423,7 +7556,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             </p>
             <CampaignSavePanel slot={campaignCatalog?.slots.find(slot => slot.id === entry.slotId) ?? null}
               busy={campaignSaveBusy || archiveTransferBusy} message={campaignSaveMessage}
-              disabledReason={checkpointBlockedReason} onSave={(index, expectedRevision) => void saveManagedCheckpoint("manual", index, expectedRevision)} onMainMenu={() => void returnToMainMenu()} />
+              disabledReason={checkpointBlockedReason ?? (save.reserveCaptureExpeditionV2 && save.reserveCaptureExpeditionV2.status !== "settled"
+                ? "Suspends l’expédition de capture depuis sa pause pour conserver son point de reprise avant de quitter." : null)}
+              onSave={(index, expectedRevision) => void saveManagedCheckpoint("manual", index, expectedRevision)} onMainMenu={() => void returnToMainMenu()} />
             <div className="settings-list">
               <div className="setting-row">
                 <label htmlFor="difficulty-select">Difficulté</label>
@@ -7530,7 +7665,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <input type="file" accept="application/json,.json" disabled={true} onChange={readArchiveFile} />
               </label>
               {screen !== "title" && <p>Pour remplacer les archives, suspendez la chasse éventuelle puis revenez au titre.
-                {screen !== "mission" && !save.prologue && !pendingHuntResult && <button type="button" className="ghost-button" disabled={reserveCaptureWritePendingV1} onClick={() => {
+                {screen !== "mission" && !save.prologue && !pendingHuntResult && <button type="button" className="ghost-button" disabled={reserveCaptureWritePendingV1 || Boolean(save.reserveCaptureExpeditionV2 && save.reserveCaptureExpeditionV2.status !== "settled")} onClick={() => {
+                  if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setSaveTransferMessage("Suspends l’expédition de capture depuis sa pause avant de quitter."); return; }
                   if (reserveCapturePendingUpdateRefV1.current !== null) { setSaveTransferMessage("Confirme l’enregistrement de la capture avant de quitter son dossier."); return; }
                   if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Rite en attente : confirmez la sauvegarde avant de quitter."); return; }
                   setSettingsOpen(false); setScreen("title");
@@ -7736,10 +7872,30 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       </section>}
 
       {screen === "reserve-command" && hydrated && <Suspense fallback={<DeferredGameScreen />}>
+        {captureExpeditionReadoutV2 ? <ReserveCaptureExpeditionPanelV2 save={save} readout={captureExpeditionReadoutV2}
+          blocked={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy}
+          pendingWrite={captureExpeditionWritePendingV2} failure={captureExpeditionFailureV2} message={captureExpeditionMessageV2}
+          onLaunch={launchCaptureExpeditionV2} onSettle={settleCaptureExpeditionV2} onRetry={retryCaptureExpeditionV2}
+          onClose={() => {
+            const session = saveRef.current.reserveCaptureExpeditionV2;
+            if (reserveCapturePendingUpdateRefV1.current !== null || captureExpeditionCandidateRefV2.current || session && session.status !== "settled") return;
+            setCaptureExpeditionOpenV2(false); setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2("");
+          }}
+          scene={captureExpeditionSessionV2?.status === "active" ? <ReserveCaptureExpeditionRunV2 key={captureExpeditionSessionV2.config.sourceRunId}
+            save={save} appearance={campaignAppearanceV146(save)} session={captureExpeditionSessionV2}
+            externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89 || captureExpeditionWritePendingV2 || !!captureExpeditionFailureV2}
+            onCheckpoint={checkpointCaptureExpeditionV2} onSuspend={suspendCaptureExpeditionV2} onFinish={finishCaptureExpeditionV2}
+            onPersistMimicryProgramV276={commitCaptureMimicryProgramV2}
+            onResumeFailure={() => setCaptureExpeditionFailureV2("Le point de reprise de cette capture n’a pas pu être rétabli. Il reste conservé ; aucune nouvelle rencontre n’a remplacé cette expédition.")}
+            createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} onMusicContext={setHuntMusicContext} /> : undefined} /> :
         <ReserveHuntCommandV1 save={save}
           context={{ shipId: selectedShipId, personalShipAvailable: mainMenuBrowserShipContextV81(save).personalShipAvailable === true }}
           blocked={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy}
           onCommand={orderReserveHunt}
+          onCaptureExpedition={() => {
+            if (reserveCapturePendingUpdateRefV1.current !== null || saveRef.current.reserveHuntV1?.active) return;
+            setCaptureExpeditionOpenV2(true); setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2("");
+          }}
           onClose={() => { if (saveRef.current.reserveHuntV1?.active) { reserveFieldExitRef.current?.saveAndExit(); } else go("clan-chronicle"); }}
           onLegacy={() => { openGameReserveV66(false); }}
           fieldSlot={save.reserveHuntV1?.active ? save.reserveHuntV1.active.hybrid ? <ReserveHuntFieldV2 key={save.reserveHuntV1.active.runId} save={save}
@@ -7749,7 +7905,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : <ReserveHuntFieldV1 key={save.reserveHuntV1.active.runId} save={save}
             onCommand={orderReserveHunt} reducedMotion={reducedMotionV90} exitRef={reserveFieldExitRef}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89}
-            onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : undefined} />
+            onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : undefined} />}
       </Suspense>}
 
       {screen === "solo-v90" && hydrated && save.soloV90 && <section inert={settingsOpen} data-solo-v90-campaign>
@@ -10601,6 +10757,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             const current = saveRef.current;
             if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "amengi-campaign" ||
                 reserveCapturePendingUpdateRefV1.current !== null || activeLifeActivityV2(current) ||
+                current.reserveCaptureExpeditionV2 && current.reserveCaptureExpeditionV2.status !== "settled" ||
                 settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || activeHuntSessionRef.current || resumableHunt ||
                 amengiCampaignOriginV1 === "mausoleum" && !missionKey.startsWith("AME-A-") ||
                 runId !== amengiNextRunIdV1(current.amengiCampaignV1, current.createdAt, missionKey)) return false;

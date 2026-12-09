@@ -1,10 +1,14 @@
 /** Original reserve logistics and balancing. Individual names, prices, drop zones and
  * clan rules below are game design, not canonical measurements or film characters. */
 import { GAME_RESERVE_GRAND_CATALOGUE } from './gameReserveGrandHunt';
+import { ENDGAME_CAPTURE_SOURCES_V2, endgameCaptureEligibleSourceV2 } from './endgameCaptureSourcesV2';
+import { endgameCaptureArtV2 } from './endgameCaptureArtV2';
+import { reserveCapturedPreyDefinitionV2 } from './reserveCaptureCatalogueV2';
 
-export type ReserveSpeciesV1 = 'human' | 'alien' | 'yautja';
+export type ReserveSpeciesV1 = 'human' | 'alien' | 'yautja' | 'synthetic' | 'flora';
 export type ReserveTransportV1 = 'parachute' | 'pod' | 'heavy';
-export interface ReserveArtV1 { src: string; kind: 'image' | 'sheet'; columns?: number; rows?: number; frame?: number }
+export interface ReserveArtV1 { src: string; kind: 'image' | 'sheet'; columns?: number; rows?: number; frame?: number;
+  nativeFrame?: { sourceWidth: number; sourceHeight: number; rect: readonly [number, number, number, number] } }
 export interface ReserveWorldV1 {
   id: string; name: string; biome: 'jungle' | 'desert' | 'ice'; description: string; background: string;
   width: number; returnX: number; escapeX: number; capacity: number;
@@ -84,9 +88,21 @@ export const RESERVE_HUNT_CAPTURE_PREY_V1: readonly ReservePreyDefinitionV1[] = 
     danger: 4, transport: 'heavy', cargo: 3, price: 0,
     art: { src: '/game/sprites/cryostalker.webp', kind: 'image' },
     maxHealth: 140, speed: 70, damage: 10, range: 80, enemyStatus: 'wild' },
+  ...Object.values(ENDGAME_CAPTURE_SOURCES_V2).flatMap(source => source.admissible && source.captive !== 'cryostalker' ? [{
+    id: source.reserveDefinitionId, name: `${source.label} · ${source.origin}`, species: source.species,
+    role: source.species === 'human' ? 'Combattant armé générique' : 'Créature endémique', description: source.reason,
+    danger: 3 as const, transport: source.species === 'human' ? 'parachute' as const : 'pod' as const,
+    cargo: source.species === 'human' ? 1 : 2, price: 0, art: endgameCaptureArtV2(source.captive),
+    maxHealth: source.species === 'human' ? 85 : 120, speed: source.species === 'human' ? 58 : 70,
+    damage: source.species === 'human' ? 7 : 10, range: source.species === 'human' ? 300 : 80,
+    enemyStatus: source.species === 'human' ? 'combatant' as const : 'wild' as const,
+  }] : []),
 ];
 export const reserveMarketPreyV1 = (id: unknown) => RESERVE_HUNT_OFFERS_V1.find(prey => prey.id === id);
-export const reservePreyV1 = (id: unknown) => reserveMarketPreyV1(id) ?? RESERVE_HUNT_CAPTURE_PREY_V1.find(prey => prey.id === id);
+export const reservePreyV1 = (id: unknown): ReservePreyDefinitionV1 | undefined => reserveMarketPreyV1(id) ?? RESERVE_HUNT_CAPTURE_PREY_V1.find(prey => prey.id === id) ?? reserveCapturedPreyDefinitionV2(id) ?? undefined;
+export const reserveEndgamePreyIdV2 = (captive: unknown) => endgameCaptureEligibleSourceV2(captive)?.reserveDefinitionId;
+export const reservePreyNaturalWeaponsV2 = (id: unknown) => ['alien', 'flora'].includes(reservePreyV1(id)?.species ?? '');
+export const reservePreyContainmentV2 = (id: unknown) => ['synthetic', 'flora'].includes(reservePreyV1(id)?.species ?? '') ? 'intact' : 'vivant';
 export function reservePreyLabelV1(definitionId: string, instanceId: string): string {
   const definition = reservePreyV1(definitionId), name = definition?.name ?? definitionId;
   if (instanceId.startsWith('stasis:') || instanceId.startsWith('shipment:')) {
@@ -94,7 +110,7 @@ export function reservePreyLabelV1(definitionId: string, instanceId: string): st
     return shipment === 1 ? `${name} · convoi 1` : `${definition?.role ?? name} · C${shipment}-${String(RESERVE_HUNT_OFFERS_V1.findIndex(prey => prey.id === definitionId) + 1).padStart(2, '0')}`;
   }
   if (instanceId.startsWith('native:')) return `${name} · trace ${instanceId.split(':').at(-2)}`;
-  if (definitionId === 'nivalis-cryostalker' && instanceId.startsWith('capture:endgame:'))
+  if (instanceId.startsWith('capture:endgame:') || instanceId.startsWith('capture:field:'))
     return `${name} · prise ${instanceId.split(':').at(-1)}`;
   return name;
 }

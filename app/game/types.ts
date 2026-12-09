@@ -921,6 +921,9 @@ export interface SaveGame {
   lastLooks?: import("./systems/lastLooks").LastLooksLedger;
   /** Managed reserve hunts: owned stasis occupants, a frozen manifest and its live field session. */
   reserveHuntV1?: import("./systems/reserveHuntV1").ReserveHuntStateV1 | null;
+  /** Played, extracted source individuals awaiting atomic admission in managed stasis. */
+  reserveCaptureIntakeV2?: import("./systems/reserveCaptureIntakeV2").ReserveCaptureIntakeV2 | null;
+  reserveCaptureExpeditionV2?: import("./systems/reserveCaptureExpeditionV2").ReserveCaptureExpeditionSessionV2 | null;
   reserveSurvey?: import("./systems/reserveSurvey").ReserveSurveyRecord | null;
   /** Physical station inspections only; no hull acquisition or travel credit. */
   shipPreparationV88?: ShipPreparationStateV88 | null;

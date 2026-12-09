@@ -151,7 +151,7 @@ test('preuves malformées, futures ou étrangères bloquent import et secours au
   const c = reserveIntakeCampaignV1(source); c.capture();
   const bytes = c.game.storage.getItem(c.game.key), backup = c.game.storage.getItem(c.game.key + '.backup');
   const mutations = [
-    save => { save.endgameV213.captureIntakeV1.version = 2; },
+    save => { save.endgameV213.captureIntakeV1.version = 3; },
     save => { save.endgameV213.captureIntakeV1.pending.actions.pop(); },
     save => { save.endgameV213.captureIntakeV1.pending.ownerCreatedAt = '2026-12-08T12:00:00.000Z'; },
     save => { save.endgameV213.captureIntakeV1.pending.captureId += '0'; },

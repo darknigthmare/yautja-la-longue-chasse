@@ -1,4 +1,6 @@
-import { reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
+import { reservePreyNaturalWeaponsV2, reservePreyContainmentV2, reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
+import { reserveHuntDeploymentActorV1, reserveHuntDeploymentHeightV1, reserveHuntDeploymentActiveV1,
+  reserveHuntDeploymentValidV1 } from './reserveHuntDeploymentV1';
 import { updateReserveHuntHabitatPlayerV1, recordReserveHuntHabitatMotionV1, reserveHuntHabitatValidV1, reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, type ReserveHuntHabitatStateV1 } from './reserveHuntHabitatV1';
 import { updateReserveHuntCanopyPlayerV1, reserveHuntCanopyBusyV1, reserveHuntCanopyValidV1, type ReserveHuntCanopyStateV1 } from './reserveHuntCanopyV1';
 import { reserveHuntHabitatBodyClearV2 } from './reserveHuntHabitatGeometryV2';
@@ -84,6 +86,23 @@ function freeNear(scene: ReserveHuntSceneV2, point: ReservePointV2, index = 0, r
       && !scene.gaps.some(gap => scene.mode === 'side' && candidate.x > gap.x - radius && candidate.x < gap.x + gap.width + radius)) return candidate;
   }
   return { ...scene.spawn };
+}
+
+/** Canonical arrival anchors, also used to verify a frozen deployment manifest.
+ * Reading these points never moves an actor in an already running sortie. */
+export function reserveHuntInsertionPositionsV2(field: ReserveHuntFieldV1) {
+  const world = reserveHuntWorldV2(field.worldId)!;
+  const entry = reserveHuntSceneV2(world.id, world.entrySceneId)!;
+  const player = freeNear(entry, world.extraction);
+  const drop = world.dropZones.find(zone => zone.id === field.draft.dropZoneId) ?? world.dropZones[0];
+  const dropScene = reserveHuntSceneV2(world.id, drop.sceneId)!;
+  return {
+    player: { sceneId: entry.id, ...player },
+    prey: field.prey.map((actor, index) => ({ id: actor.id, sceneId: dropScene.id, ...freeNear(dropScene, drop, index * 2) })),
+    supports: field.supports.map((actor, index) => ({ id: actor.id, sceneId: entry.id,
+      ...freeNear(entry, player, 2 + index * 2, actor.kind === 'mount' ? 34 : 18) })),
+    cargo: { sceneId: entry.id, ...freeNear(entry, player, 12) },
+  };
 }
 
 /** Called once by the launch transaction. Existing V1 sorties are never silently
@@ -390,7 +409,10 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
   if (p.cooldown > 0) p.cooldown -= 1;
   if (field.tick > h.comboUntil) h.combo = 0;
   if (field.phase === 'insertion') {
-    state.z = 420 * (1 - clamp((field.tick - (p.landTick - 90)) / 90, 0, 1));
+    const deployment = reserveHuntDeploymentActorV1(field, 'player');
+    state.z = deployment ? reserveHuntDeploymentHeightV1(deployment, field.tick)
+      : 420 * (1 - clamp((field.tick - (p.landTick - 90)) / 90, 0, 1));
+    if (deployment) state.grounded = field.tick >= deployment.landTick;
     if (field.tick >= p.landTick) {
       state.z = 0; state.grounded = true; field.phase = 'hunt';
       field.lastEvent = 'Au sol. Lis les pistes dans le territoire, puis franchis les entrées pour poursuivre la chasse.';
@@ -497,7 +519,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
             h.combo = melee ? h.combo % 3 + 1 : 0; h.comboUntil = field.tick + 42;
             const multiplier = melee ? 1 + .12 * (h.combo - 1) : 1;
             if (input.attack === 'lethal') {
-              if (field.draft.doctrine === 'clan' && (target.status === 'stunned' || field.draft.preyArmament === 'disarmed' && reservePreyV1(target.definitionId)?.species !== 'alien')) field.honorIncidents += 1;
+              if (field.draft.doctrine === 'clan' && (target.status === 'stunned' || field.draft.preyArmament === 'disarmed' && !reservePreyNaturalWeaponsV2(target.definitionId))) field.honorIncidents += 1;
               damageActor(field, target, ranges.lethalDamage * multiplier);
               if (target.status === 'dead') field.lastEvent = `${reservePreyLabelV1(target.definitionId, target.id)} a été abattu. Cet individu ne reviendra pas en stase.`;
             } else stun(field, target, ranges.stunDamage * multiplier);
@@ -516,7 +538,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
       for (const prey of field.prey) {
         if (!rescueIntent && !traversing && input.capture && reserveHuntCanCaptureV2(field, prey.id)) {
           prey.captureTicks += 1;
-          if (prey.captureTicks >= 45) { prey.status = 'captured'; field.lastEvent = `${reservePreyLabelV1(prey.definitionId, prey.id)} sécurisé vivant. Le caisson sera transféré après ton retour.`; }
+          if (prey.captureTicks >= 45) { prey.status = 'captured'; field.lastEvent = `${reservePreyLabelV1(prey.definitionId, prey.id)} sécurisé ${reservePreyContainmentV2(prey.definitionId)}. Le caisson sera transféré après ton retour.`; }
         } else if (prey.status !== 'captured') prey.captureTicks = 0;
       }
       if (!captureIntent && returnIntent) {
@@ -549,7 +571,8 @@ function updatePrey(field: ReserveHuntFieldV1): void {
     const state = h.actors[prey.id], def = reservePreyV1(prey.definitionId)!;
     if (prey.cooldown > 0) prey.cooldown -= 1;
     if (prey.status === 'descending') {
-      state.z = 380 * (1 - clamp(field.tick / prey.landTick, 0, 1));
+      const deployment = reserveHuntDeploymentActorV1(field, prey.id);
+      state.z = deployment ? reserveHuntDeploymentHeightV1(deployment, field.tick) : 380 * (1 - clamp(field.tick / prey.landTick, 0, 1));
       if (field.tick >= prey.landTick) { prey.status = 'active'; state.z = 0; state.grounded = true; }
     }
     if (prey.status === 'stunned' && field.tick >= prey.stunnedUntil) {
@@ -562,7 +585,7 @@ function updatePrey(field: ReserveHuntFieldV1): void {
     }
     if (prey.status !== 'active') continue;
     const scene = reserveHuntSceneV2(field.worldId, state.sceneId)!;
-    const natural = def.species === 'alien', armed = natural || field.draft.preyArmament === 'original';
+    const natural = def.species === 'alien' || def.species === 'flora', armed = def.damage > 0 && (natural || field.draft.preyArmament === 'original');
     const perceived: { actor: ReserveFieldSupportV1 | ReserveHuntFieldV1['player']; state: ReserveHybridMotionV2; player: boolean }[] = field.supports.filter(actor => actor.status === 'active' && h.actors[actor.id].sceneId === state.sceneId
       && distance(actor, prey) <= 480 && lineClear(scene, prey, actor, 4))
       .map(actor => ({ actor, state: h.actors[actor.id], player: false }));
@@ -600,11 +623,13 @@ function updateSupports(field: ReserveHuntFieldV1): void {
     const state = h.actors[actor.id];
     if (actor.cooldown > 0) actor.cooldown -= 1;
     if (actor.status === 'descending') {
-      state.z = 420 * (1 - clamp((field.tick - actor.landTick + 75) / 75, 0, 1));
+      const deployment = reserveHuntDeploymentActorV1(field, actor.id);
+      state.z = deployment ? reserveHuntDeploymentHeightV1(deployment, field.tick) : 420 * (1 - clamp((field.tick - actor.landTick + 75) / 75, 0, 1));
       if (field.tick >= actor.landTick) { actor.status = 'active'; state.z = 0; state.grounded = true; }
     }
     if (actor.status === 'down') { physics(actor, state, reserveHuntSceneV2(field.worldId, state.sceneId)!); continue; }
     if (actor.status !== 'active' || p.mounted && actor.kind === 'mount') continue;
+    if (reserveHuntDeploymentActiveV1(field)) continue;
     const scene = reserveHuntSceneV2(field.worldId, state.sceneId)!;
     const evacuating = reserveHuntSupportEvacuatingV1(field, actor.id);
     const retreat = field.phase === 'extraction' || evacuating;
@@ -658,11 +683,13 @@ export function stepReserveHuntFieldV2(previous: ReserveHuntFieldV1, input: Rese
   const field = structuredClone(previous);
   field.tick += 1;
   if (field.hybrid!.canopy?.feedback && field.tick - field.hybrid!.canopy.feedback.tick > 60) field.hybrid!.canopy.feedback = null;
-  updatePlayer(field, input);
+  // A held attack or movement from the descent cannot fire on the handoff tick.
+  const effectiveInput = reserveHuntDeploymentActiveV1(previous) ? {} : input;
+  updatePlayer(field, effectiveInput);
   if (field.hybrid!.habitat) recordReserveHuntHabitatMotionV1(field, previous);
   updatePrey(field);
   updateSupports(field);
-  updateReserveHuntRescueV1(field, previous, input);
+  updateReserveHuntRescueV1(field, previous, effectiveInput);
   if (field.hybrid!.habitat) recordReserveHuntHabitatMotionV1(field, previous);
   addTracks(field);
   if (field.hybrid!.tactics) { recordReserveHuntTacticalStimuliV1(field, previous); observeReserveHuntTacticsV1(field); }
@@ -676,6 +703,18 @@ export function stepReserveHuntFieldV2(previous: ReserveHuntFieldV1, input: Rese
     }
   }
   return field;
+}
+
+/** Passing the presentation still simulates every empty input. The canonical
+ * writer replays this command, so the head start and all prey movement remain. */
+export function skipReserveHuntDeploymentV1(previous: ReserveHuntFieldV1): ReserveHuntFieldV1 {
+  if (!previous.deploymentV1 || previous.phase !== 'insertion' || !reserveHuntDeploymentActiveV1(previous))
+    throw new TypeError('Aucun déploiement à poursuivre.');
+  let next = previous;
+  const readyTick = previous.deploymentV1.readyTick;
+  if (readyTick - previous.tick > 2400) throw new TypeError('Durée de déploiement incompatible.');
+  while (next.tick < readyTick) next = stepReserveHuntFieldV2(next, {});
+  return next;
 }
 
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
@@ -769,5 +808,14 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   const legacy: ReserveHuntFieldV1 = { ...f, player: { ...f.player, x: 120, y: 438 },
     prey: f.prey.map(prey => ({ ...prey, x: 120, y: 438 })), supports: f.supports.map(actor => ({ ...actor, x: 120, y: 438 })) };
   delete legacy.hybrid;
-  return reserveHuntFieldValidV1(legacy);
+  if (f.deploymentV1 !== undefined) {
+    // Reuse the old manifest/status checks with their original landing bounds;
+    // the new clock and canonical anchors are checked separately below.
+    legacy.player.landTick = 120 + f.draft.headStartSeconds * 30;
+    legacy.prey.forEach((prey, index) => { prey.landTick = prey.source === 'wild' ? 0 :
+      (prey.transport === 'heavy' ? 100 : prey.transport === 'pod' ? 75 : 60) + index * 12; });
+    legacy.supports.forEach((actor, index) => { actor.landTick = legacy.player.landTick + (actor.kind === 'mount' ? 60 : 15 + index * 12); });
+    delete legacy.deploymentV1;
+  }
+  return reserveHuntFieldValidV1(legacy) && (f.deploymentV1 === undefined || reserveHuntDeploymentValidV1(f, f.deploymentV1));
 }
