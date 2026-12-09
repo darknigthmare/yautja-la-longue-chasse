@@ -49,11 +49,13 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     let lastObservedPaused = game.paused;
     let vocalAudio = null, openingInterruptedV14 = false;
     const openingActive = false;
+    let mimicryStops = 0;
+    const mimicryAudioV275 = { stop: () => { mimicryStops++; } };
     ${stopVocalsDeclaration}
     const setUi = () => {}, emitPersistence = () => {}, persistHuntRef = {current: null};
     ${blurCallback}
     onBlur();
-    return lastObservedPaused;
+    return { lastObservedPaused, mimicryStops };
   }
   export function nativeResumeGateV4(game, mission, snapshotText, retryText) {
     const resumeSnapshot = snapshotText === null ? null : JSON.parse(snapshotText);
@@ -63,6 +65,8 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     const encounterRun = Number(game.huntRites.runId.slice(mission.id.length + 1));
     let failureCalls = 0;
     const resumeFailureRef = {current: () => { failureCalls++; }};
+    const mimicryProgramActionRefV275 = {current: () => {}};
+    const setUi = () => {};
     const window = {queueMicrotask: callback => callback()};
     ${resumeGuard}
     return {invalidResume: Boolean(invalidResume), failureCalls, game};
@@ -353,7 +357,9 @@ test("the actual blur callback clears selected point, pending commands and held 
   f.input.scoutCommandV1 = { kind: f.kind, command: { type: "patrol", point: plain(f.state.scoutTargetV4.point) } };
   f.input.keyboardHeld.add("right"); f.input.touchHeld.add("aim"); f.input.pressed.add("melee");
   const before = plain(activeScout(f)), energy = f.state.player.energy;
-  m.nativeBlurV4(f.state, f.mission, f.input);
+  const blurred = m.nativeBlurV4(f.state, f.mission, f.input);
+  assert.equal(blurred.mimicryStops, 1, "native focus loss stops the mimicry audio player exactly once");
+  assert.equal(blurred.lastObservedPaused, true);
   assert.equal(f.state.paused, true); assert.equal(f.state.scoutTargetV4, undefined); assert.equal(f.state.scoutTargetPreviewsV4, undefined);
   assert.equal(f.input.scoutCommandV1, null); assert.equal(f.input.pressed.size, 0); assert.equal(f.input.keyboardHeld.size, 0); assert.equal(f.input.touchHeld.size, 0);
   step(f, 2);

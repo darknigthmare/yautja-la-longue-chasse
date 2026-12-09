@@ -24,6 +24,7 @@ const { outputFiles } = await build({
     'export * from "./app/game/visionCanvas.ts";',
     'export * from "./app/game/modularWeapons.ts";',
     'export * from "./app/game/systems/modularWeaponMeleePose.ts";',
+    'export { resolveWeaponModelGameplay } from "./app/game/systems/weaponModelGameplay.ts";',
     'export { HUNTER_WEAPONS_V3 } from "./app/game/hunterVisuals.ts";',
     'export { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./app/game/systems/huntSystems.ts";',
   ].join("\n"), resolveDir: root, loader: "ts" },
