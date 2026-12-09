@@ -1,0 +1,131 @@
+{
+  "review": "film-continuation-E-browser-visual-review",
+  "reviewedAt": "2026-12-07T11:51:16.535761+00:00",
+  "reviewer": "integration_audit",
+  "version": "0.4.0-candidate.11",
+  "htmlSha256": "f0664232d636f7bcc197161c4c3c8b850497d5b69f295c49fd2651ee06aa579b",
+  "motionReportSha256": "bfd50e12cc8964affc2bce0420ed90201745cf2757bdbb11e3ba78859e5a32b5",
+  "captures": [
+    {
+      "file": "01-night-moon-isolated.png",
+      "sha256": "b9e0e36238292d9c51c0c121b98f92a2cac22f48ec8355d386ef0e489f73f37b",
+      "visuallyRead": true
+    },
+    {
+      "file": "02-mac-night-watch-frame.png",
+      "sha256": "75283177865a474b4111a5b07a8d638b563cdcd5c37b4c7251e174c9107c262d",
+      "visuallyRead": true
+    },
+    {
+      "file": "03-mac-night-alert-frame.png",
+      "sha256": "20de93d14b3f0243d4d9e99d242e7a2b054a7fd7a0a5e6d90de0fc929b1fb335",
+      "visuallyRead": true
+    },
+    {
+      "file": "04-vultures-wings-raised.png",
+      "sha256": "5cba01cd0ba1dbe680a088e24327ea1832267d31eb5c2e95023edc7d0c6d3cc4",
+      "visuallyRead": true
+    },
+    {
+      "file": "05-vultures-wings-level.png",
+      "sha256": "781b2b08358c475ce00d7b39aa97a96c559d975e9b453a334179e19059a2b6e2",
+      "visuallyRead": true
+    },
+    {
+      "file": "06-vultures-wings-lowered.png",
+      "sha256": "17da8832e0b274a2a378bf49a9ef7e6bc1c81a64b985f17ff82ffb093019dfd2",
+      "visuallyRead": true
+    },
+    {
+      "file": "07-human-trap-intact-trigger.png",
+      "sha256": "56694fe5e0a4cade31f89aad7bb5a8f7c78969d3a210a5f26e89e8ff728e4132",
+      "visuallyRead": true
+    },
+    {
+      "file": "08-human-trap-occupied-trigger.png",
+      "sha256": "5a941cc3e6e220fe52dac2e3b28e53aa23b37d773a096de0d68ba434996c600e",
+      "visuallyRead": true
+    },
+    {
+      "file": "09-human-net-leaf-dispersal.png",
+      "sha256": "40d4aa05f729e5c02e7eeac91c154c50f9d186d2b88e23d60b839920528c4f25",
+      "visuallyRead": true
+    },
+    {
+      "file": "10-predator-net-captured.png",
+      "sha256": "5e2c841e2b9a3974390a19243f35a61986306194c3ad015e346c4cb60532f8da",
+      "visuallyRead": true
+    },
+    {
+      "file": "11-predator-net-escape-leaves.png",
+      "sha256": "cb15b4bbb3e980c2eda1c39c718fc326f137795150b25f05df7e92bf934bdd67",
+      "visuallyRead": true
+    },
+    {
+      "file": "12-hawkins-human-foliage.png",
+      "sha256": "53845b8ec1ad02ee44561fb0ae151371051039de76d8b7984ee4028c66c4a429",
+      "visuallyRead": true
+    },
+    {
+      "file": "13-hawkins-predator-foliage.png",
+      "sha256": "0b2accd4b35a0eccdb53322cffaa77ad9b4ff0fb891f2c5972c83f422fd3f3e8",
+      "visuallyRead": true
+    }
+  ],
+  "observations": [
+    {
+      "captures": [
+        1
+      ],
+      "result": "No jungle, character, net or foliage art overlays the moon establishing shot. The game HUD remains visible."
+    },
+    {
+      "captures": [
+        2,
+        3
+      ],
+      "result": "Calm and alert Mac portraits remain inside the same dark framed insert; shoulder, chest and weapon cropping reads as a bust shot. The world body remains at sentry position and the existing boar is visible."
+    },
+    {
+      "captures": [
+        4,
+        5,
+        6
+      ],
+      "result": "Raised, level and lowered wing poses are distinct. The left bird faces left and the right bird faces right. The torso sizes are visually comparable across these captured poses."
+    },
+    {
+      "captures": [
+        7,
+        8,
+        9
+      ],
+      "result": "Human trap progression shows leaf-covered ground, intact then occupied net, followed by torn net and small brown leaf/debris clusters. The post-escape frame no longer shows the leaf-cover ground sheet."
+    },
+    {
+      "captures": [
+        10,
+        11
+      ],
+      "result": "Predator capture shows the occupied net over the ground leaf cover; the escape frame shows the player, torn net and small falling clusters around the net. No oversized new falling branch appears."
+    },
+    {
+      "captures": [
+        12,
+        13
+      ],
+      "result": "Hawkins reaction foliage consists of rooted fern clusters and overhead vines. Both campaign captures occur in the objectives after the canonical reach/attack transition."
+    }
+  ],
+  "blockingVisualDefectsObserved": [
+    "The 68/84/68 pixel debris clouds are too small to read clearly in captures 09 and 11. Parent requested a scale/origin adjustment to 180/210/160 pixels starting higher around the net. This run preserves the pre-adjustment behavior only."
+  ],
+  "limitations": [
+    "Static frames and targeted interactions do not establish film-frame-exact appearance or a full campaign approval.",
+    "The foliage pixel hash is unchanged during pause. Between active phases the camera completes its smoothing (world-aligned crop x 584 to 574), so a changed hash alone does not isolate fern rotation; event chronology and the separate unit tests also support this behavior.",
+    "Small debris clusters overlap the net and characters in these screenshots. Their presence, duration, pause and disappearance are additionally established by the read-only browser observations.",
+    "Mac razor detail remains visible during the existing H09 waiting/captured phase; this is inherited presentation, not an E change."
+  ],
+  "status": "historical-iteration-before-leaf-dispersal-readability-adjustment",
+  "acceptedAsFinalEvidence": false
+}

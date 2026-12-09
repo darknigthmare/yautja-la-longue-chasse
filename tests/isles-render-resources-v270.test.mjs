@@ -1,0 +1,351 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {build} from "esbuild";
+import * as THREE from "three";
+import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
+import {createIslesModelCacheV270, createIslesRenderResourcesV270} from "../app/game/isles/islesRenderResourcesV270.ts";
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+function deferred() { let resolve; const promise = new Promise(done => { resolve = done; }); return {promise, resolve}; }
+function disposals(resource) { let count = 0; resource.addEventListener("dispose", () => count++); return () => count; }
+function skinnedAsset(name = "skin", texture = new THREE.Texture()) {
+  const scene = new THREE.Group(), bone = new THREE.Bone(), geometry = new THREE.BoxGeometry(1, 2, 1);
+  bone.name = "root-bone";
+  const count = geometry.getAttribute("position").count, weights = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) weights[i * 4] = 1;
+  geometry.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(new Uint16Array(count * 4), 4));
+  geometry.setAttribute("skinWeight", new THREE.Float32BufferAttribute(weights, 4));
+  const material = new THREE.MeshStandardMaterial({map: texture}), mesh = new THREE.SkinnedMesh(geometry, material);
+  mesh.name = name; mesh.add(bone); mesh.bind(new THREE.Skeleton([bone])); mesh.skeleton.computeBoneTexture(); scene.add(mesh); scene.updateMatrixWorld(true);
+  return {scene, scenes: [scene], animations: [new THREE.AnimationClip("walk", 1, [new THREE.NumberKeyframeTrack(`${name}.position[x]`, [0, 1], [0, 0.1])])], mesh, geometry, material, texture};
+}
+function meshes(root) { const result = []; root.traverse(node => { if (node.isMesh) result.push(node); }); return result; }
+function graphResources(root) {
+  const objects = [], geometry = new Set(), materials = new Set();
+  root.traverse(node => { objects.push(node); if (node.geometry) geometry.add(node.geometry); if (node.material) for (const material of Array.isArray(node.material) ? node.material : [node.material]) materials.add(material); });
+  return [...objects, ...geometry, ...materials];
+}
+
+test("zone scopes release real instanced objects while all eight shared shapes survive until their final owner", () => {
+  const resources = createIslesRenderResourcesV270(), shared = resources.scope(), material = shared.material(new THREE.MeshLambertMaterial());
+  const shapes = [new THREE.CylinderGeometry(), new THREE.DodecahedronGeometry(), new THREE.DodecahedronGeometry(), new THREE.BoxGeometry(),
+    new THREE.BoxGeometry(), new THREE.CylinderGeometry(), new THREE.ConeGeometry(), new THREE.DodecahedronGeometry()];
+  shapes.forEach(shape => shared.own(shape, "geometry"));
+  const shapeCounts = shapes.map(disposals), materialCount = disposals(material);
+  const zones = [resources.scope(), resources.scope()], instances = zones.map(zone => shapes.map(shape => zone.tree(new THREE.InstancedMesh(shape, material, 3))));
+  const counts = instances.map(zone => zone.map(disposals));
+  zones[0].dispose(); zones[0].dispose();
+  assert.deepEqual(counts[0].map(count => count()), Array(8).fill(1)); assert.deepEqual(counts[1].map(count => count()), Array(8).fill(0));
+  assert.deepEqual(shapeCounts.map(count => count()), Array(8).fill(0)); assert.equal(materialCount(), 0);
+  zones[1].dispose(); assert.deepEqual(shapeCounts.map(count => count()), Array(8).fill(0));
+  resources.dispose(); resources.dispose();
+  assert.deepEqual(shapeCounts.map(count => count()), Array(8).fill(1)); assert.equal(materialCount(), 1);
+  assert.equal(resources.stats().resources, 0); assert.equal(resources.stats().scopes, 0);
+});
+
+test("skinned clones free private materials and bone textures without invalidating their sibling or cached template", async () => {
+  const resources = createIslesRenderResourcesV270(), template = skinnedAsset(), cache = createIslesModelCacheV270(async () => template, resources);
+  const geometryCount = disposals(template.geometry), textureCount = disposals(template.texture), templateMaterialCount = disposals(template.material), templateBoneCount = disposals(template.mesh.skeleton.boneTexture);
+  await cache.load("body");
+  const copies = [resources.scope(), resources.scope()].map(scope => {
+    const root = scope.tree(cloneSkinned(template.scene)), mesh = meshes(root)[0];
+    mesh.material = scope.material(mesh.material.clone()); mesh.skeleton.computeBoneTexture();
+    return {scope, mesh, materialCount: disposals(mesh.material), boneCount: disposals(mesh.skeleton.boneTexture)};
+  });
+  copies[0].scope.dispose(); copies[0].scope.dispose();
+  assert.equal(copies[0].materialCount(), 1); assert.equal(copies[0].boneCount(), 1); assert.equal(copies[0].mesh.skeleton.boneTexture, null);
+  assert.equal(copies[1].materialCount(), 0); assert.ok(copies[1].mesh.skeleton.boneTexture); assert.equal(geometryCount(), 0); assert.equal(textureCount(), 0);
+  cache.dispose(); assert.equal(templateBoneCount(), 1); assert.equal(templateMaterialCount(), 0, "remaining clone still retains its borrowed original material");
+  assert.equal(geometryCount(), 0); assert.equal(textureCount(), 0);
+  copies[1].scope.dispose(); resources.dispose();
+  assert.equal(copies[1].boneCount(), 1); assert.equal(copies[1].materialCount(), 1);
+  assert.equal(geometryCount(), 1); assert.equal(textureCount(), 1); assert.equal(templateMaterialCount(), 1); assert.equal(resources.stats().resources, 0);
+});
+
+test("texture maps and shader uniform arrays share one disposal despite repeated material references", () => {
+  const resources = createIslesRenderResourcesV270(), a = resources.scope(), b = resources.scope(), texture = new THREE.Texture(), count = disposals(texture);
+  const ordinary = a.material(new THREE.MeshStandardMaterial({map: texture, normalMap: texture}));
+  const shader = b.material(new THREE.ShaderMaterial({uniforms: {single: {value: texture}, list: {value: [texture, texture]}}}));
+  a.material(ordinary); b.material(shader); assert.equal(resources.stats().liveByKind.texture, 1);
+  a.dispose(); assert.equal(count(), 0); b.dispose(); assert.equal(count(), 1); resources.dispose(); assert.equal(count(), 1);
+});
+
+test("shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap", () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "ImageBitmap"), cached = THREE.Cache.enabled;
+  class Bitmap { closed = 0; close() { this.closed++; } }
+  Object.defineProperty(globalThis, "ImageBitmap", {configurable: true, value: Bitmap});
+  try {
+    THREE.Cache.enabled = false;
+    const resources = createIslesRenderResourcesV270(), a = resources.scope(), b = resources.scope(), bitmap = new Bitmap();
+    const first = a.texture(new THREE.Texture(bitmap)), second = b.texture(new THREE.Texture(bitmap));
+    const firstCount = disposals(first), secondCount = disposals(second);
+    a.dispose(); assert.equal(firstCount(), 1); assert.equal(secondCount(), 0); assert.equal(bitmap.closed, 0);
+    b.dispose(); resources.dispose(); a.texture(first); assert.equal(firstCount(), 1); assert.equal(secondCount(), 1); assert.equal(bitmap.closed, 1);
+    THREE.Cache.enabled = true;
+    const other = createIslesRenderResourcesV270(), cachedBitmap = new Bitmap(); other.scope().texture(new THREE.Texture(cachedBitmap)); other.dispose();
+    assert.equal(cachedBitmap.closed, 0);
+  } finally { THREE.Cache.enabled = cached; if (previous) Object.defineProperty(globalThis, "ImageBitmap", previous); else delete globalThis.ImageBitmap; }
+});
+
+test("a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity", async () => {
+  const resources = createIslesRenderResourcesV270(), job = deferred(), asset = skinnedAsset(); let loads = 0, attached = 0;
+  const cache = createIslesModelCacheV270(async () => { loads++; return job.promise; }, resources), old = resources.scope(), current = resources.scope();
+  const removed = cache.bind("body", undefined, old, () => { attached++; }); old.dispose();
+  const ready = cache.bind("body", undefined, current, model => { attached++; current.tree(cloneSkinned(model.scene)); });
+  job.resolve(asset); assert.equal(await removed, false); assert.equal(await ready, true); assert.equal(attached, 1); assert.equal(loads, 1);
+  resources.dispose(); cache.dispose(); assert.equal(resources.stats().resources, 0);
+});
+
+test("closing a model cache before its queued load starts launches no new loader", async () => {
+  const resources = createIslesRenderResourcesV270(); let loads = 0;
+  const cache = createIslesModelCacheV270(async () => { loads++; return skinnedAsset(); }, resources);
+  const pending = cache.bind("body", "run", resources.scope(), () => assert.fail("closed cache attached")); cache.dispose(); resources.dispose();
+  assert.equal(await pending, false); assert.equal(loads, 0);
+});
+
+test("late primary and run assets release every scene, texture and skeleton after scene closure", async () => {
+  const resources = createIslesRenderResourcesV270(), primary = deferred(), run = deferred(), texture = new THREE.Texture();
+  const bodyAsset = skinnedAsset("body", texture), runAsset = skinnedAsset("run", texture);
+  const extra = new THREE.Group(), extraMesh = new THREE.Mesh(bodyAsset.geometry, bodyAsset.material); extra.add(extraMesh); bodyAsset.scenes.push(extra);
+  const textureCount = disposals(texture), counts = [bodyAsset.geometry, bodyAsset.material, bodyAsset.mesh.skeleton.boneTexture, runAsset.geometry, runAsset.material, runAsset.mesh.skeleton.boneTexture, extraMesh].map(disposals);
+  const cache = createIslesModelCacheV270(url => url === "body" ? primary.promise : run.promise, resources);
+  const pending = cache.bind("body", "run", resources.scope(), () => assert.fail("closed scene attached")); await flush();
+  cache.dispose(); resources.dispose(); primary.resolve(bodyAsset); run.resolve(runAsset);
+  assert.equal(await pending, false); assert.equal(textureCount(), 1); assert.deepEqual(counts.map(count => count()), Array(counts.length).fill(1));
+  assert.equal(resources.stats().resources, 0); assert.equal(resources.stats().scopes, 0);
+});
+
+test("a rejected model keeps its fallback and is not fetched repeatedly in the same scene", async () => {
+  const resources = createIslesRenderResourcesV270(), entity = resources.scope(); let loads = 0;
+  const cache = createIslesModelCacheV270(async () => { loads++; throw Error("unavailable asset"); }, resources);
+  assert.equal(await cache.bind("missing", undefined, entity, () => assert.fail("failed asset attached")), false);
+  assert.equal(await cache.load("missing"), null); assert.equal(loads, 1); cache.dispose(); resources.dispose();
+});
+
+// Execute the production scene with real Three scene graphs, materials, geometry,
+// skeletons and render targets. Only the GPU renderer and network loader are stubs;
+// these Node checks do not claim a browser render, GPU memory reading or FPS result.
+const harnessKey = "isles-render-resources-v270-test", harness = {renderers: [], managers: [], mixers: [], load: async () => { throw Error("no model fixture"); }};
+class ObservedMixer extends THREE.AnimationMixer {
+  constructor(root) { super(root); harness.mixers.push(this); }
+}
+class RendererStub {
+  shadowMap = {}; info = {render: {calls: 0}}; width = 1; height = 1; ratio = 1; disposals = 0;
+  constructor() { harness.renderers.push(this); }
+  setClearColor() {}
+  setPixelRatio(value) { this.ratio = value; }
+  setSize(width, height) { this.width = width; this.height = height; }
+  getDrawingBufferSize(value) { return value.set(this.width * this.ratio, this.height * this.ratio); }
+  setRenderTarget() {}
+  render(scene, camera) { this.scene = scene; this.camera = camera; this.info.render.calls++; }
+  dispose() { this.disposals++; }
+}
+class LoaderStub {
+  constructor(manager) { harness.managers.push(manager); this.load = harness.load; }
+  loadAsync(url) { return this.load(url); }
+}
+globalThis[Symbol.for(harnessKey)] = {...THREE, AnimationMixer: ObservedMixer, WebGLRenderer: RendererStub, GLTFLoader: LoaderStub};
+const bundle = await build({stdin: {contents: 'export {createIslesSceneV1} from "./app/game/isles/islesSceneV1";', resolveDir: process.cwd(), loader: "ts"},
+  bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", plugins: [{name: "renderer-and-loader-only", setup(builder) {
+    builder.onResolve({filter: /^three$/}, () => ({path: "three", namespace: "real-three"}));
+    builder.onResolve({filter: /^three\/examples\/jsm\/loaders\/GLTFLoader\.js$/}, () => ({path: "GLTFLoader", namespace: "real-three"}));
+    builder.onLoad({filter: /.*/, namespace: "real-three"}, ({path}) => ({contents: `const runtime=globalThis[Symbol.for(${JSON.stringify(harnessKey)})];` +
+      (path === "GLTFLoader" ? "export const GLTFLoader=runtime.GLTFLoader;" : Object.keys(THREE).map(name => `export const ${name}=runtime.${name};`).join("\n")), loader: "js"}));
+  }}]});
+const {createIslesSceneV1} = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+delete globalThis[Symbol.for(harnessKey)];
+const camera = {pitchDegrees: 35, distance: 100, cutawayRadius: 2, cutawayMinDepth: 1, cutawayFeetMargin: 0.1};
+const map = {id: "resources", name: "resources", width: 160, depth: 32, tileMeters: 1, kinds: [], heights: new Float32Array(), markers: {},
+  sample(x) { const type = x % 8; return type === 0 ? {kind: "tree", height: 5} : type === 1 ? {kind: "bush", height: 1} : type === 2 ? {kind: "crate", height: 1} : {kind: "grass", height: 0.2, prop: ["car", "barrel", "tent", "rock-pile"][(type - 3) % 4]}; }};
+const entity = (id, kind, extra = {}) => ({id, kind, x: 16, y: 0, z: 16, facing: 0, ...extra});
+const state = (entities = [], x = 16) => ({target: {x, y: 0, z: 16}, feet: {x, y: 0, z: 16}, yaw: 0, zoomHalfHeight: 20, entities, thermal: false, seconds: 1});
+function fixture(options = {}, load) {
+  harness.load = load ?? (async () => { throw Error("no model fixture"); });
+  const scene = createIslesSceneV1({}, map, camera, {streamRadius: 0, ...options}), renderer = harness.renderers.at(-1), manager = harness.managers.at(-1);
+  scene.resize(320, 180, 1); scene.render(state()); return {scene, renderer, manager};
+}
+
+test("production zone streaming preserves the four unit prop buffers through repeated unload and reload", () => {
+  const {scene, renderer} = fixture(), first = renderer.scene.children.filter(node => node.isInstancedMesh);
+  assert.equal(first.length, 8, "trees, bushes, crates and each of the four prop shapes are represented");
+  const shapeCounts = new Map(first.map(mesh => [mesh.geometry, disposals(mesh.geometry)])), instanceCounts = first.map(disposals);
+  const terrain = renderer.scene.children.find(node => node.name.startsWith("zone-")), terrainCount = disposals(terrain.geometry);
+  const baseline = scene.stats().resources.resources;
+  for (let i = 0; i < 12; i++) { scene.render(state([], i % 2 ? 16 : 144)); assert.equal(scene.stats().zones, 1); assert.equal(scene.stats().resources.resources, baseline); }
+  assert.equal(terrainCount(), 1); assert.deepEqual(instanceCounts.map(count => count()), Array(8).fill(1));
+  assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(0));
+  assert.ok(renderer.scene.children.filter(node => node.isInstancedMesh).every(mesh => shapeCounts.has(mesh.geometry)));
+  scene.dispose(); scene.dispose(); assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(1));
+  assert.equal(scene.stats().resources.resources, 0); assert.equal(renderer.disposals, 1);
+});
+
+test("production removal releases every fallback kind and hidden originals only once", () => {
+  const {scene, renderer} = fixture(), baseline = scene.stats().resources.resources, fixed = new Set(renderer.scene.children);
+  const sharedLightCounts = new Map();
+  const kinds = ["npc", "animal", "vehicle", "decor", "human", "prey", "plane", "yautja", "projectile", "marker", "piece", "beacon"];
+  for (const kind of kinds) {
+    const actor = entity("actor", kind); scene.render(state([actor]));
+    const root = renderer.scene.children.find(node => !fixed.has(node)); assert.ok(root, kind);
+    const lights = root.getObjectByName("lights");
+    const lightMaterials = new Set(lights ? meshes(lights).flatMap(mesh => Array.isArray(mesh.material) ? mesh.material : [mesh.material]) : []);
+    for (const material of lightMaterials) if (!sharedLightCounts.has(material)) sharedLightCounts.set(material, disposals(material));
+    const counts = graphResources(root).filter(resource => !lightMaterials.has(resource)).map(disposals);
+    if (kind === "yautja") scene.render(state([{...actor, cloaked: true}]));
+    scene.render(state()); scene.render(state());
+    assert.ok(counts.every(count => count() === 1), `${kind}: object, geometry and original material disposal`);
+    assert.ok([...sharedLightCounts.values()].every(count => count() === 0), "night-light materials remain owned by the scene");
+    assert.equal(root.children.length, 0); assert.equal(scene.stats().resources.resources, baseline, kind);
+  }
+  scene.dispose(); scene.dispose(); assert.equal(scene.stats().resources.scopes, 0);
+  assert.ok([...sharedLightCounts.values()].every(count => count() === 1), "shared light materials are released exactly once at scene closure");
+});
+
+test("merged LOD rebuilds retain night shapes and pool textures until scene closure", () => {
+  const nightMap = {...map, width: 256, sample(x, z) {
+    if (x % 32 === 8 && z === 8) return {kind: "grass", height: 0, prop: "lamp"};
+    if (x % 32 === 16 && z === 16) return {kind: "pillar", height: 40};
+    if (x % 32 >= 2 && x % 32 <= 4 && z >= 2 && z <= 4) return {kind: "building", height: 12};
+    return map.sample(x, z);
+  }};
+  const scene = createIslesSceneV1({}, nightMap, camera, {streamRadius: 3}), renderer = harness.renderers.at(-1);
+  const frame = night => ({...state([], 112), night, nightFactor: night ? 1 : 0});
+  scene.resize(320, 180, 1); scene.render(frame(true));
+  const initial = scene.stats();
+  assert.ok(initial.lodZones > 0 && initial.nightLights > 0);
+  const nightMeshes = renderer.scene.children.filter(node => node.isMesh && node.material?.isMeshBasicMaterial);
+  assert.ok(nightMeshes.some(node => node.material.map?.isDataTexture), "the native pool texture is present");
+  const shared = new Set(nightMeshes.flatMap(mesh => [mesh.geometry, mesh.material, ...(mesh.material.map ? [mesh.material.map] : [])]));
+  const sharedCounts = [...shared].map(disposals);
+  const farCrown = renderer.scene.children.find(node => node.isInstancedMesh && node.geometry.type === "OctahedronGeometry" && node.material.isMeshLambertMaterial);
+  assert.ok(farCrown, "distant crowns use their retained low-detail geometry");
+  const farCount = disposals(farCrown.geometry);
+  const oldInstances = nightMeshes.filter(mesh => mesh.isInstancedMesh).map(disposals);
+  scene.render(frame(false)); assert.ok(nightMeshes.every(mesh => !mesh.visible), "day switches off the native night meshes");
+  scene.setLod(false); for (let i = 0; i < 3; i++) scene.render(frame(true));
+  assert.equal(scene.stats().lodZones, 0); assert.ok(scene.stats().loadedTriangles > initial.loadedTriangles);
+  assert.ok(oldInstances.some(count => count() === 1), "replaced zone instances are freed");
+  assert.ok(sharedCounts.every(count => count() === 0)); assert.equal(farCount(), 0);
+  scene.setLod(true); for (let i = 0; i < 3; i++) scene.render(frame(true));
+  assert.ok(scene.stats().lodZones > 0); assert.ok(scene.stats().nightLights > 0);
+  assert.ok(sharedCounts.every(count => count() === 0)); assert.equal(farCount(), 0);
+  scene.dispose(); scene.dispose();
+  assert.ok(sharedCounts.every(count => count() === 1)); assert.equal(farCount(), 1);
+  assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
+});
+
+test("merged helicopter tints, kits and headlights keep private and shared ownership distinct", async () => {
+  const asset = skinnedAsset("helicopter"), sharedGeometryCount = disposals(asset.geometry), sharedTextureCount = disposals(asset.texture);
+  let loads = 0;
+  const {scene, renderer} = fixture({models: {
+    "helicoptere-militaire": {url: "same-helicopter", length: 13, tint: "#4b5933", kit: "militaire"},
+    "helicoptere-argos": {url: "same-helicopter", length: 13, tint: "#384656", kit: "argos"},
+  }}, async () => { loads++; return asset; });
+  const army = entity("army", "vehicle", {model: "helicoptere-militaire"}), argos = entity("argos", "vehicle", {model: "helicoptere-argos"});
+  const frame = actors => ({...state(actors), night: true, nightFactor: 1});
+  scene.render(frame([army, argos])); await flush(); scene.render(frame([army, argos]));
+  assert.equal(loads, 1); assert.equal(scene.stats().modelsReady, 2);
+  const first = renderer.scene.children.find(root => root.getObjectByName("kit-militaire"));
+  const second = renderer.scene.children.find(root => root.getObjectByName("kit-argos"));
+  assert.ok(first && second); assert.equal(meshes(first.getObjectByName("kit-militaire")).length, 6);
+  const lightMaterials = new Set([first, second].flatMap(root => meshes(root.getObjectByName("lights")).flatMap(mesh => Array.isArray(mesh.material) ? mesh.material : [mesh.material])));
+  const sharedLightCounts = [...lightMaterials].map(disposals);
+  for (const [root, tint] of [[first, "#4b5933"], [second, "#384656"]]) {
+    assert.equal(root.getObjectByName("lights").visible, true);
+    const clone = meshes(root).find(mesh => mesh.isSkinnedMesh);
+    assert.notEqual(clone.material, asset.material);
+    const shader = {uniforms: {}, vertexShader: "#include <project_vertex>", fragmentShader: "void main() {\n#include <map_fragment>\n#include <tonemapping_fragment>\n}"};
+    clone.material.onBeforeCompile(shader, renderer);
+    assert.equal(shader.uniforms.uIslesTint.value.getHexString(), new THREE.Color(tint).getHexString());
+    assert.ok(shader.uniforms.uIslesVisionPalette, "tint retains the shared spectral pipeline");
+    assert.match(clone.material.customProgramCacheKey(), /-tint$/);
+  }
+  const privateCounts = graphResources(first).filter(resource => resource !== asset.geometry && !lightMaterials.has(resource)).map(disposals);
+  const survivorCounts = graphResources(second).filter(resource => resource !== asset.geometry && !lightMaterials.has(resource)).map(disposals);
+  scene.render(frame([argos]));
+  assert.ok(privateCounts.every(count => count() === 1), "departed model, kit and lamp geometry are released exactly once");
+  assert.ok(survivorCounts.every(count => count() === 0), "another active helicopter keeps its private resources");
+  assert.ok(sharedLightCounts.every(count => count() === 0)); assert.equal(sharedGeometryCount(), 0); assert.equal(sharedTextureCount(), 0);
+  scene.dispose(); scene.dispose();
+  assert.ok(privateCounts.every(count => count() === 1)); assert.ok(survivorCounts.every(count => count() === 1));
+  assert.ok(sharedLightCounts.every(count => count() === 1)); assert.equal(sharedGeometryCount(), 1); assert.equal(sharedTextureCount(), 1);
+  assert.equal(scene.stats().resources.resources, 0); assert.equal(scene.stats().resources.scopes, 0);
+});
+
+test("production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment", async () => {
+  const body = deferred(), run = deferred(), asset = skinnedAsset("body"), running = skinnedAsset("body"); let calls = 0;
+  asset.mesh.material = [asset.material, asset.material.clone()]; running.animations[0].name = "run";
+  const {scene, renderer} = fixture({models: {actor: {url: "body", runUrl: "run"}}}, url => { calls++; return url === "body" ? body.promise : run.promise; });
+  const fixed = new Set(renderer.scene.children), old = entity("old", "npc", {model: "actor"});
+  scene.render(state([old])); const abandoned = renderer.scene.children.find(node => !fixed.has(node)); await flush();
+  scene.render(state()); scene.render(state([entity("current", "npc", {model: "actor"})]));
+  body.resolve(asset); await flush(); assert.equal(scene.stats().modelsReady, 0, "run decoder is still pending"); run.resolve(running); await flush();
+  assert.equal(calls, 2); assert.equal(scene.stats().modelsReady, 1); assert.equal(abandoned.children.length, 0);
+  const current = renderer.scene.children.find(node => !fixed.has(node)), clone = meshes(current).find(mesh => mesh.isSkinnedMesh);
+  assert.ok(clone); assert.notEqual(clone.skeleton, asset.mesh.skeleton); assert.ok(Array.isArray(clone.material));
+  assert.ok(clone.material.every((material, index) => material !== asset.mesh.material[index]));
+  const mixer = harness.mixers.at(-1); assert.equal(mixer.stats.actions.inUse, 2); assert.ok(mixer.stats.bindings.inUse > 0);
+  clone.skeleton.computeBoneTexture(); const boneCount = disposals(clone.skeleton.boneTexture), materialCounts = clone.material.map(disposals), sharedGeometryCount = disposals(asset.geometry), textureCount = disposals(asset.texture);
+  scene.render(state()); assert.deepEqual(materialCounts.map(count => count()), [1, 1]); assert.equal(boneCount(), 1); assert.equal(sharedGeometryCount(), 0); assert.equal(textureCount(), 0);
+  assert.equal(mixer.stats.actions.inUse, 0); assert.equal(mixer.stats.actions.total, 0); assert.equal(mixer.stats.bindings.inUse, 0); assert.equal(mixer.stats.bindings.total, 0);
+  scene.dispose(); assert.equal(sharedGeometryCount(), 1); assert.equal(textureCount(), 1); assert.equal(scene.stats().resources.resources, 0);
+});
+
+test("production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes", async () => {
+  const body = deferred(), run = deferred(), asset = skinnedAsset("body"), running = skinnedAsset("run");
+  const {scene, renderer, manager} = fixture({models: {actor: {url: "body", runUrl: "run"}}}, url => url === "body" ? body.promise : run.promise);
+  scene.render(state([entity("npc", "npc", {model: "actor"})])); await flush();
+  const sun = renderer.scene.children.find(node => node.isDirectionalLight), shadowMap = new THREE.WebGLRenderTarget(4, 4), shadowPass = new THREE.WebGLRenderTarget(4, 4);
+  sun.shadow.map = shadowMap; sun.shadow.mapPass = shadowPass;
+  const shadowCount = disposals(shadowMap), passCount = disposals(shadowPass), geometryCount = disposals(asset.geometry), textureCount = disposals(asset.texture), boneCount = disposals(running.mesh.skeleton.boneTexture);
+  const privateSignal = manager.abortController.signal, globalSignal = THREE.DefaultLoadingManager.abortController.signal, renderCalls = renderer.info.render.calls;
+  scene.dispose(); scene.dispose(); assert.equal(privateSignal.aborted, true); assert.equal(globalSignal.aborted, false);
+  assert.equal(shadowCount(), 1); assert.equal(passCount(), 1); assert.equal(renderer.disposals, 1); assert.equal(scene.stats().resources.closed, true); assert.equal(scene.stats().resources.resources, 0);
+  body.resolve(asset); run.resolve(running); await flush();
+  assert.equal(geometryCount(), 1); assert.equal(textureCount(), 1); assert.equal(boneCount(), 1); assert.equal(scene.stats().modelsReady, 0); assert.equal(scene.stats().resources.resources, 0);
+  scene.render(state([entity("late", "human")])); scene.resize(500, 300, 2); scene.dispose();
+  assert.equal(renderer.info.render.calls, renderCalls); assert.equal(renderer.width, 320); assert.equal(renderer.disposals, 1);
+});
+
+test("production native attachments release remote canvases while retaining the reusable local hunter texture", async () => {
+  const painters = [], painter = () => { const p = {canvas: {width: 384, height: 512}, footAnchor: {x: 0.5, y: 0.94}, missingAssets: [], disposed: 0, render() {}, dispose() { this.disposed++; }}; painters.push(p); return p; };
+  const {scene, renderer} = fixture({loadHunterRenderer: async () => painter()});
+  const me = entity("me", "yautja"), peer = entity("remote:p1", "yautja", {hunterKit: {}, hunterKitKey: "one"});
+  scene.render(state([me, peer])); await flush(); scene.render(state([me, peer]));
+  const nativePlanes = []; renderer.scene.traverse(node => { if (node.name === "native-modular-hunter") nativePlanes.push(node); });
+  assert.equal(nativePlanes.length, 2); const localTexture = nativePlanes[0].material.map, remoteTexture = nativePlanes[1].material.map;
+  const localCount = disposals(localTexture), remoteCount = disposals(remoteTexture), planeCounts = nativePlanes.flatMap(plane => [disposals(plane.geometry), disposals(plane.material)]);
+  scene.render(state()); assert.equal(localCount(), 0); assert.equal(remoteCount(), 1); assert.ok(planeCounts.every(count => count() === 1));
+  assert.equal(painters[0].disposed, 0); assert.equal(painters[1].disposed, 1);
+  scene.render(state([me])); const newPlane = renderer.scene.children.flatMap(root => meshes(root)).find(mesh => mesh.name === "native-modular-hunter");
+  assert.equal(newPlane.material.map, localTexture); scene.dispose(); scene.dispose();
+  assert.equal(localCount(), 1); assert.equal(remoteCount(), 1); assert.ok(painters.every(p => p.disposed === 1)); assert.equal(scene.stats().resources.resources, 0);
+});
+
+test("production native painter completing after scene closure is disposed without attaching", async () => {
+  const late = deferred(); let releases = 0;
+  const {scene} = fixture({loadHunterRenderer: () => late.promise}); scene.dispose();
+  late.resolve({dispose() { releases++; }, canvas: {}, missingAssets: []}); await flush();
+  assert.equal(releases, 1); assert.equal(scene.stats().hunterReady, false); assert.equal(scene.stats().resources.resources, 0);
+});
+
+test("native optical emission owns separate actor textures and releases them across detach, reattach and exit", async () => {
+  const painters=[];
+  const painter=()=>{const p={canvas:{width:384,height:512},maskOpticsCanvas:{width:384,height:512},maskOpticsIntensity:.4,
+    footAnchor:{x:.5,y:.94},missingAssets:[],disposed:0,render(){},dispose(){this.disposed++;}};painters.push(p);return p;};
+  const {scene,renderer}=fixture({loadHunterRenderer:async()=>painter()});
+  const frame={seconds:1,pose:'idle'},me=entity('me','yautja',{hunterFrame:frame,cloaked:true}),peer=entity('remote:optical','yautja',{hunterKit:{},hunterKitKey:'one',hunterFrame:frame,cloaked:true});
+  scene.render(state([me,peer]));await flush();scene.render(state([me,peer]));
+  const planes=[];renderer.scene.traverse(node=>{if(node.name==='native-modular-hunter')planes.push(node);});assert.equal(planes.length,2);
+  const shaders=planes.map(plane=>{const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'void main() {\n#include <tonemapping_fragment>\n}'};plane.material.onBeforeCompile(shader,renderer);return shader;});
+  const local=shaders[0].uniforms.uIslesOptics.value,remote=shaders[1].uniforms.uIslesOptics.value;
+  assert.ok(local.isTexture&&remote.isTexture);assert.notEqual(local,remote);assert.notEqual(local,planes[0].material.map);
+  assert.equal(local.image,painters[0].maskOpticsCanvas);assert.equal(remote.image,painters[1].maskOpticsCanvas);
+  assert.ok(shaders.every(shader=>shader.uniforms.uIslesOpticsEnabled.value===1));
+  const localCount=disposals(local),remoteCount=disposals(remote);
+  scene.render(state());assert.equal(localCount(),0);assert.equal(remoteCount(),1);
+  scene.render(state([me]));const replacement=renderer.scene.children.flatMap(root=>meshes(root)).find(mesh=>mesh.name==='native-modular-hunter');
+  const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <tonemapping_fragment>'};replacement.material.onBeforeCompile(shader,renderer);
+  assert.equal(shader.uniforms.uIslesOptics.value,local);
+  scene.dispose();scene.dispose();assert.equal(localCount(),1);assert.equal(remoteCount(),1);assert.equal(scene.stats().resources.resources,0);
+  assert.ok(painters.every(p=>p.disposed===1));
+});

@@ -1,0 +1,422 @@
+{
+  "status": "PASS",
+  "createdAt": "2026-12-09T08:02:21.392Z",
+  "checks": [
+    {
+      "name": "normal",
+      "status": "PASS"
+    },
+    {
+      "name": "thermal",
+      "status": "PASS"
+    },
+    {
+      "name": "electro",
+      "status": "PASS"
+    },
+    {
+      "name": "predtech",
+      "status": "PASS"
+    }
+  ],
+  "sources": {
+    "tests/browser/medicomp-vision-v275.fixture.ts": "08cdc499195ec0b41a89971477624c73a785e359e20d70e6b808ed158a910daa",
+    "app/game/systems/medicompPresentationV270.ts": "52e504b973afefd657cf1edd245dc9954fd619019a4628e16e4c98d78f7c2268",
+    "app/game/hunterVisionV269.ts": "3686b9bf29cbca97d01a9794588497b5edbefc7591e3f31990322aad74469dde",
+    "app/game/visionCanvas.ts": "01cf807c3af3478bc6c0936662651b19d3fc66327363b57aa5cae1b8f8a04b7e",
+    "app/game/visionMaterials.ts": "443a1406e21df541e5af6111f68e7900afde84e5a92d6efcd3c154ca3dde1bc6",
+    "app/game/systems/canopyGripPresentationV112.ts": "b4970ee573f97020df36173b3047040e8a2382c950070e68d97ae8fe57bfe061",
+    "app/game/hunterRig.ts": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74"
+  },
+  "bundleSha256": "c988c4f5490d9fd2a2318ba80da9a81daef69a7a4b9da77c061ae1192da120fc",
+  "missingResources": [],
+  "errors": [],
+  "scope": "Isolated native medical prop draw with the production rig solver and Canvas spectral adapter, no actor art or gameplay progression. Authored game signatures; no film-fidelity certification.",
+  "evidence": [
+    {
+      "mode": "normal",
+      "inheritedHunterHash": "4fe710ac69c7f136b6e6914bee5efe78c0a3cdeb30def9faa1b5d9c0e7de232d",
+      "inheritedTerrainHash": "4fe710ac69c7f136b6e6914bee5efe78c0a3cdeb30def9faa1b5d9c0e7de232d",
+      "noBloodHash": "52170f75f0b56693cc2c11c8bbc1fb1707a68dc89f704c98ecf64220a780faec",
+      "before": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "samples": {
+        "kit": {
+          "actual": [
+            24,
+            34,
+            27,
+            232
+          ],
+          "expected": [
+            25,
+            34,
+            28
+          ],
+          "expectedAlpha": 0.9099999999999999
+        },
+        "tool": {
+          "actual": [
+            85,
+            91,
+            71,
+            179
+          ],
+          "expected": [
+            85,
+            91,
+            71
+          ],
+          "expectedAlpha": 0.7
+        }
+      },
+      "changedPixelsWithoutBlood": 708,
+      "changedBoundsWithoutBlood": {
+        "left": 267,
+        "right": 294,
+        "top": 172,
+        "bottom": 203
+      },
+      "woundScreen": [
+        280,
+        188
+      ]
+    },
+    {
+      "mode": "thermal",
+      "inheritedHunterHash": "ebab326a548138a6a3418fe9b2518ede5a773e0e3f5ad12a2301466b3a15e19a",
+      "inheritedTerrainHash": "ebab326a548138a6a3418fe9b2518ede5a773e0e3f5ad12a2301466b3a15e19a",
+      "noBloodHash": "b3d82143abde8c1dfc4b23bd8d32f55b2013f6e4856563659c7526e98c6656f1",
+      "before": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "samples": {
+        "kit": {
+          "actual": [
+            15,
+            48,
+            148,
+            232
+          ],
+          "expected": [
+            16,
+            49,
+            148
+          ],
+          "expectedAlpha": 0.9099999999999999
+        },
+        "tool": {
+          "actual": [
+            16,
+            47,
+            145,
+            179
+          ],
+          "expected": [
+            16,
+            47,
+            145
+          ],
+          "expectedAlpha": 0.7
+        }
+      },
+      "changedPixelsWithoutBlood": 708,
+      "changedBoundsWithoutBlood": {
+        "left": 267,
+        "right": 294,
+        "top": 172,
+        "bottom": 203
+      },
+      "woundScreen": [
+        280,
+        188
+      ]
+    },
+    {
+      "mode": "electro",
+      "inheritedHunterHash": "4c6a25ae14b26cc3aa41ef4bc2d421c5f06efd426b1b8a52a4e94a8377b4d1d0",
+      "inheritedTerrainHash": "4c6a25ae14b26cc3aa41ef4bc2d421c5f06efd426b1b8a52a4e94a8377b4d1d0",
+      "noBloodHash": "c0067a7aa020598e401306576c8c90e0dc820a41334eb95a68ebf21e5e3589d1",
+      "before": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "samples": {
+        "kit": {
+          "actual": [
+            33,
+            11,
+            19,
+            232
+          ],
+          "expected": [
+            34,
+            11,
+            18
+          ],
+          "expectedAlpha": 0.9099999999999999
+        },
+        "tool": {
+          "actual": [
+            48,
+            14,
+            23,
+            179
+          ],
+          "expected": [
+            49,
+            14,
+            23
+          ],
+          "expectedAlpha": 0.7
+        }
+      },
+      "changedPixelsWithoutBlood": 707,
+      "changedBoundsWithoutBlood": {
+        "left": 267,
+        "right": 294,
+        "top": 172,
+        "bottom": 203
+      },
+      "woundScreen": [
+        280,
+        188
+      ]
+    },
+    {
+      "mode": "predtech",
+      "inheritedHunterHash": "880dfc45a9f7c55adac12269a03540ed43f47bb4a526a27471d88f7d22dab0d9",
+      "inheritedTerrainHash": "880dfc45a9f7c55adac12269a03540ed43f47bb4a526a27471d88f7d22dab0d9",
+      "noBloodHash": "ce4121d5a3ae5661a649edbf1aa7ad0fd73ff0d794331e33010c1b2ab4473291",
+      "before": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "alpha": 0.7,
+        "fill": "#123456",
+        "stroke": "#654321",
+        "width": 3,
+        "matrix": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          -84.88882446289062,
+          -364.78472900390625,
+          0,
+          1
+        ]
+      },
+      "samples": {
+        "kit": {
+          "actual": [
+            46,
+            68,
+            46,
+            232
+          ],
+          "expected": [
+            46,
+            69,
+            47
+          ],
+          "expectedAlpha": 0.9099999999999999
+        },
+        "tool": {
+          "actual": [
+            84,
+            120,
+            81,
+            179
+          ],
+          "expected": [
+            84,
+            119,
+            81
+          ],
+          "expectedAlpha": 0.7
+        }
+      },
+      "changedPixelsWithoutBlood": 707,
+      "changedBoundsWithoutBlood": {
+        "left": 267,
+        "right": 294,
+        "top": 172,
+        "bottom": 203
+      },
+      "woundScreen": [
+        280,
+        188
+      ]
+    }
+  ],
+  "image": {
+    "file": "medicomp-materials-four-visions.png",
+    "sha256": "fd4b97877948d05e798f6f1ac576bf8eb5c2b196f086e6802ee19cdff739500b"
+  },
+  "sourceChangesDuringRun": []
+}

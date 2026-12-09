@@ -1,0 +1,1051 @@
+{
+  "subjectId": "series03-bronze-engraved",
+  "date": "2026-12-07",
+  "command": "python scripts/build-user-variants-series03.py --only series03-bronze-engraved --no-aggregate",
+  "exportStatus": "passed",
+  "cataloguesModifiedByCommand": false,
+  "layoutSha256": "e12196e8b24c6862291d7252a41798088183c6d8013d2a7e284ba110e46f039b",
+  "compiledSha256": "5d0a6dcecf5a063ab2694ab47a5ce14137cce0feb9fd7eed8cd2c80ff488b371",
+  "ownBodyParts": 15,
+  "ownGearParts": 0,
+  "ownWeapons": 0,
+  "defaultPartIdsCount": 29,
+  "bodySize": [
+    760,
+    1512
+  ],
+  "bodySha256": "cbc6045a5005fcec5d7a578cb0049b19933b34c045fe632e0e9cc1a82567a49f",
+  "bodyReconstructionMaxRGBAError": 0,
+  "bodyUniformScale": 0.2261904761904762,
+  "bodySegments": [
+    {
+      "slot": "head",
+      "bone": "head",
+      "sourceCropXYWH": [
+        393,
+        12,
+        238,
+        311
+      ],
+      "bodyLocalCropXYWH": [
+        262,
+        0,
+        238,
+        311
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 101.30952,
+        "y": 24.0,
+        "width": 53.83333,
+        "height": 70.34524
+      },
+      "ratioError": 6.810690800218566e-08,
+      "sha256": "75e7f428f392a699bfe6b31f653eae9ab422d9f5f3a7e8ed62542598f1f079f0"
+    },
+    {
+      "slot": "torso",
+      "bone": "torso",
+      "sourceCropXYWH": [
+        287,
+        247,
+        449,
+        521
+      ],
+      "bodyLocalCropXYWH": [
+        156,
+        235,
+        449,
+        521
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 77.33333,
+        "y": 77.15476,
+        "width": 101.55952,
+        "height": 117.84524
+      },
+      "ratioError": 4.625605298791413e-08,
+      "sha256": "e82d03d22629eac9ebc2f00bdd10c1572cb7bd2528167b483205dcc40ffa0161"
+    },
+    {
+      "slot": "pelvis",
+      "bone": "pelvis",
+      "sourceCropXYWH": [
+        344,
+        594,
+        334,
+        410
+      ],
+      "bodyLocalCropXYWH": [
+        213,
+        582,
+        334,
+        410
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 90.22619,
+        "y": 155.64286,
+        "width": 75.54762,
+        "height": 92.7381
+      },
+      "ratioError": 3.15601599298887e-08,
+      "sha256": "5e3a2e4860bf1454d09cb04a1b182e5017249ac340379545a7f3020f3d6b83e6"
+    },
+    {
+      "slot": "upper-arm-back",
+      "bone": "armBackUpper",
+      "sourceCropXYWH": [
+        208,
+        304,
+        193,
+        310
+      ],
+      "bodyLocalCropXYWH": [
+        77,
+        292,
+        193,
+        310
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 59.46429,
+        "y": 90.04762,
+        "width": 43.65476,
+        "height": 70.11905
+      },
+      "ratioError": 4.8304943822685686e-08,
+      "sha256": "22099c9ead4070bbe1af757df8be7703e63f630fadef0c7118fc0988e55d8c62"
+    },
+    {
+      "slot": "upper-arm-front",
+      "bone": "armFrontUpper",
+      "sourceCropXYWH": [
+        622,
+        305,
+        189,
+        309
+      ],
+      "bodyLocalCropXYWH": [
+        491,
+        293,
+        189,
+        309
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 153.10714,
+        "y": 90.27381,
+        "width": 42.75,
+        "height": 69.89286
+      },
+      "ratioError": 2.5003595638395382e-08,
+      "sha256": "336681ac5213d618f61f94a1288895953b3b9b6a500db04aafe7dc59bd8cb976"
+    },
+    {
+      "slot": "forearm-back",
+      "bone": "armBackLower",
+      "sourceCropXYWH": [
+        148,
+        515,
+        161,
+        288
+      ],
+      "bodyLocalCropXYWH": [
+        17,
+        503,
+        161,
+        288
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 45.89286,
+        "y": 137.77381,
+        "width": 36.41667,
+        "height": 65.14286
+      },
+      "ratioError": 2.665082732278279e-08,
+      "sha256": "af969bb58c38312573d1dfcd12ee669e7314c6bac54be8e25d023e947804298f"
+    },
+    {
+      "slot": "forearm-front",
+      "bone": "armFrontLower",
+      "sourceCropXYWH": [
+        708,
+        515,
+        166,
+        288
+      ],
+      "bodyLocalCropXYWH": [
+        577,
+        503,
+        166,
+        288
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 172.55952,
+        "y": 137.77381,
+        "width": 37.54762,
+        "height": 65.14286
+      },
+      "ratioError": 1.0660330840295273e-08,
+      "sha256": "97470c0be88fe961629e562238e41ad1127fd4e62faafd1e1861694d9b3c0231"
+    },
+    {
+      "slot": "hand-back",
+      "bone": "handBack",
+      "sourceCropXYWH": [
+        131,
+        734,
+        124,
+        203
+      ],
+      "bodyLocalCropXYWH": [
+        0,
+        722,
+        124,
+        203
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 42.04762,
+        "y": 187.30952,
+        "width": 28.04762,
+        "height": 45.91667
+      },
+      "ratioError": 2.360240514143186e-08,
+      "sha256": "e7bc7490015d666081c5ace16d22d82611405688c31a7776d0e585cc5ba6a063"
+    },
+    {
+      "slot": "hand-front",
+      "bone": "handFront",
+      "sourceCropXYWH": [
+        771,
+        734,
+        120,
+        200
+      ],
+      "bodyLocalCropXYWH": [
+        640,
+        722,
+        120,
+        200
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 186.80952,
+        "y": 187.30952,
+        "width": 27.14286,
+        "height": 45.2381
+      },
+      "ratioError": 0.0,
+      "sha256": "72310ba3be4b55c9679ef2b44e99a6e723326efa8ea720477e32815f03bf18de"
+    },
+    {
+      "slot": "thigh-back",
+      "bone": "legBackUpper",
+      "sourceCropXYWH": [
+        309,
+        696,
+        141,
+        436
+      ],
+      "bodyLocalCropXYWH": [
+        178,
+        684,
+        141,
+        436
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 82.30952,
+        "y": 178.71429,
+        "width": 31.89286,
+        "height": 98.61905
+      },
+      "ratioError": 2.1163821417591322e-08,
+      "sha256": "f6aa485331b6786c7ab3204945606e3408ca36ebd6a52071eeaa68406b73f88a"
+    },
+    {
+      "slot": "thigh-front",
+      "bone": "legFrontUpper",
+      "sourceCropXYWH": [
+        572,
+        696,
+        139,
+        436
+      ],
+      "bodyLocalCropXYWH": [
+        441,
+        684,
+        139,
+        436
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 141.79762,
+        "y": 178.71429,
+        "width": 31.44048,
+        "height": 98.61905
+      },
+      "ratioError": 3.093173905899249e-08,
+      "sha256": "3f92bbb6c8e627d75fc82e97addc506af4f35c59bf47c4fc3473b7794e35fc32"
+    },
+    {
+      "slot": "shin-back",
+      "bone": "legBackLower",
+      "sourceCropXYWH": [
+        280,
+        1010,
+        146,
+        450
+      ],
+      "bodyLocalCropXYWH": [
+        149,
+        998,
+        146,
+        450
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 75.75,
+        "y": 249.7381,
+        "width": 33.02381,
+        "height": 101.78571
+      },
+      "ratioError": 1.8339182061843928e-08,
+      "sha256": "99026c3b18662a0dd2c186866b39c9ddd523f92622427db1b65a1ef2cb275e4a"
+    },
+    {
+      "slot": "shin-front",
+      "bone": "legFrontLower",
+      "sourceCropXYWH": [
+        591,
+        1010,
+        148,
+        450
+      ],
+      "bodyLocalCropXYWH": [
+        460,
+        998,
+        148,
+        450
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 146.09524,
+        "y": 249.7381,
+        "width": 33.47619,
+        "height": 101.78571
+      },
+      "ratioError": 9.169591086433115e-09,
+      "sha256": "e2cb856559c0dc2e6b2942a55de8792431c68968626c2b39184308bc22d23543"
+    },
+    {
+      "slot": "foot-back",
+      "bone": "footBack",
+      "sourceCropXYWH": [
+        227,
+        1377,
+        158,
+        147
+      ],
+      "bodyLocalCropXYWH": [
+        96,
+        1365,
+        158,
+        147
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 63.7619,
+        "y": 332.75,
+        "width": 35.7381,
+        "height": 33.25
+      },
+      "ratioError": 1.4321518082560658e-07,
+      "sha256": "e0795750e7c8ce8aa291a781fcb70680a7cde769d5fef644370f8e39c7f17fdd"
+    },
+    {
+      "slot": "foot-front",
+      "bone": "footFront",
+      "sourceCropXYWH": [
+        640,
+        1377,
+        156,
+        147
+      ],
+      "bodyLocalCropXYWH": [
+        509,
+        1365,
+        156,
+        147
+      ],
+      "sourceMaskRequired": true,
+      "placement": {
+        "x": 157.17857,
+        "y": 332.75,
+        "width": 35.28571,
+        "height": 33.25
+      },
+      "ratioError": 1.2889366285406822e-07,
+      "sha256": "87d1c87422ff8f4aac73a83b393175180bc32c26969f9b40d90f8b36cbf77d09"
+    }
+  ],
+  "gearRatioChecks": [],
+  "weapons": [],
+  "fullPreview": {
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "b50f8c4ab7bac5913b5485245b43c33e2e88856515bae842eb0af0baaf4f3df4",
+    "alphaBounds": [
+      155,
+      43,
+      872,
+      1464
+    ],
+    "nontransparentCanvasEdgePixels": 0,
+    "weaponsIncluded": "carried-collection-cannon-only"
+  },
+  "sourceBindPoints": {
+    "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+    "bodyCanvasSize": [
+      760,
+      1512
+    ],
+    "alphaBoundsWithinBody": [
+      0,
+      0,
+      760,
+      1512
+    ],
+    "normalizedPoints": {
+      "root": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "pelvis": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "torso": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "head": {
+        "x": 0.5,
+        "y": 0.192460317
+      },
+      "armBackUpper": {
+        "x": 0.28,
+        "y": 0.23
+      },
+      "armBackLower": {
+        "x": 0.17,
+        "y": 0.365
+      },
+      "handBack": {
+        "x": 0.08,
+        "y": 0.5
+      },
+      "armFrontUpper": {
+        "x": 0.72,
+        "y": 0.23
+      },
+      "armFrontLower": {
+        "x": 0.83,
+        "y": 0.365
+      },
+      "handFront": {
+        "x": 0.92,
+        "y": 0.5
+      },
+      "legBackUpper": {
+        "x": 0.38,
+        "y": 0.5
+      },
+      "legBackLower": {
+        "x": 0.3,
+        "y": 0.7
+      },
+      "footBack": {
+        "x": 0.26,
+        "y": 0.93
+      },
+      "legFrontUpper": {
+        "x": 0.62,
+        "y": 0.5
+      },
+      "legFrontLower": {
+        "x": 0.7,
+        "y": 0.7
+      },
+      "footFront": {
+        "x": 0.74,
+        "y": 0.93
+      }
+    },
+    "sourcePixelPoints": {
+      "root": {
+        "x": 380.0,
+        "y": 1512.0
+      },
+      "pelvis": {
+        "x": 380.0,
+        "y": 680.4
+      },
+      "torso": {
+        "x": 380.0,
+        "y": 680.4
+      },
+      "head": {
+        "x": 380.0,
+        "y": 290.99999930399997
+      },
+      "armBackUpper": {
+        "x": 212.8,
+        "y": 347.76
+      },
+      "armBackLower": {
+        "x": 129.20000000000002,
+        "y": 551.88
+      },
+      "handBack": {
+        "x": 60.800000000000004,
+        "y": 756.0
+      },
+      "armFrontUpper": {
+        "x": 547.1999999999999,
+        "y": 347.76
+      },
+      "armFrontLower": {
+        "x": 630.8,
+        "y": 551.88
+      },
+      "handFront": {
+        "x": 699.2,
+        "y": 756.0
+      },
+      "legBackUpper": {
+        "x": 288.8,
+        "y": 756.0
+      },
+      "legBackLower": {
+        "x": 228.0,
+        "y": 1058.3999999999999
+      },
+      "footBack": {
+        "x": 197.6,
+        "y": 1406.16
+      },
+      "legFrontUpper": {
+        "x": 471.2,
+        "y": 756.0
+      },
+      "legFrontLower": {
+        "x": 532.0,
+        "y": 1058.3999999999999
+      },
+      "footFront": {
+        "x": 562.4,
+        "y": 1406.16
+      }
+    },
+    "rigPoints": {
+      "root": {
+        "x": 128.0,
+        "y": 366.0
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 89.82143
+      },
+      "armBackUpper": {
+        "x": 90.18095,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 71.27143,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 55.8,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 165.81905,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 184.72857,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 200.2,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 107.37143,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 93.61905,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 86.74286,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 148.62857,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 162.38095,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 169.25714,
+        "y": 342.06
+      }
+    },
+    "usedForOpaqueJointCaps": true
+  },
+  "sourceJointCapRadii": {
+    "coordinateSpace": "fraction-of-extracted-body-canvas-width",
+    "widthFractions": {
+      "head": 0.025
+    },
+    "sourcePixelRadii": {
+      "head": 19.0
+    },
+    "opaqueSourcePixelsOnly": true
+  },
+  "linkedEquipment": {
+    "collectionId": "series03-bronze-engraved-equipment",
+    "compiledPath": "production/user-variants-series03/accessory-compiled/series03-bronze-engraved-equipment.json",
+    "compiledSha256": "b3784a09e460b9b2a3d6c54a1f0f112ed3a4842d5f31feee6aa2fb4849709272",
+    "excludedSlots": [],
+    "defaultPartIds": [
+      "series03-bronze-engraved-equipment-mask",
+      "series03-bronze-engraved-equipment-dreads",
+      "series03-bronze-engraved-equipment-chest",
+      "series03-bronze-engraved-equipment-backpack",
+      "series03-bronze-engraved-equipment-shoulder-back",
+      "series03-bronze-engraved-equipment-shoulder-front",
+      "series03-bronze-engraved-equipment-gauntlet-back",
+      "series03-bronze-engraved-equipment-gauntlet-front",
+      "series03-bronze-engraved-equipment-belt",
+      "series03-bronze-engraved-equipment-loincloth",
+      "series03-bronze-engraved-equipment-thigh-armor-back",
+      "series03-bronze-engraved-equipment-thigh-armor-front",
+      "series03-bronze-engraved-equipment-greave-back",
+      "series03-bronze-engraved-equipment-greave-front"
+    ],
+    "partAnchors": {
+      "series03-bronze-engraved-equipment-backpack": "armFrontUpper"
+    },
+    "previewPlacements": [
+      {
+        "partId": "series03-bronze-engraved-equipment-mask",
+        "bone": "head",
+        "sourceBindPoint": [
+          133,
+          95
+        ],
+        "targetBindPoint": [
+          128.0,
+          89.82143
+        ],
+        "placement": {
+          "x": 90.90134,
+          "y": 10.821430000000007,
+          "width": 74.19732,
+          "height": 87.0
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-dreads",
+        "bone": "head",
+        "sourceBindPoint": [
+          133,
+          95
+        ],
+        "targetBindPoint": [
+          128.0,
+          89.82143
+        ],
+        "placement": {
+          "x": 74.0,
+          "y": 12.821430000000007,
+          "width": 108.0,
+          "height": 117.6
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-chest",
+        "bone": "torso",
+        "sourceBindPoint": [
+          127,
+          199
+        ],
+        "targetBindPoint": [
+          128.0,
+          177.9
+        ],
+        "placement": {
+          "x": 83.0,
+          "y": 81.54234000000001,
+          "width": 90.0,
+          "height": 86.71533
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-backpack",
+        "bone": "torso",
+        "sourceBindPoint": [
+          161,
+          126
+        ],
+        "targetBindPoint": [
+          165.81905,
+          102.66
+        ],
+        "placement": {
+          "x": 146.1496,
+          "y": 44.15451,
+          "width": 54.63736,
+          "height": 66.48352
+        },
+        "attachmentBone": "armFrontUpper"
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-shoulder-back",
+        "bone": "armBackUpper",
+        "sourceBindPoint": [
+          88,
+          114
+        ],
+        "targetBindPoint": [
+          90.18095,
+          102.66
+        ],
+        "placement": {
+          "x": 69.18095,
+          "y": 81.45612,
+          "width": 42.0,
+          "height": 42.40777
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-shoulder-front",
+        "bone": "armFrontUpper",
+        "sourceBindPoint": [
+          161,
+          126
+        ],
+        "targetBindPoint": [
+          165.81905,
+          102.66
+        ],
+        "placement": {
+          "x": 143.81905,
+          "y": 81.68325999999999,
+          "width": 44.0,
+          "height": 41.95349
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-gauntlet-back",
+        "bone": "armBackLower",
+        "sourceBindPoint": [
+          55,
+          149
+        ],
+        "targetBindPoint": [
+          71.27143,
+          148.83
+        ],
+        "placement": {
+          "x": 38.726589999999995,
+          "y": 152.33,
+          "width": 55.08969,
+          "height": 63.0
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-gauntlet-front",
+        "bone": "armFrontLower",
+        "sourceBindPoint": [
+          185,
+          161
+        ],
+        "targetBindPoint": [
+          184.72857,
+          148.83
+        ],
+        "placement": {
+          "x": 177.65895,
+          "y": 145.33,
+          "width": 40.13924,
+          "height": 63.0
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-belt",
+        "bone": "pelvis",
+        "sourceBindPoint": [
+          127,
+          199
+        ],
+        "targetBindPoint": [
+          128.0,
+          177.9
+        ],
+        "placement": {
+          "x": 87.0,
+          "y": 156.58,
+          "width": 82.0,
+          "height": 42.64
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-loincloth",
+        "bone": "pelvis",
+        "sourceBindPoint": [
+          127,
+          199
+        ],
+        "targetBindPoint": [
+          128.0,
+          177.9
+        ],
+        "placement": {
+          "x": 104.90921,
+          "y": 180.9,
+          "width": 46.18158,
+          "height": 109.0
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-thigh-armor-back",
+        "bone": "legBackUpper",
+        "sourceBindPoint": [
+          108,
+          222
+        ],
+        "targetBindPoint": [
+          107.37143,
+          195.0
+        ],
+        "placement": {
+          "x": 81.87342000000001,
+          "y": 191.0,
+          "width": 50.99602,
+          "height": 64.0
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-thigh-armor-front",
+        "bone": "legFrontUpper",
+        "sourceBindPoint": [
+          153,
+          221
+        ],
+        "targetBindPoint": [
+          148.62857,
+          195.0
+        ],
+        "placement": {
+          "x": 123.76801,
+          "y": 192.0,
+          "width": 49.72112,
+          "height": 64.0
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-greave-back",
+        "bone": "legBackLower",
+        "sourceBindPoint": [
+          90,
+          280
+        ],
+        "targetBindPoint": [
+          93.61905,
+          263.4
+        ],
+        "placement": {
+          "x": 70.32897,
+          "y": 267.4,
+          "width": 28.58015,
+          "height": 64.0
+        }
+      },
+      {
+        "partId": "series03-bronze-engraved-equipment-greave-front",
+        "bone": "legFrontLower",
+        "sourceBindPoint": [
+          169,
+          283
+        ],
+        "targetBindPoint": [
+          162.38095,
+          263.4
+        ],
+        "placement": {
+          "x": 150.99335000000002,
+          "y": 266.4,
+          "width": 28.77519,
+          "height": 64.0
+        }
+      }
+    ]
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "scope": "Native extraction, placement and rest-preview checks only; global browser pose/aim review is recorded by the parent integration task.",
+  "reusedCollection": {
+    "id": "series03-bronze-engraved-equipment",
+    "parts": 14,
+    "weapons": 3,
+    "weaponAccess": "Resolved by UI through owners of selected equipment parts, not copied into variant.weaponEntryIds.",
+    "linkedEquipmentAnchors": {
+      "series03-bronze-engraved-equipment-backpack": "armFrontUpper"
+    },
+    "existingPartHashes": [
+      {
+        "id": "series03-bronze-engraved-equipment-mask",
+        "sha256": "7abb9a782e7cc4ec1665b8e015a07e3979cebb0e7992db176f6fbcb68f647f8a"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-dreads",
+        "sha256": "9aa35783861d97c8e6e6fcb3341459ba03f36b9116055d536b5211281bae2eec"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-chest",
+        "sha256": "6a8f76891531206e5fd02a230752c8473b039cfed515782312842dc2b3f49d63"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-backpack",
+        "sha256": "5ac32e0b404f86f7fb0ed5f1d209c2172874d4ad7c5071c3eef0034bbbe35536"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-shoulder-back",
+        "sha256": "75157f803ee706151d2e0147d1b2512128dab78fbd8c1ea5cff4790d72ee0774"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-shoulder-front",
+        "sha256": "4656c31a4db7fb2284c11808ed9a430c9b65fbb0335a9efabe1ae021574e3192"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-gauntlet-back",
+        "sha256": "1407c34360f394690d74a058f12dd7dde7f3600a9b0d30d69b46db55d8731022"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-gauntlet-front",
+        "sha256": "758a0c9e765927306804b733d0ad1a76a964a7f8f05871897d25f06ab3a67df9"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-belt",
+        "sha256": "0560b5162c55556aa4f41f0eed59f879eed294335fccc7b73a09c8488295f12a"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-loincloth",
+        "sha256": "802d79d634a4c6e98a27ea7bca16f030e8f2c91fc9d324bb73b96f6407671dd8"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-thigh-armor-back",
+        "sha256": "c64ff9dee6bc7b8c9c03a751f38b41d99296036116ab7674b5bcf6e315fdf77f"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-thigh-armor-front",
+        "sha256": "254ccbaf1735b68cfaf939b77b3ad505b81cd9b75cd4cf02fa25d64b3027687d"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-greave-back",
+        "sha256": "1c222508beeb9a3f603734d1741e92c6da7c70c09ff075807802c2ba86dfc36e"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-greave-front",
+        "sha256": "9dfcfb2cf10254f27f8238d5645a8525c65d2518a4c2feb608b04ca5dc7bb8ed"
+      }
+    ],
+    "partHashesBeforeChestAlphaCorrection": [
+      {
+        "id": "series03-bronze-engraved-equipment-mask",
+        "sha256": "7abb9a782e7cc4ec1665b8e015a07e3979cebb0e7992db176f6fbcb68f647f8a"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-dreads",
+        "sha256": "9aa35783861d97c8e6e6fcb3341459ba03f36b9116055d536b5211281bae2eec"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-chest",
+        "sha256": "19347f17b626241c1761e8c5617dba1c0580ea933418455e95719583de91eddd"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-backpack",
+        "sha256": "5ac32e0b404f86f7fb0ed5f1d209c2172874d4ad7c5071c3eef0034bbbe35536"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-shoulder-back",
+        "sha256": "75157f803ee706151d2e0147d1b2512128dab78fbd8c1ea5cff4790d72ee0774"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-shoulder-front",
+        "sha256": "4656c31a4db7fb2284c11808ed9a430c9b65fbb0335a9efabe1ae021574e3192"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-gauntlet-back",
+        "sha256": "1407c34360f394690d74a058f12dd7dde7f3600a9b0d30d69b46db55d8731022"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-gauntlet-front",
+        "sha256": "758a0c9e765927306804b733d0ad1a76a964a7f8f05871897d25f06ab3a67df9"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-belt",
+        "sha256": "0560b5162c55556aa4f41f0eed59f879eed294335fccc7b73a09c8488295f12a"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-loincloth",
+        "sha256": "802d79d634a4c6e98a27ea7bca16f030e8f2c91fc9d324bb73b96f6407671dd8"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-thigh-armor-back",
+        "sha256": "c64ff9dee6bc7b8c9c03a751f38b41d99296036116ab7674b5bcf6e315fdf77f"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-thigh-armor-front",
+        "sha256": "254ccbaf1735b68cfaf939b77b3ad505b81cd9b75cd4cf02fa25d64b3027687d"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-greave-back",
+        "sha256": "1c222508beeb9a3f603734d1741e92c6da7c70c09ff075807802c2ba86dfc36e"
+      },
+      {
+        "id": "series03-bronze-engraved-equipment-greave-front",
+        "sha256": "9dfcfb2cf10254f27f8238d5645a8525c65d2518a4c2feb608b04ca5dc7bb8ed"
+      }
+    ],
+    "alphaCorrection": {
+      "partId": "series03-bronze-engraved-equipment-chest",
+      "removedVisiblePixels": 1319,
+      "canvasAndRecordsUnchanged": true,
+      "receipt": "production/user-variants-series03/continuation-20261207b/exiled/chest-alpha-correction.json"
+    }
+  },
+  "afterFinalAlphaCorrection": true
+}

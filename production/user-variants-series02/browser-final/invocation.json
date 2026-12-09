@@ -1,0 +1,47 @@
+{
+  "command": [
+    "node",
+    "scripts/qa-user-hunter-variants.mjs"
+  ],
+  "gitHead": "92a42553c38c827e82264f2e1ec0ebce29851204",
+  "presetIds": [
+    "series02-bronze-archer",
+    "series02-engraved-spikes",
+    "series02-blue-horns",
+    "series02-rhino-rider",
+    "series02-cyber-ivory",
+    "series02-gold-skull",
+    "series02-savanna-boneblade",
+    "series02-copper-openhelm",
+    "series02-pale-carapace",
+    "series02-biomech-rider",
+    "series02-crescent-axe",
+    "series02-dark-mantle",
+    "series02-black-red-blade",
+    "series02-bone-blue",
+    "series02-prey-cloaked",
+    "series02-prey-bladed"
+  ],
+  "poseIds": [
+    "series02-bronze-archer",
+    "series02-engraved-spikes",
+    "series02-blue-horns",
+    "series02-rhino-rider",
+    "series02-cyber-ivory",
+    "series02-gold-skull",
+    "series02-savanna-boneblade",
+    "series02-copper-openhelm",
+    "series02-pale-carapace",
+    "series02-biomech-rider",
+    "series02-crescent-axe",
+    "series02-dark-mantle",
+    "series02-black-red-blade",
+    "series02-bone-blue",
+    "series02-prey-cloaked",
+    "series02-prey-bladed"
+  ],
+  "posesPerCharacter": 6,
+  "directionsPerPose": 2,
+  "expectedPoseComparisons": 192,
+  "browserProvider": "/tmp/yautja-lot14-browser-tools/node_modules/@sparticuz/chromium"
+}

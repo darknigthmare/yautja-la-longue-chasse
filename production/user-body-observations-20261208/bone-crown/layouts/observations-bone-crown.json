@@ -1,0 +1,459 @@
+{
+  "full": [
+    8,
+    24,
+    374,
+    937
+  ],
+  "body": [
+    404,
+    38,
+    357,
+    921
+  ],
+  "rigHeight": 342,
+  "bodyHandSideBoundary": 0.2,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Couronne et masque osseux",
+      "crop": [
+        773,
+        18,
+        198,
+        160
+      ],
+      "target": [
+        0.21,
+        -0.012,
+        0.58,
+        0.181
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks sombres à bagues",
+      "crop": [
+        968,
+        0,
+        180,
+        201
+      ],
+      "target": [
+        0.275,
+        0.017,
+        0.45,
+        0.2
+      ],
+      "rotationDegrees": 0,
+      "z": 8
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron à côtes métalliques",
+      "crop": [
+        884,
+        202,
+        202,
+        164
+      ],
+      "target": [
+        0.225,
+        0.17,
+        0.55,
+        0.171
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche de l’image",
+      "crop": [
+        789,
+        190,
+        103,
+        145
+      ],
+      "target": [
+        0.095,
+        0.155,
+        0.22,
+        0.125
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite de l’image",
+      "crop": [
+        1079,
+        195,
+        102,
+        141
+      ],
+      "target": [
+        0.685,
+        0.155,
+        0.22,
+        0.125
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard argenté nervuré",
+      "crop": [
+        805,
+        331,
+        79,
+        128
+      ],
+      "target": [
+        0.02,
+        0.33,
+        0.18,
+        0.12
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard noir à voyants rouges",
+      "crop": [
+        1086,
+        331,
+        78,
+        129
+      ],
+      "target": [
+        0.8,
+        0.33,
+        0.18,
+        0.12
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "belt",
+      "name": "Sangle de ceinture",
+      "crop": [
+        882,
+        439,
+        206,
+        47
+      ],
+      "target": [
+        0.21,
+        0.39,
+        0.58,
+        0.0415
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "trophies",
+      "name": "Trois crânes dorés",
+      "crop": [
+        886,
+        485,
+        199,
+        59
+      ],
+      "target": [
+        0.22,
+        0.375,
+        0.56,
+        0.0592
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    },
+    {
+      "slot": "hip-clothing",
+      "name": "Pans gris du bassin",
+      "crop": [
+        103,
+        411,
+        201,
+        87
+      ],
+      "target": [
+        0.23,
+        0.42,
+        0.54,
+        0.094
+      ],
+      "rotationDegrees": 0,
+      "polygon": [
+        [
+          109,
+          414
+        ],
+        [
+          294,
+          414
+        ],
+        [
+          303,
+          492
+        ],
+        [
+          273,
+          491
+        ],
+        [
+          251,
+          479
+        ],
+        [
+          148,
+          479
+        ],
+        [
+          112,
+          490
+        ],
+        [
+          105,
+          489
+        ]
+      ]
+    },
+    {
+      "slot": "loincloth",
+      "name": "Pagne gris triangulaire",
+      "crop": [
+        929,
+        544,
+        120,
+        227
+      ],
+      "target": [
+        0.355,
+        0.425,
+        0.29,
+        0.23
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère gauche de l’image",
+      "crop": [
+        834,
+        579,
+        67,
+        86
+      ],
+      "target": [
+        0.22,
+        0.635,
+        0.15,
+        0.08
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère droite de l’image",
+      "crop": [
+        1071,
+        579,
+        66,
+        86
+      ],
+      "target": [
+        0.63,
+        0.635,
+        0.15,
+        0.08
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève gauche de l’image",
+      "crop": [
+        818,
+        679,
+        102,
+        189
+      ],
+      "target": [
+        0.18,
+        0.72,
+        0.24,
+        0.19
+      ],
+      "rotationDegrees": 6
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève droite de l’image",
+      "crop": [
+        1052,
+        679,
+        99,
+        189
+      ],
+      "target": [
+        0.58,
+        0.72,
+        0.24,
+        0.19
+      ],
+      "rotationDegrees": -6
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Protection ouverte du pied gauche",
+      "crop": [
+        807,
+        869,
+        116,
+        107
+      ],
+      "target": [
+        0.055,
+        0.9,
+        0.28,
+        0.101
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Protection ouverte du pied droit",
+      "crop": [
+        1039,
+        870,
+        116,
+        106
+      ],
+      "target": [
+        0.665,
+        0.9,
+        0.28,
+        0.101
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [
+    {
+      "type": "polearm",
+      "name": "Arme d’hast à deux lames courbes",
+      "crop": [
+        1211,
+        201,
+        82,
+        737
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "longSideRigPx": 180,
+      "rotationDegrees": 90
+    },
+    {
+      "type": "combistick",
+      "name": "Lance à deux pointes",
+      "crop": [
+        1297,
+        160,
+        81,
+        797
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "longSideRigPx": 180,
+      "rotationDegrees": 90
+    },
+    {
+      "type": "smart-disc",
+      "name": "Disque à lames et prise centrale",
+      "crop": [
+        1370,
+        392,
+        162,
+        165
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "longSideRigPx": 57
+    },
+    {
+      "type": "spear-gun",
+      "name": "Arme de poing courbe",
+      "crop": [
+        1356,
+        580,
+        175,
+        120
+      ],
+      "pivot": [
+        0.25,
+        0.62
+      ],
+      "muzzle": [
+        0.95,
+        0.18
+      ],
+      "longSideRigPx": 77
+    },
+    {
+      "type": "wristblades",
+      "name": "Trois longues lames de poignet",
+      "crop": [
+        1408,
+        732,
+        72,
+        208
+      ],
+      "pivot": [
+        0.55,
+        0.09
+      ],
+      "longSideRigPx": 110,
+      "rotationDegrees": 90
+    },
+    {
+      "type": "plasma-caster",
+      "name": "Dispositif cylindrique d’épaule",
+      "crop": [
+        1155,
+        47,
+        98,
+        128
+      ],
+      "pivot": [
+        0.46,
+        0.92
+      ],
+      "muzzle": [
+        0.39,
+        0.34
+      ],
+      "longSideRigPx": 68,
+      "rotationDegrees": 0
+    }
+  ],
+  "notes": [
+    "Sous-corps, visage découvert et revers non visibles dans le dessin : reconstructions déclarées, sans identité canonique ajoutée.",
+    "Le kit équipé généré contient cinq crânes de ceinture ; le montage jouable reprend seulement les trois crânes isolés, conformément à la référence.",
+    "La résille du corps est visible sur la silhouette équipée mais n’est pas disponible comme calque indépendant dans cette première extraction : le montage modulaire garde la peau découverte.",
+    "Les pans gris du bassin proviennent des pixels du personnage équipé, isolés par un polygone mesuré ; les autres équipements proviennent des objets détachés de la planche.",
+    "Les mains, pieds, genouillères et grèves restent indépendants. Dreadlocks derrière la tête pour ne pas couper la couronne et le visage.",
+    "Les six armes ou dispositifs visibles sont des choix séparés d’arsenal. Leur famille est un raccord au gameplay existant, pas une identification canonique ; aucune distribution automatique d’inventaire.",
+    "Les deux petits projectiles près de l’arme de poing sont conservés dans le kit source, mais ne sont pas un module jouable indépendant.",
+    "Cette vue frontale n’apporte pas de dos ou de profils dessinés ; placements et raccords animés restent à contrôler artistiquement."
+  ]
+}

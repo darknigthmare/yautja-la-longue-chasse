@@ -1,0 +1,12 @@
+{
+  "scope": "Four changed/merged roots, real imported types; not global semantic/build verification",
+  "roots": [
+    "app/game/userHunterVariants.ts",
+    "app/game/UserHunterVariantEditor.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/HuntCanvas.tsx"
+  ],
+  "status": "PASS",
+  "diagnostics": [],
+  "sourceFiles": 1587
+}

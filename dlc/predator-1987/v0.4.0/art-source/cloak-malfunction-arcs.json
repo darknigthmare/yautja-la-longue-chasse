@@ -1,0 +1,52 @@
+{
+  "id": "cloak-malfunction-arcs",
+  "label": "Panne du camouflage — arcs bleu-violet",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Create ONE production-ready transparent VFX sprite for a 2D game: an irregular compact patch of fine blue-violet electrical discharge, guided by the thin electrical malfunction filaments visible on the wet creature's armor in the supplied film captures. Render ONLY the electrical effect, no character, no armor, no face, no jungle, no background. A few branching, uneven, hairline cobalt-blue filaments with small white-blue hot points and a restrained translucent violet-blue bloom. The patch should be organic and sparse, roughly taller than wide, about five or six connected short branches, not a straight lightning bolt, not an explosion, no giant starburst. It will be overlaid at small scale on a mask, chest and wrist so preserve delicate detail and genuinely soft alpha falloff. Center the complete isolated patch with generous fully transparent margins on all sides. One single static effect, not a grid or sprite sheet, no labels, no text, no watermark. Native RGBA transparency is essential.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-506.jpg",
+      "sha256": "b4a4fdc2651f654197210623253078a370e6b73ef39683dbb59d0fee5d112b74",
+      "frame": 506
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-507.jpg",
+      "sha256": "f91ff20781de35695e73e74912615723bf3eda1b414f4f05f6fe3dcd04e64f2c",
+      "frame": 507
+    }
+  ],
+  "file": "assets/cloak-malfunction-arcs.png",
+  "generatedSourceBasename": "exec-f7c3964c-5da2-4a9e-9ce8-084a8b660bb2.png",
+  "sha256": "e46dc8b7cefef34c9585f95f7bb5809f346ed69dab32ff8fe17873d4f4064237",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    252
+  ],
+  "bounds": {
+    "x": 283,
+    "y": 351,
+    "width": 464,
+    "height": 769
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Effet isolé adapté depuis les arcs bleus visibles sur le Hunter ; le dessin et la succession temporelle ne sont pas une extraction image par image du film.",
+    "Un seul patch fixe réutilisé à plusieurs points d’attache. Le scintillement calculé par le moteur ne constitue pas un cycle dessiné.",
+    "Aucun nouveau corps du Hunter n’est généré : sa silhouette existante reste inchangée."
+  ],
+  "visualReview": {
+    "reviewer": "assistant",
+    "observations": "Filaments fins, quelques points chauds blanc-bleu et halo violet sur alpha ; absence de personnage ou d’armure.",
+    "humanReview": false
+  }
+}

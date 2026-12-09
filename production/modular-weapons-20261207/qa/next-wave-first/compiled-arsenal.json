@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "armored-lost-sword-neca",
+      "src": "/assets/produced-arsenal/armored-lost-sword-neca.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 54,
+        "y": 305,
+        "width": 2077,
+        "height": 133
+      },
+      "pivot": {
+        "x": 250,
+        "y": 375
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 170,
+        "rotationDegrees": -70,
+        "status": "working-placement"
+      },
+      "sha256": "98055b5c3f3f52394c718308011e8cd58178dd1118f5ad4ebf8da2fa5eb14400",
+      "bytes": 522499,
+      "referenceIds": [
+        "neca-armored-lost-51585",
+        "neca-armored-lost-sword-layout"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-armored-lost-predator/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515851.jpg"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "scout-long-range-blaster-neca",
+      "src": "/assets/produced-arsenal/scout-long-range-blaster-neca.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 37,
+        "y": 177,
+        "width": 2100,
+        "height": 442
+      },
+      "pivot": {
+        "x": 470,
+        "y": 394
+      },
+      "muzzle": {
+        "x": 2134,
+        "y": 274
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 175,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "e9f07ab435dd9002e959eb456fb5699426bdf4b2c8e7629975658d0e72a039dd",
+      "bytes": 1007937,
+      "referenceIds": [
+        "neca-scout-51587",
+        "neca-scout-long-range-layout",
+        "neca-scout-handheld-pose"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-scout-predator/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515871.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158711.jpg"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "blade-fighter-wing-gun-a-neca",
+      "src": "/assets/produced-arsenal/blade-fighter-wing-gun-a-neca.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 74,
+        "y": 187,
+        "width": 2036,
+        "height": 373
+      },
+      "pivot": {
+        "x": 1690,
+        "y": 466
+      },
+      "muzzle": {
+        "x": 180,
+        "y": 341
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 135,
+        "rotationDegrees": 0,
+        "flipX": true,
+        "status": "working-placement"
+      },
+      "sha256": "83c48dc3644b01bc6c7a889ee988da23f61f6f37b2bb5babf48367cf2b6ff095",
+      "bytes": 899387,
+      "referenceIds": [
+        "neca-bladefighter",
+        "neca-bladefighter-wing-gun-a-profile-s"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+        "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "entries": [
+    {
+      "id": "armored-lost-sword-neca",
+      "label": "Armored Lost — épée (NECA Ultimate)",
+      "family": "sword",
+      "character": "Armored Lost",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "neca-armored-lost-51585",
+        "neca-armored-lost-sword-layout"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-armored-lost-predator/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515851.jpg"
+      ],
+      "defaultAssetId": "armored-lost-sword-neca",
+      "visuals": [
+        {
+          "assetId": "armored-lost-sword-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "Épée NECA Ultimate Armored Lost 2020, reconstruite en profil depuis la photo finale 515851. Trois découpes à la même échelle native : poignée/pommeau, garde, lame entière. Tous les joints restent fixes : aucune rétraction, émission d’énergie ou lame amovible n’est démontrée par la référence. Les légères franges rouges du master sont conservées pour la reconstruction exacte. Les détails fins et proportions canoniques ne sont pas certifiés 1:1; la vue opposée reste inconnue.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "scout-long-range-blaster-neca",
+      "label": "Scout — fusil longue portée (NECA Ultimate)",
+      "family": "rifle",
+      "character": "Scout",
+      "binding": {
+        "kind": "weapon",
+        "id": "rifle"
+      },
+      "referenceIds": [
+        "neca-scout-51587",
+        "neca-scout-long-range-layout",
+        "neca-scout-handheld-pose"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-scout-predator/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515871.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158711.jpg"
+      ],
+      "defaultAssetId": "scout-long-range-blaster-neca",
+      "visuals": [
+        {
+          "assetId": "scout-long-range-blaster-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "Fusil longue portée NECA Ultimate Scout 2020, état déployé. Cinq pièces natives : corps avec prise, crosse arrière, canon, embout et projection inférieure visible. Tous les joints restent fixes. La fiche documente aussi un accessoire replié porté en sac dorsal; sa cinématique et ses surfaces cachées ne sont pas inventées ici. La vue officielle 5158711 montre deux éléments inférieurs en profondeur, superposés dans le profil principal : ce master ne compte qu’une projection visible, jamais un chargeur amovible ni une paire complète. Type de munition et alimentation non établis; le binding rifle exprime le comportement du jeu, pas une preuve de projectile cinétique. Échelle commune préservée; fidélité canonique 1:1 non certifiée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "blade-fighter-wing-gun-a-neca",
+      "label": "Blade Fighter — arme d’aile A (NECA, profil 4,5 pouces du jouet)",
+      "family": "rifle",
+      "character": "Blade Fighter",
+      "binding": {
+        "kind": "weapon",
+        "id": "rifle"
+      },
+      "referenceIds": [
+        "neca-bladefighter",
+        "neca-bladefighter-wing-gun-a-profile-s"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+        "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg"
+      ],
+      "defaultAssetId": "blade-fighter-wing-gun-a-neca",
+      "visuals": [
+        {
+          "assetId": "blade-fighter-wing-gun-a-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "V2 reconstruite depuis le seul profil S de l’arme d’aile 4,5 pouces sur le plan NECA du Blade Fighter; A est un nom de production, pas une affectation gauche/droite. Le master reste dirigé vers la gauche comme le dessin; flipX au rendu uniquement. Quatre pièces fixes issues des mêmes pixels : corps et boucle de prise, fût strié, tête avant, tige et extrémité arrière. La V1 mélangée aux vues de dessus est rejetée. Le fabricant confirme que les armes d’aile sont amovibles et utilisables en main; aucun chargeur, recul mécanique ou articulation interne n’est démontré. Le point muzzle est un repère de tir du jeu sur l’avant axial visible, sans alésage canonique identifiable. Le dessin ne fait qu’environ cent pixels de large dans cette source : rapports fins, nombre exact des rainures, finition et face opposée restent à valider. Les trois cavités noires de la boucle ne sont pas déclarées ajours transparents. La dimension 4,5 pouces concerne le jouet, pas la taille fictive. Variante B distincte non incluse.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ]
+}

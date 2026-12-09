@@ -1,0 +1,301 @@
+{
+ "note": "WebAudio cannot be heard headless: AudioContexts and nodes counted by an init script; what the mode asked of the audio from window.__islesV1.audio() (loop keys carry their stepped gain).",
+ "samples": [
+  {
+   "at": "avant la première touche",
+   "audit": {
+    "contexts": 1,
+    "nodes": {
+     "createGain": 15,
+     "createDynamicsCompressor": 1,
+     "createBufferSource": 10,
+     "createBiquadFilter": 8,
+     "createBuffer": 10,
+     "createOscillator": 4
+    },
+    "states": [
+     "running"
+    ]
+   },
+   "mode": {
+    "ambience": "jungle",
+    "music": "exploration",
+    "loops": {
+     "wind": "wind:0.2400",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0000",
+     "rain": "rain:0.1800",
+     "pines": "pines:0.0000",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:exploration:0.027"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 1,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 1
+    },
+    "pans": {},
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   }
+  },
+  {
+   "at": "après la première touche (calme)",
+   "audit": {
+    "contexts": 1,
+    "nodes": {
+     "createGain": 15,
+     "createDynamicsCompressor": 1,
+     "createBufferSource": 11,
+     "createBiquadFilter": 8,
+     "createBuffer": 11,
+     "createOscillator": 4
+    },
+    "states": [
+     "running"
+    ]
+   },
+   "mode": {
+    "ambience": "jungle",
+    "music": "exploration",
+    "loops": {
+     "wind": "wind:0.2400",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0000",
+     "rain": "rain:0.1800",
+     "pines": "pines:0.0000",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:exploration:0.027"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 1,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 1
+    },
+    "pans": {},
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 0
+  },
+  {
+   "at": "vague du siège, étape 1",
+   "mode": {
+    "ambience": "ocean",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.2400",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0000",
+     "rain": "rain:0.1800",
+     "pines": "pines:0.0000",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.2000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 1,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "loop:city": 1,
+     "music:boss": 1,
+     "pulse": 11,
+     "sfx:enemy-alert": 2,
+     "gunfire": 2,
+     "loop:rotor": 2
+    },
+    "pans": {
+     "rotor": 0
+    },
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 5,
+   "nodes": {
+    "createGain": 57,
+    "createDynamicsCompressor": 1,
+    "createBufferSource": 29,
+    "createBiquadFilter": 43,
+    "createBuffer": 27,
+    "createOscillator": 28
+   }
+  },
+  {
+   "at": "vague du siège, étape 3",
+   "mode": {
+    "ambience": "ocean",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.2400",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.1400",
+     "rain": "rain:0.1800",
+     "pines": "pines:0.0000",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.2000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 1,
+     "loop:rain": 1,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "loop:city": 2,
+     "music:boss": 1,
+     "pulse": 28,
+     "sfx:enemy-alert": 3,
+     "gunfire": 5,
+     "loop:rotor": 4
+    },
+    "pans": {
+     "rotor": 0
+    },
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 5,
+   "nodes": {
+    "createGain": 91,
+    "createDynamicsCompressor": 1,
+    "createBufferSource": 39,
+    "createBiquadFilter": 76,
+    "createBuffer": 36,
+    "createOscillator": 52
+   }
+  },
+  {
+   "at": "Maple Hollow la nuit",
+   "mode": {
+    "ambience": "ice",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.0480",
+     "surf": "surf:0.0000",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0840",
+     "rain": "rain:0.0000",
+     "pines": "pines:0.0280",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 4,
+     "loop:rain": 2,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "loop:city": 5,
+     "music:boss": 1,
+     "pulse": 82,
+     "sfx:enemy-alert": 3,
+     "gunfire": 7,
+     "loop:rotor": 4,
+     "ambience:ice": 1,
+     "loop:pines": 3,
+     "loop:engine": 1
+    },
+    "pans": {},
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   },
+   "alert": 0
+  },
+  {
+   "at": "Hollowpine 2.2 (montagne, lac)",
+   "mode": {
+    "ambience": "ice",
+    "music": "boss",
+    "loops": {
+     "wind": "wind:0.1920",
+     "surf": "surf:0.1200",
+     "jungle": "jungle:0.0000",
+     "city": "city:0.0280",
+     "rain": "rain:0.1080",
+     "pines": "pines:0.0280",
+     "engine": "engine:0.0000",
+     "rotor": "rotor:0.0000",
+     "pad": "pad:boss:0.031"
+    },
+    "counts": {
+     "ambience:jungle": 1,
+     "loop:wind": 5,
+     "loop:rain": 4,
+     "music:exploration": 1,
+     "loop:pad": 2,
+     "ambience:ocean": 1,
+     "loop:city": 6,
+     "music:boss": 1,
+     "pulse": 115,
+     "sfx:enemy-alert": 3,
+     "gunfire": 7,
+     "loop:rotor": 4,
+     "ambience:ice": 2,
+     "loop:pines": 5,
+     "loop:engine": 1,
+     "ambience:ruins": 1,
+     "loop:surf": 1
+    },
+    "pans": {
+     "rotor": 0.3999309655797445
+    },
+    "mix": {
+     "master": 0.8,
+     "music": 0.65,
+     "effects": 0.85,
+     "muted": false
+    }
+   }
+  }
+ ],
+ "finalNodes": {
+  "contexts": 1,
+  "nodes": {
+   "createGain": 255,
+   "createDynamicsCompressor": 1,
+   "createBufferSource": 84,
+   "createBiquadFilter": 225,
+   "createBuffer": 81,
+   "createOscillator": 168
+  },
+  "states": [
+   "running"
+  ]
+ }
+}

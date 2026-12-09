@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "typescript": "5.9.3",
+  "base": "93b4ef8655cf4b04435aeda80faeb02be7f4049f",
+  "targets": [
+    "app/game/isles/islesSceneV1.ts",
+    "tests/browser/isles-optics-upload-v273.fixture.ts"
+  ],
+  "sourceSha256": {
+    "app/game/isles/islesSceneV1.ts": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113",
+    "tests/browser/isles-optics-upload-v273.fixture.ts": "0a2d04aa07a4a4ec4e28732883efa0f2b9cdbe624825fe07d45e5936661795c1"
+  },
+  "changedDuringCheck": [],
+  "sourceFiles": 1403,
+  "diagnostics": [],
+  "scope": "Strict syntactic and semantic diagnostics of every app/browser-fixture TypeScript file changed since the recorded base, including untracked files and resolving real dependencies. Not a full repository tsc or production build."
+}

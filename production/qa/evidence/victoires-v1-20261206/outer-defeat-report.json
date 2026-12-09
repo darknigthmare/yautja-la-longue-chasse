@@ -1,0 +1,298 @@
+{
+  "mission": "Outer Ops · sortie menée en personne jouée jusqu'au bout",
+  "case": "defeat",
+  "target": "W3-K02",
+  "staging": [
+    "S0 fixture production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json seeded at yautja-long-hunt.save with settings.huntAccessibility.ritualTiming = \"unlimited\" (player accessibility option); no V115 archive.",
+    "S1 browser clock (page.clock) paused between the order dispatch and the lead click, resumed for the hunt.",
+    "D1 medicomps emptied and second wind marked used, hunter set to 1 HP beside the activated target; the target's own blows end the hunt",
+    "D1 phase reached: dead"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "One outer recon order dispatched, 40 s to its report",
+      "passed": true,
+      "detail": {
+        "id": "W115-OPS-0001",
+        "focus": "recon",
+        "targetId": "W3-K02",
+        "teamIds": [
+          "W115-TEAM-01"
+        ],
+        "startedAt": 1796573805622,
+        "dueAt": 1796573845622
+      }
+    },
+    {
+      "name": "Order still open and no report while the sortie runs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Debrief outcome is defeat",
+      "passed": true,
+      "detail": "defeat"
+    },
+    {
+      "name": "Order closed once: outer empty, exactly one report with the order id, in-person source",
+      "passed": true,
+      "detail": {
+        "outer": 0,
+        "count": 1,
+        "sourceIds": [
+          "W3-V6",
+          "V115-EXERCISE",
+          "CLAN-WAR-OUTER-REALTIME-V115"
+        ],
+        "ackAt": 1796573826289,
+        "dueAt": 1796573845622,
+        "pastDue": false
+      }
+    },
+    {
+      "name": "Report outcome is defeat",
+      "passed": true,
+      "detail": {
+        "outcome": "defeat",
+        "summary": "Sortie menée en personne : rapport de piste repoussé, un blessé est conservé dans l'exercice."
+      }
+    },
+    {
+      "name": "Defeat: no intel; one team member wounded; experience recorded",
+      "passed": true,
+      "detail": {
+        "intelGained": false,
+        "before": [
+          {
+            "id": "W115-TEAM-01",
+            "xp": null,
+            "members": [
+              {
+                "id": "W115-TEAM-01-member-1",
+                "status": "fit",
+                "xp": 0,
+                "rank": null
+              },
+              {
+                "id": "W115-TEAM-01-member-2",
+                "status": "fit",
+                "xp": 0,
+                "rank": null
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "id": "W115-TEAM-01",
+            "xp": null,
+            "members": [
+              {
+                "id": "W115-TEAM-01-member-1",
+                "status": "wounded",
+                "xp": 6,
+                "rank": null
+              },
+              {
+                "id": "W115-TEAM-01-member-2",
+                "status": "fit",
+                "xp": 6,
+                "rank": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Archive byte-identical after the clock passes dueAt again",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "shots": [
+    {
+      "file": "outer-defeat-01-sortie-en-cours.png",
+      "note": "Sortie en cours avant la mise en scène D1.",
+      "phase": "tracking",
+      "paused": false,
+      "elapsed": 0.4,
+      "boss": {
+        "x": 4989,
+        "y": 470,
+        "w": 106,
+        "h": 154,
+        "active": false,
+        "alive": true,
+        "health": 510,
+        "scanned": false
+      },
+      "player": {
+        "x": 180,
+        "y": 508,
+        "w": 72,
+        "h": 116,
+        "health": 160,
+        "medicomps": 3
+      },
+      "extraction": {
+        "x": 5770,
+        "y": 624
+      },
+      "ritual": null,
+      "extracting": false,
+      "dropShip": null,
+      "scans": [
+        false,
+        false,
+        false
+      ],
+      "completed": [],
+      "kills": 0,
+      "honorEvents": []
+    },
+    {
+      "file": "outer-defeat-02-signal-vital-perdu.png",
+      "note": "Dialogue « Signal vital perdu » (phase dead)."
+    },
+    {
+      "file": "outer-defeat-04-debrief.png",
+      "note": "Débrief de la sortie : « defeat »."
+    },
+    {
+      "file": "outer-defeat-05-compte-rendu.png",
+      "note": "Comptes rendus : rapport de la sortie menée en personne (defeat)."
+    }
+  ],
+  "errors": [],
+  "order": {
+    "id": "W115-OPS-0001",
+    "focus": "recon",
+    "targetId": "W3-K02",
+    "teamIds": [
+      "W115-TEAM-01"
+    ],
+    "startedAt": 1796573805622,
+    "dueAt": 1796573845622
+  },
+  "before": {
+    "reports": 0,
+    "intelIds": [],
+    "teams": [
+      {
+        "id": "W115-TEAM-01",
+        "xp": null,
+        "members": [
+          {
+            "id": "W115-TEAM-01-member-1",
+            "status": "fit",
+            "xp": 0,
+            "rank": null
+          },
+          {
+            "id": "W115-TEAM-01-member-2",
+            "status": "fit",
+            "xp": 0,
+            "rank": null
+          }
+        ]
+      }
+    ]
+  },
+  "ledAt": 1796573805772,
+  "fieldKind": "stealth",
+  "huntStart": {
+    "phase": "tracking",
+    "paused": false,
+    "elapsed": 0.1,
+    "boss": {
+      "x": 4989,
+      "y": 470,
+      "w": 106,
+      "h": 154,
+      "active": false,
+      "alive": true,
+      "health": 510,
+      "scanned": false
+    },
+    "player": {
+      "x": 180,
+      "y": 508,
+      "w": 72,
+      "h": 116,
+      "health": 160,
+      "medicomps": 3
+    },
+    "extraction": {
+      "x": 5770,
+      "y": 624
+    },
+    "ritual": null,
+    "extracting": false,
+    "dropShip": null,
+    "scans": [
+      false,
+      false,
+      false
+    ],
+    "completed": [],
+    "kills": 0,
+    "honorEvents": []
+  },
+  "debriefOutcome": "defeat",
+  "ackAt": 1796573826289,
+  "settledReport": {
+    "id": "W115-OPS-0001",
+    "mode": "outer",
+    "focus": "recon",
+    "targetId": "W3-K02",
+    "outcome": "defeat",
+    "clock": 1,
+    "teamIds": [
+      "W115-TEAM-01"
+    ],
+    "woundedIds": [
+      "W115-TEAM-01-member-1"
+    ],
+    "sourceIds": [
+      "W3-V6",
+      "V115-EXERCISE",
+      "CLAN-WAR-OUTER-REALTIME-V115"
+    ],
+    "summary": "Sortie menée en personne : rapport de piste repoussé, un blessé est conservé dans l'exercice.",
+    "engagementLog": [
+      "Mandat délégué repris en personne à 1796573805772 ms (échéance prévue à 1796573845622 ms) : délai arrêté."
+    ]
+  },
+  "after": {
+    "reports": 1,
+    "intelIds": [],
+    "teams": [
+      {
+        "id": "W115-TEAM-01",
+        "xp": null,
+        "members": [
+          {
+            "id": "W115-TEAM-01-member-1",
+            "status": "wounded",
+            "xp": 6,
+            "rank": null
+          },
+          {
+            "id": "W115-TEAM-01-member-2",
+            "status": "fit",
+            "xp": 6,
+            "rank": null
+          }
+        ]
+      }
+    ]
+  },
+  "clockAtRecord": {
+    "ackAt": 1796573826289,
+    "dueAt": 1796573845622,
+    "pastDue": false
+  },
+  "reportsText": "CHRONIQUE DE GUERRE\n\nComptes rendus\n×\nÉCHAP\nChronique de guerre et conséquences enregistrées\n\nRenseignements : 0 · relais sabotés : 0 · itinéraires escortés : 0. La pression n'est pas une annexion : il faut encore les ordres de conquête et une garnison dans le moteur stratégique.\n\nConseil des clans V146 — dossiers de fin de mission · 1\n\nV144 — bilans vérifiables et candidats territoriaux V85 en lecture seule. La victoire dans cet exercice ne déclenche aucune conquête de campagne.\n\nW115-OPS-0001 · Échec\nReconnaissance · W3-K02 · vacation 1\n\nSortie menée en personne : rapport de piste repoussé, un blessé est conservé dans l'exercice.\n\nJournal opérationnel · 1 phases\nÉquipes : W115-TEAM-01 · Blessés : W115-TEAM-01-member-1 · Source : W3-V6, V115-EXERCISE, CLAN-WAR-OUTER-REALTIME-V115\nConseil V147 · outer · preuves partielles\nContrat V144 : V115:W115-OPS-0001 · secteur source Escalier des Lames· cible V85 non appariée· preuves 1 · campagne NON modifiée, liaison sécurisée à développer."
+}

@@ -1,0 +1,180 @@
+{
+  "startedAt": "2026-12-05T09:34:59.637Z",
+  "gitHead": null,
+  "worktreeEdits": true,
+  "commitScope": "Input hashes identify the continuation after LOT16 integration, native mask controls, recoverable image loading and ref11 instep armor additions.",
+  "nodeVersion": "v24.22.3",
+  "typescriptVersion": "5.9.3",
+  "scope": "Selected runtime/editor/browser-fixture entry points and their complete TypeScript dependency graph; selected ESLint targets. This is not a full-project build or an artistic review.",
+  "sourceRoots": [
+    "app/game/GameClient.tsx",
+    "app/game/producedArsenal.ts",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/userHunterVariants.ts",
+    "app/game/HomeworldModularHunter.tsx",
+    "app/game/HomeworldHub.tsx",
+    "app/game/HomeworldPassageV67.tsx",
+    "app/game/HomeworldRegionV68.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/UserHunterVariantEditor.tsx",
+    "tests/browser/user-hunter-variants.fixture.tsx"
+  ],
+  "declarationRoots": [
+    "node_modules/next/index.d.ts",
+    "node_modules/next/types/global.d.ts",
+    "node_modules/next/image-types/global.d.ts"
+  ],
+  "lintTargets": [
+    "app/game/GameClient.tsx",
+    "app/game/producedArsenal.ts",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/userHunterVariants.ts",
+    "app/game/HomeworldModularHunter.tsx",
+    "app/game/HomeworldHub.tsx",
+    "app/game/HomeworldPassageV67.tsx",
+    "app/game/HomeworldRegionV68.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/UserHunterVariantEditor.tsx",
+    "tests/browser/user-hunter-variants.fixture.tsx",
+    "scripts/qa-user-hunter-variants.mjs",
+    "tests/user-hunter-variants.test.mjs",
+    "tests/user-hunter-mask-runtime.test.mjs",
+    "tests/produced-bow-nocking-lot16.test.mjs",
+    "tests/homeworld-player-equipment-raccords-20261120.test.mjs",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/produced-arsenal-render.test.mjs",
+    "tests/hunter-caster-colors-lot14.test.mjs",
+    "tests/hunter-preview-framing-lot15.test.mjs",
+    "production/user-variants-20261205/continuation-lot16/verify-code.mjs"
+  ],
+  "inputCodeSha256": {
+    "app/game/GameClient.tsx": "5bcf6da9d368947ea18dbb2787d5500d2ea36a744fa78cf721b1c296dcf2d769",
+    "app/game/producedArsenal.ts": "25df3141fa28a130ed887190711edd80b198e7b77c8638a3b9cd4ce65d73eeb8",
+    "app/game/HunterRigPreview.tsx": "ff43ada788e5ab923386bc3b6784ba4ab470acb0454056b0789a5487eb2fd8c0",
+    "app/game/userHunterVariants.ts": "9791ad26d87a69aace657e4b349675e4c1de8b2d95fe20550055634ebc9ff315",
+    "app/game/HomeworldModularHunter.tsx": "07258238496822a645bd8c27eb96b41ff6a1d35de4ac1f5228ddbedf67e710fc",
+    "app/game/HomeworldHub.tsx": "9f3f4cabe34f2e004ad0ef193c95bfc95f9e857bcd4c4f810895ac423d563c9c",
+    "app/game/HomeworldPassageV67.tsx": "c8f7fe44b7f4715e6f53bf9e9ce81cb5c779e5e646967e8d83f194f8e09b8779",
+    "app/game/HomeworldRegionV68.tsx": "58202046affdbf2e8e08f4852a73b45a9c0c240c0fed118073ceee7d1c337ac4",
+    "app/game/HuntCanvas.tsx": "86859ac71fe357ba30e04204d106a142cc8e4d3b2126d723d11dda79d7a7f94b",
+    "app/game/UserHunterVariantEditor.tsx": "b8256a99c4ea087024b19316c2f089cbecb9c822580eec99370e03e6d50af7f9",
+    "tests/browser/user-hunter-variants.fixture.tsx": "aec83e48b05e6a51dbdf24fe3a564eede63e404ad714e96b516c268b61af31b3",
+    "scripts/qa-user-hunter-variants.mjs": "db73e940af87ddb0bfb59c8d3098421c6dfbd8941499677442c4aec08a7cac5c",
+    "tests/user-hunter-variants.test.mjs": "979ef3ebd04a327bc34a0d236b06cd45cf1eaa4f7e59b0433c744b3f612cea2a",
+    "tests/user-hunter-mask-runtime.test.mjs": "a05d20ad59b0e5298f1d38e12d3db63e3be4f7ac54c86d11e5d220b8134fd345",
+    "tests/produced-bow-nocking-lot16.test.mjs": "7e49ae1db095fdbf68640247a9c0454ef5c6f89fd5df14854765f37a74979e3c",
+    "tests/homeworld-player-equipment-raccords-20261120.test.mjs": "c15c2022efd752d1e43b5c6f32c45efb91b084fa9934ddb38842d19526265660",
+    "tests/produced-arsenal-aim.test.mjs": "44b1f952617678be5e36adca366ed3e546d094a2b5f20258a149ff5f82d8f675",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "6ca2c8b5fb26b5f49b369bf5861c2f37cdfc55e73294a00fca28058c7b10f6b2",
+    "tests/produced-arsenal-render.test.mjs": "fdeb17fadd7fe1785b63dd03f75cb09653c3dc64ac113dc094f010d2b55949f0",
+    "tests/hunter-caster-colors-lot14.test.mjs": "bbc39dfda82e9e5a93325b056478f92b9dff4349a820a1bad12c335fcc62aa11",
+    "tests/hunter-preview-framing-lot15.test.mjs": "3375dd63158695579fe7002e17c6e207cecb54b132bf285a95da7021bb2edd29",
+    "production/user-variants-20261205/continuation-lot16/verify-code.mjs": "383eb582a2a9d19625fa55ae4eaacd2fe2af23d167ba981a7af1585b0daf7f5c",
+    "tsconfig.json": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d",
+    "package-lock.json": "46cee2f3e51c7258b618a6668228cf907d9a2df9c5febe82227f61cdc7bd46d9"
+  },
+  "typescript": {
+    "passed": false,
+    "exitCode": null,
+    "signal": "SIGKILL"
+  },
+  "eslint": {
+    "passed": true,
+    "batches": [
+      {
+        "targets": [
+          "app/game/GameClient.tsx",
+          "app/game/producedArsenal.ts"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "app/game/HunterRigPreview.tsx",
+          "app/game/userHunterVariants.ts"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "app/game/HomeworldModularHunter.tsx",
+          "app/game/HomeworldHub.tsx"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "app/game/HomeworldPassageV67.tsx",
+          "app/game/HomeworldRegionV68.tsx"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "app/game/HuntCanvas.tsx",
+          "app/game/UserHunterVariantEditor.tsx"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "tests/browser/user-hunter-variants.fixture.tsx",
+          "scripts/qa-user-hunter-variants.mjs"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "tests/user-hunter-variants.test.mjs",
+          "tests/user-hunter-mask-runtime.test.mjs"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "tests/produced-bow-nocking-lot16.test.mjs",
+          "tests/homeworld-player-equipment-raccords-20261120.test.mjs"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "tests/produced-arsenal-aim.test.mjs",
+          "tests/produced-arsenal-hunt-runtime.test.mjs"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "tests/produced-arsenal-render.test.mjs",
+          "tests/hunter-caster-colors-lot14.test.mjs"
+        ],
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "targets": [
+          "tests/hunter-preview-framing-lot15.test.mjs",
+          "production/user-variants-20261205/continuation-lot16/verify-code.mjs"
+        ],
+        "exitCode": 0,
+        "signal": null
+      }
+    ],
+    "log": "eslint.log"
+  },
+  "codeFilesChangedDuringCheck": [],
+  "checkedSourcesChangedDuringCheck": [],
+  "finishedAt": "2026-12-05T09:37:18.907Z",
+  "passed": false
+}

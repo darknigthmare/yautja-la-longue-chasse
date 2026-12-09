@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "recordedAtUtc": "2026-12-09T08:20:14.902772+00:00",
+  "baseCommit": "a87c9d81f3b6db1194100e0f73f279c155086e2e",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-profiles-v253.test.mjs tests/homeworld-traversal-profiles-v252.test.mjs",
+  "tests": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 108928.968031,
+  "sourcePngCount": 24,
+  "previousConfigurations": 5226,
+  "newConfigurations": 1206,
+  "appearances": 67,
+  "worstFootError": 4.0194366942304644e-14,
+  "worstHandError": 5.533958489167723,
+  "worstHandCase": {
+    "modelId": "escape_orb",
+    "appearanceId": "ref10-heavy-cannon-statue",
+    "heading": 0,
+    "speed": 200,
+    "distance": 137,
+    "hand": "handBack"
+  },
+  "worstCaseDiagnostic": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 --test-name-pattern='three new seats keep contacts' tests/homeworld-traversal-profiles-v253.test.mjs",
+    "passed": 1,
+    "failed": 0,
+    "durationMs": 11071.322467,
+    "note": "Only diagnostic metadata was added to the geometric test after the seven-test run, then its actual worst case was recorded by this targeted pass."
+  },
+  "sourceSha256AfterRun": {
+    "app/game/data/homeworldTraversalProfilesV253.json": "81573a6c23dd0fc0aec14cdf49dc73da40de70546c863f8497377b18244243e1",
+    "app/game/homeworldTraversalProfilesV252.ts": "79c98f96aa5c9c0153b09f4fa4cc7a00657a12f51ca272bc210ce9c4593aa20c",
+    "app/game/homeworldTraversalOccupantV253.ts": "0d685413481035e3139258431de2b732150f1e8e0fe449b136032c2c6bf611fd",
+    "app/game/homeworldTraversalRendererV231.ts": "2c514a80d70725bc5aa32d56abbbd12275ba24706622b821b201dce4dd81e4e1",
+    "app/game/homeworldTraversalRiderV246.ts": "73de12ff9fefb903113520a4ea0435b95b2a1ee83c6ce06417070cdcba373f7c",
+    "tests/homeworld-traversal-profiles-v252.test.mjs": "6206aedf7a208bf8d5a058a17d0b182a1b655df473764aac32cafa730a02e259",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "72afe41fb396b446c9a0a0c740a0b18aced819a9145cccc7a12e4f647ea0d405"
+  },
+  "scope": "Production source identities, geometry, source roles, unchanged eligibility, and actual renderer body with controlled drawing/context markers. Browser source-pixel compositions are recorded separately.",
+  "limits": [
+    "No 1:1 artistic validation.",
+    "Four ambiguous driver stations stay uncalibrated.",
+    "The source Canopy gondola does not satisfy the separate suspended-harness brief.",
+    "Source widths are presentation choices, not physical measurements.",
+    "The maximum hand reach error remains reported and its fitted connection remains visible."
+  ]
+}

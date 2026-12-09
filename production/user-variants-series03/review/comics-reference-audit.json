@@ -1,0 +1,239 @@
+{
+  "reviewedOn": "2026-12-07",
+  "purpose": "Identify recovered user references and separate direct visual evidence from unconfirmed character names. No artwork approved as 1:1.",
+  "entries": [
+    {
+      "referenceFiles": [
+        "7b7adfb45f25b0044d13573fd8d72758.webp",
+        "27922693c39a1364bc23a135914d36c8.webp"
+      ],
+      "descriptiveId": "black-panther-red-cape-multi-eye-hunter",
+      "series": "Predator vs. Black Panther (2024)",
+      "seriesConfidence": "high: Wakanda, vibranium, Black Panther and Okoye are explicitly visible in user panels; publisher synopsis matches",
+      "individualName": null,
+      "exactIssue": null,
+      "observed": [
+        "same ridged silver/blue-grey mask with three rows of red eye-like apertures",
+        "short curved horns and ornamented cranial crest",
+        "long brown dreadlocks",
+        "red cape",
+        "asymmetric dark metal shoulder armor",
+        "black body mesh and pale ochre skin",
+        "fang pendant necklace and skull belt ornament",
+        "ornamented polearm shaft and broad curved axe/crescent blade"
+      ],
+      "uncertainties": [
+        "Do not name this Graveyard or the younger prince from appearance alone.",
+        "Exact panel page and issue remain to be checked against a legal edition.",
+        "Back view and fully exposed anatomy are not provided."
+      ],
+      "sources": [
+        "prh-black-panther",
+        "percy-interview"
+      ],
+      "adjacentReferences": [
+        "black-panther-interior-a.jpg",
+        "black-panther-interior-b.jpg"
+      ],
+      "sha256": {
+        "7b7adfb45f25b0044d13573fd8d72758.webp": "d9cf5025bd87306d103e9d3c3c518d939ada980fb1a33197758aab6048903c59",
+        "27922693c39a1364bc23a135914d36c8.webp": "41d7b217a892e8f2fb3ef2b9d5f1f0f668b75dc1a464e5246a0b28b2e1023cf2"
+      }
+    },
+    {
+      "referenceFiles": [
+        "4e3f72e59618eb83690b6960279483fd.webp"
+      ],
+      "descriptiveId": "last-hunt-spiked-silver-super-predator",
+      "series": "Predator: The Last Hunt (2024)",
+      "seriesConfidence": "strong visual match to the reproduced panel at avpcentral, supported by the official Marvel/PRH solicitation naming the series Super Predator; exact issue not verified",
+      "individualName": null,
+      "exactIssue": null,
+      "observed": [
+        "heavy silver and charcoal armor",
+        "angular long bio-mask with bright red eyes",
+        "short spikes across helmet crown",
+        "layered pointed shoulder armor",
+        "long bladed forearm guard",
+        "shoulder-mounted plasma cannon visible behind the head",
+        "broad white curved blade across lower foreground",
+        "mottled exposed upper-arm and thigh skin"
+      ],
+      "uncertainties": [
+        "Do not equate with the Berserker from Predators (2010).",
+        "Keep unexposed feet/back as inferred adaptation until further references."
+      ],
+      "sources": [
+        "prh-last-hunt",
+        "last-hunt-first-look",
+        "avpc-last-hunt-panel"
+      ],
+      "sha256": {
+        "4e3f72e59618eb83690b6960279483fd.webp": "fe3be6914ec60315b32f156be6d6555f02afbd0a52eea44a3bb3dd06c1d4a649"
+      }
+    },
+    {
+      "referenceFiles": [
+        "22df987c8dc0883f07a4d50768caf0a5.webp"
+      ],
+      "descriptiveId": "comic-crown-dual-guns",
+      "series": null,
+      "seriesConfidence": "unresolved",
+      "individualName": null,
+      "exactIssue": null,
+      "observed": [
+        "front-facing bulky armored hunter",
+        "large silver radial crown/crest with black-tipped points",
+        "red eye slits",
+        "paired upward-curving shoulder horns",
+        "several black-tipped conical spikes on both forearm guards",
+        "two different hand-held guns",
+        "alternating pale bands on dark dreadlocks",
+        "dark plated torso and mottled grey/tan skin"
+      ],
+      "uncertainties": [
+        "No reliable publisher/creator identification found during this pass.",
+        "Do not assign generic Enforcer, Hornhead, Bad Blood or Marvel prince names without matching publication evidence."
+      ],
+      "sha256": {
+        "22df987c8dc0883f07a4d50768caf0a5.webp": "57ec702ef011146bce0453368937a0765262795e504e0ea2e399e965357a3567"
+      }
+    },
+    {
+      "referenceFiles": [
+        "168513e99af76ecf0e27c2715c460487.webp",
+        "74a7572fdaafcb5081e906d0cd4e1a4b.webp"
+      ],
+      "descriptiveId": "classic-comic-blue-dreads-dome-mask",
+      "series": null,
+      "seriesConfidence": "unresolved",
+      "individualName": null,
+      "exactIssue": null,
+      "observed": [
+        "large domed mask with narrow red/pink eyes",
+        "blue dreadlocks and gold rings",
+        "green-tinted body mesh",
+        "spiked shoulder/chest armor",
+        "second image gives full body and double-ended spear"
+      ],
+      "uncertainties": [
+        "Strong visual relation between these designs, but do not merge IDs solely on similar palette.",
+        "Source issue and official character name not verified."
+      ],
+      "sha256": {
+        "168513e99af76ecf0e27c2715c460487.webp": "051046eca5c8e0c55281e3aa1b7250feb30cbdac75405b69b06a1df1da0e0ce7",
+        "74a7572fdaafcb5081e906d0cd4e1a4b.webp": "e062b3ba9b27dabf731886fcded1434bb8b1c7b70c6bfc77f84e8879fb9776c7"
+      }
+    },
+    {
+      "referenceFiles": [
+        "855213a12497c10b9e542c3096884a1f.webp"
+      ],
+      "descriptiveId": "comic-riveted-mask-jaw-trophies",
+      "series": null,
+      "seriesConfidence": "unresolved",
+      "individualName": null,
+      "exactIssue": null,
+      "observed": [
+        "rounded riveted silver bio-mask",
+        "purple/black dreadlocks",
+        "smoking shoulder cannon",
+        "row of jawbone trophies across torso",
+        "banded shoulder plates",
+        "wide belt buckle and hanging white cloth"
+      ],
+      "uncertainties": [
+        "Character name and publication not established."
+      ],
+      "sha256": {
+        "855213a12497c10b9e542c3096884a1f.webp": "1102fbf1ebfeed26cbb1d3a679da671496e05422012e3a5e97cafecfbaf0315b"
+      }
+    }
+  ],
+  "additionalOfficialDesign": {
+    "file": "black-panther-chris-allen-design.jpg",
+    "title": "Predator vs. Black Panther #1 Chris Allen Design Variant",
+    "upc": "75960620967500118",
+    "publisher": "Marvel",
+    "sourceRole": "Publisher promotional artwork reproduced by ComicBook.com; author interview establishes Chris Allen designed the Yautja",
+    "matchStatus": "Rejected after exact archived source comparison: series02-red-marked-blades is a different design, with mask red stripes and paired curved blades, not this Marvel design.",
+    "observed": [
+      "red tribal markings",
+      "dreadlocks tied high",
+      "bare face/front and back concept views",
+      "ribbed mask design in multiple views",
+      "one prosthetic lower leg"
+    ],
+    "doNotConflateWith": [
+      "black-panther-red-cape-multi-eye-hunter",
+      "series02-red-marked-blades"
+    ]
+  },
+  "sources": {
+    "prh-black-panther": {
+      "type": "publisher-distributor product record",
+      "url": "https://www.penguinrandomhouse.com/books/769516/predator-vs-black-panther-by-benjamin-percy/",
+      "webRef": "turn402755542view1",
+      "supports": "2024 series #1–4; writer Benjamin Percy; artists Chris Allen and Sean Hill; cover Ken Lashley; story uses Wakanda vibranium and rival brother."
+    },
+    "percy-interview": {
+      "type": "primary interview with writer Benjamin Percy, hosted by io9",
+      "url": "https://gizmodo.com/predator-vs-black-panther-comic-marvel-wakanda-wolverin-1851492136",
+      "webRef": "turn717255335view5",
+      "wordLimit": 25,
+      "supports": "Percy confirms two rival sons and Chris Allen designs. He does not certify official film/main-universe continuity."
+    },
+    "black-panther-promo": {
+      "type": "publisher-provided promotional art reproduced by ComicBook.com",
+      "url": "https://comicbook.com/comics/news/predator-vs-black-panther-marvel-comic-variant-covers-preview-tchalla-yautja/",
+      "webRef": "turn203140849view1",
+      "supports": "Issue 1 preview images and design-variant credits."
+    },
+    "prh-last-hunt": {
+      "type": "official Marvel solicitation PDF hosted by distributor",
+      "url": "https://prhcomics.com/wp-content/uploads/2024/06/PREVIEWS2021034_July_2024_FINAL.pdf#page=104",
+      "webRef": "turn324059643search7",
+      "supports": "Ed Brisson writer, Francesco Manna artist; Super Predator opponent; collected issues #1–4."
+    },
+    "last-hunt-first-look": {
+      "type": "publisher-provided first look and creator statement",
+      "url": "https://aiptcomics.com/2024/01/19/marvel-first-look-predator-the-last-hunt-1/",
+      "webRef": "turn324059643search1",
+      "supports": "Marvel preview credits and Super Predator premise."
+    },
+    "avpc-last-hunt-panel": {
+      "type": "secondary reproduced panel, used for visual identification only",
+      "url": "https://www.avpcentral.com/images/super-predators/last-hunt-predator.webp",
+      "article": "https://www.avpcentral.com/last-hunt-super-predator",
+      "webRef": "turn639971779view1",
+      "supports": "Matching flames panel; exact issue remains unverified."
+    }
+  },
+  "downloadedPromotionalReferences": [
+    {
+      "file": "black-panther-chris-allen-design.jpg",
+      "url": "https://comicbook.com/wp-content/uploads/sites/4/2024/07/c03e3769-9a10-4005-a0b3-33497480cafc.jpg?w=1024",
+      "sha256": "f5604c1ce1d26ffa573b790c7fc217e9bdcf851ceb4607a24e02577e37d8dc7f"
+    },
+    {
+      "file": "black-panther-interior-a.jpg",
+      "url": "https://comicbook.com/wp-content/uploads/sites/4/2024/07/ffd4d46a-c8a6-4bf3-a28f-49ac77097fd2.jpg?w=1024",
+      "sha256": "a3c68ec14866619cfad730c1b15b550ddb765063c3e1379016549ac923ed4729"
+    },
+    {
+      "file": "black-panther-interior-b.jpg",
+      "url": "https://comicbook.com/wp-content/uploads/sites/4/2024/07/9665161f-5300-4add-853b-71fa0a90d0bc.jpg?w=1024",
+      "sha256": "94b5e815c305da7bdeab3eb45616a98b63f80b93f4cd059732f1f660db8454b2"
+    },
+    {
+      "file": "black-panther-interior-c.jpg",
+      "url": "https://comicbook.com/wp-content/uploads/sites/4/2024/07/7358b1af-f069-4e05-8024-9b78cd9cd3b6.jpg?w=1024",
+      "sha256": "5e18c793d614d546ae5650734ef1339c2e03d5feccf0f64d603608251a9e196d"
+    },
+    {
+      "file": "black-panther-interior-d.jpg",
+      "url": "https://comicbook.com/wp-content/uploads/sites/4/2024/07/68d79b45-bb25-4672-90f9-4d5ae65aae37.jpg?w=1024",
+      "sha256": "a9e6e7561c9b890119b3c22a656bdbce52f9a27bb8709bc7b8112743b7503f39"
+    }
+  ]
+}

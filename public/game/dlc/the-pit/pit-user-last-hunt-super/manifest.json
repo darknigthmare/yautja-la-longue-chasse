@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-last-hunt-super",
+  "fighterId": "user-last-hunt-super",
+  "title": "Super Predator — The Last Hunt — Réserve de The Last Hunt",
+  "stageIds": [
+    "arena-dlc-user-last-hunt-super-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1380,
+      "sha256": "901c51bf5d46f0a24a8b7504760ddcd2b3259db8d5da2b5baf43d87ba6740078"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 14362,
+      "sha256": "94f0502d89298eaf2523d754973022669b00689e4fa0c944a6d819b69e11a099"
+    }
+  ],
+  "content": {
+    "id": "pit-user-last-hunt-super",
+    "fighterId": "user-last-hunt-super",
+    "title": "Super Predator — The Last Hunt — Réserve de The Last Hunt",
+    "sourceWork": "Predator: The Last Hunt #3 · apparence masquée · adaptation référencée",
+    "sourceUrls": [
+      "https://www.marvel.com/comics/collection/110461/",
+      "https://aiptcomics.com/2024/04/19/marvel-preview-predator-the-last-hunt-3/"
+    ],
+    "continuityNote": "Réserve déjà adaptée depuis The Last Hunt. Le chasseur est référencé par les planches du numéro 3 ; ce décor reste une composition de jeu, pas sa salle personnelle ni la géométrie exacte d’une case.",
+    "intro": "Super Predator — The Last Hunt entre en lice sur le terrain « Réserve de The Last Hunt ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-last-hunt-super-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-last-hunt-super-duel",
+        "slug": "duel",
+        "name": "Réserve de The Last Hunt · Super Predator — The Last Hunt",
+        "setting": "Enclos et itinéraire d’évasion des captifs ; pas une copie automatique de la réserve de 2010.",
+        "sector": 0,
+        "visualTheme": "Réserve de The Last Hunt",
+        "landmarks": [],
+        "canonicalStatus": "Réserve déjà adaptée depuis The Last Hunt. Le chasseur est référencé par les planches du numéro 3 ; ce décor reste une composition de jeu, pas sa salle personnelle ni la géométrie exacte d’une case.",
+        "palette": {
+          "sky": "#142025",
+          "ground": "#303338",
+          "accent": "#a6c3be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-179-last-hunt-preserve",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-last-hunt-super-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Super Predator — The Last Hunt dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-last-hunt-super",
+        "role": "play-fighter",
+        "cosmeticReward": "user-last-hunt-super-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-last-hunt-super-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-last-hunt-super-title-duel",
+        "type": "title",
+        "label": "Super Predator — The Last Hunt · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Réserve de The Last Hunt.",
+        "exclusiveToPack": "user-last-hunt-super"
+      }
+    ]
+  }
+}

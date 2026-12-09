@@ -1,0 +1,46 @@
+{
+  "id": "series03-horned-cybermask",
+  "number": 10,
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "admittedToCompiled": true,
+  "cataloguesModifiedByThisAgent": false,
+  "runtimeGameplayTested": false,
+  "sourceReference": "165fd93c5cacb07d956bbd32bcc55db1.webp",
+  "sourceReferenceSha256": "066cea8ffeb322f6660f9f88a23bd62b90f73a70d49759ded71890149bf014b0",
+  "sourceKitSha256": "2ad573de54e2e0d177519488f8b63bda2e1941ff5047381e7c9c39ea7510519e",
+  "sourceKitSize": [
+    1536,
+    1024
+  ],
+  "sourceAlphaRange": [
+    0,
+    254
+  ],
+  "sourceTransparentPixels": 857371,
+  "exportAlphaCutoff": 16,
+  "bodySegments": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "bodyAnatomyTop": 0,
+  "equipmentCount": 15,
+  "weaponCount": 0,
+  "maxEquipmentRelativeAspectError": 2.498365303527095e-07,
+  "prompts": [
+    {
+      "path": "production/user-variants-series03/prompts/series03-horned-cybermask.txt",
+      "sha256": "2242647988f6e09922bdbe488060c23d09e503c7668ac0e27e5d2767ff379da3"
+    }
+  ],
+  "limitations": [
+    "Kit natif peint depuis la référence; biomask cornu aux témoins rouges/bleus, dreads épaisses, plastron et tubes croisés séparés.",
+    "La base conserve une tenue textile noire opaque; les surfaces sous l'armure, le visage masqué et le bas du corps absent de la photo sont reconstruits.",
+    "Les plaques de jambes et bottes sont des prolongements de travail du costume visible. Aucune arme tenue n'est visible, aucune arme nouvelle ajoutée.",
+    "Rapports de forme de chaque équipement conservés. Statut generated-unvalidated; aucun certificat de fidélité 1:1.",
+    "Les jambières et bottes détachées sont recalées sur les colonnes de jambes réellement écartées de la base; aucun élément nouveau ajouté ni changement aux bottes permanentes sous armure."
+  ],
+  "visualReviewStatus": "assembled-contact-inspected-candidate",
+  "visualReviewDate": "2026-12-07",
+  "userArtValidation": false,
+  "layoutSha256": "e868b9d0a67e67bb1b1a9dc9b79d62386ccbe501523bc397a3ccb2de651e2c7f",
+  "compiledSha256": "a2b09626f99b4bd3542e4a5d3d1d14075a3b664e1db8f01227186dd70aff04f2"
+}

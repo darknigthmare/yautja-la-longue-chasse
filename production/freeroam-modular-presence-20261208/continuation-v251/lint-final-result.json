@@ -1,0 +1,20 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/userHunterPartFitV251.ts",
+    "app/game/userHunterPartCanvasV251.ts",
+    "app/game/UserHunterPaintedSurfaceV251.tsx",
+    "app/game/hunterChromaticCanvasV113.ts",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/UserHunterVariantEditor.tsx",
+    "tests/user-hunter-part-fit-v251.test.mjs",
+    "tests/user-hunter-part-paint-v251.test.mjs",
+    "scripts/qa-user-part-fit-v251.mjs"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 5.523,
+  "peakRssKiB": 664472,
+  "scope": "ten changed fit/paint/preview/editor modules and their targeted tests, not global lint"
+}

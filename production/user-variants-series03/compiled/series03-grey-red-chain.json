@@ -1,0 +1,1267 @@
+{
+  "variant": {
+    "id": "series03-grey-red-chain",
+    "name": "Chasseur gris et rouge à chaîne",
+    "referenceId": "series03-grey-red-chain-ref",
+    "description": "Chasseur gris et rouge à chaîne.",
+    "fullBodySrc": "/assets/user-variants/series03-grey-red-chain/full.png",
+    "referenceSrc": "/assets/user-variants/series03-grey-red-chain-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 90.512,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 71.768,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 56.432,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 165.488,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 184.232,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 199.568,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 107.552,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 93.92,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 87.104,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 148.448,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 162.08,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 168.896,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 1308 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Kit natif adapté au modèle gris et rouge, grande épaule asymétrique, chaîne, tablier articulé et deux armes distinctes.; La base porte un short opaque permanent plus couvrant que les parties visibles de la référence; cette adaptation de tenue et le visage sous le casque restent à valider artistiquement.; La chaîne est conservée comme accessoire indépendant derrière le corps; son arrangement en boucle est un calage de travail. La troisième jambière du kit, doublon supplémentaire généré, n'est pas ajoutée.; Le fusil supposé dans le bord gauche tronqué n'est pas inventé: seules les lames visibles et le canon d'épaule ont des modèles d'arme. Fidélité 1:1 non certifiée, détails et portions cachées reconstruits.; Le canon natif regarde à gauche; sa registration porte flipX=true pour viser vers +X sans retourner ni rééchantillonner ses pixels.; Chaque canon porté possède un lien explicite carriedWeaponEntryId vers son modèle actif. Le rendu conserve le canon cosmétique lorsque ce modèle est absent de l’équipement actif; lorsque le même modèle est rendu, il remplace uniquement sa propre représentation portée. Les autres supports et le second canon Narin restent indépendants.; La représentation portée du canon est réfléchie horizontalement par une transformation technique déclarée, dans le même sens +X que son modèle actif. Le point de base de sa potence est conservé par translation; ratio, hauteur et dessin source sont conservés.",
+    "defaultPartIds": [
+      "series03-grey-red-chain-head",
+      "series03-grey-red-chain-torso",
+      "series03-grey-red-chain-pelvis",
+      "series03-grey-red-chain-upper-arm-back",
+      "series03-grey-red-chain-upper-arm-front",
+      "series03-grey-red-chain-forearm-back",
+      "series03-grey-red-chain-forearm-front",
+      "series03-grey-red-chain-hand-back",
+      "series03-grey-red-chain-hand-front",
+      "series03-grey-red-chain-thigh-back",
+      "series03-grey-red-chain-thigh-front",
+      "series03-grey-red-chain-shin-back",
+      "series03-grey-red-chain-shin-front",
+      "series03-grey-red-chain-foot-back",
+      "series03-grey-red-chain-foot-front",
+      "series03-grey-red-chain-mask",
+      "series03-grey-red-chain-dreads",
+      "series03-grey-red-chain-chest",
+      "series03-grey-red-chain-shoulder-back",
+      "series03-grey-red-chain-shoulder-front",
+      "series03-grey-red-chain-gauntlet-back",
+      "series03-grey-red-chain-gauntlet-front",
+      "series03-grey-red-chain-belt",
+      "series03-grey-red-chain-loincloth",
+      "series03-grey-red-chain-thigh-armor-back",
+      "series03-grey-red-chain-thigh-armor-front",
+      "series03-grey-red-chain-greave-back",
+      "series03-grey-red-chain-greave-front",
+      "series03-grey-red-chain-backpack",
+      "series03-grey-red-chain-cables"
+    ],
+    "weaponEntryIds": [
+      "user-series03-grey-red-chain-weapon-1",
+      "user-series03-grey-red-chain-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-grey-red-chain-head",
+      "variantId": "series03-grey-red-chain",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-grey-red-chain/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 84.0,
+        "y": 25.6,
+        "width": 88.0,
+        "height": 76.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-torso",
+      "variantId": "series03-grey-red-chain",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-grey-red-chain/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 78.0,
+        "y": 76.4,
+        "width": 100.4,
+        "height": 118.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-pelvis",
+      "variantId": "series03-grey-red-chain",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-grey-red-chain/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 87.6,
+        "y": 156.0,
+        "width": 80.8,
+        "height": 90.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-upper-arm-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-grey-red-chain/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 55.6,
+        "y": 89.2,
+        "width": 48.0,
+        "height": 70.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-upper-arm-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-grey-red-chain/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 152.8,
+        "y": 89.2,
+        "width": 47.6,
+        "height": 70.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-forearm-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-grey-red-chain/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 46.8,
+        "y": 138.0,
+        "width": 36.8,
+        "height": 64.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-forearm-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-grey-red-chain/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.4,
+        "y": 138.0,
+        "width": 37.2,
+        "height": 64.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-hand-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-grey-red-chain/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 44.4,
+        "y": 187.6,
+        "width": 25.6,
+        "height": 40.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-hand-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-grey-red-chain/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 186.0,
+        "y": 187.6,
+        "width": 25.6,
+        "height": 40.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-thigh-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-grey-red-chain/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 78.0,
+        "y": 179.2,
+        "width": 36.4,
+        "height": 98.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-thigh-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-grey-red-chain/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.6,
+        "y": 179.2,
+        "width": 36.0,
+        "height": 98.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-shin-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-grey-red-chain/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 62.0,
+        "y": 250.0,
+        "width": 44.8,
+        "height": 101.6
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-shin-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-grey-red-chain/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 149.2,
+        "y": 250.0,
+        "width": 45.2,
+        "height": 101.6
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-foot-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-grey-red-chain/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 50.4,
+        "y": 332.8,
+        "width": 46.4,
+        "height": 31.6
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-foot-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-grey-red-chain/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 159.6,
+        "y": 332.8,
+        "width": 46.8,
+        "height": 31.6
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-grey-red-chain-mask",
+      "variantId": "series03-grey-red-chain",
+      "slot": "mask",
+      "name": "Biomasque argent lisse aux yeux rouges",
+      "src": "/assets/user-variants/series03-grey-red-chain/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 102.44,
+        "y": 22.29,
+        "width": 51.12,
+        "height": 60.74649
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-dreads",
+      "variantId": "series03-grey-red-chain",
+      "slot": "dreads",
+      "name": "Dreadlocks aux bagues rouges et or",
+      "src": "/assets/user-variants/series03-grey-red-chain/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 90.512,
+        "y": 25.71,
+        "width": 74.976,
+        "height": 88.30507
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-chest",
+      "variantId": "series03-grey-red-chain",
+      "slot": "chest",
+      "name": "Plastron gris à insert rouge",
+      "src": "/assets/user-variants/series03-grey-red-chain/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 92.216,
+        "y": 85.56,
+        "width": 71.568,
+        "height": 58.9011
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-shoulder-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "shoulder-back",
+      "name": "Petite épaulière gauche argent",
+      "src": "/assets/user-variants/series03-grey-red-chain/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 58.136,
+        "y": 82.14,
+        "width": 42.6,
+        "height": 38.72727
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-shoulder-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "shoulder-front",
+      "name": "Grande épaulière droite argent",
+      "src": "/assets/user-variants/series03-grey-red-chain/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 151.856,
+        "y": 82.14,
+        "width": 52.824,
+        "height": 39.73916
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-gauntlet-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à panneau rouge",
+      "src": "/assets/user-variants/series03-grey-red-chain/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 47.06,
+        "y": 143.7,
+        "width": 34.08,
+        "height": 63.08426
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-gauntlet-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à panneau rouge",
+      "src": "/assets/user-variants/series03-grey-red-chain/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 174.86,
+        "y": 143.7,
+        "width": 34.08,
+        "height": 64.12903
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-belt",
+      "variantId": "series03-grey-red-chain",
+      "slot": "belt",
+      "name": "Ceinture articulée grise",
+      "src": "/assets/user-variants/series03-grey-red-chain/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 87.956,
+        "y": 157.38,
+        "width": 80.088,
+        "height": 24.43363
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-loincloth",
+      "variantId": "series03-grey-red-chain",
+      "slot": "loincloth",
+      "name": "Panneau ventral articulé et drapé rouge",
+      "src": "/assets/user-variants/series03-grey-red-chain/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 106.7,
+        "y": 171.06,
+        "width": 42.6,
+        "height": 103.37203
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-thigh-armor-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche feuilleté",
+      "src": "/assets/user-variants/series03-grey-red-chain/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 78.584,
+        "y": 176.19,
+        "width": 35.784,
+        "height": 53.09884
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-thigh-armor-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit feuilleté",
+      "src": "/assets/user-variants/series03-grey-red-chain/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 141.632,
+        "y": 176.19,
+        "width": 35.784,
+        "height": 55.88737
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-greave-back",
+      "variantId": "series03-grey-red-chain",
+      "slot": "greave-back",
+      "name": "Jambière gauche à articulation ronde",
+      "src": "/assets/user-variants/series03-grey-red-chain/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 75.176,
+        "y": 246.3,
+        "width": 35.784,
+        "height": 89.07932
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-greave-front",
+      "variantId": "series03-grey-red-chain",
+      "slot": "greave-front",
+      "name": "Jambière droite à articulation ronde",
+      "src": "/assets/user-variants/series03-grey-red-chain/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 145.04,
+        "y": 246.3,
+        "width": 35.784,
+        "height": 84.21891
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-grey-red-chain-backpack",
+      "variantId": "series03-grey-red-chain",
+      "slot": "backpack",
+      "name": "Canon d'épaule gris et rouge",
+      "src": "/assets/user-variants/series03-grey-red-chain/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 177.68864,
+        "y": 46.23,
+        "width": 47.712,
+        "height": 49.23149
+      },
+      "removable": true,
+      "carriedWeaponEntryId": "user-series03-grey-red-chain-weapon-1"
+    },
+    {
+      "id": "series03-grey-red-chain-cables",
+      "variantId": "series03-grey-red-chain",
+      "slot": "cables",
+      "name": "Chaîne rouge détachable",
+      "src": "/assets/user-variants/series03-grey-red-chain/cables.png",
+      "bone": "torso",
+      "z": 7,
+      "placement": {
+        "x": 59.84,
+        "y": 116.34,
+        "width": 136.32,
+        "height": 106.84541
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-grey-red-chain-weapon-1",
+      "label": "Canon d'épaule gris à témoin rouge · Chasseur gris et rouge à chaîne",
+      "family": "plasma-caster",
+      "character": "Chasseur gris et rouge à chaîne",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-grey-red-chain-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-grey-red-chain-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-grey-red-chain-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 562b50f482969a95a7a452fcb534512f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-grey-red-chain-weapon-2",
+      "label": "Paire de lames de poignet à poignées rouges · Chasseur gris et rouge à chaîne",
+      "family": "wristblades",
+      "character": "Chasseur gris et rouge à chaîne",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-grey-red-chain-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-grey-red-chain-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-grey-red-chain-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 562b50f482969a95a7a452fcb534512f.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-grey-red-chain-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-grey-red-chain-weapon-1.png",
+      "width": 157,
+      "height": 162,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 155,
+        "height": 160
+      },
+      "pivot": {
+        "x": 95.77,
+        "y": 137.7
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 65,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "ecda126ba496d15aae5903d004ee076ef5ffb55915fea95ca2b1f554e46ae5c7",
+      "bytes": 40507,
+      "referenceIds": [
+        "series03-grey-red-chain-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 17.27,
+        "y": 32.4
+      }
+    },
+    {
+      "id": "user-series03-grey-red-chain-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png",
+      "width": 116,
+      "height": 290,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 114,
+        "height": 288
+      },
+      "pivot": {
+        "x": 58.0,
+        "y": 72.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 107,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "842d9073759aeff965b97d3e022e533161f17853286dda7f9f567d6e58d32334",
+      "bytes": 45101,
+      "referenceIds": [
+        "series03-grey-red-chain-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-grey-red-chain",
+    "sourceKitSha256": "5a0af919ba6e4d2f3405cff045a54702dc3924f6c065dff339ff574f7ad4d360",
+    "equipmentSources": {},
+    "fullCrop": [
+      3,
+      10,
+      493,
+      860
+    ],
+    "bodyCrop": [
+      516,
+      13,
+      426,
+      855
+    ],
+    "sourceBodySize": [
+      426,
+      855
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 15,
+    "weaponCount": 2,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/head.png",
+        "width": 220,
+        "height": 191,
+        "sha256": "73416715d636ad081a088900b922844729367754f6188f2631766d3fcc8b7bb2",
+        "bytes": 49238,
+        "visiblePixels": 17268,
+        "transparentPixels": 24752,
+        "bounds": [
+          0,
+          0,
+          220,
+          191
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/torso.png",
+        "width": 251,
+        "height": 296,
+        "sha256": "cb626d02f30160bf8b0b5b9b29f38c836dbcda76b4cb52510c376257f55fd0cc",
+        "bytes": 105230,
+        "visiblePixels": 43418,
+        "transparentPixels": 30878,
+        "bounds": [
+          0,
+          0,
+          251,
+          296
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/pelvis.png",
+        "width": 202,
+        "height": 225,
+        "sha256": "ccb1f21355227f151e3aa9d94c3e19a8dde13b9a462612a50444b5cb00937f86",
+        "bytes": 44017,
+        "visiblePixels": 23125,
+        "transparentPixels": 22325,
+        "bounds": [
+          0,
+          0,
+          202,
+          225
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/upper-arm-back.png",
+        "width": 120,
+        "height": 177,
+        "sha256": "e55ccf04f904269ad6e7bfa1c10d478a4e12a77ea5ce437a30316f95b963e78b",
+        "bytes": 26388,
+        "visiblePixels": 9509,
+        "transparentPixels": 11731,
+        "bounds": [
+          0,
+          0,
+          120,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/upper-arm-front.png",
+        "width": 119,
+        "height": 177,
+        "sha256": "88f6b04588917c8579bd63b8d4a4e2eec1c59c05079d302dea5fd3a04405cd5f",
+        "bytes": 26785,
+        "visiblePixels": 9514,
+        "transparentPixels": 11549,
+        "bounds": [
+          0,
+          0,
+          119,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/forearm-back.png",
+        "width": 92,
+        "height": 162,
+        "sha256": "541bf51090492ada41642a6c155afceb31b1e36c0f62c02f00058972f72a8856",
+        "bytes": 22060,
+        "visiblePixels": 7690,
+        "transparentPixels": 7214,
+        "bounds": [
+          0,
+          0,
+          92,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/forearm-front.png",
+        "width": 93,
+        "height": 162,
+        "sha256": "b39b547ff28ba44d8579d1be2497fdae4baa368255387e4ed86ca0e128e057ea",
+        "bytes": 22011,
+        "visiblePixels": 7702,
+        "transparentPixels": 7364,
+        "bounds": [
+          0,
+          0,
+          93,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/hand-back.png",
+        "width": 64,
+        "height": 102,
+        "sha256": "fc24584bf64da18252278cb231328c506a28b32d9b9d3ea4a9ecedadd3d084c3",
+        "bytes": 11588,
+        "visiblePixels": 3839,
+        "transparentPixels": 2689,
+        "bounds": [
+          0,
+          0,
+          64,
+          102
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/hand-front.png",
+        "width": 64,
+        "height": 102,
+        "sha256": "ae5ca1c707820ce4b2a9316a3c939028fd923d9e5c35324e8bd7eee4e597cf86",
+        "bytes": 11622,
+        "visiblePixels": 3870,
+        "transparentPixels": 2658,
+        "bounds": [
+          0,
+          0,
+          64,
+          102
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/thigh-back.png",
+        "width": 91,
+        "height": 245,
+        "sha256": "20570dc773e4a529fc49e49bd051a91060e2a41bccf9fc25d504cacffbfc9144",
+        "bytes": 34365,
+        "visiblePixels": 16630,
+        "transparentPixels": 5665,
+        "bounds": [
+          0,
+          0,
+          91,
+          245
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/thigh-front.png",
+        "width": 90,
+        "height": 245,
+        "sha256": "8fc654901720727b0b27719955183a9dc1bab8bc411ed031c88b562353d03951",
+        "bytes": 34396,
+        "visiblePixels": 16622,
+        "transparentPixels": 5428,
+        "bounds": [
+          0,
+          0,
+          90,
+          245
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/shin-back.png",
+        "width": 112,
+        "height": 254,
+        "sha256": "ffb612258c2fce733ad481bab5e74c9c895eb4be134204ca997aa2bf7042d886",
+        "bytes": 40536,
+        "visiblePixels": 14684,
+        "transparentPixels": 13764,
+        "bounds": [
+          0,
+          0,
+          112,
+          254
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/shin-front.png",
+        "width": 113,
+        "height": 254,
+        "sha256": "a5b273e40ffadc0d738aad62004fc89a132ad90b1cf9386b9dea188791038cc5",
+        "bytes": 40039,
+        "visiblePixels": 14533,
+        "transparentPixels": 14169,
+        "bounds": [
+          0,
+          0,
+          113,
+          254
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/foot-back.png",
+        "width": 116,
+        "height": 79,
+        "sha256": "0a7646f5347dd81698c4dfd7391be79532c62bca9d01d92623d8db88b486590f",
+        "bytes": 15778,
+        "visiblePixels": 5385,
+        "transparentPixels": 3779,
+        "bounds": [
+          0,
+          0,
+          116,
+          79
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/foot-front.png",
+        "width": 117,
+        "height": 79,
+        "sha256": "138ecf2fa9a559a3b51ab75e3b18f49ea064d52e3f416359ff18dbf251347efa",
+        "bytes": 16055,
+        "visiblePixels": 5444,
+        "transparentPixels": 3799,
+        "bounds": [
+          0,
+          0,
+          117,
+          79
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/mask.png",
+        "width": 154,
+        "height": 183,
+        "sha256": "c89ea681a7c673a77bc94436aab3f82814b2edb8cfddc0fc516ee6be2cf4db2c",
+        "bytes": 53995,
+        "visiblePixels": 21867,
+        "transparentPixels": 6315,
+        "bounds": [
+          0,
+          0,
+          154,
+          183
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/dreads.png",
+        "width": 180,
+        "height": 212,
+        "sha256": "986ca3e45587053df10d4c03b99564adb76f531853b3b797fe11aa3aa864bdc1",
+        "bytes": 59739,
+        "visiblePixels": 25171,
+        "transparentPixels": 12989,
+        "bounds": [
+          0,
+          0,
+          180,
+          212
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/chest.png",
+        "width": 226,
+        "height": 186,
+        "sha256": "f4020f52a2df02195bcb47ad2666b3b45597ec73e7b604740750e2e8ab11295e",
+        "bytes": 88933,
+        "visiblePixels": 32956,
+        "transparentPixels": 9080,
+        "bounds": [
+          0,
+          0,
+          226,
+          186
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/shoulder-back.png",
+        "width": 121,
+        "height": 110,
+        "sha256": "021fad4fe654d513c6fbc4d1193632cebaec93ab650f11340888f571d0590ee5",
+        "bytes": 27268,
+        "visiblePixels": 9822,
+        "transparentPixels": 3488,
+        "bounds": [
+          0,
+          0,
+          121,
+          110
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/shoulder-front.png",
+        "width": 218,
+        "height": 164,
+        "sha256": "dcdd11b388950c81eddff8edf4a96e6b0ee2080440da1148fab1d879f77f849f",
+        "bytes": 59988,
+        "visiblePixels": 22488,
+        "transparentPixels": 13264,
+        "bounds": [
+          0,
+          0,
+          218,
+          164
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/gauntlet-back.png",
+        "width": 94,
+        "height": 174,
+        "sha256": "f06f9298f231092391b10d74a41cf2800a2eb58182ef5066f8a67cf9207c18cb",
+        "bytes": 33633,
+        "visiblePixels": 12490,
+        "transparentPixels": 3866,
+        "bounds": [
+          0,
+          0,
+          94,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/gauntlet-front.png",
+        "width": 93,
+        "height": 175,
+        "sha256": "e4bac1ae311945fdb6dbf387365a06412726e6d89bbe9bb552001984e289514f",
+        "bytes": 33488,
+        "visiblePixels": 12436,
+        "transparentPixels": 3839,
+        "bounds": [
+          0,
+          0,
+          93,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/belt.png",
+        "width": 236,
+        "height": 72,
+        "sha256": "112716e380e651c4df6f2dd66c6cc1588f8132ed9653e69434f5a8acadaf8a55",
+        "bytes": 31410,
+        "visiblePixels": 11643,
+        "transparentPixels": 5349,
+        "bounds": [
+          0,
+          0,
+          236,
+          72
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/loincloth.png",
+        "width": 143,
+        "height": 347,
+        "sha256": "43b49435328a639695652b9c140eb56af2ea0b2694b16301890ee94471cb7307",
+        "bytes": 85540,
+        "visiblePixels": 39018,
+        "transparentPixels": 10603,
+        "bounds": [
+          0,
+          0,
+          143,
+          347
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/thigh-armor-back.png",
+        "width": 93,
+        "height": 138,
+        "sha256": "58bd10a8b922c9604940ad6d7861019cecd7d8758ea92284965a694862b41032",
+        "bytes": 24287,
+        "visiblePixels": 8752,
+        "transparentPixels": 4082,
+        "bounds": [
+          0,
+          0,
+          93,
+          138
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/thigh-armor-front.png",
+        "width": 89,
+        "height": 139,
+        "sha256": "055f4a58059596fbc9005743ac315ffc8e8057aed099a461df1ba76c69ef62dd",
+        "bytes": 24665,
+        "visiblePixels": 8564,
+        "transparentPixels": 3807,
+        "bounds": [
+          0,
+          0,
+          89,
+          139
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/greave-back.png",
+        "width": 94,
+        "height": 234,
+        "sha256": "ab0b278cd3dde8148a4b57488bf47104e37378cfc19f5414fb64b3ad8673e299",
+        "bytes": 38392,
+        "visiblePixels": 16258,
+        "transparentPixels": 5738,
+        "bounds": [
+          0,
+          0,
+          94,
+          234
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/greave-front.png",
+        "width": 99,
+        "height": 233,
+        "sha256": "03d32a700e983b327375e3480827dd2121559558184d84277a48a26846e87f31",
+        "bytes": 41214,
+        "visiblePixels": 17128,
+        "transparentPixels": 5939,
+        "bounds": [
+          0,
+          0,
+          99,
+          233
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/backpack.png",
+        "width": 157,
+        "height": 162,
+        "sha256": "2a5ee7516793cf27462e09c7e21194a7610977c01d3679cb3443670c160ea92b",
+        "bytes": 40175,
+        "visiblePixels": 15020,
+        "transparentPixels": 10414,
+        "bounds": [
+          0,
+          0,
+          157,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/cables.png",
+        "width": 259,
+        "height": 203,
+        "sha256": "e05b6568c0dac94e2ee10e81d084f3e08e3a3887991283b9e052b8b0442f51fe",
+        "bytes": 68528,
+        "visiblePixels": 21423,
+        "transparentPixels": 31154,
+        "bounds": [
+          0,
+          0,
+          259,
+          203
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-grey-red-chain/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "dc604cddcce705877338a0f8c9de229c91fb2f1f79a9854d77ec11e5b37360a3",
+        "bytes": 1274799,
+        "visiblePixels": 557335,
+        "transparentPixels": 1015529,
+        "bounds": [
+          178,
+          89,
+          902,
+          1457
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-1.png",
+        "width": 157,
+        "height": 162,
+        "sha256": "ecda126ba496d15aae5903d004ee076ef5ffb55915fea95ca2b1f554e46ae5c7",
+        "bytes": 40507,
+        "visiblePixels": 15020,
+        "transparentPixels": 10414,
+        "bounds": [
+          0,
+          0,
+          157,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png",
+        "width": 116,
+        "height": 290,
+        "sha256": "842d9073759aeff965b97d3e022e533161f17853286dda7f9f567d6e58d32334",
+        "bytes": 45101,
+        "visiblePixels": 17089,
+        "transparentPixels": 16551,
+        "bounds": [
+          0,
+          0,
+          116,
+          290
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "equipmentTransforms": {
+      "backpack": {
+        "flipX": true,
+        "kind": "technical-registration-reflection"
+      }
+    },
+    "series": "series03",
+    "sourceReferenceSha256": "d4375e856b878e3b407473c19cc1d04f0bb58b652acc2a422b6a9f0ce89199ca",
+    "layoutSha256": "33cdc76a46dcf52df26ac3af11933b29c2e97a891e1cda3e7aa2938c8d5e4efd",
+    "inventorySubjectSha256": "ee0954cc237c41c768172c49cd49a9bafda428e08657f95e84fb1bc50b929733"
+  }
+}

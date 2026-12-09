@@ -1,0 +1,6 @@
+$ YAUTJA_ISLES_VISION_OUTPUT=production/continuity-20261208-v272/vision-render node scripts/qa-isles-vision-render-v272.mjs
+PASS marker remains technological after repeated production renderer traversal
+PASS same vehicle changes stopped to moving to stopped in actual thermal pixels
+PASS custom natural colours survive spectral transitions
+PASS already coloured native canvas crosses the actual attachment shader exactly once
+PASS real terrain and vegetation stay cold beside warm equipment

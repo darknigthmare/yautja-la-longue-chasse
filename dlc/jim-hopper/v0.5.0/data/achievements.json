@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ghost-column",
+    "name": "Colonne fantôme",
+    "desc": "Contourner la patrouille sans tirer."
+  },
+  {
+    "id": "six-tracks",
+    "name": "Six paires de bottes",
+    "desc": "Lire toutes les traces avant le premier contact."
+  },
+  {
+    "id": "crossfire",
+    "name": "Tous les axes",
+    "desc": "Produire 10 rafales ou plus pendant le contact."
+  },
+  {
+    "id": "no-track",
+    "name": "Pas une seule piste",
+    "desc": "Finir la séquence de contact avec le Predator hors du sol."
+  },
+  {
+    "id": "three-missing",
+    "name": "Comme disparus",
+    "desc": "Verrouiller les trois disparitions prévues."
+  },
+  {
+    "id": "honor",
+    "name": "Code de chasse",
+    "desc": "Ne jamais attaquer une cible non valide côté Predator."
+  },
+  {
+    "id": "silent-hunter",
+    "name": "Invisible",
+    "desc": "Rester sous 35 % d’alerte humaine sur une séquence entière."
+  },
+  {
+    "id": "canon-lock",
+    "name": "Le résultat ne change pas",
+    "desc": "Terminer une campagne."
+  },
+  {
+    "id": "last-call",
+    "name": "DERNIER APPEL",
+    "description": "Émettre depuis la crête radio sans tirer sur la patrouille."
+  },
+  {
+    "id": "field-medic",
+    "name": "TRIAGE SOUS FEU",
+    "description": "Réduire une blessure d’escouade avec Doc."
+  },
+  {
+    "id": "clean-medicomp",
+    "name": "MÉDICOMPE SILENCIEUX",
+    "description": "Se soigner côté Predator sans dépasser 60 d’alerte."
+  },
+  {
+    "id": "moving-wall",
+    "name": "MUR EN MOUVEMENT",
+    "description": "Valider le périmètre mobile en couvert."
+  },
+  {
+    "id": "jungle-ear",
+    "name": "OREILLE DE JUNGLE",
+    "description": "Traverser le couloir des échos avec un bruit faible après une écoute tactique."
+  },
+  {
+    "id": "last-command",
+    "name": "DERNIER ORDRE",
+    "description": "Utiliser deux ralliements avant d’entrer dans le périmètre brisé."
+  },
+  {
+    "id": "ghost-in-rain",
+    "name": "FANTÔME SOUS LA PLUIE",
+    "description": "Subir une coupure de cloak sous la pluie sans dépasser 60 d’alerte."
+  },
+  {
+    "id": "cold-hunter",
+    "name": "SIGNATURE FROIDE",
+    "description": "Quitter le rideau de pluie avec une chaleur inférieure à 40."
+  }
+]

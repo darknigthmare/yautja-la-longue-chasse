@@ -1,0 +1,356 @@
+{
+  "schema": "yautja.homeworld-mmk-source-access-omission.v1",
+  "baselineCommit": "8b944fe2279e57c050df19138501dbbfb99a8b87",
+  "producerSelection": {
+    "count": 83,
+    "currentProductionPass": 7,
+    "runtimeIntegrated": false,
+    "canonicalOneToOneClaimed": false,
+    "humanValidated": false
+  },
+  "priorImportReceipt": "production/archive-recovery-20261204/homeworld-batch50.json",
+  "priorImportReceiptSha256": "fbe80f9d450bb973c5e97b2ca0d8e0b180b1120e0720c81bb737cb5d86dc7713",
+  "priorImportSelectionCount": 150,
+  "previousPackAlreadyPresentExclusions": [
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K01-kennel-building.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K02-handling-gate.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K03-training-rack.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K04-keeper-platform.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K05-resting-basin.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K06-sliding-mesh-panel.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K07-handler-lead.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K08-woven-training-lure.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K09-adjustable-collar.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K10-small-cage-open.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K11-medium-cage-open.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K12-heavy-cage-open.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K13-energy-barrier-off.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K14-empty-alien-drinker.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K15-empty-hopper-feeder.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K16-empty-training-rack.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K17-danger-beacon-off.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K18-enclosure-rear-arc.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K19-enclosure-front-arc.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K20-enclosure-gate-leaf.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K21-enclosure-gate-leaf-open.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K22-kennel-interior.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K23-kennel-facade-roof.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K24-kennel-bay-grille.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K25-medium-cage-body.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K26-medium-cage-sliding-panel.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K27-small-cage-body.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K28-small-cage-door-leaf.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K29-heavy-cage-body.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K30-heavy-cage-door-leaf.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K31-small-cage-door-leaf-open.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K32-heavy-cage-door-leaf-open.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S01-market-hall-v2.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S02-long-market-stall.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S03-merchant-display.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S04-trophy-platform.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S05-stock-shelter.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S06-removable-display-tray.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S07-market-cargo-pallet.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S08-open-merchant-crate.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S09-detached-storage-cylinder.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S10-free-market-canopy.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S11-empty-merchant-counter.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S12-empty-cargo-rack.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S13-bound-cloth-roll.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S14-stock-shutter.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S15-empty-market-stall-right.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S16-empty-compact-merchant-kiosk.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S17-small-sealed-storage-jar.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S18-empty-cargo-sorting-cart.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S19-hanging-net-bag.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S20-market-hall-rear-interior.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S21-market-hall-front-roof.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S22-upright-cart-container.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S23-stackable-cart-chest.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S24-stock-shelter-rear-interior.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S25-stock-shelter-front-roof.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M01-open-stable.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M02-tether-station.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M03-mounting-platform.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M04-corral-fence.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M05-training-hurdle.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M06-fauna-care-workstation.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M07-corral-corner.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M08-open-gateway.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M09-sliding-gate-leaf.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M10-empty-mount-feeder.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M11-corral-diagonal-left-v2.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M12-corral-diagonal-right.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M13-double-ended-tether.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M14-hanging-mount-harness-v2.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M15-soft-care-cradle-v2.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M16-hurdle-left-upright-v2.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M17-hurdle-right-upright.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M18-padded-training-rail.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M19-cleared-care-workstation.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M20-care-support-cushion.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M21-care-light-control-module.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M22-stable-floor-rear-structure.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M23-stable-front-roof-structure.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M24-tether-bollard-body.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M25-tether-ring-chain.png",
+      "reason": "previous-pack-already-present"
+    },
+    {
+      "file": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M26-suspended-double-ended-tether.png",
+      "reason": "previous-pack-already-present"
+    }
+  ],
+  "selectedIdOverlap": [],
+  "selectedSha256Overlap": [],
+  "producerHistoricalAttemptsCount": 14,
+  "archiveOtherHistoricalExclusionsCount": 57,
+  "cause": "The prior receipt treated 83 current sources already stored in Git as already available, but did not make their production paths public or select them into the source gallery. Their source selection is current, not superseded by batch150.",
+  "repairScope": "Exact source access only; no gameplay, target sourceClosed, art approval, or save contract change.",
+  "baselineGitTreeSha": "abdd31ca4508d98e904a47b1e6d98ed0f9b9b575",
+  "baselinePublicBlobMatches": []
+}

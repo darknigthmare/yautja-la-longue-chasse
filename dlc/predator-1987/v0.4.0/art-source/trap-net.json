@@ -1,0 +1,50 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "trap-net",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: one independent transparent 2D game prop, the team-made jungle capture net from Predator (1987). Reference image 1 shows the net hoisted in the trees: dark olive/brown knotted cord net, irregular small open mesh, some dry brown leaves caught in it as camouflage. Image 2 gives the fine thin trip-lines and leaf-litter camouflage palette. Reconstruct ONE EMPTY net prop ready for the game, broad rectangular mesh gently sagging downward like a loose capture net, two suspension cords at the upper corners and a few irregular brown leaves tangled along the edges. No creature or body inside, no silhouette of a person, no trap victim. Show the entire net and the ends of its two ropes against real alpha transparency. Every hole between cords must be genuinely transparent, not painted white or black. It is an improvised military jungle trap, not a fisherman basket, sports net, spiderweb, hammock with pillows or bright new beige rope. Film details remain subdued dark green-brown with worn fiber textures. Image 3 controls only the detailed hand-painted realistic 2D game rendering; no character, armor, grid or halo from that style image. Front/lateral perspective with slight material depth, centered single prop, at least 8 percent transparent margin, no ground, tree branches, background, shadow, label, text, frame or sheet. Empty resting net shape is a restrained gameplay reconstruction of the moving occupied source, not a claim that the full static shape was shown.",
+  "reference_images": [
+    "predator1-bluray-432.jpg",
+    "predator1-bluray-405.jpg",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected moving film capture identifies net material and leaf camouflage; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-ba3d21bb-4792-4a52-b0aa-d63241519f43.png",
+  "output": "assets/trap-net.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "Empty resting suspended-net shape reconstructed from moving occupied shot.",
+    "Mesh scale, complete rope lengths and corner ties are not fully verifiable from the film still.",
+    "Only one empty static prop; occupied, triggered and torn animation states remain separate production needs."
+  ],
+  "file_verification": {
+    "id": "trap-net",
+    "pixelSize": [
+      1839,
+      855
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      31,
+      22,
+      1809,
+      832
+    ],
+    "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-432.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg"
+  ]
+}

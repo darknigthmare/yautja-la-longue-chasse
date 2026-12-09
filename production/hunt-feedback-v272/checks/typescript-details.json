@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "da437b134abfc0c0a393d8d389785f9f7fb66f6d",
+  "base": "da437b134abfc0c0a393d8d389785f9f7fb66f6d",
+  "targets": [
+    "app/game/BiomaskAudioCaptureHudV270.tsx",
+    "app/game/EarthCongoVoiceBank.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/biomaskAudioCaptureV270.ts",
+    "app/game/systems/huntCameraFeedbackV272.ts",
+    "app/game/systems/huntFieldPresentationV112.ts",
+    "app/game/systems/huntFieldworkPresentationV272.ts",
+    "tests/browser/hunt-feedback-v270.fixture.tsx"
+  ],
+  "sourceSha256": {
+    "app/game/BiomaskAudioCaptureHudV270.tsx": "91fe3fcb09b17a62ffdd0ac9307d4bee8b1416539ea5b8ccda850ab40e4c8004",
+    "app/game/EarthCongoVoiceBank.tsx": "a4a3bf1c25d4d61a8690a7b38b17e15ccbbed65b4408afcce36e79563b59088e",
+    "app/game/HuntCanvas.tsx": "ead163c9c303ba416d9e6b2d98480ccbf14703e9f17228eb72382d652f99dbe4",
+    "app/game/systems/biomaskAudioCaptureV270.ts": "adba75a4204134f38a8b2904c60b78f2044ed0c934d6d5dc7e073a7053a7c44c",
+    "app/game/systems/huntCameraFeedbackV272.ts": "842552fcb18ef5bb610276244bcc3cc2c8648e9da4c71b0905892f7e325ab073",
+    "app/game/systems/huntFieldPresentationV112.ts": "4327b9d0f30dcadd91e96dc226941f8658a5839ce634114f383c2ede274975e6",
+    "app/game/systems/huntFieldworkPresentationV272.ts": "e8e74ab08b4046cc4af4dd3593a41c5430fa0a26e5571fc4cc13b2f36064db94",
+    "tests/browser/hunt-feedback-v270.fixture.tsx": "4c6ba327465df9d328169b0de73672eb95a49f5ae67428e82143a9a0c3b0c206"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/BiomaskAudioCaptureHudV270.tsx",
+    "app/game/EarthCongoVoiceBank.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/biomaskAudioCaptureV270.ts",
+    "app/game/systems/huntCameraFeedbackV272.ts",
+    "app/game/systems/huntFieldPresentationV112.ts",
+    "app/game/systems/huntFieldworkPresentationV272.ts",
+    "tests/browser/hunt-feedback-v270.fixture.tsx"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 867,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "da437b134abfc0c0a393d8d389785f9f7fb66f6d",
+      "targets": [
+        "app/game/BiomaskAudioCaptureHudV270.tsx",
+        "app/game/EarthCongoVoiceBank.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/biomaskAudioCaptureV270.ts",
+        "app/game/systems/huntCameraFeedbackV272.ts",
+        "app/game/systems/huntFieldPresentationV112.ts",
+        "app/game/systems/huntFieldworkPresentationV272.ts",
+        "tests/browser/hunt-feedback-v270.fixture.tsx"
+      ],
+      "sourceSha256": {
+        "app/game/BiomaskAudioCaptureHudV270.tsx": "91fe3fcb09b17a62ffdd0ac9307d4bee8b1416539ea5b8ccda850ab40e4c8004",
+        "app/game/EarthCongoVoiceBank.tsx": "a4a3bf1c25d4d61a8690a7b38b17e15ccbbed65b4408afcce36e79563b59088e",
+        "app/game/HuntCanvas.tsx": "ead163c9c303ba416d9e6b2d98480ccbf14703e9f17228eb72382d652f99dbe4",
+        "app/game/systems/biomaskAudioCaptureV270.ts": "adba75a4204134f38a8b2904c60b78f2044ed0c934d6d5dc7e073a7053a7c44c",
+        "app/game/systems/huntCameraFeedbackV272.ts": "842552fcb18ef5bb610276244bcc3cc2c8648e9da4c71b0905892f7e325ab073",
+        "app/game/systems/huntFieldPresentationV112.ts": "4327b9d0f30dcadd91e96dc226941f8658a5839ce634114f383c2ede274975e6",
+        "app/game/systems/huntFieldworkPresentationV272.ts": "e8e74ab08b4046cc4af4dd3593a41c5430fa0a26e5571fc4cc13b2f36064db94",
+        "tests/browser/hunt-feedback-v270.fixture.tsx": "4c6ba327465df9d328169b0de73672eb95a49f5ae67428e82143a9a0c3b0c206"
+      },
+      "checkedTargets": [
+        "app/game/BiomaskAudioCaptureHudV270.tsx",
+        "app/game/EarthCongoVoiceBank.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/biomaskAudioCaptureV270.ts",
+        "app/game/systems/huntCameraFeedbackV272.ts",
+        "app/game/systems/huntFieldPresentationV112.ts",
+        "app/game/systems/huntFieldworkPresentationV272.ts",
+        "tests/browser/hunt-feedback-v270.fixture.tsx"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 867,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.372127774,
+          "rss": 97173504,
+          "heapTotal": 26247168,
+          "heapUsed": 15667944,
+          "external": 31552295,
+          "arrayBuffers": 212115
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 2.845003425,
+          "rss": 771145728,
+          "heapTotal": 667533312,
+          "heapUsed": 558675864,
+          "external": 37303573,
+          "arrayBuffers": 2444209
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 6.837780874,
+          "rss": 1083359232,
+          "heapTotal": 963072000,
+          "heapUsed": 869979208,
+          "external": 41701473,
+          "arrayBuffers": 6842109
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}

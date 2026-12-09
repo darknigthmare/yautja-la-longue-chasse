@@ -1,0 +1,36 @@
+name: Yautja Customization Art Readiness V22
+
+on:
+  push:
+    branches:
+      - "feature/customization-art-readiness-v22-*"
+  pull_request:
+    paths:
+      - "app/game/systems/customizationAssetQueueV22.ts"
+      - "app/dev/customization-production-v22.tsx"
+      - "app/dev/lore-inventory.tsx"
+      - "tests/customization-asset-queue-v22.test.mjs"
+      - "docs/gameplay/personnalisation-art-registre-production-v22.md"
+      - ".github/workflows/customization-art-readiness-v22.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  artwork-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install checked-in dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run source and production-inventory tests
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/customization-asset-queue-v22.test.mjs tests/known-hunter-modular-art-v1.test.mjs tests/lore-coverage-v5.test.mjs
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Lint updated UI, index and source model
+        run: npx eslint app/game/systems/customizationAssetQueueV22.ts app/dev/customization-production-v22.tsx app/dev/lore-inventory.tsx

@@ -1,0 +1,1543 @@
+{
+  "variant": {
+    "id": "ref09-black-harness-hunter",
+    "name": "Chasseur au harnais et pantalon noirs",
+    "referenceId": "ref-09",
+    "description": "Case haut gauche : corps de face sans plastron, pagne et tibias noirs; Case haut droite : plastron et pantalon noirs; Case bas gauche : détail visage, épaulières et torse.",
+    "fullBodySrc": "/assets/user-variants/ref09-black-harness-hunter/full.png",
+    "referenceSrc": "/assets/user-variants/ref-09.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 92.82967,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 75.24451,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 60.85665,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 163.17033,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 180.75549,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 195.14335,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 108.81619,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 96.02698,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 89.63237,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 147.18381,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 159.97302,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 166.36763,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 1199 × 1610 : proportions et équipements bien lisibles ; texture de résolution modeste. Parties cachées/reconstituées : Arrière du corps et des vêtements jamais montré directement, Portions de hampe cachées par le corps, Sous-couches sous pantalon et épaules ; ne pas confondre les 4 vues avec 4 personnages. Silhouette fine et tête issues du modèle utilisateur.; Les bandes de bras restent présentes sur la sous-couche.; Modules de pieds comportant orteils : pas de coques entièrement vides.; Pantalon noir ajouté à partir des états habillés de la référence, séparé en bassin, deux cuisses et deux jambes; ceinture, pagne et plaques restent amovibles séparément. Faces cachées du vêtement reconstituées. Source imagegen v2 conservée et liée.",
+    "defaultPartIds": [
+      "ref09-black-harness-hunter-head",
+      "ref09-black-harness-hunter-torso",
+      "ref09-black-harness-hunter-pelvis",
+      "ref09-black-harness-hunter-upper-arm-back",
+      "ref09-black-harness-hunter-upper-arm-front",
+      "ref09-black-harness-hunter-forearm-back",
+      "ref09-black-harness-hunter-forearm-front",
+      "ref09-black-harness-hunter-hand-back",
+      "ref09-black-harness-hunter-hand-front",
+      "ref09-black-harness-hunter-thigh-back",
+      "ref09-black-harness-hunter-thigh-front",
+      "ref09-black-harness-hunter-shin-back",
+      "ref09-black-harness-hunter-shin-front",
+      "ref09-black-harness-hunter-foot-back",
+      "ref09-black-harness-hunter-foot-front",
+      "ref09-black-harness-hunter-mask",
+      "ref09-black-harness-hunter-dreads",
+      "ref09-black-harness-hunter-shoulder-back",
+      "ref09-black-harness-hunter-chest",
+      "ref09-black-harness-hunter-shoulder-front",
+      "ref09-black-harness-hunter-gauntlet-back",
+      "ref09-black-harness-hunter-gauntlet-front",
+      "ref09-black-harness-hunter-belt",
+      "ref09-black-harness-hunter-thigh-armor-back",
+      "ref09-black-harness-hunter-thigh-armor-front",
+      "ref09-black-harness-hunter-greave-back",
+      "ref09-black-harness-hunter-greave-front",
+      "ref09-black-harness-hunter-foot-armor-back",
+      "ref09-black-harness-hunter-foot-armor-front",
+      "ref09-black-harness-hunter-hip-clothing",
+      "ref09-black-harness-hunter-thigh-clothing-back",
+      "ref09-black-harness-hunter-thigh-clothing-front",
+      "ref09-black-harness-hunter-shin-clothing-back",
+      "ref09-black-harness-hunter-shin-clothing-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref09-black-harness-hunter-weapon-1",
+      "user-ref09-black-harness-hunter-weapon-2",
+      "user-ref09-black-harness-hunter-weapon-3",
+      "user-ref09-black-harness-hunter-weapon-4"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref09-black-harness-hunter-head",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 83.46047,
+        "y": 24.79535,
+        "width": 89.47674,
+        "height": 76.35349
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-torso",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 81.07442,
+        "y": 77.28837,
+        "width": 94.24884,
+        "height": 117.31395
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-pelvis",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 93.8,
+        "y": 157.22093,
+        "width": 69.59302,
+        "height": 96.23721
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-upper-arm-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 62.38372,
+        "y": 89.2186,
+        "width": 42.55116,
+        "height": 70.38837
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-upper-arm-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.46279,
+        "y": 89.2186,
+        "width": 42.15349,
+        "height": 70.38837
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-forearm-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 51.24884,
+        "y": 138.53023,
+        "width": 33.40465,
+        "height": 63.62791
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-forearm-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.14186,
+        "y": 138.53023,
+        "width": 32.21163,
+        "height": 63.62791
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-hand-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 48.86279,
+        "y": 187.84186,
+        "width": 25.84884,
+        "height": 42.15349
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-hand-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 181.28837,
+        "y": 187.84186,
+        "width": 25.84884,
+        "height": 41.75581
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-thigh-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 86.64186,
+        "y": 179.88837,
+        "width": 28.63256,
+        "height": 96.63488
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-thigh-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.72558,
+        "y": 179.88837,
+        "width": 30.22326,
+        "height": 96.63488
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-shin-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 79.48372,
+        "y": 250.67442,
+        "width": 31.41628,
+        "height": 100.21395
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-shin-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 147.48605,
+        "y": 250.67442,
+        "width": 31.0186,
+        "height": 100.21395
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-foot-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 68.34884,
+        "y": 333.3907,
+        "width": 31.41628,
+        "height": 31.41628
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-foot-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 157.82558,
+        "y": 333.3907,
+        "width": 33.00698,
+        "height": 31.81395
+      },
+      "removable": false
+    },
+    {
+      "id": "ref09-black-harness-hunter-mask",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "mask",
+      "name": "Demi-casque ouvert noir",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 107.21753,
+        "y": 25.71,
+        "width": 41.56493,
+        "height": 46.17
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-dreads",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "dreads",
+      "name": "Dreadlocks noires longues",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 89.63237,
+        "y": 29.13,
+        "width": 76.73526,
+        "height": 111.15
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-shoulder-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "shoulder-back",
+      "name": "Épaulière noire gauche image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 67.25126,
+        "y": 88.98,
+        "width": 39.96628,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-chest",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "chest",
+      "name": "Harnais noir croisé",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 92.82967,
+        "y": 82.14,
+        "width": 70.34065,
+        "height": 87.21
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-shoulder-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "shoulder-front",
+      "name": "Épaulière noire droite image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 148.78247,
+        "y": 88.98,
+        "width": 39.96628,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-gauntlet-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "gauntlet-back",
+      "name": "Gantelet noir gauche image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 44.39867,
+        "y": 145.35951,
+        "width": 45.70516,
+        "height": 58.24098
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-gauntlet-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "gauntlet-front",
+      "name": "Gantelet noir droite image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 165.89616,
+        "y": 145.35951,
+        "width": 45.70516,
+        "height": 58.24098
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-belt",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "belt",
+      "name": "Pagne noir et accessoires",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 91.23102,
+        "y": 162.51,
+        "width": 73.53795,
+        "height": 92.34
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-thigh-armor-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "thigh-armor-back",
+      "name": "Plaque de cuisse gauche image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 80.04047,
+        "y": 191.58,
+        "width": 33.57167,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-thigh-armor-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "thigh-armor-front",
+      "name": "Plaque de cuisse droite image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 142.38786,
+        "y": 191.58,
+        "width": 33.57167,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-greave-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "greave-back",
+      "name": "Jambière noire gauche image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 72.81822,
+        "y": 274.997,
+        "width": 46.4175,
+        "height": 72.56599
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-greave-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "greave-front",
+      "name": "Jambière noire droite image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 136.76427,
+        "y": 274.997,
+        "width": 46.4175,
+        "height": 72.56599
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-foot-armor-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "foot-armor-back",
+      "name": "Pied équipé gauche image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 60.85665,
+        "y": 340.35,
+        "width": 47.95953,
+        "height": 25.65
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-foot-armor-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "foot-armor-front",
+      "name": "Pied équipé droite image",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 147.18381,
+        "y": 340.35,
+        "width": 47.95953,
+        "height": 25.65
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-hip-clothing",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "hip-clothing",
+      "name": "Pantalon noir — bassin",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/hip-clothing.png",
+      "bone": "pelvis",
+      "z": 33,
+      "placement": {
+        "x": 82.14065,
+        "y": 159.09,
+        "width": 91.27985,
+        "height": 44.622
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-thigh-clothing-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "thigh-clothing-back",
+      "name": "Pantalon noir — cuisse arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/thigh-clothing-back.png",
+      "bone": "legBackUpper",
+      "z": 33,
+      "placement": {
+        "x": 78.92245,
+        "y": 195.72,
+        "width": 58.88156,
+        "height": 69.93
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-thigh-clothing-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "thigh-clothing-front",
+      "name": "Pantalon noir — cuisse avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/thigh-clothing-front.png",
+      "bone": "legFrontUpper",
+      "z": 33,
+      "placement": {
+        "x": 121.99367,
+        "y": 195.72,
+        "width": 55.37644,
+        "height": 69.93
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-shin-clothing-back",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "shin-clothing-back",
+      "name": "Pantalon noir — jambe arrière",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/shin-clothing-back.png",
+      "bone": "legBackLower",
+      "z": 33,
+      "placement": {
+        "x": 72.04721,
+        "y": 257.658,
+        "width": 45.44704,
+        "height": 91.242
+      },
+      "removable": true
+    },
+    {
+      "id": "ref09-black-harness-hunter-shin-clothing-front",
+      "variantId": "ref09-black-harness-hunter",
+      "slot": "shin-clothing-front",
+      "name": "Pantalon noir — jambe avant",
+      "src": "/assets/user-variants/ref09-black-harness-hunter/shin-clothing-front.png",
+      "bone": "legFrontLower",
+      "z": 33,
+      "placement": {
+        "x": 142.17471,
+        "y": 257.658,
+        "width": 41.77808,
+        "height": 91.242
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-1",
+      "label": "Longue lance noire · Chasseur au harnais et pantalon noirs",
+      "family": "polearm",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-2",
+      "label": "Canon compact noir · Chasseur au harnais et pantalon noirs",
+      "family": "plasma-caster",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-3",
+      "label": "Lame longue de poignet gauche · Chasseur au harnais et pantalon noirs",
+      "family": "wristblades",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-4",
+      "label": "Lame longue de poignet droite · Chasseur au harnais et pantalon noirs",
+      "family": "wristblades",
+      "character": "Chasseur au harnais et pantalon noirs",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref09-black-harness-hunter-weapon-4",
+      "visuals": [
+        {
+          "assetId": "user-ref09-black-harness-hunter-weapon-4",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 9a668a42cfe17adc4e10698280768ce7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-1.png",
+      "width": 1264,
+      "height": 112,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 1261,
+        "height": 109
+      },
+      "pivot": {
+        "x": 758.4,
+        "y": 48.16
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 190,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "991f17d3a34081fac86c63ada4ee9f20c38a3f28cd6e626a799c2ac76d396f29",
+      "bytes": 93736,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+      "width": 126,
+      "height": 179,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 125,
+        "height": 178
+      },
+      "pivot": {
+        "x": 55.44,
+        "y": 143.20000000000002
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 76,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": false
+      },
+      "sha256": "b8ae30f0a4b757b118cf68eca88b3596a79b0cf903182465a564e97114a1fa25",
+      "bytes": 26413,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 118.44,
+        "y": 48.330000000000005
+      }
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+      "width": 28,
+      "height": 171,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 26,
+        "height": 169
+      },
+      "pivot": {
+        "x": 14.0,
+        "y": 147.06
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "f1d47b9b86b38e9396ca02f231e8113b67123cc3efcfd670d2c350ce6ee01f77",
+      "bytes": 6488,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-4",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+      "width": 27,
+      "height": 171,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 25,
+        "height": 169
+      },
+      "pivot": {
+        "x": 13.5,
+        "y": 147.06
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b6fbd7eba53094951237e57fcce8465cc9633203fe2d567c8809448cc88e8001",
+      "bytes": 6596,
+      "referenceIds": [
+        "ref-09"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "ref09-black-harness-hunter",
+    "sourceKitSha256": "e9364468104f79ffb8542295a387bf1a61888d61cb538fb1259bbb196ad91be3",
+    "equipmentSources": {
+      "generated/ref09-black-trousers-v2.png": "6deeb45e5be00530280afd4ffe9c91112a28aa19083734ad8b23150f9a0abf99"
+    },
+    "fullCrop": [
+      50,
+      12,
+      422,
+      870
+    ],
+    "bodyCrop": [
+      503,
+      16,
+      402,
+      860
+    ],
+    "sourceBodySize": [
+      402,
+      860
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 19,
+    "weaponCount": 4,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/head.png",
+        "width": 225,
+        "height": 192,
+        "sha256": "b0472527ed840128e5a426377fce2df00904de6a611ab9c15995a404334c2d64",
+        "bytes": 46904,
+        "visiblePixels": 17480,
+        "transparentPixels": 25720,
+        "bounds": [
+          0,
+          0,
+          225,
+          192
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/torso.png",
+        "width": 237,
+        "height": 295,
+        "sha256": "85d735af95d565af6584c68c5bae3f7b845f640f3b8a717abcfa4a52afbd386f",
+        "bytes": 86821,
+        "visiblePixels": 38675,
+        "transparentPixels": 31240,
+        "bounds": [
+          0,
+          0,
+          237,
+          295
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/pelvis.png",
+        "width": 175,
+        "height": 242,
+        "sha256": "51a8b38ed7fa25bec5282651f46701e3f4a5322f1ef2167794d5f7a65533fd80",
+        "bytes": 45553,
+        "visiblePixels": 22134,
+        "transparentPixels": 20216,
+        "bounds": [
+          0,
+          0,
+          175,
+          242
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/upper-arm-back.png",
+        "width": 107,
+        "height": 177,
+        "sha256": "966214ff7f712b336fa195e891f7ecaf9ad2f3836ef9816ed396311708427628",
+        "bytes": 22998,
+        "visiblePixels": 8312,
+        "transparentPixels": 10627,
+        "bounds": [
+          0,
+          0,
+          107,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/upper-arm-front.png",
+        "width": 106,
+        "height": 177,
+        "sha256": "c422867b3e29c2f7b5d7d9671b2e36382c1807cb6c60e3a13fbd7411d344cafa",
+        "bytes": 23224,
+        "visiblePixels": 8366,
+        "transparentPixels": 10396,
+        "bounds": [
+          0,
+          0,
+          106,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/forearm-back.png",
+        "width": 84,
+        "height": 160,
+        "sha256": "f40a5a2dae87d3733d5caf597e01e729fcd98973e1e83ed07a28e61242cf87ae",
+        "bytes": 17803,
+        "visiblePixels": 5973,
+        "transparentPixels": 7467,
+        "bounds": [
+          0,
+          0,
+          84,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/forearm-front.png",
+        "width": 81,
+        "height": 160,
+        "sha256": "7f60474e61e76ff7a32ecf1c34522f25963f31ccbbac1579dae9d3c88471c5bc",
+        "bytes": 17769,
+        "visiblePixels": 5932,
+        "transparentPixels": 7028,
+        "bounds": [
+          0,
+          0,
+          81,
+          160
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/hand-back.png",
+        "width": 65,
+        "height": 106,
+        "sha256": "8b177838dbf2014d48597f369314ba4780c9ebd2724a308e0a12369891d0aaa3",
+        "bytes": 10599,
+        "visiblePixels": 3202,
+        "transparentPixels": 3688,
+        "bounds": [
+          0,
+          0,
+          65,
+          106
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/hand-front.png",
+        "width": 65,
+        "height": 105,
+        "sha256": "0def737c36c10f1c8bd0ec290a695d380daf0a4c2c78562ddba4e6dfa6d9bccf",
+        "bytes": 10468,
+        "visiblePixels": 3189,
+        "transparentPixels": 3636,
+        "bounds": [
+          0,
+          0,
+          65,
+          105
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/thigh-back.png",
+        "width": 72,
+        "height": 243,
+        "sha256": "4d4a498b88a4771935e6932963e9c2a2950d2d4eb868b3d09b8460374a73ecd7",
+        "bytes": 31548,
+        "visiblePixels": 13241,
+        "transparentPixels": 4255,
+        "bounds": [
+          0,
+          0,
+          72,
+          243
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/thigh-front.png",
+        "width": 76,
+        "height": 243,
+        "sha256": "9a8cd78699835110b4c5d31ea35c681371b5ae4f63c47b506a22b0ca17348090",
+        "bytes": 33379,
+        "visiblePixels": 13899,
+        "transparentPixels": 4569,
+        "bounds": [
+          0,
+          0,
+          76,
+          243
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/shin-back.png",
+        "width": 79,
+        "height": 252,
+        "sha256": "a256b7e19dc9c5d19ab96d8ae052ecfb163f1218856063f03f32318a8dc16f9d",
+        "bytes": 31901,
+        "visiblePixels": 12276,
+        "transparentPixels": 7632,
+        "bounds": [
+          0,
+          0,
+          79,
+          252
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/shin-front.png",
+        "width": 78,
+        "height": 252,
+        "sha256": "7d6c2f4bbf523f8a8e7d7a52e8bd112feafe4b5ba26050275336961db4742afd",
+        "bytes": 32027,
+        "visiblePixels": 12359,
+        "transparentPixels": 7297,
+        "bounds": [
+          0,
+          0,
+          78,
+          252
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/foot-back.png",
+        "width": 79,
+        "height": 79,
+        "sha256": "34a48de1112d581b7afc2c45c49a7927822d67575b8485beb3cbe2098849c970",
+        "bytes": 12355,
+        "visiblePixels": 4308,
+        "transparentPixels": 1933,
+        "bounds": [
+          0,
+          0,
+          79,
+          79
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/foot-front.png",
+        "width": 83,
+        "height": 80,
+        "sha256": "ba71f1b5329027e3a7241b1772699d5adf5a5da686875ab82ffabdc820fbda05",
+        "bytes": 12563,
+        "visiblePixels": 4351,
+        "transparentPixels": 2289,
+        "bounds": [
+          0,
+          0,
+          83,
+          80
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/mask.png",
+        "width": 107,
+        "height": 136,
+        "sha256": "1cb1b49e5cd2401fcb06cb30efaf8feee0a4a83377490f8ba92d30a89f467100",
+        "bytes": 20263,
+        "visiblePixels": 9192,
+        "transparentPixels": 5360,
+        "bounds": [
+          0,
+          0,
+          107,
+          136
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/dreads.png",
+        "width": 179,
+        "height": 217,
+        "sha256": "a5cec7059ace8098bdd9f1c8e44bc05b60d0be6c753070fcc652adddf268f025",
+        "bytes": 51458,
+        "visiblePixels": 22341,
+        "transparentPixels": 16502,
+        "bounds": [
+          0,
+          0,
+          179,
+          217
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/shoulder-back.png",
+        "width": 97,
+        "height": 114,
+        "sha256": "0b126ed872bbd1447f47470b3c0aa42cce3b8486077e93ada1de710fd8d3e970",
+        "bytes": 15955,
+        "visiblePixels": 6753,
+        "transparentPixels": 4305,
+        "bounds": [
+          0,
+          0,
+          97,
+          114
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/chest.png",
+        "width": 166,
+        "height": 193,
+        "sha256": "e8d99cfcb6db63093b70eac7a7a0210a6cff70be41bc492c78a3b612dd29f02a",
+        "bytes": 55559,
+        "visiblePixels": 25758,
+        "transparentPixels": 6280,
+        "bounds": [
+          0,
+          0,
+          166,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/shoulder-front.png",
+        "width": 83,
+        "height": 105,
+        "sha256": "f3ec22d184ae3223d31f45c5956f09c739012f0a0785c83d0798e48546e9502e",
+        "bytes": 13434,
+        "visiblePixels": 5448,
+        "transparentPixels": 3267,
+        "bounds": [
+          0,
+          0,
+          83,
+          105
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/gauntlet-back.png",
+        "width": 108,
+        "height": 155,
+        "sha256": "08dc527ef867be3cab6f82d49fa26135ed18b9409ea1d695f899d797e3b9a477",
+        "bytes": 20469,
+        "visiblePixels": 7520,
+        "transparentPixels": 9220,
+        "bounds": [
+          14,
+          5,
+          96,
+          147
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/gauntlet-front.png",
+        "width": 110,
+        "height": 159,
+        "sha256": "be490e24508bdf1c62ba22c64653f39e0fffffdeb40b094cbf37e0541302bc30",
+        "bytes": 21068,
+        "visiblePixels": 7792,
+        "transparentPixels": 9698,
+        "bounds": [
+          11,
+          6,
+          94,
+          150
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/belt.png",
+        "width": 197,
+        "height": 263,
+        "sha256": "9a65f1d65d0d2c47998495a69eace17bf6ae8249a1bed9a9ee05bafd58ec1578",
+        "bytes": 59704,
+        "visiblePixels": 29229,
+        "transparentPixels": 22582,
+        "bounds": [
+          0,
+          0,
+          197,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/thigh-armor-back.png",
+        "width": 51,
+        "height": 119,
+        "sha256": "fb1fd794aeb8322e56a6358f1c22db62e9f49f860e237f7766fa67a0121cf2ce",
+        "bytes": 10202,
+        "visiblePixels": 4908,
+        "transparentPixels": 1161,
+        "bounds": [
+          0,
+          0,
+          51,
+          119
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/thigh-armor-front.png",
+        "width": 52,
+        "height": 118,
+        "sha256": "4234f8be740f43ad200194c4cbf899e547d7cd8e7ee60ded79d06ecda9f7e67b",
+        "bytes": 10485,
+        "visiblePixels": 5003,
+        "transparentPixels": 1133,
+        "bounds": [
+          0,
+          0,
+          52,
+          118
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/greave-back.png",
+        "width": 97,
+        "height": 177,
+        "sha256": "d39dd794261001d952851e62fe57a37d04a59596f2ea1648ed8c6ad30c7a02a2",
+        "bytes": 19700,
+        "visiblePixels": 9958,
+        "transparentPixels": 7211,
+        "bounds": [
+          15,
+          2,
+          96,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/greave-front.png",
+        "width": 98,
+        "height": 178,
+        "sha256": "ca9a6106aa64cecd6120a39080a56af727543a0444ff06fa984594dd899a5237",
+        "bytes": 19905,
+        "visiblePixels": 10008,
+        "transparentPixels": 7436,
+        "bounds": [
+          1,
+          3,
+          85,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/foot-armor-back.png",
+        "width": 84,
+        "height": 74,
+        "sha256": "31b9404e6b68240c0226ad68c216c752c16ee21ffec468db7faa508751601f61",
+        "bytes": 11614,
+        "visiblePixels": 4270,
+        "transparentPixels": 1946,
+        "bounds": [
+          0,
+          0,
+          84,
+          74
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/foot-armor-front.png",
+        "width": 86,
+        "height": 72,
+        "sha256": "ac3a1716f2ee5a357fc2d7fb06672866c6a053e4c606dc4f472868e9e31c1b56",
+        "bytes": 11557,
+        "visiblePixels": 4324,
+        "transparentPixels": 1868,
+        "bounds": [
+          0,
+          0,
+          86,
+          72
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/hip-clothing.png",
+        "width": 624,
+        "height": 335,
+        "sha256": "06cf97f6d8ddd6a06b8d9014c849b3e08cc3d6eb7e18a1acb3e4f3b28cf076fb",
+        "bytes": 276518,
+        "visiblePixels": 176197,
+        "transparentPixels": 32843,
+        "bounds": [
+          0,
+          0,
+          624,
+          335
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/thigh-clothing-back.png",
+        "width": 335,
+        "height": 525,
+        "sha256": "eaf11ef70c426ab43539e5e9159a0fe7e97bd6215b90e882bc4895d2d5bcf0a9",
+        "bytes": 209720,
+        "visiblePixels": 132050,
+        "transparentPixels": 43825,
+        "bounds": [
+          0,
+          0,
+          335,
+          525
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/thigh-clothing-front.png",
+        "width": 338,
+        "height": 525,
+        "sha256": "068f430c5fb100346f0de02b61c63330982f25849b1bf723ae9126ceee369167",
+        "bytes": 207844,
+        "visiblePixels": 131838,
+        "transparentPixels": 45612,
+        "bounds": [
+          0,
+          0,
+          338,
+          525
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/shin-clothing-back.png",
+        "width": 253,
+        "height": 685,
+        "sha256": "c34dffed5f41de1c4914576198d82ea0f0ee7c40e24279b2337aa383df824449",
+        "bytes": 164289,
+        "visiblePixels": 109224,
+        "transparentPixels": 64081,
+        "bounds": [
+          0,
+          0,
+          253,
+          685
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/shin-clothing-front.png",
+        "width": 255,
+        "height": 685,
+        "sha256": "3fea8cc2bf1321538e9478991f3497411f6d006f5ad4557e26aa13a77f2146a4",
+        "bytes": 165760,
+        "visiblePixels": 111185,
+        "transparentPixels": 63490,
+        "bounds": [
+          0,
+          0,
+          255,
+          685
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref09-black-harness-hunter/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "a3f74abb4ea745ef8e7361f4b86c90b267e4c2c4a4c96137c8406c5b0ddbcb21",
+        "bytes": 894485,
+        "visiblePixels": 488367,
+        "transparentPixels": 1084497,
+        "bounds": [
+          195,
+          99,
+          828,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-1.png",
+        "width": 1264,
+        "height": 112,
+        "sha256": "991f17d3a34081fac86c63ada4ee9f20c38a3f28cd6e626a799c2ac76d396f29",
+        "bytes": 93736,
+        "visiblePixels": 40527,
+        "transparentPixels": 101041,
+        "bounds": [
+          0,
+          0,
+          1264,
+          112
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+        "width": 126,
+        "height": 179,
+        "sha256": "b8ae30f0a4b757b118cf68eca88b3596a79b0cf903182465a564e97114a1fa25",
+        "bytes": 26413,
+        "visiblePixels": 10481,
+        "transparentPixels": 12073,
+        "bounds": [
+          0,
+          0,
+          126,
+          179
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+        "width": 28,
+        "height": 171,
+        "sha256": "f1d47b9b86b38e9396ca02f231e8113b67123cc3efcfd670d2c350ce6ee01f77",
+        "bytes": 6488,
+        "visiblePixels": 2395,
+        "transparentPixels": 2393,
+        "bounds": [
+          0,
+          0,
+          28,
+          171
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+        "width": 27,
+        "height": 171,
+        "sha256": "b6fbd7eba53094951237e57fcce8465cc9633203fe2d567c8809448cc88e8001",
+        "bytes": 6596,
+        "visiblePixels": 2385,
+        "transparentPixels": 2232,
+        "bounds": [
+          0,
+          0,
+          27,
+          171
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

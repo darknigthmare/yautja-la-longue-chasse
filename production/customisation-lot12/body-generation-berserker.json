@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "tool": "image_gen.imagegen",
+  "oneAttemptPerAsset": true,
+  "softwarePixelEdits": 0,
+  "nativePixelsModified": false,
+  "assets": [
+    {
+      "id": "berserker-neca-equipped-front-lot12",
+      "studyId": "berserker-neca-equipped-lot12",
+      "label": "Berserker démasqué · étude équipée NECA Series 2",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [
+        "super-berserker-screen"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "sourceReferences": [
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/super-neca-series2-group.jpg"
+      ],
+      "sourceNature": "Photographie produit du fabricant NECA conservée localement ; figurine gauche démasquée, référence complète de groupe à 667×500 pixels.",
+      "sourceLimitations": [
+        "La page historique NECA retourne une erreur d’accès via la recherche web du 2026-12-04.",
+        "La figurine gauche occupe environ190 × 390 px ; petits ornements et microtextures ne sont pas attestés.",
+        "Aucune proportion corporelle canonique mesurée ; cette étude suit la figurine, pas un modèle du film validé."
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one fully equipped character reference study for the game Yautja: The Long Hunt, on genuine transparent alpha.\nInput reference: the supplied official NECA Series 2 group product photograph. Use ONLY the LEFTMOST figure, the unmasked Berserker. The center green masked Tracker and the right masked Classic are separate identities and must not appear or contribute parts.\nPrimary request: isolate and faithfully render that complete unmasked Berserker as ONE full-body front-view figure, retaining the exact visible outfit and equipment, stance, proportions and orientation of the leftmost reference figure. This is a new equipped identity study. Use the complete source figure from crown to toes without extending unseen anatomy or changing the costume.\nIdentity and silhouette locks: flattened broad grey cranial dome with the same red-orange markings, four open outer mandibles and ivory tusks, black dreadlocks with red details; grey patterned alien skin; lean long-limbed torso and original head-to-body scale. Keep the narrow waist, arm thickness, leg lengths and shoulder width seen in the reference. Do not enlarge the head, thorax, shoulders or muscles.\nCostume and equipment locks: the same dark asymmetric chest and shoulder armor, diagonal torso straps, dark belt with the layered central pelvic armor and hanging side panels, wrist gauntlets, restrained knee and shin armor, and clawed feet. Retain the single shoulder cannon in its observed position and the slender wrist-mounted blade visible on the viewer's left. Retain the source's asymmetric armor placement. The hands stay as in the source; no new handheld weapon. Keep all observed exposed skin, fitted straps and armor boundaries faithful to the source rather than inventing a fabric under-suit.\nView and pose: reproduce the source's nearly straight frontal standing pose, with the same slight arm spread, hanging hands and separated feet. Eye-level camera, restrained perspective, no turnaround or alternate view. Exactly one head, two arms and two legs.\nArt direction: detailed realistic rendered game-character study, crisp material edges, neutral diffuse studio lighting, worn dark metal and the observed mottled skin palette. The supplied reference determines costume, anatomy, palette and proportions. Preserve its observable detail; do not decorate low-resolution areas with new designs.\nComposition: portrait canvas, complete figure centered, feet on the same baseline as the source, about 8 percent clear padding around the entire silhouette, including cannon, blade, dreadlocks and toes.\nBackground: genuine transparent RGBA outside the figure, with no background, floor, stand, vignette, halo, cast ground shadow, or checkerboard.\nExclude: extra figures, sweater, tunic, shirt, trousers, invented clothing, extra armor, invented ornaments, extra weapons, text, logo, watermark, reference plate, frame or labels.",
+      "attemptPolicy": "one-built-in-call-no-retry",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "result": "generated-unvalidated",
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-7e0d77c7-515e-45c9-961e-905ada47cad9.png",
+      "assetPath": "public/assets/produced-bodies/berserker-neca-equipped-front-lot12.png",
+      "reviewVerdict": "retained-archive-not-active",
+      "disposition": "archived-reference-mismatch",
+      "independentReview": "production/customisation-lot12/berserker-cross-review.json",
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/super-neca-series2-group.jpg",
+          "sha256": "7bf3f5b5aa73f5333c88fcbf2a45faf95e644fc951ab5dca9fcb5293a79192fd",
+          "bytes": 308204,
+          "dimensions": [
+            667,
+            500
+          ],
+          "visuallyInspected": true
+        }
+      ],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 2140956,
+      "sha256": "c6684e2f6ac9ace33384e784f522c195e10bb19528ba0c6416aee04f90685323",
+      "nativeGitBlobSha": "049cff834e547235c7d76632c8123270438dd984",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1055388,
+      "alphaBoundsAboveZero": [
+        0,
+        9,
+        1008,
+        1536
+      ],
+      "visibleAlphaBounds": [
+        85,
+        12,
+        931,
+        1520
+      ],
+      "visibleAlphaThreshold": 8,
+      "solidAlphaBounds": [
+        86,
+        14,
+        930,
+        1519
+      ],
+      "solidAlphaThreshold": 128,
+      "alphaBorderMax": 1,
+      "softwarePixelEdits": 0,
+      "nativePixelsModified": false,
+      "copyMatchesNative": true,
+      "retryCount": 0,
+      "reviewNote": "Tenue équipée identifiable sans pull, mais tête, mandibules et thorax amplifiés ; plaques et coiffure réinterprétées. La lame paraît sortir du poing et son implantation ne correspond pas clairement à la source. Conservation documentaire après revue indépendante root, avec politique archived-reference-mismatch ; cette tentative ne devient pas une nouvelle référence active. Source de groupe limitée à 667×500 pixels. Marges verticales courtes et résidus alpha faibles aux bords. Aucune fidélité 1:1 ni validation humaine acquise.",
+      "githubBlob": {
+        "sha": "049cff834e547235c7d76632c8123270438dd984",
+        "matchesNativeGitBlob": true
+      }
+    }
+  ],
+  "referenceImagesInspected": true,
+  "attempts": 1,
+  "generated": 1,
+  "blocked": 0,
+  "retries": 0,
+  "retainedActive": 0,
+  "retainedArchive": 1
+}

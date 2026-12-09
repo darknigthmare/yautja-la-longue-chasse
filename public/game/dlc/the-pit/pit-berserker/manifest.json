@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-berserker",
+  "fighterId": "berserker",
+  "title": "Berserker — Le camp des prédateurs",
+  "stageIds": [
+    "arena-dlc-berserker-01",
+    "arena-dlc-berserker-02"
+  ],
+  "files": [
+    {
+      "path": "assets/game/assets/v23/pit/fighters/berserker-key-art.webp",
+      "size": 271308,
+      "sha256": "5e38dcd86cc58b353502e4363c71e818b1a6b20cd5babc18505c8daf0b3021d1"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/berserker-crouch-v33.png",
+      "size": 2485973,
+      "sha256": "64439e5650533ac0e2c84415dbc80cbed34bafea1e2b859b9a58cf2a1097a314"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/berserker-hurt-v33.png",
+      "size": 2416746,
+      "sha256": "f5430784fc4bd4ea40ded6095db75689b278a577a16be303a4c7cd64d4b0993b"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/berserker-idle-v33.png",
+      "size": 2476188,
+      "sha256": "b5428a52f4efde8877abb8d77b01d2e27f208c8f0c6241ce54a8373a763869ac"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/repairs/berserker-guard-repair-v33.png",
+      "size": 2012884,
+      "sha256": "3c40aa306cff4dbac44dec00fa4f5cad6e08b087976b9091f0ffacdc817f4d23"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/repairs/berserker-heavy-repair-v33.png",
+      "size": 1913983,
+      "sha256": "7e89d5388bf6e557036a008775d647aedc0764be1d165d9f1a84eac02b94f46c"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/repairs/berserker-light-spacing-repair-v33.png",
+      "size": 1863602,
+      "sha256": "5dc30ecb07491d53accddabb07bfc1547630b9b00c383f8860143d8a539860f0"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/repairs/berserker-medium-repair-v33.png",
+      "size": 1818540,
+      "sha256": "fcb5c4df3390f9781dc2ce9047b8cf6f5031adc04dadd30ad7fb2d59b0d5669a"
+    },
+    {
+      "path": "assets/game/sprites/v33/pit/berserker/repairs/berserker-walk-backward-joints-repair-v33.png",
+      "size": 2310573,
+      "sha256": "e95a3ead046973dd703e862d4f329c9f3fe449bb8b7f450d33e8ed6b027c8b62"
+    },
+    {
+      "path": "assets/game/sprites/v5/film-plates/berserker.png",
+      "size": 1600658,
+      "sha256": "c0f07515c318dd0d99d3ac9aa771165109cac45b97dbf2dd8e077c5c901d214f"
+    },
+    {
+      "path": "assets/stages/panorama.png",
+      "size": 2990238,
+      "sha256": "c1a0f52699b82da964b875c4d69f26d428ff60530639fb7e0f709a74f204cf05"
+    },
+    {
+      "path": "assets/data/fighter.json",
+      "size": 3025,
+      "sha256": "2e74d8e139df4804b12945451e1973a225cb9387fb158b460b3f1d5f43fb4fbd"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "size": 31078,
+      "sha256": "a2702cf45e097571b5f185a9c104d318388c750b66bca29bd87dd5750de3ca78"
+    },
+    {
+      "path": "assets/data/stages.json",
+      "size": 1364,
+      "sha256": "8c2d9cf47fdc2c7f3336d54bc86324b6b377608caf5b07fe961cae46b8479e7f"
+    },
+    {
+      "path": "assets/data/challenges.json",
+      "size": 2307,
+      "sha256": "ff0b6333bab118320774047e34e82e2f608493c8bec60771b97c672ad7367902"
+    }
+  ],
+  "content": {
+    "fighterId": "berserker",
+    "title": "Berserker — Le camp des prédateurs",
+    "sourceWork": "Predators (2010)",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predators"
+    ],
+    "sourceVerification": [
+      {
+        "url": "https://www.20thcenturystudios.com/movies/predators",
+        "status": "read",
+        "scope": "Le synopsis officiel confirme la planète extraterrestre, le groupe de guerriers humains et une nouvelle lignée de chasseurs."
+      }
+    ],
+    "continuityNote": "Berserker / Mr. Black de Predators. Le camp, les trophées et le moyen de départ extraterrestre évoquent le film ; leur géométrie est originale. L’exhibition n’ajoute pas une survie canonique au personnage.",
+    "intro": "Les feux éclairent les poteaux du camp. Mr. Black quitte la pénombre lorsque le duel s’approche de la navette.",
+    "ending": "Le camp retrouve son silence. Dans l’aire voisine, les voyants du vaisseau restent les seuls témoins du passage.",
+    "lore": [
+      "Berserker est l’un des chasseurs de la planète-réserve de Predators.",
+      "La mâchoire portée sur le masque permet de le distinguer de Falconer et Tracker."
+    ],
+    "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+    "selectable": true,
+    "stages": [
+      {
+        "slug": "camp",
+        "name": "Camp des trophées",
+        "setting": "Planète-réserve ; camp de chasse inspiré de Predators.",
+        "visualTheme": "Poteaux irréguliers, restes d’un feu, trophées secs reculés et arbres noueux sous un ciel nocturne.",
+        "landmarks": [
+          "Poteau de captivité vide",
+          "Cercle de cendres",
+          "Râteliers de prises hors ligne jouable",
+          "Racines noires à la limite du camp"
+        ],
+        "canonicalStatus": "Camp du film évoqué ; disposition et dimensions originales.",
+        "palette": {
+          "sky": "#241b17",
+          "ground": "#4b3c29",
+          "accent": "#df8046"
+        },
+        "id": "arena-dlc-berserker-01",
+        "sector": 0
+      },
+      {
+        "slug": "navette",
+        "name": "Aire de la navette",
+        "setting": "Zone dégagée adjacente au camp pour un appareil de chasse.",
+        "visualTheme": "Coque extraterrestre basse, lumières ambrées, rampe fermée en profondeur et végétation écrasée.",
+        "landmarks": [
+          "Coque courbe en arrière-plan",
+          "Train d’appui massif",
+          "Balise au sol",
+          "Lueur du camp visible à gauche"
+        ],
+        "canonicalStatus": "Élément du film adapté ; aire attenante conçue pour le DLC.",
+        "palette": {
+          "sky": "#151c24",
+          "ground": "#424139",
+          "accent": "#e1a055"
+        },
+        "id": "arena-dlc-berserker-02",
+        "sector": 1
+      }
+    ],
+    "connection": {
+      "fromStage": "camp",
+      "toStage": "navette",
+      "description": "Le camp s’ouvre directement sur une aire dégagée ; le même poteau et la même lisière font repère dans la zone de raccord.",
+      "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+      "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+    },
+    "challenges": [
+      {
+        "id": "berserker-challenge-1",
+        "title": "Maître du camp",
+        "objective": "Remporter un match complet avec Berserker.",
+        "kind": "victory",
+        "target": 1,
+        "cosmeticReward": "berserker-cosmetic-1",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "camp",
+          "navette"
+        ],
+        "playerFighterId": "berserker",
+        "role": "play-fighter"
+      },
+      {
+        "id": "berserker-challenge-2",
+        "title": "Briser la résistance",
+        "objective": "Remporter le match complet après trois projections réussies.",
+        "kind": "throws",
+        "target": 3,
+        "cosmeticReward": "berserker-cosmetic-2",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "camp",
+          "navette"
+        ],
+        "playerFighterId": "berserker",
+        "role": "play-fighter"
+      },
+      {
+        "id": "berserker-challenge-3",
+        "title": "Aucune seconde perdue",
+        "objective": "Remporter le match entier en 80 secondes actives de simulation ou moins, toutes manches comprises.",
+        "kind": "time-limit",
+        "target": 80,
+        "cosmeticReward": "berserker-cosmetic-3",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "camp",
+          "navette"
+        ],
+        "playerFighterId": "berserker",
+        "role": "play-fighter"
+      }
+    ],
+    "rewards": [
+      "berserker-cosmetic-1",
+      "berserker-cosmetic-2",
+      "berserker-cosmetic-3"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "berserker-cosmetic-1",
+        "type": "title",
+        "label": "Maître de la réserve",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "berserker"
+      },
+      {
+        "id": "berserker-cosmetic-2",
+        "type": "banner",
+        "label": "Feux de Mr. Black",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "berserker"
+      },
+      {
+        "id": "berserker-cosmetic-3",
+        "type": "profile-frame",
+        "label": "Mâchoire noire",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "berserker"
+      }
+    ],
+    "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+    "id": "pit-berserker",
+    "stageIds": [
+      "arena-dlc-berserker-01",
+      "arena-dlc-berserker-02"
+    ],
+    "silhouetteKind": "yautja",
+    "role": "fighter",
+    "artStatus": "generated",
+    "panorama": {
+      "width": 2172,
+      "height": 724,
+      "groundRatio": 0.8,
+      "viewportWidthRatio": 0.6,
+      "sectorOffsets": [
+        0,
+        0.4
+      ]
+    }
+  }
+}

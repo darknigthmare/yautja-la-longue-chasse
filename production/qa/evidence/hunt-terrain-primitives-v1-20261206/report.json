@@ -1,0 +1,111 @@
+{
+  "at": "2026-12-06T11:20:15.080Z",
+  "steps": [
+    {
+      "name": "rope-bridge",
+      "region": "storm-chain",
+      "placed": {
+        "id": "homeworld-hunt-storm-chain-1352956-s2-rope-bridge-0",
+        "x": 1840,
+        "width": 260
+      },
+      "trace": [
+        {
+          "t": 0.9,
+          "px": 1740,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        },
+        {
+          "t": 1,
+          "px": 1740,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        },
+        {
+          "t": 1.1,
+          "px": 1740,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        },
+        {
+          "t": 1.2,
+          "px": 1740,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "06-rope-bridge.png"
+    },
+    {
+      "name": "rising-tide",
+      "region": "leviathan-coast",
+      "placed": {
+        "id": "homeworld-hunt-leviathan-coast-1352956-s2-rising-tide-0",
+        "x": 1760,
+        "width": 760
+      },
+      "trace": [
+        {
+          "t": 9.1,
+          "px": 2060,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        },
+        {
+          "t": 9.2,
+          "px": 2060,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        },
+        {
+          "t": 9.3,
+          "px": 2060,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        },
+        {
+          "t": 9.4,
+          "px": 2060,
+          "py": 508,
+          "hp": 160,
+          "g": true,
+          "sink": 0,
+          "open": []
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "07-rising-tide-high.png"
+    },
+    {
+      "name": "pageerrors",
+      "errors": []
+    }
+  ]
+}

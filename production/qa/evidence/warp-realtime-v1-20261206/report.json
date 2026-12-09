@@ -1,0 +1,103 @@
+{
+  "startedAt": "2026-12-06T10:09:08.250Z",
+  "viewport": "1100x760@2",
+  "steps": [
+    {
+      "step": "chooser",
+      "modes": [
+        "Jouer en temps réel · ton chasseur au clavier, guetteurs et duel en direct",
+        "Version à boutons · la scène d’origine, ci-dessous"
+      ],
+      "buttonSceneVisible": 1
+    },
+    {
+      "step": "w01-cliff",
+      "duelMode": "duel",
+      "writes": 4,
+      "journal": [
+        {
+          "kind": "tracks",
+          "at": 4
+        },
+        {
+          "kind": "shelter",
+          "at": 6,
+          "cover": "wall"
+        },
+        {
+          "kind": "duel",
+          "at": 10
+        },
+        {
+          "kind": "exchange",
+          "at": 10,
+          "response": "cover"
+        }
+      ]
+    },
+    {
+      "step": "w02-survey",
+      "x": 6,
+      "survey": {
+        "tripId": "warp-trip-1",
+        "stage": "marker",
+        "nicheVisited": false
+      }
+    },
+    {
+      "step": "w03-harbor",
+      "x": 7,
+      "harbor": {
+        "tripId": "warp-trip-1",
+        "alerted": false,
+        "stage": "observed"
+      }
+    },
+    {
+      "step": "w04-plains",
+      "plains": {
+        "tripId": "warp-trip-1",
+        "stage": "tracked"
+      }
+    },
+    {
+      "step": "w05-flight",
+      "mode": "flight",
+      "afterFirst": {
+        "tripId": "warp-trip-1",
+        "stage": "cloud"
+      },
+      "airfield": {
+        "tripId": "warp-trip-1",
+        "stage": "wake"
+      }
+    },
+    {
+      "step": "w03-duel",
+      "mode": "fight",
+      "encounter": {
+        "tripId": "warp-trip-2",
+        "actions": [
+          {
+            "kind": "engage",
+            "at": 7
+          },
+          {
+            "kind": "move",
+            "move": "guard"
+          },
+          {
+            "kind": "move",
+            "move": "guard"
+          }
+        ]
+      }
+    }
+  ],
+  "shots": [
+    "04-w03-harbor.png",
+    "07-w03-duel.png"
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-06T10:10:03.600Z"
+}

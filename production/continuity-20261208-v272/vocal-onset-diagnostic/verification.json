@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-08T20:17:43.760Z",
+  "scope": "Actual Realtime clients and production presentation/vocal stores over a deterministic in-memory transport, with different monotonic clock origins. Not actual network latency, Web Audio or browser rendering.",
+  "sourceSha256": {
+    "app/game/isles/islesRealtimeV1.ts": "72e2977212448fac3774f469bb3e8bc0f78cd13f7ed3b4985bf002306fb9f1af",
+    "app/game/isles/islesHunterPresentationV269.ts": "3c8abe9c5d437d20dd5b32bd5e6da8f195675570da7073b807ee9f422b48cfc7",
+    "app/game/biomaskCatalogueV62.ts": "f3f32609f9eb67d92ab1f1cccfacedd8c06dcb530cafcb3bb80b5d6440b8359b",
+    "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26",
+    "app/game/biomaskEditions.ts": "3334ce3d51846a571e7ad29874116d0f61620d24cd5b7ebdacf5fa9e760e8041",
+    "app/game/data.ts": "ebc3def34d224322cbed7ef1ccc52c0b1cf9d117d7bdc5fdce075e09c6ae692f",
+    "app/game/hunterArmorAppearance.ts": "ed9c5a047ac1d0f6d5955ef2bd2f194ea492ee81ee1ad88dc6fbf5c398288fa4",
+    "app/game/hunterCustomizationV180.ts": "44ae7da63ce972cb28a78f1cc3c5475c2f607581fcbf913cfe48323e533d6a80",
+    "app/game/hunterMorphologyProfilesV185.ts": "9d96318601b3638b7f992cf04ac71ab4be9eea24d0f7a0c3fd24610777712e61",
+    "app/game/hunterPiecesV146.ts": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7",
+    "app/game/hunterChromaticsV113.ts": "de376a5e48991493ef462cba96446bec2f80670e6265a591df4d5cb09d0be0d4",
+    "app/game/userHunterVariants.ts": "e2bb881d17fe48488dba4614b9eb0a67e420f0b8a45dda6396c774248b695079",
+    "app/game/hunterLore.ts": "3d2a9bb8b60f52a61dee828ec8e5c03d0b1fcdbbf9338968ac014704df990f65",
+    "app/game/biomaskStealthEffectsV267.ts": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456",
+    "app/game/systems/clanWarGauntletCatalogV132.ts": "6092d66c8745dc1137fa03880ff47ded0e62527f765b143d66bc879543de96a4",
+    "app/game/systems/hunterCustomizationV146.ts": "de83ba70ee304e5ec229cf7fcf8984974b131a2e26b476546aef419c29e5c916",
+    "app/game/producedArsenal.ts": "73fbc46bdc3606004b083fff96972aa8dd3ceb4fc4a88a2951398739c69ff387",
+    "app/game/isles/islesVocalProtocolV270.ts": "2d1fd67466ad55db4ce596324423c9df6c73bfc6cfd7fe776f0089adbb772335",
+    "app/game/conceptBiomasksV133.ts": "0604a2a5d9572c2b5eb448a82150005e4972a7548885e284d525b3ab933c2d60",
+    "app/game/hunterAssembliesV188.ts": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27",
+    "app/game/data/islesRoomV1.json": "439d2034d289e8d9c33cade0c2411051214e2bc22a99df8b61139f9666e3e976",
+    "app/game/data/biomaskEditionsArchives.json": "86eaffc6e7a6c65a82132a0b7e7343f46f9676331a465448f0f60ee4f87ad61a",
+    "app/game/data/biomaskEditions.json": "b45049490cae09d6f4690e5b971edd3a45190005fbdcb7fc6256d52eaba70ead",
+    "app/game/systems/gauntletRigSpritesV139.ts": "c3efc9436b5593f22278a5981a7a3992470bd0969a7ae99b40e67cd38216904b",
+    "app/game/data/conceptBiomasksV133.json": "6c827ff1ad772883c74cffc3158f5558feec8a42f12ec1ddbaea34a15b5c040b",
+    "app/game/hunterRig.ts": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74",
+    "app/game/data/producedArsenal.json": "6b9a8066bde96ee904c93791a8381365c30994a54cb59b821d43b9e3504b04a2",
+    "app/game/hunterMorphologyProfilesV186.ts": "d1a3654856b96c84f1bdbfad686003897cbbefd0688b0497530c524ba260a184",
+    "app/game/hunterMaterialsV113.ts": "5349e6cded5287ca3ccded1b2a1935767152e651e7d1388c9595e2dcc81c5531",
+    "app/game/phgHistoricalMaterialsV127.ts": "c7aebba801e5e74b2cc48f072ca62a1603bcf27d86fb3f88e9f256c21bf6d999",
+    "app/game/phgBiomaskTintsV131.ts": "ccb01eef1230fc2c2d24d3645272f82010a608f3a3c38c27409835b48ca8c4bb",
+    "app/game/phgBiomaskStudiesV132.ts": "e250e4a9d49607b5351e941c3aca4618e82d1072e192bee5f48873efc196141e",
+    "app/game/phgPatchStudiesV129.ts": "22f7c329322412ca1f54b4cde9e20dfe990afb5973a3866418cd10d1d618f063",
+    "app/game/yautjaDecalsV133.ts": "42721b8ece6aec3047b9f9803847bebe0ce6725d005924ab1ced3ec091335f40",
+    "app/game/data/clanWarGauntletCatalogV132.json": "575a678a1d3f9e954b976638922d9b29b40036a029c04bc767113b2d1ffcfcd6",
+    "app/game/data/phgDriveV120Installed.json": "cdce8eb35001650de1739e6c275f3f121ed333dcdadb169fd48b982c4e4541eb",
+    "app/game/data/phgDriveV120Catalog.json": "57e2c6adc17e632287600392aabbcd6e477dd5ec39eda33ff4fb24bf54ad5e0f",
+    "app/game/phgPlatformStudiesV128.ts": "f0e271430f87b0975609fa1ff65814548ad5df6076e98c28ff2dd9174b3e5c89",
+    "app/game/phgRecentMaterialsV126.ts": "cff95e2b5a506f09d7da72c8b9f804b3240236fc2a613c84c2d85278d3c8d4dc",
+    "app/game/data/userHunterVariants.json": "48dcc8c11e2cbf0cf3f56d4eb86721b4fdd7bb03607f277563307ed7607a5bc0",
+    "app/game/gauntletRigArtV139.ts": "c81c77fbbbac2e945d650ac3169f3ed765ec26464528c14d8390e1c8bc6725dc",
+    "app/game/hunterPieceZonesV148.ts": "cb58a9a6b7435db9444ccb5bbdbb7e8b32cc8fb27dd734097e33ef5b5ab4d09a",
+    "app/game/data/phgPatchV129References.json": "3982538a2582241b68eef0e7f309431c51f34ddc118cd7894f786a519b06af25",
+    "app/game/data/decalCatalogV133.json": "96e234f6d88e067aecb1543d0db56d1dcc88c94e3b7830164a26eb945ead886e",
+    "app/game/data/phgRecentV126Installed.json": "2d212ba3b24e253675c4b480c1382fc051e9b64aec39b3e6b05948ab7b10ab59",
+    "app/game/data/phgRecentV126Catalog.json": "6d1e2b5e5930ee384a52e2a69663aeefd5b3d2e744ca795f16ad978de18be9e7",
+    "app/game/data/phgBiomaskV132Installed.json": "af3296695e42490273a109be97d9daf4f0b72bfb4077cc2ccb3825cfbecb6dc8",
+    "app/game/data/phgBiomaskV132Catalog.json": "15be8e3a86cc4ecb94d654f427eb7ef5e46871ee30d02d18e637ea8b08f02c81",
+    "app/game/hunterDreadColorsV145.ts": "13133c7568a4caf86270cd2c324a158ebee2e3e2188fb45efb386ed92381c3ea",
+    "scripts/diagnose-isles-vocal-onset-v272.mjs": "a33b5de011341f37ea4e7050713a650e376ebb9fddd7f62dab4d10da829b391a",
+    "app/game/IslesModeV1.tsx": "fbf15279b75e26b6ee024a34d4164b5189e27760eb1401350b1b43eec6d91c9d"
+  },
+  "observations": [
+    {
+      "name": "fresh voice before the due pose is consumed on a stale presentation and cannot be revived by the later pose",
+      "sourceNow": 10900,
+      "observerNow": 2900,
+      "oldPoseAgeMs": 900,
+      "eventSent": true,
+      "voiceAfterSend": {
+        "session": "a84f9fda-802a-4c0b-a644-4357a7371e3f",
+        "revision": 1,
+        "seq": 1,
+        "receivedAt": 2900,
+        "voice": null
+      },
+      "voiceAfterPose": {
+        "session": "a84f9fda-802a-4c0b-a644-4357a7371e3f",
+        "revision": 1,
+        "seq": 1,
+        "receivedAt": 2900,
+        "voice": null
+      }
+    },
+    {
+      "name": "control: refresh a due real pose before the new actual vocal event",
+      "poseSent": true,
+      "poseAgeMs": 0,
+      "voice": {
+        "session": "a84f9fda-802a-4c0b-a644-4357a7371e3f",
+        "revision": 1,
+        "seq": 2,
+        "receivedAt": 3800,
+        "voice": {
+          "seq": 2,
+          "cue": "growl",
+          "variant": 0,
+          "duration": 1.6,
+          "maskClosed": true,
+          "startedAt": 3.8
+        }
+      }
+    },
+    {
+      "name": "control: a recent paced pose remains sufficient, without bypassing the transport cadence",
+      "poseSendAccepted": false,
+      "poseAgeMs": 10,
+      "voice": {
+        "session": "a84f9fda-802a-4c0b-a644-4357a7371e3f",
+        "revision": 1,
+        "seq": 3,
+        "receivedAt": 3810,
+        "voice": {
+          "seq": 3,
+          "cue": "growl",
+          "variant": 0,
+          "duration": 1.6,
+          "maskClosed": true,
+          "startedAt": 3.81
+        }
+      }
+    },
+    {
+      "name": "stop remains immediate even when the last pose is stale",
+      "poseAgeMs": 910,
+      "voice": {
+        "session": "a84f9fda-802a-4c0b-a644-4357a7371e3f",
+        "revision": 1,
+        "seq": 4,
+        "receivedAt": 4710,
+        "voice": null
+      }
+    }
+  ],
+  "status": "OBSERVED",
+  "changedDuringRun": []
+}

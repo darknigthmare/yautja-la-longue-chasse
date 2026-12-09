@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-08T18:50:13.895Z",
+  "finishedAt": "2026-12-08T18:52:55.008Z",
+  "passed": true,
+  "checkoutCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+  "sourceSha256": {
+    "app/game/SpaceTravelBoardingHandoffV1.tsx": "e828651512d4b416e65a928c95a0119f187ad9e9f579aa6c695cee23ebe2889b",
+    "app/game/ShipBoardingV1.tsx": "9248fc9c9d40a40bb18cace9e8e3703a28443236b34b4b2e8f7a5135d7cbb70d",
+    "app/game/HuntCanvas.tsx": "8c1a9402510fb3d398a5811c29af22d6e91bfcc8d42f572f9e95c1cef09e80a1",
+    "app/game/GameClient.tsx": "aed6f87148798c8a9e7ed0f31120feac1d52bb040635730e7473c97149a44e67",
+    "app/game/ShipBoardingNativeHudV13.tsx": "40badef4e43d42e3bf665dec3a9095cc0d6ec0b6706236a12c6f83ece07d3948",
+    "app/game/ShipBoardingV1.module.css": "3d78f2acbe0c3e92085e9e497aa88af3afda16689cd432c0d0d4e3e5639a2abe",
+    "app/game/HuntCanvas.module.css": "faeec84e6e00ce223d2bc2f52461028a9ccad1cea9686fd0f57c4408d14283c7",
+    "app/game/systems/shipBoardingNativeSessionV13.ts": "a704d27e8a24b3874cae7e8be4c33269922057bd9470835073203d3318d8fbd3",
+    "app/game/systems/shipBoardingNativeSystemsV13.ts": "c21b8ac81f6835c8fa6737d15dc28b7fe1c08d2788c646a2d3c9115258056115",
+    "app/game/systems/shipBoardingNativeResumeV13.ts": "76ece0e891a4e9704f6821afaa98b3fdfa5c43f695771db2b8ceac51c5d40924",
+    "app/game/systems/shipBoardingNativeResumeV14.ts": "0f833fd71f979214ab8995b844f3e01408058e4f19b8029678032f6f982e5d0a",
+    "app/game/systems/shipBoardingCampaignCheckpointV14.ts": "97964cc3f1b33c385c61e2b3a225588f34912c9943599e4daadc487ec23453ea",
+    "app/game/systems/shipBoardingResumeV4.ts": "a83da4ba39c6fb51cb0b69198593bff909ca8f09a0196625b3cdc56c94837eba",
+    "app/game/systems/shipBoardingResumeShapeV13.ts": "375eecc4ff4ff4e2d70ee2bcca8cefdf7b54bd6631d77c35d217ae6fbbc5fd11",
+    "app/game/systems/shipBoardingResolutionV2.ts": "c7f0784c2c77b9b1b75cd8d397944e06932cb3a76ab2fcc664354102bcc0fb9a",
+    "app/game/systems/spaceTravelBoardingV1.ts": "c6eb0d52204ae21e47199c1fbb6903cb45a11d5383cafc8145c75ef189b765e7",
+    "app/game/systems/spaceRoutesV159.ts": "2f1fe9be993834b4b4c9162945d8b9f2d1e828d38b1d07f96c8a6f090091b93d",
+    "app/game/save.ts": "717ab30c3889cf4724191b5765dce0d458b06f129beaeef1f237a5a01cc2a577",
+    "app/game/systems/shipBoardingCampaignSettlementV15.ts": "660d6cee55dc6b53d040976c5f06e3f5920ac7f379a8c53917c94cc1b0a066f0",
+    "app/game/systems/shipBoardingCrewEligibilityV6.ts": "69ca83ae7458f82c660480fe81df11bda6a224a7be22fc462a2fc11c698fd60c",
+    "app/game/systems/shipBoardingCrewV6.ts": "9e23740b27b8ec16632ebdcaed0dd8a88de0d06e41d770ef756321ead60d5097",
+    "app/game/systems/shipBoardingCaptivesV10.ts": "1f03c10a807002268e249f989bbb44a9ffc70799e527f29e0566a3737d54cb19",
+    "app/game/systems/shipBoardingJournalV2.ts": "ac539259a2b08220956a8294e21246f348e94187848444e7cc1f19b066b03776",
+    "app/game/systems/planetInsertion.ts": "5c3e08fb85aea4f6de2a448480bf2c94627d6a4c0b08f37eafe80386b0cb2f2a",
+    "app/game/systems/companionResidence.ts": "16d5acb91884618afe26f4cea7decae7f937e5335b0220d9fc00f3aac25f999b",
+    "scripts/fixtures/ship-boarding-campaign-v15.ts": "86bc66740d76fd2cb9dd81e1bd2ca764e0d5267812788e6842b9aa7ddb19e5ee",
+    "scripts/fixtures/ship-boarding-v15.tsx": "102fe42df6524587cfa137582334ffa2c70837cfcd24577b8ad1e7561aabd965",
+    "scripts/qa-ship-boarding-v15.mjs": "3c09c58c1d7f2194bdba6fa7ce6b5598a6241c718923ae4105cb7bd7a4ea2c77"
+  },
+  "browser": "158.0.8127.0",
+  "softwareRendering": true,
+  "chromiumLaunch": {
+    "ignoreDefaultArgs": [
+      "--disable-dev-shm-usage"
+    ],
+    "args": [
+      "--no-sandbox",
+      "--disable-gpu"
+    ]
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "components": [
+    "SpaceTravelBoardingHandoffV1",
+    "ShipBoardingV1",
+    "HuntCanvas",
+    "ShipBoardingNativeHudV13"
+  ],
+  "productionOwnership": [
+    "prepareShipBoardingNativeCheckpointV14",
+    "prepareSpaceTravelContactSettlementV15",
+    "writeSaveWithStatus",
+    "loadSaveWithStatus",
+    "reconcileSaveWrite",
+    "eligibleShipBoardingCrewV6"
+  ],
+  "fixture": {
+    "owner": "2026-12-08T10:00:00.024Z",
+    "contact": {
+      "contactId": "ecorcheuse-peau-morte",
+      "tripId": "voyage-v159-2",
+      "routeId": "route-cinder-pelagos",
+      "atLeg": 1,
+      "stance": "passant",
+      "direction": "attack",
+      "shipClassId": "barge-ecorcheuse",
+      "shipName": "Barge écorcheuse « Peau-Morte »",
+      "sighting": "Une barge d’écorcheurs renégats dérive moteurs froids, occupée à dépecer une prise. Des chasseurs sans code, et un bord qui déshonore tous les clans.",
+      "hail": "Aucun appel : les renégats ne répondent à aucun clan.",
+      "seed": 2393234835
+    },
+    "seed": 2393234835,
+    "levelId": "ship-boarding-attack-barge-ecorcheuse-8ea5dd93-stealth",
+    "worldWidth": 5820,
+    "captiveId": "barge-ecorcheuse-captive-01",
+    "shipReceipt": {
+      "owned": true,
+      "shipId": "classic-predator-spaceship",
+      "source": "recu-chantier-v89",
+      "reason": null,
+      "docked": false
+    },
+    "approach": "stealth",
+    "initial": {
+      "owner": "2026-12-08T10:00:00.024Z",
+      "checkpoint": null,
+      "routes": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-08T10:00:00.024Z",
+        "tripSequence": 2,
+        "location": {
+          "kind": "route",
+          "routeId": "route-cinder-pelagos",
+          "fromSystemId": "system-cinder",
+          "toSystemId": "system-pelagos"
+        },
+        "currentSystemId": "system-cinder",
+        "trip": {
+          "tripId": "voyage-v159-2",
+          "routeId": "route-cinder-pelagos",
+          "fromSystemId": "system-cinder",
+          "toSystemId": "system-pelagos",
+          "manifest": {
+            "shipId": "classic-predator-spaceship"
+          },
+          "legsTotal": 3,
+          "legsDone": 1,
+          "incident": {
+            "incidentId": "SPACE-E24",
+            "atLeg": 2,
+            "option": null
+          }
+        },
+        "incidentLog": [],
+        "arrivals": [
+          {
+            "tripId": "voyage-v159-1",
+            "routeId": "route-oseris-cinder",
+            "fromSystemId": "system-oseris",
+            "toSystemId": "system-cinder",
+            "legs": 3
+          }
+        ]
+      },
+      "clanMarks": 60,
+      "journal": null,
+      "roster": {
+        "version": 2,
+        "ownerCreatedAt": "2026-12-08T10:00:00.024Z",
+        "members": [
+          {
+            "id": "karhek",
+            "assignedShipId": "classic-predator-spaceship",
+            "availability": "ready"
+          },
+          {
+            "id": "saketh",
+            "assignedShipId": "classic-predator-spaceship",
+            "availability": "ready"
+          }
+        ],
+        "settledRunIds": []
+      },
+      "residence": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-08T10:00:00.024Z",
+        "revision": 6,
+        "clanCapacity": 7,
+        "contacts": [],
+        "members": [
+          {
+            "id": "karhek",
+            "assignment": {
+              "kind": "personal",
+              "shipId": "classic-predator-spaceship"
+            },
+            "installation": {
+              "host": {
+                "kind": "personal",
+                "shipId": "classic-predator-spaceship"
+              },
+              "module": "hunterAlcove",
+              "berth": 0,
+              "completedRevision": 3
+            },
+            "refit": null,
+            "relation": "active",
+            "legacyClanPost": false,
+            "deployment": null
+          },
+          {
+            "id": "saketh",
+            "assignment": {
+              "kind": "personal",
+              "shipId": "classic-predator-spaceship"
+            },
+            "installation": {
+              "host": {
+                "kind": "personal",
+                "shipId": "classic-predator-spaceship"
+              },
+              "module": "hunterAlcove",
+              "berth": 1,
+              "completedRevision": 6
+            },
+            "refit": null,
+            "relation": "active",
+            "legacyClanPost": false,
+            "deployment": null
+          }
+        ]
+      },
+      "eligible": [
+        "karhek",
+        "saketh"
+      ],
+      "presence": [
+        {
+          "id": "karhek",
+          "location": "aboard",
+          "availability": "ready",
+          "serviceAvailable": true
+        },
+        {
+          "id": "saketh",
+          "location": "aboard",
+          "availability": "ready",
+          "serviceAvailable": true
+        }
+      ],
+      "pending": {
+        "contactId": "ecorcheuse-peau-morte",
+        "tripId": "voyage-v159-2",
+        "routeId": "route-cinder-pelagos",
+        "atLeg": 1,
+        "stance": "passant",
+        "direction": "attack",
+        "shipClassId": "barge-ecorcheuse",
+        "shipName": "Barge écorcheuse « Peau-Morte »",
+        "sighting": "Une barge d’écorcheurs renégats dérive moteurs froids, occupée à dépecer une prise. Des chasseurs sans code, et un bord qui déshonore tous les clans.",
+        "hail": "Aucun appel : les renégats ne répondent à aucun clan.",
+        "seed": 2393234835
+      }
+    }
+  },
+  "results": [
+    {
+      "test": "actual eligible and installed triad, native passenger embarkation and manual thrust settle route, marks, journal, roster and checkpoint together",
+      "status": "passed",
+      "crewAtHatch": [
+        {
+          "id": "karhek",
+          "health": 77,
+          "status": "embarked"
+        },
+        {
+          "id": "saketh",
+          "health": 120,
+          "status": "embarked"
+        }
+      ],
+      "captiveAtHatch": "embarked",
+      "journal": {
+        "tripId": "voyage-v159-2",
+        "contactId": "ecorcheuse-peau-morte",
+        "shipClassId": "barge-ecorcheuse",
+        "shipName": "Barge écorcheuse « Peau-Morte »",
+        "routeId": "route-cinder-pelagos",
+        "atLeg": 1,
+        "fromSystemId": "system-cinder",
+        "toSystemId": "system-pelagos",
+        "approach": "stealth",
+        "outcome": "extracted",
+        "fate": "spared",
+        "dishonour": 2,
+        "marksDelta": 20,
+        "escapeSeconds": null,
+        "escapeIntegrity": null,
+        "sabotageMethod": null,
+        "crewExtractedV6": 2,
+        "crewMissingV6": 0,
+        "captivesRescuedV10": 1,
+        "captivesMissingV10": 0,
+        "captivesDeadV10": 0,
+        "hostileAlertsV2": 0,
+        "contactsEvadedV3": 2,
+        "contactsRepelledV3": 0
+      },
+      "marksBefore": 60,
+      "marksAfter": 80,
+      "eligibleAfter": [
+        "saketh"
+      ],
+      "rosterAfter": [
+        {
+          "id": "karhek",
+          "assignedShipId": "classic-predator-spaceship",
+          "availability": "recovering"
+        },
+        {
+          "id": "saketh",
+          "assignedShipId": "classic-predator-spaceship",
+          "availability": "ready"
+        }
+      ]
+    },
+    {
+      "test": "two failed writes keep all previous bytes; post-write verification failure reconciles the exact receipt without writing twice; duplicate result and reload preserve one settlement",
+      "status": "passed",
+      "refusedBeforeWrite": 2,
+      "primaryWrittenButUnconfirmed": 1,
+      "exactReceiptConfirmed": 1,
+      "repeatedPrimaryWriteOnConfirmation": false,
+      "journalEntriesAfterReload": 1
+    },
+    {
+      "test": "two same-origin pages load independent campaign owners; second page commits the genuine native receipt and continues the route; stale first page retries receive save-conflict and preserve exact onward progress",
+      "status": "passed",
+      "secondPagePrimaryWrites": 2,
+      "onwardRouteAction": {
+        "action": "choose",
+        "accepted": true,
+        "message": "SPACE-E24 — « détour de ressource » enregistré. Le trajet compte 1 étape de plus.",
+        "primaryWrites": 2
+      },
+      "staleRetries": 2,
+      "storageEvents": [
+        {
+          "key": "boarding-native-v15-browser-campaign",
+          "oldBytes": 37539,
+          "newBytes": 12605
+        },
+        {
+          "key": "boarding-native-v15-browser-campaign",
+          "oldBytes": 12605,
+          "newBytes": 12678
+        }
+      ],
+      "journalEntriesAfterReload": 1,
+      "marksAfterReload": 80,
+      "simultaneousCompareAndSwapClaimed": false
+    },
+    {
+      "test": "native fatal projectile after a consumed Second Wind settles crew missing and captive missing with journal, route, marks and archive removal; reload cannot resurrect the encounter",
+      "status": "passed",
+      "playerHealth": 0,
+      "journal": {
+        "tripId": "voyage-v159-2",
+        "contactId": "ecorcheuse-peau-morte",
+        "shipClassId": "barge-ecorcheuse",
+        "shipName": "Barge écorcheuse « Peau-Morte »",
+        "routeId": "route-cinder-pelagos",
+        "atLeg": 1,
+        "fromSystemId": "system-cinder",
+        "toSystemId": "system-pelagos",
+        "approach": "stealth",
+        "outcome": "lost",
+        "fate": null,
+        "dishonour": 1,
+        "marksDelta": -40,
+        "escapeSeconds": null,
+        "escapeIntegrity": null,
+        "sabotageMethod": null,
+        "crewExtractedV6": 0,
+        "crewMissingV6": 2,
+        "captivesRescuedV10": 0,
+        "captivesMissingV10": 1,
+        "captivesDeadV10": 0,
+        "hostileAlertsV2": 0
+      },
+      "rosterAfter": [
+        {
+          "id": "karhek",
+          "assignedShipId": "classic-predator-spaceship",
+          "availability": "missing"
+        },
+        {
+          "id": "saketh",
+          "assignedShipId": "classic-predator-spaceship",
+          "availability": "missing"
+        }
+      ],
+      "eligibleAfter": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failures": [],
+  "missingAssets": [],
+  "gitBlobAssetsServed": 156,
+  "screenshots": [
+    "/tmp/boarding-v16-campaign-regression/diagnostic-before-native-release-success.png",
+    "/tmp/boarding-v16-campaign-regression/01-native-return-passengers-embarked.png",
+    "/tmp/boarding-v16-campaign-regression/02-campaign-result-write-refused.png",
+    "/tmp/boarding-v16-campaign-regression/03-return-confirmed-after-read-recovery.png",
+    "/tmp/boarding-v16-campaign-regression/04-successful-campaign-after-reload.png",
+    "/tmp/boarding-v16-campaign-regression/diagnostic-before-native-release-race.png",
+    "/tmp/boarding-v16-campaign-regression/05-second-page-confirms-complete-return.png",
+    "/tmp/boarding-v16-campaign-regression/06-stale-first-page-cannot-overwrite-return.png",
+    "/tmp/boarding-v16-campaign-regression/07-native-death-campaign-write-refused.png",
+    "/tmp/boarding-v16-campaign-regression/08-fatal-campaign-result-after-reload.png"
+  ],
+  "scope": "Actual Handoff, native Canvas and shared production settlement/checkpoint/eligibility functions plus real writer, loader and exact receipt reconciliation. Campaign setup uses real ship, route, triad recruitment and berth refit reducers. Controlled objective/body/health poses respect real elapsed movement bounds; captive release, embarkation, hatch, thrust, fatal projectile and terminal UI use production code. Second page independently loads shared localStorage and commits the exact native receipt from the first and a real onward route action; this is ordered conflict validation with two owner realms and one played Canvas, not a simultaneous compare-and-swap proof or two complete campaigns played at once. The fixture owner mirrors the relevant GameClient receipt adapter; full GameClient closure integration is tested separately, not rendered here. No recruitment UI walkthrough, performance, touch/gamepad or artistic certification."
+}

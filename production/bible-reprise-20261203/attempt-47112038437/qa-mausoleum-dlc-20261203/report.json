@@ -1,0 +1,984 @@
+{
+  "schema": "yautja.mausoleum-dlc.browser.v1",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "preview-does-not-launch-or-change-any-storage"
+    },
+    {
+      "name": "refused-return-save-prevents-real-player-launch"
+    },
+    {
+      "name": "prey-physical-pedestal-durable-owner-slot-and-native-modal"
+    },
+    {
+      "name": "prey-host-suspension-freezes-real-player-and-reopens-same-iframe"
+    },
+    {
+      "name": "prey-both-real-campaigns-return-and-reload-owner-specific-progress"
+    },
+    {
+      "name": "badlands-real-public-player-owner-save-host-pause-explicit-resume-and-reload"
+    },
+    {
+      "name": "mobile-native-modal-focus-and-escape-return-without-overflow"
+    },
+    {
+      "name": "actual-next-served-scripts-and-build-id-match-the-compiled-tree",
+      "scripts": 63
+    },
+    {
+      "name": "all-declared-runtime-and-generated-source-inputs-remain-unchanged"
+    }
+  ],
+  "captures": [
+    "01-prey-real-player.png",
+    "02-badlands-real-player.png",
+    "03-badlands-mobile-player.png"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "inputs": [
+    {
+      "path": "app/game/Mausoleum.tsx",
+      "bytes": 43408,
+      "sha256": "2723bcff887f32163e54efbc12942056712175adeb2c40977ef0d8e2ca4d705a"
+    },
+    {
+      "path": "app/game/Mausoleum.module.css",
+      "bytes": 7979,
+      "sha256": "401923651fcacbdde0b4c701e573d219489c5fa1ba340afb26f500dcd467c708"
+    },
+    {
+      "path": "app/game/systems/mausoleum.ts",
+      "bytes": 17573,
+      "sha256": "41e5ff701d9d3870e724046cffe708cc818847fb87283888635f89a892f7a74c"
+    },
+    {
+      "path": "app/game/systems/preyMausoleum.ts",
+      "bytes": 1461,
+      "sha256": "0b43c08411cb9cb680ab926bfe2b2af716f8618dbda10f9ac48231282f639944"
+    },
+    {
+      "path": "tests/browser/mausoleum-v94.fixture.tsx",
+      "bytes": 5953,
+      "sha256": "450a64c0f6f6d8bbacec1e34d22a47333e4871864b6ef7eb92b8e72670c7775e"
+    },
+    {
+      "path": "app/visual-qa-v90/MausoleumDlcQa20261203.tsx",
+      "bytes": 6376,
+      "sha256": "a4b173e6910a1d2eb511457ea043e99fdc03585f83f762290612964e4fb7a415"
+    },
+    {
+      "path": "app/visual-qa-v90/page.tsx",
+      "bytes": 812,
+      "sha256": "9cbf74c59813b6e6e42b0f1b71d565eb6ce5693dfe1485b5131172883428d47d"
+    },
+    {
+      "path": "public/game/dlc/predator-badlands/index.html",
+      "bytes": 3054432,
+      "sha256": "81dd5eb2e9e112ffff389efc3c6e32a6a5cb748a72efe812d4c17a1630f2fba7"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/archive.svg",
+      "bytes": 234,
+      "sha256": "98eaddcb887b1ab2601d989bff81d2efa26e337eb260c186ca4c764628dde712"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/bow.svg",
+      "bytes": 277,
+      "sha256": "2dce5d4bc0fd909e83667e5fb122252f2cfb7d9875ce8756596da9a396f5e279"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/checkpoint.svg",
+      "bytes": 226,
+      "sha256": "ba02ccc5eed38d80bee6bbeb881561ca495e23e011f0dfadc6f391b1413b8b5b"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/clamp.svg",
+      "bytes": 267,
+      "sha256": "c6f0cf0e27a4f3918c43f13f2f36549d0411d07eb96e277c3939bcd3c1a24251"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/crossbolt.svg",
+      "bytes": 262,
+      "sha256": "32c71369939ef5d23ce572f0416452dafc804965ef46bcc93f78b915bde6ba54"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/detection.svg",
+      "bytes": 223,
+      "sha256": "de9c507643a5684b4165320d3e5f46eaa8e22f055ce112c3f58f558b6fd5db5a"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/flintlock.svg",
+      "bytes": 265,
+      "sha256": "0817c2ceef239dea09ad83ee03e2b8cf1d7e265572425a6a1abc791a65add938"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/herb.svg",
+      "bytes": 279,
+      "sha256": "1a838d0c12ebce509f961271a543df5c9529b481a300df2da1f1d8e91f26cc7a"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/mandible.svg",
+      "bytes": 257,
+      "sha256": "830d0d3ab5d9da30bf03a913af4ee4ef75ad27d753f5da63d673c116fbb46ef4"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/mask.svg",
+      "bytes": 291,
+      "sha256": "6ab01216f52f286cf40161d812722233173f15205f1dbc2b926ca369bd37d27d"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/medicomp.svg",
+      "bytes": 243,
+      "sha256": "87baf73fcc78a729aebb3901d43184899c7eedb3f701cbb68016527742e4e3f3"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/mines.svg",
+      "bytes": 287,
+      "sha256": "762054ebc6d21c69fa991d279a415da295477f4df4d90495088ff55584a7bf00"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/net.svg",
+      "bytes": 242,
+      "sha256": "2bcd433697251dcfb111dc5c0799e04bd0036ee4335dc3794a31cf96d87def40"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/sarii.svg",
+      "bytes": 296,
+      "sha256": "1328ffce75cf89a5d34daf887e8175e52d8bdf6afe248c56eb1603a2228b2f2b"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/shield.svg",
+      "bytes": 267,
+      "sha256": "cbe03bf91e3b05b305c069730c1470b15a13c720be9377497e263db32663d545"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/spear.svg",
+      "bytes": 245,
+      "sha256": "37e1b6bade9f67b9f6ff6f256d536323c30ea87f0e2d87a1a72229014d3c1761"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/sync.svg",
+      "bytes": 320,
+      "sha256": "66125d5451b03c2b510493637de033e2a12e9cbbff8898ad9bede0b04795b4bd"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/tomahawk.svg",
+      "bytes": 261,
+      "sha256": "7b0fccd115666fccb2f3508911d9b78e4b96e2a24d6d34489f674bb34aa487bd"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/trap.svg",
+      "bytes": 243,
+      "sha256": "0e5badf97aa58f9deb7385ce063d2055798e2490ac3f1597866a1062c83e199e"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/icons/wrist.svg",
+      "bytes": 265,
+      "sha256": "abbbe49546d2c84333d490282605a618201376e77a117bcf54a0463ec10fca63"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/portraits/feral.webp",
+      "bytes": 24728,
+      "sha256": "65af969107c003a49e42e222d56fc87cd9657a61ad4af38ad5bc984ebce4bd10"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/portraits/naru.webp",
+      "bytes": 25616,
+      "sha256": "4f5e06e2eafe1ba73c49971cc7f4bedab147d5e52d7000db41109940e53f4789"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/portraits/taabe.webp",
+      "bytes": 26992,
+      "sha256": "e06e260c539cdb066f98c90ccab2a7855eaf5b0b8d99c8bbd7eff4820081d5da"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/arrow.webp",
+      "bytes": 4070,
+      "sha256": "1b15ecf02d516c7b855f467a2504d01732bf0d96a15231d557756cba08e00913"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/canvas-tent.webp",
+      "bytes": 36448,
+      "sha256": "64ce8e76794d50ffa6ad1f054b24ade79796f5a8266c94ecfd3777a03daea89c"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/crossbolt.webp",
+      "bytes": 10200,
+      "sha256": "a2cc8086aafc135bc2de24d3ecde76d538c56ecf1c1f2cfca6f37e5d1d2e1efa"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/feral-bone-mask.webp",
+      "bytes": 19796,
+      "sha256": "e06e5da07c5281b9863bbdc44a94f3743d6c0434ec09600f634135672cd1b5ed"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/hide-lodge.webp",
+      "bytes": 54272,
+      "sha256": "b6ff65b0c035516855e1ddc88d7afc681be7926186bc73e4b521f1dbff2f363f"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/iron-trap.webp",
+      "bytes": 39396,
+      "sha256": "f9ad60a7462ef2e1dc7d1a989f58a680f1ef72490e7aa27def10683db2b6645b"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/orange-flower.webp",
+      "bytes": 45240,
+      "sha256": "c89e1f04b9d5f40b856b55a93cfb05dc033c759827c93fe3542028d3551b1fa9"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/tomahawk.webp",
+      "bytes": 8858,
+      "sha256": "5267a3499a96bacbd0c16f83aee5077cb44c8772484b985421a3ee15e4874618"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/props/wood-cage.webp",
+      "bytes": 69722,
+      "sha256": "49107aff66ccf0f11dff2384fde6828221119c3751c54073fcab3d22094c9f5c"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/bear-river.webp",
+      "bytes": 282590,
+      "sha256": "dbaa6e7eb0be00fec9447f11a77c50dc46c3b80895eb8d11e729731fff9e9dad"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/bison-trail.webp",
+      "bytes": 78800,
+      "sha256": "f3cc5c344e0f2c6887e1928c1981da04e1a6a7634e4da3745631286bd44dab87"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/comanche-village.webp",
+      "bytes": 183898,
+      "sha256": "30454cb98249bb8bba0776b5cc2cfe8089ebfebb91d793c7b32a6af5e488b7e7"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/cougar-lookout-day.webp",
+      "bytes": 138990,
+      "sha256": "609440b352f2ee50ad425a998c8ecffbc8e85bce48a9201f6a518c0d7b4046d2"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/cougar-lookout-night.webp",
+      "bytes": 84484,
+      "sha256": "076e827cbf0b22d7f0d19d97aff5943750d418f69d591d4fc3e8262b96fe391a"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/day-bog.webp",
+      "bytes": 280258,
+      "sha256": "decf323ec575b9978d898d81afb6079a32ed74d17802bf3db35656dd9e74b6d9"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/dry-prairie.webp",
+      "bytes": 106412,
+      "sha256": "a8e3602826dfc15c62c37c7252e3ce36fa58f8cd2125f59d71f5e27bad043cf2"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/forest-day.webp",
+      "bytes": 323174,
+      "sha256": "acea70199622e3c27d2b915f994cd255f57f2f536fb5dd6ed0034c3128c2c2a1"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/forest-night.webp",
+      "bytes": 186770,
+      "sha256": "bbf1fd73310c0d39c928a52dbe63e7c73276e0efe6acff34934c7ca3ec1c517b"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/great-plains.webp",
+      "bytes": 277200,
+      "sha256": "5b3a67e6876a5079b96bc4395942014dde2d655eedbab854f5415a9d8d0168b1"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/mud-pit.webp",
+      "bytes": 189494,
+      "sha256": "cdb126d5c16a8996377d7a34e0f56e49201813d1123412a0bc2531081da0b7cb"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/red-woods.webp",
+      "bytes": 73820,
+      "sha256": "f1a0c3f3946d3b14e166385a7acdc406129f8941e06fe6c529bfb686ee840701"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/trapper-camp-ruined.webp",
+      "bytes": 82510,
+      "sha256": "cb3314b4e3e90ce3805685a00f4e59d94f0df59fda9eca69c734bcfac5edc84d"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/trapper-camp.webp",
+      "bytes": 187380,
+      "sha256": "279644a5f70e57c8980f1028e7652f20144c80ece50ff8c4159a19e6e7b24bf7"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/scenery/trapper-clearing.webp",
+      "bytes": 160668,
+      "sha256": "b760d5e8b886c2d58f678a2162b849b9bdec3afb790c7d8e2a37f12e512df770"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/bear.webp",
+      "bytes": 31846,
+      "sha256": "4959a40b53efbe6bcdc1de4ff8d4a7e187dbdafd76f44308f860781996815f98"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/big-beard.webp",
+      "bytes": 23024,
+      "sha256": "7e8574a4e44264b23cb4348e41deddc1c9f996e95cb8e81ed4b089f7ccfa17dd"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/comanche-scouts.webp",
+      "bytes": 22814,
+      "sha256": "cba341a5aefe75454a71d2498a23d0ccb66cd708333887c2416db639a07bab8f"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/cougar-track.webp",
+      "bytes": 25694,
+      "sha256": "2a6a182288d0aa4eb1437f78cabd0da50965b406c3a9632fcfba16f35706721f"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/cougar.webp",
+      "bytes": 22168,
+      "sha256": "8a96b6425b1f9c419fbf860091930b8e8c51523456d3afb605b4e0b74aca180a"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/deer.webp",
+      "bytes": 28368,
+      "sha256": "5627ad21b0307aa349d9289a9790a28fb1d4ff57916be8d7b58cacd9c0ca5d92"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-attack.webp",
+      "bytes": 97672,
+      "sha256": "11864cfcbdac07b04d677695a05aaf4bd3310e3789cecc91571e1210e6848ca8"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-crouch.webp",
+      "bytes": 19142,
+      "sha256": "5561ed008cf7780f20a7ec4afbb1cabd986d5b0591984e2e9eb23eabc73e47f9"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-guard.webp",
+      "bytes": 28286,
+      "sha256": "303a53dd77f62e9123e5b377ea3c0c5d77909839c3365a80a9fcbf85afca07ef"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-hit.webp",
+      "bytes": 95462,
+      "sha256": "7fcd6664e0cdc677321889a617e255a3b113238041bbce896046e1e2646546f7"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-injured.webp",
+      "bytes": 21448,
+      "sha256": "c8debb5aeb8e8495afd6411920b511d1addb7538dccecf6f7296290ff57e1d11"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-unmasked-crouch.webp",
+      "bytes": 38728,
+      "sha256": "92339be4123bd0d29617e4f2f353f99a84b8cb864d95b0c51b0a132c925bef49"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-unmasked.webp",
+      "bytes": 19840,
+      "sha256": "d84e76e12ec33896dc111ba54afc7ec10b1dc136e92fb7519b4f92ab6afe82ba"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral-walk.webp",
+      "bytes": 94286,
+      "sha256": "d6f729177f8261b37dfa73ad66a9032cd0e86674fc5e191dea909168a6058e39"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/feral.webp",
+      "bytes": 97774,
+      "sha256": "edbc831c3813fa64a54e1a3104bf04ce6810af6e97967cc9fd550a2982e48772"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/horse.webp",
+      "bytes": 28372,
+      "sha256": "66a11d8ad81d54a863bf80dae9bed1c558444a4192766b8077260b5752f4263e"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/naru-bow.webp",
+      "bytes": 25146,
+      "sha256": "eea61de472a9341f230c0b6853d1ccc38d386419853475dbc27bc86b57d60539"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/naru-crouch.webp",
+      "bytes": 31304,
+      "sha256": "08cde76610ec4bf2cc89de2b758cf1466c2be09537f906e9bfe9f3f92d486e78"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/naru-flintlock.webp",
+      "bytes": 18148,
+      "sha256": "da42cc8131e2b8c87907fbeb0c5ac4c41d8439ab06b33041dd81130d8bc804db"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/naru-strike.webp",
+      "bytes": 22126,
+      "sha256": "56660520b0bcc4e751a96332400275f43ac78abfc68195637fd562769bec5d67"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/naru-walk.webp",
+      "bytes": 91906,
+      "sha256": "7d9925c0947240e52378fcd911b18444547a1a3b93a15b0036348eb18f07fe53"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/naru.webp",
+      "bytes": 18400,
+      "sha256": "e6d1809353c20a483fdc1ae17799650e472cb05cdd491205e94a81f95a082079"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/raphael.webp",
+      "bytes": 15564,
+      "sha256": "96fb876ec2e6313c6857e7f3f53dad7039c90c6c3abb723ac99a826a1cff1bf8"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/sarii-run.webp",
+      "bytes": 102946,
+      "sha256": "b9974d5d45659751c3a021c2811c54f09bb79ffd478a758f93bc1aea4dadbb1f"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/sarii.webp",
+      "bytes": 28348,
+      "sha256": "a2e989526e320df846e3e3db0a4a1e49c373307186815cd2e123266cb0724b0e"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/snake-remains.webp",
+      "bytes": 12246,
+      "sha256": "9a41ba84f45d75b6352e561f4093542ce6cd00fb4abd748a00b0b45a44e0d633"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/snake.webp",
+      "bytes": 31694,
+      "sha256": "2caad9de42ba1d2115a3c6f76bf45860387a185764bffc8f14a96887ffe5b663"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/taabe-crouch.webp",
+      "bytes": 34004,
+      "sha256": "2046fe6ae720be8f430cbbbd2211654d623e9d95d4200cd52cf0edb8ca52ed4a"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/taabe-mounted-spear.webp",
+      "bytes": 24842,
+      "sha256": "7e9ca464f1e0aaea4f1bfd982d36a1199c51960dd5bf171a23d31413e8fabe72"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/taabe-mounted.webp",
+      "bytes": 31930,
+      "sha256": "4f53911fa2b43bd552c9309d7d6b1011f0ce8ac624b53fde7e8d9364f627c876"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/taabe.webp",
+      "bytes": 18594,
+      "sha256": "b22da47d74e713ebf04fd9fc7ba1375015ceb73c5955c055a483671224508cc0"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/trappers.webp",
+      "bytes": 18148,
+      "sha256": "4fca0d96a3c188b55f3b3c6891a9827616c68813105192004a7df5876602ab1f"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/assets/sprites/wolf.webp",
+      "bytes": 25412,
+      "sha256": "2742a8245e9aa748221959e42f07d6d648f58377c64fb691ca4265f5f239282a"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/index.html",
+      "bytes": 8501,
+      "sha256": "a9c3de3816f9b564dce9d86fd1ffe24eba4ea3e618ad63c41f187783d9b09dad"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/installed.json",
+      "bytes": 73,
+      "sha256": "4b6d577bfbc83cd7a71664cd87f2ddef677fdae02ca48d474b3907d434ef4988"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-content-v06.js",
+      "bytes": 71519,
+      "sha256": "527670ec5f8f75b0d495418a431eecf85a170fda2a64fa0dbf3a65214c054586"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-game-v06.js",
+      "bytes": 80538,
+      "sha256": "d9f066180d71dea8b2723d90993a8de55d75cfbd144d5c10b03284ea0478cc73"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-input.js",
+      "bytes": 3294,
+      "sha256": "6e79bde153818c8c6e1e8527c51b9a9711abbedec95a5a442edd6fb461987bd6"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-portraits.css",
+      "bytes": 533,
+      "sha256": "008babf1ab94921e9196b708f60ee4fbc13499534f1fe2ff4577216e4bdfbe39"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-props.js",
+      "bytes": 2560,
+      "sha256": "787996a7642dd4ea429fbba19c443402938b2f3093244399b14ee8eb9d7f5897"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-scenery.js",
+      "bytes": 1848,
+      "sha256": "c0387306ad65acbaf8036512b5df51255f15b9e51f28cb0633d0277668134f2d"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-sprites.js",
+      "bytes": 4915,
+      "sha256": "e9c562ff9ab5d56e6bdc24f5e918094e92a1f229007514c359329d88736990f9"
+    },
+    {
+      "path": "public/game/dlc/prey-1719/src/prey-v06.css",
+      "bytes": 13246,
+      "sha256": "01557de136a54b2810df92478412e9c2460e5e7ad1290419ba813fedda1c8a1c"
+    }
+  ],
+  "environment": "Actual compiled Next local guarded QA route",
+  "scope": "Real Mausoleum and real original iframe players; existing synthetic Ancient/preview prerequisites. Actual keyboard, native modal, host suspension, original campaign writers and reload. Next mode uses the real compiled route with server-only local flags. No full campaign victory, GameClient entry journey, physical device, Windows executable or artistic/canonical certification.",
+  "sourceCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+  "servedNextScripts": [
+    {
+      "url": "/_next/static/chunks/webpack-a228b1ef2401452e.js",
+      "file": ".next/static/chunks/webpack-a228b1ef2401452e.js",
+      "bytes": 11619,
+      "sha256": "aad07b0fdf333dbca5e8b40a87b82fa4975b4c4b7ec402261009c9ad61b89343",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "file": ".next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "bytes": 529,
+      "sha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "file": ".next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "bytes": 1184,
+      "sha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4941-0b64eea9ab7dfe2f.js",
+      "file": ".next/static/chunks/4941-0b64eea9ab7dfe2f.js",
+      "bytes": 45925,
+      "sha256": "7943873eee51595dc0f286d779897c8e1c1ef7bc9cbfc39d3f32a7afc8876128",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/334-370e506a88d7c13c.js",
+      "file": ".next/static/chunks/334-370e506a88d7c13c.js",
+      "bytes": 25039,
+      "sha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "file": ".next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "bytes": 26360,
+      "sha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "file": ".next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "bytes": 12258,
+      "sha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3838-c84238956c9221df.js",
+      "file": ".next/static/chunks/3838-c84238956c9221df.js",
+      "bytes": 15924,
+      "sha256": "03fc7c91536298db63d3cb2853c5c7c068c0d0a9cab1dc671d8b29f1f8609277",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "file": ".next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "bytes": 201060,
+      "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4149-9c8e7ca968168063.js",
+      "file": ".next/static/chunks/4149-9c8e7ca968168063.js",
+      "bytes": 84996,
+      "sha256": "faabfcb4cc54f9f5b306295b26612daa4feb78139721c2c686b45ba80df3095b",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/7178-bf9510c89ceca680.js",
+      "file": ".next/static/chunks/7178-bf9510c89ceca680.js",
+      "bytes": 7143,
+      "sha256": "eab07f0eb1c6e6b797d18faaf69d5251e4673bf956066d1c14e709eccf08ae97",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2548-98d2c6dc38d89a0c.js",
+      "file": ".next/static/chunks/2548-98d2c6dc38d89a0c.js",
+      "bytes": 15156,
+      "sha256": "7dfd63ff7f3d7fccc5b994389e34f753ceb341052a1098a0f3026c9c2fe82707",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3794-6cecce02b123eb1f.js",
+      "file": ".next/static/chunks/3794-6cecce02b123eb1f.js",
+      "bytes": 241388,
+      "sha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2478-c5af2a6210c901b2.js",
+      "file": ".next/static/chunks/2478-c5af2a6210c901b2.js",
+      "bytes": 416964,
+      "sha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/305-1a743a57e94b48a6.js",
+      "file": ".next/static/chunks/305-1a743a57e94b48a6.js",
+      "bytes": 37624,
+      "sha256": "47f5802acbf2d5eb0c58f5fa37a6ac50307eec75955d61d7c9768bae346c9289",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/5490-4286b0fdcf326d9e.js",
+      "file": ".next/static/chunks/5490-4286b0fdcf326d9e.js",
+      "bytes": 75445,
+      "sha256": "8ccc47362d8e81fef1c2aa13450ce0856321e4795ea6651c056a161daeb81ef0",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/5792-783658977c6f6e6c.js",
+      "file": ".next/static/chunks/5792-783658977c6f6e6c.js",
+      "bytes": 153191,
+      "sha256": "3cc22b61b293b88f7bbaf8a304cb103ed042de404ac97f66b1610a7a307a6a2e",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/app/visual-qa-v90/page-9c56d83c80df5d60.js",
+      "file": ".next/static/chunks/app/visual-qa-v90/page-9c56d83c80df5d60.js",
+      "bytes": 17293,
+      "sha256": "b8604670a48a60c128d547aaf4a9adaa5399781bf160f72d27c2bd4a0eb4d3cc",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3443-cf3949659c6fad0a.js",
+      "file": ".next/static/chunks/3443-cf3949659c6fad0a.js",
+      "bytes": 641042,
+      "sha256": "51b4b590a8dafb5ea41f35d2234e40ce743b0c7ab51d93c23f04ea16f714e379",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/9961-61db6f9abb51363b.js",
+      "file": ".next/static/chunks/9961-61db6f9abb51363b.js",
+      "bytes": 770539,
+      "sha256": "9e471f8cf160f29007a2cb1158b0953b8002b509c882d6cf8a0920e20d424f62",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2836-0716d0b04de8236d.js",
+      "file": ".next/static/chunks/2836-0716d0b04de8236d.js",
+      "bytes": 3012243,
+      "sha256": "ab13ebccfdb6e1467097c9f4faa26d57b3b6d4c15c09c68a480339b938994b41",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2478-c5af2a6210c901b2.js",
+      "file": ".next/static/chunks/2478-c5af2a6210c901b2.js",
+      "bytes": 416964,
+      "sha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3443-cf3949659c6fad0a.js",
+      "file": ".next/static/chunks/3443-cf3949659c6fad0a.js",
+      "bytes": 641042,
+      "sha256": "51b4b590a8dafb5ea41f35d2234e40ce743b0c7ab51d93c23f04ea16f714e379",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/9961-61db6f9abb51363b.js",
+      "file": ".next/static/chunks/9961-61db6f9abb51363b.js",
+      "bytes": 770539,
+      "sha256": "9e471f8cf160f29007a2cb1158b0953b8002b509c882d6cf8a0920e20d424f62",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/5490-4286b0fdcf326d9e.js",
+      "file": ".next/static/chunks/5490-4286b0fdcf326d9e.js",
+      "bytes": 75445,
+      "sha256": "8ccc47362d8e81fef1c2aa13450ce0856321e4795ea6651c056a161daeb81ef0",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/305-1a743a57e94b48a6.js",
+      "file": ".next/static/chunks/305-1a743a57e94b48a6.js",
+      "bytes": 37624,
+      "sha256": "47f5802acbf2d5eb0c58f5fa37a6ac50307eec75955d61d7c9768bae346c9289",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/5792-783658977c6f6e6c.js",
+      "file": ".next/static/chunks/5792-783658977c6f6e6c.js",
+      "bytes": 153191,
+      "sha256": "3cc22b61b293b88f7bbaf8a304cb103ed042de404ac97f66b1610a7a307a6a2e",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/app/visual-qa-v90/page-9c56d83c80df5d60.js",
+      "file": ".next/static/chunks/app/visual-qa-v90/page-9c56d83c80df5d60.js",
+      "bytes": 17293,
+      "sha256": "b8604670a48a60c128d547aaf4a9adaa5399781bf160f72d27c2bd4a0eb4d3cc",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/webpack-a228b1ef2401452e.js",
+      "file": ".next/static/chunks/webpack-a228b1ef2401452e.js",
+      "bytes": 11619,
+      "sha256": "aad07b0fdf333dbca5e8b40a87b82fa4975b4c4b7ec402261009c9ad61b89343",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "file": ".next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "bytes": 529,
+      "sha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "file": ".next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "bytes": 1184,
+      "sha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4941-0b64eea9ab7dfe2f.js",
+      "file": ".next/static/chunks/4941-0b64eea9ab7dfe2f.js",
+      "bytes": 45925,
+      "sha256": "7943873eee51595dc0f286d779897c8e1c1ef7bc9cbfc39d3f32a7afc8876128",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/334-370e506a88d7c13c.js",
+      "file": ".next/static/chunks/334-370e506a88d7c13c.js",
+      "bytes": 25039,
+      "sha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "file": ".next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "bytes": 12258,
+      "sha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "file": ".next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "bytes": 26360,
+      "sha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3838-c84238956c9221df.js",
+      "file": ".next/static/chunks/3838-c84238956c9221df.js",
+      "bytes": 15924,
+      "sha256": "03fc7c91536298db63d3cb2853c5c7c068c0d0a9cab1dc671d8b29f1f8609277",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2836-0716d0b04de8236d.js",
+      "file": ".next/static/chunks/2836-0716d0b04de8236d.js",
+      "bytes": 3012243,
+      "sha256": "ab13ebccfdb6e1467097c9f4faa26d57b3b6d4c15c09c68a480339b938994b41",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "file": ".next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "bytes": 201060,
+      "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/7178-bf9510c89ceca680.js",
+      "file": ".next/static/chunks/7178-bf9510c89ceca680.js",
+      "bytes": 7143,
+      "sha256": "eab07f0eb1c6e6b797d18faaf69d5251e4673bf956066d1c14e709eccf08ae97",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2548-98d2c6dc38d89a0c.js",
+      "file": ".next/static/chunks/2548-98d2c6dc38d89a0c.js",
+      "bytes": 15156,
+      "sha256": "7dfd63ff7f3d7fccc5b994389e34f753ceb341052a1098a0f3026c9c2fe82707",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4149-9c8e7ca968168063.js",
+      "file": ".next/static/chunks/4149-9c8e7ca968168063.js",
+      "bytes": 84996,
+      "sha256": "faabfcb4cc54f9f5b306295b26612daa4feb78139721c2c686b45ba80df3095b",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3794-6cecce02b123eb1f.js",
+      "file": ".next/static/chunks/3794-6cecce02b123eb1f.js",
+      "bytes": 241388,
+      "sha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/webpack-a228b1ef2401452e.js",
+      "file": ".next/static/chunks/webpack-a228b1ef2401452e.js",
+      "bytes": 11619,
+      "sha256": "aad07b0fdf333dbca5e8b40a87b82fa4975b4c4b7ec402261009c9ad61b89343",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "file": ".next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "bytes": 201060,
+      "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3794-6cecce02b123eb1f.js",
+      "file": ".next/static/chunks/3794-6cecce02b123eb1f.js",
+      "bytes": 241388,
+      "sha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "file": ".next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "bytes": 529,
+      "sha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "file": ".next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "bytes": 1184,
+      "sha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4941-0b64eea9ab7dfe2f.js",
+      "file": ".next/static/chunks/4941-0b64eea9ab7dfe2f.js",
+      "bytes": 45925,
+      "sha256": "7943873eee51595dc0f286d779897c8e1c1ef7bc9cbfc39d3f32a7afc8876128",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/334-370e506a88d7c13c.js",
+      "file": ".next/static/chunks/334-370e506a88d7c13c.js",
+      "bytes": 25039,
+      "sha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "file": ".next/static/chunks/3143-942bc3cc8cc317a8.js",
+      "bytes": 12258,
+      "sha256": "b5ed956f71c51b198f3040a42339051b6464d357f72fa9f8932b843762e0344b",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "file": ".next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "bytes": 26360,
+      "sha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3838-c84238956c9221df.js",
+      "file": ".next/static/chunks/3838-c84238956c9221df.js",
+      "bytes": 15924,
+      "sha256": "03fc7c91536298db63d3cb2853c5c7c068c0d0a9cab1dc671d8b29f1f8609277",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/4149-9c8e7ca968168063.js",
+      "file": ".next/static/chunks/4149-9c8e7ca968168063.js",
+      "bytes": 84996,
+      "sha256": "faabfcb4cc54f9f5b306295b26612daa4feb78139721c2c686b45ba80df3095b",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/9961-61db6f9abb51363b.js",
+      "file": ".next/static/chunks/9961-61db6f9abb51363b.js",
+      "bytes": 770539,
+      "sha256": "9e471f8cf160f29007a2cb1158b0953b8002b509c882d6cf8a0920e20d424f62",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/7178-bf9510c89ceca680.js",
+      "file": ".next/static/chunks/7178-bf9510c89ceca680.js",
+      "bytes": 7143,
+      "sha256": "eab07f0eb1c6e6b797d18faaf69d5251e4673bf956066d1c14e709eccf08ae97",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2548-98d2c6dc38d89a0c.js",
+      "file": ".next/static/chunks/2548-98d2c6dc38d89a0c.js",
+      "bytes": 15156,
+      "sha256": "7dfd63ff7f3d7fccc5b994389e34f753ceb341052a1098a0f3026c9c2fe82707",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/5490-4286b0fdcf326d9e.js",
+      "file": ".next/static/chunks/5490-4286b0fdcf326d9e.js",
+      "bytes": 75445,
+      "sha256": "8ccc47362d8e81fef1c2aa13450ce0856321e4795ea6651c056a161daeb81ef0",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/5792-783658977c6f6e6c.js",
+      "file": ".next/static/chunks/5792-783658977c6f6e6c.js",
+      "bytes": 153191,
+      "sha256": "3cc22b61b293b88f7bbaf8a304cb103ed042de404ac97f66b1610a7a307a6a2e",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/305-1a743a57e94b48a6.js",
+      "file": ".next/static/chunks/305-1a743a57e94b48a6.js",
+      "bytes": 37624,
+      "sha256": "47f5802acbf2d5eb0c58f5fa37a6ac50307eec75955d61d7c9768bae346c9289",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/app/visual-qa-v90/page-9c56d83c80df5d60.js",
+      "file": ".next/static/chunks/app/visual-qa-v90/page-9c56d83c80df5d60.js",
+      "bytes": 17293,
+      "sha256": "b8604670a48a60c128d547aaf4a9adaa5399781bf160f72d27c2bd4a0eb4d3cc",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2836-0716d0b04de8236d.js",
+      "file": ".next/static/chunks/2836-0716d0b04de8236d.js",
+      "bytes": 3012243,
+      "sha256": "ab13ebccfdb6e1467097c9f4faa26d57b3b6d4c15c09c68a480339b938994b41",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/2478-c5af2a6210c901b2.js",
+      "file": ".next/static/chunks/2478-c5af2a6210c901b2.js",
+      "bytes": 416964,
+      "sha256": "6f83d3f97ab604d7d025f2a0db073f30ee5258a9814fe711c1be2f2c752d3b2e",
+      "matchesBuiltFile": true
+    },
+    {
+      "url": "/_next/static/chunks/3443-cf3949659c6fad0a.js",
+      "file": ".next/static/chunks/3443-cf3949659c6fad0a.js",
+      "bytes": 641042,
+      "sha256": "51b4b590a8dafb5ea41f35d2234e40ce743b0c7ab51d93c23f04ea16f714e379",
+      "matchesBuiltFile": true
+    }
+  ],
+  "nextBuildBefore": "xnbFBSgk3uKrQVtXeP7te",
+  "hostHeaders": {
+    "content-type": "text/html; charset=utf-8"
+  },
+  "nextBuildAfter": "xnbFBSgk3uKrQVtXeP7te"
+}

@@ -1,0 +1,17 @@
+.terrain {
+  background: linear-gradient(180deg, #142632 0%, #33464a 48%, #213741 49%, #101e29 100%);
+}
+
+.quay {
+  box-shadow: 0 .4rem 0 #302722, 0 .7rem 0 #1c1b19;
+  background: #705745;
+}
+
+.boat {
+  position: absolute;
+  right: 12%;
+  bottom: 5%;
+  width: min(37%, 25rem);
+  height: auto;
+  pointer-events: none;
+}

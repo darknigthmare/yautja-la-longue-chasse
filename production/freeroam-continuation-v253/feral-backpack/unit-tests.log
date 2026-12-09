@@ -1,0 +1,17 @@
+✔ the original Feral backpack identity, socket and complete opaque silhouette survive the retained clip (158.187628ms)
+ℹ 743215 source pixels with alpha >= 128 retained; source bytes unchanged
+✔ exact-reference and source guards reject substituted identities and unselected cosmetics (4.559813ms)
+✔ the rigid source follows every current anatomy and pose without changing the solved body (414.1579ms)
+ℹ 1400 anatomy/pose/direction/scale cases; maximum attachment gap 8.038873388460929e-14 px
+✔ arms cannot drag the backpack and turning mirrors all retained source corners (1.058292ms)
+✔ selection, removal and save/reload preserve anatomy, part overrides, equipment and Golden Angel (44.626704ms)
+✔ Canvas shares owner alpha, validates image readiness and restores context even when a draw fails (1.851951ms)
+✔ the DOM layer keeps the exact source once, its clip and owner matrix without imposing opacity (26.232257ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4623.595165

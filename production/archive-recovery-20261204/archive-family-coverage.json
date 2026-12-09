@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "scope": "Latest relevant DLC/source-pack recovery for darknigthmare/yautja-la-longue-chasse",
+  "method": {
+    "candidateArchiveMetadataRecords": 281,
+    "archiveMembersComparedDirectlyInThisInventoryTask": 2777,
+    "archivesComparedDirectlyInThisInventoryTask": 24,
+    "additionalArchiveComparisonsByIntegrationTasks": [
+      "PREDATOR_BADLANDS_V14_166_ASSETS.rar",
+      "PREDATOR_BADLANDS_LOT14_7_AJOUTS.rar",
+      "THE_PIT_DLC_V1_18_PACKS.zip",
+      "THE_PIT_REFERENCES_12_SPRITES_V1.zip",
+      "THE_PIT_LOT2_6_SPRITES_V1.zip"
+    ],
+    "limits": [
+      "281 metadata records are not281freshly unpacked archives.",
+      "Byte identity,manifest/path coverage,regenerated exports and source-version comparisons are distinguished per family.",
+      "Source-library availability does not imply animated gameplay,rig fitting,artistic approval or rewards.",
+      "Historical versions are not reinstalled over current selected sources."
+    ],
+    "continuationInventory": {
+      "date": "2026-12-04",
+      "recentArchiveMetadataRead": 800,
+      "nameMatchedCandidatesCompared": 199,
+      "previousMetadataRecords": 281,
+      "newIndexedCandidate": "YAUTJA_CUSTOMISATION_LOT06_20261204.zip",
+      "selectedCompletedLocalSuccessor": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "selectionFrozenAfter": "LOT07 complete archive, delivery notice and all114 PNG hashes verified",
+      "otherFamilies": "No archive size/date changes in prior candidates; unrelated project archives excluded."
+    }
+  },
+  "directArchiveComparisons": [
+    {
+      "archive": "THE_PIT_FINISHERS_PACK_ULTRA_COMPLET.zip",
+      "membersCompared": 13,
+      "metadataSource": {
+        "libraryFileId": "libfile_e10c996339a88191bc775aa3e25123f7",
+        "modifiedAt": "2026-09-04T02:32:55.703746+00:00",
+        "archiveBytes": 2688547
+      }
+    },
+    {
+      "archive": "YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+      "membersCompared": 33,
+      "metadataSource": {
+        "libraryFileId": "libfile_48b3d9afbe448191ba9ffba79980ec15",
+        "modifiedAt": "2026-09-29T18:45:45.813297+00:00",
+        "archiveBytes": 591169
+      }
+    },
+    {
+      "archive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip",
+      "membersCompared": 51,
+      "metadataSource": {
+        "libraryFileId": "libfile_672864c5e02c8191ba73cf029f79d441",
+        "modifiedAt": "2026-09-29T22:25:20.687571+00:00",
+        "archiveBytes": 1978603
+      }
+    },
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "membersCompared": 59,
+      "metadataSource": {
+        "libraryFileId": "libfile_ffb1213edb6c8191a4e4af812137c01b",
+        "modifiedAt": "2026-09-29T22:21:14.885193+00:00",
+        "archiveBytes": 3814017
+      }
+    },
+    {
+      "archive": "THE_PIT_CATALOGUE_ANIMATIONS_COMPLET.zip",
+      "membersCompared": 5,
+      "metadataSource": {
+        "libraryFileId": "libfile_6ead3838122081919b40f7374c74f7ef",
+        "modifiedAt": "2026-09-01T20:23:14.242728+00:00",
+        "archiveBytes": 801760
+      }
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "membersCompared": 414,
+      "metadataSource": {
+        "libraryFileId": "libfile_63c17d5be9488191a2c6cc5cb1ef5cfa",
+        "modifiedAt": "2026-09-29T22:15:09.308080+00:00",
+        "archiveBytes": 13552075
+      }
+    },
+    {
+      "archive": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "membersCompared": 57,
+      "metadataSource": {
+        "libraryFileId": "libfile_1b9cac37af2c8191a48c85ea52fa0f3c",
+        "modifiedAt": "2026-10-01T02:42:26.137044+00:00",
+        "archiveBytes": 158419
+      }
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "membersCompared": 108,
+      "metadataSource": {
+        "libraryFileId": "libfile_d044f221ed3c819180990a675368aac6",
+        "modifiedAt": "2026-09-29T22:17:11.663876+00:00",
+        "archiveBytes": 282272
+      }
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "membersCompared": 139,
+      "metadataSource": {
+        "libraryFileId": "libfile_549456dfe2608191becfeea7c0af7928",
+        "modifiedAt": "2026-09-29T22:15:08.677233+00:00",
+        "archiveBytes": 1988097
+      }
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_PREDATOR_BADLANDS_v0.1.0.zip",
+      "membersCompared": 43,
+      "metadataSource": {
+        "libraryFileId": "libfile_9f54bdc70f148191a3c49d152364516f",
+        "modifiedAt": "2026-09-29T17:41:50.931326Z",
+        "archiveBytes": 1405111
+      }
+    },
+    {
+      "archive": "THE_PIT_BIBLE_V54_EXCEL_ET_TABLES_DETAILLEES.zip",
+      "membersCompared": 8,
+      "metadataSource": {
+        "libraryFileId": "libfile_fc0ee5f794208191aa304f27d6804a6a",
+        "modifiedAt": "2026-09-28T21:50:58.461852+00:00",
+        "archiveBytes": 1425936
+      }
+    },
+    {
+      "archive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "membersCompared": 32,
+      "metadataSource": {
+        "libraryFileId": "libfile_4042113bf6188191bd79fdf40ade15c3",
+        "modifiedAt": "2026-09-29T19:54:26.553374+00:00",
+        "archiveBytes": 69230
+      }
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT05_20261204.zip",
+      "membersCompared": 236,
+      "metadataSource": {
+        "libraryFileId": "libfile_87ef68ae84188191814ee3bdc1e20c50",
+        "modifiedAt": "2026-12-04T13:00:59.259780Z",
+        "archiveBytes": 240142919
+      }
+    },
+    {
+      "archive": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+      "membersCompared": 438,
+      "metadataSource": {
+        "libraryFileId": "libfile_c573ed05463c8191b91078d550e97696",
+        "modifiedAt": "2026-11-03T16:27:54.082460Z",
+        "archiveBytes": 505609499
+      }
+    },
+    {
+      "archive": "Le-Serment-des-Trois-Cendres-Sprites.zip",
+      "membersCompared": 563,
+      "metadataSource": {
+        "libraryFileId": "libfile_cd1c8c3ea7cc8191b4643d60928f2d8f",
+        "modifiedAt": "2026-12-02T12:47:40.269545Z",
+        "archiveBytes": 69125693
+      },
+      "archiveSha256": "0d5b06a9a11e7eee4c58f631668c63e6c112a710fa99a8104823fe252d2d9857"
+    },
+    {
+      "archive": "Le-Serment-des-Trois-Cendres-DLC.zip",
+      "membersCompared": 263,
+      "metadataSource": {
+        "libraryFileId": "libfile_332c7c8a524081919fa1463c11bd9795",
+        "modifiedAt": "2026-12-02T12:47:38.835219Z",
+        "archiveBytes": 21432422
+      },
+      "archiveSha256": "42c2fc9b757e81c440f5c7811aeaa3af23a7aa8324a16c59b3fac96124c59a95"
+    },
+    {
+      "archive": "Yautja_Hive_Warriors_coherence_20261029.zip",
+      "membersCompared": 50,
+      "metadataSource": {
+        "libraryFileId": "libfile_fde919503c088191bef5defa24463ea1",
+        "modifiedAt": "2026-10-29T20:41:56.140376Z",
+        "archiveBytes": 1307737
+      },
+      "archiveSha256": "6e975366138c868a9cd6e6b64cec3b296c6727db51460cd4218bad9bc6511d38"
+    },
+    {
+      "archive": "Yautja_Guerres_Clans_V127_Pack_Valide.zip",
+      "membersCompared": 9,
+      "metadataSource": {
+        "libraryFileId": "libfile_a1370d56f8c88191888f373ff5c28a97",
+        "modifiedAt": "2026-10-30T18:54:24.118707Z",
+        "archiveBytes": 1754822
+      },
+      "archiveSha256": "b8700d3ac53c466178f76709af0a2d34e14bcc0a5c84eae67fc6fdcac862dac0"
+    },
+    {
+      "archive": "Yautja_Galerie_Trophees_128_Sprites_Independants_V1.zip",
+      "membersCompared": 134,
+      "metadataSource": {
+        "libraryFileId": "libfile_ee76527fe2748191985397f395583efe",
+        "modifiedAt": "2026-10-05T07:39:37.523965Z",
+        "archiveBytes": 1653788
+      },
+      "archiveSha256": "b1cf6f15c39475a2e0692831e74337eb35e45f1e6d32910b3d74e2b2795f3aee"
+    },
+    {
+      "archive": "Yautja_Guerres_de_clans_V120_Pack_1200_variantes.zip",
+      "membersCompared": 5,
+      "metadataSource": {
+        "libraryFileId": "libfile_d7caa8c948248191a607d1fa9d483b98",
+        "modifiedAt": "2026-10-30T17:54:53.041867Z",
+        "archiveBytes": 1613552
+      },
+      "archiveSha256": "362be1b71204135bd7626a9039a3cf3506fbdff1bcdbc6abbfb19f06d3aa353f"
+    },
+    {
+      "archive": "Yautja_V133_Decals_Masks_FINAL.zip",
+      "membersCompared": 13,
+      "metadataSource": {
+        "libraryFileId": "libfile_84dfb5a56b348191821e89314a5eefc6",
+        "modifiedAt": "2026-10-31T08:40:19.452276Z",
+        "archiveBytes": 2275169
+      },
+      "archiveSha256": "240044b2fa14caed374746698166c990796949b85302d392abad1299fe919b17"
+    },
+    {
+      "archive": "Yautja_V129_Pack_Complet_24RTS_72Objectifs.zip",
+      "membersCompared": 29,
+      "metadataSource": {
+        "libraryFileId": "libfile_dd1fbf8a7b008191811885ad75e83847",
+        "modifiedAt": "2026-10-30T20:24:44.924841Z",
+        "archiveBytes": 101698
+      },
+      "archiveSha256": "62905d5c92b72694211a186f3bcdaa0da98f31e5067ca49e132cc838eede2ad7"
+    },
+    {
+      "archive": "Yautja_Bible_Concepts_20261203.zip",
+      "membersCompared": 30,
+      "metadataSource": {
+        "libraryFileId": "libfile_7c8e12861cb48191bcab1986ac9be443",
+        "modifiedAt": "2026-12-03T12:10:01.952999Z",
+        "archiveBytes": 791776
+      },
+      "archiveSha256": "022944cb53ac20ddbef581cb574b22157a72f714fc7675879ef066719d1d4fea"
+    },
+    {
+      "archive": "YAUTJA_COMPAGNONS_39_PNG_INDIVIDUELS_BROUILLONS.zip",
+      "membersCompared": 45,
+      "metadataSource": {
+        "libraryFileId": "libfile_f7ac8392eb2081918f2689a53eb2856b",
+        "modifiedAt": "2026-11-06T05:14:19.656331Z",
+        "archiveBytes": 609025
+      },
+      "archiveSha256": "df26541c9402e55b6f56040539330834106c9c3d5ffbda73a8259f71ee0dbd58"
+    }
+  ],
+  "families": [
+    {
+      "id": "customisation",
+      "family": "Customisation",
+      "latestExamined": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+      "verification": "Complete archive SHA-256 matches delivery notice; all114 PNG SHA-256 verified; 88 current selections checked against preferred revisions and source manifests.",
+      "evidence": [
+        "customisation-lot07.json",
+        "../../app/game/data/archiveRecoveredSprites20261204.json",
+        "customisation-lot07-qa.json"
+      ],
+      "note": "88 selected current PNGs;26 superseded/rejected revisions excluded.86parts/states+2costumed body studies;no rig or human art approval.65existing selected paths/bytes preserved,23new selections including Feral handA R3,old uncommitted R1 excluded from this delivery.LOT06 is cumulative and superseded by completed LOT07;older receipts remain historical evidence only.",
+      "summary": {
+        "selected": 88,
+        "partsAndStates": 86,
+        "bodyStudies": 2,
+        "excludedRevisions": 26,
+        "retainedPriorSelections": 65,
+        "newSelectedFiles": 23,
+        "allArchivePngsVerified": 114
+      }
+    },
+    {
+      "id": "homeworld",
+      "family": "Homeworld",
+      "latestExamined": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+      "status": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+      "verification": "archive bytes compared to eight Git trees",
+      "evidence": [
+        "homeworld-batch50.json",
+        "../../app/game/data/archiveRecoveredSprites20261204.json"
+      ],
+      "note": "233 selected originals:83 already in Git,150 missing imported;unselected attempts not added.Three sectors of50."
+    },
+    {
+      "id": "trophy-gallery",
+      "family": "Galerie des trophées",
+      "latestExamined": "Yautja_Galerie_Trophees_128_Sprites_Independants_V1.zip",
+      "status": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+      "verification": "all archive image bytes and source metadata",
+      "evidence": [
+        "trophy-gallery.json",
+        "../../app/game/data/archiveRecoveredTrophySources20261204.json"
+      ],
+      "note": "128 native small PNGs,1,587,595bytes;decor/support only,no trophy ownership or animation granted."
+    },
+    {
+      "id": "trois-cendres",
+      "family": "Le Serment des Trois Cendres",
+      "latestExamined": [
+        "Le-Serment-des-Trois-Cendres-DLC.zip version3",
+        "Le-Serment-des-Trois-Cendres-Sprites.zip version1"
+      ],
+      "status": "UPDATED_EXISTING_PLAYER_AND_RECOVERED_SOURCES",
+      "verification": "all archive bytes;reviewed changed text;two browser save-compatibility scenarios",
+      "evidence": [
+        "serment-des-trois-cendres.json",
+        "../../docs/campagne/LE_SERMENT_ARCHIVES_20261204.md"
+      ],
+      "note": "263runtime files=116unchanged+32updated+115added;318sourcePNGs with atlas mapping;242Jeu duplicates reused.Save key and host bridge preserved."
+    },
+    {
+      "id": "pit-18",
+      "family": "The PIT —18 packs",
+      "latestExamined": "THE_PIT_DLC_V1_18_PACKS.zip",
+      "status": "EXTRACTED_AND_CONNECTED_PIT",
+      "verification": "archive member SHA/Git blob comparison by PIT integration task",
+      "evidence": [
+        "../../dlc/the-pit/source-map.json"
+      ],
+      "note": "See PIT source map and integration report;existing stages and pixels reused where identical."
+    },
+    {
+      "id": "pit-reference-packs",
+      "family": "The PIT —reference packs",
+      "latestExamined": [
+        "THE_PIT_REFERENCES_12_SPRITES_V1.zip",
+        "THE_PIT_LOT2_6_SPRITES_V1.zip"
+      ],
+      "status": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+      "verification": "all40archive members classified by PIT integration task",
+      "evidence": [
+        "../../dlc/the-pit/reference-packs/source-map.json",
+        "../../app/game/data/archiveRecoveredPitReferences20261204.json"
+      ],
+      "note": "12referencePNG accessible in library:10new native blobs+2already in art-source now publicly accessible;6Lot2sprites already exact and connected."
+    },
+    {
+      "id": "badlands-rar",
+      "family": "Badlands —RAR sources",
+      "latestExamined": [
+        "PREDATOR_BADLANDS_V14_166_ASSETS.rar",
+        "PREDATOR_BADLANDS_LOT14_7_AJOUTS.rar"
+      ],
+      "status": "ALREADY_EXTRACTED_IDENTICAL",
+      "verification": "RAR bytes compared by root integration task",
+      "evidence": [
+        "../../art-source/project-recovery-20261117/badlands-october/RECOVERY_MANIFEST.json"
+      ],
+      "note": "178/178+19/19archive members identical to existing Git blobs;no old source replacement."
+    },
+    {
+      "id": "predator1987",
+      "family": "Predator1987",
+      "latestExamined": "YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "avp",
+      "family": "AVP2004",
+      "latestExamined": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "avpr",
+      "family": "AVPRWolf",
+      "latestExamined": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "the-predator",
+      "family": "ThePredator2018",
+      "latestExamined": "YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "prey",
+      "family": "Prey1719",
+      "latestExamined": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "badlands-player",
+      "family": "Badlands campaign",
+      "latestExamined": "ALIENS_TANTALUS_DLC_PREDATOR_BADLANDS_v0.1.0.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "hopper",
+      "family": "Hopper",
+      "latestExamined": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "predator2",
+      "family": "Predator2",
+      "latestExamined": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "killer-of-killers",
+      "family": "KillerofKillers",
+      "latestExamined": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "status": "HANDLED_BY_FILM_INTEGRATION",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../dlc/"
+      ],
+      "note": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "id": "predators2010",
+      "family": "Predators2010",
+      "latestExamined": "No playable campaign archive found",
+      "status": "NO_PLAYABLE_DELIVERY_IDENTIFIED",
+      "verification": "archive metadata search and Warp source receipts",
+      "evidence": [
+        "../../docs/campagne/warp-universe/lot-06-20261106/IMPORT_RECU.json"
+      ],
+      "note": "Warp lot06 includes10static Predators candidates,not a delivered playable campaign.No completed film DLC inferred from portraits."
+    },
+    {
+      "id": "clans-lineages",
+      "family": "Clans and lineages V5",
+      "latestExamined": "10clans190PNJ+10lineages190PNJ",
+      "status": "ALREADY_EXTRACTED_AND_REGISTERED",
+      "verification": "current runtime registry and HEADtree",
+      "evidence": [
+        "existing-runtime-pack-coverage.json",
+        "../../app/game/systems/recentSpriteLibraryV85.ts"
+      ],
+      "note": "190/190+190/190native paths tracked;archiveSHA recorded by existing importer.Individual19PNJsubsets not reimported.No fresh download of consolidated archives."
+    },
+    {
+      "id": "npc-v6",
+      "family": "NPC ranks,guards,courts,riders",
+      "latestExamined": "Current registry V6.15 and alternatives V107",
+      "status": "ALREADY_EXTRACTED_AND_REGISTERED",
+      "verification": "all referenced native paths in current registry checked against HEADtree",
+      "evidence": [
+        "existing-runtime-pack-coverage.json"
+      ],
+      "note": "Guard100,war42,kings7,riders30,V6/6.1/6.3/6.4/6.5 families and later6.6–6.15present.Older V3/V4/V5/V6 submissions not promoted over current preferred records."
+    },
+    {
+      "id": "npc-v84",
+      "family": "Homeworld NPC archive",
+      "latestExamined": "YAUTJA_PNJ_V84_sprites_01_sur_05.zip through05",
+      "status": "ALREADY_EXTRACTED_AND_REGISTERED",
+      "verification": "640manifest paths compared with HEADtree",
+      "evidence": [
+        "../../app/game/data/homeworldNpcVariantsV84.json"
+      ],
+      "note": "All640native paths tracked;current body provenance fields preserved.This audit does not renew artistic approval labels stored by older work."
+    },
+    {
+      "id": "phg",
+      "family": "PHG materials and cosmetics",
+      "latestExamined": [
+        "YAUTJA_PHG_78_TEXTURES.zip",
+        "Yautja_V133_Decals_Masks_FINAL.zip",
+        "Yautja_PHG_V137_4_Excel_Pack.zip"
+      ],
+      "status": "ALREADY_PRESENT_WITH_NEWER_REGISTERS",
+      "verification": "runtime paths,archive image bytes,and later manifest versions",
+      "evidence": [
+        "existing-runtime-pack-coverage.json",
+        "../../app/game/data/decalCatalogV133.json",
+        "../../app/game/data/phgPatchV129References.json",
+        "../../docs/production/Yautja_PHG_V141_MANIFEST.json"
+      ],
+      "note": "78texture paths tracked;9/9V133images exact in HEAD.Current data throughV141preserved;older exported workbooks do not replace newer materials or code."
+    },
+    {
+      "id": "clan-war-v120",
+      "family": "Clan Wars1200concepts",
+      "latestExamined": "Yautja_Guerres_de_clans_V120_Pack_1200_variantes.zip",
+      "status": "ALREADY_REPRODUCIBLE_FROM_CURRENT_CODE",
+      "verification": "regenerated CSV and compared all parsed1200rows/44columns",
+      "evidence": [
+        "clan-v120-comparison.json",
+        "../../scripts/export-clan-war-variants-v120.mjs"
+      ],
+      "note": "1200/1200parsedrows identical;design registry does not represent1200finished levels."
+    },
+    {
+      "id": "clan-war-v127",
+      "family": "Clan Wars6000AIprofiles",
+      "latestExamined": "Yautja_Guerres_Clans_V127_Pack_Valide.zip",
+      "status": "CURRENT_IMPLEMENTATION_PRESERVED",
+      "verification": "regenerated source exports;6000IDs matched;field differences recorded",
+      "evidence": [
+        "clan-v127-comparison.json",
+        "../../scripts/export-clan-war-v127.mjs"
+      ],
+      "note": "All6000profileIDs present;WGS84and audit outputs byte-identical.Later climate/scene/AI corrections retained rather than restoring old exported fields."
+    },
+    {
+      "id": "clan-war-v129",
+      "family": "Clan Wars24RTS/72objectives",
+      "latestExamined": "Yautja_V129_Pack_Complet_24RTS_72Objectifs.zip",
+      "status": "ALREADY_REPRODUCIBLE_FROM_CURRENT_CODE",
+      "verification": "27regenerated files exact to archive bytes",
+      "evidence": [
+        "clan-v129-comparison.json",
+        "../../scripts/export-w3-rts24-v129.mjs"
+      ],
+      "note": "24missionJSON+combinedJSON+auditJSON+CSV all byte-identical;spreadsheet is an export,not missing game content."
+    },
+    {
+      "id": "companions",
+      "family": "Companions39drafts",
+      "latestExamined": "YAUTJA_COMPAGNONS_39_PNG_INDIVIDUELS_BROUILLONS.zip",
+      "status": "ALREADY_EXTRACTED_SOURCE_DRAFTS",
+      "verification": "archive member Git blob comparison",
+      "evidence": [
+        "../../production/compagnons/20261106-sprites-individuels-revue/",
+        "../../public/game/companions/actors-v1/manifest.json"
+      ],
+      "note": "39/39PNG and2other files exact in HEAD.Existing newer actors/quarters preserved;draft portraits not activated as production companions."
+    },
+    {
+      "id": "warp",
+      "family": "WarpUniverse",
+      "latestExamined": "Yautja_Warp_Universe_Lot06_13_PNG_PR116.zip",
+      "status": "ALREADY_EXTRACTED_PARTIALLY_CONNECTED",
+      "verification": "13source GitblobSHA matched current HEAD;later runtime manifests inspected",
+      "evidence": [
+        "../../docs/campagne/warp-universe/lot-06-20261106/IMPORT_RECU.json",
+        "../../public/game/warp-universe/20261109/manifest.json",
+        "../../public/game/warp-universe/20261109-p1/manifest.json"
+      ],
+      "note": "13/13originals tracked;3module candidates reused by later bay.Predators portraits remain review sources;later17candidate lot exists.No new mission completion claimed."
+    },
+    {
+      "id": "planets-tribes",
+      "family": "Planets and tribes",
+      "latestExamined": "V2:119images,V3:45images,V4:40images;V5preparation40subjects",
+      "status": "ALREADY_EXTRACTED_AND_REGISTERED",
+      "verification": "current204asset and204thumbnail paths checked in HEAD",
+      "evidence": [
+        "../../app/game/tribeArtV37.json",
+        "../../app/game/TribeArtGallery.tsx"
+      ],
+      "note": "All204registered source visuals and204thumbnails present.V5named archive is a preparation pack,not40delivered new sprites."
+    },
+    {
+      "id": "xeno-prime",
+      "family": "XenoPrime",
+      "latestExamined": "Current Berceau enfoui V2.3(6November)",
+      "status": "NEWER_SOURCES_PRESERVED",
+      "verification": "sourceREADME and currentHEADpaths",
+      "evidence": [
+        "../../art-source/xeno-prime/berceau-enfoui/v2.3/README.md",
+        "../../docs/campagne/xeno-prime/README.md"
+      ],
+      "note": "Current150sprites+6backgrounds postdate SeptemberV1/V2archives.Documentation explicitly distinguishes written arc from fully implemented gameplay;no old sector imported."
+    },
+    {
+      "id": "nursery",
+      "family": "Nursery and youth",
+      "latestExamined": "Current V47art,V71/V172continuity",
+      "status": "NEWER_IMPLEMENTATION_PRESERVED",
+      "verification": "current code and file-version inspection",
+      "evidence": [
+        "../../app/game/nurseryArtManifest.ts",
+        "../../app/game/systems/nurseryCohortV172.ts"
+      ],
+      "note": "September13-spriteV2pack predates current direction-aware atlases,pivots,clips and cohort model;not used to overwrite newer runtime.Source archive not freshly byte-compared."
+    },
+    {
+      "id": "pit-plans",
+      "family": "PIT production bibles/animation catalogues",
+      "latestExamined": [
+        "THE_PIT_BIBLE_V54_EXCEL_ET_TABLES_DETAILLEES.zip",
+        "THE_PIT_FINISHERS_PACK_ULTRA_COMPLET.zip",
+        "THE_PIT_CATALOGUE_ANIMATIONS_COMPLET.zip"
+      ],
+      "status": "OLDER_PRODUCTION_PLANS_NOT_REINSTALLED",
+      "verification": "all26archive members read and compared;README/content types inspected;newer code/docs inspected",
+      "evidence": [
+        "../../docs/the-pit/BIBLE_THE_PIT.md",
+        "../../docs/pit-finishers-v80.md",
+        "../../app/game/data/pitPresentationPlansV93.json",
+        "../../app/game/pitWorkbookRegistryV112.ts"
+      ],
+      "note": "These archives contain workbooks,CSV/JSON,prompts and a dashboard preview;no native delivered animation clips.The27Novemberbible and current V80/V93/V112systems are preserved.No claim that every old proposal is implemented."
+    },
+    {
+      "id": "bible-concepts",
+      "family": "Bible concepts",
+      "latestExamined": "Yautja_Bible_Concepts_20261203.zip",
+      "status": "RECONCILED_EXISTING_NEWER_DOCUMENTATION_PRESERVED",
+      "verification": "all30archive entries reconciled against current docs",
+      "evidence": [
+        "bible-concepts.json",
+        "../../docs/bible/README.md"
+      ],
+      "note": "18docs already present:11exact,7newer preserved;5tools superseded;3obsolete transport files;4historical proofs not rerun.No missing canonical document."
+    },
+    {
+      "id": "hive-warriors",
+      "family": "HiveWarriors",
+      "latestExamined": "Yautja_Hive_Warriors_coherence_20261029.zip",
+      "status": "EXCLUDED_DIFFERENT_REPOSITORY",
+      "verification": "archiveREADME and payload inspected",
+      "evidence": [],
+      "note": "Explicit target darknigthmare/Yautja-hive-warriors;not a DLC for this repository."
+    },
+    {
+      "id": "old-patches",
+      "family": "Older program snapshots and QA packs",
+      "latestExamined": "PITV43,PR4suites,V94QA,V112requalification,V225–V230snapshot",
+      "status": "OLDER_OR_DIAGNOSTIC_DELIVERIES_NOT_REINSTALLED",
+      "verification": "metadata and current source versions",
+      "evidence": [],
+      "note": "No rollback of the current consolidated program from older ZIPpatches or historical QA receipts."
+    },
+    {
+      "id": "humans200",
+      "family": "Human H001–H100 / 200-image concept source pack",
+      "latestExamined": "Yautja_100_Humains_200_Images.zip (internal version 2.0)",
+      "status": "IMPORTED_V2_STATIC_CONCEPT_REFERENCES",
+      "verification": "SHA-256 and Git blob SHA-1 for all 452 archive members compared with cached repository trees; all 200 native PNG dimensions and served bytes checked; 4 dedicated tests and 6 real-component Chromium scenarios pass with zero JavaScript or HTTP errors.",
+      "evidence": [
+        "production/archive-recovery-20261204/human-concepts.json",
+        "art-source/human-concepts/v2.0/README.md",
+        "app/game/preserveHumanConceptsV36.json",
+        "app/game/HumanConceptCatalogue.tsx",
+        "app/game/ClanChroniclePanel.tsx",
+        "tests/human-concepts-v2.test.mjs",
+        "scripts/qa-human-concepts-v2.mjs",
+        "production/archive-recovery-20261204/human-concepts-browser/report.json"
+      ],
+      "note": "Latest identified release of the H001–H100 family. Native PNGs are published under public/game/imports/human-concepts-v2 without altering original bytes or duplicating the 180 new pixels under art-source. Twenty pixels reuse existing Git blobs (H076–H094 full bodies and renamed H004 full body). The existing clan concept catalogue exposes static references and source biographies without campaign writes or animated/playable NPC claims. V6.1 accepted clan humans are a separate family; this catalogue remains separate from the recovered sprite-library expansion.",
+      "summary": {
+        "profiles": 100,
+        "pngFiles": 200,
+        "newPixelBlobs": 180,
+        "reusedPixelBlobs": 20,
+        "sourceMetadataFiles": 251,
+        "excludedEmbeddedHtml": 1,
+        "archiveMembersTraced": 452
+      }
+    }
+  ]
+}

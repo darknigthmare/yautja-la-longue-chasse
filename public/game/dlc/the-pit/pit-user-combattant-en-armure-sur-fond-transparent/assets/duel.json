@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-combattant-en-armure-sur-fond-transparent",
+  "arenaId": "arena-dlc-user-combattant-en-armure-sur-fond-transparent-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/98ced7ec0066b1995fcfc185408607b12bfcb8da5b1eba33d8336b93887dd0a5.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/98ced7ec0066b1995fcfc185408607b12bfcb8da5b1eba33d8336b93887dd0a5.png",
+    "stanceSha256": "98ced7ec0066b1995fcfc185408607b12bfcb8da5b1eba33d8336b93887dd0a5",
+    "defaultVariantId": "combattant-en-armure-sur-fond-transparent-pose-98ced7ec00"
+  },
+  "variants": [
+    {
+      "id": "combattant-en-armure-sur-fond-transparent-pose-98ced7ec00",
+      "name": "Avec masque",
+      "sprite": "/game/sprites/v44/user-hunters/98ced7ec0066b1995fcfc185408607b12bfcb8da5b1eba33d8336b93887dd0a5.png",
+      "sha256": "98ced7ec0066b1995fcfc185408607b12bfcb8da5b1eba33d8336b93887dd0a5"
+    },
+    {
+      "id": "guerrier-yautja-sans-casque-cicatrice-au-menton-pose-10bd81a292",
+      "name": "Sans masque",
+      "sprite": "/game/sprites/v44/user-hunters/10bd81a2929a95ce0e44241ac55756f1dedf9ac8aa166ff94ff3d3e64b45ff09.png",
+      "sha256": "10bd81a2929a95ce0e44241ac55756f1dedf9ac8aa166ff94ff3d3e64b45ff09"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": []
+}

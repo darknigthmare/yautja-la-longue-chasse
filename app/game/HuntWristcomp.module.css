@@ -1,0 +1,91 @@
+.panel {
+  border: 1px solid #4b6c62;
+  border-radius: 8px;
+  background: #10201e;
+  color: #e2f4ec;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.panel summary {
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  font-weight: 700;
+}
+
+.panel button {
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #628e7d;
+  border-radius: 4px;
+  background: #172c28;
+  color: inherit;
+  cursor: pointer;
+}
+
+.panel button[aria-pressed="true"] {
+  border-color: #9bf7df;
+}
+
+.panel button[aria-disabled="true"] {
+  opacity: 0.72;
+  cursor: default;
+}
+
+.panel button:focus-visible,
+.panel summary:focus-visible {
+  outline: 2px solid #ccfff2;
+  outline-offset: 2px;
+}
+
+.body,
+.scanner,
+.pin,
+.journal li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.body {
+  flex-direction: column;
+  border-top: 1px solid #4b6c62;
+  padding: 0.5rem 0.75rem;
+}
+
+.body p,
+.journal {
+  margin: 0;
+}
+
+.scanner,
+.pin,
+.journal li {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pin,
+.journal li {
+  justify-content: space-between;
+}
+
+.journal {
+  list-style: none;
+  padding: 0;
+  max-height: 11rem;
+  overflow-y: auto;
+}
+
+.journal li {
+  padding: 0.375rem 0 0.375rem 0.125rem;
+  border-bottom: 1px solid #34544a;
+}
+
+.panel small {
+  display: block;
+  color: #b5d8cc;
+}
+
+.panel kbd {
+  margin-inline-start: 0.4rem;
+}

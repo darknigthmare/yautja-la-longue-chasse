@@ -1,0 +1,48 @@
+{
+  "schema": "predator-continuation-visual-review/1",
+  "pass": "browser-pass-01",
+  "buildVersion": "0.4.0-candidate.3",
+  "automatedResult": "16 checks passed; see the unchanged browser-report.json",
+  "visualResult": "Corrections requested after screenshot inspection; the automated pass is not an artistic approval.",
+  "inspectedCaptures": [
+    "01-coastal-arrival.png",
+    "02b-insertion-flight.png",
+    "03-camp.png",
+    "04-medical-kit.png",
+    "05-net-intact.png",
+    "06-net-torn.png",
+    "07-waterfall.png",
+    "08-mud-cover.png",
+    "09-unmasked-duel.png",
+    "10-final-countdown.png",
+    "11-extraction-cabin.png",
+    "12-mobile-390.png",
+    "12-mobile-320.png"
+  ],
+  "correctionsRequested": [
+    {
+      "id": "mobile-hud-occlusion",
+      "captures": ["12-mobile-390.png", "12-mobile-320.png"],
+      "finding": "The chapter card, objective and toast retain excessive heights relative to the small 16:9 canvas and obscure most of the playable image. Menu viewport checks alone did not catch this.",
+      "assignedTo": "runtime integration",
+      "stateAtThisPass": "pending correction"
+    },
+    {
+      "id": "coastal-palm-jeep-intersection",
+      "captures": ["01-coastal-arrival.png"],
+      "finding": "The palm trunk appears to pass through the Jeep, with roots visible directly between its wheels.",
+      "assignedTo": "runtime integration",
+      "stateAtThisPass": "pending correction"
+    }
+  ],
+  "observations": [
+    "Dutch and Anna are visibly seated on the extraction bench; the pilot is composed separately in the foreground.",
+    "The insertion flight has its own red cabin background, but no seated squad poses.",
+    "The camp pickup, satchel and pump render; characters partly occlude the pump. The connector is exposed by the real renderer and asserted in browser-report.json.",
+    "The intact net and torn net switch through a real interaction. In this build the net hangs above a standing Hunter instead of enclosing his body.",
+    "The medical kit is visible beneath the standing Hunter and its interaction can be used once; this does not reproduce the film's treatment gestures.",
+    "Dutch uses a standing pose in the waterfall water and a separate muddy pose on the bank; a swimming or climbing animation is not supplied.",
+    "The final stakes share a rock/root shelter and the counterweight changes from suspended to dropped. The canopy traversal platforms are still visibly procedural green lines.",
+    "No inspected image establishes pixel-identical film geometry or frame-by-frame animation. These remain static reconstruction candidates."
+  ]
+}

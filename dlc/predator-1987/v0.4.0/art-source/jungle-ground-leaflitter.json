@@ -1,0 +1,46 @@
+{
+  "id": "jungle-ground-leaflitter",
+  "label": "Sol de jungle — litière de feuilles",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Create a separate production sprite for our Predator (1987) 2D game: one wide horizontal strip of the jungle's forest floor. Reference image1 is a film frame for the actual damp brown leaf litter, dark soil, small sticks and sparse green leaves; use only the terrain appearance, none of the vehicle or human. Reference image2 is our game's established realistic hand-painted 2D finish and low side-on ground projection. A shallow ground strip about four times wider than tall, continuous left to right, readable near-side surface with gentle visible depth from the 2D game's eye-level camera, irregular leaf edges fading into genuinely transparent surrounding space. Keep the terrain low and walkable, no large rocks, no roots sticking up as obstacles, no tree trunks, no grass wall, no horizon, no scene background, no characters, no weapons, no text. Naturally uneven ochre and charcoal brown decomposed leaves, a few dark mossy pebbles, tiny broken sticks, the subdued palette of the film. Whole strip fully framed, native high detail, no cast shadow outside the ground. This is a material layer to be placed below the actors, not a floating island or platform cross-section. Seamless left/right edge structure suitable for horizontal repetition.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+      "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/jungle-background.png",
+      "sha256": "96a90cfdaac5b1d1775aeff81ccc7c6b30d4e3d1b5e08b2e28df4d667a07e57e"
+    }
+  ],
+  "file": "assets/jungle-ground-leaflitter.png",
+  "generatedSourceBasename": "exec-8dfcfb1c-2895-4dac-8584-f4e83297dcd5.png",
+  "sha256": "296991218f6b684e97b19fc40b499e8db13a9f25a3e3ab531d07e1ef81c13025",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 0,
+    "y": 9,
+    "width": 2172,
+    "height": 715
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Bande de matière reconstruite à partir du sol observé ; répartition des feuilles et continuité hors champ adaptées au jeu.",
+    "Pose fixe ; raccord de répétition et échelle à contrôler dans le moteur."
+  ],
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "scope": "Canvas spectral adapter and six real native sprites; no film or hardware certification",
+  "sourceSha256": {
+    "tests/browser/vision-materials.fixture.tsx": "714f914f17f25a4cd6d047e5fa865654096c5bd7066650448785862f9141ff56",
+    "app/game/visionCanvas.ts": "01cf807c3af3478bc6c0936662651b19d3fc66327363b57aa5cae1b8f8a04b7e",
+    "app/dev/vision/vision-lab.tsx": "6ad25a0816191178ce8e43fdf558b22ac280a652486fd1982ce6aea5405f6b5d",
+    "app/game/visionMaterials.ts": "443a1406e21df541e5af6111f68e7900afde84e5a92d6efcd3c154ca3dde1bc6",
+    "app/dev/vision/vision-lab.module.css": "b1e27d1692a8159b581e756b7aa4c6d259e06b7e52e495f57887cc87d209fc0c"
+  },
+  "bundleSha256": "e02d410d9a4ca645e63ce44289ad1f683a610efd14d7f626a3e24535de5e1d8e",
+  "checks": [
+    {
+      "name": "six native source sprites loaded",
+      "status": "PASS",
+      "evidence": {
+        "count": 6
+      }
+    },
+    {
+      "name": "source transparency and exact natural view are preserved",
+      "status": "PASS",
+      "evidence": {
+        "alpha": [
+          255,
+          128,
+          64,
+          0,
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "name": "cold white vegetation, warm beings, cropping and mirrored drawing agree",
+      "status": "PASS"
+    },
+    {
+      "name": "cache is bounded and offscreen culling preserves compositing semantics",
+      "status": "PASS",
+      "evidence": {
+        "entries": 2,
+        "pixels": 16,
+        "budgetPixels": 8388608,
+        "rasterizations": 7,
+        "cacheHits": 1,
+        "culledImages": 1,
+        "rasterMilliseconds": 3.7999999998137355,
+        "slowRasters": []
+      }
+    },
+    {
+      "name": "live canvases update and an already converted layer is not converted twice",
+      "status": "PASS"
+    },
+    {
+      "name": "four spectra render the same six native sprites",
+      "status": "PASS"
+    },
+    {
+      "name": "vision workshop fits a 390px viewport",
+      "status": "PASS"
+    }
+  ],
+  "captures": [
+    {
+      "file": "normal.png",
+      "sha256": "bca555dff4be0785b8f2dc43f7fc695ffce151e9502d57b048faf9564d2dde5f"
+    },
+    {
+      "file": "thermal.png",
+      "sha256": "7fc857713f0d99b96a9f742e01eebe6e7808fc5f57ba5fe22c282f60ea56372b"
+    },
+    {
+      "file": "electro.png",
+      "sha256": "34a66d46bc7cadc0d455f26deb34e6d5f6d4dff7fe2aa620840dc752e2b8b169"
+    },
+    {
+      "file": "predtech.png",
+      "sha256": "e67bf92f2db7861917e2bfb46f9d991d3ce805cb27266d77ac116a69ad07004f"
+    }
+  ],
+  "errors": [],
+  "native": {
+    "sourceCommit": "724eb64e0c5a7c599b137a4f3057201c80e282df",
+    "publicPrefixes": [
+      "/game/"
+    ],
+    "scope": "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
+    "assets": [
+      {
+        "path": "public/game/props/v4/tree-trunk.png",
+        "mode": "100644",
+        "bytes": 345049,
+        "gitBlob": "6acda40a095823ee270fe32c470026d05dcbfe9a",
+        "sha256": "b1d98cd4d6a132d85762a5b467cd157fc9ea6bf033c0abac4c984dac1d5dbc05",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/props/v4/ruin-platform.png",
+        "mode": "100644",
+        "bytes": 190155,
+        "gitBlob": "8912963ef020c2b31df84807531f2142eb916f03",
+        "sha256": "feb7729978efeac59dcf3a2c66b7b9ad944e6dfb07a482bd673f364962e41cac",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v4/rifle-soldier.png",
+        "mode": "100644",
+        "bytes": 838078,
+        "gitBlob": "04d0bdf5134ec511aa01f710b24196342d234b83",
+        "sha256": "f84e95a713f5e1a4d1ce8c1b5a094d1c1b57aef61ced526f7780beb7765d07b1",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/cryostalker.webp",
+        "mode": "100644",
+        "bytes": 172800,
+        "gitBlob": "b13f11ac581affb32795d3cf06df5177eb04045d",
+        "sha256": "5df8c8168d6c4ec2f4421f52a1663a50fa8a2acf3f645b0783883ee9102c1adf",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+        "mode": "100644",
+        "bytes": 217751,
+        "gitBlob": "ade4d2b2bf854601b741504a6d476d5b679953ef",
+        "sha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+        "mode": "100644",
+        "bytes": 2556,
+        "gitBlob": "21f9a42a5bcfc1c53ee5b19fc8fea8840a8526b9",
+        "sha256": "ff105224077b026b9ef387854bef5fe10f651a0f78cb244ea81d8b3f0251ae88",
+        "transport": "immutable-git-blob"
+      }
+    ],
+    "serverErrors": [],
+    "httpErrors": []
+  }
+}

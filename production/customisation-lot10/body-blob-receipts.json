@@ -1,0 +1,79 @@
+{
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "blobOnly": true,
+  "branchUpdated": false,
+  "assets": [
+    {
+      "id": "elder-balanced-training-profile-left-lot10",
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+      "bytes": 546576,
+      "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+      "gitBlobSha": "7f985f0e94d46c8156549046533504aa86046de6",
+      "remoteGitBlobSha": "7f985f0e94d46c8156549046533504aa86046de6",
+      "verified": true
+    },
+    {
+      "id": "elder-balanced-training-profile-right-lot10",
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+      "bytes": 517110,
+      "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+      "gitBlobSha": "42161f1ac8767db988a3bd9acd240df4499e840f",
+      "remoteGitBlobSha": "42161f1ac8767db988a3bd9acd240df4499e840f",
+      "verified": true
+    },
+    {
+      "id": "elder-balanced-training-rear-lot10",
+      "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+      "bytes": 866617,
+      "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+      "gitBlobSha": "063be856230156dda2644ec1012a37ec67697c27",
+      "remoteGitBlobSha": "063be856230156dda2644ec1012a37ec67697c27",
+      "verified": true
+    },
+    {
+      "id": "huntress-balanced-training-profile-left-lot10",
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+      "bytes": 1217995,
+      "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+      "gitBlobSha": "40e2e371ce0396694d854a7f5f02c55798646679",
+      "remoteGitBlobSha": "40e2e371ce0396694d854a7f5f02c55798646679",
+      "verified": true
+    },
+    {
+      "id": "huntress-balanced-training-profile-right-lot10",
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+      "bytes": 1216682,
+      "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+      "gitBlobSha": "71cb2ac25dd000412e99ec4c333b7a55f6170ed8",
+      "remoteGitBlobSha": "71cb2ac25dd000412e99ec4c333b7a55f6170ed8",
+      "verified": true
+    },
+    {
+      "id": "young-lean-training-profile-left-lot10",
+      "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+      "bytes": 1271173,
+      "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+      "gitBlobSha": "b0ab8ed3fc410817d32befc1ae0b69e112f5e8c9",
+      "remoteGitBlobSha": "b0ab8ed3fc410817d32befc1ae0b69e112f5e8c9",
+      "verified": true
+    },
+    {
+      "id": "young-lean-training-profile-right-lot10",
+      "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+      "bytes": 1275421,
+      "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+      "gitBlobSha": "38826ed279de6680ff6e25d2ef32cce373e7d2e9",
+      "remoteGitBlobSha": "38826ed279de6680ff6e25d2ef32cce373e7d2e9",
+      "verified": true
+    },
+    {
+      "id": "young-lean-training-rear-lot10",
+      "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+      "bytes": 1603179,
+      "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+      "gitBlobSha": "a3b5a538a7b08efb782d426f82aa19961855bd78",
+      "remoteGitBlobSha": "a3b5a538a7b08efb782d426f82aa19961855bd78",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,3231 @@
+{
+  "schema": "yautja.clan-war-unit-art.v236",
+  "sourceCommit": "063f4ae8b42c35e2388f4cdc2cd48e479b14c067",
+  "classification": "original-project-native-role-animations",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "mirrored": false,
+  "pixelProcessing": "geometric-crops-only",
+  "entries": [
+    {
+      "unitId": "W3-U03",
+      "label": "Veilleurs de marais",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 461,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            299,
+            476
+          ],
+          "pivot": [
+            144,
+            467
+          ],
+          "src": "/game/clan-war/v236/units/u03/right/walk-00.png",
+          "width": 299,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            225,
+            477
+          ],
+          "pivot": [
+            102,
+            468
+          ],
+          "src": "/game/clan-war/v236/units/u03/right/walk-01.png",
+          "width": 225,
+          "height": 477
+        },
+        {
+          "rect": [
+            0,
+            0,
+            318,
+            472
+          ],
+          "pivot": [
+            140,
+            462
+          ],
+          "src": "/game/clan-war/v236/units/u03/right/walk-02.png",
+          "width": 318,
+          "height": 472
+        },
+        {
+          "rect": [
+            0,
+            0,
+            185,
+            476
+          ],
+          "pivot": [
+            107,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u03/right/walk-03.png",
+          "width": 185,
+          "height": 476
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U03",
+      "label": "Veilleurs de marais",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 461,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            319,
+            477
+          ],
+          "pivot": [
+            171,
+            467
+          ],
+          "src": "/game/clan-war/v236/units/u03/left/walk-00.png",
+          "width": 319,
+          "height": 477
+        },
+        {
+          "rect": [
+            0,
+            0,
+            181,
+            479
+          ],
+          "pivot": [
+            84,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u03/left/walk-01.png",
+          "width": 181,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            299,
+            473
+          ],
+          "pivot": [
+            161,
+            463
+          ],
+          "src": "/game/clan-war/v236/units/u03/left/walk-02.png",
+          "width": 299,
+          "height": 473
+        },
+        {
+          "rect": [
+            0,
+            0,
+            201,
+            477
+          ],
+          "pivot": [
+            88,
+            467
+          ],
+          "src": "/game/clan-war/v236/units/u03/left/walk-03.png",
+          "width": 201,
+          "height": 477
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U04",
+      "label": "Traqueurs d’odeurs",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 429,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            392,
+            438
+          ],
+          "pivot": [
+            181,
+            428
+          ],
+          "src": "/game/clan-war/v236/units/u04/right/walk-00.png",
+          "width": 392,
+          "height": 438
+        },
+        {
+          "rect": [
+            0,
+            0,
+            245,
+            438
+          ],
+          "pivot": [
+            108,
+            428
+          ],
+          "src": "/game/clan-war/v236/units/u04/right/walk-01.png",
+          "width": 245,
+          "height": 438
+        },
+        {
+          "rect": [
+            0,
+            0,
+            369,
+            436
+          ],
+          "pivot": [
+            170,
+            426
+          ],
+          "src": "/game/clan-war/v236/units/u04/right/walk-02.png",
+          "width": 369,
+          "height": 436
+        },
+        {
+          "rect": [
+            0,
+            0,
+            248,
+            443
+          ],
+          "pivot": [
+            100,
+            433
+          ],
+          "src": "/game/clan-war/v236/units/u04/right/walk-03.png",
+          "width": 248,
+          "height": 443
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U04",
+      "label": "Traqueurs d’odeurs",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 429,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            383,
+            445
+          ],
+          "pivot": [
+            195,
+            435
+          ],
+          "src": "/game/clan-war/v236/units/u04/left/walk-00.png",
+          "width": 383,
+          "height": 445
+        },
+        {
+          "rect": [
+            0,
+            0,
+            260,
+            451
+          ],
+          "pivot": [
+            141,
+            441
+          ],
+          "src": "/game/clan-war/v236/units/u04/left/walk-01.png",
+          "width": 260,
+          "height": 451
+        },
+        {
+          "rect": [
+            0,
+            0,
+            387,
+            448
+          ],
+          "pivot": [
+            217,
+            438
+          ],
+          "src": "/game/clan-war/v236/units/u04/left/walk-02.png",
+          "width": 387,
+          "height": 448
+        },
+        {
+          "rect": [
+            0,
+            0,
+            251,
+            452
+          ],
+          "pivot": [
+            150,
+            442
+          ],
+          "src": "/game/clan-war/v236/units/u04/left/walk-03.png",
+          "width": 251,
+          "height": 452
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U06",
+      "label": "Marqueurs de route",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 471,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            321,
+            488
+          ],
+          "pivot": [
+            140,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u06/right/walk-00.png",
+          "width": 321,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            198,
+            487
+          ],
+          "pivot": [
+            90,
+            477
+          ],
+          "src": "/game/clan-war/v236/units/u06/right/walk-01.png",
+          "width": 198,
+          "height": 487
+        },
+        {
+          "rect": [
+            0,
+            0,
+            324,
+            482
+          ],
+          "pivot": [
+            159,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u06/right/walk-02.png",
+          "width": 324,
+          "height": 482
+        },
+        {
+          "rect": [
+            0,
+            0,
+            223,
+            489
+          ],
+          "pivot": [
+            115,
+            479
+          ],
+          "src": "/game/clan-war/v236/units/u06/right/walk-03.png",
+          "width": 223,
+          "height": 489
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U06",
+      "label": "Marqueurs de route",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 471,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            337,
+            485
+          ],
+          "pivot": [
+            180,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u06/left/walk-00.png",
+          "width": 337,
+          "height": 485
+        },
+        {
+          "rect": [
+            0,
+            0,
+            204,
+            484
+          ],
+          "pivot": [
+            101,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u06/left/walk-01.png",
+          "width": 204,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            337,
+            477
+          ],
+          "pivot": [
+            169,
+            467
+          ],
+          "src": "/game/clan-war/v236/units/u06/left/walk-02.png",
+          "width": 337,
+          "height": 477
+        },
+        {
+          "rect": [
+            0,
+            0,
+            243,
+            488
+          ],
+          "pivot": [
+            111,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u06/left/walk-03.png",
+          "width": 243,
+          "height": 488
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U08",
+      "label": "Duelliste des braises",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 458,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            321,
+            474
+          ],
+          "pivot": [
+            140,
+            464
+          ],
+          "src": "/game/clan-war/v236/units/u08/right/walk-00.png",
+          "width": 321,
+          "height": 474
+        },
+        {
+          "rect": [
+            0,
+            0,
+            211,
+            476
+          ],
+          "pivot": [
+            88,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u08/right/walk-01.png",
+          "width": 211,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            336,
+            476
+          ],
+          "pivot": [
+            150,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u08/right/walk-02.png",
+          "width": 336,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            178,
+            475
+          ],
+          "pivot": [
+            89,
+            465
+          ],
+          "src": "/game/clan-war/v236/units/u08/right/walk-03.png",
+          "width": 178,
+          "height": 475
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U08",
+      "label": "Duelliste des braises",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 458,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            332,
+            467
+          ],
+          "pivot": [
+            178,
+            457
+          ],
+          "src": "/game/clan-war/v236/units/u08/left/walk-00.png",
+          "width": 332,
+          "height": 467
+        },
+        {
+          "rect": [
+            0,
+            0,
+            197,
+            473
+          ],
+          "pivot": [
+            99,
+            463
+          ],
+          "src": "/game/clan-war/v236/units/u08/left/walk-01.png",
+          "width": 197,
+          "height": 473
+        },
+        {
+          "rect": [
+            0,
+            0,
+            332,
+            471
+          ],
+          "pivot": [
+            167,
+            461
+          ],
+          "src": "/game/clan-war/v236/units/u08/left/walk-02.png",
+          "width": 332,
+          "height": 471
+        },
+        {
+          "rect": [
+            0,
+            0,
+            201,
+            472
+          ],
+          "pivot": [
+            95,
+            462
+          ],
+          "src": "/game/clan-war/v236/units/u08/left/walk-03.png",
+          "width": 201,
+          "height": 472
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U10",
+      "label": "Portes-boucliers de forge",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 471,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            343,
+            487
+          ],
+          "pivot": [
+            154,
+            477
+          ],
+          "src": "/game/clan-war/v236/units/u10/right/walk-00.png",
+          "width": 343,
+          "height": 487
+        },
+        {
+          "rect": [
+            0,
+            0,
+            200,
+            488
+          ],
+          "pivot": [
+            101,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u10/right/walk-01.png",
+          "width": 200,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            349,
+            487
+          ],
+          "pivot": [
+            184,
+            477
+          ],
+          "src": "/game/clan-war/v236/units/u10/right/walk-02.png",
+          "width": 349,
+          "height": 487
+        },
+        {
+          "rect": [
+            0,
+            0,
+            213,
+            484
+          ],
+          "pivot": [
+            111,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u10/right/walk-03.png",
+          "width": 213,
+          "height": 484
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U10",
+      "label": "Portes-boucliers de forge",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 471,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            364,
+            485
+          ],
+          "pivot": [
+            176,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u10/left/walk-00.png",
+          "width": 364,
+          "height": 485
+        },
+        {
+          "rect": [
+            0,
+            0,
+            234,
+            485
+          ],
+          "pivot": [
+            103,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u10/left/walk-01.png",
+          "width": 234,
+          "height": 485
+        },
+        {
+          "rect": [
+            0,
+            0,
+            360,
+            478
+          ],
+          "pivot": [
+            191,
+            468
+          ],
+          "src": "/game/clan-war/v236/units/u10/left/walk-02.png",
+          "width": 360,
+          "height": 478
+        },
+        {
+          "rect": [
+            0,
+            0,
+            253,
+            488
+          ],
+          "pivot": [
+            128,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u10/left/walk-03.png",
+          "width": 253,
+          "height": 488
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 484,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            328,
+            481
+          ],
+          "pivot": [
+            165,
+            471
+          ],
+          "src": "/game/clan-war/v236/units/u11/right/walk-00.png",
+          "width": 328,
+          "height": 481
+        },
+        {
+          "rect": [
+            0,
+            0,
+            247,
+            486
+          ],
+          "pivot": [
+            114,
+            476
+          ],
+          "src": "/game/clan-war/v236/units/u11/right/walk-01.png",
+          "width": 247,
+          "height": 486
+        },
+        {
+          "rect": [
+            0,
+            0,
+            328,
+            484
+          ],
+          "pivot": [
+            154,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u11/right/walk-02.png",
+          "width": 328,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            194,
+            482
+          ],
+          "pivot": [
+            110,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u11/right/walk-03.png",
+          "width": 194,
+          "height": 482
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U11",
+      "label": "Chasseurs au combistick",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 484,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            343,
+            501
+          ],
+          "pivot": [
+            170,
+            491
+          ],
+          "src": "/game/clan-war/v236/units/u11/left/walk-00.png",
+          "width": 343,
+          "height": 501
+        },
+        {
+          "rect": [
+            0,
+            0,
+            211,
+            507
+          ],
+          "pivot": [
+            94,
+            497
+          ],
+          "src": "/game/clan-war/v236/units/u11/left/walk-01.png",
+          "width": 211,
+          "height": 507
+        },
+        {
+          "rect": [
+            0,
+            0,
+            359,
+            500
+          ],
+          "pivot": [
+            173,
+            490
+          ],
+          "src": "/game/clan-war/v236/units/u11/left/walk-02.png",
+          "width": 359,
+          "height": 500
+        },
+        {
+          "rect": [
+            0,
+            0,
+            220,
+            507
+          ],
+          "pivot": [
+            112,
+            497
+          ],
+          "src": "/game/clan-war/v236/units/u11/left/walk-03.png",
+          "width": 220,
+          "height": 507
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U12",
+      "label": "Grimpeurs de piliers",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 459,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            356,
+            468
+          ],
+          "pivot": [
+            157,
+            458
+          ],
+          "src": "/game/clan-war/v236/units/u12/right/walk-00.png",
+          "width": 356,
+          "height": 468
+        },
+        {
+          "rect": [
+            0,
+            0,
+            252,
+            474
+          ],
+          "pivot": [
+            95,
+            464
+          ],
+          "src": "/game/clan-war/v236/units/u12/right/walk-01.png",
+          "width": 252,
+          "height": 474
+        },
+        {
+          "rect": [
+            0,
+            0,
+            353,
+            468
+          ],
+          "pivot": [
+            169,
+            457
+          ],
+          "src": "/game/clan-war/v236/units/u12/right/walk-02.png",
+          "width": 353,
+          "height": 468
+        },
+        {
+          "rect": [
+            0,
+            0,
+            244,
+            473
+          ],
+          "pivot": [
+            107,
+            463
+          ],
+          "src": "/game/clan-war/v236/units/u12/right/walk-03.png",
+          "width": 244,
+          "height": 473
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U12",
+      "label": "Grimpeurs de piliers",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 459,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            362,
+            476
+          ],
+          "pivot": [
+            190,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u12/left/walk-00.png",
+          "width": 362,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            287,
+            477
+          ],
+          "pivot": [
+            113,
+            467
+          ],
+          "src": "/game/clan-war/v236/units/u12/left/walk-01.png",
+          "width": 287,
+          "height": 477
+        },
+        {
+          "rect": [
+            0,
+            0,
+            367,
+            476
+          ],
+          "pivot": [
+            187,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u12/left/walk-02.png",
+          "width": 367,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            273,
+            475
+          ],
+          "pivot": [
+            116,
+            465
+          ],
+          "src": "/game/clan-war/v236/units/u12/left/walk-03.png",
+          "width": 273,
+          "height": 475
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 441,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            339,
+            463
+          ],
+          "pivot": [
+            152,
+            453
+          ],
+          "src": "/game/clan-war/v236/units/u13/right/walk-00.png",
+          "width": 339,
+          "height": 463
+        },
+        {
+          "rect": [
+            0,
+            0,
+            271,
+            460
+          ],
+          "pivot": [
+            97,
+            450
+          ],
+          "src": "/game/clan-war/v236/units/u13/right/walk-01.png",
+          "width": 271,
+          "height": 460
+        },
+        {
+          "rect": [
+            0,
+            0,
+            348,
+            456
+          ],
+          "pivot": [
+            158,
+            447
+          ],
+          "src": "/game/clan-war/v236/units/u13/right/walk-02.png",
+          "width": 348,
+          "height": 456
+        },
+        {
+          "rect": [
+            0,
+            0,
+            274,
+            457
+          ],
+          "pivot": [
+            95,
+            447
+          ],
+          "src": "/game/clan-war/v236/units/u13/right/walk-03.png",
+          "width": 274,
+          "height": 457
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U13",
+      "label": "Tireurs au speargun",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 441,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            333,
+            457
+          ],
+          "pivot": [
+            182,
+            447
+          ],
+          "src": "/game/clan-war/v236/units/u13/left/walk-00.png",
+          "width": 333,
+          "height": 457
+        },
+        {
+          "rect": [
+            0,
+            0,
+            260,
+            456
+          ],
+          "pivot": [
+            167,
+            446
+          ],
+          "src": "/game/clan-war/v236/units/u13/left/walk-01.png",
+          "width": 260,
+          "height": 456
+        },
+        {
+          "rect": [
+            0,
+            0,
+            337,
+            452
+          ],
+          "pivot": [
+            183,
+            442
+          ],
+          "src": "/game/clan-war/v236/units/u13/left/walk-02.png",
+          "width": 337,
+          "height": 452
+        },
+        {
+          "rect": [
+            0,
+            0,
+            265,
+            455
+          ],
+          "pivot": [
+            168,
+            445
+          ],
+          "src": "/game/clan-war/v236/units/u13/left/walk-03.png",
+          "width": 265,
+          "height": 455
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 470,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            344,
+            488
+          ],
+          "pivot": [
+            150,
+            479
+          ],
+          "src": "/game/clan-war/v236/units/u15/right/walk-00.png",
+          "width": 344,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            267,
+            488
+          ],
+          "pivot": [
+            87,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u15/right/walk-01.png",
+          "width": 267,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            329,
+            481
+          ],
+          "pivot": [
+            167,
+            471
+          ],
+          "src": "/game/clan-war/v236/units/u15/right/walk-02.png",
+          "width": 329,
+          "height": 481
+        },
+        {
+          "rect": [
+            0,
+            0,
+            260,
+            485
+          ],
+          "pivot": [
+            100,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u15/right/walk-03.png",
+          "width": 260,
+          "height": 485
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U15",
+      "label": "Poseurs de filets",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 470,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            351,
+            486
+          ],
+          "pivot": [
+            202,
+            476
+          ],
+          "src": "/game/clan-war/v236/units/u15/left/walk-00.png",
+          "width": 351,
+          "height": 486
+        },
+        {
+          "rect": [
+            0,
+            0,
+            247,
+            485
+          ],
+          "pivot": [
+            143,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u15/left/walk-01.png",
+          "width": 247,
+          "height": 485
+        },
+        {
+          "rect": [
+            0,
+            0,
+            358,
+            482
+          ],
+          "pivot": [
+            199,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u15/left/walk-02.png",
+          "width": 358,
+          "height": 482
+        },
+        {
+          "rect": [
+            0,
+            0,
+            257,
+            486
+          ],
+          "pivot": [
+            151,
+            476
+          ],
+          "src": "/game/clan-war/v236/units/u15/left/walk-03.png",
+          "width": 257,
+          "height": 486
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 456,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            354,
+            469
+          ],
+          "pivot": [
+            180,
+            459
+          ],
+          "src": "/game/clan-war/v236/units/u16/right/walk-00.png",
+          "width": 354,
+          "height": 469
+        },
+        {
+          "rect": [
+            0,
+            0,
+            271,
+            476
+          ],
+          "pivot": [
+            123,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u16/right/walk-01.png",
+          "width": 271,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            350,
+            464
+          ],
+          "pivot": [
+            188,
+            454
+          ],
+          "src": "/game/clan-war/v236/units/u16/right/walk-02.png",
+          "width": 350,
+          "height": 464
+        },
+        {
+          "rect": [
+            0,
+            0,
+            275,
+            473
+          ],
+          "pivot": [
+            121,
+            463
+          ],
+          "src": "/game/clan-war/v236/units/u16/right/walk-03.png",
+          "width": 275,
+          "height": 473
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 456,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            361,
+            472
+          ],
+          "pivot": [
+            166,
+            462
+          ],
+          "src": "/game/clan-war/v236/units/u16/left/walk-00.png",
+          "width": 361,
+          "height": 472
+        },
+        {
+          "rect": [
+            0,
+            0,
+            235,
+            472
+          ],
+          "pivot": [
+            117,
+            462
+          ],
+          "src": "/game/clan-war/v236/units/u16/left/walk-01.png",
+          "width": 235,
+          "height": 472
+        },
+        {
+          "rect": [
+            0,
+            0,
+            373,
+            469
+          ],
+          "pivot": [
+            189,
+            459
+          ],
+          "src": "/game/clan-war/v236/units/u16/left/walk-02.png",
+          "width": 373,
+          "height": 469
+        },
+        {
+          "rect": [
+            0,
+            0,
+            247,
+            472
+          ],
+          "pivot": [
+            137,
+            462
+          ],
+          "src": "/game/clan-war/v236/units/u16/left/walk-03.png",
+          "width": 247,
+          "height": 472
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U17",
+      "label": "Équipe d’extraction",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 474,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            333,
+            480
+          ],
+          "pivot": [
+            162,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u17/right/walk-00.png",
+          "width": 333,
+          "height": 480
+        },
+        {
+          "rect": [
+            0,
+            0,
+            191,
+            493
+          ],
+          "pivot": [
+            102,
+            483
+          ],
+          "src": "/game/clan-war/v236/units/u17/right/walk-01.png",
+          "width": 191,
+          "height": 493
+        },
+        {
+          "rect": [
+            0,
+            0,
+            325,
+            484
+          ],
+          "pivot": [
+            177,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u17/right/walk-02.png",
+          "width": 325,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            196,
+            492
+          ],
+          "pivot": [
+            106,
+            482
+          ],
+          "src": "/game/clan-war/v236/units/u17/right/walk-03.png",
+          "width": 196,
+          "height": 492
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U17",
+      "label": "Équipe d’extraction",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 474,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            343,
+            484
+          ],
+          "pivot": [
+            171,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u17/left/walk-00.png",
+          "width": 343,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            193,
+            490
+          ],
+          "pivot": [
+            83,
+            480
+          ],
+          "src": "/game/clan-war/v236/units/u17/left/walk-01.png",
+          "width": 193,
+          "height": 490
+        },
+        {
+          "rect": [
+            0,
+            0,
+            331,
+            482
+          ],
+          "pivot": [
+            164,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u17/left/walk-02.png",
+          "width": 331,
+          "height": 482
+        },
+        {
+          "rect": [
+            0,
+            0,
+            193,
+            494
+          ],
+          "pivot": [
+            83,
+            484
+          ],
+          "src": "/game/clan-war/v236/units/u17/left/walk-03.png",
+          "width": 193,
+          "height": 494
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U18",
+      "label": "Soigneur de terrain",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 464,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            333,
+            476
+          ],
+          "pivot": [
+            157,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u18/right/walk-00.png",
+          "width": 333,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            189,
+            481
+          ],
+          "pivot": [
+            97,
+            471
+          ],
+          "src": "/game/clan-war/v236/units/u18/right/walk-01.png",
+          "width": 189,
+          "height": 481
+        },
+        {
+          "rect": [
+            0,
+            0,
+            330,
+            479
+          ],
+          "pivot": [
+            156,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u18/right/walk-02.png",
+          "width": 330,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            187,
+            482
+          ],
+          "pivot": [
+            99,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u18/right/walk-03.png",
+          "width": 187,
+          "height": 482
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U18",
+      "label": "Soigneur de terrain",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 464,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            348,
+            473
+          ],
+          "pivot": [
+            184,
+            463
+          ],
+          "src": "/game/clan-war/v236/units/u18/left/walk-00.png",
+          "width": 348,
+          "height": 473
+        },
+        {
+          "rect": [
+            0,
+            0,
+            207,
+            480
+          ],
+          "pivot": [
+            88,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u18/left/walk-01.png",
+          "width": 207,
+          "height": 480
+        },
+        {
+          "rect": [
+            0,
+            0,
+            339,
+            478
+          ],
+          "pivot": [
+            171,
+            468
+          ],
+          "src": "/game/clan-war/v236/units/u18/left/walk-02.png",
+          "width": 339,
+          "height": 478
+        },
+        {
+          "rect": [
+            0,
+            0,
+            193,
+            481
+          ],
+          "pivot": [
+            93,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u18/left/walk-03.png",
+          "width": 193,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U19",
+      "label": "Récupérateurs de charges",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 466,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            333,
+            479
+          ],
+          "pivot": [
+            148,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u19/right/walk-00.png",
+          "width": 333,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            218,
+            482
+          ],
+          "pivot": [
+            131,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u19/right/walk-01.png",
+          "width": 218,
+          "height": 482
+        },
+        {
+          "rect": [
+            0,
+            0,
+            350,
+            478
+          ],
+          "pivot": [
+            163,
+            468
+          ],
+          "src": "/game/clan-war/v236/units/u19/right/walk-02.png",
+          "width": 350,
+          "height": 478
+        },
+        {
+          "rect": [
+            0,
+            0,
+            241,
+            482
+          ],
+          "pivot": [
+            142,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u19/right/walk-03.png",
+          "width": 241,
+          "height": 482
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U19",
+      "label": "Récupérateurs de charges",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 466,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            350,
+            486
+          ],
+          "pivot": [
+            186,
+            476
+          ],
+          "src": "/game/clan-war/v236/units/u19/left/walk-00.png",
+          "width": 350,
+          "height": 486
+        },
+        {
+          "rect": [
+            0,
+            0,
+            224,
+            483
+          ],
+          "pivot": [
+            105,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u19/left/walk-01.png",
+          "width": 224,
+          "height": 483
+        },
+        {
+          "rect": [
+            0,
+            0,
+            358,
+            477
+          ],
+          "pivot": [
+            196,
+            467
+          ],
+          "src": "/game/clan-war/v236/units/u19/left/walk-02.png",
+          "width": 358,
+          "height": 477
+        },
+        {
+          "rect": [
+            0,
+            0,
+            246,
+            482
+          ],
+          "pivot": [
+            105,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u19/left/walk-03.png",
+          "width": 246,
+          "height": 482
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U21",
+      "label": "Guides de monture",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 468,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            320,
+            478
+          ],
+          "pivot": [
+            134,
+            468
+          ],
+          "src": "/game/clan-war/v236/units/u21/right/walk-00.png",
+          "width": 320,
+          "height": 478
+        },
+        {
+          "rect": [
+            0,
+            0,
+            232,
+            490
+          ],
+          "pivot": [
+            110,
+            480
+          ],
+          "src": "/game/clan-war/v236/units/u21/right/walk-01.png",
+          "width": 232,
+          "height": 490
+        },
+        {
+          "rect": [
+            0,
+            0,
+            338,
+            475
+          ],
+          "pivot": [
+            155,
+            465
+          ],
+          "src": "/game/clan-war/v236/units/u21/right/walk-02.png",
+          "width": 338,
+          "height": 475
+        },
+        {
+          "rect": [
+            0,
+            0,
+            238,
+            484
+          ],
+          "pivot": [
+            116,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u21/right/walk-03.png",
+          "width": 238,
+          "height": 484
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U21",
+      "label": "Guides de monture",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 468,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            331,
+            482
+          ],
+          "pivot": [
+            197,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u21/left/walk-00.png",
+          "width": 331,
+          "height": 482
+        },
+        {
+          "rect": [
+            0,
+            0,
+            212,
+            493
+          ],
+          "pivot": [
+            99,
+            484
+          ],
+          "src": "/game/clan-war/v236/units/u21/left/walk-01.png",
+          "width": 212,
+          "height": 493
+        },
+        {
+          "rect": [
+            0,
+            0,
+            342,
+            483
+          ],
+          "pivot": [
+            197,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u21/left/walk-02.png",
+          "width": 342,
+          "height": 483
+        },
+        {
+          "rect": [
+            0,
+            0,
+            229,
+            490
+          ],
+          "pivot": [
+            113,
+            480
+          ],
+          "src": "/game/clan-war/v236/units/u21/left/walk-03.png",
+          "width": 229,
+          "height": 490
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U22",
+      "label": "Conduite de hound",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 469,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            343,
+            475
+          ],
+          "pivot": [
+            157,
+            465
+          ],
+          "src": "/game/clan-war/v236/units/u22/right/walk-00.png",
+          "width": 343,
+          "height": 475
+        },
+        {
+          "rect": [
+            0,
+            0,
+            238,
+            488
+          ],
+          "pivot": [
+            102,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u22/right/walk-01.png",
+          "width": 238,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            352,
+            476
+          ],
+          "pivot": [
+            156,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u22/right/walk-02.png",
+          "width": 352,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            213,
+            488
+          ],
+          "pivot": [
+            117,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u22/right/walk-03.png",
+          "width": 213,
+          "height": 488
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U22",
+      "label": "Conduite de hound",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 469,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            330,
+            482
+          ],
+          "pivot": [
+            188,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u22/left/walk-00.png",
+          "width": 330,
+          "height": 482
+        },
+        {
+          "rect": [
+            0,
+            0,
+            239,
+            484
+          ],
+          "pivot": [
+            108,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u22/left/walk-01.png",
+          "width": 239,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            355,
+            485
+          ],
+          "pivot": [
+            218,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u22/left/walk-02.png",
+          "width": 355,
+          "height": 485
+        },
+        {
+          "rect": [
+            0,
+            0,
+            246,
+            485
+          ],
+          "pivot": [
+            104,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u22/left/walk-03.png",
+          "width": 246,
+          "height": 485
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U23",
+      "label": "Gardiens de réserve",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 474,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            345,
+            486
+          ],
+          "pivot": [
+            152,
+            476
+          ],
+          "src": "/game/clan-war/v236/units/u23/right/walk-00.png",
+          "width": 345,
+          "height": 486
+        },
+        {
+          "rect": [
+            0,
+            0,
+            226,
+            490
+          ],
+          "pivot": [
+            110,
+            480
+          ],
+          "src": "/game/clan-war/v236/units/u23/right/walk-01.png",
+          "width": 226,
+          "height": 490
+        },
+        {
+          "rect": [
+            0,
+            0,
+            338,
+            480
+          ],
+          "pivot": [
+            154,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u23/right/walk-02.png",
+          "width": 338,
+          "height": 480
+        },
+        {
+          "rect": [
+            0,
+            0,
+            222,
+            493
+          ],
+          "pivot": [
+            116,
+            483
+          ],
+          "src": "/game/clan-war/v236/units/u23/right/walk-03.png",
+          "width": 222,
+          "height": 493
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U23",
+      "label": "Gardiens de réserve",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 474,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            346,
+            487
+          ],
+          "pivot": [
+            188,
+            477
+          ],
+          "src": "/game/clan-war/v236/units/u23/left/walk-00.png",
+          "width": 346,
+          "height": 487
+        },
+        {
+          "rect": [
+            0,
+            0,
+            250,
+            491
+          ],
+          "pivot": [
+            123,
+            481
+          ],
+          "src": "/game/clan-war/v236/units/u23/left/walk-01.png",
+          "width": 250,
+          "height": 491
+        },
+        {
+          "rect": [
+            0,
+            0,
+            362,
+            477
+          ],
+          "pivot": [
+            197,
+            467
+          ],
+          "src": "/game/clan-war/v236/units/u23/left/walk-02.png",
+          "width": 362,
+          "height": 477
+        },
+        {
+          "rect": [
+            0,
+            0,
+            247,
+            495
+          ],
+          "pivot": [
+            119,
+            486
+          ],
+          "src": "/game/clan-war/v236/units/u23/left/walk-03.png",
+          "width": 247,
+          "height": 495
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U24",
+      "label": "Chasseurs du givre",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 480,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            358,
+            500
+          ],
+          "pivot": [
+            152,
+            490
+          ],
+          "src": "/game/clan-war/v236/units/u24/right/walk-00.png",
+          "width": 358,
+          "height": 500
+        },
+        {
+          "rect": [
+            0,
+            0,
+            234,
+            503
+          ],
+          "pivot": [
+            124,
+            493
+          ],
+          "src": "/game/clan-war/v236/units/u24/right/walk-01.png",
+          "width": 234,
+          "height": 503
+        },
+        {
+          "rect": [
+            0,
+            0,
+            376,
+            496
+          ],
+          "pivot": [
+            187,
+            486
+          ],
+          "src": "/game/clan-war/v236/units/u24/right/walk-02.png",
+          "width": 376,
+          "height": 496
+        },
+        {
+          "rect": [
+            0,
+            0,
+            232,
+            503
+          ],
+          "pivot": [
+            122,
+            493
+          ],
+          "src": "/game/clan-war/v236/units/u24/right/walk-03.png",
+          "width": 232,
+          "height": 503
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U24",
+      "label": "Chasseurs du givre",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 480,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            369,
+            488
+          ],
+          "pivot": [
+            193,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u24/left/walk-00.png",
+          "width": 369,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            252,
+            493
+          ],
+          "pivot": [
+            118,
+            483
+          ],
+          "src": "/game/clan-war/v236/units/u24/left/walk-01.png",
+          "width": 252,
+          "height": 493
+        },
+        {
+          "rect": [
+            0,
+            0,
+            377,
+            487
+          ],
+          "pivot": [
+            192,
+            477
+          ],
+          "src": "/game/clan-war/v236/units/u24/left/walk-02.png",
+          "width": 377,
+          "height": 487
+        },
+        {
+          "rect": [
+            0,
+            0,
+            237,
+            493
+          ],
+          "pivot": [
+            111,
+            483
+          ],
+          "src": "/game/clan-war/v236/units/u24/left/walk-03.png",
+          "width": 237,
+          "height": 493
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U25",
+      "label": "Nageurs du rivage",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 467,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            327,
+            475
+          ],
+          "pivot": [
+            144,
+            465
+          ],
+          "src": "/game/clan-war/v236/units/u25/right/walk-00.png",
+          "width": 327,
+          "height": 475
+        },
+        {
+          "rect": [
+            0,
+            0,
+            208,
+            483
+          ],
+          "pivot": [
+            99,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u25/right/walk-01.png",
+          "width": 208,
+          "height": 483
+        },
+        {
+          "rect": [
+            0,
+            0,
+            351,
+            478
+          ],
+          "pivot": [
+            153,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u25/right/walk-02.png",
+          "width": 351,
+          "height": 478
+        },
+        {
+          "rect": [
+            0,
+            0,
+            207,
+            483
+          ],
+          "pivot": [
+            111,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u25/right/walk-03.png",
+          "width": 207,
+          "height": 483
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U25",
+      "label": "Nageurs du rivage",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 467,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            351,
+            484
+          ],
+          "pivot": [
+            186,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u25/left/walk-00.png",
+          "width": 351,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            196,
+            484
+          ],
+          "pivot": [
+            104,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u25/left/walk-01.png",
+          "width": 196,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            348,
+            480
+          ],
+          "pivot": [
+            187,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u25/left/walk-02.png",
+          "width": 348,
+          "height": 480
+        },
+        {
+          "rect": [
+            0,
+            0,
+            222,
+            483
+          ],
+          "pivot": [
+            102,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u25/left/walk-03.png",
+          "width": 222,
+          "height": 483
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 466,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            351,
+            485
+          ],
+          "pivot": [
+            155,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u26/right/walk-00.png",
+          "width": 351,
+          "height": 485
+        },
+        {
+          "rect": [
+            0,
+            0,
+            197,
+            488
+          ],
+          "pivot": [
+            103,
+            479
+          ],
+          "src": "/game/clan-war/v236/units/u26/right/walk-01.png",
+          "width": 197,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            351,
+            482
+          ],
+          "pivot": [
+            165,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u26/right/walk-02.png",
+          "width": 351,
+          "height": 482
+        },
+        {
+          "rect": [
+            0,
+            0,
+            278,
+            479
+          ],
+          "pivot": [
+            143,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u26/right/walk-03.png",
+          "width": 278,
+          "height": 479
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U26",
+      "label": "Briseurs de blocus",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 466,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            355,
+            480
+          ],
+          "pivot": [
+            188,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u26/left/walk-00.png",
+          "width": 355,
+          "height": 480
+        },
+        {
+          "rect": [
+            0,
+            0,
+            227,
+            484
+          ],
+          "pivot": [
+            111,
+            474
+          ],
+          "src": "/game/clan-war/v236/units/u26/left/walk-01.png",
+          "width": 227,
+          "height": 484
+        },
+        {
+          "rect": [
+            0,
+            0,
+            361,
+            479
+          ],
+          "pivot": [
+            185,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u26/left/walk-02.png",
+          "width": 361,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            279,
+            480
+          ],
+          "pivot": [
+            124,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u26/left/walk-03.png",
+          "width": 279,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U27",
+      "label": "Sentinelles de quarantaine",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 463,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            321,
+            476
+          ],
+          "pivot": [
+            134,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u27/right/walk-00.png",
+          "width": 321,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            194,
+            479
+          ],
+          "pivot": [
+            100,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u27/right/walk-01.png",
+          "width": 194,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            321,
+            476
+          ],
+          "pivot": [
+            159,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u27/right/walk-02.png",
+          "width": 321,
+          "height": 476
+        },
+        {
+          "rect": [
+            0,
+            0,
+            204,
+            476
+          ],
+          "pivot": [
+            111,
+            466
+          ],
+          "src": "/game/clan-war/v236/units/u27/right/walk-03.png",
+          "width": 204,
+          "height": 476
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U27",
+      "label": "Sentinelles de quarantaine",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 463,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            326,
+            479
+          ],
+          "pivot": [
+            174,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u27/left/walk-00.png",
+          "width": 326,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            204,
+            480
+          ],
+          "pivot": [
+            95,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u27/left/walk-01.png",
+          "width": 204,
+          "height": 480
+        },
+        {
+          "rect": [
+            0,
+            0,
+            336,
+            479
+          ],
+          "pivot": [
+            176,
+            470
+          ],
+          "src": "/game/clan-war/v236/units/u27/left/walk-02.png",
+          "width": 336,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            210,
+            481
+          ],
+          "pivot": [
+            98,
+            471
+          ],
+          "src": "/game/clan-war/v236/units/u27/left/walk-03.png",
+          "width": 210,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U28",
+      "label": "Messagers de coalition",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 474,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            351,
+            492
+          ],
+          "pivot": [
+            151,
+            482
+          ],
+          "src": "/game/clan-war/v236/units/u28/right/walk-00.png",
+          "width": 351,
+          "height": 492
+        },
+        {
+          "rect": [
+            0,
+            0,
+            203,
+            490
+          ],
+          "pivot": [
+            108,
+            480
+          ],
+          "src": "/game/clan-war/v236/units/u28/right/walk-01.png",
+          "width": 203,
+          "height": 490
+        },
+        {
+          "rect": [
+            0,
+            0,
+            347,
+            487
+          ],
+          "pivot": [
+            169,
+            477
+          ],
+          "src": "/game/clan-war/v236/units/u28/right/walk-02.png",
+          "width": 347,
+          "height": 487
+        },
+        {
+          "rect": [
+            0,
+            0,
+            237,
+            483
+          ],
+          "pivot": [
+            132,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u28/right/walk-03.png",
+          "width": 237,
+          "height": 483
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U28",
+      "label": "Messagers de coalition",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 474,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            346,
+            491
+          ],
+          "pivot": [
+            189,
+            481
+          ],
+          "src": "/game/clan-war/v236/units/u28/left/walk-00.png",
+          "width": 346,
+          "height": 491
+        },
+        {
+          "rect": [
+            0,
+            0,
+            188,
+            491
+          ],
+          "pivot": [
+            78,
+            481
+          ],
+          "src": "/game/clan-war/v236/units/u28/left/walk-01.png",
+          "width": 188,
+          "height": 491
+        },
+        {
+          "rect": [
+            0,
+            0,
+            349,
+            485
+          ],
+          "pivot": [
+            181,
+            475
+          ],
+          "src": "/game/clan-war/v236/units/u28/left/walk-02.png",
+          "width": 349,
+          "height": 485
+        },
+        {
+          "rect": [
+            0,
+            0,
+            239,
+            486
+          ],
+          "pivot": [
+            89,
+            476
+          ],
+          "src": "/game/clan-war/v236/units/u28/left/walk-03.png",
+          "width": 239,
+          "height": 486
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U29",
+      "label": "Gardiens de témoins",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 467,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            320,
+            477
+          ],
+          "pivot": [
+            142,
+            468
+          ],
+          "src": "/game/clan-war/v236/units/u29/right/walk-00.png",
+          "width": 320,
+          "height": 477
+        },
+        {
+          "rect": [
+            0,
+            0,
+            202,
+            487
+          ],
+          "pivot": [
+            111,
+            477
+          ],
+          "src": "/game/clan-war/v236/units/u29/right/walk-01.png",
+          "width": 202,
+          "height": 487
+        },
+        {
+          "rect": [
+            0,
+            0,
+            330,
+            479
+          ],
+          "pivot": [
+            172,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u29/right/walk-02.png",
+          "width": 330,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            209,
+            481
+          ],
+          "pivot": [
+            120,
+            472
+          ],
+          "src": "/game/clan-war/v236/units/u29/right/walk-03.png",
+          "width": 209,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U29",
+      "label": "Gardiens de témoins",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 467,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            338,
+            483
+          ],
+          "pivot": [
+            190,
+            473
+          ],
+          "src": "/game/clan-war/v236/units/u29/left/walk-00.png",
+          "width": 338,
+          "height": 483
+        },
+        {
+          "rect": [
+            0,
+            0,
+            197,
+            488
+          ],
+          "pivot": [
+            91,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u29/left/walk-01.png",
+          "width": 197,
+          "height": 488
+        },
+        {
+          "rect": [
+            0,
+            0,
+            358,
+            479
+          ],
+          "pivot": [
+            194,
+            469
+          ],
+          "src": "/game/clan-war/v236/units/u29/left/walk-02.png",
+          "width": 358,
+          "height": 479
+        },
+        {
+          "rect": [
+            0,
+            0,
+            212,
+            488
+          ],
+          "pivot": [
+            94,
+            478
+          ],
+          "src": "/game/clan-war/v236/units/u29/left/walk-03.png",
+          "width": 212,
+          "height": 488
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U30",
+      "label": "Ancien coordinateur",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 479,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            327,
+            490
+          ],
+          "pivot": [
+            163,
+            480
+          ],
+          "src": "/game/clan-war/v236/units/u30/right/walk-00.png",
+          "width": 327,
+          "height": 490
+        },
+        {
+          "rect": [
+            0,
+            0,
+            217,
+            499
+          ],
+          "pivot": [
+            111,
+            489
+          ],
+          "src": "/game/clan-war/v236/units/u30/right/walk-01.png",
+          "width": 217,
+          "height": 499
+        },
+        {
+          "rect": [
+            0,
+            0,
+            343,
+            486
+          ],
+          "pivot": [
+            171,
+            476
+          ],
+          "src": "/game/clan-war/v236/units/u30/right/walk-02.png",
+          "width": 343,
+          "height": 486
+        },
+        {
+          "rect": [
+            0,
+            0,
+            212,
+            496
+          ],
+          "pivot": [
+            113,
+            486
+          ],
+          "src": "/game/clan-war/v236/units/u30/right/walk-03.png",
+          "width": 212,
+          "height": 496
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U30",
+      "label": "Ancien coordinateur",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "referenceBodyHeight": 479,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            347,
+            495
+          ],
+          "pivot": [
+            180,
+            484
+          ],
+          "src": "/game/clan-war/v236/units/u30/left/walk-00.png",
+          "width": 347,
+          "height": 495
+        },
+        {
+          "rect": [
+            0,
+            0,
+            204,
+            500
+          ],
+          "pivot": [
+            93,
+            490
+          ],
+          "src": "/game/clan-war/v236/units/u30/left/walk-01.png",
+          "width": 204,
+          "height": 500
+        },
+        {
+          "rect": [
+            0,
+            0,
+            335,
+            491
+          ],
+          "pivot": [
+            170,
+            481
+          ],
+          "src": "/game/clan-war/v236/units/u30/left/walk-02.png",
+          "width": 335,
+          "height": 491
+        },
+        {
+          "rect": [
+            0,
+            0,
+            220,
+            494
+          ],
+          "pivot": [
+            103,
+            484
+          ],
+          "src": "/game/clan-war/v236/units/u30/left/walk-03.png",
+          "width": 220,
+          "height": 494
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+ "schema": 1,
+ "date": "2026-12-06",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "steps": [
+  {
+   "step": "entrées",
+   "s": 6,
+   "count": 16,
+   "kinds": [
+    "lava",
+    "cave",
+    "metro",
+    "interior"
+   ],
+   "list": [
+    "lava:ember-lava-tubes:Tunnels de lave d’Ember — accès des visiteurs (Sulfur Springs)",
+    "lava:ember-lava-tubes:Tunnel de lave sauvage — flanc sud du volcan",
+    "cave:verdant-caves:Grottes de Verdant — porche sous la canopée",
+    "cave:verdant-caves:Grottes de Verdant — puits des fouilles",
+    "cave:redmesa-underground:Vieux puits de mine",
+    "cave:redmesa-underground:Éboulis du canyon",
+    "metro:calder-metro-downtown:Bouche de métro, Downtown",
+    "metro:calder-metro-midtown:Bouche de métro, Lumen Square",
+    "metro:calder-metro-riverside:Bouche de métro, Riverside",
+    "metro:calder-metro-stades:Bouche de métro, complexe sportif",
+    "metro:calder-metro-service:Trappe de service, Midtown",
+    "metro:calder-metro-service:Trappe de service, Riverside",
+    "interior:blackrock-prison:Porte de l'enceinte",
+    "interior:halcyon-lodge:Porte du lodge",
+    "interior:hale-penthouse:Pied de la tour Hale",
+    "interior:halcyon-manor:Perron du manoir"
+   ]
+  },
+  {
+   "step": "entrée Tunnels de lave d’Ember — accès des visiteurs (Sulfur Springs)",
+   "s": 13,
+   "went": true,
+   "inside": {
+    "placeId": "ember-lava-tubes",
+    "kind": "lava",
+    "entrance": {
+     "x": 29240,
+     "z": 35660
+    }
+   },
+   "actor": {
+    "x": 701,
+    "y": 12,
+    "z": 49801
+   },
+   "hud": {
+    "place": "Ember · souterrain · 3.1 Le volcan"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 19,
+   "ok": true,
+   "inside": null
+  },
+  {
+   "step": "entrée Grottes de Verdant — porche sous la canopée",
+   "s": 30,
+   "went": true,
+   "inside": {
+    "placeId": "verdant-caves",
+    "kind": "cave",
+    "entrance": {
+     "x": 31533,
+     "z": 42314
+    }
+   },
+   "actor": {
+    "x": 881,
+    "y": 8,
+    "z": 49441
+   },
+   "hud": {
+    "place": "Verdant · souterrain · 9.8 La canopée"
+   }
+  },
+  {
+   "step": "sortie",
+   "s": 36,
+   "ok": true,
+   "inside": null
+  }
+ ],
+ "captures": [
+  {
+   "file": "apres-02-lava-ember-lava-tubes-a-entree.png",
+   "sha256": "79233af93f30ffd5fc23aedc6a14099dd03cdd88ea762beeaca63029b3f211b2"
+  },
+  {
+   "file": "apres-02-lava-ember-lava-tubes-b-dedans.png",
+   "sha256": "f85f1e64e21608c167f537f3b4bcf446ca1641431c3527d03bce1b444ddf60c1"
+  },
+  {
+   "file": "apres-03-cave-verdant-caves-a-entree.png",
+   "sha256": "46dccd7b903881c3d1d9dabe56361b164e03fb1266e0f711bca37c05d1aa816f"
+  },
+  {
+   "file": "apres-03-cave-verdant-caves-b-dedans.png",
+   "sha256": "be18932409b5b429cf0a09018a4f82be2a19d091634269376b4eebcb21eac294"
+  }
+ ],
+ "errors": [],
+ "seconds": 36
+}

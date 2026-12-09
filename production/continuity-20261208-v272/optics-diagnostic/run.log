@@ -1,0 +1,9 @@
+STAGE two-scenes-ready
+STAGE first-manual-command
+OBSERVED first-manual-flash-reached-view
+STAGE cloak-command
+STAGE second-manual-command
+OBSERVED second-manual-flash-positive-optics-under-cloak
+STAGE single-public-vocal-command
+STAGE observation-finished
+{"status":"DIAGNOSTIC_COMPLETE","stages":8,"captures":11,"output":"/workspace/scratch/da24e726fdf1/yautja-continuity-v271/production/continuity-20261208-v272/optics-diagnostic"}

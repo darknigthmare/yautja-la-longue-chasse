@@ -1,0 +1,17 @@
+{
+ "note": "salle de chasse à plusieurs (islesRealtimeV1.ts, docs/campagne/ISLES_MULTIJOUEUR_20261129.md) ; `trophy` : le tueur garde `killerShare` de l'honneur, les compagnons à moins de `rangeMeters` se partagent le reste à parts égales (seul, le tueur garde tout) ; une faute ne donne d'honneur à personne ; `say` : liste fermée de phrases (8 au plus, jamais de texte libre), une phrase par chasseur toutes les `minIntervalMs`, les `keep` dernières gardées `maxAgeSeconds`",
+ "trophy": {"killerShare": 0.75, "rangeMeters": 40},
+ "say": {
+  "minIntervalMs": 1000, "keep": 5, "maxAgeSeconds": 20,
+  "phrases": [
+   {"id": "here", "text": "Ici"},
+   {"id": "prey", "text": "Proie en vue"},
+   {"id": "wait", "text": "Attends"},
+   {"id": "back", "text": "Repli"},
+   {"id": "follow", "text": "Suis-moi"},
+   {"id": "help", "text": "À l’aide"},
+   {"id": "ready", "text": "Prêt"},
+   {"id": "well", "text": "Bien chassé"}
+  ]
+ }
+}

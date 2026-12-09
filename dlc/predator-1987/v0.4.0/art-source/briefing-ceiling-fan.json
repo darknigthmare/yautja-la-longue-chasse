@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "assetId": "briefing-ceiling-fan",
+  "generator": "OpenAI image_gen builtin",
+  "mode": "RGBA",
+  "prompt": "Use case: background-extraction. Asset type: one separate transparent 2D game environment prop for the Predator (1987) briefing. Image 1 is the actual film frame, target is the dark ceiling fan at top center. Image 2 is only a painted 2D game-art texture and material style reference. Isolate and faithfully recreate that ceiling fan: short dark vertical suspension stem, small stepped rounded dark metal central motor housing, thin broad dark blades spreading almost horizontally in the low side-on camera view. Follow the visible blade arrangement, relative span and proportions from the film frame. Make one static clear resting-pose asset, acknowledging the original blades are motion blurred; do not make a strip or multiple frames. Detailed restrained painted 2D realism, old dark metal and muted charcoal wood tones. Wide horizontal composition, centered whole fan with all tips and stem safely inside canvas and transparent margin. Real alpha transparency, no ceiling, room, people, floor shadow, text, logo, or watermark. No modern decorative fixtures or lamp added.",
+  "sourceOutput": "/workspace/scratch/c4a5c7de4410/generated_images/exec-2b8d1506-eae7-426a-9d48-3b1b4d3d8803.png",
+  "outputPath": "/workspace/scratch/c4a5c7de4410/film-completion/generated-environment-props/briefing-ceiling-fan.png",
+  "references": [
+    {
+      "role": "film-screencap",
+      "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-025.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+      "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+    },
+    {
+      "role": "existing-game-art-style",
+      "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-metal-drum.png",
+      "url": null,
+      "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734"
+    }
+  ],
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "animationCompleted": false,
+  "runtimeIntegrated": true,
+  "notesFr": [
+    "Vue fixe reconstruite depuis le ventilateur en mouvement du photogramme025. Nombre total et géométrie des pales partiellement masqués par le flou. Aucune animation de rotation dessinée."
+  ],
+  "width": 2172,
+  "height": 724,
+  "bytes": 506887,
+  "sha256": "cab5346882a7f92e4b6fdaf4c9c062a3d32748241391ac35b595daf52532df79",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": [
+    35,
+    19,
+    2142,
+    684
+  ],
+  "id": "briefing-ceiling-fan",
+  "file": "assets/briefing-ceiling-fan.png",
+  "frames": 1,
+  "label": "Ventilateur du briefing",
+  "limitations": [
+    "Vue fixe reconstruite depuis le ventilateur en mouvement du photogramme025. Nombre total et géométrie des pales partiellement masqués par le flou. Aucune animation de rotation dessinée."
+  ],
+  "runtimeUsage": "scene"
+}

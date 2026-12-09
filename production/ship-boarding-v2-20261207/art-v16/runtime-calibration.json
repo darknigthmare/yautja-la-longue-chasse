@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "qualification": "Measured integration envelope; human artistic approval pending",
+  "alphaThreshold": 8,
+  "sources": [
+    {
+      "id": "captive-climb-01",
+      "headTopY": 63,
+      "footSupportY": 1478,
+      "bodyHeightReference": 1415
+    },
+    {
+      "id": "captive-climb-02",
+      "headTopY": 74,
+      "footSupportY": 1491,
+      "bodyHeightReference": 1417
+    }
+  ],
+  "purpose": "Raised hands extend the alpha envelope above the head. Preserve head-to-foot height at 94 units without stretching or editing source pixels. The collider remains 48 by 94 units.",
+  "sourcePngBytesChanged": false
+}

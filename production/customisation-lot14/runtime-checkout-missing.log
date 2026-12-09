@@ -1,0 +1,174 @@
+TAP version 13
+# Subtest: V196 : assembliesV188 branché dans types, sauvegarde, choix et forge
+ok 1 - V196 : assembliesV188 branché dans types, sauvegarde, choix et forge
+  ---
+  duration_ms: 6.769651
+  type: 'test'
+  ...
+# Subtest: V198 : établi diégétique — tiroirs (tablist), bulles d'aide (popover), sous-sections des pièces
+ok 2 - V198 : établi diégétique — tiroirs (tablist), bulles d'aide (popover), sous-sections des pièces
+  ---
+  duration_ms: 0.328095
+  type: 'test'
+  ...
+# Subtest: V188 caster : socle + 1..3 articulations + 1..4 segments de canon
+ok 3 - V188 caster : socle + 1..3 articulations + 1..4 segments de canon
+  ---
+  duration_ms: 2.760134
+  type: 'test'
+  ...
+# Subtest: V188 tri-laser : couleur commune et surcharge par point
+ok 4 - V188 tri-laser : couleur commune et surcharge par point
+  ---
+  duration_ms: 0.364429
+  type: 'test'
+  ...
+# Subtest: V188 wristblades : boîtier + 1..4 lames, un ensemble par côté
+ok 5 - V188 wristblades : boîtier + 1..4 lames, un ensemble par côté
+  ---
+  duration_ms: 0.163406
+  type: 'test'
+  ...
+# Subtest: V188 backpack : ouverture, compartiments, capacité et types
+ok 6 - V188 backpack : ouverture, compartiments, capacité et types
+  ---
+  duration_ms: 0.333192
+  type: 'test'
+  ...
+# Subtest: V188 biomask : accroches conditionnelles, emplacement unique, laser dégagé
+ok 7 - V188 biomask : accroches conditionnelles, emplacement unique, laser dégagé
+  ---
+  duration_ms: 1.48515
+  type: 'test'
+  ...
+# Subtest: V188 ceinture : emplacements compatibles, 2 objets max par point
+ok 8 - V188 ceinture : emplacements compatibles, 2 objets max par point
+  ---
+  duration_ms: 0.18559
+  type: 'test'
+  ...
+# Subtest: V189 : trophées suspendus dans le dos (PHG)
+ok 9 - V189 : trophées suspendus dans le dos (PHG)
+  ---
+  duration_ms: 0.263487
+  type: 'test'
+  ...
+# Subtest: V188 dreads : couleur des mèches et des ornements indépendantes
+ok 10 - V188 dreads : couleur des mèches et des ornements indépendantes
+  ---
+  duration_ms: 0.308836
+  type: 'test'
+  ...
+# Subtest: V188 normalisation : sauvegarde partiellement invalide nettoyée sans erreur
+ok 11 - V188 normalisation : sauvegarde partiellement invalide nettoyée sans erreur
+  ---
+  duration_ms: 0.939517
+  type: 'test'
+  ...
+# Subtest: V196 : chargement de sauvegarde sans progression — accroches conservées (contrôle structurel)
+ok 12 - V196 : chargement de sauvegarde sans progression — accroches conservées (contrôle structurel)
+  ---
+  duration_ms: 0.684162
+  type: 'test'
+  ...
+# Subtest: V196 : progression depuis la sauvegarde (rang acquis, trophées)
+ok 13 - V196 : progression depuis la sauvegarde (rang acquis, trophées)
+  ---
+  duration_ms: 0.410018
+  type: 'test'
+  ...
+# /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 1 error:
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:569:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.22.3
+# Subtest: tests/hunter-assembly-transitions-lot14.test.mjs
+not ok 3 - tests/hunter-assembly-transitions-lot14.test.mjs
+  ---
+  duration_ms: 242.503187
+  type: 'test'
+  location: '/workspace/scratch/4dc85fec7c5a/yautja/tests/hunter-assembly-transitions-lot14.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+ok 15 - choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+  ---
+  duration_ms: 1.648847
+  type: 'test'
+  ...
+# Subtest: a baseline armour tint clears armour primaries and keeps component finishes and equipment
+ok 16 - a baseline armour tint clears armour primaries and keeps component finishes and equipment
+  ---
+  duration_ms: 0.227253
+  type: 'test'
+  ...
+# Subtest: repicking a baseline skin tone clears the superficial colour while keeping the other layers
+ok 17 - repicking a baseline skin tone clears the superficial colour while keeping the other layers
+  ---
+  duration_ms: 0.194002
+  type: 'test'
+  ...
+# Subtest: the wardrobe keeps authored palettes when only the silhouette or biomask changes
+ok 18 - the wardrobe keeps authored palettes when only the silhouette or biomask changes
+  ---
+  duration_ms: 0.180011
+  type: 'test'
+  ...
+# /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 1 error:
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/4dc85fec7c5a/yautja/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:569:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.22.3
+# Subtest: tests/hunter-wristblade-count-lot13.test.mjs
+not ok 5 - tests/hunter-wristblade-count-lot13.test.mjs
+  ---
+  duration_ms: 159.554855
+  type: 'test'
+  location: '/workspace/scratch/4dc85fec7c5a/yautja/tests/hunter-wristblade-count-lot13.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 17
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 804.557441

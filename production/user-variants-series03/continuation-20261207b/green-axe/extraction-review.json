@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "id": "series03-green-axe-warrior",
+  "nativeMaster": {
+    "path": "production/user-variants-series03/generated/series03-green-axe-warrior-kit-20261207b.png",
+    "sha256": "726ce922f5e8693e64b878bfc64810ca56f884f5f62cd4b1db7631cc2b5d6449",
+    "size": [
+      1774,
+      887
+    ]
+  },
+  "kitAlias": {
+    "path": "production/user-variants-series03/generated/series03-green-axe-warrior-kit.png",
+    "sha256": "726ce922f5e8693e64b878bfc64810ca56f884f5f62cd4b1db7631cc2b5d6449",
+    "byteIdentical": true
+  },
+  "maskDerivative": {
+    "path": "production/user-variants-series03/generated/series03-green-axe-warrior-mask-empty-20261207b.png",
+    "sha256": "a4aa5ed0a72da0531e520e252503f845a036a59dbd6b0df8f1dc46bf9076e638",
+    "nativeCrop": [
+      1024,
+      0,
+      179,
+      217
+    ],
+    "removedPolygonInCrop": [
+      [
+        84,
+        145
+      ],
+      [
+        94,
+        145
+      ],
+      [
+        100,
+        150
+      ],
+      [
+        108,
+        152
+      ],
+      [
+        115,
+        154
+      ],
+      [
+        117,
+        160
+      ],
+      [
+        116,
+        174
+      ],
+      [
+        113,
+        183
+      ],
+      [
+        114,
+        196
+      ],
+      [
+        112,
+        203
+      ],
+      [
+        105,
+        208
+      ],
+      [
+        76,
+        208
+      ],
+      [
+        68,
+        203
+      ],
+      [
+        66,
+        192
+      ],
+      [
+        64,
+        179
+      ],
+      [
+        62,
+        166
+      ],
+      [
+        62,
+        156
+      ],
+      [
+        70,
+        153
+      ],
+      [
+        78,
+        150
+      ]
+    ],
+    "removedVisiblePixels": 2826,
+    "survivingRgbPixelsUnchanged": true,
+    "onlyCropAndAlphaEdits": true,
+    "nativeMasterModified": false
+  },
+  "alphaCleanup": {
+    "discardBelow": 16,
+    "makeOpaqueAbove": 240
+  },
+  "bodyRectangle": [
+    518,
+    18,
+    430,
+    855
+  ],
+  "fullRectangle": [
+    35,
+    8,
+    439,
+    865
+  ],
+  "gearCount": 14,
+  "weaponCount": 1,
+  "gear": [
+    {
+      "slot": "mask",
+      "sourceFile": "generated/series03-green-axe-warrior-mask-empty-20261207b.png",
+      "sourceCrop": [
+        0,
+        0,
+        179,
+        217
+      ],
+      "localTrimBounds": [
+        7,
+        8,
+        170,
+        206
+      ],
+      "size": [
+        163,
+        198
+      ],
+      "target": [
+        0.35,
+        -0.029,
+        0.3,
+        0.18327414
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.7914110429447853
+    },
+    {
+      "slot": "dreads",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1226,
+        9,
+        223,
+        243
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        223,
+        243
+      ],
+      "size": [
+        223,
+        243
+      ],
+      "target": [
+        0.27,
+        0.025,
+        0.46,
+        0.25209346
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.8869955156950673
+    },
+    {
+      "slot": "chest",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1175,
+        218,
+        213,
+        182
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        213,
+        182
+      ],
+      "size": [
+        213,
+        182
+      ],
+      "target": [
+        0.285,
+        0.205,
+        0.43,
+        0.18478324
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.868075117370892
+    },
+    {
+      "slot": "shoulder-back",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1030,
+        223,
+        130,
+        113
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        130,
+        113
+      ],
+      "size": [
+        130,
+        113
+      ],
+      "target": [
+        0.135,
+        0.185,
+        0.23,
+        0.10054611
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.7607692307692309
+    },
+    {
+      "slot": "shoulder-front",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1410,
+        221,
+        147,
+        120
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        147,
+        120
+      ],
+      "size": [
+        147,
+        120
+      ],
+      "target": [
+        0.63,
+        0.185,
+        0.24,
+        0.09853204
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.7020408163265306
+    },
+    {
+      "slot": "gauntlet-back",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1030,
+        363,
+        92,
+        156
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        92,
+        156
+      ],
+      "size": [
+        92,
+        156
+      ],
+      "target": [
+        0.02,
+        0.32898551,
+        0.19,
+        0.16202899
+      ],
+      "rotationDegrees": -12,
+      "uniformScaleBeforeRotation": 0.8880434782608696
+    },
+    {
+      "slot": "gauntlet-front",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1426,
+        368,
+        89,
+        148
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        89,
+        148
+      ],
+      "size": [
+        89,
+        148
+      ],
+      "target": [
+        0.79,
+        0.33054931,
+        0.19,
+        0.15890137
+      ],
+      "rotationDegrees": 12,
+      "uniformScaleBeforeRotation": 0.9179775280898876
+    },
+    {
+      "slot": "belt",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1167,
+        417,
+        226,
+        71
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        226,
+        71
+      ],
+      "size": [
+        226,
+        71
+      ],
+      "target": [
+        0.275,
+        0.3784504,
+        0.45,
+        0.07109921
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.8561946902654868
+    },
+    {
+      "slot": "loincloth",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1203,
+        505,
+        154,
+        332
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        154,
+        332
+      ],
+      "size": [
+        154,
+        332
+      ],
+      "target": [
+        0.36,
+        0.435,
+        0.28,
+        0.3035832
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.7818181818181819
+    },
+    {
+      "slot": "thigh-armor-back",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1102,
+        487,
+        98,
+        141
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        98,
+        141
+      ],
+      "size": [
+        98,
+        141
+      ],
+      "target": [
+        0.175,
+        0.48,
+        0.2,
+        0.14471894
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.8775510204081632
+    },
+    {
+      "slot": "thigh-armor-front",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1357,
+        487,
+        104,
+        141
+      ],
+      "localTrimBounds": [
+        0,
+        0,
+        86,
+        140
+      ],
+      "size": [
+        86,
+        140
+      ],
+      "target": [
+        0.625,
+        0.48,
+        0.2,
+        0.16374269
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 1.0
+    },
+    {
+      "slot": "greave-back",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1030,
+        628,
+        100,
+        232
+      ],
+      "localTrimBounds": [
+        1,
+        0,
+        97,
+        229
+      ],
+      "size": [
+        96,
+        229
+      ],
+      "target": [
+        0.12,
+        0.67,
+        0.2,
+        0.23993665
+      ],
+      "rotationDegrees": -4,
+      "uniformScaleBeforeRotation": 0.8958333333333334
+    },
+    {
+      "slot": "greave-front",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1356,
+        628,
+        107,
+        231
+      ],
+      "localTrimBounds": [
+        3,
+        0,
+        105,
+        229
+      ],
+      "size": [
+        102,
+        229
+      ],
+      "target": [
+        0.68,
+        0.67,
+        0.2,
+        0.22582273
+      ],
+      "rotationDegrees": 4,
+      "uniformScaleBeforeRotation": 0.8431372549019608
+    },
+    {
+      "slot": "backpack",
+      "sourceFile": "generated/series03-green-axe-warrior-kit-20261207b.png",
+      "sourceCrop": [
+        1502,
+        12,
+        190,
+        208
+      ],
+      "localTrimBounds": [
+        1,
+        3,
+        187,
+        205
+      ],
+      "size": [
+        186,
+        202
+      ],
+      "target": [
+        0.67,
+        0.11,
+        0.2,
+        0.10923725
+      ],
+      "rotationDegrees": 0,
+      "uniformScaleBeforeRotation": 0.46236559139784944
+    }
+  ],
+  "excludedDuplicate": {
+    "kind": "third-greave",
+    "approximateNativeOrigin": [
+      1138,
+      633
+    ],
+    "reason": "extra duplicated component not established by the reference"
+  },
+  "frontLegSplit": {
+    "thighExclusiveBottomY": 628,
+    "greaveInclusiveTopY": 628,
+    "sourcePixelOverlap": 0
+  },
+  "scope": "owned layout and extraction proofs only; no shared catalogue/compiler write",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1"
+}

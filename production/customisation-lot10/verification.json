@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "project": "Yautja — La Longue Chasse",
+  "baseCommit": "c741751e83c3b1f02a070aea1dd7ec6308de453c",
+  "branch": "feat/customisation-arsenal-lot08",
+  "pullRequest": 257,
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "newRequests": 11,
+    "newBodyViewRequests": 9,
+    "newWeaponRequests": 2,
+    "newRetainedPngs": 10,
+    "retainedBodyViews": 8,
+    "retainedWeaponModels": 2,
+    "blockedRequests": 1,
+    "blockedIds": [
+      "huntress-balanced-training-rear-lot10"
+    ],
+    "historicalBlockedRequestsRetried": 0,
+    "correctionPasses": 0,
+    "softwarePixelEdits": 0,
+    "overwrittenFrontImages": 0,
+    "newNativeBytes": 10393848
+  },
+  "cumulativeArsenal": {
+    "entries": 37,
+    "weaponModels": 36,
+    "gearModels": 1,
+    "nativePngFiles": 56,
+    "boundVisuals": 47,
+    "auxiliaryAssets": 9,
+    "nativeBytes": 59954110,
+    "generationReviewFiles": 3,
+    "retainedGenerationImagesVerified": 7
+  },
+  "cumulativeBodies": {
+    "assets": 17,
+    "studies": 9,
+    "declaredArchetypes": 17,
+    "archetypesWithAnyStudy": 7,
+    "archetypesWithWorkingTemplate": 6,
+    "completeWorkingTemplateStudies": 2,
+    "missingArchetypes": [
+      "classic-lean",
+      "classic-powerful",
+      "elder-lean",
+      "super-powerful",
+      "super-colossal",
+      "feral-lean",
+      "feral-balanced",
+      "feral-powerful",
+      "huntress-powerful",
+      "young-balanced"
+    ]
+  },
+  "verification": {
+    "behavioralTests": {
+      "tests": 180,
+      "pass": 180,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 38639.26034
+    },
+    "testCommand": "verification-test-command.json",
+    "testLog": "verification-tests.log",
+    "testedInputHashes": "verification-tested-inputs.json",
+    "targetedLint": "zero errors and warnings in body/arsenal checks",
+    "targetedTypecheck": "zero diagnostics in body and arsenal scopes; not a global production build",
+    "nativeBytesAndDimensionsVerified": true,
+    "independentBodyReview": "body-art-cross-review.json",
+    "independentWeaponReview": "arsenal-art-cross-review.json",
+    "legacyDefaultsComparedAgainstLot09": "default-model-compatibility.json"
+  },
+  "newAssets": [
+    {
+      "id": "elder-balanced-training-profile-left-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+      "bytes": 546576,
+      "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+      "dimensions": [
+        1122,
+        1402
+      ]
+    },
+    {
+      "id": "elder-balanced-training-profile-right-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+      "bytes": 517110,
+      "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+      "dimensions": [
+        1122,
+        1402
+      ]
+    },
+    {
+      "id": "elder-balanced-training-rear-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+      "bytes": 866617,
+      "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+      "dimensions": [
+        1122,
+        1402
+      ]
+    },
+    {
+      "id": "huntress-balanced-training-profile-left-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+      "bytes": 1217995,
+      "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "huntress-balanced-training-profile-right-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+      "bytes": 1216682,
+      "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "young-lean-training-profile-left-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+      "bytes": 1271173,
+      "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "young-lean-training-profile-right-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+      "bytes": 1275421,
+      "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "young-lean-training-rear-lot10",
+      "kind": "body-view",
+      "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+      "bytes": 1603179,
+      "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "id": "ahab-wrist-blades-neca",
+      "kind": "weapon-model",
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "bytes": 758295,
+      "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+      "dimensions": [
+        1774,
+        887
+      ]
+    },
+    {
+      "id": "exiled-hook-war-club-phg",
+      "kind": "weapon-model",
+      "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "bytes": 1120800,
+      "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+      "dimensions": [
+        1774,
+        887
+      ]
+    }
+  ],
+  "limits": {
+    "humanArtValidated": false,
+    "canonicalFidelity": "not-certified-1-to-1",
+    "newBodyAnatomies": 0,
+    "animatedRigModified": false,
+    "interactiveCustomizationBrowserRun": false,
+    "globalProductionBuildRequalified": false,
+    "browserReason": "No installed Chromium/Chrome/Firefox/WebKit executable was found. No download repeated in LOT10.",
+    "publishedToMain": false,
+    "githubActions": "To be checked on the actual published commit; local results only in this report."
+  }
+}

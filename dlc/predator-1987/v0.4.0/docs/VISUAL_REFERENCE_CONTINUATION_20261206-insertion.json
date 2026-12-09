@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-06",
+  "scope": "Insertion helicopter scene; independent pixel review of 23 film screencaps",
+  "reviewer": "insertion_reference_audit",
+  "sourceGallery": "https://www.avpgalaxy.net/predator-movies/predator/gallery/blu-ray-captures/",
+  "references": [
+    {
+      "id": "avpg-038",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-038.jpg",
+      "sha256": "8013c3a4a58a5d9a9671a7874168ee082fba052aa2c14bb9b030cf232ea70058",
+      "bytes": 91493,
+      "pixelsViewed": true,
+      "observationFr": "Deux hélicoptères militaires sombres en vol au-dessus de la forêt, vue avant trois quarts; aucun visage ou poste complet visible."
+    },
+    {
+      "id": "avpg-039",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-039.jpg",
+      "sha256": "c41d91d8927cb6c3ef6d489e455c84a40abd2b0363d9dd3715a76abb2d5f5cfd",
+      "bytes": 62079,
+      "pixelsViewed": true,
+      "observationFr": "Vue depuis le cockpit vers un second hélicoptère; pilote au premier plan en silhouette, visage et commandes non lisibles."
+    },
+    {
+      "id": "avpg-040",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-040.jpg",
+      "sha256": "747fb87d5e89a70d372511bf35dccf3b2811126f3621b63dcae01fc292602c47",
+      "bytes": 76389,
+      "pixelsViewed": true,
+      "observationFr": "Dutch en gros plan, cheveux courts, bandes de peinture sombre au visage, casque de communication et micro perche, lumière rouge."
+    },
+    {
+      "id": "avpg-041",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-041.jpg",
+      "sha256": "2c8e023670051f9abc194812edd8f6866ae135dca3088934fcef23d5550cca80",
+      "bytes": 70195,
+      "pixelsViewed": true,
+      "observationFr": "Mac adossé et incliné contre la paroi, casquette à visière, yeux presque fermés; un autre homme au premier plan masque la droite du cadre."
+    },
+    {
+      "id": "avpg-042",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-042.jpg",
+      "sha256": "a5e67cfe5ae7bb106d446350cd2128cc67970b8ac70819f1d1bd7e6a51ad5ff8",
+      "bytes": 71951,
+      "pixelsViewed": true,
+      "observationFr": "Poncho au premier plan, cheveux en arrière, longues bandes sombres sur le visage, col ouvert et sangles; Mac assis à l’arrière-plan."
+    },
+    {
+      "id": "avpg-043",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-043.jpg",
+      "sha256": "d6e7f7ddfb8f1e6e1cc6ab42b7f44f07bbc962f6248c4a08fc6a40d9755d2f8e",
+      "bytes": 76283,
+      "pixelsViewed": true,
+      "observationFr": "Hawkins baisse les yeux vers un document/livre illustré ouvert, grandes lunettes carrées, gant sans doigts visible; titre illisible."
+    },
+    {
+      "id": "avpg-044",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-044.jpg",
+      "sha256": "ccb8a6f318f95bc2f1fff7622397994f8b9cd808ea8fa451d3275ba3d11df34a",
+      "bytes": 73969,
+      "pixelsViewed": true,
+      "observationFr": "Poncho en gros plan souriant, mêmes bandes verticales de peinture, sans casque visible."
+    },
+    {
+      "id": "avpg-045",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-045.jpg",
+      "sha256": "2095cc8b1d3ba8fe2f7d45ec0160a13f6b6459dec2d833d11ba78fc45890c904",
+      "bytes": 104389,
+      "pixelsViewed": true,
+      "observationFr": "Deux hélicoptères en vol de profil trois quarts au-dessus de la jungle; portes latérales ouvertes."
+    },
+    {
+      "id": "avpg-046",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-046.jpg",
+      "sha256": "c5ac455f88352038dfb0ded282ab6a04d80b7caabf46fbee69f52ecedc0f6cfb",
+      "bytes": 94490,
+      "pixelsViewed": true,
+      "observationFr": "Dillon avec casquette, moustache, casque et micro perche, sangle de poitrine; objet sombre tenu près de la tête, nature non déterminée avec certitude."
+    },
+    {
+      "id": "avpg-047",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-047.jpg",
+      "sha256": "18689bb0234d9a43223d42ce3b05eb0b42c8126733623a39f63462834d995ef3",
+      "bytes": 83959,
+      "pixelsViewed": true,
+      "observationFr": "Dutch au premier plan droit avec casque/micro, camouflage facial, main gantée près d’un fusil tenu verticalement; Hawkins adjacent derrière à gauche."
+    },
+    {
+      "id": "avpg-048",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-048.jpg",
+      "sha256": "4d0961c4ec7aa4560877424e032766a0673346298280bdd1d30802c487feb157",
+      "bytes": 77745,
+      "pixelsViewed": true,
+      "observationFr": "Billy de profil trois quarts avec cheveux longs et bandeau, large chapeau relevé, doigt contre la joue tandis que l’autre main tient un petit miroir/boîtier; application du camouflage visible."
+    },
+    {
+      "id": "avpg-049",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-049.jpg",
+      "sha256": "081f5088eb05e3e7b1bbcaef23690fb9281cd849e835f33cb88832ef7a8dde45",
+      "bytes": 76387,
+      "pixelsViewed": true,
+      "observationFr": "Hawkins relève la tête, grandes lunettes carrées et traces de camouflage facial, chemise et sangles; pas de casque visible."
+    },
+    {
+      "id": "avpg-050",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-050.jpg",
+      "sha256": "2d86d5f0fcf344720343cb03d7ec473142c13bc53a3293dc528bddc0fa65b97d",
+      "bytes": 85277,
+      "pixelsViewed": true,
+      "observationFr": "Poncho à gauche, Blain au premier plan droit et Mac derrière; plafonniers rouges et sangles suspendues; contenu du paquet tenu au centre non établi."
+    },
+    {
+      "id": "avpg-051",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-051.jpg",
+      "sha256": "43a7088149b15634289a6e1cdeec5de654c4d04bd58c833346c918adde87b155",
+      "bytes": 84472,
+      "pixelsViewed": true,
+      "observationFr": "Blain avec chapeau à large bord, moustache, chemise et gros anneaux métalliques du harnais. Poste cassette rectangulaire argenté fixé par une sangle horizontale sur la paroi derrière lui, deux haut-parleurs ronds; Mac derrière à gauche."
+    },
+    {
+      "id": "avpg-052",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-052.jpg",
+      "sha256": "8307933f68f932cb9728ddcc9ab64c34c84de34e1e6be6239b40351e145fddee",
+      "bytes": 72726,
+      "pixelsViewed": true,
+      "observationFr": "Mac en gros plan, casquette à visière, tenue de camouflage, main gantée tenant un petit rasoir contre le côté du cou; marque/couleur réelle non établies sous éclairage rouge."
+    },
+    {
+      "id": "avpg-053",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-053.jpg",
+      "sha256": "18344587325b00e1f0cbbafa233145f0465e3c0f08a6e34cc6f14e2aaf947551",
+      "bytes": 79236,
+      "pixelsViewed": true,
+      "observationFr": "Dillon au premier plan gauche avec casque, micro, casquette et moustache; Poncho adjacent derrière à droite, sans casque visible."
+    },
+    {
+      "id": "avpg-054",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-054.jpg",
+      "sha256": "6ad66450b86c7b74f04fd802c9b1726a92a5448cd252215cfc35b647d5c7bdec",
+      "bytes": 80012,
+      "pixelsViewed": true,
+      "observationFr": "Blain en gros plan, moustache, chapeau à large bord avec bandeau dessous, une petite boucle à l’oreille visible; mur et poste cassette partiels en arrière-plan."
+    },
+    {
+      "id": "avpg-055",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-055.jpg",
+      "sha256": "019a5908b4b4c712fa717eb0818ddff3e8951d77bafa07d9f77683917e7b8402",
+      "bytes": 85297,
+      "pixelsViewed": true,
+      "observationFr": "Dutch à droite et Hawkins à gauche dans le même plan. Hawkins tient le livre ouvert; Dutch porte casque/micro et a une main gantée levée près de son fusil vertical."
+    },
+    {
+      "id": "avpg-056",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-056.jpg",
+      "sha256": "cef5305bec9c9b5e6ec2a1ca8d94a1d91710a264820f1eb1e006620015694810",
+      "bytes": 96939,
+      "pixelsViewed": true,
+      "observationFr": "Deux hélicoptères de profil sur la forêt, lumière naturelle extérieure sombre."
+    },
+    {
+      "id": "avpg-057",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-057.jpg",
+      "sha256": "bd3e1c9b9e7be54d8fb2273bdd56622e51d75e3368d9fd48057371c0b37bf3e2",
+      "bytes": 86091,
+      "pixelsViewed": true,
+      "observationFr": "Dillon à l’intérieur avec casquette et peinture faciale, casque de communication absent de ce gros plan; lumière extérieure plus neutre."
+    },
+    {
+      "id": "avpg-058",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-058.jpg",
+      "sha256": "1dbf8b8a2d9e4bc5d1c09db4b5a1710a77dd9d9a5cf62fe48639305ffb9aa637",
+      "bytes": 87889,
+      "pixelsViewed": true,
+      "observationFr": "Dutch de face trois quarts, visage peint et col de chemise, casque absent; plafonniers avec petites sources rouges/jaunes en arrière-plan."
+    },
+    {
+      "id": "avpg-059",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-059.jpg",
+      "sha256": "b3f6f4cea78cf8f97d809976f7ccb630db0efbe5c01d10cd2077e80a5c3c8aaa",
+      "bytes": 102558,
+      "pixelsViewed": true,
+      "observationFr": "Vue depuis la porte/armement d’un hélicoptère vers un second en vol stationnaire au-dessus de la jungle; personne en descente visible, pas de détail d’identité suffisant."
+    },
+    {
+      "id": "avpg-060",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-060.jpg",
+      "sha256": "44344887461209b49b57e5c8d6ee9befd86c11ec2939a802af158b38f2f6ba24",
+      "bytes": 105841,
+      "pixelsViewed": true,
+      "observationFr": "Hélicoptère en silhouette sur le ciel, cordes verticales et un commando suspendu en rappel; aucun équipement fin vérifiable."
+    }
+  ],
+  "recommendedAssets": [
+    {
+      "id": "dutch-insertion-seated",
+      "references": [
+        "avpg-040",
+        "avpg-047",
+        "avpg-055"
+      ],
+      "observed": "Cheveux courts, peinture faciale, casque + micro perche, chemise jungle et sangles, gant et fusil vertical; posture calme attentive.",
+      "reconstructed": "Hanches, cuisses, genoux, bottes et contact avec une banquette non visibles dans ces gros plans."
+    },
+    {
+      "id": "dillon-insertion-seated",
+      "references": [
+        "avpg-046",
+        "avpg-053"
+      ],
+      "observed": "Casquette, moustache, casque + micro perche, chemise jungle et harnais; regarder vers Dutch.",
+      "reconstructed": "Bas du corps assis et position des mains, à garder sobres; objet du plan046 non identifié donc ne pas le reproduire comme arme ou accessoire nommé."
+    },
+    {
+      "id": "hawkins-insertion-seated",
+      "references": [
+        "avpg-043",
+        "avpg-049",
+        "avpg-055"
+      ],
+      "observed": "Grandes lunettes carrées, gants sans doigts, camouflage facial, lecture d’un livre illustré ouvert tenu devant lui, chemise et sangles.",
+      "reconstructed": "Bas du corps; aucune couverture/titre ne doit être inventé comme lisible."
+    },
+    {
+      "id": "poncho-insertion-seated",
+      "references": [
+        "avpg-042",
+        "avpg-044",
+        "avpg-050",
+        "avpg-053"
+      ],
+      "observed": "Cheveux balayés en arrière, longues bandes de peinture sombre, col ouvert, sangles; tête légèrement tournée vers Blain/Dillon.",
+      "reconstructed": "Bas du corps; casque/arme ne sont pas suffisamment attestés dans ces plans pour les ajouter."
+    },
+    {
+      "id": "billy-insertion-seated",
+      "references": [
+        "avpg-048"
+      ],
+      "observed": "Cheveux longs, bandeau/chapeau relevé, camouflage de joue en cours, doigt contre la joue et petit miroir/boîtier tenu dans l’autre main.",
+      "reconstructed": "Bas du corps et géométrie exacte du miroir; ne pas ajouter de fusil/machette dans la main occupée."
+    },
+    {
+      "id": "blain-insertion-seated",
+      "references": [
+        "avpg-050",
+        "avpg-051",
+        "avpg-054"
+      ],
+      "observed": "Chapeau à large bord avec bandeau, forte moustache, chemise jungle, harnais avec grands anneaux métalliques; expression moqueuse.",
+      "reconstructed": "Bas du corps assis et mains; aucun minigun complet n’est établi dans ces gros plans."
+    },
+    {
+      "id": "mac-insertion-seated",
+      "references": [
+        "avpg-041",
+        "avpg-042",
+        "avpg-051",
+        "avpg-052"
+      ],
+      "observed": "Casquette à visière, posture adossée détendue, tenue camouflage; gant tenant un petit rasoir contre le cou.",
+      "reconstructed": "Bas du corps; marque/couleur exacte du rasoir non établie sous rouge."
+    },
+    {
+      "id": "insertion-cassette-player",
+      "references": [
+        "avpg-051",
+        "avpg-054"
+      ],
+      "observed": "Poste cassette argenté rectangulaire, deux grilles de haut-parleurs ronds, lecteur cassette central, sangle horizontale noire traversant la façade.",
+      "reconstructed": "Faces latérales/arrière non vues; libellés illisibles à l’échelle du jeu ne doivent pas être inventés."
+    }
+  ],
+  "relationships": [
+    {
+      "references": [
+        "avpg-047",
+        "avpg-055"
+      ],
+      "observationFr": "Dutch et Hawkins sont adjacents dans ces cadrages."
+    },
+    {
+      "references": [
+        "avpg-053"
+      ],
+      "observationFr": "Dillon et Poncho sont adjacents dans ce cadrage."
+    },
+    {
+      "references": [
+        "avpg-050",
+        "avpg-051"
+      ],
+      "observationFr": "Mac apparaît derrière Blain/Poncho selon cet axe de caméra."
+    }
+  ],
+  "limitations": [
+    "Aucun plan consulté ne montre sept personnes entières assises dans une seule rangée.",
+    "Le plan de sièges global, le bassin, les jambes et les contacts de banquette nécessitent une reconstruction pour les sprites corps entier.",
+    "Le rouge dominant ne permet pas une mesure fiable des couleurs neutres; reprendre les costumes déjà établis dans les sprites du jeu et les plans extérieurs.",
+    "Ces sources établissent des poses fixes et détails de personnages, pas des cycles de marche/course/nage.",
+    "Les sept corps entiers et le poste cassette ont été générés; le raccordement runtime et les preuves de navigateur sont réalisés séparément.",
+    "Le montage de quatre groupes condense des plans du film et ne restitue pas leur durée ni chaque coupe.",
+    "Blain et Poncho générés regardent vers la droite malgré une consigne initiale de gauche; conserver la direction native ou documenter un miroir dans le rendu.",
+    "Les points de bassin sont des estimations visuelles relatives aux bornes alpha>16, à confirmer avec la banquette réelle du jeu."
+  ],
+  "canonical1to1Validated": false,
+  "producedAssets": [
+    {
+      "id": "dutch-insertion-seated",
+      "label": "Dutch — assis pendant le vol d’insertion",
+      "file": "assets/dutch-insertion-seated.png",
+      "sha256": "02874a35fd9548f65230dfd42ad34edd8362e7bb423bb56963c7705cf6a047a2",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 120,
+        "y": 15,
+        "width": 806,
+        "height": 1512
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Les captures 047 et 055 ne montrent pas les jambes; le bassin, les genoux et les bottes assis sont reconstruits pour le jeu.",
+        "La pose entière et l’éclairage peint restent des candidats guidés par référence, sans validation canonique humaine 1:1.",
+        "Une pose fixe; aucun cycle animé complet."
+      ],
+      "visualReview": {
+        "pose": "seated",
+        "facing": "slightly-image-left",
+        "pelvisNative": {
+          "x": 531,
+          "y": 1035
+        },
+        "notesFr": [
+          "Silhouette complète, casque et micro, fusil vertical, jambes assises visibles.",
+          "L’angle, la répartition des bandes de camouflage et les détails du fusil restent une adaptation; aucun contrôle canonique 1:1."
+        ]
+      },
+      "seatedPelvisAnchor": {
+        "x": 531,
+        "y": 1035,
+        "selfU": 0.509926,
+        "selfV": 0.674603,
+        "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+      }
+    },
+    {
+      "id": "hawkins-insertion-seated",
+      "label": "Hawkins — lecture assise pendant l’insertion",
+      "file": "assets/hawkins-insertion-seated.png",
+      "sha256": "ea80220f750da214b00a3a3400e072ac3c3a5c8176e12a70384e91945fe49010",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 117,
+        "y": 12,
+        "width": 796,
+        "height": 1517
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ],
+      "visualReview": {
+        "pose": "seated-reading",
+        "facing": "slightly-image-right-head-down",
+        "pelvisNative": {
+          "x": 529,
+          "y": 1032
+        },
+        "notesFr": [
+          "Silhouette complète; grandes lunettes, livre ouvert et gants sans doigts visibles.",
+          "Le livre ne restitue pas une page précise; jambes reconstruites."
+        ]
+      },
+      "seatedPelvisAnchor": {
+        "x": 529,
+        "y": 1032,
+        "selfU": 0.517588,
+        "selfV": 0.67238,
+        "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+      }
+    },
+    {
+      "id": "blain-insertion-seated",
+      "label": "Blain — assis pendant le vol d’insertion",
+      "file": "assets/blain-insertion-seated.png",
+      "sha256": "1c15a40ff79b1c3486cc10e98217203a9b42ab7a66003cddbfb69c0a48ca0dde",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 69,
+        "y": 4,
+        "width": 850,
+        "height": 1530
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ],
+      "visualReview": {
+        "pose": "seated",
+        "facing": "slightly-image-right",
+        "pelvisNative": {
+          "x": 529,
+          "y": 1085
+        },
+        "notesFr": [
+          "Chapeau, moustache et grands anneaux du harnais identifiables, pas de minigun ni de bandage postérieur.",
+          "La sortie regarde légèrement à droite malgré la consigne de gauche; ne pas décrire cet angle comme identique au film."
+        ]
+      },
+      "seatedPelvisAnchor": {
+        "x": 529,
+        "y": 1085,
+        "selfU": 0.541176,
+        "selfV": 0.706536,
+        "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+      }
+    },
+    {
+      "id": "mac-insertion-seated",
+      "label": "Mac — rasage assis pendant l’insertion",
+      "file": "assets/mac-insertion-seated.png",
+      "sha256": "a4ebc8b502332b84f71a7ce81c17c440a0e264b0883f36139bf115139a9df07f",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 52,
+        "y": 5,
+        "width": 906,
+        "height": 1527
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ],
+      "visualReview": {
+        "pose": "seated-shaving",
+        "facing": "slightly-image-right-chin-up",
+        "pelvisNative": {
+          "x": 531,
+          "y": 1031
+        },
+        "notesFr": [
+          "Rasoir au cou, casquette, menton levé, silhouette complète.",
+          "Geste fixe; aucun mouvement de rasage animé."
+        ]
+      },
+      "seatedPelvisAnchor": {
+        "x": 531,
+        "y": 1031,
+        "selfU": 0.528698,
+        "selfV": 0.671906,
+        "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+      }
+    },
+    {
+      "id": "billy-insertion-seated",
+      "label": "Billy — camouflage facial assis pendant l’insertion",
+      "file": "assets/billy-insertion-seated.png",
+      "sha256": "6e52508fe88934ebf8a762a69f5cd7dda2f7f36eb3e317f1548bf14104d0bd47",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 53,
+        "y": 8,
+        "width": 885,
+        "height": 1521
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ],
+      "visualReview": {
+        "pose": "seated-applying-camouflage",
+        "facing": "image-right-head-down",
+        "pelvisNative": {
+          "x": 509,
+          "y": 1069
+        },
+        "notesFr": [
+          "Doigt nu contre la joue, miroir tenu séparément, chapeau relevé/bandeau et silhouette assise.",
+          "Le boîtier, le chapeau et les jambes restent partiellement reconstruits."
+        ]
+      },
+      "seatedPelvisAnchor": {
+        "x": 509,
+        "y": 1069,
+        "selfU": 0.515254,
+        "selfV": 0.697567,
+        "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+      }
+    },
+    {
+      "id": "dillon-insertion-seated",
+      "label": "Dillon — assis pendant le vol d’insertion",
+      "file": "assets/dillon-insertion-seated.png",
+      "sha256": "1564583c8616d3194d8e6f8af65ad32f02042aff64e0352436ce1790ed712b75",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 42,
+        "y": 13,
+        "width": 918,
+        "height": 1518
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ],
+      "visualReview": {
+        "pose": "seated",
+        "facing": "slightly-image-right",
+        "pelvisNative": {
+          "x": 534,
+          "y": 1082
+        },
+        "notesFr": [
+          "Silhouette complète; casquette, casque/micro et chemise fermée cohérents avec insertion.",
+          "Mains sur cuisses et bas du corps reconstruits."
+        ]
+      },
+      "seatedPelvisAnchor": {
+        "x": 534,
+        "y": 1082,
+        "selfU": 0.535948,
+        "selfV": 0.704216,
+        "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+      }
+    },
+    {
+      "id": "poncho-insertion-seated",
+      "label": "Poncho — assis pendant le vol d’insertion",
+      "file": "assets/poncho-insertion-seated.png",
+      "sha256": "ade6b29636691a64bc6e4c991aea165a502dc6f54af15e7ffd4600bb0d35feab",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 30,
+        "y": 10,
+        "width": 944,
+        "height": 1517
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "La pose assise entière, notamment le bassin, les jambes et le contact de banquette, est reconstruite depuis des gros plans partiels.",
+        "Éclairage rouge peint et détails de costume guidés par références; validation artistique humaine et canonique 1:1 non effectuée.",
+        "Une pose fixe, pas un cycle animé."
+      ],
+      "visualReview": {
+        "pose": "seated",
+        "facing": "image-right",
+        "pelvisNative": {
+          "x": 488,
+          "y": 1043
+        },
+        "notesFr": [
+          "Longues bandes de camouflage, cheveux sans couvre-chef, mains posées dans le giron.",
+          "La sortie regarde à droite malgré la consigne de gauche; conserver l’orientation native ou documenter le miroir runtime."
+        ]
+      },
+      "seatedPelvisAnchor": {
+        "x": 488,
+        "y": 1043,
+        "selfU": 0.485169,
+        "selfV": 0.680949,
+        "method": "manual visual estimate of lower pelvis contact, relative to alpha>16 visible bounds; validate in runtime"
+      }
+    },
+    {
+      "id": "insertion-cassette-player",
+      "label": "Poste cassette fixé dans la cabine d’insertion",
+      "file": "assets/insertion-cassette-player.png",
+      "sha256": "9845a599f6ade73a87dc02d28817a73f1b5815c42f0f1740e25ba5d530b4f58c",
+      "width": 1774,
+      "height": 887,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bounds": {
+        "x": 56,
+        "y": 71,
+        "width": 1662,
+        "height": 746
+      },
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Vue frontale guidée par la capture051; faces latérales/arrière et détails minuscules non attestés.",
+        "Accessoire fixe; aucune piste audio ajoutée et aucune validation canonique humaine 1:1."
+      ],
+      "visualReview": {
+        "pose": "wall-mounted-prop",
+        "facing": "frontal",
+        "notesFr": [
+          "Deux haut-parleurs, fenêtre cassette et sangle horizontale visibles; prop complet isolé.",
+          "La disposition précise des commandes et la poignée restent adaptées, pas une restitution certifiée du modèle de l’appareil."
+        ]
+      },
+      "seatedPelvisAnchor": null
+    }
+  ],
+  "generatedAssetCount": 8,
+  "nativePixelsEdited": false,
+  "status": "reference-guided candidates; native originals preserved; runtime integration and scene QA tracked separately",
+  "recommendedMontage": [
+    {
+      "groupId": "dutch-hawkins",
+      "characters": [
+        "hawkins-insertion-seated",
+        "dutch-insertion-seated"
+      ],
+      "references": [
+        "avpg-047",
+        "avpg-055"
+      ],
+      "noteFr": "Hawkins à gauche et Dutch à droite, lecture et écoute."
+    },
+    {
+      "groupId": "blain-mac",
+      "characters": [
+        "mac-insertion-seated",
+        "blain-insertion-seated"
+      ],
+      "props": [
+        "insertion-cassette-player"
+      ],
+      "references": [
+        "avpg-050",
+        "avpg-051",
+        "avpg-052"
+      ],
+      "noteFr": "Mac en retrait à gauche et Blain au premier plan, poste fixé derrière Blain."
+    },
+    {
+      "groupId": "billy",
+      "characters": [
+        "billy-insertion-seated"
+      ],
+      "references": [
+        "avpg-048"
+      ],
+      "noteFr": "Geste de camouflage avec miroir."
+    },
+    {
+      "groupId": "dillon-poncho",
+      "characters": [
+        "dillon-insertion-seated",
+        "poncho-insertion-seated"
+      ],
+      "references": [
+        "avpg-053"
+      ],
+      "noteFr": "Dillon à gauche et Poncho à droite."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "createdAt": "2026-12-09T08:23:24.168644+00:00",
+  "status": "PASS_WITH_MOUNTED_LIMITATION",
+  "baseCommit": "0f3aa75423a083ddef066fdeb82fe8bfb97fea01",
+  "branch": "feat/hunt-rituals-mimicry-medicomp-20261208",
+  "scope": "V275 targeted source, behavior and native-render validation. The separate mounted HuntCanvas recipe is partial; no complete campaign, production build or deployment is claimed.",
+  "results": {
+    "node": {
+      "status": "PASS",
+      "tests": 339,
+      "files": 36,
+      "unresolvedFailures": 0,
+      "skipped": 0,
+      "report": "production/hunt-feedback-v275/checks/node-results.json"
+    },
+    "typescript": {
+      "status": "PASS",
+      "targets": 7,
+      "resolvedSources": 864,
+      "diagnostics": 0,
+      "uncheckedTargets": 0,
+      "report": "production/hunt-feedback-v275/checks/typescript-details.json"
+    },
+    "eslint": {
+      "status": "PASS",
+      "files": 14,
+      "errors": 0,
+      "warnings": 0,
+      "report": "production/hunt-feedback-v275/checks/eslint-results.json"
+    },
+    "nativeChromium": {
+      "status": "PASS",
+      "checks": 29,
+      "assets": 115,
+      "browserErrors": 0,
+      "missingAssets": 0,
+      "report": "production/hunt-feedback-v275/qa/verification.json"
+    },
+    "medicompVision": {
+      "status": "PASS",
+      "modes": 4,
+      "report": "production/hunt-feedback-v275/medicomp-vision/verification.json"
+    },
+    "mountedHuntCanvas": {
+      "status": "PARTIAL",
+      "fullFlow": "BLOCKED",
+      "latestCompletedMedicompChecks": 3,
+      "historicalChecks": 4,
+      "countsAreNotAdditive": true,
+      "latestAttemptPassed": false,
+      "report": "production/hunt-feedback-v275/mounted/summary.json"
+    }
+  },
+  "consistency": {
+    "status": "PASS",
+    "sourceAssertions": 1307,
+    "uniqueSources": 663,
+    "historicalProductionComparisons": [
+      {
+        "report": "production/hunt-feedback-v275/mounted/attempt03/report.json",
+        "productionSourceAssertions": 5,
+        "mismatches": []
+      },
+      {
+        "report": "production/hunt-feedback-v275/mounted/attempt06/report.json",
+        "productionSourceAssertions": 5,
+        "mismatches": []
+      }
+    ],
+    "assetAssertions": 569,
+    "uniqueAssets": 214,
+    "captureAssertions": 37,
+    "uniqueCaptures": 37,
+    "mismatches": []
+  },
+  "sourceReports": [
+    {
+      "path": "production/hunt-feedback-v275/checks/node-results.json",
+      "sha256": "d4b16a0d9a8cc1b067ab55325f5aad11059a5553397a5e82e71aa9acdaf90517",
+      "sourceAssertions": 36
+    },
+    {
+      "path": "production/hunt-feedback-v275/checks/typescript-details.json",
+      "sha256": "a632d4349472c63a89273e38deee4054b7aa7391bacfc8c0e6e25c70d43ff4d4",
+      "sourceAssertions": 7
+    },
+    {
+      "path": "production/hunt-feedback-v275/checks/eslint-results.json",
+      "sha256": "c0fcffc10f104efe56790e8e65fac7d6dc5c38a6fe435af3b1f2423498872da5",
+      "sourceAssertions": 14
+    },
+    {
+      "path": "production/hunt-feedback-v275/qa/verification.json",
+      "sha256": "1612517c6264557fe3a100cbc7b5867948a62ff2e05d76a30ac39799b9e37bf9",
+      "sourceAssertions": 620
+    },
+    {
+      "path": "production/hunt-feedback-v275/medicomp-vision/verification.json",
+      "sha256": "57d694c03ac5eb5fac8bdb68722115c1d03a435c4197132f48a0f7e40d9aea49",
+      "sourceAssertions": 7
+    },
+    {
+      "path": "production/hunt-feedback-v275/mounted/attempt07/report.json",
+      "sha256": "b05428642a7db8b43d5d4d6970c5fa0f05d25c6b1eb82ffae2a2603e285962fc",
+      "sourceAssertions": 623
+    }
+  ],
+  "mediaReports": [
+    {
+      "path": "production/hunt-feedback-v275/qa/verification.json",
+      "sha256": "1612517c6264557fe3a100cbc7b5867948a62ff2e05d76a30ac39799b9e37bf9"
+    },
+    {
+      "path": "production/hunt-feedback-v275/medicomp-vision/verification.json",
+      "sha256": "57d694c03ac5eb5fac8bdb68722115c1d03a435c4197132f48a0f7e40d9aea49"
+    },
+    {
+      "path": "production/hunt-feedback-v275/mounted/attempt03/report.json",
+      "sha256": "172f5d6f09b6e0321fe6946d5d4398c606b7fa63edc60ed8c6e648061eaf765e"
+    },
+    {
+      "path": "production/hunt-feedback-v275/mounted/attempt06/report.json",
+      "sha256": "3f8a6dd924f0e248971738dffb58a5ae365011f548142919017fe0dd007b833a"
+    },
+    {
+      "path": "production/hunt-feedback-v275/mounted/attempt07/report.json",
+      "sha256": "b05428642a7db8b43d5d4d6970c5fa0f05d25c6b1eb82ffae2a2603e285962fc"
+    }
+  ],
+  "deliveredCodeSha256": {
+    "app/game/HuntCanvas.tsx": "d8173c69fda85f983ed10de39bd65263153c98bf09b67d39ee9218fc9a145fa2",
+    "app/game/systems/huntBloodV270.ts": "1e3e3f98772ca25ca6bbcd07138c70cb261ac292cc9d4d3693f0fcae4a39e839",
+    "app/game/systems/huntFieldFeedbackV112.ts": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457",
+    "app/game/systems/medicompPresentationV270.ts": "52e504b973afefd657cf1edd245dc9954fd619019a4628e16e4c98d78f7c2268",
+    "app/game/systems/ritesOfHuntV77.ts": "f38bad8f0e393e33b9c4490c2b11a6d8b5b2cc68c3d69d6ea58014daf4baf179",
+    "scripts/qa-hunt-feedback-mounted-v275.mjs": "f08d229fb663eb2fb6c8d7e93ebb61163b56700e18253502d07d16fee74bfaa8",
+    "scripts/qa-hunt-feedback-v270.mjs": "ac8fe8d1c68f647944513c8af6feae35fa11a57c61a1e0b9540852354df938cc",
+    "scripts/qa-medicomp-vision-v275.mjs": "3446490986156fde465294dcf39fe944586eeb2b465dda2a424753646201bbe8",
+    "tests/browser/hunt-feedback-mounted-v275.fixture.jsx": "6331fac0f95c83e5e69c7f7c982923f75ab79562837766f832497d4f545a313d",
+    "tests/browser/hunt-feedback-v270.fixture.tsx": "0aa93b278ba9d8472dde7fe9e6dc3e7a6faa96223bf2ccf992a7e12107e6e94d",
+    "tests/browser/medicomp-vision-v275.fixture.ts": "08cdc499195ec0b41a89971477624c73a785e359e20d70e6b808ed158a910daa",
+    "tests/hunt-blood-surfaces-v275.test.mjs": "ccd52eaeedca15cea7c9a9be51a9670398b32bca1aeecf14a8d66576eb26726a",
+    "tests/hunt-ritual-reattach-v275.test.mjs": "326885382e1f30bdc8ae3bc350d0101b0314d97a4977a5d085e4e701f42ad4a4",
+    "tests/medicomp-vision-v275.test.mjs": "c838a8efc73111076a3734ffbdca920664e44571bf00e3a50f9c96773f40a81c"
+  },
+  "documents": [
+    {
+      "path": "docs/hunt-feedback-v275.md",
+      "sha256": "0350df4d200d89b741f8b58fccba923117076338c8c028ac2dd0997fe5142dd4"
+    },
+    {
+      "path": "production/hunt-feedback-v275/README.md",
+      "sha256": "09e98b906210d9925ad1aef7af40987984224181a016c4a0f3e4f00f3bdc8d59"
+    },
+    {
+      "path": "production/hunt-feedback-v275/mounted/README.md",
+      "sha256": "684b6628476b4400dd577c9732e98980396fe841450b23fbd4a3779fd152e6a8"
+    },
+    {
+      "path": "production/hunt-feedback-v275/mounted/summary.json",
+      "sha256": "12be86c454dba35c00ddb2cc6e110273db04d4080eb6971d85191f73707aa4ef"
+    },
+    {
+      "path": "production/hunt-feedback-v275/checks/dependency-versions.json",
+      "sha256": "f7c9742bd24a74a38ccbeb701067fdef45b9fd2423d946f502f88888da2f249a"
+    }
+  ],
+  "historicalAttempts": "Intermediate native pass, initial raster alpha expectation, sparse-input load failure and all seven mounted attempts are retained as history; failed runs are not promoted to full passes.",
+  "limitations": [
+    "Mounted renderer crashes remain unexplained; the successful partial checks do not prove complete mounted rites or reattachment.",
+    "The final mounted QA bundle omits only the unavailable Tailwind build import; this is declared in its reports and does not change production.",
+    "The voice waveform is observed in a real AudioContext; headless speaker output and film voice fidelity are not validated.",
+    "No complete campaign, full repository TypeScript check, production build, deployment or hardware benchmark.",
+    "The existing PR remains based on main; broad merge reconciliation and the newest #267 head are separate work."
+  ]
+}

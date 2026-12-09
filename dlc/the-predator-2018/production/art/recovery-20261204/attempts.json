@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "film": "The Predator (2018)",
+  "intent": "Reference-guided reconstruction of announced missing final full-body sprites",
+  "outputsProduced": 0,
+  "attempts": [
+    {
+      "id": "fugitive-armored-front-reconstruction",
+      "prompt": "Create ONE independent full-body RGBA game sprite for the masked armored Fugitive Predator from The Predator (2018). This is a faithful reference-based reconstruction, not a redesign. Reference 1 is the licensed full-body figure: use ONLY its large masked full-body figure at left, retaining that exact front-facing neutral stance, the complete head-to-toe framing and physical proportions. References 2 and 3 are official movie stills: they take priority for the rounded broad biomask shape, cheek plates, closed chest armor and silver mesh pattern. Ignore the alternate head, hands, background and all other objects. Precisely preserve the rounded dark graphite mask with two small upper corner fins and central notch; narrow dark eye slits; thin muted bronze trim around the lower triangular breathing section; long black dreadlocks with silver bands; the compact raised shoulder cannon on the character's right (viewer left); closed mesh-paneled breastplate with paired metal chevrons and long bronze-edged vertical ribs; black ribbed abdominal panel; small belt modules and groin armor; dark thigh guards and black body netting; ivory-yellow and rusty dark patterned skin; paired silver wrist blades on character's right; mechanical gauntlets; small bronze-and-silver kneecaps and long dark shin guards with narrow bronze details; all toes and the feet as in the reference. Keep the existing stance and equipment asymmetry. Do not copy the figure's plastic joint seams. Soft neutral studio illumination, realistic detailed sprite rendering, strong clear full silhouette, crisp clean natural alpha edges. Transparent background, no ground, no pedestal, no cast ground shadow, no typography, no labels, no duplicate character, no new armor, no invented ornaments. Portrait canvas 1024x1536 intended, full figure with generous transparent padding at every side. This is a static front view, not a spritesheet or an animation.",
+      "result": "blocked",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 8f5b0b11-a326-4e6b-a971-cdd1c76cab47.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "references": [
+        "licensed-fugitive-fullbody",
+        "official-fugitive-ship",
+        "official-fugitive-outside"
+      ]
+    },
+    {
+      "id": "upgrade-armored-front-reconstruction",
+      "prompt": "Create ONE independent full-body RGBA game sprite faithfully reconstructing the Armored Assassin / Upgrade Predator from The Predator (2018) using this licensed NECA reference. Preserve the reference's exact complete body stance, orientation, proportions, silhouette, visible organic skin armor, equipment and coloring. One entire character, head to toes, ample transparent margin. The very tall muscular alien has a broad ridged charcoal-gray-green bony forehead, narrow yellow eyes, four visible pale mandible tusks, subtle red vein-like skin striations, long dark dreadlocks with muted reddish rings, compact low bony shoulder contours, and irregular pebble-textured organic armor over the muscular torso and limbs. This is organic skin armor, not an added metal chestplate. Precisely retain the thick forearm gauntlets with the visible paired narrow wrist blades at image left and the different gauntlet at image right; compact brown biomechanical belt/pelvic armor; long legs with organic shin relief; open clawed hand at image right and lowered hand at image left. Preserve the reference's restrained small head spines and body volumes; do not add large spikes, shoulder pauldrons, biomask, netting, neck trophies or weapons. Remove the toy articulation seams while preserving all character design forms. Neutral soft studio light with legible dark material detail, realistic detailed sprite rendering and crisp natural alpha edges. True transparent background; exclude scenery, grass, ground shadow, pedestal, labels, frame, text, extra character, or multi-view layout. Portrait canvas 1024x1536 intended. This is one static pose, not an animation.",
+      "result": "blocked",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID d80df367-4b05-41bf-9986-ff89f8d5e138.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "references": [
+        "licensed-upgrade-armored-15"
+      ]
+    }
+  ],
+  "retryAfterRejection": false,
+  "alternativeProviderUsed": false,
+  "existingAssetsReplaced": false,
+  "oneToOneCertification": false
+}

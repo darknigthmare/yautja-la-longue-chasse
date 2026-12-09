@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseCommit": "7105ad78ee799b075302bf3aed244d45dcf533cb",
+  "status": "PASS",
+  "diagnosis": {
+    "productBug": true,
+    "actualCallsites": [
+      "GameClient armory .loadout-rig-stage",
+      "GameClient customization .customization-rig-stage"
+    ],
+    "cause": "A fixed 256x384 rig frame omitted long weapon extents. Production stages clip overflow; the old QA fixture exposed the same overflow.",
+    "example": "In a 300px-wide stage, the Bad Blood spear alpha bounds reach about x=344.9px at 78% rig width (armory), or x=369.9px at 88% (customization); mirrored bounds leave the opposite side.",
+    "preservedActorExamples": [
+      "ShipLevelScene DeckHunter, feet y=366 in the 256x384 source frame",
+      "WolfCastleScene physical hunter",
+      "GlassDesertExpedition moving actor"
+    ]
+  },
+  "implementation": {
+    "api": "HunterRigPreview framing=\"contain\" size=\"100%\" in a parent with definite width and height; default framing=\"none\".",
+    "bounds": "Local per-render collection at the actual layer creation calls, including native full-image placements, articulated body/dreads/armor, paired equipment, visible wristblades, mask, gear and aim reticle. Full rectangles include transparent margins; no alpha threshold is used.",
+    "camera": "One uniform presentation scale, horizontal centering and bottom alignment with 12px padding. Optional existing body-study axes are composed inside this camera.",
+    "measurement": "clientWidth/clientHeight at mount and ResizeObserver notifications; equal dimensions retain the existing state object. Window resize fallback if ResizeObserver is unavailable.",
+    "hiddenFrames": "No camera is shown for an unmeasured, zero-sized or unusably small frame; readiness recovers on resize.",
+    "defaultMode": "No camera wrapper, no ResizeObserver, original dimensions and per-layer transforms. Scene callsites remain untouched.",
+    "sourceFiles": [
+      "app/game/HunterRigPreview.tsx",
+      "app/game/GameClient.tsx",
+      "app/game/hunterRigPreviewFraming.ts"
+    ],
+    "unchangedContracts": [
+      "HuntCanvas rendering",
+      "hunterRig solver and feet anchor",
+      "producedArsenal source placements/pivots/muzzles",
+      "combat geometry and projectile origins",
+      "native images",
+      "campaign save schema/state"
+    ]
+  },
+  "verification": {
+    "regression": {
+      "baselineFailures": 2,
+      "sameCoreChecksAfterFixPass": 2,
+      "before": "production/customisation-lot15/preview-before.log",
+      "after": "production/customisation-lot15/preview-after-core.log",
+      "setupOnlyFailure": "production/customisation-lot15/preview-harness-setup.log"
+    },
+    "targetedTests": {
+      "tests": 39,
+      "passed": 39,
+      "files": 5,
+      "log": "production/customisation-lot15/preview-tests.log",
+      "scope": "Eight new preview behaviors plus existing arsenal render, DOM/Canvas aim, caster colors and armor clipping checks."
+    },
+    "finalCatalogueFramingTests": {
+      "tests": 8,
+      "passed": 8,
+      "equipment": 43,
+      "inputsStable": true,
+      "proof": "production/customisation-lot15/preview-tests-final.json",
+      "overlapsTargetedRun": true
+    },
+    "eslint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "files": [
+        "app/game/HunterRigPreview.tsx",
+        "app/game/hunterRigPreviewFraming.ts",
+        "tests/hunter-preview-framing-lot15.test.mjs"
+      ],
+      "log": "production/customisation-lot15/preview-eslint.txt"
+    },
+    "typescriptInitialAttempt": "production/customisation-lot15/preview-typescript-initial-attempt.json",
+    "browser": {
+      "status": "PASS",
+      "browser": "153.0.8010.0",
+      "scenarios": 19,
+      "framingMeasurements": 36,
+      "actorPreviewComparisons": 1,
+      "nativeCasterPixelChecks": 3,
+      "errors": [],
+      "missingAssets": [],
+      "inputCount": 26,
+      "inputsStable": true,
+      "durationMs": 97574.889,
+      "proof": "production/customisation-lot15/browser/verification.json",
+      "inputProof": "production/customisation-lot15/browser/tested-inputs.json",
+      "visualInspection": [
+        "production/customisation-lot15/browser/preview-framing-comparison.png",
+        "production/customisation-lot15/browser/framing-netgun-mobile.png"
+      ],
+      "comparisonScope": "The corrected fixture uses the actual historical customization size min(88%, 440px). It demonstrates a source-equivalent framing case, not a full GameClient campaign navigation. The initial 440px-inside-300px comparison is intermediate only."
+    },
+    "typescript": {
+      "status": "PASS",
+      "counts": {
+        "roots": 4,
+        "declarationRoots": 3,
+        "resolvedProjectFiles": 1565,
+        "sourcesAndDeclarations": 2655,
+        "diagnostics": 0
+      },
+      "durationMs": 15282,
+      "inputsStable": true,
+      "semanticScope": {
+        "rootFiles": [
+          "app/game/GameClient.tsx",
+          "app/game/HunterRigPreview.tsx",
+          "app/game/hunterRigPreviewFraming.ts",
+          "tests/browser/customisation-arsenal-lot15.fixture.tsx"
+        ],
+        "transitiveSemanticBodiesEvaluated": false,
+        "optionsAndGlobalDiagnostics": true,
+        "syntaxScope": "all resolved sources"
+      },
+      "introducedImportCycles": 0,
+      "proof": "production/customisation-lot15/preview-typescript.json",
+      "wholeProjectBuild": false
+    },
+    "typescriptEnvironmentAttempts": [
+      "production/customisation-lot15/preview-typescript-initial-attempt.json",
+      "production/customisation-lot15/preview-typescript-second-attempt.json"
+    ],
+    "typescriptBeforeCheckoutRestoration": "production/customisation-lot15/preview-typescript-before-restoration.json",
+    "moduleResolution": {
+      "status": "PASS",
+      "projectFiles": 1565,
+      "literalImports": 6711,
+      "resolved": 6368,
+      "realAmbientDeclarationsMatched": 343,
+      "unresolved": [],
+      "changedInputs": [],
+      "proof": "production/customisation-lot15/preview-module-resolution.json",
+      "initialMissingCheckoutProof": "production/customisation-lot15/preview-module-resolution-checkout-missing.json"
+    },
+    "historicalDependencyRestoration": {
+      "files": 4,
+      "bytes": 578310,
+      "immutableBaseBytes": true,
+      "indexOrReferencesChanged": false,
+      "proof": "production/customisation-lot15/preview-checkout-restoration.json"
+    },
+    "commonTests": {
+      "status": "PASS",
+      "files": 26,
+      "counts": {
+        "tests": 188,
+        "pass": 188,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "inputsStable": true,
+      "proof": "production/customisation-lot15/verification-tests.json",
+      "specializedRunsAdded": false
+    }
+  },
+  "browserSelectors": {
+    "frame": "[data-hunter-rig][data-rig-framing=\"contain\"]",
+    "ready": "[data-rig-frame-ready=\"true\"]",
+    "camera": "[data-hunter-rig-camera]",
+    "nativeImage": "img[data-rig-slot^=\"produced-\"]",
+    "actor": "[data-hunter-rig][data-rig-framing=\"none\"]"
+  },
+  "performance": {
+    "boundWork": "Linear in rendered layer count: four corner projections per included rectangle, a union and a constant-size camera calculation. No new pose solver pass.",
+    "nativePixelScans": 0,
+    "newImageLoads": 0,
+    "animationLoopAdded": false,
+    "observerInDefaultMode": false,
+    "fpsMeasured": false
+  },
+  "limitations": [
+    "Conservative full source rectangles can make the hunter smaller than an alpha-tight frame; no optimistic threshold hides clipped native pixels.",
+    "Only the two real armory/customization inspection callsites opt in. Cinematics, scene actors, the title, hub and Pit card retain their existing framing.",
+    "A contain parent needs a definite width and height; hidden or sub-25px frames wait for usable dimensions.",
+    "Decorative drop-shadow/glow pixels beyond conservative image bounds are not a physical or artistic silhouette guarantee.",
+    "This framing fix adds neither a new hand grip animation nor a canonical body or a 1:1 art certification.",
+    "TypeScript semantics are qualified for the four actual changed/final roots with real imports. Other imported implementation bodies are not all semantically rechecked; options/global/syntax and separate literal module resolution are checked. The two broader attempts hit environment resource limits."
+  ],
+  "sourceSha256": {
+    "app/game/HunterRigPreview.tsx": "0028bb4b945ba4d25eb1ba814c94a5a629b0376425e42865b5b9688c608d0ad9",
+    "app/game/GameClient.tsx": "f030bdfdb38b2b768f7b3b5fd5d2d83b40c545a3d34aef359acce60ae639337b",
+    "app/game/hunterRigPreviewFraming.ts": "c5de5d1b2043c33df0b51543277c1e459269b7304fa2184bad4711f6f6af8ffe",
+    "tests/hunter-preview-framing-lot15.test.mjs": "b8c10a20c51e7f71a381d3ef82343921cbbb6943278a393c151fe2833155aa96"
+  },
+  "publicationPerformed": false,
+  "independentStaticReview": {
+    "reviewer": "body_sources_lot14",
+    "blockingFindings": [],
+    "observations": [
+      "Actual GameClient stages have definite resolved dimensions.",
+      "ResizeObserver cleanup, dimension equality guard and absolute camera avoid a measurement/layout feedback cycle.",
+      "Only the two intended inspection callsites opt in; actor framing and the existing body-study transform remain unchanged by default.",
+      "External decorative drop shadows may be clipped by the parent stage."
+    ],
+    "testsOrSourceChangesPerformed": false
+  },
+  "evidence": [
+    {
+      "path": "production/customisation-lot15/preview-before.log",
+      "bytes": 2607,
+      "sha256": "e8c3ae14b12dbbbd8b97ceb72ef31396cc14b7fc7762b454feca001b616f3461"
+    },
+    {
+      "path": "production/customisation-lot15/preview-after-core.log",
+      "bytes": 344,
+      "sha256": "adc0f7f34107503265bec36fd35a04d48238bcef6fcd06c53317172a89e5b6af"
+    },
+    {
+      "path": "production/customisation-lot15/preview-harness-setup.log",
+      "bytes": 1615,
+      "sha256": "ebe0f83927d5314b1a353e8278a057f3ff8c5d234d18a2dbed9a20790e62c9e1"
+    },
+    {
+      "path": "production/customisation-lot15/preview-tests.log",
+      "bytes": 4453,
+      "sha256": "712604534b167b405651168b9f51ce7ee6ff7cad74d67eb281f8c0dda60d5ed1"
+    },
+    {
+      "path": "production/customisation-lot15/preview-tests-final.log",
+      "bytes": 2210,
+      "sha256": "66107831bf1a4dc312e8e7761dcbe51a89983a7eacd690b377b9a86182e7d4b9"
+    },
+    {
+      "path": "production/customisation-lot15/preview-tests-final.json",
+      "bytes": 2746,
+      "sha256": "987f51a8f243fb17e12a7aa39f31f3c8cf50537c9dabfa9fc0cec9a4639025e0"
+    },
+    {
+      "path": "production/customisation-lot15/preview-eslint.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/customisation-lot15/preview-typescript.json",
+      "bytes": 573984,
+      "sha256": "4b947b02bb25c69c78061e476563ce1a4f837f24411c6f207e170529856ed409"
+    },
+    {
+      "path": "production/customisation-lot15/preview-typescript-roots.log",
+      "bytes": 588,
+      "sha256": "d362f43d4d90dfeb60d54a9e6629616aae244ffc86f417cfd7c4b824812e0c5e"
+    },
+    {
+      "path": "production/customisation-lot15/preview-module-resolution.json",
+      "bytes": 84525,
+      "sha256": "a62b432f512369ec6a2f25b24b67856495557d7403f3bdde5a5888dcf5db10a3"
+    },
+    {
+      "path": "production/customisation-lot15/preview-checkout-restoration.json",
+      "bytes": 1724,
+      "sha256": "8f386ec0dd06e89843aa311a28069191e3b7fbaca45a4ed26d15c49c668781c2"
+    },
+    {
+      "path": "production/customisation-lot15/preview-typescript-initial-attempt.json",
+      "bytes": 904,
+      "sha256": "15607647ec08092232831622560902d58baf077fd8cc0bc445a81aff63039f8f"
+    },
+    {
+      "path": "production/customisation-lot15/preview-typescript-second-attempt.json",
+      "bytes": 912,
+      "sha256": "57ee51b70614f830d632f111ee71cf7485448bf82fde21982e6d667f2590d4df"
+    },
+    {
+      "path": "production/customisation-lot15/preview-typescript-before-restoration.json",
+      "bytes": 572518,
+      "sha256": "f5b4f2720eb1517044aa05986dd735bbec5385abf3fbfdc98ca93b2bb94f61f0"
+    },
+    {
+      "path": "production/customisation-lot15/preview-module-resolution-checkout-missing.json",
+      "bytes": 85087,
+      "sha256": "b16ea6ade6c5d74382b8f2b21ce1f83c284fa4192004f17ac4c457992cba72b4"
+    },
+    {
+      "path": "production/customisation-lot15/browser/verification.json",
+      "bytes": 60502,
+      "sha256": "cd4243f2c12c646ae69e5e53f476e9199b636fdae0c2ec3eaa557984cf54b30f"
+    },
+    {
+      "path": "production/customisation-lot15/browser/tested-inputs.json",
+      "bytes": 3603,
+      "sha256": "eaaa1ff7603e4f757315075bb4dff7f1f028f186c710255e79389d1ba1029489"
+    },
+    {
+      "path": "production/customisation-lot15/browser/preview-framing-comparison.png",
+      "bytes": 161673,
+      "sha256": "348f1d35d54cf5e6e5636c2243f10ee140cd4d441a8778bea866a5e6b39a8b90"
+    },
+    {
+      "path": "production/customisation-lot15/browser/framing-netgun-mobile.png",
+      "bytes": 65278,
+      "sha256": "2d7ee16801cd2cf489ffa2d73e1df5cdc0fdbd090f4793efa3e031dd61f42ee2"
+    },
+    {
+      "path": "production/customisation-lot15/verification-tests.json",
+      "bytes": 5935,
+      "sha256": "882b827c26ef787cc9f0eb0acdd918814cdd2d82663e0981ca0ba0867d12b140"
+    }
+  ]
+}

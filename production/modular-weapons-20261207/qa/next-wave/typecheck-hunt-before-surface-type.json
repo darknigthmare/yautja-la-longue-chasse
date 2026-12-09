@@ -1,0 +1,18 @@
+{
+  "target": "hunt",
+  "status": "FAIL",
+  "typescript": "5.9.3",
+  "roots": [
+    "node_modules/next/types/global.d.ts",
+    "app/game/HuntCanvas.tsx"
+  ],
+  "sourceFiles": 841,
+  "diagnostics": [
+    {
+      "code": 2345,
+      "file": "app/game/HuntCanvas.tsx",
+      "message": "Argument of type '(WorldPlatform | { collision: \"solid\"; id: string; routeId: RouteId; protection: number; approach: \"left\" | \"right\" | \"either\"; destructible: boolean; width: number; height: number; x: number; y: number; })[]' is not assignable to parameter of type 'readonly WorldPlatform[]'.\n  Type 'WorldPlatform | { collision: \"solid\"; id: string; routeId: RouteId; protection: number; approach: \"left\" | \"right\" | \"either\"; destructible: boolean; width: number; height: number; x: number; y: number; }' is not assignable to type 'WorldPlatform'.\n    Type '{ collision: \"solid\"; id: string; routeId: RouteId; protection: number; approach: \"left\" | \"right\" | \"either\"; destructible: boolean; width: number; height: number; x: number; y: number; }' is missing the following properties from type 'WorldPlatform': material, noiseMultiplier, trackPersistence"
+    }
+  ],
+  "durationMs": 42647
+}

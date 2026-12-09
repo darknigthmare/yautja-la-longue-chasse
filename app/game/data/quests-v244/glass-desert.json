@@ -1,0 +1,2250 @@
+[
+  {
+    "id": "glass-desert-q01",
+    "regionId": "glass-desert",
+    "number": 1,
+    "title": "Trois ombres pour une chasse",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-a",
+      "title": "Les trois silhouettes",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Nha’rahn dessine trois silhouettes qui semblaient se poursuivre au-dessus du verre chauffé."
+    },
+    "premise": "Une chasse a tourné court devant trois signatures. Nha’rahn veut savoir s’il a reculé devant plusieurs proies ou mal interprété une seule présence.",
+    "giver": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "motive": "Reprendre une chasse choisie, sans dissimuler sa première hésitation.",
+      "limitedKnowledge": "Il a vu les signatures à travers son masque chauffé."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le versant brillant",
+        "objective": "Observer les reflets lorsque la chaleur déforme la ligne du sol.",
+        "revelation": "Deux contours bougent avant que leur source se déplace.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "L’angle de la lecture",
+        "objective": "Choisir entre vérifier le masque et suivre le reflet.",
+        "revelation": "La vision thermique seule ne départage pas encore les silhouettes.",
+        "choices": [
+          {
+            "label": "Examiner la visière",
+            "consequence": "Tu mets l’outil du chasseur en question.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les traces de chauffe au bord de la lentille déposée.",
+            "id": "a",
+            "flag": "glass-desert-q01:a"
+          },
+          {
+            "label": "Suivre l’ombre basse",
+            "consequence": "Tu privilégies une vérification par le terrain.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le contour inférieur depuis le renfoncement abrité.",
+            "id": "b",
+            "flag": "glass-desert-q01:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’abri sans reflet",
+        "objective": "Établir ce qui demeure visible hors de la chaleur directe.",
+        "revelation": "Une seule empreinte continue sous l’arche.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’écaille prise",
+        "objective": "Relever l’écaille coincée à la sortie du conduit.",
+        "revelation": "Une surface polie lui donnait une taille trompeuse.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une retraite réexaminée",
+        "objective": "Présenter à Nha’rahn la différence entre signatures et traces.",
+        "revelation": "Il accepte de chercher l’origine du troisième contour.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La silhouette en retard poursuit la troisième image, encore inexpliquée.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Nha’rahn."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : revoir une perception ne transforme pas un recul en déshonneur automatique.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nha’rahn rapproche deux doigts puis laisse le troisième à distance.",
+      "line": "Celui-là suivait trop tard.",
+      "environmentalCue": "Un reflet demeure après le déplacement de sa source."
+    }
+  },
+  {
+    "id": "glass-desert-q02",
+    "regionId": "glass-desert",
+    "number": 2,
+    "title": "La silhouette en retard",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-a",
+      "title": "Les trois silhouettes",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q01"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Ket’ek examine l’écaille polie rapportée de la première piste."
+    },
+    "premise": "Ket’ek soupçonne un ancien réflecteur sous le sable. Nha’rahn y voit encore un second animal : leurs deux hypothèses demandent des vérifications différentes.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Comprendre un reflet qui pourrait tromper d’autres chasseurs.",
+      "limitedKnowledge": "Elle connaît les anciens réflecteurs, pas leur emplacement après la tempête."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le bord poli",
+        "objective": "Comparer l’écaille à un fragment de réflecteur.",
+        "revelation": "Le poli vient d’un frottement régulier, pas d’une fabrication.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le contour décalé",
+        "objective": "Observer le passage au moment où le reflet apparaît.",
+        "revelation": "Une cavité renvoie la lumière avec un angle distinct.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le verre sous le sable",
+        "objective": "Relever un éclat accessible au pied de la cavité.",
+        "revelation": "Le sable a remplacé l’ancien support sans casser son orientation.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’image ou la proie",
+        "objective": "Choisir comment vérifier la présence réelle sous le reflet.",
+        "revelation": "L’image trompeuse n’exclut pas un animal dans le passage.",
+        "choices": [
+          {
+            "label": "Éprouver le passage",
+            "consequence": "Tu assumes une chasse indépendante du reflet.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur de galerie au-delà de la surface réfléchissante.",
+            "id": "a",
+            "flag": "glass-desert-q02:a"
+          },
+          {
+            "label": "Lire la sortie",
+            "consequence": "Tu cherches une preuve de mouvement sans combat.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les grains déplacés à la sortie profonde du conduit.",
+            "id": "b",
+            "flag": "glass-desert-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La troisième image",
+        "objective": "Comparer la direction du reflet à la piste retrouvée.",
+        "revelation": "Le troisième contour correspond à un mouvement réel vu deux fois.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une source, plusieurs lectures",
+        "objective": "Rapporter à Ket’ek le rapport entre cavité, lumière et passage.",
+        "revelation": "La proie demeure capable de changer d’angle ; l’outil n’explique pas tout.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le dernier chapitre vérifiera la tactique de la proie derrière les images.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Ket’ek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : la technique aide la chasse sans remplacer la confrontation des perceptions.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek incline l’écaille sans la tendre comme une prise.",
+      "line": "La lumière revient. La bête, peut-être.",
+      "environmentalCue": "Une bande claire glisse sur le plafond du conduit."
+    }
+  },
+  {
+    "id": "glass-desert-q03",
+    "regionId": "glass-desert",
+    "number": 3,
+    "title": "L’adversaire qui tournait",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-a",
+      "title": "Les trois silhouettes",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La piste unique retrouvée forme un détour vers le premier poste d’observation."
+    },
+    "premise": "Vek’shan reconnaît un trajet contournant le chasseur. Nha’rahn avait peut-être correctement senti la menace, tout en attribuant mal le nombre de proies.",
+    "giver": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "motive": "Distinguer une perception trompeuse d’une réaction utile.",
+      "limitedKnowledge": "Il connaît le détour, mais n’a pas vu la rencontre initiale."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le premier poste",
+        "objective": "Observer les angles morts depuis la position de Nha’rahn.",
+        "revelation": "Le reflet retenait son regard loin de l’approche basse.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le détour serré",
+        "objective": "Comparer les empreintes avec les passages du fouisseur.",
+        "revelation": "La proie a contourné le poste plutôt que chargé.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Répondre au détour",
+        "objective": "Choisir une confrontation ou une vérification discrète de l’approche.",
+        "revelation": "La même route peut servir à chasser et à échapper.",
+        "choices": [
+          {
+            "label": "Rencontrer la proie",
+            "consequence": "Tu assumes une chasse éclairée par les trois lectures.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur dans la galerie en surveillant l’issue latérale.",
+            "id": "a",
+            "flag": "glass-desert-q03:a"
+          },
+          {
+            "label": "Laisser passer l’approche",
+            "consequence": "Tu privilégies la compréhension de sa trajectoire.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage latéral depuis le retrait profond.",
+            "id": "b",
+            "flag": "glass-desert-q03:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le retour latéral",
+        "objective": "Établir quelle sortie restait libre derrière le chasseur.",
+        "revelation": "L’animal disposait d’un retrait que les images masquaient.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le relevé corrigé",
+        "objective": "Récupérer le repère laissé au départ de la piste.",
+        "revelation": "Trois contours ne signifiaient pas trois corps.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La juste hésitation",
+        "objective": "Présenter à Vek’shan ce que le recul a préservé.",
+        "revelation": "Le récit reconnaît une menace réelle et corrige son interprétation.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "L’arc conserve la chasse ou l’observation finale et n’attribue qu’un corps à la piste.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 60,
+      "recognition": "Méthode reconnue par Vek’shan."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : le mérite inclut une lecture rectifiée, sans inventer une victoire passée.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’shan déplace sa main derrière l’épaule de Nha’rahn.",
+      "line": "Tu regardais trois ombres. Une te contournait.",
+      "environmentalCue": "Le sable intact marque une sortie laissée libre."
+    }
+  },
+  {
+    "id": "glass-desert-q04",
+    "regionId": "glass-desert",
+    "number": 4,
+    "title": "La lentille rendue trop nette",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-c",
+      "title": "Le verre emprunté",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Ket’ek reçoit une lentille empruntée dont la surface semble inexplicablement parfaite."
+    },
+    "premise": "Une chasseuse a poli la lentille avant de la rendre. Ket’ek craint qu’elle ait effacé un défaut utile au réglage, sans comprendre ce qu’elle voulait améliorer.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Distinguer soin de l’objet et altération de sa lecture.",
+      "limitedKnowledge": "Elle a réglé la lentille, mais n’a pas assisté au polissage."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le bord intact",
+        "objective": "Comparer les zones polies aux marques de réglage anciennes.",
+        "revelation": "Une seule bande a perdu ses irrégularités.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "L’image doublée",
+        "objective": "Observer le conduit à travers les deux orientations du verre.",
+        "revelation": "Le polissage déplace le contour au lieu de l’éclaircir.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Pourquoi cette bande",
+        "objective": "Choisir une comparaison optique ou la recherche du polissoir.",
+        "revelation": "La chasseuse peut avoir voulu corriger une gêne réelle.",
+        "choices": [
+          {
+            "label": "Lire la déformation",
+            "consequence": "Tu privilégies le résultat observable de la modification.",
+            "nextActivity": "observe",
+            "nextObjective": "Comparer le contour d’une arête à travers la bande modifiée.",
+            "id": "a",
+            "flag": "glass-desert-q04:a"
+          },
+          {
+            "label": "Retrouver l’abrasif",
+            "consequence": "Tu cherches le geste et son matériau.",
+            "nextActivity": "recover",
+            "nextObjective": "Relever la poudre abrasive restée dans la niche de préparation.",
+            "id": "b",
+            "flag": "glass-desert-q04:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le grain étranger",
+        "objective": "Comparer la déformation au dépôt abrasif des galeries.",
+        "revelation": "La modification est constatée ; son lien avec le dépôt abrasif reste à vérifier.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le grain et la bande",
+        "objective": "Comparer le dépôt abrasif de la niche à la bande repolie de la lentille.",
+        "revelation": "Le grain local correspond aux stries de la bande ; il explique un poli inadapté à cette lentille.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre le défaut visible",
+        "objective": "Rapporter à Ket’ek la modification sans accuser une fraude.",
+        "revelation": "Elle demande d’éprouver cette lecture dans un milieu moins lumineux.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le verre qui voit faux poursuivra l’épreuve dans les profondeurs.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Ket’ek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un emprunt engage à décrire les changements, sans rendre toute erreur malveillante.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek retourne la lentille au lieu de la porter.",
+      "line": "Plus lisse. Pas plus juste.",
+      "environmentalCue": "Une ligne semble se briser au passage de la bande polie."
+    }
+  },
+  {
+    "id": "glass-desert-q05",
+    "regionId": "glass-desert",
+    "number": 5,
+    "title": "Les haltes effacées",
+    "tier": "surface",
+    "arc": {
+      "id": "glass-desert-arc-d",
+      "title": "Les haltes effacées",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Tesh’ar retrouve trois marques de halte presque lisses sous une arche protégée."
+    },
+    "premise": "Tesh’ar croit qu’un concurrent cache sa route. Les effacements ne touchent pourtant pas les marques les plus utiles à une poursuite.",
+    "giver": {
+      "name": "Tesh’ar",
+      "role": "Convoyeuse",
+      "motive": "Préserver son autonomie de trajet sans livrer une accusation infondée.",
+      "limitedKnowledge": "Elle connaît les signes qu’elle a posés, pas ce qui les a frottés."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le signe manquant",
+        "objective": "Comparer les marques effacées et celles restées lisibles.",
+        "revelation": "Les signes les plus bas sont les plus touchés.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La poudre retenue",
+        "objective": "Relever la poussière prise derrière une marque basse.",
+        "revelation": "Des fragments de carapace s’y mêlent au verre.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Concurrence ou passage",
+        "objective": "Choisir comment départager un geste volontaire et un frottement animal.",
+        "revelation": "Une route cachée reste une hypothèse, pas un crime établi.",
+        "choices": [
+          {
+            "label": "Lire la hauteur",
+            "consequence": "Tu privilégies la comparaison des surfaces.",
+            "nextActivity": "inspect",
+            "nextObjective": "Mesurer les frottements autour des signes restants.",
+            "id": "a",
+            "flag": "glass-desert-q05:a"
+          },
+          {
+            "label": "Attendre la trace",
+            "consequence": "Tu privilégies un comportement observé.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage abrité où la poudre se renouvelle.",
+            "id": "b",
+            "flag": "glass-desert-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le détour bas",
+        "objective": "Suivre les traces qui rejoignent les galeries.",
+        "revelation": "Les signes ont été frottés depuis dessous, par plusieurs passages.",
+        "id": "s4"
+      },
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Ce qui fut repris",
+        "objective": "Comparer une marque haute aux traces d’outil voisines.",
+        "revelation": "Quelqu’un a néanmoins corrigé un signe après l’effacement.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une intention restante",
+        "objective": "Rendre à Tesh’ar la part naturelle et la correction inexpliquée.",
+        "revelation": "La question devient celle du signe corrigé, pas d’une route entière volée.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La halte retournée cherchera le sens de la correction dans les profondeurs.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Tesh’ar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un désaccord entre voyageurs ne suffit pas à nommer un ennemi du clan.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tesh’ar touche la marque haute, puis montre le sol.",
+      "line": "Ceux-là ont frotté. Celui-ci a choisi.",
+      "environmentalCue": "La poudre claire s’accumule sous les anciennes encoches."
+    }
+  },
+  {
+    "id": "glass-desert-q06",
+    "regionId": "glass-desert",
+    "number": 6,
+    "title": "Le fouisseur et la gourde chaude",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Zek’en a vu le fouisseur contourner une gourde chaude abandonnée sur sa piste."
+    },
+    "premise": "Zek’en refuse d’en déduire une répulsion facile. Elle veut vérifier si la chaleur, l’odeur ou la forme a détourné la bête.",
+    "giver": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "motive": "Ne pas fonder sa prochaine chasse sur un effet mal compris.",
+      "limitedKnowledge": "Elle n’a observé qu’un seul passage devant l’objet."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le contournement",
+        "objective": "Observer la largeur du détour autour de la gourde.",
+        "revelation": "La trace reste tournée vers le conduit, pas vers la chaleur.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "L’effet à isoler",
+        "objective": "Choisir quel élément comparer au passage suivant.",
+        "revelation": "Aucun nouvel appât n’est posé pendant l’examen.",
+        "choices": [
+          {
+            "label": "Lire le dépôt",
+            "consequence": "Tu testes l’hypothèse d’une odeur conservée.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le dépôt ancien autour du goulot.",
+            "id": "a",
+            "flag": "glass-desert-q06:a"
+          },
+          {
+            "label": "Suivre le mouvement",
+            "consequence": "Tu testes l’hypothèse d’un détour déjà engagé.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’approche du fouisseur depuis l’arche abritée.",
+            "id": "b",
+            "flag": "glass-desert-q06:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’obstacle sous le sable",
+        "objective": "Examiner le prolongement de la trace sous l’arche.",
+        "revelation": "Une arête de verre impose le détour avant la gourde.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’éclat comparable",
+        "objective": "Relever un éclat déjà détaché pour comparer ses rayures.",
+        "revelation": "Les écailles frottent sur cette matière depuis longtemps.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une facilité refusée",
+        "objective": "Présenter à Zek’en la cause établie et les effets non testés.",
+        "revelation": "Le journal ne transforme pas la gourde en répulsif universel.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance distingue ta méthode.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Méthode reconnue par Zek’en."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un effet spectaculaire n’acquiert pas valeur de technique sans comparaison.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Zek’en repousse doucement la gourde du bout du gantelet.",
+      "line": "Elle passait déjà à côté.",
+      "environmentalCue": "La rainure tourne avant la silhouette de la gourde."
+    }
+  },
+  {
+    "id": "glass-desert-q07",
+    "regionId": "glass-desert",
+    "number": 7,
+    "title": "Le nom sous le sable intact",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Isha’ren retrouve un nom gravé sur une plaque dont la face supérieure n’a jamais été exposée."
+    },
+    "premise": "La plaque semblait honorer une chasse publique. Son orientation suggère plutôt un message destiné à celui qui reviendrait seul chercher l’objet.",
+    "giver": {
+      "name": "Isha’ren",
+      "role": "Gardienne des récits",
+      "motive": "Préserver le destinataire du geste au lieu d’en faire une célébration collective.",
+      "limitedKnowledge": "Elle sait lire le nom, mais ignore qui a enterré la plaque."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La face protégée",
+        "objective": "Comparer l’érosion des deux faces de la plaque.",
+        "revelation": "Le nom a toujours regardé la terre.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’attache dessous",
+        "objective": "Relever une attache proche du dépôt initial.",
+        "revelation": "Le métal retenait un objet personnel, pas un panneau de passage.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’approche solitaire",
+        "objective": "Observer les passages permettant de revenir sans traverser la place.",
+        "revelation": "Le dépôt pouvait être repris discrètement depuis les galeries.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Rendre sans exposer",
+        "objective": "Choisir ce que ton dernier examen préservera.",
+        "revelation": "Lire un nom n’autorise pas à inventer son histoire intime.",
+        "choices": [
+          {
+            "label": "Examiner la destination",
+            "consequence": "Tu privilégies la fonction du petit dépôt.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer l’attache aux dimensions du logement protégé.",
+            "id": "a",
+            "flag": "glass-desert-q07:a"
+          },
+          {
+            "label": "Conserver la position",
+            "consequence": "Tu privilégies la manière dont le destinataire devait le trouver.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’orientation du nom depuis le trajet de retour.",
+            "id": "b",
+            "flag": "glass-desert-q07:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le geste adressé",
+        "objective": "Vérifier ensemble la position du nom et la fonction du logement.",
+        "revelation": "Le dépôt attendait une reprise personnelle ; son auteur demeure inconnu.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le destinataire absent",
+        "objective": "Présenter à Isha’ren le message situé et son auteur inconnu.",
+        "revelation": "La reconnaissance conserve une destination probable sans publier une légende inventée.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal garde la fonction ou la position mise en avant, sans révéler un destin inconnu.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Isha’ren."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un objet nommé peut servir une relation personnelle plutôt qu’une proclamation.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Isha’ren retourne la plaque vers le sol puis attend.",
+      "line": "Ce nom attendait quelqu’un.",
+      "environmentalCue": "Le sable a protégé chaque incision de la face cachée."
+    }
+  },
+  {
+    "id": "glass-desert-q08",
+    "regionId": "glass-desert",
+    "number": 8,
+    "title": "Le premier détour de Sei’va",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Sei’va refuse le passage direct pendant un exercice accompagné près des arches."
+    },
+    "premise": "L’apprentie a choisi un détour avant de pouvoir l’expliquer. Son instructeur veut qu’elle retrouve elle-même les indices qui ont guidé son hésitation.",
+    "giver": {
+      "name": "Sei’va",
+      "role": "Apprentie accompagnée",
+      "motive": "Comprendre sa décision au lieu de recevoir une félicitation vide.",
+      "limitedKnowledge": "Elle se rappelle une vibration, sans savoir d’où elle venait."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "L’arrêt avant l’arche",
+        "objective": "Observer le passage depuis la hauteur du premier arrêt.",
+        "revelation": "Une ombre brève coupe régulièrement le sol.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "L’aide mesurée",
+        "objective": "Choisir comment soutenir la vérification de l’apprentie.",
+        "revelation": "Le joueur accompagne ; il ne valide pas une chasse à sa place.",
+        "choices": [
+          {
+            "label": "Montrer le rythme",
+            "consequence": "Tu rends visible une méthode de comparaison.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer deux passages d’ombre depuis le retrait abrité.",
+            "id": "a",
+            "flag": "glass-desert-q08:a"
+          },
+          {
+            "label": "Montrer la surface",
+            "consequence": "Tu proposes une lecture matérielle du doute.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les grains bondissant près du pied de l’arche.",
+            "id": "b",
+            "flag": "glass-desert-q08:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La vibration transmise",
+        "objective": "Comparer le sable vibrant aux appuis de l’arche.",
+        "revelation": "Le passage profond transmet le mouvement jusqu’au sommet.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Une cause distante",
+        "objective": "Observer depuis l’abri la source du mouvement dans la galerie.",
+        "revelation": "La menace n’était pas sur la route directe, mais sous elle.",
+        "id": "s4"
+      },
+      {
+        "location": "surface",
+        "activity": "recover",
+        "title": "Le repère choisi",
+        "objective": "Reprendre le repère posé pour retrouver l’angle de départ.",
+        "revelation": "Sei’va peut désormais expliquer son détour sans mystère.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Son raisonnement retrouvé",
+        "objective": "Rapporter l’observation de l’apprentie en distinguant ton aide.",
+        "revelation": "La reconnaissance porte sur son choix de trajet, pas sur une victoire.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve la méthode transmise ; l’apprentie n’acquiert aucune chasse fictive.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Méthode reconnue par Sei’va."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : l’enseignement peut partir d’une intuition ensuite mise à l’épreuve.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sei’va garde un pied en retrait puis montre le sable.",
+      "line": "Je l’ai senti avant de le voir.",
+      "environmentalCue": "Les grains sautent avant que l’ombre traverse l’arche."
+    }
+  },
+  {
+    "id": "glass-desert-q09",
+    "regionId": "glass-desert",
+    "number": 9,
+    "title": "Le battement au fond des citernes",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-b",
+      "title": "Le battement des citernes",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Ket’len perçoit un battement régulier derrière une paroi des galeries basses."
+    },
+    "premise": "Le battement ressemble à une proie enfermée. Ket’len veut vérifier le dessous des citernes avant de répondre au défi que le bruit lui semble adresser.",
+    "giver": {
+      "name": "Ket’len",
+      "role": "Veilleur",
+      "motive": "Choisir une chasse réelle sans frapper aveuglément une installation.",
+      "limitedKnowledge": "Il entend le battement depuis l’abri, sans voir la paroi interne."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le rythme immobile",
+        "objective": "Écouter le battement depuis deux renfoncements distincts.",
+        "revelation": "Le rythme reste fixe, mais sa force varie.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La paroi froide",
+        "objective": "Examiner les dépôts autour du point de résonance.",
+        "revelation": "Une ancienne conduite traverse la roche derrière la paroi.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce qui répond",
+        "objective": "Choisir une observation longue ou un relevé matériel.",
+        "revelation": "Un passage animal peut se superposer au bruit mécanique.",
+        "choices": [
+          {
+            "label": "Attendre l’intervalle",
+            "consequence": "Tu privilégies les variations du phénomène.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les changements du battement pendant un cycle de galerie.",
+            "id": "a",
+            "flag": "glass-desert-q09:a"
+          },
+          {
+            "label": "Lire les dépôts",
+            "consequence": "Tu privilégies la trace des mouvements anciens.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les bandes minérales au pied de la conduite.",
+            "id": "b",
+            "flag": "glass-desert-q09:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le capot déplacé",
+        "objective": "Relever un capot abandonné au-dessus du point de résonance.",
+        "revelation": "Un ancien réglage a modifié la circulation sans laisser son motif.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une proie non établie",
+        "objective": "Rapporter à Ket’len ce qui explique le bruit et ce qui manque.",
+        "revelation": "La conduite mérite un examen ; le battement ne vaut pas preuve de capture.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le seuil de la citerne cherchera pourquoi le réglage avait changé.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Ket’len."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un son provocant ne suffit pas à transformer le lieu en adversaire.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’len retire sa lame de la paroi avant d’écouter.",
+      "line": "Cela répond toujours au même endroit.",
+      "environmentalCue": "Un dépôt circulaire entoure le point le plus sonore."
+    }
+  },
+  {
+    "id": "glass-desert-q10",
+    "regionId": "glass-desert",
+    "number": 10,
+    "title": "Le seuil de la citerne",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-b",
+      "title": "Le battement des citernes",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q09"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Ket’ek retrouve sa marque d’atelier sur le capot des galeries basses."
+    },
+    "premise": "Le réglage ancien limitait un débit pendant une chasse particulière. Ket’ek veut savoir si le dispositif protégeait les chasseurs ou rendait leur approche trop favorable.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Comprendre la destination d’un montage dont elle a seulement fabriqué les pièces.",
+      "limitedKnowledge": "Elle n’a pas accompagné la chasse qui employait le réglage."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La butée ajoutée",
+        "objective": "Comparer le capot et les traces de sa butée.",
+        "revelation": "Le réglage réduisait une variation, pas tout le débit.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le seuil exposé",
+        "objective": "Observer la limite humide sur le sol de la galerie.",
+        "revelation": "Une zone devenait praticable seulement pendant l’accalmie.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La cale de mesure",
+        "objective": "Relever la cale dont les stries servaient de repère.",
+        "revelation": "Les mesures portent sur le retour chargé.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "L’avantage et le retour",
+        "objective": "Choisir la dernière comparaison utile à l’ancien dispositif.",
+        "revelation": "Une préparation technique peut servir le retour autant que l’attaque.",
+        "choices": [
+          {
+            "label": "Lire la chasse",
+            "consequence": "Tu examines les angles offerts à l’approche.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les lignes de vue depuis le seuil profond.",
+            "id": "a",
+            "flag": "glass-desert-q10:a"
+          },
+          {
+            "label": "Lire le retour",
+            "consequence": "Tu examines les appuis disponibles pour une charge.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les stries de la cale aux marques de repos inférieures.",
+            "id": "b",
+            "flag": "glass-desert-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La marge conservée",
+        "objective": "Établir quelle portion du seuil restait utilisable.",
+        "revelation": "Le réglage préservait surtout un appui lors du retrait.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le travail derrière la chasse",
+        "objective": "Rendre à Ket’ek la fonction limitée de ses pièces.",
+        "revelation": "La lecture technique précise le récit sans assurer la remise en service du montage.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La dernière étape cherchera ce que les chasseurs ont réellement ramené.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Méthode reconnue par Ket’ek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : préparer un retour fait partie d’une chasse sans en garantir le succès.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek aligne la cale avec son gantelet chargé.",
+      "line": "Ils ont mesuré pour revenir.",
+      "environmentalCue": "Les stries correspondent au côté humide du seuil."
+    }
+  },
+  {
+    "id": "glass-desert-q11",
+    "regionId": "glass-desert",
+    "number": 11,
+    "title": "Ce qui n’a pas franchi le seuil",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-b",
+      "title": "Le battement des citernes",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q10"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Zek’en reconnaît les mesures d’une chasse dont le retour a toujours été décrit trop simplement."
+    },
+    "premise": "Zek’en rapporte qu’une proie a franchi le seuil à leur suite. Elle refuse qu’un dispositif de retour soit raconté comme un piège qui aurait gagné la chasse.",
+    "giver": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "motive": "Préserver le mérite de la confrontation après la perte de l’avantage.",
+      "limitedKnowledge": "Elle gardait l’arrière et ignore le premier mouvement de la proie."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le regard d’arrière",
+        "objective": "Observer depuis la place où Zek’en surveillait le retour.",
+        "revelation": "Elle voyait le franchissement, pas le départ de l’approche.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La limite franchie",
+        "objective": "Comparer les marques animales aux dépôts du seuil.",
+        "revelation": "La proie pouvait passer malgré le réglage.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’avantage perdu",
+        "objective": "Choisir une confrontation actuelle ou la reconstruction des appuis.",
+        "revelation": "L’épreuve ne rejoue pas automatiquement la chasse ancienne.",
+        "choices": [
+          {
+            "label": "Affronter au-delà",
+            "consequence": "Tu assumes un combat sans l’avantage imaginé.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur dans le renfoncement au-delà du seuil.",
+            "id": "a",
+            "flag": "glass-desert-q11:a"
+          },
+          {
+            "label": "Lire la poursuite",
+            "consequence": "Tu privilégies l’analyse de la rencontre passée.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la continuité des traces de chaque côté de la limite.",
+            "id": "b",
+            "flag": "glass-desert-q11:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La pièce abandonnée",
+        "objective": "Relever un morceau de protection détaché derrière le seuil.",
+        "revelation": "Les chasseurs ont dû alléger leur équipement après le passage.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le retrait disponible",
+        "objective": "Observer les refuges réellement accessibles depuis la confrontation.",
+        "revelation": "La préparation laissait une chance de retour, pas une victoire automatique.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le dispositif à sa place",
+        "objective": "Rendre à Zek’en le partage entre outil, risque et effort.",
+        "revelation": "Le journal clôt l’arc sans attribuer de mise à mort à la citerne.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve la confrontation ou l’étude.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Méthode reconnue par Zek’en."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : la technique prépare une rencontre sans absorber le mérite de ceux qui l’affrontent.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Zek’en ouvre la main de l’autre côté du seuil imaginé.",
+      "line": "Elle était déjà derrière nous.",
+      "environmentalCue": "La piste animale traverse sans interruption le dépôt humide."
+    }
+  },
+  {
+    "id": "glass-desert-q12",
+    "regionId": "glass-desert",
+    "number": 12,
+    "title": "Le verre qui voit faux",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-c",
+      "title": "Le verre emprunté",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q04"
+    ],
+    "discovery": {
+      "kind": "signal",
+      "text": "Zek’en rapporte une silhouette chaude là où la lentille modifiée ne montrait qu’une roche."
+    },
+    "premise": "La lentille trop polie change la lecture des profondeurs. Zek’en veut savoir à quel moment elle peut encore se fier à son observation directe.",
+    "giver": {
+      "name": "Zek’en",
+      "role": "Chasseuse",
+      "motive": "Évaluer une limite technique avant de risquer sa prochaine approche.",
+      "limitedKnowledge": "Elle a perçu le mouvement tardivement, sans identifier sa source."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La bande reprise",
+        "objective": "Comparer le défaut connu aux nouvelles traces de condensation.",
+        "revelation": "L’humidité accentue l’écart de lecture.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le contour qui reste",
+        "objective": "Observer une arête immobile depuis plusieurs angles.",
+        "revelation": "La bande polie produit un contour qui semble se déplacer.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Vérifier le vivant",
+        "objective": "Choisir une lecture des appuis ou une rencontre contrôlée.",
+        "revelation": "L’erreur optique peut masquer une présence réelle.",
+        "choices": [
+          {
+            "label": "Chercher les appuis",
+            "consequence": "Tu privilégies une preuve indépendante du masque.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les grains retournés autour de l’arête profonde.",
+            "id": "a",
+            "flag": "glass-desert-q12:a"
+          },
+          {
+            "label": "Éprouver l’approche",
+            "consequence": "Tu acceptes la confrontation malgré une lecture imparfaite.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur en te guidant sur ses déplacements visibles.",
+            "id": "b",
+            "flag": "glass-desert-q12:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le dépôt de buée",
+        "objective": "Relever un fragment témoin hors de la bande polie.",
+        "revelation": "La lecture diffère selon l’humidité, pas seulement la chaleur.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La limite reconnue",
+        "objective": "Comparer les résultats sans déclarer toute vision thermique inutile.",
+        "revelation": "Le défaut est localisé à cette lentille modifiée.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un outil à connaître",
+        "objective": "Rapporter à Zek’en le contexte précis de la déformation.",
+        "revelation": "Un retour Élite permettra d’éprouver la limite dans les cristaux exposés.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le miroir sans proie prolongera l’étude sans fournir de nouveau masque.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Zek’en."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : connaître la limite de son équipement participe à la préparation du chasseur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Zek’en incline la visière puis regarde l’arête de côté.",
+      "line": "Le masque bouge. La roche aussi, dedans.",
+      "environmentalCue": "La buée épaissit exactement sur la bande repolie."
+    }
+  },
+  {
+    "id": "glass-desert-q13",
+    "regionId": "glass-desert",
+    "number": 13,
+    "title": "La halte retournée",
+    "tier": "depths",
+    "arc": {
+      "id": "glass-desert-arc-d",
+      "title": "Les haltes effacées",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Vek’shan retrouve la marque corrigée au-dessous des haltes effacées."
+    },
+    "premise": "La correction indiquait un retour, pas une poursuite. Vek’shan veut comprendre pourquoi quelqu’un a préféré laisser une route incomplète plutôt qu’y attirer un concurrent.",
+    "giver": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "motive": "Identifier une intention de retrait sans la transformer en peur honteuse.",
+      "limitedKnowledge": "Il connaît la grammaire des signes locaux, pas leur auteur."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le trait inverse",
+        "objective": "Comparer la correction à une marque de retour connue.",
+        "revelation": "Un trait ajouté change la destination du signe.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’issue cachée",
+        "objective": "Observer le passage indiqué depuis le niveau inférieur.",
+        "revelation": "La route ramène vers un abri, pas vers une proie.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le fragment gardé",
+        "objective": "Relever le morceau de signe que le correcteur a laissé.",
+        "revelation": "Il a conservé assez d’information pour être suivi volontairement.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Suivre l’intention",
+        "objective": "Choisir comment vérifier le coût de ce retrait.",
+        "revelation": "Rien n’impose au joueur d’admirer ou de condamner le choix.",
+        "choices": [
+          {
+            "label": "Lire les appuis",
+            "consequence": "Tu privilégies l’effort matériel du retour.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les traces de charge à l’entrée du passage profond.",
+            "id": "a",
+            "flag": "glass-desert-q13:a"
+          },
+          {
+            "label": "Observer la menace",
+            "consequence": "Tu privilégies le danger auquel le détour répondait.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le mouvement de la faune devant l’issue inférieure.",
+            "id": "b",
+            "flag": "glass-desert-q13:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le détour chargé",
+        "objective": "Comparer les appuis à la largeur de la route abandonnée.",
+        "revelation": "Le correcteur revenait chargé d’un matériel encombrant.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La route laissée ouverte",
+        "objective": "Présenter à Vek’shan une intention de retrait sans nommer son auteur.",
+        "revelation": "Une marque analogue existe près des pistes Élite.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le chemin qu’on ne vend pas cherchera l’engagement lié au matériel transporté.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Vek’shan."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : les signes locaux peuvent inviter à comprendre un retrait plutôt qu’imposer une route.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’shan tourne son poignet vers son épaule.",
+      "line": "Ce trait revient vers celui qui le lit.",
+      "environmentalCue": "Le signe retourné est plus récent que les frottements animaux."
+    }
+  },
+  {
+    "id": "glass-desert-q14",
+    "regionId": "glass-desert",
+    "number": 14,
+    "title": "Le fouisseur sans sillon",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Vek’en voit un fouisseur disparaître sans laisser la rainure attendue derrière lui."
+    },
+    "premise": "Le veilleur pense avoir découvert une créature différente. La disparition pourrait pourtant venir d’un terrain qu’il ne sait pas encore lire.",
+    "giver": {
+      "name": "Vek’en",
+      "role": "Veilleuse",
+      "motive": "Nommer correctement son adversaire avant d’en vanter la rareté.",
+      "limitedKnowledge": "Il a vu la silhouette, mais pas les premiers instants de sa plongée."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le sable qui tient",
+        "objective": "Observer la surface après le passage signalé.",
+        "revelation": "Une croûte mince conserve une forme intacte.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le dessous friable",
+        "objective": "Examiner la même couche depuis le niveau inférieur.",
+        "revelation": "Le sable se vide sous la croûte sans l’ouvrir immédiatement.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La disparition à éprouver",
+        "objective": "Choisir entre une confrontation et une lecture du terrain.",
+        "revelation": "Aucune nouvelle caste n’est établie par cette seule trace.",
+        "choices": [
+          {
+            "label": "Rencontrer le fouisseur",
+            "consequence": "Tu assumes une chasse sur un support trompeur.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur du niveau profond près de la couche creuse.",
+            "id": "a",
+            "flag": "glass-desert-q14:a"
+          },
+          {
+            "label": "Lire les affaissements",
+            "consequence": "Tu privilégies la structure du sol.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les creux récents sous les plaques encore intactes.",
+            "id": "b",
+            "flag": "glass-desert-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La plaque témoin",
+        "objective": "Relever un éclat déjà détaché de la croûte.",
+        "revelation": "Sa fragilité explique la disparition tardive du sillon.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La rareté du terrain",
+        "objective": "Rapporter à Vek’en ce qui appartient au sol.",
+        "revelation": "Le journal corrige l’hypothèse de créature nouvelle sans dévaluer l’observation.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance porte sur la vérification.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Vek’en."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : une silhouette familière ne devient pas une espèce nouvelle par une trace inhabituelle.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’en garde sa paume au-dessus du sable immobile.",
+      "line": "Il était là. Le sol l’a caché.",
+      "environmentalCue": "La croûte craque après le départ de la bête."
+    }
+  },
+  {
+    "id": "glass-desert-q15",
+    "regionId": "glass-desert",
+    "number": 15,
+    "title": "La chaleur gardée dans le filet",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Un filet ancien conserve des points de verre fondu malgré l’absence de brûlure autour."
+    },
+    "premise": "Nha’rahn veut comprendre une préparation technique vantée par un ancien rival. Les traces montrent un usage plus limité que son récit de capture parfaite.",
+    "giver": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "motive": "Apprendre une méthode sans reprendre ses prétentions.",
+      "limitedKnowledge": "Il connaît le récit du rival, pas les conditions de la rencontre."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La maille détachée",
+        "objective": "Relever un fragment de filet déjà séparé de son ancrage.",
+        "revelation": "Le verre fondu se concentre sur les nœuds.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le support chauffé",
+        "objective": "Comparer les nœuds aux dépôts de la niche chaude.",
+        "revelation": "Le filet avait séjourné près de la paroi avant usage.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’effet véritable",
+        "objective": "Choisir ce qui départagera immobilisation et simple gêne.",
+        "revelation": "Le rival peut avoir condensé plusieurs instants de sa chasse.",
+        "choices": [
+          {
+            "label": "Lire les tractions",
+            "consequence": "Tu privilégies la résistance matérielle.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les directions de rupture sur les mailles restantes.",
+            "id": "a",
+            "flag": "glass-desert-q15:a"
+          },
+          {
+            "label": "Lire la sortie",
+            "consequence": "Tu privilégies le mouvement de la proie après contact.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la continuité de la piste au-delà de l’ancrage.",
+            "id": "b",
+            "flag": "glass-desert-q15:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le lien rompu",
+        "objective": "Comparer la rupture à la place disponible pour un chasseur.",
+        "revelation": "Le dispositif a retardé la proie sans la retenir seul.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’effort après le piège",
+        "objective": "Observer les angles de confrontation derrière le filet.",
+        "revelation": "Une rencontre directe restait nécessaire après l’accrochage.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une technique à sa mesure",
+        "objective": "Rapporter à Nha’rahn le rôle réel du montage ancien.",
+        "revelation": "Le journal décrit la préparation, sans ajouter un filet fonctionnel à l’inventaire.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve l’étude choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Nha’rahn."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un récit rival peut contenir un savoir utile même s’il exagère son efficacité.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nha’rahn tend une maille puis montre la déchirure.",
+      "line": "Cela l’a retenue un souffle. Après ?",
+      "environmentalCue": "Les nœuds portent la chaleur, les fils portent la traction."
+    }
+  },
+  {
+    "id": "glass-desert-q16",
+    "regionId": "glass-desert",
+    "number": 16,
+    "title": "Le dépôt sans victoire",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Isha’ren découvre une boîte scellée dont l’intérieur ne contient aucune prise."
+    },
+    "premise": "La boîte vide porte un nom de retour. Certains y voient un trophée perdu ; Isha’ren soupçonne un objet gardé pour un engagement qui n’a pas été accompli.",
+    "giver": {
+      "name": "Isha’ren",
+      "role": "Gardienne des récits",
+      "motive": "Préserver une histoire inachevée sans inventer un succès.",
+      "limitedKnowledge": "Elle reconnaît la fermeture, mais n’a pas vu le dépôt initial."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le sceau intact",
+        "objective": "Examiner la fermeture sans rompre les attaches restantes.",
+        "revelation": "La boîte n’a pas été ouverte après son dépôt.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le lieu d’attente",
+        "objective": "Observer l’entrée depuis la niche du dépôt.",
+        "revelation": "Le lieu permettait de voir revenir quelqu’un de loin.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’absence à comprendre",
+        "objective": "Choisir entre le contenant et la position d’attente.",
+        "revelation": "L’absence d’objet ne renseigne pas sur le sort du chasseur.",
+        "choices": [
+          {
+            "label": "Lire le logement",
+            "consequence": "Tu privilégies la préparation laissée en attente.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le calage prévu pour une pièce jamais déposée.",
+            "id": "a",
+            "flag": "glass-desert-q16:a"
+          },
+          {
+            "label": "Chercher le retour",
+            "consequence": "Tu privilégies la dernière orientation du témoin.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les voies visibles depuis le point d’attente supérieur.",
+            "id": "b",
+            "flag": "glass-desert-q16:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le lien non noué",
+        "objective": "Relever le lien laissé libre près de la boîte.",
+        "revelation": "Quelqu’un avait préparé un retour sans en connaître l’issue.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "L’attente reconnue",
+        "objective": "Rapporter à Isha’ren la préparation certaine et le destin inconnu.",
+        "revelation": "La reconnaissance garde l’attente, sans décès ni victoire inventés.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve l’angle choisi et n’attribue aucun trophée à la boîte vide.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Isha’ren."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : un engagement interrompu peut rester dans les récits sans recevoir une fin fabriquée.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Isha’ren laisse le lien ouvert sur sa paume.",
+      "line": "Personne n’a serré ce nœud.",
+      "environmentalCue": "Le logement intérieur porte de la poussière uniforme."
+    }
+  },
+  {
+    "id": "glass-desert-q17",
+    "regionId": "glass-desert",
+    "number": 17,
+    "title": "Le miroir sans proie",
+    "tier": "elite",
+    "arc": {
+      "id": "glass-desert-arc-c",
+      "title": "Le verre emprunté",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q12"
+    ],
+    "discovery": {
+      "kind": "signal",
+      "text": "La lentille modifiée réagit vivement devant un massif de cristaux du territoire Élite."
+    },
+    "premise": "Ket’ek veut éprouver la limite de son verre dans un environnement extrême. La lecture confuse ne doit ni fabriquer une proie ni masquer celle qui se présente.",
+    "giver": {
+      "name": "Ket’ek",
+      "role": "Artisane des balises",
+      "motive": "Donner au chasseur une limite utilisable plutôt qu’une promesse de vision parfaite.",
+      "limitedKnowledge": "Elle connaît le défaut, pas les reflets du massif actuel."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le défaut mémorisé",
+        "objective": "Relire les comparaisons de chaleur et d’humidité.",
+        "revelation": "La bande modifiée reste la seule zone suspecte.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Les contours multipliés",
+        "objective": "Observer les cristaux depuis un retrait stable.",
+        "revelation": "Des silhouettes apparaissent sans déplacement au sol.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La preuve indépendante",
+        "objective": "Examiner les passages entre les cristaux.",
+        "revelation": "Une piste réelle coupe plusieurs images immobiles.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Voir puis répondre",
+        "objective": "Choisir une confrontation réelle ou une lecture prolongée.",
+        "revelation": "Aucune image isolée ne suffit pour désigner une cible.",
+        "choices": [
+          {
+            "label": "Affronter le corps",
+            "consequence": "Tu assumes le risque après avoir retrouvé la piste.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur Élite en suivant ses mouvements physiques.",
+            "id": "a",
+            "flag": "glass-desert-q17:a"
+          },
+          {
+            "label": "Suivre les appuis",
+            "consequence": "Tu privilégies la preuve indépendante des reflets.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la continuité des appuis dans les passages de cristal.",
+            "id": "b",
+            "flag": "glass-desert-q17:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le témoin sans reflet",
+        "objective": "Relever un éclat mat déjà détaché du massif.",
+        "revelation": "La comparaison isole le rôle des surfaces polies.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La limite utilisable",
+        "objective": "Rapporter à Ket’ek ce qui reste fiable dans ce contexte.",
+        "revelation": "L’arc reconnaît la correction de méthode, sans promettre un masque amélioré.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve la confrontation ou la lecture finale ; les propriétés de l’équipement restent inchangées.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Ket’ek."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : la maîtrise d’un outil inclut le moment où l’on vérifie autrement.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ket’ek place l’éclat mat à côté de la lentille brillante.",
+      "line": "Celui-ci montre moins. Il ne dédouble pas.",
+      "environmentalCue": "Les reflets glissent sans remuer un seul grain."
+    }
+  },
+  {
+    "id": "glass-desert-q18",
+    "regionId": "glass-desert",
+    "number": 18,
+    "title": "Le chemin qu’on ne vend pas",
+    "tier": "elite",
+    "arc": {
+      "id": "glass-desert-arc-d",
+      "title": "Les haltes effacées",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "glass-desert-q13"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Tesh’ar retrouve le signe de retour corrigé près d’un abri du territoire Élite."
+    },
+    "premise": "Le trajet protégeait du matériel de chasse prêté entre rivaux. Tesh’ar veut comprendre une restitution coûteuse sans transformer ce choix privé en obligation universelle.",
+    "giver": {
+      "name": "Tesh’ar",
+      "role": "Convoyeuse",
+      "motive": "Rendre visible le risque pris pour restituer un emprunt.",
+      "limitedKnowledge": "Elle reconnaît la marque, pas le contenu complet de la charge."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le signe conservé",
+        "objective": "Relire la correction étudiée sous les haltes effacées.",
+        "revelation": "Le même mouvement de main revient sur la marque Élite.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "L’attache d’emprunt",
+        "objective": "Relever une attache détachée au pied de l’abri.",
+        "revelation": "Une marque de propriétaire reste sous celle du transporteur.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le détour coûteux",
+        "objective": "Observer les haltes imposées par une charge encombrante.",
+        "revelation": "Le trajet évite les frottements qui auraient endommagé l’objet.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Le risque du retour",
+        "objective": "Choisir ce que ton épreuve finale examinera.",
+        "revelation": "Restituer l’objet n’effaçait pas la rivalité entre ses détenteurs.",
+        "choices": [
+          {
+            "label": "Tenir l’approche",
+            "consequence": "Tu assumes une confrontation près du trajet chargé.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur Élite à l’approche du dernier abri.",
+            "id": "a",
+            "flag": "glass-desert-q18:a"
+          },
+          {
+            "label": "Lire les protections",
+            "consequence": "Tu privilégies la préparation matérielle du retour.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les calages abandonnés le long du passage protégé.",
+            "id": "b",
+            "flag": "glass-desert-q18:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Deux marques distinctes",
+        "objective": "Comparer l’attache aux protections retrouvées.",
+        "revelation": "Le transporteur a conservé la marque du propriétaire au lieu de la recouvrir.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre sans se soumettre",
+        "objective": "Présenter à Tesh’ar l’emprunt restitué et le mérite du retour.",
+        "revelation": "L’arc distingue rivalité, propriété et engagement tenu.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve l’approche choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Tesh’ar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : rendre un emprunt à un rival n’exige ni amitié ni soumission.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tesh’ar montre les deux marques sans les superposer.",
+      "line": "Il l’a rapporté. Il n’a pas cédé sa place.",
+      "environmentalCue": "La marque du propriétaire reste protégée par le calage."
+    }
+  },
+  {
+    "id": "glass-desert-q19",
+    "regionId": "glass-desert",
+    "number": 19,
+    "title": "Les anneaux du grand fouisseur",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Nha’rahn découvre plusieurs anneaux d’écaille autour d’une seule entrée Élite."
+    },
+    "premise": "Le chasseur imagine une bête immense. Les anneaux peuvent provenir de passages différents ; il veut mesurer son attente avant de s’engager.",
+    "giver": {
+      "name": "Nha’rahn",
+      "role": "Chasseur de retour",
+      "motive": "Choisir une proie digne de son effort sans augmenter sa taille dans le récit.",
+      "limitedKnowledge": "Il n’a vu que les restes, pas le corps qui les a laissés."
+    },
+    "estimatedMinutes": [
+      35,
+      60
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Les anneaux séparés",
+        "objective": "Comparer l’usure et les dépôts sur chaque anneau.",
+        "revelation": "Les pièces ne datent pas toutes du même passage.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "L’entrée mesurée",
+        "objective": "Observer les appuis et les dégagements de l’ouverture.",
+        "revelation": "La taille utile demeure inférieure au cercle des restes.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "La mesure du risque",
+        "objective": "Choisir une rencontre ou une observation prolongée.",
+        "revelation": "La zone reste dangereuse même sans monstre nouveau.",
+        "choices": [
+          {
+            "label": "Rencontrer le fouisseur",
+            "consequence": "Tu assumes l’affrontement avec la faune réellement présente.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur Élite qui occupe l’approche de la galerie.",
+            "id": "a",
+            "flag": "glass-desert-q19:a"
+          },
+          {
+            "label": "Observer le passage",
+            "consequence": "Tu privilégies une mesure sans mise à mort.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le corps traversant l’ouverture depuis le retrait abrité.",
+            "id": "b",
+            "flag": "glass-desert-q19:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "L’anneau témoin",
+        "objective": "Relever une pièce détachée dont l’origine est maintenant située.",
+        "revelation": "Un même passage peut accumuler plusieurs mues.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La taille du récit",
+        "objective": "Rapporter à Nha’rahn la présence observée et l’âge mêlé des restes.",
+        "revelation": "Le journal reconnaît une épreuve Élite sans inventer une espèce gigantesque.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance porte sur la chasse ou la mesure ; le bestiaire conserve son identité existante.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Méthode reconnue par Nha’rahn."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : la valeur d’une rencontre ne dépend pas d’une taille inventée après coup.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nha’rahn écarte un anneau plus ancien du cercle.",
+      "line": "Ils n’ont pas tous quitté le même corps.",
+      "environmentalCue": "Le sable sombre ne remplit qu’une partie des écailles."
+    }
+  },
+  {
+    "id": "glass-desert-q20",
+    "regionId": "glass-desert",
+    "number": 20,
+    "title": "Le prix d’une heure d’avance",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Vek’shan entend deux chasseurs revendiquer l’approche la plus rapide du territoire Élite."
+    },
+    "premise": "Leurs récits mesurent la vitesse sans décrire les préparations. Vek’shan propose d’étudier ce que chaque route laisse au chasseur lorsqu’il atteint la menace.",
+    "giver": {
+      "name": "Vek’shan",
+      "role": "Pisteur du clan",
+      "motive": "Comparer des décisions de chasse plutôt que couronner un simple trajet.",
+      "limitedKnowledge": "Il connaît les routes, mais pas l’état des chasseurs à leur arrivée."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les charges de départ",
+        "objective": "Comparer les calages abandonnés aux deux points de départ.",
+        "revelation": "Un chasseur avait réparti son matériel avant d’accélérer.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "La route courte",
+        "objective": "Observer les angles de l’approche directe.",
+        "revelation": "Elle expose le chasseur avant qu’il voie la sortie.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le détour préparé",
+        "objective": "Examiner les repères laissés autour du retrait abrité.",
+        "revelation": "Le détour permet de lire la direction du fouisseur.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que vaut l’avance",
+        "objective": "Choisir comment éprouver les deux préparations.",
+        "revelation": "Le journal ne mesurera pas une course chronométrée inexistante.",
+        "choices": [
+          {
+            "label": "Affronter après lecture",
+            "consequence": "Tu assumes une chasse préparée par les deux relevés.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le fouisseur Élite après avoir identifié sa voie de retrait.",
+            "id": "a",
+            "flag": "glass-desert-q20:a"
+          },
+          {
+            "label": "Comparer les issues",
+            "consequence": "Tu privilégies les options conservées à l’arrivée.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les sorties visibles depuis les deux angles d’approche.",
+            "id": "b",
+            "flag": "glass-desert-q20:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le repère du retour",
+        "objective": "Relever le repère détaché qui indiquait la retraite prévue.",
+        "revelation": "La route rapide avait elle aussi préparé un retour distinct.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux préparations, deux risques",
+        "objective": "Présenter à Vek’shan les avantages situés de chaque parcours.",
+        "revelation": "La reconnaissance refuse un classement de vitesse sans données mesurées.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le récit conserve ton épreuve et les risques comparés.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Vek’shan."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original du Peuple des Citernes : deux approches peuvent exprimer des priorités crédibles sans produire un vainqueur universel.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vek’shan pose deux repères à la même distance.",
+      "line": "Ils sont arrivés. Avec quelles issues ?",
+      "environmentalCue": "Deux traces de préparation précèdent les premiers appuis rapides."
+    }
+  }
+]

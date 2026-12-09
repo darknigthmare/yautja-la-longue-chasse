@@ -1,0 +1,335 @@
+{
+  "status": "passed",
+  "checks": [
+    "separate-badlands-filter-five-studies",
+    "badlands-recovery-20261204:trophy-room-pedestal-native-image-and-reference-loaded",
+    "badlands-recovery-20261204:external-honeycomb-grille-native-image-and-reference-loaded",
+    "badlands-recovery-20261204:black-red-glyph-display-native-image-and-reference-loaded",
+    "badlands-recovery-20261204:puffer-discharge-native-image-and-reference-loaded",
+    "badlands-recovery-20261204:njohrr-greaves-native-image-and-reference-loaded",
+    "three-props-filtered-as-decor",
+    "badlands-v15-native-20261204:167-published-native-png-provenance-and-references",
+    "badlands-v15-native-20261204:172-published-native-png-provenance-and-references",
+    "legacy-wy120-url-references-readable-without-image-or-react-errors",
+    "xeno-eight-states-and-all-native-bases-still-decode",
+    "lot07-lot08-lot09-counts-preserved",
+    "escape-closes-panel",
+    "all-five-native-pngs-composited-on-light-dark-checker-backgrounds"
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "executedInputs": [
+    {
+      "path": "app/game/RecentSpriteLibraryV85.module.css",
+      "bytes": 4559,
+      "sha256": "6c9eb32b7d6a2855b203d495b3ce7b32803b10a4497986a9dcb8b7d3aaeb8e55"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 14845,
+      "sha256": "074da6119f251970f115618e4d7e68d96cb71ead3ab61c5875c6b32ab2f039f5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "bytes": 16453,
+      "sha256": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "bytes": 30954,
+      "sha256": "05b44f5da46aeb571ef260befaeb459d29d69626c345c7d718de5ee42b51154a"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredPitReferences20261204.json",
+      "bytes": 30275,
+      "sha256": "e43577ca7d85d840d139e0380d2c4d02960f055f52c372582ac6d258945933f5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredSprites20261204.json",
+      "bytes": 512329,
+      "sha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredTrophySources20261204.json",
+      "bytes": 294832,
+      "sha256": "22435d1458992edd9da25e1c3e86c53042a06fde0653634a429f7d7a3ebb5442"
+    },
+    {
+      "path": "app/game/data/badlandsLatestSpritesV85.json",
+      "bytes": 173136,
+      "sha256": "9042016ffca3d0eb2fbe5d1ba2337f0707626268e3fa074f01b946363a5b6fdd"
+    },
+    {
+      "path": "app/game/data/badlandsNativeV15Sources20261204.json",
+      "bytes": 9829,
+      "sha256": "fc87279148368ab2c6eeddc7dca2f40eba23206d15c78dd67bb896b2c56d67e9"
+    },
+    {
+      "path": "app/game/data/badlandsSourceRecovery20261204.json",
+      "bytes": 18975,
+      "sha256": "ce9af146d49a94dadf630e96cd4cff997483c682feec271259b298dbc9d455c4"
+    },
+    {
+      "path": "app/game/data/buriedCradleRecoveredStates20261204.json",
+      "bytes": 30717,
+      "sha256": "6e30ed5c83cfe022af23e6cd895734e4d0690317eb602c915eac83d2dd6e6237"
+    },
+    {
+      "path": "app/game/data/driveArchiveAuditSpritesV87.json",
+      "bytes": 716841,
+      "sha256": "be7fbfcc05d74e438be13a07b75293f1b14fe72c34ba8d0a0930df8eadfe065b"
+    },
+    {
+      "path": "app/game/data/driveCompletionSpritesV87.json",
+      "bytes": 369095,
+      "sha256": "7267498250b468ffcebaf4f7569be46ba7a65e67289d08747d51b8a634ef096f"
+    },
+    {
+      "path": "app/game/data/driveGarrisonsV86.json",
+      "bytes": 190614,
+      "sha256": "5aa39786925f13e9b1ae5534c024d4639b1468f98f927f83d46411ac211653d6"
+    },
+    {
+      "path": "app/game/data/driveLatestSpritesV85.json",
+      "bytes": 47664,
+      "sha256": "1d6a02cddccc0c670f0e97d5a54afc69f5c0e6887026049d54aabac318cf788a"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV87.json",
+      "bytes": 654894,
+      "sha256": "46fa01616c3e2d0c221665d2aa924f5bb8362cf55db3512c49ef9035c0ac7f05"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV88.json",
+      "bytes": 9276,
+      "sha256": "bfd18989a6b8ec0bf2f0d18127888033b0c1bbb7f45593db19b6ae0c26075258"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV89.json",
+      "bytes": 32698,
+      "sha256": "0d4db0124038354d2ded44bfc3eda6ac244d085de3527c39b4d9c54fd612cfb8"
+    },
+    {
+      "path": "app/game/data/enforcerAlternativesV107.json",
+      "bytes": 40589,
+      "sha256": "ce86ab0eac7dbfdad443319b2b7f5f818a3877c3952895de5dad274bc5057372"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV611.json",
+      "bytes": 86145,
+      "sha256": "8498df70b2079b2abc9b1a27894a99cd7ef86b453eb1bcacbf08f2babc0fc00b"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV612.json",
+      "bytes": 87629,
+      "sha256": "2b393e3a7d07f6b6a894af348ddc0e779846ee25e3377d35e8e74754afd259b2"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV613.json",
+      "bytes": 81966,
+      "sha256": "9222cf9561dd47538d75c903f50829205513147a65ecfea50f398f5ab85e0e52"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV614.json",
+      "bytes": 49256,
+      "sha256": "721bf64fce4b7c88e98b139b690123f70e05e402c853e50032cca8ff43ad412a"
+    },
+    {
+      "path": "app/game/data/npcProductionV615.json",
+      "bytes": 52512,
+      "sha256": "3d3c2a15d29f9877ad5ceb8ff7cf135c6dbca4bf9235f3f922179b7eb18e0733"
+    },
+    {
+      "path": "app/game/data/recentApprovedHuntersV85.json",
+      "bytes": 15058,
+      "sha256": "0f2b0a279210cde6b29be259313e761f71355f8eb6b824ac81589756dec1d4e3"
+    },
+    {
+      "path": "app/game/data/recentNpcSourceMetadataV85.json",
+      "bytes": 656669,
+      "sha256": "3af8c3bbf341ea87918dfedbce5f725e3af3177f42f294cb7bcc78601460710f"
+    },
+    {
+      "path": "app/game/data/recentSpriteLibraryV85.json",
+      "bytes": 2570627,
+      "sha256": "27815ceda24e8698f43c2f8d6b6a52d7a02ce6c632527bdeab612c2e78cf6b6e"
+    },
+    {
+      "path": "app/game/systems/recentSpriteCodexV85.ts",
+      "bytes": 3868,
+      "sha256": "c4c903a36a949fa6af8913edc66f2ce4e3c8d84882ebaf1e40dc1dab8b46d0eb"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 20093,
+      "sha256": "f8347ddd5543fc7b4d431fc1eb739015f5074603170d1f92ae81066f1ff99b45"
+    },
+    {
+      "path": "scripts/qa-badlands-recovery-gallery-20261204.mjs",
+      "bytes": 14135,
+      "sha256": "feeaf20721cebcfd379a866a13051a03813de62a5492ca56f324418f4a5e2131"
+    }
+  ],
+  "browserBundleSha256": "eda37d46969a5867bb054dba13fa1464fdfacbbb9a55fc932ae94b585a54a969",
+  "nativePngsDecoded": [
+    {
+      "id": "badlands-recovery-20261204:trophy-room-pedestal",
+      "width": 1312,
+      "height": 1199,
+      "references": [
+        "ra-vincent-trophy-room"
+      ]
+    },
+    {
+      "id": "badlands-recovery-20261204:external-honeycomb-grille",
+      "width": 2172,
+      "height": 724,
+      "references": [
+        "ra-vincent-set-extra1"
+      ]
+    },
+    {
+      "id": "badlands-recovery-20261204:black-red-glyph-display",
+      "width": 1120,
+      "height": 1405,
+      "references": [
+        "ra-vincent-set-extra3"
+      ]
+    },
+    {
+      "id": "badlands-recovery-20261204:puffer-discharge",
+      "width": 1024,
+      "height": 1536,
+      "references": [
+        "badlands-108"
+      ]
+    },
+    {
+      "id": "badlands-recovery-20261204:njohrr-greaves",
+      "width": 1536,
+      "height": 1024,
+      "references": [
+        "hot-toys-njohrr-hot-toys-up2",
+        "hot-toys-njohrr-hot-toys-up5"
+      ]
+    }
+  ],
+  "nativeV15Decoded": [
+    {
+      "id": "badlands-v15-native-20261204:167",
+      "src": "/game/assets/badlands/v15/167_njohrr_ceinture_tablier.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "20a432d6aab63297d6bc426abc737385423240b9bd3c9ee30f03c0ad68bc102f"
+    },
+    {
+      "id": "badlands-v15-native-20261204:172",
+      "src": "/game/assets/badlands/v15/172_plafonnier_hexagonal_wy.png",
+      "width": 1831,
+      "height": 859,
+      "sha256": "849170bec26c7e786cb6f54d68a1dc4b55279be383b2566a860bde704a184c1d"
+    }
+  ],
+  "xenoNativeSourcesDecoded": [
+    {
+      "id": "xeno-reconstructed-20261204-037",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "XENO-BE-037",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "xeno-reconstructed-20261204-038",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "id": "XENO-BE-038",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "id": "xeno-reconstructed-20261204-039",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "id": "XENO-BE-039",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "id": "xeno-reconstructed-20261204-040",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "XENO-BE-040",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "xeno-reconstructed-20261204-041",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "XENO-BE-041",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "xeno-reconstructed-20261204-045",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "XENO-BE-045",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "xeno-reconstructed-20261204-044",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "XENO-BE-044",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "xeno-reconstructed-20261204-059",
+      "width": 1671,
+      "height": 941
+    },
+    {
+      "id": "XENO-BE-059",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "XENO-BE-095",
+      "width": 1671,
+      "height": 941
+    }
+  ],
+  "legacyReferenceUrls": [
+    {
+      "href": "https://www.ravincentworkshop.com/predator-badlands/",
+      "text": "https://www.ravincentworkshop.com/predator-badlands/"
+    },
+    {
+      "href": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1776641658490-WAECB95LV0CJVP143UOV/4.jpeg",
+      "text": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1776641658490-WAECB95LV0CJVP143UOV/4.jpeg"
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "scope": "Actual source library component and native image bytes in an isolated browser harness; native compositing snapshots for visual review. Full game navigation and artistic 1:1 certification are outside this check."
+}

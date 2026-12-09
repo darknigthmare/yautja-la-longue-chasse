@@ -1,0 +1,272 @@
+{
+  "id": "golden-angel-smart-disc-neca",
+  "label": "Golden Angel — Smart Disc ouvert (NECA Ultimate)",
+  "family": "smart-disc",
+  "character": "Golden Angel",
+  "binding": "smart-disc",
+  "source": "production/modular-weapons-20261207/generated/golden-angel-smart-disc-neca.png",
+  "referenceIds": [
+    "golden-034",
+    "golden-035"
+  ],
+  "sourceUrls": [
+    "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/",
+    "https://www.toyark.com/2019/01/30/elder-predator-the-golden-angel-ultimate-figure-by-neca-exclusive-1st-look-photo-shoot-330751",
+    "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-034.jpg",
+    "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-035.jpg"
+  ],
+  "pivot": {
+    "x": 769,
+    "y": 507
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 85,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "sourceView": "reference-derived-open-broad-face-projection",
+  "hiddenSurfaceStatus": "reverse-face-and-ring-occlusions-not-validated; open and closed accessory sculpts do not establish continuous kinematics",
+  "note": "Disque ouvert de NECA Ultimate Elder The Golden Angel, édition livrée en 2019. Le master V2 conserve quatre ouvertures du moyeu et les ajours des deux demi-couronnes. Trois pièces natives fixes : moyeu central et demi-couronnes gauche/droite. Les photos montrent deux accessoires distincts ouverts et fermés ; elles ne prouvent pas un mécanisme continu de coulissement ou de charnière. Aucun repli complet n’est donc simulé. La séparation de l’inspecteur sert à examiner les découpes, sans prétendre révéler des surfaces cachées. Projection et dimensions physiques non certifiées 1:1.",
+  "projectileRotationDegrees": 0,
+  "parts": [
+    {
+      "id": "hub",
+      "label": "Moyeu central ajouré et ponts fixes",
+      "pivot": {
+        "x": 769,
+        "y": 507
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "grip",
+      "z": 3
+    },
+    {
+      "id": "left-half-ring",
+      "label": "Demi-couronne gauche ajourée",
+      "parentId": "hub",
+      "pivot": {
+        "x": 591,
+        "y": 425
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            768,
+            0
+          ],
+          [
+            768,
+            300
+          ],
+          [
+            735,
+            300
+          ],
+          [
+            735,
+            324
+          ],
+          [
+            707,
+            330
+          ],
+          [
+            675,
+            341
+          ],
+          [
+            648,
+            358
+          ],
+          [
+            627,
+            380
+          ],
+          [
+            612,
+            406
+          ],
+          [
+            602,
+            435
+          ],
+          [
+            594,
+            467
+          ],
+          [
+            592,
+            502
+          ],
+          [
+            596,
+            537
+          ],
+          [
+            607,
+            570
+          ],
+          [
+            623,
+            602
+          ],
+          [
+            645,
+            630
+          ],
+          [
+            673,
+            651
+          ],
+          [
+            704,
+            668
+          ],
+          [
+            736,
+            681
+          ],
+          [
+            736,
+            710
+          ],
+          [
+            768,
+            710
+          ],
+          [
+            768,
+            1024
+          ],
+          [
+            0,
+            1024
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "blade",
+      "z": 1
+    },
+    {
+      "id": "right-half-ring",
+      "label": "Demi-couronne droite ajourée",
+      "parentId": "hub",
+      "pivot": {
+        "x": 950,
+        "y": 438
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            768,
+            0
+          ],
+          [
+            1536,
+            0
+          ],
+          [
+            1536,
+            1024
+          ],
+          [
+            768,
+            1024
+          ],
+          [
+            768,
+            710
+          ],
+          [
+            800,
+            710
+          ],
+          [
+            800,
+            681
+          ],
+          [
+            837,
+            669
+          ],
+          [
+            874,
+            644
+          ],
+          [
+            908,
+            611
+          ],
+          [
+            931,
+            572
+          ],
+          [
+            945,
+            531
+          ],
+          [
+            948,
+            487
+          ],
+          [
+            940,
+            443
+          ],
+          [
+            922,
+            401
+          ],
+          [
+            891,
+            366
+          ],
+          [
+            854,
+            342
+          ],
+          [
+            812,
+            329
+          ],
+          [
+            800,
+            327
+          ],
+          [
+            800,
+            300
+          ],
+          [
+            768,
+            300
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "blade",
+      "z": 1
+    }
+  ]
+}

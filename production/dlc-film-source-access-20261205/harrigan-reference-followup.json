@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-05T07:04:44Z",
+  "baselineCommit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+  "subject": "Predator 2 — accessoire de Harrigan",
+  "status": "primary-attribution-found-full-visual-reference-still-unverified",
+  "previousEvidence": [
+    "dlc/RECOVERY_CONTINUATION_20261204.md",
+    "production/recovery-continuation-20261204/manifest.json"
+  ],
+  "sources": [
+    {
+      "publisher": "Propstore",
+      "lot": "1042",
+      "auction": "Los Angeles Spring 2026, catalogue 496",
+      "url": "https://propstoreauction.com/lot-details/index/catalog/496/lot/193091/1042-Lieutenant-Mike-Harrigan-s-Danny-Glover-SFX-Breakaway-Benelli-M1-Super-90-Entry-Shotgun-PREDATOR-2-1990?url=%2Fauctions%2Fcatalog%2Fid%2F496%3Fcat%3D10528%252C13136%252C13292%26items%3D10%26page%3D73",
+      "evidenceType": "primary-auction-description",
+      "findings": [
+        "Accessoire SFX en résine attribué à Mike Harrigan dans Predator 2 et désigné Benelli M1 Super 90 Entry.",
+        "La notice décrit un viseur supérieur, un canon et un tube de magasin raccourcis.",
+        "Un ancien propriétaire a repeint la finition bicolore après la production : cette couleur de présentation ne certifie pas la couleur à l’écran."
+      ],
+      "adequatePropImageInspected": false
+    },
+    {
+      "publisher": "Heritage Auctions",
+      "lot": "2130",
+      "auction": "Profiles in History: Icons & Legends of Hollywood 997049, 2018-06-05",
+      "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/danny-glover-lieutenant-mike-harrigan-sawed-off-shotgun-prop-from-predator-2/a/997049-2130.s",
+      "evidenceType": "primary-auction-description",
+      "findings": [
+        "La notice identifie aussi un accessoire de Harrigan moulé en résine, d’après un Benelli M1 Super 90 Entry.",
+        "Elle mentionne une finition noire et argent, une ouverture d’éjection à droite et un support supérieur dont la lunette est absente."
+      ],
+      "adequatePropImageInspected": false
+    }
+  ],
+  "visualReferenceReview": {
+    "attributionIsNotVisualValidation": true,
+    "samePhysicalPropAcrossAuctionsEstablished": false,
+    "fullSilhouetteAndScreenColorsVerified": false,
+    "newDownloadedReferenceImages": 0,
+    "catalogueUrl": "https://content.propstore.com/auction/emlaus26-1/Catalog/EMLA-US_SPRING26_Catalog_WEB_LO.pdf",
+    "catalogueResult": "Téléchargement de recherche interrompu au-delà de 128 Mio ; aucun PDF conservé ni examiné.",
+    "excludedReferences": [
+      "Logo Propstore : lien Image de l’en-tête, pas la photographie du lot.",
+      "Photographies commerciales de fusils génériques : ne documentent pas cet accessoire de cinéma.",
+      "Photographie de Harrigan tenant l’arme : la poignée et l’arrière restent masqués."
+    ]
+  },
+  "decision": {
+    "newGeneration": false,
+    "newAssetFiles": 0,
+    "replaceExistingSchematic": false,
+    "reason": "L’attribution est mieux documentée, mais aucune nouvelle vue complète vérifiée ne permet encore une reconstruction fidèle."
+  }
+}

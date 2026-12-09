@@ -1,0 +1,410 @@
+{
+  "schema": "yautja.dlc-readers.root-verification.20261205.v2",
+  "recordedAtUtc": "2026-12-05T07:09:50.019970+00:00",
+  "status": "PASS",
+  "historicalWorkingBaseline": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "publicationParent": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+  "publicationTarget": {
+    "pr": 256,
+    "headBranch": "feat/latest-dlc-archive-integration-20261204",
+    "baseBranch": "codex/bible-consolidation-20261203",
+    "stateAtVerification": "draft/open",
+    "publicationReceipt": "The containing commit and PR head establish publication; this file is recorded before ref update."
+  },
+  "concurrentUpdate": {
+    "preservedCommit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+    "scope": "PHG V182 adds ten historical records and one pack; native bytes, status, codex and workflow preserved.",
+    "conflictResolution": "Union of the two gallery files, with no deletion of either lot. Permanent catalogue tests project complete ordered objects on immutable baseline IDs and verify their own lots separately.",
+    "parentCaptureMethod": "Independent SSR load from exact Git source bytes of parent, before adding Harrigan; temporary root, real locked dependencies.",
+    "parentCapture": {
+      "path": "production/dlc-reader-continuation-20261205/catalogue/parent-baseline-94ad9f3.json",
+      "bytes": 229503,
+      "sha256": "d8cfd60db87a254b0f945268b4054923910cade91b37346fc0ea06614e3bc1b5"
+    }
+  },
+  "catalogue": {
+    "historical": {
+      "entries": 3158,
+      "preferred": 2784,
+      "packs": 78,
+      "codex": 3158
+    },
+    "parent": {
+      "entries": 3168,
+      "preferred": 2784,
+      "packs": 79,
+      "codex": 3168
+    },
+    "current": {
+      "entries": 3169,
+      "preferred": 2785,
+      "packs": 80,
+      "codex": 3169
+    },
+    "fullOrderedBaselinesPreserved": [
+      "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+      "94ad9f3acb31019c7f137a23d1da52a05fb186c3"
+    ],
+    "receipt": "production/dlc-reader-continuation-20261205/catalogue/union-verification.json"
+  },
+  "nodeTests": {
+    "passed": 25,
+    "failed": 0,
+    "freshCombinedCatalogueTests": 10,
+    "unchangedReaderTests": 15,
+    "readerCompatibilityReceipt": "production/kok-ursa-reader-20261205/parent-compatibility-94ad9f3.json",
+    "logs": [
+      "production/dlc-reader-continuation-20261205/catalogue/tests-and-lint.txt",
+      "production/kok-ursa-reader-20261205/tests-15.txt"
+    ]
+  },
+  "typeScript": {
+    "command": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit --incremental false",
+    "version": "5.9.3",
+    "exitCode": 0,
+    "stdoutAndStderrBytes": 0,
+    "finishedSession": 97599,
+    "allTrackedTypeScriptFilesPresent": 1575,
+    "configurationChanged": false,
+    "materialization": "Earlier post-parent attempts encountered source files omitted by sparse checkout. All tracked TypeScript files and missing direct imports were restored from the exact parent before the successful final run; no source fix or configuration relaxation."
+  },
+  "eslint": {
+    "status": "PASS",
+    "combinedGalleryAndTests": "production/dlc-reader-continuation-20261205/catalogue/union-verification.json",
+    "unchangedReaderAndQa": "production/kok-ursa-reader-20261205/manifest.json",
+    "galleryQa": "Final script exit 0 reported by pending_art"
+  },
+  "browser": {
+    "passedChecks": 54,
+    "freshGalleryChecks": 28,
+    "unchangedReaderChecks": 26,
+    "readerCompatibility": {
+      "path": "production/kok-ursa-reader-20261205/parent-compatibility-94ad9f3.json",
+      "bytes": 128646,
+      "sha256": "601692bb6869deabc77e69aaad45e431022bce495269470f22b419e23e4ce83d"
+    },
+    "jsErrors": 0,
+    "httpErrors": 0,
+    "screenshots": 24,
+    "distinctScreenshotHashes": 23,
+    "reports": [
+      {
+        "report": "production/harrigan-portrait-recovery-20261205/browser/report.json",
+        "checks": 28,
+        "screenshots": 13,
+        "version": "153.0.8010.0"
+      },
+      {
+        "report": "production/kok-ursa-reader-20261205/browser/report.json",
+        "checks": 17,
+        "screenshots": 5,
+        "version": "153.0.8010.0"
+      },
+      {
+        "report": "production/kok-ursa-reader-20261205/predator2-browser/report.json",
+        "checks": 9,
+        "screenshots": 6,
+        "version": "153.0.8010.0"
+      }
+    ],
+    "rootVisuallyInspected": [
+      "production/kok-ursa-reader-20261205/browser/ursa-profile-desktop.png",
+      "production/kok-ursa-reader-20261205/browser/ursa-gallery-320.png",
+      "production/kok-ursa-reader-20261205/browser/ursa-invalid-png-fallback.png",
+      "production/kok-ursa-reader-20261205/predator2-browser/harrigan-codex-desktop.png",
+      "production/kok-ursa-reader-20261205/predator2-browser/harrigan-codex-320.png",
+      "production/harrigan-portrait-recovery-20261205/browser/desktop-harrigan-image.png",
+      "production/harrigan-portrait-recovery-20261205/browser/mobile-320-harrigan-image.png",
+      "production/harrigan-portrait-recovery-20261205/browser/mobile-390-harrigan-reference-links.png",
+      "production/harrigan-portrait-recovery-20261205/browser/desktop-v182-historical-pack.png"
+    ],
+    "galleryReview": {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/visual-review.json",
+      "bytes": 15851,
+      "sha256": "a86baa814511133a900617b34b98749393f17637319978d37b6368d1aaeaa566"
+    },
+    "environmentRepair": "First post-parent gallery attempt encountered native files omitted by sparse checkout. Exact parent bytes were rematerialized; the final run passes without application or image changes."
+  },
+  "proofBinding": [
+    {
+      "path": "production/dlc-reader-continuation-20261205/catalogue/union-verification.json",
+      "bytes": 7715,
+      "sha256": "f86188f35d1cf070856b0017e25a37d77225446521e6211e1f689a0978ae2125",
+      "matchingExecutedInputHashes": 10
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/report.json",
+      "bytes": 29013,
+      "sha256": "5add88205b91a57054a1a2c0b33d391fdc95119d8272ef390a5814813007d41d",
+      "matchingExecutedInputHashes": 45
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/browser/report.json",
+      "bytes": 45606,
+      "sha256": "f153be367d328b0c6f400c3a5d8c2dcd4c5d167950eb051921350e7aa323b981",
+      "matchingExecutedInputHashes": 17
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/predator2-browser/report.json",
+      "bytes": 13348,
+      "sha256": "570f8864162b010de969daa298f0125ed9af0f484ee9f4b449b599fd499bef47",
+      "matchingExecutedInputHashes": 12
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/manifest.json",
+      "bytes": 14810,
+      "sha256": "d988254ea5f78593cab33c2890dfd94da8d240b8cb892dc2de39817b2481e8bc",
+      "matchingReaderInputHashes": 8,
+      "matchingEvidenceHashes": 22
+    }
+  ],
+  "historicalEvidence": {
+    "harriganInitialReceipt": "production/harrigan-portrait-recovery-20261205/validation.json",
+    "scope": "Retained c452 initial test run, before the concurrent V182 update. Current combined application input hashes and counts are in union-verification.json and the final gallery report."
+  },
+  "nativeBytes": {
+    "sourceAndPublicCopiesEqual": true,
+    "newPortraits": 1,
+    "newFilmReferences": 1,
+    "pixelTransforms": [],
+    "researchImagesCopiedUnchanged": 5
+  },
+  "preservation": {
+    "nativeDlcSourceEdits": 0,
+    "previousArtEdits": 0,
+    "upstreamCodexPreservedExactly": true,
+    "dependencyOrBuildConfigEdits": 0,
+    "diffCheckExitCode": 0
+  },
+  "producerAudit": {
+    "source": "production/dlc-reader-continuation-20261205/producer-audit/REPORT.md",
+    "selectedFilmMembersMatched": 446,
+    "selectedFilmMemberMismatches": 0,
+    "scope": "Eight pinned producer PRs against c452; excludes expanded PIT catalogue and separate variant work."
+  },
+  "limits": [
+    "Portrait candidates remain without human artistic approval or 1:1 certification.",
+    "No complete body, shotgun, new animation, rig or combat integration added.",
+    "Gallery uses the real production component in an isolated launcher; full application navigation and campaign completion are not inferred.",
+    "No production build, desktop package, merge or deployment asserted by this verification."
+  ],
+  "screenshots": [
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/desktop-harrigan-shortcut.png",
+      "bytes": 193046,
+      "sha256": "8565acc75270171e1011d45aa0b9b8ea733ddf090ea75f08fb8e83cc1d9f32dd"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/desktop-harrigan-image.png",
+      "bytes": 494375,
+      "sha256": "a7b2074f8439e3b00dfe805ddab1e6febdbe7389de62378cdf309f2b99c14d2e"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/desktop-harrigan-details.png",
+      "bytes": 494375,
+      "sha256": "a7b2074f8439e3b00dfe805ddab1e6febdbe7389de62378cdf309f2b99c14d2e"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/desktop-harrigan-reference.png",
+      "bytes": 599674,
+      "sha256": "d42f3b7b86e9bc85ab2fd95268b5eae0458de119c91be9b7b63f78ad1c409166"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/desktop-v182-historical-pack.png",
+      "bytes": 208543,
+      "sha256": "8aaadba817b83cbb3ef80e1dc86ab019a1bf868d426983d1b31adb974d4ed1d5"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-320-harrigan-image.png",
+      "bytes": 100460,
+      "sha256": "9d465ec030941eb7fa4da6bc902622b17b63894745b4a874409a2d19c513962a"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-320-harrigan-details.png",
+      "bytes": 102446,
+      "sha256": "621e569f0cf9cce64cc5a8233de86aedc1025054309b5a0d7bd71b65ade664e0"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-320-harrigan-reference.png",
+      "bytes": 74888,
+      "sha256": "043f654609f360f58df776be31ed546955e793bcfcc72f62180c5115f0299227"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-320-harrigan-reference-links.png",
+      "bytes": 67812,
+      "sha256": "72fc1996bc510a343fc818c26e713a1cf7bcf380769016f23cfc8728a8ea356f"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-390-harrigan-image.png",
+      "bytes": 129808,
+      "sha256": "387c890a8c3111df2db6b4abdf4c391853ecc0e1555bb1c5c15cc103d20c3495"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-390-harrigan-details.png",
+      "bytes": 131969,
+      "sha256": "1329362e16d73e0f91ea366291d9069184a1b9725c9db9818ddbe39a54a3f41c"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-390-harrigan-reference.png",
+      "bytes": 108779,
+      "sha256": "186b7589881f7845ce6386f6b8ee8d32713c6abb8f54023e3fcd7eaa93c38acb"
+    },
+    {
+      "path": "production/harrigan-portrait-recovery-20261205/browser/mobile-390-harrigan-reference-links.png",
+      "bytes": 106622,
+      "sha256": "21926fc12f3aef62e63e4faad18bf6278553f7aa63b96b574b2dd5bfdfbf0363"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/browser/ursa-profile-desktop.png",
+      "bytes": 275776,
+      "sha256": "271f86ee9398336b378c4e6af21e9dfcc135d5b6318f9a3d8879b504f5379384"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/browser/ursa-gallery-desktop.png",
+      "bytes": 397477,
+      "sha256": "4a62773b44110d124dc3b3952b4045bbdb29503cbd64418f9ab0f9b4cffe97d8"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/browser/ursa-gallery-390.png",
+      "bytes": 110375,
+      "sha256": "8401d7ae265ede6be0e8556f1f266b3f70bef5989faa7eebdd31a34dabeb2e0f"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/browser/ursa-gallery-320.png",
+      "bytes": 78826,
+      "sha256": "44ecfd9279ffd2d23a50f3a58aa562ce47f7c08581b01eb848a3589b9c675e9b"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/browser/ursa-invalid-png-fallback.png",
+      "bytes": 200476,
+      "sha256": "f369ac30d47ba6adec8c3845ca11a5cfbcb6b524df462ef127cd23fad9e54016"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/predator2-browser/predator2-native-weapon-card.png",
+      "bytes": 60730,
+      "sha256": "506b41cd295a33696f0eb0e89136af8406a0b296b65257912cfefd2fa3793678"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/predator2-browser/harrigan-codex-desktop.png",
+      "bytes": 405217,
+      "sha256": "2de7dd1b0ca44160a962a678be9f88611d1d9fa8171cab074dee43219c476108"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/predator2-browser/harrigan-codex-390.png",
+      "bytes": 133002,
+      "sha256": "fabd8fcd058b6b402f89ee013d8159ab92fc43f2fb310efe30ead8f0e17f4475"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/predator2-browser/harrigan-codex-sources-390.png",
+      "bytes": 134458,
+      "sha256": "e1f57443d63ba71b300d213aa4e9c445055e21e40fba232544e964e38ba64d1f"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/predator2-browser/harrigan-codex-320.png",
+      "bytes": 101907,
+      "sha256": "f43468dac9a69a9cb0239c8e14e2f40f9744bf280ebd647430592f429b895e68"
+    },
+    {
+      "path": "production/kok-ursa-reader-20261205/predator2-browser/harrigan-codex-sources-320.png",
+      "bytes": 92855,
+      "sha256": "408f0607da325c7ea32886d2d20b028ca076bc34d0021b267c0b0335df7cc31a"
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "production/dlc-reader-continuation-20261205/producer-audit/README.md",
+      "bytes": 2025,
+      "sha256": "c85a8e5027f6ac0070919bd57bebd74695ac3b56c6b6a5b7be880b03520e19e9"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/producer-audit/REPORT.md",
+      "bytes": 9818,
+      "sha256": "1bd12c558b3a010c0ba4208b5a991a1fd4720ef87366fe3061ad03608ba3eae9"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/producer-audit/branch-heads.json",
+      "bytes": 4101,
+      "sha256": "a35a4f92daa816f29ae5d9eedadeae0b09ecf74a7e38188ed2cf116b3e834b1e"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/producer-audit/comparisons.json",
+      "bytes": 47854,
+      "sha256": "40fb704338794ceee10e37f51e653df94ab43270f66b0e3a3767c7b3ff751849"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/producer-audit/film-members.json",
+      "bytes": 77779,
+      "sha256": "226beeb4dc6e284134d2dddc1dba92681907d161ce7b6db8041041736f030344"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/producer-audit/reader-wiring.json",
+      "bytes": 3835,
+      "sha256": "952d7243b5a85963927f7d269efc9f816b010503c111d75d80c227d4197da95e"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/ART_LACUNA_FINDINGS.md",
+      "bytes": 9896,
+      "sha256": "d0d77ce3113f3bc6e7efc601846533b85e5dc35185eade6c057d9dea8147d939"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/README.md",
+      "bytes": 943,
+      "sha256": "caade7609fe76b4e801e8143d748021d3761c9597e46de43c2d9fc418020f951"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/archive-njohrr-auvent.png",
+      "bytes": 1181761,
+      "sha256": "d8c31f5716143ef9047b2c45deff33363a7007ebd6c2dc6d32d94c778068e66e"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/film-harrigan-shotgun.jpeg",
+      "bytes": 422210,
+      "sha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/ravincent-wy-1887.jpeg",
+      "bytes": 794844,
+      "sha256": "06c55b82e70bf1ac789985ca87bae0c07e1571c5273b8f00b27d9dc6fda15df8"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/ravincent-wy-23.jpeg",
+      "bytes": 703501,
+      "sha256": "8c248da3bdf7187accc8946387bf37d86d8bd23abe3175442280df3dadf17841"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/ravincent-wy-4.jpeg",
+      "bytes": 471794,
+      "sha256": "dca7aa6237b85adf5bf9b13eed4161578d31b8a5d7a9292a0660a0f6622760f4"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/research-manifest.json",
+      "bytes": 4409,
+      "sha256": "61d9c362d2e57cd302a58ee56fda5b1d476d21250a2fda95287aea42ae8828ac"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/reference-audit/wy-existing-map.json",
+      "bytes": 12167,
+      "sha256": "3a81d1b9575e8b8118c20a38139ed9693001ad820b5089a5addbd9aad4ce14a2"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/catalogue/README.md",
+      "bytes": 3286,
+      "sha256": "9b7f806f532b6f7b31019213bef954d872c6ddf3b0abdd475223b0ef5929077d"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/catalogue/parent-baseline-94ad9f3.json",
+      "bytes": 229503,
+      "sha256": "d8cfd60db87a254b0f945268b4054923910cade91b37346fc0ea06614e3bc1b5"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/catalogue/tests-and-lint.txt",
+      "bytes": 1840,
+      "sha256": "9ed4c0bdd6d03384315c23f37fed9c4f5b98aca5482f7d53d52885b04bdd98da"
+    },
+    {
+      "path": "production/dlc-reader-continuation-20261205/catalogue/union-verification.json",
+      "bytes": 7715,
+      "sha256": "f86188f35d1cf070856b0017e25a37d77225446521e6211e1f689a0978ae2125"
+    }
+  ]
+}

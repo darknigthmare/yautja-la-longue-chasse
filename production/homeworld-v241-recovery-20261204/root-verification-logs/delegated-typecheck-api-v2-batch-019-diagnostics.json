@@ -1,0 +1,178 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2672,
+  "nextIndex": 2698,
+  "completedFiles": [
+    {
+      "index": 2672,
+      "path": "app/game/MainMenuBonusModesV81.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2673,
+      "path": "app/game/WarNarrativeR2M035.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2674,
+      "path": "app/game/ClanWarCanyonM037.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2675,
+      "path": "app/game/WarConquestR2M037Panel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2676,
+      "path": "app/game/ClanWarCommandOverlay.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2677,
+      "path": "app/game/ClanWarConsoleArt.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2678,
+      "path": "app/game/ClanWarExerciseV6.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2679,
+      "path": "app/game/ClanWarMedicalV92.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2680,
+      "path": "app/game/ClanWarStructureSprite.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2681,
+      "path": "app/game/ClanWarWorksV6.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2682,
+      "path": "app/game/ClanWarSpecializedV107.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2683,
+      "path": "app/game/ClanWarW3S14ReceiptDossier.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2684,
+      "path": "app/game/ClanSupplyRouteV109.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2685,
+      "path": "app/game/ClanWarAssaultSignal.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2686,
+      "path": "app/game/ClanWarFieldSprite.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2687,
+      "path": "app/game/ClanWarRtsGroupOrders.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2688,
+      "path": "app/game/ClanWarOuterBriefingV115.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2689,
+      "path": "app/game/ClanWarUnitSprite.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2690,
+      "path": "app/game/ClanWarFieldShortcuts.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2691,
+      "path": "app/game/ClanWarHeroActionV116.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2692,
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2693,
+      "path": "app/game/ClanWarMissionDossiersV117.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2694,
+      "path": "app/game/ClanWarVariantAtlasV120.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2695,
+      "path": "app/game/EarthPlanetMapV126.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2696,
+      "path": "app/game/ClanWarMultiplayerPracticeV127.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2697,
+      "path": "app/game/ClanWarGeoAiV126.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 20.548281190999997,
+  "finalMemoryKiB": {
+    "rss": 1742344,
+    "heapTotal": 1615336,
+    "heapUsed": 1587740,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 40770076,
+    "systemCPUTime": 2108735,
+    "maxRSS": 1742344,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 557139,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 24,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20800,
+    "involuntaryContextSwitches": 2282
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "headAtStart": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+  "newModels": [
+    "viking-battle-axe-phg",
+    "valkyrie-norse-hammer-phg"
+  ],
+  "models": 40,
+  "nativeImages": 59,
+  "boundVisuals": 50,
+  "auxiliaryAssets": 9,
+  "totalNativeBytes": 63116662,
+  "functionalWeaponFamily": "heavy-melee",
+  "gameplayStatisticsChanged": false,
+  "legacyDefaultChanged": false,
+  "nativePixelEdits": false,
+  "humanArtValidated": false,
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "assetsPreservation": {
+    "previousCount": 57,
+    "currentCount": 59,
+    "added": [
+      "valkyrie-norse-hammer-phg",
+      "viking-battle-axe-phg"
+    ],
+    "removed": [],
+    "changedHistorical": []
+  },
+  "entriesPreservation": {
+    "previousCount": 38,
+    "currentCount": 40,
+    "added": [
+      "valkyrie-norse-hammer-phg",
+      "viking-battle-axe-phg"
+    ],
+    "removed": [],
+    "changedHistorical": []
+  },
+  "nativeSourceCopies": [
+    {
+      "id": "viking-battle-axe-phg",
+      "bytes": 684910,
+      "sha256": "1fa144ae51363f4071764bfcbd76daa43bdb00e5f15974ab15a2c4835d275778",
+      "gitBlobSha": "0da8c7b02f024f0ad0e7d23af51a44cc58a199f2"
+    },
+    {
+      "id": "valkyrie-norse-hammer-phg",
+      "bytes": 1496020,
+      "sha256": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941",
+      "gitBlobSha": "fa3b631ded084776851b4f1265786df5224b4749"
+    }
+  ],
+  "runtimeCalibration": [
+    {
+      "id": "valkyrie-norse-hammer-phg",
+      "pivot": {
+        "x": 514,
+        "y": 1105
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      }
+    },
+    {
+      "id": "viking-battle-axe-phg",
+      "pivot": {
+        "x": 482,
+        "y": 1030
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      }
+    }
+  ]
+}

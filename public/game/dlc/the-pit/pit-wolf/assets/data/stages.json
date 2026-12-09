@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "collecteur",
+    "name": "Collecteur de Gunnison",
+    "setting": "Égouts de Gunnison ; collecteur recomposé pour le duel.",
+    "visualTheme": "Béton courbe mouillé, eau noire au fond, lampes de maintenance froides ; coursive de combat sèche.",
+    "landmarks": [
+      "Grande conduite circulaire",
+      "Grille rouillée",
+      "Traces d’acide uniquement visuelles",
+      "Échelle dans le fond inaccessible"
+    ],
+    "canonicalStatus": "Cadre du film adapté ; topographie originale.",
+    "palette": {
+      "sky": "#0f2023",
+      "ground": "#354445",
+      "accent": "#74bbc0"
+    },
+    "id": "arena-dlc-wolf-01",
+    "sector": 0
+  },
+  {
+    "slug": "vannes",
+    "name": "Chambre des vannes",
+    "setting": "Pièce de maintenance contiguë au collecteur.",
+    "visualTheme": "Volants de vannes rouges, tuyaux lourds, drains et éclairage de secours ; même niveau de coursive.",
+    "landmarks": [
+      "Deux volants rouges",
+      "Pompe industrielle basse",
+      "Trappe commune au collecteur",
+      "Éclaboussures derrière le garde-corps"
+    ],
+    "canonicalStatus": "Pièce originale liée aux égouts, sans provenance de plan cinématographique revendiquée.",
+    "palette": {
+      "sky": "#131d21",
+      "ground": "#3c4546",
+      "accent": "#ca694e"
+    },
+    "id": "arena-dlc-wolf-02",
+    "sector": 1
+  }
+]

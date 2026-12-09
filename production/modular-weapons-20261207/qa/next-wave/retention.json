@@ -1,0 +1,2041 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "status": "PASS",
+  "baseCommit": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+  "previousModularCommit": "800386bbff5a3b7ff09f805e8b52ba1d7b0dae35",
+  "baseEntries": {
+    "count": 166,
+    "missing": [],
+    "changed": []
+  },
+  "baseAssets": {
+    "count": 185,
+    "missing": [],
+    "changed": []
+  },
+  "baseNativePNGs": [
+    {
+      "id": "ahab-engineer-gun",
+      "path": "public/assets/produced-arsenal/ahab-engineer-gun.png",
+      "gitBlobSha": "890b7bd73a3ea7a5747a689100050ac684cd2811"
+    },
+    {
+      "id": "ahab-spear-r2",
+      "path": "public/assets/produced-arsenal/ahab-spear-r2.png",
+      "gitBlobSha": "57bc2817b724db7977bb5272066e5512d98da7cd"
+    },
+    {
+      "id": "ahab-wrist-blades-neca",
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "gitBlobSha": "b653b97f526a5ff02cfdb326a7c5b0f30c51f6d7"
+    },
+    {
+      "id": "alpha-bone-shuriken",
+      "path": "public/assets/produced-arsenal/alpha-bone-shuriken.png",
+      "gitBlobSha": "6b7d0f676e0c219230d80dc934d103d88ffff416"
+    },
+    {
+      "id": "alpha-hook-r3",
+      "path": "public/assets/produced-arsenal/alpha-hook-r3.png",
+      "gitBlobSha": "dc08bf051c8fbe46685221c42242977c45f9392b"
+    },
+    {
+      "id": "alpha-hunting-staff",
+      "path": "public/assets/produced-arsenal/alpha-hunting-staff.png",
+      "gitBlobSha": "d8b78a831013c0cf709da6bc217427a19ae9f9d6"
+    },
+    {
+      "id": "alpha-wrist-blade-long-r3",
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+      "gitBlobSha": "db109168b826d88fab65d1c1adebc126fe305f86"
+    },
+    {
+      "id": "alpha-wrist-blade-short",
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-short.png",
+      "gitBlobSha": "b925c7476ebe3b81f17bc1adc8752d1ee840a7c1"
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "gitBlobSha": "5d6d6fdcc59a710b8642cfacac1672f654fedc9c"
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "path": "public/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "gitBlobSha": "ce6589ee2b8541487aff1220dbe84cf290fa78bd"
+    },
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "path": "public/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "gitBlobSha": "d4ab4e0e95825452d3f8c522d6675a1a02c40248"
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "path": "public/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "gitBlobSha": "6704cdb5da61b6d8e9cf0012f8646d3dfe2fc44d"
+    },
+    {
+      "id": "boar-removable-shoulder-cannon-neca",
+      "path": "public/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
+      "gitBlobSha": "b224aed18ef08d334094ba0c46dd660e0fab77c0"
+    },
+    {
+      "id": "broken-tusk-double-bladed-spear-neca",
+      "path": "public/assets/produced-arsenal/broken-tusk-double-bladed-spear-neca.png",
+      "gitBlobSha": "6e2f3a36ee88de20325e1d3704f54c2e875fc3ac"
+    },
+    {
+      "id": "broken-tusk-rifle-neca",
+      "path": "public/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "gitBlobSha": "783b7f42e4577c9eaff5b8875c221346371c793a"
+    },
+    {
+      "id": "city-combistick-collapsed",
+      "path": "public/assets/produced-arsenal/city-combistick-collapsed.png",
+      "gitBlobSha": "c60792caf3d169d9d4756c1bdf9a8b705edc0a31"
+    },
+    {
+      "id": "city-combistick-extended",
+      "path": "public/assets/produced-arsenal/city-combistick-extended.png",
+      "gitBlobSha": "f549ab2669e0f1699a6af33579eb1a05f691dbdb"
+    },
+    {
+      "id": "city-net-launcher-r2",
+      "path": "public/assets/produced-arsenal/city-net-launcher-r2.png",
+      "gitBlobSha": "75691352656b14668b910fd8bd54021d1af2a9e8"
+    },
+    {
+      "id": "city-plasmacaster-blast-effect",
+      "path": "public/assets/produced-arsenal/city-plasmacaster-blast-effect.png",
+      "gitBlobSha": "61d5a54c719c25a92fa535107cdf3ff57a78ddab"
+    },
+    {
+      "id": "city-smart-disc-front",
+      "path": "public/assets/produced-arsenal/city-smart-disc-front.png",
+      "gitBlobSha": "6fffec617cdf34c04828fda26f0290111b489390"
+    },
+    {
+      "id": "city-wrist-computer-open",
+      "path": "public/assets/produced-arsenal/city-wrist-computer-open.png",
+      "gitBlobSha": "9252e8046e8ad53ece61c939e3ae82c2a7ecdf0e"
+    },
+    {
+      "id": "clan-leader-staff-neca-r2",
+      "path": "public/assets/produced-arsenal/clan-leader-staff-neca-r2.png",
+      "gitBlobSha": "ad4ed9932217f10206efdd7643009d9040cd11c9"
+    },
+    {
+      "id": "dek-razor-grass-whip-coiled-neca",
+      "path": "public/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+      "gitBlobSha": "4b3b5b38171a37fcb3a8463546be7f23d9841f7a"
+    },
+    {
+      "id": "dek-razor-grass-whip-extended-neca",
+      "path": "public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+      "gitBlobSha": "0b5625130800070acf485f80e82394739f303f27"
+    },
+    {
+      "id": "emissary1-rifle-packout-view-neca",
+      "path": "public/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+      "gitBlobSha": "511ee697eb683958f10f68c57fe40cfff14e5189"
+    },
+    {
+      "id": "emissary2-rifle-packout-view-neca",
+      "path": "public/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+      "gitBlobSha": "a3d31eb89569dba0b7b740b3970d707b84271070"
+    },
+    {
+      "id": "exiled-hook-war-club-phg",
+      "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "gitBlobSha": "c61ae48c4f6abfee7729275decdbc38f906a0e68"
+    },
+    {
+      "id": "feral-backpack-camo-r2",
+      "path": "public/assets/produced-arsenal/feral-backpack-camo-r2.png",
+      "gitBlobSha": "2734ccb074e0e54bed105da955564df7071c9485"
+    },
+    {
+      "id": "feral-camo-medical-device",
+      "path": "public/assets/produced-arsenal/feral-camo-medical-device.png",
+      "gitBlobSha": "77fafcc0d0470843200fc477ff041d8b98d93e31"
+    },
+    {
+      "id": "feral-combistick-blade-half-neca",
+      "path": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+      "gitBlobSha": "32183dd4645d4819fb116f31ceaa3c60e5a0bfb6"
+    },
+    {
+      "id": "feral-combistick-collapsed",
+      "path": "public/assets/produced-arsenal/feral-combistick-collapsed.png",
+      "gitBlobSha": "2d863e388814da19acfcf15a37cbb9fff5e92ad3"
+    },
+    {
+      "id": "feral-shield-cuff-folded",
+      "path": "public/assets/produced-arsenal/feral-shield-cuff-folded.png",
+      "gitBlobSha": "bd229eeaece9db49acb2ee3000193c20fa4624ec"
+    },
+    {
+      "id": "feral-shield-deployed",
+      "path": "public/assets/produced-arsenal/feral-shield-deployed.png",
+      "gitBlobSha": "85882c8d8c23a6242f6874fdb327c4baba641dee"
+    },
+    {
+      "id": "feral-spear-gun-neca-r2",
+      "path": "public/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+      "gitBlobSha": "5cb663f57d66d823073d09eb5d33b310b9397fac"
+    },
+    {
+      "id": "fugitive-lab-rifle-neca",
+      "path": "public/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+      "gitBlobSha": "a1c13624d3e2dcf4f38a1c53926555aa88fe1c89"
+    },
+    {
+      "id": "fugitive-lab-shuriken-neca",
+      "path": "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+      "gitBlobSha": "b4dcc17ed282ef6b0384eb892e3b4ff4c73f8957"
+    },
+    {
+      "id": "golden-angel-back-scabbard",
+      "path": "public/assets/produced-arsenal/golden-angel-back-scabbard.png",
+      "gitBlobSha": "ab40e1d3973384a92aaef26b432f98bdf18d1e7e"
+    },
+    {
+      "id": "golden-angel-sword-r2",
+      "path": "public/assets/produced-arsenal/golden-angel-sword-r2.png",
+      "gitBlobSha": "d7d5fc335703a171a034d8c9256f92439cfbf56d"
+    },
+    {
+      "id": "hornhead-back-sheath-neca",
+      "path": "public/assets/produced-arsenal/hornhead-back-sheath-neca.png",
+      "gitBlobSha": "153d13a2476110f02f2acb33b97cbc79e6abb028"
+    },
+    {
+      "id": "hornhead-champion-sword-neca",
+      "path": "public/assets/produced-arsenal/hornhead-champion-sword-neca.png",
+      "gitBlobSha": "166a6066ad755aa7cdfe637ee3195de1febae1ae"
+    },
+    {
+      "id": "jungle-plasmacaster-barrel",
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "gitBlobSha": "7d4388f3299f1afd4af53f90c7095f29ed3b2169"
+    },
+    {
+      "id": "jungle-plasmacaster-blast",
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+      "gitBlobSha": "2ff0a6eac86d9602a0a929b19cf988fb209918c5"
+    },
+    {
+      "id": "jungle-plasmacaster-support",
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-support.png",
+      "gitBlobSha": "a38229729acd58db19cfb5df55dc9ba885c4e2ae"
+    },
+    {
+      "id": "jungle-wrist-computer-closed-r2",
+      "path": "public/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+      "gitBlobSha": "a31d1d9f6794b0bb020337825b8452ff59d351cc"
+    },
+    {
+      "id": "jungle-wrist-computer-open-r2",
+      "path": "public/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+      "gitBlobSha": "7a64ef7c9577050a11109d66c73e4ba61b469655"
+    },
+    {
+      "id": "kwei-yautja-sword-collapsed-neca",
+      "path": "public/assets/produced-arsenal/kwei-yautja-sword-collapsed-neca.png",
+      "gitBlobSha": "6134312041db91aec9b59d16ff7d0458757c9cd6"
+    },
+    {
+      "id": "kwei-yautja-sword-extended-neca",
+      "path": "public/assets/produced-arsenal/kwei-yautja-sword-extended-neca.png",
+      "gitBlobSha": "ee3769c008c4110f699d1555d2462f1ca15b819d"
+    },
+    {
+      "id": "lasershot-detachable-claw-neca",
+      "path": "public/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+      "gitBlobSha": "924da511084d377d6f9e81905a59502c1682f263"
+    },
+    {
+      "id": "lasershot-grappling-hook-neca-r2",
+      "path": "public/assets/produced-arsenal/lasershot-grappling-hook-neca-r2.png",
+      "gitBlobSha": "cbd2705727c2757db0ec6c94cdbfa889bee0cb39"
+    },
+    {
+      "id": "net-gun-phg",
+      "path": "public/assets/produced-arsenal/net-gun-phg.png",
+      "gitBlobSha": "3a7b8c86481f3a195988d4d1f6076678d04b1ede"
+    },
+    {
+      "id": "samurai-katana-neca",
+      "path": "public/assets/produced-arsenal/samurai-katana-neca.png",
+      "gitBlobSha": "d717b2771a80485120d50b8a6a021fd1ad80adff"
+    },
+    {
+      "id": "scarface-maul",
+      "path": "public/assets/produced-arsenal/scarface-maul.png",
+      "gitBlobSha": "916971e28fccee9f417fc2a58c517e047e1a96b2"
+    },
+    {
+      "id": "scarface-spear-gun-r2",
+      "path": "public/assets/produced-arsenal/scarface-spear-gun-r2.png",
+      "gitBlobSha": "28e016a3436679ddc3bcb0c9a903ed9d0fecdd57"
+    },
+    {
+      "id": "shaman-ritual-staff-neca-r2",
+      "path": "public/assets/produced-arsenal/shaman-ritual-staff-neca-r2.png",
+      "gitBlobSha": "a9ab1a20970fe4238b7fb3041cba96673765f66d"
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "path": "public/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "gitBlobSha": "7ff7cba3e02cac6f546ef6f69ad5ad5adf611e74"
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "path": "public/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "gitBlobSha": "0573193e4ca7f6bf84db10caa18b4c990d3b0a8f"
+    },
+    {
+      "id": "snake-double-bladed-scythe-neca",
+      "path": "public/assets/produced-arsenal/snake-double-bladed-scythe-neca.png",
+      "gitBlobSha": "6f01056505110944201c5d9b3837db191d5069f2"
+    },
+    {
+      "id": "stone-heart-extended-blade-a-neca",
+      "path": "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+      "gitBlobSha": "18501446e31e606b2d63479d70cbd22c05526d73"
+    },
+    {
+      "id": "valkyrie-norse-hammer-phg",
+      "path": "public/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+      "gitBlobSha": "fa3b631ded084776851b4f1265786df5224b4749"
+    },
+    {
+      "id": "viking-battle-axe-phg",
+      "path": "public/assets/produced-arsenal/viking-battle-axe-phg.png",
+      "gitBlobSha": "0da8c7b02f024f0ad0e7d23af51a44cc58a199f2"
+    },
+    {
+      "id": "warrior-battle-axe-neca",
+      "path": "public/assets/produced-arsenal/warrior-battle-axe-neca.png",
+      "gitBlobSha": "bc7c173c54ed6b753b009d307551cb711dc73006"
+    },
+    {
+      "id": "warrior-flail-neca-r2",
+      "path": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "gitBlobSha": "30f48d1853390844b5e7eb5b2560b9a85fce6a59"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "gitBlobSha": "a19c0cf1f0d7c1cc7da0119f84e779ac4255c010"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "gitBlobSha": "6f96869576ed97a22df8221de09e852df9955934"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+      "gitBlobSha": "20ee3eec87dc70e69aba416ba56a86bc60fe3058"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "gitBlobSha": "1dfe486fe6066ddb4775ae5c1a827d0ec8ef8e3a"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-1.png",
+      "gitBlobSha": "e0bd4c8de6271d5fd9d11e9c28d3dab581c2dc01"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png",
+      "gitBlobSha": "6be5801c8ac249186210168e4dee35559bda1649"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-3",
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png",
+      "gitBlobSha": "0d6d6c37a4485bdd6ef38b75cd4409a5260a310f"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-1.png",
+      "gitBlobSha": "22ee768a7a2f5f21f2506c994dcdd8c2608bb033"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+      "gitBlobSha": "35f7d8480de6dfad9f90f66b72fb468802892ddb"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-3",
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+      "gitBlobSha": "616264278fd9c18c242e7fa315294a65acc4aa11"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png",
+      "gitBlobSha": "018aea66587be3caba6b975fc2e7d25654343a23"
+    },
+    {
+      "id": "user-ref06-dual-red-discs-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png",
+      "gitBlobSha": "48a16423e750e493126cb719867a43f55fcdc0cc"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref06-polearm-partner-weapon-1.png",
+      "gitBlobSha": "dfab2db2560ea92dc8a907c5c7dbbdf36c91b113"
+    },
+    {
+      "id": "user-ref06-polearm-partner-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref06-polearm-partner-weapon-2.png",
+      "gitBlobSha": "23af312c73285154d4108ac0d2f54d70bec31b4c"
+    },
+    {
+      "id": "user-ref07-blue-dreads-polearm-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref07-blue-dreads-polearm-weapon-1.png",
+      "gitBlobSha": "6661f17af1bbfe8a3e4f237077c200e806c84cfd"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-1.png",
+      "gitBlobSha": "c873af65f3d3b4cfb5d7e3a427f957f30e2cf63f"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+      "gitBlobSha": "db5ebd7037a3769fc94cb385317685d3b5c0d9db"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-1.png",
+      "gitBlobSha": "e46cc82a8a2f467963596f90cb2bc1397eeb1d57"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+      "gitBlobSha": "3ea5e3ab507ecaa8b45781d1ff768ae8c455c629"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-3",
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+      "gitBlobSha": "70b76efba7ec19a02b3c56f1246133ec36ae2ab3"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-4",
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+      "gitBlobSha": "97a78fbc57c5059b12eb1c0763a1b6f3ddd2b793"
+    },
+    {
+      "id": "user-ref10-heavy-cannon-statue-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref10-heavy-cannon-statue-weapon-1.png",
+      "gitBlobSha": "9407ef9b4094c06a55a28ce0a2a7976c67a4f688"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png",
+      "gitBlobSha": "8be374dd471bc42629fb0d55fc045906eda29bb2"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-2.png",
+      "gitBlobSha": "95662b972263faae845350dd7032ebcef283f050"
+    },
+    {
+      "id": "user-ref11-silver-reference-sheet-weapon-3",
+      "path": "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-3.png",
+      "gitBlobSha": "886cf4a54a4c199a589f9723686f061c4bda5790"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+      "gitBlobSha": "76cf841f653c47e2578e860ba5945899aed02099"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+      "gitBlobSha": "3c2c4c57147c8676f75213bf1f9503b458d1976a"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "gitBlobSha": "97adcc779c1859e3c057ee95e1240a82a98ecb1f"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+      "gitBlobSha": "6d68a44829ceb99c7a9814dec5766b0a2f65d8e3"
+    },
+    {
+      "id": "user-ref13-silhouette-b-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png",
+      "gitBlobSha": "c2ece7b1807a40dbf563e8d275c10cfefde88df7"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+      "gitBlobSha": "cb73354948ea391c8ef1eb45b2e98eca4d5990b6"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+      "gitBlobSha": "a8d588b908cc0c98546e92528ea8a2c8d563602b"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-3",
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+      "gitBlobSha": "b070d89e9db834244e6bbf5203a251cfefe47821"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-1.png",
+      "gitBlobSha": "545e0de95c5b7d93e473c087e8d635a4db04ee3e"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png",
+      "gitBlobSha": "96699f3720a25491fd23d76a553d70a689092a89"
+    },
+    {
+      "id": "user-ref13-silhouette-f-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-f-weapon-1.png",
+      "gitBlobSha": "aa4df5f8f4bf71c8289c8a25bc701b21f730cbaa"
+    },
+    {
+      "id": "user-ref15-dark-maroon-blade-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref15-dark-maroon-blade-weapon-1.png",
+      "gitBlobSha": "f9850b6dfc38ca2905e10be1ad6030b1696f7cf0"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref16-phantom-weapon-1.png",
+      "gitBlobSha": "17419e8f728d0704169fac4d8965559f7b5f5ee7"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref16-phantom-weapon-2.png",
+      "gitBlobSha": "f515aebcf9753a55dc96c25d47adce75a0b6e70a"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-1.png",
+      "gitBlobSha": "83f779cb323f12f19a0addf2c3549dc931724b47"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-2.png",
+      "gitBlobSha": "665641864d238d812723b70f2016145402e558c2"
+    },
+    {
+      "id": "user-ref19-ancient-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+      "gitBlobSha": "e2914cfbc55fc7203105c9052cd63bd8293d51cc"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref19-blooded-weapon-1.png",
+      "gitBlobSha": "70251b06c386c36f039eacceef7ceb60dea278ee"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref19-blooded-weapon-2.png",
+      "gitBlobSha": "7a1be49e727883c49806a838393d6630d1dd2c4e"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref19-clan-leader-weapon-1.png",
+      "gitBlobSha": "d98d80223bdf0d1cc9e60c9104b6b99d90dddf67"
+    },
+    {
+      "id": "user-ref19-clan-leader-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref19-clan-leader-weapon-2.png",
+      "gitBlobSha": "80ffabf47c54d48d21a0f9f8aebce025383655b0"
+    },
+    {
+      "id": "user-ref19-elite-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+      "gitBlobSha": "23e3d8e83a8afdf0aff9a2a6b33012c09d6ff529"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-1",
+      "path": "public/assets/produced-arsenal/user-ref19-unblooded-weapon-1.png",
+      "gitBlobSha": "51607f03b0dad48ca395c46b530baaab5f85638c"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-2",
+      "path": "public/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+      "gitBlobSha": "8855f4a965a988baa68fe22a329102cd09d4ab13"
+    },
+    {
+      "id": "handheld-plasma-caster-phg",
+      "path": "public/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "gitBlobSha": "87ac5b83cb0ef80b9dc6620b4f21a287899eb045"
+    },
+    {
+      "id": "yautja-bow-phg",
+      "path": "public/assets/produced-arsenal/yautja-bow-phg.png",
+      "gitBlobSha": "7633d22440f4de1292f9631cb0fb36076db5dac1"
+    },
+    {
+      "id": "user-series02-bronze-archer-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-bronze-archer-weapon-1.png",
+      "gitBlobSha": "7e43dc17026bab1f50710f9d05716beeb2f1073f"
+    },
+    {
+      "id": "user-series02-engraved-spikes-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-engraved-spikes-weapon-1.png",
+      "gitBlobSha": "178b37aa4664b3d1e6249024b9b657b6fb4d8ef1"
+    },
+    {
+      "id": "user-series02-rhino-rider-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-rhino-rider-weapon-1.png",
+      "gitBlobSha": "03a5f17653ffe20f38004ce14a1bde56a3eacf6a"
+    },
+    {
+      "id": "user-series02-gold-skull-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-gold-skull-weapon-1.png",
+      "gitBlobSha": "46d46a271f9ccb483eef05f36dd6b87e784c64d5"
+    },
+    {
+      "id": "user-series02-savanna-boneblade-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-savanna-boneblade-weapon-1.png",
+      "gitBlobSha": "cc2c61c273949e2986d488088a054528563a1f79"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-biomech-rider-weapon-1.png",
+      "gitBlobSha": "b5f72136b712c43b260641b51a9ed18f0af0ddc2"
+    },
+    {
+      "id": "user-series02-biomech-rider-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series02-biomech-rider-weapon-2.png",
+      "gitBlobSha": "6b55b8427a94edfb6c216e60f637bda28a8b3748"
+    },
+    {
+      "id": "user-series02-crescent-axe-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-crescent-axe-weapon-1.png",
+      "gitBlobSha": "55df0f50364b595175c3e3d39026962def32844f"
+    },
+    {
+      "id": "user-series02-dark-mantle-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+      "gitBlobSha": "17958ce01cad9947fc0ce8363de1f048c59c9333"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-black-red-blade-weapon-1.png",
+      "gitBlobSha": "a211625c982d3cd007453dffbeddc40fa77b152d"
+    },
+    {
+      "id": "user-series02-black-red-blade-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series02-black-red-blade-weapon-2.png",
+      "gitBlobSha": "59a5b8a41f15425ef7bf7f11832086ea207b7d26"
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-bone-blue-weapon-1.png",
+      "gitBlobSha": "fd433c0a6f75cbe250ce3382c451f59558d08484"
+    },
+    {
+      "id": "user-series02-bone-blue-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png",
+      "gitBlobSha": "40bd4424445804eae79d8849c653e81d389cac8b"
+    },
+    {
+      "id": "user-series02-prey-cloaked-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-prey-cloaked-weapon-1.png",
+      "gitBlobSha": "2579a5be2fedd6c622c7babd21901cdcc2930e97"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png",
+      "gitBlobSha": "4d0813e46d396776d0b5daed407582e551c69753"
+    },
+    {
+      "id": "user-series02-prey-bladed-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png",
+      "gitBlobSha": "db32d04de203d0be3e45d2da7681baaf53b54e2c"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-red-marked-blades-weapon-1.png",
+      "gitBlobSha": "9a85d6cc26b324339576e53bfbb8109f6265c5a4"
+    },
+    {
+      "id": "user-series02-red-marked-blades-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series02-red-marked-blades-weapon-2.png",
+      "gitBlobSha": "55d6dec8ab52086712ea8f023805054898a86da4"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-1.png",
+      "gitBlobSha": "47e1bb2ebd7ecbca7af5ea25f8695a79846e315c"
+    },
+    {
+      "id": "user-series02-radiant-equipment-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "gitBlobSha": "c081d8b9afe9048d7d7da12d982aad672f6d71b1"
+    },
+    {
+      "id": "user-series03-black-panther-horned-leader-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-1.png",
+      "gitBlobSha": "ee930d5165d59585c380a9c63091112bbe793cd0"
+    },
+    {
+      "id": "user-series03-black-panther-horned-leader-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-2.png",
+      "gitBlobSha": "629c71f1fff97eaaaa76a66e4c7c814fee455e16"
+    },
+    {
+      "id": "user-series03-ivory-mask-red-slits-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-ivory-mask-red-slits-weapon-1.png",
+      "gitBlobSha": "dd7a8ff50d7c403297dd1c31b16539de25ba4cb2"
+    },
+    {
+      "id": "user-series03-cyber-jawmask-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-1.png",
+      "gitBlobSha": "f01f12a0113e16eb921eafdc74a64b88abc34067"
+    },
+    {
+      "id": "user-series03-cyber-jawmask-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-2.png",
+      "gitBlobSha": "8471002ca958f355ae8036d8946f4b4dafb7f10e"
+    },
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-1.png",
+      "gitBlobSha": "6b55fe410147f79f2bf80fd48dbbb19eac48e558"
+    },
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-2.png",
+      "gitBlobSha": "8a2cfc910b94cdc14aa1b1cfc07d941f73ddbf1d"
+    },
+    {
+      "id": "user-series03-sun-crown-dual-pistols-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-1.png",
+      "gitBlobSha": "92dd543f00ae60fb28dbdd00c4027c61dae0bb82"
+    },
+    {
+      "id": "user-series03-sun-crown-dual-pistols-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-2.png",
+      "gitBlobSha": "bf67bfd5c82a8cb54b175a46d5db2d6c1d2c55ef"
+    },
+    {
+      "id": "user-series03-grey-red-chain-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-1.png",
+      "gitBlobSha": "904c523ae360131880e410bb4ababf24657de6c2"
+    },
+    {
+      "id": "user-series03-grey-red-chain-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png",
+      "gitBlobSha": "7a27a44196283e2dcca7bc5e1d6674d2089a78ea"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-1.png",
+      "gitBlobSha": "ddc641f731eed71ede29f5c5a51e597adaa08efc"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-2.png",
+      "gitBlobSha": "7e2be8d3a345e45e6988d20f7225a06e737a0a7c"
+    },
+    {
+      "id": "user-series03-narin-twin-cannon-weapon-3",
+      "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png",
+      "gitBlobSha": "4a98dec0977583761d3a8d1aa9b964e24d884c3a"
+    },
+    {
+      "id": "user-series03-jade-skull-hunter-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-jade-skull-hunter-weapon-1.png",
+      "gitBlobSha": "a51fc1335aa636bdf96fe6a2c342862779898b6b"
+    },
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-1.png",
+      "gitBlobSha": "5a86cac3b7c7e47461a521beb766e30aa1c8183f"
+    },
+    {
+      "id": "user-series03-dark-plated-red-eyes-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-2.png",
+      "gitBlobSha": "4cbef1f745273d938a52bdfb07ed617044cbcac7"
+    },
+    {
+      "id": "user-series03-throne-elder-red-rune-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-throne-elder-red-rune-weapon-1.png",
+      "gitBlobSha": "362035e53f7e123cc98f82d6260a0a7efcd4a7a4"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-1.png",
+      "gitBlobSha": "6f2629a089e4dc2f2e892983da9edfe57f22ef6b"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png",
+      "gitBlobSha": "7f4270c796258d247c35d0eed054807125552dde"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-3",
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-3.png",
+      "gitBlobSha": "1605b4a2209d6fc4f6bc2e2a58c6eaf1e06dfed4"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-4",
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-4.png",
+      "gitBlobSha": "136900065d9ad41007ec82c835cd120e97cdb5bd"
+    },
+    {
+      "id": "user-series03-dino-tomic-green-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-dino-tomic-green-weapon-1.png",
+      "gitBlobSha": "c0c8eff5a5eeb2cd4d3cd7c135acbe6fa90a2e48"
+    },
+    {
+      "id": "user-series03-red-open-face-statue-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-1.png",
+      "gitBlobSha": "787592052dcdb2aa01fae5edcd1a422391bf6086"
+    },
+    {
+      "id": "user-series03-red-open-face-statue-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-2.png",
+      "gitBlobSha": "c84e6dfe9c2e97260fd4aefe08bbd2c258f80f62"
+    },
+    {
+      "id": "user-series03-spiked-skull-bust-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-spiked-skull-bust-weapon-1.png",
+      "gitBlobSha": "02a6d0397f21c1e0caf19a5530ac92e2c2d06bfc"
+    },
+    {
+      "id": "user-series03-doomlabs-halfmask-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-1.png",
+      "gitBlobSha": "60a3781746be9f1fbf1a5d4d3c716378a4ea2df3"
+    },
+    {
+      "id": "user-series03-doomlabs-halfmask-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-2.png",
+      "gitBlobSha": "3ed564f3617b66c527b33c8a4164fbd789f20140"
+    },
+    {
+      "id": "user-series03-doomlabs-halfmask-weapon-3",
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-3.png",
+      "gitBlobSha": "1bae1957d418c3fbccb0e9f037291792a3132875"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-1.png",
+      "gitBlobSha": "c06429a720aad0c3373911f2d30d24c21f09291e"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-2.png",
+      "gitBlobSha": "5a69eb66a6441b4710b91bd5419fec50c0b533c4"
+    },
+    {
+      "id": "user-series03-knapp-heavy-armor-weapon-3",
+      "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png",
+      "gitBlobSha": "253d7584d7e2c2ec4f32a71c6bd76f4fc650897f"
+    },
+    {
+      "id": "user-series03-bone-shield-spear-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-bone-shield-spear-weapon-1.png",
+      "gitBlobSha": "146ea52e9a9af31f2e1a09f6af593a1a6469d075"
+    },
+    {
+      "id": "user-series03-feather-crown-warrior-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-1.png",
+      "gitBlobSha": "47fa6608dbae12dc90c228f525337b0ac2360975"
+    },
+    {
+      "id": "user-series03-feather-crown-warrior-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-2.png",
+      "gitBlobSha": "297432ab794e409dbe639f5c995bc9b724704aa7"
+    },
+    {
+      "id": "user-series03-gold-trophy-red-cape-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-gold-trophy-red-cape-weapon-1.png",
+      "gitBlobSha": "c93cdb291614088014f9d14fdb981d0beab24c32"
+    },
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png",
+      "gitBlobSha": "8472eff06319315f643106b3c75c1b727f79b49e"
+    },
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png",
+      "gitBlobSha": "4cdf3dd8725dcdc4f9f5ee5d07f33e93bebaa806"
+    },
+    {
+      "id": "user-series03-crescent-crown-turquoise-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-1.png",
+      "gitBlobSha": "22c157c40a72be8d2666c9c23da53bd4804c41de"
+    },
+    {
+      "id": "user-series03-crescent-crown-turquoise-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-2.png",
+      "gitBlobSha": "84a484f5a4ad668ef153bf76ecb03abbd6443fee"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-1.png",
+      "gitBlobSha": "162f9699eab54fd940586271cabd38ccc9aac17a"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png",
+      "gitBlobSha": "c3be0e6ce589be5c6fd9385a8d7420ed55720286"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-3",
+      "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-3.png",
+      "gitBlobSha": "91a9b4f2298031fb1165249bafa5ed767c627c7e"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-1.png",
+      "gitBlobSha": "c45263ac1f2e31062725432d6e906811b2e26d90"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "gitBlobSha": "81de4f3a8ccd764f76fe4ae5f497a2f9821f12bf"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-3",
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "gitBlobSha": "eaf058c4dc52fefd3c81b08da6d5f27f37033360"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-1.png",
+      "gitBlobSha": "3a3490887f32bd2085b6219c873aaf3a308434d7"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png",
+      "gitBlobSha": "fc0d25f5343eecc4038e49f627a30f661f859bba"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-3",
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-3.png",
+      "gitBlobSha": "d7ff729dcd89ea0a76854efe0f526c3fa32c96d1"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png",
+      "gitBlobSha": "3db3861df600c055d11f84e2c2286d6ffcab7bdc"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-2",
+      "path": "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-2.png",
+      "gitBlobSha": "02118edb0ea783f3b01b3b5b014fd767360c9751"
+    },
+    {
+      "id": "user-series03-green-axe-warrior-weapon-1",
+      "path": "public/assets/produced-arsenal/user-series03-green-axe-warrior-weapon-1.png",
+      "gitBlobSha": "3ea31350d12216445bc3f6d8097d2116e710081b"
+    }
+  ],
+  "previousModularSpecItemsPreserved": 47,
+  "previousModularEntriesPreserved": 47,
+  "previousModularViewsPreserved": 49,
+  "previousModularFilesPreserved": [
+    {
+      "path": "production/modular-weapons-20261207/generated/ahab-wrist-blades-three-neca.png",
+      "gitBlobSha": "9a5955d5418bde0539c4bee8be34c562dd6b21c2"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/anubis-eye-of-ra-phg.png",
+      "gitBlobSha": "76dd4102d16c65718b748807d34f55341df6f3dc"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/celtic-plasma-caster-avp.png",
+      "gitBlobSha": "8acfd33e883f645ad1c990352bc4dd89db235484"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/celtic-wrist-blades-avp.png",
+      "gitBlobSha": "cb2c2c4653b1a0381cf50d9169a8afa371a1b365"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/chopper-plasma-caster-avp.png",
+      "gitBlobSha": "b0862dff0ab8f5fb1d5eff429d0d1a120a3ee99d"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/chopper-right-gauntlet-avp.png",
+      "gitBlobSha": "95789b812100154a50f1d3523232725c63a451df"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/city-plasma-caster.png",
+      "gitBlobSha": "ae29809733c2684fece1e117f19e90c03a78a355"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/city-wrist-blades.png",
+      "gitBlobSha": "f354c4aa94da3f1843088af17b2ba6ece1b2964e"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/clan-leader-tentacle-neca.png",
+      "gitBlobSha": "28fd196cfe54df94f6c08b7c8a53bcdcd8420cc5"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/cleopatra-ancient-disc-phg.png",
+      "gitBlobSha": "bc6a44b1cbe92aafc4bcf6e2b61a257eb8fc3d34"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/dek-bow-badlands.png",
+      "gitBlobSha": "df87429235a6063a44d507e42d1180d8def69faa"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/dek-combistick-badlands.png",
+      "gitBlobSha": "abbda095419165be9a5b09a933dce1c29f3a81fd"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/dek-sword-badlands.png",
+      "gitBlobSha": "cc0eea1bbfacbb7a3f531ff4cd10ab125b3d4902"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/dek-training-wrist-blades.png",
+      "gitBlobSha": "5cf448b6737a90fc45cfd466f89809da0be58c2b"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/exalted-dual-swords-phg.png",
+      "gitBlobSha": "903487285042dec2af9b289dc116d8923c9d1ed6"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/falconer-drone.png",
+      "gitBlobSha": "cfea1c690070c1edf3e14c57c9feb250c36fd48b"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/father-yautja-sword-phg.png",
+      "gitBlobSha": "bfdb0c97f9bbb4a514d7ff258b7b72548be6b54a"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/feral-wrist-blades.png",
+      "gitBlobSha": "527ef2bcbdaddd8044cdb114cd90bf9c7e761e7b"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/gladiator-trident-phg.png",
+      "gitBlobSha": "c8bb5258e865d739a17bb2e1790da5bff08003cf"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/jotun-shock-gauntlet-phg.png",
+      "gitBlobSha": "5a3e64e6d1d979d4ae347e477a969033d5fcfbb5"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/jungle-wrist-blades.png",
+      "gitBlobSha": "5c1a8d08b9fd41c8d5838fb490ea539dc3cb2f8c"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/kwei-shield-badlands.png",
+      "gitBlobSha": "61dd56be3b6cd8a1994b981506b4956f06a6018b"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/lasershot-assault-cannon-neca.png",
+      "gitBlobSha": "a48465bd1c857818a4440510a6fb711d3ab1f39b"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/lasershot-cyber-claw.png",
+      "gitBlobSha": "8d83d6433aeef903a94f2c9eadcb87c07a2f1aa0"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/lasershot-wrist-shield-neca.png",
+      "gitBlobSha": "ddc48963fc237fd80574a1e21462569fa9a353a7"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/samurai-katana-phg.png",
+      "gitBlobSha": "d0d9acfa35fb3f75b966762a6408fdbbfc1a0f4f"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/scar-plasma-caster-avp.png",
+      "gitBlobSha": "d76e644ff7f7b1d9b30b19cf0db6b972b40757db"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/scar-wrist-blades-avp.png",
+      "gitBlobSha": "6870110f535113144cbfa77aa7ac945c42de3d0f"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/smart-disc-phg.png",
+      "gitBlobSha": "484d67255e91eefb74ef5c493ae986d0722fc9ab"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/viper-wrist-gauntlet-left-neca.png",
+      "gitBlobSha": "7f430468e9dd00bf1f6f58f2c799dcc398edff9a"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/viper-wrist-gauntlet-right-neca.png",
+      "gitBlobSha": "a144374105cdf7c4e0d9257938372f64de46885b"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/war-club-phg.png",
+      "gitBlobSha": "ac336274fd0454dd263c5fc24d811e426ac4ff39"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/witch-scout-drone-phg.png",
+      "gitBlobSha": "13cbc8a510318a15cb287af09a905aa7219c0ea6"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/wolf-chain-whip-avpr.png",
+      "gitBlobSha": "9e9c02adde80dec4a4f7cc3d80d4eabf4e02d3c7"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/wolf-combistick-avpr.png",
+      "gitBlobSha": "5d2dcc5b826b1c04d3bd7e640cf1ad4f2b4ec39d"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/wolf-plasma-caster-avpr.png",
+      "gitBlobSha": "3be8ae3294736f824b6ae144a5ad1036e3bed652"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/wolf-plasma-pistol-avpr.png",
+      "gitBlobSha": "22f8bca7de7ca09bbe39fe4c8d5acb6dfdce59d9"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/wolf-shuriken-avpr.png",
+      "gitBlobSha": "05b9af0b9bc1cd0f5bd8702f5917c0944a65eec3"
+    },
+    {
+      "path": "production/modular-weapons-20261207/generated/wolf-wrist-blades-avpr.png",
+      "gitBlobSha": "72bf5abf4b00ff1dc6a344d36c7613de548ef380"
+    },
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/housing.png",
+      "gitBlobSha": "2faa57d15e47cbfd52331b605fa891a7a87a6dd6"
+    },
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/lower-blade.png",
+      "gitBlobSha": "61650aa58af474198a1ad740706539f3ef888dc6"
+    },
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/middle-blade.png",
+      "gitBlobSha": "759971be56631e27b2e99192b6d64569eac32bf1"
+    },
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/upper-blade.png",
+      "gitBlobSha": "443393b53d73a3cf34c47f2cffcdb627120e6af8"
+    },
+    {
+      "path": "public/assets/modular-weapons/anubis-eye-of-ra-phg/energy-lens.png",
+      "gitBlobSha": "4d19715e20ceb8fccbc6254bd6b77b8bf3d2d93f"
+    },
+    {
+      "path": "public/assets/modular-weapons/anubis-eye-of-ra-phg/muzzle.png",
+      "gitBlobSha": "9e75765957bd02a07e7b39245a7ea55ace481b36"
+    },
+    {
+      "path": "public/assets/modular-weapons/anubis-eye-of-ra-phg/receiver.png",
+      "gitBlobSha": "5ba4f1f30a50b18702a921a5506998b7a0397d36"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-articulated-arm-avp/mount-base.png",
+      "gitBlobSha": "2643b8bcc883ac317d7f53fedba2537e8eabb4a1"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-articulated-arm-avp/support-arm.png",
+      "gitBlobSha": "37025906edf2977bfd7ae9d6357c4ecf898d564a"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-plasma-caster-avp/cannon.png",
+      "gitBlobSha": "055429704e663567e918b92ea31d88e7fcd99670"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-plasma-caster-avp/mount-base.png",
+      "gitBlobSha": "2643b8bcc883ac317d7f53fedba2537e8eabb4a1"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-plasma-caster-avp/support-arm.png",
+      "gitBlobSha": "37025906edf2977bfd7ae9d6357c4ecf898d564a"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-wrist-blades-avp/housing.png",
+      "gitBlobSha": "8df5c4fdc426ce50b1d19421c67e7f08ddf0d9b7"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-wrist-blades-avp/lower-blade.png",
+      "gitBlobSha": "eef75d176dcde29fe2a2f42a37990e1cf0519492"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-wrist-blades-avp/upper-blade.png",
+      "gitBlobSha": "6730ffb3cf769fd49b85b168989b28eaa13cc088"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-articulated-arm-avp/mount-base.png",
+      "gitBlobSha": "4ae13b5ad180c45fca6e579387181cf358c2a8f8"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-articulated-arm-avp/support-arm.png",
+      "gitBlobSha": "59246acf024c5c4d073b8d7a1a56d7738e314a07"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-plasma-caster-avp/cannon.png",
+      "gitBlobSha": "e7489a27c8fefe4280d56cf99eb652e7ca28f56c"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-plasma-caster-avp/mount-base.png",
+      "gitBlobSha": "4ae13b5ad180c45fca6e579387181cf358c2a8f8"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-plasma-caster-avp/support-arm.png",
+      "gitBlobSha": "59246acf024c5c4d073b8d7a1a56d7738e314a07"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/housing.png",
+      "gitBlobSha": "136eff379fdbbc4bae95a1f6cc72543780a4e01b"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/lower-blade.png",
+      "gitBlobSha": "fa7de9324e1d316287befc6cc5b2fbcbbadb8679"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/side-blade.png",
+      "gitBlobSha": "9af8a66843f0737d77012b9d747cf47d953898c2"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/upper-blade.png",
+      "gitBlobSha": "651216900f4a5d34653abc38754cafee3e2cd484"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-plasma-caster/housing.png",
+      "gitBlobSha": "68a665e8611ba733dbd944630175b521d3ad77f6"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-plasma-caster/muzzle-section.png",
+      "gitBlobSha": "0ee798c1d8332108dbb144a178d1719f0467e90f"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-blades/housing.png",
+      "gitBlobSha": "138f09944c2f523a2f591fa6d1a4de5274e6768a"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-blades/lower-blade.png",
+      "gitBlobSha": "59a0cab0e91e645420a7a75470285886d5bc5fea"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-blades/upper-blade.png",
+      "gitBlobSha": "733f49c3bf7c8d8056b9021da27151b83456d7fb"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-gauntlet/housing.png",
+      "gitBlobSha": "cbca313a4e10d47273195b7dda120d96e1f4a5d0"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-gauntlet/lid.png",
+      "gitBlobSha": "4ddb0a710180bcaf17129ef3be59274569f10033"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-distal.png",
+      "gitBlobSha": "89bfc228da2c5e988bcbcd5c6146ecd8fd67e82b"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-lower.png",
+      "gitBlobSha": "393f94dda01b42835d4d16b2c041e32bb5cb4041"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-middle.png",
+      "gitBlobSha": "856c972bfa33a0428253537243e4d5a457212595"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-root.png",
+      "gitBlobSha": "f2dcd01c783fc7ec0f2e5af3c01c61a724c8dd8d"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-upper.png",
+      "gitBlobSha": "28e69bc3ac70e70ed7506cd0f51c629796206dd2"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/connector.png",
+      "gitBlobSha": "afc5840826b3a829fbdfeaab9b0f2ce0e7c010fe"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/tip.png",
+      "gitBlobSha": "7d3988ce4d479464baf836cbbc0e0d5d80e2485b"
+    },
+    {
+      "path": "public/assets/modular-weapons/cleopatra-ancient-disc-phg/grip.png",
+      "gitBlobSha": "d7f1e298242e68ff33be775b513d7da44414abd7"
+    },
+    {
+      "path": "public/assets/modular-weapons/cleopatra-ancient-disc-phg/ring.png",
+      "gitBlobSha": "569775099fb8b00ddf7583c54b75bff3f9f9f85d"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/bolt-front.png",
+      "gitBlobSha": "86f61c7d1e677036bb4c1f956082e5d58b443c62"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/bolt-rear.png",
+      "gitBlobSha": "5074df5043bcaf8d76165cbbf5d258abaa5d9ae3"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/grip.png",
+      "gitBlobSha": "e9b3bc7c573d23461f379130cfdbac28dab0dc58"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/lower-limb.png",
+      "gitBlobSha": "857d4045765b6b3c103395cc93e09341c81709de"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/string.png",
+      "gitBlobSha": "9f2bbc92adf7c7b86592a98cdb98d90717111788"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/upper-limb.png",
+      "gitBlobSha": "0940add0838941498b5f4cbcb1497d31d484e0e9"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/grip.png",
+      "gitBlobSha": "282171e35033bd8bcf90c9e81e8ca807c5f25b71"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/left-inner.png",
+      "gitBlobSha": "e491b11ece747c17071d58ffe009f696b36fe2ce"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/left-tip.png",
+      "gitBlobSha": "8288352a7e36a71d2e4a67f7805caab26aa7737b"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/right-inner.png",
+      "gitBlobSha": "5e70c6823bf205c237032f1050d95a5242a87f67"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/right-tip.png",
+      "gitBlobSha": "4b9dd37884e1a3357e7e12ad6d53049486c386bc"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-sword-badlands/blade.png",
+      "gitBlobSha": "e89e4080f089bfc6a405a3cda30468553152b988"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-sword-badlands/hilt.png",
+      "gitBlobSha": "9eb3396e9b42e19657e675c6dc81b304b63fe35c"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-training-wrist-blades/housing.png",
+      "gitBlobSha": "f51d2abdd7684364121be521adf9e405fa18e757"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-training-wrist-blades/lower-blade.png",
+      "gitBlobSha": "7221c7cdb63bd49743ed9a6d7e41eececf143f76"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-training-wrist-blades/upper-blade.png",
+      "gitBlobSha": "0bd758540f93e88c874401b7ffaeccd06ab630a4"
+    },
+    {
+      "path": "public/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+      "gitBlobSha": "e031628894609d66975c0ff1533b64a4420c876c"
+    },
+    {
+      "path": "public/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+      "gitBlobSha": "ae25427ddfeff30182fc8f72e884bb0f53fbba9a"
+    },
+    {
+      "path": "public/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+      "gitBlobSha": "4df98397860f548b44074b67b313df4fe13ed7f6"
+    },
+    {
+      "path": "public/assets/modular-weapons/falconer-drone/body.png",
+      "gitBlobSha": "adcf43b5bddf3e58288e8adc6d298b6623f0e1e3"
+    },
+    {
+      "path": "public/assets/modular-weapons/falconer-drone/left-wing.png",
+      "gitBlobSha": "815ba344e4027974a092c837a614d9f9547f266e"
+    },
+    {
+      "path": "public/assets/modular-weapons/falconer-drone/right-wing.png",
+      "gitBlobSha": "6054639898921278539eebefe4c54aee55809a85"
+    },
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/blade.png",
+      "gitBlobSha": "38bb058c8349d92e2b5d1e4cda31fd56a35f7275"
+    },
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/hilt.png",
+      "gitBlobSha": "23c1241482d48ddeca4822f3807aaefe4459db40"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-blades/housing.png",
+      "gitBlobSha": "cd6da691d40b6cdc7fb40da9926990be079d73fd"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-blades/lower-blade.png",
+      "gitBlobSha": "bf00e3cec0d504e06a557de0814f3f598bc7dbfc"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-blades/upper-blade.png",
+      "gitBlobSha": "48de2e2ab730b7f987c46f56e9dd487ca3cdc8f4"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-shield/centre.png",
+      "gitBlobSha": "1aa4b1bb6f1d25f3f0665181fa53da37a86cc70f"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-shield/radial-body.png",
+      "gitBlobSha": "7c3f30e6de5f83cdc832660519fdb02389facf70"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/butt.png",
+      "gitBlobSha": "86eddeddf72006415afe39c20bb1731f2ff30c89"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/central-tine.png",
+      "gitBlobSha": "dddc647624558ea1f051cc86d7db68df3a899a83"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/lower-tine.png",
+      "gitBlobSha": "4b7f963568a668eccabffa3af81914802428f355"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/shaft.png",
+      "gitBlobSha": "b442828a2bbf5cdb931e249dc999369126f27f5c"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/upper-tine.png",
+      "gitBlobSha": "08ca0032de322efeed73411cf5564a58a982bae1"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/crank.png",
+      "gitBlobSha": "2ebbfbdd5313101322f74956cbea859d95d097d7"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/emitter-stem.png",
+      "gitBlobSha": "f3fedc3c506b55c955a3e093158abe7dc753f0a5"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/housing.png",
+      "gitBlobSha": "e921fbbada0361a17b21605da4219dd5ca461b0b"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/sonic-dish.png",
+      "gitBlobSha": "c014a7b413daf271ed1f43a02b70bb7e5e063047"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-articulated-arm/base.png",
+      "gitBlobSha": "794d739d75d6840f749eee2a2232bb8f184b47e0"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-articulated-arm/support-link.png",
+      "gitBlobSha": "d4d967c0b38d73621482d4431331c5ad78f4fcc7"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-articulated-arm/upper-yoke.png",
+      "gitBlobSha": "c6f9a92834e6060dfd9fbbfbc643a7acb13a1274"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-blades/housing.png",
+      "gitBlobSha": "bd22694a85c3d5b7bc912afde549b839bb153106"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-blades/lower-blade.png",
+      "gitBlobSha": "fdafb249d7baca1a4aa5df11d33bbd4f6d8b09d4"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-blades/upper-blade.png",
+      "gitBlobSha": "53897efa6ece3a2c80dfefdc053f40954eb55d8b"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-gauntlet/cuff.png",
+      "gitBlobSha": "a866f51ea4d91044602fbefaef0f72cdbf9b9f5a"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-gauntlet/face-plate.png",
+      "gitBlobSha": "6a0fab96d7cd603b0dfbfc53eb1a3100d7009d15"
+    },
+    {
+      "path": "public/assets/modular-weapons/kwei-shield-badlands/left-wing.png",
+      "gitBlobSha": "44cb9ceabd7c3b9e09da940b07ef6d16f314f295"
+    },
+    {
+      "path": "public/assets/modular-weapons/kwei-shield-badlands/right-wing.png",
+      "gitBlobSha": "f31732734e22fac285e23b8de3e6ea78d8d4ff42"
+    },
+    {
+      "path": "public/assets/modular-weapons/kwei-shield-badlands/spine.png",
+      "gitBlobSha": "9ec46722d044f1d2f1404c143c0a5a520ed81c46"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/cannon.png",
+      "gitBlobSha": "004d5a53886dc3eab8eaf6ef82db718c972c3c80"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/mount-base.png",
+      "gitBlobSha": "56b8d7cf4b96b6cd402340be1b7557f0559376c5"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/swivel.png",
+      "gitBlobSha": "003eac6fc8f34d6e5e48f7544d05411bd40998b2"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/long-base.png",
+      "gitBlobSha": "97a098258e53b06a3aa3446c515a45226262ebcd"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/long-tip.png",
+      "gitBlobSha": "cfab569897f08effcd15149475b7c56df680d17c"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/middle-base.png",
+      "gitBlobSha": "0291cfc3d7caebc9c473f74ce5c0603240438c6b"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/middle-tip.png",
+      "gitBlobSha": "3b4eab4ac107d3afd88965fcf1b0e0b76043bc6e"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/outer-finger.png",
+      "gitBlobSha": "0da44ae3d6f6177a93ce438284284ee51c11de04"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/palm.png",
+      "gitBlobSha": "3a6e1bf9f4fd32a18f1f5052fd6d9644a8c07c35"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/thumb-base.png",
+      "gitBlobSha": "5843a6680273c01fc18d22270538050312954e80"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/thumb-tip.png",
+      "gitBlobSha": "0fc35a9b548a2355e668d0de3a4f6de178723595"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/wrist.png",
+      "gitBlobSha": "3136fd2ded1d4308040eafbd86e20e013ecd6b1f"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-wrist-shield-neca/emitter.png",
+      "gitBlobSha": "4beddef58c91ffe7bc748dec2142bde2a1890b6b"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-wrist-shield-neca/field.png",
+      "gitBlobSha": "2589a6bd021a6c24dcdf4cf5c623b9ef2e91669a"
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/blade.png",
+      "gitBlobSha": "b23f4fd607063cd21948bbde6ca6f0a2ffbe4405"
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/grip.png",
+      "gitBlobSha": "9ae42b3bec20ad0f126f9cb0a123c2bca9fcd5cb"
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/housing.png",
+      "gitBlobSha": "8b3999c1582d9778be2061598436333af276e31e"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-articulated-arm-avp/mount-base.png",
+      "gitBlobSha": "c6de6491808dc482cbed93467b5bda4372ea8568"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-articulated-arm-avp/support-arm.png",
+      "gitBlobSha": "4ca4fb5753080b687911f2f3a71568224eabadef"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-plasma-caster-avp/cannon.png",
+      "gitBlobSha": "ce1909a9b942dce25e1208452c66f7cce59cc879"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-plasma-caster-avp/mount-base.png",
+      "gitBlobSha": "c6de6491808dc482cbed93467b5bda4372ea8568"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-plasma-caster-avp/support-arm.png",
+      "gitBlobSha": "4ca4fb5753080b687911f2f3a71568224eabadef"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-wrist-blades-avp/housing.png",
+      "gitBlobSha": "104cfa0db01086aacc0fe74fd4f5c27ea1583901"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-wrist-blades-avp/lower-blade.png",
+      "gitBlobSha": "a0e8fa3c5ab3f27b4cda9015799eb50373cde68d"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-wrist-blades-avp/upper-blade.png",
+      "gitBlobSha": "7baab9c37f70bef3d049a5f3ad0e2612178ddc07"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/grip.png",
+      "gitBlobSha": "8749e362b1b8ce9a75465e2ff84d71c3974a175e"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/left-grip-block.png",
+      "gitBlobSha": "606585c2192f6b09e3c0d39b69142521a25b8e98"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/right-grip-block.png",
+      "gitBlobSha": "d0020ae2a539bffae4e7c38e07c0bc145e8ceeb4"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/ring.png",
+      "gitBlobSha": "65233d009754f51b0e15c56bb33c14a5e609d47f"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-left-neca/housing.png",
+      "gitBlobSha": "1fc70ad19354a3293a07568f98b574cdf7460736"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-left-neca/lower-blade.png",
+      "gitBlobSha": "06808eb34971b2068efc4d1a5cfd76d4a27e3208"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-left-neca/upper-blade.png",
+      "gitBlobSha": "f4b96e4c2b58823bab69db84b8b24ddb9c9ecc9a"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-right-neca/housing.png",
+      "gitBlobSha": "2f46067f011bfdc5a30b762bd90c93dc385cb26b"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-right-neca/lower-blade.png",
+      "gitBlobSha": "62edeecb42b23b5cd5c5a21b0821ee75d92b5685"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-right-neca/upper-blade.png",
+      "gitBlobSha": "bdf0bf97f502fe129d9fae4206a4a8c90274fba6"
+    },
+    {
+      "path": "public/assets/modular-weapons/war-club-phg/handle.png",
+      "gitBlobSha": "4023400f50d291961877137fe145d641329f2788"
+    },
+    {
+      "path": "public/assets/modular-weapons/war-club-phg/head.png",
+      "gitBlobSha": "8f4c69782cd90de824203083cf1b26f50675f216"
+    },
+    {
+      "path": "public/assets/modular-weapons/war-club-phg/pommel.png",
+      "gitBlobSha": "b76e6995adfa32594b73fcecd1df546c3d59f7f7"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/body.png",
+      "gitBlobSha": "fa28e9ed1b3874ff40aa3c18d5a28e0bb14ee0cd"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-flat-spar.png",
+      "gitBlobSha": "8eeafdcdc330b362f854f9760fdcd51de8d2f700"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-long-spar.png",
+      "gitBlobSha": "8cf380d1815032b3fcd86ea140a8e33378b49a2a"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-short-spar.png",
+      "gitBlobSha": "622c556d291811d23cf6983e999ba84d6635077c"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-flat-spar.png",
+      "gitBlobSha": "12e31b2f608f15416fe8f9535ad88e14e52c431c"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-long-spar.png",
+      "gitBlobSha": "ce5049f5013e5241613258865a1ccb79d1cd6da3"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-short-spar.png",
+      "gitBlobSha": "276b1bab4f9eee8f33e9ea3e0d99134dedd63d3a"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-articulated-arm/mount-base.png",
+      "gitBlobSha": "48f21389b757063c7df5a2014da0faa094b82249"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-articulated-arm/support-arm.png",
+      "gitBlobSha": "d320e588f71c259939422b576394ea5d081896dd"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-distal.png",
+      "gitBlobSha": "4b6605b367710bab4e82c1400fa1be47af1ad374"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-end.png",
+      "gitBlobSha": "cb83f2341279e4ac856d622e22aebcf47ac30629"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-mid-a.png",
+      "gitBlobSha": "f882a94e6e829ed749b14f8aa300e7e0ab7bd517"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-mid-b.png",
+      "gitBlobSha": "80176faac914ea990cceca5cb5ce55e00b9a381b"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-root.png",
+      "gitBlobSha": "0d19bc068fa9be8891bdc5ce92bd642526c80cb1"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/handle.png",
+      "gitBlobSha": "9715e976492f4a52fa041a12b1158e643ec83732"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/grip.png",
+      "gitBlobSha": "b1c7fc73ae7058f7e07cbfbf992252d543859eb0"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-finned-collar.png",
+      "gitBlobSha": "2a656b14f349c728890d98679e301b02e296db50"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-inner-shaft.png",
+      "gitBlobSha": "f6dc733009ef153305d3c53598d3ba4933a0c66a"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-thin-shaft.png",
+      "gitBlobSha": "9e7310c6c18fbce0503ca52cbe1d958f27118fa7"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-tip.png",
+      "gitBlobSha": "0bca0f3857e900bbee1011315a4f464d389ccb84"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-finned-collar.png",
+      "gitBlobSha": "95f9881b08f46970c53c900485510d2f858b2d80"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-inner-shaft.png",
+      "gitBlobSha": "906cb8eae56d672656c5e876caa74012b5ba7332"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-thin-shaft.png",
+      "gitBlobSha": "cf053a772cb48c31bfd6403fb7db6db9c590558b"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-tip.png",
+      "gitBlobSha": "23dbe853d467e1ba1815e2b3e8e887255423578b"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-caster-avpr/cannon.png",
+      "gitBlobSha": "b4c8ddda44748f66633f571e36fabd9bb5ed2d2d"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-caster-avpr/mount-base.png",
+      "gitBlobSha": "48f21389b757063c7df5a2014da0faa094b82249"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-caster-avpr/support-arm.png",
+      "gitBlobSha": "d320e588f71c259939422b576394ea5d081896dd"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-pistol-avpr/barrel.png",
+      "gitBlobSha": "ca19eee9c6088af1192f16831d2be7a9360350e2"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-pistol-avpr/grip.png",
+      "gitBlobSha": "c2fd6a7af02a3738198203d85a381295d755a722"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-left.png",
+      "gitBlobSha": "5ece95b5303d83e726fc6b1987c6659534c2393f"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-lower-right.png",
+      "gitBlobSha": "db7f5ac46c19d3e46b08d8d774d7d32ce57ef3dc"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-lower.png",
+      "gitBlobSha": "a191c8d1e60e821adfea65e8eb4aeb919b012acc"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-upper-left.png",
+      "gitBlobSha": "9dda793d67881f7ccc2af9e5a26ca1890cbe1521"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-upper-right.png",
+      "gitBlobSha": "d661751bd006688d7d516fb3d9f49dd14afae14f"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-upper.png",
+      "gitBlobSha": "8503351ef13524ca7c05f628216164f6b573a052"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-left.png",
+      "gitBlobSha": "88c24519aaec507ac05330e8c582d836568b7c8e"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-lower-right.png",
+      "gitBlobSha": "27e9d190f2612502dcd4157465792fdb5f6bcc1f"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-lower.png",
+      "gitBlobSha": "6c28a33b4b2c5893036f893ea8729583eef669f6"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-upper-left.png",
+      "gitBlobSha": "403aa603b13195181bbab2191ea1e62025e5d85f"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-upper-right.png",
+      "gitBlobSha": "dfca78cbcd5b735c5bba67f277e62b13766e6930"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-upper.png",
+      "gitBlobSha": "d3cc45dddbd297ad0b9e5e1bc602099ad22456a8"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/hub.png",
+      "gitBlobSha": "1596e83d83307bf1c914c2d3e8e8a1c6984c0f13"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-wrist-blades-avpr/housing.png",
+      "gitBlobSha": "d5a1b3febea2af13c26710b216a7e07eb7ad6915"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-wrist-blades-avpr/lower-blade.png",
+      "gitBlobSha": "46fd62291958f90ade08724150cb4aae350a8104"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-wrist-blades-avpr/upper-blade.png",
+      "gitBlobSha": "4837a4fffc0dc6655d432cfd95bef8b9497b10a0"
+    }
+  ],
+  "meaning": "Base catalogue objects and PNG bytes unchanged; all prior modular records, generated masters and parts unchanged. No user body/equipment assets edited by this wave.",
+  "previousModularMasterPNGsPreserved": [
+    {
+      "id": "jungle-articulated-arm",
+      "path": "public/assets/produced-arsenal/jungle-articulated-arm.png",
+      "gitBlobSha": "a38229729acd58db19cfb5df55dc9ba885c4e2ae"
+    },
+    {
+      "id": "jungle-wrist-gauntlet",
+      "path": "public/assets/produced-arsenal/jungle-wrist-gauntlet.png",
+      "gitBlobSha": "a31d1d9f6794b0bb020337825b8452ff59d351cc"
+    },
+    {
+      "id": "jungle-wrist-gauntlet-open",
+      "path": "public/assets/produced-arsenal/jungle-wrist-gauntlet-open.png",
+      "gitBlobSha": "7a64ef7c9577050a11109d66c73e4ba61b469655"
+    },
+    {
+      "id": "city-wrist-gauntlet",
+      "path": "public/assets/produced-arsenal/city-wrist-gauntlet.png",
+      "gitBlobSha": "9252e8046e8ad53ece61c939e3ae82c2a7ecdf0e"
+    },
+    {
+      "id": "feral-wrist-shield",
+      "path": "public/assets/produced-arsenal/feral-wrist-shield.png",
+      "gitBlobSha": "85882c8d8c23a6242f6874fdb327c4baba641dee"
+    },
+    {
+      "id": "feral-wrist-shield-folded",
+      "path": "public/assets/produced-arsenal/feral-wrist-shield-folded.png",
+      "gitBlobSha": "bd229eeaece9db49acb2ee3000193c20fa4624ec"
+    },
+    {
+      "id": "city-wrist-blades",
+      "path": "public/assets/produced-arsenal/city-wrist-blades.png",
+      "gitBlobSha": "f354c4aa94da3f1843088af17b2ba6ece1b2964e"
+    },
+    {
+      "id": "lasershot-cyber-claw",
+      "path": "public/assets/produced-arsenal/lasershot-cyber-claw.png",
+      "gitBlobSha": "8d83d6433aeef903a94f2c9eadcb87c07a2f1aa0"
+    },
+    {
+      "id": "anubis-eye-of-ra-phg",
+      "path": "public/assets/produced-arsenal/anubis-eye-of-ra-phg.png",
+      "gitBlobSha": "76dd4102d16c65718b748807d34f55341df6f3dc"
+    },
+    {
+      "id": "exalted-dual-swords-phg",
+      "path": "public/assets/produced-arsenal/exalted-dual-swords-phg.png",
+      "gitBlobSha": "903487285042dec2af9b289dc116d8923c9d1ed6"
+    },
+    {
+      "id": "father-yautja-sword-phg",
+      "path": "public/assets/produced-arsenal/father-yautja-sword-phg.png",
+      "gitBlobSha": "bfdb0c97f9bbb4a514d7ff258b7b72548be6b54a"
+    },
+    {
+      "id": "gladiator-trident-phg",
+      "path": "public/assets/produced-arsenal/gladiator-trident-phg.png",
+      "gitBlobSha": "c8bb5258e865d739a17bb2e1790da5bff08003cf"
+    },
+    {
+      "id": "jotun-shock-gauntlet-phg",
+      "path": "public/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+      "gitBlobSha": "5a3e64e6d1d979d4ae347e477a969033d5fcfbb5"
+    },
+    {
+      "id": "jungle-wrist-blades",
+      "path": "public/assets/produced-arsenal/jungle-wrist-blades.png",
+      "gitBlobSha": "5c1a8d08b9fd41c8d5838fb490ea539dc3cb2f8c"
+    },
+    {
+      "id": "witch-scout-drone-phg",
+      "path": "public/assets/produced-arsenal/witch-scout-drone-phg.png",
+      "gitBlobSha": "13cbc8a510318a15cb287af09a905aa7219c0ea6"
+    },
+    {
+      "id": "city-plasma-caster",
+      "path": "public/assets/produced-arsenal/city-plasma-caster.png",
+      "gitBlobSha": "ae29809733c2684fece1e117f19e90c03a78a355"
+    },
+    {
+      "id": "clan-leader-tentacle-neca",
+      "path": "public/assets/produced-arsenal/clan-leader-tentacle-neca.png",
+      "gitBlobSha": "28fd196cfe54df94f6c08b7c8a53bcdcd8420cc5"
+    },
+    {
+      "id": "cleopatra-ancient-disc-phg",
+      "path": "public/assets/produced-arsenal/cleopatra-ancient-disc-phg.png",
+      "gitBlobSha": "bc6a44b1cbe92aafc4bcf6e2b61a257eb8fc3d34"
+    },
+    {
+      "id": "lasershot-assault-cannon-neca",
+      "path": "public/assets/produced-arsenal/lasershot-assault-cannon-neca.png",
+      "gitBlobSha": "a48465bd1c857818a4440510a6fb711d3ab1f39b"
+    },
+    {
+      "id": "war-club-phg",
+      "path": "public/assets/produced-arsenal/war-club-phg.png",
+      "gitBlobSha": "ac336274fd0454dd263c5fc24d811e426ac4ff39"
+    },
+    {
+      "id": "wolf-chain-whip-avpr",
+      "path": "public/assets/produced-arsenal/wolf-chain-whip-avpr.png",
+      "gitBlobSha": "9e9c02adde80dec4a4f7cc3d80d4eabf4e02d3c7"
+    },
+    {
+      "id": "wolf-plasma-caster-avpr",
+      "path": "public/assets/produced-arsenal/wolf-plasma-caster-avpr.png",
+      "gitBlobSha": "3be8ae3294736f824b6ae144a5ad1036e3bed652"
+    },
+    {
+      "id": "wolf-wrist-blades-avpr",
+      "path": "public/assets/produced-arsenal/wolf-wrist-blades-avpr.png",
+      "gitBlobSha": "72bf5abf4b00ff1dc6a344d36c7613de548ef380"
+    },
+    {
+      "id": "wolf-articulated-arm",
+      "path": "public/assets/produced-arsenal/wolf-articulated-arm.png",
+      "gitBlobSha": "1d381417a3aba7ff9cf097e003752cc5653572b4"
+    },
+    {
+      "id": "smart-disc-phg",
+      "path": "public/assets/produced-arsenal/smart-disc-phg.png",
+      "gitBlobSha": "484d67255e91eefb74ef5c493ae986d0722fc9ab"
+    },
+    {
+      "id": "dek-bow-badlands",
+      "path": "public/assets/produced-arsenal/dek-bow-badlands.png",
+      "gitBlobSha": "df87429235a6063a44d507e42d1180d8def69faa"
+    },
+    {
+      "id": "dek-combistick-badlands",
+      "path": "public/assets/produced-arsenal/dek-combistick-badlands.png",
+      "gitBlobSha": "abbda095419165be9a5b09a933dce1c29f3a81fd"
+    },
+    {
+      "id": "dek-sword-badlands",
+      "path": "public/assets/produced-arsenal/dek-sword-badlands.png",
+      "gitBlobSha": "cc0eea1bbfacbb7a3f531ff4cd10ab125b3d4902"
+    },
+    {
+      "id": "feral-wrist-blades",
+      "path": "public/assets/produced-arsenal/feral-wrist-blades.png",
+      "gitBlobSha": "527ef2bcbdaddd8044cdb114cd90bf9c7e761e7b"
+    },
+    {
+      "id": "kwei-shield-badlands",
+      "path": "public/assets/produced-arsenal/kwei-shield-badlands.png",
+      "gitBlobSha": "61dd56be3b6cd8a1994b981506b4956f06a6018b"
+    },
+    {
+      "id": "samurai-katana-phg",
+      "path": "public/assets/produced-arsenal/samurai-katana-phg.png",
+      "gitBlobSha": "d0d9acfa35fb3f75b966762a6408fdbbfc1a0f4f"
+    },
+    {
+      "id": "dek-training-wrist-blades",
+      "path": "public/assets/produced-arsenal/dek-training-wrist-blades.png",
+      "gitBlobSha": "5cf448b6737a90fc45cfd466f89809da0be58c2b"
+    },
+    {
+      "id": "lasershot-wrist-shield-neca",
+      "path": "public/assets/produced-arsenal/lasershot-wrist-shield-neca.png",
+      "gitBlobSha": "ddc48963fc237fd80574a1e21462569fa9a353a7"
+    },
+    {
+      "id": "wolf-plasma-pistol-avpr",
+      "path": "public/assets/produced-arsenal/wolf-plasma-pistol-avpr.png",
+      "gitBlobSha": "22f8bca7de7ca09bbe39fe4c8d5acb6dfdce59d9"
+    },
+    {
+      "id": "scar-plasma-caster-avp",
+      "path": "public/assets/produced-arsenal/scar-plasma-caster-avp.png",
+      "gitBlobSha": "d76e644ff7f7b1d9b30b19cf0db6b972b40757db"
+    },
+    {
+      "id": "celtic-plasma-caster-avp",
+      "path": "public/assets/produced-arsenal/celtic-plasma-caster-avp.png",
+      "gitBlobSha": "8acfd33e883f645ad1c990352bc4dd89db235484"
+    },
+    {
+      "id": "chopper-plasma-caster-avp",
+      "path": "public/assets/produced-arsenal/chopper-plasma-caster-avp.png",
+      "gitBlobSha": "b0862dff0ab8f5fb1d5eff429d0d1a120a3ee99d"
+    },
+    {
+      "id": "scar-wrist-blades-avp",
+      "path": "public/assets/produced-arsenal/scar-wrist-blades-avp.png",
+      "gitBlobSha": "6870110f535113144cbfa77aa7ac945c42de3d0f"
+    },
+    {
+      "id": "celtic-wrist-blades-avp",
+      "path": "public/assets/produced-arsenal/celtic-wrist-blades-avp.png",
+      "gitBlobSha": "cb2c2c4653b1a0381cf50d9169a8afa371a1b365"
+    },
+    {
+      "id": "chopper-right-gauntlet-avp",
+      "path": "public/assets/produced-arsenal/chopper-right-gauntlet-avp.png",
+      "gitBlobSha": "95789b812100154a50f1d3523232725c63a451df"
+    },
+    {
+      "id": "scar-articulated-arm-avp",
+      "path": "public/assets/produced-arsenal/scar-articulated-arm-avp.png",
+      "gitBlobSha": "4274ef85d9217fc892d3b2a2f13439a2403b77cd"
+    },
+    {
+      "id": "celtic-articulated-arm-avp",
+      "path": "public/assets/produced-arsenal/celtic-articulated-arm-avp.png",
+      "gitBlobSha": "c103b926aca58b0a5039f0df7a440c3f01599905"
+    },
+    {
+      "id": "chopper-articulated-arm-avp",
+      "path": "public/assets/produced-arsenal/chopper-articulated-arm-avp.png",
+      "gitBlobSha": "55764db91a94de20639f8f49778e23f96b4dc5a9"
+    },
+    {
+      "id": "viper-wrist-gauntlet-right-neca",
+      "path": "public/assets/produced-arsenal/viper-wrist-gauntlet-right-neca.png",
+      "gitBlobSha": "a144374105cdf7c4e0d9257938372f64de46885b"
+    },
+    {
+      "id": "viper-wrist-gauntlet-left-neca",
+      "path": "public/assets/produced-arsenal/viper-wrist-gauntlet-left-neca.png",
+      "gitBlobSha": "7f430468e9dd00bf1f6f58f2c799dcc398edff9a"
+    },
+    {
+      "id": "ahab-wrist-blades-three-neca",
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png",
+      "gitBlobSha": "9a5955d5418bde0539c4bee8be34c562dd6b21c2"
+    },
+    {
+      "id": "falconer-drone",
+      "path": "public/assets/produced-arsenal/falconer-drone.png",
+      "gitBlobSha": "cfea1c690070c1edf3e14c57c9feb250c36fd48b"
+    },
+    {
+      "id": "wolf-combistick-avpr",
+      "path": "public/assets/produced-arsenal/wolf-combistick-avpr.png",
+      "gitBlobSha": "5d2dcc5b826b1c04d3bd7e640cf1ad4f2b4ec39d"
+    },
+    {
+      "id": "wolf-shuriken-avpr",
+      "path": "public/assets/produced-arsenal/wolf-shuriken-avpr.png",
+      "gitBlobSha": "05b9af0b9bc1cd0f5bd8702f5917c0944a65eec3"
+    }
+  ]
+}

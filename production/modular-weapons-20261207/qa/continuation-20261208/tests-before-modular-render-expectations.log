@@ -1,0 +1,296 @@
+✔ checkpoint captures detached discovery and saves/restores it through the real checksum schema (11.651471ms)
+✔ vertical camera position is derived from the hunter and never serialized (3.902728ms)
+✔ legacy checkpoints reveal only their actual room and foreign ids never enter the map (3.353806ms)
+✔ retry preserves knowledge found after the checkpoint without revealing skipped rooms (1.555433ms)
+✔ a newly entered sector is discovered before the checkpoint on the same simulation frame (80.59362ms)
+✔ checksum-valid but malformed combat snapshots are rejected before restoration (15.120718ms)
+✔ pilot acquisitions survive retry and resume without stacking the permanent energy bonus (7.818286ms)
+✔ legacy hunter embedded in a new floor returns safely to insertion with objectives intact (1.567912ms)
+✔ real jump handler grants one aerial pulse only and requires neutral after action locks (17.442015ms)
+✔ ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions (3.833215ms)
+✔ jump buffers and coyote timers never survive checkpoint roundtrip (3.161251ms)
+✔ a campaign strike has deterministic startup, active and recovery (179.872266ms)
+✔ hitboxes and target registration exist only during active frames (9.510937ms)
+✔ one active action hits each target once and respects its authored cap (0.662281ms)
+✔ buffer rejects early presses and accepts only the late active or recovery window (1.18158ms)
+✔ the same timed input stream always produces the same melee state (1.396739ms)
+✔ legacy or malformed saved melee state recovers safely to idle (0.247336ms)
+✔ HuntCanvas consumes the pure melee phases and applies real hit reactions (6.55592ms)
+✔ advanced hunt techniques expose authored risk, target locks and contextual gates (0.719496ms)
+✔ an accepted locked technique leaves its target untouched until the active hit (289.29132ms)
+✔ projection and execution reject bosses or invalid ranges and lock one vulnerable prey (0.869979ms)
+✔ vertical projection launches once and lands exactly on its captured floor (0.388726ms)
+✔ parry has one early active window and a deterministic cooldown (0.427163ms)
+✔ a Wristblade riposte requires a live parry window and cannot strike another target (0.489775ms)
+✔ the native hunt routes a successful parry through normal melee collision and hit registration (181.193083ms)
+✔ dodge exposes only an opening invulnerability window and directional movement (0.477137ms)
+✔ V1 saves migrate to light combat and malformed locked techniques fail closed (1.028243ms)
+✔ HuntCanvas wires every advanced technique to contextual controls and hit resolution (23.180784ms)
+✔ the real extraction and catalogue merge retain one historical model, its companion and native bytes across two kits (3195.215111ms)
+✔ equipping and the real campaign export/import preserve model identity while each state selects its own kit (829.252337ms)
+✔ reuse rejects changed native bytes, geometry, pivots, registration and ambiguous catalogue ownership (4225.663232ms)
+✔ two valid source snapshots cannot give the same compiled model or companion divergent metadata (1168.400137ms)
+✔ a later independent identity cannot overwrite the PNG of a reused historical companion before a collision is rejected (510.90373ms)
+✔ the historical merge refuses record divergence, duplicate compiled identities and a stale source snapshot (2354.379651ms)
+✔ the runtime accepts distinct model identities but rejects duplicate visual ownership and invalid model IDs (1031.314435ms)
+✔ the non-reuse path still creates an independent model and deterministic outputs without reading a catalogue source (818.158025ms)
+✔ every installed kit stays completely framed in deployed, retracted and exploded inspection poses (52.477903ms)
+✔ one stable chain-cycle frame contains all 257 tested phases without changing native transforms (29.007383ms)
+✔ the formerly clipped native alpha pixels of nine existing models are now in frame (685.067218ms)
+✔ every installed part exactly reconstructs its native master with no overlapping or missing pixels (14783.801272ms)
+✔ invalid graph, duplicated identity, non-finite motion and false source scale fail closed (2.333265ms)
+✔ child hinges follow their parent pivot while common source scale remains unchanged (0.49307ms)
+✔ bad pose values are bounded without corrupting the part graph (4.538992ms)
+✔ a complete cannon and a separate support never occupy the same attachment twice (48.43421ms)
+✔ a separated support keeps the exact native pixels and shared scale of its parent assembly (575.8815ms)
+✔ a fast horizontal move stops at the first thin wall, independent of array order (2.121862ms)
+✔ leftward motion stops at the nearest right face (0.288938ms)
+✔ upward motion hits a solid ceiling without crossing its thickness (0.284461ms)
+✔ a large fall lands on the highest crossed surface before the floor (0.403267ms)
+✔ one-way surfaces allow upward travel and side entry from below (0.215109ms)
+✔ one-way landing uses horizontal position at impact, not only at the end (0.271532ms)
+✔ one-way surfaces are ignored if the body is beside them at crossing time (0.307045ms)
+✔ diagonal motion slides along a wall then lands on the floor (0.213777ms)
+✔ simultaneous corner contacts block both axes independently of ordering (0.334545ms)
+✔ diagonal sweep catches a short wall crossed between two clear endpoints (0.402155ms)
+✔ standing contact allows horizontal movement and jumping away (0.217833ms)
+✔ touching the side while moving away never catches on the wall (0.853063ms)
+✔ climb attraction cannot carry a full-size hunter across a closed gate (0.201729ms)
+✔ embedded legacy state has no automatic teleport and only exits the nearest face (0.293935ms)
+✔ global floor catches fast falls and a legacy position beneath it (0.200047ms)
+✔ inputs are immutable and malformed numeric geometry fails explicitly (0.838391ms)
+✔ extreme displacement still hits thin walls instead of treating their crossing as tangent (0.187838ms)
+✔ walking over adjoining solid floor tiles does not snag their shared corner (0.366944ms)
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (18.372666ms)
+✔ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (423.423219ms)
+ℹ 20 installed native models, including every historical firearm and grapple
+✔ each produced rifle fires from its visible native launch point across aim, facing and body scale (33.823365ms)
+ℹ 15 installed firearms tested across aim, facing and body scale
+✔ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (15.860606ms)
+ℹ 39 native shoulder cannons with authored muzzles
+✔ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (9529.826881ms)
+ℹ 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+✔ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (251.758008ms)
+ℹ 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+✔ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (385.225866ms)
+✔ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (128.533898ms)
+✔ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (106.990329ms)
+✔ compact modular cannon aiming and real climb shots use the moving barrel (37.633645ms)
+ℹ 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+✔ a worn custom biomask acquires the real caster lock even if the historical mask was absent (1.400113ms)
+✔ the grappling hook still launches from the rendered hand (0.989555ms)
+✔ rifle targeting agrees with the native muzzle rendered after the aim update (12.89387ms)
+✔ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (181.605865ms)
+ℹ 272 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+✔ the authored legacy bow aim convention remains unchanged in both renderers (20.758075ms)
+✔ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (53.182973ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.719295ms)
+✔ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (10.930594ms)
+✔ the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole (0.760566ms)
+✔ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (13.373641ms)
+✔ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.817671ms)
+✔ arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file (29.184366ms)
+✔ arsenal CI triggers and sparse checkout cover every modular master, piece and build receipt (25.280251ms)
+✔ the runtime loads only equipped native models, their states and pairs (5.554635ms)
+✔ both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons (6.0782ms)
+✔ produced melee models load from their selected family and enter the actual melee runtime (11.847693ms)
+✔ native hand sprites share placement and aim transforms, select compact states and preserve colors (1.967664ms)
+✔ new melee families enter the real melee runtime and the whip restrains only after contact (8.254242ms)
+✔ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (4.211406ms)
+✔ LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime (9.152603ms)
+✔ the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge (1.766856ms)
+✔ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (1.902407ms)
+✔ wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock (8.22518ms)
+✔ a wall stops the grapple before its control effect and manual recall preserves ammunition (1.745485ms)
+✔ spear and shuriken become physical pickups while rifle rounds are consumed (3.478521ms)
+✔ charged energy-rifle splash uses the real cover-aware collision path (2.377631ms)
+✔ native thrown sprites and selected caster effects render without borrowing rifle art (1.927674ms)
+✔ the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change (2.053811ms)
+✔ the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch (1.588462ms)
+✔ the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition (1.673648ms)
+✔ deferred burst projectiles cannot hit during their delay or paused time (1.279675ms)
+✔ real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy (4.80148ms)
+✔ the actual recon drone deploys without a projectile, reveals only visible prey, pauses and returns (2.126409ms)
+✔ pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment (1.676803ms)
+✔ a ranged hunter extends the selected backup blades during melee startup and damages only after deployment (2.563036ms)
+✔ the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark (1.826364ms)
+✔ the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs (2.72187ms)
+✔ Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again (56.158367ms)
+✔ every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control (31.982418ms)
+ℹ 23 actual installed melee models from this production batch
+✔ the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return (3.59989ms)
+✔ the actual arsenal section exposes every logical model once with its native default image (174.893338ms)
+✖ Feral's separated blade is available for inspection but never replaces the complete equipped weapon (14.77597ms)
+✔ the Assassin blade equips the existing wrist housing and follows its deployment state (10.808044ms)
+✔ each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear (19105.687705ms)
+ℹ 220 equipped models; 60 modular visuals and all 219 component images checked
+✖ stored models follow the real climbing/extraction pose state without adding inventory items (2.588603ms)
+✔ legacy art stays visible until selected and inactive saved models stay off the rig (3.876168ms)
+✔ a source containing the complete Boar caster arm does not duplicate the legacy articulation (2.004247ms)
+✔ complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts (98.315293ms)
+✔ independent articulated arms replace only the support and retain a complete legacy or selected native cannon (26.874882ms)
+✔ the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources (2.263782ms)
+✔ the field HUD uses each explicitly selected weapon model and retains the shot lock state (7.892065ms)
+✔ legacy appearances stay additive and malformed produced references disappear (10.680694ms)
+✔ an earlier-sorting new model does not change the default art of an existing saved heavy weapon (1.415997ms)
+✔ a reduced catalogue retains explicit choices and falls back within the correct family (0.411199ms)
+✔ LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload (8.886788ms)
+✔ every model selection survives the real campaign serializer and reload (159.549943ms)
+✔ LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload (4.823843ms)
+✔ LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload (5.520713ms)
+✔ existing campaign evidence unlocks new families; a cosmetic choice grants nothing (0.753386ms)
+✔ failed durable writes report failure even when a selection reducer succeeded (0.60813ms)
+✔ the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped (0.854615ms)
+✔ anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit (34.170374ms)
+✔ both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms (244.936334ms)
+ℹ 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+✔ complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters (267.371868ms)
+ℹ 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+✔ inspection shows each model's actions and computed upgrade values, including distinct Viper wrists (18.37721ms)
+✔ support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions (16.110705ms)
+✔ every declared produced model and preferred image is admitted once, with native PNG bytes (246.842446ms)
+✔ states, paired components and Emissary views do not create extra inventory weapons (0.835867ms)
+✔ all models equip their own functional family without granting or mutating inventory (2.908276ms)
+✔ locked families and malformed selection IDs fail closed (0.911169ms)
+✔ bad asset identity, duplicate models and invalid family bindings are not compiled (11.315324ms)
+✔ a firearm without its native launch point is not exposed as an equipable model (43.63714ms)
+✔ native grip maps exactly to the same rig pivot under scale and rotation (0.524126ms)
+✔ inspected left-facing firearm profiles point along rig +X without inverting their grip (0.418329ms)
+✔ new ranged profiles have distinct resources, firing behavior and recovery (0.794877ms)
+✔ each new melee family drives real combo state with its own reach and cadence (3.492882ms)
+✔ the actual hunt checkpoint encoder and decoder preserve heat, magazines, reload and deployed drone without aliasing (95.952316ms)
+✔ real checkpoint validation rejects impossible weapon states and still accepts legacy snapshots (54.426102ms)
+✔ the actual katana contact inflicts one wound per swing; a miss, throw or invulnerable hit does not (17.391408ms)
+✔ native bleed damage stops during pause and terminal phases, survives weapon switches, and credits a death once (3.698837ms)
+✔ the actual simulation loop advances inflicted wounds and a bleeding boss follows the normal victory path (13.093264ms)
+✔ a Hydra wound stays on the struck head, preserves the selected target, and ends when that head dies (22.793245ms)
+✔ bleeding checkpoints own independent timers and reject unsupported effects without invalidating old saves (41.584525ms)
+✔ each installed weapon resolves its own durable model identity and documented game balance (4.559791ms)
+✔ unknown designs inherit their family while named mechanisms have explicit differences (0.87829ms)
+✔ the three AVP cannon identities keep distinct heat and trade-offs while supports never fire (0.58727ms)
+✔ new licensed weapon identities preserve side, blade-count and reconnaissance contracts (0.372662ms)
+✔ the six next-wave profiles use their documented family without hidden powered mechanisms (0.625266ms)
+✔ Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level (0.362536ms)
+✔ Golden Angel preserves guided flight and a real return (0.166997ms)
+✔ scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.991097ms)
+✔ renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.448374ms)
+✔ blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.384619ms)
+✔ Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse (0.984007ms)
+✔ Samurai bleeding deals the same bounded damage under coarse and fine simulation steps (2.853885ms)
+✔ overheating blocks without spending again, survives slot changes, and cools only in simulation (0.27031ms)
+✔ a magazine swap never creates reserve ammunition and changing models cancels it (0.258132ms)
+✔ retracted blades must finish deploying before their next attack (0.193286ms)
+✔ mechanical snapshots round trip without shared references and reject malformed legacy additions (0.39181ms)
+✔ the shield absorbs only frontal hits, spends energy proportionally and collapses under overload (0.215129ms)
+✔ gauntlet cones have a real range and angle and retain impact identity (0.313334ms)
+✔ support activation expires in game time while ordinary melee remains available (0.221648ms)
+✔ the recon drone preserves legacy checkpoints and deploys and returns in simulation time (0.41235ms)
+✔ the prepared mine has gameplay but no unlock, catalogue entry, default model or substitute art (17.356305ms)
+✔ a mine really flies, anchors to the first surface, and waits for arming without creating a projectile hit (3.471079ms)
+✔ swept mine flight cannot tunnel through a wall; one-way undersides do not anchor (0.66242ms)
+✔ lost cover detaches its mine into real falling motion, preserving stock and its arming cycle (0.575592ms)
+✔ stock stays bounded and a rejected launch never mutates the owned network (2.357801ms)
+✔ links need two armed mines and clear cover; each of the three physical ports has one connection (2.793616ms)
+✔ beam collision sweeps the actor motion without diagonal bounding-box false hits (0.798853ms)
+✔ the whole network shares a per-target cooldown, instead of multiplying damage at intersections (2.64737ms)
+✔ jamming and depleted power stop actual collisions, with a restart threshold and no resource debt (1.091796ms)
+✔ an overfull technical target fixture never emits untracked hits or erases the physical mine stock (3.78933ms)
+✔ recovery removes one reachable mine and cannot retrieve through solid cover or into a full stock (0.544456ms)
+✔ native mine fire is blocked before spending when its authored sprite and emitter kit are missing (73.695716ms)
+✔ native contact damage credits a real death and trophy once, without an explosion projectile (5.200589ms)
+✔ native pauses and terminal states stop energy and damage; missing art has no invisible network (4.049025ms)
+✔ native recovery returns exactly one real charge and survives changing the active weapon slot (2.89808ms)
+✔ native checkpoint roundtrip owns mines, cooldowns and launch motion; legacy snapshots restore no ghost mines (22.787196ms)
+✔ checksummed snapshots reject overstock, fake anchors, IDs, non-cardinal normals and unsupported mine models (47.345545ms)
+✔ real blade projections and boss heavy hits stop under a solid ceiling, while a one-way underside remains passable (63.39815ms)
+✔ a throw passes upward through a thin one-way ledge and lands on its top, without snapping back to its old floor (8.809091ms)
+✔ grounded prey and bosses pushed off an elevated support descend onto the first lower solid or one-way platform (23.586239ms)
+✔ a flying species returns to its captured flight altitude after the real projection, including a ceiling contact (4.744093ms)
+✔ a real diagonal projection can meet both a wall and a ceiling in the same frame without crossing either face (7.343041ms)
+✔ the actual mid-projection checkpoint retains its vertical impulse, pauses it and resumes with independent state (13.382403ms)
+✔ real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact (106.592678ms)
+✔ a coarse falling step cannot skip a thin first support or land on a platform above the deposit (3.936817ms)
+✔ a real side-face impact drops beside the wall and never climbs onto its higher top (2.320064ms)
+✔ an expired throw falls through open space and a downward throw meets the global floor without an upward snap (7.513291ms)
+✔ a removed platform or destroyed cover releases its pickup onto the next surviving support (4.256189ms)
+✔ falling pickups survive real resume serialization while retry refunds once and clears the projectile (16.719947ms)
+✔ a protective cover stops native whip contact, restraint and pull before any enemy state changes (87.161928ms)
+✔ native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact (14.851162ms)
+✔ every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact (57.243916ms)
+ℹ 27 real modular melee models checked against protective cover and an open path
+✔ real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace (77.313361ms)
+ℹ 23 real modular models fired into both cover and structural walls
+✔ launch grace permits leaving the containing cover but never skips a second obstacle (2.990306ms)
+✔ structural launch overlap stays blocked while a disc can physically leave the wall it has just hit (5.006821ms)
+✔ every delivered Smart Disc shares one contact budget across outbound flight and return (12.813455ms)
+✔ a blocked or expired disc return preserves the existing one-time safety recovery (2.973912ms)
+✔ real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free (42.683566ms)
+✔ new hostile shots respect the same immediate cover protection (3.686686ms)
+ℹ tests 215
+ℹ suites 0
+ℹ pass 213
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97893.535143
+
+✖ failing tests:
+
+test at tests/produced-arsenal-render.test.mjs:94:1
+✖ Feral's separated blade is available for inspection but never replaces the complete equipped weapon (14.77597ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '/assets/modular-weapons/feral-combistick-collapsed/upper-blade.png',
+  +   '/assets/modular-weapons/feral-combistick-collapsed/lower-end.png',
+  +   '/assets/modular-weapons/feral-combistick-collapsed/grip.png'
+  -   '/assets/produced-arsenal/feral-combistick-collapsed.png'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/f1260f7d1a8f/yautja/tests/produced-arsenal-render.test.mjs:105:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/assets/modular-weapons/feral-combistick-collapsed/upper-blade.png', '/assets/modular-weapons/feral-combistick-collapsed/lower-end.png', '/assets/modular-weapons/feral-combistick-collapsed/grip.png' ],
+    expected: [ '/assets/produced-arsenal/feral-combistick-collapsed.png' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/produced-arsenal-render.test.mjs:150:1
+✖ stored models follow the real climbing/extraction pose state without adding inventory items (2.588603ms)
+  AssertionError [ERR_ASSERTION]: city-combistick
+  + actual - expected
+  
+    [
+  +   '/assets/modular-weapons/city-combistick-extended/left-tip-rod.png',
+  +   '/assets/modular-weapons/city-combistick-extended/right-tip-rod.png',
+  +   '/assets/modular-weapons/city-combistick-extended/left-fluted-shaft.png',
+  +   '/assets/modular-weapons/city-combistick-extended/right-fluted-shaft.png',
+  +   '/assets/modular-weapons/city-combistick-extended/central-grip.png'
+  -   '/assets/produced-arsenal/city-combistick-extended.png'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/f1260f7d1a8f/yautja/tests/produced-arsenal-render.test.mjs:158:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '/assets/modular-weapons/city-combistick-extended/left-tip-rod.png', '/assets/modular-weapons/city-combistick-extended/right-tip-rod.png', '/assets/modular-weapons/city-combistick-extended/left-fluted-shaft.png', '/assets/modular-weapons/city-combistick-extended/right-fluted-shaft.png', '/assets/modular-weapons/city-combistick-extended/central-grip.png' ],
+    expected: [ '/assets/produced-arsenal/city-combistick-extended.png' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,104 @@
+{
+  "schema": "yautja.film-static-portrait-reuse.v1",
+  "date": "2026-12-04",
+  "baselineCommit": "55814456bd4751b6a36c6f98aca3b09566f3b978",
+  "scope": "Three existing static project illustrations connected to the Predator 2 codex and Killer of Killers gallery. No new drawing, recovered archive claim, animation replacement, combat-state change, or artistic approval.",
+  "counts": {
+    "reusedNativeImages": 3,
+    "newGenerations": 0,
+    "newImageFiles": 0,
+    "newConsultationCards": 3
+  },
+  "selection": {
+    "cityHunter": "Current exact NECA V44 variant, verified against neca-original61-reconciliation.json; V5 is not used as a fallback.",
+    "oni": "Existing KOK/PHG project adaptation; not certified as the final film model.",
+    "warlord": "Existing project illustration also used by PIT as a static plate; front-facing presentation retained.",
+    "grendel": "Excluded: existing kok-jotun plate requires morphological comparison before a film-faithful reuse."
+  },
+  "consumers": {
+    "adapter": "scripts/lib/archive-film-visuals-20261204.mjs",
+    "predator2": "createPredator2Visuals().illustrateCodex()",
+    "killerOfKillers": "createKokVisuals().illustrateGallery()",
+    "noCombatBankRegistration": true
+  },
+  "preservation": {
+    "recoveredP2Images": 46,
+    "recoveredKokSourceFiles": 56,
+    "existingAvpSourceFiles": 68,
+    "sourcePathsAndBytes": "unchanged",
+    "strips": "unchanged",
+    "simulationAndSaves": "unchanged",
+    "validatedAndHumanApprovalFields": "untouched"
+  },
+  "portraits": [
+    {
+      "id": "city-hunter",
+      "packId": "predator-2-1990",
+      "label": "City Hunter masqué · adaptation NECA",
+      "description": "Portrait fixe en garde, avec biomask et lames de poignet.",
+      "src": "/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d",
+      "sourceStatus": "exact-original-bytes-still-active",
+      "provenancePath": "production/lost-assets-recovery-20261204/neca-original61-reconciliation.json",
+      "referenceLabel": "Référence NECA",
+      "referenceUrl": "https://necaonline.com/2016/10/predator-2-7-scale-action-figure-ultimate-city-hunter/",
+      "sourcePath": "public/game/sprites/v44/user-hunters/12136078fe2a5ba66cf19f90f31b58423d3c0eb5b309f1b12c400fa188d2d66d.png",
+      "bytes": 2400843,
+      "gitBlob": "49ba0b91f2a086616fc8f4ee2ae7a72080ad52ca",
+      "origin": "existing-project-art",
+      "use": "fixed-codex-portrait",
+      "artisticStatus": "unchanged; no new human approval or 1:1 certification",
+      "preservedHistoricalArt": "dlc/predator-2-1990/recovered-art-v0.2.0/assets/sprites/city-hunter.svg"
+    },
+    {
+      "id": "oni",
+      "packId": "killer-of-killers",
+      "label": "Oni · adaptation KOK / PHG",
+      "description": "Portrait fixe avec armure et fouet segmenté, issu des références KOK et PHG du projet.",
+      "src": "/game/sprites/v5/film-plates/kok-oni.png",
+      "width": 923,
+      "height": 1532,
+      "sha256": "968d395dbb32031759e656a2cef99e159bea67086100244a3da0772079bacb55",
+      "sourceStatus": "existing-static-bitmap",
+      "provenancePath": "public/game/sprites/v5/film-plates/manifest.json",
+      "referenceLabel": "Référence PHG",
+      "referenceUrl": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+      "sourcePath": "public/game/sprites/v5/film-plates/kok-oni.png",
+      "bytes": 1317776,
+      "gitBlob": "b7f4aa259d9eb7bf1f4d0cbc44277f7e8d909be0",
+      "origin": "existing-project-art",
+      "use": "fixed-gallery-portrait",
+      "artisticStatus": "unchanged; no new human approval or 1:1 certification",
+      "preservedHistoricalArt": "dlc/killer-of-killers/v0.5.0/assets/sprites/oni.png"
+    },
+    {
+      "id": "warlord",
+      "packId": "killer-of-killers",
+      "label": "Warlord · illustration du projet",
+      "description": "Portrait fixe avec cape de trophées et grande hache.",
+      "src": "/game/sprites/v5/film-plates/kok-warlord.png",
+      "width": 1102,
+      "height": 1219,
+      "sha256": "5c9c973184e52fe425c5548ab1e93a0d83a685ba19440449bb3da2b519d92e8d",
+      "sourceStatus": "existing-static-bitmap",
+      "provenancePath": "public/game/sprites/v5/film-plates/manifest.json",
+      "referenceLabel": "Film d’origine",
+      "referenceUrl": "https://www.20thcenturystudios.com/movies/predator-killer-of-killers",
+      "sourcePath": "public/game/sprites/v5/film-plates/kok-warlord.png",
+      "bytes": 1443068,
+      "gitBlob": "281af593842394a5c51761e83d998847406b45aa",
+      "origin": "existing-project-art",
+      "use": "fixed-gallery-portrait",
+      "artisticStatus": "unchanged; no new human approval or 1:1 certification",
+      "preservedHistoricalArt": "dlc/killer-of-killers/v0.5.0/assets/sprites/warlord.png"
+    }
+  ],
+  "verification": {
+    "test": "tests/archive-film-visuals-20261204.test.mjs",
+    "browserScript": "scripts/qa-film-visuals-20261204.mjs",
+    "browserReport": "production/lost-assets-recovery-20261204/campaign-films/browser-static-portraits-20261204/report.json",
+    "outcome": "Recorded separately in portrait-reuse-validation.json; this manifest is an input to that QA."
+  }
+}

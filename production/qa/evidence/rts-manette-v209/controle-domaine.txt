@@ -1,0 +1,15 @@
+✔ source: 24 mission W3 grids accept at least two distinct formations within true PC budgets (106.879113ms)
+✔ planning: no free recruitment, no PC overspend, no branch/source mutation (2.343423ms)
+✔ two separately controlled detachments obey independent one-cell orders (2.575833ms)
+✔ commands: illegal moves, hidden targets and remote objectives do not tick or consume RAV (1.357117ms)
+✔ combat: one source-derived team's firing requires actual LOS/range and spends RAV (1.853344ms)
+✔ environment & geography: power/pressure are local, no Earth city on alien planets (30.515388ms)
+✔ 24 isolated objective chains: 72 physical tasks, escorts, return and unique receipts (520.767091ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 981.908915

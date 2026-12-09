@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-big-mama",
+  "arenaId": "arena-dlc-user-big-mama-duel",
+  "runtimeArenaId": "arena-153-big-mama-skyliner",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/04180359dafdd9b8abd750c03bbffa28601c5d9abca01dc5bb535b2ff64bba77.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/04180359dafdd9b8abd750c03bbffa28601c5d9abca01dc5bb535b2ff64bba77.png",
+    "stanceSha256": "04180359dafdd9b8abd750c03bbffa28601c5d9abca01dc5bb535b2ff64bba77",
+    "defaultVariantId": "big-mama-avec-casque-04180359da"
+  },
+  "variants": [
+    {
+      "id": "big-mama-avec-casque-04180359da",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/04180359dafdd9b8abd750c03bbffa28601c5d9abca01dc5bb535b2ff64bba77.png",
+      "sha256": "04180359dafdd9b8abd750c03bbffa28601c5d9abca01dc5bb535b2ff64bba77"
+    },
+    {
+      "id": "big-mama-sans-casque-0785a9d7f9",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/0785a9d7f9c7a5496dde444570fc981decbd6482944c8122cdc258a178f2260f.png",
+      "sha256": "0785a9d7f9c7a5496dde444570fc981decbd6482944c8122cdc258a178f2260f"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://books.google.com/books/about/Aliens_Vs_Predator_Omnibus_Volume_2.html?id=cPYHDAAAQBAJ",
+    "https://www.avpcentral.com/big-mama-predator-female-yautja-profile"
+  ]
+}

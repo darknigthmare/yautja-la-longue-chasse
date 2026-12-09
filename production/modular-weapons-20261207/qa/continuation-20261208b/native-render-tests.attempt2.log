@@ -1,0 +1,60 @@
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (3.908665ms)
+✔ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (799.289457ms)
+ℹ 20 installed native models, including every historical firearm and grapple
+✔ each produced rifle fires from its visible native launch point across aim, facing and body scale (28.473546ms)
+ℹ 15 installed firearms tested across aim, facing and body scale
+✔ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (23.260248ms)
+ℹ 39 native shoulder cannons with authored muzzles
+✔ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (7964.542076ms)
+ℹ 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+✔ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (257.208789ms)
+ℹ 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+✔ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (345.928271ms)
+✔ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (113.736834ms)
+✔ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (139.446548ms)
+✔ compact modular cannon aiming and real climb shots use the moving barrel (47.464566ms)
+ℹ 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+✔ a worn custom biomask acquires the real caster lock even if the historical mask was absent (1.088581ms)
+✔ the grappling hook still launches from the rendered hand (0.865772ms)
+✔ rifle targeting agrees with the native muzzle rendered after the aim update (7.847092ms)
+✔ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (110.012371ms)
+ℹ 272 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+✔ the authored legacy bow aim convention remains unchanged in both renderers (21.103739ms)
+✔ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (87.80525ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.915965ms)
+✔ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (18.244879ms)
+✖ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (30.473703ms)
+✔ the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole (1.414273ms)
+✔ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (30.174741ms)
+✔ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (1.320895ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12607.49339
+
+✖ failing tests:
+
+test at tests/produced-arsenal-aim.test.mjs:748:1
+✖ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (30.473703ms)
+  AssertionError [ERR_ASSERTION]: assassin-wrist-cannon-neca:mount-base: DOM and Canvas crop transforms.a: 0.027965233 != 0.0503194698235265
+      at close (file:///workspace/scratch/9c444236bd00/yautja/tests/produced-arsenal-aim.test.mjs:82:10)
+      at matrixClose (file:///workspace/scratch/9c444236bd00/yautja/tests/produced-arsenal-aim.test.mjs:88:53)
+      at fixedAssemblyMatrix (file:///workspace/scratch/9c444236bd00/yautja/tests/produced-arsenal-aim.test.mjs:168:7)
+      at TestContext.<anonymous> (file:///workspace/scratch/9c444236bd00/yautja/tests/produced-arsenal-aim.test.mjs:768:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

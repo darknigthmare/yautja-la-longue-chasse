@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <rect width="512" height="512" fill="none"/>
+    <path d="M92 420 L150 150 L256 80 L362 150 L420 420 Z" fill="#25302d" stroke="#62756b" stroke-width="8"/>
+    <path d="M150 365 L256 160 L362 365" fill="none" stroke="#8ea777" stroke-width="14"/>
+    <circle cx="256" cy="225" r="42" fill="#17201d" stroke="#b28f5d" stroke-width="8"/>
+    <path d="M225 225 h62 M256 194 v62" stroke="#b28f5d" stroke-width="7"/>
+    <text x="256" y="485" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#dce5df">Mur de boucliers</text>
+    </svg>

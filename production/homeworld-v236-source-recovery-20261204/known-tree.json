@@ -1,0 +1,590 @@
+[
+  {
+    "path": "art-source/homeworld-traversal-v236/README.md",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "ca15679a29fcdc0a6eaf93d503ad070be9b170a1"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/catalogue.json",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "9054622e55ca4a07f46adc2986f0d724a99621e5"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/generation-receipt.json",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "44cc1bf329580792458430d350a64180947855c8"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/ash-marches-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "65665812ed464adc8ac9f34cc8a5a49f06bceb76"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/ash-marches-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "2ac7a6d8be5a7204af4b919ec36d592fbede879b"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/ash-marches-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "0041e108662695db24af50ac80a2f480bb467869"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/cold-crown-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "25c70b643f2fb3a7ff549420d219bff4a0a8dca6"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/cold-crown-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c883fea0d7ecbe5038bda76c56844ed04ccbe97c"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/cold-crown-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "ad9eee03cec51dc2450d6fb66b253b78e11a2c3a"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/first-city-ruins-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "f3fd815f835ce9c43b3593aef3a0d72cd5da0c83"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/first-city-ruins-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "eb18041d0370bbb3bd660b278a648506555281f1"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/first-city-ruins-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "bb4f97f72041c67ecd1faa67d7d8829f72ff2f0e"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/forbidden-reserve-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "b31e943cf2bccbf759e1b9587d369a950f1d430a"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/forbidden-reserve-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "48734b01d29edd36a237b4de076383581f2d5883"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/forbidden-reserve-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "a29dd4f979bc1afb28c94cf315faa1e831294fce"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/glass-desert-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "119326fe7dbdf5ec49873ba2180d25f1015fc56a"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/glass-desert-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c14b9d05bb0d313ca3bc5b9f8c33f115a59a66c8"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/glass-desert-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "9a9b6690bd2f72493cecc6e61fbbfff58460507c"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/leviathan-coast-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "bc1135b5fea8f5c235ba871f31d05ec9d6df028a"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/leviathan-coast-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "88338767d3fca5996348c5e2093b354c1fe93337"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/leviathan-coast-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "b8a30b7d554fef0420ea1c840ad27f4be9890f34"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/luminous-marshes-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "723805408332e34da1a1bbc9429c600f39ce4bbc"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/luminous-marshes-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "ac082d6e08af98d071f9206c8b16ca05cd4e62e6"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/luminous-marshes-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c1970c9c94a9b45397c556958309d741f419f820"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/pillar-jungle-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "ec358f149c8ec8a35a527326742a884d52e68066"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/pillar-jungle-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "97a9b7115419764f36cdf08115fccea4a3e24392"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/pillar-jungle-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "40a8bb5693088a16a569006317234a8a3176862b"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/storm-chain-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "697f67a73fe8fb4a64d4fd3961d01dab40a015b2"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/storm-chain-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c5ddcc65cdc34eb7430da3f5d9fa18f6ea12be07"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/storm-chain-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "3f452242bfa74a50580000ba9e37119314a32a57"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/thermal-caves-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "0fcb452f4bcb0c4e7a06e8b014d7781ec22b3cfc"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/thermal-caves-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "4361ad1ce65e5aa43887420af693c052c62cd436"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/originals/thermal-caves-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "f9f06f3af5327a5946c3a8281c08f41dde7f23df"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/prompts.json",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "89fabf7c63728596f128844587ebe7d887d5e046"
+  },
+  {
+    "path": "art-source/homeworld-traversal-v236/visual-review.json",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "2a6f42284c579b2996bf77e4999660ac167b1cfb"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/ash-marches-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "3fd2abfeeee0265e5c8aec38becd89c02f8b4b30"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/ash-marches-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "d234853a516bdb7e4d773a4dbc4cd2789b636fe4"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/ash-marches-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "d0b1366e1d09881fe1a4ed0deb26c8991f875505"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/cold-crown-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "0fb49b917a40ec98ec9316a0e1b543d5760c300b"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/cold-crown-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "688bc376d5d31858ec050e670ec1848d2e5ad307"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/cold-crown-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "28a9c837c6870269ea84ae5475736b6d4e90ecda"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/first-city-ruins-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "397a64c68cb8a960a60b3f7d8dc2b64c668b0a74"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/first-city-ruins-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "f89ee2441e899df75feaa645afcadb1176296974"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/first-city-ruins-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "e5b05961029031ff743c09614b5bcad057caae32"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/forbidden-reserve-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "606c92da13af0b7fec63d763a99b62d724990a53"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/forbidden-reserve-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "a718d8a499d6780bd924d40107f21c7ddcc9c200"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/forbidden-reserve-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "0f2d3449cc437322802848ac65fbb6d116e7055d"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/glass-desert-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "b650313e752e20f85d8e2a3f62e59c0b72c8b205"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/glass-desert-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "12bde12c022fae8ad7e666da6ae0c84270294da5"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/glass-desert-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "3c3e109813bc3722195fed1a28fcc12ff81f16cc"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/leviathan-coast-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "6f5f298fb017cd7d5ed2c9d25b470ba5e163e3aa"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/leviathan-coast-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "a0912e8c26b844dd669e666de544d292ae52b5eb"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/leviathan-coast-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "479ca9d7212fabcc522f94cacb985aebd53b3505"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/luminous-marshes-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "9e2546eedf17b291704b520ea8b6fe3e926bde09"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/luminous-marshes-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "cee2672e7a59c64a468b7c480bbac77e6233d298"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/luminous-marshes-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c0c4a710fd29416767da557e42c23df39f481435"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/manifest.json",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "9054622e55ca4a07f46adc2986f0d724a99621e5"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/pillar-jungle-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "68d6735d0482f3f248a0917ef59d614714f754ab"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/pillar-jungle-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "4333b2b5d2c391478b47163946b1f14d567b87ce"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/pillar-jungle-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "fbbd401030c2db4466939581b4e31149ea76836c"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/storm-chain-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "e365063d686021bb7476d4a0e4575b2e7ed06775"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/storm-chain-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "8a76f527fde63a6266602307eb8f8ecd6466e36e"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/storm-chain-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "f6bacdf77766cfb62217c98cb42f87b517d2cf62"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/thermal-caves-archive.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c2cccdaabdf2fcd939f25b4f884c7485284bf42a"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/thermal-caves-cache.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "df173253e34d0f36975312698d04be460c2819b3"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/thermal-caves-vista.webp",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "e5491189e9020200cf10c856cb97c98d4751736d"
+  },
+  {
+    "path": "production/homeworld-v236-source-recovery-20261204/source-records/app/game/data/homeworldTraversalSiteArtV236.json",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "90dc7953c52f231224e1fbd370a25682a6ad088c"
+  },
+  {
+    "path": "production/homeworld-v236-source-recovery-20261204/source-records/tools/build-homeworld-traversal-art-v236.mjs",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c684a51a80daef2e7ba87a32bbcef515babe2501"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/ash-marches-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "65665812ed464adc8ac9f34cc8a5a49f06bceb76"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/ash-marches-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "2ac7a6d8be5a7204af4b919ec36d592fbede879b"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/ash-marches-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "0041e108662695db24af50ac80a2f480bb467869"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/cold-crown-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "25c70b643f2fb3a7ff549420d219bff4a0a8dca6"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/cold-crown-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c883fea0d7ecbe5038bda76c56844ed04ccbe97c"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/cold-crown-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "ad9eee03cec51dc2450d6fb66b253b78e11a2c3a"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/first-city-ruins-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "f3fd815f835ce9c43b3593aef3a0d72cd5da0c83"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/first-city-ruins-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "eb18041d0370bbb3bd660b278a648506555281f1"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/first-city-ruins-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "bb4f97f72041c67ecd1faa67d7d8829f72ff2f0e"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/forbidden-reserve-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "b31e943cf2bccbf759e1b9587d369a950f1d430a"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/forbidden-reserve-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "48734b01d29edd36a237b4de076383581f2d5883"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/forbidden-reserve-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "a29dd4f979bc1afb28c94cf315faa1e831294fce"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/glass-desert-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "119326fe7dbdf5ec49873ba2180d25f1015fc56a"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/glass-desert-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c14b9d05bb0d313ca3bc5b9f8c33f115a59a66c8"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/glass-desert-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "9a9b6690bd2f72493cecc6e61fbbfff58460507c"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/leviathan-coast-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "bc1135b5fea8f5c235ba871f31d05ec9d6df028a"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/leviathan-coast-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "88338767d3fca5996348c5e2093b354c1fe93337"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/leviathan-coast-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "b8a30b7d554fef0420ea1c840ad27f4be9890f34"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/luminous-marshes-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "723805408332e34da1a1bbc9429c600f39ce4bbc"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/luminous-marshes-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "ac082d6e08af98d071f9206c8b16ca05cd4e62e6"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/luminous-marshes-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c1970c9c94a9b45397c556958309d741f419f820"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/pillar-jungle-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "ec358f149c8ec8a35a527326742a884d52e68066"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/pillar-jungle-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "97a9b7115419764f36cdf08115fccea4a3e24392"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/pillar-jungle-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "40a8bb5693088a16a569006317234a8a3176862b"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/storm-chain-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "697f67a73fe8fb4a64d4fd3961d01dab40a015b2"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/storm-chain-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "c5ddcc65cdc34eb7430da3f5d9fa18f6ea12be07"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/storm-chain-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "3f452242bfa74a50580000ba9e37119314a32a57"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/thermal-caves-archive.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "0fcb452f4bcb0c4e7a06e8b014d7781ec22b3cfc"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/thermal-caves-cache.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "4361ad1ce65e5aa43887420af693c052c62cd436"
+  },
+  {
+    "path": "public/game/homeworld/traversal-v236/original-sources/thermal-caves-vista.png",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "f9f06f3af5327a5946c3a8281c08f41dde7f23df"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "machiko-noguchi-challenge-1",
+      "title": "Tenir le passage",
+      "objective": "Remporter un match complet avec Machiko Noguchi.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "machiko-noguchi-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "enclos",
+        "quai"
+      ],
+      "playerFighterId": "machiko-noguchi",
+      "role": "play-fighter"
+    },
+    {
+      "id": "machiko-noguchi-challenge-2",
+      "title": "Riposte humaine",
+      "objective": "Remporter le match complet après trois contres de technique confirmés.",
+      "kind": "parries",
+      "target": 3,
+      "cosmeticReward": "machiko-noguchi-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "enclos",
+        "quai"
+      ],
+      "playerFighterId": "machiko-noguchi",
+      "role": "play-fighter"
+    },
+    {
+      "id": "machiko-noguchi-challenge-3",
+      "title": "Évacuation rapide",
+      "objective": "Remporter le match entier en 100 secondes actives de simulation ou moins, toutes manches comprises.",
+      "kind": "time-limit",
+      "target": 100,
+      "cosmeticReward": "machiko-noguchi-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "enclos",
+        "quai"
+      ],
+      "playerFighterId": "machiko-noguchi",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "machiko-noguchi-cosmetic-1",
+      "type": "title",
+      "label": "Marque choisie",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "machiko-noguchi"
+    },
+    {
+      "id": "machiko-noguchi-cosmetic-2",
+      "type": "banner",
+      "label": "Poussière de Ryushi",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "machiko-noguchi"
+    },
+    {
+      "id": "machiko-noguchi-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Alliance de la chasse",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "machiko-noguchi"
+    }
+  ]
+}

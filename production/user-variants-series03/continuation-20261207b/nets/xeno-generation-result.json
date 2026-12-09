@@ -1,0 +1,70 @@
+{
+  "status": "generated",
+  "tool": "image_gen.imagegen",
+  "outputPath": "production/user-variants-series03/generated/series03-xeno-ribbed-hybrid-net-20261207b.png",
+  "nativeSha256": "622cb31b412c45ab7765a66a0e223f85fd6bedf39061f6eadcff23f14dabbdcf",
+  "size": [
+    1536,
+    1024
+  ],
+  "nativeAlphaRange": [
+    0,
+    254
+  ],
+  "nativeTransparentPixels": 1311428,
+  "cleanedTransparentPixels": 1429827,
+  "components": [
+    {
+      "pixels": 82029,
+      "crop": [
+        153,
+        16,
+        487,
+        997
+      ]
+    },
+    {
+      "pixels": 20578,
+      "crop": [
+        799,
+        249,
+        213,
+        445
+      ]
+    },
+    {
+      "pixels": 20333,
+      "crop": [
+        1190,
+        252,
+        210,
+        443
+      ]
+    }
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "scope": "three independent empty garment panels; no wearer or skin",
+  "prompt": {
+    "path": "production/user-variants-series03/continuation-20261207b/nets/xeno-prompt.txt",
+    "bytes": 1454,
+    "sha256": "f468d35c3916f342f9b3d71e492d4bdf1403f8aed8b6b7bcb1d981393e1d60ee"
+  },
+  "references": [
+    {
+      "role": "original design reference",
+      "path": "production/user-variants-series03/source/d7a29d87e6d6b821bfb3074132ba8323.webp",
+      "bytes": 167550,
+      "sha256": "31c703dde26daf9c9fe6625ab83d80c245282a9aa0deaf70e0ab7c990f60305e"
+    },
+    {
+      "role": "existing neutral body proportions only, not wearer in output",
+      "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/body-source.png",
+      "bytes": 1418347,
+      "sha256": "25cadadc737d6028b1d396c6c5184efec42f1be1d38d14e2730902c0ce0fb197"
+    }
+  ],
+  "toolOptions": {
+    "transparent_background": true
+  }
+}

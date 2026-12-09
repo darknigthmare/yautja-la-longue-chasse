@@ -1,0 +1,37 @@
+✔ all 14 V3 armor plates used by Homeworld exist, with intact WebP RIFF signatures (3.024114ms)
+✔ Homeworld custom hero forwards the same owned appearance and loadout (1.169416ms)
+✔ armor silhouettes normalize separately, preserve appearance sharing, and leave the equipped kit intact (4601.282352ms)
+✔ the preview and Homeworld draw the selected plates in the same registered slots (4105.545974ms)
+✔ Samurai armor pigment keeps both shin overlays and both limb wraps inside the existing source keep region (479.604649ms)
+✔ all six morphologies keep clipped shin and shoulder recoloring registered in both facings and resting/moving poses (370.307576ms)
+✔ an integrated armor material obeys the same keep region with or without a pigment (7.371776ms)
+✔ adding pigment preserves all native art paths, transforms, clips and limb-owner masks (10.768646ms)
+✔ the armor decal remains attached to the chest rather than either shin or the detached pixels (4.432606ms)
+✔ six patella registrations land inside the original visible knee and correct the detached source plate (42.940893ms)
+✔ cuffs adapt to limb thickness without changing length, longitudinal alignment or handedness (1.547143ms)
+✔ fitted armour remains fixed to its owning bone in six poses, two directions and 17 permitted build comparisons (44.931864ms)
+✔ all chest styles share the same body fit and established shoulder, shin, mask and weapon fits remain independent (0.517523ms)
+✔ aim, targeting and projectiles use the active weapon anchor (1702.858974ms)
+✔ Canvas renders registered V3 atoms through rig-relative matrices (4.83369ms)
+✔ selected loadout and extracted trophy use registered atomic layers (5.360459ms)
+✔ runtime keeps seven dreads and hides launched hand ammunition (5.44475ms)
+✔ every bind bone rotates on the exact exported sprite pivot (1.611372ms)
+✔ neutral equipment inherits the body while extraction starts at bind (2.150774ms)
+✔ the bow aim channel raises both arms to a drawable firing grip (0.505312ms)
+✔ the canonical rig remains continuous through cyclic locomotion (0.453977ms)
+✔ facing mirrors every public anchor around the canonical root (1.387454ms)
+✔ the muzzle follows exact aim and barrel recoil (0.23251ms)
+✔ V145 wristblades follow the BACK forearm axis, top of the wrist outward, in every pose (7.209326ms)
+✔ V145 wrist computer sits on the FRONT forearm and keeps a fixed lid hinge (0.964343ms)
+✔ preview, hunt canvas, PIT and Homeworld share the same arm assignment and wrap (2.129649ms)
+✔ V145 shoulder plate is mirrored onto the front deltoid for every morph (0.311497ms)
+✔ V145 greaves cover both shins under the knee (0.301992ms)
+✔ V145 side dreadlocks exist for every style and swing with the rear springs (8.256097ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13077.455483

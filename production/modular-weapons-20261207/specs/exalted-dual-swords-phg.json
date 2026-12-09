@@ -1,0 +1,217 @@
+{
+  "id": "exalted-dual-swords-phg",
+  "label": "Exalted — épée maîtresse du duo",
+  "family": "sword",
+  "character": "Exalted",
+  "binding": "sword",
+  "source": "production/modular-weapons-20261207/generated/exalted-dual-swords-phg.png",
+  "sourceUrls": [
+    "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+    "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg"
+  ],
+  "pivot": {
+    "x": 369,
+    "y": 469
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 150,
+    "rotationDegrees": -70,
+    "status": "working-placement"
+  },
+  "note": "Une seule lame maîtresse représentée ; l’identité visuelle exacte de la seconde lame reste à confirmer avant duplication. La poignée masquée et le profil orthographique sont reconstruits. Assemblage fixe.",
+  "parts": [
+    {
+      "id": "hilt",
+      "label": "Poignée et pommeau",
+      "pivot": {
+        "x": 369,
+        "y": 469
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "grip",
+      "z": 0
+    },
+    {
+      "id": "guard",
+      "label": "Garde ornée",
+      "parentId": "hilt",
+      "pivot": {
+        "x": 498,
+        "y": 469
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            449,
+            417
+          ],
+          [
+            478,
+            400
+          ],
+          [
+            516,
+            395
+          ],
+          [
+            539,
+            369
+          ],
+          [
+            596,
+            362
+          ],
+          [
+            639,
+            385
+          ],
+          [
+            682,
+            378
+          ],
+          [
+            731,
+            350
+          ],
+          [
+            769,
+            339
+          ],
+          [
+            778,
+            361
+          ],
+          [
+            761,
+            402
+          ],
+          [
+            752,
+            434
+          ],
+          [
+            710,
+            436
+          ],
+          [
+            659,
+            445
+          ],
+          [
+            633,
+            459
+          ],
+          [
+            604,
+            455
+          ],
+          [
+            583,
+            467
+          ],
+          [
+            568,
+            486
+          ],
+          [
+            583,
+            511
+          ],
+          [
+            567,
+            540
+          ],
+          [
+            554,
+            567
+          ],
+          [
+            519,
+            588
+          ],
+          [
+            494,
+            573
+          ],
+          [
+            478,
+            544
+          ],
+          [
+            453,
+            530
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "guard",
+      "z": 2
+    },
+    {
+      "id": "blade",
+      "label": "Lame principale",
+      "parentId": "hilt",
+      "pivot": {
+        "x": 584,
+        "y": 483
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            570,
+            318
+          ],
+          [
+            1774,
+            275
+          ],
+          [
+            1774,
+            630
+          ],
+          [
+            530,
+            630
+          ],
+          [
+            545,
+            558
+          ],
+          [
+            567,
+            535
+          ],
+          [
+            578,
+            507
+          ],
+          [
+            564,
+            485
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "blade",
+      "z": 1
+    }
+  ],
+  "masterBladeCount": 1,
+  "dualIdentityConfirmed": false
+}

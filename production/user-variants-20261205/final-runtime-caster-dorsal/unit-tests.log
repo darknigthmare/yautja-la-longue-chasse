@@ -1,0 +1,165 @@
+TAP version 13
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 1 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 6.923186
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 2 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 226.772366
+  type: 'test'
+  ...
+# 8 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 3 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 20.508755
+  type: 'test'
+  ...
+# 7 installed firearms tested across aim, facing and body scale
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 4 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 5.682175
+  type: 'test'
+  ...
+# 15 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 5 - complete user-reference cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 1063.086976
+  type: 'test'
+  ...
+# 15 complete native cannon assemblies, six poses, both facings and three aim angles
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 6 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 24.047469
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 7 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 35.89592
+  type: 'test'
+  ...
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 8 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 1.47887
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 9 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 0.664161
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 10 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 5.975146
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+ok 11 - a newly aimed rifle shot reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 28.185768
+  type: 'test'
+  ...
+# 96 final trajectories; maximum pointer-ray error 0.00024430475092231064 px (broken-tusk-rifle-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 12 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 17.73303
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 13 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 44.643044
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 14 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 0.979918
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 15 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 17.231876
+  type: 'test'
+  ...
+# Subtest: the actual arsenal section exposes every logical model once with its native default image
+ok 16 - the actual arsenal section exposes every logical model once with its native default image
+  ---
+  duration_ms: 35.217277
+  type: 'test'
+  ...
+# Subtest: Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+ok 17 - Feral's separated blade is available for inspection but never replaces the complete equipped weapon
+  ---
+  duration_ms: 17.458767
+  type: 'test'
+  ...
+# Subtest: the Assassin blade equips the existing wrist housing and follows its deployment state
+ok 18 - the Assassin blade equips the existing wrist housing and follows its deployment state
+  ---
+  duration_ms: 10.080816
+  type: 'test'
+  ...
+# Subtest: each equipped model is present in the real hunter DOM, including paired blades and gear
+ok 19 - each equipped model is present in the real hunter DOM, including paired blades and gear
+  ---
+  duration_ms: 704.387113
+  type: 'test'
+  ...
+# Subtest: stored models follow the real climbing/extraction pose state without adding inventory items
+ok 20 - stored models follow the real climbing/extraction pose state without adding inventory items
+  ---
+  duration_ms: 133.427107
+  type: 'test'
+  ...
+# Subtest: legacy art stays visible until selected and inactive saved models stay off the rig
+ok 21 - legacy art stays visible until selected and inactive saved models stay off the rig
+  ---
+  duration_ms: 15.661167
+  type: 'test'
+  ...
+# Subtest: a source containing the complete Boar caster arm does not duplicate the legacy articulation
+ok 22 - a source containing the complete Boar caster arm does not duplicate the legacy articulation
+  ---
+  duration_ms: 3.335107
+  type: 'test'
+  ...
+# Subtest: user-reference shoulder assemblies contain their own support while historical caster models stay unchanged
+ok 23 - user-reference shoulder assemblies contain their own support while historical caster models stay unchanged
+  ---
+  duration_ms: 37.714752
+  type: 'test'
+  ...
+# Subtest: the actual field HUD resolves all sixteen weapon families to existing artwork sources
+ok 24 - the actual field HUD resolves all sixteen weapon families to existing artwork sources
+  ---
+  duration_ms: 1.193569
+  type: 'test'
+  ...
+# Subtest: the field HUD uses each explicitly selected weapon model and retains the shot lock state
+ok 25 - the field HUD uses each explicitly selected weapon model and retains the shot lock state
+  ---
+  duration_ms: 4.262386
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5409.48685

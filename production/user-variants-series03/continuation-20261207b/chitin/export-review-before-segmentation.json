@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "series03-green-chitin-warrior",
+  "date": "2026-12-07",
+  "status": "compiled-no-aggregate",
+  "command": "python scripts/build-user-variants-series03.py --only series03-green-chitin-warrior --no-aggregate",
+  "cataloguesModified": false,
+  "compiledFile": "production/user-variants-series03/compiled/series03-green-chitin-warrior.json",
+  "compiledSha256": "428fd27d4e0cb1eaf4024c4dff57e194d9c1359d6e510f29f29f949ac3228437",
+  "layoutFile": "production/user-variants-series03/layouts/series03-green-chitin-warrior.json",
+  "bodyParts": 15,
+  "ownedGearParts": 0,
+  "ownedWeaponModels": 0,
+  "defaultPartCount": 27,
+  "bodyReconstructionMaxRGBAError": 0,
+  "mouthPixelsCopiedToTorso": 0,
+  "mouthRoiInBody": [
+    410,
+    204,
+    559,
+    289
+  ],
+  "sourceJointCapRadii": {
+    "head": 0.025
+  },
+  "fullPreview": {
+    "path": "public/assets/user-variants/series03-green-chitin-warrior/full.png",
+    "sha256": "ebee7407c97c328b285f369554e45de3ac2ec9581b7a48d00bb9789db100b10b",
+    "size": [
+      1024,
+      1536
+    ],
+    "alphaBoundsAbove16": [
+      75,
+      63,
+      949,
+      1464
+    ],
+    "visiblePixelsAbove16": 535253,
+    "edgePixelsAbove16": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+    }
+  },
+  "visualReview": {
+    "completeFigureVisible": true,
+    "headMouthNotDuplicatedOnTorso": true,
+    "gearScaleAndPlacementInspected": true,
+    "workbenchAnimationReviewPerformed": false
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "linkedCollectionId": "series03-green-chitin-warrior-equipment",
+  "linkedDefaultGearParts": 12,
+  "associatedExistingWeaponModels": 3,
+  "excludedDefaultSlots": [
+    "head-crown"
+  ],
+  "weaponAssociationContract": "Weapons remain owned by the collection; editor resolves them from linked equipped parts without duplicate entries."
+}

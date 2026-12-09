@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "hands": [
+    {
+      "id": "mounted-grip-classic-back",
+      "width": 317,
+      "height": 371,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-classic-front",
+      "width": 299,
+      "height": 376,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-elder-back",
+      "width": 307,
+      "height": 366,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-elder-front",
+      "width": 293,
+      "height": 370,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-super-back",
+      "width": 370,
+      "height": 438,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-super-front",
+      "width": 354,
+      "height": 441,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-feral-back",
+      "width": 297,
+      "height": 380,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-feral-front",
+      "width": 287,
+      "height": 396,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-huntress-back",
+      "width": 308,
+      "height": 370,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-huntress-front",
+      "width": 300,
+      "height": 377,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-young-back",
+      "width": 313,
+      "height": 377,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-young-front",
+      "width": 315,
+      "height": 382,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-series02-rhino-rider-back",
+      "width": 446,
+      "height": 534,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-series02-rhino-rider-front",
+      "width": 449,
+      "height": 539,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-series02-biomech-rider-back",
+      "width": 414,
+      "height": 560,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "mounted-grip-series02-biomech-rider-front",
+      "width": 400,
+      "height": 564,
+      "maximumEdgeAlpha": 1
+    }
+  ],
+  "missing": [],
+  "errors": [],
+  "meaning": "Browser-decoded crop-edge alpha is 0 or 1 out of 255. Both screenshots composite the real exported PNGs onto the documented surface colors; RGB under alpha zero is invisible."
+}

@@ -1,0 +1,15 @@
+{
+  "purpose": "Reduce temporary-memory use after the first full TypeScript process was terminated with SIGKILL; no compiler scope or source changed.",
+  "blobCachePacksRemoved": 273,
+  "blobCachePackBytesRemoved": 251177419,
+  "allEvictedPacksVerifiedBlobOnly": true,
+  "commitTreeObjectsRemoved": false,
+  "repositorySourceFilesRemovedOrChanged": false,
+  "temporaryBrowserExecutableRelocation": {
+    "bytes": 227736800,
+    "sha256": "1f698044a68e18c1ce0cce74be25413f176806f19f15a44de5bb02cd578996af",
+    "originalPathPreserved": true,
+    "modePreserved": true
+  },
+  "compilerCommandUnchanged": true
+}

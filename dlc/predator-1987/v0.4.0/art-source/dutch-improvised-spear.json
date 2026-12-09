@@ -1,0 +1,48 @@
+{
+  "id": "dutch-improvised-spear",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one independent transparent 2D game prop sprite of Dutch's improvised spear from the final jungle preparations in Predator (1987). The first two images are real film references controlling the long natural wooden shaft and long narrow dark triangular metal blade bound firmly to its top with thick dark cloth cord. Third image is ONLY the detailed realistic painted finish used by this game's props. Isolate that spear alone: a long straight slightly uneven stripped wood shaft, a visibly thick wrapped neck, dark pointed triangular blade with the rough handmade silhouette shown, no futuristic features, no feathers and no invented ornament. Full length arranged diagonally from lower left to upper right, tip and shaft bottom entirely inside clear generous transparent margins. Respect the distinction from a thin arrow: this is a substantial two-handed wooden pole. Empty prop display, no person, target, impact, wound, blood or scene. No floor, shadow, label or text. One still object only, true transparent alpha.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.imdb.com/title/tt0093773/mediaviewer/rm1046921729/",
+      "sha256": "ac427b42a02106ab9e6f4d8ea56637e847ee9785a823b9c4f1d5fd9ae1499aca"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-571.jpg",
+      "sha256": "9ce4d3be0c8d71dd084b21e43a831e021ec5a888ad14de9bcd1fa1859f1cc1cd"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/dutch-improvised-spear.png",
+  "generatedSourceBasename": "exec-0667ef25-5dd9-4160-a5ba-8f040c09e595.png",
+  "sha256": "840e235df3b6f13bb9e7e296c78029e89810248c9e832afa1cbcf0b7dd9df5e7",
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 41,
+    "y": 53,
+    "width": 1696,
+    "height": 796
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
+    "Pose fixe; aucun mouvement dessiné image par image."
+  ],
+  "label": "Dutch — lance improvisée"
+}

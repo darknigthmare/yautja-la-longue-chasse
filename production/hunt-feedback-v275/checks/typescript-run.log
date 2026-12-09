@@ -1,0 +1,27 @@
+Starting TypeScript worker remaining: 7 target(s), base 0f3aa75423a083ddef066fdeb82fe8bfb97fea01
+{"kind":"typescript-memory","worker":"remaining","stage":"beforeCreateProgram","seconds":1.284493459,"rss":97087488,"heapTotal":25722880,"heapUsed":15648504,"external":31553396,"arrayBuffers":212115}
+{"kind":"typescript-memory","worker":"remaining","stage":"afterCreateProgram","seconds":5.890508593,"rss":786395136,"heapTotal":685363200,"heapUsed":576330432,"external":36826564,"arrayBuffers":1966099}
+Checked app/game/HuntCanvas.tsx
+Checked app/game/systems/huntBloodV270.ts
+Checked app/game/systems/huntFieldFeedbackV112.ts
+Checked app/game/systems/medicompPresentationV270.ts
+Checked app/game/systems/ritesOfHuntV77.ts
+Checked tests/browser/hunt-feedback-v270.fixture.tsx
+Checked tests/browser/medicomp-vision-v275.fixture.ts
+{"kind":"typescript-memory","worker":"remaining","stage":"afterDiagnostics","seconds":13.817836662,"rss":1106866176,"heapTotal":973918208,"heapUsed":868686440,"external":38203354,"arrayBuffers":3342889}
+{
+  "status": "PASS",
+  "checkedFiles": 7,
+  "sourceFiles": 864,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "uncheckedTargets": [],
+  "workers": [
+    {
+      "id": "remaining",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

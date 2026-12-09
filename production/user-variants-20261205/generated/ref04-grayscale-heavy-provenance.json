@@ -1,0 +1,22 @@
+{
+  "id": "ref04-grayscale-heavy",
+  "sourcePaths": [
+    "/workspace/scratch/4e0a7f156b79/references/Yautja The Long Hunt/30f2d0fe5c643b3b017c20c04110f9ca.webp",
+    "/workspace/scratch/4e0a7f156b79/yautja/production/user-variants-20261205/generated/ref07-blue-dreads-polearm-kit.png"
+  ],
+  "prompt": "Use case: identity-preserve / game sprite production.\nCreate ONE wide 3:2 transparent-background modular sprite KIT for Yautja: The Long Hunt. Input image 1 is the sole CHARACTER IDENTITY and EQUIPMENT reference. Input image 2 is ONLY the game's rendering style and three-column layout reference; NEVER copy its mask, colors, weapons, ornaments, or other identifying details.\nLayout: LEFT THIRD one WHOLE fully equipped adult alien, head to toes, neutral straight-on relaxed A-pose, both arms 15 degrees away from torso, feet apart, empty open hands, no held weapon. MIDDLE THIRD the IDENTICAL same-size same-pose character's underlying organic body, completely BALD with no dreadlocks, no mask, no equipment, no armor or jewelry, wearing only an opaque modest loincloth. Reptilian spotted Yautja anatomy, FOUR mandibular lobes, never a human face. Keep the two bodies strictly equal scale with the same shoulder/elbow/wrist/hip/knee/ankle positions.\nRIGHT THIRD neatly separated standalone equipment, no touching or overlap: mask if present, intact dreadlocks as a separate rear-of-head unit, chest harness, TWO individual shoulder pieces, TWO individual gauntlets, belt/loincloth, TWO individual thigh plates, TWO individual greaves, foot armor if present, back/cape/cannon if shown. Include only items supported by identity reference. Keep each complete and easy to crop. Any handheld weapons appear FULL LENGTH SEPARATELY ALONG THE BOTTOM margin, never held on the full figure. All visible elements fully inside the canvas, spacious transparent gaps.\nStyle: rich realistic painterly UHD 2D game sprites, crisp silhouettes, detailed weathered metal/leather/skin, subdued natural material finish matching example; preserve source palette, shape and proportions. No text, captions, labels, borders, scenery, ground, fog, pedestal, or cast background shadows. Actual transparent PNG alpha around EVERY separate asset. For anatomy cropped in source, reconstruct only a restrained matching continuation; do not borrow details from the layout example.\nIdentity specifics: preserve the GRAYSCALE HEAVY ARMORED hunter, broad silver mask with slightly raised rim and angular vented muzzle; dark short dreadlocks; broad plain segmented breast plates and overlapping abdominal plates; black flexible ribbed areas; heavy layered thighs and large oval knee pads; layered shin armor ending in armored claw-toed feet. On viewer right shoulder a very large chunky long-barrel plasma cannon with skull-like rear mass; on viewer left shoulder a round/octagonal unit with three triangular recessed details; connect to dorsal harness and thick ribbed hoses. Provide these TWO distinct shoulder/back devices independently as isolated equipment. TWO twin wrist-blade assemblies with long silver slightly curved blades complete at bottom, not truncated as in source. Full figure arms empty, blade assemblies retracted/unequipped so hands clear. Palette only gray/silver/charcoal, no gold, red or blue imported from example. Middle body neutral gray-olive skin reconstruction, no armor baked into it.",
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "generatedOriginal": "/workspace/scratch/4e0a7f156b79/generated_images/exec-f2cd63d2-34fd-4776-8b67-056ca243a76b.png",
+  "kitPath": "/workspace/scratch/4e0a7f156b79/yautja/production/user-variants-20261205/generated/ref04-grayscale-heavy-kit.png",
+  "status": "generated-candidate",
+  "review": {
+    "artwork": "Silver heavy armor, round triangular-panel shoulder device, large cannon, twin isolated wrist blades, separate knees and foot armor present.",
+    "issues": [
+      "Underbody skin olive coloration reconstructed because source monochrome/armored.",
+      "Belt output is cloth rather than complete plated hip assembly; full character includes the missing plate design.",
+      "Some spine/hoses not separately isolated.",
+      "Single front pose; no rear surfaces."
+    ]
+  }
+}

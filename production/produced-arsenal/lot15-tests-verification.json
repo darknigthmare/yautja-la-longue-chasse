@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseCommit": "7105ad78ee799b075302bf3aed244d45dcf533cb",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/produced-arsenal.test.mjs tests/produced-arsenal-save.test.mjs tests/produced-arsenal-render.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/produced-arsenal-aim.test.mjs",
+  "exitCode": 0,
+  "tests": 51,
+  "passed": 51,
+  "failed": 0,
+  "skipped": 0,
+  "logPath": "production/produced-arsenal/lot15-tests.txt",
+  "logSha256": "4ababd21c26fca9b555c4258478e29b69146f040f5d043be66de1e9717c95719",
+  "newBehaviorCoverage": [
+    "Both City and PHG models execute native HuntCanvas activateGearSlot and updateHuntTraps with original arsenal/trap functions, consuming charges, respecting cooldown, restraining only the target, clearing the effect and refusing use when depleted.",
+    "Real writeSaveWithStatus/loadSave preserves City to PHG to City choice, one gear slot and unchanged weapon loadout."
+  ],
+  "testHarnessLimit": "Native functions are transpiled from HuntCanvas for deterministic test execution; sound and announcement outputs are collected. This test is not a browser or human art certification.",
+  "countingNote": "These 51 tests overlap broader parent suites; do not add them twice."
+}

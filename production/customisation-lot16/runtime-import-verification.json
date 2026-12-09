@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "scope": "Runtime imports after actual TypeScript type erasure; new PHG-to-build-validator edge only.",
+  "command": "node production/customisation-lot16/runtime-check-imports.mjs",
+  "verifier": {
+    "path": "production/customisation-lot16/runtime-check-imports.mjs",
+    "sha256": "7ef0aa16c8a2bf3aa01c5b60ce8c255aab75ca682e2d89bdde3048a755cff08f"
+  },
+  "source": {
+    "path": "app/game/phgCustomizationReferencesV177.ts",
+    "sha256": "d00e89acc10d5cc27fc0da729cecc59e3e756bc4932682bdf25346a75c9bc14e"
+  },
+  "target": {
+    "path": "app/game/hunterCustomizationV180.ts",
+    "sha256": "44ae7da63ce972cb28a78f1cc3c5475c2f607581fcbf913cfe48323e533d6a80"
+  },
+  "runtimeGraph": {
+    "app/game/hunterCustomizationV180.ts": [],
+    "app/game/phgCustomizationReferencesV177.ts": [
+      "app/game/hunterCustomizationV180.ts"
+    ]
+  },
+  "newEdge": {
+    "from": "app/game/phgCustomizationReferencesV177.ts",
+    "to": "app/game/hunterCustomizationV180.ts"
+  },
+  "returnPath": null,
+  "hasNewCycle": false
+}

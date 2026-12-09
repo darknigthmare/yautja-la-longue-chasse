@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-guerrier-yautja-sans-casque",
+  "arenaId": "arena-dlc-user-guerrier-yautja-sans-casque-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/430c5a7dc646d598e6eb002c29b4ffac51f24dc10d86f4fbb5606877ddf1c49f.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/430c5a7dc646d598e6eb002c29b4ffac51f24dc10d86f4fbb5606877ddf1c49f.png",
+    "stanceSha256": "430c5a7dc646d598e6eb002c29b4ffac51f24dc10d86f4fbb5606877ddf1c49f",
+    "defaultVariantId": "guerrier-yautja-sans-casque-pose-430c5a7dc6"
+  },
+  "variants": [
+    {
+      "id": "guerrier-yautja-sans-casque-pose-430c5a7dc6",
+      "name": "Avec masque",
+      "sprite": "/game/sprites/v44/user-hunters/430c5a7dc646d598e6eb002c29b4ffac51f24dc10d86f4fbb5606877ddf1c49f.png",
+      "sha256": "430c5a7dc646d598e6eb002c29b4ffac51f24dc10d86f4fbb5606877ddf1c49f"
+    },
+    {
+      "id": "yautja-masque-au-disque-intelligent-pose-abba51cad0",
+      "name": "Sans masque",
+      "sprite": "/game/sprites/v44/user-hunters/abba51cad0388e6001066f9fc6fe2a42fec7a11b9b2b036ea9cbfbaccc829e6b.png",
+      "sha256": "abba51cad0388e6001066f9fc6fe2a42fec7a11b9b2b036ea9cbfbaccc829e6b"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": []
+}

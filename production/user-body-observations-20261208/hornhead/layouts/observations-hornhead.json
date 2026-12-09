@@ -1,0 +1,245 @@
+{
+  "alphaCutoff": 16,
+  "full": [
+    30,
+    10,
+    448,
+    1008
+  ],
+  "body": [
+    488,
+    10,
+    466,
+    1008
+  ],
+  "bodyHandSideBoundary": 0.18,
+  "bodyPelvisClothEnd": 0.52,
+  "rigHeight": 342,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask Hornhead",
+      "crop": [
+        1000,
+        10,
+        180,
+        215
+      ],
+      "target": [
+        0.325,
+        0.002,
+        0.35,
+        0.18
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks annelées Hornhead",
+      "crop": [
+        1190,
+        8,
+        280,
+        252
+      ],
+      "target": [
+        0.225,
+        0.025,
+        0.55,
+        0.28
+      ],
+      "rotationDegrees": 0,
+      "z": 39
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche à lames",
+      "crop": [
+        965,
+        240,
+        140,
+        120
+      ],
+      "target": [
+        0.12,
+        0.17,
+        0.245,
+        0.115
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite à lames",
+      "crop": [
+        1370,
+        240,
+        140,
+        120
+      ],
+      "target": [
+        0.635,
+        0.17,
+        0.245,
+        0.115
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Col et sangle du fourreau Hornhead",
+      "crop": [
+        1120,
+        240,
+        235,
+        225
+      ],
+      "target": [
+        0.3,
+        0.177,
+        0.43,
+        0.25
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche Hornhead",
+      "crop": [
+        994,
+        360,
+        114,
+        163
+      ],
+      "target": [
+        0.025,
+        0.335,
+        0.16,
+        0.14
+      ],
+      "rotationDegrees": -15
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit Hornhead",
+      "crop": [
+        1375,
+        360,
+        112,
+        163
+      ],
+      "target": [
+        0.815,
+        0.335,
+        0.16,
+        0.14
+      ],
+      "rotationDegrees": 15
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture et garde du bassin Hornhead",
+      "crop": [
+        1110,
+        474,
+        250,
+        169
+      ],
+      "target": [
+        0.26,
+        0.397,
+        0.48,
+        0.16
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaques de cuisse gauche Hornhead",
+      "crop": [
+        989,
+        531,
+        117,
+        280
+      ],
+      "target": [
+        0.21,
+        0.44,
+        0.145,
+        0.22
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Plaques de cuisse droite Hornhead",
+      "crop": [
+        1378,
+        529,
+        116,
+        282
+      ],
+      "target": [
+        0.645,
+        0.44,
+        0.145,
+        0.22
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève gauche Hornhead",
+      "crop": [
+        1080,
+        710,
+        125,
+        272
+      ],
+      "target": [
+        0.17,
+        0.65,
+        0.225,
+        0.27
+      ],
+      "rotationDegrees": -4
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève droite Hornhead",
+      "crop": [
+        1260,
+        710,
+        125,
+        272
+      ],
+      "target": [
+        0.605,
+        0.65,
+        0.225,
+        0.27
+      ],
+      "rotationDegrees": 4
+    },
+    {
+      "slot": "backpack",
+      "name": "Fourreau Hornhead — asset existant",
+      "sourceFile": "source/hornhead-back-sheath-neca.png",
+      "preserveNativeCanvas": true,
+      "target": [
+        0.7,
+        0.21,
+        0.17,
+        0.42
+      ],
+      "z": 6
+    }
+  ],
+  "notes": [
+    "Corps autonome en quinze segments; caps articulaires de pixels source opaques partagés.",
+    "Masque et armure détachables. Cornes et nodules d’après la figurine NECA, pas preuve d’une race héréditaire.",
+    "Le filet de la vue équipée de référence n’est pas livré comme calque indépendant dans cette version.",
+    "Les gants de la figurine sont remplacés ici par les mains anatomiques; greffes et vues opposées restent à revoir.",
+    "Les régions cachées sous l’équipement, le dos et les contacts sont interprétés; aucune certification 1:1."
+  ]
+}

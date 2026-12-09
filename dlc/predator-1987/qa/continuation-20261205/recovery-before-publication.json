@@ -1,0 +1,2234 @@
+{
+  "checked_remote_commit": "e488b7180516f8c43673b51ef116a5f8dcdbc998",
+  "prior_local_commit": "5d4994ee",
+  "is_ancestor": false,
+  "counts": {
+    "published-identical": 41,
+    "published-different": 2,
+    "missing-at-path": 227
+  },
+  "v04_png_counts": {
+    "missing-at-path": 55
+  },
+  "v04_png_total": 55,
+  "files": [
+    {
+      "path": "dlc/predator-1987/.gitattributes",
+      "bytes": 136,
+      "local_blob_sha": "b425e8685f99ecdfec2a0a085702892bcec367dd",
+      "remote_blob_sha": "b425e8685f99ecdfec2a0a085702892bcec367dd",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/README.md",
+      "bytes": 5645,
+      "local_blob_sha": "7dc2e2c985f3c5e5e09c95ae6588e5cf82f36630",
+      "remote_blob_sha": "b8582866ace59338090659f1cf12e35d7e4b20e7",
+      "status": "published-different"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/manifest.dlc.json",
+      "bytes": 3010,
+      "local_blob_sha": "ed4133b5e5d56b04facdeb3e16f4add83cc68e95",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/README.md",
+      "bytes": 6186,
+      "local_blob_sha": "0317c47eb20ea40335e58ea8607133a658e9abf7",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/JOUER_PREDATOR_1987.html",
+      "bytes": 70741775,
+      "local_blob_sha": "ba2779ffe1469254c8497b03be1ebead6951c845",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/ASSET_BUILD.json",
+      "bytes": 22835,
+      "local_blob_sha": "9f928e70c2dd6fd297e0d799ac3b33abdd6bbb00",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/RECOVERY_20261205.md",
+      "bytes": 3194,
+      "local_blob_sha": "c56fbbf7bdbb6b8709e2df30b3e46feebc4f5002",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/RECOVERY_20261205.json",
+      "bytes": 18645,
+      "local_blob_sha": "b467a6c8bafb30c3901ac31b0513aaff15a126c5",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/IMPORT_INVENTORY.json",
+      "bytes": 10589,
+      "local_blob_sha": "18cd425b41c642ae96a4721137f9df1348a5d86b",
+      "remote_blob_sha": "18cd425b41c642ae96a4721137f9df1348a5d86b",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/qa/IMPORT_VALIDATION.json",
+      "bytes": 963,
+      "local_blob_sha": "53563e9b623af81856e0101145a655293a8351c0",
+      "remote_blob_sha": "53563e9b623af81856e0101145a655293a8351c0",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/qa/NODE_TESTS_20261205.tap",
+      "bytes": 1458,
+      "local_blob_sha": "c56aac7acb94dd04b14ec8d0f9c7e504b4143480",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/tools/build-film-art-manifest.py",
+      "bytes": 7294,
+      "local_blob_sha": "d6d5053e84992cc7e74456206fc8be226036ff21",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/tools/build-art-review-sheet.py",
+      "bytes": 2889,
+      "local_blob_sha": "1fd3b20789170aa70dcbcabd7199ec5ae9511237",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/tools/import_archives.py",
+      "bytes": 12318,
+      "local_blob_sha": "edfd4105a0fe20c69f4ae720b31af260eb6942e3",
+      "remote_blob_sha": "edfd4105a0fe20c69f4ae720b31af260eb6942e3",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/DESINSTALLER_DLC_LOCAL.mjs",
+      "bytes": 812,
+      "local_blob_sha": "cd3ae7fe0b74799eb2a0a2a9888ae81d8b925dba",
+      "remote_blob_sha": "cd3ae7fe0b74799eb2a0a2a9888ae81d8b925dba",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/VALIDATION.json",
+      "bytes": 408,
+      "local_blob_sha": "9e9c27e3dfd12fd6e5b2a64b7198f1f749d6e8ac",
+      "remote_blob_sha": "9e9c27e3dfd12fd6e5b2a64b7198f1f749d6e8ac",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/manifest.dlc.json",
+      "bytes": 2473,
+      "local_blob_sha": "d0b7f7d019d66ec2426680943f34f148128d7716",
+      "remote_blob_sha": "d0b7f7d019d66ec2426680943f34f148128d7716",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/CODEX_PREDATOR_1987.html",
+      "bytes": 7607,
+      "local_blob_sha": "066375ef2a4c7f1ffe2c0f683d1c5ca1ec240d06",
+      "remote_blob_sha": "066375ef2a4c7f1ffe2c0f683d1c5ca1ec240d06",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/JOUER_PREDATOR_1987.bat",
+      "bytes": 51,
+      "local_blob_sha": "7c4b8e009086a3f9bd75568fbbcd57a33fd53f21",
+      "remote_blob_sha": "7c4b8e009086a3f9bd75568fbbcd57a33fd53f21",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/README.md",
+      "bytes": 4048,
+      "local_blob_sha": "d94abddf173c9a2e477eaad727ee459c92cad98c",
+      "remote_blob_sha": "d94abddf173c9a2e477eaad727ee459c92cad98c",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/RAPPORT_PREDATOR_1987.html",
+      "bytes": 353666,
+      "local_blob_sha": "1668c5409a01fcb4bda0b79dbf9fd20d397b9631",
+      "remote_blob_sha": "1668c5409a01fcb4bda0b79dbf9fd20d397b9631",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/INSTALLER_DLC_LOCAL.mjs",
+      "bytes": 1554,
+      "local_blob_sha": "82563a87feca0f4ee6eacb3684e9d6f15c40c7de",
+      "remote_blob_sha": "82563a87feca0f4ee6eacb3684e9d6f15c40c7de",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/JOUER_PREDATOR_1987.html",
+      "bytes": 74495,
+      "local_blob_sha": "766b9d57c6635781a21fe803494648f2df4eb5d9",
+      "remote_blob_sha": "766b9d57c6635781a21fe803494648f2df4eb5d9",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/CHECKSUMS.sha256",
+      "bytes": 2909,
+      "local_blob_sha": "65bf5b5f0284a7661490d8eeb67da593846b6d29",
+      "remote_blob_sha": "65bf5b5f0284a7661490d8eeb67da593846b6d29",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/archives/YAUTJA_DLC_PREDATOR_1987_V0_1.zip",
+      "bytes": 597001,
+      "local_blob_sha": "76fc42b6a42ce30acec5e5710f4f4b4cc7c77675",
+      "remote_blob_sha": "76fc42b6a42ce30acec5e5710f4f4b4cc7c77675",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/archives/YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+      "bytes": 591169,
+      "local_blob_sha": "5ecb6e03d8a5f58f7e8e9aef47f6fb63e3110052",
+      "remote_blob_sha": "5ecb6e03d8a5f58f7e8e9aef47f6fb63e3110052",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/archives/SHA256SUMS.txt",
+      "bytes": 327,
+      "local_blob_sha": "9e88e64e9e81e63a8d89d8d20d89a5e524d9d79c",
+      "remote_blob_sha": "9e88e64e9e81e63a8d89d8d20d89a5e524d9d79c",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/archives/YAUTJA_DLC_PREDATOR_1987_V0_2_TRAQUE_TOTALE.zip",
+      "bytes": 592685,
+      "local_blob_sha": "70fa40b19b66e9e1bdb901ad4c4e3bb04d864e91",
+      "remote_blob_sha": "70fa40b19b66e9e1bdb901ad4c4e3bb04d864e91",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-hunt-late.json",
+      "bytes": 3224,
+      "local_blob_sha": "57d6cf2e2e7ddb168a035b8bb7ed7a5a9d84f423",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/civilian-adult.json",
+      "bytes": 1887,
+      "local_blob_sha": "98d689b2ef155670be206a932e55d46b7fd133f0",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/blain-civilian.json",
+      "bytes": 3007,
+      "local_blob_sha": "2cf176960ccbc2acb1b38b317237a6d738e43696",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dillon-civilian.json",
+      "bytes": 2194,
+      "local_blob_sha": "9426c30064add6db325766fad3c4735017483864",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/billy-combat.json",
+      "bytes": 3717,
+      "local_blob_sha": "8f2a992c23d7e6e761ad9fd7814e6ff45029d103",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/log-bridge.json",
+      "bytes": 2959,
+      "local_blob_sha": "2229c6fb71355ac8744f879cd2de606ba1c7cb57",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/river-background.json",
+      "bytes": 3084,
+      "local_blob_sha": "64874d1fd3b8ba36eb592b33c48fee0221582c10",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/hawkins-combat.json",
+      "bytes": 3459,
+      "local_blob_sha": "ee0dfc6c2aa31a33bd8eb9939c5d31af6726c64b",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/jungle-hunter-unmasked.json",
+      "bytes": 2684,
+      "local_blob_sha": "d80fe8453b5b6862fc294f8e1ca2810ecd5fe231",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/hawkins-civilian.json",
+      "bytes": 2849,
+      "local_blob_sha": "c91119156d0a6538accc5b184aec1518fc786c54",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/blain-combat.json",
+      "bytes": 3853,
+      "local_blob_sha": "88de3c5511337d4dfb6ff18881e3044dbb4867cb",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/guerrilla-pickup.json",
+      "bytes": 2748,
+      "local_blob_sha": "11effc9bd2efb16bc8eaffd41148a4a89b508f2f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-mud-vest.json",
+      "bytes": 2584,
+      "local_blob_sha": "63750da2a5b479d3da54e2519d0e52f0ab2bf8da",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/palm-tree.json",
+      "bytes": 2161,
+      "local_blob_sha": "39d8ab13d112384686dd45156313dc8e8c824bad",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/guerrilla-rifle.json",
+      "bytes": 2458,
+      "local_blob_sha": "a0f6d88f3aea2025bab26ee0fbe49f5b91c31dc3",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/mud-bank.json",
+      "bytes": 2385,
+      "local_blob_sha": "55ece2f204ef3c1ba897167dda6329d06bf826b0",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/huey-bell212.json",
+      "bytes": 2669,
+      "local_blob_sha": "126391c8402bfac81a0a52c8e61363b959cccd97",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/canvas-truck.json",
+      "bytes": 2315,
+      "local_blob_sha": "29540f2213a9dfd102770cecd9e3ee1ac81b9dd8",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/anna-captured.json",
+      "bytes": 3609,
+      "local_blob_sha": "267182c530f15c88bebe76de932b60ef922d4691",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dillon-combat.json",
+      "bytes": 3839,
+      "local_blob_sha": "f3324bb786c4049ad78a83092c5374b7915c7d02",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/mac-civilian.json",
+      "bytes": 2808,
+      "local_blob_sha": "c0d348395231cb1b545e381ca13901532d0f5152",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/counterweight-log.json",
+      "bytes": 3361,
+      "local_blob_sha": "6478f63b9529d1e70090048ed6e50bce84f4334c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/jungle-background.json",
+      "bytes": 3042,
+      "local_blob_sha": "2d4cae8171dc4bdf2747e84cf024adbd46fd2bc8",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-civilian.json",
+      "bytes": 3061,
+      "local_blob_sha": "47e70debf0711eced5f224baf489fe21d23a4e6d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/poncho-combat.json",
+      "bytes": 3717,
+      "local_blob_sha": "7c4418ebff3f8a31b489b245da880de7c580ce66",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/trap-net.json",
+      "bytes": 3285,
+      "local_blob_sha": "a948b832575392e34590c29ca45b1b29adc0ef28",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/anna.json",
+      "bytes": 3331,
+      "local_blob_sha": "ccc39e6d92ae56cd443c4ed7fe4a584a135b3a8c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/heliport-ground.json",
+      "bytes": 2527,
+      "local_blob_sha": "710e24a776838fc4266efebeded7fe5611471eb8",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-hunt.json",
+      "bytes": 3467,
+      "local_blob_sha": "42141b0272bfaf0240b03bc06c4b3f805d70125b",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/blain-hunt.json",
+      "bytes": 6048,
+      "local_blob_sha": "a3339ec058e5c646e4b2074856a45a43386b29d1",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/briefing-interior-background.json",
+      "bytes": 2650,
+      "local_blob_sha": "a0d2ec1b4730e293508df50702e085fa042691c4",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/phillips.json",
+      "bytes": 2129,
+      "local_blob_sha": "f2fa548ca6e6e462f4dd8b72ca335e0ee61cd595",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/waterfall-background.json",
+      "bytes": 3059,
+      "local_blob_sha": "058d1242e8c0d27dc7094a3fdbd22542f9152a17",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/civilian-young.json",
+      "bytes": 1819,
+      "local_blob_sha": "3a5ba1aa471e306c9da14880d886d854b79184a6",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/palapa-command-post.json",
+      "bytes": 2847,
+      "local_blob_sha": "7ee8973244941803e4f97f0890623ea485d87816",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/billy-challenge.json",
+      "bytes": 3611,
+      "local_blob_sha": "b049dc7ab96147e0085beed628227e70571c5efd",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/bell206-jetranger.json",
+      "bytes": 2388,
+      "local_blob_sha": "45d166e730fcf2675fc5681429d4263c0cfa2df3",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/night-jungle-background.json",
+      "bytes": 2980,
+      "local_blob_sha": "039278ba695777484719293cac1f5b73a83eaa5f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/guerrilla-hut.json",
+      "bytes": 3176,
+      "local_blob_sha": "e90c5d077ff2ad92ba5e6ca63d7f1681a2847243",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/jungle-hunter.json",
+      "bytes": 1436,
+      "local_blob_sha": "801efed4683edac7e6c9cabd99d837877cb130e9",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/billy-hunt.json",
+      "bytes": 3794,
+      "local_blob_sha": "5a24b41537e40de9ca2f99a127cb78da4e71ef65",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-mud.json",
+      "bytes": 2937,
+      "local_blob_sha": "402ceed80437f0986cc51370cc8286738347fdf9",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/mac-combat.json",
+      "bytes": 3647,
+      "local_blob_sha": "56140a8c86dcc99d379e753af4f70eb8f82b9537",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-extraction.json",
+      "bytes": 2434,
+      "local_blob_sha": "c72547a02c99adaf4c7dd904365ea4b2100bac06",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/military-jeep.json",
+      "bytes": 2394,
+      "local_blob_sha": "c9f5db2bd45717163a5d890ad2e9306584013bc7",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/crashed-helicopter.json",
+      "bytes": 3018,
+      "local_blob_sha": "96871318c7121a675548ec60771a385c52d78638",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/command-desk.json",
+      "bytes": 2037,
+      "local_blob_sha": "0d1bbc6bb1eb77afcce3a645ff01034a7cf6c113",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/billy-civilian.json",
+      "bytes": 3387,
+      "local_blob_sha": "df4323c4542de2af0553032971184e3dd0552e82",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/beach-coast.json",
+      "bytes": 2396,
+      "local_blob_sha": "94cbab0fc4828622588caa25ac96539e65c0f3fe",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-river.json",
+      "bytes": 2767,
+      "local_blob_sha": "79b41424fc626e99aabcb2c28e97f64f1c6a3cd3",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/poncho-hunt.json",
+      "bytes": 4048,
+      "local_blob_sha": "7a1555896b1c11945c0cedc9a583335621207c80",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dillon-hunt.json",
+      "bytes": 3891,
+      "local_blob_sha": "986198108d3abd2c87f7bc940d2e89d12d279d71",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/mac-hunt.json",
+      "bytes": 3980,
+      "local_blob_sha": "90cb1d676e8bee8cbe35535ff40aaf9e9e10f374",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/poncho-civilian.json",
+      "bytes": 2901,
+      "local_blob_sha": "af0e89786f9255c15e839997b497cd8a0f7117c1",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/art-source/dutch-combat.json",
+      "bytes": 3744,
+      "local_blob_sha": "1bcedaf741d44cc2918ea694243ac883d8ab5226",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/art-manifest.json",
+      "bytes": 50474,
+      "local_blob_sha": "e132a62aa207cbfb6f05ad0f154e420a78555b23",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/game-data.mjs",
+      "bytes": 145,
+      "local_blob_sha": "707e04f71355159f527b21cd5d025af895c849ed",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/art-runtime.mjs",
+      "bytes": 7993,
+      "local_blob_sha": "5df8e87c49049d2150f9d5e3f86746f010a7b559",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/browser-engine.js",
+      "bytes": 37944,
+      "local_blob_sha": "015605a267e5fc28702432af001ae03499347383",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/styles.css",
+      "bytes": 7248,
+      "local_blob_sha": "7013f9226a365ca403449705ad1c69aa30245316",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/progress.mjs",
+      "bytes": 1879,
+      "local_blob_sha": "25f39c7783239f100712f6507d178038fd4ca259",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/core.mjs",
+      "bytes": 3077,
+      "local_blob_sha": "615a7707bab20ab88c720ec854c74e32ff0d33dd",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/template.html",
+      "bytes": 4089,
+      "local_blob_sha": "c5a4b3e9fb5abee4e706ff4ee509209565b80b20",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/game-data.json",
+      "bytes": 68238,
+      "local_blob_sha": "3958038bf1cf13c4cc96cdacfb09ab631613e34d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/jungle-hunter.webp",
+      "bytes": 841310,
+      "local_blob_sha": "20fd1ded5b617cbcc0c035dcb3e739a27fb10474",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/trap-net.webp",
+      "bytes": 1075362,
+      "local_blob_sha": "42f29fd22a8a66e1b1dd0d7323250a59d0399bad",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/blain-combat.webp",
+      "bytes": 1132968,
+      "local_blob_sha": "021aae967227e09b97b4835e24627557210a3a31",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/mac-hunt.webp",
+      "bytes": 837952,
+      "local_blob_sha": "5088982a5cdbac56c6318ab68493aca2bbd0ba5a",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/waterfall-background.webp",
+      "bytes": 1825820,
+      "local_blob_sha": "1578a1bdee8bfa2f2105be4ac81be18a35abc763",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dillon-hunt.webp",
+      "bytes": 804368,
+      "local_blob_sha": "0ecf7159a8c937181106e70175ed9be918c66c83",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/bell206-jetranger.webp",
+      "bytes": 658240,
+      "local_blob_sha": "b989fa604fd8e755234eb49397086d2d89cab770",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/guerrilla-rifle.webp",
+      "bytes": 700110,
+      "local_blob_sha": "7987c0e9e4bae023a9c90828665e7343dac5c111",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/billy-hunt.webp",
+      "bytes": 853294,
+      "local_blob_sha": "9e82914c03ac3cd33cb341ce9041fe3b735362be",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/mac-combat.webp",
+      "bytes": 948826,
+      "local_blob_sha": "2d4c41cc17cee0adb3ecdcfd43e482f6b0c57522",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-civilian.webp",
+      "bytes": 654452,
+      "local_blob_sha": "3315f421c5b26353b2b999cdf20b4926142654b4",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/canvas-truck.webp",
+      "bytes": 1301736,
+      "local_blob_sha": "400edd31d55b801d3aeb64862be8efebb54111d0",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/beach-coast.webp",
+      "bytes": 1666516,
+      "local_blob_sha": "e0bc4f66214ee5e241b134095b67f8198f6d9451",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/huey-bell212.webp",
+      "bytes": 618134,
+      "local_blob_sha": "39644b48e46ef3be7604ff173e6788d9b1ee624f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-hunt-late.webp",
+      "bytes": 842392,
+      "local_blob_sha": "f0af401b08a606d76d81b071d104b259781f254f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-combat.webp",
+      "bytes": 810608,
+      "local_blob_sha": "903b2a3fcdd18a8e8320f7a633a04da1a42b9414",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-mud-vest.webp",
+      "bytes": 752286,
+      "local_blob_sha": "76490477f7b5647bcd7c2c56571d127428ebb35d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/poncho-combat.webp",
+      "bytes": 737450,
+      "local_blob_sha": "0976c37053f39a842f22645f7bab5c6d1be56738",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/counterweight-log.webp",
+      "bytes": 869072,
+      "local_blob_sha": "75da5882d6a1707ad1697e6ab393383b1a297190",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/palm-tree.webp",
+      "bytes": 770092,
+      "local_blob_sha": "b2456a16b61aafe671b79c06e3ed3951447f9870",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/jungle-background.webp",
+      "bytes": 2194256,
+      "local_blob_sha": "d0a66a0e94df90c6edf0288a9e976e732137a2a5",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/jungle-hunter-unmasked.webp",
+      "bytes": 979038,
+      "local_blob_sha": "e7e79de58b5ffebdc8628de04b760bcd0377440a",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-hunt.webp",
+      "bytes": 771384,
+      "local_blob_sha": "add6e1e272e4e729654a3b94aa0972e35f2828df",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/night-jungle-background.webp",
+      "bytes": 1954462,
+      "local_blob_sha": "bb3b5bbedda90b3733df48520ded2a54f04939e0",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-river.webp",
+      "bytes": 749554,
+      "local_blob_sha": "1f7f6d1e48b0dc578eb2caf679bf8b8b842b0265",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/hawkins-combat.webp",
+      "bytes": 850454,
+      "local_blob_sha": "5789e88db1c548c1559688e928b444ebd0571531",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/command-desk.webp",
+      "bytes": 587486,
+      "local_blob_sha": "dc00e492237f553e9689fd4ea438ec78623b7347",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-extraction.webp",
+      "bytes": 625442,
+      "local_blob_sha": "f629996d9cf61c5639052eea02822d5f77fa992d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/poncho-hunt.webp",
+      "bytes": 722986,
+      "local_blob_sha": "b2aa60e0af5774e1cb955c29c31e4334c96fbd72",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/mud-bank.webp",
+      "bytes": 1710012,
+      "local_blob_sha": "99c6ac97372c3e11d4e7f1a8b3ad301c68b40f54",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/heliport-ground.webp",
+      "bytes": 1229080,
+      "local_blob_sha": "529806ee6a3cf457d3d2b7d158557a172a19f6c6",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/guerrilla-pickup.webp",
+      "bytes": 1287452,
+      "local_blob_sha": "bd42a58b36319b091b46be20e9e996ac1d60fdfe",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/log-bridge.webp",
+      "bytes": 654700,
+      "local_blob_sha": "555c27553538ef6154fb782f50d144122d3fd947",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/billy-civilian.webp",
+      "bytes": 685104,
+      "local_blob_sha": "8b2a519bc608dfa924f9ae7f921863461acddd10",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/blain-hunt.webp",
+      "bytes": 913800,
+      "local_blob_sha": "b4dacffdeb03f7704d9cee803115a7c429a751e4",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/civilian-adult.webp",
+      "bytes": 491552,
+      "local_blob_sha": "abdfcaf648b634fb02da9ddf80bb07d7f3f649e2",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dutch-mud.webp",
+      "bytes": 728318,
+      "local_blob_sha": "c1c80b48f32adbff04f0a637508ee106a347b52d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/billy-challenge.webp",
+      "bytes": 816446,
+      "local_blob_sha": "14bcdf65212f769447d883cd177afc91c3a6b0cb",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/poncho-civilian.webp",
+      "bytes": 679832,
+      "local_blob_sha": "ff6ad5781bf161e433addc9c89a5e672d293edca",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/briefing-interior-background.webp",
+      "bytes": 1547280,
+      "local_blob_sha": "90114baec6ffa5bff818526ff79e9d5eec42263e",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/anna.webp",
+      "bytes": 655938,
+      "local_blob_sha": "62bc18b381a79c67217450772bb270d9ec07ad28",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dillon-combat.webp",
+      "bytes": 752664,
+      "local_blob_sha": "b0670903d2e59f9bf2c49b73c0c0c50b68a29761",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/anna-captured.webp",
+      "bytes": 626566,
+      "local_blob_sha": "1eecefc972aff13f9cc7dfced6c3d615549232c3",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/billy-combat.webp",
+      "bytes": 893266,
+      "local_blob_sha": "3cae81959d9e35c8659f69035b0291463657f4f1",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/guerrilla-hut.webp",
+      "bytes": 1426834,
+      "local_blob_sha": "5599eb1b22f779719bbaeb6df8df4fd064a47eda",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/military-jeep.webp",
+      "bytes": 1200884,
+      "local_blob_sha": "38ec58f661ad07d2fb37ec9646dc81aa45d2d2ca",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/blain-civilian.webp",
+      "bytes": 735126,
+      "local_blob_sha": "a619bc1d7b1d97c2ed479ce5481478ba6368f9d7",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/civilian-young.webp",
+      "bytes": 479378,
+      "local_blob_sha": "195578e05292f1a82b2831d3e9a1e27ba2513cf4",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/hawkins-civilian.webp",
+      "bytes": 617350,
+      "local_blob_sha": "1587a6be9489bde2b989a21d6132cb31345f2477",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/river-background.webp",
+      "bytes": 2026070,
+      "local_blob_sha": "72b8dc17fb38b68d30a1b56619d155dd19eb1f95",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/mac-civilian.webp",
+      "bytes": 588388,
+      "local_blob_sha": "c6d0f428fd4ff5dfd24fdbeeafae413012513735",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/palapa-command-post.webp",
+      "bytes": 1865710,
+      "local_blob_sha": "3e288c3821275414bc889304137a29b29cb8d195",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/dillon-civilian.webp",
+      "bytes": 576034,
+      "local_blob_sha": "397cdcbc82512dacf130b3d88866fb66a9e805f5",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/phillips.webp",
+      "bytes": 530802,
+      "local_blob_sha": "10249247b11fa01ce1dddb0a629d9c57d176e17d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/runtime-assets/crashed-helicopter.webp",
+      "bytes": 1096882,
+      "local_blob_sha": "1730ff16341dfd8c5e83716f164edf7007918ddb",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/tests/progress.test.mjs",
+      "bytes": 3338,
+      "local_blob_sha": "7035a3f45bca298c048a298721022512130e5ab9",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/tests/art-runtime.test.mjs",
+      "bytes": 7336,
+      "local_blob_sha": "216eff51717802bf8376e9a7bb806aa1cadeca85",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/scripts/qa-final-art.mjs",
+      "bytes": 10346,
+      "local_blob_sha": "edfc0563a17bfe698c50f37be060d6575eab86c2",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/scripts/build.mjs",
+      "bytes": 5452,
+      "local_blob_sha": "215e63b59da477160bd8672e2b30dd349d39f5e0",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/scripts/qa-browser.mjs",
+      "bytes": 12880,
+      "local_blob_sha": "3adf69dec51a949b4d6dce4185b4c2b5da3a6a29",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-combat.png",
+      "bytes": 1948978,
+      "local_blob_sha": "642ad19adc69400a026c26327612694e046091f3",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/huey-bell212.png",
+      "bytes": 975629,
+      "local_blob_sha": "2c1b3d04459807d5dadefe11a05828647425132c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-hunt.png",
+      "bytes": 1852062,
+      "local_blob_sha": "53594248930bf9b5784f06a698ca2d9333862a0b",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-combat.png",
+      "bytes": 1900183,
+      "local_blob_sha": "aa7c21ee2e73b8c5fc6e790dcf57d8d00abb4d8f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-hunt.png",
+      "bytes": 1986478,
+      "local_blob_sha": "9fd05dddcd6c9f7eae571ccff5620c89ac522eb1",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/military-jeep.png",
+      "bytes": 2347203,
+      "local_blob_sha": "33559a12c2738160df52ab37d81a27b878e398ca",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter.png",
+      "bytes": 2046433,
+      "local_blob_sha": "8ee70868594c989371ccef33881454da59839c08",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-hunt.png",
+      "bytes": 1906742,
+      "local_blob_sha": "4a1ba0c86ac8c35d9a04dde755b697369fd1eed9",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-hunt.png",
+      "bytes": 2018626,
+      "local_blob_sha": "ad6d691074254a52cfb4527072c01d57717dae73",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-civilian.png",
+      "bytes": 1835956,
+      "local_blob_sha": "7a1c0e28e72d00ff31ecbbb30fdbd6687a352895",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/anna-captured.png",
+      "bytes": 1739800,
+      "local_blob_sha": "2b8318d8c0bdfe9881b2d27abccf5cb237d59c2c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/waterfall-background.png",
+      "bytes": 2766308,
+      "local_blob_sha": "d0c3aff9b6e423b5ead04e85a7715d493168c7e7",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-mud.png",
+      "bytes": 1879633,
+      "local_blob_sha": "e17f98ddaef401671ef1d5ab2175bf9bd7809102",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/canvas-truck.png",
+      "bytes": 2067286,
+      "local_blob_sha": "7dfee3c23c6653bb7ea6e55da74c10a12fa66359",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/civilian-adult.png",
+      "bytes": 1530990,
+      "local_blob_sha": "2576b5a4b57bdbce490bb599c65af66daabd6844",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-combat.png",
+      "bytes": 1856485,
+      "local_blob_sha": "bb4a56e906905a8a7c9d78b22f69a14c5633015d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/palm-tree.png",
+      "bytes": 1826603,
+      "local_blob_sha": "c9fd0c7befdcc11cd46a86be715564288a312307",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/briefing-interior-background.png",
+      "bytes": 2205417,
+      "local_blob_sha": "387bc3c6dd285f1063e8ff68e248e7e2ec6e5c2a",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/poncho-civilian.png",
+      "bytes": 1789391,
+      "local_blob_sha": "b90392d3fed24856f6a561a9c90f8424a4c5a449",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-river.png",
+      "bytes": 1882748,
+      "local_blob_sha": "d73ca2a8e0870eb90eb9b0175a03c1d1e8eb04aa",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/blain-hunt.png",
+      "bytes": 2098655,
+      "local_blob_sha": "c7a69dc994a6cfd0898e689c2089948d87a4de9f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-hunt-late.png",
+      "bytes": 2003131,
+      "local_blob_sha": "c28d608b5129630a844b13c5d43bafe4f787c72d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-civilian.png",
+      "bytes": 1785908,
+      "local_blob_sha": "5cea68acc4a771d1c79cfc5739bddc4149f25201",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/river-background.png",
+      "bytes": 2906446,
+      "local_blob_sha": "044a2dcaebd82d5a658c9814719e7e5e2341277c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-combat.png",
+      "bytes": 2125669,
+      "local_blob_sha": "6ea45960cd210590ee0ba2a2a8b28262e36fb0b6",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/civilian-young.png",
+      "bytes": 1439819,
+      "local_blob_sha": "575a7b0ba52bcfd28bd836e65fccf4681853c1a6",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-mud-vest.png",
+      "bytes": 1915335,
+      "local_blob_sha": "e54e0dbdb3e9deebc7d64b9c25db2024998e3072",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dillon-civilian.png",
+      "bytes": 1652518,
+      "local_blob_sha": "b5f53f0c5c41656ed8bd669bdaacea7e86f78ee3",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "bytes": 1776872,
+      "local_blob_sha": "de6f46212de33c7326af4495f9422f895ae859eb",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-civilian.png",
+      "bytes": 1602537,
+      "local_blob_sha": "367837019720b26ca4d29e8d4969646c6c949d96",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/blain-combat.png",
+      "bytes": 2318922,
+      "local_blob_sha": "1ba803307923c9fb617fb7d1f52cde3a95a01958",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/bell206-jetranger.png",
+      "bytes": 1007309,
+      "local_blob_sha": "4491f993678eb1a045f8f88732ae61333f9cc555",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-extraction.png",
+      "bytes": 1735713,
+      "local_blob_sha": "c5694e647f3b63ffe826d6734dbd8a337f4f7c84",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/command-desk.png",
+      "bytes": 1578498,
+      "local_blob_sha": "3c45c42cc927abb007c6f2e77d369dd001a1369f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/crashed-helicopter.png",
+      "bytes": 1598344,
+      "local_blob_sha": "9aa93ac2b2271ec7f1e0075b1d7b15e22c585823",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/night-jungle-background.png",
+      "bytes": 2717669,
+      "local_blob_sha": "0c42b670b0ce1cd732173eecd6e8701a73fe60dd",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-combat.png",
+      "bytes": 2027797,
+      "local_blob_sha": "1b44eb2d78238dea3838c9cac1d77c11fb8607f2",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/anna.png",
+      "bytes": 1741223,
+      "local_blob_sha": "fa4cdfcc1054ab4288b051dc0fd9d073ae1b0290",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/beach-coast.png",
+      "bytes": 2389561,
+      "local_blob_sha": "27c76764684b0e306b16b3f00f180ac9d9683538",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/mud-bank.png",
+      "bytes": 2563814,
+      "local_blob_sha": "577358352e285e728e1b0b3f0d89758798e29bb9",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/counterweight-log.png",
+      "bytes": 1421863,
+      "local_blob_sha": "414e452d524310dbb112c8d71fe40aa7ea5de8b8",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/mac-hunt.png",
+      "bytes": 1991942,
+      "local_blob_sha": "1cd050fe66f79b3efd515ba2dd4771394b6f50c9",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/billy-challenge.png",
+      "bytes": 1982931,
+      "local_blob_sha": "4c320604b0a91975c28a2fde7ff86d1331378783",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/phillips.png",
+      "bytes": 1519344,
+      "local_blob_sha": "0947063ee89cbd046edbff8a2fcf35c63d2264b6",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/hawkins-combat.png",
+      "bytes": 2031320,
+      "local_blob_sha": "7630c1deb7535acae679166bd5e9efcd219f9495",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-pickup.png",
+      "bytes": 1940405,
+      "local_blob_sha": "b9f4191413a8cb91fe25040328c375b7f01e2e18",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/hawkins-civilian.png",
+      "bytes": 1748953,
+      "local_blob_sha": "60c82b1420406f2e70f59f0e44b36c6b5288e502",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png",
+      "bytes": 2214754,
+      "local_blob_sha": "0168ac6c24c57a1d3e2c952391776df4fe909ada",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter-unmasked.png",
+      "bytes": 2143835,
+      "local_blob_sha": "1bb5ffd512a93c14d440b02b5bb92da185ed50f2",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-background.png",
+      "bytes": 3329060,
+      "local_blob_sha": "2d019e972c7ad6d71118b4746c45b658b51e5075",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/palapa-command-post.png",
+      "bytes": 2932536,
+      "local_blob_sha": "ede56ede6aba7c2d161fbc64d5f2b81ac789969c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/trap-net.png",
+      "bytes": 1562397,
+      "local_blob_sha": "8b6c1339e64a35ddb3889ca87f89d1d9a5290be4",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/log-bridge.png",
+      "bytes": 1058621,
+      "local_blob_sha": "8172c3b6c12dce4f273ed712f1c67955557de367",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/blain-civilian.png",
+      "bytes": 1882019,
+      "local_blob_sha": "281f4b25bda50e3063fa766231048798a28fb664",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/heliport-ground.png",
+      "bytes": 1914907,
+      "local_blob_sha": "dc9fa05425fb159310dea8522755dadab1daaee7",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/docs/FILM_SCENE_AUDIT_20261205.json",
+      "bytes": 223355,
+      "local_blob_sha": "412eda041e6f8bd4cc9ad7aea0db486d76c091cb",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/docs/SCENE_COVERAGE_20261205.md",
+      "bytes": 75338,
+      "local_blob_sha": "2ced874de32d5d362ca82a38b0a6dc7ad8eea998",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/docs/SCENE_COVERAGE_20261205.json",
+      "bytes": 511642,
+      "local_blob_sha": "d99e7e5b8130e1eedfa1806815321efecdf0fc9c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/docs/FILM_SCENE_AUDIT_20261205.md",
+      "bytes": 52616,
+      "local_blob_sha": "80e0c5ad8664b49d81a2519764a99909f4c72f5c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/01-arrival-beach.png",
+      "bytes": 1175601,
+      "local_blob_sha": "1abc965d3f94be7f07104d62f17158cc24d7246a",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/17-late-mac.png",
+      "bytes": 938022,
+      "local_blob_sha": "24ce290fbfb49d1e0b3036eebb9893bc82d544a1",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/25-clean-mud-bank.png",
+      "bytes": 1404840,
+      "local_blob_sha": "5d32a5e3ac6b339145e648082cfd73f72b19ff04",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/final-background-report.json",
+      "bytes": 9322,
+      "local_blob_sha": "0c6f4dc25d1a9ec78a63f4efbb2feedeaa665475",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/report.json",
+      "bytes": 120668,
+      "local_blob_sha": "6096e17985f66bf55fe2218db86aa685f35d3e10",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/15-canopy-support.png",
+      "bytes": 941594,
+      "local_blob_sha": "f66aecde2cfca62261077d2d880f714d143ce376",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/07-human-masked-duel.png",
+      "bytes": 835574,
+      "local_blob_sha": "83557394ad8bc78ab4d42c232d74e741ab5ea75f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/08-predator-masked-duel.png",
+      "bytes": 827232,
+      "local_blob_sha": "c1a08b1ff76f1069c7dd960c9e9cc94c9d955413",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/16-late-blain.png",
+      "bytes": 955639,
+      "local_blob_sha": "2ffb16206260d6c357666659e784657d8f209a46",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/21-night-preparation.png",
+      "bytes": 1107559,
+      "local_blob_sha": "10d16170a5e8b71ae50707b29336ba028ca71f71",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/18-late-poncho.png",
+      "bytes": 920913,
+      "local_blob_sha": "a85d3aaeb193e8daf13754db226546ca9fcbfcc0",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/20-final-unmasked-duel.png",
+      "bytes": 1025197,
+      "local_blob_sha": "7ce810982a771eb41c9905e522ade0d65f29d05b",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/README.md",
+      "bytes": 3004,
+      "local_blob_sha": "29ff1f9ce51ad2f477a0c04bbfbc01171664a52a",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/04-waterfall-review.png",
+      "bytes": 1013552,
+      "local_blob_sha": "a96df99684f7a51460b4af8875e716ad67d143a2",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/12-briefing-scale.png",
+      "bytes": 1065365,
+      "local_blob_sha": "15160a39c32010d555033c24cab9bb0dd24a7f0e",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/09-river-before-mud.png",
+      "bytes": 1054060,
+      "local_blob_sha": "478e6395aa7af87b4ecc5ae8c7958afa3bb71a9e",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/23-clean-jungle-squad.png",
+      "bytes": 1486114,
+      "local_blob_sha": "56a668ca178017de198900176388ead0669f6b1d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/07b-human-unmasked-duel.png",
+      "bytes": 1029771,
+      "local_blob_sha": "5492687db616306844ecc35ce77170f5deea03b6",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/final-art-report.json",
+      "bytes": 21054,
+      "local_blob_sha": "60adbcbc113de2939453afa5dbd1ef0781d56ca1",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/24-clean-camp-ground.png",
+      "bytes": 1551136,
+      "local_blob_sha": "a440157d71e046014a82da919f1ac2186a5b91d8",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/06-night-bivouac.png",
+      "bytes": 829763,
+      "local_blob_sha": "14e4ad8a3a1a55ae45de4ef44c7f20e5b449201d",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/14-raid-depth-right.png",
+      "bytes": 1256778,
+      "local_blob_sha": "18a13bcd6a06b3bab338049013fed69ef6eb5b37",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/11-unmasked-duel.png",
+      "bytes": 825844,
+      "local_blob_sha": "adf4b9e1dab1f52732097ecfd015c6a8a96ec4cb",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/22-clean-canopy.png",
+      "bytes": 1477199,
+      "local_blob_sha": "7fc238de1419705747873abeb9b0ce3da8e0514e",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/02-arrival-base.png",
+      "bytes": 1277200,
+      "local_blob_sha": "467ed70051f9934cf614d3dd46fbbf37ad4665fe",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/06c-predator-day-net.png",
+      "bytes": 1186802,
+      "local_blob_sha": "66b2492e4e32738d6334a8c14b041de0c5eeb409",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/19-late-dillon.png",
+      "bytes": 951295,
+      "local_blob_sha": "55d48dfd826ab0f3fa04e7708df1f39de97a652c",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/03-briefing.png",
+      "bytes": 1065500,
+      "local_blob_sha": "57e2001111c0134433628d10b18dae28ba1310d1",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/13-raid-depth-left.png",
+      "bytes": 1256630,
+      "local_blob_sha": "f439551978cd62063eff8a90b57cd10509afef27",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/06b-day-net.png",
+      "bytes": 1194416,
+      "local_blob_sha": "1d23a7dd9444626ca1f5747889d9239eb5c884fe",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/05-camp-raid.png",
+      "bytes": 1257485,
+      "local_blob_sha": "b6de4f34e171cf95c3a185572707184f21519a10",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/runtime-v04/10-first-mud-cache.png",
+      "bytes": 1166783,
+      "local_blob_sha": "bb36525048c761cb85ced932f2ba0e4e45d0f63f",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/art-review-v04/index.json",
+      "bytes": 1822,
+      "local_blob_sha": "072c733f4205e89f691578c02be8a421a55d4c48",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/art-review-v04/characters.jpg",
+      "bytes": 423593,
+      "local_blob_sha": "c40c8651921fbb73531325470a05696d7f00efad",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/qa/art-review-v04/environments-props.jpg",
+      "bytes": 340066,
+      "local_blob_sha": "feebb35abe1b14bf63f11eeca73bae277f176e54",
+      "remote_blob_sha": null,
+      "status": "missing-at-path"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/src/game-data.mjs",
+      "bytes": 62471,
+      "local_blob_sha": "585a6c48534ccc0c5d26bb586fc76755a4eb5aa3",
+      "remote_blob_sha": "585a6c48534ccc0c5d26bb586fc76755a4eb5aa3",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/src/browser-engine.js",
+      "bytes": 27288,
+      "local_blob_sha": "e3fb9ba975d68fdedfe187df07ceb4005edbde0e",
+      "remote_blob_sha": "e3fb9ba975d68fdedfe187df07ceb4005edbde0e",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/src/styles.css",
+      "bytes": 6297,
+      "local_blob_sha": "51bc2a867fd2339cec452430e4214f8d0fa686e2",
+      "remote_blob_sha": "51bc2a867fd2339cec452430e4214f8d0fa686e2",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/src/core.mjs",
+      "bytes": 2837,
+      "local_blob_sha": "a3f37d44ab4b500a9aa8ea0f70e7cf5f69548bb4",
+      "remote_blob_sha": "a3f37d44ab4b500a9aa8ea0f70e7cf5f69548bb4",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/src/template.html",
+      "bytes": 3780,
+      "local_blob_sha": "63cdbcb0dc10fb05d6b52372d6212b25546d1c41",
+      "remote_blob_sha": "63cdbcb0dc10fb05d6b52372d6212b25546d1c41",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/src/game-data.json",
+      "bytes": 62444,
+      "local_blob_sha": "9e27d7fdaee0da59621574ffd2bc3e4ab1681f94",
+      "remote_blob_sha": "9e27d7fdaee0da59621574ffd2bc3e4ab1681f94",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/tests/content.test.mjs",
+      "bytes": 1682,
+      "local_blob_sha": "5b7c46454bce4644849ccae0ac2a1c12fb4c598d",
+      "remote_blob_sha": "5b7c46454bce4644849ccae0ac2a1c12fb4c598d",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/tests/core.test.mjs",
+      "bytes": 2487,
+      "local_blob_sha": "920250763587b7aed595921a21cbc35d17eb2da1",
+      "remote_blob_sha": "920250763587b7aed595921a21cbc35d17eb2da1",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/tests/standalone.test.mjs",
+      "bytes": 1109,
+      "local_blob_sha": "7be892884fe25fa96ddbc05e465981f4c5c08281",
+      "remote_blob_sha": "7be892884fe25fa96ddbc05e465981f4c5c08281",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/tests/installer.test.mjs",
+      "bytes": 1458,
+      "local_blob_sha": "b269529d988e6c0e80218286fc04744360f1b4aa",
+      "remote_blob_sha": "b269529d988e6c0e80218286fc04744360f1b4aa",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/scripts/build.mjs",
+      "bytes": 808,
+      "local_blob_sha": "a88d2b73f0dfd55dfbb052ebce31f0266200acd5",
+      "remote_blob_sha": "a88d2b73f0dfd55dfbb052ebce31f0266200acd5",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/scripts/generate_content.py",
+      "bytes": 26864,
+      "local_blob_sha": "3bbc4d97b1390c03c0a1950c5ecb9b6e242121e7",
+      "remote_blob_sha": "3bbc4d97b1390c03c0a1950c5ecb9b6e242121e7",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/scripts/validate-pack.mjs",
+      "bytes": 3771,
+      "local_blob_sha": "5cb698b7597ddbfdf240e38cb8ec2d3be18fe504",
+      "remote_blob_sha": "5cb698b7597ddbfdf240e38cb8ec2d3be18fe504",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/docs/CODEX_LEVEL_DESIGN.md",
+      "bytes": 16924,
+      "local_blob_sha": "d5c7053c692b041a91a332e508fa360e683a397c",
+      "remote_blob_sha": "d5c7053c692b041a91a332e508fa360e683a397c",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/docs/FIDELITE_1_1.md",
+      "bytes": 2362,
+      "local_blob_sha": "03da43ba0518fae6f85352fe36fcee56d48b89ad",
+      "remote_blob_sha": "03da43ba0518fae6f85352fe36fcee56d48b89ad",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/docs/PERSONNAGES_EQUIPEMENT.md",
+      "bytes": 2391,
+      "local_blob_sha": "7402994937c27bb0440c3c19db138708141a9534",
+      "remote_blob_sha": "7402994937c27bb0440c3c19db138708141a9534",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/captures/05_predator_canopee.png",
+      "bytes": 39699,
+      "local_blob_sha": "eda7bac45577752decfd88692b34e5ca562ff3ab",
+      "remote_blob_sha": "eda7bac45577752decfd88692b34e5ca562ff3ab",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/captures/06_predator_thermique.png",
+      "bytes": 30872,
+      "local_blob_sha": "aac7c0dfbe214d2f8c41e308b989b341c249d848",
+      "remote_blob_sha": "aac7c0dfbe214d2f8c41e308b989b341c249d848",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/captures/03_humains_piege_nocturne.png",
+      "bytes": 36976,
+      "local_blob_sha": "7f9eac8d9f25317ec28351017d8321ea916fbb54",
+      "remote_blob_sha": "7f9eac8d9f25317ec28351017d8321ea916fbb54",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/captures/01_menu_previsualisation.png",
+      "bytes": 62908,
+      "local_blob_sha": "475cceabb36966f7d57efb5a389c8c42fa840b2e",
+      "remote_blob_sha": "475cceabb36966f7d57efb5a389c8c42fa840b2e",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/captures/02_humains_assaut_camp.png",
+      "bytes": 34504,
+      "local_blob_sha": "b549cccfe71faac74f784fbfb3c02b18d2847606",
+      "remote_blob_sha": "b549cccfe71faac74f784fbfb3c02b18d2847606",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/captures/04_humains_duel_boue.png",
+      "bytes": 28530,
+      "local_blob_sha": "67c143a267b7b18e342bc9e4f35af4ac2b1f7c20",
+      "remote_blob_sha": "67c143a267b7b18e342bc9e4f35af4ac2b1f7c20",
+      "status": "published-identical"
+    },
+    {
+      "path": "dlc/predator-1987/v0.3.0/captures/07_predator_duel_final.png",
+      "bytes": 29845,
+      "local_blob_sha": "0891513e46fb31f5d0e52d8be1234a2d695a425a",
+      "remote_blob_sha": "0891513e46fb31f5d0e52d8be1234a2d695a425a",
+      "status": "published-identical"
+    },
+    {
+      "path": "app/game/data/archiveDlcCatalogue.json",
+      "bytes": 1662,
+      "local_blob_sha": "2611693d48f56fc2215394612a97f8d90ce727ec",
+      "remote_blob_sha": "c1ea08f74e233ca874b27ab1cf380dacaf5e1533",
+      "status": "published-different"
+    }
+  ],
+  "remote_paths": {
+    "app/game/data/archiveDlcCatalogue.json": {
+      "oid": "c1ea08f74e233ca874b27ab1cf380dacaf5e1533",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/.gitattributes": {
+      "oid": "b425e8685f99ecdfec2a0a085702892bcec367dd",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/README.md": {
+      "oid": "b8582866ace59338090659f1cf12e35d7e4b20e7",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/archives/SHA256SUMS.txt": {
+      "oid": "9e88e64e9e81e63a8d89d8d20d89a5e524d9d79c",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/archives/YAUTJA_DLC_PREDATOR_1987_V0_1.zip": {
+      "oid": "76fc42b6a42ce30acec5e5710f4f4b4cc7c77675",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/archives/YAUTJA_DLC_PREDATOR_1987_V0_2_TRAQUE_TOTALE.zip": {
+      "oid": "70fa40b19b66e9e1bdb901ad4c4e3bb04d864e91",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/archives/YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip": {
+      "oid": "5ecb6e03d8a5f58f7e8e9aef47f6fb63e3110052",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/qa/IMPORT_INVENTORY.json": {
+      "oid": "18cd425b41c642ae96a4721137f9df1348a5d86b",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/qa/IMPORT_VALIDATION.json": {
+      "oid": "53563e9b623af81856e0101145a655293a8351c0",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/tools/import_archives.py": {
+      "oid": "edfd4105a0fe20c69f4ae720b31af260eb6942e3",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/CHECKSUMS.sha256": {
+      "oid": "65bf5b5f0284a7661490d8eeb67da593846b6d29",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/CODEX_PREDATOR_1987.html": {
+      "oid": "066375ef2a4c7f1ffe2c0f683d1c5ca1ec240d06",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/DESINSTALLER_DLC_LOCAL.mjs": {
+      "oid": "cd3ae7fe0b74799eb2a0a2a9888ae81d8b925dba",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/INSTALLER_DLC_LOCAL.mjs": {
+      "oid": "82563a87feca0f4ee6eacb3684e9d6f15c40c7de",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/JOUER_PREDATOR_1987.bat": {
+      "oid": "7c4b8e009086a3f9bd75568fbbcd57a33fd53f21",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/JOUER_PREDATOR_1987.html": {
+      "oid": "766b9d57c6635781a21fe803494648f2df4eb5d9",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/RAPPORT_PREDATOR_1987.html": {
+      "oid": "1668c5409a01fcb4bda0b79dbf9fd20d397b9631",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/README.md": {
+      "oid": "d94abddf173c9a2e477eaad727ee459c92cad98c",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/VALIDATION.json": {
+      "oid": "9e9c27e3dfd12fd6e5b2a64b7198f1f749d6e8ac",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/captures/01_menu_previsualisation.png": {
+      "oid": "475cceabb36966f7d57efb5a389c8c42fa840b2e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/captures/02_humains_assaut_camp.png": {
+      "oid": "b549cccfe71faac74f784fbfb3c02b18d2847606",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/captures/03_humains_piege_nocturne.png": {
+      "oid": "7f9eac8d9f25317ec28351017d8321ea916fbb54",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/captures/04_humains_duel_boue.png": {
+      "oid": "67c143a267b7b18e342bc9e4f35af4ac2b1f7c20",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/captures/05_predator_canopee.png": {
+      "oid": "eda7bac45577752decfd88692b34e5ca562ff3ab",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/captures/06_predator_thermique.png": {
+      "oid": "aac7c0dfbe214d2f8c41e308b989b341c249d848",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/captures/07_predator_duel_final.png": {
+      "oid": "0891513e46fb31f5d0e52d8be1234a2d695a425a",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/docs/CODEX_LEVEL_DESIGN.md": {
+      "oid": "d5c7053c692b041a91a332e508fa360e683a397c",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/docs/FIDELITE_1_1.md": {
+      "oid": "03da43ba0518fae6f85352fe36fcee56d48b89ad",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/docs/PERSONNAGES_EQUIPEMENT.md": {
+      "oid": "7402994937c27bb0440c3c19db138708141a9534",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/manifest.dlc.json": {
+      "oid": "d0b7f7d019d66ec2426680943f34f148128d7716",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/scripts/build.mjs": {
+      "oid": "a88d2b73f0dfd55dfbb052ebce31f0266200acd5",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/scripts/generate_content.py": {
+      "oid": "3bbc4d97b1390c03c0a1950c5ecb9b6e242121e7",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/scripts/validate-pack.mjs": {
+      "oid": "5cb698b7597ddbfdf240e38cb8ec2d3be18fe504",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/src/browser-engine.js": {
+      "oid": "e3fb9ba975d68fdedfe187df07ceb4005edbde0e",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/src/core.mjs": {
+      "oid": "a3f37d44ab4b500a9aa8ea0f70e7cf5f69548bb4",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/src/game-data.json": {
+      "oid": "9e27d7fdaee0da59621574ffd2bc3e4ab1681f94",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/src/game-data.mjs": {
+      "oid": "585a6c48534ccc0c5d26bb586fc76755a4eb5aa3",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/src/styles.css": {
+      "oid": "51bc2a867fd2339cec452430e4214f8d0fa686e2",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/src/template.html": {
+      "oid": "63cdbcb0dc10fb05d6b52372d6212b25546d1c41",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/tests/content.test.mjs": {
+      "oid": "5b7c46454bce4644849ccae0ac2a1c12fb4c598d",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/tests/core.test.mjs": {
+      "oid": "920250763587b7aed595921a21cbc35d17eb2da1",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/tests/installer.test.mjs": {
+      "oid": "b269529d988e6c0e80218286fc04744360f1b4aa",
+      "type": "blob",
+      "mode": "100644"
+    },
+    "dlc/predator-1987/v0.3.0/tests/standalone.test.mjs": {
+      "oid": "7be892884fe25fa96ddbc05e465981f4c5c08281",
+      "type": "blob",
+      "mode": "100644"
+    }
+  },
+  "group_counts": {
+    "outside-v04": {
+      "published-identical": 41,
+      "published-different": 2,
+      "missing-at-path": 40
+    },
+    "manifest.dlc.json": {
+      "missing-at-path": 1
+    },
+    "README.md": {
+      "missing-at-path": 1
+    },
+    "JOUER_PREDATOR_1987.html": {
+      "missing-at-path": 1
+    },
+    "ASSET_BUILD.json": {
+      "missing-at-path": 1
+    },
+    "art-source": {
+      "missing-at-path": 55
+    },
+    "src": {
+      "missing-at-path": 9
+    },
+    "runtime-assets": {
+      "missing-at-path": 55
+    },
+    "tests": {
+      "missing-at-path": 2
+    },
+    "scripts": {
+      "missing-at-path": 3
+    },
+    "assets": {
+      "missing-at-path": 55
+    },
+    "docs": {
+      "missing-at-path": 4
+    }
+  },
+  "matching_asset_bytes_elsewhere_in_remote": [
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter.png",
+      "matching_remote_paths": [
+        "art-source/v93/pit/jungle-hunter/004-jungle-hunter-masked-idle-r2-v93.png",
+        "public/game/sprites/v93/pit/jungle-hunter/004-jungle-hunter-masked-idle-r2-v93.png"
+      ]
+    }
+  ],
+  "catalogue_remote_predator_entries": [
+    {
+      "id": "predator-1987",
+      "chronicleId": "predator",
+      "version": "0.3.0",
+      "sourceRoot": "dlc/predator-1987/v0.3.0",
+      "entry": "JOUER_PREDATOR_1987.html",
+      "include": []
+    }
+  ],
+  "catalogue_recovered_predator_entries": [
+    {
+      "id": "predator-1987",
+      "chronicleId": "predator",
+      "version": "0.4.0-candidate.1",
+      "sourceRoot": "dlc/predator-1987/v0.4.0",
+      "entry": "JOUER_PREDATOR_1987.html",
+      "include": []
+    }
+  ],
+  "blob_receipts": {
+    "png": 55,
+    "webp": 55,
+    "local_sha_match_count": 110,
+    "sampled_remote_head": [
+      {
+        "path": "dlc/predator-1987/v0.4.0/assets/huey-bell212.png",
+        "sha": "2c1b3d04459807d5dadefe11a05828647425132c",
+        "http_status": 200,
+        "rate_remaining": "49"
+      },
+      {
+        "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter.png",
+        "sha": "8ee70868594c989371ccef33881454da59839c08",
+        "http_status": 200,
+        "rate_remaining": "57"
+      },
+      {
+        "path": "dlc/predator-1987/v0.4.0/assets/canvas-truck.png",
+        "sha": "7dfee3c23c6653bb7ea6e55da74c10a12fa66359",
+        "http_status": 200,
+        "rate_remaining": "56"
+      },
+      {
+        "path": "dlc/predator-1987/v0.4.0/runtime-assets/huey-bell212.webp",
+        "sha": "39644b48e46ef3be7604ff173e6788d9b1ee624f",
+        "http_status": 200,
+        "rate_remaining": "50"
+      }
+    ],
+    "all_remote_head_checked": false,
+    "tree_elements_path": "/workspace/scratch/10018636996b/research/recovered-binary-tree-elements.json",
+    "note": "110 prior upload receipts have matching local Git blob SHA; four representative objects checked with GitHub HEAD. Receipt presence is not publication in a branch tree."
+  },
+  "current_copy_changes_since_recovery": [
+    {
+      "path": "dlc/predator-1987/v0.4.0/src/browser-engine.js",
+      "status": "current-copy-now-edited"
+    }
+  ],
+  "comparison_source": "Prior recovered checkout files; current copy concurrently undergoing requested development; baseline source avoids counting new work as recovered material.",
+  "common_ancestor": "f3b6b73ba2401e52292886b47b7d22753f33598e"
+}

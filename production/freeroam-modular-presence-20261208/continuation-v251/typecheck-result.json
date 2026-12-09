@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1800",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--project",
+    "tsconfig.freeroam-v246.json"
+  ],
+  "exitCode": -9,
+  "elapsedSeconds": 7.133,
+  "peakRssKiB": 1153244,
+  "explicitAppEntries": 70,
+  "explicitlyExcluded": [
+    "app/game/GameClient.tsx"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-big-game",
+  "arenaId": "arena-dlc-user-big-game-duel",
+  "runtimeArenaId": "arena-143-big-game-new-mexico",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/62e970c66266165250e05bca51446baf3e6b6a68d904e9a14a8ebee02e40f5b9.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/62e970c66266165250e05bca51446baf3e6b6a68d904e9a14a8ebee02e40f5b9.png",
+    "stanceSha256": "62e970c66266165250e05bca51446baf3e6b6a68d904e9a14a8ebee02e40f5b9",
+    "defaultVariantId": "big-game-avec-casque-62e970c662"
+  },
+  "variants": [
+    {
+      "id": "big-game-avec-casque-62e970c662",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/62e970c66266165250e05bca51446baf3e6b6a68d904e9a14a8ebee02e40f5b9.png",
+      "sha256": "62e970c66266165250e05bca51446baf3e6b6a68d904e9a14a8ebee02e40f5b9"
+    },
+    {
+      "id": "big-game-sans-casque-1738610183",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/1738610183deb0d663b8fc40aafbc40c138cca7ac4c232fb01e3bf64b03cf8b7.png",
+      "sha256": "1738610183deb0d663b8fc40aafbc40c138cca7ac4c232fb01e3bf64b03cf8b7"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://titanbooks.com/8986-the-complete-predator-omnibus/",
+    "https://www.avpcentral.com/big-game-predator"
+  ]
+}

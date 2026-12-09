@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-garde-clan-kok-badlands",
+  "arenaId": "arena-dlc-user-garde-clan-kok-badlands-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/84cd3e7fa86fa40d366e548ee86950cba5727211ce235793fc14fff565b6ee33.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/84cd3e7fa86fa40d366e548ee86950cba5727211ce235793fc14fff565b6ee33.png",
+    "stanceSha256": "84cd3e7fa86fa40d366e548ee86950cba5727211ce235793fc14fff565b6ee33",
+    "defaultVariantId": "garde-clan-kok-badlands-avec-casque-84cd3e7fa8"
+  },
+  "variants": [
+    {
+      "id": "garde-clan-kok-badlands-avec-casque-84cd3e7fa8",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/84cd3e7fa86fa40d366e548ee86950cba5727211ce235793fc14fff565b6ee33.png",
+      "sha256": "84cd3e7fa86fa40d366e548ee86950cba5727211ce235793fc14fff565b6ee33"
+    },
+    {
+      "id": "garde-clan-kok-badlands-sans-casque-7373b79e13",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/7373b79e1390eb219123690222cd766b210a97a9f26e6a0b3a135e1f1c2229bd.png",
+      "sha256": "7373b79e1390eb219123690222cd766b210a97a9f26e6a0b3a135e1f1c2229bd"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/warlord-predator-grendel-king-profile",
+    "https://www.space.com/entertainment/space-movies-shows/predator-badlands-director-dan-trachtenberg-talks-hidden-easter-eggs-deleted-scenes-and-if-hes-sticking-around-for-more-sequels-interview"
+  ]
+}

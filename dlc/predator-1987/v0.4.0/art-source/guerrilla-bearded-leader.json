@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "guerrilla-bearded-leader",
+  "label": "Chef barbu du camp",
+  "status": "generated-candidate",
+  "pixelSource": "image-generation",
+  "generationTool": "image_gen.imagegen",
+  "generationMode": "builtin",
+  "attempts": 1,
+  "nativePath": "/workspace/scratch/c4a5c7de4410/generated_images/exec-52aa8f26-d441-434c-96a8-b067b0ef73f5.png",
+  "path": "/workspace/scratch/c4a5c7de4410/film-integration-D/generated-new/guerrilla-bearded-leader.png",
+  "bytes": 1811842,
+  "sha256": "a10eab90c56c00b72417fd2867bd79fef80d0b3c4b3e3c378675ece0e3ff0c75",
+  "width": 1024,
+  "height": 1536,
+  "mode": "RGBA",
+  "alpha": {
+    "min": 0,
+    "max": 254,
+    "bounds": [
+      0,
+      10,
+      1004,
+      1536
+    ],
+    "fullyTransparentPixels": 1061218,
+    "fullyOpaquePixels": 0
+  },
+  "references": [
+    {
+      "path": "/workspace/scratch/c4a5c7de4410/film-integration-D/references/movie-screencaps/msc-02426.jpg",
+      "sha256": "2fba9488f35016f9cf82c1de0d7ca7c2fcf428c2c1910a7cc18247f882a2679b",
+      "role": "primary-film-frame",
+      "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2426.jpg?ssl=1",
+      "inspected": true
+    },
+    {
+      "path": "/workspace/scratch/c4a5c7de4410/yautja-film-publication/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c",
+      "role": "existing-game-style",
+      "url": null,
+      "inspected": true
+    }
+  ],
+  "prompt": "Use case: historical-scene\nAsset type: single transparent full-body character sprite for a Predator (1987) game scene.\nPrimary request: create the bareheaded bearded camp leader visible in film reference image 1, using the realistic painted character rendering of game style image 2.\nInput images: image 1 msc-02426 is the authoritative appearance and clothing reference for this new character. Image 2 guerrilla-rifle.png is rendering style only; do not copy its face, long hair, bandanna or weapon.\nSubject: a mature stocky man with short dark brown hair and a short full dark-and-grey beard. Plain dark olive green military shirt with chest pockets and sleeves rolled to the elbows, open at the throat, a dark red neck scarf, broad worn pale beige web belt with round holes, pale canvas belt pouches including the rounded pouch at the back-side shown in the film. Dark woodland camouflage trousers. His head is bare.\nPose and framing: whole character, standing in a relaxed walking pause, facing right in three-quarter side profile like the film reference, both hands lowered and empty, full head-to-boots visible with transparent padding. Use the actual observed clothing and restrained proportions. The reference does not reveal the shins or footwear: extend the same camouflage cloth to the lower legs and use plain dark worn field boots, conservatively, without special markings.\nStyle: high detail realistic painted game sprite, tactile cloth, restrained natural lighting, matching the game's existing figure rendering. No cartoon and no pixel art.\nBackground: genuine transparent alpha.\nConstraints: this one character only, no props in his hands, no added rifle or firearm, no hat or beret, no sunglasses, no insignia, no body armor, no other person, no injuries, no blood, no background scenery, no floor or shadow plane, no glow, no text or watermark. Preserve the distinguishing short full beard, bare head, olive shirt, red neck scarf, pale web belt and camouflage trousers. The hidden boots and lower legs are a declared reconstruction, not a claim of exact film detail.",
+  "transparentBackgroundRequested": true,
+  "pixelEdits": [],
+  "additionalInspectedReferences": [
+    "msc-02406.jpg",
+    "msc-02411.jpg",
+    "msc-02421.jpg"
+  ],
+  "neighborContactInspected": "../references/object-leader-neighbors-contact.jpg",
+  "observedFeatures": [
+    "Chef nu-tête avec cheveux courts, barbe courte et fournie.",
+    "Chemise olive à poches de poitrine, manches roulées, foulard rouge.",
+    "Ceinturon beige à œillets, poches claires, pantalon camouflé.",
+    "Mains vides ; aucune arme ajoutée au candidat."
+  ],
+  "proposedRoutes": [
+    {
+      "chapter": "H04",
+      "beat": "observation du camp"
+    },
+    {
+      "chapter": "H05",
+      "beat": "camp, chef distinct"
+    },
+    {
+      "chapter": "P02",
+      "beat": "observateur du camp"
+    }
+  ],
+  "limitations": [
+    "Les vues voisines montrent le pantalon jusqu'aux cuisses ; le bas des jambes et les chaussures restent hors cadre ou occultés.",
+    "Les jambes basses et bottes sombres sont reconstruites sobrement pour obtenir un sprite entier utilisable.",
+    "Le visage, la distribution précise des poches, le camouflage, les plis et la pose sont une adaptation générée, non une extraction exacte du film.",
+    "Le personnage ne doit pas recevoir un fusil non observé dans cette référence.",
+    "Alpha natif maximal 254 et faibles franges conservés exactement ; aucun détourage ni retouche.",
+    "Fidélité 1:1 et validation humaine non certifiées."
+  ],
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "file": "assets/guerrilla-bearded-leader.png"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "observations-assassin-upgrade",
+  "status": "not-produced",
+  "method": "built-in image_gen",
+  "attempts": 1,
+  "errorCode": "moderation_blocked",
+  "errorStage": "output",
+  "errorCategory": "other",
+  "requestId": "465c6965-e327-49e6-a527-35c12ebb819d",
+  "action": "No retry or alternative generator used. Existing explicitly labelled Super proxy retained.",
+  "sourcePage": "https://store.necaonline.com/products/predator-2018-deluxe-ultimate-assassin-predator-unarmored-12-inch-action-figure",
+  "sourceImages": [
+    "source/assassin-neca-unarmored-front.jpg",
+    "source/assassin-neca-unarmored-body.jpg"
+  ],
+  "prompt": "prompt.txt",
+  "canonicalFidelity": "not-certified-1-to-1"
+}

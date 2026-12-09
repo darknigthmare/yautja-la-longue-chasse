@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-08T18:14:06.957Z",
+  "sources": {
+    "app/game/ProducedArsenalSection.tsx": "460eb7d1e3bbcf5b3606e4197f9dabf80b15c42abeff087dac262c15f5265f53",
+    "app/game/ProducedArsenalSection.module.css": "e799f6100af8c490528de265c7f3b625b80f1606077e393a55edb37764907400",
+    "app/game/HunterOfficialVariantArchiveV181.tsx": "2fac5709e1636c8ed53d615b0a708951749b962d9b1e128082d4c0de90788e92",
+    "app/game/HunterOfficialVariantArchiveV181.module.css": "ac4e5451d905224c4038a6d994fc6370337539d056f431b46c09e7404fea7f45",
+    "tests/produced-arsenal-render.test.mjs": "82c2213f4c5615f52396730e625908dbf9de1c500ec37cf489bb5a8bc4667918",
+    "tests/browser/bounded-gallery-v252.fixture.tsx": "94f83ce47256fa3c2e3a0c774144251a25eb5ed35263624bd650ace23efc6819",
+    "scripts/qa-bounded-gallery-v252.mjs": "00d571370f2a73376ca60ce6f863253389b70c788c93af164cd49a20de685641",
+    "scripts/qa-official-arsenal-v251.mjs": "292af9348d3d527dc3c2188cf6d466ff7b4194b8f0a448f2b5c739d622c1e32e",
+    "scripts/lib/read-public-asset-v252.mjs": "e0bee2837c1a8349ef22244cff759c8134ee874adf66bb518a032c1239286b05",
+    "docs/gallery-loading-v252.md": "3b8e06e447053062f52bfe974273b6bc088175012a74f11279fb1af12b83e219"
+  },
+  "reports": [
+    {
+      "path": "production/freeroam-continuation-v252/bounded-galleries/comparison-report-2026-12-08T18-11-40-656Z.json",
+      "sha256": "3e3ebeb0df52936a0876b2859bf1d2a8c029695231d7c3f0c91ac0005b1895d3",
+      "status": "PASS",
+      "startedAt": "2026-12-08T18:11:40.656Z",
+      "sourceChangesSinceRun": [],
+      "scopeNote": "Final component/fixture source hashes checked against the checkout."
+    },
+    {
+      "path": "production/freeroam-continuation-v252/bounded-galleries/profile-report-2026-12-08T18-09-20-956Z.json",
+      "sha256": "0bec2dec57bf3af81bdb438602cc1914e3bba37cec2a3e7122466ffca8be6c4c",
+      "status": "PASS",
+      "startedAt": "2026-12-08T18:09:20.956Z",
+      "sourceChangesSinceRun": [],
+      "scopeNote": "Final component/fixture source hashes checked against the checkout."
+    },
+    {
+      "path": "production/freeroam-continuation-v252/official-arsenal/2026-12-08T18-10-58-954Z-interaction-report.json",
+      "sha256": "2407d37536431952a6a065acabf323c68cb69e3be42fe6de7702423795cd7e64",
+      "status": "PASS",
+      "startedAt": "2026-12-08T18:10:58.954Z",
+      "sourceChangesSinceRun": [],
+      "scopeNote": "Final component/fixture source hashes checked against the checkout."
+    },
+    {
+      "path": "production/freeroam-continuation-v252/bounded-galleries/interactions-report-2026-12-08T18-01-09-248Z.json",
+      "sha256": "5c6446a862e8cffd1deee982d185daf940163d615f8470fae69a443d5f12d883",
+      "status": "PASS",
+      "startedAt": "2026-12-08T18:01:09.248Z",
+      "sourceChangesSinceRun": [
+        "app/game/HunterOfficialVariantArchiveV181.tsx",
+        "tests/browser/bounded-gallery-v252.fixture.tsx",
+        "scripts/qa-bounded-gallery-v252.mjs"
+      ],
+      "scopeNote": "Earlier targeted arsenal/interactions run retained. The final archive profile reset is covered separately; this record is not rewritten."
+    },
+    {
+      "path": "production/freeroam-continuation-v252/bounded-galleries/inventory-report-2026-12-08T18-01-38-230Z.json",
+      "sha256": "6d4af718c5f614f155274bd298b2fea8d03bf24286984069a4f5be2d1584d6c7",
+      "status": "PASS",
+      "startedAt": "2026-12-08T18:01:38.230Z",
+      "sourceChangesSinceRun": [
+        "app/game/HunterOfficialVariantArchiveV181.tsx",
+        "tests/browser/bounded-gallery-v252.fixture.tsx",
+        "scripts/qa-bounded-gallery-v252.mjs"
+      ],
+      "scopeNote": "Earlier targeted arsenal/interactions run retained. The final archive profile reset is covered separately; this record is not rewritten."
+    }
+  ],
+  "limits": "No continuous full-catalogue cache stress PASS, no FPS result, no OS crash diagnosis. Source RGBA estimates and process RSS remain distinct. All browser instances used by these completed runs were closed; prior failure reports are retained."
+}

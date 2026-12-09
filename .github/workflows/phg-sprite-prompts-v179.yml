@@ -1,0 +1,39 @@
+name: V179 PHG detailed sprite prompt fidelity contract
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/customization/phg-v179/**'
+      - 'app/game/phgCustomizationReferencesV177.ts'
+      - 'scripts/build-phg-sprite-prompt-pack-v179.mjs'
+      - 'tests/phg-sprite-production-v179.test.mjs'
+      - '.github/workflows/phg-sprite-prompts-v179.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production-prompts:
+    name: 106 PHG briefs, reproducible docs and JSONL, no fabricated 1to1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/customization/phg-v179/
+            /app/game/phgCustomizationReferencesV177.ts
+            /scripts/build-phg-sprite-prompt-pack-v179.mjs
+            /tests/phg-sprite-production-v179.test.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check source manifest and rendered prompt pack
+        run: node scripts/build-phg-sprite-prompt-pack-v179.mjs --check
+      - name: Run narrow PHG prompt production tests
+        run: node --test tests/phg-sprite-production-v179.test.mjs

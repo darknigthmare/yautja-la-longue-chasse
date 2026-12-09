@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "transport": "local loopback Realtime hub in Node (no network)",
+  "steps": [
+    {
+      "step": "Redmesa fermée : l’armée répond",
+      "redmesa": {
+        "alert": 5,
+        "types": [
+          "militaire",
+          "argos",
+          "chien"
+        ],
+        "log": [
+          "Renforts : 5 (armee)",
+          "Signalé : alerte 5",
+          "Signalé : alerte 5",
+          "Signalé : alerte 5"
+        ]
+      },
+      "calderAlert": 4,
+      "types": [
+        "militaire",
+        "argos",
+        "chien"
+      ],
+      "count": 20,
+      "within30m": [
+        {
+          "type": "militaire",
+          "m": 10
+        },
+        {
+          "type": "militaire",
+          "m": 22
+        },
+        {
+          "type": "militaire",
+          "m": 10
+        },
+        {
+          "type": "militaire",
+          "m": 17
+        },
+        {
+          "type": "militaire",
+          "m": 11
+        },
+        {
+          "type": "argos",
+          "m": 10
+        },
+        {
+          "type": "chien",
+          "m": 10
+        },
+        {
+          "type": "chien",
+          "m": 12
+        },
+        {
+          "type": "militaire",
+          "m": 14
+        },
+        {
+          "type": "militaire",
+          "m": 24
+        },
+        {
+          "type": "militaire",
+          "m": 14
+        },
+        {
+          "type": "argos",
+          "m": 24
+        }
+      ],
+      "hud": "Cordon d’ARGOS · étape 1/6 · île fermée : l’armée répond (alerte 4) · Prochaine ouverture (Redmesa, Hollowpine, Solana) : réputation 3 + saboter les bouées sonar du sud (The Shallows)",
+      "log": [
+        "Renforts : 3 (armee)",
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)"
+      ]
+    },
+    {
+      "step": "bouées du sud : point et props",
+      "point": {
+        "x": 30767,
+        "z": 46473
+      },
+      "stand": {
+        "x": 30737.193,
+        "z": 46444.874
+      },
+      "hud": {
+        "place": "The Shallows · mangroves · 10.5 Le phare des Shallows",
+        "cordon": "Cordon d’ARGOS · étape 1/6 · Prochaine ouverture (Redmesa, Hollowpine, Solana) : réputation 3 + saboter les bouées sonar du sud (The Shallows)",
+        "hunt": "Vie 100 % · honneur 0 · réputation 1 · alerte 0 · 0 personnes · 40 animaux · 0 véhicules · Signalé : alerte 5"
+      }
+    },
+    {
+      "step": "relais du barrage : point et props",
+      "point": {
+        "x": 10835,
+        "z": 19853
+      },
+      "actor": {
+        "x": 10835,
+        "y": 3,
+        "z": 19853,
+        "grounded": true
+      },
+      "hud": {
+        "place": "Hollowpine · forêt de pins · 2.7 Harvest Flats, zone agricole",
+        "cordon": "Cordon d’ARGOS · étape 2/6 · Prochaine ouverture (Calder, Eastbank, Steelwater, Ember…) : réputation 5 + saboter le relais du barrage (Hollowpine)",
+        "hunt": "Vie 100 % · honneur 1500 · réputation 3 · alerte 0 · 1 personnes · 14 animaux · 0 véhicules · Renforts : 6 (armee)",
+        "sabotage": "Maintenir G : saboter le relais radio du barrage "
+      },
+      "stage": 2
+    },
+    {
+      "step": "siège en solo : vague d’hélicoptère",
+      "siege": {
+        "step": 1,
+        "seconds": 21.250000000000075,
+        "choppers": [
+          {
+            "id": "siege:1:0",
+            "x": 42547.44886116743,
+            "z": 17567.080814957164,
+            "until": 85.31666666666368
+          }
+        ],
+        "hunters": 1,
+        "bossHealth": 700,
+        "zones": {
+          "I.1": {
+            "x": 42961,
+            "z": 16561
+          },
+          "I.2": {
+            "x": 44081,
+            "z": 17641
+          },
+          "I.3": {
+            "x": 44001,
+            "z": 15961
+          },
+          "I.4": {
+            "x": 42561,
+            "z": 17481
+          }
+        }
+      },
+      "soldiers": [
+        {
+          "id": "siege:1:0:0",
+          "type": "militaire"
+        },
+        {
+          "id": "siege:1:0:1",
+          "type": "militaire"
+        }
+      ],
+      "log": [
+        "Signalé : alerte 5",
+        "Hélicoptère de la garnison : 2 soldats déposés près de l'objectif.",
+        "Signalé : alerte 5",
+        "Signalé : alerte 5"
+      ]
+    },
+    {
+      "step": "salle : l’invité suit l’étape de l’hôte",
+      "before": {
+        "stage": 1,
+        "own": 1,
+        "host": null
+      },
+      "alpha": {
+        "room": {
+          "eldest": true,
+          "hunters": [
+            "Alpha",
+            "Bravo"
+          ]
+        },
+        "cordon": {
+          "stage": 3,
+          "own": 3,
+          "host": null,
+          "closed": 6
+        }
+      },
+      "bravo": {
+        "room": {
+          "eldest": false,
+          "hunters": [
+            "Alpha",
+            "Bravo"
+          ]
+        },
+        "cordon": {
+          "stage": 3,
+          "own": 1,
+          "host": 3,
+          "closed": 6
+        }
+      },
+      "hud": "Cordon d’ARGOS · étape 3/6 · Prochaine ouverture (Halcyon Cay, Highland Isle, Frost Isle) : réputation 7 + accomplir Le cordon"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-ile-fermee-armee.png",
+      "sha256": "2a4b4cb0cbf4f1151e372a5f0da99898d7eb8d80ceb435afd8b4dbb957c078b6"
+    },
+    {
+      "file": "02-bouees-sud-point-et-props.png",
+      "sha256": "2261c626926fac7a4ff7545744cdb4f3d800e8869fde07bf73ad8cb6170db540"
+    },
+    {
+      "file": "02b-bouees-sud-relais-rivage.png",
+      "sha256": "cd24dfeec0016817ff8e9dc645167274ecdeb4599f53315c5e332ac3166337d0"
+    },
+    {
+      "file": "03-relais-barrage-props.png",
+      "sha256": "0a4adf1381eba94442e8a36007a180daabe8576ecde32e06c4a04d95874ef144"
+    },
+    {
+      "file": "04-siege-solo-vague-helicoptere.png",
+      "sha256": "38bd0362f6cd0ec76d31086d7490af9ef1563c1ee15502b6d6b587c08542f9e5"
+    },
+    {
+      "file": "05-salle-invite-etape-hote.png",
+      "sha256": "46edf43082cf84deaace783421fccf19974c2d8adbca487ef86e12068f8f2a28"
+    }
+  ],
+  "adjust": {
+    "army": {
+      "alert": {
+        "level": 4,
+        "x": 35205,
+        "z": 21957,
+        "searchRadius": 320
+      },
+      "island": "calder",
+      "log": [
+        "Renforts : 3 (armee)",
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)"
+      ],
+      "responders": [
+        {
+          "id": "r1",
+          "type": "militaire",
+          "x": 35249.96444405336,
+          "z": 21982.870255174425
+        },
+        {
+          "id": "r2",
+          "type": "militaire",
+          "x": 35246.5869025657,
+          "z": 21933.90114444304
+        },
+        {
+          "id": "r3",
+          "type": "militaire",
+          "x": 35159.973866975524,
+          "z": 21942.938333816437
+        },
+        {
+          "id": "r4",
+          "type": "militaire",
+          "x": 35231.07090559301,
+          "z": 21984.02138864337
+        },
+        {
+          "id": "r5",
+          "type": "militaire",
+          "x": 35196.033644053874,
+          "z": 21909.991458775756
+        },
+        {
+          "id": "r6",
+          "type": "militaire",
+          "x": 35232.03755842348,
+          "z": 21931.968390336817
+        },
+        {
+          "id": "r7",
+          "type": "militaire",
+          "x": 35164.374512642375,
+          "z": 21997.61821954061
+        },
+        {
+          "id": "r8",
+          "type": "militaire",
+          "x": 35179.968390336755,
+          "z": 21984.03755842348
+        },
+        {
+          "id": "r9",
+          "type": "argos",
+          "x": 35159.989486169914,
+          "z": 21972.557108008838
+        },
+        {
+          "id": "r10",
+          "type": "argos",
+          "x": 35202.34281930689,
+          "z": 21909.959490596048
+        },
+        {
+          "id": "r11",
+          "type": "militaire",
+          "x": 35246.265303485794,
+          "z": 21915.720014428636
+        },
+        {
+          "id": "r12",
+          "type": "militaire",
+          "x": 35184.21009174786,
+          "z": 21909.984677230022
+        },
+        {
+          "id": "r13",
+          "type": "chien",
+          "x": 35159.99671653639,
+          "z": 21951.263361087433
+        },
+        {
+          "id": "r14",
+          "type": "chien",
+          "x": 35139.07097893758,
+          "z": 21990.696072445255
+        },
+        {
+          "id": "r15",
+          "type": "militaire",
+          "x": 35254.81258522107,
+          "z": 21985.2720078276
+        },
+        {
+          "id": "r16",
+          "type": "militaire",
+          "x": 35157.6912819917,
+          "z": 21922.78337331136
+        },
+        {
+          "id": "r17",
+          "type": "militaire",
+          "x": 35235.464854329126,
+          "z": 21976.181574948252
+        },
+        {
+          "id": "r18",
+          "type": "militaire",
+          "x": 35242.68588934636,
+          "z": 21913.930412174654
+        },
+        {
+          "id": "r19",
+          "type": "militaire",
+          "x": 35165.33549466284,
+          "z": 21986.42850395979
+        },
+        {
+          "id": "r20",
+          "type": "militaire",
+          "x": 35193.97973735606,
+          "z": 21909.9633712128
+        }
+      ]
+    },
+    "wave": {
+      "siege": {
+        "step": 1,
+        "seconds": 21.250000000000075,
+        "choppers": [
+          {
+            "id": "siege:1:0",
+            "x": 42547.44886116743,
+            "z": 17567.080814957164,
+            "until": 85.31666666666368
+          }
+        ],
+        "hunters": 1,
+        "bossHealth": 700,
+        "zones": {
+          "I.1": {
+            "x": 42961,
+            "z": 16561
+          },
+          "I.2": {
+            "x": 44081,
+            "z": 17641
+          },
+          "I.3": {
+            "x": 44001,
+            "z": 15961
+          },
+          "I.4": {
+            "x": 42561,
+            "z": 17481
+          }
+        }
+      },
+      "soldiers": [
+        {
+          "id": "siege:1:0:0",
+          "type": "militaire"
+        },
+        {
+          "id": "siege:1:0:1",
+          "type": "militaire"
+        }
+      ],
+      "log": [
+        "Signalé : alerte 5",
+        "Hélicoptère de la garnison : 2 soldats déposés près de l'objectif.",
+        "Signalé : alerte 5",
+        "Signalé : alerte 5"
+      ]
+    },
+    "rooms": [
+      {
+        "room": {
+          "eldest": true,
+          "hunters": [
+            "Alpha",
+            "Bravo"
+          ]
+        },
+        "cordon": {
+          "stage": 3,
+          "own": 3,
+          "host": null,
+          "closed": 6
+        }
+      },
+      {
+        "room": {
+          "eldest": false,
+          "hunters": [
+            "Alpha",
+            "Bravo"
+          ]
+        },
+        "cordon": {
+          "stage": 3,
+          "own": 1,
+          "host": 3,
+          "closed": 6
+        }
+      }
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "verifiedAtUtc": "2026-12-04T15:46:55.964527+00:00",
+  "status": "passed",
+  "sourceDelivery": {
+    "kind": "git-commit",
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f",
+    "pullRequest": 257,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f"
+  },
+  "summary": {
+    "selectedPngs": 5,
+    "nativeBytes": 6939935,
+    "equipmentSources": 3,
+    "equippedBodyStudies": 1,
+    "clothedWorkingTemplates": 1,
+    "alreadyPublishedInGitHub": true,
+    "archiveImported": false,
+    "gameplayMergedFromPr257": false,
+    "lot07SelectionsUnchanged": 88,
+    "sourceLibraryRecordsIncludingTrophiesAndPit": 383
+  },
+  "tests": {
+    "command": "node --test tests/archive-recovery-20261204.test.mjs tests/customisation-git-continuation-20261204.test.mjs",
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "dedicatedNewTests": 5,
+    "durationMs": 2517.790708
+  },
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "customisation-lot07-filter-88-native-image-loaded",
+      "feral-r3-selected-rejected-r2-absent-even-with-history",
+      "lot07-snake-group-two-sources",
+      "all-23-added-selected-pngs-decode-at-native-dimensions",
+      "homeworld-filter-150",
+      "kennels-sector-50",
+      "pagination-next",
+      "identity-search",
+      "shortcut-clears-previous-filters",
+      "trophy-gallery-128-native-small-png",
+      "pit-12-static-references-native-png",
+      "lot08-distinct-filter-five-sources-pinned-git-provenance",
+      "lot08-city-corrected-r2-only-even-with-history",
+      "lot08-two-body-studies-filtered-as-reference",
+      "lot08-all-five-published-pngs-decode-at-native-dimensions",
+      "escape-closes-panel"
+    ],
+    "pageErrors": [],
+    "httpErrors": [],
+    "addedNativePngsDecoded": [
+      {
+        "id": "stone-heart-hand-lower-neca",
+        "width": 1086,
+        "height": 1448
+      },
+      {
+        "id": "stone-heart-mandible-module-a-neca",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "stone-heart-mandible-module-b-neca",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "emissary1-rifle-packout-view-neca",
+        "width": 887,
+        "height": 1774
+      },
+      {
+        "id": "emissary2-rifle-packout-view-neca",
+        "width": 968,
+        "height": 1624
+      },
+      {
+        "id": "warrior-battle-axe-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "boar-removable-chest-armor-neca",
+        "width": 1334,
+        "height": 1179
+      },
+      {
+        "id": "boar-removable-shoulder-cannon-neca",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "stone-heart-hand-upper-neca-r2",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "feral-hand-pose-a-neca-r3",
+        "width": 940,
+        "height": 1672
+      },
+      {
+        "id": "fugitive-lab-hand-grip-neca",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "fugitive-lab-hand-fist-upper-left-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "fugitive-lab-hand-fist-lower-right-neca",
+        "width": 1086,
+        "height": 1448
+      },
+      {
+        "id": "lasershot-detachable-claw-neca",
+        "width": 1149,
+        "height": 1369
+      },
+      {
+        "id": "shaman-ritual-staff-neca-r2",
+        "width": 724,
+        "height": 2172
+      },
+      {
+        "id": "snake-double-bladed-scythe-neca",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "snake-skull-spine-neca",
+        "width": 724,
+        "height": 2172
+      },
+      {
+        "id": "sinestro-hand-pose-a-neca",
+        "width": 1402,
+        "height": 1122
+      },
+      {
+        "id": "sinestro-hand-pose-b-neca",
+        "width": 1082,
+        "height": 1453
+      },
+      {
+        "id": "kwei-yautja-sword-collapsed-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "kwei-yautja-sword-extended-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "dek-razor-grass-whip-coiled-neca",
+        "width": 1261,
+        "height": 1247
+      },
+      {
+        "id": "dek-razor-grass-whip-extended-neca",
+        "width": 1372,
+        "height": 1147
+      }
+    ],
+    "gitContinuationNativePngsDecoded": [
+      {
+        "id": "archive-20261204:warrior-flail-neca-r2",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "archive-20261204:feral-combistick-blade-half-neca",
+        "width": 724,
+        "height": 2172
+      },
+      {
+        "id": "archive-20261204:city-hand-open-r2",
+        "width": 1199,
+        "height": 1312
+      },
+      {
+        "id": "archive-20261204:elder-balanced-greyback-reference-body-lot08",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "archive-20261204:super-balanced-neutral-working-template-front-lot08",
+        "width": 1024,
+        "height": 1536
+      }
+    ],
+    "scope": "Actual existing library component and selected public PNGs in an isolated browser harness; full game navigation not exercised.",
+    "viewport": {
+      "width": 1440,
+      "height": 1100
+    },
+    "runner": "scripts/qa-archive-recovery-gallery-20261204.mjs",
+    "command": "CHROMIUM_EXECUTABLE=/tmp/chromium node scripts/qa-archive-recovery-gallery-20261204.mjs <isolated-output-directory>",
+    "capturesInspected": [
+      "customisation-lot08.png",
+      "customisation-lot08-city-r2.png"
+    ],
+    "screenshotsCommitted": false
+  },
+  "reproducibility": {
+    "importer": "production/archive-recovery-20261204/import-customisation-pr257.py",
+    "command": "python3 production/archive-recovery-20261204/import-customisation-pr257.py --source-repo <checkout-containing-e814f6f>",
+    "idempotent": true,
+    "outputFilesVerified": 8,
+    "historicalFilesByteIdenticalToPr256": [
+      "app/game/data/archiveRecoveredSprites20261204.json",
+      "production/archive-recovery-20261204/customisation-lot07.json",
+      "production/archive-recovery-20261204/customisation-lot07-qa.json",
+      "production/archive-recovery-20261204/customisation-lot05.json",
+      "art-source/archive-recovery-20261204/customisation-lot07/provenance.json",
+      "production/archive-recovery-20261204/import-selected-assets.py"
+    ],
+    "originalPublishedPathsPreserved": true,
+    "nativeGitBlobsVerified": [
+      {
+        "path": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+        "type": "blob",
+        "mode": "100644",
+        "sha": "32183dd4645d4819fb116f31ceaa3c60e5a0bfb6"
+      },
+      {
+        "path": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+        "type": "blob",
+        "mode": "100644",
+        "sha": "30f48d1853390844b5e7eb5b2560b9a85fce6a59"
+      },
+      {
+        "path": "public/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+        "type": "blob",
+        "mode": "100644",
+        "sha": "604423dd31065a1e7659a5e750f8773ed2a2b8e0"
+      },
+      {
+        "path": "public/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+        "type": "blob",
+        "mode": "100644",
+        "sha": "27f76aec3b08e5016cf68dbc58a75ce38c5a3fc6"
+      },
+      {
+        "path": "public/assets/produced-customisation/city-hand-open-lot08-r2.png",
+        "type": "blob",
+        "mode": "100644",
+        "sha": "81d252ac56a2cc5a72a0efa475780ee984169a98"
+      }
+    ]
+  },
+  "libraryLot07IndexAddendum": {
+    "query": {
+      "method": "library_list",
+      "recursive": true,
+      "limit": 200,
+      "sort": "modified_at",
+      "sort_order": "desc",
+      "filters": {
+        "include_file_types": [
+          "application/zip",
+          "application/x-rar-compressed",
+          "application/vnd.rar",
+          "application/x-7z-compressed"
+        ],
+        "modified_after": "2026-12-04T13:40:00Z"
+      }
+    },
+    "resultCount": 1,
+    "nextCursor": null,
+    "rawEvidence": "library_search_archives_modified_delta.json",
+    "rawEvidenceSha256": "99fad25fd9ab744c1ac1309b2f1fe2d1764da0e71f45c2e72c96b922d3533648",
+    "latestIndexedArchive": {
+      "id": "file_0000000038d482109ef6976752217297",
+      "kind": "file",
+      "name": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "path": "/YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "file_id": "file_0000000038d482109ef6976752217297",
+      "library_file_id": "libfile_0cb8d93aea4c81919954bd10162d1314",
+      "library_artifact_type": "other",
+      "version_id": null,
+      "mime_type": "application/zip",
+      "size_bytes": 294257702,
+      "created_at": "2026-12-04T14:19:13.338287+00:00",
+      "modified_at": "2026-12-04T14:19:13.338287+00:00",
+      "model_generated": true,
+      "surface": "library"
+    },
+    "localFilenameAndSizeMatched": true,
+    "localArchiveSha256FromVerifiedLot07Receipt": "fa12248bf8d36baf07c056ee1d64f3f77908a98bfbc67b88a833d65977d032eb",
+    "remoteContentHashExposedByMetadata": false,
+    "remoteArchiveRedownloaded": false,
+    "interpretation": "LOT07 is now indexed with matching filename and byte size. No newer ZIP/RAR/7z appeared in this complete modified-since listing. Original earlier receipt remains unchanged."
+  },
+  "scope": {
+    "runtime": "Existing source-library component and filters; no PR257 gameplay or equipment binding merged.",
+    "pinnedCommit": "e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f",
+    "lot09WorkingChangesExcluded": true,
+    "sourceStudyKindOnly": true,
+    "humanArtValidated": false,
+    "rigReady": false,
+    "animationReady": false,
+    "canonicalFidelity": "not-certified-1-to-1",
+    "historicalQaReceiptUnchanged": true,
+    "fullGameNavigationExercised": false
+  }
+}

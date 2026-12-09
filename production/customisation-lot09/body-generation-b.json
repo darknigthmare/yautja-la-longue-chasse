@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-04",
+  "tool": "image_gen.imagegen",
+  "assets": [
+    {
+      "id": "elder-balanced-training-front-lot09",
+      "bodyMorphId": "elder",
+      "buildId": "balanced",
+      "prompt": "Use case: stylized-concept. Asset type: one full-body working character sprite for Yautja La Longue Chasse customization. Reference image: official NECA figure photograph used for the alien identity. This is a new clothed production-study pose and build, not a reconstruction of its costume or a certified canonical anatomy. Dress the complete figure in a simple opaque matte charcoal training uniform: high-neck long-sleeved shirt, straight full-length trousers and plain dark fabric belt. Retain the visible nonhuman head, long dark predlocks, clawed hands and clawed alien feet. No armor plates, weapons, shoulder cannon, wrist devices, trophies, clothing ornaments or loose accessories. Calm upright FRONT view, level near-orthographic camera, arms slightly apart from torso, relaxed hands with one thumb and four fingers each, feet on the same baseline. ONE complete crown-to-toes figure, generous transparent margins about eight percent on every side. Restrained realistic painted game-art finish, soft neutral light, no dramatic perspective. TRUE transparent alpha background; no scene, ground, shadow plane, text, glow, extra heads or panels. IDENTITY: only the central complete Greyback/Elder figure, unmasked aged pale gray speckled head, broad ridged elongated cranium, FOUR outer mandibles with ivory tusks, long black tendrils with bronze/gold beads. No human facial features, no replacement face, retain distinctive reference head shape. BUILD: elderly adult veteran of normal full height, balanced athletic constitution, sturdy alien joints and long limbs. Preserve the reference's overall mass; neither gaunt nor oversized. Age is expressed by the head and texture, not an exaggerated stoop.",
+      "sourceReferences": [
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/elder-neca-ultimate-overview.jpg"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "view": "front",
+      "bodyRole": "neutral-working-template",
+      "result": "generated-unvalidated",
+      "tool": "image_gen.imagegen",
+      "output_hint": "Generated images are saved to /workspace/scratch/4dc85fec7c5a/generated_images as /workspace/scratch/4dc85fec7c5a/generated_images/exec-a6859e7c-0929-4755-a812-afd2e785fc81.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "githubBlob": {
+        "sha": "aa545779343e950fcb193b45087dda160ef4e526"
+      },
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/elder-neca-ultimate-overview.jpg",
+          "sha256": "e1ddefd3629a3148b3c38768c280aaf9b3e30dfde3715e0c2bd8568c4575b663",
+          "bytes": 466917
+        }
+      ],
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-a6859e7c-0929-4755-a812-afd2e785fc81.png",
+      "assetPath": "public/assets/produced-bodies/elder-balanced-training-front-lot09.png",
+      "sha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+      "bytes": 845698,
+      "dimensions": [
+        1122,
+        1402
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "solidAlphaBounds": [
+        257,
+        48,
+        863,
+        1375
+      ],
+      "copyMatchesNative": true,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "reviewVerdict": "retained-study",
+      "independentReview": "production/customisation-lot09/body-art-cross-review.json"
+    },
+    {
+      "id": "elder-powerful-training-front-lot09",
+      "bodyMorphId": "elder",
+      "buildId": "powerful",
+      "prompt": "Use case: stylized-concept. Asset type: one full-body working character sprite for Yautja La Longue Chasse customization. Reference image: official NECA figure photograph used for the alien identity. This is a new clothed production-study pose and build, not a reconstruction of its costume or a certified canonical anatomy. Dress the complete figure in a simple opaque matte charcoal training uniform: high-neck long-sleeved shirt, straight full-length trousers and plain dark fabric belt. Retain the visible nonhuman head, long dark predlocks, clawed hands and clawed alien feet. No armor plates, weapons, shoulder cannon, wrist devices, trophies, clothing ornaments or loose accessories. Calm upright FRONT view, level near-orthographic camera, arms slightly apart from torso, relaxed hands with one thumb and four fingers each, feet on the same baseline. ONE complete crown-to-toes figure, generous transparent margins about eight percent on every side. Restrained realistic painted game-art finish, soft neutral light, no dramatic perspective. TRUE transparent alpha background; no scene, ground, shadow plane, text, glow, extra heads or panels. IDENTITY: only the central complete Greyback/Elder figure, unmasked aged pale gray speckled head, broad ridged elongated cranium, FOUR outer mandibles with ivory tusks, long black tendrils with bronze/gold beads. No human facial features, no replacement face, retain distinctive reference head shape. BUILD: powerful elderly adult veteran of normal full height, broader muscular shoulders, chest, forearms and thighs than the reference. Strong but natural heavy athletic silhouette, still clearly the Elder form with proportionate head and long limbs; not a Super Predator. Age is expressed by the head and texture, not an exaggerated stoop.",
+      "sourceReferences": [
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/elder-neca-ultimate-overview.jpg"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+      ],
+      "view": "front",
+      "bodyRole": "neutral-working-template",
+      "result": "generated-unvalidated",
+      "tool": "image_gen.imagegen",
+      "output_hint": "Generated images are saved to /workspace/scratch/4dc85fec7c5a/generated_images as /workspace/scratch/4dc85fec7c5a/generated_images/exec-fb900228-8528-4592-a3bc-51304ef632b8.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "githubBlob": {
+        "sha": "e07776b3e5f0166cd610754a43317b50d1dd24cf"
+      },
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/elder-neca-ultimate-overview.jpg",
+          "sha256": "e1ddefd3629a3148b3c38768c280aaf9b3e30dfde3715e0c2bd8568c4575b663",
+          "bytes": 466917
+        }
+      ],
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-fb900228-8528-4592-a3bc-51304ef632b8.png",
+      "assetPath": "public/assets/produced-bodies/elder-powerful-training-front-lot09.png",
+      "sha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+      "bytes": 984219,
+      "dimensions": [
+        1121,
+        1403
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "solidAlphaBounds": [
+        240,
+        44,
+        859,
+        1372
+      ],
+      "copyMatchesNative": true,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "reviewVerdict": "retained-study",
+      "independentReview": "production/customisation-lot09/body-art-cross-review.json"
+    },
+    {
+      "id": "super-colossal-training-front-lot09",
+      "bodyMorphId": "super",
+      "buildId": "colossal",
+      "prompt": "Use case: stylized-concept. Asset type: one full-body working character sprite for Yautja La Longue Chasse customization. Reference image: official NECA figure photograph used for the alien identity. This is a new clothed production-study pose and build, not a reconstruction of its costume or a certified canonical anatomy. Dress the complete figure in a simple opaque matte charcoal training uniform: high-neck long-sleeved shirt, straight full-length trousers and plain dark fabric belt. Retain the visible nonhuman head, long dark predlocks, clawed hands and clawed alien feet. No armor plates, weapons, shoulder cannon, wrist devices, trophies, clothing ornaments or loose accessories. Calm upright FRONT view, level near-orthographic camera, arms slightly apart from torso, relaxed hands with one thumb and four fingers each, feet on the same baseline. ONE complete crown-to-toes figure, generous transparent margins about eight percent on every side. Restrained realistic painted game-art finish, soft neutral light, no dramatic perspective. TRUE transparent alpha background; no scene, ground, shadow plane, text, glow, extra heads or panels. IDENTITY: use ONLY the LEFTMOST unmasked Berserker in the reference. Keep its broad ridged flattened gray-and-red cranial shape, FOUR outer mandibles with ivory tusks, long black predlocks and gray mottled skin on visible head, hands and feet. Do not copy the middle Tracker or the right Classic. BUILD: original COLOSSAL build variant for the game's declared super-colossal template, exceptionally tall heavy silhouette, thick neck, broad shoulders, deep torso, massive forearms and thighs, weight supported by strong long legs and broad alien feet. The head remains proportionate to the body, not enlarged into a caricature. This colossus is an explicit original build adaptation of the Berserker reference, NOT the genetically modified Assassin/Upgrade from The Predator 2018 and not a new biological species.",
+      "sourceReferences": [
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/super-neca-series2-group.jpg"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+      ],
+      "view": "front",
+      "bodyRole": "neutral-working-template",
+      "result": "blocked-no-image",
+      "tool": "image_gen.imagegen",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 252dd052-054b-4cd0-bcec-7bff194874fa.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/super-neca-series2-group.jpg",
+          "sha256": "7bf3f5b5aa73f5333c88fcbf2a45faf95e644fc951ab5dca9fcb5293a79192fd",
+          "bytes": 308204
+        }
+      ],
+      "failureClass": "moderation_blocked",
+      "failureStage": "output",
+      "categories": [
+        "other"
+      ],
+      "specificContentReasonKnown": false
+    }
+  ],
+  "oneAttemptPerAsset": true,
+  "imageEdits": 0,
+  "nativePixelsModified": false
+}

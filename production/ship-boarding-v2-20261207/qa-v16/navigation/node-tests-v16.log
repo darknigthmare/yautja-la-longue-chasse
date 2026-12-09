@@ -1,0 +1,20 @@
+✔ V16 native crew and authored captive traverse two generated catwalks in both directions (496.86571ms)
+✔ V16 routes successive partial-height ladders across three decks, outward and home (261.894051ms)
+✔ V16 routes above a tall solid bulkhead with the real bodies, in both directions (127.773016ms)
+✔ V16 body height selects an accessible corridor or a real ladder detour (20.542854ms)
+✔ V16 changing the existing ladder invalidates the path; an impossible route stays physically blocked (72.186712ms)
+✔ V16 missing support under a nominal ladder endpoint cannot fabricate a deck (27.135068ms)
+✔ V16 an actual native mid-ladder checkpoint reloads and reaches the same deck frame for frame (232.513894ms)
+✔ V16 native passengers walk from the real upper catwalk to the original hatch before boarding (116.41427ms)
+✔ V16 a downed climber releases the ladder and settles physically without changing identity (8.079642ms)
+✔ V16 a target changed during a climb is followed from the current real body (7.927847ms)
+✔ V16 a copied ladder array keeps the same mid-climb route on retained platforms (13.501779ms)
+✔ V16 the existing local ground following remains exact for planetary expeditions (0.60101ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3444.718459

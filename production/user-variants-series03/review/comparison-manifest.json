@@ -1,0 +1,859 @@
+{
+  "scope": "read-only visual comparison of currently compiled series03 candidates",
+  "reviewDate": "2026-12-07",
+  "characterCount": 29,
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "uniformRigScale": true,
+  "sourcePixelsModified": false,
+  "files": [
+    {
+      "path": "production/user-variants-series03/review/comparison-01.png",
+      "sha256": "d583854621787268bcb2753cd4cf7102ea66fc8e6d23d4f499e20852c157538f"
+    },
+    {
+      "path": "production/user-variants-series03/review/comparison-02.png",
+      "sha256": "191b30222b0b4ecac4e7c6b5d23bb130dfed43ca6476e57d573d26d5ceb3ffbe"
+    },
+    {
+      "path": "production/user-variants-series03/review/comparison-03.png",
+      "sha256": "76c814e78147905f365724674328e9e1f4fc9c02fabd270edee211fa6ff7b9ba"
+    },
+    {
+      "path": "production/user-variants-series03/review/comparison-04.png",
+      "sha256": "84717cc63def9f3e9d9875c2c537364f81d42dffbe7cef16415d7072bdc6c114"
+    },
+    {
+      "path": "production/user-variants-series03/review/comparison-05.png",
+      "sha256": "d98ead4f5f47d407308eb7474eb2d47429d835f56b7de628ee6caa0ffa77de30"
+    },
+    {
+      "path": "production/user-variants-series03/review/series03-assemblies-overview.png",
+      "sha256": "3d253ab218d02075679af8668022e8fae827148d2a320fc73fb46a2cf6dbdc28"
+    }
+  ],
+  "characters": [
+    {
+      "id": "series03-black-panther-horned-leader",
+      "referenceNumbers": [
+        1,
+        2
+      ],
+      "name": "Chef à masque cornu / cape rouge",
+      "bodyParts": 15,
+      "equipment": 16,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/7b7adfb45f25b0044d13573fd8d72758.webp",
+          "sha256": "d9cf5025bd87306d103e9d3c3c518d939ada980fb1a33197758aab6048903c59"
+        },
+        {
+          "path": "production/user-variants-series03/source/27922693c39a1364bc23a135914d36c8.webp",
+          "sha256": "41d7b217a892e8f2fb3ef2b9d5f1f0f668b75dc1a464e5246a0b28b2e1023cf2"
+        },
+        {
+          "path": "public/assets/user-variants/series03-black-panther-horned-leader/full.png",
+          "sha256": "5b3e7ef4cc031147cfb979d98ee6353c9b37ef104cd03a567d46f0fed95d1b2b"
+        },
+        {
+          "path": "public/assets/user-variants/series03-black-panther-horned-leader/body-source.png",
+          "sha256": "ab8f57c2c0d22cb968a9cfdd71b739e0d030e9004648d2aa9a458bdeddfd0c35"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-black-panther-horned-leader.json",
+          "sha256": "f85d1bbd8abf90fa1cd7cbda7da6746373386ef26cd772b2f033f0dda1161bf6"
+        }
+      ]
+    },
+    {
+      "id": "series03-twin-breather",
+      "referenceNumbers": [
+        3
+      ],
+      "name": "Chasseur au masque à deux tubes",
+      "bodyParts": 15,
+      "equipment": 14,
+      "weapons": 0,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/2c2f948d9f3d2a0a539004f4a4b0cda1.webp",
+          "sha256": "0f6d202c2509bf7a67ebbae3f38ac537a9fcc8a4e73d78f2ef44e1eed1c17425"
+        },
+        {
+          "path": "public/assets/user-variants/series03-twin-breather/full.png",
+          "sha256": "127af828fb98fa378339b11edc8c88d0fb77327194545bd6d33b20fbda2a235a"
+        },
+        {
+          "path": "public/assets/user-variants/series03-twin-breather/body-source.png",
+          "sha256": "e661590ef168d84fece785afe60471a1bc9b4811f912376974c9e83264bbed05"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-twin-breather.json",
+          "sha256": "e10c2c73c67935f5a8082913f4f157177c04b365bc294a04fa6ad02ce05469a3"
+        }
+      ]
+    },
+    {
+      "id": "series03-flame-armored-swordsman",
+      "referenceNumbers": [
+        4
+      ],
+      "name": "Chasseur à épée sortant des flammes",
+      "bodyParts": 15,
+      "equipment": 16,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/4e3f72e59618eb83690b6960279483fd.webp",
+          "sha256": "fe3be6914ec60315b32f156be6d6555f02afbd0a52eea44a3bb3dd06c1d4a649"
+        },
+        {
+          "path": "public/assets/user-variants/series03-flame-armored-swordsman/full.png",
+          "sha256": "0093bcae330b2b0d1e9f65458ed68d9f41ab9acdcf13994896184dcaeedc28d0"
+        },
+        {
+          "path": "public/assets/user-variants/series03-flame-armored-swordsman/body-source.png",
+          "sha256": "fa1e776a4a5ac13b799eefeeca63c77f7a77b611793083802addcdb1ac9fe824"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-flame-armored-swordsman.json",
+          "sha256": "3129bf8ce47a316d809dade3861cc79452856f78bdd4e0c2ff1613b3f7e3be58"
+        }
+      ]
+    },
+    {
+      "id": "series03-sun-crown-dual-pistols",
+      "referenceNumbers": [
+        5
+      ],
+      "name": "Chasseur à couronne et deux pistolets",
+      "bodyParts": 15,
+      "equipment": 15,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/22df987c8dc0883f07a4d50768caf0a5.webp",
+          "sha256": "57ec702ef011146bce0453368937a0765262795e504e0ea2e399e965357a3567"
+        },
+        {
+          "path": "public/assets/user-variants/series03-sun-crown-dual-pistols/full.png",
+          "sha256": "1d9dfd8264ade366350f302fa601075252c293b7d0bebb32c32000dc3e9cc349"
+        },
+        {
+          "path": "public/assets/user-variants/series03-sun-crown-dual-pistols/body-source.png",
+          "sha256": "2476deef1d1338417cef5c76870eaf2725eca9436b78b99978166660a105f4a6"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-sun-crown-dual-pistols.json",
+          "sha256": "7f8d01a02912fc6fde4ecbfae6c932e678af5d5e0510b8f46fbd71b3265ad9f2"
+        }
+      ]
+    },
+    {
+      "id": "series03-ivory-mask-red-slits",
+      "referenceNumbers": [
+        8
+      ],
+      "name": "Masque ivoire, fentes rouges",
+      "bodyParts": 15,
+      "equipment": 14,
+      "weapons": 1,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/f997a75f34caa90f6f6ab4fe156111f8.webp",
+          "sha256": "f9bf4b1d7f6f665493d586e85e80a898befdc70a8b2a2b32ac86ef990cd81537"
+        },
+        {
+          "path": "public/assets/user-variants/series03-ivory-mask-red-slits/full.png",
+          "sha256": "4dff225dfb11cc3464dcd6ed644a88733ca87b034d04f4968c4ce83ce6b8bdbe"
+        },
+        {
+          "path": "public/assets/user-variants/series03-ivory-mask-red-slits/body-source.png",
+          "sha256": "ce6e60560729421acc69260e2d2568da26786eda21d39d5b9ac01e1dd8a3a3b2"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-ivory-mask-red-slits.json",
+          "sha256": "f16d5e6801085c3fc9e6f93722d37449c08c5545f2f4962da9878b60cc3c4cdc"
+        }
+      ]
+    },
+    {
+      "id": "series03-horned-cybermask",
+      "referenceNumbers": [
+        10
+      ],
+      "name": "Masque mécanique à cornes latérales",
+      "bodyParts": 15,
+      "equipment": 15,
+      "weapons": 0,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/165fd93c5cacb07d956bbd32bcc55db1.webp",
+          "sha256": "066cea8ffeb322f6660f9f88a23bd62b90f73a70d49759ded71890149bf014b0"
+        },
+        {
+          "path": "public/assets/user-variants/series03-horned-cybermask/full.png",
+          "sha256": "5e41d469e6115f959a69e0f65e602e8e16fb83fe68b3dcc55c77dccacdf1c7db"
+        },
+        {
+          "path": "public/assets/user-variants/series03-horned-cybermask/body-source.png",
+          "sha256": "32855f0a122fe8a05ea78e0f77b43fee971863f695392c84c4949b64ab659569"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-horned-cybermask.json",
+          "sha256": "a2b09626f99b4bd3542e4a5d3d1d14075a3b664e1db8f01227186dd70aff04f2"
+        }
+      ]
+    },
+    {
+      "id": "series03-cyber-jawmask",
+      "referenceNumbers": [
+        11
+      ],
+      "name": "Demi-masque mandibulaire et bras cybernétique",
+      "bodyParts": 15,
+      "equipment": 16,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/956b9c5016dbf0a95213c10d07740724.webp",
+          "sha256": "f63e13b0c705a4bacb68c8d2122e983bf2cc430f8e38301e67213e53144a0bdb"
+        },
+        {
+          "path": "public/assets/user-variants/series03-cyber-jawmask/full.png",
+          "sha256": "d6be10c4695a0bda814f990825b82eaa24372184f6253d0fc63d1f8f12bfa4b5"
+        },
+        {
+          "path": "public/assets/user-variants/series03-cyber-jawmask/body-source.png",
+          "sha256": "9170d1399033d945c0c3e7f22e4764bba010e77ef5227e0701d93abb0b5b730a"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-cyber-jawmask.json",
+          "sha256": "134373abe181df04b5b155297f393f1b1708fe992811e5ca9d34a93fad7b2614"
+        }
+      ]
+    },
+    {
+      "id": "series03-grey-red-chain",
+      "referenceNumbers": [
+        13
+      ],
+      "name": "Chasseur gris et rouge à chaîne",
+      "bodyParts": 15,
+      "equipment": 15,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/562b50f482969a95a7a452fcb534512f.webp",
+          "sha256": "d4375e856b878e3b407473c19cc1d04f0bb58b652acc2a422b6a9f0ce89199ca"
+        },
+        {
+          "path": "public/assets/user-variants/series03-grey-red-chain/full.png",
+          "sha256": "dc604cddcce705877338a0f8c9de229c91fb2f1f79a9854d77ec11e5b37360a3"
+        },
+        {
+          "path": "public/assets/user-variants/series03-grey-red-chain/body-source.png",
+          "sha256": "589cd64b55952bf7fd1a043a22f8f7539673097ff1f0a8fbdbfc705aa5722077"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-grey-red-chain.json",
+          "sha256": "e35456ec58cef1cb76e1198c182fd334e24da2797b233915186228d49211fb6d"
+        }
+      ]
+    },
+    {
+      "id": "series03-narin-twin-cannon",
+      "referenceNumbers": [
+        14
+      ],
+      "name": "Sculpture à double canon d’épaule",
+      "bodyParts": 15,
+      "equipment": 14,
+      "weapons": 3,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/4e9ae2bf39213d74fc68a9dc7596837f.webp",
+          "sha256": "d11b3d4c7a86b51f03d90028ac085d93d3f9c58aafe813cd34d34fd714fc54ed"
+        },
+        {
+          "path": "public/assets/user-variants/series03-narin-twin-cannon/full.png",
+          "sha256": "c5aa6315f64d51b40803e90a65e3fb269e1cc09f5cf4eb8ee91fe1047b0465b2"
+        },
+        {
+          "path": "public/assets/user-variants/series03-narin-twin-cannon/body-source.png",
+          "sha256": "e328f73b0d35e3030a307e6e14f3d7e4d9ec0281c7c4299bf90870c16d6d18f2"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-narin-twin-cannon.json",
+          "sha256": "fb840a184e0f37bfd11d240635eb07ed6237340e1ce150a3212c9dbb1e0ec863"
+        }
+      ]
+    },
+    {
+      "id": "series03-horned-respirator-bust",
+      "referenceNumbers": [
+        15
+      ],
+      "name": "Buste cornu à respirateur et yeux jaunes",
+      "bodyParts": 15,
+      "equipment": 9,
+      "weapons": 0,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/86ade4a366713b9b567806315b7abf3d.webp",
+          "sha256": "c831e5a4a189e91d6670bf3c8491aed7e3e7cfe1bd296bf4da0ca6058f343067"
+        },
+        {
+          "path": "public/assets/user-variants/series03-horned-respirator-bust/full.png",
+          "sha256": "0fbbee8c17a81f3951688b5acbfb4ba0883012d2ad5689be3157793a7933cb83"
+        },
+        {
+          "path": "public/assets/user-variants/series03-horned-respirator-bust/body-source.png",
+          "sha256": "d0a5ad41ec0ecacafbfb94b89488aab0c5a05ec2b42af9716cf900ed5925a9ea"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-horned-respirator-bust.json",
+          "sha256": "9b245a9b5a6947ebd1f80ec2f524565fc67c3f7115038002bed2d5b08d4e7975"
+        }
+      ]
+    },
+    {
+      "id": "series03-orange-red-white-dualview",
+      "referenceNumbers": [
+        16
+      ],
+      "name": "Chasseur orange, variantes masquée/démasquée",
+      "bodyParts": 15,
+      "equipment": 15,
+      "weapons": 0,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/eddb54ef1f54db345f8052d9916450c4.webp",
+          "sha256": "6b86bf2c9898e8f4c410b35903a95047f9e193b35fdefff03cd4bc52d06cb41c"
+        },
+        {
+          "path": "public/assets/user-variants/series03-orange-red-white-dualview/full.png",
+          "sha256": "7e3ce2fec9daa2c94bbc8fda095f0e6754b50969f44aa1f9268b6dd3bc6720a9"
+        },
+        {
+          "path": "public/assets/user-variants/series03-orange-red-white-dualview/body-source.png",
+          "sha256": "bfb7f091b6e1ef70bd5b2c789bbaf3ab57e21f3b4b907119eb50382499166f3a"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-orange-red-white-dualview.json",
+          "sha256": "44e27fd3e2067478f1982b230b7224dcf54870debed2a8bf04d600d12b08a8db"
+        }
+      ]
+    },
+    {
+      "id": "series03-jade-skull-hunter",
+      "referenceNumbers": [
+        17
+      ],
+      "name": "Chasseur jade à crâne et lames",
+      "bodyParts": 15,
+      "equipment": 15,
+      "weapons": 1,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/034b7ecf40924cd68601b3d5174095cb.webp",
+          "sha256": "9a57aaf2da54e2295dc31d1c2c490027e5540d987586db02ecfde5c6ab63646f"
+        },
+        {
+          "path": "public/assets/user-variants/series03-jade-skull-hunter/full.png",
+          "sha256": "8b029d2d892be5cd3a97134e1316bdf6564c3abbc62449235562c06b45a43d21"
+        },
+        {
+          "path": "public/assets/user-variants/series03-jade-skull-hunter/body-source.png",
+          "sha256": "7d34e965fd4d1bdf6c116298ae4de51fd1af82dae791eb47a8e7120ae8a6aa87"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-jade-skull-hunter.json",
+          "sha256": "3f8867433cd71dbefc5e10de3b5301b506a5638099a3b75aaea008d3e1394257"
+        }
+      ]
+    },
+    {
+      "id": "series03-dark-plated-red-eyes",
+      "referenceNumbers": [
+        18
+      ],
+      "name": "Armure noire à yeux rouges",
+      "bodyParts": 15,
+      "equipment": 12,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/27bf0126d847508a89f87db9d6c35523.webp",
+          "sha256": "b99a853e80df985a96921da910d7cc600359bba0eab6307f0d0699d0cf3bd85b"
+        },
+        {
+          "path": "public/assets/user-variants/series03-dark-plated-red-eyes/full.png",
+          "sha256": "0a83d19036b3e3903f806e71095d1ec0c4493622150f70337453c7c0d8576d15"
+        },
+        {
+          "path": "public/assets/user-variants/series03-dark-plated-red-eyes/body-source.png",
+          "sha256": "33a3cd4b30fa37c9da0b9dc8deb7a72d8121099eab61418077abd26d0a1ce0bb"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-dark-plated-red-eyes.json",
+          "sha256": "2e5f814911d5fab1333d45b4b9ef4efd898caff97948cfc9d5791591d55e6d0a"
+        }
+      ]
+    },
+    {
+      "id": "series03-throne-elder-red-rune",
+      "referenceNumbers": [
+        19
+      ],
+      "name": "Ancien sur trône à rune rouge",
+      "bodyParts": 15,
+      "equipment": 17,
+      "weapons": 1,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/2b8cc60ca3d300a3bc9d5f6748132085.webp",
+          "sha256": "3159462bd93f66cee62e1435ab20cde17f94aafbb91f29a9b32c35ae911a33d1"
+        },
+        {
+          "path": "public/assets/user-variants/series03-throne-elder-red-rune/full.png",
+          "sha256": "799af40f05d6389869535f9a7e72a46069940c7895e406ba385ce4e44f1ea58d"
+        },
+        {
+          "path": "public/assets/user-variants/series03-throne-elder-red-rune/body-source.png",
+          "sha256": "a03962335a5ae31a65cf3c3c52e1530c4e09eb2ffb4091f3bf77d3d918daf55d"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-throne-elder-red-rune.json",
+          "sha256": "0e9fe1c03376aed8628ef75b291c75a29ae1bbfc85b8897a7e3dfcf5ab80f8ec"
+        }
+      ]
+    },
+    {
+      "id": "series03-bone-crown-lineart",
+      "referenceNumbers": [
+        20
+      ],
+      "name": "Chasseur à couronne et armure d’os",
+      "bodyParts": 15,
+      "equipment": 18,
+      "weapons": 4,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/3d32a217334eef68cb8ebc38e888358c.webp",
+          "sha256": "1dccc5815ecad6dcb41ae48541f29cbd77b1427960da0d7189b7eb9872264c19"
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-crown-lineart/full.png",
+          "sha256": "1b46aa151c817cdcf88d8ba54928ff72fa266c71d6e5135223bd64a14247558c"
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-crown-lineart/body-source.png",
+          "sha256": "bdd78d94225ca84dd4489f5a831813ea84371414e60f7b23a8fd3d175861fb29"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-bone-crown-lineart.json",
+          "sha256": "9f144bcdaf9e11657f2eed6c3488154d7b1a4a0bf4fa8cc9f8ba2109b10c76cc"
+        }
+      ]
+    },
+    {
+      "id": "series03-custom-red-eye-cape",
+      "referenceNumbers": [
+        21
+      ],
+      "name": "Figurine hybride yeux rouges et cape noire",
+      "bodyParts": 15,
+      "equipment": 16,
+      "weapons": 0,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/5897a6fd0cca9406d10c24d2f0dae233-1.webp",
+          "sha256": "ccb2809acfe718f0d43f3595d69d8116974e3c4a8512e9631db89fb11820acb1"
+        },
+        {
+          "path": "public/assets/user-variants/series03-custom-red-eye-cape/full.png",
+          "sha256": "b0e9656a06c8d40a3e0ea701fa49e3b4b3652df997e6a06665dbc9c068001255"
+        },
+        {
+          "path": "public/assets/user-variants/series03-custom-red-eye-cape/body-source.png",
+          "sha256": "3991c9c8d842c0e4478da30796fab49c6093a6b0e4d89d4030e83fdeec705563"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-custom-red-eye-cape.json",
+          "sha256": "0d45bf6d790b27dd073f91a409522558d62b88a0bb3d02a1d9ff45cd91785d74"
+        }
+      ]
+    },
+    {
+      "id": "series03-dino-tomic-green",
+      "referenceNumbers": [
+        23
+      ],
+      "name": "Chasseur vert, armure argent gravé",
+      "bodyParts": 15,
+      "equipment": 19,
+      "weapons": 1,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/b96163c1de3b3b36c9dd048e893967ea.webp",
+          "sha256": "45c97e22cb0451ceb145b4c1b2c6dd07b212f9f6c16f7039f6f482a997ddffcd"
+        },
+        {
+          "path": "public/assets/user-variants/series03-dino-tomic-green/full.png",
+          "sha256": "00b02a69c4635df69a5e1d7599d59b1c23ea0a465618dcd36ba52f983ff0fda3"
+        },
+        {
+          "path": "public/assets/user-variants/series03-dino-tomic-green/body-source.png",
+          "sha256": "9bc52761daf5080a3bcca1688e9149d8adcf0a9bfd2565a96f5e3ed283d516ed"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-dino-tomic-green.json",
+          "sha256": "8837e94172f3c33c9330d83420330ea235d9db93dab4da45788263e28b1b3d66"
+        }
+      ]
+    },
+    {
+      "id": "series03-red-open-face-statue",
+      "referenceNumbers": [
+        25
+      ],
+      "name": "Sculpture chasseur rouge démasqué",
+      "bodyParts": 15,
+      "equipment": 10,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/04279823521f0a71a94a160e597fbe55.webp",
+          "sha256": "ac7ca007683ef42123431809f495238759f512ce088ae5bdc2baf163b873c5af"
+        },
+        {
+          "path": "public/assets/user-variants/series03-red-open-face-statue/full.png",
+          "sha256": "c68eef4b41bc1e4a06ea594cf3665794b2e7b08bf8174edbaa58171442033436"
+        },
+        {
+          "path": "public/assets/user-variants/series03-red-open-face-statue/body-source.png",
+          "sha256": "9c6a4fd1bfaf89b85ab20072d4481134ba33ba2b1536cc32349510e07ea030bc"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-red-open-face-statue.json",
+          "sha256": "dea3901eff1bc8fda5d7f022850d9330b4b9112afbd1d0ad62e7c3f7dd4d91a3"
+        }
+      ]
+    },
+    {
+      "id": "series03-spiked-skull-bust",
+      "referenceNumbers": [
+        26
+      ],
+      "name": "Buste au masque de crâne et pointes noires",
+      "bodyParts": 15,
+      "equipment": 10,
+      "weapons": 1,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/8f3bc68670e8c08bae16d462d505f6c8.webp",
+          "sha256": "e337059fe1f857c50cd71f385260b706569f0770f7e8d74b6ac24360516079c1"
+        },
+        {
+          "path": "public/assets/user-variants/series03-spiked-skull-bust/full.png",
+          "sha256": "4b536dfbcb7a06ca1588fe12f7bea9de09a1959ff049f55c2f2bc538ea3414d2"
+        },
+        {
+          "path": "public/assets/user-variants/series03-spiked-skull-bust/body-source.png",
+          "sha256": "a3804255fae083827b8b4323e63cedd7754fadb966e3d2e98603873a6e6b4649"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-spiked-skull-bust.json",
+          "sha256": "e078dcf57f064d700c59edfb533aa738a3cf4b4289c8a14ebe0ea15b9ee4709c"
+        }
+      ]
+    },
+    {
+      "id": "series03-doomlabs-halfmask",
+      "referenceNumbers": [
+        30
+      ],
+      "name": "Chasseur à demi-masque et épée dorsale",
+      "bodyParts": 15,
+      "equipment": 21,
+      "weapons": 3,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/63420c9b8f7a5e7bb2e7c0d9a5b82ee2.webp",
+          "sha256": "f96a2d05c8ba3a09886db0b7bf18b1c4c56e52dbe3dbf9122275d0836443e923"
+        },
+        {
+          "path": "public/assets/user-variants/series03-doomlabs-halfmask/full.png",
+          "sha256": "eddbc59f1fbf9d6c11e122c48624b6308081603a720e9d6bbd65e2597cbea067"
+        },
+        {
+          "path": "public/assets/user-variants/series03-doomlabs-halfmask/body-source.png",
+          "sha256": "4c6695d4ad2b0f0d0db6eef542c56a8053842598dfb3c93d28619d2aa1d61555"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-doomlabs-halfmask.json",
+          "sha256": "6475f4d87041042f7113d86dfe0a35f2cce529de4ae93b9827d88bb5eb8332ec"
+        }
+      ]
+    },
+    {
+      "id": "series03-knapp-heavy-armor",
+      "referenceNumbers": [
+        31
+      ],
+      "name": "Armure lourde à deux canons",
+      "bodyParts": 15,
+      "equipment": 17,
+      "weapons": 3,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/53a6b3e4423244d73e4a94a2cd1e5799.webp",
+          "sha256": "424df432d2211e213bb2a4896f64051b61f5797070ae5e9953a56d1750f01e1e"
+        },
+        {
+          "path": "public/assets/user-variants/series03-knapp-heavy-armor/full.png",
+          "sha256": "63be9ad2217358787a9a5c53a9a94fddb93799645ace260ec39948d0ea2c530c"
+        },
+        {
+          "path": "public/assets/user-variants/series03-knapp-heavy-armor/body-source.png",
+          "sha256": "351ae75b9e71ec2afe1aaaa5da3f7a0ca4047ac4de449cfedb91955c6387e65e"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-knapp-heavy-armor.json",
+          "sha256": "7b11b87ed8eb2abb781e15ed1b1105584b71bf926a3a6c639ff2c55c53179366"
+        }
+      ]
+    },
+    {
+      "id": "series03-ornate-gold-openhelm",
+      "referenceNumbers": [
+        32
+      ],
+      "name": "Buste or/rouge, crâne à pointes",
+      "bodyParts": 15,
+      "equipment": 12,
+      "weapons": 0,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/92f3e3b694c285dab48751d9209b9046.webp",
+          "sha256": "fe0ecfdbbfa902644dce8effc394881c9b5d61e8ba5fa535ebd5bc448efd8ec3"
+        },
+        {
+          "path": "public/assets/user-variants/series03-ornate-gold-openhelm/full.png",
+          "sha256": "6952a5f541bebcd7e0f14f030f28d75e342c7761eba1d512c2a9dd70fa2203ff"
+        },
+        {
+          "path": "public/assets/user-variants/series03-ornate-gold-openhelm/body-source.png",
+          "sha256": "b9198249c50f98cd618dfe7fed5042868d3a671e78d0386fdc8ecb54bd4a7868"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-ornate-gold-openhelm.json",
+          "sha256": "bea7bb7eb1144b2ff7a5d6e685a62134c9adb4668ab4d10606fbb4e1cbf64410"
+        }
+      ]
+    },
+    {
+      "id": "series03-bone-shield-spear",
+      "referenceNumbers": [
+        33
+      ],
+      "name": "Chasseur au bouclier et à la lance en os",
+      "bodyParts": 15,
+      "equipment": 15,
+      "weapons": 1,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/74a12f27b54b92065447d0b74a1617ed.webp",
+          "sha256": "11b0cbfb2e44fa2ef59d3a895fe73f6781520433c8b96d964820ceaa3bef7ffe"
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-shield-spear/full.png",
+          "sha256": "30cb85b50b282ddd4ab71b2198dac4052cac622df5c19488cf0fc7a92005c42b"
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-shield-spear/body-source.png",
+          "sha256": "58c284cdb558039f856dec3261b45f0194d4b1827d7a755e33e93a5955c9b88b"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-bone-shield-spear.json",
+          "sha256": "87e86039a9ef13b224f4e4da8087fd9eb7b87ec4cc212087c43bd82b365daf7e"
+        }
+      ]
+    },
+    {
+      "id": "series03-feather-crown-warrior",
+      "referenceNumbers": [
+        34
+      ],
+      "name": "Chasseur à couronne de plumes",
+      "bodyParts": 15,
+      "equipment": 11,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/0e5350091c037083f725f35590fe8b31.webp",
+          "sha256": "162ee27b77341eef39aa267a68a9e06e17fa356da9f22a8b8591b6a2da04a77a"
+        },
+        {
+          "path": "public/assets/user-variants/series03-feather-crown-warrior/full.png",
+          "sha256": "cad6d64ad9cd05207be09931c7557489e088e96da772556279b897ac20593720"
+        },
+        {
+          "path": "public/assets/user-variants/series03-feather-crown-warrior/body-source.png",
+          "sha256": "5d61d9da56935bb28c20e4b3bb69b9cb162283864c47809d65cc14ed13461450"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-feather-crown-warrior.json",
+          "sha256": "7ec3d4d1f0b73587d117bb1104c4ea9717fc9ee23aa427b5914f4b4cea7b5321"
+        }
+      ]
+    },
+    {
+      "id": "series03-gold-trophy-red-cape",
+      "referenceNumbers": [
+        35
+      ],
+      "name": "Chasseur doré à trophées et cape rouge",
+      "bodyParts": 15,
+      "equipment": 15,
+      "weapons": 1,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/ad3a22af14baa9ee617f00102e29974a.webp",
+          "sha256": "dae7f0cf707abf00b1a45e277276b074f78b9ef306adc5d0049c75e1b9100324"
+        },
+        {
+          "path": "public/assets/user-variants/series03-gold-trophy-red-cape/full.png",
+          "sha256": "0a61684eeb2d7042474fa2b45b9b5b6efb65e3bfb90bd7b7082e9e461540b024"
+        },
+        {
+          "path": "public/assets/user-variants/series03-gold-trophy-red-cape/body-source.png",
+          "sha256": "05bedc3b3acbe87a1b2636a1535e8b7f935b4a9bcd37aba31007088facd9f343"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-gold-trophy-red-cape.json",
+          "sha256": "72afbba5d3e504f5e70d5809c04d5478d0c4a0b5054923dd62ee745915f8c6fc"
+        }
+      ]
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid",
+      "referenceNumbers": [
+        36
+      ],
+      "name": "Hybride au crâne allongé et côtes",
+      "bodyParts": 15,
+      "equipment": 13,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/d7a29d87e6d6b821bfb3074132ba8323.webp",
+          "sha256": "31c703dde26daf9c9fe6625ab83d80c245282a9aa0deaf70e0ab7c990f60305e"
+        },
+        {
+          "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/full.png",
+          "sha256": "df65422781a3eb77483e190a4202a37b2d89f0ca2ae6cd90ffee175fa57ad5d1"
+        },
+        {
+          "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/body-source.png",
+          "sha256": "25cadadc737d6028b1d396c6c5184efec42f1be1d38d14e2730902c0ce0fb197"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-xeno-ribbed-hybrid.json",
+          "sha256": "e2b1669015c76a818e86c6394284a6a46f12687389f7c2667bf84eb7fd09092b"
+        }
+      ]
+    },
+    {
+      "id": "series03-crescent-crown-turquoise",
+      "referenceNumbers": [
+        37
+      ],
+      "name": "Chasseur à couronne et yeux turquoise",
+      "bodyParts": 15,
+      "equipment": 13,
+      "weapons": 2,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/6d1f32c4f8e4c03fc35b603a08746247.webp",
+          "sha256": "2b765516e329bea64161850e4f2edd619dd4cbc9fa1daa4403a900be38085d6d"
+        },
+        {
+          "path": "public/assets/user-variants/series03-crescent-crown-turquoise/full.png",
+          "sha256": "88dcd33ac004aeb04093f6edf9698988b992b270a1bb9e09d7c49c6a41f7502b"
+        },
+        {
+          "path": "public/assets/user-variants/series03-crescent-crown-turquoise/body-source.png",
+          "sha256": "bb00bdf3a730058389969875c698df07c1ce2b147a48e9702b57ad6080d1ca6c"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-crescent-crown-turquoise.json",
+          "sha256": "a90bc684a58c1b7aacf678910ee0f57e1910be7fff21d62d3f0fe733ce76cace"
+        }
+      ]
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue",
+      "referenceNumbers": [
+        38,
+        39
+      ],
+      "name": "Sculpture ivoire/or mouchetée — dos",
+      "bodyParts": 15,
+      "equipment": 12,
+      "weapons": 3,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/fb3bf39ee07bf8fcf3847b20253884b7.webp",
+          "sha256": "8c74ddb374cc5ab5e4082bcc6835dc81d00ac5389655a05583d6735223b15f95"
+        },
+        {
+          "path": "production/user-variants-series03/source/2adf64ab12c61af9b6af65259c81f9d0.webp",
+          "sha256": "5633b8cfaac1b50423272c1e56444f4a8ac2a158ee2416afe0daaa8a26ff8160"
+        },
+        {
+          "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/full.png",
+          "sha256": "529ca8132f0147a4f61777252fda4b78f4e1778153041927446890f8d2f349c0"
+        },
+        {
+          "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/body-source.png",
+          "sha256": "c73e0661b7315ad356d0de47c81302b94eab555d44c8253146365fc749028a17"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-spotted-ivory-gold-statue.json",
+          "sha256": "77a222976e51311fc877435f68fcdccd3be67f5d4a7bbf9079d58781ee411475"
+        }
+      ]
+    },
+    {
+      "id": "series03-wide-bone-hat",
+      "referenceNumbers": [
+        40
+      ],
+      "name": "Chasseur au large casque osseux",
+      "bodyParts": 15,
+      "equipment": 11,
+      "weapons": 0,
+      "inputs": [
+        {
+          "path": "production/user-variants-series03/source/0c361b012e80bf38197f34721c8c4fd9.webp",
+          "sha256": "b502e713a92b70c88de7965cbc98bb42cc4c0c9e3342f30e0fec7422aa8f867a"
+        },
+        {
+          "path": "public/assets/user-variants/series03-wide-bone-hat/full.png",
+          "sha256": "9fe1681827ec35a59ed0f4a7225c8552f6cab3bb09cb2b3b0fa573d953de6933"
+        },
+        {
+          "path": "public/assets/user-variants/series03-wide-bone-hat/body-source.png",
+          "sha256": "782ce9da5de5ea861f6eae75532cc88123110e3383e15fa553e210647c9806b3"
+        },
+        {
+          "path": "production/user-variants-series03/compiled/series03-wide-bone-hat.json",
+          "sha256": "1b476a925d7b3dd90dbf82e836dfaea1581731e3a6945ba4499b3cbf4168222b"
+        }
+      ]
+    }
+  ]
+}

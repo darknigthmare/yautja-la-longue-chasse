@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "origin": "project-original",
+  "artisticApproval": "pending-human-review",
+  "alphaBoundsThreshold": 8,
+  "assets": [
+    {
+      "id": "captive-brace-01",
+      "runtimeUrl": "/game/ships/boarding-v17/captive-brace-01.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        280,
+        66,
+        667,
+        1483
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review",
+      "category": "captive-pose",
+      "bodyHeightReference": 1438
+    },
+    {
+      "id": "captive-brace-02",
+      "runtimeUrl": "/game/ships/boarding-v17/captive-brace-02.png",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": [
+        283,
+        76,
+        716,
+        1471
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review",
+      "category": "captive-pose",
+      "bodyHeightReference": 1438
+    },
+    {
+      "id": "breach-vacuum",
+      "runtimeUrl": "/game/ships/boarding-v17/breach-vacuum.png",
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        80,
+        160,
+        1433,
+        829
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review",
+      "category": "atmosphere-vfx"
+    },
+    {
+      "id": "breach-fire",
+      "runtimeUrl": "/game/ships/boarding-v17/breach-fire.png",
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds": [
+        112,
+        77,
+        1115,
+        1104
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review",
+      "category": "atmosphere-vfx"
+    },
+    {
+      "id": "breach-cryo",
+      "runtimeUrl": "/game/ships/boarding-v17/breach-cryo.png",
+      "width": 1536,
+      "height": 1024,
+      "alphaBounds": [
+        97,
+        295,
+        1431,
+        792
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "facing": 1,
+      "origin": "project-original",
+      "status": "pending-human-review",
+      "category": "atmosphere-vfx"
+    }
+  ]
+}

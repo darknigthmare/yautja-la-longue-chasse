@@ -1,0 +1,157 @@
+name: Yautja Canonical Heroes and Heirs V20 QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/systems/additionalCanonicalHeroesV20.ts'
+      - 'app/game/systems/additionalHeroArtV20.ts'
+      - 'app/game/systems/additionalHeroSourceAuditV20.ts'
+      - 'app/game/systems/historicalYoungBloodsV1.ts'
+      - 'app/game/systems/knownYoungBloodCompanionsV1.ts'
+      - 'app/game/systems/companionLoyaltyContractsV1.ts'
+      - 'app/game/systems/galacticChronologyV1.ts'
+      - 'app/game/systems/planetInsertion.ts'
+      - 'app/game/systems/historicalLegacyConnectionsV1.ts'
+      - 'app/game/systems/historicalFarewellsV1.ts'
+      - 'app/game/systems/companionResidence.ts'
+      - 'app/game/systems/knownYoungBloodModularArtV1.ts'
+      - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/systems/acquisitionProgressionV1.ts'
+      - 'app/dev/lore-inventory.tsx'
+      - 'tests/canonical-heroes-v20.test.mjs'
+      - 'tests/additional-hero-source-audit-v20.test.mjs'
+      - 'tests/known-hunter-modular-art-v1.test.mjs'
+      - 'tests/companion-residence.test.mjs'
+      - 'tests/galactic-chronology-v1.test.mjs'
+      - 'tests/historical-legacy-connections-v19.test.mjs'
+      - 'tests/temporal-departure-warning-v1.test.mjs'
+      - 'tests/acquisition-progression-v1.test.mjs'
+      - 'tests/ownership-workshops-v1.test.mjs'
+      - 'tests/acolyte-story-design-v2.test.mjs'
+      - '.github/workflows/yautja-canonical-heroes-v20.yml'
+  push:
+    branches: [docs/ownership-customization-alignment-20261207]
+    paths:
+      - 'app/game/systems/additionalCanonicalHeroesV20.ts'
+      - 'app/game/systems/additionalHeroArtV20.ts'
+      - 'app/game/systems/additionalHeroSourceAuditV20.ts'
+      - 'app/game/systems/historicalYoungBloodsV1.ts'
+      - 'app/game/systems/knownYoungBloodCompanionsV1.ts'
+      - 'app/game/systems/companionLoyaltyContractsV1.ts'
+      - 'app/game/systems/galacticChronologyV1.ts'
+      - 'app/game/systems/planetInsertion.ts'
+      - 'app/game/systems/historicalLegacyConnectionsV1.ts'
+      - 'app/game/systems/historicalFarewellsV1.ts'
+      - 'app/game/systems/companionResidence.ts'
+      - 'app/game/systems/knownYoungBloodModularArtV1.ts'
+      - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/systems/acquisitionProgressionV1.ts'
+      - 'app/dev/lore-inventory.tsx'
+      - 'tests/canonical-heroes-v20.test.mjs'
+      - 'tests/additional-hero-source-audit-v20.test.mjs'
+      - 'tests/known-hunter-modular-art-v1.test.mjs'
+      - 'tests/companion-residence.test.mjs'
+      - 'tests/galactic-chronology-v1.test.mjs'
+      - 'tests/historical-legacy-connections-v19.test.mjs'
+      - 'tests/temporal-departure-warning-v1.test.mjs'
+      - 'tests/acquisition-progression-v1.test.mjs'
+      - 'tests/ownership-workshops-v1.test.mjs'
+      - 'tests/acolyte-story-design-v2.test.mjs'
+      - '.github/workflows/yautja-canonical-heroes-v20.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yautja-canonical-v20-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  canonical-heroes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout native code and required manifests
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /scripts/
+            /tests/
+            /docs/gameplay/acolytes-quetes-loyaute-v2.json
+            /docs/gameplay/arcs-heritage-v2.json
+            /docs/gameplay/arcs-loyaute-compagnons-v2.json
+            /docs/gameplay/plan-production-ecosysteme-v1.csv
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /.openai/hosting.json
+            /build/
+      - name: Node 22 with locked dependencies
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install native dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test real heroes and heirs without silent resurrection
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/canonical-heroes-v20.test.mjs
+          tests/additional-hero-source-audit-v20.test.mjs
+          tests/known-hunter-modular-art-v1.test.mjs
+          tests/companion-residence.test.mjs
+          tests/galactic-chronology-v1.test.mjs
+          tests/historical-legacy-connections-v19.test.mjs
+          tests/temporal-departure-warning-v1.test.mjs
+          tests/acquisition-progression-v1.test.mjs
+          tests/ownership-workshops-v1.test.mjs
+          tests/acolyte-story-design-v2.test.mjs
+      - name: Generate TypeScript project types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Typecheck all native game systems
+        run: npm run typecheck
+      - name: Lint hero registries, sprite plans and real companion UI
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/additionalCanonicalHeroesV20.ts
+          app/game/systems/additionalHeroArtV20.ts
+          app/game/systems/additionalHeroSourceAuditV20.ts
+          app/game/systems/historicalYoungBloodsV1.ts
+          app/game/systems/knownYoungBloodCompanionsV1.ts
+          app/game/systems/companionLoyaltyContractsV1.ts
+          app/game/systems/galacticChronologyV1.ts
+          app/game/systems/planetInsertion.ts
+          app/game/systems/historicalLegacyConnectionsV1.ts
+          app/game/systems/historicalFarewellsV1.ts
+          app/game/systems/companionResidence.ts
+          app/game/systems/knownYoungBloodModularArtV1.ts
+          app/game/CompanionResidencePanel.tsx
+          app/game/systems/acquisitionProgressionV1.ts
+          app/dev/lore-inventory.tsx

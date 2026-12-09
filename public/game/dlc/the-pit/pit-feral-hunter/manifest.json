@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-feral-hunter",
+  "fighterId": "feral-hunter",
+  "title": "Feral — La lisière des proies",
+  "stageIds": [
+    "arena-dlc-feral-hunter-01",
+    "arena-dlc-feral-hunter-02"
+  ],
+  "files": [
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-crouch-v34.png",
+      "size": 2112400,
+      "sha256": "b4d325c71e9ff6b8b799f4b7d3681b40dc1fb58db759cd51fc0ae51c92ff88f3"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-guard-v34.png",
+      "size": 2236911,
+      "sha256": "e9ff3cd206cdb3751bcad44ae116f8c9b9fc0ecc528a7fd75917dd4293226806"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-heavy-v34.png",
+      "size": 2035554,
+      "sha256": "03fee1b3831d6191818f48411d92c248a19b30a0a93882811ebb2e771bc621dc"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-hurt-v34.png",
+      "size": 2056250,
+      "sha256": "779612a2564d8823582d2ff12f8f969947f33b8212113107c3bbef0907a14e0b"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-idle-v34.png",
+      "size": 2100765,
+      "sha256": "db5aebcd23175ce3efec94cb6bcebf9e4bb3d099f02fb20d49224d7b36f57f33"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-light-v34.png",
+      "size": 2107382,
+      "sha256": "35a34210df4018ab0b6140f1985e1144a90a652e5fb96e6742a5ef6aeb7324fb"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-medium-spacing-v34.png",
+      "size": 1749435,
+      "sha256": "85d86cd6297f251ae21bf2c2862ff796b8c59edac87aaddbd6ccd402970d0a23"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-backward-contacts-v34.png",
+      "size": 2020691,
+      "sha256": "7c74e35203814a394f1790eb34b378ff4bba62ee3e20494392baeea6a4009507"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/feral-hunter/feral-hunter-repair-walk-forward-cycle-v34.png",
+      "size": 2064810,
+      "sha256": "71374a2cff78917a4944e21e0fe5df6e35a0c1821af69fac41e755b94e53e5e1"
+    },
+    {
+      "path": "assets/game/sprites/v5/film-plates/feral-hunter.png",
+      "size": 1470399,
+      "sha256": "846d3b0874af7ea298ef7fc84ebad04602e2bbdddc7b96d8fcad8d69b8cb5b8d"
+    },
+    {
+      "path": "assets/stages/panorama.png",
+      "size": 3143855,
+      "sha256": "f70b1ecbfb18214e219ca81f135341144b392b3c14e14cbeb99e9fd246c5c89e"
+    },
+    {
+      "path": "assets/data/fighter.json",
+      "size": 3017,
+      "sha256": "2e7a8b9dc97a1c1940d7d08822386748a1651a048b1d3b5b7ec553a1f452129b"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "size": 34962,
+      "sha256": "bb36cfeea349f2607626750b149095adcacb3050bd61898b1f6a5701ebe95a5c"
+    },
+    {
+      "path": "assets/data/stages.json",
+      "size": 1440,
+      "sha256": "a41fbd427554d64f45f8f2ef1bc492471fa21e5425e877b714529592eabde22a"
+    },
+    {
+      "path": "assets/data/challenges.json",
+      "size": 2362,
+      "sha256": "e3c0dbcbc838e5ded4b78ae4d8d6a373fef93387b14c1250b01d1e0279d7ca7a"
+    }
+  ],
+  "content": {
+    "fighterId": "feral-hunter",
+    "title": "Feral — La lisière des proies",
+    "sourceWork": "Prey (2022)",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/prey"
+    ],
+    "sourceVerification": [
+      {
+        "url": "https://www.20thcenturystudios.com/movies/prey",
+        "status": "read",
+        "scope": "Le synopsis officiel confirme Naru, la nation comanche, les Grandes Plaines et l’arsenal avancé du chasseur. Galerie officielle avec bouclier et forêt."
+      }
+    ],
+    "continuityNote": "Feral est le chasseur de Prey, dans le cadre comanche du début du XVIIIe siècle. La clairière des trappeurs et le bourbier évoquent des séquences du film ; leur proximité est recomposée pour le duel. Les Comanches ne sont pas traités comme un décor hostile générique.",
+    "intro": "La fumée masque les troncs morts. Le chasseur avance sur une piste qui disparaît dans la boue.",
+    "ending": "Les branches cessent de trembler. Au bord du bourbier, le vainqueur reprend sa route et la terre referme les empreintes.",
+    "lore": [
+      "Naru, guerrière comanche, affronte ce chasseur dans Prey.",
+      "Le masque osseux et le bouclier distinguent Feral des chasseurs des films de 1987 et 1990."
+    ],
+    "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+    "selectable": true,
+    "stages": [
+      {
+        "slug": "trappeurs",
+        "name": "Clairière des trappeurs",
+        "setting": "Terrain boisé enfumé inspiré de la confrontation avec les trappeurs.",
+        "visualTheme": "Troncs morts, fumée grise, équipement colonial abandonné et lumière solaire froide ; boue praticable au premier plan.",
+        "landmarks": [
+          "Piquets et cordes abandonnés",
+          "Tronc sectionné",
+          "Tissu d’un abri bas",
+          "Fumée filtrant entre les arbres"
+        ],
+        "canonicalStatus": "Motifs du film adaptés ; agencement original.",
+        "palette": {
+          "sky": "#282d28",
+          "ground": "#5a513a",
+          "accent": "#cbb784"
+        },
+        "id": "arena-dlc-feral-hunter-01",
+        "sector": 0
+      },
+      {
+        "slug": "bourbier",
+        "name": "Lisière du bourbier",
+        "setting": "Bord ferme d’une zone boueuse reliée à la clairière par les racines.",
+        "visualTheme": "Mares sombres et racines épaisses, reflets cuivrés, branchages au premier plan ; pas d’enlisement aléatoire en duel.",
+        "landmarks": [
+          "Grande racine arquée",
+          "Vase profonde en arrière-plan",
+          "Souche renversée",
+          "Mousse et roseaux au bord du passage"
+        ],
+        "canonicalStatus": "Bourbier du récit évoqué ; bord praticable et connexion créés pour THE PIT.",
+        "palette": {
+          "sky": "#1d2c24",
+          "ground": "#4b4130",
+          "accent": "#af9961"
+        },
+        "id": "arena-dlc-feral-hunter-02",
+        "sector": 1
+      }
+    ],
+    "connection": {
+      "fromStage": "trappeurs",
+      "toStage": "bourbier",
+      "description": "Un replat de racines relie les deux zones au-dessus de la vase ; la fumée se dissipe progressivement, sans téléportation géographique revendiquée.",
+      "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+      "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+    },
+    "challenges": [
+      {
+        "id": "feral-hunter-challenge-1",
+        "title": "Sur la piste",
+        "objective": "Remporter un match complet avec Feral.",
+        "kind": "victory",
+        "target": 1,
+        "cosmeticReward": "feral-hunter-cosmetic-1",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "trappeurs",
+          "bourbier"
+        ],
+        "playerFighterId": "feral-hunter",
+        "role": "play-fighter"
+      },
+      {
+        "id": "feral-hunter-challenge-2",
+        "title": "L’élan du chasseur",
+        "objective": "Remporter le match complet après deux projections réussies.",
+        "kind": "throws",
+        "target": 2,
+        "cosmeticReward": "feral-hunter-cosmetic-2",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "trappeurs",
+          "bourbier"
+        ],
+        "playerFighterId": "feral-hunter",
+        "role": "play-fighter"
+      },
+      {
+        "id": "feral-hunter-challenge-3",
+        "title": "Chasse fulgurante",
+        "objective": "Remporter le match entier en 80 secondes actives de simulation ou moins, toutes manches comprises.",
+        "kind": "time-limit",
+        "target": 80,
+        "cosmeticReward": "feral-hunter-cosmetic-3",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "trappeurs",
+          "bourbier"
+        ],
+        "playerFighterId": "feral-hunter",
+        "role": "play-fighter"
+      }
+    ],
+    "rewards": [
+      "feral-hunter-cosmetic-1",
+      "feral-hunter-cosmetic-2",
+      "feral-hunter-cosmetic-3"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "feral-hunter-cosmetic-1",
+        "type": "title",
+        "label": "Lisière des proies",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "feral-hunter"
+      },
+      {
+        "id": "feral-hunter-cosmetic-2",
+        "type": "banner",
+        "label": "Brume des Grandes Plaines",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "feral-hunter"
+      },
+      {
+        "id": "feral-hunter-cosmetic-3",
+        "type": "profile-frame",
+        "label": "Os du chasseur",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "feral-hunter"
+      }
+    ],
+    "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+    "id": "pit-feral-hunter",
+    "stageIds": [
+      "arena-dlc-feral-hunter-01",
+      "arena-dlc-feral-hunter-02"
+    ],
+    "silhouetteKind": "yautja",
+    "role": "fighter",
+    "artStatus": "generated",
+    "panorama": {
+      "width": 2172,
+      "height": 724,
+      "groundRatio": 0.78,
+      "viewportWidthRatio": 0.6,
+      "sectorOffsets": [
+        0,
+        0.4
+      ]
+    }
+  }
+}

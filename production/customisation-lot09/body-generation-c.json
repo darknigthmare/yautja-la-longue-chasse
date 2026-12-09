@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-04",
+  "tool": "image_gen.imagegen",
+  "assets": [
+    {
+      "id": "feral-lean-training-front-lot09",
+      "bodyMorphId": "feral",
+      "buildId": "lean",
+      "prompt": "Use case: stylized-concept. Asset type: one full-body working character sprite for Yautja La Longue Chasse customization. Reference image: official NECA figure photograph used for the alien identity. This is a new clothed production-study pose and build, not a reconstruction of its costume or a certified canonical anatomy. Dress the complete figure in a simple opaque matte charcoal training uniform: high-neck long-sleeved shirt, straight full-length trousers and plain dark fabric belt. Retain the visible nonhuman head, long dark predlocks, clawed hands and clawed alien feet. No armor plates, weapons, shoulder cannon, wrist devices, trophies, clothing ornaments or loose accessories. Calm upright FRONT view, level near-orthographic camera, arms slightly apart from torso, relaxed hands with one thumb and four fingers each, feet on the same baseline. ONE complete crown-to-toes figure, generous transparent margins about eight percent on every side. Restrained realistic painted game-art finish, soft neutral light, no dramatic perspective. TRUE transparent alpha background; no scene, ground, shadow plane, text, glow, extra heads or panels. IDENTITY: only the central complete Feral Predator from Prey. Retain the elongated bone-like biomask, its contours and visible mandible structure, rooted long tapered black dreadlocks, brown mottled skin of the hands, broad clawed feet, long forearms and the distinctive head/neck proportions of this individual. Do not copy any of the loose parts around it. The plain opaque training uniform replaces the photographed equipment. BUILD: lean agile adult Feral. Long limbs, visibly slimmer torso, shoulders and thighs than the photographed individual, compact musculature at normal full adult height. Preserve alien joint proportions and unmistakable Feral head identity.",
+      "sourceReferences": [
+        "/workspace/scratch/8fb556e0c371/references/feral-neca-5.jpg"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/collections/latest-drops/products/prey-ultramate-feral-predator-7-inch-scale-action-figure"
+      ],
+      "view": "front",
+      "bodyRole": "neutral-working-template",
+      "result": "blocked-no-image",
+      "tool": "image_gen.imagegen",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 0d3b0ce1-cb73-4c75-bc6d-ee9f94c4b6aa.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/feral-neca-5.jpg",
+          "sha256": "ec99bdab661a541c28b43a04539f3eb19fbca97c5f05e19e0f9f2404a895c09c",
+          "bytes": 161440
+        }
+      ],
+      "failureClass": "moderation_blocked",
+      "failureStage": "output",
+      "categories": [
+        "other"
+      ],
+      "specificContentReasonKnown": false
+    },
+    {
+      "id": "feral-powerful-training-front-lot09",
+      "bodyMorphId": "feral",
+      "buildId": "powerful",
+      "prompt": "Use case: stylized-concept. Asset type: one full-body working character sprite for Yautja La Longue Chasse customization. Reference image: official NECA figure photograph used for the alien identity. This is a new clothed production-study pose and build, not a reconstruction of its costume or a certified canonical anatomy. Dress the complete figure in a simple opaque matte charcoal training uniform: high-neck long-sleeved shirt, straight full-length trousers and plain dark fabric belt. Retain the visible nonhuman head, long dark predlocks, clawed hands and clawed alien feet. No armor plates, weapons, shoulder cannon, wrist devices, trophies, clothing ornaments or loose accessories. Calm upright FRONT view, level near-orthographic camera, arms slightly apart from torso, relaxed hands with one thumb and four fingers each, feet on the same baseline. ONE complete crown-to-toes figure, generous transparent margins about eight percent on every side. Restrained realistic painted game-art finish, soft neutral light, no dramatic perspective. TRUE transparent alpha background; no scene, ground, shadow plane, text, glow, extra heads or panels. IDENTITY: only the central complete Feral Predator from Prey. Retain the elongated bone-like biomask, its contours and visible mandible structure, rooted long tapered black dreadlocks, brown mottled skin of the hands, broad clawed feet, long forearms and the distinctive head/neck proportions of this individual. Do not copy any of the loose parts around it. The plain opaque training uniform replaces the photographed equipment. BUILD: powerful adult Feral. Broader muscular shoulders and upper back, robust forearms and thighs, heavy athletic silhouette while retaining long limbs and full adult height. A proportionate head and longer Feral forearms, not a Classic body under a bone mask. This is an original strong-build variant.",
+      "sourceReferences": [
+        "/workspace/scratch/8fb556e0c371/references/feral-neca-5.jpg"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/collections/latest-drops/products/prey-ultramate-feral-predator-7-inch-scale-action-figure"
+      ],
+      "view": "front",
+      "bodyRole": "neutral-working-template",
+      "result": "blocked-no-image",
+      "tool": "image_gen.imagegen",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 45cae4df-32a1-47a8-8a2a-b8f5b9011799.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/feral-neca-5.jpg",
+          "sha256": "ec99bdab661a541c28b43a04539f3eb19fbca97c5f05e19e0f9f2404a895c09c",
+          "bytes": 161440
+        }
+      ],
+      "failureClass": "moderation_blocked",
+      "failureStage": "output",
+      "categories": [
+        "other"
+      ],
+      "specificContentReasonKnown": false
+    },
+    {
+      "id": "young-lean-training-front-lot09",
+      "bodyMorphId": "young",
+      "buildId": "lean",
+      "prompt": "Use case: stylized-concept. Asset type: one full-body working character sprite for Yautja La Longue Chasse customization. Reference image: official NECA figure photograph used for the alien identity. This is a new clothed production-study pose and build, not a reconstruction of its costume or a certified canonical anatomy. Dress the complete figure in a simple opaque matte charcoal training uniform: high-neck long-sleeved shirt, straight full-length trousers and plain dark fabric belt. Retain the visible nonhuman head, long dark predlocks, clawed hands and clawed alien feet. No armor plates, weapons, shoulder cannon, wrist devices, trophies, clothing ornaments or loose accessories. Calm upright FRONT view, level near-orthographic camera, arms slightly apart from torso, relaxed hands with one thumb and four fingers each, feet on the same baseline. ONE complete crown-to-toes figure, generous transparent margins about eight percent on every side. Restrained realistic painted game-art finish, soft neutral light, no dramatic perspective. TRUE transparent alpha background; no scene, ground, shadow plane, text, glow, extra heads or panels. IDENTITY: use the NECA Scar figure as the reference for an adult AVP-like novice Yautja template. Keep the elongated yellow-brown mottled ridged cranium, four outer mandibles with ivory tusks, long black tendrils, yellow-brown clawed hands and feet. This template represents an ADULT NOVICE corresponding to the game's young category; rank does not require child proportions. The costume is original and the build is an original game variation; it is not a literal Scar costume. Maintain adult head-to-body proportions and clearly alien anatomy. BUILD: lean agile constitution, narrower shoulders, torso, forearms and thighs than the heavily armored figure, compact musculature and a flexible long-limbed silhouette. Calm neutral face with four mandibles resting naturally, no shouting expression. No insignia or rank markings.",
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/references/lot09/neca-series14-1300x-Scar.jpg"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/172393927-closer-look-predators-series-14-action-figures-final"
+      ],
+      "view": "front",
+      "bodyRole": "neutral-working-template",
+      "result": "generated-unvalidated",
+      "tool": "image_gen.imagegen",
+      "output_hint": "Generated images are saved to /workspace/scratch/4dc85fec7c5a/generated_images as /workspace/scratch/4dc85fec7c5a/generated_images/exec-df94bdfd-2125-4439-aac8-091841bd0fea.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "githubBlob": {
+        "sha": "667c496147ef0809bff8ca7b8281b33db3e73c0b"
+      },
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/4dc85fec7c5a/references/lot09/neca-series14-1300x-Scar.jpg",
+          "sha256": "81a7fba9f9e16ee93b593823862a2f1b8035b3c9297cb306ae1e56daf2217df0",
+          "bytes": 184521
+        }
+      ],
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-df94bdfd-2125-4439-aac8-091841bd0fea.png",
+      "assetPath": "public/assets/produced-bodies/young-lean-training-front-lot09.png",
+      "sha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+      "bytes": 1564562,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "solidAlphaBounds": [
+        230,
+        54,
+        780,
+        1497
+      ],
+      "copyMatchesNative": true,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "reviewVerdict": "retained-study",
+      "independentReview": "production/customisation-lot09/body-art-cross-review.json"
+    },
+    {
+      "id": "young-balanced-training-front-lot09",
+      "bodyMorphId": "young",
+      "buildId": "balanced",
+      "prompt": "Use case: stylized-concept. Asset type: one full-body working character sprite for Yautja La Longue Chasse customization. Reference image: official NECA figure photograph used for the alien identity. This is a new clothed production-study pose and build, not a reconstruction of its costume or a certified canonical anatomy. Dress the complete figure in a simple opaque matte charcoal training uniform: high-neck long-sleeved shirt, straight full-length trousers and plain dark fabric belt. Retain the visible nonhuman head, long dark predlocks, clawed hands and clawed alien feet. No armor plates, weapons, shoulder cannon, wrist devices, trophies, clothing ornaments or loose accessories. Calm upright FRONT view, level near-orthographic camera, arms slightly apart from torso, relaxed hands with one thumb and four fingers each, feet on the same baseline. ONE complete crown-to-toes figure, generous transparent margins about eight percent on every side. Restrained realistic painted game-art finish, soft neutral light, no dramatic perspective. TRUE transparent alpha background; no scene, ground, shadow plane, text, glow, extra heads or panels. IDENTITY: use the NECA Scar figure as the reference for an adult AVP-like novice Yautja template. Keep the elongated yellow-brown mottled ridged cranium, four outer mandibles with ivory tusks, long black tendrils, yellow-brown clawed hands and feet. This template represents an ADULT NOVICE corresponding to the game's young category; rank does not require child proportions. The costume is original and the build is an original game variation; it is not a literal Scar costume. Maintain adult head-to-body proportions and clearly alien anatomy. BUILD: balanced athletic constitution, moderate shoulder breadth and robust arms and thighs under the uniform, long limbs and normal full adult height. Sturdy but less bulky than the heavily armored figure. Calm neutral face with four mandibles resting naturally, no shouting expression. No insignia or rank markings.",
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/references/lot09/neca-series14-1300x-Scar.jpg"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/172393927-closer-look-predators-series-14-action-figures-final"
+      ],
+      "view": "front",
+      "bodyRole": "neutral-working-template",
+      "result": "blocked-no-image",
+      "tool": "image_gen.imagegen",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 1dfbb5ea-626c-4ec3-8961-fa72e6179dc4.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/4dc85fec7c5a/references/lot09/neca-series14-1300x-Scar.jpg",
+          "sha256": "81a7fba9f9e16ee93b593823862a2f1b8035b3c9297cb306ae1e56daf2217df0",
+          "bytes": 184521
+        }
+      ],
+      "failureClass": "moderation_blocked",
+      "failureStage": "output",
+      "categories": [
+        "other"
+      ],
+      "specificContentReasonKnown": false
+    }
+  ],
+  "oneAttemptPerAsset": true,
+  "imageEdits": 0,
+  "nativePixelsModified": false
+}

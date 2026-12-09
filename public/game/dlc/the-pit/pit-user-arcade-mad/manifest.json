@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-arcade-mad",
+  "fighterId": "user-arcade-mad",
+  "title": "Mad Predator — AVP Arcade — City in Despair — étude Capcom",
+  "stageIds": [
+    "arena-dlc-user-arcade-mad-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1845,
+      "sha256": "de92005ba6ef0fe6bdb9ab1d94ebc24564133d7d8fbb069506178848688a15ac"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 23670,
+      "sha256": "3112d58b75091e68763936bc1822af838878b10ff66578e37501d103fc2af037"
+    }
+  ],
+  "content": {
+    "id": "pit-user-arcade-mad",
+    "fighterId": "user-arcade-mad",
+    "title": "Mad Predator — AVP Arcade — City in Despair — étude Capcom",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2017/07/alien%E2%80%8B-vs-predator%E2%80%8B-arcade-appearance-predators-assortment/",
+      "https://necaonline.com/2017/07/alien%e2%80%8b-vs-predator%e2%80%8b-arcade-appearance-predators-assortment/"
+    ],
+    "continuityNote": "Étude locale du décor Capcom déjà présente ; adaptation, pas reconstitution exacte du jeu.",
+    "intro": "Mad Predator — AVP Arcade entre en lice sur le terrain « City in Despair — étude Capcom ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-arcade-mad-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-arcade-mad-duel",
+        "slug": "duel",
+        "name": "City in Despair — étude Capcom · Mad Predator — AVP Arcade",
+        "setting": "Étude d'une rue urbaine en ruine à lecture arcade",
+        "sector": 0,
+        "visualTheme": "City in Despair — étude Capcom",
+        "landmarks": [],
+        "canonicalStatus": "Étude locale du décor Capcom déjà présente ; adaptation, pas reconstitution exacte du jeu.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-052-city-in-despair-etude-capcom",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-arcade-mad-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Mad Predator — AVP Arcade dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-arcade-mad",
+        "role": "play-fighter",
+        "cosmeticReward": "user-arcade-mad-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-arcade-mad-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-arcade-mad-title-duel",
+        "type": "title",
+        "label": "Mad Predator — AVP Arcade · Victoire en exhibition",
+        "description": "Titre de profil gagné sur City in Despair — étude Capcom.",
+        "exclusiveToPack": "user-arcade-mad"
+      }
+    ]
+  }
+}

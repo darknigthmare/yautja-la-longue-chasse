@@ -1,0 +1,51 @@
+{
+  "id": "anna-gathered-vines",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Create ONE isolated full-body 2D game character sprite of Anna from Predator (1987), carrying gathered jungle vines during the net-trap preparation. The first attached authentic film capture is the authority for pose, garment, hair and the vine bundle: a young Latina woman with loose shoulder-length wavy dark hair, dirty pale grey olive tank top, faded olive military trousers with belt, holding a large uneven coil of many thin dry brown vines vertically at chest height with both hands. The bundle hangs to about her hips, not a perfect manufactured rope coil. Match the upper-body attitude and irregular natural vine strands in frame399. Use the second attached existing game sprite only for consistent rendering style, recognizable face, proportions and conservative continuation of the lower legs/boots cropped in the film. Full body visible with comfortable margin, slight three-quarter angle facing screen right, calm focused stance, no other person. Restrained faithful hand-painted semi-realistic game cutout, fine texture and crisp readable contour, daylight-neutral colors with soft jungle light. Exactly one character and the carried vines as one connected sprite. No weapon, no tree, no ground, no scenery, no labels, no border, no panel, no multiple poses. True transparent alpha background with clean edges, no halo, no vignette or painted backdrop. Preserve all fingers and the bundle silhouette inside the image. One static pose.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-399.jpg",
+      "sha256": "9642df9e709bbda627bcbf917bd89866b2a64669308e5ef98e78491eb27057d4",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-399.jpg"
+    },
+    {
+      "role": "existing-game-style",
+      "filename": "anna.png",
+      "sha256": "f7f81df946c039e26d4a54fbd8b7d46197f2ea4276757dc3754118ad37154f33",
+      "file": "assets/anna.png"
+    }
+  ],
+  "file": "assets/anna-gathered-vines.png",
+  "generatedSourceBasename": "exec-b286628d-936b-489e-97bb-8ca456b7ec1a.png",
+  "sha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 226,
+    "y": 7,
+    "width": 596,
+    "height": 1526
+  },
+  "boundsThreshold": "alpha > 16",
+  "rawAlphaBounds": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "La capture399 montre le geste et la gerbe de lianes ; les pieds sont hors cadre, reconstitués à partir du sprite Anna existant. La gerbe générée reste plus régulière que les lianes photographiées. Pose statique, aucune attache de piège modélisée."
+  ]
+}

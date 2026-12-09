@@ -1,0 +1,430 @@
+[
+  {
+    "id": "assassin-wrist-cannon-neca",
+    "modelId": "assassin-wrist-cannon-neca",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208b/existing-catalogue.json",
+    "label": "Canon de poignet de l’Assassin — NECA",
+    "family": "wrist-cannon",
+    "character": "Assassin",
+    "binding": "wrist-cannon",
+    "source": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+    "referenceIds": [
+      "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+    ],
+    "pivot": {
+      "x": 1555,
+      "y": 683
+    },
+    "registration": {
+      "anchor": "wrist-cannon",
+      "rigPivot": {
+        "x": 197.2,
+        "y": 185.8
+      },
+      "longSideRigPx": 95,
+      "rotationDegrees": -360,
+      "status": "working-placement",
+      "flipX": true
+    },
+    "state": "deployed",
+    "sourceView": "existing-generated-shallow-side-left",
+    "includesMount": true,
+    "includesHousing": false,
+    "muzzle": {
+      "x": 248,
+      "y": 272
+    },
+    "hiddenSurfaceStatus": "opposite-face-and-hinge-travel-not-established; forearm-gauntlet-is-existing-runtime-equipment",
+    "note": "Trois surfaces fixes extraites du maître déployé historique : racine et carter inférieur, bras oblique nervuré, canon et carter supérieur. Les limites suivent les raccords et recouvrements visibles ; elles ne reconstruisent pas les surfaces derrière les carters. Les centres circulaires sont des repères de placement, sans course de charnière inventée. Le brassard préexistant du personnage reste nécessaire. Pivot, bouche, orientation, échelle de rendu et identité sauvegardée sont repris exactement du catalogue antérieur.",
+    "parts": [
+      {
+        "id": "mount-base",
+        "label": "Racine de poignet et carter inférieur visibles",
+        "pivot": {
+          "x": 1555,
+          "y": 683
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              1470,
+              0
+            ],
+            [
+              1983,
+              0
+            ],
+            [
+              1983,
+              793
+            ],
+            [
+              1390,
+              793
+            ],
+            [
+              1390,
+              565
+            ],
+            [
+              1404,
+              545
+            ],
+            [
+              1426,
+              538
+            ],
+            [
+              1452,
+              536
+            ],
+            [
+              1462,
+              520
+            ],
+            [
+              1453,
+              488
+            ],
+            [
+              1448,
+              457
+            ],
+            [
+              1450,
+              426
+            ],
+            [
+              1459,
+              403
+            ],
+            [
+              1470,
+              385
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "mount",
+        "z": 0
+      },
+      {
+        "id": "support-arm",
+        "label": "Bras oblique nervuré visible",
+        "pivot": {
+          "x": 1468,
+          "y": 461
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "mount",
+        "z": 1,
+        "parentId": "mount-base"
+      },
+      {
+        "id": "cannon",
+        "label": "Canon étagé et carter supérieur",
+        "pivot": {
+          "x": 1201,
+          "y": 385
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1325,
+              0
+            ],
+            [
+              1325,
+              333
+            ],
+            [
+              1307,
+              342
+            ],
+            [
+              1308,
+              365
+            ],
+            [
+              1302,
+              398
+            ],
+            [
+              1287,
+              429
+            ],
+            [
+              1264,
+              453
+            ],
+            [
+              1235,
+              470
+            ],
+            [
+              1204,
+              478
+            ],
+            [
+              1170,
+              475
+            ],
+            [
+              0,
+              475
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "barrel",
+        "z": 2,
+        "parentId": "support-arm"
+      }
+    ]
+  },
+  {
+    "id": "warrior-flail-neca-r2",
+    "modelId": "warrior-flail-neca",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208b/existing-catalogue.json",
+    "label": "Warrior — fléau NECA",
+    "family": "flail",
+    "character": "Warrior",
+    "binding": "heavy-melee",
+    "source": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+    "referenceIds": [
+      "arme-necaother-warrior-fleau-et-hache-neca"
+    ],
+    "sourceUrls": [
+      "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
+    ],
+    "pivot": {
+      "x": 808,
+      "y": 1210
+    },
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 155,
+      "rotationDegrees": 0,
+      "status": "working-placement"
+    },
+    "state": "default",
+    "sourceView": "existing-generated-curved-side-projection",
+    "includesMount": false,
+    "includesHousing": false,
+    "hiddenSurfaceStatus": "opposite-face-and-hidden-link-overlaps-not-established; grouping-is-not-canonical-link-count",
+    "note": "Six groupes de surfaces extraits de la vue courbe historique : poignée, quatre régions successives de liaison et tête à pointes. Les raccords argentés restent dans leurs pixels natifs et les coupes suivent leurs jonctions visibles. Les quatre régions sont un découpage de production, pas un nombre canonique de maillons. Toutes les pièces restent fixes dans cette passe ; aucune courbe de déploiement, longueur cachée ou mobilité interne n’est ajoutée. Le faible halo alpha du maître est conservé. Identité, prise et réglages de combat lourd restent ceux du catalogue antérieur.",
+    "parts": [
+      {
+        "id": "handle",
+        "label": "Poignée cuivrée et pommeau",
+        "pivot": {
+          "x": 808,
+          "y": 1210
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 921,
+          "width": 1024,
+          "height": 615
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "grip",
+        "z": 0
+      },
+      {
+        "id": "link-proximal",
+        "label": "Liaison proximale et renfort en cloche",
+        "pivot": {
+          "x": 810,
+          "y": 921
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 691,
+          "width": 1024,
+          "height": 230
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "chain",
+        "z": 1,
+        "parentId": "handle"
+      },
+      {
+        "id": "link-middle-lower",
+        "label": "Région de liaison centrale inférieure",
+        "pivot": {
+          "x": 810,
+          "y": 691
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 487,
+          "width": 1024,
+          "height": 204
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "chain",
+        "z": 2,
+        "parentId": "link-proximal"
+      },
+      {
+        "id": "link-middle-upper",
+        "label": "Région de liaison centrale supérieure",
+        "pivot": {
+          "x": 756,
+          "y": 487
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              600,
+              0
+            ],
+            [
+              1024,
+              0
+            ],
+            [
+              1024,
+              487
+            ],
+            [
+              0,
+              487
+            ],
+            [
+              0,
+              375
+            ],
+            [
+              608,
+              365
+            ],
+            [
+              613,
+              350
+            ],
+            [
+              612,
+              334
+            ],
+            [
+              600,
+              328
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "chain",
+        "z": 3,
+        "parentId": "link-middle-lower"
+      },
+      {
+        "id": "link-distal",
+        "label": "Liaison distale sous la tête",
+        "pivot": {
+          "x": 611,
+          "y": 346
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "chain",
+        "z": 4,
+        "parentId": "link-middle-upper"
+      },
+      {
+        "id": "spiked-head",
+        "label": "Tête à pointes et son raccord visible",
+        "pivot": {
+          "x": 399,
+          "y": 246
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              470,
+              0
+            ],
+            [
+              470,
+              159
+            ],
+            [
+              425,
+              179
+            ],
+            [
+              411,
+              217
+            ],
+            [
+              398,
+              253
+            ],
+            [
+              387,
+              284
+            ],
+            [
+              380,
+              310
+            ],
+            [
+              0,
+              380
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "head",
+        "z": 5,
+        "parentId": "link-distal"
+      }
+    ]
+  }
+]

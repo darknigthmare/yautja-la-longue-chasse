@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "project": "Yautja — La Longue Chasse",
+  "reviewer": "reference_audit",
+  "branchAtStart": "feat/customisation-arsenal-lot08",
+  "headAtStart": "e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f",
+  "summary": {
+    "attempted": 3,
+    "generated": 3,
+    "retainedStudies": 3,
+    "rejected": 0,
+    "moderationBlocked": 0,
+    "newCompleteWeapons": 2,
+    "newDetachableBladeModels": 1
+  },
+  "images": [
+    {
+      "id": "sinestro-corps-sword-neca",
+      "nativePath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-3616ecd5-280c-4d4c-964e-faf915933703.png",
+      "assetPath": "public/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "sha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+      "gitBlobSha": "0573193e4ca7f6bf84db10caa18b4c990d3b0a8f",
+      "bytes": 607142,
+      "dimensions": [
+        724,
+        2172
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaZero": 1238282,
+      "alphaPartial": 332583,
+      "alphaOpaque": 1663,
+      "bboxAlphaNonzero": [
+        0,
+        0,
+        710,
+        2148
+      ],
+      "bboxAlpha128": [
+        228,
+        71,
+        480,
+        2091
+      ],
+      "visibleMarginsPx": {
+        "left": 228,
+        "top": 71,
+        "right": 244,
+        "bottom": 81
+      },
+      "copyMatchesNative": true,
+      "targetEntryId": "sinestro-corps-sword-neca",
+      "labelFr": "Sinestro Corps Predator — épée jaune NECA",
+      "continuity": "crossover",
+      "candidatePivot": [
+        350,
+        1880
+      ],
+      "candidatePivotNormalized": [
+        0.48342541436464087,
+        0.8655616942909761
+      ],
+      "anchor": "hand-grip",
+      "view": "upright-photo-derived-face",
+      "reviewFr": [
+        "Une épée complète, longue lame rectiligne à pointe oblique, rainures longitudinales, garde courte et poignée annelée. Matière jaune préservée, aucun corps, fourreau ou accessoire voisin inclus.",
+        "La silhouette globale et la couleur correspondent à l’épée du coffret. Le relief de la garde, la longueur relative du manche et certains détails sont reconstruits ; la poignée est partiellement cachée dans les photos.",
+        "La matière apparaît assez opaque et plus texturée que le plastique translucide photographié. Cette sortie reste une étude générée non validée.",
+        "Cadre entier, marge visible 71 px au-dessus et 81 px en dessous ; absence de certification 1:1, pivot candidat à vérifier en jeu."
+      ],
+      "referenceId": "v183-sinestro-arme-sinestro-corps-predator-sword",
+      "referenceSource": "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1",
+      "referenceImages": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot07/sinestro-glvp1.jpg",
+          "sha256": "f08237ce4b5c7a1f315a20e888339ec88856b202f30364bfadda6d046c98064d",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2019/08/glvp1.jpg",
+          "role": "manufacturer-photo"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot07/sinestro-glvp20.jpg",
+          "sha256": "cb2a6db11dec9a19a21ad7b28809fd85fc5b71637a1c222c566428b2ed7252b9",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2019/08/glvp20.jpg",
+          "role": "manufacturer-photo"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot07/sinestro-glvp23.jpg",
+          "sha256": "1a0e9b5a4c86fcd9de51063caf9d0774f26e80ea7f38ba31d50eb319f15588d2",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2019/08/glvp23.jpg",
+          "role": "manufacturer-photo"
+        }
+      ],
+      "prompt": "Use case: reference-based isolated object sprite. Produce ONE high-resolution independent game equipment sprite of the translucent YELLOW SWORD supplied with NECA's Sinestro Corps Predator. Use the actual photographed sword in the supplied manufacturer images: the short broad straight yellow sword held upright in the Predator's hand on the white first sheet, and the same sword pointing diagonally down toward image right in the second photo. The third photo clarifies the exposed ribbed yellow grip of the sword carried behind the figure. Closely preserve the observed blade outline, tapered angular tip, flat central ridge and channels, relative blade width and length, compact grip, end cap and small guard. The blade and grip are the same translucent yellow toy material; keep subtle material highlights, with no metal recoloring. Where the gripping hand blocks a small section of the grip, connect the visible grip sections conservatively with the same simple existing ribs; do not invent ornaments or add a new long handle. Present the entire single sword upright, tip above and grip below, full tip-to-pommel framing with at least 6 percent clear margin. Use a TRUE transparent alpha background and clear cutouts, neutral diffuse light and clean antialiased edges. No hand, character, forearm, sheath, green equipment, spear, second sword, xenomorph backpack, text, label, floor, shadow, smoke, ambient yellow haze, glow or particles. The bright theatrical lighting of the second and third photographs is not part of the object. Preserve the photographed design; do not create a generic fantasy sword.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "reviewVerdict": "retained-study",
+      "fitStatus": "not-fitted",
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "productionBatch": "lot09",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "oneGenerationAttempt": true,
+      "generatedStartedUtc": "2026-12-04T15:33:38.320Z",
+      "generatedCompletedUtc": "2026-12-04T15:34:11.069Z",
+      "outputHint": "Generated images are saved to /workspace/scratch/4dc85fec7c5a/generated_images as /workspace/scratch/4dc85fec7c5a/generated_images/exec-3616ecd5-280c-4d4c-964e-faf915933703.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "noSoftwareImageEdits": true
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "nativePath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-945f1726-0612-42f2-bacd-e849883a2bd9.png",
+      "assetPath": "public/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "sha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+      "gitBlobSha": "7ff7cba3e02cac6f546ef6f69ad5ad5adf611e74",
+      "bytes": 206675,
+      "dimensions": [
+        724,
+        2172
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaZero": 1477319,
+      "alphaPartial": 95069,
+      "alphaOpaque": 140,
+      "bboxAlphaNonzero": [
+        97,
+        14,
+        539,
+        2154
+      ],
+      "bboxAlpha128": [
+        317,
+        17,
+        392,
+        2145
+      ],
+      "visibleMarginsPx": {
+        "left": 317,
+        "top": 17,
+        "right": 332,
+        "bottom": 27
+      },
+      "copyMatchesNative": true,
+      "targetEntryId": "sinestro-corps-spear-neca",
+      "labelFr": "Sinestro Corps Predator — lance jaune NECA",
+      "continuity": "crossover",
+      "candidatePivot": [
+        361,
+        996
+      ],
+      "candidatePivotNormalized": [
+        0.4986187845303867,
+        0.4585635359116022
+      ],
+      "anchor": "hand-grip",
+      "view": "upright-photo-derived-side",
+      "reviewFr": [
+        "Une lance complète jaune : tête allongée asymétrique à divisions, longue hampe fine, prise centrale annelée, deux colliers principaux et extrémité opposée étroite. Aucune arme verte de Green Lantern copiée.",
+        "Forme générale identifiable à partir des vues fabricant. Les contours fins de la tête, les nervures de la prise et les rapports exacts de longueur ne sont pas certifiés ; les photographies présentent perspective et occultation par la main.",
+        "Marges haut/bas plus étroites que demandé (17 px et 27 px visibles), mais les deux extrémités sont entièrement dans le cadre. Aucune coupe observée.",
+        "Le PNG natif conserve une silhouette très étroite. Le cadrage doit suivre les pixels réellement visibles et non les faibles franges alpha. Étude non validée, pivot candidat à vérifier."
+      ],
+      "referenceId": "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear",
+      "referenceSource": "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1",
+      "referenceImages": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot07/sinestro-glvp1.jpg",
+          "sha256": "f08237ce4b5c7a1f315a20e888339ec88856b202f30364bfadda6d046c98064d",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2019/08/glvp1.jpg",
+          "role": "manufacturer-photo"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot07/sinestro-glvp20.jpg",
+          "sha256": "cb2a6db11dec9a19a21ad7b28809fd85fc5b71637a1c222c566428b2ed7252b9",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2019/08/glvp20.jpg",
+          "role": "manufacturer-photo"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot07/sinestro-glvp24.jpg",
+          "sha256": "f2e12543fdc51bf797be87cdf233c5ce8e535febc1b53aefbf632719caf43d35",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2019/08/glvp24.jpg",
+          "role": "manufacturer-photo"
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot07/sinestro-glvp23.jpg",
+          "sha256": "1a0e9b5a4c86fcd9de51063caf9d0774f26e80ea7f38ba31d50eb319f15588d2",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2019/08/glvp23.jpg",
+          "role": "manufacturer-photo"
+        }
+      ],
+      "prompt": "Use case: reference-based isolated object sprite. Produce ONE high-resolution independent game equipment sprite of the translucent YELLOW SPEAR supplied with NECA's Sinestro Corps Predator. The first manufacturer photo shows this single long yellow polearm held across the Predator's body, its bladed head at far image left and narrow butt tip toward image right. The second photo shows the same spear held upright and establishes which end has the long irregular bladed head. The third photo clarifies its shaft collars and ribbed central grip; the fourth confirms that same grip. Closely preserve the actual photographed spear's long slim straight shaft, distinctly shaped elongated spearhead with the observed split/pronged outline, central thickened ribbed yellow grip, small collar rings and much narrower lower terminal. Use only this YELLOW Predator spear, never the nearby GREEN long accessory belonging to Green Lantern. Keep the photographed proportions of long thin shaft to compact grip and blade; do not replace the head with a trident, generic broad arrowhead, axe or sword. Where the hand covers a short grip region, continue only the simple visible grip pattern without adding decorative details. Present the whole single spear vertically, original blade end above, slim opposite end below, with 6 percent clear transparent padding above and below. Same translucent yellow material throughout, subtle controlled highlights, neutral diffuse light. TRUE transparent alpha background and clear openings, crisp antialiased edge. No hands, body, second accessory, character, labels, frame, floor shadow, glow, smoke, yellow haze or particles. Do not copy the cinematic lighting as a background or effect.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "reviewVerdict": "retained-study",
+      "fitStatus": "not-fitted",
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "productionBatch": "lot09",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "oneGenerationAttempt": true,
+      "generatedStartedUtc": "2026-12-04T15:33:38.322Z",
+      "generatedCompletedUtc": "2026-12-04T15:35:14.291Z",
+      "outputHint": "Generated images are saved to /workspace/scratch/4dc85fec7c5a/generated_images as /workspace/scratch/4dc85fec7c5a/generated_images/exec-945f1726-0612-42f2-bacd-e849883a2bd9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "noSoftwareImageEdits": true
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "nativePath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-85a5bd76-3d63-4dfb-8c7e-5b005b005de4.png",
+      "assetPath": "public/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+      "gitBlobSha": "ce6589ee2b8541487aff1220dbe84cf290fa78bd",
+      "bytes": 611674,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaZero": 1378944,
+      "alphaPartial": 193890,
+      "alphaOpaque": 704,
+      "bboxAlphaNonzero": [
+        0,
+        21,
+        1742,
+        887
+      ],
+      "bboxAlpha128": [
+        54,
+        79,
+        1677,
+        820
+      ],
+      "visibleMarginsPx": {
+        "left": 54,
+        "top": 79,
+        "right": 97,
+        "bottom": 67
+      },
+      "copyMatchesNative": true,
+      "targetEntryId": "assassin-wristblade-neca",
+      "labelFr": "Assassin — lame de poignet amovible NECA",
+      "continuity": "screen-film-licensed-figure",
+      "candidatePivot": [
+        132,
+        165
+      ],
+      "candidatePivotNormalized": [
+        0.07440811724915446,
+        0.18602029312288612
+      ],
+      "anchor": "wrist-blade-root",
+      "view": "diagonal-reference-angle",
+      "reviewFr": [
+        "Une seule lame amovible complète dans la limite de sa racine visible : talon large gravé, deux découpes semi-circulaires espacées, tranchant inférieur courbe et longue pointe effilée.",
+        "Ni gauntlet, ni main, ni avant-bras ajouté. Cette lame ne constitue pas un nouveau gauntlet complet.",
+        "Les deux découpes et le profil général suivent la photo. Grain de métal, finesse des biseaux, contour de la racine et proportions sont réinterprétés ; revers et attache cachée non validés.",
+        "Silhouette entièrement cadrée, marges visibles minimales de 54 px. Pivot à la racine proposé comme candidat uniquement, sans validation d’enfichage ni certification 1:1."
+      ],
+      "referenceId": "v183-assassin-lames-poignet-assassin-wristblade-amovible",
+      "referenceSource": "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure",
+      "referenceImages": [
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot05/assassin-51579_Assassin_Armored_2_RESIZED.jpg",
+          "sha256": "652bfb652a18b0e8eb28c866cd508c1181c4344de78b97c6e0fb658967fd351d",
+          "imageUrl": "https://store.necaonline.com/cdn/shop/files/51579_Assassin_Armored_2_RESIZED.jpg",
+          "role": "manufacturer-photo"
+        }
+      ],
+      "prompt": "Use case: background-extraction. Produce ONE high-resolution independent game equipment sprite from the supplied official NECA Deluxe Armored Assassin photograph. Target ONLY the long SILVER REMOVABLE WRIST BLADE visible in the LOWER half of this two-view photograph, extending diagonally from the gauntlet at upper left to its narrow pointed tip at lower right. Copy this one blade from its broad angular rear root plate through the long tapered blade to the intact tip. Preserve the flat silver faces, dark recessed angular engraving near the broad root, long curved lower cutting contour, the TWO spaced semicircular cutouts along the opposite edge, the small raised boundary lines and exact reference silhouette. Keep the original root-to-tip proportions and diagonal photographed orientation. The visible blade root ends where it enters the gauntlet; do not invent a hidden mounting peg, handle or another blade. Exclude the entire gauntlet housing, hand, arm, torso and the upper closed-gauntlet example. This sprite is just the detachable blade component, not a complete wrist gauntlet. Frame the whole component with comfortable transparent margins and no clipping. TRUE transparent alpha background and openings, sharp antialiased edges, soft neutral light, restrained silver toy material matching the reference. No extra ornaments, redesign, rust, gore, glow, floor shadow, text, labels, scale marks or other components.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "reviewVerdict": "retained-study",
+      "fitStatus": "not-fitted",
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "productionBatch": "lot09",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "oneGenerationAttempt": true,
+      "generatedStartedUtc": "2026-12-04T15:33:38.322Z",
+      "generatedCompletedUtc": "2026-12-04T15:34:46.431Z",
+      "outputHint": "Generated images are saved to /workspace/scratch/4dc85fec7c5a/generated_images as /workspace/scratch/4dc85fec7c5a/generated_images/exec-85a5bd76-3d63-4dfb-8c7e-5b005b005de4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "noSoftwareImageEdits": true
+    }
+  ],
+  "exclusions": [],
+  "limitsFr": [
+    "Les sujets ont été confirmés par les fiches NECA existantes et les photos ont été inspectées avant génération.",
+    "Aucune reprise de refus historique ni nouvelle tentative d’un sujet bloqué. Chaque sujet LOT09 est nouveau dans les journaux archivés examinés.",
+    "Les PNG natifs sont copiés octet pour octet ; aucun script de retouche, normalisation ou détourage n’a été utilisé.",
+    "Le statut retained-study signifie que la génération est assez cohérente pour une intégration de travail, pas une validation artistique humaine ni une certification canonique 1:1."
+  ]
+}

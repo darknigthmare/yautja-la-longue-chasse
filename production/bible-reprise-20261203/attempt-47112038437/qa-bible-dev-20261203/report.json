@@ -1,0 +1,1801 @@
+{
+  "schema": "yautja.bible-dev-browser.v1",
+  "sourceCommit": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+  "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+  "status": "FAIL",
+  "scope": "Actual compiled Next /dev in three browser viewports: native four-mode war, orbital flight/journal, two completed V216 boarding exercises, partial/successful O6-M27 choices and native V225 vehicle/foot travel to a V227 Cartographers living place, plus five generated Ahab studies with measured native crops, zoom focus and unchanged campaign storage. These visual studies remain unequippable and not canonically/human validated. Prerequisites are explicit disposable admissions; every runtime action is actual keyboard/touch and no outcome is injected. No full campaign/HuntCanvas victory, remote multiplayer, physical device or human art/canon approval.",
+  "checks": [
+    {
+      "name": "desktop-1440: searchable source IDs, keyboard launch and noindex catalogue",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: five native service dossiers open, fit and restore focus",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: assault stays on the same tick during its medical dossier",
+      "status": "PASS",
+      "detail": {
+        "tick": "W115-OPS-0001 · W3-K02 · action 0"
+      }
+    },
+    {
+      "name": "desktop-1440: assault launches through its actual mandate",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: rts stays on the same tick during its medical dossier",
+      "status": "PASS",
+      "detail": {
+        "tick": "W115-OPS-0001 · W3-K02 · action 0"
+      }
+    },
+    {
+      "name": "desktop-1440: rts launches through its actual mandate",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: outer launches through its actual mandate",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: native raid starts with its actual imported hunter and moves in HuntCanvas",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: stealth launches through its actual mandate",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: reset discards the in-memory operation and F8 restores catalogue focus",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: partial orbital observation survives a system switch before the second real gesture",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "desktop-1440: twelve real systems and an earned three-step report survive an in-memory system switch",
+      "status": "PASS",
+      "detail": {
+        "signal": "oseris-sonde"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "desktop-1440-catalogue.png",
+      "bytes": 383627,
+      "sha256": "65daa4be44bd24fadcaa452e0926d03becdd4299ab150adc13045d34a9b04b04",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "desktop-1440-war-outer.png",
+      "bytes": 349024,
+      "sha256": "7d5fb2211d22f66f357e979261d49bc3b52303437fef26ada19c9fbf91e70384",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "desktop-1440-war-native.png",
+      "bytes": 610839,
+      "sha256": "b0b36856cf9b08f55a948dc1ae2b3df11812e8f1974c12cbe4157650e3dd15b7",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "desktop-1440-orbital-report.png",
+      "bytes": 764744,
+      "sha256": "11faf657e9b06e588499870551ebfe4edc62eda3c3ecabd122018897644b9e58",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "failure.png",
+      "bytes": 778217,
+      "sha256": "3eed338c3658e333fb3755b9e113ea8a8c8b0382fdbb7d74a012c51bba340b9a",
+      "case": "desktop-1440-orbital"
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "requestFailures": [],
+  "navigationCancellations": [],
+  "storageOperations": [],
+  "databaseOpens": [],
+  "referenceStudyChecks": [],
+  "servedScripts": [
+    {
+      "path": "/_next/static/chunks/2008.ddd9186985afa187.js",
+      "bytes": 9632,
+      "sha256": "c3ef13cac1734d435484b76340ebe236a7e37da0564033cdeab6256adf614b81"
+    },
+    {
+      "path": "/_next/static/chunks/2142.2fc0235b2e3f0dee.js",
+      "bytes": 36724,
+      "sha256": "5b7a8c11131a733c4a2146883940b89a73753640c711a1c15d720e7f955f1035"
+    },
+    {
+      "path": "/_next/static/chunks/2836-0716d0b04de8236d.js",
+      "bytes": 3012243,
+      "sha256": "ab13ebccfdb6e1467097c9f4faa26d57b3b6d4c15c09c68a480339b938994b41"
+    },
+    {
+      "path": "/_next/static/chunks/2912.19cd92dcdaba8118.js",
+      "bytes": 13864,
+      "sha256": "ddfafe634a81e968e18fdef4ff03c2b4e2d9900c9700066d36c7e83940cc7cc7"
+    },
+    {
+      "path": "/_next/static/chunks/334-370e506a88d7c13c.js",
+      "bytes": 25039,
+      "sha256": "024061fe2d07cd1df61310d5677a796fe291dd928837d85b369594d7cdd65c04"
+    },
+    {
+      "path": "/_next/static/chunks/3443-cf3949659c6fad0a.js",
+      "bytes": 641042,
+      "sha256": "51b4b590a8dafb5ea41f35d2234e40ce743b0c7ab51d93c23f04ea16f714e379"
+    },
+    {
+      "path": "/_next/static/chunks/366-c64118e3f43d0dc6.js",
+      "bytes": 6030,
+      "sha256": "aea480f86e2a46efd6a029bae3b64dd4c31b0ee90d78e323488699c0d629d5d7"
+    },
+    {
+      "path": "/_next/static/chunks/3794-6cecce02b123eb1f.js",
+      "bytes": 241388,
+      "sha256": "d39ac559f4774cc2556428ce8bf697328ddc72aba734108f6297f05b75038e42"
+    },
+    {
+      "path": "/_next/static/chunks/3838-c84238956c9221df.js",
+      "bytes": 15924,
+      "sha256": "03fc7c91536298db63d3cb2853c5c7c068c0d0a9cab1dc671d8b29f1f8609277"
+    },
+    {
+      "path": "/_next/static/chunks/4149-9c8e7ca968168063.js",
+      "bytes": 84996,
+      "sha256": "faabfcb4cc54f9f5b306295b26612daa4feb78139721c2c686b45ba80df3095b"
+    },
+    {
+      "path": "/_next/static/chunks/466-999291eb71a2d9a5.js",
+      "bytes": 367699,
+      "sha256": "ed328f23cd9e751b100abc14f304030d16076a5cbcafea2ef72c8448be855bed"
+    },
+    {
+      "path": "/_next/static/chunks/4711-5afad510378aeb2d.js",
+      "bytes": 11509,
+      "sha256": "ea0b5d63ec7bd78d2a08b88562f57c7921adeeafddabd7442041c070db427683"
+    },
+    {
+      "path": "/_next/static/chunks/4941-0b64eea9ab7dfe2f.js",
+      "bytes": 45925,
+      "sha256": "7943873eee51595dc0f286d779897c8e1c1ef7bc9cbfc39d3f32a7afc8876128"
+    },
+    {
+      "path": "/_next/static/chunks/4bd1b696-8a4ab4fdf0ae305a.js",
+      "bytes": 201060,
+      "sha256": "5cf2fcfae6b221476479e25b2883f9052b18a7eb97bd3d069f3cc44112852610"
+    },
+    {
+      "path": "/_next/static/chunks/5007.6a090be527979f7d.js",
+      "bytes": 10653,
+      "sha256": "3176bb82b781be1c709209753319d70d7b08393d62192860b06dfa2c45a25424"
+    },
+    {
+      "path": "/_next/static/chunks/5039.bb571f174fd754e5.js",
+      "bytes": 846566,
+      "sha256": "4a638a36513f888c1b5708cd864d3053373184743daa446c57a82b56d40e3869"
+    },
+    {
+      "path": "/_next/static/chunks/5882-6ea7ff08df369718.js",
+      "bytes": 1417445,
+      "sha256": "a04ca8df4d863123b64fc6a06b2306ec0620c72b044497d7474e612c57759ad1"
+    },
+    {
+      "path": "/_next/static/chunks/5962.236d3b4d73ec2c97.js",
+      "bytes": 448,
+      "sha256": "d4bcba44e1d1b7de5374a46acad4c0aa460d9179f46d9ba7142a2a29b495e21b"
+    },
+    {
+      "path": "/_next/static/chunks/7060.b15eab5542d704ec.js",
+      "bytes": 31889,
+      "sha256": "87422d446ed067eb1ec273aefa902e325cdd6bf5c141e4d8a0e46ec1c1f76388"
+    },
+    {
+      "path": "/_next/static/chunks/7555-fffbd3262df775d9.js",
+      "bytes": 39704,
+      "sha256": "8c7c34a7e354a20a599923bf2470db4925bfea75d35a4ad0ad88f06890bf6130"
+    },
+    {
+      "path": "/_next/static/chunks/8299-a0c40852794bf610.js",
+      "bytes": 1166173,
+      "sha256": "c6406abcca22ba3669ddbfbc870068ab2fdec12812280b63c7e40d3da02c80b6"
+    },
+    {
+      "path": "/_next/static/chunks/8355-0040066feca50cf4.js",
+      "bytes": 314735,
+      "sha256": "3b411d62186a0bee60c361ef21a4b91b9b73b0936976fdc25a0ccb013d6ffc64"
+    },
+    {
+      "path": "/_next/static/chunks/8500-74c368e06d70378e.js",
+      "bytes": 7914,
+      "sha256": "08dd93f60d08f319f8e98b26ae378bc3712da00b5a35b5432f4a5d28f115f28d"
+    },
+    {
+      "path": "/_next/static/chunks/859-7d1b8ebba0d03e8a.js",
+      "bytes": 26360,
+      "sha256": "28109f27ffbf185097ffe013563b270eeed22bf69c782ad73585983215921303"
+    },
+    {
+      "path": "/_next/static/chunks/9131-3f576e6f62fcdae1.js",
+      "bytes": 17669,
+      "sha256": "c90928d1150f7abf442abec18c3c4e6487ad34cb4fa43b53622d8d1eed85d3cc"
+    },
+    {
+      "path": "/_next/static/chunks/9961-61db6f9abb51363b.js",
+      "bytes": 770539,
+      "sha256": "9e471f8cf160f29007a2cb1158b0953b8002b509c882d6cf8a0920e20d424f62"
+    },
+    {
+      "path": "/_next/static/chunks/app/dev/page-098e9248d12b74b4.js",
+      "bytes": 50027,
+      "sha256": "02fd4e960ee8c69b1e13603afe6d09270b30d599ee3eb7640f310477fe112245"
+    },
+    {
+      "path": "/_next/static/chunks/app/error-5def7e3f4e91caef.js",
+      "bytes": 1184,
+      "sha256": "d6f6a69ac32e78b02787cbe952b1543cef88fe7d2dfa5d979da5fd5d2917f71f"
+    },
+    {
+      "path": "/_next/static/chunks/main-app-194767bffd1ec0fd.js",
+      "bytes": 529,
+      "sha256": "5b70b81d9aecc125523eab55eca0ffc1df39f3e2111c50d8d18f7270bdf6f0b5"
+    },
+    {
+      "path": "/_next/static/chunks/webpack-a228b1ef2401452e.js",
+      "bytes": 11619,
+      "sha256": "aad07b0fdf333dbca5e8b40a87b82fa4975b4c4b7ec402261009c9ad61b89343"
+    }
+  ],
+  "servedAssets": [
+    {
+      "path": "public/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "bytes": 3025,
+      "sha256": "b3355956706d4896c45f2cc03c69051e8fd904bd4042ff066304b244342494e5",
+      "contentType": "image/svg+xml"
+    },
+    {
+      "path": "public/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "bytes": 1212,
+      "sha256": "ca11ff160f69a58b4faaf8a106489520003f147277f0e50f2c11d515cb91575d",
+      "contentType": "image/svg+xml"
+    },
+    {
+      "path": "public/game/assets/v15/trophies/trophy-bad-blood.webp",
+      "bytes": 134130,
+      "sha256": "b7872707cce8d8a6ef8476a569c74fd98c0e2f34921c5939a9b99ced51c0f96f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-aiguille-d-obsidienne.webp",
+      "bytes": 29062,
+      "sha256": "0923f3b03ba985a2c37a337d4f0a2c7ae6efe2fe48512b57e55e20e2781f54b0",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-bobine-monofilament.webp",
+      "bytes": 64452,
+      "sha256": "4d4f8c36a68f7d44795ff7a0f87167e17a1475e4aab3ea00fccec573624fd8e7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-collier-de-prises-volees.webp",
+      "bytes": 48886,
+      "sha256": "b2da2621d3a0d91ed52df99b61ebf503917708f16cb72afb02ddf57cf498ce7d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-corne-de-basalte.webp",
+      "bytes": 64744,
+      "sha256": "cd8a0b4272f5d65b58fa918e0073c017dd0798dc83a4a2d8e83c37c2d96f6dd5",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-vitrifies.webp",
+      "bytes": 43754,
+      "sha256": "a7ef1278667b2b402947f17c64ac00d2bcdb37d89a7ede34811c390f13d8fe0f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-intact.webp",
+      "bytes": 43336,
+      "sha256": "3230e40e9a6d530dc259bb3fa750c1327e79b3771e8d55dcb7c92c0e0f40efb3",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-nageoire-basaltique.webp",
+      "bytes": 44112,
+      "sha256": "5972900d415a286349cbfe25108478cf8a5726b6cf0814a221918a1104ab2b3a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique-vitrifie.webp",
+      "bytes": 65790,
+      "sha256": "06ab229a9ed8b0340528d47aeaed96c59943a2a64266179a7c4c372765e04483",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-affectation.webp",
+      "bytes": 49112,
+      "sha256": "0a3150f2bd457279fd8876f5f21cf18e03b3ffa6da66041a1c6eb8be02ec4997",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-catalytique.webp",
+      "bytes": 59396,
+      "sha256": "0834003127e11c42529fea417a5e7cea2c7d346ae940bd08abe35ab60289517b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-de-magma.webp",
+      "bytes": 55626,
+      "sha256": "710b36337fe45b6ed3ac6bd826a902430446fb93db82e620c1e3fe064d909369",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-parasitaire.webp",
+      "bytes": 50176,
+      "sha256": "539a93a15ad5fe2626f8d7b1a523ba04ec6a81b28defef5d0a4193d46202e7c6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-01-straight.webp",
+      "bytes": 66656,
+      "sha256": "cc94097287ed4fd19ad0a48823dbd540ac867861bd9749be67262e43e9873227",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-03-forked.webp",
+      "bytes": 91588,
+      "sha256": "3916547c30b98f24cbf81fffbfbb8fb534080a9da99748f6953de3dfbf9a1da9",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/clm/clm-basalt-column-04-interrupted.webp",
+      "bytes": 62374,
+      "sha256": "44d55572ab474c560c8a22a6405b8d6a3745d4516dcbe6af6c3ab3c3d4466009",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/clm/clm-ritual-ladder-01-straight.webp",
+      "bytes": 40570,
+      "sha256": "c8295632531412d414ecde52819546fabd9e5aee24c5dab2555a9494b62195b2",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/clm/clm-ritual-ladder-05-paired.webp",
+      "bytes": 52228,
+      "sha256": "b1e6b9e72e99ed6146f9a9f59580245aa049d305c2293f69075b475de5d6bd46",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/cov/cov-charred-idol-03-pierced.webp",
+      "bytes": 160220,
+      "sha256": "e98d42648cda974d36de8ed3fb688c17cf73a074d0fecfcebab9f60550b33be9",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/haz/haz-lava-seam-02-linear.webp",
+      "bytes": 57828,
+      "sha256": "9e53eaf51c50b5a0d7f62283db3c2c758d84c7abc2ef0927acef0b5e653a9f3a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-ember-brazier-02-pair.webp",
+      "bytes": 68164,
+      "sha256": "cc61e31ef04cc668b8de442947892d99e370f183b188c756d967fdc30a7f3ff5",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-ember-brazier-04-fallen.webp",
+      "bytes": 68440,
+      "sha256": "5afac849347d4dd6fd9bc816535d9a5ebe06806ec185c9a6b0fc1fb5c75900c1",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-ember-brazier-05-evidence.webp",
+      "bytes": 85590,
+      "sha256": "05c3fa47953bf30888c18a07cae66b9d8fb0895302a75ab0be5df9d47223464e",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-01-single.webp",
+      "bytes": 123800,
+      "sha256": "812b645763e909adee6fbf3e4a7aaf71d3dc938e3a8f342d95368ccf3f5c3c7d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-02-pair.webp",
+      "bytes": 120948,
+      "sha256": "6e6e41d89a77c5d6700e8dbd2dd2d6ef67919ead4c4874a735fe36f864e52af4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-04-fallen.webp",
+      "bytes": 63632,
+      "sha256": "0ee4339770ae4b315821afb979c83717dcd9724e55703cc26af3a459c283a21b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-profaned-trophy-rack-03-cluster.webp",
+      "bytes": 96814,
+      "sha256": "d849db6ff1168af5cfa55ec52252ac521fe0d544fead957228ec8c0b3bcf7392",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-stolen-clan-beacon-02-pair.webp",
+      "bytes": 124728,
+      "sha256": "b6e60f8cf2a3aa8c96e65c9cb8ef60a25dfeea6a8cb0150d211237fbdad14d2f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-01-low-wide.webp",
+      "bytes": 41684,
+      "sha256": "5c427da0184b0f622e325dfa5f8c9c0bfae0b7a4e2dbc0e56373539771029707",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-02-high-narrow.webp",
+      "bytes": 101288,
+      "sha256": "b85e941c719c0e8eb0c61e7b8ec2e855daafe788c936a7ebab17108eae5f53a6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-03-forked.webp",
+      "bytes": 70672,
+      "sha256": "b16b1f9e2dc015f0df198e8a8d975b231900fa9b19903a86c8434219188d5785",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-04-broken.webp",
+      "bytes": 68326,
+      "sha256": "dd202b22c9d43eaf44d0d7f7bdee170ffcb196e63c6b7d106eddb609b63cd43f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-basalt-slab-05-tiered.webp",
+      "bytes": 92070,
+      "sha256": "7dfdddae56a0b1273c958e861988d0bc3226547968ee02f1e4ba0c28b3292be4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-01-low-wide.webp",
+      "bytes": 51922,
+      "sha256": "74e2cff026d5e9bdde226b5b5400eb74782a5fde673dcb7d45355eadee05a293",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-02-high-narrow.webp",
+      "bytes": 56632,
+      "sha256": "9ae2e3d66c869b62c26eac684dfbce4f2dbdb0a6339a18fa2bc1fa978993c423",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-chain-bridge-05-tiered.webp",
+      "bytes": 82178,
+      "sha256": "6c3b1f663b45ed9dd964b8d88318855598d06fe1e14d8d1baf0f4f032143a069",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-01-low-wide.webp",
+      "bytes": 54292,
+      "sha256": "b73a3b8519675f256ce6887c5300d5043e69bff554438483b1514304bf827eb9",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-03-forked.webp",
+      "bytes": 75830,
+      "sha256": "77604fc2564f32e7f7e37377be549ca61cefcb08c86ffa252658277efb618f33",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/plt/plt-obsidian-altar-05-tiered.webp",
+      "bytes": 90904,
+      "sha256": "396e8d296f7ae970090498aa90135bfee324d90f9f2060259a415b34709bcba6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/srf/srf-ash-track-02-trail.webp",
+      "bytes": 48826,
+      "sha256": "1a10d4d41022b26d7867c38d8fd53f6f7ca9aadc426f1557a93574889989b7a2",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/srf/srf-cooled-lava-crust-03-ridge.webp",
+      "bytes": 35238,
+      "sha256": "d859f9aeca858581c6960a9e0f87a7a46e0e105f1fcfe49bba4357533d564224",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/srf/srf-obsidian-shard-bed-04-crater.webp",
+      "bytes": 34594,
+      "sha256": "95b56b29f5c0ca7e11e49c721673e7bb81975840fc5d8bca593e9d157837c10d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v2/environments/jungle/climbables/vine-ladder.webp",
+      "bytes": 44448,
+      "sha256": "58e386b94ae0f62e3e8a927731ca60dc006f96728e28532268f6e93630264f85",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v2/environments/jungle/layers/far-lake.webp",
+      "bytes": 275164,
+      "sha256": "f49837b76f10080e669c080ab97b3fb8a75f04d5f05ad78077ae980ccc2b76c4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp",
+      "bytes": 8758,
+      "sha256": "cf092ccd099fc4f8ae45ba3d1db74a98c14047d392203a97ce7f826cba886b13",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/bracer.webp",
+      "bytes": 4306,
+      "sha256": "1e20249c97b455b17ceb7140771c7f2efa9b09c8fc95f24447274bbf77ccbc94",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/chest-classic.webp",
+      "bytes": 15402,
+      "sha256": "35fe4485f3da7e259803119a331b06b830e7f18e865f235890550d4f3fb38c91",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/knee.webp",
+      "bytes": 3830,
+      "sha256": "b3ad37630606959d326b020eda039c4a25b196aafc19072246b72fa2068df097",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/shin.webp",
+      "bytes": 3352,
+      "sha256": "c12b24910d71f9430cccc9ed8fa6883202c76144779c858cb3121424bfc1d599",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/shoulder-classic.webp",
+      "bytes": 6826,
+      "sha256": "14dc2b779680884d2fbd1f2d50e3e463f5d02d5207a3b22e2678b91a8084380d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/thigh-lower.webp",
+      "bytes": 2890,
+      "sha256": "8789efc74dd361821269bc4d1b43275c72e540372a8d4b9461bec8f59694d1dc",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/thigh.webp",
+      "bytes": 3820,
+      "sha256": "9ebe51026a3a0120607b76b2b19ea9fecc77c278217376ab7180884ec2dbdda3",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/full.webp",
+      "bytes": 80094,
+      "sha256": "82805f7c868f82cc619ca35217add18062911b541dd0882f9cd25ac5a56f751d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "bytes": 560,
+      "sha256": "c3cf5fa1829e0068fc7ed7515d6bf697f9aa5959b126f58eb01865de30190a7d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+      "bytes": 2770,
+      "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "bytes": 4568,
+      "sha256": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "bytes": 6088,
+      "sha256": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "bytes": 8984,
+      "sha256": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "bytes": 3212,
+      "sha256": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "bytes": 3254,
+      "sha256": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "bytes": 4900,
+      "sha256": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "bytes": 4094,
+      "sha256": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "bytes": 15080,
+      "sha256": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "bytes": 7340,
+      "sha256": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "bytes": 6560,
+      "sha256": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "bytes": 2970,
+      "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "bytes": 2462,
+      "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "bytes": 2906,
+      "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "bytes": 3834,
+      "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "bytes": 6562,
+      "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "bytes": 5770,
+      "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "bytes": 9576,
+      "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "bytes": 5694,
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "bytes": 6838,
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "bytes": 6402,
+      "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "bytes": 6364,
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "bytes": 14142,
+      "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "bytes": 9632,
+      "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "bytes": 5454,
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "bytes": 6490,
+      "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "bytes": 1054,
+      "sha256": "b00cac1318d1981884126c968ffebd00b37075999255a4dfd236609b85c8398d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp",
+      "bytes": 2438,
+      "sha256": "0ba40594355fdb58dd88c92b3d80047597583b1cf17fc924640818c81fc674e1",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp",
+      "bytes": 2088,
+      "sha256": "c03e3d729303e0d261414e88b11d2b47085751848639a7397ac8e02e00cfb773",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "bytes": 2846,
+      "sha256": "bbd022057d1f716172b353acdc12b99dd8d1ebc465a1998cfc99e70214a62d6d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "bytes": 1782,
+      "sha256": "a31c45e5b40910966d8da8cc965f782da85c3501a614b14af9e0ffbf1575aa5d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "bytes": 2262,
+      "sha256": "7c17b9e9d00a6debee2dcafa8dd8abea6625c7ccf0f61db3d406ef45c57c814a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "bytes": 3678,
+      "sha256": "efa88bea3c3c4137405092c2502122b5019462e02c61d04cc46ffbcce3670ca5",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "bytes": 766,
+      "sha256": "1f62632d42d613cb6e5b22bc508422bd08382ebd1c2912cc29fd0463549ee567",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "bytes": 2000,
+      "sha256": "ac4016fbd50e6c09fd222cbef2f8d8b40fd2deb8a6be5c3609f50943507eafe4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+      "bytes": 2556,
+      "sha256": "ff105224077b026b9ef387854bef5fe10f651a0f78cb244ea81d8b3f0251ae88",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "bytes": 3916,
+      "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "bytes": 2598,
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "bytes": 10728,
+      "sha256": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "bytes": 6632,
+      "sha256": "cd92f0deefe6c15deebc0429bc000ecd8985c2f87ef72e7b833f5152d4097aee",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "bytes": 7344,
+      "sha256": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/trophy-bindings.webp",
+      "bytes": 10658,
+      "sha256": "15b3ec8a4e2a1076e0b1d5c0d3d0676caec8ff417d97faa62b615fc3df807a59",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/smart-disc.webp",
+      "bytes": 6022,
+      "sha256": "0eb9855f821e24bb589fa6d54d30caffbeb02605779442afd867a25f90359b4d",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/ship.webp",
+      "bytes": 306748,
+      "sha256": "a4842250b6ce9e7452a56a0461d95c1ea71808d58d399ac4c2d0be621e1da4cd",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-acheron.webp",
+      "bytes": 100620,
+      "sha256": "2477ab5109524a1056c0af42c8ae6eba34a1bfd171a56ecd0b1f1ecbede0e4bd",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-cinder.webp",
+      "bytes": 65522,
+      "sha256": "cacc88793e98dc9a9d0b325b5c3d627e144bcef7eb888cd401596af18fc4a55b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-kaail.webp",
+      "bytes": 150382,
+      "sha256": "05ffe7ec9f6c4339342d4ca918e5b0b99c4a64c9dc23bf7d45bf9609aa73ea16",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-mycora.webp",
+      "bytes": 105580,
+      "sha256": "ca0a491b00192f4c311160670ad220c576a096b751a5dc94313bb421bee10fd7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-naraka.webp",
+      "bytes": 59490,
+      "sha256": "76a716cb1661a0385d6dbd0059f41b6830509cb825ebb63a5e44e634a5ba64e5",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-nivalis.webp",
+      "bytes": 237416,
+      "sha256": "fe8b8e7a63c65c2abdacc185937f75e9e5881f488ff907ce87a4666236ce34fa",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-oseris.webp",
+      "bytes": 169620,
+      "sha256": "8483e1e16ef71263aa571ff730afc0441079976d6ea988a0ca3bf5446cba4343",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-pelagos.webp",
+      "bytes": 177356,
+      "sha256": "51c969fc476c5957a3ee91aee81b0d126a15f64cd955f75276d31ea86350a530",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-serekh.webp",
+      "bytes": 129536,
+      "sha256": "35a64741bd4d0526ae367b983da0c7c288fc06527cdb6e1b3b8ecaefcb76f3e1",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-tempest.webp",
+      "bytes": 313610,
+      "sha256": "8087c69fe830b494b70bfb30e0279d8b45db3817aaa013041699a7f004742196",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-umbra.webp",
+      "bytes": 92598,
+      "sha256": "0315a8acd70c58ebf7aa321bba7c818494e70411e214d97b82def6929b24b137",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/v11/systems/system-vardos.webp",
+      "bytes": 73890,
+      "sha256": "e1036e6a2a68478ea76b048763dddcd920c6c540af10bc29ce5572618f1d9fd4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/backgrounds/volcanic-depth-v4.webp",
+      "bytes": 357202,
+      "sha256": "6138072ab42178bb616cb5ad403ed201180c2ee949037a19ea807a0822268a64",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/anomaly-spore-drift.webp",
+      "bytes": 17418,
+      "sha256": "257426666ed2331f6aae5910e9feb317ac6b26551909a042100a0c26f9518784",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/belt-forge-ring.webp",
+      "bytes": 13736,
+      "sha256": "0c4f75f5bf3efc6c8f9d3c84620b30abc7a375b76db5b7480515a3d6acfed6b4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/belt-ghar-wreck-reef.webp",
+      "bytes": 12956,
+      "sha256": "c30fba8117d20e9cd32b8c6b4a03fc58588637ca787168ed3124eedea7d08895",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/belt-saal.webp",
+      "bytes": 12956,
+      "sha256": "c30fba8117d20e9cd32b8c6b4a03fc58588637ca787168ed3124eedea7d08895",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/giant-boreal.webp",
+      "bytes": 17400,
+      "sha256": "26d16ac09ae3a1ec318183a257b725f980737bd22ee385b880bd10a5fb749381",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/giant-core.webp",
+      "bytes": 14770,
+      "sha256": "3a8d4e2af7c1593db01de05e75ed36c0f817c5883a21e7ce36ba9218772e61ee",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/giant-tempest.webp",
+      "bytes": 14770,
+      "sha256": "3a8d4e2af7c1593db01de05e75ed36c0f817c5883a21e7ce36ba9218772e61ee",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/moon-blackwater.webp",
+      "bytes": 14934,
+      "sha256": "920d3841bd79f6b9b110fdcaa71116237d0e08ddc8c2991be8966a1ccb809f7c",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/moon-khepri.webp",
+      "bytes": 17340,
+      "sha256": "89dacac7591c668ccfbc829deec81faa9d4a0221e5ba070b37f9178cfba83450",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/moon-kite.webp",
+      "bytes": 14934,
+      "sha256": "920d3841bd79f6b9b110fdcaa71116237d0e08ddc8c2991be8966a1ccb809f7c",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/moon-obsidian.webp",
+      "bytes": 15330,
+      "sha256": "8b3b34316cca91476ac8431d2e4735b1673de8937d273bcba8127e7a99a86efe",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/moon-ossuary.webp",
+      "bytes": 17340,
+      "sha256": "89dacac7591c668ccfbc829deec81faa9d4a0221e5ba070b37f9178cfba83450",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/moon-pyre.webp",
+      "bytes": 15330,
+      "sha256": "8b3b34316cca91476ac8431d2e4735b1673de8937d273bcba8127e7a99a86efe",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/moon-quarantine.webp",
+      "bytes": 18450,
+      "sha256": "502c3d048917aeade663cb5dba5263f77795720323531ba72c56d24a02699aa4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/station-acheron-orbital-city.webp",
+      "bytes": 14174,
+      "sha256": "020abaa9652fb7ecece41a871e079d850c2b861734910cff2adaa46479c9966f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/station-herd-sanctuary.webp",
+      "bytes": 15920,
+      "sha256": "7caece32198030465b767ca75bdeaba6e29d2d8c82361bb850395e718058b2d2",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/station-pilgrim-relay.webp",
+      "bytes": 9584,
+      "sha256": "b15485850694aa1eb7018f702880ec2db3ebe303787f658f4474de9061f45098",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/station-pulsar-beacon.webp",
+      "bytes": 9584,
+      "sha256": "b15485850694aa1eb7018f702880ec2db3ebe303787f658f4474de9061f45098",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/station-vardos-shipyard.webp",
+      "bytes": 14174,
+      "sha256": "020abaa9652fb7ecece41a871e079d850c2b861734910cff2adaa46479c9966f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/celestial/v10/station-watcher-platform.webp",
+      "bytes": 15920,
+      "sha256": "7caece32198030465b767ca75bdeaba6e29d2d8c82361bb850395e718058b2d2",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/clan-ship/props/archive-terminal-v1.webp",
+      "bytes": 144098,
+      "sha256": "a8f2e997c3b1c5023f703dfa8f8b5c678387a14f66a7943e9ab7cef406bb767b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/clan-ship/props/berth-console-v1.webp",
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/clan-ship/props/council-table-v1.webp",
+      "bytes": 144870,
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/clan-ship/props/medical-bed-v1.webp",
+      "bytes": 137336,
+      "sha256": "b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "bytes": 905282,
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/hud/field/chronometer.webp",
+      "bytes": 4586,
+      "sha256": "4bb4cdc8a00d51bbee8bf455a0224157da16e81c559933f34d309b230ddfcce4",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/hud/field/cloak-off.webp",
+      "bytes": 5892,
+      "sha256": "8031eb8a3a55ef99353f90faef7dc5429308838b4bc3e99e93ab55b870138ce8",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/hud/field/endurance.webp",
+      "bytes": 7846,
+      "sha256": "56cb57e739db5c15b9184a83604f282f54c8b76990ed1a2828974ca6038fa108",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/hud/field/energy.webp",
+      "bytes": 6680,
+      "sha256": "50219b57f09006d133cf0415d64aec4be96e9f62ce2db86a477073c77c99eaf6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/hud/field/integrity.webp",
+      "bytes": 5960,
+      "sha256": "48830146d96fdb851686382981f14584a5c88a91ebf1ab2954e3746526006a14",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/hud/v202/objective-scanner.webp",
+      "bytes": 6462,
+      "sha256": "6b501459474b27835ce74ba8f0e6cc27067d6d46a420fd94ec8bfd1be8e96af1",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/interface/v200/drawer.webp",
+      "bytes": 525214,
+      "sha256": "737f94ca92f4cd5869c7f66af1aa0e872f65de2c9d6198c01638259d2a5a96e2",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/interface/v208/campaign-signals/chiffres-purge.webp",
+      "bytes": 1294,
+      "sha256": "781b15a3a5a065647993f78237c9100bb5cdd27f215b6e1b6e4976d19b0fea8a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/interface/v209/climat/arme-smart-disc.webp",
+      "bytes": 3654,
+      "sha256": "f2a4020fdf6fed87a8bd7c3a6a0bc319807949538469afef6a08b8c6d02737be",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/interface/v213/biomasks/jungle.webp",
+      "bytes": 7608,
+      "sha256": "65652745041912541f6c7cf39b014b9428cf63f145f9d48543b5e894cd9481c6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/barrier-intact.png",
+      "bytes": 1206652,
+      "sha256": "bf9ce8dad88b208da09bc1d53a92e38fb4b5456c86163a4c3216dea7a30b5d72",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+      "bytes": 1026401,
+      "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/props/supply-sealed.png",
+      "bytes": 1029189,
+      "sha256": "2e27cea37721bec79d5a8799dc1848adefcddb36b9010404dd123120f3696819",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06-left.png",
+      "bytes": 2214696,
+      "sha256": "402d04833160683162f42f44baddc7793650c8d7935da4e38fe0ebe0ff5cead4",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/p0-sprites-20261113/units/u01-u06.png",
+      "bytes": 2174626,
+      "sha256": "a893fccf7912c25fcc3d876adaacb638a73877cb4fc3a572c98d0ee5f79502de",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/planet-arrival/v1/pod-ground.webp",
+      "bytes": 177522,
+      "sha256": "816235132f99cf19272702cc8f3e008d626616005c9b2fee556a94d4474806f1",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planet-arrival/v2/pod-hatch-interior.webp",
+      "bytes": 230332,
+      "sha256": "85f60f652647a6d09e880c1ed9c5cdf6eb37a4a9097cad6fa0a91f5b4096f0d9",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-core.webp",
+      "bytes": 1347666,
+      "sha256": "67c03df36c79c15eb2f42b3fad46da4fbd8aefbd4dd2a9b22ad7b29c3ab4ff24",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "bytes": 536132,
+      "sha256": "82cbce3b51afc8898084360414cbdfe43450f0fbfe5dce11624aa66c334d57da",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+      "bytes": 754036,
+      "sha256": "8786c665ea1c4ba4eda9f63c9ab634ec3b42193a48896ab6b65f69a537051319",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-scorch.webp",
+      "bytes": 770702,
+      "sha256": "ea12c2d14e314eb6bbc73d0ed73eba352566b7b5f5b9706274d925e45ef740c6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "bytes": 405072,
+      "sha256": "244c1a43c22819f6f4b5adf707bd246f6211e51ea1ddbb6ff97224b3cf372aa5",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-acheron-sigma.webp",
+      "bytes": 20420,
+      "sha256": "4d1d71e0a6ac701767c6194e9ff4762e6e1a90264b6b75b20fcc37c58aef8385",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-acheron-tau.webp",
+      "bytes": 20916,
+      "sha256": "b8b083ae31dce09ec6694dfb2852ace40185b48b14e034d747ce407c3c586a4f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-aeris.webp",
+      "bytes": 19192,
+      "sha256": "5525abf89d064b1ced8b9b80cd976cc6520150d03b6378b278fc6b2cf331980b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-carcer-7.webp",
+      "bytes": 22146,
+      "sha256": "f760e3ace29e6002d5e9e0c6d5730f27b49945d204741c3fde31143bc68d5767",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-cinder-12.webp",
+      "bytes": 21006,
+      "sha256": "26135f5c422df242751d323c1d6c30f0a119de31780d577063fd3086e107cd61",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-ferrum-6.webp",
+      "bytes": 20326,
+      "sha256": "0d7026418559af031a40115557ffa73190af9234029b9222ad2e6f4b9f709ee5",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-fulmen.webp",
+      "bytes": 20106,
+      "sha256": "663f7360c5e3658c4c4b9d88d5bb6ea67777146160fa29d65008459c00bc0b13",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-kaail-prime.webp",
+      "bytes": 22142,
+      "sha256": "4dccdd209e24feaf59820e3ec8ffbcddbee78716f10339f6278e284a423ab9b7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-kaail-rook.webp",
+      "bytes": 24398,
+      "sha256": "eaf19aab5da3d195eea0b2a2a6cb41c21a9e5d100420007f2a48fcbc1f1919ba",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-mycora-nox.webp",
+      "bytes": 22404,
+      "sha256": "71bdf3d3b6384b7811cc26b5faeeacecaa2b617569aafcf8ac67dded45124ffa",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-mycora-v.webp",
+      "bytes": 21424,
+      "sha256": "6c29f777143cb86f5ef2c8b692db15264f96b006488d0d5c94284809cb444f26",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-naraka-delta.webp",
+      "bytes": 19822,
+      "sha256": "617970fc2b5caf955febc8a4ed1b2974eca2e72c0c3ac36c6c05433ce291c7c6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-naraka-theta.webp",
+      "bytes": 22772,
+      "sha256": "1d564eb10448f29e40147d5a0073a951803f71551c660e6203aac279534e40a5",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-nivalis-c.webp",
+      "bytes": 20998,
+      "sha256": "365430d456cf6e73305161bbf6f9ded55b72efbff9fad79890e458984ab0142f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-nivalis-k.webp",
+      "bytes": 22582,
+      "sha256": "be6a183732ef354613ae925fa9270e2b4f0316116bc27b817d17f766bfb7a9fe",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-noctis-4.webp",
+      "bytes": 17878,
+      "sha256": "9b9dab5a558029035219ba0efbb50163c6a12824716219e907cab2ed0dcf939b",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-oseris-ii.webp",
+      "bytes": 20020,
+      "sha256": "518cb19bf99e50ecc88b9de1fbf31fa7da3c69166b7a0935c12b8741d9d4f0f6",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-oseris-iv.webp",
+      "bytes": 21058,
+      "sha256": "02a43c0f4454017f938b9fbbb1cfcb9b37c48ee4d1a04ffee51f585c8eaecb34",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-pelagos-m.webp",
+      "bytes": 19680,
+      "sha256": "884e1bbd6c8d81f7b570189a92d4cda606602959a012a54234058405fc4ca80f",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-serekh-9.webp",
+      "bytes": 22034,
+      "sha256": "4ae7cb12427dc2bf67112784dc6a40ec0f8cf2075e3facccc2a3fb159357c2df",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-serekh-prime.webp",
+      "bytes": 20088,
+      "sha256": "2a3879772d6fa7b314be505fcc445f6179897ffef11515844858be3ccea347b7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-thalassa-8.webp",
+      "bytes": 22484,
+      "sha256": "644e2c10fd33540cf6f9f0cb50d0cd3c929a7dcb06ad2e99c220e4ba90890a02",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-umbra-terminus.webp",
+      "bytes": 20332,
+      "sha256": "d67dc0f88f1f2962a3ae276ba3675f281339478956b5fd8277d6cb8dc6712fd0",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/planets/v10/planet-vardos-iii.webp",
+      "bytes": 23488,
+      "sha256": "ed89c3db7a2380bc86aaa8bc9fa1d43b63b1d804188ebdb38da38b02b9dd5899",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/props/v4/crown-platform.png",
+      "bytes": 189821,
+      "sha256": "0f0a262a46135d90a02560a0702e751fe21020d2565437f6f2fbf833ce45b39f",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/props/v4/expedition-platform.png",
+      "bytes": 130406,
+      "sha256": "e525a4a4b1393c0b4f61ef0174418512578386908f8a7b96b2c0e87f816512dd",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/props/v4/foreground-ferns.png",
+      "bytes": 232859,
+      "sha256": "ce81d33f394f9e53188f4c0476d7c22d3a8f18e8f8514c6349bff6a0f13eb8bf",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/props/v4/root-platform.png",
+      "bytes": 140243,
+      "sha256": "8a7abf0d92d9d38b985d2c6d18bb7e441c9d5f7bd7b2c22c4bae83bbf57319db",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/props/v4/ruin-platform.png",
+      "bytes": 190155,
+      "sha256": "feb7729978efeac59dcf3a2c66b7b9ad944e6dfb07a482bd673f364962e41cac",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/props/v4/tree-trunk.png",
+      "bytes": 345049,
+      "sha256": "b1d98cd4d6a132d85762a5b467cd157fc9ea6bf033c0abac4c984dac1d5dbc05",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/ships/v13/classic-predator-spaceship-top.webp",
+      "bytes": 197962,
+      "sha256": "c739e27e5066ad41cf9c6fa7f9e38204d2b054469e2723914fae39c58b5a8595",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/sprites/bad-blood.webp",
+      "bytes": 190394,
+      "sha256": "d237fc710705e015d5aab3897d096cbcddbf534630e790eefd2dd5e2ffaf706a",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/sprites/cryostalker.webp",
+      "bytes": 172800,
+      "sha256": "5df8c8168d6c4ec2f4421f52a1663a50fa8a2acf3f645b0783883ee9102c1adf",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/sprites/mercenary.webp",
+      "bytes": 98468,
+      "sha256": "360242c1e987cb64365f0378d782afdbfc9cfceafe2fb3032421be2c78e328c0",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/sprites/v4/bad-blood-initiate.png",
+      "bytes": 1031175,
+      "sha256": "9038cf708f487d7aa5b22cfa4084815ddb45ef669d34a356958bd3d2dc8c1f48",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v4/commandante-vey.png",
+      "bytes": 991001,
+      "sha256": "0a9c6e7bd57d59e70e2092dc80e64929a7bc4b9fa343d13ba3844ab7c1c2dfe0",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-brute.png",
+      "bytes": 1898729,
+      "sha256": "9cf1411bbccd8a249e71b761370158860bfa61e19fc26b497b8374a863dc898e",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-runner.png",
+      "bytes": 607276,
+      "sha256": "7d9a9d58bf71b0d67930ebd4dacd6c3ae016d7e891e6d3c17a0f4f71fa2dc227",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v4/heavy.png",
+      "bytes": 1218441,
+      "sha256": "24a241abb72275f19365653644d42ff7c49ec76341b573caa206a727f98b33e9",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v4/rifle-soldier.png",
+      "bytes": 838078,
+      "sha256": "f84e95a713f5e1a4d1ce8c1b5a094d1c1b57aef61ced526f7780beb7765d07b1",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v4/scout.png",
+      "bytes": 912109,
+      "sha256": "d46624325cd072067a19f735ce3b36fa4eb26d97ea07407215ee29ae8cb9d7b9",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v6/masks-trophies-atlas.png",
+      "bytes": 1905332,
+      "sha256": "28b3e4734ab3cd0d32eb3148196153733cc178946a64e243dde0f092d2d8873e",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v6/prey-atlas.png",
+      "bytes": 1515213,
+      "sha256": "cfd2d74a92e2eeb611f218cd7960e12b9941e835e22d630f732555b169c8bb77",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v6/ranks-lasers-atlas.png",
+      "bytes": 856184,
+      "sha256": "c1b6675357e48506eb7af7abec00ac607adbe2627a958bb97d208a3912a0226c",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v6/ships-atlas.png",
+      "bytes": 1658225,
+      "sha256": "44b4c0f518a3674cf2232d9fe5d3ac4225cbd6de5d0b24cd42a5f76e0b853304",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/classic-head.png",
+      "bytes": 1434487,
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v62/masks/jungle.png",
+      "bytes": 2624929,
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/acid-pitcher-sheet.png",
+      "bytes": 261918,
+      "sha256": "dcde718796f7adda05f53ec2570529b455ee12917faf8d3178ec5bad873d4ca8",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/ash-recovery-synth-sheet.png",
+      "bytes": 190019,
+      "sha256": "a0878353eede763d8173e8e30bdf7e9bd234ef7a1998fc11acb2685b6f20ef53",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/bad-blood-trapper-sheet.png",
+      "bytes": 274399,
+      "sha256": "b6e65020ef851d6f4158bf3c7481c891bfa7aafd5e6526bdeec091f614633e08",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/bad-blood-trophy-butcher-sheet.png",
+      "bytes": 343706,
+      "sha256": "50ebf7e330223b7c170f8fd6797f27eade01970dedb5fb55c2049f260b6d6867",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/basalt-ram-sheet.png",
+      "bytes": 251110,
+      "sha256": "77f48cd0e3faa93efc9b046a94b91fe95299b801c28323c83f90c886ef7d823f",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/glass-thorn-sheet.png",
+      "bytes": 246024,
+      "sha256": "2fba36674ff466a4f9c05da83e8eea07ad564ceb67f0b5783acbd80f73a79fc8",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/lava-skimmer-sheet.png",
+      "bytes": 184073,
+      "sha256": "412eeb61e651fdc01f7759029c4429712f46ee01cb1515cafee73a1e7a115667",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/magma-tick-sheet.png",
+      "bytes": 230150,
+      "sha256": "d8c20b9a5dfdffe067f80b7281805019f107d09c255c0d825c1f431ee4261a67",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/cinder-12/volcanic-ashmaw-sheet.png",
+      "bytes": 265447,
+      "sha256": "f12bfb4bb9adef9f0d180d045a2c5d88e9b626ccc475e2b0eda4ba71461051d8",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png",
+      "bytes": 227568,
+      "sha256": "8dad30a111f3f2af5c35611d9b89c4b7955042548dc49375408d47b25eb34a03",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/spore-tick-sheet.png",
+      "bytes": 244065,
+      "sha256": "bfe1c21b36ab0b25ae33b7b33cef422def6d06fa5f0711a038db006bc1d33093",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+      "bytes": 246865,
+      "sha256": "6e2998625c3065eda68f18deb0335a502017cfe2461efa15118a51cf71d90861",
+      "contentType": "image/png"
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/ambiance.webp",
+      "bytes": 63788,
+      "sha256": "96bdcc56ee123968a35f6e5c508bc4508b6eefb76b10de4cfbe1c10f0f53c249",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/annonce-attaque.webp",
+      "bytes": 85586,
+      "sha256": "186825ee0381b646961e3c8df4518dd7f309d72d0186dc12e9683d53ba7833f7",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/extraction.webp",
+      "bytes": 100768,
+      "sha256": "083cc9942a6fdf92baa04dee0fca4a0335fde2b90b04f05db1fd24098eacec92",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/impact.webp",
+      "bytes": 65330,
+      "sha256": "22aa4ccf00545d21cff5438abd11a67b96735852a558d84498f6dd552b521773",
+      "contentType": "image/webp"
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/mort-boss.webp",
+      "bytes": 85216,
+      "sha256": "327fa33ee919f0e36af22516e7c4d6521255a5812453fe05231ada99f3ec200c",
+      "contentType": "image/webp"
+    }
+  ],
+  "layouts": [
+    {
+      "label": "desktop-1440-catalogue",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "label": "desktop-1440-recruitment",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 0,
+        "y": 0,
+        "width": 1384.015625,
+        "height": 806
+      }
+    },
+    {
+      "label": "desktop-1440-medical",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 836,
+        "y": 14,
+        "width": 590,
+        "height": 972
+      }
+    },
+    {
+      "label": "desktop-1440-reports",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 836,
+        "y": 14,
+        "width": 590,
+        "height": 972
+      }
+    },
+    {
+      "label": "desktop-1440-archive",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 320,
+        "y": 269.375,
+        "width": 800,
+        "height": 461.25
+      }
+    },
+    {
+      "label": "desktop-1440-outer",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 836,
+        "y": 14,
+        "width": 590,
+        "height": 972
+      }
+    },
+    {
+      "label": "desktop-1440-combat-pause",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 836,
+        "y": 14,
+        "width": 590,
+        "height": 972
+      }
+    },
+    {
+      "label": "desktop-1440-assault",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "label": "desktop-1440-combat-pause",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 836,
+        "y": 14,
+        "width": 590,
+        "height": 972
+      }
+    },
+    {
+      "label": "desktop-1440-rts",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "label": "desktop-1440-outer-dossier",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440,
+      "modal": {
+        "x": 836,
+        "y": 14,
+        "width": 590,
+        "height": 972
+      }
+    },
+    {
+      "label": "desktop-1440-outer",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440
+    },
+    {
+      "label": "desktop-1440-stealth",
+      "viewport": 1440,
+      "document": 1440,
+      "body": 1440
+    }
+  ],
+  "sourceBefore": {
+    "app/dev/appearance-exercise.tsx": "e4fec7e3a0e8c84c49aa53b3b8c90ebeb6ba317efa30233684be0bdf00a287d1",
+    "app/dev/campaign-exercise.tsx": "5f1f66d371d171006892261bf3efb9137c463467cda31c13d1d78bfd6f179821",
+    "app/dev/client.tsx": "3b616b255c3c292060e9843282febbf0eb2f10a71957b4be9a1f255a647020f9",
+    "app/dev/destinations.ts": "e54fef4932f1f1677350bd40655b3cba7579d1e851e827f4360c8aef7ceb3e00",
+    "app/dev/dev-travel.module.css": "6c3d8795437d82661e294622690fd39ef07c3168dcd5a48c4491658637bde1b9",
+    "app/dev/earth-field-exercise.tsx": "a6399081a93cf5341eb9782c72a709b973fd2610b3479e82e4ae9b74673e881f",
+    "app/dev/exercise-fixtures.ts": "3fb1f9ff60af36ba716cf3144236a9d1f8d6ab712724bf597163073d24bdcf5d",
+    "app/dev/exercise.tsx": "fe95f8e6120a9454311cba5605dbf40b29d9875d339d2fd6ced40b61aba97b49",
+    "app/dev/isles-session.tsx": "feeb694fb3bea3bbafde4fb08dd3a93f15292d20f51c949b86e26f7e3b21ad1a",
+    "app/dev/native-paths.tsx": "b2f1596e0d430de5c4374e48b348d0364423c8a9ae26d9c49e19f2cc88ec799f",
+    "app/dev/page.tsx": "d5d70598faf63d77755ed6c82e82459451132bf43202a2d95baa4194743c9b91",
+    "app/dev/reference-parts-exercise.module.css": "fb79433ec3576cdf474fc26125e0297baf2bad669959f4c1d4c70f37f3d12efc",
+    "app/dev/reference-parts-exercise.tsx": "d0905ef00f52c12558a11103390d9617b07e4dbc2334dd65646f20784c3e3666",
+    "app/dev/services.tsx": "de22e568d17b1fc54e1671d5f7d11879ce19c72eeeefafaea289c9bad3b83d3f",
+    "app/dev/session.module.css": "a66690b7f77c276c41af58b0e17d2151899ae1377f0e062cc1b97aae7dae6c63",
+    "app/dev/session.tsx": "5c155b8dc48707811928436eaf13c064f543fa0b5cefaa8e1d8e8c91a92cc721",
+    "app/dev/strategic-exercise.tsx": "b71a7f1bc0ae17d8407f951cf5ff1f630b2a522e1719c42e37ef50b204c7cfc2",
+    "app/dev/strategic-fixtures.ts": "7abc6c351924051c45ccc0994b3b54d1cedf408f150b6c704f385a75089bf9e7",
+    "app/dev/updates.ts": "b024ce08f3e833b9e051a53694c0ff2bc684c404f83c27f9924ac098dceadb67",
+    "app/game/ClanWarOperationsV115.tsx": "26861973c518b5683bb8218b72dd5059d47bc1db34d6f4c716a937866cab1b8b",
+    "app/game/GalaxyMapPanel.tsx": "bcee7d34329799711ac3ca2c9b00afee535ac61b55c5fa1e3996b9271ef760fe",
+    "app/game/HomeworldOpenWorldV225.tsx": "90a55f8aa29e5bacb513e7ec235b7aa5f932d79267dc8dd29f53e01956e04e98",
+    "app/game/HunterOfficialPartArtPreviewV215.module.css": "ecc6da309303294c0a70c759a83ae7a59c16eea299a57b144c87ec11cb86b60f",
+    "app/game/HunterOfficialPartArtPreviewV215.tsx": "1ffc56b4bcba2f8709f92bb73265cde987b9f4e8ef18890f953e74cb3e19d306",
+    "app/game/OriginCompanionsPanelO6M27.tsx": "864fe02d3d700b9b806e3bc17f73c434b68e8d2630f868eb1462dde40d104825",
+    "app/game/SpaceBoardingV216.tsx": "bb78055e5a6644c11d41b46140236b23a915fceb1f06bd4fe269f7c31a34ca80",
+    "app/game/data/hunterOfficialPartArtV215.json": "3d1cf6f31a8b65fff104c47c6fe0d8338233eab95c3a3deaa84e8298c00af028",
+    "app/game/hunterOfficialPartArtV215.ts": "0c8d188395814cd2a0f906e96ac2cb9ec756152c9242ec672b8d3b53792e0566",
+    "app/game/systems/homeworldOpenWorldV225.ts": "f9082e94cb4fe20b85ee69920191f99dde7c5c7e9b1bd1536672fbf3b6d48856",
+    "app/game/systems/orbitalSignalsV175.ts": "c5c3b7f387c56b9d495b193c1cafa7425e9d4fc966e61751bdb29b5cb6f719cf",
+    "app/game/systems/originCompanionsO6M27.ts": "99c261f87aec26e34fbdf23e604d84b5f44906f7fb142612dc167007c8bcbe51",
+    "app/game/systems/spaceBoardingV216.ts": "272b25d6436d4b6b0ceb3295e47294f2f2a547d30000315cc3a228ef2f1138c8",
+    "app/game/systems/spaceRoutesV159.ts": "2f1fe9be993834b4b4c9162945d8b9f2d1e828d38b1d07f96c8a6f090091b93d",
+    "scripts/qa-bible-dev-20261203.mjs": "32b8fdfd37895defbce42977515697e8b9365a41bba0779ace5be8ec381792f0"
+  },
+  "buildIdBefore": "xnbFBSgk3uKrQVtXeP7te",
+  "physicalController": false,
+  "physicalTouchDevice": false,
+  "nativeFullVictory": false,
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "browserVersion": "158.0.8127.36",
+  "failure": "page.waitForFunction: Timeout 30000ms exceeded.\n    at orbitalJourney (/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-bible-dev-20261203.mjs:302:14)\n    at async file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-bible-dev-20261203.mjs:599:5",
+  "failureContext": {
+    "case": "desktop-1440-orbital",
+    "url": "http://127.0.0.1:4196/dev?lieu=dev-orbital-signals",
+    "visibleText": "Ⅲ\nLA LONGUE CHASSE\nRetour au jeu\nMODE DÉVELOPPEMENT\nv1.6.1\n·\ne566f524\n← Lieux\nPoint d’arrivée\nÉquipement Ahab · Études visuelles des pièces\nGuerre des clans · Quatre modes et services\nCarte stellaire · Signaux des douze systèmes\nAbordage · Objectif et retour au sas\nO6 · Les compagnons à leurs places\nMonde natal · Traversée libre des dix régions\nThe Isles · Carte, transports et trophées\nVéhicules · apprentissage et échange\nMontures · épreuves et sortie\nMontures · dix expéditions de terrain\nMontures · Vol, galeries et escorte\nMontures · Tournoi des Bêtes\nPorteur personnel · Salle des trophées\nWarp · Fjord, forteresse et guet W‑01\nWarp · Japon W‑02\nWarp · Le port de 1715\nWarp · Grandes Plaines 1719\nWarp · Le carnet des trois feux, 1942\nWarp · La crique de Greyback\nWarp · Tantalus 2204\nTerre · Contrats tactiques\nQueen Hunt · Descente\nM015 · Reconnaissance Young Blood\nL‑06 · Arène du vétéran et du chef\nO6‑M28 · Terrasse et préparatifs\nPersonnalisation · Peau, dreads, biomasque et armure\nForge · Plasmacaster et Smart Disc\nForge · Répartition des matériaux\nArmes · Plasmacaster et Smart Disc\nTerrain · Lames, Wristcomp et Medicomp\nRelève de balise · Trio\nM017 · Temple des Trois Ombres\nAchéron · Champ et effacement du Gardien\nMycora · Canopée chargée\nChenil · Adoption, soins et ordres\nWARP · Baie expérimentale\nMon vaisseau\nClan Ship · approche et amarrage\nClan Ship · Hangar du clan\nClan Ship · Armurerie\nClan Ship · Cercle d’entraînement\nClan Ship · Salle du conseil\nClan Ship · Archives du clan\nClan Ship · Galerie des trophées\nClan Ship · Baie médicale\nChâteau Wolf · approche orbitale\nChâteau Wolf · Baie royale\nChâteau Wolf · Sas royal\nChâteau Wolf · Vestibule\nChâteau Wolf · Galerie des trophées\nChâteau Wolf · Salle d’audience\nChâteau Wolf · Conseil royal\nChâteau Wolf · Archives royales\nChâteau Wolf · Cour d’épreuve\nChâteau Wolf · Passage latéral\nHomeworld · Port des Chasses\nHomeworld · Marché des Clans\nHomeworld · Personnel du chenil\nHomeworld · Citadelle du Trône\nHomeworld · Sous-Cité\nMarches de Cendre\nDésert de Verre\nJungle des Piliers\nMarais Luminescents\nChaîne des Orages\nCôte des Léviathans\nGrottes Thermiques\nCouronne Froide\nRuines de la Première Cité\nArrivée · Oseris-IV\nArrivée · Nivalis-K\nArrivée · Cinder-12\nArrivée · Naraka-Delta\nArrivée · Serekh-9\nArrivée · Pelagos-M\nArrivée · Mycora-V\nArrivée · Acheron-Sigma\nArrivée · posé du vaisseau en solo\nArrivée · capsules de la triade\nArrivée · vaisseau et triade\nArrivée · vaisseau camouflé et triade\nXeno Prime · Lisière du Berceau\nXeno Prime · Faille\nXeno Prime · Avant la Matriarche\nOseris-IV\nNivalis-K\nCinder-12\nNaraka-Delta\nSerekh-9\nPelagos-M\nMycora-V\nAcheron-Sigma\nRecommencer\nCopier le lien\nSession temporaire · campagne conservée · F8 : retour aux lieux\nÉtapes à vérifier dans cet essai\n\nSession de test temporaire. Les déplacements et résultats de cet essai disparaissent au changement de lieu ou au rechargement.\n\nSystème de départ de l’essai\nSystème Oseris\nSystème Nivalis\nSystème Cinder\nSystème Naraka\nSystème Serekh\nSystème Pelagos\nSystème Mycora\nSystème Acheron\nSystème Kaail\nSystème Vardos\nSystème Umbra\nSystème Tempest\n\nUne coque temporaire est préparée à portée du système choisi. Pilote jusqu’aux repères et effectue les gestes du relevé. Le journal reste dans cet essai ; changer de système le conserve, recommencer l’efface.\n\nRETOUR\n\nNAVIGATION DU VAISSEAU // RÉSEAU GALACTIQUE DU CLAN\n\nSYSTÈME OSERIS\nVAISSEAU · CLASSIQUE\n5 SECTEURS\n12 SYSTÈMES\n44 CORPS\nVUE GALAXIE G\nÉTENDUE DE LA LONGUE CHASSE\nCOURONNE D’OSERIS\nSYSTÈME OSERIS\nOSERIS\nNAINE ORANGE K2V\nOSERIS-IV\nPlanète · Jungle équatoriale · 1 mission\nCHASSE\nOSERIS-II\nPlanète · Savane de fougères · Monde prospecté\nLUNE KHEPRI\nLune · Lune-temple basaltique · Corps cartographié\nCEINTURE SAAL\nCeinture · Champ minéral instable · Corps cartographié\n◇\nDétresse du relais\n\nPLANÈTE\n\nOSERIS-IV\nRelevé orbital\nTRACER LA ROUTE\n\nTrajectoire verrouillée : Détresse du relais\n\nHAUT\nGAUCHE\nDROITE\nBAS\nTRACER LA ROUTE\n\nPilotage : Q / ← / D / → / Z / ↑ / S / ↓ · Cible : Page haut / R / Page bas / E · Voyage : Entrée / Espace · Retour : Échap / Retour · Manette : stick, A, B\n\nSignaux orbitaux\nSonde de la ceinture\n\nModule ramené à bord. La télémétrie de la ceinture est lisible.\n\nDétresse du relais\nApproche en cours\nIsoler la fréquence de détresse"
+  }
+}
