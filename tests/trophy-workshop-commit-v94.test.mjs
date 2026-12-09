@@ -123,7 +123,7 @@ for(const name of ['persist','persistNursery','persistSocialProgress','go','laun
  // These callbacks also read the current location before the rite guard to
  // protect driving and active clan raids. Model the workshop location while
  // keeping every mutation dependency absent.
- if(name==='go'||name==='returnToMainMenu')env.screen='trophies';
+ if(name==='go'||name==='returnToMainMenu'||name==='saveManagedCheckpoint')env.screen='trophies';
  const code=ts.transpileModule(`(${callback(name)})`,{compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText;
  const fn=runInNewContext(code,env);await fn({createdAt:owner});assert.equal(pending.current!==null,true);
  if(name==='go')assert.deepEqual(messages,['Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu.']);
@@ -140,7 +140,15 @@ for(const pending of [false,true])test(`actual unload warning follows pending=${
 });
 
 test('checkpoint and title import affordances explain that a trophy receipt blocks leaving',()=>{
- assert.match(source,/checkpointBlockedReason = pendingTrophyCommit \?/);
+ let initializer;
+ const visit=node=>{if(ts.isVariableDeclaration(node)&&node.name.getText(tree)==='checkpointBlockedReason')initializer=node.initializer;ts.forEachChild(node,visit);};
+ visit(tree);assert.ok(initializer,'the actual checkpoint explanation exists');
+ const code=ts.transpileModule(`(${initializer.getText(tree)})`,{compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText;
+ const reason=changes=>runInNewContext(code,{screen:'trophies',badlandsNativePlayingV1:false,pendingTrophyCommit:null,pendingHuntResult:null,saveFailure:null,...changes});
+ assert.equal(reason({pendingTrophyCommit:{}}),'Un rite attend sa sauvegarde : réessayez ou exportez son résultat avant de quitter.');
+ assert.equal(reason({}),null,'no pending rite or other active guard leaves checkpoints available');
+ assert.match(reason({screen:'badlands-native',badlandsNativePlayingV1:true,pendingTrophyCommit:{}}),/rapport de la sortie Badlands/,
+   'the actual active-sortie guard may remain prior to the pending-rite explanation');
  assert.match(source,/if \(pendingTrophyCommitRef\.current\) \{ setSaveTransferMessage\("Rite en attente : confirmez la sauvegarde avant de quitter/);
 });
 

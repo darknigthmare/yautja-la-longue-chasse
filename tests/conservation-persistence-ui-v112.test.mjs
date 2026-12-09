@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
@@ -39,9 +40,12 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   }
   visit(harnessAst);assert.ok(extractor);assert.equal(loaders.length,1);
   const root=fileURLToPath(new URL("../",import.meta.url));
+  const runtimeSourceSha256={};
   const load=vm.runInNewContext(`(()=>{${extractor.getText(harnessAst)};return ${loaders[0].getText(harnessAst)};})()`,
-    {assert,ts,path,root,fs:{readFile}});
+    {assert,ts,path,root,fs:{readFile},createHash,runtimeSourceSha256});
   const generated=await load({path:"hunt-lifecycle-callbacks-v112"});
+  assert.equal(runtimeSourceSha256["app/game/GameClient.tsx"],createHash("sha256").update(source).digest("hex"),
+    "The harness diagnostic fingerprints the actual GameClient source it extracts");
   const javascript=ts.transpileModule(generated.contents,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
   const diagnostics=new Linter().verify(javascript,{languageOptions:{ecmaVersion:2022,sourceType:"module",globals:{window:"readonly",structuredClone:"readonly"}},rules:{"no-undef":"error"}});
   assert.deepEqual(diagnostics.map(item=>item.message),[],"Every runtime identifier in the extracted callbacks must have a harness binding");

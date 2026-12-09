@@ -26,6 +26,122 @@ function extractCallback(ast,name){
  assert.ok(expression&&(ts.isArrowFunction(expression)||ts.isFunctionExpression(expression)),name);
  return expression.getText(ast);
 }
+/** Wall time and fixed-step game time differ on a busy runner. Observe both;
+ * never advance the game or accept a receipt without its physical result. */
+async function waitForMountedRiteV112({action,corpseId,read,start,
+ now=()=>performance.now(),delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
+ const budgetMs=45000,stalledMs=5000,startupMs=2000,pollMs=250,maximumSamples=64,epsilon=1e-8;
+ const startedAt=now(),receipt=action+':'+corpseId;
+ const diagnostic={action,corpseId,receipt,status:'RUNNING',budgetMs,stalledMs,startupMs,pollMs,
+  sampleCount:0,trimmedSamples:0,initial:null,firstOperation:null,final:null,samples:[]};
+ const fail=reason=>{const error=new Error('Mounted rite '+action+': '+reason);error.riteWaitReason=reason;throw error;};
+ const bounded=async(fn,label,limitMs)=>{
+  const remaining=Math.min(limitMs,budgetMs-(now()-startedAt));
+  if(remaining<=0)fail('wall-budget-exhausted');
+  let timer;
+  try{return await Promise.race([Promise.resolve().then(fn),new Promise((_,reject)=>{
+   timer=setTimeout(()=>{const error=new Error('Mounted rite '+action+': '+label+'-timeout');
+    error.riteWaitReason=label+'-timeout';reject(error);},remaining);
+  })]);}finally{clearTimeout(timer);}
+ };
+ const sample=async stage=>{
+  const value=await bounded(read,'observation',stalledMs);
+  if(!value)fail('runtime-unavailable');
+  const observed={...value,stage,wallMs:now()-startedAt};
+  diagnostic.sampleCount++;diagnostic.final=observed;
+  diagnostic.samples.push(observed);
+  if(diagnostic.samples.length>maximumSamples){diagnostic.samples.shift();diagnostic.trimmedSamples++;}
+  return observed;
+ };
+ const guard=observed=>{
+  if(!observed.alive||observed.health<=0||['dead','finished'].includes(observed.phase))fail('runtime-ended');
+  if(observed.paused)fail('runtime-paused');
+  if(!['tracking','target'].includes(observed.phase))fail('phase-changed');
+  if(Object.values(observed.inputs??{}).some(held=>held.length>0))fail('input-held');
+  if(observed.grounded!==true||observed.climbing===true)fail('physical-support-lost');
+  if(!observed.corpse||observed.corpse.id!==corpseId||observed.corpse.erased)fail('physical-source-lost');
+  if(!['elapsed','riteElapsed','browserNow'].every(key=>Number.isFinite(observed[key])))fail('invalid-clock');
+  if(!Array.isArray(observed.events)||!Array.isArray(observed.harvested))fail('invalid-receipts');
+ };
+ try{
+  if(!['analyze','flay'].includes(action)&&!/^harvest-(hide|tissue|bone|skull)$/.test(action))fail('unsupported-action');
+  const initial=await sample('before-click');diagnostic.initial=initial;guard(initial);
+  if(initial.operation)fail('operation-already-active');
+  if(initial.events.includes(receipt))fail('receipt-already-present');
+  const partId=action.startsWith('harvest-')?action.slice('harvest-'.length):null;
+  const sourceId=initial.runId+':'+corpseId,specimenId=sourceId+':'+partId;
+  const resultPresent=observed=>action==='analyze'?observed.corpse.analyzed===true:
+   action==='flay'?observed.corpse.flayed===true:observed.harvested.some(item=>item.id===specimenId);
+  if(resultPresent(initial))fail('result-already-present');
+  if(!initial.runId||!initial.timing||!(initial.timing.baseSeconds>0)||!(initial.timing.simulationSeconds>0))fail('missing-native-duration');
+  await bounded(start,'click',12000);
+  const clickedAt=now();
+  let previous=initial,seen=false,lastSimulationProgress=clickedAt,lastRiteProgress=clickedAt,lastWorkProgress=clickedAt;
+  let previousWork=0,operationIdentity=null;
+  for(;;){
+   const observed=await sample(seen?'working':'awaiting-start');guard(observed);
+   if(observed.wallMs>budgetMs)fail('wall-budget-exhausted');
+   if(observed.runId!==initial.runId||observed.corpse.sourceEnemyId!==initial.corpse.sourceEnemyId)fail('source-owner-changed');
+   if(observed.health<initial.health)fail('hunter-damaged');
+   for(const clock of ['elapsed','riteElapsed','browserNow'])if(observed[clock]+epsilon<previous[clock])fail(clock+'-regressed');
+   if(observed.elapsed>previous.elapsed+epsilon)lastSimulationProgress=now();
+   if(observed.riteElapsed>previous.riteElapsed+epsilon)lastRiteProgress=now();
+   if(!initial.events.every((event,index)=>observed.events[index]===event))fail('receipt-history-changed');
+   const count=observed.events.filter(event=>event===receipt).length;
+   if(count>1)fail('duplicate-completion-receipt');
+   const complete=resultPresent(observed);
+   if(count||complete){
+    if(count!==1||!complete)fail('result-receipt-mismatch');
+    if(observed.operation)fail('completed-operation-still-active');
+    if(observed.events.length!==initial.events.length+1)fail('unexpected-completion-receipt');
+    if(partId){
+     const added=observed.harvested.filter(item=>!initial.harvested.some(before=>before.id===item.id));
+     if(added.length!==1||observed.harvested.length!==initial.harvested.length+1||added[0].id!==specimenId||
+      added[0].sourceId!==sourceId||added[0].speciesId!==initial.corpse.sourceEnemyId||added[0].partId!==partId||added[0].stage!=='raw')
+      fail('physical-specimen-mismatch');
+    }else if(JSON.stringify(observed.harvested)!==JSON.stringify(initial.harvested))fail('unexpected-specimen');
+    diagnostic.status='PASS';diagnostic.completedWithoutOperationSample=!seen;return diagnostic;
+   }
+   if(observed.events.length!==initial.events.length||JSON.stringify(observed.harvested)!==JSON.stringify(initial.harvested))fail('unexpected-reward-before-completion');
+   const operation=observed.operation;
+   if(operation){
+    if(operation.corpseId!==corpseId||operation.action!==action)fail('operation-changed');
+    const identity=JSON.stringify([operation.corpseId,operation.action,operation.startHealth,operation.supportId,operation.confirmedDishonor]);
+    if(seen&&identity!==operationIdentity)fail('operation-changed');
+    if(!Number.isFinite(operation.elapsed)||operation.elapsed<0)fail('invalid-work-clock');
+    if(seen&&operation.elapsed+epsilon<previousWork)fail('work-clock-regressed');
+    if(operation.elapsed+epsilon>=initial.timing.baseSeconds)fail('completion-threshold-without-result');
+    if(!seen){seen=true;operationIdentity=identity;diagnostic.firstOperation=observed;lastWorkProgress=now();}
+    if(operation.elapsed>previousWork+epsilon)lastWorkProgress=now();
+    previousWork=operation.elapsed;
+   }else if(seen)fail('operation-cancelled');
+   // A missing first sample may be a refused click or an operation cancelled
+   // between observations. It is never a successful start and is never retried.
+   else if(now()-clickedAt>=startupMs)fail('start-not-observed-or-cancelled-before-observation');
+   if(seen){
+    if(now()-lastSimulationProgress>=stalledMs)fail('simulation-clock-stalled');
+    if(now()-lastRiteProgress>=stalledMs)fail('rite-clock-stalled');
+    if(now()-lastWorkProgress>=stalledMs)fail('operation-progress-stalled');
+   }
+   if(now()-startedAt>=budgetMs)fail('wall-budget-exhausted');
+   previous=observed;
+   await bounded(()=>delay(Math.min(pollMs,budgetMs-(now()-startedAt))),'poll',stalledMs);
+  }
+ }catch(error){diagnostic.status='FAIL';diagnostic.reason=error.riteWaitReason??String(error.message??error);
+  error.riteWaitV112=diagnostic;throw error;}
+ finally{diagnostic.finishedWallMs=now()-startedAt;}
+}
+function readMountedRiteV112(page,action,corpseId){
+ return page.evaluate(({action,corpseId})=>{
+  const runtime=window.__huntLifecycleV112?.runtime;if(!runtime)return null;
+  const game=runtime.game,rites=game.huntRites,corpse=rites.corpses.find(body=>body.id===corpseId);
+  return {alive:runtime.alive,runId:rites.runId,elapsed:game.elapsed,riteElapsed:rites.elapsed,browserNow:performance.now(),
+   phase:game.phase,paused:game.paused,health:game.player.health,grounded:game.player.grounded,climbing:game.player.climbing,
+   corpse:corpse?{id:corpse.id,sourceEnemyId:corpse.sourceEnemyId,analyzed:corpse.analyzed,flayed:corpse.flayed,erased:corpse.erased}:null,
+   operation:rites.operation,timing:runtime.riteTiming(action,corpseId),events:rites.completedEventIds,harvested:rites.specimensV112??[],
+   inputs:{keyboard:[...runtime.input.keyboardHeld],touch:[...runtime.input.touchHeld],gamepad:[...runtime.input.gamepadHeld]}};
+ },{action,corpseId});
+}
 const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-lifecycle-v112.fixture.jsx'],
  bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',external:['/game/*'],
  plugins:[{name:'actual-mounted-hunt-and-callbacks',setup(builder){
@@ -37,7 +153,11 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     runtimeSourceSha256['app/game/HuntCanvas.tsx']=createHash('sha256').update(source).digest('hex');
     const marker='    const fixedStep = 1 / 60;';
     assert.equal(source.split(marker).length,2,'One production lifecycle instrumentation point');
-    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun});\n'+marker);
+    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun,\n'+
+     '      riteTiming(action,corpseId){const corpse=game.huntRites.corpses.find(body=>body.id===corpseId);if(!corpse)return null;\n'+
+     '        const options=riteRuntimeOptionsV112(game);return {baseSeconds:riteOperationSecondsV77(action,corpse.sourceEnemyId),\n'+
+     '          simulationSeconds:riteOperationSecondsV77(action,corpse.sourceEnemyId,options.toolWorkMultiplier),toolCondition:options.toolCondition};}\n'+
+     '    });\n'+marker);
     return{loader:'tsx',resolveDir,contents:source+'\nexport const __qaApiV112={makeEnemy,damageEnemy,createDropShipArrival};\n'};
    }
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
@@ -90,7 +210,7 @@ const server=createServer(async(req,res)=>{
   else{fallbackRequests++;res.writeHead(404);res.end();}
  }catch{res.writeHead(404);res.end();}
 });
-let browser,page;const results=[],errors=[],captures=[];
+let browser,page;const results=[],errors=[],captures=[],riteWaits=[];
 const scenario=async(name,fn)=>{try{await fn();results.push({name,status:'PASS'});console.log('PASS '+name);}catch(error){
  const observed=await page?.evaluate(()=>({state:window.__huntLifecycleV112?.state?.(),
   buttons:[...document.querySelectorAll('button')].map(button=>({text:button.textContent,disabled:button.disabled})).slice(0,60)})).catch(failure=>({diagnosticFailure:String(failure)}));
@@ -106,6 +226,12 @@ try{
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+address.port+'/',{waitUntil:'domcontentloaded',timeout:60000});await page.bringToFront();
  const state=()=>page.evaluate(()=>window.__huntLifecycleV112.state());
+ const performRite=async(action,locator)=>{
+  const corpseId=(await state()).corpses[0]?.id;assert.ok(corpseId,'One real corpse is required');
+  try{riteWaits.push(await waitForMountedRiteV112({action,corpseId,
+   read:()=>readMountedRiteV112(page,action,corpseId),start:()=>locator.click()}));}
+  catch(error){if(error.riteWaitV112)riteWaits.push(error.riteWaitV112);throw error;}
+ };
  const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const capture=async name=>{
   await native.ready(page);
@@ -217,12 +343,10 @@ try{
  });
  await scenario('mounted native menu analyzes, flays and harvests one finite physical source during rAF simulation',async()=>{
   await page.getByRole('button',{name:'Examiner la proie vaincue',exact:true}).click();
-  await page.locator('[data-rite-action-v112="analyze"]').click();
-  await page.waitForFunction(()=>window.__huntLifecycleV112.state().corpses[0]?.analyzed===true);
-  await page.locator('[data-rite-action-v112="flay"]').click();
-  await page.waitForFunction(()=>window.__huntLifecycleV112.state().corpses[0]?.flayed===true);
-  const part=page.locator('[data-rite-action-v112^="harvest-"]:not(:disabled)').first();await part.click();
-  await page.waitForFunction(()=>window.__huntLifecycleV112.state().harvested?.length===1);
+  await performRite('analyze',page.locator('[data-rite-action-v112="analyze"]'));
+  await performRite('flay',page.locator('[data-rite-action-v112="flay"]'));
+  const part=page.locator('[data-rite-action-v112^="harvest-"]:not(:disabled)').first();
+  await performRite(await part.getAttribute('data-rite-action-v112'),part);
   const done=await state();assert.equal(done.corpses.length,1);assert.equal(done.harvested.length,1);assert.equal(done.harvested[0].stage,'raw');
   assert.equal(done.events.filter(id=>id.startsWith('flay:')).length,1);assert.equal(done.events.filter(id=>id.startsWith('harvest-')).length,1);
   await page.getByRole('button',{name:'Interrompre le geste',exact:true}).waitFor({state:'hidden'});
@@ -329,7 +453,7 @@ try{
   await page.evaluate(()=>window.__huntLifecycleV112.menuPad(3,false));await frame();
  });
  try{await native.ready(page);native.assertSuccessful();}catch(error){errors.push(String(error));}
- const report={schemaVersion:1,release:'V112',runtimeSourceSha256,bundleSha256,nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
+ const report={schemaVersion:1,release:'V112',runtimeSourceSha256,bundleSha256,nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy observed with bounded wall/game clocks and exact completion receipts; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,riteWaits,fallbackRequests};
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);assert.equal(results.filter(row=>row.status!=='PASS').length,0);assert.equal(results.length,12);
 }finally{await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

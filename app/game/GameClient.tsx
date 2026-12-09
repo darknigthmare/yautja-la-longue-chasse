@@ -4616,7 +4616,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     if (!alreadyConfirmed && !persistSocialProgress({ homeworld: pending.homeworld })) {
       const socialAfter = pendingSocialWriteRef.current;
-      if (socialAfter && socialAfter !== socialBefore) pending.writeAttempt = socialAfter.attempt;
+      if (socialAfter && socialAfter !== socialBefore) regionHuntReturnRefV1.current = { ...pending, writeAttempt: socialAfter.attempt };
       // Keep uncertain bytes frozen until the writer reconciles them. Once
       // resolved, the next retry rebases on any other confirmed social change
       // without changing this report's result or original timestamp.

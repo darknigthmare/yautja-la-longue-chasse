@@ -49,9 +49,10 @@ assert(q.parseSaveImport(JSON.stringify(initial)).save, "Declared campaign must 
 if (scenario !== "clan") report.fixture = { owner: initial.createdAt, marks: initial.profile.clanMarks, honor: initial.profile.honor,
   rank: initial.profile.rankId, medicalRevision: initial.prostheticsV1.revision };
 let server, browser, page;
-const observeShipNavigation = async () => {
+const observeShipNavigation = async (label = null) => {
   if (!page || page.isClosed()) return null;
-  return page.evaluate(() => {
+  return page.evaluate(label => {
+    if (label) window.__playerMedicalNavigationTraceV1?.mark(label);
     const scene = document.querySelector('[data-ship-interior="2.5d"]');
     if (!scene) return null;
     return { room: scene.dataset.shipRoom, x: Number(scene.dataset.playerX), y: Number(scene.dataset.playerY),
@@ -60,7 +61,7 @@ const observeShipNavigation = async () => {
       documentFocused: document.hasFocus(), viewportFocused: scene.contains(document.activeElement),
       visibility: document.visibilityState, focusedTag: document.activeElement?.tagName,
       status: scene.querySelector('[role="status"]')?.textContent };
-  }).catch(() => null);
+  }, label).catch(() => null);
 };
 try {
   console.log("Preparing " + runtimeKind + " GameClient host");
@@ -81,6 +82,71 @@ try {
   page.setDefaultTimeout(45000);
   page.on("pageerror", error => report.errors.push(error.message));
   page.on("response", response => { if (response.status() === 404 && /\/game\//.test(response.url())) report.missingAssets.push(new URL(response.url()).pathname); });
+  report.browserPagesAtShipStart = browser.contexts().map(context => context.pages().map(entry => entry.url()));
+  // Read-only, bounded observation of the original page. No input, route,
+  // animation frame, focus, timeout, save writer or game callback is replaced.
+  await page.addInitScript(() => {
+    const limit = 512, events = [];
+    let sequence = 0, dropped = 0, previous = null;
+    const describe = element => {
+      if (!(element instanceof Element)) return null;
+      const markers = ["data-ship-interior", "data-ship-approach-service", "data-ship-interact",
+        "data-ship-guide", "data-ship-direction", "data-ship-door-target", "data-ship-plan-toggle",
+        "data-companion-residence-panel", "data-cradle-return-panel", "data-station-screen"];
+      return { tag: element.tagName, role: element.getAttribute("role"),
+        label: element.getAttribute("aria-label"),
+        markers: Object.fromEntries(markers.filter(name => element.hasAttribute(name)).map(name => [name, element.getAttribute(name)])) };
+    };
+    const observe = () => {
+      const scene = document.querySelector('[data-ship-interior="2.5d"]');
+      return { room: scene?.getAttribute("data-ship-room") ?? null,
+        x: scene ? Number(scene.getAttribute("data-player-x")) : null,
+        y: scene ? Number(scene.getAttribute("data-player-y")) : null,
+        navigation: scene?.getAttribute("data-ship-navigation") ?? null,
+        moving: scene?.querySelector('[data-ship-actor]')?.getAttribute("data-actor-moving") ?? null,
+        suspended: scene?.getAttribute("data-suspended") ?? null,
+        nearby: scene?.getAttribute("data-ship-nearby") ?? null,
+        documentFocused: document.hasFocus(), viewportFocused: !!scene?.contains(document.activeElement),
+        visibility: document.visibilityState, activeElement: describe(document.activeElement),
+        status: scene?.querySelector('[role="status"]')?.textContent ?? null };
+    };
+    const signature = value => value && JSON.stringify({ ...value, x: undefined, y: undefined });
+    const record = (kind, detail = null, force = true) => {
+      const after = observe(), before = previous;
+      previous = after;
+      if (!force && signature(before) === signature(after)) return;
+      events.push({ sequence: ++sequence, atMs: performance.now(), kind, detail, before, after });
+      if (events.length > limit) { events.shift(); dropped++; }
+    };
+    window.__playerMedicalNavigationTraceV1 = {
+      mark: label => record("recipe-observation", { label }),
+      read: () => ({ limit, dropped, observedEvents: sequence, current: observe(), events: [...events] }),
+    };
+    for (const type of ["focus", "blur", "focusin", "focusout", "visibilitychange", "pagehide", "pageshow",
+      "keydown", "keyup", "pointerdown", "pointerup", "pointercancel", "click"]) {
+      const target = type === "visibilitychange" ? document : window;
+      target.addEventListener(type, event => record(type, {
+        target: describe(event.target), relatedTarget: describe(event.relatedTarget), trusted: event.isTrusted,
+        key: event.key, code: event.code, repeat: event.repeat, button: event.button,
+        clientX: event.clientX, clientY: event.clientY,
+      }), { capture: true, passive: true });
+    }
+    const observer = new MutationObserver(records => {
+      const transitions = records.filter(record => record.type === "attributes" &&
+        !["data-player-x", "data-player-y"].includes(record.attributeName))
+        .map(record => ({ attribute: record.attributeName, oldValue: record.oldValue,
+          value: record.target.getAttribute(record.attributeName) }));
+      record("dom-transition", transitions, transitions.length > 0);
+    });
+    const attach = () => {
+      observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true,
+        attributeOldValue: true, attributeFilter: ["data-ship-room", "data-player-x", "data-player-y",
+          "data-ship-navigation", "data-actor-moving", "data-suspended", "data-ship-nearby"] });
+      record("observer-attached");
+    };
+    if (document.documentElement) attach();
+    else document.addEventListener("DOMContentLoaded", attach, { once: true });
+  });
   await page.addInitScript(({key, campaign}) => {
     if (!localStorage.getItem(key)) localStorage.setItem(key, campaign);
   }, { key: q.SAVE_STORAGE_KEY, campaign: JSON.stringify(initial) });
@@ -112,13 +178,13 @@ try {
   // same visible approach control available to the player; never inject a path
   // or a position. It can also open the service if arrival precedes the click.
   await page.bringToFront(); await ship.focus();
-  report.stationApproach = { before: await observeShipNavigation(), requested: false };
+  report.stationApproach = { before: await observeShipNavigation("before-medical-approach"), requested: false };
   if (report.stationApproach.before?.nearby !== "medical-bay") {
     report.stationApproach.requested = true;
     checkpointReport();
     await page.locator('[data-ship-approach-service]').click();
   }
-  report.stationApproach.afterAction = await observeShipNavigation();
+  report.stationApproach.afterAction = await observeShipNavigation("after-medical-approach");
   checkpointReport();
   await page.waitForFunction(() => {
     const scene = document.querySelector('[data-ship-interior]');
@@ -158,7 +224,14 @@ try {
   report.passed = true;
 } catch (error) {
   report.failure = error.message;
-  if (page) { report.shipFailureNavigation = await observeShipNavigation();
+  if (page) {
+    report.navigationTrace = await page.evaluate(() => {
+      const trace = window.__playerMedicalNavigationTraceV1;
+      trace?.mark("first-failure");
+      return trace?.read() ?? null;
+    }).catch(error => ({ unavailable: error.message }));
+    report.browserPagesAtFailure = browser.contexts().map(context => context.pages().map(entry => entry.url()));
+    report.shipFailureNavigation = await observeShipNavigation();
     report.body = (await page.locator("body").innerText().catch(() => "")).slice(0,12000);
     if (screenshots) await page.screenshot({ path: path.join(output, "failure.png"), fullPage: true }).catch(() => {}); }
   process.exitCode = 1;

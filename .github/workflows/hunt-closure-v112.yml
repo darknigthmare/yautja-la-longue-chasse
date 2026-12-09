@@ -1,6 +1,14 @@
 name: V112 hunt closure qualifications
 
 on:
+  push:
+    branches: [qualification/behavior-corrections-20261209]
+    paths:
+      - 'app/game/**'
+      - 'scripts/qa-hunt-lifecycle-browser-v112.mjs'
+      - 'tests/hunt-lifecycle-rite-wait-v112.test.mjs'
+      - 'tests/conservation-persistence-ui-v112.test.mjs'
+      - '.github/workflows/hunt-closure-v112.yml'
   pull_request:
     branches: [main]
     paths:

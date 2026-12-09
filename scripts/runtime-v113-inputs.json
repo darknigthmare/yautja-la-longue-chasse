@@ -2170,6 +2170,7 @@
     "scripts/qa-hound-kennel-20261128.mjs",
     "scripts/qa-hunt-campaign-browser-v112.mjs",
     "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+    "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
     "scripts/qa-hunt-mechanics-browser-v112.mjs",
     "scripts/qa-hunt-native-performance-v112.mjs",
     "scripts/qa-hunter-forge-wear-20261121.mjs",

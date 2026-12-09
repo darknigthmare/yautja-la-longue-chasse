@@ -19,7 +19,7 @@ on:
       - 'package-lock.json'
       - '.github/workflows/player-prosthetics-v1.yml'
   push:
-    branches: [main]
+    branches: [main, qualification/behavior-corrections-20261209]
     paths:
       - 'app/game/**'
       - 'app/globals.css'
