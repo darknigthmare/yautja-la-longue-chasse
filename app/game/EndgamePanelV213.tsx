@@ -1,7 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import QueenDescentScene from "./QueenDescentScene";
 import EarthDuelSceneV208 from "./EarthDuelSceneV208";
+import ReserveHuntIntakePanelV1, { type ReserveHuntCommandResponseV1, type ReserveHuntIntakeReadoutV1 } from "./ReserveHuntIntakePanelV1";
+import type { ReserveHuntCommandV1 as ReserveCommand } from "./systems/reserveHuntV1";
 import { earthHuntActions, earthHuntActionLabel, earthHuntCue, earthHuntCueKindV208, type EarthFieldHunt, type EarthFieldHuntView, type EarthHuntAction } from "./systems/earthFieldHunts";
 import {
   ADJUDICATOR_HIVES_V213, INTRUDERS_V213, QUEEN_MOTHER_FRONTS_V213, RESERVE_CAPTIVES_V213, RESERVE_TERRITORIES_V213, TERRITORY_HOLD_V213,
@@ -10,16 +12,44 @@ import {
 import styles from "./ClanLeaderPanelV212.module.css";
 
 /** V213 — fin de jeu : réserve, Warlord, Adjudicator, Philosopher. */
-export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
+type PendingWriteV1 = { kind: "source"; command: EndgameCommandV213 } | { kind: "intake"; command: ReserveCommand };
+
+export default function EndgamePanelV213({ state, ctx, disabled: externalDisabled, onCommand, intake, intakeRevision = 0, onIntakeCommand }: {
   state: EndgameV213 | null | undefined; ctx: EndgameContextV213 & { hasBiomask?: boolean }; disabled: boolean;
-  onCommand: (c: EndgameCommandV213) => { ok: boolean; message: string };
+  onCommand: (c: EndgameCommandV213) => ReserveHuntCommandResponseV1;
+  intake?: ReserveHuntIntakeReadoutV1;
+  intakeRevision?: number;
+  onIntakeCommand?: (command: ReserveCommand) => ReserveHuntCommandResponseV1;
 }) {
   const [message, setMessage] = useState("");
   const [alloc, setAlloc] = useState([2, 2, 2]);
+  const [pendingWrite, setPendingWrite] = useState<PendingWriteV1 | null>(null);
+  const pendingWriteRef = useRef<PendingWriteV1 | null>(null), sequence = useRef(0);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!pendingWrite) return;
+    retryButton.current?.focus({ preventScroll: true });
+    retryButton.current?.scrollIntoView({ block: "nearest" });
+  }, [pendingWrite]);
   if (!ctx.clanLeader) return null;
+  const disabled = externalDisabled || Boolean(pendingWrite);
   const trials = endgameTrialAccessV213(state, ctx);
   const adjudicatorBlocked = disabled || !trials.adjudicator;
-  const send = (c: EndgameCommandV213) => setMessage(onCommand(c).message);
+  const dispatch = (request: PendingWriteV1, retry = false) => {
+    if (externalDisabled || pendingWriteRef.current && !retry) return;
+    const result = request.kind === "source" ? onCommand(request.command)
+      : onIntakeCommand?.(request.command) ?? { ok: false, message: "L’admission en stase n’est pas disponible depuis ce dossier." };
+    setMessage(result.message);
+    const pending = !result.ok && (result.retryable || retry) ? request : null;
+    pendingWriteRef.current = pending;
+    setPendingWrite(pending);
+  };
+  const send = (command: EndgameCommandV213) => dispatch({ kind: "source", command });
+  const admit = (captureId: string, sourceRevision: number) => dispatch({ kind: "intake", command: {
+    type: "admit-capture", captureId, expectedSourceRevision: sourceRevision,
+    ownerCreatedAt: ctx.owner, expectedRevision: intakeRevision,
+    commandId: `reserve-intake-ui:${ctx.owner}:${sourceRevision}:${++sequence.current}`,
+  } });
   const duel = (hunt: EarthFieldHunt, view: EarthFieldHuntView, type: "capture" | "defend" | "arena" | "qm-front") => {
     if (type === "capture" && state?.capture) view = endgameEncounterViewV213(state.capture.captive, view);
     if (type === "arena" && state?.arena) view = endgameEncounterViewV213(state.arena.captive, view);
@@ -31,6 +61,8 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
       <p role="status">{view.phase === "duel" ? earthHuntCue(hunt, view) : view.lastEvent}</p>
       <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={view.phase} target={hunt.target} opening={view.opening}
         actions={actions} blocked={blocked} captureMethod={hunt.captureMethod}
+        targetArt={type === "capture" && state?.capture?.captive === "cryostalker" && state.captureIntakeV1?.active
+          ? { src: "/game/sprites/cryostalker.webp", width: 232, height: 128, groundY: 115.5 } : undefined}
         hasBiomask={ctx.hasBiomask === true}
         unarmedAtDecision={!!unarmed} defenselessAtDecision={hunt.duel?.defenselessAtDecision}
         spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}
@@ -45,6 +77,8 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
         onClick={() => send({ type, action } as EndgameCommandV213)}>{earthHuntActionLabel(hunt, action)}</button>)}
         {type === "capture" && view.phase === "decision" && <button type="button" disabled={disabled}
           onClick={() => send({ type: "capture-release" })}>Laisser repartir vivant</button>}
+        {type === "capture" && view.phase === "duel" && state?.captureIntakeV1?.active && <button type="button" disabled={disabled}
+          onClick={() => send({ type: "capture-release" })}>Abandonner la traque</button>}
       </div>
     </div>;
   };
@@ -54,7 +88,19 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
   return <section className={styles.panel} data-endgame-v213={titles.join(",") || "reserve"} aria-labelledby="endgame-title">
     <h3 id="endgame-title">{titles.length ? titles.join(" · ") : "Réserve du clan"}</h3>
     {ctx.reserveCeded && <>
-      <p>Réserve : {s?.reserve.length ?? 0} captif(s) lâché(s) · {s?.wildReserve?.length ?? 0} bête(s) du monde natal · à bord : {s?.hold.length ?? 0}{s?.dishonor ? ` · actes contre des proies sans défense : ${s.dishonor}` : ""}</p>
+      <p>Réserve : {s?.reserve.length ?? 0} captif(s) lâché(s) · {s?.wildReserve?.length ?? 0} bête(s) du monde natal · à bord : {(s?.hold.length ?? 0) + Number(Boolean(s?.captureIntakeV1?.pending))}{s?.dishonor ? ` · actes contre des proies sans défense : ${s.dishonor}` : ""}</p>
+      {onIntakeCommand && !s?.capture && !s?.intrusion && !s?.arena && <div className={styles.foundation}>
+        <p><strong>Caissons des mondes Réserve</strong> · Traque un Cryostalker sur Nivalis-K, ramène-le vivant puis choisis son admission en stase.</p>
+        <button type="button" data-reserve-intake-start-v1="origin"
+          disabled={disabled || !captiveAvailableV218("cryostalker", ctx) || Boolean(s?.captureIntakeV1?.active || s?.captureIntakeV1?.pending || intake?.issue)}
+          title={!captiveAvailableV218("cryostalker", ctx) ? "Chasse d’abord sur Nivalis-K." : undefined}
+          onClick={() => send({ type: "capture-start", captive: "cryostalker", intakeRules: "reserve-v1" })}>
+          Traquer pour la stase · Cryostalker
+        </button>
+        {s?.captureIntakeV1?.pending && <p>Une prise attend encore son admission. Elle reste à bord pendant cette attente.</p>}
+      </div>}
+      {onIntakeCommand && <ReserveHuntIntakePanelV1 intake={intake} blocked={disabled} onAdmit={admit} />}
+      {onIntakeCommand && !s?.capture && !s?.intrusion && !s?.arena && <p>Captures pour la réserve du clan de la Roche-Voilée :</p>}
       {!s?.capture && !s?.intrusion && !s?.arena && <div className={styles.paths}>
         {(Object.keys(RESERVE_CAPTIVES_V213) as CaptiveIdV213[]).map(id => <button key={id} type="button" disabled={disabled || !captiveAvailableV218(id, ctx)} title={captiveAvailableV218(id, ctx) ? undefined : "Chasse d’abord sur " + RESERVE_CAPTIVES_V213[id].origin} onClick={() => send({ type: "capture-start", captive: id })}>
           <strong>Capturer · {RESERVE_CAPTIVES_V213[id].hunt.target}</strong><small>{RESERVE_CAPTIVES_V213[id].origin}</small><span>{RESERVE_CAPTIVES_V213[id].hunt.rule}</span></button>)}
@@ -62,8 +108,15 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
       {Object.entries(HUNT_CAPTIVES_V221).some(([m]) => huntCapturesLeftV221(s, ctx, m) > 0) && <div className={styles.foundation} data-hunt-captures-v221>
         <p>Pistes de capture repérées pendant tes chasses planétaires. Il faut encore jouer la traque et ramener la proie vivante :</p>
         {Object.entries(HUNT_CAPTIVES_V221).filter(([m]) => huntCapturesLeftV221(s, ctx, m) > 0).map(([m, id]) =>
-          <button key={m} type="button" disabled={disabled || !!s?.capture || !!s?.intrusion || !!s?.arena} onClick={() => send({ type: "hunt-capture", missionId: m })}>
-            Traquer au filet · {RESERVE_CAPTIVES_V213[id].hunt.target} ({RESERVE_CAPTIVES_V213[id].origin} · {huntCapturesLeftV221(s, ctx, m)})</button>)}
+          <div key={m} className={styles.paths}>
+            <button type="button" disabled={disabled || !!s?.capture || !!s?.intrusion || !!s?.arena} onClick={() => send({ type: "hunt-capture", missionId: m })}>
+              Traquer au filet · {RESERVE_CAPTIVES_V213[id].hunt.target} ({RESERVE_CAPTIVES_V213[id].origin} · {huntCapturesLeftV221(s, ctx, m)}){onIntakeCommand && m === "ice-cryostalker" ? " · Roche-Voilée" : ""}</button>
+            {onIntakeCommand && m === "ice-cryostalker" && <button type="button" data-reserve-intake-start-v1="mission"
+              disabled={disabled || !!s?.capture || !!s?.intrusion || !!s?.arena || Boolean(s?.captureIntakeV1?.active || s?.captureIntakeV1?.pending || intake?.issue)}
+              onClick={() => send({ type: "hunt-capture", missionId: m, intakeRules: "reserve-v1" })}>
+              Traquer pour la stase · Cryostalker · piste de chasse
+            </button>}
+          </div>)}
       </div>}
       {s?.capture && duel(RESERVE_CAPTIVES_V213[s.capture.captive].hunt, s.capture.view, "capture")}
       {!!s?.hold.length && <div className={styles.foundation}>{s.hold.map((id, i) => <button key={id + i} type="button" disabled={disabled}
@@ -100,5 +153,12 @@ export default function EndgamePanelV213({ state, ctx, disabled, onCommand }: {
       </div>}
     </>}
     {message && <p role="status">{message}</p>}
+    {pendingWrite && <div className={styles.foundation} role="alert" data-reserve-write-pending={pendingWrite.kind}>
+      <p>Le dernier geste attend sa confirmation. Les autres actions restent suspendues jusqu’à sa reprise.</p>
+      <button ref={retryButton} type="button" disabled={externalDisabled} data-reserve-write-retry
+        onClick={() => { const pending = pendingWriteRef.current; if (pending) dispatch(pending, true); }}>
+        Réessayer l’enregistrement
+      </button>
+    </div>}
   </section>;
 }

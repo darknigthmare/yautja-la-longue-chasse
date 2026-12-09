@@ -69,7 +69,7 @@ function HomeworldRegionArt({ name }: { name: string }) {
 
 /** The dossier presents receipts and delegates each playable rite to its campaign owner. */
 export default function ClanChroniclePanel({
-  save, onClose, onGameReserveV66, onReserveCommand, reserveSurveyPanel, clanLeaderPanel, endgamePanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand, onMaskCeremony,
+  save, onClose, onGameReserveV66, onReserveCommand, reserveSurveyPanel, clanLeaderPanel, endgamePanel, navigationLocked = false, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand, onMaskCeremony,
 }: {
   save: SaveGame;
   onClose: () => void;
@@ -80,6 +80,8 @@ export default function ClanChroniclePanel({
   clanLeaderPanel?: ReactNode;
   /** V213 : réserve, Warlord, Adjudicator, Philosopher. */
   endgamePanel?: ReactNode;
+  /** Keep a pending source command mounted until its writer confirms it. */
+  navigationLocked?: boolean;
   onOpenCradle?: () => void;
   onPassageCommand?: (command: PassageCommand) => PassageResponse;
   onMentoringCommand?: (command: MentoringCommand) => MentoringResponse;
@@ -109,12 +111,13 @@ export default function ClanChroniclePanel({
   return <section className={styles.panel} aria-labelledby="chronicle-title" data-clan-chronicle="design-v37" data-chronicle-write-policy="read-only">
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>LA LONGUE CHASSE · DOSSIER V37</p><h2 id="chronicle-title">De la nurserie aux étoiles</h2></div>
-      <button type="button" onClick={onClose}>Retour</button>
+      <button type="button" disabled={navigationLocked} onClick={() => { if (!navigationLocked) onClose(); }}>Retour</button>
     </header>
     <p className={styles.notice}><strong>{save.prologue ? "Nurserie, formation, sorties accompagnées, petite Fosse et Premières Pistes jouables ; les rites de chasse autonome restent à construire." : "Nouveau parcours de jeunesse, indépendant de votre campagne adulte."}</strong> Ce dossier rassemble les règles, fiches et images récupérées. La rubrique Mondes et réserves permet aussi de lancer ou reprendre une expédition adulte de Vharuun, d’Avar’Kesh, de Khar-Duun ou d’Iskhel après sauvegarde. Les preuves affichées ne sont acquises que par les séquences réellement achevées.</p>
     <nav aria-label="Rubriques du dossier" className={styles.tabs}>
-      {([["journey", "Parcours et rites"], ["worlds", "Mondes et réserves"], ["humans", "100 proies · fiches de conception"], ["companions", "Compagnons · registre"]] as const).map(([id, label]) => <button type="button" key={id} aria-pressed={section === id} onClick={() => setSection(id)}>{label}</button>)}
+      {([["journey", "Parcours et rites"], ["worlds", "Mondes et réserves"], ["humans", "100 proies · fiches de conception"], ["companions", "Compagnons · registre"]] as const).map(([id, label]) => <button type="button" key={id} aria-pressed={section === id} disabled={navigationLocked} onClick={() => { if (!navigationLocked) setSection(id); }}>{label}</button>)}
     </nav>
+    {navigationLocked && <p className={styles.notice} role="status" data-reserve-capture-navigation-locked>Une capture attend son enregistrement. Les rubriques restent ouvertes sur ce geste ; utilise « Réessayer l’enregistrement » ci-dessous.</p>}
 
     {section === "companions" && <><CompanionCataloguePanel /><HuntingHoundsPanelV147 hounds={save.houndsV147} /></>}
 
@@ -286,10 +289,10 @@ export default function ClanChroniclePanel({
         <p className={styles.eyebrow}>COMMANDE ORBITALE · GESTION ELITE</p>
         <h3>Préparer une chasse de réserve</h3>
         <p>Choisis les occupants de tes caissons de stase, ton escouade et ton équipement. Prépare leur déploiement, puis rapporte les survivants au vaisseau.</p>
-        <button type="button" onClick={onReserveCommand}>{save.reserveHuntV1?.active ? "Reprendre la chasse et son manifeste" : "Ouvrir la console des réserves"}</button>
+        <button type="button" disabled={navigationLocked} onClick={() => { if (!navigationLocked) onReserveCommand(); }}>{save.reserveHuntV1?.active ? "Reprendre la chasse et son manifeste" : "Ouvrir la console des réserves"}</button>
       </article>}
       {reserveSurveyPanel}
-      <GameReserveEntryV66 save={save} onOpen={onGameReserveV66} />
+      <div inert={navigationLocked}><GameReserveEntryV66 save={save} onOpen={onGameReserveV66} /></div>
       <h3 className={styles.subheading}>Homeworld · cinq familles confirmées</h3>
       <p>Chaque famille prévoit une zone de chasse, un mini-hub tribal habité et un territoire Élite séparé. Tous les territoires Élite demandent le rang Élite.</p>
       <div className={styles.cards}>{regions.map(([name, rank, description]) => <article key={name} tabIndex={0}><HomeworldRegionArt name={name} /><span className={styles.badge}>{rank} · normal et tribal</span><h4>{name}</h4><p>{description}</p></article>)}</div>

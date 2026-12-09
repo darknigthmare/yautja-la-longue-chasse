@@ -1,6 +1,7 @@
 import { MISSIONS } from "../data";
 import type { SaveGame } from "../types";
-import { actEndgameV213, endgameEncounterViewV213, normalizeEndgameV213, type EndgameContextV213, type EndgameV213 } from "./endgameV213";
+import { actEndgameV213, consumeEndgameCaptureIntakeV1, endgameEncounterViewV213, normalizeEndgameV213, type EndgameContextV213, type EndgameV213 } from "./endgameV213";
+import { readEndgameCaptureReserveCommandV1 } from "./endgameCaptureIntakeV1";
 import type { RecordInfractionInputV147 } from "./honorTribunalV147";
 import { inspectLongMemory } from "./longMemoryR2M055";
 import { inspectSuccessorTrial } from "./successorTrialR2M054";
@@ -27,6 +28,33 @@ export function endgameContextFromSaveV213(current: SaveGame): EndgameContextV21
 export function keepsEndgameConductV213(previous: EndgameV213 | null | undefined, requested: EndgameV213 | null | undefined): boolean {
   if (!previous || !Number.isSafeInteger(previous.dishonor) || previous.dishonor <= 0) return true;
   return !!requested && requested.owner === previous.owner && Number.isSafeInteger(requested.dishonor) && requested.dishonor >= previous.dishonor;
+}
+
+/** Writer boundary for opted-in captures. The source gesture is replayed with
+ * the previous campaign's real access and mission context; the entire Endgame
+ * result must match. Reserve checks the other half of an admission transaction. */
+export function endgameCaptureIntakeSuccessorV1(previousSave: SaveGame, nextSave: SaveGame): boolean {
+  const hasBefore = previousSave.endgameV213?.captureIntakeV1 !== undefined;
+  const hasAfter = nextSave.endgameV213?.captureIntakeV1 !== undefined;
+  if (!hasBefore && !hasAfter) return true;
+  if (previousSave.createdAt !== nextSave.createdAt || !hasAfter) return false;
+  const before = normalizeEndgameV213(previousSave.endgameV213, previousSave.createdAt);
+  const after = normalizeEndgameV213(nextSave.endgameV213, nextSave.createdAt);
+  if (previousSave.endgameV213 != null && !before || !after?.captureIntakeV1) return false;
+  const oldLedger = before?.captureIntakeV1, ledger = after.captureIntakeV1;
+  const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
+  if (same(oldLedger, ledger)) return !oldLedger?.active || same(before?.capture, after.capture);
+  if (ledger.revision !== (oldLedger?.revision ?? 0) + 1 || ledger.lastCommand.expectedRevision !== (oldLedger?.revision ?? 0)) return false;
+  const command = ledger.lastCommand;
+  if (command.type === "source") {
+    const expected = actEndgameV213(before, command.command, endgameContextFromSaveV213(previousSave));
+    return expected.ok && same(normalizeEndgameV213(expected.state, previousSave.createdAt), after);
+  }
+  if (!before) return false;
+  const reserveCommand = readEndgameCaptureReserveCommandV1(nextSave.reserveHuntV1?.lastCommand);
+  if (!reserveCommand || !same(reserveCommand, command.reserveCommand)) return false;
+  const expected = consumeEndgameCaptureIntakeV1(before, command.captureId, command.expectedRevision, command.reserveCommand);
+  return !!expected && same(normalizeEndgameV213(expected, previousSave.createdAt), after);
 }
 
 /** Only this newly played arena killing supplies a mask record. A historic

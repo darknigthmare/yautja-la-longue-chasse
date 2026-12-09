@@ -88,6 +88,7 @@ import { isHomeworldContractsV68 } from "./systems/homeworldContractsV68";
 import { normalizeGameReserveV66, gameReserveV66Supported } from "./systems/gameReserveV66";
 import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserveSurvey";
 import { normalizeReserveHuntV1, reserveHuntSuccessor } from "./systems/reserveHuntV1";
+import { reserveHuntIntakeFutureVersionV1, reserveHuntIntakeHasProofV1, reserveHuntIntakeSaveValidV1 } from "./systems/reserveHuntIntakeV1";
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159, spacePersonalShipV159 } from "./systems/spaceRoutesV159";
@@ -133,7 +134,7 @@ import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipA
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
 import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
 import { normalizeEndgameV213 } from "./systems/endgameV213";
-import { endgameArenaInfractionV213, keepsEndgameConductV213 } from "./systems/endgameCampaignV213";
+import { endgameArenaInfractionV213, endgameCaptureIntakeSuccessorV1, keepsEndgameConductV213 } from "./systems/endgameCampaignV213";
 import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
 import { normalizeHuntsCampaignV242 } from "./systems/homeworldHuntsV242";
 import { normalizeHuntContentCampaignV243 } from "./systems/homeworldHuntDiscoveryV243";
@@ -1728,6 +1729,8 @@ export interface SaveImportParseResult {
   protectedSupportFacilitiesV2?: true;
   /** A corrupt supply ledger cannot be replaced with a legacy full-stock backup. */
   protectedFieldSupplyV3?: true;
+  /** Source capture consumption must not rewind to a pre-admission backup. */
+  protectedReserveCaptureIntakeV1?: true;
 }
 
 export type SaveLoadFailure =
@@ -1827,6 +1830,11 @@ export function reconcileSaveWrite(
 }
 
 function inspectSavePayload(value: unknown): SaveImportParseResult {
+  const result = inspectSavePayloadContent(value);
+  return !result.save && reserveHuntIntakeHasProofV1(value) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
+}
+
+function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (!isRecord(value)) return { save: null, failure: "invalid-save" };
   if (value.version !== undefined &&
       (!Number.isInteger(value.version) || Number(value.version) < 0)) {
@@ -2298,6 +2306,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (isRecord(value.lastLooks) && Number(value.lastLooks.version) > 1) return { save: null, failure: "future-version" };
   if (value.lastLooks !== undefined && !isLastLooksLedger(value.lastLooks)) return { save: null, failure: "invalid-save" };
   if (isRecord(value.reserveHuntV1) && Number(value.reserveHuntV1.version) > 1) return { save: null, failure: "future-version" };
+  if (reserveHuntIntakeFutureVersionV1(value)) return { save: null, failure: "future-version" };
+  if (!reserveHuntIntakeSaveValidV1(value)) return { save: null, failure: "invalid-save" };
   if (value.reserveHuntV1 != null && !normalizeReserveHuntV1(value.reserveHuntV1, campaignOwner)) {
     return { save: null, failure: "invalid-save" };
   }
@@ -2509,7 +2519,8 @@ export function loadSaveWithStatus(
   // Falling back to an older backup on a downgraded client could silently roll
   // back a valid future campaign. Keep both files untouched instead.
   if (primary?.failure === "future-version") return fresh("future-version");
-  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3) return fresh("invalid-save");
+  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3 ||
+      primary?.protectedReserveCaptureIntakeV1) return fresh("invalid-save");
   try {
     const backup = storage.getItem(saveBackupKey(key));
     const recovered = backup === null ? null : parseSaveImport(backup).save;
@@ -2547,7 +2558,8 @@ function persistCampaign(
   const requested: SaveGame = {
     // Keep an invalid reserve reviewable in the refused result. Normalizing it
     // would either throw or erase stock before the caller can inspect the issue.
-    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ? save : normalizeSave(save))),
+    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ||
+      validated.protectedReserveCaptureIntakeV1 ? save : normalizeSave(save))),
     updatedAt: new Date().toISOString(),
   };
   const failed = (failure: SaveWriteFailure, retryable = requested): SaveWriteResult =>
@@ -2570,7 +2582,8 @@ function persistCampaign(
       const parsed = parseSaveImport(previousSerialized);
       previous = parsed.save;
       if (!replaceExisting && !previous) {
-        if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 || parsed.protectedFieldSupplyV3) return failed("protected-save");
+        if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 ||
+            parsed.protectedFieldSupplyV3 || parsed.protectedReserveCaptureIntakeV1) return failed("protected-save");
         const recovered = loadSaveWithStatus(storage, key);
         if (recovered.source !== "backup" || recovered.save.createdAt !== requested.createdAt) {
           return failed("protected-save");
@@ -2692,6 +2705,7 @@ function persistCampaign(
       if (!keepsEndgameConductV213(previous.endgameV213, requested.endgameV213)) {
         return failed("save-conflict", previous);
       }
+      if (!endgameCaptureIntakeSuccessorV1(previous, requested)) return failed("save-conflict", previous);
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
         const access = hull && earthOkavangoAccessV171(previous, hull.shipId);
