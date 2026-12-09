@@ -369,6 +369,8 @@ jobs:
             app/game/systems/reserveHuntControlsV3.ts \
             app/game/systems/reserveHuntRescueV1.ts \
             tests/reserve-hunt-renderer-v2.test.mjs \
+            tests/reserve-hunt-routing-v1.test.mjs \
+            tests/save-social-reconciliation.test.mjs \
             tests/reserve-hunt-medical-v1.test.mjs \
             tests/reserve-hunt-habitat-worlds-v1.test.mjs \
             tests/reserve-hunt-habitat-v1.test.mjs \

@@ -4,14 +4,34 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build, transform } from "esbuild";
 import ts from "typescript";
+import { reserveIntakeCampaignV1 } from "./helpers/reserve-intake-campaign-v1.mjs";
+
+const intakeModuleFiles = [
+  "app/game/systems/clanLeaderV212.ts", "app/game/systems/queenDescent.ts",
+  "app/game/systems/reserveHuntV1.ts", "app/game/systems/endgameV213.ts",
+  "app/game/systems/endgameCampaignV213.ts", "app/game/systems/earthFieldHunts.ts",
+  "app/game/systems/reserveHuntSimulationV1.ts", "app/game/systems/reserveHuntWorldsV2.ts",
+  "app/game/systems/shipAcquisitionV89.ts", "app/game/systems/shipReceiptV161.ts",
+];
 
 const bundled = await build({
-  stdin: { contents: 'export * from "./app/game/save"; export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1";',
+  stdin: { contents: [
+    'export * from "./app/game/save"; export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1";',
+    ...intakeModuleFiles.map((file, index) => `export * as intakeModule${index} from "./${file}";`),
+  ].join("\n"),
     resolveDir: fileURLToPath(new URL("../", import.meta.url)), loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
 });
 const api = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString("base64")}`);
 const { defaultSave, writeSaveWithStatus, replaceSaveWithStatus, reconcileSaveWrite, loadSaveWithStatus } = api;
+// Reuse the played campaign helper with the same bundled writer instance, so
+// its private observation and reconciliation receipts stay authoritative.
+const intakeSource = { load(file) {
+  if (file === "app/game/save.ts") return api;
+  const index = intakeModuleFiles.indexOf(file);
+  assert.notEqual(index, -1, "the played fixture imports a declared production module: " + file);
+  return api[`intakeModule${index}`];
+} };
 const key = "social-reconciliation";
 const owner = "2026-09-08T12:00:00.000Z";
 
@@ -163,29 +183,45 @@ test("caller mutation or a fabricated result cannot change the private attempted
 // model above is not a copy of the component's retry or acknowledgement logic.
 const client = await readFile(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const clientTree = ts.createSourceFile("GameClient.tsx", client, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-function declarationInitializer(name) {
-  let initializer;
+function clientDeclaration(name) {
+  let declaration;
   function visit(node) {
-    if (ts.isVariableDeclaration(node) && node.name.getText(clientTree) === name) initializer = node.initializer;
+    if (ts.isVariableDeclaration(node) && (node.name.getText(clientTree) === name ||
+        ts.isArrayBindingPattern(node.name) && node.name.elements.some(element =>
+          ts.isBindingElement(element) && element.name.getText(clientTree) === name))) declaration = node;
     ts.forEachChild(node, visit);
   }
   visit(clientTree);
-  assert.ok(initializer, "GameClient declaration remains available for integration testing: " + name);
-  return initializer;
+  assert.ok(declaration?.initializer, "GameClient declaration remains available for integration testing: " + name);
+  return declaration;
 }
+const declarationInitializer = name => clientDeclaration(name).initializer;
 const pendingInitializer = declarationInitializer("pendingSocialWriteRef");
+const capturePendingInitializer = declarationInitializer("reserveCapturePendingUpdateRefV1");
+const captureStateDeclaration = clientDeclaration("reserveCaptureWritePendingV1");
+const captureTrackerInitializer = declarationInitializer("trackReserveCaptureWriteV1");
+const captureChangeFunction = clientTree.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "reserveIntakeStateChangedV1");
+assert.ok(captureChangeFunction, "Execute the real capture-ledger change detector");
 const callbackInitializer = declarationInitializer("persistSocialProgress");
 assert.ok(ts.isCallExpression(callbackInitializer) && callbackInitializer.arguments.length > 0, "Execute the actual useCallback implementation");
 const socialCallback = callbackInitializer.arguments[0];
 assert.ok(ts.isArrowFunction(socialCallback) || ts.isFunctionExpression(socialCallback), "Social persistence callback is executable");
 const harnessSource = `
+${captureChangeFunction.getText(clientTree)}
 export function mount(initial, api, storage, key) {
   const saveRef = { current: initial };
   const { confirmedMainlineYearV1 } = api;
   const sessionAliveRef = { current: true };
   let rendered = initial, failure = null, toast = "";
+  let renderedCapturePending;
   const useRef = current => ({ current });
   const useCallback = callback => callback;
+  const useState = initialValue => {
+    renderedCapturePending = initialValue;
+    return [initialValue, next => {
+      renderedCapturePending = typeof next === "function" ? next(renderedCapturePending) : next;
+    }];
+  };
   const pendingTrophyCommitRef = { current: null };
   const pendingTerminalRunRef = { current: null };
   const activeHuntSessionRef = { current: null };
@@ -198,6 +234,9 @@ export function mount(initial, api, storage, key) {
   const writeSaveWithStatus = next => api.writeSaveWithStatus(next, storage, key);
   const reconcileSaveWrite = (attempt, owner) => api.reconcileSaveWrite(attempt, owner, storage, key);
   const pendingSocialWriteRef = ${pendingInitializer.getText(clientTree)};
+  const reserveCapturePendingUpdateRefV1 = ${capturePendingInitializer.getText(clientTree)};
+  const ${captureStateDeclaration.name.getText(clientTree)} = ${captureStateDeclaration.initializer.getText(clientTree)};
+  const trackReserveCaptureWriteV1 = ${captureTrackerInitializer.getText(clientTree)};
   const persistSocialProgress = ${socialCallback.getText(clientTree)};
   return {
     act: persistSocialProgress,
@@ -206,6 +245,9 @@ export function mount(initial, api, storage, key) {
     get pendingTrophy() { return pendingTrophyCommitRef.current; },
     get save() { return saveRef.current; }, get rendered() { return rendered; },
     get failure() { return failure; }, get toast() { return toast; },
+    get captureWritePending() { return renderedCapturePending; },
+    get capturePendingUpdate() { return reserveCapturePendingUpdateRefV1.current; },
+    get pendingSocialWrite() { return pendingSocialWriteRef.current; },
     replaceLocal(next) { saveRef.current = next; rendered = next; },
   };
 }`;
@@ -323,3 +365,65 @@ test("GameClient refuses social writes while preserving a pending trophy receipt
   assert.equal(component.act({ homeworld: scenario.next.homeworld }), true);
   assert.deepEqual(component.save.homeworld.evidenceIds, ["suspect-trophy"]);
 });
+
+for (const fault of ["quota", "readback"]) {
+  test(`GameClient preserves the played capture and admission lock through ${fault} failure and exact retry`, () => {
+    const c = reserveIntakeCampaignV1(intakeSource, { key: "social-capture-" + fault });
+    c.startCapture(); c.captureToDecision();
+    const captureId = c.game.save.endgameV213.captureIntakeV1.active.captureId;
+    const component = mount(c.game.save, api, c.game.storage, c.game.key);
+    const primaryWrites = () => c.game.storage.writes.filter(write => write.key === c.game.key).length;
+    assert.equal(component.captureWritePending, false);
+
+    for (const stage of ["capture", "admission"]) {
+      c.game.save = component.save;
+      const proposal = stage === "capture" ? c.sourceProposal({ type: "capture", action: "spare" }) : c.admissionProposal();
+      const update = stage === "capture" ? { endgameV213: proposal.candidate.endgameV213 }
+        : c.domain.runReserveHuntCommand(c.game.save, proposal.command).update;
+      assert(update, "the played reducer supplies the exact update");
+      const before = JSON.stringify(component.save), writes = primaryWrites();
+      c.game.storage.failPrimary = fault === "quota";
+      c.game.storage.failNextReadback = fault === "readback";
+      assert.equal(component.act(update), false);
+      assert.equal(component.failure, "write-failed");
+      assert.equal(component.captureWritePending, true, "the real parent state locks navigation");
+      assert.equal(JSON.stringify(component.save), before, "unconfirmed progression is not rendered as completed");
+      const pendingUpdate = component.capturePendingUpdate, receipt = component.pendingSocialWrite;
+      assert(pendingUpdate); assert(receipt);
+      assert.equal(pendingUpdate, receipt.updateSerialized, "navigation and writer retain the same exact proposal");
+      const primary = c.game.storage.getItem(c.game.key), writesBeforeOtherAction = primaryWrites();
+      assert.equal(component.act({ homeworld: { ...component.save.homeworld, visitedDistrictIds: ["port"] } }), false);
+      assert.equal(c.game.storage.getItem(c.game.key), primary);
+      assert.equal(primaryWrites(), writesBeforeOtherAction);
+      assert.equal(component.pendingSocialWrite, receipt, "another action cannot consume the uncertain receipt");
+      assert.equal(component.captureWritePending, true);
+
+      if (fault === "quota") {
+        assert.equal(component.act(structuredClone(update)), false, "the same storage error may occur twice");
+        assert.equal(component.failure, "write-failed");
+        assert.equal(component.captureWritePending, true, "an identical error code cannot release the parent lock");
+        assert.equal(component.capturePendingUpdate, pendingUpdate);
+        c.game.storage.failPrimary = false;
+      }
+      assert.equal(component.act(structuredClone(update)), true);
+      assert.equal(primaryWrites(), writes + 1, "one primary write is sufficient for the played action");
+      assert.equal(component.failure, null);
+      assert.equal(component.captureWritePending, false);
+      assert.equal(component.capturePendingUpdate, null);
+      assert.equal(component.pendingSocialWrite, null);
+      assert.deepEqual(component.save.endgameV213, proposal.candidate.endgameV213);
+      assert.deepEqual(component.rendered, component.save);
+      if (stage === "capture") {
+        assert.equal(component.save.endgameV213.captureIntakeV1.pending.captureId, captureId);
+        assert.equal(component.save.reserveHuntV1?.captives.length ?? 0, 0);
+      } else {
+        assert.equal(component.save.endgameV213.captureIntakeV1.pending, null);
+        assert.equal(component.save.reserveHuntV1.captives.length, 1);
+        assert.equal(component.save.reserveHuntV1.captives[0].id, captureId);
+      }
+    }
+    assert.equal(component.act({ homeworld: { ...component.save.homeworld, visitedDistrictIds: ["port"] } }), true,
+      "confirmed admission releases the ordinary social actions");
+    assert.deepEqual(c.restored(), component.save);
+  });
+}

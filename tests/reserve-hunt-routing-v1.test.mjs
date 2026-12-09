@@ -30,6 +30,11 @@ function callback(name, environment) {
   return actualFunction(declaration.initializer.arguments[0], environment);
 }
 
+function captureWriteRef() {
+  const declaration = nodeWhere(node => ts.isVariableDeclaration(node) && node.name.getText(tree) === 'reserveCapturePendingUpdateRefV1');
+  return actualFunction(declaration.initializer, { useRef: current => ({ current }) });
+}
+
 function effectWith(fragment, environment) {
   const call = nodeWhere(node => ts.isCallExpression(node) && node.expression.getText(tree) === 'useEffect' &&
     node.arguments[0]?.getText(tree).includes(fragment));
@@ -44,6 +49,7 @@ for (const phase of ['insertion', 'hunt', 'extraction', 'returned', 'incapacitat
     const current = { reserveHuntV1: { active: { phase } }, planetArrival: { status: 'complete' } };
     const before = JSON.stringify(current);
     const environment = { screen: 'reserve-command', badlandsNativePlayingV1: false,
+      reserveCapturePendingUpdateRefV1: captureWriteRef(),
       saveRef: { current }, setScreen: value => screens.push(value), setToast() {} };
 
     assert.equal(callback('mountArrivalHunt', environment)({}, {}), false);
@@ -94,6 +100,23 @@ for (const phase of ['insertion', 'hunt', 'extraction', 'returned', 'incapacitat
     assert.deepEqual(events, ['scheduled', 'scheduled'], 'l’archivage ne relance pas ensuite la vieille arrivée');
   });
 }
+
+test('navigation réelle : une capture attend sa confirmation avant tout changement de lieu', () => {
+  const screens = [], notices = [], current = {}, pending = captureWriteRef();
+  assert.equal(pending.current, null, 'the real ref initializer starts without a navigation lock');
+  pending.current = 'exact pending capture update';
+  const environment = {
+    screen: 'clan-chronicle', saveRef: { current }, reserveCapturePendingUpdateRefV1: pending,
+    setScreen: value => screens.push(value), setToast: value => notices.push(value),
+  };
+  const go = callback('go', environment);
+  for (const destination of ['deck', 'title', 'reserve-command']) go(destination);
+  assert.deepEqual(screens, [], 'none of the requested destinations unmounts the pending command');
+  assert.equal(notices.length, 3);
+  for (const notice of notices) assert.match(notice, /Confirme l’enregistrement de la capture/);
+  assert.equal(pending.current, 'exact pending capture update', 'navigation cannot consume the proposal');
+  assert.deepEqual(current, {}, 'routing does not manufacture capture proof or modify the campaign');
+});
 
 for (const kind of ['legacy', 'hybrid', 'planning']) {
   test(`rendu de campagne réel : ${kind} sélectionne son moteur et conserve les ports de sortie`, () => {
