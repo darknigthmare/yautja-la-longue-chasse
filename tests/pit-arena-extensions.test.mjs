@@ -8,7 +8,11 @@ const api = await import("data:text/javascript;base64," + Buffer.from(compilatio
 test("explicit reviewed duel IDs extend, but never replace, the eight historical arenas", () => {
   assert.equal(api.PIT_FIRST_EDITION_ARENA_IDS.length, 8);
   const enabledExtensions = api.PIT_ARENA_PRODUCTION_MANIFEST.stages.filter(stage => stage.runtimeEnabled && stage.runtimeExtension);
-  assert.equal(api.PIT_EXTENSION_ARENA_IDS.length, enabledExtensions.length);
+  const panoramaId = 'arena-badlands-amber-cave';
+  assert.deepEqual([...api.PIT_EXTENSION_ARENA_IDS].sort(), [
+    ...enabledExtensions.map(stage => stage.runtimeExtension.arenaId), panoramaId,
+  ].sort());
+  assert.equal(new Set(api.PIT_EXTENSION_ARENA_IDS).size, api.PIT_EXTENSION_ARENA_IDS.length);
   assert.deepEqual(api.PIT_ARENA_IDS, [...api.PIT_FIRST_EDITION_ARENA_IDS, ...api.PIT_EXTENSION_ARENA_IDS, ...api.PIT_DLC_STAGE_IDS]);
   assert.deepEqual(api.PIT_ARENA_IDS.slice(0, 8), api.PIT_FIRST_EDITION_ARENA_IDS);
   for (const id of api.PIT_EXTENSION_ARENA_IDS) {

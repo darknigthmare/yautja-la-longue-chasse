@@ -14,6 +14,21 @@ const preyInputs = [
   "dlc/prey-2022/runtime", "dlc/prey-2022/v0.6.0/src",
   "dlc/prey-2022/v0.6.0/assets/icons", "dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html",
 ];
+// Badlands is installed by the Mausoleum adapter, outside archiveDlcCatalogue.
+// Keep only the preserved engine and the inputs read by its current HTML builder.
+export const BADLANDS_BUILD_INPUTS_20261209 = Object.freeze([
+  "dlc/predator-badlands/v0.1.0/src/badlands-data.js",
+  "dlc/predator-badlands/v0.2.0/src/data.js", "dlc/predator-badlands/v0.2.0/src/core.js",
+  "dlc/predator-badlands/v0.2.0/styles/badlands.css",
+  ...["build.py", "index.template.html", "sprites.css", "codex.css", "sprites.json", "sprites.webp",
+    "supplement.json", "supplement.webp", "new-sprites.json", "new-backdrops.json",
+    "expedition-data.js", "hunt-kit.js", "expedition.js", "codex-data.js", "field-renderer.js",
+    "roles.js", "browser.js", "backdrops", "sprite-sheets"].map(file => "dlc/predator-badlands/runtime/" + file),
+]);
+export const BADLANDS_PUBLIC_INPUTS_20261209 = Object.freeze([
+  "public/game/dlc/predator-badlands/index.html",
+  "public/game/badlands-codex-20261209/amber-cave.png",
+]);
 const git = (root, args) => execFileSync("git", args, { cwd: root, maxBuffer: 32 * 1024 * 1024 });
 const hash = (algorithm, bytes) => createHash(algorithm).update(bytes).digest("hex");
 const gitBlob = bytes => createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
@@ -33,20 +48,25 @@ export function planDlcBuildInputs(root = projectRoot) {
   const catalogue = JSON.parse(catalogueBytes);
   assert.ok(Array.isArray(catalogue) && catalogue.length > 0, "The active archive catalogue is required");
   const files = new Set([cataloguePath]);
+  function addTrackedFile(file) {
+    local(file);
+    const entry = tree.get(file);
+    assert.ok(entry && entry.type === "blob" && ["100644", "100755"].includes(entry.mode), "DLC input must be a regular tracked file: " + file);
+    assert.doesNotMatch(file, /\.(?:zip|7z|rar)$/i, "Historical distribution archives are not build inputs");
+    files.add(file);
+  }
   function add(target) {
     local(target);
     assert.ok(target.startsWith("dlc/"), "A local DLC input must stay within dlc/: " + target);
     const matches = [...tree.keys()].filter(file => file === target || file.startsWith(target + "/"));
     assert.ok(matches.length > 0, "Missing current DLC input: " + target);
-    for (const file of matches) {
-      local(file);
-      const entry = tree.get(file);
-      assert.ok(entry.type === "blob" && ["100644", "100755"].includes(entry.mode), "DLC input must be a regular tracked file: " + file);
-      assert.doesNotMatch(file, /\.(?:zip|7z|rar)$/i, "Historical distribution archives are not build inputs");
-      files.add(file);
-    }
+    for (const file of matches) addTrackedFile(file);
   }
   for (const input of preyInputs) add(input);
+  for (const input of BADLANDS_BUILD_INPUTS_20261209) add(input);
+  // The catalogue still cannot select arbitrary public paths. These two native
+  // delivery files are explicit, regular Git blobs verified like every DLC input.
+  for (const file of BADLANDS_PUBLIC_INPUTS_20261209) addTrackedFile(file);
   for (const pack of catalogue) {
     const rootPath = local(pack.sourceRoot);
     add(rootPath + "/" + local(pack.entry));

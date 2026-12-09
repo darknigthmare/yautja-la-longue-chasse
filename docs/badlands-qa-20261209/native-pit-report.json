@@ -1,0 +1,43 @@
+{
+  "report": {
+    "drawnPlanes": [
+      "P0",
+      "P4"
+    ],
+    "missingPaths": []
+  },
+  "requested": [
+    "/game/badlands-codex-20261209/amber-cave.png"
+  ],
+  "failed": [],
+  "groundY": 430,
+  "errors": [],
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "scope": "Production arena renderer only; no live React stage selection or fighter animation tested.",
+  "inspected": true,
+  "artisticOneToOneValidated": false,
+  "nativeModelTests": {
+    "command": "node --test tests/hunter-dread-inertia-v1.test.mjs tests/pit-badlands-amber-cave-v1.test.mjs tests/pit-arena-extensions.test.mjs",
+    "passed": 13,
+    "failed": 0
+  },
+  "legacyPhysicsTests": {
+    "command": "node --test --test-name-pattern='damped motion|posed strands' tests/hunter-dreads-v63.test.mjs",
+    "passed": 2,
+    "failed": 0
+  },
+  "typecheck": {
+    "scope": [
+      "app/game/hunterDreadsV63.ts",
+      "app/game/systems/pitBadlandsArenaV1.ts",
+      "app/game/pitArenaRendering.ts",
+      "app/game/systems/pitCharacterStages.ts"
+    ],
+    "passed": true,
+    "fullApplicationBuild": false
+  },
+  "visualNotes": "Crystal cave and contact surface visible. The foreground ground strip is enlarged; this remains a panorama adaptation, not six independently authored planes."
+}

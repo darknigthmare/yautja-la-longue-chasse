@@ -1,7 +1,8 @@
-"""Smoke-test the distributed player, its offline assets and hunter-specific save slots.
+"""Smoke-test all three campaigns, offline art and hunter/campaign save isolation.
 
 Run from any directory with Python, Playwright and its Chromium installed.
 CHROMIUM_PATH can point to an existing Chromium executable.
+Build runtime/build.py first so this exercises the current distributed HTML.
 """
 import os
 import shlex
@@ -17,6 +18,7 @@ from playwright.sync_api import sync_playwright
 REPO = Path(__file__).resolve().parents[4]
 PUBLIC = REPO / "public"
 PLAYER = Path("game/dlc/predator-badlands/index.html")
+CAMPAIGNS = ("weyland", "predator", "expedition")
 
 
 class StaticFiles(SimpleHTTPRequestHandler):
@@ -29,8 +31,7 @@ def test_player():
             TemporaryDirectory() as profile, sync_playwright() as playwright:
         Thread(target=server.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{server.server_port}/{PLAYER.as_posix()}"
-        first = "2026-11-01T00:00:00.000Z"
-        second = "2026-11-02T00:00:00.000Z"
+        owners = ("2026-11-01T00:00:00.000Z", "2026-11-02T00:00:00.000Z", None)
         errors, http_requests = [], []
 
         def open_browser():
@@ -52,8 +53,14 @@ def test_player():
             params = {"qa": "1"}
             if owner is not None:
                 params["owner"] = owner
+            # Keep one decoded atlas/render surface alive between cases while
+            # retaining the same browser profile and its real on-disk slots.
+            context = page.context
+            page.close()
+            page = context.new_page()
             assert page.goto(base + "?" + urlencode(params)).ok
             page.locator('body[data-runtime="ready"]').wait_for()
+            return page
 
         def snapshot(page):
             return page.evaluate("BADLANDS_DEBUG.snapshot()")
@@ -63,34 +70,62 @@ def test_player():
                 page = context.pages[0]
                 page.goto((PUBLIC / PLAYER).as_uri())
                 page.locator('body[data-runtime="ready"]').wait_for()
-                assert page.locator('[data-new]').count() == 2
+                for attribute in ("data-new", "data-resume"):
+                    available = page.locator(f'[{attribute}]').evaluate_all(
+                        "(buttons, attribute) => buttons.map(button => button.getAttribute(attribute))",
+                        attribute,
+                    )
+                    assert sorted(available) == sorted(CAMPAIGNS), available
                 assert not http_requests, "The offline player fetched a remote asset"
-                saved_depths = {}
-                for campaign in ("weyland", "predator"):
-                    load(page, first)
-                    page.locator(f'[data-new="{campaign}"]').click()
-                    page.locator("#confirm").click()
-                    initial_depth = snapshot(page)["player"]["depth"]
-                    page.keyboard.press("q")
-                    assert snapshot(page)["player"]["depth"] == (initial_depth + 1) % 4
-                    saved_depths[campaign] = snapshot(page)["player"]["depth"]
-                    page.locator("#save").click()
-                    assert snapshot(page)["campaign"] == campaign
+                saved = {}
+                for owner_index, owner in enumerate(owners):
+                    # A different hunter and the direct player must not discover
+                    # any of the campaigns already saved by another owner.
+                    if owner_index:
+                        for campaign in CAMPAIGNS:
+                            page = load(page, owner)
+                            page.locator(f'[data-resume="{campaign}"]').click()
+                            assert snapshot(page) is None, (owner, campaign)
+                            assert "Aucune sauvegarde valide" in page.locator("#storage").inner_text()
+                    for campaign_index, campaign in enumerate(CAMPAIGNS):
+                        page = load(page, owner)
+                        page.locator(f'[data-new="{campaign}"]').click()
+                        page.locator("#confirm").click()
+                        initial_depth = snapshot(page)["player"]["depth"]
+                        # Vary the marker across hunters and campaigns through
+                        # real controls, without writing the game state.
+                        steps = 1 + (campaign_index + owner_index) % 3
+                        for step in range(steps):
+                            page.keyboard.press("q")
+                            assert snapshot(page)["player"]["depth"] == (initial_depth + step + 1) % 4
+                        current = snapshot(page)
+                        assert current["campaign"] == campaign
+                        saved[(owner, campaign)] = {
+                            "scene": current["scene"], "depth": current["player"]["depth"],
+                        }
+                        page.locator("#save").click()
+                        assert "Sauvegarde manuelle" in page.locator("#storage").inner_text()
 
             # Opening the same browser profile again reads persisted on-disk storage.
             with open_browser() as context:
                 page = context.pages[0]
-                for outsider in (second, None):
-                    load(page, outsider)
-                    page.locator('[data-resume="weyland"]').click()
-                    assert snapshot(page) is None
-                for campaign in ("weyland", "predator"):
-                    load(page, first)
-                    page.locator(f'[data-resume="{campaign}"]').click()
-                    restored = snapshot(page)
-                    assert restored["campaign"] == campaign
-                    assert restored["player"]["depth"] == saved_depths[campaign]
+                for owner in owners:
+                    for campaign in CAMPAIGNS:
+                        page = load(page, owner)
+                        page.locator(f'[data-resume="{campaign}"]').click()
+                        restored = snapshot(page)
+                        assert restored is not None, (owner, campaign)
+                        assert restored["campaign"] == campaign
+                        assert restored["scene"] == saved[(owner, campaign)]["scene"]
+                        assert restored["player"]["depth"] == saved[(owner, campaign)]["depth"], (owner, campaign)
                 page.locator("#codex").click()
+                illustrations = page.locator("#codexPanel details").filter(has=page.locator("#artGrid"))
+                assert illustrations.count() == 1
+                assert not illustrations.evaluate("details => details.open"), "Illustrations must start collapsed"
+                assert page.locator("#artGrid").is_hidden()
+                illustrations.locator("summary").click()
+                assert illustrations.evaluate("details => details.open")
+                assert page.locator("#artGrid").is_visible()
                 assert page.evaluate("""() => {
                   const count = BADLANDS_PICTURES.reduce((n, sheet) => n + Object.keys(sheet.frames).length, 0);
                   const entries = [...document.querySelectorAll('#artGrid figure')];
@@ -109,4 +144,5 @@ def test_player():
 
 if __name__ == "__main__":
     test_player()
-    print("OK · jeu hors ligne, deux campagnes, sauvegardes sur disque, profils isolés et codex")
+    print("OK · jeu hors ligne, trois campagnes, neuf sauvegardes reprises sur disque, "
+          "profils/campagnes isolés et illustrations repliées puis ouvertes")

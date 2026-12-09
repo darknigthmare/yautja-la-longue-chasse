@@ -13,6 +13,7 @@ import { getPitRosterIcon } from "./pitRosterIcons";
 import { getPitCombatBitmapArtDefinition } from "./pitCombatBitmapArt";
 import { pitFightersRequiringPacksV147 } from "./systems/pitPersonalFighterV147";
 import { pitStageThumbnail } from "./PitDlcPackPanel";
+import { PIT_BADLANDS_AMBER_CAVE_V1 } from './systems/pitBadlandsArenaV1';
 import { getPitScreenArenaMetadata, PIT_STAGE_REFERENCE_WORKS } from "./systems/pitScreenArenas";
 import { getPitCharacterStageAssociation } from "./systems/pitCharacterStages";
 import { getPitLoreStage } from "./systems/pitLoreStages";
@@ -376,7 +377,7 @@ const PitSelectionFlow = forwardRef<PitSelectionFlowHandle, Props>(function PitS
       <section className={styles.stageShowcase} aria-label="Arène sélectionnée">
       <div className={styles.stageHeading}><div><span>STAGE SELECT</span><h3>{PIT_ARENAS[arenaId].name}</h3><p>{playerName} {eventOnly ? "· branche de parcours" : `VS ${PIT_FIGHTERS[opponentId].name}`}</p></div><span>{imposed ? "IMPOSÉ PAR LE PARCOURS" : `${PIT_ARENA_IDS.length} STAGES JOUABLES`}</span></div>
       {arenaAvailable ? <PitStagePreview key={arenaId + ":" + dlc.revision} arenaId={arenaId} reducedMotion={props.reducedMotion} highContrast={props.highContrast} onStatus={onPreviewStatus} onRetry={props.onStageRetry} /> : <div className={styles.dlcMissingStage} data-pit-stage-locked={arenaId}><PitDlcSilhouette stage /><p role="status">Ce stage nécessite son pack.</p></div>}
-      <p className={styles.stageDescription}>{PIT_ARENAS[arenaId].setting} · {pitDlcStageArtUrl(arenaId) ? "Panorama du secteur" : "Aperçu des plans P0–P5"}{props.reducedMotion ? " · mouvement réduit" : ""}.</p>
+      <p className={styles.stageDescription}>{PIT_ARENAS[arenaId].setting} · {arenaId === PIT_BADLANDS_AMBER_CAVE_V1.id ? "Aperçu du terrain" : pitDlcStageArtUrl(arenaId) ? "Panorama du secteur" : "Aperçu des plans P0–P5"}{props.reducedMotion ? " · mouvement réduit" : ""}.</p>
       {screenMetadata && <p className={styles.referenceNote} data-pit-screen-reference>{screenMetadata.workTitle} · Réinterprétation latérale 2D ; disposition de combat recomposée. La fidélité exacte à chaque plan de l’œuvre n’est pas certifiée.{loreStage?.sourceUrl && <> <a href={loreStage.sourceUrl} target="_blank" rel="noreferrer">Source du lieu</a></>}</p>}
       {loreStage?.kind === "original" && <p className={styles.referenceNote} data-pit-original-exhibition>Exposition originale du projet · Ce lieu ne constitue pas une origine ni un épisode canonique du personnage. {loreStage.sourceClaim}</p>}
       {characterStage && <p className={styles.referenceNote} data-pit-character-stage={characterStage.coverage} data-pit-stage-classification={characterStage.classification} data-pit-stage-source-status={characterStage.sourceStatus}>

@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-09",
+  "status": "generated-review-pending",
+  "sprites": [
+    {
+      "id": "folded_sword",
+      "label": "Épée de Dek repliée",
+      "path": "/game/badlands-codex-20261209/folded-sword.png",
+      "sourceIds": [
+        "weta-project",
+        "weta-weapons",
+        "hottoys-dek"
+      ],
+      "provenance": "adaptation",
+      "status": "generated-review-pending",
+      "width": 2172,
+      "height": 724,
+      "sha256": "3340c8552a108872c093d4dfcff78777f759cac3181f187fa6b838a0721134c5",
+      "bytes": 1782826,
+      "notes": "Reconstruction générée depuis la photo de fabrication fermée Wētā et son concept. Fidélité non validée humainement. La lame rouge est éteinte au repos.",
+      "isOfficialReference": false,
+      "fidelityValidated": false,
+      "generation": {
+        "mode": "builtin-imagegen",
+        "prompt": "Create ONE single isolated game equipment sprite of Dek's FOLDED sword from Predator: Badlands, faithful to the CLOSED PROP in the LOWER half of reference image 1. Reference image 2 clarifies the mechanical design; use only the closed/rest configuration. It is the same physical dark-metal curved sword folded backward at its round hinge into a compact waist-carry shape, NOT a new knife. Bone-beige ribbed organic grip points left; small red pommel jewel; horn-like bone guard with crescent opening; mottled dark gunmetal core with bright worn silver cutting bevels; bone vertebra-like inserts and tiny copper mechanism along the upper spine; the folded distal blade lies under and parallel to the proximal blade, with its point returning toward the grip and its open inset showing a small coil/mechanism. The distal hinge is at the far RIGHT. Match the photographed closed silhouette and the reference proportions carefully. Energy blade is OFF, no red glowing edge, no holder/holster, no character. Clean fully visible horizontal side profile, slightly painterly detailed realistic 2D game inventory cutout, crisp silhouette readable at small size, neutral soft studio lighting. Center ONE sword with generous transparent padding on all sides. Genuine alpha transparency, no background, no ground, no shadow plane, no border, no labels, no text, no watermark, no frame, no collage and no additional alternate views.",
+        "referenceKinds": [
+          "physical-prop-photo",
+          "concept"
+        ]
+      },
+      "inspection": {
+        "visuallyInspected": true,
+        "alphaZeroPixels": 966360,
+        "visibleBoundsAlphaAbove16": [
+          105,
+          117,
+          2059,
+          663
+        ],
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "humanArtReview": "pending",
+        "remainingReview": "Contrôler fidélité, détourage et lisibilité dans le rendu du jeu."
+      },
+      "runtime": {
+        "path": "sprite-sheets/folded_sword.webp",
+        "width": 1024,
+        "height": 341,
+        "bytes": 89888,
+        "sha256": "6f55bcbf6fc85721fb02dfc54e427b4f4659753b436d52e9cd146277628902ff",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "prime_serpent",
+      "label": "Serpent côtier vivant — création du jeu",
+      "path": "/game/badlands-codex-20261209/prime-serpent.png",
+      "sourceIds": [
+        "yard-film"
+      ],
+      "provenance": "original",
+      "status": "generated-review-pending",
+      "width": 2172,
+      "height": 724,
+      "sha256": "fc805d6f6e0ea6696c404d1060761f37778d7ad3095258945a9001511fe61aa3",
+      "bytes": 1237097,
+      "notes": "Espèce vivante inventée pour le jeu. Le squelette côtier inspire les proportions ; peau, tête, couleur et comportement ne sont pas canoniques.",
+      "isOfficialReference": false,
+      "fidelityValidated": false,
+      "generation": {
+        "mode": "builtin-imagegen",
+        "prompt": "Create ONE isolated living alien coastal serpent sprite for the video game Yautja The Long Hunt. This is an ORIGINAL NON-CANON creature reconstruction inspired ONLY by the elongated ribbed skeleton visible across the foreground of the supplied coastal reference, not a purported film creature. Design a plausible huge vertebrate serpent with a very long muscular body, small low crocodilian skull, bone-colored overlapping armored dorsal ridges, short repeated swept-back rib-like lateral spurs hugging its sides, dark slate olive scales with salt-worn beige highlights and subtle amber eyes. Continuous long tapering tail, no limbs, no wings, no mechanical parts. Its plausible live anatomy should echo the long spine and repeated ribs without showing bare exposed bones. Full body in a compact shallow S-shaped hunting pose, head facing LEFT toward the viewer slightly, tail curves behind to RIGHT; all body segments visually legible, never a circular knot. High-quality hand-painted realistic 2D RPG monster sprite, coherent anatomy, weathered alien skin, strong controlled silhouette and readable values. The reference background is NOT to be reproduced. ONE creature only on genuine transparent alpha background with generous padding; absolutely no beach, statues, landscape, floor, cast shadow plane, labels, words, watermark, UI, border, comparison sheet or extra creatures.",
+        "referenceKinds": [
+          "final-vfx-comparison"
+        ]
+      },
+      "inspection": {
+        "visuallyInspected": true,
+        "alphaZeroPixels": 1136055,
+        "visibleBoundsAlphaAbove16": [
+          63,
+          101,
+          2151,
+          670
+        ],
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "humanArtReview": "pending",
+        "remainingReview": "Contrôler fidélité, détourage et lisibilité dans le rendu du jeu."
+      },
+      "runtime": {
+        "path": "sprite-sheets/prime_serpent.webp",
+        "width": 1024,
+        "height": 341,
+        "bytes": 71298,
+        "sha256": "36c07772d0d97ecbb62d0acc7aff294fc8ffe7092ee17a970dafcb26a7fc66bb",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "prime_beetle",
+      "label": "Insecte cuirassé — adaptation de concept",
+      "path": "/game/badlands-codex-20261209/prime-beetle.png",
+      "sourceIds": [
+        "yard-creatures"
+      ],
+      "provenance": "adaptation",
+      "status": "generated-review-pending",
+      "width": 1361,
+      "height": 1156,
+      "sha256": "61f5dadc0a0ab446a7acfcd830b711d06da899656b147c3938b4b9326860499f",
+      "bytes": 1675327,
+      "notes": "Silhouette du concept The Yard observé. Anatomie finale du film et nom d’espèce non établis.",
+      "isOfficialReference": false,
+      "fidelityValidated": false,
+      "generation": {
+        "mode": "builtin-imagegen",
+        "prompt": "Create ONE isolated 2D game creature sprite using the alien insect in the supplied film-production CONCEPT as the anatomy and material reference. This is a concept-derived adaptation for a game, not a certified final-film reconstruction. Preserve the distinctive almost spherical dark slate armored carapace, broad cracked domed top, exposed cream and rust segmented underside, low cluster of tiny dark glossy eyes, overlapping black hooked mandible plates and several thin jointed insect legs. Match the squat tall shell-heavy proportions, especially the unusually high round armored back, rather than inventing a conventional Earth beetle. View the whole creature in a three-quarter side view facing LEFT, full feet and appendages visible. High-quality realistic hand-painted RPG monster sprite, crisp controlled edges and readable silhouette, subtle cool highlights on worn shell and warm underside, neutral studio lighting. Center ONE creature with 8 percent empty padding on every edge on a genuine transparent alpha background. No salt rocks or terrain, no floor or shadow plane, no concept board, no logos, no labels, no lettering, no credits, no watermark, no frame, no additional creatures.",
+        "referenceKinds": [
+          "concept"
+        ]
+      },
+      "inspection": {
+        "visuallyInspected": true,
+        "alphaZeroPixels": 921077,
+        "visibleBoundsAlphaAbove16": [
+          125,
+          88,
+          1235,
+          1084
+        ],
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "humanArtReview": "pending",
+        "remainingReview": "Contrôler fidélité, détourage et lisibilité dans le rendu du jeu."
+      },
+      "runtime": {
+        "path": "sprite-sheets/prime_beetle.webp",
+        "width": 1024,
+        "height": 870,
+        "bytes": 214600,
+        "sha256": "6d20c0db1f2718bd5cb61f437e4fe76c800048ef2ce1682c652192d8bd4761ce",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "prime_lizard",
+      "label": "Lézard à crêtes — adaptation de concept",
+      "path": "/game/badlands-codex-20261209/prime-lizard.png",
+      "sourceIds": [
+        "yard-creatures"
+      ],
+      "provenance": "adaptation",
+      "status": "generated-review-pending",
+      "width": 2172,
+      "height": 724,
+      "sha256": "e3e8d13a286e2091f3c659728c87d4450354b4d3a824c9c56074dabfa06dc684",
+      "bytes": 1402045,
+      "notes": "Vue principale du concept The Yard observé, sans reprendre les vignettes alternatives. Nombre d’yeux et anatomie finale du film non validés.",
+      "isOfficialReference": false,
+      "fidelityValidated": false,
+      "generation": {
+        "mode": "builtin-imagegen",
+        "prompt": "Create ONE isolated 2D RPG alien creature sprite based closely on the MAIN LARGE CENTRAL CONCEPT RENDER in the supplied reference image for Predator Badlands. Ignore all inset reference photos and the small upper-right alternate exploration; do not reproduce the concept board. Preserve the main creature's squat heavy quadruped lizard body, rough granular mottled slate green / rusty brown skin, thick muscular splayed forelimbs and broad feet, tall paired broad flat cranial crests, fleshy pale blunt mouth, stacked round glossy eyes visible on the near side of the head, and the long tapered trailing tail anatomy visible in that central render. Do not invent a snake tongue, giant fangs, human features, wings, tentacle coils or extra legs. Full body three-quarter view facing RIGHT, like the main source, all crest tips, toes and long trailing tail tips fully visible with generous transparent padding. Detailed believable hand-painted realistic game cutout, strong readable silhouette at small size, neutral studio illumination. This is a game adaptation of a production CONCEPT, with final-film eye count and anatomy unverified. ONE creature only on genuine transparent alpha background. No scene, no rock, no floor or cast shadow plane, no labels, no source photos, no watermark, no writing, no logos, no border, no collage and no alternate views.",
+        "referenceKinds": [
+          "concept"
+        ]
+      },
+      "inspection": {
+        "visuallyInspected": true,
+        "alphaZeroPixels": 1098425,
+        "visibleBoundsAlphaAbove16": [
+          144,
+          7,
+          1951,
+          714
+        ],
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "humanArtReview": "pending",
+        "remainingReview": "Contrôler la silhouette, les petits détails et le détourage dans le rendu du jeu. Les marges verticales du lézard sont étroites."
+      },
+      "runtime": {
+        "path": "sprite-sheets/prime_lizard.webp",
+        "width": 1024,
+        "height": 341,
+        "bytes": 82934,
+        "sha256": "9ca41919e8e2d06d95475161d316100a2d1d055dc72db839427245d97accce33",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "tunic",
+      "label": "Tunique noire de Dek — pièce modulaire",
+      "path": "/game/badlands-codex-20261209/tunic.png",
+      "sourceIds": [
+        "yard-creatures",
+        "hottoys-dek",
+        "weta-project"
+      ],
+      "provenance": "adaptation",
+      "status": "generated-review-pending",
+      "width": 1086,
+      "height": 1448,
+      "sha256": "790b11d09482d887ce378a066e612bb7702db4b8a18736690cc2127a14123f56",
+      "bytes": 1830887,
+      "notes": "Tunique courte sans manches documentée par le double numérique The Yard et la figurine Hot Toys. Zones cachées par l’armure et montage en overlay interprétés pour le jeu ; aucune approbation 1:1.",
+      "isOfficialReference": false,
+      "fidelityValidated": false,
+      "generation": {
+        "mode": "builtin-imagegen",
+        "prompt": "Create ONE single isolated modular CLOTHING sprite: Dek's short BLACK SLEEVELESS TUNIC from Predator Badlands, EMPTY with NO body inside. In reference 1 use only the SMALLER character DEK on the RIGHT, not Kwei on the left. Reference 2 shows the same tunic silhouette at full length and reference 3 clarifies its rough black coarse woven/knitted material. Reconstruct only the garment underneath the armor: broad shoulder straps, close round neck opening, open armholes, fitted chest and waist, an integral short skirt reaching upper-to-mid thigh, slightly flared lower sides, irregular worn rounded hem dipping into a gentle center point, side slits ending higher than the front. Dark charcoal black thick pebbly coarse knit with realistic dense texture, subtle soft folds at waist, understated neutral highlights for readability. A small simple crew neck, no high flaring collar. Proportions suitable for a broad muscular Yautja torso. Garment-only front view, symmetrical neutral upright equipment-display pose, front silhouette clear, moderately flattened to be useful as an equipment overlay. Inside the neck opening and arm openings is transparent, no mannequin visible. DO NOT include any skin, head, arms, hands, legs, armor plates, waist belt, loin armor, leather harness, straps across chest, weapons, glyphs, separate cape or long coat. The full fabric cut under the armor is a game adaptation; do not pretend invisible seams are canon. High-quality realistic hand-painted 2D RPG inventory sprite, matching the worn practical textile reference, ONE garment centered with generous transparent padding on every edge. True alpha background, no scene, no pedestal, no floor, no shadow plane, no writing, no borders, no logos, no labels, no collage and no alternate views.",
+        "referenceKinds": [
+          "digital-double",
+          "licensed-figure",
+          "physical-costume-photo"
+        ]
+      },
+      "inspection": {
+        "visuallyInspected": true,
+        "alphaZeroPixels": 901502,
+        "visibleBoundsAlphaAbove16": [
+          194,
+          96,
+          893,
+          1396
+        ],
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "humanArtReview": "pending",
+        "remainingReview": "Revoir proportion du torse, attache sur avatar, occultation par armure, silhouette et détourage dans le jeu."
+      },
+      "runtime": {
+        "path": "sprite-sheets/tunic.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 178038,
+        "sha256": "4b5feac2aa98c1d2d1863f45f0f0ecb3e1f270f5628da50e2b6a9503eadec824",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "dek_unarmed",
+      "label": "Dek — base de pose sans arme incrustée",
+      "path": "/game/badlands-codex-20261209/dek-unarmed.png",
+      "sourceIds": [],
+      "provenance": "adaptation",
+      "status": "generated-review-pending",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "520dd1106f6308fa281f6a20229d7c6223a6237c6f6113c31287b7da15fbfd90",
+      "bytes": 1810090,
+      "notes": "Édition localisée du sprite historique dek du projet : épée tenue et lueur rouge retirées, main vide détendue. Base destinée aux armes modulaires. Pose, costume et identité conservés visuellement ; détails à revoir, aucune certification de fidélité au film.",
+      "isOfficialReference": false,
+      "fidelityValidated": false,
+      "sourceImage": {
+        "assetId": "dek",
+        "path": "public/game/imports/v85/library/621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469.png",
+        "sha256": "621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469",
+        "sourceManifest": "dlc/predator-badlands/runtime/sprites.json"
+      },
+      "generation": {
+        "mode": "builtin-imagegen-edit",
+        "prompt": "EDIT THIS EXACT EXISTING CHARACTER SPRITE. Make a strictly localized equipment-removal edit, not a new character design. Preserve the existing character's identity and every other visual property: same left-facing three-quarter/profile stance, same body proportions and exact leg/foot positions, same face and expression, same reddish mottled skin, same long black dreadlocks, same black sleeveless tunic and short torn hem, same bronze/gunmetal armor and leather straps, same large circular wrist gauntlet, same lighting, same color palette, same 1024x1536 portrait composition and full-body framing. The ONLY desired character change is: completely REMOVE the entire long SWORD currently held in the farther/front hand on the LEFT side of the picture, including its ivory/bone hilt, metal guard, long curved blade, red cutting edge, and every red glow/reflection caused by that blade. Reconstruct only the small hand/fingers that had been gripping the removed sword so it is naturally relaxed and EMPTY, hanging in essentially the same position; keep the other hand unchanged. Do NOT move the arm or adjust the pose. Do not remove any armor, wrist gauntlet, skirt, belt or straps. Do not add a holster, a folded sword, a new weapon, a shield, a sheath or anything else. This is the UNARMED BASE SPRITE for separately rendered modular weapons, therefore absolutely NO held or carried sword and no red energy glow anywhere. Preserve genuine transparent alpha around the character and in empty areas, with clean natural silhouette and no matte, no replacement background or studio gradient, no floor, no shadow plane, no text, no watermark, no frame. Keep all existing clothing texture and fine anatomical detail intact. Output ONE edited full-body sprite only.",
+        "referenceKinds": [
+          "existing-project-character-sprite"
+        ],
+        "referencedImages": [
+          {
+            "assetId": "dek",
+            "path": "public/game/imports/v85/library/621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469.png",
+            "sha256": "621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469"
+          }
+        ],
+        "originalGeneratedPath": "/workspace/scratch/542d0a5f9e31/generated_images/exec-ad214da2-1193-4c4d-9fd4-05db039b0c2a.png"
+      },
+      "inspection": {
+        "visuallyInspected": true,
+        "observedEdits": [
+          "Épée courbe et poignée retirées.",
+          "Main auparavant porteuse désormais vide et détendue.",
+          "Aucun tranchant ou éclat rouge restant observé.",
+          "Pose entière et équipement conservés visuellement."
+        ],
+        "transparency": "real-alpha",
+        "opaque": false,
+        "alphaMean": 0.236859,
+        "alphaMin": 0,
+        "alphaMax": 0.996078431372549,
+        "visibleBoundsAlphaAbove16": [
+          336,
+          21,
+          817,
+          1478
+        ],
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "outsideSampleAlpha": {
+          "200,100": 0,
+          "200,700": 0,
+          "100,1100": 0,
+          "900,800": 0,
+          "512,1520": 0
+        },
+        "outsideBoundsMaxAlpha": {
+          "left": 0.00784313725490196,
+          "right": 0.043137254901960784,
+          "top": 0.03137254901960784,
+          "bottom": 0.011764705882352941
+        },
+        "sourceVisibleBoundsAlphaAbove16": [
+          76,
+          23,
+          818,
+          1477
+        ],
+        "backgroundNote": "Les RGB bruns visibles dans certains aperçus sont sous alpha nul aux points échantillonnés. Aucun rectangle opaque ; les faibles alphas au bord correspondent au détourage.",
+        "method": "Inspection visuelle et métadonnées/alpha lus avec ImageMagick ; aucun traitement Python ou retouche bitmap hors Imagegen pour cet asset.",
+        "humanArtReview": "pending",
+        "remainingReview": "Contrôler la silhouette, le visage, les doigts, le cadrage alpha et les deux états d’arme dans le jeu. La génération n’implique pas une conservation pixel par pixel."
+      },
+      "frameRect": [
+        336,
+        21,
+        481,
+        1457
+      ],
+      "runtime": {
+        "path": "sprite-sheets/dek_unarmed.webp",
+        "width": 683,
+        "height": 1024,
+        "bytes": 104872,
+        "sha256": "d1fe24c8cc855d35cee9c0e0447b77ad602d769e1653d0cf3738e2dc294173b7",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        },
+        "frameRect": [
+          224,
+          14,
+          321,
+          972
+        ]
+      }
+    }
+  ],
+  "notGenerated": [
+    {
+      "id": "prime_scorpion",
+      "reason": "Silhouette du prédateur intermédiaire de la séquence d’ouverture insuffisamment observée."
+    }
+  ]
+}

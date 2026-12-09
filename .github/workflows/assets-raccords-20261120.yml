@@ -8,6 +8,17 @@ on:
     paths:
       - 'scripts/materialize-dlc-build-inputs.mjs'
       - 'tests/dlc-build-inputs.test.mjs'
+      - 'dlc/predator-badlands/runtime/new-backdrops.json'
+      - 'dlc/predator-badlands/runtime/tests/test_codex_player.py'
+      - 'dlc/predator-badlands/runtime/tests/test_player.py'
+      - 'docs/BADLANDS_PRODUCTION_20261209.json'
+      - 'docs/BADLANDS_REFERENCES_20261209.md'
+      - 'public/game/badlands-codex-20261209/amber-cave.png'
+      - 'scripts/qa-pit-badlands-amber-v1.mjs'
+      - 'tests/browser/pit-badlands-preview-v1.fixture.tsx'
+      - 'tests/pit-badlands-amber-cave-v1.test.mjs'
+      - 'tests/hunter-dread-inertia-v1.test.mjs'
+      - '.github/workflows/badlands-prime-20261209.yml'
       - 'app/game/**'
       - 'scripts/materialize-asset-raccords-20261120.mjs'
       - 'scripts/materialize-bible-runtime-20261203.mjs'
@@ -79,6 +90,12 @@ jobs:
             /public/game/customisation/biomasks/rig-heads/
             /public/game/interface/v200/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
             /tests/
             /scripts/
             /build/
@@ -157,6 +174,12 @@ jobs:
             /public/game/customisation/biomasks/rig-heads/
             /public/game/interface/v200/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
             /content/the-pit/les-masques-brises/poses.v209.json
             /tests/
             /scripts/

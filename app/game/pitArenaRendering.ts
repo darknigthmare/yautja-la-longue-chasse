@@ -17,6 +17,7 @@ import { PIT_ARENAS, PIT_FIGHTERS, PIT_ROUND_FRAMES, type PitArenaId, type PitCo
 import type { PitPresentationCamera } from "./systems/pitCamera";
 import { resolvePitArenaProductionKit, type PitArenaProductionKit, type PitArenaProductionPlane, type PitArenaProductionManifest } from "./pitArenaProduction";
 import { getPitFloorTileSizeV79, getPitStageRearGroundBandV79, getPitStageRearGroundMaterialSizeV79 } from "./pitStageLayoutV79";
+import { PIT_BADLANDS_AMBER_CAVE_V1, PIT_BADLANDS_AMBER_CAVE_ART_V1 } from './systems/pitBadlandsArenaV1';
 
 /** These six bitmap passes are presentation only. They never alter the arena or replay. */
 export type PitArenaPlaneId = "P0" | "P1" | "P2" | "P3" | "P4" | "P5";
@@ -30,11 +31,11 @@ export interface PitArenaProp {
 }
 export interface PitArenaArtDefinition {
   readonly arenaId: PitArenaId;
-  readonly provenance: "existing-openai-project-bitmaps";
+  readonly provenance: "existing-openai-project-bitmaps" | "generated-openai-project-bitmap";
   readonly backdrop: string;
   readonly backdropCropBottom: number;
   readonly planes: Readonly<Record<"P1" | "P2" | "P3" | "P5", readonly PitArenaProp[]>>;
-  readonly floor: { readonly src: string; readonly crop: readonly [number, number, number, number]; readonly tileWidth: number };
+  readonly floor: { readonly src: string; readonly crop: readonly [number, number, number, number]; readonly tileWidth: number; readonly normalizedCrop?: boolean };
 }
 export interface PitArenaArtBank {
   readonly arenaId: PitArenaId;
@@ -103,6 +104,13 @@ const fern = "/game/props/v4/foreground-ferns.png";
  * The crop removes their original ground so that only P4 supplies the contact surface.
  */
 export const PIT_ARENA_ART_DEFINITIONS: Readonly<Partial<Record<PitArenaId, PitArenaArtDefinition>>> = {
+  [PIT_BADLANDS_AMBER_CAVE_V1.id]: {
+    arenaId: PIT_BADLANDS_AMBER_CAVE_V1.id, provenance: 'generated-openai-project-bitmap',
+    backdrop: PIT_BADLANDS_AMBER_CAVE_ART_V1.path, backdropCropBottom: .68,
+    planes: { P1: [], P2: [], P3: [], P5: [] },
+    // The observed walking strip lies at 68–75%, above the foreground chasm.
+    floor: { src: PIT_BADLANDS_AMBER_CAVE_ART_V1.path, crop: [0, .686, 1, .06], tileWidth: 3600, normalizedCrop: true },
+  },
   "the-pit": {
     arenaId: "the-pit", provenance: "existing-openai-project-bitmaps",
     backdrop: interior(21, "wall-machinery"), backdropCropBottom: 1,
@@ -195,6 +203,14 @@ export const PIT_ARENA_ART_DEFINITIONS: Readonly<Partial<Record<PitArenaId, PitA
 
 export const PIT_ARENA_PARALLAX = { P0: .05, P1: .12, P2: .24, P3: .43, P4: 1, P5: 1.08 } as const;
 export const PIT_ARENA_BITMAP_PLANES: readonly PitArenaPlaneId[] = ["P0", "P1", "P2", "P3", "P4", "P5"];
+
+/** Proportional crops support the generated panorama's actual pixel size. */
+export function getPitArenaFloorCrop(art: PitArenaArtDefinition, image: Pick<HTMLImageElement, 'naturalWidth' | 'naturalHeight'>): readonly [number, number, number, number] {
+  const [x, y, width, height] = art.floor.crop;
+  return art.floor.normalizedCrop
+    ? [x * image.naturalWidth, y * image.naturalHeight, width * image.naturalWidth, height * image.naturalHeight]
+    : art.floor.crop;
+}
 
 function getLegacyPitArenaArtPaths(arenaId: PitArenaId): readonly string[] {
   const art = PIT_ARENA_ART_DEFINITIONS[arenaId];
@@ -674,7 +690,7 @@ export function drawPitArenaBackdrop(context: CanvasRenderingContext2D, state: P
     const rearGround = getPitArenaLayerTransform(state.arenaId, "P4", camera);
     const rearBand = getPitStageRearGroundBandV79(arena, rearGround);
     if (rearFloor && art && rearBand && rearBand.clip.height > 0) {
-      const [sx, sy, sw, sh] = art.floor.crop;
+      const [sx, sy, sw, sh] = getPitArenaFloorCrop(art, rearFloor);
       const size = getPitStageRearGroundMaterialSizeV79({x:sx,y:sy,width:sw,height:sh}, rearBand.height);
       if (size) {
         context.save();
@@ -695,7 +711,7 @@ export function drawPitArenaBackdrop(context: CanvasRenderingContext2D, state: P
     context.fillRect(0, floorY, arena.width, Math.max(0, arena.height - floorY));
     const floor = art && validBank?.images.get(art.floor.src);
     if (floor && art) {
-      const [sx, sy, sw, sh] = art.floor.crop;
+      const [sx, sy, sw, sh] = getPitArenaFloorCrop(art, floor);
       const tileWidth = art.floor.tileWidth * ground.scale;
       const tileHeight = sh / sw * tileWidth;
       const first = Math.floor(-ground.translateX / tileWidth) - 1;

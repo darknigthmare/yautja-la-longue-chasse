@@ -60,6 +60,12 @@ jobs:
             /*
             !/*/
             /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
             /scripts/
             /tests/
             /docs/

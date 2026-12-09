@@ -223,7 +223,7 @@ import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterNativeAccessoryForCutSource, hunterNativeAccessorySourceTransform,
   hunterNativeAccessoryTransform, loadHunterNativeAccessory } from "./hunterNativeAccessories";
 import { hunterBodyPartColorV62, hunterBodyPartClipV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
-import { HUNTER_DREAD_SOURCE_ROOT as HUNTER_DREAD_ROOT, solveHunterDreadsV63, solveHunterSideDreadsV145, stepHunterDreadsV63 } from "./hunterDreadsV63";
+import { HUNTER_DREAD_SOURCE_ROOT as HUNTER_DREAD_ROOT, solveHunterDreadsV63, solveHunterSideDreadsV145, stepHunterDreadsV63, type HunterDreadDriveV1 } from "./hunterDreadsV63";
 import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113";
 import { decalCanvasSourceV133 } from "./decalCanvasV133.ts";
 import type { YautjaDecalZoneV133 } from "./yautjaDecalsV133.ts";
@@ -735,6 +735,8 @@ interface PlayerState extends Vec2 {
   bladeExtension: number;
   dreadAngles: number[];
   dreadVelocities: number[];
+  /** Cosmetic acceleration history; cleared at checkpoint capture/restore. */
+  dreadDriveV1?: HunterDreadDriveV1;
   attackFlash: number;
   melee: HuntMeleeState;
   invulnerability: number;
@@ -2742,6 +2744,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
     ...(player.weaponMechanics ? { weaponMechanics: normalizeWeaponMechanics(player.weaponMechanics) } : {}),
     dreadAngles: [...player.dreadAngles],
     dreadVelocities: [...player.dreadVelocities],
+    dreadDriveV1: undefined,
     melee,
   };
 }
@@ -11835,9 +11838,11 @@ function updateHunterRig(player: PlayerState, delta: number, extracting: boolean
   player.bladeExtension +=
     (bladesTarget - player.bladeExtension) * Math.min(1, delta * 18);
 
-  const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities }, delta, player.velocityX * player.facing, player.velocityY);
+  const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities, drive: player.dreadDriveV1 },
+    delta, player.velocityX * player.facing, player.velocityY, { facing: player.facing, x: player.x, y: player.y });
   player.dreadAngles = dreads.angles;
   player.dreadVelocities = dreads.velocities;
+  player.dreadDriveV1 = dreads.drive;
 }
 
 function currentPredatorLeapWorld(state: GameState): PredatorLeapWorld {

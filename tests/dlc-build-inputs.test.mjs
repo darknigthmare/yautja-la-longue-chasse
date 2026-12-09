@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
+import { BADLANDS_BUILD_INPUTS_20261209, BADLANDS_PUBLIC_INPUTS_20261209, materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
 
 async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "yautja-dlc-inputs-"));
@@ -21,6 +21,14 @@ async function fixture(t) {
     "dlc/example/current/runtime-assets/portrait.webp", "dlc/example/overlay/assets/old-prop.svg",
     "dlc/example/old-release/source.zip", "dlc/example/unrelated/art.png",
   ]) await write(file, "tracked fixture bytes for " + file);
+  for (const input of BADLANDS_BUILD_INPUTS_20261209) {
+    const file = input.endsWith("/backdrops") ? input + "/amber-cave.webp"
+      : input.endsWith("/sprite-sheets") ? input + "/dek_unarmed.webp" : input;
+    await write(file, "tracked Badlands producer bytes for " + file);
+  }
+  for (const file of BADLANDS_PUBLIC_INPUTS_20261209) await write(file, "tracked Badlands delivery bytes for " + file);
+  await write("dlc/predator-badlands/runtime/originals/unrelated.png", "source art outside the producer plan");
+  await write("public/game/unrelated/image.png", "unrelated public image");
   await write("dlc/example/current/ASSET_BUILD.json", JSON.stringify({ delivery: "relative-images" }));
   const catalogue = [{ id: "example", version: "1", sourceRoot: "dlc/example/current", entry: "index.html", include: ["src"],
     assetOverlays: [{ sourceRoot: "dlc/example/overlay", include: ["assets"] }] }];
@@ -37,6 +45,12 @@ test("the current catalogue restores PREY, nested player images and declared ove
     "dlc/example/overlay/assets/old-prop.svg"]) assert.ok(paths.includes(file), file);
   assert.ok(!paths.includes("dlc/example/old-release/source.zip"));
   assert.ok(!paths.includes("dlc/example/unrelated/art.png"));
+  for (const file of ["public/game/dlc/predator-badlands/index.html", "public/game/badlands-codex-20261209/amber-cave.png",
+    "dlc/predator-badlands/v0.1.0/src/badlands-data.js", "dlc/predator-badlands/v0.2.0/src/core.js",
+    "dlc/predator-badlands/runtime/build.py", "dlc/predator-badlands/runtime/backdrops/amber-cave.webp",
+    "dlc/predator-badlands/runtime/sprite-sheets/dek_unarmed.webp"]) assert.ok(paths.includes(file), file);
+  assert.ok(!paths.includes("dlc/predator-badlands/runtime/originals/unrelated.png"));
+  assert.ok(!paths.includes("public/game/unrelated/image.png"));
   assert.equal(new Set(paths).size, paths.length);
 });
 
@@ -69,4 +83,25 @@ test("a selected symlink or escaping source is rejected before sparse materializ
   await write("app/game/data/archiveDlcCatalogue.json", JSON.stringify(catalogue));
   git("add", "."); git("commit", "-qm", "invalid path fixture");
   assert.throws(() => planDlcBuildInputs(root), /Invalid DLC input/);
+});
+
+test("the exact native Badlands HTML and panorama restore from sparse Git and reject changed, truncated or linked delivery", async t => {
+  const { root, git } = await fixture(t);
+  git("sparse-checkout", "init", "--no-cone"); git("sparse-checkout", "set", "--no-cone", "/app/");
+  for (const file of BADLANDS_PUBLIC_INPUTS_20261209) await assert.rejects(fs.stat(path.join(root, file)), { code: "ENOENT" });
+  const receipt = await materializeDlcBuildInputs(root);
+  for (const file of BADLANDS_PUBLIC_INPUTS_20261209) {
+    const absolute = path.join(root, file), original = await fs.readFile(absolute);
+    const changed = Buffer.from(original); changed[0] ^= 1;
+    await fs.writeFile(absolute, changed);
+    await assert.rejects(verifyDlcBuildInputs(receipt, root), /differs from the current Git blob/);
+    await fs.writeFile(absolute, original.subarray(1));
+    await assert.rejects(verifyDlcBuildInputs(receipt, root), /differs from the current Git blob/);
+    await fs.writeFile(absolute, original);
+  }
+  await verifyDlcBuildInputs(receipt, root);
+  const panorama = path.join(root, "public/game/badlands-codex-20261209/amber-cave.png");
+  await fs.unlink(panorama); await fs.symlink("../dlc/predator-badlands/index.html", panorama);
+  git("add", panorama); git("commit", "-qm", "linked public delivery fixture");
+  assert.throws(() => planDlcBuildInputs(root), /regular tracked file/);
 });

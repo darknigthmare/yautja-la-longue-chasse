@@ -1,0 +1,2154 @@
+{
+  "schemaVersion": 1,
+  "auditedOn": "2026-12-09",
+  "project": "Yautja — The Long Hunt",
+  "scope": "Predator: Badlands — inventaire de production des 26 demandes",
+  "repositoryRootAtAudit": "/tmp/yautja-badlands-20261209",
+  "basis": "Lecture du code et des manifests présents ; aucune exécution navigateur ou validation artistique effectuée par cet audit.",
+  "coverageDefinitions": {
+    "implemented": "Fonction ou représentation décrite effectivement reliée au code dans le périmètre indiqué ; ne signifie ni fidélité exacte au film, ni approbation artistique, ni vérification de toutes les interfaces.",
+    "partial": "Une partie existe mais un élément demandé ou une partie importante de sa réalisation manque.",
+    "reference-only": "Demande et sources tracées, sans réalisation spécifique retrouvée pour cet élément."
+  },
+  "summary": {
+    "requestedItems": 26,
+    "coverageCounts": {
+      "implemented": 16,
+      "partial": 7,
+      "reference-only": 3
+    },
+    "newAssetCount": 10,
+    "newSpriteCount": 6,
+    "newBackdropCount": 4,
+    "newAssetsStatus": "generated-review-pending",
+    "unresolvedVisualReferences": [
+      "prime_scorpion",
+      "skiff",
+      "nearby_planet",
+      "dek_ritual_intro"
+    ],
+    "nativeAndStandaloneScopesAreDistinct": true,
+    "galleryIllustrationCount": 100,
+    "galleryIllustrationBreakdown": {
+      "historicAtlas": 76,
+      "supplementalAtlas": 18,
+      "newSprites": 6
+    },
+    "galleryCountScope": "100 images du catalogue de sprites ; les quatre nouveaux décors sont comptés séparément dans le lot de dix assets.",
+    "coverageScope": "Évaluation de production au sens des demandes complètes, incluant animation et interaction. Elle reste distincte des états gameplay du Codex, qui attestent une fonction dans son périmètre décrit."
+  },
+  "sources": [
+    {
+      "id": "weta-project",
+      "kind": "primary-production",
+      "title": "Predator: Badlands — Wētā Workshop",
+      "url": "https://www.wetaworkshop.com/projects/predator-badlands",
+      "supports": [
+        "Physical sword folded and extended; red energy edge concept",
+        "Armor, black knitted tunic, biomask, shuriken and combistick reference photos",
+        "Shield concept is blue; do not identify it as the final red effect"
+      ]
+    },
+    {
+      "id": "weta-weapons",
+      "kind": "primary-design-studio",
+      "title": "Predator: Badlands — Yautja Weapons",
+      "url": "https://wetaworkshopdesignstudio.artstation.com/projects/rlxRPa",
+      "supports": [
+        "Grappling Cannon, Gauntlet, Wristblade, Shield, Sword, Combistick, Bow, Shuriken, Net Ball and Plasmacaster labels",
+        "Copper-tone metals, bone, filigree and Yautja inscriptions",
+        "Technology belongs to the most advanced, far-future film iteration; no exact story year established"
+      ]
+    },
+    {
+      "id": "yard-environments",
+      "kind": "primary-vfx-studio",
+      "title": "Designing Yautja Prime in Predator Badlands",
+      "url": "https://theyard-vfx.com/2026/04/15/designing-environments-predator-badlands/",
+      "supports": [
+        "Arid homeworld with salt, limestone, inclined fractured rock, beaches and cliffs",
+        "Monumental entrance statues and hoverbike shots",
+        "Cave: translucent dark amber crystals, cathedral scale, horizontal light opening"
+      ]
+    },
+    {
+      "id": "yard-film",
+      "kind": "primary-vfx-studio",
+      "title": "PREDATOR: Badlands — The Yard",
+      "url": "https://theyard-vfx.com/title-item/predator-badlands/",
+      "supports": [
+        "Opening homeworld environments and three original creatures",
+        "Crystal cave duel Dek/Kwei",
+        "Final VFX comparisons and source-linked designs"
+      ]
+    },
+    {
+      "id": "yard-creatures",
+      "kind": "primary-vfx-studio",
+      "title": "Creatures take the lead in Predator: Badlands",
+      "url": "https://theyard-vfx.com/2026/04/01/creatures-take-the-lead-in-predator-badlands/",
+      "supports": [
+        "Three original opening creatures, developed from concept through animation",
+        "Creature concepts; do not assume every concept anatomical detail survived final production",
+        "Digital-double full-body reference of Dek: short sleeveless black tunic under armor"
+      ]
+    },
+    {
+      "id": "director-amengi",
+      "kind": "primary-director-ama",
+      "title": "Dan Trachtenberg verified AMA",
+      "url": "https://www.reddit.com/r/movies/comments/1op4y4q/hey_rmovies_dan_trachtenberg_here_my_new_film/",
+      "supports": [
+        "Director explicitly identifies opening ruined statues as Amengi, not Yautja"
+      ]
+    },
+    {
+      "id": "director-lore",
+      "kind": "primary-director-interview",
+      "title": "Dan Trachtenberg Interview — AVPGalaxy",
+      "url": "https://www.avpgalaxy.net/website/interviews/dan-trachtenberg-2/",
+      "supports": [
+        "Amengi statues",
+        "Yautja Prime naming",
+        "Nomadic clan buildings and nature integration; not a universal ban on cities"
+      ]
+    },
+    {
+      "id": "benjamin-last-ship",
+      "kind": "primary-concept-artist",
+      "title": "Benjamin Last — Predator Badlands",
+      "url": "https://www.benjaminlast.com/work/predator-badlands",
+      "supports": [
+        "Early ship, trophy room and cockpit concepts; not final film geometry"
+      ]
+    },
+    {
+      "id": "benjamin-last-cockpit",
+      "kind": "primary-concept-artist",
+      "title": "Yautja Cockpit Design",
+      "url": "https://blast.artstation.com/projects/eRBLJw",
+      "supports": [
+        "Early cockpit with pod-like holographic interfaces, no traditional screens; concept-stage symbiotic chair ideas"
+      ]
+    },
+    {
+      "id": "karl-lindberg-hover",
+      "kind": "primary-concept-artist",
+      "title": "Njohrr Hoverbike Design",
+      "url": "https://karllindberg.artstation.com/projects/gRzveQ",
+      "supports": [
+        "Named artist design for Njohrr hoverbike; geometry not visually inspected during this audit"
+      ]
+    },
+    {
+      "id": "hottoys-dek",
+      "kind": "licensed-merchandise-primary",
+      "title": "Dek Sixth Scale — Sideshow / Hot Toys",
+      "url": "https://www.sideshow.com/collectibles/predator-dek-hot-toys-915076?var=9150762",
+      "supports": [
+        "Black tunic",
+        "Folded sword attaches at waist",
+        "Folding bow at back, two wristblades, alternate dreadlocks"
+      ]
+    },
+    {
+      "id": "set-visit",
+      "kind": "primary-interviews-in-press",
+      "title": "The Creatures, Weapons, and Unconventional Yautja Hero — set visit",
+      "url": "https://bloody-disgusting.com/interviews/3907407/the-creatures-weapons-and-unconventional-yautja-hero-of-predator-badlands-set-visit/",
+      "supports": [
+        "Props master explains netball and laser bow",
+        "Alec Gillis describes Squirt as organic explosive spray substitute for shoulder cannon",
+        "Pre-release interview includes discarded details; do not import blind-in-one-eye without final-film verification"
+      ]
+    },
+    {
+      "id": "sdcc-eyewitness",
+      "kind": "eyewitness-footage-report",
+      "title": "SDCC Badlands Hall H panel",
+      "url": "https://www.avpgalaxy.net/predator-movies/predator-badlands/sdcc2025-hall-h-immersive-experience/",
+      "supports": [
+        "Toy kept as memento; lost tusk while saving Kwei",
+        "Cockpit hologram of prey and planets",
+        "Not proof that the toy is a standardized rite for every youngling"
+      ]
+    },
+    {
+      "id": "codex-secondary",
+      "kind": "secondary-lore-index",
+      "title": "Yautja Codex — Known Entries",
+      "url": "https://www.avpcentral.com/yautja-codex",
+      "supports": [
+        "Badlands epigraph 0422/25 and Killer of Killers 0522/74",
+        "Holographic prey catalogue is not explicitly identified as the Codex",
+        "No confirmed meaning for numbering; no invented canonical entry numbers"
+      ]
+    },
+    {
+      "id": "official-press",
+      "kind": "primary-distributor",
+      "title": "Disney UK press — Badlands trailer and stills",
+      "url": "https://press.disney.co.uk/news/ll-new-trailer-and-stills-for-20th-century-studios-action-thriller-predator-badlands-available-now",
+      "supports": [
+        "Official stills and trailer gateway"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "codex_yautja",
+      "title": "Codex yautja",
+      "category": "Univers",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "codex-secondary"
+        ],
+        "established": "Le Codex et le catalogue holographique ne sont pas assimilés à une seule institution canonique.",
+        "gameAdaptation": "Encyclopédie consultable du jeu avec 26 fiches, quatre catégories de provenance et liens vers quinze sources.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/codex-data.js",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/index.template.html",
+        "dlc/predator-badlands/runtime/build.py"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "renderCodex / renderLore",
+          "observedBehavior": "Construction des fiches, filtre par catégorie, recherche française, liens de sources et libellés de statut via Codex.statusLabels."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/build.py",
+          "symbol": "build",
+          "observedBehavior": "Inclusion de codex-data.js et du navigateur dans le joueur autonome."
+        }
+      ],
+      "delivered": [
+        "26 entrées affichables et recherchables.",
+        "Distinction référence attestée / adaptation / original / référence à préciser."
+      ],
+      "missing": [
+        "Les statuts des fiches restent des métadonnées éditoriales et ne sont pas mis à jour automatiquement par les tests."
+      ],
+      "artStatus": "not-applicable",
+      "artAssets": [],
+      "scopes": [
+        {
+          "scope": "standalone-dlc",
+          "coverage": "implemented"
+        }
+      ],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "yautja_prime",
+      "title": "Yautja Prime",
+      "category": "Univers",
+      "coverage": "implemented",
+      "provenance": "confirmed",
+      "reference": {
+        "sourceIds": [
+          "yard-environments",
+          "director-lore"
+        ],
+        "established": "Nom Yautja Prime confirmé par les sources de production et le réalisateur.",
+        "gameAdaptation": "Nommage des régions et de la campagne Héritages de Prime ; aucune prétention à reconstruire toute la planète.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/index.template.html",
+        "dlc/predator-badlands/runtime/browser.js",
+        "app/game/systems/pitBadlandsArenaV1.ts"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "rows / campaigns.push",
+          "observedBehavior": "Les scènes littorales, grotte et serpent utilisent explicitement Yautja Prime dans leur localisation."
+        },
+        {
+          "path": "app/game/systems/pitBadlandsArenaV1.ts",
+          "symbol": "PIT_BADLANDS_AMBER_CAVE_V1",
+          "observedBehavior": "Le nom de l’arène native inclut Yautja Prime."
+        }
+      ],
+      "delivered": [
+        "Nom employé dans les nouvelles régions et l’arène."
+      ],
+      "missing": [
+        "Ce lot ne reconstruit pas l’ensemble du monde natal ni tous ses biomes."
+      ],
+      "artStatus": "not-applicable",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "coastal_badlands",
+      "title": "Littoral aride de Yautja Prime",
+      "category": "Cartes",
+      "coverage": "implemented",
+      "provenance": "confirmed",
+      "reference": {
+        "sourceIds": [
+          "yard-environments",
+          "yard-film"
+        ],
+        "established": "Littoral aride, salin/calcaire et falaises fracturées observés dans les références The Yard.",
+        "gameAdaptation": "Panorama généré, déplacement latéral sur quatre plans, points de collecte et sorties.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/new-backdrops.json",
+        "dlc/predator-badlands/runtime/backdrops/prime-coast.webp"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "rows: bl_coast / bl_fauna / bl_serpent",
+          "observedBehavior": "Régions jouables de largeur 2600 avec fond prime-coast."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "draw / lane",
+          "observedBehavior": "Projection du panorama selon la caméra, affichage de quatre plans et du passage."
+        }
+      ],
+      "delivered": [
+        "Rivage jouable dans l’expédition.",
+        "Panorama avec mer, falaises, statues et squelette."
+      ],
+      "missing": [
+        "Panorama unique : aucune géométrie 3D ni simulation de mer.",
+        "Les relevés de côte sont des nœuds génériques rendus en caisses ; pas encore une inspection spécifique de chaque monument.",
+        "Comparaison artistique au film en attente."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/prime-coast.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "food_chain",
+      "title": "Insecte → prédateur intermédiaire → lézard",
+      "category": "Faune",
+      "coverage": "partial",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "yard-creatures",
+          "yard-film",
+          "sdcc-eyewitness"
+        ],
+        "established": "Trois créatures d’ouverture documentées ; concepts de l’insecte cuirassé et du lézard inspectés, prédateur intermédiaire non résolu.",
+        "gameAdaptation": "Démonstration chronométrée scarabée, trace du scorpion, lézard. Les noms français sont descriptifs.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/new-sprites.json"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "initial.ecology / stepWorld",
+          "observedBehavior": "Le timer passe du stade 0 au stade 1 à 4 secondes puis au stade 2 à 8 secondes ; il émet scorpion-hunts-beetle puis lizard-hunts-scorpion."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "world: l.ecology",
+          "observedBehavior": "Affichage du sprite courant ; si prime_scorpion manque, triangle et texte TRACE · SCORPION."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "bl_fauna",
+          "observedBehavior": "Scène survive sans adversaires de combat pour ces trois créatures."
+        }
+      ],
+      "delivered": [
+        "Deux sprites conceptuels distincts intégrés.",
+        "Ordre des trois stades représenté dans le monde.",
+        "Trace explicite à la place du scorpion absent."
+      ],
+      "missing": [
+        "Sprite observable du scorpion et référence finale.",
+        "Animations de mise à mort, poursuite et consommation.",
+        "Interactions ou IA autonome entre les trois animaux.",
+        "Anatomie finale et nombre d’yeux du lézard à confronter à un plan du film."
+      ],
+      "artStatus": "partial-generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/prime-beetle.png",
+        "/game/badlands-codex-20261209/prime-lizard.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "skiff",
+      "title": "Skiff / hoverbike de surface",
+      "category": "Vaisseau",
+      "coverage": "reference-only",
+      "provenance": "reference-pending",
+      "reference": {
+        "sourceIds": [
+          "yard-environments",
+          "karl-lindberg-hover"
+        ],
+        "established": "Existence d’un hoverbike de Njohrr documentée ; silhouette complète non inspectée dans le lot retenu.",
+        "gameAdaptation": "Aucune nouvelle conduite ni reconstruction du véhicule Badlands.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/codex-data.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/codex-data.js",
+          "symbol": "entries.skiff",
+          "observedBehavior": "Fiche en attente de référence complète."
+        }
+      ],
+      "delivered": [
+        "Source du designer enregistrée dans le Codex."
+      ],
+      "missing": [
+        "Vue complète fiable du hoverbike.",
+        "Sprite ou modèle du véhicule.",
+        "Montée/descente, pilotage et collisions propres au véhicule.",
+        "Le transport natif préexistant appelé skiff n’est pas assimilé à ce véhicule du film."
+      ],
+      "artStatus": "reference-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "serpent_skeleton",
+      "title": "Squelette côtier allongé",
+      "category": "Faune",
+      "coverage": "implemented",
+      "provenance": "confirmed",
+      "reference": {
+        "sourceIds": [
+          "yard-film",
+          "yard-environments"
+        ],
+        "established": "Squelette allongé présent dans le plan côtier The Yard ; espèce vivante inconnue.",
+        "gameAdaptation": "Élément du panorama de côte, cité dans le résultat des relevés.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/new-backdrops.json"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "bl_coast.canonOutcome",
+          "observedBehavior": "Le résultat des relevés mentionne le grand squelette."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "draw: prime-coast",
+          "observedBehavior": "Le squelette est peint dans le fond ; ce n’est pas un acteur ou une cible séparée."
+        }
+      ],
+      "delivered": [
+        "Squelette visible dans le panorama généré.",
+        "Identification descriptive dans le Codex."
+      ],
+      "missing": [
+        "Pas de collision ni de point d’inspection propre au squelette.",
+        "Espèce et anatomie complète non établies."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/prime-coast.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "living_serpent",
+      "title": "Serpent côtier vivant",
+      "category": "Faune",
+      "coverage": "implemented",
+      "provenance": "original",
+      "reference": {
+        "sourceIds": [
+          "yard-film"
+        ],
+        "established": "Aucune espèce vivante canonique n’est déduite du squelette.",
+        "gameAdaptation": "Serpent des strates original, proie sélectionnable et adversaire utilisant le moteur de combat commun.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/roles.js",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/v0.2.0/src/core.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "D.enemies.prime_serpent / bl_serpent / preys",
+          "observedBehavior": "Adversaire 300 PV, dégâts de base 16, scène boss et choix holographique serpent."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/roles.js",
+          "symbol": "enemyArt",
+          "observedBehavior": "L’identifiant prime_serpent est transmis au sprite sans remplacement."
+        },
+        {
+          "path": "dlc/predator-badlands/v0.2.0/src/core.js",
+          "symbol": "step: enemy loop",
+          "observedBehavior": "Approche horizontale sur le même plan, préparation de 0,65 s puis attaque de proximité commune."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "draw: prime_serpent enemy sizing",
+          "observedBehavior": "prime_serpent rejoint le gabarit des boss ; hauteur 140 et largeur maximale 360."
+        }
+      ],
+      "delivered": [
+        "Sprite original intégré.",
+        "Combat possible, dégâts, mort, issue et sortie.",
+        "Route accessible depuis le choix de proie.",
+        "Texte de mission aligné sur un assaut horizontal préparé ; aucune promesse de bond non implémenté.",
+        "Taille de rendu propre au serpent : hauteur cible 140 et largeur maximale 360."
+      ],
+      "missing": [
+        "Aucune animation propre de reptation, morsure ou bond.",
+        "Les dimensions spécifiques de rendu sont définies ; leur lisibilité dans le contrôle navigateur final reste à confirmer."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/prime-serpent.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "entrance_statues",
+      "title": "Deux statues monumentales Amengi",
+      "category": "Cartes",
+      "coverage": "implemented",
+      "provenance": "confirmed",
+      "reference": {
+        "sourceIds": [
+          "director-amengi",
+          "director-lore",
+          "yard-environments"
+        ],
+        "established": "Le réalisateur identifie les monuments comme Amengi.",
+        "gameAdaptation": "Deux statues et leur passage sont intégrés dans le panorama généré de côte.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/codex-data.js",
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/codex-data.js",
+          "symbol": "entries.entrance_statues",
+          "observedBehavior": "Identité Amengi explicitement conservée."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "bl_coast",
+          "observedBehavior": "Le résultat de scène mentionne les statues Amengi."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "draw: prime-coast",
+          "observedBehavior": "Le passage et ses statues sont des éléments du fond."
+        }
+      ],
+      "delivered": [
+        "Deux monuments visibles dans le décor.",
+        "Nom Amengi correctement utilisé."
+      ],
+      "missing": [
+        "Statues non séparées en assets interactifs.",
+        "Pas de géométrie indépendante ni de parcours entre leurs volumes.",
+        "Silhouettes générées à comparer aux références."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/prime-coast.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "grapple",
+      "title": "Grappin énergétique",
+      "category": "Armes",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "weta-weapons"
+        ],
+        "established": "Grappling Cannon documenté par Wētā ; règles de mouvement non canoniques.",
+        "gameAdaptation": "Traction énergétique vers des ancrages fixes sur le plan courant.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "layout.anchors / grapple / movePlayer",
+          "observedBehavior": "Quatre ancrages ; coût 12 énergie, portée 620, déplacement vers la cible à 700 unités/s et vérification de ligne libre."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "world.anchors / overlay",
+          "observedBehavior": "Triangles d’ancrage et rayon rouge vers l’ancrage actif."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "actions / openKit",
+          "observedBehavior": "Commandes G ou 2 et bouton d’arsenal."
+        }
+      ],
+      "delivered": [
+        "Activation, traction progressive, arrivée et relâchement.",
+        "Obstacles empêchant une ligne bloquée.",
+        "Coût et état sauvegardable."
+      ],
+      "missing": [
+        "Aucun balancement, grappin vertical ou visée libre ; uniquement les ancrages rédigés.",
+        "VFX géométrique adapté, pas reproduction du mécanisme complet du film."
+      ],
+      "artStatus": "procedural-vfx-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "tunic",
+      "title": "Tunique noire modulaire",
+      "category": "Personnalisation",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "yard-creatures",
+          "hottoys-dek",
+          "weta-project"
+        ],
+        "established": "Tunique noire courte sans manches documentée par The Yard, Wētā et Hot Toys.",
+        "gameAdaptation": "Sprite de vêtement vide activable dans l’expédition ; zones cachées interprétées.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/new-sprites.json",
+        "dlc/predator-badlands/runtime/expedition.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition.js",
+          "symbol": "fresh / G.action tunic-toggle / G.restore",
+          "observedBehavior": "Choix tunic conservé dans la sauvegarde de l’expédition."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "player",
+          "observedBehavior": "Superpose la tunique à la base sans arme incrustée, avec décalage y-28, hauteur cible 60 et largeur maximale 42 lorsque l’option est active."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "openKit",
+          "observedBehavior": "Commande de tunique désactivée hors expédition ou si l’art manque."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/expedition.js",
+          "symbol": "G.action: retry",
+          "observedBehavior": "Restaure fresh() en conservant explicitement meta.prey et meta.tunic."
+        }
+      ],
+      "delivered": [
+        "Pièce indépendante et transparence réelle.",
+        "Activation/désactivation et sauvegarde.",
+        "Choix de tunique conservé lors de retry, tandis que le reste de l’état de scène est réinitialisé."
+      ],
+      "missing": [
+        "Superposition 2D à vérifier sur l’armure et le torse existants ; aucune simulation de tissu.",
+        "Pas de coupe arrière complète ou de déclinaison animée.",
+        "Pas de long manteau créé : la référence inspectée établit une tunique courte."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/tunic.png",
+        "/game/badlands-codex-20261209/dek-unarmed.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "plasma_sword",
+      "title": "Épée repliable et tranchant rouge",
+      "category": "Armes",
+      "coverage": "partial",
+      "provenance": "confirmed",
+      "reference": {
+        "sourceIds": [
+          "weta-project",
+          "weta-weapons",
+          "hottoys-dek"
+        ],
+        "established": "Lame matérielle courbe, charnière et tranchant rouge documentés ; port à la taille attesté par une référence sous licence.",
+        "gameAdaptation": "Deux états fonctionnels replié/déployé et prop rouge sur une base de Dek sans arme incrustée ; équipement ajouté par couche indépendante.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/new-sprites.json",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/roles.js",
+        "dlc/predator-badlands/runtime/build.py"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "command sword-toggle / attack / step",
+          "observedBehavior": "L’attaque exige l’état déployé ; coût 2 énergie par attaque, consommation active 2,5/s, repli lors d’un changement d’arme, bouclier ou grappin."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "player",
+          "observedBehavior": "Épée repliée à la hanche avec rotation π/2 ; prop déployé incliné à -0,72 rad avec shadowBlur rouge appliqué au sprite. Le segment rouge indépendant a été retiré."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/roles.js",
+          "symbol": "playerArt",
+          "observedBehavior": "Retourne dek_unarmed pour l’expédition et l’état initial de Dek ; conserve les variantes historiques organique, finale, port de Thia et vol selon leurs branches."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/build.py",
+          "symbol": "build: extra sprite rect",
+          "observedBehavior": "Utilise runtime.frameRect ou frameRect pour cadrer la base sans ses marges transparentes."
+        }
+      ],
+      "delivered": [
+        "Repos visible sur le personnage.",
+        "Activation manuelle et blocage de l’attaque si épée repliée.",
+        "Coups et consommation d’énergie.",
+        "Base dek_unarmed utilisée dans l’expédition et les premières poses de Dek ; l’épée ouverte n’est plus peinte dans cette base.",
+        "Épée repliée orientée poignée vers le haut à la hanche ; prop actif incliné avec lueur rouge portée par le sprite."
+      ],
+      "missing": [
+        "Transition instantanée entre deux états, sans animation mécanique de la charnière.",
+        "Attache calculée par décalage 2D, sans socket de hanche animé dans ce DLC.",
+        "Position, échelle et bord énergétique à revoir sur le personnage en mouvement.",
+        "Les variantes historiques organique, finale et avec Thia restent distinctes ; cette correction de base n’est pas une refonte de toutes les poses."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/folded-sword.png",
+        "/game/badlands-codex-20261209/dek-unarmed.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "nearby_planet",
+      "title": "Astre proche dans le ciel",
+      "category": "Cartes",
+      "coverage": "reference-only",
+      "provenance": "reference-pending",
+      "reference": {
+        "sourceIds": [],
+        "established": "Détail décrit par le joueur ; identité astronomique et plan exploitable non établis.",
+        "gameAdaptation": "Aucune planète proche ajoutée sous une identité supposée.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/codex-data.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/codex-data.js",
+          "symbol": "entries.nearby_planet",
+          "observedBehavior": "Fiche explicitement en attente de capture."
+        }
+      ],
+      "delivered": [
+        "Demande conservée et lacune documentée."
+      ],
+      "missing": [
+        "Capture du plan original.",
+        "Astre séparé ou fond documenté.",
+        "Identification, échelle apparente et placement dans le ciel."
+      ],
+      "artStatus": "reference-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "cave",
+      "title": "Grotte de cristaux ambrés",
+      "category": "Cartes",
+      "coverage": "implemented",
+      "provenance": "confirmed",
+      "reference": {
+        "sourceIds": [
+          "yard-environments",
+          "yard-film"
+        ],
+        "established": "Grotte de cristaux ambrés sombres et translucides documentée par The Yard.",
+        "gameAdaptation": "Parcours jouable sur quatre plans rapprochés, deux piliers et trois cristaux destructibles.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/backdrops/amber-cave.webp"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "bl_cave",
+          "observedBehavior": "Trois repères interactifs ouvrent la traversée."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "layout / crystal-strike / stepWorld",
+          "observedBehavior": "Deux piliers ; cristaux à 2 PV ; préavis 1,15 s puis chute à 620 unités/s ; impact 24 PV joueur et 56 PV ennemi dans la zone."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "lane",
+          "observedBehavior": "Plans rapprochés à 11 pixels d’écart dans la grotte."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "world",
+          "observedBehavior": "Piliers, cristaux, fissure/avertissement et zone d’impact rendus depuis les mêmes données."
+        }
+      ],
+      "delivered": [
+        "Décor souterrain généré et intégré.",
+        "Parcours, obstacles, scanner et grappin disponibles.",
+        "Cristaux fragilisables avec avertissement et dégâts."
+      ],
+      "missing": [
+        "Les plans et obstacles sont une adaptation latérale, pas la géométrie complète du film.",
+        "Pas de réseau souterrain continu ni de volumétrie navigable.",
+        "Objets de terrain procéduraux à harmoniser artistiquement avec le panorama."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/amber-cave.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "pit_cave",
+      "title": "The PIT — arène de cristaux",
+      "category": "The PIT",
+      "coverage": "partial",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "yard-environments"
+        ],
+        "established": "Cadre de grotte attesté ; arène de duel et parcours adaptés au jeu.",
+        "gameAdaptation": "Arène native 188, panoramique P0 et sol P4 recadré ; dangers uniquement dans le runtime DLC.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "app/game/systems/pitBadlandsArenaV1.ts",
+        "app/game/systems/pitArenaExtensions.ts",
+        "app/game/systems/pitLoreStages.ts",
+        "app/game/systems/pitCharacterStages.ts",
+        "app/game/pitArenaRendering.ts",
+        "dlc/predator-badlands/runtime/hunt-kit.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "app/game/systems/pitBadlandsArenaV1.ts",
+          "symbol": "PIT_BADLANDS_AMBER_CAVE_V1",
+          "observedBehavior": "Arène 960×540, sol 430, murs 54/906, spawns 300/660, competitiveHazards false, interactivePropsImplemented false et transitionsImplemented false."
+        },
+        {
+          "path": "app/game/systems/pitArenaExtensions.ts",
+          "symbol": "PIT_BADLANDS_AMBER_CAVE_V1 registration",
+          "observedBehavior": "ID ajouté aux extensions effectivement disponibles."
+        },
+        {
+          "path": "app/game/systems/pitCharacterStages.ts",
+          "symbol": "referencedAssociationsV79",
+          "observedBehavior": "Association de la caverne à user-dek et user-kwei."
+        },
+        {
+          "path": "app/game/pitArenaRendering.ts",
+          "symbol": "PIT_ARENA_ART_DEFINITIONS",
+          "observedBehavior": "Panorama P0, sol P4 recadré ; P1/P2/P3/P5 vides."
+        }
+      ],
+      "delivered": [
+        "Nouvelle arène native enregistrée.",
+        "Métadonnées de source et associations de personnages.",
+        "Décor et surface de contact natifs."
+      ],
+      "missing": [
+        "Aucun cristal destructible ni danger compétitif natif dans cette arène.",
+        "Pas de kit de six plans indépendants, de secteurs additionnels ou de transitions.",
+        "Sélection React et duel réel restent à distinguer d’un simple test de rendu."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/amber-cave.png"
+      ],
+      "scopes": [
+        {
+          "scope": "standalone-dlc-cave-hazards",
+          "coverage": "implemented"
+        },
+        {
+          "scope": "native-pit-arena",
+          "coverage": "partial"
+        }
+      ],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "biomask_triangle",
+      "title": "Biomask — détection triangulaire",
+      "category": "Interface",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "weta-project"
+        ],
+        "established": "Biomask physique référencé ; géométrie et chronologie exactes du HUD Badlands non confirmées.",
+        "gameAdaptation": "Scan triangulaire des signatures du plan courant.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "targets / command scan / normalized",
+          "observedBehavior": "Cibles d’objets, proies, ancrages, cristaux, lames et faune dans un rayon de 700 avec ligne libre ; coût 4 énergie et durée 4 s ; cibles recalculées à la restauration."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "overlay",
+          "observedBehavior": "Triangles pulsants, nom du type de signature et cadre de scan."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "actions.KeyM",
+          "observedBehavior": "Commande de scan exposée au clavier et à l’arsenal."
+        }
+      ],
+      "delivered": [
+        "Objets et proies effectivement détectés.",
+        "Occlusion par les piliers et limitation au plan courant.",
+        "Marqueurs visuels reliés à l’état du monde."
+      ],
+      "missing": [
+        "HUD conçu pour le jeu ; composition et timing du film à comparer à des captures.",
+        "Pas de reconnaissance visuelle automatique hors objets déclarés dans le moteur."
+      ],
+      "artStatus": "procedural-vfx-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "dreadlocks",
+      "title": "Dreadlocks — mouvement et inertie",
+      "category": "Personnalisation",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "hottoys-dek"
+        ],
+        "established": "Silhouettes de coiffures documentées ; paramètres physiques relèvent du jeu.",
+        "gameAdaptation": "Amélioration des ressorts de mèches sur les personnages natifs.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "app/game/hunterDreadsV63.ts",
+        "app/game/HuntCanvas.tsx",
+        "app/game/HomeworldHub.tsx"
+      ],
+      "codeEvidence": [
+        {
+          "path": "app/game/hunterDreadsV63.ts",
+          "symbol": "stepHunterDreadsV63",
+          "observedBehavior": "Historique de racine, impulsions bornées d’accélération/freinage/atterrissage, sous-pas, dt=0 inchangé, reset après téléportation ou delta >0,25 s."
+        },
+        {
+          "path": "app/game/hunterDreadsV63.ts",
+          "symbol": "colliders / solveHunterDreadsV63",
+          "observedBehavior": "Projection contre volumes de tête, cou et torse du rig."
+        },
+        {
+          "path": "app/game/HuntCanvas.tsx",
+          "symbol": "updateHunterRig",
+          "observedBehavior": "Vitesses horizontale/verticale et position du joueur alimentent la simulation."
+        },
+        {
+          "path": "app/game/HomeworldHub.tsx",
+          "symbol": "simulation active: dreadMotionRef",
+          "observedBehavior": "Vitesse réelle et contexte de déplacement alimentent les mèches ; Y de profondeur non traité comme chute."
+        }
+      ],
+      "delivered": [
+        "Inertie native accrue sans impulsion artificielle au simple retournement.",
+        "Pause et relocalisations prises en compte.",
+        "Volumes de collision du rig préservés."
+      ],
+      "missing": [
+        "Le personnage du runtime DLC est un sprite entier statique : aucune simulation séparée de ses mèches.",
+        "La physique native n’est pas une reproduction mesurée du film."
+      ],
+      "artStatus": "existing-art-physics-review-pending",
+      "artAssets": [],
+      "scopes": [
+        {
+          "scope": "native-hunt-and-homeworld",
+          "coverage": "implemented"
+        },
+        {
+          "scope": "standalone-dlc-bitmap-character",
+          "coverage": "reference-only"
+        }
+      ],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "wrist_release",
+      "title": "Wristblade — détachement et recharge",
+      "category": "Armes",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "weta-weapons"
+        ],
+        "established": "Wristblade documentée ; protocole de détachement et réserve non prouvés par les sources consultées.",
+        "gameAdaptation": "Lame coincée contre pilier, retrait ou détachement, réserve limitée et rechargement.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "bladeStrike / blade-detach / blade-reload / blade-recover",
+          "observedBehavior": "Coup contre pilier pouvant bloquer le joueur ; détachement consomme une lame et dépose un objet ; retrait proche sans perte ; recharge de 1,1 s depuis réserve."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "initial.blades / rearm / normalized",
+          "observedBehavior": "Deux lames chargées, quatre de réserve, récupération et validation d’état sauvegardé."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "player / world",
+          "observedBehavior": "Trait vers la surface coincée et marqueur de lame récupérable."
+        }
+      ],
+      "delivered": [
+        "Blocage mécanique et deux façons de libérer le gantelet.",
+        "Munitions limitées, récupération, recharge et râtelier."
+      ],
+      "missing": [
+        "Les surfaces accrocheuses sont les piliers rédigés, pas toutes les surfaces du décor.",
+        "Animation détaillée du gantelet et de la lame détachée absente.",
+        "Mécanisme étiqueté adaptation, pas fait du film vérifié."
+      ],
+      "artStatus": "procedural-vfx-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "wrist_launch",
+      "title": "Wristblade — lancer et récupération",
+      "category": "Armes",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "weta-weapons"
+        ],
+        "established": "La lame existe dans les sources ; le lancer exact demandé reste non vérifié dans un plan final.",
+        "gameAdaptation": "Lancer à portée fixe avec dégâts et récupération.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "throwBlade / dropBlade",
+          "observedBehavior": "Consomme une lame ; portée 480, dégâts 32 sur première cible dans la ligne, objet récupérable au point d’impact et trace wristblade."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "actions.Digit5 / draw shots",
+          "observedBehavior": "Commande de lancer et trait visible pendant 0,2 s."
+        }
+      ],
+      "delivered": [
+        "Lame consommée, impact limité par obstacle, dégâts et récupération."
+      ],
+      "missing": [
+        "Résolution instantanée de la trajectoire ; pas de projectile doté d’une vitesse ou d’une animation de rotation.",
+        "Pas de plan final établissant le comportement exact de Badlands."
+      ],
+      "artStatus": "procedural-vfx-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "trophy_room",
+      "title": "Vaisseau — salle des trophées",
+      "category": "Vaisseau",
+      "coverage": "partial",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "benjamin-last-ship"
+        ],
+        "established": "Concept primaire précoce de Benjamin Last ; espèces de crânes et disposition finale non établies.",
+        "gameAdaptation": "Panorama de salle, étape de collecte et point de réapprovisionnement.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/roles.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "bl_ship",
+          "observedBehavior": "Étape collect de quatre nœuds avec fond kwei-trophy-room."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "capabilities.rearm / layout.supply / rearm",
+          "observedBehavior": "Râtelier à x420 sur le deuxième plan ; recharge des lames, pièges et énergie à proximité hors ennemi proche."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/roles.js",
+          "symbol": "nodeArt SHIP",
+          "observedBehavior": "Les points de collecte sont rendus en gear_case, pas en trophées individuels."
+        }
+      ],
+      "delivered": [
+        "Salle et mur de trophées dans le décor.",
+        "Parcours de collecte et râtelier fonctionnel."
+      ],
+      "missing": [
+        "Les crânes sont peints dans le panorama ; aucune inspection ou pose individuelle de trophée.",
+        "Pas d’exposition dynamique des trophées réellement gagnés par la sauvegarde.",
+        "Comparaison de la géométrie finale du film à compléter."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/kwei-trophy-room.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "dangerous_toy",
+      "title": "Jouet dangereux — épreuve de jeune chasseur",
+      "category": "The PIT",
+      "coverage": "partial",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "sdcc-eyewitness"
+        ],
+        "established": "Objet mémoriel lié à Dek/Kwei rapporté au SDCC ; rite universel de jeune chasseur non établi.",
+        "gameAdaptation": "Exercice original de trois parades chronométrées.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "toy-start / toy-parry / stepWorld",
+          "observedBehavior": "Approche à 180 unités, préparation 0,85 s, fenêtre 0,5 s, récupération 1 s et réussite après trois parades."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "world: l.toy",
+          "observedBehavior": "Petit support rectangulaire et triangle rotatif avec signal de parade."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "bl_trial",
+          "observedBehavior": "Scène d’objectif reflex distincte de l’histoire du film."
+        }
+      ],
+      "delivered": [
+        "Épreuve jouable, succès/échec de timing et comptage des parades."
+      ],
+      "missing": [
+        "Prop réel non reconstruit : représentation procédurale triangulaire.",
+        "Aucun avatar enfant ni animation spécifique d’enfance.",
+        "Le danger est évoqué : un échec ne provoque pas de blessure dans cette adaptation.",
+        "Référence finale de l’objet et de son maniement à obtenir."
+      ],
+      "artStatus": "procedural-placeholder-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "cockpit",
+      "title": "Cockpit holographique",
+      "category": "Vaisseau",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "benjamin-last-ship",
+          "benjamin-last-cockpit"
+        ],
+        "established": "Concepts précoces de cockpit et pods holographiques de Benjamin Last.",
+        "gameAdaptation": "Pièce jouable avec console de sélection et départ par le sas.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/expedition.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition.js",
+          "symbol": "consoleAvailable",
+          "observedBehavior": "Console utilisable uniquement dans bl_cockpit, sur le deuxième plan et à moins de 120 unités de x420."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "world: bl_cockpit",
+          "observedBehavior": "Anneaux holographiques animés à la position de la console."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "draw / openPrey",
+          "observedBehavior": "Fond cockpit et ouverture du panneau de chasse."
+        }
+      ],
+      "delivered": [
+        "Décor spécifique et console située dans le monde.",
+        "Choix de route et départ vers une chasse."
+      ],
+      "missing": [
+        "Pas de pilotage du vaisseau ni de commandes de navigation complètes.",
+        "Disposition reconstruite depuis un concept, pas certifiée plan final."
+      ],
+      "artStatus": "generated-review-pending",
+      "artAssets": [
+        "/game/badlands-codex-20261209/kwei-cockpit.png"
+      ],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "prey_hologram",
+      "title": "Sélection holographique de proie",
+      "category": "Interface",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "sdcc-eyewitness",
+          "benjamin-last-cockpit"
+        ],
+        "established": "Choix planète/proie rapporté dans une séquence présentée ; UI exacte du film non observée.",
+        "gameAdaptation": "Trois contrats sélectionnables via le panneau associé à la console.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/expedition.js",
+        "dlc/predator-badlands/runtime/browser.js",
+        "dlc/predator-badlands/runtime/field-renderer.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition-data.js",
+          "symbol": "BADLANDS_EXPEDITION_DATA.preys",
+          "observedBehavior": "Serpent original, Bone Bison et Kalisk."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "openPrey",
+          "observedBehavior": "Cartes visuelles, habitat, note de provenance et boutons verrouillés à distance de la console."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/expedition.js",
+          "symbol": "G.action prey:* / leavingCockpit / G.restore",
+          "observedBehavior": "Sauvegarde du choix et réorientation de la sortie vers la scène correspondante tout en conservant les ressources."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/expedition.js",
+          "symbol": "G.action: retry",
+          "observedBehavior": "La nouvelle tentative reprend le choix de proie et de tunique ; les annonces de scène repartent de fresh()."
+        }
+      ],
+      "delivered": [
+        "Sélection influençant réellement la prochaine chasse.",
+        "Provenance du serpent original indiquée.",
+        "Observation/retrait du Kalisk plutôt que sa mise à mort.",
+        "Proie sélectionnée préservée après retry."
+      ],
+      "missing": [
+        "Interface 2D et icônes fixes, pas hologrammes de proies en volume.",
+        "Trois choix rédigés ; pas de catalogue de proies dynamique complet."
+      ],
+      "artStatus": "mixed-existing-generated-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "dek_ritual_intro",
+      "title": "The PIT — accueil rituel de Dek",
+      "category": "The PIT",
+      "coverage": "reference-only",
+      "provenance": "reference-pending",
+      "reference": {
+        "sourceIds": [],
+        "established": "Geste décrit par le joueur sans capture finale retenue.",
+        "gameAdaptation": "Aucune animation d’accueil rituel produite dans ce lot.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/codex-data.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/codex-data.js",
+          "symbol": "entries.dek_ritual_intro",
+          "observedBehavior": "Entrée conservée avec art et gameplay en attente."
+        }
+      ],
+      "delivered": [
+        "Demande tracée sans la présenter comme terminée."
+      ],
+      "missing": [
+        "Capture source et séquençage du geste.",
+        "Animation, poses et déclencheur d’introduction The PIT.",
+        "Portée du rituel non généralisée à tous les clans."
+      ],
+      "artStatus": "reference-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "triangle_trap",
+      "title": "Piège énergétique triangulaire",
+      "category": "Armes",
+      "coverage": "partial",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "weta-weapons",
+          "set-visit"
+        ],
+        "established": "Net Ball documenté ; forme triangulaire rouge finale encore à confronter à une capture.",
+        "gameAdaptation": "Piège rouge à déclenchement de proximité et dégâts uniques.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "triangle-trap / stepWorld",
+          "observedBehavior": "Deux charges ; armement 0,8 s, durée 15 s, déclenchement sur ennemi du même plan à 68 unités et dégâts 48 une seule fois."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "world: h.traps",
+          "observedBehavior": "Triangle rouge et libellé ARMEMENT / PIÈGE ARMÉ."
+        }
+      ],
+      "delivered": [
+        "Pose, charge consommée, armement, déclenchement et expiration.",
+        "Piège visible et persistant dans la sauvegarde."
+      ],
+      "missing": [
+        "Aucun filet, maintien, immobilisation ou capture : l’effet actuel est uniquement des dégâts.",
+        "Géométrie et déploiement du prop du film non reproduits."
+      ],
+      "artStatus": "procedural-vfx-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "energy_shield",
+      "title": "Bouclier énergétique de bras",
+      "category": "Armes",
+      "coverage": "implemented",
+      "provenance": "adaptation",
+      "reference": {
+        "sourceIds": [
+          "weta-weapons",
+          "weta-project"
+        ],
+        "established": "Bouclier attesté ; concept Wētā inspecté bleu, couleur rouge du rendu final non établie ici.",
+        "gameAdaptation": "Protection frontale rouge consommant l’énergie.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+          "symbol": "shield-toggle / interceptShield / step",
+          "observedBehavior": "Protection d’un impact préparé sur le même plan, frontal, à moins de 105 unités et joueur près du sol ; coût énergétique par impact, consommation 14/s et arrêt à épuisement."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/field-renderer.js",
+          "symbol": "player: h.shield",
+          "observedBehavior": "Contour rouge bilobé et remplissage transparent au bras."
+        }
+      ],
+      "delivered": [
+        "Activation, protection frontale et rupture énergétique.",
+        "Dos et autres plans non protégés.",
+        "Repli automatique de l’épée pendant la garde."
+      ],
+      "missing": [
+        "Silhouette procédurale et couleur rouge adaptées, pas validées contre une capture finale.",
+        "Pas d’animation mécanique détaillée du générateur de bras."
+      ],
+      "artStatus": "procedural-vfx-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    },
+    {
+      "id": "ship_events",
+      "title": "Annonces et événements du vaisseau",
+      "category": "Vaisseau",
+      "coverage": "partial",
+      "provenance": "original",
+      "reference": {
+        "sourceIds": [],
+        "established": "Aucune annonce ou voix canonique n’est revendiquée.",
+        "gameAdaptation": "Événement textuel original de signature de vaisseau en approche.",
+        "fidelity": "not-certified"
+      },
+      "implementationPaths": [
+        "dlc/predator-badlands/runtime/expedition.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "codeEvidence": [
+        {
+          "path": "dlc/predator-badlands/runtime/expedition.js",
+          "symbol": "G.step / fresh / G.restore",
+          "observedBehavior": "Après 3 secondes dans le cockpit, fixe arrivalAnnounced une seule fois, mémorise arrivalAt, met à jour le message et restaure ces champs."
+        },
+        {
+          "path": "dlc/predator-badlands/runtime/browser.js",
+          "symbol": "draw: arrivalAt",
+          "observedBehavior": "Bandeau de 6 secondes après le déclenchement."
+        }
+      ],
+      "delivered": [
+        "Annonce textuelle unique déclenchée par l’état de jeu.",
+        "État de déclenchement conservé à la sauvegarde."
+      ],
+      "missing": [
+        "Aucune voix, son ou système audio d’annonce.",
+        "Pas encore de familles distinctes départ, arrivée de mission, anomalie ou avarie.",
+        "Pas de vaisseau animé arrivant en réponse au bandeau."
+      ],
+      "artStatus": "ui-review-pending",
+      "artAssets": [],
+      "scopes": [],
+      "verificationBasis": "code-inspection-and-declared-asset-manifests",
+      "humanArtApproval": false
+    }
+  ],
+  "artInventory": [
+    {
+      "id": "folded_sword",
+      "kind": "sprite",
+      "path": "/game/badlands-codex-20261209/folded-sword.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1782826,
+      "sha256": "3340c8552a108872c093d4dfcff78777f759cac3181f187fa6b838a0721134c5",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/sprite-sheets/folded_sword.webp",
+        "width": 1024,
+        "height": 341,
+        "bytes": 89888,
+        "sha256": "6f55bcbf6fc85721fb02dfc54e427b4f4659753b436d52e9cd146277628902ff",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "prime_serpent",
+      "kind": "sprite",
+      "path": "/game/badlands-codex-20261209/prime-serpent.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1237097,
+      "sha256": "fc805d6f6e0ea6696c404d1060761f37778d7ad3095258945a9001511fe61aa3",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_serpent.webp",
+        "width": 1024,
+        "height": 341,
+        "bytes": 71298,
+        "sha256": "36c07772d0d97ecbb62d0acc7aff294fc8ffe7092ee17a970dafcb26a7fc66bb",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "prime_beetle",
+      "kind": "sprite",
+      "path": "/game/badlands-codex-20261209/prime-beetle.png",
+      "width": 1361,
+      "height": 1156,
+      "bytes": 1675327,
+      "sha256": "61f5dadc0a0ab446a7acfcd830b711d06da899656b147c3938b4b9326860499f",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_beetle.webp",
+        "width": 1024,
+        "height": 870,
+        "bytes": 214600,
+        "sha256": "6d20c0db1f2718bd5cb61f437e4fe76c800048ef2ce1682c652192d8bd4761ce",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "prime_lizard",
+      "kind": "sprite",
+      "path": "/game/badlands-codex-20261209/prime-lizard.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1402045,
+      "sha256": "e3e8d13a286e2091f3c659728c87d4450354b4d3a824c9c56074dabfa06dc684",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/sprite-sheets/prime_lizard.webp",
+        "width": 1024,
+        "height": 341,
+        "bytes": 82934,
+        "sha256": "9ca41919e8e2d06d95475161d316100a2d1d055dc72db839427245d97accce33",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "tunic",
+      "kind": "sprite",
+      "path": "/game/badlands-codex-20261209/tunic.png",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 1830887,
+      "sha256": "790b11d09482d887ce378a066e612bb7702db4b8a18736690cc2127a14123f56",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/sprite-sheets/tunic.webp",
+        "width": 768,
+        "height": 1024,
+        "bytes": 178038,
+        "sha256": "4b5feac2aa98c1d2d1863f45f0f0ecb3e1f270f5628da50e2b6a9503eadec824",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        }
+      }
+    },
+    {
+      "id": "dek_unarmed",
+      "kind": "sprite",
+      "path": "/game/badlands-codex-20261209/dek-unarmed.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1810090,
+      "sha256": "520dd1106f6308fa281f6a20229d7c6223a6237c6f6113c31287b7da15fbfd90",
+      "status": "generated-review-pending",
+      "exists": true,
+      "frameRect": [
+        336,
+        21,
+        481,
+        1457
+      ],
+      "sourceImage": {
+        "assetId": "dek",
+        "path": "public/game/imports/v85/library/621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469.png",
+        "sha256": "621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469",
+        "sourceManifest": "dlc/predator-badlands/runtime/sprites.json"
+      },
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/sprite-sheets/dek_unarmed.webp",
+        "width": 683,
+        "height": 1024,
+        "bytes": 104872,
+        "sha256": "d1fe24c8cc855d35cee9c0e0447b77ad602d769e1653d0cf3738e2dc294173b7",
+        "format": "webp",
+        "export": {
+          "maxDimension": 1024,
+          "quality": 90,
+          "alphaQuality": 100
+        },
+        "frameRect": [
+          224,
+          14,
+          321,
+          972
+        ]
+      }
+    },
+    {
+      "id": "prime-coast",
+      "kind": "backdrop",
+      "path": "/game/badlands-codex-20261209/prime-coast.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2598372,
+      "sha256": "fee70dc4e5c0fa612471f0a8a9b907d1616098992abec4dbe1a3dab8f9e486c7",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/backdrops/prime-coast.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 326442,
+        "sha256": "bde3b4e3302473fa83c086cbb1279afa99fb00fd3970f7078f81c3fecc53b9ad",
+        "format": "webp",
+        "export": {
+          "quality": 90
+        }
+      }
+    },
+    {
+      "id": "kwei-cockpit",
+      "kind": "backdrop",
+      "path": "/game/badlands-codex-20261209/kwei-cockpit.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2471122,
+      "sha256": "bef0ef4ee5abbec815bf7935181e9035e045b6b473b6ba0f9469bbe89fa76429",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/backdrops/kwei-cockpit.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 301858,
+        "sha256": "2d2d016e13a5872ea5fa4dd901e131c10629b57290db972e876449dca5b3f917",
+        "format": "webp",
+        "export": {
+          "quality": 90
+        }
+      }
+    },
+    {
+      "id": "amber-cave",
+      "kind": "backdrop",
+      "path": "/game/badlands-codex-20261209/amber-cave.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2334946,
+      "sha256": "b8afe4815b4e261485c864d474487fe35628d03eb86c43331b2476db78047f26",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/backdrops/amber-cave.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 278894,
+        "sha256": "eb498f88fdd999bcbd340cda3b1f44ff039db15d20012907decf1874083f26b1",
+        "format": "webp",
+        "export": {
+          "quality": 90
+        }
+      }
+    },
+    {
+      "id": "kwei-trophy-room",
+      "kind": "backdrop",
+      "path": "/game/badlands-codex-20261209/kwei-trophy-room.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2286075,
+      "sha256": "abbd633230ebc36d556108aa5cdb735a0e2b18511c5ca3a0db9d1a6fbe12cb6a",
+      "status": "generated-review-pending",
+      "exists": true,
+      "runtime": {
+        "path": "dlc/predator-badlands/runtime/backdrops/kwei-trophy-room.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 237224,
+        "sha256": "80527bd94141c5760258ff1477a54cb4dbb369bcd2fab1c8f7a49409caf6f14e",
+        "format": "webp",
+        "export": {
+          "quality": 90
+        }
+      }
+    }
+  ],
+  "codeSnapshot": [
+    {
+      "path": "app/game/HomeworldHub.tsx",
+      "sha256": "50ade4319746ef56cf0a3246fe12cc7e9d8ddbcd497dcd1f7969e2dc74d3dec1"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "fbb2a20d7870d03683852e6c99fe70b9bcc6f2b4196cb0550752efdb4a3415be"
+    },
+    {
+      "path": "app/game/hunterDreadsV63.ts",
+      "sha256": "86367020651396e58ed84897a20406f567a6844787b098f29acac5175ff548ea"
+    },
+    {
+      "path": "app/game/pitArenaRendering.ts",
+      "sha256": "3c3d095e8f8b0b73d0023e3be390aa49eb880093076c7064fed5f42dc3bea948"
+    },
+    {
+      "path": "app/game/systems/pitArenaExtensions.ts",
+      "sha256": "7b815d57d850ba04c8ce8302c8e704b70177a7849c46c95c883d267db4c2bc1a"
+    },
+    {
+      "path": "app/game/systems/pitBadlandsArenaV1.ts",
+      "sha256": "5f1bbe4c75e762f11675d22a11d3bb14c34f3e39dd89e9250052f0eca2779b2d"
+    },
+    {
+      "path": "app/game/systems/pitCharacterStages.ts",
+      "sha256": "f53261f368975848a2459d8b93e1bedd7d0d593fa7803eca4fcbd2ce90c300d8"
+    },
+    {
+      "path": "app/game/systems/pitLoreStages.ts",
+      "sha256": "b73d67a3205115361bf858012e517e701402afd432a2e2e8a27f10ce36a394bd"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/backdrops/amber-cave.webp",
+      "sha256": "eb498f88fdd999bcbd340cda3b1f44ff039db15d20012907decf1874083f26b1"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/backdrops/prime-coast.webp",
+      "sha256": "bde3b4e3302473fa83c086cbb1279afa99fb00fd3970f7078f81c3fecc53b9ad"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/browser.js",
+      "sha256": "21f36731713fdfcc36e7e8b5a887b7d71949f17465f6859f6321bcd435c4b5da"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/build.py",
+      "sha256": "6cdbe71085fa59239493d7165bfafe69a57f26527988fad9e28e7e10008885bb"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/codex-data.js",
+      "sha256": "fc01d776404ebeb1a78937b5864aa45c2de61dee234745b5091a729cb1aa6fe5"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/expedition-data.js",
+      "sha256": "68e300e37267ea21ca088dce6d2970c2b64d87435106a35e76963c9d4f36b202"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/expedition.js",
+      "sha256": "96ef887e56d5767095f6c29652e434079f1ac9b56d3d0034caa620c51d81d8d9"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/field-renderer.js",
+      "sha256": "09c3b7c4a51341c39ab5e997da1700ed242a4033a62ab0b9b0c194994204e2c6"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/hunt-kit.js",
+      "sha256": "32b3fcbcc9fabfbe6d1a12017bb1c2ecf75180a13d98eef947ec31c7bf5604ea"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/index.template.html",
+      "sha256": "30dcfb9fc6328b234099fe9a0c51f6ecd0e91499a05818a8001efb9688cc5fef"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/new-backdrops.json",
+      "sha256": "7a35df605bf021beadee8036bcd677fae892fa051350e07a63ab649124445651"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/new-sprites.json",
+      "sha256": "80c2c9d35d0dc4527aa0c650fd81f74ab0eb2064e94f8de2ee6d506637d9004d"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/roles.js",
+      "sha256": "612f5d272f0766e9b0e43e3ba6ea4e5cc0fd726f898780568e8c25cb4634cb61"
+    },
+    {
+      "path": "dlc/predator-badlands/v0.2.0/src/core.js",
+      "sha256": "7d5f71cddf83060c0000536dfc49bd146bb0ac316f17eb28aacaf783dbcd3ba4"
+    }
+  ],
+  "verification": {
+    "performedByThisAudit": [
+      "Inspection du code cité par symbole.",
+      "Contrôle du nombre et de l’unicité des entrées.",
+      "Contrôle des sources déclarées et de l’existence des chemins.",
+      "Lecture des manifests des six sprites et quatre décors.",
+      "Relecture des corrections de rôles, équipement, retry, texte et échelle du serpent ; recomptage des 100 illustrations et des dix assets nouveaux."
+    ],
+    "notPerformedByThisAudit": [
+      "Tests navigateur et parcours de bout en bout.",
+      "Sélection native The PIT via React et duel complet.",
+      "Approbation artistique humaine.",
+      "Comparaison image par image à une copie du film."
+    ],
+    "availableTestPaths": [
+      "dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs",
+      "dlc/predator-badlands/runtime/tests/test_codex_player.py",
+      "tests/hunter-dread-inertia-v1.test.mjs",
+      "tests/hunter-dreads-v63.test.mjs",
+      "tests/pit-badlands-amber-cave-v1.test.mjs"
+    ],
+    "testResults": "Résultats d’intégration consignés par root. Les recettes navigateur finales ont réussi sur le build dont l’empreinte est enregistrée dans finalBrowser ; la revue artistique reste ouverte.",
+    "reportedIntegrationResults": {
+      "reportedBy": "root",
+      "reportedOn": "2026-12-09",
+      "independentlyRerunByThisAudit": false,
+      "groups": [
+        {
+          "suite": "hunt-kit",
+          "reportedPassed": 101
+        },
+        {
+          "suite": "roles",
+          "reportedPassed": 2
+        },
+        {
+          "suite": "legacy",
+          "reportedPassed": 88
+        },
+        {
+          "suite": "native-targeted",
+          "reportedPassed": 13
+        },
+        {
+          "suite": "native-existing-physics",
+          "reportedPassed": 2
+        }
+      ],
+      "countMeaning": "Comptages de contrôles réussis communiqués par l’intégrateur ; ne pas assimiler ces groupes à des validations artistiques.",
+      "finalBrowserStatus": "passed"
+    },
+    "finalBrowser": {
+      "status": "passed",
+      "checks": 61,
+      "captures": 13,
+      "chromiumAdditionalArgs": [],
+      "playerSha256": "acf20b5a06c5d3cef10f12bfb77034e9a73ca3e36ac161e532fb9f3837f70c6b",
+      "report": "docs/badlands-qa-20261209/report.json",
+      "sequentialReport": "docs/badlands-qa-20261209/sequential-report.json",
+      "savedGamesRestoredAfterRestart": 9,
+      "artisticApproval": false
+    }
+  },
+  "resolvedDuringAudit": [
+    {
+      "id": "codex-status-labels",
+      "paths": [
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "observed": "renderLore emploie désormais Codex.statusLabels."
+    },
+    {
+      "id": "ship-arrival-state",
+      "paths": [
+        "dlc/predator-badlands/runtime/expedition.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "observed": "Annonce désormais déclenchée une seule fois avec état mémorisé et bandeau lié à arrivalAt."
+    },
+    {
+      "id": "serpent-objective-wording",
+      "paths": [
+        "dlc/predator-badlands/runtime/expedition-data.js"
+      ],
+      "observed": "Le texte parle désormais d’assaut ; le comportement reste l’approche et l’attaque préparée du moteur commun."
+    },
+    {
+      "id": "serpent-render-scale",
+      "paths": [
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "observed": "Hauteur 140 et largeur maximale 360 pour prime_serpent."
+    },
+    {
+      "id": "dek-unarmed-modular-equipment",
+      "paths": [
+        "dlc/predator-badlands/runtime/new-sprites.json",
+        "dlc/predator-badlands/runtime/roles.js",
+        "dlc/predator-badlands/runtime/field-renderer.js",
+        "dlc/predator-badlands/runtime/build.py"
+      ],
+      "observed": "Sixième sprite dek_unarmed ; cadrage alpha ; base employée pour l’expédition et Dek initial ; épée repliée/déployée rendue séparément."
+    },
+    {
+      "id": "held-bow-combistick",
+      "paths": [
+        "dlc/predator-badlands/runtime/field-renderer.js"
+      ],
+      "observed": "L’arc et le combistick sélectionnés sont affichés sur le personnage lorsque le bouclier est inactif."
+    },
+    {
+      "id": "retry-keeps-prey-and-tunic",
+      "paths": [
+        "dlc/predator-badlands/runtime/expedition.js"
+      ],
+      "observed": "retry réinitialise la scène tout en conservant la proie sélectionnée et le choix de tunique."
+    }
+  ],
+  "quickFollowUps": [
+    {
+      "id": "serpent-objective-wording",
+      "status": "resolved",
+      "effort": "small",
+      "requiresNewArt": false,
+      "entryIds": [
+        "living_serpent"
+      ],
+      "paths": [
+        "dlc/predator-badlands/runtime/expedition-data.js"
+      ],
+      "change": "Objectif corrigé : « Son attaque est annoncée avant chaque assaut. »",
+      "fidelityImpact": "Aligne le texte sur le gameplay observé sans inventer un comportement du film.",
+      "resolvedOn": "2026-12-09",
+      "resolvedEvidence": {
+        "path": "dlc/predator-badlands/runtime/expedition-data.js",
+        "symbol": "bl_serpent.objective"
+      }
+    },
+    {
+      "id": "label-coast-and-trophy-observations",
+      "status": "suggested",
+      "effort": "small",
+      "requiresNewArt": false,
+      "entryIds": [
+        "coastal_badlands",
+        "serpent_skeleton",
+        "entrance_statues",
+        "trophy_room"
+      ],
+      "paths": [
+        "dlc/predator-badlands/runtime/expedition-data.js",
+        "dlc/predator-badlands/runtime/roles.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "change": "Associer des libellés de relevé aux nœuds côtiers et de trophées, puis afficher un court renvoi au Codex au lieu de présenter tous les objectifs comme des caisses anonymes.",
+      "fidelityImpact": "Interprétation d’interface explicite, sans créer de modèle de prop absent."
+    },
+    {
+      "id": "serpent-render-scale",
+      "status": "resolved",
+      "effort": "small",
+      "requiresNewArt": false,
+      "entryIds": [
+        "living_serpent"
+      ],
+      "paths": [
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "change": "prime_serpent utilise désormais la hauteur de rendu 140 et une largeur maximale propre de 360 ; contrôle navigateur final en attente.",
+      "fidelityImpact": "Créature originale ; ajustement de lisibilité, sans prétention canonique.",
+      "resolvedOn": "2026-12-09",
+      "resolvedEvidence": {
+        "path": "dlc/predator-badlands/runtime/browser.js",
+        "symbol": "draw: enemy sizing"
+      }
+    },
+    {
+      "id": "more-text-ship-events",
+      "status": "suggested",
+      "effort": "small",
+      "requiresNewArt": false,
+      "entryIds": [
+        "ship_events"
+      ],
+      "paths": [
+        "dlc/predator-badlands/runtime/expedition.js",
+        "dlc/predator-badlands/runtime/browser.js"
+      ],
+      "change": "Ajouter des messages originaux distincts à la sélection d’une route et au départ effectif ; conserver des marqueurs de déclenchement pour éviter les répétitions après reprise.",
+      "fidelityImpact": "Textes de jeu originaux, aucune réplique ou voix de film inventée."
+    },
+    {
+      "id": "trap-capture-effect",
+      "status": "suggested",
+      "effort": "medium",
+      "requiresNewArt": false,
+      "entryIds": [
+        "triangle_trap"
+      ],
+      "paths": [
+        "dlc/predator-badlands/runtime/hunt-kit.js",
+        "dlc/predator-badlands/runtime/field-renderer.js"
+      ],
+      "change": "Si l’objectif est un piège de capture, ajouter une immobilisation bornée et un indicateur relié à cet état ; prévoir sa restauration et sa fin déterministes.",
+      "fidelityImpact": "Mécanique d’adaptation à étiqueter ; elle ne prouve pas le fonctionnement exact du Net Ball filmique."
+    }
+  ],
+  "remainingArtWork": [
+    "Revue des dix images générées dans le rendu réel.",
+    "Scorpion documenté avant génération.",
+    "Animation de prédation, pliage de l’épée et mouvement propre des nouveaux animaux.",
+    "Cadrage final de tunique et de l’épée au repos sur le sprite du DLC.",
+    "Captures finales de skiff, astre proche, rituel, HUD et bouclier."
+  ],
+  "modularCharacterBase": {
+    "assetId": "dek_unarmed",
+    "sourceAssetId": "dek",
+    "sourceImage": {
+      "assetId": "dek",
+      "path": "public/game/imports/v85/library/621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469.png",
+      "sha256": "621ddd9dddd6d385d0beaf2c01398a10088297ee57a319024007f1a46b72e469",
+      "sourceManifest": "dlc/predator-badlands/runtime/sprites.json"
+    },
+    "status": "generated-review-pending",
+    "edit": "Épée tenue et lueur rouge supprimées avec Imagegen intégré ; main vide détendue, pose et costume conservés visuellement.",
+    "frameRect": [
+      336,
+      21,
+      481,
+      1457
+    ],
+    "runtimeFrameRect": [
+      224,
+      14,
+      321,
+      972
+    ],
+    "alphaInspection": {
+      "realTransparency": true,
+      "boundsAbove16": [
+        336,
+        21,
+        817,
+        1478
+      ],
+      "outsideSamplesAllZero": true
+    },
+    "reviewLimit": "Aucune conservation pixel par pixel ni approbation artistique humaine n’est déduite de l’édition."
+  },
+  "snapshotUpdatedOn": "2026-12-09"
+}
