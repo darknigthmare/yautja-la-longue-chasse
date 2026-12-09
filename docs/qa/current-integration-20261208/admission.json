@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
-  "reviewedAtUtc": "2026-12-09T19:53:55.121090+00:00",
+  "reviewedAtUtc": "2026-12-09T20:40:28.705391+00:00",
   "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
-  "sourceCommit": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
-  "sourceTree": "0f3a84f043111e64d4840542de15a03bd0107adc",
+  "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "sourceTree": "10ce62940cfa596d709a130ead817e1a6b0f513a",
   "retainedSourcePrHeads": 32,
   "sourceHeads": [
     {
@@ -190,31 +190,31 @@
     },
     {
       "number": 303,
-      "head": "bc55e901d88b70425b4fd972efa10d09cccb39b7",
+      "head": "5995d718ede15852bba072e5a8230fa580f45224",
       "retainedInAncestry": true
     }
   ],
   "remoteEvidence": {
     "run": {
-      "id": 48389651647,
+      "id": 48399067061,
       "name": "Current asset raccords - equipment and physical supports",
-      "node_id": "WFR_kwLOTcpPaM8AAAALRD98vw",
+      "node_id": "WFR_kwLOTcpPaM8AAAALRM8ntQ",
       "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-      "head_sha": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
+      "head_sha": "f33a290298953607253ce9e1543f8b97ed10cfeb",
       "path": ".github/workflows/assets-raccords-20261120.yml",
-      "display_title": "merge(reserve): retain final validation notes and source-derived resu…",
-      "run_number": 1300,
+      "display_title": "ci: restore gauntlet manifest and observe neutral controller ticks be…",
+      "run_number": 1304,
       "event": "push",
       "status": "completed",
       "conclusion": "success",
       "workflow_id": 424912462,
-      "check_suite_id": 130813395144,
-      "check_suite_node_id": "CS_kwDOTcpPaM8AAAAedRYAyA",
-      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48389651647",
-      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48389651647",
+      "check_suite_id": 130839286497,
+      "check_suite_node_id": "CS_kwDOTcpPaM8AAAAedqES4Q",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061",
       "pull_requests": [],
-      "created_at": "2026-12-09T19:45:27Z",
-      "updated_at": "2026-12-09T19:49:07Z",
+      "created_at": "2026-12-09T20:33:40Z",
+      "updated_at": "2026-12-09T20:37:56Z",
       "actor": {
         "login": "darknigthmare",
         "id": 7942594,
@@ -238,7 +238,7 @@
       },
       "run_attempt": 1,
       "referenced_workflows": [],
-      "run_started_at": "2026-12-09T19:45:27Z",
+      "run_started_at": "2026-12-09T20:33:40Z",
       "triggering_actor": {
         "login": "darknigthmare",
         "id": 7942594,
@@ -260,19 +260,19 @@
         "user_view_type": "public",
         "site_admin": false
       },
-      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48389651647/jobs",
-      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48389651647/logs",
-      "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/130813395144",
-      "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48389651647/artifacts",
-      "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48389651647/cancel",
-      "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48389651647/rerun",
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061/logs",
+      "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/130839286497",
+      "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061/artifacts",
+      "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061/cancel",
+      "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061/rerun",
       "previous_attempt_url": null,
       "workflow_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/workflows/424912462",
       "head_commit": {
-        "id": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
-        "tree_id": "0f3a84f043111e64d4840542de15a03bd0107adc",
-        "message": "merge(reserve): retain final validation notes and source-derived resume fixture\n\nReconcile the concurrent bc55e901 update without changing any application or native asset bytes. Preserve its published CI history and derive the test's frozen capture configuration from the real game state. Keep the admitted 9a09 inventory as the comparison baseline; regenerate the official candidate for these two declared file changes before final admission.",
-        "timestamp": "2026-12-09T19:45:21Z",
+        "id": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+        "tree_id": "10ce62940cfa596d709a130ead817e1a6b0f513a",
+        "message": "ci: restore gauntlet manifest and observe neutral controller ticks before Reserve jump\n\nKeep all application behavior and assertions. Include the existing hound actor manifest in the sparse TypeScript job. The continuation browser now waits for actual neutral physics ticks after deployment resume before a fresh remapped jump, preserving the held-input protection.",
+        "timestamp": "2026-12-09T20:33:21Z",
         "author": {
           "name": "darknigthmare",
           "email": "chuckykill@hotmail.fr"
@@ -420,23 +420,23 @@
       }
     },
     "artifact": {
-      "id": 16328437892,
-      "node_id": "MDg6QXJ0aWZhY3QxNjMyODQzNzg5Mg==",
-      "name": "asset-raccords-runtime-2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
-      "size_in_bytes": 1296541,
-      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16328437892",
-      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16328437892/zip",
+      "id": 16331487941,
+      "node_id": "MDg6QXJ0aWZhY3QxNjMzMTQ4Nzk0MQ==",
+      "name": "asset-raccords-runtime-f33a290298953607253ce9e1543f8b97ed10cfeb",
+      "size_in_bytes": 1296526,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16331487941",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16331487941/zip",
       "expired": false,
-      "digest": "sha256:863a68e34b6f2bcac9c4a1afc8c98d8d52a22e58f344a555865ed6f2043173f0",
-      "created_at": "2026-12-09T19:49:02Z",
-      "updated_at": "2026-12-09T19:49:02Z",
-      "expires_at": "2027-01-08T19:49:02Z",
+      "digest": "sha256:5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174",
+      "created_at": "2026-12-09T20:37:52Z",
+      "updated_at": "2026-12-09T20:37:52Z",
+      "expires_at": "2027-01-08T20:37:50Z",
       "workflow_run": {
-        "id": 48389651647,
+        "id": 48399067061,
         "repository_id": 1305104232,
         "head_repository_id": 1305104232,
         "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-        "head_sha": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad"
+        "head_sha": "f33a290298953607253ce9e1543f8b97ed10cfeb"
       }
     }
   },
@@ -444,176 +444,188 @@
   "secondaryReview": "candidate-review.json",
   "candidate": {
     "bytes": 1276845,
-    "sha256": "24157f750c96d3221c400494ccfad67cab7c6bb178088a2f7c057a6652003b83",
-    "gitBlob": "01b2632a77cb08899cbc48d6d4c0556dfe129aa6",
+    "sha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8",
+    "gitBlob": "dc5cbd6eb25bfd960f06714c5c9097fcf1328d2e",
     "files": 6576,
-    "entryBytes": 2756492535
+    "entryBytes": 2756493416
   },
   "comparisonToPreviousAdmission": {
-    "sourceCommit": "9a09e65a86522048d6f54c1cb0b2cbde00da2e8c",
-    "admissionSourceCommit": "a920f512d4d3a7c378a044e910c0c11590d2a763",
-    "candidateSha256": "0bddcbd420bcd4b018874adeaceb48b7d81bf3ae10389e226ef8de6b6c12e711",
-    "unchangedRowsAndExactGitObjects": 6574,
+    "sourceCommit": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
+    "admissionSourceCommit": "8fad777cccb34a430369cee40e979e81003ea377",
+    "candidateSha256": "24157f750c96d3221c400494ccfad67cab7c6bb178088a2f7c057a6652003b83",
+    "unchangedRowsAndExactGitObjects": 6573,
     "added": [],
     "removed": [],
     "changed": [
-      "docs/gameplay/reserve-capture-and-deployment-v2-validation-20261209.md",
-      "tests/hunt-support-native-v4.test.mjs"
+      ".github/workflows/clan-war-v131.yml",
+      ".github/workflows/reserve-hunt-tactics.yml",
+      "scripts/qa-reserve-continuation-browser.mjs"
     ],
-    "deltaGitBlobsHashed": 2,
-    "deltaBytesHashed": 76281,
+    "deltaGitBlobsHashed": 3,
+    "deltaBytesHashed": 87405,
     "nativeUnchanged": 2939,
     "nativeAdded": [],
     "nativeChanged": []
   },
   "currentSourceFingerprint": {
     "files": 6257,
-    "bytes": 201521037,
-    "sha256": "de1791ba60b759d617807841a514a8191f4aefa3e610a3786e7b47edf5a150e6",
-    "matchesOfficialLog": true
+    "bytes": 201521677,
+    "sha256": "c56369be619e14f3fde50ae71e7000fba6213d0e9cc658ff3a893ac0e5d4dbcd",
+    "matchesOfficialLog": true,
+    "specificationGitBlob": "4b512e28324a652732af8fa5c47de0eb4dd008ca",
+    "independentInventoryFile": "secondary-source-inputs.json.gz",
+    "independentInventoryGzipSha256": "e6609b8c1004ca66afdfd098f0be388b7f72cf18f0f357d1026068e0e7b832c0"
   },
   "sourceDeclaration": {
     "declaredFiles": 2950,
     "allCovered": true,
+    "appFiles": 2793,
     "allCurrentAppFilesCovered": true
   },
   "generatorReceiptPreservedRaw": true,
   "previousAdmissionArchivedByteForByte": {
-    "sourceCommit": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
-    "previousGenerationSource": "9a09e65a86522048d6f54c1cb0b2cbde00da2e8c",
+    "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+    "previousGenerationSource": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
     "files": [
       {
         "path": "docs/qa/current-integration-20261208/README.md",
-        "archive": "history/9a09e65a/README.md",
-        "bytes": 2827,
-        "sha256": "6817beb4f30bc49badf2d921f6d59bb7ca4c9b4333416cd9a122438d1bd6c8dc",
-        "gitBlob": "6b0ca3cd88e15fabd37804a241d415ef7baa2fe7"
+        "archive": "history/2bb340e4/README.md",
+        "bytes": 2823,
+        "sha256": "d3db48f4499785f7adec318ed0073fc3863fbfffa8027525368d2dfacf970596",
+        "gitBlob": "d81f9133db53dcd2abec7fbab58f1aa4cd2e7f97"
       },
       {
         "path": "docs/qa/current-integration-20261208/admission.json",
-        "archive": "history/9a09e65a/admission.json",
-        "bytes": 39661,
-        "sha256": "6e70dc3de707847810a7d58dbf4435cdc8a9fb145e301c573b5f3a26cc08fdc0",
-        "gitBlob": "aa8cc01093099dd5412ca8beaad4b23a117fb99b"
+        "archive": "history/2bb340e4/admission.json",
+        "bytes": 34804,
+        "sha256": "beb9c25e09f86168a96fadb15386e4f0a4e9270af43119dd5b0d73a5719b4220",
+        "gitBlob": "e7702653fe4e2e06cc5cf30c93480c82b79f121a"
       },
       {
         "path": "docs/qa/current-integration-20261208/ancestry-f10d72cb-addendum.json",
-        "archive": "history/9a09e65a/ancestry-f10d72cb-addendum.json",
+        "archive": "history/2bb340e4/ancestry-f10d72cb-addendum.json",
         "bytes": 2230,
         "sha256": "b90e4d2dd5e8fea4864493cc4b8b9e842f52e165a70d061ad0b6ff574160ff3f",
         "gitBlob": "4973659a701b299b75012fea6690ba99d8d0efd4"
       },
       {
         "path": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
-        "archive": "history/9a09e65a/candidate-git-byte-review.json",
-        "bytes": 25631,
-        "sha256": "eb22bc185231f77365645e8df6e80e7b5de9a8d896e355873d08838bb6e5dae7",
-        "gitBlob": "808e1e8e7a4bb9bf986427eda2436cd96a369e64"
+        "archive": "history/2bb340e4/candidate-git-byte-review.json",
+        "bytes": 526,
+        "sha256": "52d9448f4c1a1f4805adae334c6be3e2254746705922ec3d64dacec4cddfd4c4",
+        "gitBlob": "a6793941b789c7069796fbdf15d001d480dfe77f"
       },
       {
         "path": "docs/qa/current-integration-20261208/candidate-review.json",
-        "archive": "history/9a09e65a/candidate-review.json",
-        "bytes": 32085,
-        "sha256": "5a5621942b13d926685b2f0ce6559712a9649e887e0aebb1baf347a9c33f539b",
-        "gitBlob": "1418d86882f1ef2e5aae17e2bbae191ad0d5b06a"
+        "archive": "history/2bb340e4/candidate-review.json",
+        "bytes": 28771,
+        "sha256": "e377b95716877799630597585efed0ebb303e624f28bc40e5b8af86d2e543eed",
+        "gitBlob": "ba9e15290e62bbadbfd04aa28ca7078a15bca789"
       },
       {
         "path": "docs/qa/current-integration-20261208/consolidation-regressions.log",
-        "archive": "history/9a09e65a/consolidation-regressions.log",
-        "bytes": 9715,
-        "sha256": "5e4677566d266152452b49cc0400fcc4dcd8e11c9de0ab000b9f7f698536f4a2",
-        "gitBlob": "f58e285a10a4115f4af8dbe00ea13a756efe233a"
+        "archive": "history/2bb340e4/consolidation-regressions.log",
+        "bytes": 9720,
+        "sha256": "a189f75b3ba8a428e7f6b3ef46125e10b98c9a294ccd00a50471d231b8b2cd07",
+        "gitBlob": "eb93ce48f94aab2c4534d0bf62e01ed51bfccaa0"
       },
       {
         "path": "docs/qa/current-integration-20261208/current-source-check.log",
-        "archive": "history/9a09e65a/current-source-check.log",
+        "archive": "history/2bb340e4/current-source-check.log",
         "bytes": 300,
-        "sha256": "22ccf34f9cfbbcd986ec79d6caf4b4934a114514bdc68ebf77d6c55854ae5221",
-        "gitBlob": "4e9c558fe0fc09dc83e722d9db0563985cc87b13"
+        "sha256": "01b5fc459fbe45b600b48a397fe8ea8e74393874692302431a87949aff695121",
+        "gitBlob": "acf0ffbed532e12d17527898916aa5c3c74fe528"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-11ddb605.zip",
-        "archive": "history/9a09e65a/official-artifact-11ddb605.zip",
+        "archive": "history/2bb340e4/official-artifact-11ddb605.zip",
         "bytes": 1288880,
         "sha256": "0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b",
         "gitBlob": "83389ca8e3501099d2de95a3573685bea55c21e6"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-1c60a7b9.zip",
-        "archive": "history/9a09e65a/official-artifact-1c60a7b9.zip",
+        "archive": "history/2bb340e4/official-artifact-1c60a7b9.zip",
         "bytes": 1242183,
         "sha256": "67276b0e1e5e0164bfdb4f938284d8fef374429ee53604e161dce0007bbd5819",
         "gitBlob": "f77d48b5bec8fbcf48ce6307c109b5449e8f0ed5"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-1e3f1ed4.zip",
-        "archive": "history/9a09e65a/official-artifact-1e3f1ed4.zip",
+        "archive": "history/2bb340e4/official-artifact-1e3f1ed4.zip",
         "bytes": 1218667,
         "sha256": "2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0",
         "gitBlob": "569fa283b4ac8cb388e6294f5dc4aa71d242a8e8"
       },
       {
+        "path": "docs/qa/current-integration-20261208/official-artifact-2bb340e4.zip",
+        "archive": "history/2bb340e4/official-artifact-2bb340e4.zip",
+        "bytes": 1296541,
+        "sha256": "863a68e34b6f2bcac9c4a1afc8c98d8d52a22e58f344a555865ed6f2043173f0",
+        "gitBlob": "f25831ff4e2db5319830c00551f180da49d7d8d6"
+      },
+      {
         "path": "docs/qa/current-integration-20261208/official-artifact-75986d47.zip",
-        "archive": "history/9a09e65a/official-artifact-75986d47.zip",
+        "archive": "history/2bb340e4/official-artifact-75986d47.zip",
         "bytes": 1288480,
         "sha256": "bd7d837de7a77648874728df3ec05604eeb130f83a12a0c39d8555ab4855e1d5",
         "gitBlob": "6b80232249d9777ce08e6924ba8bc12c3cd3e321"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-9a09e65a.zip",
-        "archive": "history/9a09e65a/official-artifact-9a09e65a.zip",
+        "archive": "history/2bb340e4/official-artifact-9a09e65a.zip",
         "bytes": 1296535,
         "sha256": "172c1f192bf3903550bd6523b1e16b4d18062ebe63f24f25cee609a2c36861df",
         "gitBlob": "3ca6dd2f28c17080e13f39b2bf1e584900c5c51f"
       },
       {
         "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
-        "archive": "history/9a09e65a/previous-admission-archive.json",
-        "bytes": 6049,
-        "sha256": "3fa088b5baa33026e25591e56567bf20e36eb7355ec57d7df8641681404f8b6f",
-        "gitBlob": "0f8cabfe166bdf39a4204e75dca12598ef99d8d9"
+        "archive": "history/2bb340e4/previous-admission-archive.json",
+        "bytes": 6385,
+        "sha256": "81268b1a4f8c8b815e186f9077f855dc6bec6fbb6bd63191b95b4bc55d848ab0",
+        "gitBlob": "e14361dce617056ebae8b5c25af26b32f87762bf"
       },
       {
         "path": "docs/qa/current-integration-20261208/remote-evidence.json",
-        "archive": "history/9a09e65a/remote-evidence.json",
-        "bytes": 17609,
-        "sha256": "1d88c51cd9869c36e68febb6b5344c309ba3bfc011c8a5c92c8cb5ed0cbc1820",
-        "gitBlob": "186f1554e7dbdf04ca6d3b258439c8e2f9c05c1b"
+        "archive": "history/2bb340e4/remote-evidence.json",
+        "bytes": 17538,
+        "sha256": "b66036cfdb8cb58c14e2526ad541d692eb5f6a0b85e07e6cc3af1e760aea331c",
+        "gitBlob": "6e48c086a609fa8a6cdd611ecdba38f4a42ba212"
       },
       {
         "path": "docs/qa/current-integration-20261208/root-review.json",
-        "archive": "history/9a09e65a/root-review.json",
-        "bytes": 7372,
-        "sha256": "ac207cf952c6273b3aaf297ca7b14028e76449e82c4c55f76e6a756eb7ed5103",
-        "gitBlob": "017338a590784dfb49566e7d69d05cccfbb4f42c"
+        "archive": "history/2bb340e4/root-review.json",
+        "bytes": 7366,
+        "sha256": "20c8cfdb7324c63b4f6e168a6f1856295f8c1e0c25f73b5a7922bee805fe79cb",
+        "gitBlob": "40312760e7afbd69c1402322ab7c33aad12a7c37"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
-        "archive": "history/9a09e65a/runtime-generator-receipt.json",
+        "archive": "history/2bb340e4/runtime-generator-receipt.json",
         "bytes": 1437,
-        "sha256": "64e092f8815f6309f049b30f9a692a3c1a3f4c575571bd93bfbc1f30bdf571c2",
-        "gitBlob": "dc65dbb11cdcea93917437b1d7b7857e5b662c99"
+        "sha256": "d889fc2b402f3856127835bf37e542bdd565e32f2b54f4c238e5d0bd5bb9232e",
+        "gitBlob": "c2fc8c00be04e2ba14ca12963c66dcbea8f22520"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-generator.log",
-        "archive": "history/9a09e65a/runtime-generator.log",
+        "archive": "history/2bb340e4/runtime-generator.log",
         "bytes": 262,
-        "sha256": "ebf05e555e08d1c6f13083620506b9ae8afd12405a86c2cda312d36daff5f45a",
-        "gitBlob": "6ff45d8b5f6b6b6c9b09fc767cb9140807689a33"
+        "sha256": "21ff8cb558b81af96857d0bbb8bfbfaf9e8a6b70dcfa6978343bbf919a037541",
+        "gitBlob": "adb40524c2a8f7d435be7da22837a09bc6b10f74"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
-        "archive": "history/9a09e65a/runtime-inputs.json",
+        "archive": "history/2bb340e4/runtime-inputs.json",
         "bytes": 1276845,
-        "sha256": "0bddcbd420bcd4b018874adeaceb48b7d81bf3ae10389e226ef8de6b6c12e711",
-        "gitBlob": "8022be205447be706ffa8c78408559910e94aa97"
+        "sha256": "24157f750c96d3221c400494ccfad67cab7c6bb178088a2f7c057a6652003b83",
+        "gitBlob": "01b2632a77cb08899cbc48d6d4c0556dfe129aa6"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
-        "archive": "history/9a09e65a/runtime-reproduction.log",
+        "archive": "history/2bb340e4/runtime-reproduction.log",
         "bytes": 184,
-        "sha256": "a90e2a1143cbca74c84ee88e98beac0fc3315df07f6b64b0810a108bc5eaf210",
-        "gitBlob": "00bf9fb504dc1dcde69c50ba9f58aa6728f78d5a"
+        "sha256": "b8073f2a07dfa2205fbcbafb04bb6518b615707d0f278eb46dce87498f6a11ea",
+        "gitBlob": "7c58fe440efb9cce89c6e21a5220ac2f01d19748"
       }
     ]
   },
@@ -624,6 +636,7 @@
     "history/1e3f1ed4",
     "history/75986d47",
     "history/8b177415",
+    "history/9a09e65a",
     "history/e106"
   ],
   "historical20261103InventoryUntouched": true,
@@ -646,73 +659,104 @@
   "fullPrQualification": "PENDING_ON_ADMISSION_COMMIT",
   "humanArtReview": "NOT_GRANTED_BY_THIS_ADMISSION",
   "runtimeGameplayExecutedByThisAdmission": false,
-  "scope": "Exact official V113 declared current runtime inputs, source ancestry and independently rehashed source fingerprint. Application CI, native journeys, production deployment and human art approval remain separate evidence.",
+  "scope": "Exact official V113 declared current runtime inputs, preserved Git objects, source ancestry and independently rehashed source fingerprint. Application CI, native journeys, deployment and human art approval remain separate.",
   "evidenceFiles": [
     {
       "path": "root-review.json",
-      "bytes": 7366,
-      "sha256": "20c8cfdb7324c63b4f6e168a6f1856295f8c1e0c25f73b5a7922bee805fe79cb"
+      "bytes": 7755,
+      "sha256": "4f6fb74eb6ac4eb6ca550df12471cad32d8ab8310137e96bd6e940f39a929a45"
     },
     {
       "path": "candidate-review.json",
-      "bytes": 28771,
-      "sha256": "e377b95716877799630597585efed0ebb303e624f28bc40e5b8af86d2e543eed"
+      "bytes": 31444,
+      "sha256": "dab55c7a4227056215ce809dc7fcb571a7fb49ac5723db0980d298ef609250af"
     },
     {
       "path": "candidate-git-byte-review.json",
-      "bytes": 526,
-      "sha256": "52d9448f4c1a1f4805adae334c6be3e2254746705922ec3d64dacec4cddfd4c4"
+      "bytes": 747,
+      "sha256": "fdd056da4ee78a999d6debc5ef6a3e5c05478726983229744bc4e5046a72f79e"
     },
     {
       "path": "runtime-inputs.json",
       "bytes": 1276845,
-      "sha256": "24157f750c96d3221c400494ccfad67cab7c6bb178088a2f7c057a6652003b83"
+      "sha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8"
     },
     {
       "path": "runtime-generator-receipt.json",
       "bytes": 1437,
-      "sha256": "d889fc2b402f3856127835bf37e542bdd565e32f2b54f4c238e5d0bd5bb9232e"
+      "sha256": "22765c75a610a16defe72827d48f43d64536f6ca2aa61c0462f682bffb5ea644"
     },
     {
       "path": "runtime-generator.log",
       "bytes": 262,
-      "sha256": "21ff8cb558b81af96857d0bbb8bfbfaf9e8a6b70dcfa6978343bbf919a037541"
+      "sha256": "c8b25beaf9474c2410f5f2297b77d6145b7789106911830ebb3e013e5c3ee1af"
     },
     {
       "path": "runtime-reproduction.log",
       "bytes": 184,
-      "sha256": "b8073f2a07dfa2205fbcbafb04bb6518b615707d0f278eb46dce87498f6a11ea"
+      "sha256": "ef19c72ab462f6b47ba274e03787852cccde82c5002a059cc641831d5d706360"
     },
     {
       "path": "current-source-check.log",
       "bytes": 300,
-      "sha256": "01b5fc459fbe45b600b48a397fe8ea8e74393874692302431a87949aff695121"
+      "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971"
     },
     {
       "path": "consolidation-regressions.log",
-      "bytes": 9720,
-      "sha256": "a189f75b3ba8a428e7f6b3ef46125e10b98c9a294ccd00a50471d231b8b2cd07"
+      "bytes": 9706,
+      "sha256": "48f98de3ef0ffca5eb43724b1842532847789b61386c69cbdf209453a79f8057"
     },
     {
       "path": "remote-evidence.json",
-      "bytes": 17538,
-      "sha256": "b66036cfdb8cb58c14e2526ad541d692eb5f6a0b85e07e6cc3af1e760aea331c"
+      "bytes": 17460,
+      "sha256": "d7b8a3fd4f704985bb673410443f782c444f26a421595a864d481333ee4e756a"
     },
     {
       "path": "previous-admission-archive.json",
-      "bytes": 6385,
-      "sha256": "81268b1a4f8c8b815e186f9077f855dc6bec6fbb6bd63191b95b4bc55d848ab0"
+      "bytes": 6717,
+      "sha256": "d531281ac08d8951fbba6b88cf52cda7b5217fba2e99ac4dfb3513c73d62c415"
     },
     {
-      "path": "official-artifact-2bb340e4.zip",
-      "bytes": 1296541,
-      "sha256": "863a68e34b6f2bcac9c4a1afc8c98d8d52a22e58f344a555865ed6f2043173f0"
+      "path": "official-artifact-f33a2902.zip",
+      "bytes": 1296526,
+      "sha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174"
+    },
+    {
+      "path": "official-jobs.json",
+      "bytes": 7188,
+      "sha256": "a18361f4b09e7eeb4058a33fe0d527625ec9f2a9fb4cbc10ed3175cf48e340d6"
+    },
+    {
+      "path": "official-job.log.gz",
+      "bytes": 15528,
+      "sha256": "709f0a37eb37eabefe271020b882fbf3700cb272df1a99de2d4593e1617f2024"
+    },
+    {
+      "path": "official-job.receipt.json",
+      "bytes": 123,
+      "sha256": "c55a48ab5ddc7598a480eb8ad30d2fe35293011f0dea1350cf832270b848e788"
+    },
+    {
+      "path": "source-check-recovery.log",
+      "bytes": 300,
+      "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971"
+    },
+    {
+      "path": "recovery-provenance.json",
+      "bytes": 820,
+      "sha256": "48efdd1240b5814057839d4d92fbdb93d84fca7c49fb0b751a0726c331725ee0"
+    },
+    {
+      "path": "recovery-spec.json",
+      "bytes": 1254,
+      "sha256": "dd5c92da7888fd6fc4b75d105bd5a52b0c3dd2803623cb820336acd899b0a2d3"
     }
   ],
   "limits": [
-    "The raw generator receipt remains a generation receipt; this admission is the separate decision after two independent byte reviews.",
-    "The official runtime generator checks its declared source and asset scope. It does not certify every repository asset, a complete campaign or artwork fidelity.",
-    "Older clinical, browser, deployment and full-CI results remain tied to their own source commits and are not relabelled as results of this source.",
-    "All declared source PR heads through #303 are retained. New PRs or later branch updates require a separate verified integration."
+    "The official generator receipt remains raw CANDIDATE_GENERATED_NOT_ADMITTED. This admission is a separate later decision after two independent byte reviews.",
+    "The official current inventory covers declared inputs, not every asset, all gameplay or artistic fidelity.",
+    "Older clinical, browser, production and full-CI results retain their own source commit.",
+    "The 32 frozen PR contributions through source PR303 are retained. Later source updates require a separate reviewed integration.",
+    "Recovery used a runner because the local executor was offline. No local PASS from the interrupted attempt is claimed."
   ]
 }
