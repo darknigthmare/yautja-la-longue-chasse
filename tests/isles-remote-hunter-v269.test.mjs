@@ -30,9 +30,10 @@ test('cue clocks stay stable across fixed-step jitter and change only on a new e
   const next=map.entity({...input,seconds:20.016,nowMs:1119});
   assert.equal(next.hunterFrame.faceCue.at,first.hunterFrame.faceCue.at);
   assert.equal(next.hunterFrame.maskFlashAt,first.hunterFrame.maskFlashAt);
+  assert.equal(first.hunterFrame.maskFlashAt,1);assert.equal(first.hunterFrame.maskFlashNow,1.1);
   const newCue=map.entity({...input,seconds:21,nowMs:2100,presentation:{...view,faceCue:{cue:'roar',at:2,seq:5},maskFlashAt:2}});
   assert.equal(newCue.hunterFrame.faceCue.cue,'roar');assert.equal(newCue.hunterFrame.faceCue.at,20.9);
-  assert.equal(newCue.hunterFrame.maskFlashAt,20.9);
+  assert.equal(newCue.hunterFrame.maskFlashAt,2);assert.equal(newCue.hunterFrame.maskFlashNow,2.1);
 });
 
 test('stale peers settle to idle without replaying optics, voice, aim, leap or blade motion',()=>{
