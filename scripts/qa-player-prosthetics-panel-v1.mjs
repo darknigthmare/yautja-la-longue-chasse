@@ -62,10 +62,40 @@ function Host(){
  <Panel state={save.prostheticsV1} ownerCreatedAt={save.createdAt} clanMarks={save.profile.clanMarks}
  isBadBlood={save.justice.declaration==='bad-blood'} presence={presence()} onCommand={command}/></main>;
 }
-createRoot(document.getElementById('root')).render(<Host/>);`;
+// Separate declared context fixtures exercise a still-mounted panel. Each
+// campaign retains its own real writer/key; no consent state is injected.
+function consentFixture(id){
+ const storageKey=key+':consent:'+id;
+ if(localStorage.getItem(storageKey))return loadSaveWithStatus(localStorage,storageKey).save;
+ const save=clinic(defaultSave(id));save.profile.clanMarks=80;
+ const written=writeSaveWithStatus(save,localStorage,storageKey);
+ if(!written.persisted)throw Error('Consent fixture write: '+written.failure);return written.save;
+}
+function ConsentHost(){
+ const [save,setSave]=useState(()=>consentFixture(owner)),[badBlood,setBadBlood]=useState(true),[refreshes,setRefreshes]=useState(0);
+ function command(command){
+  const result=transactPlayerProstheticsV1(save.prostheticsV1,{ownerCreatedAt:save.createdAt,
+   now:new Date().toISOString(),clanMarks:save.profile.clanMarks,isBadBlood:badBlood,presence:playerHomeworldWorkshopPresenceV1(save)},command);
+  const patch=playerProstheticsSavePatchV1(result,save.profile);if(!result.ok||!patch)return result;
+  const written=writeSaveWithStatus({...save,...patch},localStorage,key+':consent:'+save.createdAt);
+  if(!written.persisted)return {ok:false,message:'Écriture refusée : '+written.failure};
+  setSave(written.save);return {ok:true,message:result.message};
+ }
+ function nextDossier(){const revision=save.prostheticsV1?.revision??0;command({id:'fixture-mode-'+revision,
+  expectedRevision:revision,action:'set-mode',mode:'severe'});}
+ return <main><aside data-qa-scope='consent'>Contexte déclaré : changements de dossier, de statut et de chasseur pendant la consultation.
+ <nav><button onClick={()=>setRefreshes(n=>n+1)}>Fixture même devis</button>
+ <button onClick={()=>setBadBlood(false)}>Fixture statut traditionaliste</button>
+ <button onClick={nextDossier}>Fixture dossier suivant</button>
+ <button onClick={()=>setSave(consentFixture(at))}>Fixture autre chasseur</button></nav>
+ <output data-qa-consent-owner={save.createdAt} data-qa-consent-revision={save.prostheticsV1?.revision??0}>{refreshes}</output></aside>
+ <Panel state={save.prostheticsV1} ownerCreatedAt={save.createdAt} clanMarks={save.profile.clanMarks}
+ isBadBlood={badBlood} presence={playerHomeworldWorkshopPresenceV1(save)} onCommand={command}/></main>;
+}
+createRoot(document.getElementById('root')).render(new URLSearchParams(location.search).get('scenario')==='consent'?<ConsentHost/>:<Host/>);`;
 
 const report = {
-  scope: "Original React workshop panel, native ship/clan proximity resolvers, medical transaction and original campaign writer in a real browser. Declared wound and station fixtures; no GameClient navigation, no played hunt, no art certification.",
+  scope: "Original React workshop panel, native ship/clan proximity resolvers, medical transaction and original campaign writer in a real browser. Declared wound, station and changing consent-context fixtures; no GameClient navigation, no played hunt, no art certification.",
   recordedAt: new Date().toISOString(), checks: [], errors: [], passed: false,
   limitations: ["The host supplies controlled station observations; it does not execute Homeworld/ship navigation or GameClient owner guards.",
     "The actual combat-to-save bridge is covered separately by native engine tests.",
@@ -86,7 +116,7 @@ try {
     createHash("sha256").update(await readFile(path.join(root, file))).digest("hex")])));
   const html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/panel.css"><style>*{box-sizing:border-box}body{margin:0;padding:24px;background:#080e0c;font-family:Arial,sans-serif;color:#eee}aside{max-width:1080px;margin:0 auto 20px;padding:14px;border:1px solid #b68b65}aside button{margin:10px;padding:8px}nav+output{display:block}</style></head><body><div id="root"></div><script type="module" src="/panel.js"></script></body></html>';
   server = createServer(async (req, res) => {
-    if (req.url === "/") { res.writeHead(200, { "Content-Type": "text/html" }).end(html); return; }
+    if (req.url?.split("?")[0] === "/") { res.writeHead(200, { "Content-Type": "text/html" }).end(html); return; }
     const file = req.url === "/panel.js" ? "panel.js" : req.url === "/panel.css" ? "panel.css" : null;
     if (!file) { res.writeHead(404).end(); return; }
     try { const data = await readFile(path.join(output, file)); res.writeHead(200, { "Content-Type": file.endsWith("js") ? "text/javascript" : "text/css" }).end(data); }
@@ -148,6 +178,39 @@ try {
   await panel.getByRole("button", { name: /Jambe gauche/ }).click();
   check("Leaving the declared station blocks further elective operations", await panel.getByRole("button", { name: "Poser · 40 marques", exact: true }).isDisabled() &&
     await page.locator('[data-qa-presence="remote"]').isVisible());
+
+  await page.goto(`http://127.0.0.1:${server.address().port}/?scenario=consent`, { waitUntil: "domcontentloaded" });
+  await panel.waitFor();
+  const consent = panel.getByRole("checkbox", { name: "Je choisis cette transformation et accepte ses conséquences.", exact: true });
+  const consentDisk = id => page.evaluate(storageKey => JSON.parse(localStorage.getItem(storageKey)), `${saveKey}:consent:${id}`);
+  const consentOwner = "2026-12-08T10:00:00.000Z", nextOwner = "2026-12-08T11:00:00.000Z";
+  await consent.check();
+  await page.getByRole("button", { name: "Fixture même devis", exact: true }).click();
+  check("An unchanged quote retains consent through a normal rerender", await consent.isChecked() && await elective.isEnabled());
+  const beforeStatusChange = await consentDisk(consentOwner);
+  await page.getByRole("button", { name: "Fixture statut traditionaliste", exact: true }).click();
+  check("Ending the Bad Blood exemption clears consent before any payment or local sanction", !await consent.isChecked() && await elective.isDisabled() &&
+    JSON.stringify(await consentDisk(consentOwner)) === JSON.stringify(beforeStatusChange));
+  await page.screenshot({ path: path.join(output, "consent-quote-change.png"), fullPage: true });
+  await consent.check();
+  await page.getByRole("button", { name: "Fixture dossier suivant", exact: true }).click();
+  const nextDossier = await consentDisk(consentOwner);
+  check("A new clinical revision requires another review without altering limbs or balance", !await consent.isChecked() && await elective.isDisabled() &&
+    nextDossier.prostheticsV1.revision === 1 && nextDossier.prostheticsV1.receipts.length === 1 &&
+    nextDossier.prostheticsV1.limbs["left-arm"].prosthesis === null && nextDossier.profile.clanMarks === 80 && nextDossier.prostheticsV1.traditionalistStanding === 0);
+  await consent.check();
+  await page.getByRole("button", { name: "Fixture autre chasseur", exact: true }).click();
+  const otherCampaign = await consentDisk(nextOwner);
+  check("Switching the campaign owner cannot reuse the previous hunter's consent", !await consent.isChecked() && await elective.isDisabled() &&
+    otherCampaign.createdAt === nextOwner && !otherCampaign.prostheticsV1 && otherCampaign.profile.clanMarks === 80);
+  await consent.check();
+  await elective.click();
+  await page.waitForFunction(storageKey => JSON.parse(localStorage.getItem(storageKey)).profile.clanMarks === 40, `${saveKey}:consent:${nextOwner}`);
+  const consentedCampaign = await consentDisk(nextOwner);
+  check("Fresh consent applies only the new owner's reviewed price and local standing", consentedCampaign.prostheticsV1.receipts.length === 1 &&
+    consentedCampaign.prostheticsV1.traditionalistStanding === -4 && consentedCampaign.profile.clanMarks === 40 &&
+    consentedCampaign.profile.honor === otherCampaign.profile.honor && consentedCampaign.profile.rankId === otherCampaign.profile.rankId &&
+    JSON.stringify(await consentDisk(consentOwner)) === JSON.stringify(nextDossier));
   check("No browser runtime exception", report.errors.length === 0, report.errors);
   report.passed = true;
 } catch (error) {

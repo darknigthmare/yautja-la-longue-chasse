@@ -1144,7 +1144,7 @@ jobs:
         if: ${{ matrix.audit_group == 'application' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: >-
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
-          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs
+          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs tests/production-next-worker-v94.test.mjs
       - name: Exercise every current V112 model except its separately preserved historical publication
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
@@ -1213,7 +1213,7 @@ jobs:
           app/game/CampaignMainMenu.tsx app/game/CampaignFrontEnd.tsx app/game/GameVersionBadge.tsx
           scripts/game-build-identity.ts scripts/qa-campaign-menu-navigation.mjs
           scripts/native-asset-origin-v1.mjs scripts/vercel-native-origin-v89.mjs
-          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs
+          tests/vercel-native-origin-v89.test.mjs tests/production-pipeline-v94.test.mjs tests/production-next-worker-v94.test.mjs
           scripts/lib/historical-git.mjs scripts/lib/historical-shared-inputs.mjs
           scripts/historical-shared-inputs-homeworld-v113.mjs
           tests/historical-git.test.mjs tests/historical-shared-inputs.test.mjs

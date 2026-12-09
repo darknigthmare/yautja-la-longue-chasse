@@ -111,6 +111,8 @@ export interface PlayerProstheticsCommandV1 {
   modelId?: string;
   mode?: PlayerInjuryModeV1;
   acknowledgeElective?: boolean;
+  /** The exact owner, dossier revision and consequences read before elective consent. */
+  electiveConsentKey?: string;
 }
 
 export interface PlayerProstheticsResultV1 {
@@ -288,10 +290,16 @@ export function quotePlayerProsthesisV1(state: PlayerProstheticsStateV1, target:
   const medicallyRequired = limb.condition === "disabled" || limb.condition === "missing";
   const reason: PlayerProsthesisReasonV1 = limb.prosthesis?.reason ?? (medicallyRequired ? "medical" : "elective");
   const firstElective = reason === "elective" && !state.electiveSlots.includes(target);
+  const cost = medicallyRequired || limb.prosthesis?.modelId === modelId ? 0 : model.price;
+  const standingDelta = firstElective && !isBadBlood ? -4 : 0;
   return {
-    reason, cost: medicallyRequired || limb.prosthesis?.modelId === modelId ? 0 : model.price,
-    standingDelta: firstElective && !isBadBlood ? -4 : 0,
+    reason, cost, standingDelta,
     needsConsent: firstElective,
+    // This is a quote identity, not an authorization token. The live scene and
+    // campaign writer still validate presence, revision and the full operation.
+    consentKey: firstElective ? JSON.stringify([
+      "prosthesis-consent-v1", state.ownerCreatedAt, state.revision, target, model.id, reason, cost, standingDelta,
+    ]) : null,
   };
 }
 
@@ -352,6 +360,8 @@ export function transactPlayerProstheticsV1(value: unknown, context: PlayerProst
         return fail("full-workshop-required", "La transformation volontaire se pratique à l’atelier de reconstruction du clan.");
       if (quote.needsConsent && command.acknowledgeElective !== true)
         return fail("elective-confirmation-required", "Relisez et acceptez les conséquences de la transformation volontaire.");
+      if (quote.needsConsent && command.electiveConsentKey !== quote.consentKey)
+        return fail("elective-quote-changed", "Le diagnostic ou les conséquences ont changé. Relisez le devis et confirmez à nouveau la transformation.");
       if (limb.prosthesis?.modelId === model.id && !limb.prosthesis.damaged)
         return fail("no-change", "Cette prothèse est déjà posée et fonctionnelle.");
       if (context.clanMarks < quote.cost) return fail("insufficient-marks", "Marques insuffisantes pour cette transformation. Les soins essentiels restent gratuits.");

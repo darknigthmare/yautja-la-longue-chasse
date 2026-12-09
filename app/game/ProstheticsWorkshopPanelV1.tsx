@@ -33,7 +33,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
   const commandSequence = useRef(0);
   const inFlight = useRef(false);
   const [selected, setSelected] = useState<PlayerBodySlotV1>("left-arm");
-  const [acknowledgedSlot, setAcknowledgedSlot] = useState<PlayerBodySlotV1 | null>(null);
+  const [acknowledgedQuote, setAcknowledgedQuote] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
   const inspection = inspectPlayerProstheticsV1(raw, ownerCreatedAt);
@@ -53,7 +53,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
     try {
       const result = await onCommand({ ...command, id, expectedRevision: state.revision });
       setFeedback(result);
-      if (result.ok) setAcknowledgedSlot(null);
+      if (result.ok) setAcknowledgedQuote(null);
     } catch {
       setFeedback({ ok: false, message: "L’intervention n’a pas pu être confirmée. Votre dossier doit être relu avant une nouvelle tentative." });
     } finally { inFlight.current = false; setPending(false); }
@@ -80,7 +80,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
       <nav className={styles.bodyList} aria-label="Membre à examiner">
         {PLAYER_BODY_SLOTS_V1.map(id => <button key={id} type="button" aria-pressed={selected === id}
           className={selected === id ? styles.selected : undefined}
-          onClick={() => { setSelected(id); setAcknowledgedSlot(null); setFeedback(null); }} disabled={pending}>
+          onClick={() => { setSelected(id); setAcknowledgedQuote(null); setFeedback(null); }} disabled={pending}>
           <strong>{PLAYER_BODY_LABELS_V1[id]}</strong><span>{playerLimbStatusV1(state.limbs[id])}</span>
         </button>)}
       </nav>
@@ -103,6 +103,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
           <h4>Reconstruction mécanique</h4>
           {models.map(model => {
             const quote = quotePlayerProsthesisV1(state, selected, model.id, isBadBlood)!;
+            const consented = quote.needsConsent && acknowledgedQuote === quote.consentKey;
             const fitted = limb.prosthesis?.modelId === model.id && !limb.prosthesis.damaged;
             const wrongLocation = quote.reason === "elective" && location !== "clan-lodge";
             return <article key={model.id} className={styles.model}>
@@ -111,13 +112,15 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
                 <p>Ce remplacement est volontaire. {quote.standingDelta
                   ? "Le clan traditionaliste exprimera une défiance locale de 4 points. Votre rang et votre honneur acquis restent intacts."
                   : isBadBlood ? "Votre statut Bad Blood vous dispense de cette sanction traditionnelle." : "Aucune nouvelle sanction traditionnelle pour ce membre."}</p>
-                <label><input type="checkbox" checked={acknowledgedSlot === selected} disabled={blocked}
-                  onChange={event => setAcknowledgedSlot(event.target.checked ? selected : null)} />
+                {acknowledgedQuote && !consented && <p role="status">Le diagnostic ou les conséquences ont changé. Relisez le devis et confirmez à nouveau la transformation.</p>}
+                <label><input type="checkbox" checked={consented} disabled={blocked}
+                  onChange={event => setAcknowledgedQuote(event.target.checked ? quote.consentKey : null)} />
                   Je choisis cette transformation et accepte ses conséquences.</label>
               </div>}
               {wrongLocation && !fitted && <p className={styles.hint}>Rejoignez l’atelier de la Maison des soins pour une transformation volontaire.</p>}
-              <button type="button" disabled={blocked || fitted || wrongLocation || clanMarks < quote.cost || (quote.needsConsent && acknowledgedSlot !== selected)}
-                onClick={() => void act({ action: "install", slot: selected, modelId: model.id, acknowledgeElective: acknowledgedSlot === selected })}>
+              <button type="button" disabled={blocked || fitted || wrongLocation || clanMarks < quote.cost || (quote.needsConsent && !consented)}
+                onClick={() => void act({ action: "install", slot: selected, modelId: model.id,
+                  acknowledgeElective: consented, electiveConsentKey: consented ? acknowledgedQuote! : undefined })}>
                 {fitted ? "Prothèse fonctionnelle" : quote.cost ? `Poser · ${quote.cost} marques` : "Poser · prise en charge médicale"}
               </button>
             </article>;

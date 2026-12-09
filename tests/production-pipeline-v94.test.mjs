@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createRequire} from 'node:module';
 import {productionBuildStepsV94,runProductionBuildV94 as runNativeProductionBuildV94,probeProductionMemoryV94} from '../scripts/build-production-v94.mjs';
 const root='/tmp/yautja-fixture', nextCli='/tmp/yautja-fixture/node_modules/next/dist/bin/next';
 const memoryFixture=Object.freeze({nodeVersion:'v24.fixture',heapLimitMiB:2240,totalMemoryMiB:8192,constrainedMemoryMiB:8192,availableMemoryMiB:6000});
@@ -24,29 +23,64 @@ test('only the Next stage receives the default module-task limit and the parent 
  for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
   const call=calls[index];
   assert.equal(call.command,step.command);assert.deepEqual(call.args,step.args);
-  assert.deepEqual(call.options.env,step.id==='next'?{...before,NEXT_WEBPACK_PARALLELISM:'2'}:before);
+  assert.deepEqual(call.options.env,step.id==='next'?{...before,NEXT_WEBPACK_PARALLELISM:'2',UV_THREADPOOL_SIZE:'1'}:before);
   if(step.id==='next')assert.notEqual(call.options.env,env);
   else assert.equal(call.options.env,env);
  }
  assert.deepEqual(env,before);assert.equal(Object.hasOwn(env,'NEXT_WEBPACK_PARALLELISM'),false);
 });
-test('only Next receives a conditional 3 GiB old-space cap when its actual probe lowers the heap limit',()=>{
+test('only a measured bounded builder defaults the native pool and explicit choices survive',()=>{
+ for(const capacity of [8192,15701,0])for(const override of [undefined,'1','2','custom-value-kept']){
+  const env=Object.freeze(override===undefined?{}:{UV_THREADPOOL_SIZE:override}),calls=[],logs=[];
+  const result=runProductionBuildV94({root,nextCli,env,log:line=>logs.push(line),
+   probeMemory:()=>({...memoryFixture,totalMemoryMiB:capacity,constrainedMemoryMiB:0}),
+   spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
+  assert.equal(result.ok,true);assert.equal(calls.length,8);
+  assert.equal(calls[4].env.UV_THREADPOOL_SIZE,override??(capacity===8192?'1':undefined));
+  assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.env===env));
+  assert.doesNotMatch(logs.join('\n'),/custom-value-kept/);
+ }
+});
+test('only Next receives a conditional 4 GiB old-space cap when its actual probe lowers the heap limit',()=>{
  const env=Object.freeze({NODE_OPTIONS:'--trace-warnings',YAUTJA_PIPELINE_SENTINEL:'not-logged'}),calls=[],probes=[],logs=[];
  const result=runProductionBuildV94({root,nextCli,env,log:line=>logs.push(line),
-  probeMemory:(childEnv,args)=>{probes.push({env:childEnv,args});return {...memoryFixture,heapLimitMiB:probes.length===1?4288:3264};},
+  probeMemory:(childEnv,args)=>{probes.push({env:childEnv,args});return {...memoryFixture,heapLimitMiB:probes.length===1?8384:4288};},
   spawn:(command,args,options)=>{calls.push({command,args,options});return {status:0};}});
  assert.equal(result.ok,true);assert.equal(calls.length,8);assert.equal(probes.length,2);
  for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
   assert.equal(calls[index].command,step.command);assert.deepEqual(calls[index].args,step.args);
-  if(step.id==='next')assert.deepEqual(calls[index].options.env,{...env,NEXT_WEBPACK_PARALLELISM:'2',NODE_OPTIONS:'--trace-warnings --max-old-space-size=3072'});
+  if(step.id==='next')assert.deepEqual(calls[index].options.env,{...env,NEXT_WEBPACK_PARALLELISM:'2',UV_THREADPOOL_SIZE:'1',NODE_OPTIONS:'--trace-warnings --max-old-space-size=4096'});
   else assert.equal(calls[index].options.env,env);
  }
  assert.equal(env.NODE_OPTIONS,'--trace-warnings');assert.equal(Object.hasOwn(env,'NEXT_WEBPACK_PARALLELISM'),false);
- assert.match(logs.join('\n'),/conditional-old-space-3072/);assert.match(logs.join('\n'),/"heapLimitMiB":4288/);
- assert.match(logs.join('\n'),/"heapLimitMiB":3264/);assert.doesNotMatch(logs.join('\n'),/not-logged|--trace-warnings/);
+ assert.match(logs.join('\n'),/conditional-old-space-4096/);assert.match(logs.join('\n'),/"heapLimitMiB":8384/);
+ assert.match(logs.join('\n'),/"heapLimitMiB":4288/);assert.doesNotMatch(logs.join('\n'),/not-logged|--trace-warnings/);
 });
-test('a lower native heap is never raised to the proposed 3 GiB old-space budget',()=>{
- for(const heapLimitMiB of [1024,2240,3072]){
+test('a roomy CI runner retains the heap that already passes the real TypeScript check',()=>{
+ for(const heapLimitMiB of [4144,6192]){
+  const env=Object.freeze(heapLimitMiB===4144?{}:{NODE_OPTIONS:'--max-old-space-size=6144'}),calls=[],logs=[];let probes=0;
+  const result=runProductionBuildV94({root,nextCli,env,log:line=>logs.push(line),
+   probeMemory:()=>{probes++;return {...memoryFixture,heapLimitMiB,totalMemoryMiB:15701.5546875,constrainedMemoryMiB:17592186044416};},
+   spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
+  assert.equal(result.ok,true);assert.equal(probes,1);assert.equal(calls.length,8);
+  assert.ok(calls.every(call=>call.env.NODE_OPTIONS===env.NODE_OPTIONS));
+  assert.match(logs.join('\n'),/"memoryBudgetMiB":15701.5546875/);
+ }
+});
+test('a real container bound wins over host RAM, while unknown capacity cannot invent a cap',()=>{
+ for(const bounded of [true,false]){
+  const env=Object.freeze({NODE_OPTIONS:'--max-old-space-size=8192'}),calls=[];let probes=0;
+  const result=runProductionBuildV94({root,nextCli,env,log:()=>{},
+   probeMemory:()=>{probes++;return {...memoryFixture,heapLimitMiB:probes===1?8384:4288,
+    totalMemoryMiB:bounded?32768:0,constrainedMemoryMiB:bounded?8192:0};},
+   spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
+  assert.equal(result.ok,true);assert.equal(probes,bounded?2:1);
+  assert.equal(calls[4].env.NODE_OPTIONS,bounded?'--max-old-space-size=4096':env.NODE_OPTIONS);
+  assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.env===env));
+ }
+});
+test('a lower native heap is never raised to the proposed 4 GiB old-space budget',()=>{
+ for(const heapLimitMiB of [1024,2240,3072,4096]){
   let probes=0;const calls=[];
   const result=runProductionBuildV94({root,nextCli,env:{},log:()=>{},
    probeMemory:()=>{probes++;return {...memoryFixture,heapLimitMiB};},
@@ -56,10 +90,10 @@ test('a lower native heap is never raised to the proposed 3 GiB old-space budget
  }
 });
 test('a non-reducing or unavailable candidate probe preserves the original heap policy and all stages',()=>{
- for(const candidate of [null,{...memoryFixture,heapLimitMiB:4096},{...memoryFixture,heapLimitMiB:4352}]){
+ for(const candidate of [null,{...memoryFixture,heapLimitMiB:6192},{...memoryFixture,heapLimitMiB:6400}]){
   let probes=0;const calls=[],env=Object.freeze({NODE_OPTIONS:'--trace-warnings'});
   const result=runProductionBuildV94({root,nextCli,env,log:()=>{},
-   probeMemory:()=>++probes===1?{...memoryFixture,heapLimitMiB:4096}:candidate,
+   probeMemory:()=>++probes===1?{...memoryFixture,heapLimitMiB:6192}:candidate,
    spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
   assert.equal(result.ok,true);assert.equal(probes,2);assert.equal(calls.length,8);
   assert.ok(calls.every(call=>call.env.NODE_OPTIONS===env.NODE_OPTIONS));
@@ -76,11 +110,11 @@ test('high explicit limits, aliases, quoted values and percentages are replaced 
   '--max-old-space-size=6144 --max_old_space_size 8192 --max-old-space-size-percentage=90']){
   const env=Object.freeze({NODE_OPTIONS:`--trace-warnings ${option}`}),calls=[];let probes=0;
   assert.equal(runProductionBuildV94({root,nextCli,env,log:()=>{},
-   probeMemory:()=>({...memoryFixture,heapLimitMiB:++probes===1?8384:3264}),
+   probeMemory:()=>({...memoryFixture,heapLimitMiB:++probes===1?8384:4288}),
    spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}}).ok,true);
   assert.equal(probes,2,option);assert.equal(calls.length,8,option);
   for(const [index,step] of productionBuildStepsV94(root,nextCli).entries())
-   assert.equal(calls[index].env.NODE_OPTIONS,step.id==='next'?'--trace-warnings --max-old-space-size=3072':env.NODE_OPTIONS,option);
+   assert.equal(calls[index].env.NODE_OPTIONS,step.id==='next'?'--trace-warnings --max-old-space-size=4096':env.NODE_OPTIONS,option);
  }
 });
 test('low explicit heap budgets are preserved and a failed candidate cannot discard an existing CLI limit',()=>{
@@ -105,12 +139,12 @@ test('only high parent CLI memory arguments are replaced, and unrelated CLI flag
   for(const high of [false,true]){
   const calls=[],env=Object.freeze({NODE_OPTIONS:'--trace-warnings'});let probes=0;
   assert.equal(runProductionBuildV94({root,nextCli,env,execArgv:['--test',...memoryArgs],log:()=>{},
-   probeMemory:(_env,args)=>{probes++;assert.deepEqual(args,probes===1?memoryArgs:[]);return {...memoryFixture,heapLimitMiB:high?(probes===1?8384:3264):2240};},
+   probeMemory:(_env,args)=>{probes++;assert.deepEqual(args,probes===1?memoryArgs:[]);return {...memoryFixture,heapLimitMiB:high?(probes===1?8384:4288):2240};},
    spawn:(command,args,options)=>{calls.push({command,args,options});return {status:0};}}).ok,true);
   assert.equal(probes,2);assert.equal(calls.length,8);
   for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
    assert.deepEqual(calls[index].args,step.args);
-   const memoryOption=high?'--max-old-space-size=3072':memoryArgs.join('=').replaceAll('_','-');
+   const memoryOption=high?'--max-old-space-size=4096':memoryArgs.join('=').replaceAll('_','-');
    assert.equal(calls[index].options.env.NODE_OPTIONS,step.id==='next'?`--trace-warnings ${memoryOption}`:env.NODE_OPTIONS);
   }
   }
@@ -119,9 +153,9 @@ test('only high parent CLI memory arguments are replaced, and unrelated CLI flag
 test('rewriting memory options preserves quoted non-memory values and never rewrites malformed quotes',()=>{
  const kept='--trace-warnings --require "/tmp/a path/with \\\"quotes\\\" and \\\\slashes.cjs" --title="--max-old-space-size=8192" --conditions="--max-old-space-size-percentage=70"';
  const env=Object.freeze({NODE_OPTIONS:`${kept} --max_old_space_size "8192"`}),calls=[];let probes=0;
- runProductionBuildV94({root,nextCli,env,log:()=>{},probeMemory:()=>({...memoryFixture,heapLimitMiB:++probes===1?8384:3264}),
+ runProductionBuildV94({root,nextCli,env,log:()=>{},probeMemory:()=>({...memoryFixture,heapLimitMiB:++probes===1?8384:4288}),
   spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
- assert.equal(probes,2);assert.equal(calls[4].env.NODE_OPTIONS,`${kept} --max-old-space-size=3072`);
+ assert.equal(probes,2);assert.equal(calls[4].env.NODE_OPTIONS,`${kept} --max-old-space-size=4096`);
  for(const nodeOptions of ['--require "unterminated --max-old-space-size=8192','--require "trailing\\']){
   let attempted=0;const seen=[];
   runProductionBuildV94({root,nextCli,env:{NODE_OPTIONS:nodeOptions},log:()=>{},probeMemory:()=>{attempted++;return {...memoryFixture,heapLimitMiB:8384};},
@@ -191,70 +225,6 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,relative} from 'node:path';
 import {spawnSync} from 'node:child_process';
-test('the installed native Next webpack worker inherits the configured heap limit',()=>{
- const dir=mkdtempSync(join(tmpdir(),'yautja-next-memory-'));
- try {
-  const workerFile=join(dir,'memory-worker.cjs'),entryFile=join(dir,'memory-entry.cjs');
-  const workerClass=createRequire(import.meta.url).resolve('next/dist/lib/worker.js');
-  writeFileSync(workerFile,"exports.memory=()=>({nodeVersion:process.version,heapLimitMiB:require('node:v8').getHeapStatistics().heap_size_limit/1048576});\n");
-  writeFileSync(entryFile,`const {Worker}=require(${JSON.stringify(workerClass)});(async()=>{const worker=new Worker(${JSON.stringify(workerFile)},{exposedMethods:['memory'],isolatedMemory:false,numWorkers:1,maxRetries:0,debuggerPortOffset:-1});try{console.log(JSON.stringify(await worker.memory()));}finally{await worker.end();}})().catch(error=>{console.error(error);process.exitCode=1;});\n`);
-  const env={...process.env,NODE_OPTIONS:'--max-old-space-size=768'};
-  const expected=probeProductionMemoryV94(env);
-  const result=spawnSync(process.execPath,[entryFile],{env,encoding:'utf8',timeout:10000});
-  assert.equal(result.status,0,result.error?.message??result.stderr);
-  const observed=JSON.parse(result.stdout.trim());
-  assert.equal(observed.nodeVersion,expected.nodeVersion);assert.equal(observed.heapLimitMiB,expected.heapLimitMiB);
-  const compilation=readFileSync(createRequire(import.meta.url).resolve('next/dist/build/webpack-build/index.js'),'utf8');
-  assert.match(compilation,/isolatedMemory:\s*false/);
- } finally {rmSync(dir,{recursive:true,force:true});}
-});
-test('the real pipeline probes and Next worker agree after replacing external memory flags without losing preloads',t=>{
- const dir=mkdtempSync(join(tmpdir(),'yautja-next-budget-'));
- try {
-  const workerFile=join(dir,'memory-worker.cjs'),entryFile=join(dir,'memory-entry.cjs');
-  const preloadFile=join(dir,'preload with "quotes" and \\slash.cjs');
-  const workerClass=createRequire(import.meta.url).resolve('next/dist/lib/worker.js');
-  writeFileSync(preloadFile,"globalThis.YAUTJA_MEMORY_PRELOAD_V94='native-preload';\n");
-  writeFileSync(workerFile,"exports.memory=()=>({nodeVersion:process.version,heapLimitMiB:require('node:v8').getHeapStatistics().heap_size_limit/1048576,preload:globalThis.YAUTJA_MEMORY_PRELOAD_V94});\n");
-  writeFileSync(entryFile,`const {Worker}=require(${JSON.stringify(workerClass)});(async()=>{const worker=new Worker(${JSON.stringify(workerFile)},{exposedMethods:['memory'],isolatedMemory:false,numWorkers:1,maxRetries:0,debuggerPortOffset:-1});try{console.log(JSON.stringify(await worker.memory()));}finally{await worker.end();}})().catch(error=>{console.error(error);process.exitCode=1;});\n`);
-  const preloadOptions=`--trace-warnings --require ${JSON.stringify(preloadFile)}`;
-  for(const fixture of [
-   {name:'external NODE_OPTIONS',options:'--max_old_space_size="8192"',args:[]},
-   {name:'percentage and CLI',options:'--max-old-space-size-percentage=90',args:['--max-old-space-size=8192']},
-   {name:'boolean alias and percentage',retained:'--experimental-strip-types',options:'--max-old-space-size-percentage=90',args:[]},
-   {name:'external CLI',options:'',args:['--max_old_space_size=8192']},
-   {name:'low CLI and high environment',options:'--max-old-space-size=8192',args:['--max-old-space-size=768'],selectedMemory:'--max-old-space-size=768'},
-   {name:'duplicate memory aliases',options:'--max_old_space_size=8192 --max-old-space-size=768 --max_old_space_size=512',args:[],selectedMemory:'--max-old-space-size=512'},
-   {name:'native default',options:'',args:[]},
-  ]){
-   const retained=[preloadOptions,fixture.retained].filter(Boolean).join(' ');
-   const env=Object.freeze({...process.env,NODE_OPTIONS:[retained,fixture.options].filter(Boolean).join(' ')}),calls=[],probes=[];
-   let observed;
-   const result=runNativeProductionBuildV94({root,nextCli,env,execArgv:['--test',...fixture.args],log:()=>{},
-    probeMemory:(childEnv,args)=>{const memory=probeProductionMemoryV94(childEnv,args);probes.push(memory);return memory;},
-    spawn:(command,args,options)=>{
-     calls.push({args,options});
-     const nextIndex=args.indexOf(nextCli);
-     if(nextIndex<0)return {status:0};
-     const child=spawnSync(command,[...args.slice(0,nextIndex),entryFile],{cwd:dir,env:options.env,encoding:'utf8',timeout:10000});
-     assert.equal(child.status,0,child.error?.message??child.stderr);
-     observed=JSON.parse(child.stdout.trim());return child;
-    }});
-   assert.equal(result.ok,true);assert.equal(calls.length,8);assert.ok(probes[0]);
-   const reduced=probes.length===2&&probes[1]?.heapLimitMiB<probes[0].heapLimitMiB;
-   if(fixture.name!=='native default'&&!fixture.selectedMemory)assert.equal(reduced,true,fixture.name);
-   if(fixture.selectedMemory)assert.equal(reduced,false,fixture.name);
-   if(fixture.name==='native default'&&probes[0].heapLimitMiB<=3072)assert.equal(probes.length,1);
-   assert.equal(observed.heapLimitMiB,(reduced?probes[1]:probes[0]).heapLimitMiB);
-   assert.equal(observed.nodeVersion,process.version);assert.equal(observed.preload,'native-preload');
-   const selectedMemory=reduced?'--max-old-space-size=3072':fixture.selectedMemory;
-   assert.equal(calls[4].options.env.NODE_OPTIONS,selectedMemory?`${retained} ${selectedMemory}`:env.NODE_OPTIONS);
-   assert.deepEqual(calls[4].args,[nextCli,'build','--webpack']);
-   assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.options.env===env));
-   t.diagnostic(`${fixture.name}: baseline ${probes[0].heapLimitMiB} MiB; Next worker ${observed.heapLimitMiB} MiB; preload preserved`);
-  }
- } finally {rmSync(dir,{recursive:true,force:true});}
-});
 function withDeploymentIgnore(inspect) {
  const dir=mkdtempSync(join(tmpdir(),'yautja-deployment-ignore-'));
  try {

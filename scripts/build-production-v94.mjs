@@ -86,19 +86,26 @@ function nextMemoryV94(env,execArgv,probeMemory) {
   }
   const baseline=probeMemory(env,memoryArgs);
   const explicit=memoryArgs.length>0||heapEnvFlagV94.test(env.NODE_OPTIONS??'');
-  const diagnostic={policy:explicit?'explicit-memory-options-preserved':'native-default-preserved',baseline,candidate:null};
+  const limits=[baseline?.totalMemoryMiB,baseline?.constrainedMemoryMiB]
+    .filter(value=>Number.isFinite(value)&&value>0);
+  const memoryBudgetMiB=limits.length?Math.min(...limits):null;
+  const diagnostic={policy:explicit?'explicit-memory-options-preserved':'native-default-preserved',baseline,memoryBudgetMiB,candidate:null};
   const partition=partitionMemoryOptionsV94(env.NODE_OPTIONS);
-  // The remote explicit heap was 8384 MiB in an 8192 MiB container. Replace
-  // conflicting memory options only if a second probe proves a lower heap;
-  // 3 GiB old-space must not raise Node 24's smaller native/local defaults.
+  // b0c64bb reduced a 15.7 GiB CI runner's 4144 MiB native heap to 3120 MiB,
+  // then the real TypeScript checker exhausted that artificial limit. Apply
+  // the constrained-builder policy only when the probe establishes <=8 GiB.
+  // The same env reaches the compiler and TypeScript worker: 4 GiB leaves
+  // headroom beyond the observed 3 GiB type-check failure. A reducing probe
+  // still prevents raising a smaller native or explicit limit.
+  // Unknown capacity and larger hosts retain their native or explicit limits.
   // This bounds JS heap, not native/buffer RSS or all workers combined.
-  if(baseline?.heapLimitMiB>3072) {
+  if(memoryBudgetMiB!==null&&memoryBudgetMiB<=8192&&baseline?.heapLimitMiB>4096) {
     if(partition!==null) {
-      const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,'--max-old-space-size=3072'].filter(Boolean).join(' ')};
+      const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,'--max-old-space-size=4096'].filter(Boolean).join(' ')};
       const candidate=probeMemory(candidateEnv,[]);
       diagnostic.candidate=candidate;
       if(candidate&&candidate.heapLimitMiB<baseline.heapLimitMiB) {
-        diagnostic.policy=explicit?'conditional-old-space-3072-replaced-explicit':'conditional-old-space-3072';
+        diagnostic.policy=explicit?'conditional-old-space-4096-replaced-explicit':'conditional-old-space-4096';
         return {env:candidateEnv,execArgv:[],diagnostic};
       }
     }
@@ -155,7 +162,17 @@ export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,
       const parallelism=nextParallelismV94(env.NEXT_WEBPACK_PARALLELISM);
       const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:parallelism.value},execArgv,probeMemory);
       stepEnv=memory.env;stepArgs=[...memory.execArgv,...step.args];
+      // NEXT_WEBPACK_PARALLELISM limits module loading, not Next 16.3.5's
+      // MinifyPlugin, which schedules SWC's native async minify jobs together.
+      // Bound the native work pool before starting Node on a proven <=8 GiB
+      // builder. Preserve an explicit override and every non-Next stage.
+      // A lower peak RSS is a hypothesis until the actual build is measured.
+      const boundedNativePool=memory.diagnostic.memoryBudgetMiB!==null&&memory.diagnostic.memoryBudgetMiB<=8192;
+      const nativePoolPolicy=stepEnv.UV_THREADPOOL_SIZE!==undefined?'explicit-native-pool-preserved':
+        boundedNativePool?'bounded-native-pool-one-thread':'native-threadpool-default-preserved';
+      if(nativePoolPolicy==='bounded-native-pool-one-thread')stepEnv={...stepEnv,UV_THREADPOOL_SIZE:'1'};
       log(`[production] Parallélisme des modules Webpack : ${stepEnv.NEXT_WEBPACK_PARALLELISM} (${parallelism.policy})`);
+      log(`[production] Concurrence native Next : ${nativePoolPolicy}`);
       log(`[production] Configuration mémoire Next : ${JSON.stringify(memory.diagnostic)}`);
       if(memory.refused) {
         log('[production] Impossible de confirmer le budget mémoire transmis au Worker Next.');

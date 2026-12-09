@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { comparePlayerMedicalReloadV1 } from "../scripts/helpers/player-prosthetics-clan-browser-v1.mjs";
 import {
   playerTraumaFromFailedHuntV1, recordPlayerSevereInjuryV1,
-  transactPlayerProstheticsV1, playerProstheticsSavePatchV1,
+  transactPlayerProstheticsV1, playerProstheticsSavePatchV1, quotePlayerProsthesisV1,
 } from "../app/game/systems/playerProstheticsV1.ts";
 
 const owner = "2026-12-08T10:00:00.000Z";
@@ -27,7 +27,10 @@ function completedTreatment(place) {
   const transact = command => {
     const result = transactPlayerProstheticsV1(save.prostheticsV1,
       { ownerCreatedAt: owner, now: at, clanMarks: save.profile.clanMarks, isBadBlood: false, presence },
-      { id: `${place}-${command.action}`, expectedRevision: save.prostheticsV1.revision, ...command });
+      { id: `${place}-${command.action}`, expectedRevision: save.prostheticsV1.revision,
+        electiveConsentKey: command.acknowledgeElective
+          ? quotePlayerProsthesisV1(save.prostheticsV1, command.slot, command.modelId, false).consentKey : undefined,
+        ...command });
     assert.equal(result.ok, true, result.message);
     save = { ...save, ...playerProstheticsSavePatchV1(result, save.profile) };
   };

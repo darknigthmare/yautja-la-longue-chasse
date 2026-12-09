@@ -12,7 +12,11 @@ const clinic = { kind: "homeworld-interior", buildingId: "clan-lodge", pointId: 
 const ship = { kind: "ship", roomId: "medbay", atTreatmentStation: true };
 const context = extra => ({ ownerCreatedAt: owner, clanMarks: 80, isBadBlood: false, presence: clinic, now: at, ...extra });
 const act = (state, command, extra = {}) => transactPlayerProstheticsV1(state, context(extra), {
-  id: `action-${state?.revision ?? 0}`, expectedRevision: state?.revision ?? 0, ...command,
+  id: `action-${state?.revision ?? 0}`, expectedRevision: state?.revision ?? 0,
+  electiveConsentKey: command.acknowledgeElective && command.slot && command.modelId
+    ? quotePlayerProsthesisV1(state ?? emptyPlayerProstheticsV1(owner), command.slot, command.modelId, extra.isBadBlood ?? false)?.consentKey
+    : undefined,
+  ...command,
 });
 const event = extra => ({ id: "trauma-hunt-1", sessionId: "hunt-1", missionId: "m1", slot: "left-arm", source: "boss-finisher", severity: "serious", at, ...extra });
 const wound = (state, extra = {}) => recordPlayerSevereInjuryV1(state, owner, event(extra), { confirmedSevere: true, protectedEncounter: false }).state;
@@ -83,8 +87,57 @@ test("Bad Blood elective choice records its motive without traditionalist penalt
   assert.equal(inspectPlayerProstheticsV1(result.state, owner).status, "ready");
 });
 
+test("elective consent belongs to the reviewed owner, dossier, member, model and consequences", () => {
+  const initial = emptyPlayerProstheticsV1(owner);
+  const consentKey = quotePlayerProsthesisV1(initial, "left-arm", "clan-arm", true).consentKey;
+  const command = { id: "reviewed-elective", expectedRevision: 0, action: "install", slot: "left-arm", modelId: "clan-arm",
+    acknowledgeElective: true, electiveConsentKey: consentKey };
+  const changedDossier = act(initial, { action: "set-mode", mode: "severe" }).state;
+  const anotherOwner = emptyPlayerProstheticsV1(at);
+  for (const [label, before, current, nextCommand] of [
+    ["Bad Blood exemption ended", initial, context(), command],
+    ["another campaign owner", anotherOwner, context({ ownerCreatedAt: at, isBadBlood: true }), command],
+    ["new dossier with refreshed command revision", changedDossier, context({ isBadBlood: true }), { ...command, expectedRevision: changedDossier.revision }],
+    ["another member at the same price", initial, context({ isBadBlood: true }), { ...command, slot: "right-arm" }],
+    ["another reconstruction model", initial, context({ isBadBlood: true }), { ...command, slot: "left-eye", modelId: "clan-eye" }],
+    ["bare boolean without a reviewed quote", initial, context({ isBadBlood: true }), { ...command, electiveConsentKey: undefined }],
+  ]) {
+    const snapshot = structuredClone(before);
+    const rejected = transactPlayerProstheticsV1(before, current, nextCommand);
+    assert.equal(rejected.ok, false, label);
+    assert.equal(rejected.reason, "elective-quote-changed", label);
+    assert.equal(rejected.clanMarks, current.clanMarks, label);
+    assert.deepEqual(rejected.state, before, label);
+    assert.deepEqual(before, snapshot, label);
+  }
+  const freshQuote = quotePlayerProsthesisV1(initial, "left-arm", "clan-arm", false);
+  const consented = transactPlayerProstheticsV1(initial, context({ clanMarks: 100 }), { ...command, electiveConsentKey: freshQuote.consentKey });
+  assert.equal(consented.ok, true);
+  assert.equal(consented.clanMarks, 60, "an unrelated balance update does not invalidate identical quoted consequences");
+  assert.equal(consented.state.traditionalistStanding, -4);
+  assert.equal(consented.state.receipts.length, 1);
+});
+
+test("forced augmentation trauma is repaired without voluntary consent, payment or traditionalist sanction", () => {
+  for (const mode of ["assisted", "standard", "severe"]) {
+    const initial = mode === "standard" ? emptyPlayerProstheticsV1(owner) : act(null, { action: "set-mode", mode }).state;
+    const injured = wound(initial, { source: "forced-augmentation", severity: "severed" });
+    const quote = quotePlayerProsthesisV1(injured, "left-arm", "clan-arm", false);
+    assert.equal(quote.needsConsent, false, mode);
+    assert.equal(quote.consentKey, null, mode);
+    const result = act(injured, { action: "install", slot: "left-arm", modelId: "clan-arm" }, { presence: ship, clanMarks: 0 });
+    assert.equal(result.ok, true, mode);
+    assert.equal(result.clanMarks, 0, mode);
+    assert.equal(result.state.traditionalistStanding, 0, mode);
+    assert.equal(result.state.limbs["left-arm"].prosthesis.reason, "medical", mode);
+    assert.equal(result.state.traumas[0].source, "forced-augmentation", mode);
+    assert.equal(inspectPlayerProstheticsV1(JSON.parse(JSON.stringify(result.state)), owner).status, "ready", mode);
+  }
+});
+
 test("a repeated command cannot charge twice, and reusing its identity for a different action is refused", () => {
-  const command = { id: "same-operation", expectedRevision: 0, action: "install", slot: "left-leg", modelId: "clan-leg", acknowledgeElective: true };
+  const command = { id: "same-operation", expectedRevision: 0, action: "install", slot: "left-leg", modelId: "clan-leg", acknowledgeElective: true,
+    electiveConsentKey: quotePlayerProsthesisV1(emptyPlayerProstheticsV1(owner), "left-leg", "clan-leg", false).consentKey };
   const first = transactPlayerProstheticsV1(null, context(), command);
   const repeated = transactPlayerProstheticsV1(first.state, context({ clanMarks: first.clanMarks }), command);
   assert.equal(repeated.ok, true); assert.equal(repeated.alreadyApplied, true);

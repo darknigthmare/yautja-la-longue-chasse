@@ -91,6 +91,7 @@ interface Presentation {
   moving: boolean;
   waypoints: ClanShipInteriorPoint[];
   navigating: boolean;
+  doorTarget: ClanShipRoomId | null;
   escort: ClanShipReturnEscortState | null;
   escortFrozen: boolean;
 }
@@ -161,7 +162,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   const latestRef = useRef(props);
   const commandsRef = useRef<Commands>(emptyCommands());
   const [presentation, setPresentation] = useState<Presentation>(() => ({
-    actor: rescueArrival && roomId === 'hangar' && !enteredFrom ? { ...RESCUE_CLAN_ENTRY_R1EE } : clanShipInteriorSpawn(roomId, enteredFrom), phase: 0, moving: false, waypoints: [], navigating: false,
+    actor: rescueArrival && roomId === 'hangar' && !enteredFrom ? { ...RESCUE_CLAN_ENTRY_R1EE } : clanShipInteriorSpawn(roomId, enteredFrom), phase: 0, moving: false, waypoints: [], navigating: false, doorTarget: null,
     escort: props.passengerTransport ? null : inspectClanShipReturnEscort(save.clanShipReturnEscort, save.createdAt).state,
     escortFrozen: !!props.returnEscort?.checkpointFailed && save.clanShipReturnEscort?.phase === 'escorting',
   }));
@@ -255,7 +256,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     let lastActivation = -Infinity;
     let frameId = 0;
     let pendingTransition = false;
-    let waitingDoor: ClanShipInteriorDoor | null = null;
+    let waitingDoor: { door: ClanShipInteriorDoor; requestedRoomId?: ClanShipRoomId } | null = null;
     let wasActive = false;
     let confirmedEscort = props.passengerTransport ? null : inspectClanShipReturnEscort(save.clanShipReturnEscort, save.createdAt).state;
     let escortDraft = confirmedEscort;
@@ -294,7 +295,8 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       paintedMoving = moving;
       paintedEscortBlocked = !!escortBlocked();
       escortViewDirty = false;
-      setPresentation({ actor: { ...actor }, phase, moving, waypoints: waypoints.map(point => ({ ...point })), navigating: goal !== null,
+      setPresentation({ actor: { ...actor }, phase, moving, waypoints: waypoints.map(point => ({ ...point })), navigating: goal !== null || waitingDoor !== null,
+        doorTarget: goal?.kind === 'door' ? goal.door.targetRoomId : waitingDoor?.door.targetRoomId ?? null,
         escort: escortDraft, escortFrozen: paintedEscortBlocked });
     };
     const submitEscort = (command: ClanShipReturnEscortCommand): boolean => {
@@ -318,7 +320,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         publish(); return false;
       }
       confirmedEscort = result.state; escortDraft = result.state; escortFrames = []; lastEscortCheckpoint = performance.now();
-      if (command.type === 'transfer-room') { pendingTransition = true; waypoints = []; goal = null; clearHeld(); moving = false; }
+      if (command.type === 'transfer-room') { pendingTransition = true; waypoints = []; goal = null; waitingDoor = null; clearHeld(); moving = false; }
       if (command.type !== 'advance') setStatus(result.message);
       publish(); return true;
     };
@@ -333,7 +335,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       return submitEscort({ type: 'advance', frames: escortFrames.map(frame => ({ seconds: frame.seconds, leader: { ...frame.leader } })) });
     };
     const cancel = (announce = true) => {
-      const hadRoute = goal !== null || !!latestRef.current.targetRoomId;
+      const hadRoute = goal !== null || waitingDoor !== null || !!latestRef.current.targetRoomId;
       waypoints = []; goal = null; waitingDoor = null; moving = false;
       latestRef.current.onTargetCancelled?.();
       if (announce && hadRoute) setStatus('Trajet interrompu. Tu contrôles le chasseur.');
@@ -343,23 +345,25 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       if (!active()) return false;
       const path = planClanShipInteriorPath(roomId, actor, point);
       if (!path) { setStatus('Cet emplacement est occupé ou hors du pont. Choisis un passage libre.'); return false; }
-      waypoints = path.points.slice(1); goal = nextGoal;
+      waypoints = path.points.slice(1); goal = nextGoal; waitingDoor = null;
       setStatus(label); publish();
       return true;
     };
-    const enterDoor = (door: ClanShipInteriorDoor) => {
+    const enterDoor = (door: ClanShipInteriorDoor, requestedRoomId?: ClanShipRoomId) => {
       if (!active() || !canClanShipInteriorTransition(roomId, door.targetRoomId, actor)) return;
       if (!checkpointSupport('leave')) return;
       if (!flushEscort()) return;
       if (confirmedEscort?.phase === 'escorting' && confirmedEscort.actors[0].roomId === roomId &&
           roomId === 'hangar' && door.targetRoomId === 'soins') {
         const accepted = submitEscort({ type: 'transfer-room', roomId: door.targetRoomId });
-        if (!accepted && !escortBlocked() && roomId === 'hangar' && door.targetRoomId === 'soins') waitingDoor = door;
+        if (!accepted && !escortBlocked() && roomId === 'hangar' && door.targetRoomId === 'soins') {
+          waitingDoor = { door, requestedRoomId }; publish();
+        }
         return;
       }
       clearHeld(); moving = false;
       if (latestRef.current.onRoomChange(door.targetRoomId)) {
-        pendingTransition = true; waypoints = []; goal = null;
+        pendingTransition = true; waypoints = []; goal = null; waitingDoor = null;
       } else {
         cancel(false);
         setStatus('Le passage n’a pas pu être enregistré. Tu restes dans cette salle ; réessaie après résolution de la sauvegarde.');
@@ -368,6 +372,14 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     };
     const interact = () => {
       if (!active() || performance.now() - lastActivation < 250) return;
+      // The selected passage owns confirmation until its physical threshold is
+      // reached. A neighbouring door or service along that path must not steal
+      // the command; Stop, a direction or an explicit new target still cancels it.
+      const plannedDoor = goal?.kind === 'door' ? goal.door : waitingDoor?.door;
+      if (plannedDoor) {
+        setStatus(`Passage vers ${ROOMS[plannedDoor.targetRoomId].label} en cours. Arrête le trajet pour choisir une autre interaction.`);
+        return;
+      }
       const recovery = latestRef.current.rescueRecovery;
       const observation = { roomId, x: actor.x, y: actor.y };
       if (recovery && isRescueRecoveryEntryObservationR1EH(observation)) {
@@ -397,7 +409,11 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     };
     const setTarget = (target: ClanShipRoomId | null) => {
       if (!target) {
-        if (goal && 'requestedRoomId' in goal && goal.requestedRoomId) { waypoints = []; goal = null; moving = false; publish(); }
+        // A cancelled itinerary also cancels its pending escorted threshold.
+        // An explicitly clicked door has no itinerary owner and survives pause.
+        if (waitingDoor?.requestedRoomId || goal && 'requestedRoomId' in goal && goal.requestedRoomId) {
+          waypoints = []; goal = null; waitingDoor = null; moving = false; publish();
+        }
         return;
       }
       const route = clanShipInteriorRoomRoute(roomId, target);
@@ -416,7 +432,12 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     };
     const service = () => {
       if (!active()) return;
-      if (distance(actor, room.servicePoint) <= METRICS.interactionReach) { interact(); return; }
+      if (distance(actor, room.servicePoint) <= METRICS.interactionReach) {
+        // Clicking the service itself is an explicit new destination, unlike a
+        // generic confirmation encountered while walking towards a doorway.
+        if (goal || waitingDoor) cancel(false);
+        interact(); return;
+      }
       cancel(false);
       plan(room.servicePoint, { kind: 'service' }, `${room.serviceLabel} · marche jusqu’à l’installation, puis interagis.`);
       worldRef.current?.focus({ preventScroll: true });
@@ -430,7 +451,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         return;
       }
       if (!flushEscort()) return;
-      waypoints = []; goal = null; moving = false; clearHeld();
+      waypoints = []; goal = null; waitingDoor = null; moving = false; clearHeld();
       latestRef.current.onTargetReached?.(); publish();
       latestRef.current.onOperations(npcId);
     };
@@ -443,7 +464,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     };
     const back = () => {
       if (!active()) return;
-      if (goal || latestRef.current.targetRoomId) cancel();
+      if (goal || waitingDoor || latestRef.current.targetRoomId) cancel();
       else latestRef.current.onNavigateTarget('hangar');
     };
     commandsRef.current = {
@@ -574,7 +595,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       const y = Number(held.has('down')) - Number(held.has('up')) || input.y;
       const before = actor;
       if (Math.abs(x) > 0.001 || Math.abs(y) > 0.001) {
-        if (goal || latestRef.current.targetRoomId) cancel(false);
+        if (goal || waitingDoor || latestRef.current.targetRoomId) cancel(false);
         actor = stepClanShipInteriorActor(roomId, actor, { x, y }, seconds);
       } else if (goal) {
         const step = stepClanShipInteriorPath(roomId, actor, waypoints, seconds);
@@ -582,7 +603,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         if (step.blocked) { cancel(false); setStatus('Le passage est bloqué. Choisis un autre point sur le sol.'); }
         else if (step.arrived) {
           const reached = goal; goal = null; moving = false;
-          if (reached.kind === 'door') { enterDoor(reached.door); return; }
+          if (reached.kind === 'door') { enterDoor(reached.door, reached.requestedRoomId); return; }
           if (reached.kind === 'service') {
             if (reached.requestedRoomId) latestRef.current.onTargetReached?.();
             setStatus(`${room.serviceLabel} · à portée. Appuie sur E / A ou sur Interagir.`);
@@ -597,9 +618,9 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       }
       moving = distance(actor, before) > 0.001;
       if (moving) phase = (phase + distance(actor, before) / 130) % 1;
-      if (waitingDoor && escortDraft?.actors.every(member => canClanShipInteriorTransition(member.roomId, waitingDoor!.targetRoomId, member)) &&
-          canClanShipInteriorTransition(roomId, waitingDoor.targetRoomId, actor)) {
-        const readyDoor = waitingDoor; waitingDoor = null; enterDoor(readyDoor);
+      if (waitingDoor && escortDraft?.actors.every(member => canClanShipInteriorTransition(member.roomId, waitingDoor!.door.targetRoomId, member)) &&
+          canClanShipInteriorTransition(roomId, waitingDoor.door.targetRoomId, actor)) {
+        const readyDoor = waitingDoor; waitingDoor = null; enterDoor(readyDoor.door, readyDoor.requestedRoomId);
         if (pendingTransition || escortBlocked()) return;
       }
       if (((moving || escortMoving) && now - lastPaint >= 1000 / 30) || moving !== paintedMoving || escortViewDirty ||
@@ -640,7 +661,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   const actorWidth = 122;
   const actorFootY = HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width * actorWidth;
   const marker = presentation.waypoints.at(-1);
-  const interactLabel = recoveryReady ? 'Embarquer vers ma coque' : nearby?.type === 'door' ? `Entrer : ${ROOMS[nearby.point.targetRoomId].label}` : nearby?.type === 'service' ? room.serviceLabel : 'Approche d’une installation';
+  const interactLabel = presentation.doorTarget ? `Passage vers ${ROOMS[presentation.doorTarget].label}` : recoveryReady ? 'Embarquer vers ma coque' : nearby?.type === 'door' ? `Entrer : ${ROOMS[nearby.point.targetRoomId].label}` : nearby?.type === 'service' ? room.serviceLabel : 'Approche d’une installation';
   const gatheredWitnesses = CLAN_SHIP_TROPHY_WITNESSES.filter(id => isClanShipTrophyWitnessGathered(save, id));
   // A specialist can explain a missing proof before a recruitment is offered.
   // Existing residence assignments and gathered witnesses still own presence.
@@ -696,7 +717,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     data-clan-interior data-interior-room={roomId}
     data-interior-actor-x={actor.x.toFixed(2)} data-interior-actor-y={actor.y.toFixed(2)}
     data-interior-moving={!suspended && presentation.moving} data-interior-suspended={suspended}
-    data-interior-target-room={targetRoomId ?? ''} data-interior-camera-framing={camera.framing.toFixed(2)} style={{ '--room-accent': room.accent } as CSSProperties}>
+    data-interior-target-room={targetRoomId ?? ''} data-interior-door-route={presentation.doorTarget ?? ''} data-interior-camera-framing={camera.framing.toFixed(2)} style={{ '--room-accent': room.accent } as CSSProperties}>
     <div className={styles.roomHeading}>
       <div><span className={styles.eyebrow}>PONT DU CLAN · {String(ROOM_ORDER.indexOf(roomId) + 1).padStart(2, '0')} / {String(ROOM_ORDER.length).padStart(2, '0')}</span><h3>{room.label}</h3></div>
       <p>{room.subtitle}</p>
@@ -791,8 +812,8 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         {touchButton('down', 'Marcher vers l’avant', '↓')}{touchButton('right', 'Marcher à droite', '→')}
       </div>
       <div className={styles.actionGroup}>
-        <button type="button" className={styles.interactButton} disabled={blocked || !nearby && !recoveryReady}
-          data-interior-interact data-interior-ready={!!nearby || recoveryReady}
+        <button type="button" className={styles.interactButton} disabled={blocked || !!presentation.doorTarget || !nearby && !recoveryReady}
+          data-interior-interact data-interior-ready={!presentation.doorTarget && (!!nearby || recoveryReady)}
           onClick={() => commandsRef.current.interact()}><span className={styles.keycap}>E / A</span><span>{interactLabel}</span></button>
         <div className={styles.secondaryControls}>
           {props.incidents && <button type="button" disabled={blocked} data-interior-incidents onClick={openIncidentDossier}>I / Y · Dossiers du bord</button>}

@@ -13,6 +13,7 @@ import {
 } from "../app/game/hunterLore.ts";
 import { MISSION_BY_ID } from "../app/game/data.ts";
 import { REFERENCE_BIOMASKS_V62, PRESERVED_BIOMASKS_V62 } from "../app/game/biomaskCatalogueV62.ts";
+import { CONTROL_ACTION_IDS } from "../app/game/systems/controlBindings.ts";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = await mkdtemp(join(tmpdir(), "yautja-save-v2-"));
@@ -168,7 +169,7 @@ test("v1 saves migrate to the current schema without losing legacy trophy data",
 
 test("keyboard bindings persist custom keys and repair malformed profiles", () => {
   const source = defaultSave("2026-01-01T00:00:00.000Z");
-  assert.equal(Object.keys(source.settings.controlBindings).length, 76);
+  assert.deepEqual(Object.keys(source.settings.controlBindings), [...CONTROL_ACTION_IDS]);
   assert.deepEqual(source.settings.controlBindings["hunt.houndOrder"], ["KeyT"]);
   // The track survey of the Wristcomp (lot XIII) has its own key.
   assert.deepEqual(source.settings.controlBindings["hunt.wristcompTrack"], ["KeyG"]);
@@ -209,6 +210,11 @@ test("campaign load and portable import retain old custom X controls when the po
   const source = defaultSave("2026-01-01T00:00:00.000Z");
   source.settings.controlBindings = { ...source.settings.controlBindings,
     "hunt.toggleCloak": ["KeyX"], "hunt.interact": ["KeyF"] };
+  // This is a profile from before the optional leap and vision-cycle actions.
+  // Keeping the new default F binding here would create an explicitly corrupt
+  // profile rather than test migration of an existing custom interaction key.
+  delete source.settings.controlBindings["hunt.leap"];
+  delete source.settings.controlBindings["hunt.cycleVision"];
   delete source.settings.controlBindings["hunt.podSelfDestruct"];
   const values = new Map([[SAVE_STORAGE_KEY, JSON.stringify(source)]]);
   const storage = { getItem: key => values.get(key) ?? null,

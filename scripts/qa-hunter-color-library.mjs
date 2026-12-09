@@ -93,16 +93,39 @@ async function scenario(name, run) {
 const state = async () => JSON.parse(await page.locator("[data-fixture-state]").textContent());
 const library = () => page.locator("[data-fixture-library] [data-hunter-color-library]");
 const geometry = value => {
-  const { chromaticsV113, piecesV146, presetId, userVariant, ...rest } = value.appearance;
+  const { userVariant } = value.appearance;
+  const rest = Object.fromEntries(Object.entries(value.appearance)
+    .filter(([key]) => !["chromaticsV113", "piecesV146", "presetId", "userVariant"].includes(key)));
   return { appearance: rest, variantId: userVariant?.variantId, partOverrides: userVariant?.partOverrides,
     parts: value.parts, loadout: value.loadout, inventory: value.inventory };
 };
 async function ready() {
-  await page.waitForFunction(() => {
-    const root = document.querySelector("[data-fixture-rig]"), state = document.querySelector("[data-fixture-state]");
-    return root?.querySelector('[data-user-variant-status="modular"]')
-      && root.querySelectorAll("[data-user-part-colored]").length === Number(state?.getAttribute("data-expected-colored"));
-  });
+  try {
+    await page.waitForFunction(() => {
+      const root = document.querySelector("[data-fixture-rig]"), state = document.querySelector("[data-fixture-state]");
+      if (!root?.querySelector('[data-user-variant-status="modular"]') || !state) return false;
+      const expected = JSON.parse(state.getAttribute("data-expected-painted-slots") || "null");
+      if (!Array.isArray(expected)) return false;
+      const surfaces = [...root.querySelectorAll("canvas[data-user-painted-surface-v251]")];
+      const actual = surfaces.map(canvas => canvas.getAttribute("data-rig-slot")).sort();
+      return surfaces.every(canvas => canvas.getAttribute("data-user-painted-surface-v251") === "ready"
+        && canvas.width > 0 && canvas.height > 0)
+        && JSON.stringify(actual) === JSON.stringify(expected);
+    });
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => {
+      const root = document.querySelector("[data-fixture-rig]"), state = document.querySelector("[data-fixture-state]");
+      return { variantStatus: root?.querySelector("[data-user-variant-status]")?.getAttribute("data-user-variant-status"),
+        expectedSlots: state?.getAttribute("data-expected-painted-slots"),
+        surfaces: [...(root?.querySelectorAll("canvas[data-user-painted-surface-v251]") ?? [])].map(canvas => ({
+          slot: canvas.getAttribute("data-rig-slot"), state: canvas.getAttribute("data-user-painted-surface-v251"),
+          width: canvas.width, height: canvas.height })),
+        images: [...(root?.querySelectorAll("img") ?? [])].map(image => ({ src: image.getAttribute("src"),
+          loaded: image.complete && image.naturalWidth > 0 })) };
+    });
+    await writeFile(resolve(out, "readiness-failure.json"), JSON.stringify(diagnostic, null, 2) + "\n");
+    throw new Error("The production V251 painted surfaces did not match their expected slots: " + JSON.stringify(diagnostic), { cause: error });
+  }
   assert.ok(await page.locator("[data-fixture-rig] img").evaluateAll(async images =>
     (await Promise.all(images.map(image => image.decode().then(() => image.naturalWidth > 0, () => false)))).every(Boolean)));
   await page.evaluate(() => new Promise(resolveFrame => requestAnimationFrame(() => requestAnimationFrame(resolveFrame))));

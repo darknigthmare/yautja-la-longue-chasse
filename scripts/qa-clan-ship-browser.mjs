@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
+import { started as startedReturnEscort, saves as escortSaves } from '../tests/helpers/clan-ship-return-escort-fixture.mjs';
 
 // Real GameClient, campaign slots, storage and input loops in an isolated browser.
 // No service, scene or save callback is replaced by a test double.
@@ -13,17 +14,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.resolve(root, process.env.CLAN_SHIP_QA_OUTPUT || 'outputs/qa-clan-ship');
 await fs.mkdir(out, { recursive: true });
 const bundle = await build({
-  stdin: { contents: "export {defaultSave,SAVE_STORAGE_KEY} from './app/game/save.ts'; export {isClanShipInteriorWalkable} from './app/game/systems/clanShipInterior.ts';", resolveDir: root },
+  stdin: { contents: "export {defaultSave,SAVE_STORAGE_KEY} from './app/game/save.ts'; export {isClanShipInteriorWalkable,nearbyClanShipInteriorInteraction,CLAN_SHIP_INTERIOR_ROOMS} from './app/game/systems/clanShipInterior.ts';", resolveDir: root },
   bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent',
 });
-const { defaultSave, SAVE_STORAGE_KEY, isClanShipInteriorWalkable } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+const { defaultSave, SAVE_STORAGE_KEY, isClanShipInteriorWalkable, nearbyClanShipInteriorInteraction, CLAN_SHIP_INTERIOR_ROOMS } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 const seed = defaultSave('2026-11-04T10:00:00.000Z');
 seed.profile.hunterName = 'QA Clan Ship';
 seed.settings.masterVolume = 0;
 const checkoutCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const workingTreeDirty = execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim().length > 0;
 const headless = process.env.CLAN_SHIP_HEADLESS !== '0';
-const report = { startedAt: new Date().toISOString(), sourceCommit: process.env.CLAN_SHIP_SOURCE_COMMIT || checkoutCommit, checkoutCommit, workingTreeDirty, runtime: 'actual desktop GameClient via Vite', browserMode: headless ? 'headless' : 'headed', focusTransitions: [], pointerCommands: [], serviceApproaches: [], checks: [], errors: [], missingAssets: [], screenshots: [], walking: { samples: 0, rooms: [], transitions: [] } };
+const report = { startedAt: new Date().toISOString(), sourceCommit: process.env.CLAN_SHIP_SOURCE_COMMIT || checkoutCommit, checkoutCommit, workingTreeDirty, runtime: 'actual desktop GameClient via Vite', browserMode: headless ? 'headless' : 'headed', focusTransitions: [], pointerCommands: [], serviceApproaches: [], checks: [], errors: [], missingAssets: [], screenshots: [], walking: { samples: 0, rooms: [], transitions: [], confirmations: [] } };
 const roomRing = ['hangar', 'armurerie', 'entrainement', 'conseil', 'archives', 'trophees', 'soins'];
 const missing = new Set();
 const loadedRoomArt = new Set();
@@ -35,7 +36,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE || undefined, headless, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   report.browserVersion = browser.version();
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', hasTouch: true });
-  await context.addInitScript(({ key, save }) => {
+  const initializeCampaign = ({ key, save }) => {
     if (!localStorage.getItem('__clanShipQaSeeded')) {
       localStorage.setItem(key, JSON.stringify(save));
       localStorage.setItem('__clanShipQaSeeded', '1');
@@ -60,17 +61,21 @@ try {
       requestAnimationFrame(observe);
     };
     requestAnimationFrame(observe);
-  }, { key: SAVE_STORAGE_KEY, save: seed });
+  };
+  await context.addInitScript(initializeCampaign, { key: SAVE_STORAGE_KEY, save: seed });
   page = await context.newPage();
-  page.setDefaultTimeout(20000);
-  page.on('pageerror', error => report.errors.push(error.message));
-  page.on('response', response => {
-    if (response.url().includes('/game/') && (response.status() >= 400 || (response.request().resourceType() === 'image' && response.headers()['content-type']?.includes('text/html')))) missing.add(new URL(response.url()).pathname);
-    if (response.status() < 400 && response.headers()['content-type']?.startsWith('image/')) {
-      const pathname = new URL(response.url()).pathname;
-      if (/^\/game\/clan-ship\/interiors\/[a-z]+-v1\.webp$/.test(pathname)) loadedRoomArt.add(pathname);
-    }
-  });
+  const observePage = candidate => {
+    candidate.setDefaultTimeout(20000);
+    candidate.on('pageerror', error => report.errors.push(error.message));
+    candidate.on('response', response => {
+      if (response.url().includes('/game/') && (response.status() >= 400 || (response.request().resourceType() === 'image' && response.headers()['content-type']?.includes('text/html')))) missing.add(new URL(response.url()).pathname);
+      if (response.status() < 400 && response.headers()['content-type']?.startsWith('image/')) {
+        const pathname = new URL(response.url()).pathname;
+        if (/^\/game\/clan-ship\/interiors\/[a-z]+-v1\.webp$/.test(pathname)) loadedRoomArt.add(pathname);
+      }
+    });
+  };
+  observePage(page);
   const collectWalking = async () => {
     const samples = await page.evaluate(() => window.__clanShipQaWalk.splice(0));
     for (const sample of samples) {
@@ -343,19 +348,66 @@ try {
     samePosition(await actor(), stopped, 'Stopping a retargeted route must cancel both the old and new destination');
   });
   await check('A physical doorway is reached before saving and held confirmation cannot fall through the passage', async () => {
-    const door = page.locator('[data-interior-door-target="soins"]');
-    await door.click();
-    await page.waitForTimeout(100);
-    assert.equal((await stored()).clanShipDocking.roomId, 'hangar', 'Door clicks may not teleport the hunter');
-    await pad(0, true);
-    await waitVisit('aboard', 'soins'); await frames(); await waitStopped();
-    const arrived = await actor();
-    await page.waitForTimeout(350);
-    samePosition(await actor(), arrived, 'Held confirmation cannot move or re-enter a doorway in the new room');
-    assert.equal(arrived.room, 'soins');
-    assert.equal((await stored()).clanShipDocking.roomId, 'soins');
-    assert.equal(await page.locator('[data-station-screen]').count(), 0);
-    await pad(0, false);
+    const hangar = CLAN_SHIP_INTERIOR_ROOMS.hangar;
+    const incidentalDoor = hangar.doors.find(door => door.targetRoomId === 'voliere');
+    const chosenDoor = hangar.doors.find(door => door.targetRoomId === 'soins');
+    assert.ok(incidentalDoor && chosenDoor, 'The regression route includes the added aviary threshold');
+    for (const [index, scenario] of [
+      { label: 'neighbouring aviary doorway', start: { x: incidentalDoor.x + 54, y: incidentalDoor.y }, point: incidentalDoor, type: 'door' },
+      { label: 'personal-ship boarding service', start: null, point: hangar.servicePoint, type: 'service' },
+    ].entries()) {
+      if (index) await move('hangar');
+      // The room route already stops at the boarding service. Clicking that
+      // hotspot again would explicitly board instead of positioning the actor.
+      if (scenario.start) await point(scenario.start.x, scenario.start.y);
+      await waitStopped();
+      await pad(0, false);
+      // Arm external gamepad input at a real, rendered proximity while the
+      // chosen route is moving. No callback, save or scene clock is injected.
+      // A wall-clock sleep made this regression depend on CI frame delivery.
+      await page.evaluate(({ key, point }) => {
+        window.__clanShipQaPassageConfirm = null;
+        const deadline = performance.now() + 5000;
+        const observe = () => {
+          const scene = document.querySelector('[data-clan-interior]');
+          const x = Number(scene?.getAttribute('data-interior-actor-x'));
+          const y = Number(scene?.getAttribute('data-interior-actor-y'));
+          if (scene?.getAttribute('data-interior-room') === 'hangar' && scene.getAttribute('data-interior-moving') === 'true' && Math.hypot(x - point.x, y - point.y) <= 32) {
+            const control = scene.querySelector('[data-interior-interact]');
+            window.__clanShipQaPassageConfirm = { actor: { room: 'hangar', x, y },
+              visit: JSON.parse(localStorage.getItem(key))?.clanShipDocking,
+              chosenPassage: scene.getAttribute('data-interior-door-route'),
+              interactionDisabled: control?.disabled, interactionLabel: control?.textContent };
+            window.__clanShipQaPad.buttons[0] = { pressed: true, touched: true, value: 1 };
+            return;
+          }
+          if (performance.now() > deadline) { window.__clanShipQaPassageConfirm = { failure: 'The rendered actor never reached the specified confirmation point while walking.' }; return; }
+          requestAnimationFrame(observe);
+        };
+        requestAnimationFrame(observe);
+      }, { key: SAVE_STORAGE_KEY, point: scenario.point });
+      await page.locator('[data-interior-door-target="soins"]').click();
+      await page.waitForFunction(() => window.__clanShipQaPassageConfirm !== null, null, { timeout: 8000 });
+      const confirmation = await page.evaluate(() => window.__clanShipQaPassageConfirm);
+      assert.equal(confirmation.failure, undefined, scenario.label);
+      const nearest = nearbyClanShipInteriorInteraction('hangar', confirmation.actor);
+      assert.equal(nearest?.type, scenario.type, 'The confirm must really occur beside the unrelated interaction');
+      if (scenario.type === 'door') assert.equal(nearest.point.targetRoomId, 'voliere');
+      assert.ok(Math.hypot(confirmation.actor.x - chosenDoor.x, confirmation.actor.y - chosenDoor.y) > 64, 'The selected doorway has not yet been reached');
+      assert.equal(confirmation.visit.roomId, 'hangar', 'The room is saved only after the actual doorway is reached');
+      assert.equal(confirmation.chosenPassage, 'soins');
+      assert.equal(confirmation.interactionDisabled, true, 'An unrelated contextual interaction is disabled while following the passage');
+      assert.match(confirmation.interactionLabel, /Passage vers Baie médicale/);
+      await waitVisit('aboard', 'soins'); await frames(); await waitStopped();
+      const arrived = await actor();
+      await page.waitForTimeout(350);
+      samePosition(await actor(), arrived, 'Held confirmation cannot move or re-enter a doorway in the new room');
+      assert.equal(arrived.room, 'soins');
+      assert.equal((await stored()).clanShipDocking.roomId, 'soins');
+      assert.equal(await page.locator('[data-station-screen]').count(), 0);
+      report.walking.confirmations.push({ scenario: scenario.label, ...confirmation, arrived });
+      await pad(0, false);
+    }
   });
   await check('A distant room target walks through adjacent doors instead of teleporting', async () => {
     await collectWalking();
@@ -637,6 +689,83 @@ try {
     assert.equal(loadedRoomArt.size, 7, 'Each of the seven rooms must have loaded its own individual artwork');
     assert.equal(report.walking.rooms.length, 7, 'The actual hunter must visit all seven rooms');
     assert.ok(report.walking.samples > 100, 'Collision checks must cover physical movement, not only room labels');
+  });
+  await check('A pending escort doorway survives pause and remains cancellable by Stop, direction, Back, guidance and a new destination', async () => {
+    // Disclosed initial campaign only: the production reducers prepare B04's
+    // prerequisites and accepted escort. All movement and cancellation below
+    // run through the real GameClient, inputs and campaign writer.
+    const escortSeed = startedReturnEscort();
+    escortSeed.profile.hunterName = 'QA attente du retour';
+    escortSeed.settings.masterVolume = 0;
+    const portable = escortSaves.parseSaveImport(escortSaves.exportSave(escortSeed));
+    assert.ok(portable.save, 'The constructed escort fixture must pass the real save boundary');
+    assert.equal(portable.save.clanShipReturnEscort.phase, 'escorting');
+    report.escortFixture = { file: 'initial-escort-fixture.json',
+      description: 'Synthetic adult prerequisites, B04 acceptance and start prepared by production reducers; those steps are not browser-played. The player starts at the real hangar spawn while the two returnees wait farther away. No physical movement, waiting-door state or cancellation is seeded.' };
+    await fs.writeFile(path.join(out, report.escortFixture.file), JSON.stringify(portable.save, null, 2) + '\n');
+    await context.close();
+    const escortContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', hasTouch: true });
+    await escortContext.addInitScript(initializeCampaign, { key: SAVE_STORAGE_KEY, save: portable.save });
+    page = await escortContext.newPage(); observePage(page);
+    await page.goto('http://127.0.0.1:4186', { waitUntil: 'networkidle', timeout: 120000 });
+    await continueCampaign(); await interior().waitFor(); await frames();
+    const waitForEscortAtDoor = async (guided = false) => {
+      await page.locator(guided ? '[data-clan-ship-room-target="soins"]' : '[data-interior-door-target="soins"]').click();
+      await page.waitForFunction(() => {
+        const scene = document.querySelector('[data-clan-interior]');
+        return scene?.getAttribute('data-interior-room') === 'hangar' &&
+          scene.getAttribute('data-interior-door-route') === 'soins' &&
+          scene.getAttribute('data-interior-moving') === 'false' &&
+          Math.hypot(Number(scene.getAttribute('data-interior-actor-x')) - 128, Number(scene.getAttribute('data-interior-actor-y')) - 635) < 0.1;
+      }, null, { timeout: 15000 });
+      assert.equal((await stored()).clanShipDocking.roomId, 'hangar', 'The lone leader cannot save a room transfer before the escort reaches its threshold');
+      const returnees = await page.locator('[data-return-escort-actor]').evaluateAll(nodes => nodes.map(node => ({
+        x: Number(node.getAttribute('data-return-escort-x')), y: Number(node.getAttribute('data-return-escort-y')),
+      })));
+      assert.equal(returnees.length, 2);
+      assert.ok(returnees.some(member => Math.hypot(member.x - 128, member.y - 635) > 64), 'An actual returnee remains outside the passage');
+      assert.equal(await page.locator('[data-interior-cancel]').isEnabled(), true, 'Stop must stay available after walking finishes but an escort is still awaited');
+      assert.equal(await page.locator('[data-interior-interact]').isDisabled(), true);
+    };
+    const assertCancelled = async reason => {
+      await page.waitForFunction(() => document.querySelector('[data-clan-interior]')?.getAttribute('data-interior-door-route') === '');
+      assert.equal(await interior().getAttribute('data-interior-target-room'), '', reason);
+      assert.equal(await page.locator('[data-interior-cancel]').isDisabled(), true, reason);
+      assert.equal((await stored()).clanShipDocking.roomId, 'hangar', reason);
+    };
+    await waitForEscortAtDoor();
+    await screenshot('06-escort-passage-wait.png');
+    await clan().getByRole('button', { name: 'Ouvrir les paramètres', exact: true }).click();
+    const settings = page.getByRole('dialog', { name: 'Réglages du biomask' });
+    await settings.waitFor();
+    await pad(1, false); await pad(1, true); await settings.waitFor({ state: 'hidden' });
+    await page.waitForTimeout(300);
+    assert.equal(await interior().getAttribute('data-interior-door-route'), 'soins', 'Pausing and resuming cannot cancel an explicitly selected passage');
+    assert.equal(await page.locator('[data-interior-cancel]').isEnabled(), true);
+    await pad(1, false);
+    await page.locator('[data-interior-cancel]').click(); await assertCancelled('Stop clears the pending passage');
+    const stopped = await actor(); await page.waitForTimeout(300);
+    samePosition(await actor(), stopped, 'A stopped escort passage cannot resume by itself');
+    await waitForEscortAtDoor();
+    await page.locator('[data-interior-world]').focus();
+    await holdKeyUntilMovement('ArrowRight', 'x', 1, (await actor()).x, 30);
+    await assertCancelled('Manual direction clears the pending passage');
+    await waitForEscortAtDoor();
+    await pad(1, false); await pad(1, true); await pad(1, false);
+    await assertCancelled('Back clears the pending passage without starting another room route');
+    await waitForEscortAtDoor();
+    await page.locator('[data-clan-ship-room-target="hangar"]').click();
+    await page.waitForFunction(() => {
+      const scene = document.querySelector('[data-clan-interior]');
+      return scene?.getAttribute('data-interior-door-route') === '' && scene.getAttribute('data-interior-target-room') === 'hangar';
+    });
+    assert.doesNotMatch(await page.locator('[data-interior-interact]').innerText(), /Passage vers/, 'A new service route clears the old doorway confirmation lock');
+    await page.locator('[data-interior-cancel]').click(); await assertCancelled('The replacement route remains stoppable');
+    await waitForEscortAtDoor(true);
+    await clan().getByRole('button', { name: 'Arrêter le guidage', exact: true }).click();
+    await assertCancelled('The room itinerary Stop also clears its pending escorted passage');
+    await page.waitForLoadState('networkidle');
+    assert.deepEqual(report.errors, []); assert.deepEqual([...missing], []);
   });
   report.passed = true;
 } catch (error) {

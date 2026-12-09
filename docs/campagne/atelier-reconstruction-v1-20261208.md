@@ -277,3 +277,55 @@ Preuves distinctes, liées aux empreintes des fichiers réellement exécutés :
 La parité médicale des hôtes Réserve V1/V2, les autres événements anatomiques
 authored et les visuels de perte de membre/prothèse restent ouverts. La capture
 de ce panneau ne certifie pas la fidélité artistique 1:1 de ces visuels.
+
+## Reprise du 9 décembre 2026 : consentement attaché au devis
+
+Le panneau conservait l'accord volontaire avec le seul identifiant du membre.
+Un changement de chasseur, de dossier ou de conséquence traditionaliste pendant
+la consultation pouvait donc garder la case cochée pour un autre devis. La
+commande employait alors la révision courante, sans prouver que ce nouveau
+diagnostic avait été accepté.
+
+L'accord désigne maintenant le propriétaire, la révision du dossier, le membre,
+le modèle, le motif, le prix et la conséquence locale effectivement présentés.
+Le panneau décoche l'accord et bloque la pose lorsque ces données diffèrent ;
+le domaine médical refuse aussi une commande portant un devis périmé, même si
+son numéro de révision a été remis à jour par l'appelant. Un simple rafraîchissement
+sans changement du devis conserve l'accord. Les gardes de présence et d'écriture
+atomique restent appliquées. Cette identité de devis est éphémère : le format des
+sauvegardes et les reçus historiques ne changent pas.
+
+Les soins, les réparations et la reconstruction après modification forcée ne
+deviennent pas des transformations volontaires. Les tests vérifient leur coût
+nul et l'absence de sanction traditionaliste dans les trois modes de récupération.
+La défiance locale demeure distincte de l'honneur et du rang ; aucune intervention
+ne provoque à elle seule une déclaration Bad Blood. Cette distinction conserve
+les sources et la coutume originale du clan définies plus haut.
+
+### Vérifications de cette reprise
+
+- **31 tests ciblés réussis** : `node --experimental-strip-types --test --test-concurrency=1 tests/player-prosthetics-v1.test.mjs tests/player-prosthetics-browser-reload-v1.test.mjs tests/player-prosthetics-campaign-v1.test.mjs`.
+  Les nouveaux cas rejettent un accord appartenant à un autre chasseur, une
+  révision précédente, un autre membre ou modèle, ou une exemption Bad Blood
+  devenue inapplicable, sans paiement ni mutation du dossier.
+- **15 contrôles navigateur réussis** avec
+  `CHROMIUM_EXECUTABLE=/tmp/chromium node scripts/qa-player-prosthetics-panel-v1.mjs`.
+  Cinq contrôles supplémentaires changent réellement les propriétés du panneau
+  resté monté, puis vérifient les sauvegardes produites par le writer de campagne.
+  Le nouveau consentement entraîne exactement une pose, un paiement et la
+  conséquence annoncée pour le chasseur courant.
+- ESLint ciblé sur les deux modules, les trois tests et le script de recette :
+  réussi. TypeScript strict ciblé sur `playerProstheticsV1.ts` et
+  `playerProstheticsCombatV1.ts` : réussi.
+- [Rapport navigateur et empreintes des sources](atelier-reconstruction-preuves-20261209/consentement.json)
+  et [capture inspectée du devis devenu périmé](atelier-reconstruction-preuves-20261209/consentement.png).
+
+Les changements de statut, de dossier et de chasseur sont des fixtures déclarées
+du script de recette. Les contrôles exercent les composants et transactions
+réels ; ils ne constituent pas une navigation complète jouée dans le GameClient,
+un build Next de production ni une validation artistique de prothèses 1:1.
+Les consignes locales gamedev/culture et la documentation Next installée ont été
+lues. Les références externes `save-systems` et `custom-engines` du manifeste
+n'étaient pas disponibles dans cet environnement et leurs URL n'ont pas pu être
+ouvertes lors de cette reprise ; aucun guide récupéré dans une autre session
+n'est présenté ici comme relu.

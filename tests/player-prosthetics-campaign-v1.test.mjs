@@ -36,7 +36,8 @@ function clinicSave(m) {
 function elective(m, save) {
   return m.transactPlayerProstheticsV1(save.prostheticsV1, { ownerCreatedAt: owner, now: at, clanMarks: save.profile.clanMarks,
     isBadBlood: false, presence: m.playerHomeworldWorkshopPresenceV1(save) },
-  { id: "clinic-install-1", expectedRevision: 0, action: "install", slot: "left-arm", modelId: "clan-arm", acknowledgeElective: true });
+  { id: "clinic-install-1", expectedRevision: 0, action: "install", slot: "left-arm", modelId: "clan-arm", acknowledgeElective: true,
+    electiveConsentKey: m.quotePlayerProsthesisV1(save.prostheticsV1 ?? m.emptyPlayerProstheticsV1(owner), "left-arm", "clan-arm", false).consentKey });
 }
 
 test("city reconstruction requires the actual treatment point, its interior and the campaign owner", async () => {

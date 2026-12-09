@@ -66,6 +66,14 @@ function Fixture(){
  useEffect(()=>{
   Object.assign(audit,{
    save:()=>JSON.parse(JSON.stringify(saveRef.current)),disk:()=>JSON.parse(localStorage.getItem(SAVE_STORAGE_KEY)),result:()=>lastResult.current,
+   riteClock:()=>{
+    const g=audit.runtime?.game,operation=g?.huntRites.operation;
+    const corpse=g?.huntRites.corpses.find(c=>c.id===operation?.corpseId);
+    if(!operation||!corpse)return null;
+    return{action:operation.action,corpseId:operation.corpseId,simulatedElapsed:g.elapsed,operationElapsed:operation.elapsed,
+     baseSeconds:native.riteOperationSecondsV77(operation.action,corpse.sourceEnemyId),
+     totalSeconds:native.riteOperationSecondsV77(operation.action,corpse.sourceEnemyId,native.riteRuntimeOptionsV112(g).toolWorkMultiplier)};
+   },
    state:()=>{const h=audit.runtime;if(!h)return null;const g=h.game;return JSON.parse(JSON.stringify({alive:h.alive,elapsed:g.elapsed,phase:g.phase,paused:g.paused,player:g.player,corpses:g.huntRites.corpses,operation:g.huntRites.operation,harvested:g.huntRites.specimensV112,events:g.huntRites.completedEventIds,ship:g.dropShip,inputs:{keyboard:[...h.input.keyboardHeld],touch:[...h.input.touchHeld],gamepad:[...h.input.gamepadHeld]}}));},
    menuPad(index,value){pad.buttons[index].pressed=!!value;pad.buttons[index].value=value?1:0;pad.timestamp++;},
    workshop(){setScreen('workshop');},
@@ -93,7 +101,7 @@ function Fixture(){
  },[recordSave]);
  const finish=result=>callbacks.current.completeMission(result);
  const persist=payload=>{audit.persisted.push(payload);};
- return <main ref={menuRoot}><header><h1>Chasse V112 : cycle natif et persistance</h1><p>Insertion de contrôle, carcasse créée par dégâts réels, images de repli. Les prérequis Apex sont amorcés avant le seul segment d’extraction ; aucune campagne complète ni appareil physique qualifié.</p></header>
+ return <main ref={menuRoot}><header><h1>Chasse V112 : cycle natif et persistance</h1><p>Insertion de contrôle, carcasse créée par dégâts réels, ressources natives du commit. Les prérequis Apex sont amorcés avant le seul segment d’extraction ; aucune campagne complète ni appareil physique qualifié.</p></header>
  {screen==='hunt'&&<HuntCanvas key={generation} mission={mission} encounterRun={save.missionProgress[mission.id].attempts} loadout={save.loadout} inventory={save.inventory} appearance={save.appearance} difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings} huntAccessibility={save.settings.huntAccessibility} reducedGore={true} screenShake={false} highContrastVision={false} explorationProgress={save.exploration} onFinish={finish} onAbort={finish} onPersistHunt={persist} onSuspendHunt={persist}/>}
  {screen==='workshop'&&<ConservationPanelV112 onClose={closeWorkshop} gamepadButtons={save.settings.huntAccessibility.gamepadButtons} inventory={save.inventory} clanMarks={save.profile.clanMarks} onAction={(action,id)=>callbacks.current.performConservationActionV112(action,id)}/>}
  <p role="status" id="lifecycle-status">{status}</p></main>;

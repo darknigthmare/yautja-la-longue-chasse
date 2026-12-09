@@ -36,7 +36,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     const marker='    const fixedStep = 1 / 60;';
     assert.equal(source.split(marker).length,2,'One production lifecycle instrumentation point');
     source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun});\n'+marker);
-    return{loader:'tsx',resolveDir,contents:source+'\nexport const __qaApiV112={makeEnemy,damageEnemy,createDropShipArrival};\n'};
+    return{loader:'tsx',resolveDir,contents:source+'\nexport const __qaApiV112={makeEnemy,damageEnemy,createDropShipArrival,riteOperationSecondsV77,riteRuntimeOptionsV112};\n'};
    }
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
    const names=['persistSocialProgress','performConservationActionV112','completeMission'];
@@ -84,7 +84,7 @@ const server=createServer(async(req,res)=>{
   else{fallbackRequests++;res.writeHead(404);res.end();}
  }catch{res.writeHead(404);res.end();}
 });
-let browser;const results=[],errors=[],captures=[];
+let browser;const results=[],errors=[],captures=[],riteTimings=[];
 const scenario=async(name,fn)=>{try{await fn();results.push({name,status:'PASS'});console.log('PASS '+name);}catch(error){results.push({name,status:'FAIL',error:String(error.stack??error)});console.error('FAIL '+name+': '+error.message);}};
 try{
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -97,6 +97,41 @@ try{
  await page.goto('http://127.0.0.1:'+address.port+'/',{waitUntil:'domcontentloaded',timeout:60000});await page.bringToFront();
  const state=()=>page.evaluate(()=>window.__huntLifecycleV112.state());
  const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ const finishNativeRite=async(action,corpseId)=>{
+  const clock=await page.evaluate(()=>window.__huntLifecycleV112.riteClock());
+  assert.ok(clock,'The actual menu must admit an operation before its completion is observed');
+  assert.equal(clock.action,action);assert.equal(clock.corpseId,corpseId);
+  assert.ok(clock.baseSeconds>0&&clock.totalSeconds>=clock.baseSeconds);
+  const expectedAt=clock.simulatedElapsed+(clock.baseSeconds-clock.operationElapsed)*clock.totalSeconds/clock.baseSeconds;
+  const wallStart=performance.now();
+  let observed;
+  try{
+   // The production motor caps each rendered frame to 50 ms of simulation.
+   // A slow software renderer can need more than 12 wall seconds for a 3.2 s
+   // rite. Keep the actual rAF and duration contract: no clock jump, direct
+   // completion, skipped rendering or altered production duration is allowed.
+   const handle=await page.waitForFunction(({action,corpseId,expectedAt})=>{
+    const current=window.__huntLifecycleV112.state();
+    const completed=current.events.includes(action+':'+corpseId);
+    const intact=current.operation?.action===action&&current.operation.corpseId===corpseId;
+    if(completed||!intact||current.paused||current.elapsed>expectedAt+.1){
+     return{completed,intact,paused:current.paused,simulatedElapsed:current.elapsed,operation:current.operation};
+    }
+    return false;
+   },{action,corpseId,expectedAt},{timeout:45000,polling:'raf'});
+   observed=await handle.jsonValue();await handle.dispose();
+  }catch(error){
+   console.error('V112_LIFECYCLE_RITE_FAILURE '+JSON.stringify({action,corpseId,clock,expectedAt,state:await state()}));
+   throw error;
+  }
+  const timing={action,corpseId,clock,expectedAt,...observed,wallMilliseconds:performance.now()-wallStart,
+   scope:'Native simulation completion and bounded observation; wall/simulation timings are reported, not an interactive performance certification.'};
+  riteTimings.push(timing);console.log('V112_LIFECYCLE_RITE_TIMING '+JSON.stringify(timing));
+  assert.equal(observed.completed,true,'The admitted rite must finish without cancellation or a pause');
+  assert.equal(observed.paused,false);
+  assert.ok(observed.simulatedElapsed>=expectedAt-1/60-1e-6,'No completion before the official simulation duration');
+  assert.ok(observed.simulatedElapsed<=expectedAt+.1,'Completion must be observed within two capped rendered frames of its official duration');
+ };
  const capture=async name=>{
   await native.ready(page);
   const fullPage=name==='mapped-workshop-phone',viewport=page.viewportSize();
@@ -204,13 +239,15 @@ try{
   await page.waitForFunction(()=>window.__huntLifecycleV112.state().elapsed>0);
  });
  await scenario('mounted native menu analyzes, flays and harvests one finite physical source during rAF simulation',async()=>{
+  const corpseId=(await state()).corpses[0].id;
   await page.getByRole('button',{name:'Examiner la proie vaincue',exact:true}).click();
   await page.locator('[data-rite-action-v112="analyze"]').click();
-  await page.waitForFunction(()=>window.__huntLifecycleV112.state().corpses[0]?.analyzed===true);
+  await finishNativeRite('analyze',corpseId);assert.equal((await state()).corpses[0].analyzed,true);
   await page.locator('[data-rite-action-v112="flay"]').click();
-  await page.waitForFunction(()=>window.__huntLifecycleV112.state().corpses[0]?.flayed===true);
-  const part=page.locator('[data-rite-action-v112^="harvest-"]:not(:disabled)').first();await part.click();
-  await page.waitForFunction(()=>window.__huntLifecycleV112.state().harvested?.length===1);
+  await finishNativeRite('flay',corpseId);assert.equal((await state()).corpses[0].flayed,true);
+  const part=page.locator('[data-rite-action-v112^="harvest-"]:not(:disabled)').first();
+  const partAction=await part.getAttribute('data-rite-action-v112');assert.ok(partAction);await part.click();
+  await finishNativeRite(partAction,corpseId);
   const done=await state();assert.equal(done.corpses.length,1);assert.equal(done.harvested.length,1);assert.equal(done.harvested[0].stage,'raw');
   assert.equal(done.events.filter(id=>id.startsWith('flay:')).length,1);assert.equal(done.events.filter(id=>id.startsWith('harvest-')).length,1);
   await page.getByRole('button',{name:'Interrompre le geste',exact:true}).waitFor({state:'hidden'});
@@ -317,7 +354,7 @@ try{
   await page.evaluate(()=>window.__huntLifecycleV112.menuPad(3,false));await frame();
  });
  try{await native.ready(page);native.assertSuccessful();}catch(error){errors.push(String(error));}
- const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified.',results,errors,captures,fallbackRequests};
+ const report={schemaVersion:1,release:'V112',nativeAssets:native.evidence(),runtimeCommit:native.evidence().sourceCommit,scope:'Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy, with official simulation duration and a separate 45 s wall ceiling for each observed rite; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone, interactive performance and art remain unqualified.',results,errors,captures,riteTimings,fallbackRequests};
  await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
  assert.deepEqual(errors,[]);assert.equal(results.filter(row=>row.status!=='PASS').length,0);assert.equal(results.length,12);
 }finally{await browser?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}

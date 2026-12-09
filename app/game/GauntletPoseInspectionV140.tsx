@@ -93,8 +93,8 @@ export default function GauntletPoseInspectionV140({modelId,coverOpen=false}:{
         debugBones={debugBones} size="min(72vw, 370px)"
       />
     </div>
-    <p className={styles.disclaimer}>Prototype de rig individuel, os de l&apos;avant-bras arrière
-      séparé des lames de l&apos;avant-bras avant. Les matériaux, collisions avec
+    <p className={styles.disclaimer}>Prototype de rig individuel, os de l&apos;avant-bras avant
+      séparé des lames de l&apos;avant-bras arrière. Les matériaux, collisions avec
       les autres pièces et poses définitives exigent une revue visuelle humaine.</p>
   </section>;
 }
