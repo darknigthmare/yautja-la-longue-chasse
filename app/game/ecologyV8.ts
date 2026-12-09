@@ -7,6 +7,8 @@
  * without rewriting mission or save data.
  */
 
+import { BADLANDS_FAUNA_BY_ID_V1 } from './badlandsFaunaV1.ts';
+
 export const ECOLOGY_V8_CATEGORIES = [
   "fauna",
   "flora",
@@ -18,7 +20,7 @@ export const ECOLOGY_V8_CATEGORIES = [
 export type EcologyV8Category = (typeof ECOLOGY_V8_CATEGORIES)[number];
 export type EcologyV8Threat = 1 | 2 | 3 | 4;
 /** `earth`: real Earth fauna of the Earth missions, outside every planet deck (EARTH_FAUNA_V1). */
-export type EcologyV8Distribution = "endemic" | "common" | "earth";
+export type EcologyV8Distribution = "endemic" | "common" | "earth" | "badlands";
 
 export const ECOLOGY_V8_PLANET_IDS = [
   "oseris-iv",
@@ -134,6 +136,8 @@ export interface EcologyV8EnemyDefinition {
   distribution: EcologyV8Distribution;
   homePlanetId: EcologyV8PlanetId | null;
   planetIds: readonly EcologyV8PlanetId[];
+  /** Optional static source pose, rendered as a complete bitmap rather than an animation atlas. */
+  singleSpriteV1?: { width: number; height: number; facing: -1 | 1 };
 }
 
 export interface EcologyV8PlanetDefinition {
@@ -494,7 +498,7 @@ const EARTH_FAUNA_V1_BY_ID: Readonly<Record<string, EcologyV8EnemyDefinition>> =
 export function ecologyV8EnemyForId(
   enemyId: string,
 ): EcologyV8EnemyDefinition | null {
-  return ECOLOGY_V8_ENEMY_BY_ID[enemyId] ?? EARTH_FAUNA_V1_BY_ID[enemyId] ?? null;
+  return ECOLOGY_V8_ENEMY_BY_ID[enemyId] ?? EARTH_FAUNA_V1_BY_ID[enemyId] ?? BADLANDS_FAUNA_BY_ID_V1[enemyId] ?? null;
 }
 
 export function ecologyV8ForPlanet(

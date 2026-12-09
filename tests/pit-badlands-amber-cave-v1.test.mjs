@@ -5,6 +5,7 @@ import { build } from 'esbuild';
 const bundle = await build({ stdin: { contents: `
 export * from './app/game/systems/pitCombat';
 export * from './app/game/systems/pitBadlandsArenaV1';
+export * from './app/game/systems/pitBadlandsDestructionV1';
 export * from './app/game/systems/pitScreenArenas';
 export * from './app/game/systems/pitLoreStages';
 export * from './app/game/systems/pitCharacterStages';
@@ -24,7 +25,7 @@ test('the cave is selectable under Badlands and associated with the existing Dek
   }
   assert.equal(art.status, 'generated-review-pending');
   assert.equal(api.resolvePitArenaProductionKit(arena.id), null, 'a panorama cannot pretend to be a six-plane kit');
-  assert.deepEqual(api.getPitArenaArtPaths(arena.id), [art.path]);
+  assert.deepEqual(api.getPitArenaArtPaths(arena.id), [art.path, api.BADLANDS_CRYSTAL_ART_V1]);
 });
 
 test('native duels, collision boundaries, rematch and checkpoint recovery use the cave', () => {
@@ -39,7 +40,7 @@ test('native duels, collision boundaries, rematch and checkpoint recovery use th
   assert.equal(api.PIT_ARENAS[arena.id].competitiveHazards, false);
 });
 
-test('one image loads and renders only the real panorama and cropped ground passes', async () => {
+test('selected cave loads its panorama and crystal, while match renders only backdrop and floor', async () => {
   const originalImage = globalThis.Image;
   const requests = [];
   globalThis.Image = class {
@@ -50,7 +51,7 @@ test('one image loads and renders only the real panorama and cropped ground pass
   try {
     const bank = await api.loadPitArenaArt(arena.id);
     assert(api.isPitArenaArtBankReady(bank, arena.id));
-    assert.deepEqual(requests, [art.path]);
+    assert.deepEqual(requests, [art.path, api.BADLANDS_CRYSTAL_ART_V1]);
     assert.deepEqual(api.getPitArenaFloorCrop(api.PIT_ARENA_ART_DEFINITIONS[arena.id], { naturalWidth: 1920, naturalHeight: 1080 }), [0, 1080 * .686, 1920, 1080 * .06]);
     const calls = [];
     const context = new Proxy({ globalAlpha: 1 }, { get(target, key) { return target[key] ?? ((...args) => { if (key === 'drawImage') calls.push(args); }); } });
@@ -75,8 +76,8 @@ test('an absent panorama keeps launch blocked, with no substitution from a diffe
   try {
     const bank = await api.loadPitArenaArt(arena.id);
     assert.equal(api.isPitArenaArtBankReady(bank, arena.id), false);
-    assert.deepEqual([...bank.failedPaths], [art.path]);
-    assert.deepEqual(requests, [art.path]);
+    assert.deepEqual([...bank.failedPaths], [art.path, api.BADLANDS_CRYSTAL_ART_V1]);
+    assert.deepEqual(requests, [art.path, api.BADLANDS_CRYSTAL_ART_V1]);
     assert.equal(bank.images.size, 0);
   } finally { if (originalImage === undefined) delete globalThis.Image; else globalThis.Image = originalImage; }
 });

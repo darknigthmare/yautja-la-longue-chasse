@@ -46,7 +46,7 @@ const closure = [
   'sessionAliveRef', 'saveRef', 'pendingTrophyCommitRef', 'pendingTerminalRunRef', 'pendingSocialWriteRef',
   'pendingTemporalRouteRefV1', 'pendingTemporalProgressionRefV1', 'activeHuntSessionRef',
   'setToast', 'setSaveFailure', 'setSave', 'setPendingTemporalProgressionV1', 'reconcileHuntWrite',
-  'entry', 'screen', 'gameFocusedV89', 'settingsOpen', 'archiveTransferBusy', 'archiveRecoveryIssue',
+  'entry', 'screen', 'badlandsNativePlayingV1', 'gameFocusedV89', 'settingsOpen', 'archiveTransferBusy', 'archiveRecoveryIssue',
   'campaignSaveBusy', 'campaignOperationRef', 'trophyWorkshop', 'resumableHunt', 'pendingHuntResult',
   'warHeroExitReadyRef', 'setScreen', 'setHubLocation', 'setTrophyTutorialOpen', 'playSound', 'setSelectedShipId',
 ];
@@ -185,7 +185,7 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
     setToast: message => messages.push(message), setSaveFailure: failure => failures.push(failure),
     setSave: save => confirmed.push(save), setPendingTemporalProgressionV1: () => { throw Error('medical care changed the calendar'); },
     reconcileHuntWrite: () => { throw Error('medical care wrote during a hunt'); },
-    entry: { ownerCreatedAt: OWNER }, screen, gameFocusedV89: true, settingsOpen: false, archiveTransferBusy: false,
+    entry: { ownerCreatedAt: OWNER }, screen, badlandsNativePlayingV1: false, gameFocusedV89: true, settingsOpen: false, archiveTransferBusy: false,
     archiveRecoveryIssue: null, campaignSaveBusy: false, campaignOperationRef: { current: false },
     trophyWorkshop: null, resumableHunt: null, pendingHuntResult: null,
     warHeroExitReadyRef: { current: true }, setScreen: destination => destinations.push(destination),

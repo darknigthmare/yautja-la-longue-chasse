@@ -9,6 +9,7 @@ import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBIL
 import {CHASSIS_LIMIT_PER_MODEL_V21,CHASSIS_TOTAL_LIMIT_V21,chassisCountV21} from './systems/mobility/chassisV21';
 import {WRECK_SALVAGE_V22} from './systems/mobility/wreckSalvageV22';
 import {DERELICT_RECOVERY_V23} from './systems/mobility/derelictRecoveryV23';
+import {BADLANDS_COASTAL_SKIFF_V1,badlandsCoastalSkiffRefusalV1} from './systems/mobility/badlandsCoastalSkiffV1';
 import {tribunalAccessV147} from './systems/honorTribunalV147';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
@@ -199,6 +200,8 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   (!carrier||!!ledger.trophyHallRefit)&&(!skimmer||!!ledger.sandSkimmer);
  const deliveryBike=!selectedChassisIdV21&&model.id===FORGE_DELIVERY_MODEL&&
    (baseChassis?.acquiredBy==='purchase'||baseChassis?.acquiredBy==='quest'&&ledger.serpentHuntRewardV1?.fulfillment==='granted-bike');
+ const coastalBike=!selectedChassisIdV21&&model.id===BADLANDS_COASTAL_SKIFF_V1.modelId;
+ const coastalRefusal=badlandsCoastalSkiffRefusalV1(save);
  return <section className={styles.shell} aria-labelledby="mobility-title" data-mobility-garage>
   <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Échanges, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Marque de pilote : {ledger.circulationPermit?'gravée':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!derelict?.commissioned)}>{ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!derelict?.commissioned)} engin(s) au hangar</span></div></header>
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dû de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
@@ -448,11 +451,21 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
        <button disabled={!canDrive} onClick={()=>order({type:'start',modelId:model.id,loaned:false,route:'forge-delivery'})}>Prendre le contrat des Forges</button>
       </>}
      </section>}
+     {coastalBike&&<section className={styles.notice} aria-label="Patrouille du littoral" data-badlands-coastal-patrol-v1>
+       <h4>{BADLANDS_COASTAL_SKIFF_V1.name}</h4>
+       <p>Les Forges préparent ta moto de clan pour la piste des salines du Désert de Verre. Suis les trois balises, récupère les relevés au pied des falaises puis ramène les 25 kg au relais côtier. État, réserve et chargement restent attachés à ton engin.</p>
+       {coastalRefusal&&<p>{coastalRefusal}</p>}
+       {!owned&&<p>Acquiers d’abord cet engin au comptoir et fais reconnaître ton permis de conduite.</p>}
+       <button type="button" disabled={!canDrive||!!coastalRefusal}
+         onClick={()=>order({type:'start',modelId:model.id,loaned:false,route:BADLANDS_COASTAL_SKIFF_V1.route})}>
+         Rejoindre la patrouille du littoral
+       </button>
+     </section>}
      {model.kind==='mount'&&<MobilityMountsV153 save={save} mountId={model.id} allowed={allowed} onCommand={onMountCommand} onRideCommand={onRideCommand} onSaddleForge={onSaddleForge} onMessage={setMessage}/>}
      <details><summary>Doctrine, limites et biomes</summary><p>{model.source_class}</p><p>Biomes : {model.biomes.join(', ')}.</p><p>Contraintes : {model.weaknesses.join(' · ')}.</p><p>Capacités de conception : {model.abilities.join(' · ')}.</p><p>Gabarit proposé : {model.dimensions} · équipage : {model.crew}.</p><p>Chasses montées, transfert orbital, variantes d’état, animations et sons dédiés restent suivis séparément ; aucune propriété de compagnon n’est créée par ce catalogue.</p></details>
     </article>
    </div>
-   {ledger.lastReport&&<p className={styles.notice}>Dernière sortie : {ledger.lastReport.result==='passed'?'circuit validé':ledger.lastReport.result==='recovered'?'récupération de sécurité':'engin remisé'} · {ledger.lastReport.distance.toFixed(0)} unités · {ledger.lastReport.impacts} impacts{ledger.lastReport.chassisIdV21?' · '+ledger.lastReport.chassisIdV21:' · premier exemplaire'}.</p>}
+   {ledger.lastReport&&<p className={styles.notice}>Dernière sortie : {ledger.lastReport.route===BADLANDS_COASTAL_SKIFF_V1.route?'patrouille du Littoral des Strates · ':''}{ledger.lastReport.result==='passed'?'circuit validé':ledger.lastReport.result==='recovered'?'récupération de sécurité':'engin remisé'} · {ledger.lastReport.distance.toFixed(0)} unités · {ledger.lastReport.impacts} impacts{ledger.lastReport.chassisIdV21?' · '+ledger.lastReport.chassisIdV21:' · premier exemplaire'}.</p>}
    <p role="status">{message}</p><button onClick={onClose} disabled={suspended}>Retour au comptoir des Forges</button>
   </>}
  </section>;

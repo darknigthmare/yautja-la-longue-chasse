@@ -1,0 +1,534 @@
+{
+  "startedAt": "2026-12-09T08:45:11.620720+00:00",
+  "playerSha256": "ef19b9f574432f8442a75d3e1fdefcb2d9435d202fd014d5dd920042198eaf46",
+  "chromiumExecutable": "/tmp/chromium",
+  "chromiumArgs": [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage"
+  ],
+  "fixtures": "Real G.create via documented ?qa=1&campaign=expedition&scene=... only; no state writes",
+  "viewports": [
+    [
+      1440,
+      960
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "checks": [
+    {
+      "label": "Standalone loads without remote assets",
+      "passed": true
+    },
+    {
+      "label": "Three campaigns have start controls",
+      "passed": true
+    },
+    {
+      "label": "HTTP load menu",
+      "passed": true
+    },
+    {
+      "label": "Expedition starts at coast intro",
+      "passed": true
+    },
+    {
+      "label": "Sword deployment begins with a timed hinge transition",
+      "passed": true
+    },
+    {
+      "label": "Keyboard unfolds actual plasma sword",
+      "passed": true
+    },
+    {
+      "label": "Scanner yields actual nearby targets",
+      "passed": true
+    },
+    {
+      "label": "Pause freezes simulation and scan/energy timers",
+      "passed": true
+    },
+    {
+      "label": "Arsenal panel freezes simulation",
+      "passed": true
+    },
+    {
+      "label": "Arsenal action from pause raises shield and folds sword",
+      "passed": true
+    },
+    {
+      "label": "Arsenal action resumes simulation from pause",
+      "passed": true
+    },
+    {
+      "label": "Tunic customization has a decoded usable sprite",
+      "passed": true
+    },
+    {
+      "label": "Tunic button changes actual appearance state",
+      "passed": true
+    },
+    {
+      "label": "Removing tunic changes the rendered torso pixels",
+      "passed": true
+    },
+    {
+      "label": "Expedition uses the modular unarmed player art",
+      "passed": true
+    },
+    {
+      "label": "Sword deploys with tunic removed and no transient effects",
+      "passed": true
+    },
+    {
+      "label": "Sword folds with tunic removed and no transient effects",
+      "passed": true
+    },
+    {
+      "label": "Tunic button restores appearance state",
+      "passed": true
+    },
+    {
+      "label": "Restoring tunic restores the same rendered torso pixels",
+      "passed": true
+    },
+    {
+      "label": "Codex has substantive entries",
+      "passed": true
+    },
+    {
+      "label": "Codex search finds corrected statues",
+      "passed": true
+    },
+    {
+      "label": "Category filter shows only its category",
+      "passed": true
+    },
+    {
+      "label": "Typing P in search does not open a game overlay",
+      "passed": true
+    },
+    {
+      "label": "Text search finds grappling reference",
+      "passed": true
+    },
+    {
+      "label": "Empty search has zero results",
+      "passed": true
+    },
+    {
+      "label": "Every atlas thumbnail contains visible pixels",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_coast",
+      "passed": true
+    },
+    {
+      "label": "Contextual skiff control appears at the vehicle",
+      "passed": true
+    },
+    {
+      "label": "Pointer control mounts the actual coastal skiff",
+      "passed": true
+    },
+    {
+      "label": "Coastal stratum stops vehicle at its physical radius",
+      "passed": true
+    },
+    {
+      "label": "Skiff changes to a free parallel route",
+      "passed": true
+    },
+    {
+      "label": "Pause freezes the vehicle and its pilot together",
+      "passed": true
+    },
+    {
+      "label": "HTTP load menu",
+      "passed": true
+    },
+    {
+      "label": "Saved vehicle and mounted pilot restore together",
+      "passed": true
+    },
+    {
+      "label": "Keyboard dismounts onto a distinct ground position",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_coast",
+      "passed": true
+    },
+    {
+      "label": "B attaches the elevated swing route",
+      "passed": true
+    },
+    {
+      "label": "Pause freezes pendulum and material inertia",
+      "passed": true
+    },
+    {
+      "label": "HTTP load menu",
+      "passed": true
+    },
+    {
+      "label": "Saved swing resumes attached above ground",
+      "passed": true
+    },
+    {
+      "label": "Releasing B preserves travel momentum",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_coast",
+      "passed": true
+    },
+    {
+      "label": "T begins a timed tonfa grip change",
+      "passed": true
+    },
+    {
+      "label": "Tonfa label reflects the active grip",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_serpent",
+      "passed": true
+    },
+    {
+      "label": "Energy Snare contains the living target without automatic damage",
+      "passed": true
+    },
+    {
+      "label": "Pause preserves the containment timer",
+      "passed": true
+    },
+    {
+      "label": "HTTP load menu",
+      "passed": true
+    },
+    {
+      "label": "A saved restraint resumes on its actual target",
+      "passed": true
+    },
+    {
+      "label": "C releases and disables the field",
+      "passed": true
+    },
+    {
+      "label": "U recovers the finite device",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_ship",
+      "passed": true
+    },
+    {
+      "label": "Greeting remains an optional non-damaging gesture",
+      "passed": true
+    },
+    {
+      "label": "Pause freezes the gesture",
+      "passed": true
+    },
+    {
+      "label": "Movement interrupts the optional greeting",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_fauna",
+      "passed": true
+    },
+    {
+      "label": "Predation leaves two live actors and the beetle body",
+      "passed": true
+    },
+    {
+      "label": "Pause preserves animal positions and attack phase",
+      "passed": true
+    },
+    {
+      "label": "Both witnessed predations are recorded",
+      "passed": true
+    },
+    {
+      "label": "Fauna objective follows observation and traversal",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_cave",
+      "passed": true
+    },
+    {
+      "label": "Crystal responds to first shot",
+      "passed": true
+    },
+    {
+      "label": "Second shot starts warning before damage",
+      "passed": true
+    },
+    {
+      "label": "Pause preserves crystal warning",
+      "passed": true
+    },
+    {
+      "label": "Player outside warning area escapes impact",
+      "passed": true
+    },
+    {
+      "label": "Walking is stopped by physical pillar",
+      "passed": true
+    },
+    {
+      "label": "Wristblade becomes stuck on actual pillar",
+      "passed": true
+    },
+    {
+      "label": "Detachment consumes one blade and leaves recovery object",
+      "passed": true
+    },
+    {
+      "label": "Recovery restores blade only once",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_trial",
+      "passed": true
+    },
+    {
+      "label": "Physical keyboard timed parade 1",
+      "passed": true
+    },
+    {
+      "label": "Physical keyboard timed parade 2",
+      "passed": true
+    },
+    {
+      "label": "Physical keyboard timed parade 3",
+      "passed": true
+    },
+    {
+      "label": "Three parries complete trial without injury",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_cockpit",
+      "passed": true
+    },
+    {
+      "label": "Remote hologram cannot launch a hunt",
+      "passed": true
+    },
+    {
+      "label": "Cockpit announcement occurs after three simulation seconds",
+      "passed": true
+    },
+    {
+      "label": "Console has three selectable prey routes",
+      "passed": true
+    },
+    {
+      "label": "Hologram opened from pause freezes simulation",
+      "passed": true
+    },
+    {
+      "label": "Hologram action from pause changes persistent route choice",
+      "passed": true
+    },
+    {
+      "label": "Hologram selection clears pause before outcome confirmation",
+      "passed": true
+    },
+    {
+      "label": "Cockpit announcement timestamp is not repeated",
+      "passed": true
+    },
+    {
+      "label": "Real passage enters selected bison encounter",
+      "passed": true
+    },
+    {
+      "label": "Manual save reports success",
+      "passed": true
+    },
+    {
+      "label": "HTTP load menu",
+      "passed": true
+    },
+    {
+      "label": "Other hunter cannot resume these expedition slots",
+      "passed": true
+    },
+    {
+      "label": "HTTP load menu",
+      "passed": true
+    },
+    {
+      "label": "Browser restart restores chosen encounter and prey",
+      "passed": true
+    },
+    {
+      "label": "HTTP load bl_coast",
+      "passed": true
+    },
+    {
+      "label": "390px touch strip scan is functional",
+      "passed": true
+    },
+    {
+      "label": "390px arsenal button operates sword",
+      "passed": true
+    },
+    {
+      "label": "390px page has no horizontal document overflow",
+      "passed": true
+    },
+    {
+      "label": "390px codex search remains operable",
+      "passed": true
+    },
+    {
+      "label": "No browser JavaScript errors",
+      "passed": true
+    },
+    {
+      "label": "No failed HTTP resources",
+      "passed": true
+    },
+    {
+      "label": "Player makes no remote network requests",
+      "passed": true
+    }
+  ],
+  "captures": [
+    {
+      "name": "01_coast_scan_and_shield",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/01_coast_scan_and_shield.png",
+      "bytes": 1403708
+    },
+    {
+      "name": "09_tunic_on_folded_sword",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/09_tunic_on_folded_sword.png",
+      "bytes": 52377
+    },
+    {
+      "name": "10_tunic_off_folded_sword",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/10_tunic_off_folded_sword.png",
+      "bytes": 53169
+    },
+    {
+      "name": "12_unarmed_base_sword_deployed",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/12_unarmed_base_sword_deployed.png",
+      "bytes": 54816
+    },
+    {
+      "name": "13_unarmed_base_sword_folded",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/13_unarmed_base_sword_folded.png",
+      "bytes": 53169
+    },
+    {
+      "name": "02_codex_search",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/02_codex_search.png",
+      "bytes": 347341
+    },
+    {
+      "name": "14_skiff_mounted",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/14_skiff_mounted.png",
+      "bytes": 1393017
+    },
+    {
+      "name": "15_skiff_parallel_route",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/15_skiff_parallel_route.png",
+      "bytes": 1324892
+    },
+    {
+      "name": "18_grapple_swing",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/18_grapple_swing.png",
+      "bytes": 1341973
+    },
+    {
+      "name": "19_grapple_release",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/19_grapple_release.png",
+      "bytes": 1337943
+    },
+    {
+      "name": "20_tonfa_grip",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/20_tonfa_grip.png",
+      "bytes": 1339830
+    },
+    {
+      "name": "21_material_inertia",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/21_material_inertia.png",
+      "bytes": 1339801
+    },
+    {
+      "name": "22_energy_snare_holding",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/22_energy_snare_holding.png",
+      "bytes": 1341798
+    },
+    {
+      "name": "23_trophy_wall_and_greeting",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/23_trophy_wall_and_greeting.png",
+      "bytes": 1327019
+    },
+    {
+      "name": "16_scorpion_predation",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/16_scorpion_predation.png",
+      "bytes": 1332249
+    },
+    {
+      "name": "17_lizard_predation",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/17_lizard_predation.png",
+      "bytes": 1381535
+    },
+    {
+      "name": "03_cave_crystal_warning",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/03_cave_crystal_warning.png",
+      "bytes": 1227519
+    },
+    {
+      "name": "04_cave_pillar",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/04_cave_pillar.png",
+      "bytes": 1283991
+    },
+    {
+      "name": "05_trial_completed",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/05_trial_completed.png",
+      "bytes": 1220737
+    },
+    {
+      "name": "11_cockpit_arrival",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/11_cockpit_arrival.png",
+      "bytes": 1077922
+    },
+    {
+      "name": "06_cockpit_hologram",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/06_cockpit_hologram.png",
+      "bytes": 550126
+    },
+    {
+      "name": "07_mobile_coast",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/07_mobile_coast.png",
+      "bytes": 206784
+    },
+    {
+      "name": "08_mobile_codex",
+      "path": "docs/qa/badlands-amengi-20261209/dlc/08_mobile_codex.png",
+      "bytes": 70593
+    }
+  ],
+  "pageErrors": [],
+  "limits": [
+    "No physical controller or mobile device",
+    "No artistic 1:1 certification",
+    "No complete film campaign playthrough"
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-09T08:47:47.935907+00:00",
+  "failedResponses": [],
+  "requestCount": 16
+}

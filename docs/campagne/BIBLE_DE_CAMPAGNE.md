@@ -3604,3 +3604,11 @@ Les conditions de Patagonie lisent les décisions à Norilsk et dans le Brooks R
 - **Halcyon Cay et Frost Isle.** Chromium a joué les trois phases de chaque duel, le choix ARGOS pour Hale et le dépôt des deux prises. Le trophée de Kost garde son emplacement après rechargement. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46276744122)
 
 [Inventaire de la Bible](../../production/INVENTAIRE_BIBLE_20261127.xlsx) · [Classeur du lot XIX](../../production/YAUTJA_LOTS_P0_P3_LOT19_20261121.xlsx)
+
+## Amengi — les camps du Littoral et la mémoire d'Alpha · 9 décembre 2026
+
+La [bible Amengi](amengi/BIBLE_AMENGI.md) détaille **Sous les idoles** et **La Première Chasse** : dix missions présentes dans le secteur de la Rive des Idoles, rattaché au Littoral des Strates et au désert de verre, puis dix souvenirs jouables à produire autour d'Alpha et de la révolte. Elle contient vingt rôles Amengi, les besoins de sprites et d'animations, les décors, les rencontres, les checkpoints, les récompenses et les règles de reprise.
+
+Les [données de production](amengi/campaigns.json) distinguent explicitement ces vingt missions **spécifiées, pas encore jouables**, de l'avancement des ressources graphiques. Les personnages vivants sont des adaptations originales des statues du projet ; les sources filmiques, NECA et les inventions sont attribuées séparément. La [relecture culturelle d'Alpha](culture-yautja/ALPHA_ET_AMENGI.md) demeure la référence pour les contributions collectives, les limites d'une attribution de relique et le réemploi des techniques.
+
+Le [raccord Badlands au jeu de base](../BADLANDS_BASE_INTEGRATION_20261209.md) décrit les accès effectivement testés : seuil du Désert de Verre, chasse du Littoral des Strates, armurerie, patrouille en skiff, bestiaire et personnages déjà présents. Le [PDF illustré](amengi/BIBLE_AMENGI.pdf) et le [pack des vingt sprites](amengi/AMENGI_20_SPRITES.zip) accompagnent la bible.

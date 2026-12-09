@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { paintedUserHunterPartV251, userHunterPartNeedsComposedSurfaceV251, userHunterPartSkinPatternV251,
   type UserHunterPaintAppearanceV251, type UserHunterPaintPartV251 } from './userHunterPartCanvasV251';
 import { prepareNativeHunterColorMaterial } from './hunterNativeColorCanvas';
-import { userHunterColorDescriptor } from './userHunterColors';
+import { userHunterColorDescriptor, userHunterHasColors } from './userHunterColors';
 import type { HunterAppearance } from './types';
 
 interface Props {
   appearance: HunterAppearance;
-  part: UserHunterPaintPartV251 & { readonly src: string };
+  part: UserHunterPaintPartV251 & { readonly src: string; readonly id?: string };
   style: CSSProperties;
   base: ReactNode;
   slot: string;
@@ -59,6 +59,7 @@ function PaintedSurface({ appearance, part, style, base, slot }: Props) {
     {!ready && base}
     <span aria-hidden="true" data-rig-placement={ready ? slot : undefined}
       data-user-part-color-mode={descriptor.mode} data-user-part-color-channel={descriptor.channel}
+      data-user-part-colored={ready && userHunterHasColors(descriptor) ? part.id ?? slot : undefined}
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', transformOrigin: '0 0',
         ...style, display: ready ? style.display : 'none', pointerEvents: 'none' }}>
       <canvas ref={canvas} aria-hidden="true"

@@ -54,7 +54,49 @@ for item in sprites + backdrops:
     if export:
         check(RUNTIME / export['path'], export, item in sprites)
 
+expansion_sprites = json.loads((RUNTIME / 'expansion-sprites-20261209.json').read_text())['sprites']
+expansion_backdrops = json.loads((RUNTIME / 'expansion-backdrops-20261209.json').read_text())['backdrops']
+expansion_items = expansion_sprites + expansion_backdrops
+assert len(expansion_sprites) == 11 and len(expansion_backdrops) == 2
+assert len({item['id'] for item in sprites + backdrops + screen_items + expansion_items}) == 31
+expansion_receipt = json.loads((ROOT / 'art-source/predator-badlands/expansion-20261209/generation.json').read_text())
+assert {item['id'] for item in expansion_receipt['assets']} == {item['id'] for item in expansion_items}
+production_refs = {item['id']: item for item in expansion_receipt['productionReferences']}
+assert len(production_refs) == 7
+expansion_native = json.loads((ROOT / 'app/game/data/badlandsExpansionAssets20261209.json').read_text())
+assert len(expansion_native['assets']) == 13
+assert all(not item['preferredVersion'] and not item['humanArtValidated'] and not item['rigReady'] for item in expansion_native['assets'])
+assert {item['sha256'] for item in expansion_native['assets']} == {item['sha256'] for item in expansion_items}
+for item in expansion_items:
+    assert item['status'] == 'generated-review-pending'
+    assert not item['fidelityValidated'] and not item['humanArtValidated'] and not item['isOfficialReference']
+    assert not item['screenReferenceIds'], 'Production concepts and new poses must not be presented as supplied screencaps'
+    assert set(item['productionReferenceIds']) <= production_refs.keys()
+    assert item['referenceInputs'] and item['prompt']
+    for reference in item['referenceInputs']:
+        if reference.get('referenceId'):
+            canonical = production_refs[reference['referenceId']]
+            assert reference['sha256'] == canonical['sha256'] and reference['imageUrl'] == canonical['imageUrl']
+        else:
+            source_path = reference['sourcePath']
+            assert source_path.startswith('public/game/badlands-') and '..' not in source_path
+            check(ROOT / source_path, reference)
+    check(ROOT / 'public' / item['path'].lstrip('/'), item, item in expansion_sprites)
+    check(RUNTIME / item['runtime']['path'], item['runtime'], item in expansion_sprites)
+for item in expansion_native['assets']:
+    assert bool(item['nativeConsumers']) == item['nativeGameplayConnected']
+    assert all(url.startswith('https://') for url in item['sourceReferences'])
+    for consumer in item['nativeConsumers']:
+        assert consumer.startswith('app/game/') and (ROOT / consumer).is_file(), consumer
+
 source = (RUNTIME / 'codex-data.js').read_text()
+continuation = json.loads((RUNTIME / 'continuation-sprites-20261209.json').read_text())['sprites']
+assert len(continuation) == 1 and continuation[0]['id'] == 'wristblade_dart'
+for item in continuation:
+    assert not item['humanArtValidated'] and not item['fidelityValidated'] and not item['isOfficialReference']
+    check(ROOT / item['master'], item, True)
+    check(RUNTIME / item['runtime']['path'], item['runtime'], True)
+    assert all(ref.get('sha256') and not ref['distributed'] for ref in item['references'])
 codex, _ = json.JSONDecoder().raw_decode(source.split('Object.freeze(', 1)[1])
 ids = {item['id'] for item in codex['entries']}
 sources = {item['id'] for item in codex['sources']}
@@ -62,6 +104,10 @@ screen_refs = {item['id']: item for item in codex['screenReferences']}
 assert len(ids) == len(codex['entries']) == 26
 assert len(sources) == len(codex['sources'])
 assert len(screen_refs) == len(codex['screenReferences']) == 20
+codex_production_refs = {item['id']: item for item in codex['productionReferences']}
+assert set(codex_production_refs) == set(production_refs)
+for key, reference in production_refs.items():
+    assert codex_production_refs[key]['sha256'] == reference['sha256']
 for item in screen_items:
     assert set(item['screenReferenceIds']) <= screen_refs.keys(), item['id']
     for reference in item['references']:
@@ -70,6 +116,7 @@ for item in screen_items:
 for entry in codex['entries']:
     assert set(entry['sourceIds']) <= sources, entry['id']
     assert set(entry.get('screenReferenceIds', [])) <= screen_refs.keys(), entry['id']
+    assert set(entry.get('productionReferenceIds', [])) <= production_refs.keys(), entry['id']
     assert entry['artStatus'] in codex['statusLabels'], entry['id']
     assert entry['gameplayStatus'] in codex['statusLabels'], entry['id']
-print(f'PASS: historical {len(sprites)} sprites/{len(backdrops)} backdrops; new {len(screen_sprites)} sprites/{len(screen_backdrops)} backdrop; 8 provisional native records; 26 codex entries; hashes/dimensions/alpha/statuses.')
+print(f'PASS: historical 10 + screen 8 + expansion {len(expansion_items)} + continuation 1 images; 7 production references; 26 codex entries; hashes/dimensions/alpha/provenance/native consumer declarations.')

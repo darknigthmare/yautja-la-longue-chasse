@@ -1,0 +1,202 @@
+{
+  "schema": "yautja.badlands-amengi-delivery.v1",
+  "date": "2026-12-09",
+  "branch": "feature/badlands-amengi-campaigns-20261209",
+  "parentCommit": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+  "delivery": {
+    "amengiOriginalPngs": 20,
+    "present": 10,
+    "ancestral": 10,
+    "amengiAnimated": 0,
+    "missionsSpecified": 20,
+    "amengiMissionsPlayable": 0,
+    "humanArtValidated": false,
+    "fidelityCertified": false,
+    "pdfPages": 30,
+    "appearanceRevision": 2,
+    "appearanceFamilies": {
+      "badlands-statues": 12,
+      "boss-films-1987": 4,
+      "alpha-neca-remains": 4
+    },
+    "revisedPngs": 8,
+    "retainedPngs": 12,
+    "previousPngsArchived": 8
+  },
+  "tests": {
+    "dlcMechanicsAndPit": 123,
+    "nativeIntegrationAndRegression": 159,
+    "sourceSpeciesAndSparseMaterialization": 11,
+    "totalTargetedTests": 293,
+    "scope": "Baseline targeted suites before CI follow-up; subsequent focused verification is recorded separately in ciCorrectionCheckpoint."
+  },
+  "browser": {
+    "dlc": {
+      "checks": 96,
+      "passed": true,
+      "report": "docs/qa/badlands-amengi-20261209/dlc/report.json"
+    },
+    "amengi": {
+      "checks": 40,
+      "passed": true,
+      "report": "docs/qa/badlands-amengi-20261209/amengi/report.json",
+      "captures": 7
+    },
+    "base": {
+      "scenarios": 4,
+      "passed": true,
+      "report": "production/qa/evidence/badlands-base-integration-v1-20261209/report.json",
+      "scope": "Real HomeworldHub, BadlandsNativeHuntV1, HuntCanvas and MobilityGarage components; synthetic campaign owner, not full GameClient"
+    }
+  },
+  "files": [
+    {
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.md",
+      "bytes": 79321,
+      "sha256": "ba5707646f75fd93b0bd1f368b361bc679653b6f8d562a52ebef388cf76ea075"
+    },
+    {
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.pdf",
+      "bytes": 25272342,
+      "sha256": "591afd539d8d2b4b2461f007b495dd62f749986ed1ea0aa5d526eb3f9392ceef"
+    },
+    {
+      "path": "docs/campagne/amengi/AMENGI_20_SPRITES.zip",
+      "bytes": 73231602,
+      "sha256": "49ad6730fcc967f48582710620961cea931d408ee5d38f7a3a5fd4f4902e7b40"
+    },
+    {
+      "path": "docs/campagne/amengi/campaigns.json",
+      "bytes": 295527,
+      "sha256": "b4ec656c507f5ae9dac950adb0590733a77c82931cec1f065eb041d9d8c9b6aa"
+    },
+    {
+      "path": "public/game/amengi-v1/index.html",
+      "bytes": 8807197,
+      "sha256": "8658531ddb40fbfb585ee8ff75a3db5ced5947f787703ca315d3957df70de34d"
+    },
+    {
+      "path": "public/game/dlc/predator-badlands/index.html",
+      "bytes": 9419000,
+      "sha256": "ef19b9f574432f8442a75d3e1fdefcb2d9435d202fd014d5dd920042198eaf46"
+    },
+    {
+      "path": "docs/BADLANDS_BASE_INTEGRATION_20261209.md",
+      "bytes": 15878,
+      "sha256": "57007809203ce21f262a175d69356821ed0a660ac91c2a10981b19e380fc9859"
+    },
+    {
+      "path": "docs/campagne/amengi/REVUE_APPARENCES_20261209.md",
+      "bytes": 27769,
+      "sha256": "90f57f6cb09808f255196c5cd4d98b266e2efa1d8cccb945fc9339024130805f"
+    },
+    {
+      "path": "docs/campagne/amengi/ART_PRODUCTION.md",
+      "bytes": 6450,
+      "sha256": "145122652e0e90f2e8c6697964289b0b00c8ff2f93cd500974f1834e4d69db42"
+    },
+    {
+      "path": "art-source/amengi/20261209/generation.json",
+      "bytes": 81442,
+      "sha256": "494ac204be7293725faaa1348194c3ed6cdd83c1a377ddae40c280e682923cf1"
+    },
+    {
+      "path": "art-source/amengi/20261209/appearance-references.json",
+      "bytes": 61003,
+      "sha256": "d50a06743c7c2a1ca115415da76dcf82154129a15651e765bb24e7a7dcecd922"
+    },
+    {
+      "path": "art-source/amengi/20261209/technical-audit.json",
+      "bytes": 17808,
+      "sha256": "846d37f4ca29626f440eed00a909b84bd11a23726400ed74108bc552051daf26"
+    }
+  ],
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "333cb916c33e3071dee3aa0126cc003d1f7898ae0525993c4fd995995b58e78d",
+    "app/game/HomeworldHub.tsx": "eb139ecfd00e9161c7c323a2f8d68f327f9f0fbc6c86664ea7b8bd9a4ad5947c",
+    "app/game/BadlandsNativeHuntV1.tsx": "18a6d27b15cca814c116d954bfcce4893b5ea9305ddcc9bc3ff5b12140a48184",
+    "app/game/HuntCanvas.tsx": "90d65180ee2f3efce2eee4af5f07dfe264c2a66d01b9e4d3c1abb7f643e8a929",
+    "app/game/save.ts": "3689c4222f0ab811251b9225de472901c442965eefb62ef13ddf24abb5a3229b",
+    "app/game/producedArsenal.ts": "5026e9a86fa7f7ff252b720a9eb0fbdc8bdd7a6aba6d3983ca7fbff10ce49b5d",
+    "app/game/ProducedArsenalSection.tsx": "deff27701639f9c66151cd5d4a5e773fec64b03570a2f52bee78f714c796313c",
+    "app/game/systems/badlandsBaseIntegrationV1.ts": "aa757bc81900418226c3c30e3575cb5100e33e6e6a2def01da57e084f267976a",
+    "app/game/systems/badlandsEquipmentEraV1.ts": "909b328e4b534b313302d8f30676178938f571619f6f0d8fd7dde096342f56d4",
+    "app/game/systems/badlandsNativeHuntV1.ts": "4f388820f37ee8d3c34c03d852059ad5af9ee0dfcf9bb7453264b370f08c224c",
+    "app/game/systems/badlandsNativeProgressV1.ts": "0d347667d80c1dd2f1d9d20b6c8949ad401d35944d3d21d39e82a6c01bdc78ae",
+    "app/game/systems/mobility/badlandsCoastalSkiffV1.ts": "ee9f5bae5d59282be007e1d70e328bf96a35b295636701f8d0da3c213122d3aa",
+    "app/game/systems/mobility/course.ts": "3bf648c3ba46e97042100e87e78d2388d67e420f0bf55502ba11121cbf857b00",
+    "app/game/systems/mobility/ledger.ts": "10f8a40b16ca6cc106d2b55bba32ae8a7ce18f097a2414714ff48fdde2547e3c",
+    "app/game/systems/recentSpriteLibraryV85.ts": "3b6430115739a4be34855ff66dc6766463cbf32c12a8675c798ec1e3ad24d483",
+    "app/game/data/amengiSprites20261209.json": "40849d83f882c7849dc570fcce69c332922efabc0fa8c3fef707c415135d48de",
+    "dlc/predator-badlands/runtime/browser.js": "68d4f9874d922b383de9500ac8d5fdffb600cfe0ff0749b311d5c8489e734cf0",
+    "dlc/predator-badlands/runtime/hunt-kit.js": "9dfeebaa0aecc9723df0144234ac532e046dd088cb6e75f48925d62dd0db57e6",
+    "dlc/predator-badlands/runtime/field-renderer.js": "1420d685966d9a258627838347ec0901efe8376cf2300376674ef7edc8219cbd",
+    "dlc/predator-badlands/runtime/codex-data.js": "8870a1bb20a3137dbdebda9eb780549333c42c49525b5ee8f42339bfc755a79f",
+    "scripts/templates/amengi-guide-v1.html": "ceb035260980c2a847577e20bb30157666a53e904408c1d6928601fe9df8232f",
+    "scripts/build-amengi-assets-v1.mjs": "c5bb3a158f4db7bea7f7160337025dffea790c4bd562a056588c3c2f6cb04bd8",
+    "scripts/build-amengi-guide-v1.py": "e1d9fa4564eb9fa4440a46f5671a2d6bca0b89eff624805e5643714ad179f257",
+    "scripts/build-amengi-bible-pdf.py": "6ea9b4c53715cbba57672180482f8e4bd966e1f9261bf2d1fbba5fa2b920afc9",
+    "scripts/package-amengi-sprites-v1.py": "a07fc507c09a9ecd1b75b5f0e16380bd0285f177e6a0d3acf3bce00f1c64c953",
+    "scripts/qa-amengi-guide-v1.py": "4d854b1e756dd48d06c64a615f2fa07cc03c42ace405b37eb4811fe1bdd3353e",
+    "docs/campagne/amengi/campaigns.json": "b4ec656c507f5ae9dac950adb0590733a77c82931cec1f065eb041d9d8c9b6aa",
+    "docs/qa/badlands-amengi-20261209/amengi/report.json": "d1994e63f69795ddb1e1da9916a8c8a1e320cb586c10d4a0abb8c00f1dd04cdc",
+    "docs/qa/badlands-amengi-20261209/amengi/offline-package.json": "2c3b86942f3d780cc4dc28180ba2c40dac6c911d9cb4477da0ff48c449023321",
+    ".github/workflows/badlands-prime-20261209.yml": "e778086d1fe5e4e93df0b40b6a70b0765a97b069972b1c0f496a17e711da960a",
+    "tests/helpers/companion-care-session-v28.mjs": "2c39d060a79adb89285a3d36052dc1e47aa6fe7007383d9029388068bf3c495d",
+    "tests/hunter-equipment-colors.test.mjs": "8ff4677e6ac09b9acddee28fe61e326282146e77633caf89a74db3ee336e466d",
+    "tests/pit-arena-extensions.test.mjs": "13de5be89657764ebb0ba2c75efd7f47d3be444f8e4328fe8861a45b024564bf",
+    "tests/reserve-hunt-routing-v1.test.mjs": "12cc457218538b09f716e3f5d9b7bd6a30fc04df36ebe8da14260039abf0f3eb",
+    "scripts/qa-alien-base-archive-v1.mjs": "1b43cbd69d1f7a58b94b8a38ba43e69434774a4199827dec85ad197deb0fb282",
+    "scripts/qa-pit-badlands-amber-v1.mjs": "26fd3b738db0a4a28266978a9990a328d51baa390d5269752e9be0f5e5327b5e"
+  },
+  "limitations": [
+    "No full Vinext application build or general TypeScript pass claimed in the incomplete dependency environment.",
+    "Native browser hunt confirms start, movement, abandon, debrief and durable receipt; no end-to-end victory claimed.",
+    "Native browser uses real components with a synthetic campaign fixture, not the full GameClient route.",
+    "Amengi are individual static sprites; the twenty missions, rigs and animations are specified, not implemented.",
+    "No physical gamepad/mobile device or artistic 1:1 approval.",
+    "The branch and review are separate from a production deployment."
+  ],
+  "offlinePackage": {
+    "schema": "yautja.amengi.offline-package-check.v2",
+    "date": "2026-12-09",
+    "verified": true,
+    "archiveSha256": "49ad6730fcc967f48582710620961cea931d408ee5d38f7a3a5fd4f4902e7b40",
+    "entries": 49,
+    "packagePngsMatchingMasters": 20,
+    "retainedOriginalPngs": 12,
+    "archivedPreviousOriginalPngs": 8,
+    "originalPngOpenedInChromium": "AME-P03",
+    "includes": [
+      "GALERIE_AMENGI.html",
+      "BIBLE_AMENGI.pdf",
+      "BIBLE_AMENGI.md",
+      "campaigns.json",
+      "REVUE_APPARENCES_20261209.md",
+      "appearance-references.json"
+    ],
+    "networkRequired": false,
+    "externalRequests": [],
+    "pageErrors": [],
+    "report": "docs/qa/badlands-amengi-20261209/amengi/offline-package.json"
+  },
+  "appearanceRevisionValidation": {
+    "date": "2026-12-09",
+    "baselineLocalCommit": "b5955b5ac4d3c98a37dd1947f5a465a048a19523",
+    "catalogueTestsRerun": 4,
+    "catalogueTestsPassed": 4,
+    "offlineBrowserChecks": 40,
+    "offlineBrowserErrors": 0,
+    "familiesPerEra": {
+      "badlands-statues": 6,
+      "boss-films-1987": 2,
+      "alpha-neca-remains": 2
+    },
+    "originalTwelveByteIdentical": true,
+    "previousEightByteIdentical": true,
+    "alphaAudit": "art-source/amengi/20261209/technical-audit.json",
+    "manualReview": "Primary references, generated revisions, PDF text and atlas pages, and browser captures examined by agents. Human final art approval not claimed."
+  },
+  "ciCorrectionCheckpoint": "docs/qa/badlands-amengi-20261209/ci-followup-20261209.json",
+  "ciCorrectionRounds": 2
+}

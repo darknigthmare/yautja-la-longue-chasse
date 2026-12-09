@@ -7,6 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { build } from "esbuild";
 import ts from "typescript";
+import { confirmedBadlandsEraFixtureV1 } from './helpers/badlands-era-fixture-v1.mjs';
 
 const root = new URL("../", import.meta.url).pathname;
 const common = [
@@ -23,6 +24,7 @@ const common = [
   'export * from "./app/game/visionCanvas.ts";',
   'export * from "./app/game/modularWeapons.ts";',
   'export { defaultSave, normalizeSave } from "./app/game/save.ts";',
+  'export { createSpaceRoutesV159, SPACE_ROUTES_V159 } from "./app/game/systems/spaceRoutesV159.ts";',
   'export { WEAPONS, GEAR } from "./app/game/data.ts";',
 ];
 const bundle = await build({ stdin: { contents: common.join("\n"), resolveDir: root, loader: "ts" },
@@ -70,6 +72,7 @@ const renderer = loaded.exports;
 test("the actual DOM sends equipped default models, including modular parts, pairs and gear, to source-sized colour composition while aiming", () => {
   for (const entry of renderer.PRODUCED_ARSENAL) {
     const save = renderer.defaultSave("2026-12-07T10:00:00.000Z");
+    Object.assign(save, confirmedBadlandsEraFixtureV1(renderer, save.createdAt));
     save.inventory.unlockedWeaponIds = renderer.WEAPONS.map(item => item.id);
     save.inventory.unlockedGearIds = renderer.GEAR.map(item => item.id);
     save.appearance.piecesV146 = Object.fromEntries(["caster", "wristblades", "weapons", "gear"].map(piece => [piece, pigment]));

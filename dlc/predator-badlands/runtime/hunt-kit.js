@@ -8,7 +8,8 @@
  * G.step accepts input.paused and input.shield (optional held guard). Discrete
  * commands: sword-toggle, grapple, blade-strike, blade-throw, blade-detach,
  * blade-reload, blade-recover, shield-toggle, triangle-trap, scan,
- * crystal-strike, toy-start, toy-parry, rearm, skiff-toggle. Existing commands still work.
+ * crystal-strike, toy-start, toy-parry, rearm, skiff-toggle, grapple-swing,
+ * sword-style, trap-disarm, trap-recover, greeting. Existing commands still work.
  * BADLANDS_HUNT_KIT.layout(state), capabilities(state), targets(state),
  * summary(state) are read-only presentation helpers. Coordinates are world x,
  * depth 0..3, and height z above the lane. Seconds are simulation seconds.
@@ -35,6 +36,7 @@
     return {yautja, tech, sword: yautja && s.gear.includes('plasma_sword'),
       scan: tech || s.gear.some(id => ['scanner_yautja', 'scanner'].includes(id)),
       cave: caveIds.has(s.scene), toy: toyIds.has(s.scene), skiff: s.campaign === 'expedition' && skiffIds.has(s.scene),
+      greeting: yautja && ['bl_trial', 'bl_ship', 'bl_cockpit'].includes(s.scene),
       rearm: yautja && ['bl_ship', 'pred_gear_check', 'pred_trophy_room'].includes(s.scene)};
   }
   function layout(s) {
@@ -50,7 +52,10 @@
       {id: 'coastal-slab-1', x: 1250, width: 105, height: 90, depth: 1},
       {id: 'coastal-slab-2', x: 1850, width: 125, height: 90, depth: 2}
     ] : [];
-    return {anchors, obstacles: c.cave ? [
+    // Elevated attachment points are authored gameplay routes. The two grapple
+    // commands remain separate so old traction routes and saves still work.
+    const swingAnchors = anchors.map(a => ({...a, id: `${a.id}-swing`, z: 310}));
+    return {anchors, swingAnchors, obstacles: c.cave ? [
       {id: 'pillar-1', x: 900, width: 75, height: 125, depth: 0},
       {id: 'pillar-2', x: 1710, width: 80, height: 145, depth: 1}
     ] : coastalSlabs, stalactites: c.cave ? [
@@ -75,9 +80,11 @@
   }
   function initial(s) {
     const route = layout(s).skiff;
-    return {schema: 1, energy: 100, sword: 'folded', swordTransition: null, shield: false,
+    return {schema: 1, energy: 100, sword: 'folded', swordTransition: null,
+      swordStyle: 'sword', styleTransition: null, shield: false,
       blades: {loaded: 2, reserve: 4, reload: 0, stuck: null, dropped: []},
-      trapCells: 2, traps: [], grapple: null, scan: {ttl: 0, targets: []},
+      trapCells: 2, traps: [], grapple: null, air: null, scan: {ttl: 0, targets: []},
+      motion: {vx: 0, clothAngle: 0, clothVelocity: 0, dreadAngle: 0, dreadVelocity: 0}, gesture: null,
       crystals: layout(s).stalactites.map(v => ({id: v.id, hp: 2, phase: 'hanging', timer: 0, z: v.z})),
       ecology: initialEcology(s), toy: {phase: 'idle', timer: 0, attempts: 0, successes: 0},
       skiff: route ? {schema: 1, x: route.x, depth: route.depth, mounted: false, speed: 0, facing: 1} : null,
@@ -90,9 +97,15 @@
     const amount = cap(v.elapsed / v.duration, 0, 1);
     return v.to === 'deployed' ? amount : 1 - amount;
   }
+  function tonfaPose(s) {
+    const h = s.huntKit || initial(s), v = h.styleTransition;
+    if (!v) return h.swordStyle === 'tonfa' ? 1 : 0;
+    const amount = cap(v.elapsed / v.duration, 0, 1);
+    return v.to === 'tonfa' ? amount : 1 - amount;
+  }
   function setSword(s, to, immediate = false) {
     const h = ensure(s);
-    if (immediate) {h.sword = to; h.swordTransition = null; return;}
+    if (immediate) {h.sword = to; h.swordTransition = null; h.styleTransition = null; return;}
     if (h.swordTransition || h.sword === to) return;
     h.swordTransition = {from: h.sword, to, elapsed: 0, duration: to === 'deployed' ? .55 : .4};
   }
@@ -279,7 +292,7 @@
   function attack(s) {
     if (!capabilities(s).yautja) return base.attack(s);
     const h = ensure(s), p = s.player, id = s.gear[p.selected], w = G.weapon(s);
-    if (!fighting(s) || p.cooldown > 0 || p.reload > 0 || h.grapple || h.blades.stuck || h.shield || h.swordTransition || h.skiff?.mounted ||
+    if (!fighting(s) || p.cooldown > 0 || p.reload > 0 || h.grapple || h.blades.stuck || h.shield || h.swordTransition || h.styleTransition || h.skiff?.mounted ||
         !['melee', 'ranged'].includes(w.kind)) return false;
     if (id === 'plasma_sword' && (h.sword !== 'deployed' || h.energy < 2)) {
       s.message = h.energy < 2 ? 'Énergie insuffisante pour la lame à plasma.' : 'Déplier et activer l’épée avant de frapper.';
@@ -291,11 +304,16 @@
       a.loaded--;
     }
     if (id === 'plasma_sword') h.energy -= 2;
-    p.cooldown = w.cooldown;
-    const target = forwardEnemy(s, w.range), wall = firstWall(s, p.x, p.x + p.facing * w.range, p.depth, p.z);
-    const end = target ? target.x : wall ? (p.facing > 0 ? wall.x - 12 : wall.x + wall.width + 12) : p.x + p.facing * w.range;
+    h.gesture = null;
+    // The production concept supports a tonfa grip. Range/cadence/damage here
+    // are explicit game balance, not measurements or a combo from the film.
+    const tonfa = id === 'plasma_sword' && h.swordStyle === 'tonfa';
+    const range = tonfa ? Math.min(88, w.range) : w.range;
+    p.cooldown = w.cooldown * (tonfa ? .72 : 1);
+    const target = forwardEnemy(s, range), wall = firstWall(s, p.x, p.x + p.facing * range, p.depth, p.z);
+    const end = target ? target.x : wall ? (p.facing > 0 ? wall.x - 12 : wall.x + wall.width + 12) : p.x + p.facing * range;
     s.shots.push({x: p.x, end, depth: p.depth, ttl: .12, kind: id === 'plasma_sword' ? 'plasma' : 'weapon'});
-    finishDamage(s, target, w.damage || 14);
+    finishDamage(s, target, (w.damage || 14) * (tonfa ? .75 : 1));
     return true;
   }
   function dropBlade(s, x, depth) {
@@ -327,17 +345,34 @@
     finishDamage(s, target, 32);
     event(s, 'blade-throw', s.phase === 'play' ? 'Lame lancée. Elle peut être récupérée au point d’impact.' : null, end);
   }
-  function grapple(s) {
+  function releaseGrapple(s, message = 'Grappin relâché.') {
+    const h = ensure(s), p = s.player, g = h.grapple;
+    if (!g) return;
+    if (g.mode === 'swing' && p.z > 0) {
+      p.vz = cap(g.vz, -700, 360, 0);
+      h.air = {vx: cap(g.vx, -720, 720, 0), remaining: 3, z: p.z, vz: p.vz};
+    }
+    h.grapple = null; event(s, 'grapple-release', message);
+  }
+  function grapple(s, mode = 'reel') {
     const h = ensure(s), p = s.player;
-    if (h.grapple) {h.grapple = null; event(s, 'grapple-release', 'Grappin relâché.'); return;}
+    if (h.grapple) {releaseGrapple(s); return;}
     if (!capabilities(s).tech || h.blades.stuck || h.shield || h.energy < 12) return;
-    const target = layout(s).anchors.filter(a => a.depth === p.depth && (a.x - p.x) * p.facing > 32 &&
+    const points = mode === 'swing' ? layout(s).swingAnchors : layout(s).anchors;
+    const target = points.filter(a => a.depth === p.depth && (a.x - p.x) * p.facing > 32 &&
       Math.abs(a.x - p.x) <= 620 && clearLine(s, p.x, a.x, p.depth, 0))
       .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
     if (!target) {s.message = 'Aucun ancrage dégagé à portée sur ce plan.'; return;}
-    h.energy -= 12; h.grapple = {anchorId: target.id, x: target.x, depth: target.depth};
-    setSword(s, 'folded', true); p.z = 0; p.vz = 0;
-    event(s, 'grapple-start', 'Traction vers l’ancrage ; activer de nouveau pour lâcher.', target.x);
+    h.energy -= 12; h.grapple = {anchorId: target.id, x: target.x, depth: target.depth, mode};
+    if (mode === 'swing') {
+      const vertical = target.z - (p.z + 48), horizontal = p.x - target.x;
+      const length=Math.hypot(horizontal,vertical);
+      Object.assign(h.grapple, {z: target.z, length, restLength: Math.min(210,length),
+        angle: Math.atan2(horizontal, vertical), omega: 0, phase: 'reel', vx: 0, vz: 0});
+    } else p.z = 0;
+    h.air = null; h.gesture = null; setSword(s, 'folded', true); p.vz = 0;
+    event(s, 'grapple-start', mode === 'swing' ? 'Câble tendu : A/D entretient le balancier ; B ou 2 lâche avec l’élan.' :
+      'Traction vers l’ancrage ; activer de nouveau pour lâcher.', target.x);
   }
   function targets(s) {
     const p = s.player, h = s.huntKit || initial(s), l = layout(s);
@@ -345,8 +380,10 @@
       ...s.nodes.filter(n => !n.taken).map((n, i) => ({...n, id: `object-${i}`, kind: 'object', z: 40})),
       ...s.enemies.filter(e => e.hp > 0).map((e, i) => ({id: `prey-${i}`, kind: 'prey', x: e.x, depth: e.depth, z: 65})),
       ...l.anchors.map(a => ({...a, kind: 'anchor', z: 72})),
+      ...l.swingAnchors.map(a => ({...a, kind: 'swing-anchor'})),
       ...l.stalactites.filter(a => h.crystals.find(c => c.id === a.id)?.phase === 'hanging').map(a => ({...a, kind: 'crystal'})),
-      ...h.blades.dropped.map(a => ({...a, kind: 'blade', z: 10}))
+      ...h.blades.dropped.map(a => ({...a, kind: 'blade', z: 10})),
+      ...h.traps.map(a => ({...a, kind: ['spent','disarmed'].includes(a.phase) ? 'snare-recover' : 'snare', z: 20}))
     ];
     if (l.ecology) entries.push(...h.ecology.actors.map(a => ({id: `fauna-${a.id}`, kind: a.alive ? 'fauna' : 'fauna-trace', x: a.x, depth: a.depth, z: 28})));
     if (h.skiff) entries.push({id: 'coast-skiff', kind: 'vehicle', x: h.skiff.x, depth: h.skiff.depth, z: 45});
@@ -356,17 +393,26 @@
   function command(s, name) {
     if (!playing(s)) return s;
     const h = ensure(s), p = s.player, c = capabilities(s), l = layout(s);
+    if (h.gesture && !['greeting','scan'].includes(name)) h.gesture=null;
     if (name === 'skiff-toggle') {toggleSkiff(s); return s;}
     if (h.skiff?.mounted && name !== 'scan') {s.message = 'Descendre du skiff avant d’utiliser cet équipement.'; return s;}
     if (name === 'sword-toggle' && c.sword) {
-      if (h.swordTransition) return s;
+      if (h.swordTransition || h.styleTransition) return s;
       if (h.sword === 'deployed') {setSword(s, 'folded'); event(s, 'sword-fold', 'Replier l’épée vers son attache de hanche.');}
       else if (h.energy >= 4 && !h.grapple && !h.blades.stuck && !h.shield) {
         p.selected = s.gear.indexOf('plasma_sword'); p.reload = 0;
         setSword(s, 'deployed'); event(s, 'sword-deploy', 'Déploiement de la charnière de l’épée.');
       }
     }
+    if (name === 'sword-style' && c.sword && !h.swordTransition && !h.styleTransition && !h.grapple && !h.shield && !h.blades.stuck) {
+      h.gesture = null;
+      const to = h.swordStyle === 'tonfa' ? 'sword' : 'tonfa';
+      if (h.sword === 'deployed') h.styleTransition = {from: h.swordStyle, to, elapsed: 0, duration: .32};
+      else h.swordStyle = to;
+      event(s, 'sword-style', to === 'tonfa' ? 'Prise tonfa : portée courte, enchaînement plus rapide.' : 'Prise épée : allonge complète.');
+    }
     if (name === 'grapple' && c.tech) grapple(s);
+    if (name === 'grapple-swing' && c.tech) grapple(s, 'swing');
     if (name === 'blade-strike') bladeStrike(s);
     if (name === 'blade-throw') throwBlade(s);
     if (name === 'blade-detach' && c.tech && h.blades.stuck) {
@@ -399,9 +445,30 @@
     if (name === 'triangle-trap' && c.tech && fighting(s) && h.trapCells > 0 && h.traps.length < 2 && p.cooldown <= 0 && !h.grapple && !h.blades.stuck) {
       const x = cap(p.x + p.facing * 125, 30, G.scene(s).width - 30);
       if (clearLine(s, p.x, x, p.depth, 0)) {
-        h.trapCells--; h.traps.push({id: `trap-${h.nextId++}`, x, depth: p.depth, arm: .8, ttl: 15});
-        p.cooldown = .5; event(s, 'trap-arm', 'Piège en armement ; une charge consommée.', x);
+        h.trapCells--; h.traps.push({id: `trap-${h.nextId++}`, x, depth: p.depth, arm: .8, ttl: 15,
+          phase: 'arming', targetIndex: null, targetId: null, hold: 0});
+        h.gesture = null; p.cooldown = .5; event(s, 'trap-arm', 'Energy Snare en armement. Contention temporaire ; C désactive, U récupère.', x);
       }
+    }
+    if (['trap-disarm', 'trap-recover'].includes(name) && c.tech && !h.grapple && !h.blades.stuck) {
+      const range = name === 'trap-recover' ? 140 : 420;
+      const trap = h.traps.filter(t => t.depth === p.depth && Math.abs(t.x-p.x) <= range &&
+        clearLine(s,p.x,t.x,p.depth,p.z) && (name === 'trap-disarm' ? !['spent','disarmed'].includes(t.phase) : ['spent','disarmed'].includes(t.phase)))
+        .sort((a,b) => Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
+      if (trap && name === 'trap-disarm') {
+        trap.phase = 'disarmed'; trap.arm = 0; trap.hold = 0; trap.targetIndex = null; trap.targetId = null;
+        event(s, 'trap-disarm', 'Champ désactivé ; la cible est libérée. Approcher pour récupérer le dispositif.', trap.x, trap.depth);
+      } else if (trap) {
+        h.traps.splice(h.traps.indexOf(trap),1); h.trapCells = Math.min(2,h.trapCells+1);
+        event(s, 'trap-recover', 'Energy Snare récupéré.', trap.x, trap.depth);
+      } else s.message = name === 'trap-recover' ? 'Approcher un Snare désactivé sur le même plan.' : 'Aucun champ actif accessible sur ce plan.';
+    }
+    if (name === 'greeting' && c.greeting && !h.grapple && !h.blades.stuck && p.z===0 &&
+      !s.enemies.some(e => e.hp>0 && Math.abs(e.x-p.x)<650)) {
+      // One individual's observed gesture, interpreted for this optional scene.
+      // No damage, reward, rank change or universal custom is inferred from it.
+      h.gesture = {elapsed: 0, duration: 2.4}; h.shield = false; setSword(s,'folded',true);
+      event(s,'greeting','Geste d’accueil de Dek — interprétation animée. Déplacement ou attaque pour interrompre.');
     }
     if (name === 'scan' && c.scan && h.energy >= 4) {
       h.energy -= 4; h.scan = {ttl: 4, targets: targets(s)};
@@ -445,13 +512,48 @@
     return s;
   }
   const commands = new Set(['sword-toggle', 'grapple', 'blade-strike', 'blade-throw', 'blade-detach',
-    'blade-reload', 'blade-recover', 'shield-toggle', 'triangle-trap', 'scan', 'crystal-strike', 'toy-start', 'toy-parry', 'rearm', 'skiff-toggle']);
+    'blade-reload', 'blade-recover', 'shield-toggle', 'triangle-trap', 'scan', 'crystal-strike', 'toy-start', 'toy-parry', 'rearm', 'skiff-toggle',
+    'sword-style', 'grapple-swing', 'trap-disarm', 'trap-recover', 'greeting']);
+  function swingPlayer(s, dt, move) {
+    const h=ensure(s),g=h.grapple,p=s.player;
+    if (!g || g.mode!=='swing') return false;
+    const beforeX=p.x,beforeZ=p.z;
+    // Semi-implicit pendulum integration in small bounded substeps. A short
+    // winch stage first lifts the rider into clearance above the terrain.
+    const steps=Math.max(1,Math.ceil(dt/.0125)),sub=dt/steps;
+    for(let i=0;i<steps;i++) {
+      if(g.phase==='reel') {
+        g.length=Math.max(g.restLength,g.length-520*sub);
+        if(g.length<=g.restLength)g.phase='swing';
+      } else {
+        g.omega+=(-880/g.length*Math.sin(g.angle)+move*2.7*Math.cos(g.angle))*sub;
+        g.omega=cap(g.omega*Math.exp(-.22*sub),-3.2,3.2,0);
+        g.angle+=g.omega*sub;
+        if(Math.abs(g.angle)>1.22){g.angle=cap(g.angle,-1.22,1.22);g.omega*=-.15;}
+      }
+      const x=g.x+g.length*Math.sin(g.angle),z=g.z-g.length*Math.cos(g.angle)-48;
+      if(x<30 || x>G.scene(s).width-30 || firstWall(s,p.x,x,p.depth,Math.min(p.z,z))) {
+        g.vx=0;g.vz=0;releaseGrapple(s,'Câble relâché devant un obstacle.');return true;
+      }
+      p.x=x;p.z=Math.max(0,z);p.vz=0;
+    }
+    g.vx=cap((p.x-beforeX)/dt,-720,720,0);g.vz=cap((p.z-beforeZ)/dt,-700,700,0);
+    if(Math.abs(g.vx)>1)p.facing=Math.sign(g.vx);
+    return true;
+  }
   function movePlayer(s, dt, input) {
     const p = s.player, h = ensure(s), move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
     if (moveSkiff(s, dt, move)) return;
+    if (move || input.fire) h.gesture=null;
+    if (swingPlayer(s,dt,move)) return;
     if (move) p.facing = move;
     if (h.blades.stuck) return;
     let end = p.x + move * 245 * dt;
+    if(h.air) {
+      h.air.vx=cap(h.air.vx+move*100*dt,-720,720,0)*Math.exp(-.3*dt);
+      h.air.remaining=Math.max(0,h.air.remaining-dt);
+      end=p.x+h.air.vx*dt;
+    }
     if (h.grapple) {
       if (h.grapple.depth !== p.depth || !clearLine(s, p.x, h.grapple.x, p.depth, 0)) {h.grapple = null; return;}
       const dx = h.grapple.x - p.x;
@@ -461,6 +563,7 @@
     }
     const wall = firstWall(s, p.x, end, p.depth, p.z);
     if (wall) {
+      if(h.air)h.air.vx=0;
       // Permit walking away from the contact face; never tunnel through a pillar.
       if (end > p.x && p.x <= wall.x) end = Math.min(end, wall.x - 16);
       else if (end < p.x && p.x >= wall.x + wall.width) end = Math.max(end, wall.x + wall.width + 16);
@@ -505,12 +608,29 @@
   function stepWorld(s, dt) {
     const h = ensure(s), l = layout(s);
     for (const trap of h.traps) {
-      trap.ttl -= dt; trap.arm = Math.max(0, trap.arm - dt);
-      if (trap.ttl <= 0 || trap.arm > 0 || !fighting(s)) continue;
-      const target = s.enemies.find(e => e.hp > 0 && e.depth === trap.depth && Math.abs(e.x - trap.x) <= 68);
-      if (target) {trap.ttl = 0; event(s, 'trap-trigger', null, trap.x, trap.depth); finishDamage(s, target, 48);}
+      if (['spent','disarmed'].includes(trap.phase)) continue;
+      trap.ttl=Math.max(0,trap.ttl-dt);trap.arm=Math.max(0,trap.arm-dt);
+      if(trap.phase==='holding') {
+        const target=s.enemies[trap.targetIndex];
+        trap.hold=Math.max(0,trap.hold-dt);
+        if(!trap.hold || !target || target.id!==trap.targetId || target.hp<=0 || target.depth!==trap.depth) {
+          trap.phase='spent';trap.hold=0;trap.targetIndex=null;trap.targetId=null;
+          event(s,'trap-release','Le champ se dissipe. Le dispositif peut être récupéré.',trap.x,trap.depth);
+        }
+        continue;
+      }
+      if(!trap.ttl){trap.phase='spent';continue;}
+      trap.phase=trap.arm>0?'arming':'armed';
+      if(trap.arm>0 || !fighting(s))continue;
+      const index=s.enemies.findIndex(e => e.hp>0 && e.depth===trap.depth && Math.abs(e.x-trap.x)<=68 &&
+        !h.traps.some(t=>t!==trap && t.phase==='holding' && t.targetIndex===s.enemies.indexOf(e)));
+      if(index>=0) {
+        const target=s.enemies[index];
+        trap.phase='holding';trap.targetIndex=index;trap.targetId=target.id;trap.hold=target.maxHp>=200?1.6:4;
+        target.windup=0;target.cooldown=Math.max(target.cooldown,.4);
+        event(s,'trap-trigger','Cible contenue temporairement. C libère le champ ; aucune mise à mort automatique.',trap.x,trap.depth);
+      }
     }
-    h.traps = h.traps.filter(t => t.ttl > 0);
     for (const crystal of h.crystals) {
       if (!fighting(s)) break;
       const position = l.stalactites.find(v => v.id === crystal.id);
@@ -541,6 +661,30 @@
       }
     }
   }
+  function heldEnemies(s) {
+    const records=[];
+    for(const trap of ensure(s).traps) {
+      if(trap.phase!=='holding' || !(trap.hold>0))continue;
+      const e=s.enemies[trap.targetIndex];
+      if(!e || e.id!==trap.targetId || e.hp<=0 || e.depth!==trap.depth)continue;
+      records.push({e,depth:e.depth,x:e.x});
+      // The legacy AI has no restraint hook. Make this target inactive during
+      // that synchronous tick; always restore its authored plane afterwards.
+      e.windup=0;e.cooldown=Math.max(e.cooldown,.4);e.depth=-1;
+    }
+    return records;
+  }
+  function stepMotion(s, dt, previousX) {
+    const m=ensure(s).motion,vx=cap((s.player.x-previousX)/dt,-720,720,0);
+    m.vx+= (vx-m.vx)*(1-Math.exp(-12*dt));
+    const steps=Math.max(1,Math.ceil(dt/.0125)),sub=dt/steps;
+    for(let i=0;i<steps;i++)for(const [part,factor] of [['cloth',.00055],['dread',.00035]]) {
+      const angle=`${part}Angle`,velocity=`${part}Velocity`,target=cap(-m.vx*factor,-.27,.27,0);
+      m[velocity]+=(90*(target-m[angle])-14*m[velocity])*sub;
+      m[angle]=cap(m[angle]+m[velocity]*sub,-.35,.35,0);
+      if(Math.abs(m[angle])<.00001 && Math.abs(m[velocity])<.00001){m[angle]=0;m[velocity]=0;}
+    }
+  }
   function step(s, elapsed, input = {}) {
     if (!playing(s) || input.paused) return s;
     const dt = cap(elapsed, 0, .05), h = ensure(s), c = capabilities(s);
@@ -560,6 +704,11 @@
         event(s, h.sword === 'deployed' ? 'sword-ready' : 'sword-holstered', h.sword === 'deployed' ? 'Épée déployée : lame prête.' : 'Épée repliée à la hanche.');
       }
     }
+    if(h.styleTransition) {
+      h.styleTransition.elapsed=Math.min(h.styleTransition.duration,h.styleTransition.elapsed+dt);
+      if(h.styleTransition.elapsed+1e-10>=h.styleTransition.duration){h.swordStyle=h.styleTransition.to;h.styleTransition=null;}
+    }
+    if(h.gesture){h.gesture.elapsed+=dt;if(h.gesture.elapsed>=h.gesture.duration)h.gesture=null;}
     h.energy = cap(h.energy + (h.shield ? -14 : h.sword === 'deployed' ? -2.5 : 6) * dt, 0, 100);
     if (h.energy <= 0) {h.shield = false; setSword(s, 'folded', true);}
     if (h.blades.reload > 0) {
@@ -568,13 +717,22 @@
     }
     h.scan.ttl = Math.max(0, h.scan.ttl - dt);
     if (!h.scan.ttl) h.scan.targets = [];
+    const previousX=s.player.x;
     movePlayer(s, dt, input);
     if (input.fire) attack(s);
     if (!playing(s)) return s;
     if (fighting(s)) {blockEnemyGeometry(s); interceptShield(s, dt);}
     const enemyPositions = s.enemies.map(e => e.x);
-    base.step(s, dt, {...input, left: false, right: false, fire: false});
+    const held=heldEnemies(s),swingZ=h.grapple?.mode==='swing'?s.player.z:null;
+    try {base.step(s, dt, {...input, left: false, right: false, fire: false});}
+    finally {for(const record of held){record.e.depth=record.depth;record.e.x=record.x;}}
+    if(swingZ!==null){s.player.z=swingZ;s.player.vz=0;}
+    if(h.air) {
+      h.air.z=s.player.z;h.air.vz=s.player.vz;
+      if(!h.air.remaining || s.player.z===0)h.air=null;
+    }
     if (fighting(s)) {constrainEnemies(s, enemyPositions); blockEnemyGeometry(s); stepWorld(s, dt);}
+    stepMotion(s,dt,previousX);
     return s;
   }
   function normalizedEcology(s, raw) {
@@ -632,6 +790,7 @@
     const c = capabilities(s), width = G.scene(s).width;
     h.energy = cap(raw.energy, 0, 100, 100);
     h.sword = c.sword && s.gear[s.player.selected] === 'plasma_sword' && raw.sword === 'deployed' && h.energy > 0 ? 'deployed' : 'folded';
+    h.swordStyle = raw.swordStyle==='tonfa'?'tonfa':'sword';
     const transition = raw.swordTransition;
     if (c.sword && transition && ['folded', 'deployed'].includes(transition.from) &&
       ['folded', 'deployed'].includes(transition.to) && transition.to !== transition.from &&
@@ -639,6 +798,11 @@
       const duration = transition.to === 'deployed' ? .55 : .4;
       h.sword = transition.from;
       h.swordTransition = {from: transition.from, to: transition.to, elapsed: cap(transition.elapsed, 0, duration), duration};
+    }
+    const style=raw.styleTransition;
+    if(c.sword && h.sword==='deployed' && !h.swordTransition && style &&
+      ['sword','tonfa'].includes(style.from) && ['sword','tonfa'].includes(style.to) && style.from!==style.to) {
+      h.swordStyle=style.from;h.styleTransition={from:style.from,to:style.to,elapsed:cap(style.elapsed,0,.32),duration:.32};
     }
     h.shield = c.tech && raw.shield === true && h.energy >= 8;
     h.blades.loaded = integer(raw.blades?.loaded, 0, 2, 2); h.blades.reserve = integer(raw.blades?.reserve, 0, 4, 4);
@@ -656,14 +820,52 @@
     h.trapCells = integer(raw.trapCells, 0, 2, 2);
     if (c.tech && Array.isArray(raw.traps)) for (const t of raw.traps.slice(0, 2)) {
       if (!t || !/^trap-[1-9]\d{0,8}$/.test(t.id) || ids.has(t.id) || !Number.isFinite(t.x) ||
-        !Number.isInteger(t.depth) || t.depth < 0 || t.depth > 3 || !(t.ttl > 0) || h.traps.length >= 2 - h.trapCells) continue;
-      ids.add(t.id); h.traps.push({id: t.id, x: cap(t.x, 30, width - 30), depth: t.depth, arm: cap(t.arm, 0, .8), ttl: cap(t.ttl, 0, 15)});
+        !Number.isInteger(t.depth) || t.depth < 0 || t.depth > 3 ||
+        (!(t.ttl>0) && !['spent','disarmed'].includes(t.phase)) || h.traps.length >= 2 - h.trapCells) continue;
+      const trap={id:t.id,x:cap(t.x,30,width-30),depth:t.depth,arm:cap(t.arm,0,.8),ttl:cap(t.ttl,0,15),
+        phase:cap(t.arm,0,.8)>0?'arming':'armed',targetIndex:null,targetId:null,hold:0};
+      if(['spent','disarmed'].includes(t.phase)){trap.phase=t.phase;trap.arm=0;}
+      else if(t.phase==='holding') {
+        const index=Number.isInteger(t.targetIndex)?t.targetIndex:-1,target=s.enemies[index];
+        if(target && target.id===t.targetId && target.hp>0 && target.depth===trap.depth && Math.abs(target.x-trap.x)<=68 &&
+          !h.traps.some(v=>v.targetIndex===index)) {
+          trap.phase='holding';trap.arm=0;trap.targetIndex=index;trap.targetId=target.id;
+          trap.hold=cap(t.hold,0,target.maxHp>=200?1.6:4);
+          target.windup=0;
+          if(!trap.hold){trap.phase='spent';trap.targetIndex=null;trap.targetId=null;}
+        } else trap.phase='spent';
+      }
+      ids.add(t.id);h.traps.push(trap);
     }
-    const anchor = layout(s).anchors.find(a => a.id === raw.grapple?.anchorId);
+    const swing=raw.grapple?.mode==='swing';
+    const anchor = (swing?layout(s).swingAnchors:layout(s).anchors).find(a => a.id === raw.grapple?.anchorId);
     if (c.tech && anchor && !h.blades.stuck && anchor.depth === s.player.depth &&
-      Math.abs(anchor.x - s.player.x) <= 620 && clearLine(s, s.player.x, anchor.x, anchor.depth, 0)) {
-      h.grapple = {anchorId: anchor.id, x: anchor.x, depth: anchor.depth};
+      Math.abs(anchor.x - s.player.x) <= 620 && (swing || clearLine(s, s.player.x, anchor.x, anchor.depth, 0))) {
+      h.grapple = {anchorId: anchor.id, x: anchor.x, depth: anchor.depth, mode:swing?'swing':'reel'};
+      if(swing) {
+        const g=h.grapple,old=raw.grapple;
+        Object.assign(g,{z:anchor.z,length:cap(old.length,60,700,210),restLength:cap(old.restLength,60,210,210),
+          angle:cap(old.angle,-1.45,1.45),omega:cap(old.omega,-3.2,3.2),phase:old.phase==='swing'?'swing':'reel',
+          vx:cap(old.vx,-720,720),vz:cap(old.vz,-700,700)});
+        g.restLength=Math.min(g.restLength,g.length);
+        const x=g.x+g.length*Math.sin(g.angle),z=g.z-g.length*Math.cos(g.angle)-48;
+        if(x<30-1e-8 || x>width-30+1e-8 || z< -1e-8 || z>400 || Math.abs(x-s.player.x)>2 || firstWall(s,x,x,g.depth,Math.max(0,z)))h.grapple=null;
+        else{s.player.x=cap(x,30,width-30);s.player.z=Math.max(0,z);s.player.vz=0;}
+      }
     }
+    if(!h.grapple && c.tech && raw.air && raw.air.remaining>0) {
+      const z=cap(raw.air.z,0,400),vz=cap(raw.air.vz,-900,360);
+      if(z>0 && !firstWall(s,s.player.x,s.player.x,s.player.depth,z)) {
+        h.air={vx:cap(raw.air.vx,-720,720),remaining:cap(raw.air.remaining,0,3),z,vz};
+        s.player.z=z;s.player.vz=vz;
+      }
+    }
+    for(const key of ['vx','clothAngle','clothVelocity','dreadAngle','dreadVelocity']) {
+      const limit=key==='vx'?720:key.endsWith('Angle')?.35:10;
+      h.motion[key]=cap(raw.motion?.[key],-limit,limit,0);
+    }
+    if(c.greeting && playing(s) && raw.gesture && raw.gesture.elapsed>=0 && raw.gesture.elapsed<2.4 &&
+      !s.enemies.some(e=>e.hp>0 && Math.abs(e.x-s.player.x)<650))h.gesture={elapsed:raw.gesture.elapsed,duration:2.4};
     for (const crystal of h.crystals) {
       const v = Array.isArray(raw.crystals) ? raw.crystals.find(v => v?.id === crystal.id) : null;
       if (!v) continue;
@@ -685,7 +887,7 @@
       v.speed = v.mounted ? cap(raw.skiff.speed, -620, 620) : 0;
       if (v.mounted) {
         s.player.x = v.x; s.player.depth = v.depth; s.player.facing = v.facing; s.player.z = 0; s.player.vz = 0;
-        h.shield = false; h.grapple = null; h.blades.stuck = null;
+        h.shield = false; h.grapple = null; h.air=null;h.gesture=null;h.blades.stuck = null;
       }
     }
     h.toy.attempts = integer(raw.toy?.attempts, 0, 100000);
@@ -695,7 +897,7 @@
     }
     const maxId = [...ids].reduce((n, id) => Math.max(n, Number(id.split('-')[1]) || 0), 0);
     h.nextId = Math.max(maxId + 1, integer(raw.nextId, 1, 999999999, 1));
-    if (h.shield || h.grapple || h.blades.stuck || h.skiff?.mounted) {h.sword = 'folded'; h.swordTransition = null;}
+    if (h.shield || h.grapple || h.blades.stuck || h.skiff?.mounted) {h.sword = 'folded'; h.swordTransition = null;h.styleTransition=null;}
     // Rebuild scan markers after restoring world state: imported saves cannot
     // inject phantom enemies or resurrect an already fallen crystal in the HUD.
     h.scan.ttl = c.scan ? cap(raw.scan?.ttl, 0, 4) : 0;
@@ -722,10 +924,12 @@
       }
     }
     if (h.blades.stuck && ['depth', 'jump', 'cycle'].includes(name)) {s.message = 'Détacher ou retirer la lame avant de repartir.'; return s;}
+    if(h.grapple?.mode==='swing' && name==='jump'){releaseGrapple(s);return s;}
+    if(['depth','jump','cycle','interact'].includes(name))h.gesture=null;
     if (name === 'depth' && playing(s)) {
       const depth = (s.player.depth + 1) % 4;
       if (firstWall(s, s.player.x, s.player.x, depth, 0)) {s.message = 'Passage occupé par une colonne ; se décaler avant de changer de plan.'; return s;}
-      h.grapple = null;
+      h.grapple = null;h.air=null;
     }
     const next = base.action(s, name);
     if (next !== s) {
@@ -737,6 +941,7 @@
         fresh.blades.reserve = h.blades.reserve; fresh.trapCells = h.trapCells;
         fresh.toy.attempts = h.toy.attempts; fresh.toy.successes = h.toy.successes;
         fresh.nextId = h.nextId;
+        fresh.swordStyle=h.swordStyle;
       }
       next.huntKit = fresh;
     } else if (s.gear[s.player.selected] !== 'plasma_sword') {
@@ -759,10 +964,12 @@
   function summary(s) {
     const h = s.huntKit || initial(s), c = capabilities(s);
     if (!c.yautja && !c.scan) return '';
-    return `Énergie ${Math.ceil(h.energy)}%${c.sword ? ` · Épée ${h.swordTransition ? 'en mouvement' : h.sword === 'deployed' ? 'active' : 'repliée'}` : ''}` +
+    return `Énergie ${Math.ceil(h.energy)}%${c.sword ? ` · ${h.swordStyle==='tonfa'?'Tonfa':'Épée'} ${h.swordTransition || h.styleTransition ? 'en mouvement' : h.sword === 'deployed' ? 'active' : 'repliée'}` : ''}` +
       (c.tech ? ` · Lames ${h.blades.loaded}/2 + ${h.blades.reserve}${h.blades.reload ? ' (recharge)' : ''}${h.blades.stuck ? ' (coincée)' : ''} · Pièges ${h.trapCells}` : '') +
       (h.shield ? ' · Bouclier frontal' : '') + (h.skiff?.mounted ? ' · Skiff piloté' : '') +
+      (h.grapple?.mode==='swing'?' · Balancier — A/D, B lâcher':'') +
+      (h.traps.some(t=>t.phase==='holding')?' · Cible contenue':'') +
       (s.scene === 'bl_fauna' ? ` · Prédations relevées ${h.ecology.observedKills}/2` : '');
   }
-  globalThis.BADLANDS_HUNT_KIT = Object.freeze({version: 1, layout, capabilities, targets, summary, ecologyActors, swordPose});
+  globalThis.BADLANDS_HUNT_KIT = Object.freeze({version: 1, layout, capabilities, targets, summary, ecologyActors, swordPose,tonfaPose});
 })();

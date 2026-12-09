@@ -1,0 +1,9 @@
+# smoke — qualification finale du candidat isolé
+
+Ce dossier conserve les octets de l’artefact GitHub Actions **16292686300**, provenant du [job smoke](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48317429179/job/148350490656). Son ZIP de 5,622,701 octets a été contrôlé avec le SHA-256 `4f2a9e37c9aa5e84e23ce5e2bc874db848583a1ce96db07710fe3479e36401d0` avant extraction.
+
+Le candidat testé est `e571faef19b5c16f725c1b0cf82558fcad90b9ac`, arbre `ccfa7db6f5d682bbf9592b3040991386be20d809` ; le workflow technique est `4ae4b6b0f69c78e64a2e3af6663969b7effecaa3`. `source.json` et `report.json` portent les mêmes seize empreintes, contrôlées contre le snapshot. La recette vaut `cbaca4a4548a9ef7ea986b681eed5a5dea8e4bdcfd74c4a68d26c8c6e30c212f`.
+
+Cinq cas réussis : journal initial, seuil physique et retour, départ/abandon/écriture refusée/reprise, isolation du kit mémoire et journal mobile à 390 px. Le cas mémoire prépare sept prérequis présents ; il ne démontre pas leur traversée. Ce cas ne teste pas le bouton Medicomp, dont le refus est couvert séparément par les tests moteur. Les durées exprimées ici sont celles de la simulation, et non celles du job. Les rapports et les 8 captures ont été copiés sans modification. Chromium : 153.0.8010.12 ; aucune erreur de page ou ressource manquante recensée.
+
+La fixture monte les véritables composants et le sérialiseur dans un propriétaire de campagne réduit. Elle ne monte pas toute l’application GameClient. Le run complet réussit sept cas, dont **deux parcours complets sur vingt**, P01 et A01. Les dix-huit autres missions n’ont pas été pilotées intégralement dans cette recette. Les contrôles et les limites sont détaillés dans le [README général](../README.md). La qualification technique ne constitue pas une validation artistique 1:1.

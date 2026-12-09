@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { build } from "esbuild";
+import { confirmedBadlandsEraFixtureV1 } from './helpers/badlands-era-fixture-v1.mjs';
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -14,6 +15,7 @@ const bundle = await build({
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { HuntWeaponIcon } from "./app/game/HuntFieldHud.tsx";
     export { defaultSave } from "./app/game/save.ts";
+    export { createSpaceRoutesV159, SPACE_ROUTES_V159 } from "./app/game/systems/spaceRoutesV159.ts";
     export { WEAPONS, GEAR } from "./app/game/data.ts";
     export * from "./app/game/producedArsenal.ts";
     export { modularWeaponKit } from "./app/game/modularWeapons.ts";
@@ -28,6 +30,7 @@ const m = loaded.exports;
 
 function saveFixture() {
   const save = m.defaultSave("2026-12-04T10:00:00.000Z");
+  Object.assign(save, confirmedBadlandsEraFixtureV1(m, save.createdAt));
   save.inventory.unlockedWeaponIds = m.WEAPONS.map(weapon => weapon.id);
   save.inventory.unlockedGearIds = m.GEAR.map(gear => gear.id);
   return save;

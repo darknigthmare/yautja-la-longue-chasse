@@ -1,0 +1,18 @@
+{
+  "id": "AME-P03-attack-telegraph",
+  "kind": "character-pose",
+  "sourceCharacterId": "AME-P03",
+  "phase": "telegraph",
+  "family": "boss-derived",
+  "tool": "image_gen.imagegen",
+  "generatedSource": "/workspace/scratch/abe233b4bcb2/generated_images/exec-748c27b9-b3b1-4fb3-b268-366349ec0ff1.png",
+  "generationOutput": "exec-748c27b9-b3b1-4fb3-b268-366349ec0ff1.png",
+  "outputHint": "Generated images are saved to /workspace/scratch/abe233b4bcb2/generated_images as /workspace/scratch/abe233b4bcb2/generated_images/exec-748c27b9-b3b1-4fb3-b268-366349ec0ff1.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+  "promptPath": "/workspace/scratch/abe233b4bcb2/yautja/art-source/amengi/20261209/production-v2/prompts/AME-P03-attack-telegraph.prompt.txt",
+  "referencePaths": [
+    "/workspace/scratch/abe233b4bcb2/yautja/public/game/amengi-v1/AME-P03.png"
+  ],
+  "targetPath": "/workspace/scratch/abe233b4bcb2/yautja/public/game/amengi-v1/production-v2/AME-P03-attack-telegraph.png",
+  "transparentBackgroundRequested": true,
+  "pixelEditsPerformed": false
+}
