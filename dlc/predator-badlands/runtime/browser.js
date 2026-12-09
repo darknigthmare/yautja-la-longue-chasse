@@ -14,7 +14,37 @@
   const Codex = globalThis.BADLANDS_CODEX;
   const titleOf = cid => cid === 'expedition' ? 'HÉRITAGES DE PRIME' : cid === 'predator' ? 'DEK' : 'WEYLAND-YUTANI';
   let state = null, paused = false, last = performance.now(), autosave = 0, storageStatus = 'Sauvegarde locale indépendante';
-  const clearInput = () => Object.keys(input).forEach(k => delete input[k]);
+  let audioContext = null, soundEnabled = true;
+  const activeCues = new Set();
+  function stopCues() {
+    for (const oscillator of activeCues) {try {oscillator.stop();} catch { /* Already ended. */ }}
+    activeCues.clear();
+  }
+  function unlockAudio() {
+    if (!soundEnabled) return;
+    try {
+      const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!Audio) return;
+      audioContext ||= new Audio();
+      if (audioContext.state === 'suspended') audioContext.resume().catch(()=>{});
+    } catch { /* The same event is also displayed and captioned. */ }
+  }
+  function arrivalCue() {
+    if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
+    // Original instrument cue. No sampled film speech or imitation of a voice.
+    const now=audioContext.currentTime;
+    for (let i=0;i<3;i++) {
+      const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(),start=now+i*.14;
+      oscillator.type='sine';oscillator.frequency.setValueAtTime(330+i*110,start);
+      oscillator.frequency.exponentialRampToValueAtTime(220+i*70,start+.12);
+      gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.035,start+.015);
+      gain.gain.exponentialRampToValueAtTime(.001,start+.15);
+      oscillator.connect(gain);gain.connect(audioContext.destination);activeCues.add(oscillator);
+      oscillator.onended=()=>{activeCues.delete(oscillator);oscillator.disconnect();gain.disconnect();};
+      oscillator.start(start);oscillator.stop(start+.16);
+    }
+  }
+  const clearInput = () => {Object.keys(input).forEach(k => delete input[k]);stopCues();};
   const key = (cid, kind = 'auto') => `${storagePrefix}.${cid}.${kind}`;
   const overlayOpen = () => ['menu','codexPanel','kitPanel','preyPanel'].some(id => !$(id).hidden);
   const blocked = () => paused || overlayOpen() || document.hidden;
@@ -119,6 +149,12 @@
     $('weapon').textContent = w.name + (w.kind === 'ranged' ? ` · ${ammo.loaded}/${ammo.reserve}` : '');
     $('resources').textContent = `Plan ${state.player.depth + 1}/4 · Soins ${state.player.medkits}${state.player.reload > 0 ? ' · Rechargement…' : ''}`;
     $('kitStatus').textContent = Kit.summary(state);
+    const skiff=state.huntKit?.skiff;
+    const nearSkiff=skiff && Kit.layout(state).skiff && (skiff.mounted ||
+      (state.player.depth===skiff.depth && Math.abs(state.player.x-skiff.x)<130));
+    $('vehicleButton').hidden=!nearSkiff || !['play','exit'].includes(state.phase);
+    $('vehicleButton').disabled=blocked();
+    $('vehicleButton').textContent=skiff?.mounted?'Y · Descendre du skiff':'Y · Piloter le skiff';
     const count = state.nodes.filter(n => n.taken).length;
     $('status').textContent = state.phase === 'exit' ? 'Sas ouvert : rejoindre la sortie et utiliser E.' : `${state.message} ${state.nodes.length ? `${count}/${state.nodes.length}` : `${state.enemies.filter(e => e.hp > 0).length} menace(s)`}`;
   }
@@ -175,7 +211,11 @@
       card.append(details);$('loreGrid').append(card);
     }
   }
-  const lane = d => state && ['bl_cave','bl_trial','pred_crystal_cave','pred_trial_exit'].includes(state.scene) ? 526 - d * 11 : 628 - d * 88;
+  const lane = d => {
+    if (state?.scene==='bl_cockpit' && backgrounds['kwei-cockpit-screen']) return 680-d*18;
+    if (state && ['bl_cave','bl_trial','pred_crystal_cave','pred_trial_exit'].includes(state.scene)) return 526-d*11;
+    return 628-d*88;
+  };
   function drawIcon(icon, name) {
     const context = icon.getContext('2d');
     if (!frames[name]) return;
@@ -197,6 +237,11 @@
     ctx.drawImage(sources[name], sx, sy, width, sh, -width * scale / 2, -sh * scale, width * scale, sh * scale);
     ctx.restore();
   }
+  sprite.segment = (name, region, x, y, width, height) => {
+    if (!frames[name]) return;
+    const [sx,sy,sw,sh]=frames[name].rect,[rx,ry,rw,rh]=region;
+    ctx.drawImage(sources[name],sx+sw*rx,sy+sh*ry,sw*rw,sh*rh,x,y,width,height);
+  };
   const {chapters, enemyArt, playerArt, drawnCompanion, nodeArt} = globalThis.BADLANDS_ROLES;
   // These are dressing, not combat targets or extra objectives.
   const sceneProps = {
@@ -244,7 +289,7 @@
     const bg = ctx.createLinearGradient(0,0,0,720); bg.addColorStop(0,env === 'YAUTJA' ? '#3d221e' : env === 'SPACE' ? '#0c132d' : '#203a30'); bg.addColorStop(1,'#030b07'); ctx.fillStyle = bg; ctx.fillRect(0,0,1280,720);
     const cam = state ? Math.max(0, Math.min(spec.width - 1280,state.player.x - 420)) : 0;
     const namedBackdrop = spec.backdrop || ({pred_crystal_cave:'amber-cave',pred_trial_exit:'amber-cave',pred_trophy_room:'kwei-trophy-room',pred_gear_check:'kwei-trophy-room',wy_trophy_deck:'kwei-trophy-room',pred_hunt_atlas:'kwei-cockpit',pred_navigation:'kwei-cockpit',wy_cockpit:'kwei-cockpit',pred_father:'prime-coast',pred_return:'prime-coast',pred_njohrr:'prime-coast'}[spec.id]);
-    const backdrop = backgrounds[namedBackdrop || {GENNA: 'genna', LAB: 'lab', BASE: 'lab', YAUTJA: 'clan'}[env]];
+    const backdrop = (namedBackdrop==='kwei-cockpit' && backgrounds['kwei-cockpit-screen']) || backgrounds[namedBackdrop || {GENNA: 'genna', LAB: 'lab', BASE: 'lab', YAUTJA: 'clan'}[env]];
     if (backdrop) {
       const scale = Math.max(1280 / backdrop.width, 720 / backdrop.height);
       const width = backdrop.width * scale, height = backdrop.height * scale;
@@ -254,6 +299,7 @@
       ctx.fillRect(0,0,1280,720);
     } else for(let i=0;i<28;i++) {const x = i*150 - (cam*.3)%150; ctx.fillStyle = i%2 ? '#10271ddd' : '#142e2388'; if(env === 'GENNA') {ctx.beginPath();ctx.moveTo(x,600);ctx.lineTo(x+25,100+(i%5)*35);ctx.lineTo(x+95,600);ctx.fill();} else if(env === 'SPACE') {ctx.fillStyle='#d2d7cb';ctx.fillRect(x,(i*83)%430,2,2);} else {ctx.fillRect(x,180+(i%3)*70,110,380);ctx.strokeStyle='#476053';ctx.strokeRect(x+20,240+(i%3)*70,70,110);}}
     if (!state) return;
+    Field.arrival(ctx,state,sprite,name=>Boolean(frames[name]));
     drawScenery(spec, cam);
     Field.world(ctx,state,cam,lane,sprite,name=>Boolean(frames[name]));
     ctx.font='13px system-ui';
@@ -277,9 +323,22 @@
         } else {
           const p = state.player;
           const carrying = carryThia && state.companions.some(c => c.id === 'Thia');
-          const name = playerArt(state, spec, Boolean(input.left || input.right), carrying);
-          sprite(name, x, y - p.z, name === 'power_loader' ? 142 : spec.environment === 'SPACE' ? 120 : 108, p.facing);
-          if (spec.environment !== 'SPACE') Field.player(ctx,state,x,y-p.z,sprite,name=>Boolean(frames[name]));
+          const mounted=state.huntKit?.skiff?.mounted;
+          const name = playerArt(state, spec, !mounted && Boolean(input.left || input.right), carrying);
+          const bottom=y-p.z-(mounted?35:0),height=mounted?83:name === 'power_loader' ? 142 : spec.environment === 'SPACE' ? 120 : 108;
+          ctx.save();
+          if (mounted) {
+            // The cockpit occludes the legs; the upper-body source is still the
+            // existing whole sprite, not a new fully articulated riding pose.
+            ctx.beginPath();ctx.rect(x-80,y-180,160,119);ctx.clip();
+            ctx.translate(x,bottom);ctx.rotate(p.facing*.12);ctx.translate(-x,-bottom);
+          }
+          sprite(name, x, bottom, height, p.facing);
+          if (spec.environment !== 'SPACE') {
+            if (mounted) {ctx.translate(x,bottom);ctx.scale(.77,.77);Field.player(ctx,state,0,0,sprite,name=>Boolean(frames[name]));}
+            else Field.player(ctx,state,x,bottom,sprite,name=>Boolean(frames[name]));
+          }
+          ctx.restore();
         }
       }
       for(const shot of state.shots) if(shot.depth===d){ctx.strokeStyle=shot.kind==='plasma'?'#ff3e25':'#e6c39a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(shot.x-cam,y-43);ctx.lineTo(shot.end-cam,y-43);ctx.stroke();}
@@ -288,16 +347,18 @@
     Field.overlay(ctx,state,cam,lane);
     const exit=spec.width-110-cam, exitY=lane(0); if (spec.environment === 'BASE' || spec.environment === 'LAB') sprite('lab_door',exit,exitY,155);ctx.strokeStyle=state.phase==='exit'?'#f2c184':'#74604e';ctx.lineWidth=3;ctx.strokeRect(exit-22,exitY-150,44,150);ctx.fillStyle='#e3c4a0';ctx.fillText('PASSAGE · E',exit-40,exitY-163);
     if (state.scene==='bl_cockpit' && state.expedition?.arrivalAt != null && state.elapsed-state.expedition.arrivalAt<6) {ctx.fillStyle='#160c08dd';ctx.fillRect(400,185,480,50);ctx.fillStyle='#ffc38a';ctx.font='16px system-ui';ctx.fillText('SIGNATURE DE VAISSEAU EN APPROCHE',452,215);}
-    ctx.fillStyle='#14231a';ctx.fillRect(150,683,980,5);ctx.fillStyle='#b7cb7f';ctx.fillRect(150,683,980*state.player.x/spec.width,5);
+    const progressY=state.scene==='bl_cockpit'&&backgrounds['kwei-cockpit-screen']?709:683;
+    ctx.fillStyle='#14231a';ctx.fillRect(150,progressY,980,5);ctx.fillStyle='#b7cb7f';ctx.fillRect(150,progressY,980*state.player.x/spec.width,5);
   }
   function loop(now) {
     const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
-    if(state&&!blocked()) {const phase=state.phase;state=G.step(state,dt,input);if(state.phase!==phase){clearInput();persist();showEvent();}autosave+=dt;if(autosave>5&&['play','exit'].includes(state.phase)){persist();autosave=0;}}
+    if(state&&!blocked()) {const phase=state.phase,announced=state.expedition?.arrivalAnnounced;state=G.step(state,dt,input);if(state.phase!==phase){clearInput();persist();showEvent();}if(!announced&&state.expedition?.arrivalAnnounced)arrivalCue();autosave+=dt;if(autosave>5&&['play','exit'].includes(state.phase)){persist();autosave=0;}}
     draw();updateHud();requestAnimationFrame(loop);
   }
-  const actions={KeyQ:'depth',Space:'jump',KeyE:'interact',KeyV:'cycle',KeyR:'reload',KeyH:'heal',KeyM:'scan',KeyG:'grapple',KeyL:'toy-parry',Digit1:'sword-toggle',Digit2:'grapple',Digit3:'shield-toggle',Digit4:'triangle-trap',Digit5:'blade-throw',Digit6:'blade-strike',Digit7:'blade-detach',Digit8:'blade-recover',Digit9:'blade-reload',Digit0:'crystal-strike'};
+  const actions={KeyQ:'depth',Space:'jump',KeyE:'interact',KeyV:'cycle',KeyY:'skiff-toggle',KeyR:'reload',KeyH:'heal',KeyM:'scan',KeyG:'grapple',KeyL:'toy-parry',Digit1:'sword-toggle',Digit2:'grapple',Digit3:'shield-toggle',Digit4:'triangle-trap',Digit5:'blade-throw',Digit6:'blade-strike',Digit7:'blade-detach',Digit8:'blade-recover',Digit9:'blade-reload',Digit0:'crystal-strike'};
   const held={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyF:'fire'};
   window.addEventListener('keydown',e=>{
+    unlockAudio();
     if(e.code==='Escape'){e.preventDefault();for(const id of ['preyPanel','kitPanel','codexPanel'])if(!$(id).hidden){closePanel(id);return;}pauseGame();return;}
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)) return;
     if(e.code==='Tab'&&!overlayOpen()&&state&&!paused){e.preventDefault();openKit();return;}
@@ -318,6 +379,9 @@
   document.querySelectorAll('[data-resume]').forEach(b=>b.onclick=()=>start(b.dataset.resume,true));
   $('confirm').onclick=()=>{if(paused){paused=false;showEvent();canvas.focus();return;}if(state.phase==='finished'){openMenu();return;}run(state.phase==='dead'?'retry':'confirm');canvas.focus();};
   $('save').onclick=()=>persist('manual');$('pause').onclick=pauseGame;$('menuButton').onclick=openMenu;
+  document.addEventListener('pointerdown',unlockAudio,{capture:true});
+  $('soundButton').onclick=()=>{soundEnabled=!soundEnabled;stopCues();if(soundEnabled)unlockAudio();$('soundButton').setAttribute('aria-pressed',String(soundEnabled));$('soundButton').textContent=soundEnabled?'Son : oui':'Son : non';};
+  $('vehicleButton').onclick=()=>run('skiff-toggle');
   $('closeMenu').onclick=()=>{$('menu').hidden=true;clearInput();showEvent();canvas.focus();};
   function closePanel(id) {$(id).hidden=true;clearInput();showEvent();if(!overlayOpen()&&!paused&&['play','exit'].includes(state?.phase))canvas.focus();}
   function runPanelAction(id, action) {
@@ -330,7 +394,7 @@
     const tech=new Set(['grapple','shield-toggle','triangle-trap','blade-throw','blade-strike','blade-detach','blade-recover','blade-reload']);
     for(const b of document.querySelectorAll('[data-kit-action]')) {
       const a=b.dataset.kitAction;
-      b.disabled=(tech.has(a)&&!c.tech)||(a==='sword-toggle'&&!c.sword)||(a==='scan'&&!c.scan)||(a==='rearm'&&!c.rearm)||(a==='crystal-strike'&&!c.cave)||(a.startsWith('toy-')&&!c.toy)||(a==='tunic-toggle'&&(!state.expedition||!frames.tunic));
+      b.disabled=(tech.has(a)&&!c.tech)||(a==='sword-toggle'&&!c.sword)||(a==='scan'&&!c.scan)||(a==='rearm'&&!c.rearm)||(a==='crystal-strike'&&!c.cave)||(a==='skiff-toggle'&&!Kit.layout(state).skiff)||(a.startsWith('toy-')&&!c.toy)||(a==='tunic-toggle'&&(!state.expedition||!frames.tunic));
     }
     $('kitPanel').hidden=false;$('closeKit').focus();
   }

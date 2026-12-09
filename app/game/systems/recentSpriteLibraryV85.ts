@@ -26,6 +26,7 @@ import badlandsRecovery20261204 from '../data/badlandsSourceRecovery20261204.jso
 import badlandsNativeV15Sources20261204 from '../data/badlandsNativeV15Sources20261204.json';
 import rtsV238Sources20261204 from '../data/rtsV238SourceRecovery20261204.json';
 import badlandsLightingStudies20261204 from '../data/badlandsLightingStudies20261204.json';
+import badlandsScreenAssets20261209 from '../data/badlandsScreenAssets20261209.json';
 import homeworldV241Sources20261204 from '../data/homeworldV241SourceRecovery20261204.json';
 import homeworldMmkSources20261204 from '../data/homeworldMmkSourceAccessRecovery20261204.json';
 import homeworldV236Sources20261204 from '../data/homeworldV236SourceRecovery20261204.json';
@@ -117,6 +118,9 @@ const archiveRecoveryEntries20261204=[
  ...badlandsNativeV15Sources20261204.assets,
  ...rtsV238Sources20261204.assets,
  ...badlandsLightingStudies20261204.assets,
+ // New final-screen adaptations remain provisional native review sources.
+ // Their live gameplay use belongs to the standalone Badlands reader.
+ ...badlandsScreenAssets20261209.assets,
  ...customisationGitPr257Lot10.assets,
  ...homeworldV241Sources20261204.assets,
  ...homeworldMmkSources20261204.assets,
@@ -173,6 +177,7 @@ export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V8
  nativeRtsV238Sources20261204:rtsV238Sources20261204.summary.originalSources,
  nativeRtsV238RuntimeImages20261204:rtsV238Sources20261204.summary.runtimeImages,
  nativeBadlandsLightingStudies20261204:badlandsLightingStudies20261204.summary.selectedPngs,
+ nativeBadlandsScreenAssets20261209:badlandsScreenAssets20261209.summary,
  nativeHomeworldV241Sources20261204:homeworldV241Sources20261204.summary.selectedImages,
  nativeHomeworldV241Webps20261204:homeworldV241Sources20261204.summary.selectedWebps,
  nativeHomeworldV241Pngs20261204:homeworldV241Sources20261204.summary.selectedPngs,
@@ -196,7 +201,7 @@ export const RECENT_SPRITE_LIBRARY_V85={...source,assets:RECENT_SPRITE_ASSETS_V8
  nativeNpcFilesV615:npcProductionV615.summary.nativePngFiles,
  nativeEnforcerAlternativeFilesV107:enforcerAlternativesV107.summary.nativePngFiles,
  uniqueReferencedHashes:new Set(RECENT_SPRITE_ASSETS_V85.map(asset=>asset.sha256)).size,
- packs:[...archiveRecovery20261204.packs,...trophyRecovery20261204.packs,...pitReferenceRecovery20261204.packs,...customisationGitPr257.packs,...customisationGitPr257Lot09.packs,...xenoRecoveredStates20261204.packs,...badlandsRecovery20261204.packs,...badlandsNativeV15Sources20261204.packs,...rtsV238Sources20261204.packs,...badlandsLightingStudies20261204.packs,...customisationGitPr257Lot10.packs,...homeworldV241Sources20261204.packs,...homeworldMmkSources20261204.packs,...homeworldV236Sources20261204.packs,...customisationGitPr257Lot12.packs,...rtsV239V241Sources20261205.packs,...predator2018Sources20261205.packs,...kokUrsaPortraitSources20261205.packs,...predator2HarriganPortraitSources20261205.packs,...rtsV242Sources20261205.packs,...customisationGitPr257Lot13.packs,...phgV182ArchiveSources20261205.packs,...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
+ packs:[...archiveRecovery20261204.packs,...trophyRecovery20261204.packs,...pitReferenceRecovery20261204.packs,...customisationGitPr257.packs,...customisationGitPr257Lot09.packs,...xenoRecoveredStates20261204.packs,...badlandsRecovery20261204.packs,...badlandsNativeV15Sources20261204.packs,...rtsV238Sources20261204.packs,...badlandsLightingStudies20261204.packs,...badlandsScreenAssets20261209.packs,...customisationGitPr257Lot10.packs,...homeworldV241Sources20261204.packs,...homeworldMmkSources20261204.packs,...homeworldV236Sources20261204.packs,...customisationGitPr257Lot12.packs,...rtsV239V241Sources20261205.packs,...predator2018Sources20261205.packs,...kokUrsaPortraitSources20261205.packs,...predator2HarriganPortraitSources20261205.packs,...rtsV242Sources20261205.packs,...customisationGitPr257Lot13.packs,...phgV182ArchiveSources20261205.packs,...source.packs,{id:'drive-latest',label:'Derniers fichiers Drive · 7 octobre',version:'2026-10-07',priority:85,archive:'Fichiers Drive reçus individuellement',insideArchive:null,sha256:'',pngEntriesImported:driveEntriesV85.length,recordEntries:0,status:'source-import-authored-no-qa'},
   {id:'badlands-latest',label:'Badlands · ajouts V8 à V13',version:'V8–V13',priority:93,archive:'Six lots d’ajouts Drive',insideArchive:null,sha256:'',pngEntriesImported:badlandsEntriesV85.length,recordEntries:6,status:'source-import-authored-no-qa'},
   {id:'approved-hunters',label:'Portraits et créatures · sources récentes',version:'V14 / Wolf V1 profil V2',priority:94,archive:'Drive · dossier images validées PHG',insideArchive:null,sha256:'',pngEntriesImported:approvedHunterEntriesV85.length,recordEntries:7,status:'source-import-authored-no-qa'},...driveGarrisons.packs,...driveCompletion.packs,...driveArchiveAudit.packs,...driveNewDeposits.packs,...driveHistoricalRecoveryV88.packs,...driveReferenceRecoveryV89.packs,...enforcerProductionV611.packs,...enforcerProductionV612.packs,...enforcerProductionV613.packs,...enforcerProductionV614.packs,...npcProductionV615.packs,...enforcerAlternativesV107.packs]};
 export const RECENT_SPRITE_PREFERRED_V85=RECENT_SPRITE_ASSETS_V85.filter(asset=>asset.preferredVersion);

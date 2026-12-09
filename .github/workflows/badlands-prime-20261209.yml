@@ -2,11 +2,15 @@ name: Badlands Prime — native assets, expedition and save continuity
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, integration/all-prs-prosthetics-20261208]
     paths:
       - 'dlc/predator-badlands/**'
       - 'public/game/dlc/predator-badlands/index.html'
       - 'public/game/badlands-codex-20261209/**'
+      - 'public/game/badlands-screen-20261209/**'
+      - 'art-source/predator-badlands/screen-20261209/**'
+      - 'app/game/data/badlandsScreenAssets20261209.json'
+      - 'app/game/systems/recentSpriteLibraryV85.ts'
       - 'app/game/HomeworldHub.tsx'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/hunterDreadsV63.ts'
@@ -17,6 +21,7 @@ on:
       - 'app/game/systems/mausoleum.ts'
       - 'scripts/qa-pit-badlands-amber-v1.mjs'
       - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'scripts/build-badlands-screen-assets.mjs'
       - 'tests/pit-badlands*.test.mjs'
       - 'tests/hunter-dread-inertia-v1.test.mjs'
       - 'tests/dlc-build-inputs.test.mjs'
@@ -72,6 +77,8 @@ jobs:
             /dlc/predator-badlands/v0.2.0/tests/test_core.mjs
             /public/game/dlc/predator-badlands/index.html
             /public/game/badlands-codex-20261209/
+            /public/game/badlands-screen-20261209/
+            /art-source/predator-badlands/screen-20261209/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -94,6 +101,7 @@ jobs:
           node --test --test-concurrency=1
           dlc/predator-badlands/v0.2.0/tests/test_core.mjs
           dlc/predator-badlands/runtime/tests/hunt-kit.test.mjs
+          dlc/predator-badlands/runtime/tests/prime-motion.test.mjs
           dlc/predator-badlands/runtime/tests/roles.test.mjs
           tests/hunter-dread-inertia-v1.test.mjs tests/pit-badlands-amber-cave-v1.test.mjs
           tests/pit-arena-extensions.test.mjs tests/dlc-build-inputs.test.mjs
@@ -103,6 +111,7 @@ jobs:
           "$RUNNER_TEMP/badlands-python/bin/python" -m pip install --disable-pip-version-check --no-input Pillow==13.0.0 playwright==1.62.0
       - name: Verify every new original and export, then reproduce the exact distributed HTML
         run: |
+          node scripts/build-badlands-screen-assets.mjs --check
           "$RUNNER_TEMP/badlands-python/bin/python" dlc/predator-badlands/runtime/tests/check_codex_assets.py
           python3 dlc/predator-badlands/runtime/build.py --check
       - name: Install the Chromium versions selected by the pinned verifiers

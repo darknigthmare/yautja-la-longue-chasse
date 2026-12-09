@@ -4,7 +4,9 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { BADLANDS_BUILD_INPUTS_20261209, BADLANDS_PUBLIC_INPUTS_20261209, materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
+import { BADLANDS_BUILD_INPUTS_20261209, BADLANDS_PUBLIC_INPUTS_20261209, BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, materializeDlcBuildInputs, planDlcBuildInputs, verifyDlcBuildInputs } from "../scripts/materialize-dlc-build-inputs.mjs";
+
+const screenMasters = ["/game/badlands-screen-20261209/prime-scorpion.png", "/game/badlands-screen-20261209/kwei-cockpit-screen.png"];
 
 async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "yautja-dlc-inputs-"));
@@ -27,6 +29,10 @@ async function fixture(t) {
     await write(file, "tracked Badlands producer bytes for " + file);
   }
   for (const file of BADLANDS_PUBLIC_INPUTS_20261209) await write(file, "tracked Badlands delivery bytes for " + file);
+  for (const file of BADLANDS_SCREEN_PRODUCER_INPUTS_20261209) await write(file, "tracked Badlands screen producer for " + file);
+  await write(BADLANDS_SCREEN_PRODUCER_INPUTS_20261209[1], JSON.stringify({assets: screenMasters.map(path => ({path}))}));
+  for (const file of screenMasters) await write("public" + file, "tracked screen master " + file);
+  await write("public/game/badlands-screen-20261209/unreferenced.png", "unused source outside the declared export");
   await write("dlc/predator-badlands/runtime/originals/unrelated.png", "source art outside the producer plan");
   await write("public/game/unrelated/image.png", "unrelated public image");
   await write("dlc/example/current/ASSET_BUILD.json", JSON.stringify({ delivery: "relative-images" }));
@@ -48,10 +54,44 @@ test("the current catalogue restores PREY, nested player images and declared ove
   for (const file of ["public/game/dlc/predator-badlands/index.html", "public/game/badlands-codex-20261209/amber-cave.png",
     "dlc/predator-badlands/v0.1.0/src/badlands-data.js", "dlc/predator-badlands/v0.2.0/src/core.js",
     "dlc/predator-badlands/runtime/build.py", "dlc/predator-badlands/runtime/backdrops/amber-cave.webp",
-    "dlc/predator-badlands/runtime/sprite-sheets/dek_unarmed.webp"]) assert.ok(paths.includes(file), file);
+    "dlc/predator-badlands/runtime/sprite-sheets/dek_unarmed.webp",
+    "dlc/predator-badlands/runtime/screen-sprites-20261209.json", "dlc/predator-badlands/runtime/screen-backdrops-20261209.json",
+    ...BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, ...screenMasters.map(file => "public" + file)]) assert.ok(paths.includes(file), file);
   assert.ok(!paths.includes("dlc/predator-badlands/runtime/originals/unrelated.png"));
   assert.ok(!paths.includes("public/game/unrelated/image.png"));
+  assert.ok(!paths.includes("public/game/badlands-screen-20261209/unreferenced.png"));
   assert.equal(new Set(paths).size, paths.length);
+});
+
+test("the screen exporter source declaration restores its exact PNG masters from sparse Git", async t => {
+  const { root, git } = await fixture(t);
+  git("sparse-checkout", "init", "--no-cone"); git("sparse-checkout", "set", "--no-cone", "/app/");
+  const sources = [...BADLANDS_SCREEN_PRODUCER_INPUTS_20261209, ...screenMasters.map(file => "public" + file)];
+  for (const file of sources) await assert.rejects(fs.stat(path.join(root, file)), {code: "ENOENT"});
+  const receipt = await materializeDlcBuildInputs(root);
+  for (const file of sources) {
+    const absolute = path.join(root, file), original = await fs.readFile(absolute);
+    await fs.writeFile(absolute, original.subarray(1));
+    await assert.rejects(verifyDlcBuildInputs(receipt, root), /differs from the current Git blob/);
+    await fs.writeFile(absolute, original);
+  }
+  await verifyDlcBuildInputs(receipt, root);
+  assert.equal(git("diff", "--name-only").toString(), "");
+});
+
+test("a source declaration cannot import unrelated public files, traversal paths or linked PNG masters", async t => {
+  const { root, git, write } = await fixture(t);
+  const source = BADLANDS_SCREEN_PRODUCER_INPUTS_20261209[1];
+  for (const file of ["/game/unrelated/image.png", "/game/badlands-screen-20261209/../unrelated/image.png", "/game/badlands-screen-20261209/unreferenced.webp"]) {
+    await write(source, JSON.stringify({assets: [{path: file}]}));
+    git("add", "."); git("commit", "-qm", "invalid source path fixture");
+    assert.throws(() => planDlcBuildInputs(root), /versioned PNG folder/);
+  }
+  await write(source, JSON.stringify({assets: screenMasters.map(path => ({path}))}));
+  const master = path.join(root, "public" + screenMasters[0]);
+  await fs.unlink(master); await fs.symlink("../unrelated/image.png", master);
+  git("add", "."); git("commit", "-qm", "linked screen master fixture");
+  assert.throws(() => planDlcBuildInputs(root), /regular tracked file/);
 });
 
 test("an actual sparse Git checkout restores exact blobs and refuses altered or truncated working bytes", async t => {

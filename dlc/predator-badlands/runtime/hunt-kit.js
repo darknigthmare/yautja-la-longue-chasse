@@ -8,7 +8,7 @@
  * G.step accepts input.paused and input.shield (optional held guard). Discrete
  * commands: sword-toggle, grapple, blade-strike, blade-throw, blade-detach,
  * blade-reload, blade-recover, shield-toggle, triangle-trap, scan,
- * crystal-strike, toy-start, toy-parry, rearm. Existing commands still work.
+ * crystal-strike, toy-start, toy-parry, rearm, skiff-toggle. Existing commands still work.
  * BADLANDS_HUNT_KIT.layout(state), capabilities(state), targets(state),
  * summary(state) are read-only presentation helpers. Coordinates are world x,
  * depth 0..3, and height z above the lane. Seconds are simulation seconds.
@@ -25,6 +25,7 @@
   const copy = v => JSON.parse(JSON.stringify(v));
   const caveIds = new Set(['pred_crystal_cave', 'pred_trial_exit', 'bl_cave']);
   const toyIds = new Set(['bl_trial']);
+  const skiffIds = new Set(['bl_coast']);
   const chapters = Object.fromEntries(G.data.campaigns.flatMap(c => c.scenes.map(s => [s.id, s.chapter])));
   function capabilities(s) {
     if (!s) return {};
@@ -33,43 +34,211 @@
       (s.campaign === 'expedition' || spec.chapter <= chapters.pred_vines || spec.chapter >= chapters.pred_return);
     return {yautja, tech, sword: yautja && s.gear.includes('plasma_sword'),
       scan: tech || s.gear.some(id => ['scanner_yautja', 'scanner'].includes(id)),
-      cave: caveIds.has(s.scene), toy: toyIds.has(s.scene),
+      cave: caveIds.has(s.scene), toy: toyIds.has(s.scene), skiff: s.campaign === 'expedition' && skiffIds.has(s.scene),
       rearm: yautja && ['bl_ship', 'pred_gear_check', 'pred_trophy_room'].includes(s.scene)};
   }
   function layout(s) {
     const spec = G.scene(s), c = capabilities(s), width = spec.width;
-    const anchors = c.tech ? [
+    const interior = s.campaign === 'expedition' && ['bl_ship', 'bl_cockpit'].includes(s.scene);
+    const anchors = c.tech && !interior ? [
       {id: 'anchor-1', x: Math.min(width - 150, 500), depth: 1, z: 0},
       {id: 'anchor-2', x: Math.min(width - 150, 1050), depth: 1, z: 0},
       {id: 'anchor-3', x: Math.min(width - 150, 1550), depth: 2, z: 0},
       {id: 'anchor-4', x: Math.min(width - 150, 2080), depth: 2, z: 0}
     ] : [];
+    const coastalSlabs = c.skiff ? [
+      {id: 'coastal-slab-1', x: 1250, width: 105, height: 90, depth: 1},
+      {id: 'coastal-slab-2', x: 1850, width: 125, height: 90, depth: 2}
+    ] : [];
     return {anchors, obstacles: c.cave ? [
       {id: 'pillar-1', x: 900, width: 75, height: 125, depth: 0},
       {id: 'pillar-2', x: 1710, width: 80, height: 145, depth: 1}
-    ] : [], stalactites: c.cave ? [
+    ] : coastalSlabs, stalactites: c.cave ? [
       {id: 'crystal-1', x: 760, depth: 1, z: 220},
       {id: 'crystal-2', x: 1260, depth: 2, z: 250},
       {id: 'crystal-3', x: 1980, depth: 0, z: 230}
     ] : [], ecology: c.yautja && (s.scene === 'bl_fauna' || s.scene === 'bl_coast' ||
       (spec.environment === 'YAUTJA' && !c.cave && !c.toy)) ? {x: 840, depth: 2} : null,
     toy: c.toy ? {x: 660, depth: 1} : null,
-    supply: c.rearm ? {x: 420, depth: 1} : null};
+    supply: c.rearm ? {x: 420, depth: 1} : null,
+    skiff: c.skiff ? {x: 340, depth: 1, minX: 260, maxX: Math.min(width - 240, 2320),
+      depths: [1, 2], radius: 128, obstacles: coastalSlabs} : null};
+  }
+  function initialEcology(s) {
+    const at = layout(s).ecology;
+    return {schema: 2, phase: 'idle', timer: 0, stage: 0, observed: [], observedKills: 0,
+      actors: at ? [
+        {id: 'beetle', kind: 'prime_beetle', x: at.x - 65, depth: at.depth, facing: 1, alive: true, action: 'idle', actionTime: 0},
+        {id: 'scorpion', kind: 'prime_scorpion', x: at.x + 160, depth: at.depth, facing: -1, alive: true, action: 'idle', actionTime: 0},
+        {id: 'lizard', kind: 'prime_lizard', x: at.x + 420, depth: at.depth, facing: -1, alive: true, action: 'idle', actionTime: 0}
+      ] : []};
   }
   function initial(s) {
-    return {schema: 1, energy: 100, sword: 'folded', shield: false,
+    const route = layout(s).skiff;
+    return {schema: 1, energy: 100, sword: 'folded', swordTransition: null, shield: false,
       blades: {loaded: 2, reserve: 4, reload: 0, stuck: null, dropped: []},
       trapCells: 2, traps: [], grapple: null, scan: {ttl: 0, targets: []},
       crystals: layout(s).stalactites.map(v => ({id: v.id, hp: 2, phase: 'hanging', timer: 0, z: v.z})),
-      ecology: {stage: 0, timer: 0}, toy: {phase: 'idle', timer: 0, attempts: 0, successes: 0},
+      ecology: initialEcology(s), toy: {phase: 'idle', timer: 0, attempts: 0, successes: 0},
+      skiff: route ? {schema: 1, x: route.x, depth: route.depth, mounted: false, speed: 0, facing: 1} : null,
       nextId: 1, events: []};
   }
   function ensure(s) {return s.huntKit || (s.huntKit = initial(s));}
+  function swordPose(s) {
+    const h = s.huntKit || initial(s), v = h.swordTransition;
+    if (!v) return h.sword === 'deployed' ? 1 : 0;
+    const amount = cap(v.elapsed / v.duration, 0, 1);
+    return v.to === 'deployed' ? amount : 1 - amount;
+  }
+  function setSword(s, to, immediate = false) {
+    const h = ensure(s);
+    if (immediate) {h.sword = to; h.swordTransition = null; return;}
+    if (h.swordTransition || h.sword === to) return;
+    h.swordTransition = {from: h.sword, to, elapsed: 0, duration: to === 'deployed' ? .55 : .4};
+  }
   function event(s, kind, message, x = s.player.x, depth = s.player.depth) {
     const h = ensure(s);
     h.events.push({kind, x, depth, time: s.elapsed});
     if (h.events.length > 12) h.events.shift();
     if (message) s.message = message;
+  }
+  function skiffWall(route, from, to, depth) {
+    const direction = to >= from ? 1 : -1;
+    return route.obstacles.filter(o => o.depth === depth &&
+      Math.max(from, to) + route.radius > o.x && Math.min(from, to) - route.radius < o.x + o.width)
+      .sort((a, b) => direction * (a.x - b.x))[0] || null;
+  }
+  function constrainSkiff(route, from, to, depth) {
+    let end = cap(to, route.minX, route.maxX, from);
+    const wall = skiffWall(route, from, end, depth);
+    if (wall) {
+      if (from <= wall.x - route.radius) end = Math.min(end, wall.x - route.radius);
+      else if (from >= wall.x + wall.width + route.radius) end = Math.max(end, wall.x + wall.width + route.radius);
+      else end = from < wall.x + wall.width / 2 ? wall.x - route.radius : wall.x + wall.width + route.radius;
+    }
+    return cap(end, route.minX, route.maxX, from);
+  }
+  function toggleSkiff(s) {
+    const h = ensure(s), v = h.skiff, route = layout(s).skiff, p = s.player;
+    if (!v || !route || !playing(s)) return;
+    if (v.mounted) {
+      if (Math.abs(v.speed) > 70) {s.message = 'Relâcher la direction pour freiner avant de descendre.'; return;}
+      const options = [v.depth, ...route.depths.filter(d => d !== v.depth)]
+        .flatMap(depth => [-v.facing, v.facing].map(direction => ({x: v.x + direction * (route.radius + 20), depth})));
+      const at = options.find(a => a.x >= 30 && a.x <= G.scene(s).width - 30 &&
+        !firstWall(s, a.x, a.x, a.depth, 0));
+      if (!at) {s.message = 'Aucun appui libre pour descendre. Repositionner le skiff.'; return;}
+      v.mounted = false; v.speed = 0;
+      p.x = at.x; p.depth = at.depth; p.z = 0; p.vz = 0;
+      event(s, 'skiff-dismount', 'Skiff laissé à l’arrêt. Le passage se poursuit à pied.', v.x, v.depth);
+      return;
+    }
+    if (p.depth !== v.depth || Math.abs(p.x - v.x) > 130 || p.z > 0 || h.grapple || h.blades.stuck || h.swordTransition) {
+      s.message = 'Approcher le skiff à pied sur son plan, les mains libres.'; return;
+    }
+    v.mounted = true; v.speed = 0; v.facing = p.facing;
+    h.shield = false; h.grapple = null; h.blades.reload = 0; setSword(s, 'folded', true);
+    p.reload = 0; p.x = v.x; p.depth = v.depth; p.z = 0; p.vz = 0;
+    event(s, 'skiff-mount', 'Skiff piloté : avancer, freiner et changer de plan pour contourner les strates.', v.x, v.depth);
+  }
+  function moveSkiff(s, dt, move) {
+    const h = ensure(s), v = h.skiff, route = layout(s).skiff;
+    if (!v?.mounted || !route) return false;
+    const desired = move * 620, acceleration = move ? 780 : 1020;
+    v.speed += cap(desired - v.speed, -acceleration * dt, acceleration * dt, 0);
+    if (Math.abs(v.speed) < .001) v.speed = 0;
+    if (Math.abs(v.speed) > 1) v.facing = Math.sign(v.speed);
+    const intended = v.x + v.speed * dt, end = constrainSkiff(route, v.x, intended, v.depth);
+    if (Math.abs(end - intended) > .001) {
+      if (Math.abs(v.speed) > 1 && Math.abs(end - v.x) > .001) event(s, 'skiff-stop', 'Passage fermé : changer de plan ou descendre.', end, v.depth);
+      v.speed = 0;
+    }
+    v.x = end; s.player.x = v.x; s.player.depth = v.depth; s.player.facing = v.facing;
+    s.player.z = 0; s.player.vz = 0;
+    return true;
+  }
+  const ecologyPhases = ['idle', 'stalk', 'scorpion-windup', 'scorpion-strike', 'feeding',
+    'lizard-stalk', 'lizard-windup', 'lizard-strike', 'complete'];
+  function ecologyActors(s) {return (s.huntKit || initial(s)).ecology.actors;}
+  function ecologyVisible(s, actor) {
+    return actor && Math.abs(actor.x - s.player.x) <= 520 && Math.abs(actor.depth - s.player.depth) <= 1 &&
+      clearLine(s, s.player.x, actor.x, actor.depth, 0);
+  }
+  function observeEcology(s, actor, method) {
+    const e = ensure(s).ecology;
+    if (!actor || actor.alive || !ecologyVisible(s, actor) || e.observed.includes(actor.id)) return;
+    e.observed.push(actor.id); e.observedKills = e.observed.length;
+    event(s, 'ecology-observed', method === 'scan' ? 'Le masque relève les traces de prédation.' : 'Prédation observée depuis le rivage.', actor.x, actor.depth);
+  }
+  function ecologyAction(actor, action) {
+    if (actor.action !== action) {actor.action = action; actor.actionTime = 0;}
+  }
+  function ecologyPhase(e, phase) {e.phase = phase; e.timer = 0;}
+  function stepEcology(s, dt) {
+    const e = ensure(s).ecology, [beetle, scorpion, lizard] = e.actors;
+    if (!beetle || !fighting(s)) return;
+    e.timer += dt;
+    for (const actor of e.actors) actor.actionTime += dt;
+    const seek = (actor, target, speed, distance) => {
+      if (!target.alive || target.depth !== actor.depth || !clearLine(s, actor.x, target.x, actor.depth, 0)) return false;
+      const dx = target.x - actor.x;
+      actor.facing = dx >= 0 ? 1 : -1;
+      if (Math.abs(dx) <= distance) {ecologyAction(actor, 'idle'); return true;}
+      ecologyAction(actor, 'walk');
+      actor.x += Math.sign(dx) * Math.min(Math.abs(dx) - distance, speed * dt);
+      return false;
+    };
+    switch (e.phase) {
+      case 'idle':
+        // The encounter begins when it enters perception; it is not consumed
+        // by the opening dialog or an off-screen timer at the spawn point.
+        if (ecologyVisible(s, beetle)) ecologyPhase(e, 'stalk');
+        break;
+      case 'stalk':
+        ecologyAction(beetle, 'walk'); beetle.x = Math.min(layout(s).ecology.x + 120, beetle.x + 14 * dt);
+        if (Math.abs(scorpion.x - beetle.x) <= 300 && seek(scorpion, beetle, 78, 42)) {
+          ecologyAction(beetle, 'idle'); ecologyAction(scorpion, 'windup'); ecologyPhase(e, 'scorpion-windup');
+        }
+        break;
+      case 'scorpion-windup':
+        if (e.timer >= .65) {ecologyAction(scorpion, 'strike'); ecologyPhase(e, 'scorpion-strike');}
+        break;
+      case 'scorpion-strike':
+        if (e.timer >= .25) {
+          if (beetle.alive && Math.abs(scorpion.x - beetle.x) <= 65 && clearLine(s, scorpion.x, beetle.x, beetle.depth)) {
+            beetle.alive = false; ecologyAction(beetle, 'dead'); e.stage = 1;
+            event(s, 'scorpion-hunts-beetle', null, beetle.x, beetle.depth); observeEcology(s, beetle, 'witness');
+            ecologyAction(scorpion, 'feed'); ecologyPhase(e, 'feeding');
+          } else ecologyPhase(e, 'stalk');
+        }
+        break;
+      case 'feeding':
+        if (e.timer >= 1.2) ecologyPhase(e, 'lizard-stalk');
+        break;
+      case 'lizard-stalk':
+        if (Math.abs(lizard.x - scorpion.x) <= 520 && seek(lizard, scorpion, 115, 64)) {
+          ecologyAction(lizard, 'windup'); ecologyPhase(e, 'lizard-windup');
+        }
+        break;
+      case 'lizard-windup':
+        if (e.timer >= .8) {ecologyAction(lizard, 'strike'); ecologyPhase(e, 'lizard-strike');}
+        break;
+      case 'lizard-strike':
+        if (e.timer >= .3) {
+          if (scorpion.alive && Math.abs(lizard.x - scorpion.x) <= 90 && clearLine(s, lizard.x, scorpion.x, scorpion.depth)) {
+            scorpion.alive = false; ecologyAction(scorpion, 'dead'); e.stage = 2;
+            event(s, 'lizard-hunts-scorpion', null, scorpion.x, scorpion.depth); observeEcology(s, scorpion, 'witness');
+            ecologyAction(lizard, 'feed'); ecologyPhase(e, 'complete');
+          } else ecologyPhase(e, 'lizard-stalk');
+        }
+        break;
+      default: break;
+    }
+    if (s.scene === 'bl_fauna' && e.observedKills === 2 && s.player.x > G.scene(s).width * .55) {
+      s.phase = 'outcome'; s.event = 'food-chain-observed';
+      if (!s.done.includes(s.scene)) s.done.push(s.scene);
+      s.message = G.scene(s).canonOutcome;
+    }
   }
   function firstWall(s, x, end, depth, z = 0) {
     const dir = end >= x ? 1 : -1;
@@ -110,7 +279,7 @@
   function attack(s) {
     if (!capabilities(s).yautja) return base.attack(s);
     const h = ensure(s), p = s.player, id = s.gear[p.selected], w = G.weapon(s);
-    if (!fighting(s) || p.cooldown > 0 || p.reload > 0 || h.grapple || h.blades.stuck || h.shield ||
+    if (!fighting(s) || p.cooldown > 0 || p.reload > 0 || h.grapple || h.blades.stuck || h.shield || h.swordTransition || h.skiff?.mounted ||
         !['melee', 'ranged'].includes(w.kind)) return false;
     if (id === 'plasma_sword' && (h.sword !== 'deployed' || h.energy < 2)) {
       s.message = h.energy < 2 ? 'Énergie insuffisante pour la lame à plasma.' : 'Déplier et activer l’épée avant de frapper.';
@@ -167,7 +336,7 @@
       .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
     if (!target) {s.message = 'Aucun ancrage dégagé à portée sur ce plan.'; return;}
     h.energy -= 12; h.grapple = {anchorId: target.id, x: target.x, depth: target.depth};
-    h.sword = 'folded'; p.z = 0; p.vz = 0;
+    setSword(s, 'folded', true); p.z = 0; p.vz = 0;
     event(s, 'grapple-start', 'Traction vers l’ancrage ; activer de nouveau pour lâcher.', target.x);
   }
   function targets(s) {
@@ -179,18 +348,22 @@
       ...l.stalactites.filter(a => h.crystals.find(c => c.id === a.id)?.phase === 'hanging').map(a => ({...a, kind: 'crystal'})),
       ...h.blades.dropped.map(a => ({...a, kind: 'blade', z: 10}))
     ];
-    if (l.ecology) entries.push({...l.ecology, id: 'food-chain', kind: 'fauna', z: 28});
+    if (l.ecology) entries.push(...h.ecology.actors.map(a => ({id: `fauna-${a.id}`, kind: a.alive ? 'fauna' : 'fauna-trace', x: a.x, depth: a.depth, z: 28})));
+    if (h.skiff) entries.push({id: 'coast-skiff', kind: 'vehicle', x: h.skiff.x, depth: h.skiff.depth, z: 45});
     return entries.filter(a => a.depth === p.depth && Math.abs(a.x - p.x) <= 700 && clearLine(s, p.x, a.x, p.depth, p.z))
       .map(({id, kind, x, depth, z}) => ({id, kind, x, depth, z}));
   }
   function command(s, name) {
     if (!playing(s)) return s;
     const h = ensure(s), p = s.player, c = capabilities(s), l = layout(s);
+    if (name === 'skiff-toggle') {toggleSkiff(s); return s;}
+    if (h.skiff?.mounted && name !== 'scan') {s.message = 'Descendre du skiff avant d’utiliser cet équipement.'; return s;}
     if (name === 'sword-toggle' && c.sword) {
-      if (h.sword === 'deployed') {h.sword = 'folded'; event(s, 'sword-fold', 'Épée repliée à la ceinture.');}
+      if (h.swordTransition) return s;
+      if (h.sword === 'deployed') {setSword(s, 'folded'); event(s, 'sword-fold', 'Replier l’épée vers son attache de hanche.');}
       else if (h.energy >= 4 && !h.grapple && !h.blades.stuck && !h.shield) {
         p.selected = s.gear.indexOf('plasma_sword'); p.reload = 0;
-        h.sword = 'deployed'; event(s, 'sword-deploy', 'Lame à plasma déployée.');
+        setSword(s, 'deployed'); event(s, 'sword-deploy', 'Déploiement de la charnière de l’épée.');
       }
     }
     if (name === 'grapple' && c.tech) grapple(s);
@@ -220,7 +393,7 @@
     }
     if (name === 'shield-toggle' && c.tech) {
       h.shield = !h.shield && h.energy >= 8 && !h.grapple && !h.blades.stuck;
-      if (h.shield) h.sword = 'folded';
+      if (h.shield) setSword(s, 'folded', true);
       event(s, 'shield', h.shield ? 'Bouclier frontal actif ; le dos reste exposé.' : 'Bouclier abaissé.');
     }
     if (name === 'triangle-trap' && c.tech && fighting(s) && h.trapCells > 0 && h.traps.length < 2 && p.cooldown <= 0 && !h.grapple && !h.blades.stuck) {
@@ -233,6 +406,7 @@
     if (name === 'scan' && c.scan && h.energy >= 4) {
       h.energy -= 4; h.scan = {ttl: 4, targets: targets(s)};
       event(s, 'scan', `${h.scan.targets.length} signature(s) identifiée(s) sur ce plan.`);
+      for (const actor of h.ecology.actors) if (actor.depth === p.depth) observeEcology(s, actor, 'scan');
     }
     if (name === 'crystal-strike' && c.cave && fighting(s) && p.cooldown <= 0 && !h.grapple && !h.blades.stuck) {
       const target = l.stalactites.filter(a => a.depth === p.depth && Math.abs(a.x - p.x) <= 500 &&
@@ -265,15 +439,16 @@
     if (name === 'rearm' && c.rearm && l.supply.depth === p.depth && Math.abs(p.x - l.supply.x) <= 120 &&
       !s.enemies.some(e => e.hp > 0 && e.depth === p.depth && Math.abs(e.x - p.x) < 400)) {
       h.blades = {loaded: 2, reserve: 4, reload: 0, stuck: null, dropped: []}; h.trapCells = 2;
-      h.energy = 100; h.shield = false; h.sword = 'folded'; h.grapple = null; h.traps = [];
+      h.energy = 100; h.shield = false; setSword(s, 'folded', true); h.grapple = null; h.traps = [];
       event(s, 'rearm', 'Arsenal réapprovisionné au râtelier.');
     }
     return s;
   }
   const commands = new Set(['sword-toggle', 'grapple', 'blade-strike', 'blade-throw', 'blade-detach',
-    'blade-reload', 'blade-recover', 'shield-toggle', 'triangle-trap', 'scan', 'crystal-strike', 'toy-start', 'toy-parry', 'rearm']);
+    'blade-reload', 'blade-recover', 'shield-toggle', 'triangle-trap', 'scan', 'crystal-strike', 'toy-start', 'toy-parry', 'rearm', 'skiff-toggle']);
   function movePlayer(s, dt, input) {
     const p = s.player, h = ensure(s), move = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    if (moveSkiff(s, dt, move)) return;
     if (move) p.facing = move;
     if (h.blades.stuck) return;
     let end = p.x + move * 245 * dt;
@@ -356,14 +531,7 @@
         }
       }
     }
-    if (l.ecology && h.ecology.stage < 2 && fighting(s)) {
-      h.ecology.timer += dt;
-      const next = h.ecology.timer >= 8 ? 2 : h.ecology.timer >= 4 ? 1 : 0;
-      if (next !== h.ecology.stage) {
-        h.ecology.stage = next;
-        event(s, next === 1 ? 'scorpion-hunts-beetle' : 'lizard-hunts-scorpion', null, l.ecology.x, l.ecology.depth);
-      }
-    }
+    if (l.ecology) stepEcology(s, dt);
     if (h.toy.phase !== 'idle' && fighting(s)) {
       h.toy.timer = Math.max(0, h.toy.timer - dt);
       if (h.toy.timer === 0) {
@@ -378,13 +546,22 @@
     const dt = cap(elapsed, 0, .05), h = ensure(s), c = capabilities(s);
     if (dt === 0) return s;
     if (!c.tech) {h.shield = false; h.grapple = null;}
-    if (!c.sword || s.gear[s.player.selected] !== 'plasma_sword') h.sword = 'folded';
-    if (typeof input.shield === 'boolean' && c.tech) {
+    if (!c.sword) setSword(s, 'folded', true);
+    else if (s.gear[s.player.selected] !== 'plasma_sword' && h.swordTransition?.to === 'deployed') setSword(s, 'folded', true);
+    else if (s.gear[s.player.selected] !== 'plasma_sword') setSword(s, 'folded');
+    if (typeof input.shield === 'boolean' && c.tech && !h.skiff?.mounted) {
       h.shield = input.shield && h.energy >= 8 && !h.grapple && !h.blades.stuck;
-      if (h.shield) h.sword = 'folded';
+      if (h.shield) setSword(s, 'folded', true);
+    }
+    if (h.swordTransition) {
+      h.swordTransition.elapsed = Math.min(h.swordTransition.duration, h.swordTransition.elapsed + dt);
+      if (h.swordTransition.elapsed + 1e-10 >= h.swordTransition.duration) {
+        h.sword = h.swordTransition.to; h.swordTransition = null;
+        event(s, h.sword === 'deployed' ? 'sword-ready' : 'sword-holstered', h.sword === 'deployed' ? 'Épée déployée : lame prête.' : 'Épée repliée à la hanche.');
+      }
     }
     h.energy = cap(h.energy + (h.shield ? -14 : h.sword === 'deployed' ? -2.5 : 6) * dt, 0, 100);
-    if (h.energy <= 0) {h.shield = false; h.sword = 'folded';}
+    if (h.energy <= 0) {h.shield = false; setSword(s, 'folded', true);}
     if (h.blades.reload > 0) {
       h.blades.reload = Math.max(0, h.blades.reload - dt);
       if (!h.blades.reload) {const n = Math.min(2 - h.blades.loaded, h.blades.reserve); h.blades.loaded += n; h.blades.reserve -= n;}
@@ -400,6 +577,54 @@
     if (fighting(s)) {constrainEnemies(s, enemyPositions); blockEnemyGeometry(s); stepWorld(s, dt);}
     return s;
   }
+  function normalizedEcology(s, raw) {
+    const e = initialEcology(s);
+    if (!raw || typeof raw !== 'object' || !e.actors.length) return e;
+    if (raw.schema != null && raw.schema !== 2) throw new Error('Version de la faune Badlands non prise en charge.');
+    if (raw.schema === 2) {
+      e.phase = ecologyPhases.includes(raw.phase) ? raw.phase : 'idle';
+      e.timer = cap(raw.timer, 0, 86400);
+    } else {
+      // Earlier saves stored only a visual stage clock. Keep the attained
+      // scene state without inventing a witnessed event for the new objective.
+      e.phase = raw.timer >= 8 ? 'complete' : raw.timer >= 4 ? 'feeding' : 'idle';
+    }
+    const at = layout(s).ecology, index = ecologyPhases.indexOf(e.phase);
+    e.stage = index >= 8 ? 2 : index >= 4 ? 1 : 0;
+    for (const actor of e.actors) {
+      const old = Array.isArray(raw.actors) ? raw.actors.find(a => a?.id === actor.id) : null;
+      actor.x = cap(old?.x, Math.max(30, at.x - 250), Math.min(G.scene(s).width - 30, at.x + 600), actor.x);
+      actor.facing = old?.facing === 1 ? 1 : old?.facing === -1 ? -1 : actor.facing;
+      actor.alive = actor.id === 'beetle' ? e.stage === 0 : actor.id === 'scorpion' ? e.stage < 2 : true;
+      actor.action = !actor.alive ? 'dead' : 'idle';
+      if (actor.id === 'beetle' && e.phase === 'stalk') actor.action = 'walk';
+      if (actor.id === 'scorpion') {
+        if (e.phase === 'stalk') actor.action = 'walk';
+        else if (e.phase === 'scorpion-windup') actor.action = 'windup';
+        else if (e.phase === 'scorpion-strike') actor.action = 'strike';
+        else if (e.stage === 1) actor.action = 'feed';
+      }
+      if (actor.id === 'lizard') {
+        if (e.phase === 'lizard-stalk') actor.action = 'walk';
+        else if (e.phase === 'lizard-windup') actor.action = 'windup';
+        else if (e.phase === 'lizard-strike') actor.action = 'strike';
+        else if (e.phase === 'complete') actor.action = 'feed';
+      }
+      actor.actionTime = old?.action === actor.action ? cap(old.actionTime, 0, 86400) : 0;
+    }
+    // Keep imported positions inside the same local encounter and within
+    // acquisition range. Corrupt coordinates must not strand the observation.
+    const [beetle, scorpion, lizard] = e.actors;
+    beetle.x = Math.min(at.x + 120, beetle.x);
+    if (scorpion.x < beetle.x || scorpion.x > beetle.x + 280.01)
+      scorpion.x = cap(scorpion.x, beetle.x + 42, beetle.x + 280);
+    if (lizard.x < scorpion.x || lizard.x > scorpion.x + 500.01)
+      lizard.x = cap(lizard.x, scorpion.x + 64, scorpion.x + 500);
+    if (Array.isArray(raw.observed)) e.observed = [...new Set(raw.observed.filter(id =>
+      e.actors.some(a => a.id === id && !a.alive)))].slice(0, 2);
+    e.observedKills = e.observed.length;
+    return e;
+  }
   function normalized(s, raw) {
     const h = initial(s);
     if (!raw || typeof raw !== 'object') return h;
@@ -407,6 +632,14 @@
     const c = capabilities(s), width = G.scene(s).width;
     h.energy = cap(raw.energy, 0, 100, 100);
     h.sword = c.sword && s.gear[s.player.selected] === 'plasma_sword' && raw.sword === 'deployed' && h.energy > 0 ? 'deployed' : 'folded';
+    const transition = raw.swordTransition;
+    if (c.sword && transition && ['folded', 'deployed'].includes(transition.from) &&
+      ['folded', 'deployed'].includes(transition.to) && transition.to !== transition.from &&
+      (transition.to === 'folded' || (h.energy > 0 && s.gear[s.player.selected] === 'plasma_sword'))) {
+      const duration = transition.to === 'deployed' ? .55 : .4;
+      h.sword = transition.from;
+      h.swordTransition = {from: transition.from, to: transition.to, elapsed: cap(transition.elapsed, 0, duration), duration};
+    }
     h.shield = c.tech && raw.shield === true && h.energy >= 8;
     h.blades.loaded = integer(raw.blades?.loaded, 0, 2, 2); h.blades.reserve = integer(raw.blades?.reserve, 0, 4, 4);
     h.blades.reload = cap(raw.blades?.reload, 0, 1.1);
@@ -440,8 +673,21 @@
         crystal.z = v.phase === 'spent' ? 0 : cap(v.z, 0, crystal.z, crystal.z);
       } else crystal.hp = Math.max(1, crystal.hp);
     }
-    h.ecology.timer = cap(raw.ecology?.timer, 0, 8);
-    h.ecology.stage = h.ecology.timer >= 8 ? 2 : h.ecology.timer >= 4 ? 1 : 0;
+    h.ecology = normalizedEcology(s, raw.ecology);
+    if (h.skiff && raw.skiff && typeof raw.skiff === 'object') {
+      if (raw.skiff.schema != null && raw.skiff.schema !== 1) throw new Error('Version du skiff Badlands non prise en charge.');
+      const route = layout(s).skiff, v = h.skiff;
+      v.depth = route.depths.includes(raw.skiff.depth) ? raw.skiff.depth : route.depth;
+      const x = cap(raw.skiff.x, route.minX, route.maxX, route.x);
+      v.x = constrainSkiff(route, x, x, v.depth);
+      v.facing = raw.skiff.facing === -1 ? -1 : 1;
+      v.mounted = raw.skiff.mounted === true && playing(s) && s.player.depth === v.depth && Math.abs(s.player.x - v.x) <= 100;
+      v.speed = v.mounted ? cap(raw.skiff.speed, -620, 620) : 0;
+      if (v.mounted) {
+        s.player.x = v.x; s.player.depth = v.depth; s.player.facing = v.facing; s.player.z = 0; s.player.vz = 0;
+        h.shield = false; h.grapple = null; h.blades.stuck = null;
+      }
+    }
     h.toy.attempts = integer(raw.toy?.attempts, 0, 100000);
     h.toy.successes = integer(raw.toy?.successes, 0, h.toy.attempts);
     if (c.toy && ['windup', 'window', 'recovery'].includes(raw.toy?.phase)) {
@@ -449,7 +695,7 @@
     }
     const maxId = [...ids].reduce((n, id) => Math.max(n, Number(id.split('-')[1]) || 0), 0);
     h.nextId = Math.max(maxId + 1, integer(raw.nextId, 1, 999999999, 1));
-    if (h.shield || h.grapple || h.blades.stuck) h.sword = 'folded';
+    if (h.shield || h.grapple || h.blades.stuck || h.skiff?.mounted) {h.sword = 'folded'; h.swordTransition = null;}
     // Rebuild scan markers after restoring world state: imported saves cannot
     // inject phantom enemies or resurrect an already fallen crystal in the HUD.
     h.scan.ttl = c.scan ? cap(raw.scan?.ttl, 0, 4) : 0;
@@ -464,6 +710,17 @@
     const h = ensure(s);
     if (commands.has(name)) return command(s, name);
     if (name === 'fire') {attack(s); return s;}
+    if (h.skiff?.mounted && playing(s)) {
+      if (name === 'depth') {
+        const route = layout(s).skiff, v = h.skiff, depth = route.depths.find(d => d !== v.depth);
+        if (skiffWall(route, v.x, v.x, depth)) s.message = 'La strate occupe ce plan. Freiner ou la contourner avant de changer de plan.';
+        else {v.depth = depth; s.player.depth = depth; event(s, 'skiff-lane', 'Skiff : changement de plan.', v.x, depth);}
+        return s;
+      }
+      if (['jump', 'cycle', 'reload', 'heal', 'interact'].includes(name)) {
+        s.message = 'Descendre du skiff pour interagir à pied.'; return s;
+      }
+    }
     if (h.blades.stuck && ['depth', 'jump', 'cycle'].includes(name)) {s.message = 'Détacher ou retirer la lame avant de repartir.'; return s;}
     if (name === 'depth' && playing(s)) {
       const depth = (s.player.depth + 1) % 4;
@@ -482,7 +739,10 @@
         fresh.nextId = h.nextId;
       }
       next.huntKit = fresh;
-    } else if (s.gear[s.player.selected] !== 'plasma_sword') h.sword = 'folded';
+    } else if (s.gear[s.player.selected] !== 'plasma_sword') {
+      if (h.swordTransition?.to === 'deployed') setSword(s, 'folded', true);
+      else setSword(s, 'folded');
+    }
     return next;
   };
   G.restore = raw => {
@@ -499,9 +759,10 @@
   function summary(s) {
     const h = s.huntKit || initial(s), c = capabilities(s);
     if (!c.yautja && !c.scan) return '';
-    return `Énergie ${Math.ceil(h.energy)}%${c.sword ? ` · Épée ${h.sword === 'deployed' ? 'active' : 'repliée'}` : ''}` +
+    return `Énergie ${Math.ceil(h.energy)}%${c.sword ? ` · Épée ${h.swordTransition ? 'en mouvement' : h.sword === 'deployed' ? 'active' : 'repliée'}` : ''}` +
       (c.tech ? ` · Lames ${h.blades.loaded}/2 + ${h.blades.reserve}${h.blades.reload ? ' (recharge)' : ''}${h.blades.stuck ? ' (coincée)' : ''} · Pièges ${h.trapCells}` : '') +
-      (h.shield ? ' · Bouclier frontal' : '');
+      (h.shield ? ' · Bouclier frontal' : '') + (h.skiff?.mounted ? ' · Skiff piloté' : '') +
+      (s.scene === 'bl_fauna' ? ` · Prédations relevées ${h.ecology.observedKills}/2` : '');
   }
-  globalThis.BADLANDS_HUNT_KIT = Object.freeze({version: 1, layout, capabilities, targets, summary});
+  globalThis.BADLANDS_HUNT_KIT = Object.freeze({version: 1, layout, capabilities, targets, summary, ecologyActors, swordPose});
 })();
