@@ -8,6 +8,10 @@ on:
       - 'app/game/IslesModeV1.tsx'
       - 'app/game/isles/islesFrameSchedulerV277.ts'
       - 'scripts/qa-isles-continuation-v277.mjs'
+      - 'scripts/qa-isles-multiclient-v272.mjs'
+      - 'scripts/qa-isles-vocal-v272.mjs'
+      - 'scripts/qa-isles-runtime-observer-v272.mjs'
+      - 'scripts/qa-isles-runtime-observer-v277.test.mjs'
       - 'scripts/qa-isles-v273-render-profile-instrument.mjs'
       - 'tests/fixtures/isles-native-assets-v277.json'
       - 'app/game/HuntFieldAudioContextV275.tsx'
@@ -369,7 +373,10 @@ jobs:
           appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + executable + '\nCHROMIUM_EXECUTABLE_PATH=' + executable + '\n');
           NODE
       - name: Verify the native probes remain additive
-        run: node --test scripts/qa-isles-v273-render-profile.test.mjs scripts/qa-isles-three-cost-v274.test.mjs
+        run: >-
+          node --test scripts/qa-isles-v273-render-profile.test.mjs
+          scripts/qa-isles-three-cost-v274.test.mjs
+          scripts/qa-isles-runtime-observer-v277.test.mjs
       - name: Exercise the unchanged voice, pose and biomask freshness gates
         env:
           ISLES_CONTINUATION_REPORT_DIR: ${{ runner.temp }}/isles-v277-${{ matrix.scenario }}

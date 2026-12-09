@@ -48,6 +48,7 @@ const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete pr
   arrangements:['Two explicit distinct equipped campaign fixtures exist before joining; no outcomes or equipment grants are injected during play.',
     'Realtime actors are placed near the same dry spawn for deterministic mutual visibility. All move, mask, voice, flash, cloak, vision and leap outcomes use public input and production reducers.',
     'The native remote-roar image is captured after the temporal overlap assertion; it is not an atomic image of that assertion.',
+    'Two-client voice overlap is armed before public vocal input and latched only after a completed native render with actual local and remote playback. Start bounds require positively observed playback, never audio positions that include catch-up offsets; later readback is recorded separately.',
     'Pulse observation latches telemetry after a completed production render without PNG encoding; captures are separate and timed. Every public transient after a capture waits for newly completed production renders.',
     'The relay replays an actual earlier clock packet from the current eldest to verify backwards world-time correction; it never mutates simulation state.'],
   limitations:['Native avatars are depth-tested 2D modular CanvasTextures in the existing Three world.',
@@ -151,13 +152,22 @@ try{
   await key(a,'press','KeyC');check('optical cloak and per-piece spectral response belong to each observer');
   await key(b,'press','KeyO');await a.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.maskWorn===false));
   await shot(a,'10-native-bare-feral',(await peerB()).id);await audioReady(a);await audioReady(b);
+  const voiceWitness='two-client-voices';
+  assert.deepEqual(await Promise.all([[a,'growl','roar'],[b,'roar','growl']].map(([page,localCue,remoteCue])=>page.evaluate(({name,localCue,remoteCue})=>window.__islesRuntimeTraceV272.armVoices(name,localCue,remoteCue),{name:voiceWitness,localCue,remoteCue}))),[true,true]);
   await key(b,'press','Backslash');await voiceActive(a,'roar');
   const aVoice=await state(a);assert.notEqual(aVoice.face.cue,'roar');assert.equal(aVoice.audio.active,1);
   check('a public roar from a complete client plays remotely and drives its native face',{audio:aVoice.audio});
-  await key(a,'press','Quote');await voiceActive(b,'growl');
-  const both=await Promise.all(pages.map(state));assert.equal(both[0].face.cue,'growl');assert.equal(both[1].face.cue,'roar');
+  await key(a,'press','Quote');
+  await Promise.all(pages.map(page=>page.waitForFunction(name=>window.__islesRuntimeTraceV272.observedVoices().includes(name),voiceWitness)));
+  const voiceReadbacks=await Promise.all(pages.map(page=>page.evaluate(name=>({readbackEpochMs:performance.timeOrigin+performance.now(),observation:window.__islesRuntimeTraceV272.voiceObservations().find(item=>item.name===name)}),voiceWitness)));
+  const voiceObservations=voiceReadbacks.map(item=>item.observation),both=voiceObservations.map(item=>item.state);
+  const overlap={fromEpochMs:Math.max(...voiceObservations.map(item=>item.playbackSpan.fromEpochMs)),throughEpochMs:Math.min(...voiceObservations.map(item=>item.playbackSpan.throughEpochMs))};
+  report.simultaneousVoices={readbacks:voiceReadbacks,overlap};
+  assert.equal(both[0].face.cue,'growl');assert.equal(both[1].face.cue,'roar');
   assert.ok(both.every(s=>s.face.audioAge!==null&&s.audio.active===1));
-  check('simultaneous two-client voices preserve independent local and remote playback',{voices:both.map(s=>({local:s.face,remote:s.audio}))});
+  for(const [sender,receiver]of [[0,1],[1,0]])for(const field of ['from','session','revision','sequence','cue'])assert.equal(voiceObservations[sender].localVoice[field],voiceObservations[receiver].remoteVoice[field]);
+  assert.ok(overlap.throughEpochMs>overlap.fromEpochMs,'all four real audio receipts must share a past playback interval');
+  check('simultaneous two-client voices preserve independent local and remote playback',{voices:both.map(s=>({local:s.face,remote:s.audio})),overlapMs:overlap.throughEpochMs-overlap.fromEpochMs});
   await shot(a,'11-native-remote-roar',(await peerB()).id);
   await focus(a);await key(a,'down','KeyB');
   await a.waitForFunction(()=>window.__islesV1.leap().phase==='aim'&&window.__islesV1.leap().charge>.7);

@@ -36,6 +36,8 @@ La première qualification CI sur `8e239752` confirme la compilation complète e
 
 Les tests extrayant les callbacks de reprise et de perte de focus sont également raccordés au vrai contrôleur de préécoute et vérifient son arrêt et sa libération. Aucune assertion historique n'est supprimée. Les résultats finaux et l'inventaire officiel correspondant à la tête qualifiée sont suivis séparément dans `docs/qa/current-integration-20261208/`, sans attribuer les résultats de `8e239752` aux corrections suivantes.
 
+Sur `23eac604`, la recette native mimicry réussit **16/16** : corps admis par le dégât létal natif, ancrage et voix choisie, neutralisation sans remboursement, capteur seul et commandes clavier/manette/tactile. Les **241 ressources ont réellement été servies**, sans absence ni erreur navigateur collectée. Le contrôle Canvas2D des effets d'armes réussit ses **36 comparaisons de pixels**, dans quatre visions et sur cinq types de projectiles ; ce sont des surfaces de calibration, pas une certification artistique de personnage. Les suites de campagne et d'abordage confirment les callbacks de reprise corrigés. Ces rapports et deux captures représentatives sont conservés dans `production/phg-mimicry-arsenal-20261209/v277/native-mimicry-ci-23eac604/`.
+
 ## Limites artistiques
 
 La validation des commandes, de l'audio, des collisions et de la sauvegarde ne certifie pas les illustrations 1:1. Les cinq images PHG V275 gardent leur statut `generated-unvalidated` / `not-certified-1-to-1`. Les références Elder et Wrist Launcher encore partielles sont documentées dans [l'audit V276](phg-art-v276-20261209.md).
