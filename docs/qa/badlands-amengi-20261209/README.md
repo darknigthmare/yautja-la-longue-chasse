@@ -33,6 +33,14 @@ Les 40 contrôles de galerie passent. Les quatre tests du catalogue d’espèces
 
 Le [reçu JSON](delivery.json) conserve les empreintes des fichiers livrés et des principales sources. Les rapports navigateur détaillent les actions réellement effectuées. La recette native utilise de vrais composants et une campagne d’essai ; elle ne prétend pas avoir joué toute la campagne dans GameClient. La victoire complète de la chasse côtière n’a pas été effectuée dans cette recette navigateur.
 
+## Suivi du premier passage de CI
+
+Le premier passage de la PR #296 a révélé un manifeste exclu du checkout partiel, une attente PIT antérieure aux cristaux destructibles, deux contextes de callbacks incomplets, une fixture de couleurs sans l’époque requise et une incompatibilité TypeScript entre un tableau readonly et le contrat de retour mutable. Les corrections fournissent les données requises et conservent les gardes de production.
+
+Après reproduction des échecs, la commande cœur exacte du workflow passe à **253/253 dans un vrai checkout Git sparse isolé**. Les suites compagnons donnent **64/64**, le routage de réserve **13/13**, et les couleurs d’équipement **4/4**. Les **3 tests d’admission chronologique** et les **15 tests PIT** passent aussi ; ils recoupent la commande cœur et ne sont pas additionnés pour gonfler un total. Le fichier TypeScript corrigé ne présente plus de diagnostic de syntaxe ni de sémantique avec TypeScript 5.9.3 et les options du projet ; cela ne constitue pas un contrôle global de l’application dans cet environnement.
+
+Le [point de contrôle des corrections](ci-followup-20261209.json) conserve les chemins, empreintes et résultats avant relance GitHub. Les images, le PDF, le ZIP et la galerie sont inchangés par ces corrections. Les résultats distants ultérieurs se consultent sur la PR.
+
 ## Commandes de reprise
 
 ```sh

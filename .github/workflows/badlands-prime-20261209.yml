@@ -11,6 +11,7 @@ on:
       - 'public/game/badlands-expansion-20261209/**'
       - 'public/game/badlands-continuation-20261209/**'
       - 'public/game/amengi-v1/**'
+      - 'public/game/assets/v15/trophies/manifest.json'
       - 'art-source/predator-badlands/screen-20261209/**'
       - 'art-source/predator-badlands/expansion-20261209/**'
       - 'art-source/predator-badlands/continuation-20261209/**'
@@ -106,6 +107,7 @@ jobs:
             /public/game/badlands-continuation-20261209/
             /public/game/amengi-v1/
             /public/game/companions/actors-v1/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
             /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
             /art-source/predator-badlands/screen-20261209/
             /art-source/predator-badlands/expansion-20261209/

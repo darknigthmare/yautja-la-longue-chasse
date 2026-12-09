@@ -70,5 +70,8 @@ export function createBadlandsNativeHuntV1(): { mission: MissionDefinition; leve
     roster: { waveSpecies: { 'prime-beetles': 'badlands--prime-beetle', 'prime-scorpions': 'badlands--prime-scorpion', 'prime-lizards': 'badlands--prime-lizard' },
       bossSpecies: 'badlands--prime-serpent', speciesLabels: Object.fromEntries(BADLANDS_FAUNA_V1.map(enemy => [enemy.id, enemy.name])) },
   };
-  return { mission, level, encounterRun: 2, errors: validateHuntCustomLevelV1(level, { missionId: mission.id, recoverCount: 0, checkpointCount: 3, waveIds: mission.enemyWaves.map(w => w.id) }) };
+  const errors = validateHuntCustomLevelV1(level, {
+    missionId: mission.id, recoverCount: 0, checkpointCount: 3, waveIds: mission.enemyWaves.map(w => w.id),
+  });
+  return { mission, level, encounterRun: 2, errors: [...errors] };
 }
