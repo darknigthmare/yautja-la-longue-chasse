@@ -126,6 +126,8 @@ jobs:
             /tests/campaign-checkpoint-navigation-v1.test.mjs
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
             /public/game/assets/v14/hunter-kit/manifest.json
             /public/game/assets/v15/trophies/manifest.json
             /public/game/assets/v16/franchise-trophies/manifest.json

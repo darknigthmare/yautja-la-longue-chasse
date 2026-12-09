@@ -97,6 +97,8 @@ jobs:
             /public/game/assets/v17/enemy-trophies/manifest.json
             /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
             /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
       - name: Node 22 and npm cache
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
