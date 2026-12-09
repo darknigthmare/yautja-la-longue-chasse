@@ -553,6 +553,11 @@
       "sha256": "a0f217c3d1ee1ac4fb0fe9627d9474a92d399d352a8bbf506b5501432acd5147"
     },
     {
+      "path": "source-baseline/islesSceneV1.v273.ts.txt",
+      "bytes": 69908,
+      "sha256": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113"
+    },
+    {
       "path": "three-cost-after-v274-cloaked/condition-before.png",
       "bytes": 177920,
       "sha256": "4726ebee543255ae8c878d6d539e330d0ef26be7d3d3df1b4ce7829e887afd0f"
@@ -693,5 +698,5 @@
       "sha256": "f61e03a186f440edd5208d19ff61aee79202731799c08898774674d6a45af963"
     }
   ],
-  "contentSha256": "e0528d1c71e9b0ab5500a67af48e108eaec984282eb5c841772c7e9a3b4c8dd1"
+  "contentSha256": "beed14b23477beae92a41d7393e051ee758436afd3dd5943d167e96baf273ed3"
 }
