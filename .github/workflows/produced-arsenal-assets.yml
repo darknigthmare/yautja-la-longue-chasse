@@ -6,6 +6,7 @@ on:
       - 'app/game/data/producedArsenal.json'
       - 'app/game/data/modularWeaponKits.json'
       - 'production/modular-weapons-20261207/**'
+      - 'production/phg-mimicry-arsenal-20261209/art/**'
       - 'public/assets/modular-weapons/**'
       - 'scripts/build-modular-weapons.mjs'
       - 'tests/modular-weapons.test.mjs'
@@ -67,6 +68,7 @@ on:
       - 'app/game/data/producedArsenal.json'
       - 'app/game/data/modularWeaponKits.json'
       - 'production/modular-weapons-20261207/**'
+      - 'production/phg-mimicry-arsenal-20261209/art/**'
       - 'public/assets/modular-weapons/**'
       - 'scripts/build-modular-weapons.mjs'
       - 'tests/modular-weapons.test.mjs'
@@ -145,6 +147,7 @@ jobs:
             /app/game/data/producedArsenal.json
             /app/game/data/modularWeaponKits.json
             /production/modular-weapons-20261207/
+            /production/phg-mimicry-arsenal-20261209/art/
             /public/assets/modular-weapons/
             /scripts/build-modular-weapons.mjs
             /app/game/data/userHunterVariants.json

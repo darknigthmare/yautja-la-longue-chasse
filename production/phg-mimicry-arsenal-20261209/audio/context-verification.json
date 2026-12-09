@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "scope": "Shared HuntCanvas audio services and captured Congo goal access through GameSession",
+  "provider": "HuntFieldAudioProviderV275",
+  "hook": "useHuntFieldAudioV275",
+  "owner": "GameSession",
+  "services": [
+    "createSceneAudio",
+    "createYautjaVocalAudio",
+    "mimicryCompletedV275"
+  ],
+  "validation": {
+    "tests": 2,
+    "testsPassed": true,
+    "browserTestExecuted": true,
+    "browserTestsSkipped": 0,
+    "zeroEagerFactoryCalls": true,
+    "canonicalCaptureOrder": [
+      "radios-a",
+      "radios-b"
+    ],
+    "equivalentCaptureArraysKeepProviderIdentity": true,
+    "equivalentCaptureArraysMemoConsumerRenders": 1,
+    "sameOwnerFactoriesShared": true,
+    "updatedOwnerBusResolvesThroughStableFactory": true,
+    "nestedProviderIsolation": true,
+    "outsideProviderIsNull": true,
+    "mainGameSessionAstValidated": true,
+    "sourceTreeHosts": [
+      "HuntCanvas",
+      "BadlandsNativeHuntV1",
+      "GameReserveV66",
+      "ReserveHuntFieldV1",
+      "ReserveHuntFieldV2",
+      "SpaceTravelBoardingHandoffV1",
+      "ClanWarPanelV85"
+    ],
+    "targetedContextTypeScriptPassed": true,
+    "eslintPassed": true
+  },
+  "scopeLimits": [
+    "Provider was mounted with real React in Chromium and the actual GameSession host tree was parsed; this does not prove a full gameplay traversal of each nested mode.",
+    "The browser test declares a skip when no Chromium executable is available; local validation executed it with no skip.",
+    "The isolated context module passed TypeScript; a complete GameClient compilation is outside this report.",
+    "This context does not replace the separate The Isles network audio transport."
+  ]
+}

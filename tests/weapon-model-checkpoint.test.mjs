@@ -99,6 +99,7 @@ function bleedingFixture() {
   f.state.player.activeWeaponSlot = 1;
   f.state.player.facing = 1;
   f.state.player.weaponAmmo = [-1, -1];
+  f.state.player.weaponAmmoLimitsV275 = [-1, -1]; // Fixture switches the departure loadout to melee.
   const input = { pressed: new Set(), keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(),
     previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true,
     gamepadDialogActions: [], pointerScreen: null };

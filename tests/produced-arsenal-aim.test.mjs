@@ -83,7 +83,7 @@ const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterF
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
   "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
-  "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
+  "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -173,7 +173,7 @@ function fixture(weaponId, modelId, aiming = true, facing = 1, angle = 0) {
   const state = { elapsed: 0, phase: "target", trophyExtracting: false, trophyExtraction: 0, trophyVictory: null,
     projectiles: [], nextProjectileId: 1, screenShakeEnabled: false, energyWeaponsLocked: false,
     player: { x: 300, y: 350, width: 72, height: 116, grounded: true, climbing: false, velocityX: 0, velocityY: 0,
-      aiming, facing, aimAngle: angle, activeWeaponSlot: 1, weaponAmmo: [-1, m.WEAPON_BY_ID[weaponId].ammo ?? -1],
+      aiming, facing, aimAngle: angle, activeWeaponSlot: 1, weaponAmmo: [-1, m.weaponModelAmmunitionCapacity(weaponId, modelId, m.WEAPON_BY_ID[weaponId].ammo) ?? -1],
       weaponCooldown: 0, weaponChargeSeconds: 0, energy: 100, stamina: 100, maskOn: true,
       melee: m.createHuntMeleeState() } };
   const visual = m.producedArsenalVisualFor(appearance, weaponId);
@@ -970,4 +970,24 @@ test("a calibrated Dek bow launches at its visible arrow point and leaves the hi
   assert.equal(legacy.visual.muzzle, undefined);
   runtime.playerWeapon(legacy.state, { id: "ordinary", honorRules: [] }, legacy.loadout, legacy.inventory, legacy.appearance);
   assert.equal(legacy.state.projectiles[0].velocityY, -15, "the authored legacy launch lift remains unchanged");
+});
+
+
+test("Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle", () => {
+  for (const facing of [-1, 1]) for (const localAngle of [-0.6, 0, 0.45]) {
+    const angle = facing > 0 ? localAngle : Math.PI - localAngle;
+    const f = fixture("whip", "oni-chain-whip-phg", true, facing, angle);
+    assert.equal(f.visual.registration.anchor, "wrist-gauntlet");
+    assert.ok(f.visual.muzzle);
+    runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+    assert.equal(f.state.projectiles.length, 1);
+    const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, angle,
+      runtime.wristCannonAimAngle(f.state), f.appearance);
+    const canvas = canvasRecorder();
+    runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    assert.equal(canvas.draws.length, 1, "the chain housing remains attached to its wrist");
+    pointClose(f.state.projectiles[0], point(canvas.draws[0].matrix, f.visual.muzzle));
+    assert.equal(f.state.projectiles[0].weaponModelId, "oni-chain-whip-phg");
+    assert.equal(f.state.projectiles[0].recovery, "none", "the wrist housing is never thrown or recovered as ammunition");
+  }
 });

@@ -402,7 +402,9 @@ test("an accepted locked technique leaves its target untouched until the active 
     module: compiled,
     exports: compiled.exports,
     equippedWeapon: () => ({ id: "wristblades" }),
-    hunterMeleeWeaponFor,
+    // This isolated legacy-blade harness selects no produced model; full model integration has native V275 coverage.
+    weaponModelMeleeWeaponFor: hunterMeleeWeaponFor,
+    selectedProducedArsenal: () => null,
     effectiveWeaponStats: () => ({}),
     resolveHunterWeaponAttack: () => ({
       staminaCost: 8,
@@ -684,7 +686,9 @@ test("the native hunt routes a successful parry through normal melee collision a
     exports: compiled.exports,
     ACHERON_VACUUM_MISSION: "special",
     equippedWeapon: () => ({ id: "wristblades" }),
-    hunterMeleeWeaponFor,
+    // This isolated legacy-blade harness selects no produced model; full model integration has native V275 coverage.
+    weaponModelMeleeWeaponFor: hunterMeleeWeaponFor,
+    selectedProducedArsenal: () => null,
     effectiveWeaponStats: () => ({}),
     effectiveArmorStats: () => ({ meleeDamageMultiplier: 1 }),
     resolveHunterWeaponAttack: () => ({ ...profile, meleeReachPx: profile.reachPx, staminaCost: 8 }),

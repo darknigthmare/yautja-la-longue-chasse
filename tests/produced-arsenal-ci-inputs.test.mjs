@@ -137,3 +137,20 @@ test("arsenal CI retains the generated support receipt, primary bindings, image 
     assert.deepEqual(uncoveredInputs(inputs, patterns), [], `Support changes omitted from CI trigger ${index + 1}`);
   }
 });
+
+test("arsenal CI retains all five PHG V275 PNGs and their additive production source", () => {
+  const owner = "production/phg-mimicry-arsenal-20261209/art";
+  const payload = JSON.parse(readFileSync(join(root, owner, "compiled-arsenal.json"), "utf8"));
+  assert.equal(payload.assets.length, 5);
+  const inputs = [`${owner}/compiled-arsenal.json`, `${owner}/generation-review.json`,
+    ...payload.assets.map(asset => `public${asset.src}`)];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), []);
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `PHG V275 changes omitted from CI trigger ${index + 1}`);
+  }
+});

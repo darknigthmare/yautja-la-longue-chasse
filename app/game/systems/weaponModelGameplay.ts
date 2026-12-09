@@ -3,6 +3,8 @@ import { cloneHuntScoutV1, isHuntScoutKindV1, isHuntScoutSnapshotV1,
   type HuntScoutKindV1, type HuntScoutStateV1 } from "./huntScoutV1";
 import {
   hunterWeaponImpactControl,
+  hunterWeaponChargeRatio,
+  hunterMeleeWeaponFor,
   resolveHunterWeaponAttack,
   type HunterWeaponBaseStats,
   type ResolvedHunterWeaponAttack,
@@ -23,7 +25,17 @@ export interface WeaponModelGameplay {
   readonly heatPerUse: number;
   readonly coolingPerSecond: number;
   readonly magazineCapacity: number;
+  /** Energy magazines rearm from the weapon battery; kinetic magazines consume carried ammunition. */
+  readonly magazineUsesReserve: boolean;
   readonly reloadSeconds: number;
+  readonly canCharge: boolean;
+  readonly requiresGrounded: boolean;
+  /** A model can add a ranged primary without changing every weapon in its family. */
+  readonly rangedPrimary: boolean;
+  readonly thrownAmmoCapacity: number | null;
+  readonly reserveAmmoCapacity: number | null;
+  readonly projectileGravityPx: number;
+  readonly projectileGuidanceTurnRate: number;
   readonly deploySeconds: number;
   readonly burstCount: number;
   readonly burstIntervalSeconds: number;
@@ -77,6 +89,9 @@ const MODEL_TUNING: Readonly<Record<string, Tuning & { weaponId: WeaponId }>> = 
   "stone-heart-wrist-blades": { weaponId: "wristblades", damageMultiplier: 1.18, reachMultiplier: 1.2, cooldownMultiplier: 1.26 },
   "lasershot-cyber-claw": { weaponId: "wristblades", reachMultiplier: 0.85, damageMultiplier: 1.12, maxTargetHits: 1 },
   "wolf-chain-whip-avpr": { weaponId: "whip", reachMultiplier: 1.15, restrainSeconds: 0.55, pullSpeedPx: 130 },
+  "oni-chain-whip-phg": { weaponId: "whip", mechanism: "tether", rangedPrimary: true,
+    damageMultiplier: 0.48, cooldownMultiplier: 1.3, maxTargetHits: 1, restrainSeconds: 0.7, pullSpeedPx: 760,
+    gameplayNote: "Fouet-chaîne d’Oni : frappe à distance qui attire une cible et l’étourdit, avec récupération exposée. Ne remplace pas le fouet de Wolf. Portée, vitesse, dégâts et résistance des boss sont adaptés à La Longue Chasse." },
   "city-combistick": { weaponId: "combistick",
     gameplayNote: "Combistick City : deux états visuels, compact et étendu, pour une seule arme. Mêlée, lancer consommant l’exemplaire porté et récupération physique ; sans exemplaire, les lames prennent le relais en mêlée. Les deux vues conservent leurs pièces visibles sans attester une géométrie interne cachée. Statistiques historiques du jeu conservées." },
   "feral-combistick": { weaponId: "combistick",
@@ -90,6 +105,9 @@ const MODEL_TUNING: Readonly<Record<string, Tuning & { weaponId: WeaponId }>> = 
     gameplayNote: "Saisie et traction : adaptation de jeu du tentacule articulé de la figurine." },
   "feral-spear-gun-neca": { weaponId: "spear-gun", magazineCapacity: 3, reloadSeconds: 1.25,
     gameplayNote: "Lance-lances Feral : un projectile et une charge de réserve consommée par tir, récupération du projectile et réarmement réel depuis la réserve restante. Le profil historique conserve trois tirs abstraits avant 1,25 seconde de réarmement ; les trois canaux visibles ne prouvent ni trois commandes de tir indépendantes, ni une salve simultanée, ni un chargeur amovible. Valeurs et fonctionnement adaptés au jeu." },
+  "feral-crossbolt-gun-phg": { weaponId: "spear-gun", magazineCapacity: 3, reloadSeconds: 1.25,
+    projectileSpeedMultiplier: 1.18, projectileGuidanceTurnRate: 3.8, maxTargetHits: 3,
+    gameplayNote: "Crossbolt PHG : carreau guidé rapide pouvant traverser plusieurs cibles. Le guidage exige un point de visée autorisé par le monde ; sans ce point, le carreau continue droit. Réserve, récupération et nombre de cibles sont des adaptations du jeu, distinctes du profil figurine Feral." },
   "scarface-spear-gun": { weaponId: "spear-gun", magazineCapacity: 1, reloadSeconds: 0.65, maxTargetHits: 2 },
   "emissary-neca-rifle": { weaponId: "rifle", magazineCapacity: 8, reloadSeconds: 1.5 },
   "fugitive-lab-rifle-neca": { weaponId: "rifle", magazineCapacity: 6, reloadSeconds: 1.3 },
@@ -111,14 +129,22 @@ const MODEL_TUNING: Readonly<Record<string, Tuning & { weaponId: WeaponId }>> = 
     gameplayNote: "Canon de poignet Assassin : un projectile énergétique par activation, tir direct sans charge maintenue, chauffe puis refroidissement de la famille canon de poignet. Le tir part de la bouche calibrée et suit la visée de l’avant-bras ; les occupations incompatibles bloquent l’activation. Trois surfaces natives fixes conservent le montage et le brassard, sans course de charnière ou mécanisme caché déduit de leur découpe. Statistiques historiques de La Longue Chasse conservées." },
   "snake-double-bladed-scythe-neca": { weaponId: "heavy-melee", reachMultiplier: 1.1, maxTargetHits: 4 },
   "father-yautja-sword-phg": { weaponId: "sword", damageMultiplier: 1.18, energyMultiplier: 1,
-    heatPerUse: 12, coolingPerSecond: 14, gameplayNote: "Tranchant énergétique ; chauffe à chaque coup. Équilibrage propre au jeu." },
-  "exalted-dual-swords-phg": { weaponId: "sword", damageMultiplier: 0.88, cooldownMultiplier: 0.76, maxTargetHits: 2 },
+    heatPerUse: 12, coolingPerSecond: 14, gameplayNote: "Tranchant chauffé au plasma ; chauffe de l’arme et brûlure sur contact de lame, sans brûlure sur une projection. Durée et dégâts adaptés au jeu." },
+  "exalted-dual-swords-phg": { weaponId: "sword", damageMultiplier: 0.88, cooldownMultiplier: 0.76, maxTargetHits: 3,
+    gameplayNote: "Doubles épées d’Exalted : coupes multiples et secondaire croisé avec fente, brise-garde et récupération prolongée. La trajectoire reste soumise aux collisions ; valeurs adaptées au jeu." },
+  "alpha-sickle-phg": { weaponId: "sword", damageMultiplier: 1.08, reachMultiplier: 0.94,
+    cooldownMultiplier: 0.93, maxTargetHits: 1,
+    gameplayNote: "Faucille Alpha PHG : trois coupes rapprochées dont la dernière est plus engagée. Aucun pouvoir de traction, de lancer ou de saignement inventé pour sa forme recourbée ; valeurs adaptées au jeu." },
+  "elder-sword-phg": { weaponId: "sword", damageMultiplier: 1.06, cooldownMultiplier: 1.02, maxTargetHits: 2,
+    gameplayNote: "Elder Sword PHG : séquence de lame propre, sans chauffe plasma ni saignement emprunté au katana. Les valeurs sont adaptées au jeu." },
   "golden-angel-sword": { weaponId: "sword",
     gameplayNote: "Épée Golden Angel à lame fixe visible, avec fourreau conservé comme accessoire du même modèle. Combo, coup lourd, aérien et parade de la famille épée, sans rétraction, transformation, chauffe ou mécanisme caché déduit du découpage. Statistiques historiques du jeu conservées." },
   "armored-lost-sword-neca": { weaponId: "sword", damageMultiplier: 1.08, reachMultiplier: 1.1,
     cooldownMultiplier: 1.12, maxTargetHits: 2,
     gameplayNote: "Épée Armored Lost à lame fixe : allonge et impact accrus contre récupération plus lente. Le bord rouge reste une couleur de référence, sans plasma, chauffe ni saignement spécial. Coefficients adaptés à La Longue Chasse." },
-  "gladiator-trident-phg": { weaponId: "polearm", reachMultiplier: 1.16, maxTargetHits: 1, cooldownMultiplier: 1.1 },
+  "gladiator-trident-phg": { weaponId: "polearm", mechanism: "projectile", rangedPrimary: true,
+    reachMultiplier: 1.16, maxTargetHits: 1, cooldownMultiplier: 1.1, thrownAmmoCapacity: 1,
+    gameplayNote: "Trident Gladiator : mêlée ou lancer de l’unique arme portée, puis récupération physique. Sans exemplaire porté, la mêlée utilise les lames. Les autres armes d’hast restent non lançables ; valeurs adaptées au jeu." },
   "renegade-battle-blade-neca": { weaponId: "polearm", reachMultiplier: 1.1, cooldownMultiplier: 1.08, maxTargetHits: 2,
     gameplayNote: "Arme d’hast Renegade à deux extrémités fixes : balayage de deux cibles au maximum, allonge accrue et récupération plus longue. Un contact par cible et par coup, sans double dégât artificiel, lancer ni déploiement télescopique. Équilibrage propre au jeu." },
   "cleopatra-ancient-disc-phg": { weaponId: "smart-disc",
@@ -134,9 +160,21 @@ const MODEL_TUNING: Readonly<Record<string, Tuning & { weaponId: WeaponId }>> = 
     damageMultiplier: 1.04, cooldownMultiplier: 0.94,
     bleeding: { damagePerPulse: 3, intervalSeconds: 1, durationSeconds: 4, maxStacks: 3 },
     gameplayNote: "Lame rétractable et saignement temporaire après contact de lame : 3 dégâts par seconde et par entaille, 4 secondes, 3 entailles maximum. Un contact renouvelle la durée sans retarder la prochaine impulsion ; les projections n’appliquent pas l’effet. Valeurs adaptées à La Longue Chasse." },
-  "anubis-eye-of-ra-phg": { weaponId: "energy-rifle", damageMultiplier: 1.2, cooldownMultiplier: 1.35,
-    projectileSpeedMultiplier: 1.24, energyMultiplier: 1.15, heatPerUse: 28,
-    gameplayNote: "Tir unique concentré, projectile plus rapide, cadence réduite ; valeurs d’équilibrage propres au jeu." },
+  "handheld-plasma-caster-phg": { weaponId: "energy-rifle", mechanism: "magazine", canCharge: false,
+    magazineCapacity: 6, magazineUsesReserve: false, reloadSeconds: 1.4,
+    damageMultiplier: 0.82, cooldownMultiplier: 0.72, energyMultiplier: 0.65,
+    heatPerUse: 0, coolingPerSecond: 0, projectileGravityPx: 180,
+    gameplayNote: "Canon plasma portatif PHG : tirs immédiats, courbe de projectile et chargeur énergétique de six tirs avant réarmement. Chaque tir consomme l’énergie disponible ; changer d’arme ne recharge rien. Capacité, courbe et délai adaptés au jeu." },
+  "anubis-eye-of-ra-phg": { weaponId: "energy-rifle", mechanism: "magazine", canCharge: false,
+    magazineCapacity: 3, magazineUsesReserve: false, reloadSeconds: 1.65,
+    damageMultiplier: 1.2, cooldownMultiplier: 1.35,
+    projectileSpeedMultiplier: 1.24, energyMultiplier: 1.15, heatPerUse: 0, coolingPerSecond: 0,
+    projectileGravityPx: 35,
+    gameplayNote: "Œil de Râ : chargeur énergétique plus petit, projectile plus rapide et moins courbe, cadence plus lente que le canon plasma portatif. Tir immédiat sans charge maintenue ; valeurs d’équilibrage propres au jeu." },
+  "city-wrist-launcher-phg": { weaponId: "wrist-cannon", mechanism: "projectile", canCharge: false,
+    reserveAmmoCapacity: 10, damageMultiplier: 0.65, cooldownMultiplier: 0.9, energyMultiplier: 0,
+    heatPerUse: 0, coolingPerSecond: 0, projectileGravityPx: 95,
+    gameplayNote: "Lanceur thermique de poignet PHG : dix projectiles consommables, impact et brûlure temporaire. Pas de recharge par changement d’arme, ni de charge plasma. Quantité, durée et dégâts sont adaptés au jeu." },
   "jungle-wrist-gauntlet": { weaponId: "wrist-gauntlet", mechanism: "targeting",
     gameplayNote: "Repérage ciblé sans dégâts : adaptation de jeu du calculateur de poignet, pas un pouvoir canonique certifié." },
   "city-wrist-gauntlet": { weaponId: "wrist-gauntlet", mechanism: "targeting", cooldownMultiplier: 0.9,
@@ -144,7 +182,7 @@ const MODEL_TUNING: Readonly<Record<string, Tuning & { weaponId: WeaponId }>> = 
   "feral-gauntlet-neca": { weaponId: "wrist-gauntlet", mechanism: "targeting", reachMultiplier: 0.8,
     energyMultiplier: 0.85, cooldownMultiplier: 1.2, maxTargetHits: 2,
     gameplayNote: "Repérage de proximité des deux cibles visibles les plus proches dans le cône : portée réduite, coût énergétique réduit et récupération plus longue. Aucun dégât, projectile, contrôle, bouclier ou détonation. Cette action et ses valeurs sont des choix de La Longue Chasse ; l’identité de l’accessoire ne prouve pas une capacité canonique de détonateur ou de bouclier." },
-  "jotun-shock-gauntlet-phg": { weaponId: "wrist-gauntlet", mechanism: "sonic", pushSpeedPx: 580,
+  "jotun-shock-gauntlet-phg": { weaponId: "wrist-gauntlet", mechanism: "sonic", pushSpeedPx: 580, requiresGrounded: true,
     restrainSeconds: 0.65, heatPerUse: 30, coolingPerSecond: 20,
     gameplayNote: "Cône sonique, interruption et recul ; les boss résistent à une partie du déplacement." },
   "feral-wrist-shield": { weaponId: "wrist-shield", mechanism: "shield" },
@@ -191,7 +229,10 @@ export function resolveWeaponModelGameplay(weaponId: WeaponId, modelId?: string 
     mechanism, damageMultiplier: 1, cooldownMultiplier: 1, reachMultiplier: 1, energyMultiplier: 1, projectileSpeedMultiplier: 1,
     heatPerUse: energy ? 22 : 0, coolingPerSecond: energy ? 18 : 0,
     magazineCapacity: weaponId === "rifle" ? 6 : weaponId === "spear-gun" ? 1 : 0,
+    magazineUsesReserve: true,
     reloadSeconds: weaponId === "rifle" ? 1.6 : weaponId === "spear-gun" ? 0.9 : 0,
+    canCharge: hunterWeaponChargeRatio(weaponId, 10) > 0, requiresGrounded: false, rangedPrimary: false,
+    thrownAmmoCapacity: null, reserveAmmoCapacity: null, projectileGravityPx: 0, projectileGuidanceTurnRate: 0,
     deploySeconds: weaponId === "wristblades" ? 0.14 : weaponId === "combistick" ? 0.22 : 0,
     burstCount: 1, burstIntervalSeconds: 0, ...control, pushSpeedPx: 0, maxTargetHits: null, bleeding: null,
     gameplayNote: "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
@@ -203,17 +244,38 @@ export function resolveWeaponModelGameplay(weaponId: WeaponId, modelId?: string 
     : profile.mechanism === "sonic" ? ["cône sonique", "recul", "interruption", "surchauffe"]
       : profile.mechanism === "shield" ? ["déployer", "garde frontale", "absorption contre énergie", "surcharge", "repli automatique"]
         : profile.mechanism === "stabilizer" ? ["stabiliser", "acquisition accélérée", "réduction du recul", "expiration"]
-          : melee ? ["combo de trois coups", "lourd", "aérien", "parade", ...(weaponId === "wristblades" ? ["riposte"] : []), "projection", "exécution"]
+          : melee ? ["combo de trois coups", "lourd", "aérien", "parade", ...(weaponId === "wristblades" ? ["riposte"] : []), "projection", "exécution",
+            ...(profile.thrownAmmoCapacity ? ["lancer", "récupération"] : []),
+            ...(profile.rangedPrimary && profile.mechanism === "tether" ? ["saisir à distance", "traction", "étourdissement"] : [])]
             : weaponId === "smart-disc" ? ["lancer", "guidage", "rappel", "récupération"]
               : weaponId === "grappling-hook" ? ["lancer le grappin", "traction après contact", "rappel", "récupération"]
                 : weaponId === "combistick" ? ["combo de trois coups", "lourd", "aérien", "parade", "projection", "exécution", "lancer", "récupération"]
-              : magazine ? ["tir", "chargeur", "rechargement", "interruption du rechargement",
-                ...(weaponId === "spear-gun" ? ["récupération"] : [])]
-                : energy ? ["tir", ...(weaponId !== "wrist-cannon" ? ["charge"] : []), "surchauffe", "ventilation"]
+              : profile.magazineCapacity > 0 ? ["tir", "chargeur", "rechargement", "interruption du rechargement",
+                ...(weaponId === "spear-gun" ? ["récupération"] : []),
+                ...(profile.projectileGuidanceTurnRate > 0 ? ["guidage sur visée", "pénétration"] : [])]
+                : profile.reserveAmmoCapacity ? ["tir", "munitions limitées", "brûlure temporaire"]
+                : energy ? ["tir", ...(profile.canCharge ? ["charge"] : []), "surchauffe", "ventilation"]
                   : weaponId === "yautja-bow" ? ["visée", "tension", "tir", "récupération"]
                     : ["lancer", "récupération", "mêlée de secours"];
   return Object.freeze({ ...profile, bleeding: profile.bleeding ? Object.freeze({ ...profile.bleeding }) : null,
     actions: Object.freeze(profile.bleeding ? [...actions, "saignement temporaire"] : actions) }) as WeaponModelGameplay;
+}
+
+/** Use this for both the aiming UI and attack resolution; a portative magazine is not a charge cannon. */
+export function weaponModelChargeRatio(weaponId: WeaponId, seconds: number, modelId?: string | null): number {
+  return resolveWeaponModelGameplay(weaponId, modelId).canCharge ? hunterWeaponChargeRatio(weaponId, seconds) : 0;
+}
+
+/** Model-specific ammunition must be used at mission creation, checkpoint validation and recovery. */
+export function weaponModelAmmunitionCapacity(weaponId: WeaponId, modelId: string | null | undefined,
+  familyAmmo: number | null): number | null {
+  const profile = resolveWeaponModelGameplay(weaponId, modelId);
+  return profile.thrownAmmoCapacity ?? profile.reserveAmmoCapacity ?? familyAmmo;
+}
+
+export function weaponModelMeleeWeaponFor(activeId: WeaponId, availableAmmo: number, modelId?: string | null): WeaponId {
+  if (resolveWeaponModelGameplay(activeId, modelId).thrownAmmoCapacity !== null && availableAmmo <= 0) return "wristblades";
+  return hunterMeleeWeaponFor(activeId, availableAmmo);
 }
 
 /** Owned by the struck enemy, so changing weapons does not erase an inflicted wound. */
@@ -269,8 +331,17 @@ export function tickWeaponBleed(raw: unknown, deltaSeconds: number): {
 
 export function resolveWeaponModelAttack(weaponId: WeaponId, base: HunterWeaponBaseStats, chargeSeconds = 0,
   modelId?: string | null): ResolvedHunterWeaponAttack {
-  const attack = resolveHunterWeaponAttack(weaponId, base, chargeSeconds);
   const p = resolveWeaponModelGameplay(weaponId, modelId);
+  const attack = resolveHunterWeaponAttack(weaponId, base, p.canCharge ? chargeSeconds : 0);
+  if (p.thrownAmmoCapacity !== null) {
+    attack.family = "thrown"; attack.recovery = "pickup"; attack.ammoCost = 1;
+    attack.rangePx = 920; attack.projectileSpeedPx = 1040; attack.projectileRadius = 8;
+  }
+  if (p.reserveAmmoCapacity !== null) attack.ammoCost = 1;
+  if (p.rangedPrimary && p.mechanism === "tether") {
+    attack.family = "tether"; attack.recovery = "none"; attack.rangePx = 720;
+    attack.projectileSpeedPx = 1160; attack.projectileRadius = 7; attack.ammoCost = 0;
+  }
   return { ...attack, damage: stable(attack.damage * p.damageMultiplier),
     cooldownSeconds: stable(attack.cooldownSeconds * p.cooldownMultiplier),
     meleeReachPx: stable(attack.meleeReachPx * p.reachMultiplier),
@@ -278,6 +349,36 @@ export function resolveWeaponModelAttack(weaponId: WeaponId, base: HunterWeaponB
     energyCost: stable(attack.energyCost * p.energyMultiplier),
     projectileSpeedPx: stable(attack.projectileSpeedPx * p.projectileSpeedMultiplier),
     maxTargetHits: p.maxTargetHits ?? attack.maxTargetHits };
+}
+
+export interface WeaponModelProjectileV275 {
+  weaponId?: WeaponId | null;
+  weaponModelId?: string;
+  x: number; y: number; velocityX: number; velocityY: number;
+  hostile?: boolean;
+  spentPickup?: boolean;
+}
+
+/** Only turns towards a point the caller can actually observe. World collision remains the caller's job. */
+export function stepWeaponModelProjectileV275(projectile: WeaponModelProjectileV275, deltaSeconds: number,
+  guidancePoint?: { x: number; y: number } | null): { velocityX: number; velocityY: number } {
+  const original = { velocityX: finite(projectile.velocityX), velocityY: finite(projectile.velocityY) };
+  const delta = nonnegative(deltaSeconds);
+  if (!projectile.weaponId || projectile.hostile || projectile.spentPickup || delta <= 0) return original;
+  const profile = resolveWeaponModelGameplay(projectile.weaponId, projectile.weaponModelId);
+  let { velocityX, velocityY } = original;
+  const speed = Math.hypot(velocityX, velocityY);
+  if (profile.projectileGuidanceTurnRate > 0 && guidancePoint && speed > 0 &&
+    [guidancePoint.x, guidancePoint.y, projectile.x, projectile.y].every(Number.isFinite)) {
+    const dx = guidancePoint.x - projectile.x, dy = guidancePoint.y - projectile.y;
+    if (Math.hypot(dx, dy) > 2) {
+      const current = Math.atan2(velocityY, velocityX), desired = Math.atan2(dy, dx);
+      const error = Math.atan2(Math.sin(desired - current), Math.cos(desired - current));
+      const turn = Math.max(-profile.projectileGuidanceTurnRate * delta, Math.min(profile.projectileGuidanceTurnRate * delta, error));
+      velocityX = Math.cos(current + turn) * speed; velocityY = Math.sin(current + turn) * speed;
+    }
+  }
+  return { velocityX: stable(velocityX), velocityY: stable(velocityY + profile.projectileGravityPx * delta) };
 }
 
 export interface WeaponMechanismState {
@@ -334,7 +435,7 @@ export function isWeaponMechanicsSnapshot(raw: unknown): raw is WeaponMechanicsS
     if ((MODEL_TUNING[key] && MODEL_TUNING[key].weaponId !== state.weaponId) ||
       (state.magazineRemaining as number) > profile.magazineCapacity ||
       (state.reloadRemainingSeconds as number) > profile.reloadSeconds ||
-      profile.heatPerUse === 0 && ((state.heat as number) > 0 || state.overheated)) return false;
+      profile.heatPerUse === 0 && profile.magazineUsesReserve && ((state.heat as number) > 0 || state.overheated)) return false;
   }
   if ((raw.shieldRemainingSeconds as number) > 0 && (raw.shieldModelId === null ||
     (raw.models[raw.shieldModelId as string] as WeaponMechanismState | undefined)?.weaponId !== "wrist-shield")) return false;
@@ -354,7 +455,12 @@ export function normalizeWeaponMechanics(raw: unknown): WeaponMechanicsState {
     dronePulseRemainingSeconds: raw.dronePulseRemainingSeconds ?? 0,
     ...(raw.scoutsV1 ? { scoutsV1: Object.fromEntries(Object.entries(raw.scoutsV1)
       .map(([kind, scout]) => [kind, cloneHuntScoutV1(scout!)])) } : {}),
-    models: Object.fromEntries(Object.entries(raw.models).map(([id, value]) => [id, { ...value }])) };
+    models: Object.fromEntries(Object.entries(raw.models).map(([id, value]) => {
+      const profile = resolveWeaponModelGameplay(value.weaponId, id);
+      // Earlier checkpoints used heat for PHG portable casters. Preserve the hunt
+      // and the empty magazine, but retire that superseded heat instead of rejecting the whole checkpoint.
+      return [id, { ...value, ...(profile.magazineUsesReserve ? {} : { heat: 0, overheated: false }) }];
+    })) };
 }
 
 /** Pausing cancels in-progress magazine swaps; ending the hunt also recalls temporary equipment. */
@@ -371,7 +477,8 @@ export function interruptWeaponMechanics(raw: unknown, endHunt = false): WeaponM
 
 function initialMechanism(profile: WeaponModelGameplay, totalAmmo: number): WeaponMechanismState {
   return { weaponId: profile.weaponId, modelId: profile.modelId, heat: 0, overheated: false,
-    magazineRemaining: Math.min(profile.magazineCapacity, Math.floor(nonnegative(totalAmmo))),
+    magazineRemaining: profile.magazineUsesReserve
+      ? Math.min(profile.magazineCapacity, Math.floor(nonnegative(totalAmmo))) : profile.magazineCapacity,
     reloadRemainingSeconds: 0, deployment: 1 };
 }
 
@@ -398,8 +505,9 @@ export function tickWeaponMechanics(raw: unknown, deltaSeconds: number, totalAmm
     if (model.reloadRemainingSeconds > 0) {
       model.reloadRemainingSeconds = stable(Math.max(0, model.reloadRemainingSeconds - delta));
       if (model.reloadRemainingSeconds === 0) {
-        model.magazineRemaining = Math.min(profile.magazineCapacity,
-          Math.floor(nonnegative(totalAmmoByModel[model.modelId])));
+        model.magazineRemaining = profile.magazineUsesReserve
+          ? Math.min(profile.magazineCapacity, Math.floor(nonnegative(totalAmmoByModel[model.modelId])))
+          : profile.magazineCapacity;
       }
     }
     const deployed = state.activeModelId === model.modelId;
@@ -418,11 +526,12 @@ export function tickWeaponMechanics(raw: unknown, deltaSeconds: number, totalAmm
 export interface WeaponMechanismRequest {
   state: WeaponMechanicsState;
   accepted: boolean;
-  reason: "ready" | "overheated" | "reloading" | "reload-started" | "empty" | "deploying";
+  reason: "ready" | "overheated" | "reloading" | "reload-started" | "empty" | "deploying" | "grounded-required";
 }
 
 export function weaponMechanismMessage(reason: WeaponMechanismRequest["reason"]): string {
   return reason === "overheated" ? "Arme en surchauffe : attends la ventilation."
+    : reason === "grounded-required" ? "Le gantelet sonique exige un appui au sol."
     : reason === "reload-started" ? "Rechargement engagé. Changer d’arme l’interrompt."
       : reason === "reloading" ? "Rechargement en cours."
         : reason === "deploying" ? "Arme en cours de déploiement." : "Munitions épuisées.";
@@ -433,14 +542,19 @@ export function weaponMeleeDeploymentSeconds(raw: unknown, profile: WeaponModelG
 }
 /** Called only after target-independent costs/cooldowns have passed; it never creates ammunition. */
 export function requestWeaponMechanismFire(raw: unknown, profile: WeaponModelGameplay, totalAmmo: number, chargeRatio = 0,
-  deployDuringMeleeStartup = false): WeaponMechanismRequest {
+  deployDuringMeleeStartup = false, context: { grounded?: boolean } = {}): WeaponMechanismRequest {
+  if (profile.requiresGrounded && context.grounded === false) {
+    return { state: normalizeWeaponMechanics(raw), accepted: false, reason: "grounded-required" };
+  }
   const state = selectWeaponMechanism(raw, profile, totalAmmo);
   const model = state.models[profile.modelId];
   if (!deployDuringMeleeStartup && profile.deploySeconds > 0 && model.deployment < 1) return { state, accepted: false, reason: "deploying" };
   if (model.reloadRemainingSeconds > 0) return { state, accepted: false, reason: "reloading" };
   if (profile.magazineCapacity > 0) {
-    if (totalAmmo <= 0) return { state, accepted: false, reason: "empty" };
-    model.magazineRemaining = Math.min(model.magazineRemaining, Math.floor(nonnegative(totalAmmo)));
+    if (profile.magazineUsesReserve) {
+      if (totalAmmo <= 0) return { state, accepted: false, reason: "empty" };
+      model.magazineRemaining = Math.min(model.magazineRemaining, Math.floor(nonnegative(totalAmmo)));
+    }
     if (model.magazineRemaining <= 0) {
       model.reloadRemainingSeconds = profile.reloadSeconds;
       return { state, accepted: false, reason: "reload-started" };

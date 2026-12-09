@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "a14a53ebee6ac1c8c134dfa59c1aae146ef6c06c44f7604bde43aa56bb640163",
+  "version": "c7c87d1198a7d4de689560c5d62559e90ec276bea7c643e18ce29defde6ad3a7",
   "entries": [
     {
       "id": "ui",
@@ -574,6 +574,48 @@
       "category": "sfx",
       "folder": "sfx/yautja-breath-03",
       "sources": [],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mimicry-congo-releve",
+      "category": "sfx",
+      "folder": "sfx/mimicry-congo-releve",
+      "sources": [
+        {
+          "url": "/audio/sfx/mimicry-congo-releve/releve-voix.mp3?v=1d3b871f7b555d61",
+          "mime": "audio/mpeg",
+          "bytes": 34676,
+          "sha256": "1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mimicry-congo-pirogue",
+      "category": "sfx",
+      "folder": "sfx/mimicry-congo-pirogue",
+      "sources": [
+        {
+          "url": "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3?v=1937856c730cc5c9",
+          "mime": "audio/mpeg",
+          "bytes": 28940,
+          "sha256": "1937856c730cc5c9593d201cd06fa0b5bfa1b837a94e2c6cc9bad2557ba83845"
+        }
+      ],
+      "fallback": "procedural"
+    },
+    {
+      "id": "mimicry-congo-guetteur",
+      "category": "sfx",
+      "folder": "sfx/mimicry-congo-guetteur",
+      "sources": [
+        {
+          "url": "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3?v=878882b44f855beb",
+          "mime": "audio/mpeg",
+          "bytes": 29396,
+          "sha256": "878882b44f855beb19314b5fbf128dccac0b6adfbf21eb59725e93cc775d1bb9"
+        }
+      ],
       "fallback": "procedural"
     },
     {

@@ -33,6 +33,7 @@ const bundle = await build({
       stepArsenalFieldGadgetsV1 } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/systems/huntSystems.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
+    export * from "./app/game/systems/phgWeaponBurnV275.ts";
     export * from "./app/game/systems/huntScoutV1.ts";
     export * from "./app/game/systems/fieldGadgetsV1.ts";
     export { buildHuntFieldGadgetContextV1, nearestHuntFieldGadgetTraceV1,
@@ -54,10 +55,11 @@ const names = [
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "huntCloakDisturbance", "disturbCloak",
-  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim",
+  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim",
   "selectWeaponSlot", "wristCannonActionBlocked", "wristCannonAimAngle",
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
+  "fireHuntNetV275", "applyHuntNetCaptureV275", "drawHuntNetMeshV275",
   "nearestActiveEnemy", "trapPositionForEffect", "revealWithinEffect", "activateGearSlot", "updateHuntTraps",
   "nativeFieldGadgetContextV1", "updateFieldGadgetsV1", "huntScoutWorldV1", "selectedHuntScoutKindV1", "issueHuntScoutCommandV1",
   "clearHuntScoutTargetV4", "refreshHuntScoutTargetV4",
@@ -86,6 +88,7 @@ function nativeRuntime(options = {}) {
     announce: (_state, message) => messages.push(message),
     queueSound: (_state, sound) => sounds.push(sound), emitNoise() {},
     recordPlasmaRestraintViolation() {},
+    hitHuntDeviceV275: () => null, // This weapon renderer fixture has no deployed trap; real device collisions have V275 native coverage.
     damageEnemy: (_state, _mission, enemy, damage, kind) => {
       hits.push({ id: enemy.id, damage, kind });
       enemy.health -= damage;
@@ -238,18 +241,20 @@ test("both produced net launchers use the real gear charges, cooldown and prey r
     runtime.activateGearSlot(state, slot);
     assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, id);
     assert.equal(state.arsenal.slots[slot].cooldownRemainingSeconds, stats.cooldownSeconds, id);
-    assert.equal(state.arsenal.activeEffects[0].kind, "restrain", id);
-    assert.equal(state.arsenal.activeEffects[0].targetId, target.id, id);
-    assert.equal(state.traps.length, 1, id);
-    assert.equal(state.traps[0].kind, "netgun", id);
+    assert.equal(state.arsenal.activeEffects.length, 0, id);
+    assert.equal(state.projectiles.length, 1, id);
+    assert.equal(state.projectiles[0].netCaptureV275.durationSeconds, stats.durationSeconds, id);
+    assert.equal(state.traps.length, 0, "a launcher creates a real projectile, not a trap at its target");
+    assert.equal(target.restrainedUntil, 0, "capture requires physical contact after launch");
     runtime.activateGearSlot(state, slot);
     assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, "cooldown prevents a second charge");
-    assert.equal(state.traps.length, 1, "cooldown prevents a second trap");
-    runtime.updateHuntTraps(state, 1 / 60);
+    assert.equal(state.projectiles.length, 1, "cooldown prevents a second net");
+    runtime.updateProjectiles(state, f.mission, 0.4);
     assert.ok(target.restrainedUntil > state.elapsed, id);
     assert.equal(target.velocityX, 0, id);
     assert.equal(other.restrainedUntil, 0, id);
-    assert.equal(target.health, 1000, "this gear immobilizes through the existing trap runtime");
+    assert.equal(target.health, 1000, "the physical net immobilizes without impact damage");
+    assert.equal(state.projectiles.length, 0, "one projectile captures at most one body");
     assert.equal(state.arsenal.activeEffects.length, 0, id);
     assert.equal(state.traps.length, 0, id);
     assert.deepEqual(state.player.weaponAmmo, weaponAmmo, id);
@@ -258,12 +263,13 @@ test("both produced net launchers use the real gear charges, cooldown and prey r
     while (state.arsenal.slots[slot].charges > 0) {
       state.arsenal = m.tickArsenalRuntime(state.arsenal, stats.cooldownSeconds);
       runtime.activateGearSlot(state, slot);
-      runtime.updateHuntTraps(state, 1 / 60);
+      runtime.updateProjectiles(state, f.mission, 0.4);
     }
     state.arsenal = m.tickArsenalRuntime(state.arsenal, stats.cooldownSeconds);
     runtime.activateGearSlot(state, slot);
     assert.equal(state.arsenal.slots[slot].charges, 0, id);
-    assert.equal(state.traps.length, 0, "an exhausted cosmetic model cannot create a free net");
+    assert.equal(state.traps.length, 0);
+    assert.equal(state.projectiles.length, 0, "an exhausted cosmetic model cannot create a free net");
     assert.match(runtime.messages.at(-1), /charges épuisées/, id);
   }
   assert.deepEqual(outcomes[0], outcomes[1], "source model selection does not alter the game's net statistics");
@@ -391,7 +397,7 @@ test("the energy rifle charges, fires beyond the hand, spends its real energy an
   assert.equal(kinetic.state.projectiles[0].recovery, "none");
 });
 
-test("LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime", () => {
+test("LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths", () => {
   for (const [id, weaponId] of [["yautja-bow-phg", "yautja-bow"], ["handheld-plasma-caster-phg", "energy-rifle"]]) {
     for (const facing of [-1, 1]) {
       const runtime = nativeRuntime(), f = fixture(weaponId);
@@ -406,7 +412,7 @@ test("LOT16 PHG bow and handheld caster load their native models, charge, spend 
       const input = { held: new Set(["aim"]), gamepadHeld: new Set(),
         pointerScreen: { x: f.state.player.x + facing * 400, y: f.state.player.y + 40 } };
       runtime.updateAimState(f.state, input, f.loadout, 1.3, f.inventory, appearance);
-      assert.equal(f.state.player.weaponChargeSeconds, 1.3, id);
+      assert.equal(f.state.player.weaponChargeSeconds, weaponId === "yautja-bow" ? 1.3 : 0, id);
       assert.equal(f.state.plasmaLock, null);
       // Use a horizontal lane for the collision check; the separate real
       // DOM/Canvas aim suite exercises arbitrary targets and native muzzles.
@@ -415,7 +421,7 @@ test("LOT16 PHG bow and handheld caster load their native models, charge, spend 
         handAimAngle: f.state.player.aimAngle, aimAngle: f.state.player.aimAngle });
       runtime.drawHunterHandWeapon({}, f.state, f.loadout, bank, frame, appearance);
       assert.ok(runtime.draws.some(draw => draw.image.src === visual.src), id);
-      const attack = m.resolveHunterWeaponAttack(weaponId, m.effectiveWeaponStats(weaponId, 0), 1.3);
+      const attack = m.resolveWeaponModelAttack(weaponId, m.effectiveWeaponStats(weaponId, 0), 1.3, id);
       const initialAmmo = f.state.player.weaponAmmo[1];
       runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
       assert.equal(f.state.projectiles.length, 1, id);
@@ -959,13 +965,15 @@ test("every delivered melee model in the modular batch applies its own identity,
     const appearance = { producedArsenalSelections: { [family]: entry.id } };
     const attack = m.resolveWeaponModelAttack(family, m.effectiveWeaponStats(family, 0), 0, entry.id);
     const profile = m.resolveWeaponModelGameplay(family, entry.id);
+    f.state.player.weaponAmmo[1] = m.weaponModelAmmunitionCapacity(family, entry.id, m.WEAPON_BY_ID[family].ammo) ?? -1;
     f.state.enemies = Array.from({ length: 5 }, (_, index) => prey(`contact-${index}`, 392 + index, 380));
     runtime.playerMelee(f.state, f.mission, f.loadout, f.inventory, appearance);
     assert.equal(f.state.player.melee.profile.modelId, entry.id);
     assert.equal(f.state.player.melee.profile.maxTargetHits, attack.maxTargetHits);
     runtime.updatePlayerMeleeCombat(f.state, f.mission, f.state.player.melee.phaseRemainingSeconds + 0.001);
     assert.equal(runtime.hits.length, Math.min(5, attack.maxTargetHits), entry.id);
-    const expectedDamage = attack.damage * m.effectiveArmorStats(f.loadout.armorId, 0).meleeDamageMultiplier;
+    const firstSwingMultiplier = { "viking-battle-axe-phg": 0.84, "exiled-hook-war-club-phg": 0.9 }[entry.id] ?? 1;
+    const expectedDamage = attack.damage * m.effectiveArmorStats(f.loadout.armorId, 0).meleeDamageMultiplier * firstSwingMultiplier;
     assert.ok(Math.abs(runtime.hits[0].damage - expectedDamage) < 1e-8, entry.id);
     assert.equal(f.state.player.weaponMechanics.models[entry.id].heat, profile.heatPerUse, entry.id);
     if (profile.pullSpeedPx > 0) {
