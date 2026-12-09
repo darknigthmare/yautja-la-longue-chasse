@@ -921,7 +921,10 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const painter=entity.id==="me"?modularPainter:slot.painter;
       if(painter&&slot.modular&&entity.hunterFrame){
         painter.render({...entity.hunterFrame,visionMode:vision,mud:entity.signature?.mud,alive:entity.signature?.alive??entity.alive,deadFor:entity.signature?.deadFor??entity.deadFor});(entity.id==="me"?hunterTexture:slot.texture)!.needsUpdate=true;
-        if(slot.opticsTexture)slot.opticsTexture.needsUpdate=true;
+        // The shader ignores this separate layer while its emission is off.
+        // Upload every positive frame so moving lenses cannot reuse stale texels.
+        const opticsIntensity=painter.maskOpticsIntensity??0;
+        if(slot.opticsTexture&&opticsIntensity>0)slot.opticsTexture.needsUpdate=true;
         slot.frame=entity.hunterFrame;slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);
         setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
         const appearance=entity.hunterKit?.appearance??options.hunter?.appearance;
@@ -932,7 +935,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         cloakUniforms.uIslesCloak.value=effect.cloakAmount;cloakUniforms.uIslesCloakDistortion.value=effect.refractionPx;cloakUniforms.uIslesCloakTime.value=state.seconds;
         cloakUniforms.uIslesCloakStyle.value=["classic-1987","surface-2010","upgrade-2018","feral-2022"].indexOf(profile);cloakUniforms.uIslesCloakEdge.value.set(effect.edgeColor);
         cloakUniforms.uIslesCloakEdgeStrength.value=effect.edgePulse;
-        cloakUniforms.uIslesOpticsEnabled.value=slot.opticsTexture&&(painter.maskOpticsIntensity??0)>0?1:0;
+        cloakUniforms.uIslesOpticsEnabled.value=slot.opticsTexture&&opticsIntensity>0?1:0;
       }
       if(slot.houndSprite){slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);slot.houndSprite.scale.x=(Math.sin(entity.facing-state.yaw)>=0?1:-1)*(slot.houndNativeFacing??1);}
       if (slot.hunter && !slot.modular) {
