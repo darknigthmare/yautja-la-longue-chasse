@@ -5,9 +5,24 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6136,
-  "bytes": 2469934933,
+  "files": 6504,
+  "bytes": 2755235943,
   "entries": [
+    {
+      "path": ".github/workflows/acolyte-wardrobe-v21.yml",
+      "bytes": 6296,
+      "sha256": "b7c8154a15cd097e16f3625e70a260d4b1389166c3eb2ef5e4e45210b1300348"
+    },
+    {
+      "path": ".github/workflows/alien-base-archive-v1.yml",
+      "bytes": 3154,
+      "sha256": "564582ff6e61b4923159a33dbae407e78f23f62a7b1712ef1fdd3f09fab8b015"
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17377,
+      "sha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1"
+    },
     {
       "path": ".github/workflows/audit-v94.yml",
       "bytes": 123213,
@@ -15,13 +30,38 @@
     },
     {
       "path": ".github/workflows/badlands-prime-20261209.yml",
-      "bytes": 9152,
-      "sha256": "e778086d1fe5e4e93df0b40b6a70b0765a97b069972b1c0f496a17e711da960a"
+      "bytes": 16122,
+      "sha256": "62e7c9865f3d85da96277a0f3613b9b0b5e64d9a237ec539afc24e155a040914"
+    },
+    {
+      "path": ".github/workflows/biomask-source-audit-v24.yml",
+      "bytes": 4475,
+      "sha256": "b7c4320481d29c769edd51c8da75935e60602d122699b5219dcd18b586470c65"
+    },
+    {
+      "path": ".github/workflows/clan-ship-docking.yml",
+      "bytes": 10274,
+      "sha256": "4251e78adf7a7efa7fcf33498e61f501e1be44efe3b5a8ba4e6eccd93d1fa092"
+    },
+    {
+      "path": ".github/workflows/clan-war-rts-branch-check.yml",
+      "bytes": 2069,
+      "sha256": "a91535ed7849979504107579304c09f7313403d1dc095e532a61d330642ff3ed"
+    },
+    {
+      "path": ".github/workflows/forge-crafting-v1.yml",
+      "bytes": 6457,
+      "sha256": "677368f06d6ce0b55e424f6983c660b8d5daf371dce02d391614a71b34d62b5c"
     },
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
       "bytes": 5106,
       "sha256": "27873e77c3a5210ff2ad4e4355ac8801b20e7311796d44bb1079340bcac85c7e"
+    },
+    {
+      "path": ".github/workflows/gauntlet-v136-full-integration.yml",
+      "bytes": 10166,
+      "sha256": "2164f625783e890fbf990f325cd27a3b5ee2163bb0bf1a44af4ae81f21c84d84"
     },
     {
       "path": ".github/workflows/homeworld-hunts-v243.yml",
@@ -34,14 +74,29 @@
       "sha256": "18b41b9a728283f89f9983ff47f411e153b04f82398b1d25f39d8319cc46cada"
     },
     {
+      "path": ".github/workflows/hunter-chromatics-v114.yml",
+      "bytes": 12304,
+      "sha256": "1746fb6f7ca4bf15d0d15e84a8092131a980c326554672737af11e9262c48401"
+    },
+    {
+      "path": ".github/workflows/life-paths-v2.yml",
+      "bytes": 6989,
+      "sha256": "7b4d024b04ea6c892581b1e5858f95338f40fde416c4f3426c928cccd8997a08"
+    },
+    {
+      "path": ".github/workflows/modular-weapons-gameplay.yml",
+      "bytes": 13714,
+      "sha256": "1ed6bc19354ec7bd305c0794243bc458e7541c1e498f4fcb7247466d780db2ea"
+    },
+    {
       "path": ".github/workflows/p0-p1-coherence-20261109.yml",
       "bytes": 3079,
       "sha256": "6479651cf31d6ac02eedef80149469da5ce32333df394b1070cf94ba41099977"
     },
     {
       "path": ".github/workflows/player-prosthetics-v1.yml",
-      "bytes": 19311,
-      "sha256": "89a5d562cdc50cebdb6451a5260c705ebe589021ada972bc81b54bede24fe84a"
+      "bytes": 19431,
+      "sha256": "8405a290e683faa3a8a53dd2163beff15528af0ca436a2961745982266e07b65"
     },
     {
       "path": ".github/workflows/produced-arsenal-assets.yml",
@@ -50,13 +105,63 @@
     },
     {
       "path": ".github/workflows/reserve-hunt-tactics.yml",
-      "bytes": 22974,
-      "sha256": "fab5bb93927720bf23ad49146fda5d71a8fa53075e17d82fe62c29f41c2781e4"
+      "bytes": 28206,
+      "sha256": "c4348d700aec7dd8f1af0acac8236caceb569b2d5fe2362c830496be92a89b01"
+    },
+    {
+      "path": ".github/workflows/ship-boarding-v2.yml",
+      "bytes": 8967,
+      "sha256": "badbf13338dc50351e4614ef28c10b3cba3f11b1139f8ffdfc789cb3e04dc0cb"
+    },
+    {
+      "path": ".github/workflows/space-v11-boarding.yml",
+      "bytes": 4554,
+      "sha256": "da82322af9edcfb2504617707c5e9fa07c46f02062b773fdfb91a22e330572b7"
     },
     {
       "path": ".github/workflows/the-predator-2018-art-lot01.yml",
       "bytes": 4313,
       "sha256": "485e010a98e781adff3ab379aff5d9b798cdcd79f2b8ac556775d086033e48ad"
+    },
+    {
+      "path": ".github/workflows/yautja-canonical-heroes-v20.yml",
+      "bytes": 7125,
+      "sha256": "dd6f4ce81d5427be0c55b73fb7101c18ffb3dc77e29a3deeb92bd8ab6705e2e1"
+    },
+    {
+      "path": ".github/workflows/yautja-companion-loyalty-v26.yml",
+      "bytes": 4158,
+      "sha256": "0d2e805a23ad0c23c65407bdcb78014b66c0377142f86039daf737ff4e1db895"
+    },
+    {
+      "path": ".github/workflows/yautja-companion-mastery-v22.yml",
+      "bytes": 4190,
+      "sha256": "6ff419caeb0ce96e89b5025c24c430c8e72020274a6e118ed8524f651d111987"
+    },
+    {
+      "path": ".github/workflows/yautja-companion-melee-kit-v27.yml",
+      "bytes": 7708,
+      "sha256": "ed1d33cae3b3211d36116a6dce02d5f3279469edc47555d0bf9e5af025227416"
+    },
+    {
+      "path": ".github/workflows/yautja-historical-v13.yml",
+      "bytes": 5398,
+      "sha256": "3c08152aabfda4fc97a873a0f194e42d463c8dde3e7312695c92ca2d9b5448d6"
+    },
+    {
+      "path": ".github/workflows/yautja-hull-paints-v15.yml",
+      "bytes": 3489,
+      "sha256": "2dc2f67030254f84bf47ed8104edeaf26af35c43af3c3179821e631ddb9e1a7c"
+    },
+    {
+      "path": ".github/workflows/yautja-triad-tactics-v25.yml",
+      "bytes": 3188,
+      "sha256": "45cb8934600ed86647cb7299ee8537130d3a45b930c56769fa8c0aa885062dbf"
+    },
+    {
+      "path": ".github/workflows/yautja-vehicle-livery-v20.yml",
+      "bytes": 5461,
+      "sha256": "5bc17919609bc7154eb603ef80b3398c93240abf7aec9e63f1b1c4190098ae34"
     },
     {
       "path": ".openai/hosting.json",
@@ -284,6 +389,16 @@
       "sha256": "c335c04830f2688ebdba48cd5e8cb4212eb9003513d04005346485ef44b39374"
     },
     {
+      "path": "app/game/AmengiCampaignV1.module.css",
+      "bytes": 4538,
+      "sha256": "10ecf8e8ca47cbd1903dd4551a9667cddff75246d9b10f75afe8f701117ab7f9"
+    },
+    {
+      "path": "app/game/AmengiCampaignV1.tsx",
+      "bytes": 15813,
+      "sha256": "ca6b409e34ebc871b1651fef81824973aea5e59cd3b61c5d308793677e501b31"
+    },
+    {
       "path": "app/game/AncientHearingR2M056Panel.tsx",
       "bytes": 6371,
       "sha256": "b0e24abff7dcbb52ed14c72df9c4a508a4c34cbceea2dde2e9e3f9d625b90c25"
@@ -299,6 +414,16 @@
       "sha256": "b90a74cc5d5b90fcce6d2dcc9d5c43d7e29633012ae0752f66edab9b4070aebe"
     },
     {
+      "path": "app/game/ApprenticeMentorshipPanelV2.module.css",
+      "bytes": 6761,
+      "sha256": "bed7536a7d8584f48c2d26ee195a7e220c37dc8f58df436c8313f8b7814b9e61"
+    },
+    {
+      "path": "app/game/ApprenticeMentorshipPanelV2.tsx",
+      "bytes": 17308,
+      "sha256": "880aca48e51798000c19697e398cee9175a2a084f84e8dd3add2d1b30510b41a"
+    },
+    {
       "path": "app/game/ArgosBaseSceneV207.module.css",
       "bytes": 1162,
       "sha256": "e71983d3dba6b155c447342d8679c7023dfa037936dbf8abda8474ed0bc66164"
@@ -309,9 +434,19 @@
       "sha256": "27189509c8673f033361d8f20d415a5ecd630eaa87cecb6d5b2f707667cc868c"
     },
     {
+      "path": "app/game/BadBloodPredationPanelV2.module.css",
+      "bytes": 3270,
+      "sha256": "ab16a6c2cba92abd8ece92c2cb862dc1b6b892aa21017c45270d079b39a2530d"
+    },
+    {
+      "path": "app/game/BadBloodPredationPanelV2.tsx",
+      "bytes": 12515,
+      "sha256": "cbc2287835c056bb58fe1b651ac6143a91bc8707aba4085edb34ad4efd73776b"
+    },
+    {
       "path": "app/game/BadlandsNativeHuntV1.tsx",
-      "bytes": 9817,
-      "sha256": "18a6d27b15cca814c116d954bfcce4893b5ea9305ddcc9bc3ff5b12140a48184"
+      "bytes": 10291,
+      "sha256": "4b145439192f3b2c44e60e2a0ddc5b6898ff384aca4c2eb495976dd6b642ca1b"
     },
     {
       "path": "app/game/BibleSceneCulturalV86.module.css",
@@ -370,8 +505,8 @@
     },
     {
       "path": "app/game/BlackGodPanelV162.tsx",
-      "bytes": 14970,
-      "sha256": "ca16cf680c123466511955dcfa57afff897ef59ab070515c864074dc622f7971"
+      "bytes": 15048,
+      "sha256": "3ae75500810b6622b991e451b00dc3717246a4942d4f41ae1fcd2966e197f446"
     },
     {
       "path": "app/game/BlackGodSceneV207.module.css",
@@ -535,8 +670,8 @@
     },
     {
       "path": "app/game/ClanShipCharterV209.module.css",
-      "bytes": 1379,
-      "sha256": "483d44cbaac004b7afe59c8f714bdaf6c51c0bd245355b57e6e9592ba8e3107a"
+      "bytes": 1432,
+      "sha256": "83c9fb139eeabbedd3a54f99e295bb1746ec98e4f1129c6bcfe3ec53292abc03"
     },
     {
       "path": "app/game/ClanShipCharterV209.tsx",
@@ -595,8 +730,8 @@
     },
     {
       "path": "app/game/ClanShipOperationsPanel.module.css",
-      "bytes": 11529,
-      "sha256": "b2229feb570e989cabdcc82d0ba914146d4d50e7b8e4c381d20bd4555efb715d"
+      "bytes": 11679,
+      "sha256": "074c5eaca6b3696cf48f156e46274fc894d21a9d3f3c8933355c86d680aa374a"
     },
     {
       "path": "app/game/ClanShipOperationsPanel.tsx",
@@ -1670,8 +1805,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 679900,
-      "sha256": "019d3c3b6451f5a308e0e390eb624bd480ff43380c66bf0c97071d0757332e8f"
+      "bytes": 696206,
+      "sha256": "ef4097cd42bea7bdf11ce8650bc14b16c373eac1487f666ff037a45b31f5e89d"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -1765,8 +1900,8 @@
     },
     {
       "path": "app/game/HardcoreChroniclePanelV155.tsx",
-      "bytes": 6473,
-      "sha256": "bb02a10b4959ca74378fba73d4257e9f34dadc16018003282caa045e7a0ead58"
+      "bytes": 6551,
+      "sha256": "7866538e09c1ddad3a9b3ce6b8eeed5184d9d0039df79521e5109aee13bb4da6"
     },
     {
       "path": "app/game/HeritagePanelV152.module.css",
@@ -2080,8 +2215,8 @@
     },
     {
       "path": "app/game/HomeworldHub.tsx",
-      "bytes": 253854,
-      "sha256": "eb139ecfd00e9161c7c323a2f8d68f327f9f0fbc6c86664ea7b8bd9a4ad5947c"
+      "bytes": 255132,
+      "sha256": "af05e791c5d8b78b56ccdd48914d53e8a06858535242765e4c7b82ebb41f4d25"
     },
     {
       "path": "app/game/HomeworldHuntDiscoveryPanelV243.module.css",
@@ -2545,13 +2680,13 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 935055,
-      "sha256": "c91b0bb8e564a92a03b09c278f27ae54846552c019748c06f644d396a47807d8"
+      "bytes": 967197,
+      "sha256": "718eb316433f08ace102e202e82601c483a52ea9dcece92fc0e76d8a8480032d"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
-      "bytes": 1596,
-      "sha256": "1ba73b9a01bcec63061439e0139aaa58e79e1b537fb0e5d3a9c5a42963f31511"
+      "bytes": 2106,
+      "sha256": "52b126569cfec0e68b4d10ca90be0bdc022c9d0dfa0ed863aeb699f115d99a7c"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -2880,8 +3015,8 @@
     },
     {
       "path": "app/game/JusticePanel.tsx",
-      "bytes": 10504,
-      "sha256": "995bd69c25d86a3419cc0a24e18e9d6fb8f928b2f1456157c8a66e41227cd2bf"
+      "bytes": 10720,
+      "sha256": "51b2ff43404754d73fc83097b6c744d58fea02f3dbbee84575814b2581dad549"
     },
     {
       "path": "app/game/LastLooksContext.ts",
@@ -3035,18 +3170,23 @@
     },
     {
       "path": "app/game/LifeChronicleClosedV1.tsx",
-      "bytes": 5674,
-      "sha256": "5dbab568cf99b23051a506dc3b2915c5ed7238fd90f68dc6a25ac0730c9c7b2e"
+      "bytes": 5850,
+      "sha256": "4cce19f544bb81215bea8cf46cd62b51d467d8392fb1f4d1448af2535926d98b"
+    },
+    {
+      "path": "app/game/LifeMemoryV2.tsx",
+      "bytes": 2774,
+      "sha256": "e75acf1f9561807f09a19c4137e68f2044091bf0c273a01fc50b0efac30ae2c1"
     },
     {
       "path": "app/game/LifePathsPanelV1.module.css",
-      "bytes": 20203,
-      "sha256": "2bc463e7601095c3865c5f55c99ffc12bf6648618e55234e9e21bd81d805fe78"
+      "bytes": 20320,
+      "sha256": "65ee7d1a0321f6ea89fbf3739fc3b9200941b6af4f86de652568e64d32a10890"
     },
     {
       "path": "app/game/LifePathsPanelV1.tsx",
-      "bytes": 25341,
-      "sha256": "b035550c030865503463c6ce618ab6aa38f750a7b19f91fd6fb429c666118f7d"
+      "bytes": 26442,
+      "sha256": "33adae27d3b672377c106d6540286044177c0bbb4b03e2f73f7e56ff6ed34580"
     },
     {
       "path": "app/game/LongMemoryR2M055Panel.module.css",
@@ -3180,13 +3320,13 @@
     },
     {
       "path": "app/game/NurseryPrologueScreen.module.css",
-      "bytes": 9383,
-      "sha256": "7336eb187890d8e1f58c0bddfbb0506828b6295254c6792089b83ae5363d696d"
+      "bytes": 10843,
+      "sha256": "e38102b813547da9c4b558cefba05fc71eb87b4b1096ac1b159e4458b934389f"
     },
     {
       "path": "app/game/NurseryPrologueScreen.tsx",
-      "bytes": 40240,
-      "sha256": "2b33fc6e3e7e9cef7992f7c4d92c8db63f8299187b4a9e8c3776d6b6a0593045"
+      "bytes": 43858,
+      "sha256": "548f9393bcf900eddef3ab5be9b57aa2ffa78101058676dbf01da2abb420fc24"
     },
     {
       "path": "app/game/OrbitalSignalsV175.module.css",
@@ -4579,6 +4719,11 @@
       "sha256": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456"
     },
     {
+      "path": "app/game/birthClanRenderingV2.ts",
+      "bytes": 10883,
+      "sha256": "831787a3cda308177bd509942ac0cd294e9ec0186b3f2c3bd79017c4e6c552ce"
+    },
+    {
       "path": "app/game/buildInfo.ts",
       "bytes": 977,
       "sha256": "0770176041ca67f32d7988bcd448a4d5322007c686020dfdb460e6076fab333a"
@@ -4650,13 +4795,13 @@
     },
     {
       "path": "app/game/components/HuntMimicryControlsV275.module.css",
-      "bytes": 3916,
-      "sha256": "ac87fadf09eb659cbf56302560c3bac2dc91ec854f45dfe9ece0c2aecbc2d9a2"
+      "bytes": 5730,
+      "sha256": "da8065262070499be4680c857791ad5f3f926b4f00b5fb546437a679aa26daab"
     },
     {
       "path": "app/game/components/HuntMimicryControlsV275.tsx",
-      "bytes": 6480,
-      "sha256": "0e886179e40c8edf84b89a8e5272e065b6ae13360cafbb0af45945ee59b3794a"
+      "bytes": 9996,
+      "sha256": "f9377f14d2d5cf03651b6aa08ff93bad19413c8c18c0583ac5db29873b0fd65d"
     },
     {
       "path": "app/game/conceptBiomasksV133.ts",
@@ -6719,6 +6864,11 @@
       "sha256": "82fd5e96fd9d2d2bdc1ac8ce209c632ae9cb2c91f8350ee0b7e4cb0eb68ae2ef"
     },
     {
+      "path": "app/game/huntAuthoredSceneV1.ts",
+      "bytes": 4989,
+      "sha256": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030"
+    },
+    {
       "path": "app/game/huntCustomBackdropV1.ts",
       "bytes": 9754,
       "sha256": "754d148fb4f93ff91c367ad44ef134bf3490a612beb87fab30eae63657b819ac"
@@ -7340,8 +7490,8 @@
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
-      "bytes": 87782,
-      "sha256": "cb07340db4feb4fcd433cad9c36d42541c1beda176ce7d42589cc2f6d0225ef1"
+      "bytes": 89105,
+      "sha256": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941"
     },
     {
       "path": "app/game/isles/islesSessionSubjectsV268.ts",
@@ -7910,8 +8060,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 176867,
-      "sha256": "6cea7eb1e6bf0c04d0a59666e41b41d74b1229d2e35303b90b3de4cc10c89108"
+      "bytes": 180943,
+      "sha256": "bfbb05c225abed69f445da8b31e97b31298fd52ec8138cbbf2277c01c3fddc11"
     },
     {
       "path": "app/game/ship-level.css",
@@ -8015,8 +8165,28 @@
     },
     {
       "path": "app/game/systems/adultHydraSprite.ts",
-      "bytes": 8318,
-      "sha256": "ffa541a22f54290aca90215b47bf0f8559c80057b0ca9b63ea8f7bb6521b087b"
+      "bytes": 9218,
+      "sha256": "697266279a7fca84587c651368d6efecccdb7b6b20b873c30ecde852ac7f7fda"
+    },
+    {
+      "path": "app/game/systems/amengiCampaignV1.ts",
+      "bytes": 82783,
+      "sha256": "e1372b75aff7f10b77694102ff09a8dd43afa0c5cc4a0bd6c44e9894b772b1b5"
+    },
+    {
+      "path": "app/game/systems/amengiNativeHuntV1.ts",
+      "bytes": 36842,
+      "sha256": "eaf70f842fcd7656067eed5c379a2743118528841edc625807430585de6d40c1"
+    },
+    {
+      "path": "app/game/systems/amengiPlayerKitV1.ts",
+      "bytes": 2572,
+      "sha256": "32530bdf1a146a98d2c7cea1f5e10c8184797580a6a48464cd2c885d7c9ca8a1"
+    },
+    {
+      "path": "app/game/systems/amengiPlayerMedicalV1.ts",
+      "bytes": 2934,
+      "sha256": "45e3bd38db4b8d8c38c30838b2233008fff0d45c523125cade245d7372400784"
     },
     {
       "path": "app/game/systems/anatomyHarvestV112.ts",
@@ -8032,6 +8202,16 @@
       "path": "app/game/systems/animalAppearance.ts",
       "bytes": 2875,
       "sha256": "75840aaa2b5b7b9855dcd3e6e7003619e43e9cc06e23174935a4947c67d85b04"
+    },
+    {
+      "path": "app/game/systems/apprenticeMentorshipV2.ts",
+      "bytes": 31359,
+      "sha256": "d25b481ff0526b48afd55713771f773958eef2b7a15d1cdcd5ab9b8b34b35fad"
+    },
+    {
+      "path": "app/game/systems/apprenticeRosterV2.ts",
+      "bytes": 31011,
+      "sha256": "8d3001d8da36a92545a7c2ca2d129dc51b0c35fb8a54144d3d78a89bd9f30c0a"
     },
     {
       "path": "app/game/systems/archiveDlcMausoleum.ts",
@@ -8060,13 +8240,18 @@
     },
     {
       "path": "app/game/systems/arsenal.ts",
-      "bytes": 31444,
-      "sha256": "26bb605f4d6475c7546c47e52f2a92f091a820c601ecfec637f4c27271a0813e"
+      "bytes": 32001,
+      "sha256": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5"
     },
     {
       "path": "app/game/systems/ashExpeditionInput.ts",
       "bytes": 2818,
       "sha256": "327b8e331098a83fa091f16746681c881d11646159af250168224db4b9152281"
+    },
+    {
+      "path": "app/game/systems/badBloodPredationV2.ts",
+      "bytes": 26906,
+      "sha256": "dc297e39de2f5a22bb64ab2590fdd837fca0ade8eefb1f833f4589ba820c387e"
     },
     {
       "path": "app/game/systems/badlandsBaseIntegrationV1.ts",
@@ -8124,9 +8309,14 @@
       "sha256": "9646344e0f58c4684cb52b07c3d35b214c34ee2c0d73cf17d31546ef75a7df08"
     },
     {
+      "path": "app/game/systems/birthClansV2.ts",
+      "bytes": 10584,
+      "sha256": "cd909ee34a1e49b0c66fa216a957ccc190645dce35d3ad33c2874475e299fa24"
+    },
+    {
       "path": "app/game/systems/birthOriginsV1.ts",
-      "bytes": 13403,
-      "sha256": "15690bccc0f159e66f0cb1b27e3d58949c58cdeac90394f9e4127ace2aae6a3f"
+      "bytes": 18963,
+      "sha256": "f9feb9bfa702118eb29b05fa466de1b137b87f126e45b380179b4af3541605bb"
     },
     {
       "path": "app/game/systems/blackGodActionV1.ts",
@@ -11109,6 +11299,11 @@
       "sha256": "9366222085caa424a2cf6ed4ba8b9a1c681663b433e61e49ce1526d7794db992"
     },
     {
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "bytes": 19152,
+      "sha256": "de7683c65fd11802e1dde2b289291bef7022b14c1e848661ec3e0632369d551a"
+    },
+    {
       "path": "app/game/systems/huntBloodV270.ts",
       "bytes": 20202,
       "sha256": "389c96d80983bda4a2613b76258dd67f78be888cd9ec3c36ae3a8436ead9fb72"
@@ -11125,13 +11320,18 @@
     },
     {
       "path": "app/game/systems/huntCustomLevelV1.ts",
-      "bytes": 55175,
-      "sha256": "63710a57498268ddf647fb0b2ed89122c19e6fd0f8a98803233a450cfaa26243"
+      "bytes": 56848,
+      "sha256": "e20231bcf0d80dc8cff880a7c77feeaf7465e772237fa719fc0ebaeebb328a69"
     },
     {
       "path": "app/game/systems/huntCustomRuntimeV1.ts",
       "bytes": 30544,
       "sha256": "6f6ec68df71675f989b425d3108cdc217f55368d69294490dbc99adb4b227a3a"
+    },
+    {
+      "path": "app/game/systems/huntDeviceRecoveryV276.ts",
+      "bytes": 14239,
+      "sha256": "993b8ceccb01a8827cb52b4789504b03826d045cd4a1464be2ddaddfea2b49e5"
     },
     {
       "path": "app/game/systems/huntExpansionLayoutsV157.ts",
@@ -11244,6 +11444,11 @@
       "sha256": "cdca65cdc48f715c33b0d210f7c6cfdd5e289dea36399a3527ace869a3e31ca8"
     },
     {
+      "path": "app/game/systems/huntWeaponEffectsV276.ts",
+      "bytes": 5091,
+      "sha256": "6ac085fad24a7c18a4332ee5bb98e2187f222e46715b2e57aa7b8462813311d2"
+    },
+    {
       "path": "app/game/systems/huntWristcomp.ts",
       "bytes": 4786,
       "sha256": "bb0a391ad770d6c14dcf2979d032abcfd20d1d8eba3ceb4584d85ba5c79147bf"
@@ -11305,8 +11510,8 @@
     },
     {
       "path": "app/game/systems/justice.ts",
-      "bytes": 29159,
-      "sha256": "b58ca587a9752fe3a6846609eb76d7fa411335e62fa73fb954a8248e0863cdd3"
+      "bytes": 33442,
+      "sha256": "c4b2536cc7364c1be5d29d677b20af7bbf261b9b5ffb25e8a8ae075584670817"
     },
     {
       "path": "app/game/systems/killerOfKillersDlc.ts",
@@ -11359,14 +11564,19 @@
       "sha256": "75693a1d602c6c35a5b5f086fd194f6024ac25c802e9c7a2e1744c5e86ced291"
     },
     {
+      "path": "app/game/systems/lifeActivitiesV2.ts",
+      "bytes": 2327,
+      "sha256": "9aedc6c534bda7f6d8a48a0eedbf9e15070a013878f72f7cdfe9a40043ced6b5"
+    },
+    {
       "path": "app/game/systems/lifePathContentV1.ts",
-      "bytes": 14156,
-      "sha256": "b535b18c2d455313341596b3070b81223309c8dfeac2dd9c7c92d977dc025da8"
+      "bytes": 14985,
+      "sha256": "18ad847265bbf423f6a5e1f0c64a7187495b78515ac80a2ca8804b776f957224"
     },
     {
       "path": "app/game/systems/lifePathsV1.ts",
-      "bytes": 25810,
-      "sha256": "f39284ac554cdde44ad24a5e4a80a7943f98afec9d84330348ab68d4f0117add"
+      "bytes": 27643,
+      "sha256": "a60ad78c515e1497866dd7f61b5da03b04f99610bd33cbee160469fa3bcd9537"
     },
     {
       "path": "app/game/systems/littleTrailRouteO6.ts",
@@ -11444,14 +11654,29 @@
       "sha256": "1fe17e3c2a5c231d087671547a981f47e91aa53589537e947a5b44824d7e8fc2"
     },
     {
+      "path": "app/game/systems/mimicryCapturedGoalsV276.ts",
+      "bytes": 3196,
+      "sha256": "fa3457ca6b4bb93c7f15fdd83d5c2bc0902f490dab30142a6cc227820c9a9396"
+    },
+    {
       "path": "app/game/systems/mimicryPlacementV275.ts",
       "bytes": 3082,
       "sha256": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79"
     },
     {
+      "path": "app/game/systems/mimicryProfileV276.ts",
+      "bytes": 3456,
+      "sha256": "f8f01669d0632b8c5484f9bb6f14e2516a92ab1d163d26345a69c681cd05eb4f"
+    },
+    {
       "path": "app/game/systems/mimicryProgramV275.ts",
       "bytes": 2667,
       "sha256": "89effab3edcc55bee81dccc10f28a973c7e044109eb32e7210a6f7d70dda8243"
+    },
+    {
+      "path": "app/game/systems/mimicrySaveReferencesV276.ts",
+      "bytes": 904,
+      "sha256": "14315d4f9cd5bdcc2b9055466d78d39c03763818d7742cd5e980c79b5a296994"
     },
     {
       "path": "app/game/systems/mimicryTrapsV275.ts",
@@ -11630,8 +11855,8 @@
     },
     {
       "path": "app/game/systems/nurseryCampaign.ts",
-      "bytes": 6690,
-      "sha256": "40a63e613eebc09dd92ec96ac8877a4f48c823ae3b171dacc8f735affbb3c4f6"
+      "bytes": 7357,
+      "sha256": "13e4ab44598eeae6f78e8f1fd3cb158e6a4dab55da9704090157ea208bcf39d6"
     },
     {
       "path": "app/game/systems/nurseryCohortV172.ts",
@@ -12715,8 +12940,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingNativeResumeV14.ts",
-      "bytes": 51995,
-      "sha256": "b796c49e176f8ec4a66da099868e3ea2d1e6520436a1d3364c29a1075ee0b376"
+      "bytes": 63705,
+      "sha256": "4531219f921f2cbaf49e232baf104d90f5abff4767db88ca637e1f5c9cf0929b"
     },
     {
       "path": "app/game/systems/shipBoardingNativeSessionV13.ts",
@@ -13415,8 +13640,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 40180,
-      "sha256": "6e81a30ff0fef1e22ced7eb8cee4c1585402b58827b616a2b5fec78c309f17af"
+      "bytes": 40905,
+      "sha256": "dce9947a80f3a783d6397a55387c81cb2deba9ce9acc1e3993210883626a97f9"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
@@ -13827,6 +14052,371 @@
       "path": "app/visual-qa-v90/visual-qa.module.css",
       "bytes": 1644,
       "sha256": "dfc9d5fe0ff67a95e8049ffa9548c7c70d748e2082c3cdcf9d53349770352016"
+    },
+    {
+      "path": "art-source/amengi/20261209/appearance-references.json",
+      "bytes": 61003,
+      "sha256": "d50a06743c7c2a1ca115415da76dcf82154129a15651e765bb24e7a7dcecd922"
+    },
+    {
+      "path": "art-source/amengi/20261209/generation.json",
+      "bytes": 81442,
+      "sha256": "494ac204be7293725faaa1348194c3ed6cdd83c1a377ddae40c280e682923cf1"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/README.md",
+      "bytes": 7075,
+      "sha256": "a1c0037cc31ee58906594de37bfccbcc4bf5fe101e5d9aff1fe8cab69c7dce2d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-impact.attempt1.prompt.txt",
+      "bytes": 2410,
+      "sha256": "80934a0c6249c736f5faa3a6990c93640d932eef4431933aed01610450c4306d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-impact.attempt1.receipt.json",
+      "bytes": 1303,
+      "sha256": "ee1201574ab843470b477b85cc6c71d4d0d39c72077d8d4841d5229e2780f112"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-telegraph.attempt1.prompt.txt",
+      "bytes": 2304,
+      "sha256": "1ccf9f935540c1900b191c4418003e90f6fd55fad11c2ead8b3b0056930ab068"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/attempts/AME-P03-attack-telegraph.attempt1.receipt.json",
+      "bytes": 1315,
+      "sha256": "6dd268ee534354055dced4dd6274e6e6f7529383689b5f3c1206ab2ff8266d7f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/build-gallery.mjs",
+      "bytes": 12731,
+      "sha256": "25e39ad75ec4aa051207ac66bf16b966a49f3cd536e2b306ec9e5137599d40b4"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/calibration.json",
+      "bytes": 8558,
+      "sha256": "e64af48a0b63c7b7e3bbd803a704cd22fc9ceba0d8636f4114f8bdecd5ee317c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/export-runtime.mjs",
+      "bytes": 10025,
+      "sha256": "f2e5c078dba0bf5c467b2dc7660564ae3d2df5b3f7d3c4447a172d70b4c78ac1"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/manifest.json",
+      "bytes": 97625,
+      "sha256": "21fc0c1271f1202e21857820392cd40f0d3c3a9232772a403fdbd324c1b4fc70"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/package-offline.py",
+      "bytes": 2222,
+      "sha256": "bf897504adea3f7dae40fa94fb64ecae48b22f711695aee8114c93811f28b731"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/package-report.json",
+      "bytes": 13618,
+      "sha256": "684188d632d328159586c9cf90a43afc3471cdde4721aaeec6b4f0f6142e0c42"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-I02-attack-impact.prompt.txt",
+      "bytes": 2636,
+      "sha256": "c3e020478076787b25ecd3cb9b68f9583d07d43fdb3b0d271865c4f760bec616"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-I02-attack-telegraph.prompt.txt",
+      "bytes": 2608,
+      "sha256": "a07fd069c52b348985a6371d8cac2f98b0c7fa946009026040a6dceacf17c740"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P01-attack-impact.prompt.txt",
+      "bytes": 2289,
+      "sha256": "4592a4a270aaf08a5ebf1918cb473c47e53900e4d386fc158245c39b9b531078"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P01-attack-telegraph.prompt.txt",
+      "bytes": 2215,
+      "sha256": "77efd9324283d8be39f65836131550b0c98f17f1cf0e1066637315d03c52c69f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P03-attack-impact.prompt.txt",
+      "bytes": 2508,
+      "sha256": "1fd7e407c0648e32694553ddd9d7d37602de79f33c5a24ef640b1f0ba2586190"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P03-attack-telegraph.prompt.txt",
+      "bytes": 2588,
+      "sha256": "ab36da0c1cb26e89c0dbcf3dfbf55309e106fd7dc98c234b4928be3f33edfeb0"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P05-attack-impact.prompt.txt",
+      "bytes": 2448,
+      "sha256": "45584454ebe500283974c5ea628ecb4f4aa34612291bc1d6bfbfb2db1c59f506"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-P05-attack-telegraph.prompt.txt",
+      "bytes": 2440,
+      "sha256": "4e2f92c4944e3f83f8965d4eb5aa5db1f7bfabf5373d02761828a46c0629b54c"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-PROP-ANCESTRAL-RELIQUARY.prompt.txt",
+      "bytes": 1417,
+      "sha256": "5491e2019f97af465272e325291cf969ba945a31dbcefd327247eddba273f49d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-PROP-PARIAH-CISTERN.prompt.txt",
+      "bytes": 1478,
+      "sha256": "7646600ec1a87d376db2d8eaf1cd5dba3d776a5a600bee9237314768071abf5d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/prompts/AME-PROP-RESTRAINT-RELAY.prompt.txt",
+      "bytes": 1474,
+      "sha256": "5bb36db5c87b76478536a1f4315408cfdf6cc67e9a69e7c01e397f2e5ec4ae8f"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/qa-gallery.json",
+      "bytes": 2283,
+      "sha256": "7a22477aa408d7863b2aaffb7987a7d5836b669a85c884270950432fe10ed370"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-I02-attack-impact.json",
+      "bytes": 1303,
+      "sha256": "238bb517708d3a20354c96c832e0914cdfca4f16f78fe977570cffece9aa37c4"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-I02-attack-telegraph.json",
+      "bytes": 1315,
+      "sha256": "d0b9ed8015dc4c06ade081adfadc0286e2010759c9207f6c0a51a7542f8495a3"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P01-attack-impact.json",
+      "bytes": 1305,
+      "sha256": "d7cd8be5f9dc451d112f55e06b0ef0cd07207099de6144beb1a100999456ef2a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P01-attack-telegraph.json",
+      "bytes": 1317,
+      "sha256": "c0ef68331fcaf15d026119b32f1096c8b9c65d0e8d7cad48b1ece66db0f8a65d"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P03-attack-impact.json",
+      "bytes": 1474,
+      "sha256": "6425006bfcdac67381f48dd70224dd9ea9a064a9c5fc495885d41a7c1bde8db2"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P03-attack-telegraph.json",
+      "bytes": 1486,
+      "sha256": "531a40b156cfc2000627ca717d4314545d751b4231cc4e86da7a5d8ee14f920e"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P05-attack-impact.json",
+      "bytes": 1328,
+      "sha256": "e8b1dddbdb7ac71330eee3cb1e75dd37b9b2ab73ccadb656ab4f85e17f5da124"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-P05-attack-telegraph.json",
+      "bytes": 1324,
+      "sha256": "70cea8152a51b2d6c04101b9f6e8786d0c364ce291d459fc180f43457f440b6a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-PROP-ANCESTRAL-RELIQUARY.json",
+      "bytes": 1243,
+      "sha256": "2cecde1c733b7ca7ea7189b301087f8e76762459e0ab4e01667e5d969848808a"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-PROP-PARIAH-CISTERN.json",
+      "bytes": 1223,
+      "sha256": "04a11c2ee818cad8218ce702b9eabfb30a023925de571c90a9dcb4f4ddf2fb41"
+    },
+    {
+      "path": "art-source/amengi/20261209/production-v2/receipts/AME-PROP-RESTRAINT-RELAY.json",
+      "bytes": 1227,
+      "sha256": "34302f9a5372a9e08c377623448dc943283b688b8b23ab93edf9337d83567fdb"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I01.prompt.txt",
+      "bytes": 2002,
+      "sha256": "f4b5299909fc6368504f56b915c2a463ac466660b904753e7ea4f3fccb1f66c1"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I02.prompt.txt",
+      "bytes": 1959,
+      "sha256": "8d92cb6c7976dc8190a988880eab6d23b8e8295e0c2b8975b9c0ebce71b8ddf5"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I03.prompt.txt",
+      "bytes": 2032,
+      "sha256": "f716e107a2141095654dbfa5e620746d9be0877ddf2b6fc6f95503e59df658c1"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I04.prompt.txt",
+      "bytes": 1951,
+      "sha256": "0be95e656d7bde61c6847411f90b7e31448b6f192c475e14b5d53a0a5ae10d2a"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I05.prompt.txt",
+      "bytes": 2013,
+      "sha256": "00efdee2030793852dbfdfd5756bf8702c00a5e2841ea8b524022906362b20fb"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I06.prompt.txt",
+      "bytes": 1989,
+      "sha256": "4222bc30e29a2a4084be00ecbd796bce961de72790f964a7a2a936c740135a67"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I07.prompt.txt",
+      "bytes": 2032,
+      "sha256": "f69b739920f2a8e7f9e7d9d2653c46168206356131179d66c59fa2a8a9fe0a54"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I08.prompt.txt",
+      "bytes": 1994,
+      "sha256": "1025b2bb205ea5091cc0ae2336a702bb92a50771280dbaea774569dd225b7516"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I09.prompt.txt",
+      "bytes": 2032,
+      "sha256": "8870ae17b595804ed245a4756efdcbf9850d12763e3ccba3e5064ce5abd00225"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-I10.prompt.txt",
+      "bytes": 2132,
+      "sha256": "dfb53b50a473f024a8dd75176b5c488f60b4239e306a52c1188716ab288d7498"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P01.prompt.txt",
+      "bytes": 1713,
+      "sha256": "3565907b781d07b8fbf9e360cd365c5498e194cd9072d112d776818f0059810a"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P02.prompt.txt",
+      "bytes": 1646,
+      "sha256": "1911c4d2a4795cbce4c5e42293812909a6a2135863d8c8e9e3dcd438d2745d04"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P03.prompt.txt",
+      "bytes": 1656,
+      "sha256": "c261a5ed079c0f009fdcfd85654550f15a6ddd2f55bc7fe6cb2e772588d5b7bf"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P04.prompt.txt",
+      "bytes": 1703,
+      "sha256": "9b0a5b04eaa9d5ffb5f72d61ec6cde4b0b4a61f7375e5d062449066ddc0392a5"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P05.prompt.txt",
+      "bytes": 1604,
+      "sha256": "026d726c4284600538e006dff92ac7b04b1e2e2865d0d0891681985f91bdcb02"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P06.prompt.txt",
+      "bytes": 1676,
+      "sha256": "ca5110986b867bebe1589406784d7c902da579982260c556f1875100d5161753"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P07.prompt.txt",
+      "bytes": 1684,
+      "sha256": "fe3f106119ab142a5a5ab1bf6e81f4861edce90456dcef09ebb697a9ee87471e"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P08.prompt.txt",
+      "bytes": 1612,
+      "sha256": "4576b856a636fffa089d808885561017d6b2d11a0a8f5057f1fae996ee414613"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P09.prompt.txt",
+      "bytes": 1693,
+      "sha256": "08b43744f0d76a23db7a1b566cd09cf424e120db149d7ae3f760f833af009495"
+    },
+    {
+      "path": "art-source/amengi/20261209/prompts/AME-P10.prompt.txt",
+      "bytes": 1769,
+      "sha256": "bde1f529d0156a9a872e08cf5a7bde62055f7eda5d48aeb5a17c19727333bea2"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-I02.prompt.txt",
+      "bytes": 2610,
+      "sha256": "4051eb8d233941c7aba7f7723d30122c8c92489b1015502473e45ab7f398ea3e"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-I03.prompt.txt",
+      "bytes": 2649,
+      "sha256": "703040219e57dc1404d2793888840c8c716297949880e72e04bc7086896d0ffa"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-I07.prompt.txt",
+      "bytes": 3585,
+      "sha256": "9e242fcfb08b1041346a606f878cf3fcd5fbfabce2f116294882669abdb19e20"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-I08.prompt.txt",
+      "bytes": 3479,
+      "sha256": "b4150451b2cc7d5e14776dcd87d13dfdf38e0225cdc6f8f6393709672563b591"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-P03.prompt.txt",
+      "bytes": 2497,
+      "sha256": "7564ee72a18c2f3dcb51c6ed90dbe43754841a10f964919c6311c70ac037dc53"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-P05.prompt.txt",
+      "bytes": 3323,
+      "sha256": "7adf13d389ded26842f871ae4a091e7662627c2b9a2138579c1212adcef33ea2"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-P08.prompt.txt",
+      "bytes": 2528,
+      "sha256": "d741ff20e98c6b33c8eede6fe7683f93b299b3db2ed08778ccaf196f06b548a7"
+    },
+    {
+      "path": "art-source/amengi/20261209/revision-2/prompts/AME-P10.prompt.txt",
+      "bytes": 3525,
+      "sha256": "c51c6935412b1d8ee4cf20ee5f771bb4303ca754c6739aa21795119cfae9d7ed"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-I02.png",
+      "bytes": 2188938,
+      "sha256": "91e25580d58c90ca7601dd5d26d5ac734a64a3e83e1ff476c22985af7cdf8370"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-I03.png",
+      "bytes": 2017895,
+      "sha256": "82e61b2571580444869b97074c52cedebca5c81b12ae8f60ee476745f050e486"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-I07.png",
+      "bytes": 2533282,
+      "sha256": "f96e39ca0d62619e6079805c758c9a915fa75e26d6c375dff78ca0d6a6798dfc"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-I08.png",
+      "bytes": 2086725,
+      "sha256": "aab71725dabae966cab501a8a9041bb5c02bf53878ac8ac44151d6106624f0f7"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-P03.png",
+      "bytes": 2604573,
+      "sha256": "398d8c9a74078b510f2e04d368f260687a7b0fd05e65706c1a8475df11a9f35e"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-P05.png",
+      "bytes": 2782703,
+      "sha256": "37477ac2e25913f296252528ecb238de09d86234992be985a9b174d3c7b73739"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-P08.png",
+      "bytes": 2558541,
+      "sha256": "5a2252183189baadcd12806fbe0f3f644cd048076cb67edb2b082900397edb72"
+    },
+    {
+      "path": "art-source/amengi/20261209/statue-first-pass/AME-P10.png",
+      "bytes": 2652078,
+      "sha256": "925708daeda72bd24d4424e38f74469a9711219d133cd6ff8cd7c6c482b70f25"
+    },
+    {
+      "path": "art-source/amengi/20261209/technical-audit.json",
+      "bytes": 17808,
+      "sha256": "846d37f4ca29626f440eed00a909b84bd11a23726400ed74108bc552051daf26"
     },
     {
       "path": "art-source/predator-badlands/screen-20261209/generation.json",
@@ -19379,6 +19969,61 @@
       "sha256": "68e1698a16ea550ff23ad52ab3efc7a9d551e70d7a2f2e1bb1d51e816744640c"
     },
     {
+      "path": "docs/campagne/amengi/AMENGI_20_SPRITES.zip",
+      "bytes": 76815654,
+      "sha256": "b8fa49201586d72632f19eb30a66f1983b948a7b645ea487a75ebb010c8d0894"
+    },
+    {
+      "path": "docs/campagne/amengi/ART_PRODUCTION.md",
+      "bytes": 8861,
+      "sha256": "1e984b6d9e3b44ad227507d93f018a065836672a8ca564bd325d56c86b2d1262"
+    },
+    {
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.md",
+      "bytes": 92886,
+      "sha256": "ce02b374899d3e554d9fc0e4940f75bc298b9164ecad5c583717f0f3cda8f643"
+    },
+    {
+      "path": "docs/campagne/amengi/BIBLE_AMENGI.pdf",
+      "bytes": 25292817,
+      "sha256": "ee8fab36abe3f430269e3ca191634a5007d30b21b1887211cb9bc7542e64caef"
+    },
+    {
+      "path": "docs/campagne/amengi/INTEGRATION_NATIVE_V2.md",
+      "bytes": 43801,
+      "sha256": "45983ecebde9f5cf4fd1f1b312bfa950609ab0bd1f714da0b1d87781fb2557fd"
+    },
+    {
+      "path": "docs/campagne/amengi/REVUE_APPARENCES_20261209.md",
+      "bytes": 27769,
+      "sha256": "90f57f6cb09808f255196c5cd4d98b266e2efa1d8cccb945fc9339024130805f"
+    },
+    {
+      "path": "docs/campagne/amengi/campaigns.json",
+      "bytes": 474225,
+      "sha256": "15a932c5d4d3fae68a4c873cef575e1b507cad5074919e49e697294e393a1171"
+    },
+    {
+      "path": "docs/gameplay/amengi-medical-return-v1.md",
+      "bytes": 3317,
+      "sha256": "f85cca92cc8dde556ff119213d15f24c45f2d0e91367c223889418e6e8e3d0b6"
+    },
+    {
+      "path": "docs/gameplay/apprentice-mentorship-v2-20261209.md",
+      "bytes": 11105,
+      "sha256": "afa86e0e560d24f9db9abc699f7a052c969d899f95591942e469beb2f8116407"
+    },
+    {
+      "path": "docs/gameplay/bad-blood-predation-v2-20261209.md",
+      "bytes": 10293,
+      "sha256": "5727ac2adb6ddde226ed384d3a0f3fefad3b0805fa47838b28f554b5c51be98e"
+    },
+    {
+      "path": "docs/gameplay/birth-clans-v2-20261209.md",
+      "bytes": 8064,
+      "sha256": "42559cb097ac152394496fc40c46d7705836fb38b0bfdcec98f3f45cfbf84764"
+    },
+    {
       "path": "docs/gameplay/isles-optics-upload-v275-20261209.md",
       "bytes": 4185,
       "sha256": "7046163f965132a56fb4f2aaf2e525e6cc754eff2a9ffc8eb75d7e98aa1d3d7a"
@@ -19390,8 +20035,18 @@
     },
     {
       "path": "docs/gameplay/life-paths-v1-delivery.md",
-      "bytes": 13973,
-      "sha256": "135584f6d920812ecdc44c5d6fc45dad8772a4787937546050034d0d67f782e6"
+      "bytes": 14263,
+      "sha256": "44fbaaa164aa49f0e6eea9716103354d4822be58a2ba7ca05fa4312d561d7f38"
+    },
+    {
+      "path": "docs/gameplay/life-paths-v2-art-provenance-20261209.json",
+      "bytes": 49602,
+      "sha256": "100b53f8a7f85cfd9db15deaf229f80cec3fbb6bd3a0b5f728ebd7f5ad77135b"
+    },
+    {
+      "path": "docs/gameplay/life-paths-v2-delivery-20261209.md",
+      "bytes": 14380,
+      "sha256": "1ac3171475667eb4d3d3ef69f0d980a8bc6b45fc93e6de691214e9ac5f0904cb"
     },
     {
       "path": "docs/gameplay/mimicry-audio-v275-20261209.md",
@@ -19414,14 +20069,24 @@
       "sha256": "84bdec53bbcb92e7680a4bf66731c2c56a7641c509881100a5cbccc58dd78365"
     },
     {
+      "path": "docs/gameplay/phg-art-v276-20261209.md",
+      "bytes": 8551,
+      "sha256": "5cd64ad18bb074a8576bfb4c7a7b5dddbcf45779a3237c1873824e20234f148e"
+    },
+    {
       "path": "docs/gameplay/reprise-vocalisations-phg-v275-20261209.md",
       "bytes": 10016,
       "sha256": "7c9d373fc03cf44e1663ad708a19e35388eb032d7baa802e91b01df227046d08"
     },
     {
+      "path": "docs/gameplay/reprise-vocalisations-phg-v276-20261209.md",
+      "bytes": 6685,
+      "sha256": "dc4520bb4f183eb28e15a4830cdcfd8e3c013331d9033164fa8aad0d5afeda69"
+    },
+    {
       "path": "docs/gameplay/reserve-hunt-live-capture-v1-20261209.md",
-      "bytes": 14179,
-      "sha256": "d0636242e6ef6e813d64d2cd066ed594f13835e53b77e30a88f5cf988fbc9f2d"
+      "bytes": 24769,
+      "sha256": "26da8936e973f0e01ea586d25eb1d353d72b3966c62bbf2065a63ab846ce8933"
     },
     {
       "path": "docs/homeworld-clan-source-options-v115.json",
@@ -19939,6 +20604,11 @@
       "sha256": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370"
     },
     {
+      "path": "postcss.config.mjs",
+      "bytes": 94,
+      "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+    },
+    {
       "path": "production/clan-war-command-20261109/qa/ci/runtime-file-inputs.json",
       "bytes": 30803,
       "sha256": "171404d8048155d0ad2d19f3e75089faace58e14ed0cacba13046604f7a8a2eb"
@@ -19992,6 +20662,11 @@
       "path": "production/phg-mimicry-arsenal-20261209/art/preservation.json",
       "bytes": 390,
       "sha256": "884b35b3a02d9f4977bd3376a6fe6cef613f44759ae866f652e3bc41217bbe15"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261209/art/v276-reference-review.json",
+      "bytes": 9007,
+      "sha256": "d7e3cb63d6c36b7aebf2994d3780bf0295113c197e35e8222eafc224b5e67004"
     },
     {
       "path": "production/phg-mimicry-arsenal-20261209/art/verification.json",
@@ -20102,6 +20777,11 @@
       "path": "public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg",
       "bytes": 323294,
       "sha256": "6c04950f3712a1f34c89a242466ef4ac66e6bb1b7f0395cb09985f8f6c9e3035"
+    },
+    {
+      "path": "public/audio/sfx/armor-repair/berceau.wav",
+      "bytes": 60044,
+      "sha256": "3cc5a366f816f310e2ce0317a119f38defcbb790489615f7e40baa79ce141f23"
     },
     {
       "path": "public/audio/sfx/ceremony-cohort-response/cohort-response.wav",
@@ -20234,6 +20914,496 @@
       "sha256": "ae907ea016243a4853bd6f430a109a24c7e03ca81fbf45106f1f9dacee1e9814"
     },
     {
+      "path": "public/game/amengi-v1/AME-I01.png",
+      "bytes": 2205110,
+      "sha256": "663be0cb8a47acaf6ccfdac09f05c4611359c160562779cfcff5fe3ef4b006d3"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I02.png",
+      "bytes": 2244828,
+      "sha256": "c802c75f3faceb79617e5c8db2146175bc4e3941fd2f9f4b49704db0b5414bb3"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I03.png",
+      "bytes": 1949831,
+      "sha256": "a04224b716f959f8206e394dad0cca0e152b4ea1615112f0935d7a0e07af54e0"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I04.png",
+      "bytes": 2135498,
+      "sha256": "6a19e42121bede124a234365bafea6f75fd12fa2396fb1cd9a27d1dc3d20b486"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I05.png",
+      "bytes": 2173436,
+      "sha256": "518c7ce98bf6c92fc6433004ab51ff69f98252cf37ce3bd19dd62686b1ad182d"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I06.png",
+      "bytes": 2204642,
+      "sha256": "2e6ecee56c9678de45627e1dfacd243f697ce33eef74b58149468183cbcb9ebb"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I07.png",
+      "bytes": 2443791,
+      "sha256": "4acc72a329cf4595c754785196b5ca5e160158c5d040a661e9692b5a088693c2"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I08.png",
+      "bytes": 2091147,
+      "sha256": "cb1d03811e7f41c7a14bc7c0c2c60dba2e1bd7c6b490ff5309baf23fb9fcff82"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I09.png",
+      "bytes": 2143321,
+      "sha256": "2f3c99cb2aecfefe0f42b1a26febb597a12c8c2bd301858b3e795e4806f96695"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-I10.png",
+      "bytes": 2420703,
+      "sha256": "822ca87b69af9029f5072c23c8fdba72c90382bc08fce93299f09c862425e391"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P01.png",
+      "bytes": 2070037,
+      "sha256": "5e73f816335cf1494218c86243ff1d4f82f9f633bbbf38ef95a8cd4ed62fd953"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P02.png",
+      "bytes": 2211350,
+      "sha256": "b52435c7cc4e044863060e40d5a6a86a37756a95c03bdce46e2bfa40e3f3aa20"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P03.png",
+      "bytes": 2695395,
+      "sha256": "7d4f8bdab6110b984b6859882acde3851e7228a93c311b6c62fd51215f081620"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P04.png",
+      "bytes": 2219235,
+      "sha256": "574222391deadf91088127f0af576ef01c9551ff32111aefab1561ff500a26dc"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P05.png",
+      "bytes": 2696010,
+      "sha256": "e2e255a8605c9184ca7276f994a90b628500f50c1d1f8e612505581cab67e297"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P06.png",
+      "bytes": 2414780,
+      "sha256": "6f21109339036e8986bd9c8f964da675771c22670ab4eb4e945f0325d5b887f2"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P07.png",
+      "bytes": 2328785,
+      "sha256": "64ec82205b6c3d6a25ad78c64de4c245e4c6e90e12114ce0693d85ae43162d97"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P08.png",
+      "bytes": 2590957,
+      "sha256": "87b7b74d436a95f2a1d457b2862280795554cbe4174e260afbf31001fc5bcdc3"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P09.png",
+      "bytes": 2413302,
+      "sha256": "894b93d7bfa31ea2829d3d43a8f3b7ce06371410fdfbd45729404797eb378c3b"
+    },
+    {
+      "path": "public/game/amengi-v1/AME-P10.png",
+      "bytes": 2636035,
+      "sha256": "964801dcd3d83a7645b64c2360210c436497d2a0d8be2a34c78ea3d642a74720"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-I02.webp",
+      "bytes": 196816,
+      "sha256": "fdbba6852a58037131472dcdd81c3027c18d72c0ecb559ad26ab063d6e10a6ca"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-I03.webp",
+      "bytes": 167620,
+      "sha256": "65fd684f2cb40405bf8587b0fe089bd79b2d3d69c2da9856c1ba9003fb0502a1"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-I07.webp",
+      "bytes": 249780,
+      "sha256": "c156bdada6538c7244d95899047cbb1e4b3149eb00b7e11d99a32f54659f8362"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-I08.webp",
+      "bytes": 195954,
+      "sha256": "51643ae16cc22035b09a4482f382e0451244c162e79b16ba5ac78dcb92e44d8a"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-P03.webp",
+      "bytes": 281198,
+      "sha256": "3e86ebe065c96a690c6ee9b65b6615db3d475830c21446d086e80d0c05c241f4"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-P05.webp",
+      "bytes": 301080,
+      "sha256": "8ef8bec9432424ccb3fd66d4aadd46a7224302903aa6f2a8d2902bd890457329"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-P08.webp",
+      "bytes": 262798,
+      "sha256": "c9a6d43cb672e3c89d29d3dc73a7fb66efdce6c4a7218f35b7f0067c8729cd60"
+    },
+    {
+      "path": "public/game/amengi-v1/history/statue-first-pass/AME-P10.webp",
+      "bytes": 289858,
+      "sha256": "229e888f940efd662d537e80f0bd9f9c1285ef4649eeae00333c1eff8b5c5fb6"
+    },
+    {
+      "path": "public/game/amengi-v1/index.html",
+      "bytes": 8942652,
+      "sha256": "d1363590ed6518bcecc2c3b66aaf386d193dd5273fd308b2789f12bbcef75ae2"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-impact.png",
+      "bytes": 1442182,
+      "sha256": "cb1d4b1cc36519e75d40648d127005b1695979e88eae6de2d6fd8b11d3635590"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-impact.webp",
+      "bytes": 140686,
+      "sha256": "327b3d137296cab69db56265eb8b94eb67ff06cb69f70eaf0d7a544e58367872"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-telegraph.png",
+      "bytes": 1840388,
+      "sha256": "46c78f34fade033ef3e7be70e1d51bee308fe12cc9fd1d312a53783e4b883ef0"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-I02-attack-telegraph.webp",
+      "bytes": 212116,
+      "sha256": "b38a48033f52777c4d8c47806831838eafcdd737068fd6075269cfee6c13383c"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-impact.png",
+      "bytes": 1847946,
+      "sha256": "13b50a5daadaec92353374d5cdd74e5c5488a89725b431633b260bfb9256c39f"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-impact.webp",
+      "bytes": 203194,
+      "sha256": "8a8107e8ccb1a9bba41b17c42b92b83bf16676203b109fe02d9d3466d27e5c99"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-telegraph.png",
+      "bytes": 2480738,
+      "sha256": "48121320d0ffaca806d6ddaa0416e370d7a2e1de4e09402175545e6ec3ffab0e"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P01-attack-telegraph.webp",
+      "bytes": 325148,
+      "sha256": "ae223b63d148bfd7d9d2c878e0697854f3c463eb49b03c64e19e6f71149f02e2"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-impact.png",
+      "bytes": 2561546,
+      "sha256": "d3fe1af77d4d758d20d7d331e5e208edeae952bc37f72035996111f5ad54f612"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-impact.webp",
+      "bytes": 386166,
+      "sha256": "2df0845ad9be0d6550dce003d9280008dbc17e019c36a77acbc8c8bb3c3333df"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-telegraph.png",
+      "bytes": 2627074,
+      "sha256": "9c4d8f8627005486f588d8bc9cd73170330e2f0f4eebe2dba19beda8787bebaf"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P03-attack-telegraph.webp",
+      "bytes": 394358,
+      "sha256": "c18f477098103a7003c3d12653f5553b83eea6097d418115aa13a19ad36b9343"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-impact.png",
+      "bytes": 2117590,
+      "sha256": "1320ac137a36976e43b087898ef6b9cc9f826057faa1a6ff3c2dc23b713f84e1"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-impact.webp",
+      "bytes": 289082,
+      "sha256": "0cf8eb1285234cf6bd2d39e788774d4f929c70e4acacc1e60b0271fdd3cfba64"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-telegraph.png",
+      "bytes": 2636994,
+      "sha256": "f23836ce3517669b92b3fa7447be24e96bcc8b5775c90e891471e1eef3dd0034"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-P05-attack-telegraph.webp",
+      "bytes": 400752,
+      "sha256": "ed6d75c4e7ae1c2192455bcd34e733200bd1109cc08ded5afc53ccd393a2538f"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-ANCESTRAL-RELIQUARY.png",
+      "bytes": 2536135,
+      "sha256": "a5fe4a94de5fcb0f22039861d191fe29ceb460e1f8bfac0b1f161fdf2c0642cb"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-ANCESTRAL-RELIQUARY.webp",
+      "bytes": 388902,
+      "sha256": "3d18599ae7510e7767941fd1f97b4a8075299e1b7d0166c00f8f952c58c36c30"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-PARIAH-CISTERN.png",
+      "bytes": 2812056,
+      "sha256": "a99b372169b1698fb002c1ddf2c3f33be4fff5e91380045ac4ab2293922722ff"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-PARIAH-CISTERN.webp",
+      "bytes": 431622,
+      "sha256": "7a97b9776b837369eb93a75c3a98010bfca3379ee6ef8f56eb939dd1bffa17ce"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-RESTRAINT-RELAY.png",
+      "bytes": 2133245,
+      "sha256": "fa70ed1d58a50700af0840b0ff2bab41ca698d34cdc7f6479ddffcba5620e0da"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/AME-PROP-RESTRAINT-RELAY.webp",
+      "bytes": 263730,
+      "sha256": "ea50fadc2bde580d4ec836bd55ab6f64d8084a21964b8640f91f1af68c21f35e"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/amengi-production-v2-20261209.zip",
+      "bytes": 39070447,
+      "sha256": "0fcfa75aede64ffac3e9d875483ac300befdd86b3d6e80f0038dd850d2f847ea"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/index.html",
+      "bytes": 88277,
+      "sha256": "b8f0fb82e315b239a35cb97a6cf72ef32484c28f495dc0948e2eb037e98e64fc"
+    },
+    {
+      "path": "public/game/amengi-v1/production-v2/manifest.json",
+      "bytes": 97625,
+      "sha256": "21fc0c1271f1202e21857820392cd40f0d3c3a9232772a403fdbd324c1b4fc70"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I01.webp",
+      "bytes": 187808,
+      "sha256": "7a01924608883b9ac0e3c481a90d0ea31f34fbd894abdc8ceb4d183f32c50477"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I02.webp",
+      "bytes": 221456,
+      "sha256": "ac95f8be9e06ddd80e34775fcd6482403c7971748f5779da700c7a032a6ca34e"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I03.webp",
+      "bytes": 161586,
+      "sha256": "68ac5c87bc6450009a1219a91bcf28f3ff71a24f1aa219a8b6bc69a335add8b5"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I04.webp",
+      "bytes": 203804,
+      "sha256": "bda39b75e2fcc88020856d0ff144761956d53e201698ec9d79b2efc2bfc9e88b"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I05.webp",
+      "bytes": 181780,
+      "sha256": "1700095705e563299e6d6a20ed1756e1ece0b732ef7c0ebbc65c315f0e6c9b6d"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I06.webp",
+      "bytes": 186016,
+      "sha256": "ce25fecc308a18d11f480f63fbaee2d4f4220d37c0436fc496010d475645aec0"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I07.webp",
+      "bytes": 224038,
+      "sha256": "8017d9cc561314d948aebea4da536ba0a22696602902c74ec4cec8a178681372"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I08.webp",
+      "bytes": 193980,
+      "sha256": "7ca32483541ea19c47370d51254bab66c997e39b17eab76722d85f3c340ecb8a"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I09.webp",
+      "bytes": 176286,
+      "sha256": "5c30ade433f10407b9288b1e5cae09a0b971009d6c5da1147918f08d955502d4"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-I10.webp",
+      "bytes": 220042,
+      "sha256": "ab2213e14f684dd16f37e9bd590c358a34584d35fb5eaceff5af346ccec79596"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P01.webp",
+      "bytes": 177412,
+      "sha256": "31f3575824cad2c029585a14baffd5b5d23733377c2a00f54a1e58a3b17aaefe"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P02.webp",
+      "bytes": 209664,
+      "sha256": "127237c9a76e99e721000487d5541a8687087bd3bd6ff3e5de4b2f409dc84530"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P03.webp",
+      "bytes": 304936,
+      "sha256": "b6fdaee8221a9ad4b04a0ff2274c43783e25d4f0f0708da8fd1225f669bf2d99"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P04.webp",
+      "bytes": 206612,
+      "sha256": "8fdb2f63503fb1af9bf248977072fb7b5bf063aee6feb33aa0ceaad1baa3d70c"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P05.webp",
+      "bytes": 277248,
+      "sha256": "1b4d9d7e1d22bc46f248a0bc387b1e6752d91539e0daa86a82de6d68450f5ee3"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P06.webp",
+      "bytes": 229882,
+      "sha256": "93780c0a0f7656bfb7faf4c90f6a5c2bfda0b0120989c90ce856681b55d61949"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P07.webp",
+      "bytes": 217942,
+      "sha256": "a921162462c7f02642c1488b7f2bd7528d306a53bd96105308211299cb2bb6ba"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P08.webp",
+      "bytes": 293640,
+      "sha256": "eb2e98a8619fbea143de2808777409d495eeb3aed69f5237fb0438719e9339d2"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P09.webp",
+      "bytes": 211434,
+      "sha256": "2584f65d76d8337a5ebe36a487ebaa12ffb5ca49204191c449827effd9f3b7ae"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/AME-P10.webp",
+      "bytes": 286802,
+      "sha256": "a254d75e1600d8956c53f283c98c6f62d8d7dd4957705ff27d4762286c7bc504"
+    },
+    {
+      "path": "public/game/amengi-v1/runtime/manifest.json",
+      "bytes": 31174,
+      "sha256": "6234d9fcdf3f5a98e70dcb5d9d359ee75b1931644b3734133f894b3fb1adabb9"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-azhra.webp",
+      "bytes": 308108,
+      "sha256": "733bc81948497510fcb6af84ce16dee51b76768b0da214993da97d1d060c4991"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-drauk.webp",
+      "bytes": 267082,
+      "sha256": "a4b041082888798da5c1d51c01637ab59e0048598ce64c47813eb46dab1cad03"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-kaira.webp",
+      "bytes": 285068,
+      "sha256": "cb693ba9ebb0db25fda9727683e53c23bc3f50a0882f6d9a4904ab37387439d2"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-keshri.webp",
+      "bytes": 322182,
+      "sha256": "453993a6ac9d327ecffe1fccb51e90094ec998ad331c1eceeb68906410759fdb"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-korr.webp",
+      "bytes": 348400,
+      "sha256": "e46d690629f337f69637c8b1bb96c715101a6f9116625f7a439969376028213d"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-mahka.webp",
+      "bytes": 357134,
+      "sha256": "611e17308a74756196fa7965d10b7dffd3ba17b8be50b594e78643a4a28c9625"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-narek.webp",
+      "bytes": 281394,
+      "sha256": "3178212cce23402ff626ba821e2f0c5c5438077ec71f156c1313e2ffee070fd3"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-orrak.webp",
+      "bytes": 354010,
+      "sha256": "d112755a066dd9568efc0d5c189155db1137f9cea91898f32f53c563e251995e"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-rekhan.webp",
+      "bytes": 316276,
+      "sha256": "52b8243cb667d69b400543aab0fa23665dcb521cbfcbe9363bcae3a5922daac1"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-rhaak.webp",
+      "bytes": 362618,
+      "sha256": "008ef587b84d73c21a40ed3ef8f342df5d4d0afe8b6f05a1687bf8403301d0cc"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-selka.webp",
+      "bytes": 306272,
+      "sha256": "df5eeaac17e1f3bb9ce2db23ff84dc8bc0a3871fe1fb470dcc315372eadfa6ca"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-syra.webp",
+      "bytes": 275236,
+      "sha256": "5e851b01b204600775e7ce311cfe36d54e05595830dac7f67972c743b272fa53"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-torek.provenance.json",
+      "bytes": 10448,
+      "sha256": "ad01083cb4714476d9425381b7b5edb1c30efa74b2f3383d68ba51cdbc56601c"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-torek.webp",
+      "bytes": 111462,
+      "sha256": "dd3d93f763c475e90e035b6f1a3dbced33b95c99f8d1e2b9061ede1b23349c06"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-tseya.webp",
+      "bytes": 321670,
+      "sha256": "3d300cf8223c2d90bd69f5c4027aa16887eda613b073fda694f63dfc397150ac"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-velka.webp",
+      "bytes": 320298,
+      "sha256": "23903f86bb9da408e4eb0688f73a982d5f68fffa3b89aa05582e537f7acfabaa"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-veyra.webp",
+      "bytes": 357402,
+      "sha256": "009b279250f41036070a8ac6ef8dc47c70442aabd13a8dfa5f0f15a2e18eb53e"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-vorr.provenance.json",
+      "bytes": 10513,
+      "sha256": "b83a5b1cce024c6d7b7570ea5f4986638b2e68d11fb601be89f4ed50217e9dd8"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-vorr.webp",
+      "bytes": 107562,
+      "sha256": "b7d2fad7e1d26cb2fd82400c266c5756370b32d03ef01ae708f014c96bf7373d"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/apprentice-yhara.webp",
+      "bytes": 305424,
+      "sha256": "19f6306162d785fb07923e525d7b6a28ee78917bf63793eed4522ca49666a797"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/cadet-cendre.provenance.json",
+      "bytes": 9752,
+      "sha256": "d3028569348d03a02122197514d2d3a5f640450e47eb76557869a40e131f1d1b"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/cadet-cendre.webp",
+      "bytes": 133008,
+      "sha256": "88f406c30dd42f98ed83a39cf66dcdc7c4256e4220e275aa00adfb01cbd0d5f7"
+    },
+    {
+      "path": "public/game/assets/life-paths-v2/apprentices/cadet-sable.webp",
+      "bytes": 279540,
+      "sha256": "b1c3ec0866e270aca1ee29a6ce78d2dc46e9a01a8e77faeb86537cfd4eb958ba"
+    },
+    {
       "path": "public/game/assets/v112/discovery/animal.svg",
       "bytes": 371,
       "sha256": "59d5017d445f79e3d47f86f6a5c665f8e6abe30b36ddf7194e1e458f07cfc02f"
@@ -20274,14 +21444,59 @@
       "sha256": "62a02c38135e989a4abdbc531335f1dd5ea34cc7f488e4a116f005159465a150"
     },
     {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-a-quatre-narines.webp",
+      "bytes": 51290,
+      "sha256": "0571da689b060fca157892be7026f2bd314ca1a4ab4f3812f0bfd63529f9e2cf"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crete-de-resonance.webp",
+      "bytes": 45218,
+      "sha256": "422f019eba88569fc2f20faf523e9b488d2881b168667f3f46409e2cdf656291"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-a-canal-thermique.webp",
+      "bytes": 34272,
+      "sha256": "f7f1119e6f67e8b49de3bd79af34da5643e8aeed6a29aca79e3f61f2d83d4c7e"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-intact.webp",
+      "bytes": 43336,
+      "sha256": "3230e40e9a6d530dc259bb3fa750c1327e79b3771e8d55dcb7c92c0e0f40efb3"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-mouchete.webp",
+      "bytes": 40038,
+      "sha256": "786928bd5eee68dc0282915b3c9fce06757d476a07767fcda5a571e7697b01d9"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-matrice-de-ciblage.webp",
+      "bytes": 69658,
+      "sha256": "f8bfd3924db754ab30f2f82c3bcd8ee502028eebb127b6bd6c01f3a4b9129073"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-de-servomoteur.webp",
+      "bytes": 67624,
+      "sha256": "18c602a86ef0b2cfbb982b78934dcb520c2a8726850d078c40465388ac1b3114"
+    },
+    {
       "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-omoplate-vegetalisee.webp",
       "bytes": 54026,
       "sha256": "f05e48fd223a96155fd1b0734cd1fc66bd59b16279e318fa496080e48e1a42d1"
     },
     {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-unite.webp",
+      "bytes": 34916,
+      "sha256": "e9b2929685903b60d1a4b2dc563120e31a51383d6183bb5d4405333f1018dc9b"
+    },
+    {
       "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-nucale-ferrique.webp",
       "bytes": 35832,
       "sha256": "9b19e47db9ded2778a2332579e5df129ec5250da12ef4c1a9baf72e0b0ea0664"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp",
+      "bytes": 74064,
+      "sha256": "c9c36756a05c4da7c46c16ff9bb749aac1f1834cdfa9652dce1a24a2313970a9"
     },
     {
       "path": "public/game/assets/v19/biome-decor/desert/clm/clm-anchor-rope-01-straight.webp",
@@ -24594,6 +25809,11 @@
       "sha256": "ac4016fbd50e6c09fd222cbef2f8d8b40fd2deb8a6be5c3609f50943507eafe4"
     },
     {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+      "bytes": 2556,
+      "sha256": "ff105224077b026b9ef387854bef5fe10f651a0f78cb244ea81d8b3f0251ae88"
+    },
+    {
       "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
       "bytes": 3916,
       "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d"
@@ -24602,6 +25822,61 @@
       "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
       "bytes": 2598,
       "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+      "bytes": 7760,
+      "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+      "bytes": 11273,
+      "sha256": "247c046c81934731abff885e6e7e83d624a065b6f5b20f4da213dd2794d430a9"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+      "bytes": 5729,
+      "sha256": "39c224915183c5a2c9cb3d7e53fab87c1570bc5d1e540d3c0d519a0422b7e5d8"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+      "bytes": 19905,
+      "sha256": "06bce0d0732e02ee8bb7a2266ee7bc5a26c3460187252e97c42adbbcf14ecb10"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+      "bytes": 4622,
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+      "bytes": 5052,
+      "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+      "bytes": 4994,
+      "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+      "bytes": 8871,
+      "sha256": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+      "bytes": 3445,
+      "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+      "bytes": 3428,
+      "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+      "bytes": 4622,
+      "sha256": "81c16340186e56ded7499a9a69ac32a0d1ff1c726a940aba99d2b68aac8e65b1"
     },
     {
       "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
@@ -24617,6 +25892,11 @@
       "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
       "bytes": 7344,
       "sha256": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+      "bytes": 4700,
+      "sha256": "0d98337262f5a5efb59dfefd213774b526636d8843548c4dd94aca29daf73b8e"
     },
     {
       "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
@@ -24684,6 +25964,11 @@
       "sha256": "d50bd065c9cb3f7ee745e58ee94976b090f43df975e90c2eea87f0c574690241"
     },
     {
+      "path": "public/game/backgrounds/jungle-multiscreen-v6.png",
+      "bytes": 3035015,
+      "sha256": "3cab9cfc6019b6a2cff2e804ba947158d8e44fbead8c59fdb68162e23cc6b58d"
+    },
+    {
       "path": "public/game/backgrounds/swamp-depth-v8.png",
       "bytes": 2428554,
       "sha256": "a0aee31f6d8c007b08a74bd9476798324e27dace9b110e7d0b2dbd563fe20120"
@@ -24737,6 +26022,36 @@
       "path": "public/game/badlands-screen-20261209/trial-cylinder.png",
       "bytes": 2252385,
       "sha256": "d3a2787d41afcb2675764eb02fcfe94f0606b6275d551e4bf84fcfa0aad1ced8"
+    },
+    {
+      "path": "public/game/childhood/v2/clan-arid.webp",
+      "bytes": 479002,
+      "sha256": "bcf403457d5deb07ca07f13781f97882c3d8894e82ca0e3e21e080d1aaa9cf18"
+    },
+    {
+      "path": "public/game/childhood/v2/clan-basalt.webp",
+      "bytes": 380372,
+      "sha256": "d01dd6a924c2b49576430f68c2835bb3a2b07258751fbb0e0143c48b6b36697f"
+    },
+    {
+      "path": "public/game/childhood/v2/clan-canopy.webp",
+      "bytes": 572838,
+      "sha256": "9ad12198ccccdd181d677aad305d3139fb4815909106a31e470a0a77c0237a78"
+    },
+    {
+      "path": "public/game/childhood/v2/clan-cavern.webp",
+      "bytes": 545166,
+      "sha256": "fa8299f41d55ae9bd0de8c98b814759686b41cd1d7b5b1c5976e672b60f82289"
+    },
+    {
+      "path": "public/game/childhood/v2/clan-crags.webp",
+      "bytes": 537690,
+      "sha256": "398c7f1c6ea72fdcf3df3fda3196a4ea27bdcd77905cbfc205fb4c27d7ffb8cb"
+    },
+    {
+      "path": "public/game/childhood/v2/clan-marsh.webp",
+      "bytes": 618686,
+      "sha256": "58a87fc7fdb983c226b7d2d8a48e5ea5389250f0ac68eb3b14c33b83474d8904"
     },
     {
       "path": "public/game/clan-ship/interiors/archives-v1.webp",
@@ -24837,6 +26152,11 @@
       "path": "public/game/companions/quarters-v1/hunter-alcove.png",
       "bytes": 2336667,
       "sha256": "394df35db0eee8d07c70c604c3aa884238665b86e4d95f993b0b06df078343d6"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "bytes": 905282,
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206"
     },
     {
       "path": "public/game/dialogues/v85/bible-dialogues.json",
@@ -25424,6 +26744,36 @@
       "sha256": "25ff327482e87e9fc5fa73edb223a74612290521a5d25842e4de89ea97a627d4"
     },
     {
+      "path": "public/game/hud/field/chronometer.webp",
+      "bytes": 4586,
+      "sha256": "4bb4cdc8a00d51bbee8bf455a0224157da16e81c559933f34d309b230ddfcce4"
+    },
+    {
+      "path": "public/game/hud/field/cloak-off.webp",
+      "bytes": 5892,
+      "sha256": "8031eb8a3a55ef99353f90faef7dc5429308838b4bc3e99e93ab55b870138ce8"
+    },
+    {
+      "path": "public/game/hud/field/endurance.webp",
+      "bytes": 7846,
+      "sha256": "56cb57e739db5c15b9184a83604f282f54c8b76990ed1a2828974ca6038fa108"
+    },
+    {
+      "path": "public/game/hud/field/energy.webp",
+      "bytes": 6680,
+      "sha256": "50219b57f09006d133cf0415d64aec4be96e9f62ce2db86a477073c77c99eaf6"
+    },
+    {
+      "path": "public/game/hud/field/integrity.webp",
+      "bytes": 5960,
+      "sha256": "48830146d96fdb851686382981f14584a5c88a91ebf1ab2954e3746526006a14"
+    },
+    {
+      "path": "public/game/hud/v202/objective-scanner.webp",
+      "bytes": 6462,
+      "sha256": "6b501459474b27835ce74ba8f0e6cc27067d6d46a420fd94ec8bfd1be8e96af1"
+    },
+    {
       "path": "public/game/imports/v85/library/23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74.png",
       "bytes": 2426212,
       "sha256": "23635c50b6383fcfd0872276370ea6efcb20f2852aafcf120bfeccbc067a2b74"
@@ -25482,6 +26832,11 @@
       "path": "public/game/imports/v85/library/e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3.png",
       "bytes": 2339601,
       "sha256": "e18431bf734d76b99cce729c43ed39e727349422cc26787e6f09af5a07d757c3"
+    },
+    {
+      "path": "public/game/interface/v213/biomasks/jungle.webp",
+      "bytes": 7608,
+      "sha256": "65652745041912541f6c7cf39b014b9428cf63f145f9d48543b5e894cd9481c6"
     },
     {
       "path": "public/game/mobility/mounts/35_kha_rha__3q_left.png",
@@ -25572,6 +26927,41 @@
       "path": "public/game/p0-sprites-20261113/warp/warp-199-empty-bay.png",
       "bytes": 2544734,
       "sha256": "c0ebe3051c4badaee28f8db1673da0c2ce901d431d06d10e51866f2d02b03087"
+    },
+    {
+      "path": "public/game/planet-arrival/v1/pod-ground.webp",
+      "bytes": 177522,
+      "sha256": "816235132f99cf19272702cc8f3e008d626616005c9b2fee556a94d4474806f1"
+    },
+    {
+      "path": "public/game/planet-arrival/v2/pod-hatch-interior.webp",
+      "bytes": 230332,
+      "sha256": "85f60f652647a6d09e880c1ed9c5cdf6eb37a4a9097cad6fa0a91f5b4096f0d9"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-core.webp",
+      "bytes": 1347666,
+      "sha256": "67c03df36c79c15eb2f42b3fad46da4fbd8aefbd4dd2a9b22ad7b29c3ab4ff24"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "bytes": 536132,
+      "sha256": "82cbce3b51afc8898084360414cbdfe43450f0fbfe5dce11624aa66c334d57da"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+      "bytes": 754036,
+      "sha256": "8786c665ea1c4ba4eda9f63c9ab634ec3b42193a48896ab6b65f69a537051319"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-scorch.webp",
+      "bytes": 770702,
+      "sha256": "ea12c2d14e314eb6bbc73d0ed73eba352566b7b5f5b9706274d925e45ef740c6"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "bytes": 405072,
+      "sha256": "244c1a43c22819f6f4b5adf707bd246f6211e51ea1ddbb6ff97224b3cf372aa5"
     },
     {
       "path": "public/game/planets/earth/ne_110m_land.geojson",
@@ -26454,6 +27844,11 @@
       "sha256": "93505a26dd343b3b6cef3f049bf576ca45c0003e5923c5191c13b2fbb4be5c42"
     },
     {
+      "path": "public/game/props/v4/crown-platform.png",
+      "bytes": 189821,
+      "sha256": "0f0a262a46135d90a02560a0702e751fe21020d2565437f6f2fbf833ce45b39f"
+    },
+    {
       "path": "public/game/props/v4/expedition-platform.png",
       "bytes": 130406,
       "sha256": "e525a4a4b1393c0b4f61ef0174418512578386908f8a7b96b2c0e87f816512dd"
@@ -26704,6 +28099,11 @@
       "sha256": "cce2adbdc45991fa2c5764d5de74bda3cf96403da7b13c5bbb05a5ccd441f8e2"
     },
     {
+      "path": "public/game/sprites/bad-blood.webp",
+      "bytes": 190394,
+      "sha256": "d237fc710705e015d5aab3897d096cbcddbf534630e790eefd2dd5e2ffaf706a"
+    },
+    {
       "path": "public/game/sprites/cryostalker.webp",
       "bytes": 172800,
       "sha256": "5df8c8168d6c4ec2f4421f52a1663a50fa8a2acf3f645b0783883ee9102c1adf"
@@ -26712,6 +28112,11 @@
       "path": "public/game/sprites/hunter.webp",
       "bytes": 134824,
       "sha256": "629a996bda8940091263287c9ef54d100ab3e49f450ce4974e3806a54f346c6a"
+    },
+    {
+      "path": "public/game/sprites/mercenary.webp",
+      "bytes": 98468,
+      "sha256": "360242c1e987cb64365f0378d782afdbfc9cfceafe2fb3032421be2c78e328c0"
     },
     {
       "path": "public/game/sprites/v100/pit/feral/001-normals-5l-5m.png",
@@ -27654,9 +29059,39 @@
       "sha256": "dcdeb3758969669423af2c451c08588fe918df637b31baf876783dd37f8329d6"
     },
     {
+      "path": "public/game/sprites/v4/bad-blood-initiate.png",
+      "bytes": 1031175,
+      "sha256": "9038cf708f487d7aa5b22cfa4084815ddb45ef669d34a356958bd3d2dc8c1f48"
+    },
+    {
+      "path": "public/game/sprites/v4/commandante-vey.png",
+      "bytes": 991001,
+      "sha256": "0a9c6e7bd57d59e70e2092dc80e64929a7bc4b9fa343d13ba3844ab7c1c2dfe0"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-brute.png",
+      "bytes": 1898729,
+      "sha256": "9cf1411bbccd8a249e71b761370158860bfa61e19fc26b497b8374a863dc898e"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-runner.png",
+      "bytes": 607276,
+      "sha256": "7d9a9d58bf71b0d67930ebd4dacd6c3ae016d7e891e6d3c17a0f4f71fa2dc227"
+    },
+    {
+      "path": "public/game/sprites/v4/heavy.png",
+      "bytes": 1218441,
+      "sha256": "24a241abb72275f19365653644d42ff7c49ec76341b573caa206a727f98b33e9"
+    },
+    {
       "path": "public/game/sprites/v4/rifle-soldier.png",
       "bytes": 838078,
       "sha256": "f84e95a713f5e1a4d1ce8c1b5a094d1c1b57aef61ced526f7780beb7765d07b1"
+    },
+    {
+      "path": "public/game/sprites/v4/scout.png",
+      "bytes": 912109,
+      "sha256": "d46624325cd072067a19f735ce3b36fa4eb26d97ea07407215ee29ae8cb9d7b9"
     },
     {
       "path": "public/game/sprites/v44/user-hunters/14ea113f7631b2a5d49c9978aee36219db375e6d9b97ad8c358dc912102c21ea.png",
@@ -27764,9 +29199,24 @@
       "sha256": "a562123e1c19cc98b8614d479ef9f70b5499482142a8895f2aaaa7e8cd0953d2"
     },
     {
+      "path": "public/game/sprites/v6/masks-trophies-atlas.png",
+      "bytes": 1905332,
+      "sha256": "28b3e4734ab3cd0d32eb3148196153733cc178946a64e243dde0f092d2d8873e"
+    },
+    {
       "path": "public/game/sprites/v6/prey-atlas.png",
       "bytes": 1515213,
       "sha256": "cfd2d74a92e2eeb611f218cd7960e12b9941e835e22d630f732555b169c8bb77"
+    },
+    {
+      "path": "public/game/sprites/v6/ranks-lasers-atlas.png",
+      "bytes": 856184,
+      "sha256": "c1b6675357e48506eb7af7abec00ac607adbe2627a958bb97d208a3912a0226c"
+    },
+    {
+      "path": "public/game/sprites/v6/ships-atlas.png",
+      "bytes": 1658225,
+      "sha256": "44b4c0f518a3674cf2232d9fe5d3ac4225cbd6de5d0b24cd42a5f76e0b853304"
     },
     {
       "path": "public/game/sprites/v60/pit-arenas/arena-186-snow-hunt/p0-depth.png",
@@ -27822,6 +29272,51 @@
       "path": "public/game/sprites/v79/fighters/last-hunt-super/stance-right.png",
       "bytes": 2526979,
       "sha256": "a3a6bae74c1c6609bb4f29ba7a3a46ed5ed0b64b633e6ba4812fe003bc46b603"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png",
+      "bytes": 221990,
+      "sha256": "3134ce89c4f0f078c94e99cdf2762dffabf3709c3bdb5ab447b5db35c8c19a3e"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+      "bytes": 246865,
+      "sha256": "6e2998625c3065eda68f18deb0335a502017cfe2461efa15118a51cf71d90861"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/corporate-juggernaut-sheet.png",
+      "bytes": 235153,
+      "sha256": "544ea626c77f18fea3d02a1ab1be47f7b39890ad75a16049b957d1bec48d43b9"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/drumcrest-herdling-sheet.png",
+      "bytes": 203593,
+      "sha256": "3457b91dfc21901bfcc766076e7eb7fef3ad2935d4d6055c3d3c99837ae39de9"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/jungle-smuggler-drone-sheet.png",
+      "bytes": 181950,
+      "sha256": "3a462bb3210bfe4bb377e92ef6a744471b1b27fb5fb3ef98a1aefb3788617822"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/jungle-xeno-scout-sheet.png",
+      "bytes": 234924,
+      "sha256": "e2bafda3899b16b797d6c2c9873816c678baa4d0353e596417bbe8a5ef87c915"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/mist-pouncer-sheet.png",
+      "bytes": 213571,
+      "sha256": "6b1f19f460262e832020eff85ed87e0a8ce37da3865dd5434619558398a43ab9"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/spore-bloom-sheet.png",
+      "bytes": 271656,
+      "sha256": "f057f5a9f3fd519680985ca8cbcba7b76062658d3df4322dcb0a3a9497ba3b4e"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/vey-jungle-marine-sheet.png",
+      "bytes": 223147,
+      "sha256": "1c0424cf2e624414c76aac15aa82a8d97436e0c12b8164fe8d31f0ceea508a44"
     },
     {
       "path": "public/game/sprites/v93/pit/scar/003-scar-masked-dizzy-r2-v93.png",
@@ -27917,6 +29412,31 @@
       "path": "public/game/user-pack/v56/cutouts/preddog.png",
       "bytes": 1615162,
       "sha256": "0b794f20ba61e85ae705729b3298065847b000798677a7e66cd2b308f0b7513f"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/ambiance.webp",
+      "bytes": 48060,
+      "sha256": "6b434249eb8627d8a1320f713010d3b04a41377067fc5bf697d42330ec60629a"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/annonce-attaque.webp",
+      "bytes": 82812,
+      "sha256": "7e45187076cbc3b4b67e384056aed26534f86bd25dd5dedfeb808a88b78cfe41"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/extraction.webp",
+      "bytes": 102940,
+      "sha256": "a0bd26ea9fd1f62fb93c8f569dc4e768050ee6b4d42ca9d84f727d2473d9c4ee"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/impact.webp",
+      "bytes": 43942,
+      "sha256": "5507fa7d4c478d51bab996043a3015bc09b4526ba2b393efecbb44429717ace9"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/mort-boss.webp",
+      "bytes": 84600,
+      "sha256": "176ba0edec71c96c619c5208ca7f26f68147276677d54af0e02fc5d6bbe24fc2"
     },
     {
       "path": "public/game/warp-universe/20261109-p1/179_viking_halle_fond.png",
@@ -28134,6 +29654,21 @@
       "sha256": "341b310d55668349ab26b0324abfca721eaf58dea5f42941ae56242dd58881b0"
     },
     {
+      "path": "scripts/build-amengi-assets-v1.mjs",
+      "bytes": 8339,
+      "sha256": "c5bb3a158f4db7bea7f7160337025dffea790c4bd562a056588c3c2f6cb04bd8"
+    },
+    {
+      "path": "scripts/build-amengi-bible-pdf.py",
+      "bytes": 9511,
+      "sha256": "d176f4d197436bb171558b7f61c4fae784780730dd3d32b01090603ae9f3b867"
+    },
+    {
+      "path": "scripts/build-amengi-guide-v1.py",
+      "bytes": 4728,
+      "sha256": "18863b9b6bf4c8796ee3b8231aad9d83467f187ebd5808411080fad28e28f857"
+    },
+    {
       "path": "scripts/build-audio-manifest.mjs",
       "bytes": 7242,
       "sha256": "184da3a50d2459571c61bed0e8595bbde438f1fe6339c34ff4464d76a5e5c7f6"
@@ -28214,9 +29749,19 @@
       "sha256": "9bd2d653be3b6fb02ba72feeb4a77b9dcdb8abf11e4f228c5040d2d7e1ac1562"
     },
     {
+      "path": "scripts/check-homeworld-publication-history-v112.mjs",
+      "bytes": 16950,
+      "sha256": "3e0f0639084550ffa020032ca8e5cb59753c768cde839ab737bb6d2fee7a0cc0"
+    },
+    {
       "path": "scripts/check-p0p1-coherence-20261109.mjs",
       "bytes": 4403,
       "sha256": "7bf40c64c573d29ff781cc9b3a1e397bb28b448e0ffc6cf1272841ea2d8b6e1a"
+    },
+    {
+      "path": "scripts/check-phg-continuation-types-v276.mjs",
+      "bytes": 11402,
+      "sha256": "7d6577ab5ac21a359f7c8e9ffff86ac437ec9ea2afc758629e95b885f3dc9cd7"
     },
     {
       "path": "scripts/check-phg-mimicry-types-v275.mjs",
@@ -28290,8 +29835,8 @@
     },
     {
       "path": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs",
-      "bytes": 13231,
-      "sha256": "68f822c3129e7ac93f7af83edffd1d4410dd7792857195d4a3d38b671bf50e31"
+      "bytes": 16155,
+      "sha256": "8c4fa256fe890f0314e9531ead6171606837870b3e06413f502e699cb6725d7d"
     },
     {
       "path": "scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs",
@@ -28499,6 +30044,11 @@
       "sha256": "b19784d61a25938844743510994ec070eea95050e82ee4f32f543930e67daf79"
     },
     {
+      "path": "scripts/package-amengi-sprites-v1.py",
+      "bytes": 6785,
+      "sha256": "929136429bb760d8f68ddd41b23270fc8e1a2c3a80eaa1059b8c13d7632e1271"
+    },
+    {
       "path": "scripts/pit-selection-browser-helpers.mjs",
       "bytes": 4665,
       "sha256": "c09d2a4b15dd66f1fe42d5d0728f2c1cd9b12ff599c213d383fc3aa9cfb34430"
@@ -28529,9 +30079,34 @@
       "sha256": "9874731887d73e2e23327eadf32cc31650b2a90433b204d02fa99166645c7e84"
     },
     {
+      "path": "scripts/qa-amengi-guide-v1.py",
+      "bytes": 11756,
+      "sha256": "51db205023ec0ee84a0250b0e5655dcd6c3074dacd1144865add9813dfeb88d3"
+    },
+    {
+      "path": "scripts/qa-amengi-native-v1.mjs",
+      "bytes": 38984,
+      "sha256": "95b7d2547c7d94e1947e8289741012553cffde7ab13fe2412dd3c2ddaea123bb"
+    },
+    {
+      "path": "scripts/qa-apprentice-mentorship-v2.mjs",
+      "bytes": 11269,
+      "sha256": "bc50c5629b21443c50d91658bc21f5bb9dfbe1dc0c85c17be986729bfc354ba2"
+    },
+    {
       "path": "scripts/qa-asset-raccords-browser-20261120.mjs",
       "bytes": 47361,
       "sha256": "831f08616b4ac2e9489e2a91cc6a6678546a9a57213f66e9785500c3791ceaf6"
+    },
+    {
+      "path": "scripts/qa-bad-blood-predation-v2.mjs",
+      "bytes": 12775,
+      "sha256": "bcfd863b4c828501c23bf75d0ef6be9cdf595503112179ea0a711e921c9e7968"
+    },
+    {
+      "path": "scripts/qa-birth-clans-v2.mjs",
+      "bytes": 10378,
+      "sha256": "97116029d9ad12d413006790ea14cd77e26135619da375dae6b91e299afa184a"
     },
     {
       "path": "scripts/qa-birth-origins-v1.mjs",
@@ -28630,13 +30205,13 @@
     },
     {
       "path": "scripts/qa-culture-endgame-v20-20261206.mjs",
-      "bytes": 18218,
-      "sha256": "8f83cadf19fafc8c83fbf8d5b4f879a9dc59c5ba805c715d29a8a6d1724b2b9d"
+      "bytes": 18661,
+      "sha256": "6bb263bf909744ee49a2fccbe293f0ecfa561f2f5ee253e9cea04cbeab36bc60"
     },
     {
       "path": "scripts/qa-culture-leader-v20-20261206.mjs",
-      "bytes": 21048,
-      "sha256": "03ee902bed34c680a5207a9a5d171eb195ea3bf48a246a4fcc12da7b3cf430fc"
+      "bytes": 21517,
+      "sha256": "b573d7892627ff766f90fb6f39d8c1aed948ae89967122011e4bb32f8c5856fd"
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
@@ -28755,13 +30330,18 @@
     },
     {
       "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-      "bytes": 40263,
-      "sha256": "a883834be09432a03532ab580571b6102dfa73ccc988693ce038baa47d03a011"
+      "bytes": 40528,
+      "sha256": "774b9702c74dab9935aeaf3f20b2cbe3e2d8d093ea871432a6d85505f0909652"
     },
     {
       "path": "scripts/qa-hunt-mechanics-browser-v112.mjs",
       "bytes": 18001,
       "sha256": "07551d9a23cfb4d3ce6d12fd902d749b23fcbfc0271705c9b100e130432d7940"
+    },
+    {
+      "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+      "bytes": 19448,
+      "sha256": "2262d0a97aefd01f08cc7a139d90574f34948539d1cad1bbe55ea38e16c140fc"
     },
     {
       "path": "scripts/qa-hunt-mimicry-native-v275.mjs",
@@ -28774,6 +30354,11 @@
       "sha256": "e73ed15ba170b91d2de67e918cc6df765089e34d8d9a5dddcc1ff0351fbfe58c"
     },
     {
+      "path": "scripts/qa-hunt-weapon-effects-v276.mjs",
+      "bytes": 8014,
+      "sha256": "dce4129ea727682e93474bc0a5abac6db3590ec9384bd01001b93ac936b6ee7c"
+    },
+    {
       "path": "scripts/qa-hunter-forge-wear-20261121.mjs",
       "bytes": 31839,
       "sha256": "70e1663bca050590c44cec501ae973d59fe7b2ee2d8a0ebd5912a58e478831e1"
@@ -28782,6 +30367,41 @@
       "path": "scripts/qa-isles-optics-upload-v275.mjs",
       "bytes": 11087,
       "sha256": "bbe7f0ae0c686b8f4856eecbebc6e403c93784f73c61887fb6a969d828a2e56d"
+    },
+    {
+      "path": "scripts/qa-isles-realtime-relay-v269.mjs",
+      "bytes": 4492,
+      "sha256": "c706d8fb115a95dac7c5b73a8845f7058800137540bca9cd7dc678ed683e3fb0"
+    },
+    {
+      "path": "scripts/qa-isles-texture-upload-order-v276.mjs",
+      "bytes": 15086,
+      "sha256": "17d98087ff502a006a98ec29e1cb02c73726d3df595283dee061a7525b95fab3"
+    },
+    {
+      "path": "scripts/qa-isles-three-cost-v274-instrument.mjs",
+      "bytes": 4251,
+      "sha256": "690c6ba393762a634bc1f744343235e7ac7b789a39a24393b71cc1f64d81856f"
+    },
+    {
+      "path": "scripts/qa-isles-three-cost-v274-runtime.mjs",
+      "bytes": 5952,
+      "sha256": "f423412d1f3122028ba8a0261ea4e70a6e11bc7123c4067d75627fa4b973d4d0"
+    },
+    {
+      "path": "scripts/qa-isles-three-cost-v274.mjs",
+      "bytes": 25860,
+      "sha256": "f8d8f3b5041f898ad368b05d47fa6b5e733fda1982ae2861c33767393e9401fb"
+    },
+    {
+      "path": "scripts/qa-isles-v273-render-profile-instrument.mjs",
+      "bytes": 4679,
+      "sha256": "ba4942c012324937f8f6f6f59a806220217f74f5680bda6decd2d171ebe5fecf"
+    },
+    {
+      "path": "scripts/qa-isles-v273-render-profile-runtime.mjs",
+      "bytes": 7788,
+      "sha256": "46ab1ee75ce56e60dad31366edf169c4f5560268fb52d1a7ba2baa6bb3f6147a"
     },
     {
       "path": "scripts/qa-m015-ceremony-audio-20261128.mjs",
@@ -28812,6 +30432,11 @@
       "path": "scripts/qa-mycora-loaded-canopy-v112.mjs",
       "bytes": 12120,
       "sha256": "832dfad119050c4ca36d813686df926511fa4b11f068897bc7f4de6280d38f67"
+    },
+    {
+      "path": "scripts/qa-native-audio-server-20261208.mjs",
+      "bytes": 4470,
+      "sha256": "02eb53c1fbd654686f835baf5b807dd2c6746688ee5b50e6269b38d8904a11de"
     },
     {
       "path": "scripts/qa-native-public-server-v94-20261203.mjs",
@@ -29044,9 +30669,19 @@
       "sha256": "97a9e7877649bcf32378ac42fd77160d9c17234eb9074ce97b006616285819a0"
     },
     {
+      "path": "scripts/qa-workshop-save-browser-v94.mjs",
+      "bytes": 8999,
+      "sha256": "8025413fd1a8d01c198f01d804dba6535007493cf0b831f484ac50e19134ebb1"
+    },
+    {
       "path": "scripts/qa-world-hazard-vfx-20261128.mjs",
       "bytes": 11979,
       "sha256": "91730d5e491831cfd176c403bfe6118b76f5c97855c09bad89f7e04dc9903750"
+    },
+    {
+      "path": "scripts/render-existing-cadet-cendre-portrait-v2.mjs",
+      "bytes": 8049,
+      "sha256": "bb9681e6b0d9f38b3664e85f556799a520cf81e63c08e7c1e5d8b8d901bbe182"
     },
     {
       "path": "scripts/replay-clan-war-assault-v115.mjs",
@@ -29060,8 +30695,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 221123,
-      "sha256": "5a58a3f69043a36ee521464bdd70a5c8767224690ce77ab8d65df4ab77a6b0b2"
+      "bytes": 241982,
+      "sha256": "78bf514fe7247c82a93217158349b5d3946cec9067e3b1a13fb49fe9aeca3433"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -29104,6 +30739,16 @@
       "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a"
     },
     {
+      "path": "scripts/templates/amengi-guide-v1.html",
+      "bytes": 30838,
+      "sha256": "f26f6c8c7b1b308f2d8905d33c1991be6603f30aa0cf1f3336f9d525354f2911"
+    },
+    {
+      "path": "scripts/test-phg-continuation-v276.mjs",
+      "bytes": 1149,
+      "sha256": "05a94414bfa0c8c1f59b9af17b0b2b08bd140f53ef71b35ca6652e26a4f3a5f5"
+    },
+    {
       "path": "scripts/test-phg-mimicry-v275.mjs",
       "bytes": 661,
       "sha256": "90979f196e8ebc65410604676fb77da3aec1eaf50bd36e9d171b776aafb6154e"
@@ -29114,9 +30759,49 @@
       "sha256": "05dd0059e1420a41a4caa6a5ad99e52a440ae54bfb957d3aae290a95858636a2"
     },
     {
+      "path": "scripts/verify-life-paths-v2-assets.mjs",
+      "bytes": 6961,
+      "sha256": "052902babfea4665f30211e802b52abcf4d7159c41dc5b6146c1ee14ae340b35"
+    },
+    {
       "path": "scripts/verify-pit-built-css-v61.mjs",
       "bytes": 6224,
       "sha256": "f063dafa888856b032cc35bcbfa624be423687fed16572a089757c78de50a198"
+    },
+    {
+      "path": "tests/amengi-campaign-save-v1.test.mjs",
+      "bytes": 6810,
+      "sha256": "b969232d41e99fab54e3e87d8958217a2d30d321557e0600f1a99b41310d13ae"
+    },
+    {
+      "path": "tests/amengi-campaign-v1.test.mjs",
+      "bytes": 23258,
+      "sha256": "9646f7f7bd74c5621d336e08c49331d3407ace3567c0f7847fe17a1babf2c47f"
+    },
+    {
+      "path": "tests/amengi-game-client-v1.test.mjs",
+      "bytes": 27509,
+      "sha256": "c2ca44d4c6d15f887cf54f88e1c62203e27e1727c547825eb7268a2bcae54303"
+    },
+    {
+      "path": "tests/amengi-native-hunt-v1.test.mjs",
+      "bytes": 31080,
+      "sha256": "38237515908d26cddc222c3820200b2904018e7fc77fa3c52d08a650f17d6c43"
+    },
+    {
+      "path": "tests/amengi-player-kit-v1.test.mjs",
+      "bytes": 3593,
+      "sha256": "99810833e010f1ba329b898f87bff094c31f0280aa917f21b94abe4d07383e7d"
+    },
+    {
+      "path": "tests/amengi-player-medical-v1.test.mjs",
+      "bytes": 7615,
+      "sha256": "735856c281f9d87f35ac6979a70f5978b6357672f669bdd334298c1b1c351a3f"
+    },
+    {
+      "path": "tests/apprentice-mentorship-v2.test.mjs",
+      "bytes": 20347,
+      "sha256": "1fbe77cf3c95655f5a8a9fdfc61ed61779111f7b9d50b4e6ac30ae35285e7bee"
     },
     {
       "path": "tests/audio-files.test.mjs",
@@ -29130,8 +30815,18 @@
     },
     {
       "path": "tests/audio-pack-v54.test.mjs",
-      "bytes": 7816,
-      "sha256": "fb25b166f9c911e416a91ca3e83974c2e8634bf561901c1860d921c3dd16273d"
+      "bytes": 8239,
+      "sha256": "994477651c035d536770b96a526b4f8242a66f302f31e9b01f01ac5ae5fe001f"
+    },
+    {
+      "path": "tests/bad-blood-predation-v2.test.mjs",
+      "bytes": 20634,
+      "sha256": "dd330f4015a3dee789745f578e1507130546de6e457b6eac001f506f47464f8f"
+    },
+    {
+      "path": "tests/birth-clans-v2.test.mjs",
+      "bytes": 9723,
+      "sha256": "30df01bc36a1f82de882e6b1ac483eacda0056d7bc8411c5eab0fea9969f4397"
     },
     {
       "path": "tests/birth-origins-v1.test.mjs",
@@ -29147,6 +30842,11 @@
       "path": "tests/blooded-temple-v174.test.mjs",
       "bytes": 11931,
       "sha256": "dd8b04290cb17d9e3d90a7e4ebe2ce5c12ea58f62ffc476391ee78fe01b50631"
+    },
+    {
+      "path": "tests/browser/amengi-campaign-v1.fixture.tsx",
+      "bytes": 6917,
+      "sha256": "17163a0ac016fad9eb88f1de32cde73b185719012a56778d5d86f0f12c9dd9fc"
     },
     {
       "path": "tests/browser/homeworld-region-return-result-source-v1.fixture.tsx",
@@ -29167,6 +30867,11 @@
       "path": "tests/browser/hunt-mechanics-v112.fixture.jsx",
       "bytes": 11631,
       "sha256": "13e7dd823c0f47070be97e84be6223bd4a29f4c709c4afa7a05235155a18353e"
+    },
+    {
+      "path": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+      "bytes": 9103,
+      "sha256": "9d6568113253ab91d074c362676b856b8ab27db4e4af58376be14c5830e3ab5e"
     },
     {
       "path": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
@@ -29217,6 +30922,16 @@
       "path": "tests/campaign-coop-lobby.test.mjs",
       "bytes": 9970,
       "sha256": "525780eda33df57e00cbb395faf515d43fb999b05658f634e6342a15d0f14e0c"
+    },
+    {
+      "path": "tests/campaign-front-menu-v50.test.mjs",
+      "bytes": 10954,
+      "sha256": "ce2592c7bebc202b279ab32b895b31c9c77001db89f9521ce612f866b1f89dc4"
+    },
+    {
+      "path": "tests/campaign-menu-navigation.test.mjs",
+      "bytes": 10546,
+      "sha256": "dd553c701d6528dd538595bb01ab6d31b7c6ef371c1d3a6d1827ef09d99544af"
     },
     {
       "path": "tests/campaign-menu-ui.test.mjs",
@@ -29270,8 +30985,8 @@
     },
     {
       "path": "tests/clan-ship-return-escort-ui.test.mjs",
-      "bytes": 14913,
-      "sha256": "5fbba918ea09cafbfbc3496d015a50445846dd4908a97203fbfe15ece8a6e5b4"
+      "bytes": 15238,
+      "sha256": "d26dc525e5574d8501c2587ea197e74527d9bcca3717662f85c23474dd8608b9"
     },
     {
       "path": "tests/clan-war-climate-place-tokens.test.mjs",
@@ -29325,8 +31040,8 @@
     },
     {
       "path": "tests/conservation-persistence-ui-v112.test.mjs",
-      "bytes": 21565,
-      "sha256": "763c448842098cfed77d1f5dfcc0f910ca06b204d3f7898ee18d2cf4f679d3c7"
+      "bytes": 22249,
+      "sha256": "7c3aa8ef093678bb3fd2bfe7e5e709dd8a6e29b36476ec67f701dd4021c44333"
     },
     {
       "path": "tests/corpse-discovery-v112.test.mjs",
@@ -29380,8 +31095,8 @@
     },
     {
       "path": "tests/field-tool-purchase-ui-v111.test.mjs",
-      "bytes": 11081,
-      "sha256": "7eda9432280f66fa94871fe25c8de704c2735ef301567371f14714368c13dc58"
+      "bytes": 11520,
+      "sha256": "e296a7a7cac38582b741b83a345779478fb6658be58f6f4621977e8205c88d27"
     },
     {
       "path": "tests/fixtures/cadet-mentors-v25/campaign.mjs",
@@ -29489,6 +31204,11 @@
       "sha256": "7222cbd947414bce1ead6d8b14c5f64c93b42b7491eabe4dc6a62ff8967789d3"
     },
     {
+      "path": "tests/fixtures/phg-native-assets-v276.json",
+      "bytes": 12303,
+      "sha256": "8eb994f464acd0c4d1ae60ae7e4987f99b8d8c00355821c2f61a92a7090d054a"
+    },
+    {
       "path": "tests/fixtures/preserve-v6-history-20261102/legacy-baseline-03cf.json",
       "bytes": 306342,
       "sha256": "f489a4996cdb84420f474712f5a80608d405717cb86f8d54a2af51d6734fcf42"
@@ -29529,14 +31249,29 @@
       "sha256": "1b2bf3b68bb722e5384e77ac49a48e36e8e4562e15b18f41e7cfbc545195191d"
     },
     {
+      "path": "tests/game-client-active-hunt.test.mjs",
+      "bytes": 12211,
+      "sha256": "c43ee75a1a66e012f9e7f12c8c08aea584ee8927e458e568266bf8bae20696b2"
+    },
+    {
+      "path": "tests/game-client-exploration-persistence.test.mjs",
+      "bytes": 21597,
+      "sha256": "697a8da65026ff9c5d2e72cb5b27e8f269ef738020a82e197ff50f49fdfd38e8"
+    },
+    {
+      "path": "tests/game-client-ship-flow.test.mjs",
+      "bytes": 114389,
+      "sha256": "33a38fb9fc13e24f8d6492e0ba8a83797fe0c6e174cb059ccf80eb536151bab1"
+    },
+    {
       "path": "tests/game-client-solo-v70-integration.test.mjs",
-      "bytes": 12371,
-      "sha256": "db99be52080d4e77b415cf39c491cb827e31385ee95b5f55989bfef40078b51e"
+      "bytes": 12512,
+      "sha256": "cac5374f1ec7567bfe2b8f6e5724a1a4cf90a356a6f8c2f73102ff6f365efcff"
     },
     {
       "path": "tests/game-client-solo-v90-integration.test.mjs",
-      "bytes": 7396,
-      "sha256": "cab04a8ed0b84821efe99cd42700544fbbbdf9c20a0cb7bb71957c4c70205573"
+      "bytes": 7537,
+      "sha256": "7daba6880ff785cc9c625a9545008667e735b5c556e6f058ad5316f7327549fb"
     },
     {
       "path": "tests/game-reserve-biomes-persistence-v109.test.mjs",
@@ -29645,8 +31380,8 @@
     },
     {
       "path": "tests/helpers/companion-care-session-v28.mjs",
-      "bytes": 14256,
-      "sha256": "3f4506c687e1192f870ea0bd4c1a8a3c4a44675ac7b60d566982dec0b99bdfb8"
+      "bytes": 14401,
+      "sha256": "7ae24724e24d5ce3c9a127fe471394a75ef117c997ad3b315261cec3b84d746e"
     },
     {
       "path": "tests/helpers/earth-field-route.mjs",
@@ -29677,6 +31412,11 @@
       "path": "tests/helpers/first-interstellar-fixture-v173.mjs",
       "bytes": 2075,
       "sha256": "9c08f60a1d501416aa8190eee800bc6c18384dc5598ba3eb1727a01809cf7f40"
+    },
+    {
+      "path": "tests/helpers/game-client-capture-write-v1.mjs",
+      "bytes": 3341,
+      "sha256": "62dcda66ab9f6e696c9cf377fdf6f6d192eceff2f2c46a9644f45b667565e771"
     },
     {
       "path": "tests/helpers/historical-installation-20261208.mjs",
@@ -29717,6 +31457,11 @@
       "path": "tests/helpers/long-memory-r2-m055.mjs",
       "bytes": 3622,
       "sha256": "92245a428a3476c9cdbc49a5b3a5927c63b6849ca2b7c28888d23dccbcc35936"
+    },
+    {
+      "path": "tests/helpers/mimicry-native-writer-v276.mjs",
+      "bytes": 3683,
+      "sha256": "d3929ee7048756df1b56f07c8fa527e7d2fc0f5c395e9a505779d5075b217013"
     },
     {
       "path": "tests/helpers/mount-riding-v156-route.mjs",
@@ -29875,8 +31620,8 @@
     },
     {
       "path": "tests/homeworld-build5-origin-residence-integration.test.mjs",
-      "bytes": 20029,
-      "sha256": "05e6c85d5f7e63bef87fdd016636b3b5e8413baa90a622f4c06c00f89454d446"
+      "bytes": 20175,
+      "sha256": "f625d048069caed2468e1a047c79a4245113c9f1fb4135cfc46aefe851e9602f"
     },
     {
       "path": "tests/homeworld-capital-posts-v115.test.mjs",
@@ -29914,6 +31659,11 @@
       "sha256": "353a7da770efd688bc9a0aa65ba1b97ac60ffed3c0b4c318450a6b062c20f767"
     },
     {
+      "path": "tests/homeworld-contracts-v68-integration.test.mjs",
+      "bytes": 30894,
+      "sha256": "6849c313c285f8fb621e629eb603df333f61b84794a247cd9572ad6a0ff5323f"
+    },
+    {
       "path": "tests/homeworld-current-production-v113.test.mjs",
       "bytes": 7327,
       "sha256": "60c1dd6bba8abaa4de94c6036770516aa7ba06b96ba64943a8199a9d8eab9069"
@@ -29942,6 +31692,11 @@
       "path": "tests/homeworld-excel-history-v112.test.mjs",
       "bytes": 5523,
       "sha256": "b5206dbad0b6b262475e86f49ca7efae83a689d92d53fb44d011f7f587bcbadd"
+    },
+    {
+      "path": "tests/homeworld-excel-publication-original-v112.test.mjs",
+      "bytes": 2791,
+      "sha256": "d37dfa3dd4d5d49d487cfa1e3517b1592b15f952b81ae17db06a3e439b7fa5b7"
     },
     {
       "path": "tests/homeworld-forge-fire-v113.test.mjs",
@@ -30040,8 +31795,13 @@
     },
     {
       "path": "tests/homeworld-region-return-game-client-v1.test.mjs",
-      "bytes": 16792,
-      "sha256": "2b0220761e41ad73285fca27df3004e4e0cd485131cddc667a9c6182acfa06ec"
+      "bytes": 17173,
+      "sha256": "b17cb51e3276b8ac85dfd7975ec3866723d6369f5b8cbf0e860b5778fb3e60e5"
+    },
+    {
+      "path": "tests/homeworld-region-return-v68.test.mjs",
+      "bytes": 15414,
+      "sha256": "7609b882bb0f8f2ffe843d5d636453e13ff285b09fa78b1dc78ea50bb033910b"
     },
     {
       "path": "tests/homeworld-resident-dressing-occlusion-20261202.test.mjs",
@@ -30139,9 +31899,14 @@
       "sha256": "0b07ef2a98f4d7ee702ac0e8e7ca5f892b0653208177da60d0807a35d6cc260e"
     },
     {
+      "path": "tests/hunt-device-recovery-v276.test.mjs",
+      "bytes": 7946,
+      "sha256": "5990dc32ceccf46beaa816ac657b7b1e11ea4198fe9e903b22a70bbb3aa7c88c"
+    },
+    {
       "path": "tests/hunt-exploration-save-runtime.test.mjs",
-      "bytes": 20415,
-      "sha256": "86996db43c21a19bf8ea68d2e1d51eb85a778ad1d79c01959fbf2e786f161705"
+      "bytes": 20967,
+      "sha256": "d18ff219eddd802d165da0b8c7bfa74338cfa86aef93be575e90153fbbb815a4"
     },
     {
       "path": "tests/hunt-field-audio-context-v275.test.mjs",
@@ -30169,9 +31934,19 @@
       "sha256": "4b89dc715e7a838ba06ba6eafdb9fb64a0b6aceda2616a4c5ec5729b5c336d71"
     },
     {
+      "path": "tests/hunt-input-runtime.test.mjs",
+      "bytes": 15438,
+      "sha256": "59870884c3a1d86301da69c6cff37804d931cb71142875a16f1424b146f81fe1"
+    },
+    {
       "path": "tests/hunt-insertion.test.mjs",
       "bytes": 59249,
       "sha256": "d8d50425c7df5d062f229a486adb049faccedabd42eded5a0af96eae0883a130"
+    },
+    {
+      "path": "tests/hunt-jump-assist-runtime.test.mjs",
+      "bytes": 23736,
+      "sha256": "8f40bf02ce030453a68c27c227e2f9981b7d979a72f6eb9ab604f4234ddb0e87"
     },
     {
       "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
@@ -30194,9 +31969,19 @@
       "sha256": "ea016c12570b1c67036861a521f0c0d43eb4e40ed765ba973c45735ffaea2aed"
     },
     {
+      "path": "tests/hunt-mimicry-native-v276.test.mjs",
+      "bytes": 13978,
+      "sha256": "3326bc9db449df2eccd3d7f5d42ef2f50d8547440b84ef8b1f0047b8288e6834"
+    },
+    {
       "path": "tests/hunt-physical-signatures-integration-v1.test.mjs",
       "bytes": 11038,
       "sha256": "7b9bd860869696cf97d4c895ae83ec43c8f40535e0b229a3ffa686e9f82810ab"
+    },
+    {
+      "path": "tests/hunt-projectile-runtime.test.mjs",
+      "bytes": 12036,
+      "sha256": "1cb65d618991b6ad025acca330aa18dd90d8da057263821efab73a4fe5b380cf"
     },
     {
       "path": "tests/hunt-ritual-visibility-v277.test.mjs",
@@ -30205,18 +31990,28 @@
     },
     {
       "path": "tests/hunt-support-game-client-v2.test.mjs",
-      "bytes": 15674,
-      "sha256": "ef7ec86c6d1a9826a6594d4bf1c42c981cb29ffaec3d0edd91f30ad4a536fd02"
+      "bytes": 15999,
+      "sha256": "b3affbdb87a26704b707165182aa9f290666261eb20571ae69cf723506fbd904"
     },
     {
       "path": "tests/hunt-support-native-v4.test.mjs",
-      "bytes": 27126,
-      "sha256": "0a5efecd8796dc84eddd94e543549f1a1f514959d4135c75f287fb7abc9fdb1b"
+      "bytes": 29613,
+      "sha256": "d8090fe25928cb70fcdf7b7bef0673abe55756fe57a1c49f47e8b030e5ba7430"
     },
     {
       "path": "tests/hunt-support-recovery-v2.test.mjs",
-      "bytes": 18512,
-      "sha256": "0a6cd5aec3fa503906d4303c01727cf7561051b507b055c7d5908ebc23a945a6"
+      "bytes": 18883,
+      "sha256": "b0e548b57dd1408b4e6fa0213a7d3a892f67847f5ea5c4c5c31b8ba828f0f797"
+    },
+    {
+      "path": "tests/hunt-weapon-effects-native-v276.test.mjs",
+      "bytes": 4317,
+      "sha256": "0f4c0930feb133f0f6f0efa41c822654f9ae8f48631eb4c3c59871166a064c40"
+    },
+    {
+      "path": "tests/hunt-weapon-effects-v276.test.mjs",
+      "bytes": 8829,
+      "sha256": "16bf7090569a854ccfd8b9a18e46fca59c098b45b0c9573ab5b9f87c94e06232"
     },
     {
       "path": "tests/hunter-armor-chromatic-clipping.test.mjs",
@@ -30295,8 +32090,8 @@
     },
     {
       "path": "tests/isles-vision-render-v272.test.mjs",
-      "bytes": 8561,
-      "sha256": "3d369c5f083c64f814257da2c31f5caef14a145b41309ac5f7e25093ce864cab"
+      "bytes": 9571,
+      "sha256": "33f505136a95f2e8ce405a247aafe7f2602f4e28fa50bdba0e2ef654f0f15c13"
     },
     {
       "path": "tests/isles-vocal-onset-v272.test.mjs",
@@ -30314,14 +32109,19 @@
       "sha256": "3124509ede7be057fe010d3a9cd22175b43be15347f01e1b61205161871e008f"
     },
     {
+      "path": "tests/life-activities-v2.test.mjs",
+      "bytes": 26885,
+      "sha256": "8c409ae4c7908252d87c2f47f65ee67e29644db9a1835bfbbcc303b6cc8f1696"
+    },
+    {
       "path": "tests/life-chronicle-closed-v1.test.mjs",
       "bytes": 4953,
       "sha256": "38feefee5bf6d51a98a28f3db91aace2282c021231625e61fef0e81e32422125"
     },
     {
       "path": "tests/life-paths-v1.test.mjs",
-      "bytes": 28361,
-      "sha256": "fea1e9b77a3282c89d3884345807d5191cc34788a21fa15e2e261f7c3b51a417"
+      "bytes": 30694,
+      "sha256": "21681e4a28b6d3d3f0c41f99f5fe801d9fdce83b8438b968872eaa16a23375a5"
     },
     {
       "path": "tests/mimicry-audio-v275.test.mjs",
@@ -30329,9 +32129,24 @@
       "sha256": "d4b3af593070d30e0ce38d4401af22d30ddbe262fc943fca06e60ed50e51bf24"
     },
     {
+      "path": "tests/mimicry-campaign-write-v276.test.mjs",
+      "bytes": 17855,
+      "sha256": "46c21484e0179a37d57088ae18ac8b52d5db2be6b9e74ad3e851fa951b6164eb"
+    },
+    {
       "path": "tests/mimicry-captured-goals-v275.test.mjs",
       "bytes": 2606,
       "sha256": "ef9256921957e079a253e1104710c10bd63b3a3c9d33f19038ded3ed462c1508"
+    },
+    {
+      "path": "tests/mimicry-captured-history-v276.test.mjs",
+      "bytes": 5309,
+      "sha256": "15f8ccbefa5a86032fc005e78e191b6e4eaa333817e088544e3dd53f1b791840"
+    },
+    {
+      "path": "tests/mimicry-profile-v276.test.mjs",
+      "bytes": 5404,
+      "sha256": "6eaf279392b9dfc7f0721ef7aa027282c1e5cdd7bf8a784991416593335d0fe3"
     },
     {
       "path": "tests/mimicry-program-v275.test.mjs",
@@ -30392,6 +32207,11 @@
       "path": "tests/nursery-campaign.test.mjs",
       "bytes": 9752,
       "sha256": "c7bbeb4d670684aa1fd9c0fca4b6dc0484e38ff768df8198167e357c5adcdbca"
+    },
+    {
+      "path": "tests/open-travel-settlement-v229.test.mjs",
+      "bytes": 15498,
+      "sha256": "d3f3500a062cc0964117aa27787e0697fbdadb4cd8a9b5065e3ee931625880d2"
     },
     {
       "path": "tests/origin-cohort-race-o6.test.mjs",
@@ -30504,9 +32324,14 @@
       "sha256": "f63681c4de418575d2ae42c1b0d06075ba931a0f7df854f9065ccfb596d5c83d"
     },
     {
+      "path": "tests/player-prosthetics-browser-reload-v1.test.mjs",
+      "bytes": 10231,
+      "sha256": "0f79b43b0d6e25990fd4330a6c1bc01f806e61ceefdb23b5dd9436eb85280945"
+    },
+    {
       "path": "tests/player-prosthetics-return-v1.test.mjs",
-      "bytes": 14110,
-      "sha256": "57091c0c368ed49af8fef6db3547da33600702f7d467793f9d69a3a5828e052a"
+      "bytes": 14512,
+      "sha256": "39110f38e3d6a53fa8cef8c7a74f4a62db6dc5aaa3ae548d8e79ae7dc61938e8"
     },
     {
       "path": "tests/produced-arsenal-aim.test.mjs",
@@ -30520,8 +32345,8 @@
     },
     {
       "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
-      "bytes": 68527,
-      "sha256": "77f0a1ca6c27d7fd8c3b8ff471d319a141bc44eb37c42665eefcec3d1b5f7754"
+      "bytes": 68654,
+      "sha256": "bb87326a23fbaa2f4be2e3fa18108d9c9cbb305ee3a557b0ac26bf7cc153a2c6"
     },
     {
       "path": "tests/produced-arsenal-wrist-side.test.mjs",
@@ -30570,8 +32395,8 @@
     },
     {
       "path": "tests/reserve-hunt-routing-v1.test.mjs",
-      "bytes": 11613,
-      "sha256": "d8e1a06e2ca01b6da65787990e32eb6f5a6a3094ac578d74538a4872b432af04"
+      "bytes": 11752,
+      "sha256": "4437e3b1b3a311c5b11b0d60fd77c504785fa5a47a04dd6fe8cfc0783a5668d6"
     },
     {
       "path": "tests/residence-scenes-v154.test.mjs",
@@ -30600,13 +32425,23 @@
     },
     {
       "path": "tests/save-social-reconciliation.test.mjs",
-      "bytes": 29898,
-      "sha256": "4d4d7df1ac12190825e15f33174409018e55408aa5ae95a709254753d0b84419"
+      "bytes": 30407,
+      "sha256": "11a411fbd6f2aeee014a86a4de668cba490f53593da963e62321fd87716e9ec4"
     },
     {
       "path": "tests/ship-boarding-campaign-owner-v15.test.mjs",
-      "bytes": 14421,
-      "sha256": "d3de6db5e8ab8daa2b590327dc35bba7e0861e5f06446bf27716321a3efd5d5f"
+      "bytes": 14743,
+      "sha256": "b3b1c8831ce8f3e0bccf689230b814ba6d558cee4d8e86064b2d5afe37428962"
+    },
+    {
+      "path": "tests/ship-boarding-native-resume-v14.test.mjs",
+      "bytes": 35816,
+      "sha256": "392b023aacd825a4d4a46a20e16d3fdbf07b4fdce266f2409da5c6762eec387a"
+    },
+    {
+      "path": "tests/ship-boarding-native-supports-v14.test.mjs",
+      "bytes": 33486,
+      "sha256": "81dd47cd4f96fa92848b32b813bfa759504bce4e2d7a0b3ece5986b1f79792e8"
     },
     {
       "path": "tests/tailwind-source-boundary-v94.test.mjs",
@@ -30632,6 +32467,11 @@
       "path": "tests/trophy-tutorial-v6.test.mjs",
       "bytes": 13372,
       "sha256": "ced00a008a724e91abe2d8d7629edc1ab65969ecfd031767d204b1bc859402b7"
+    },
+    {
+      "path": "tests/trophy-workshop-commit-v94.test.mjs",
+      "bytes": 22141,
+      "sha256": "15561d59c45a2f6c6e924246ab0d598b634849d8a8f6f473ee431c3de3e12f08"
     },
     {
       "path": "tests/warp-epochs-v165.test.mjs",
