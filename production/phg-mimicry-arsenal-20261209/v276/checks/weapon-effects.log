@@ -1,0 +1,15 @@
+✔ the actual PHG wrist payload is hot but does not impersonate a plasma charge (1.499469ms)
+✔ paint, equipped slot and charge cannot reclassify an in-flight physical payload (1.109739ms)
+✔ burn VFX follows only a confirmed living target and never advances the damage clock (1.190093ms)
+✔ pause and serialization preserve geometry while simulation time animates and expires it (1.947309ms)
+✔ reduced motion removes sparks and freezes flame motion without claiming an absent effect (0.700919ms)
+✔ localized thermal flames restore the actor signature and do not become predtech (2.114662ms)
+✔ Hydra burns follow the selected live joint under motion and facing (1.399104ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.37334

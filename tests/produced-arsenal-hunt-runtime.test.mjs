@@ -34,6 +34,7 @@ const bundle = await build({
     export * from "./app/game/systems/huntSystems.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/systems/phgWeaponBurnV275.ts";
+    export { huntProjectileVisionV276 } from "./app/game/systems/huntWeaponEffectsV276.ts";
     export * from "./app/game/systems/huntScoutV1.ts";
     export * from "./app/game/systems/fieldGadgetsV1.ts";
     export { buildHuntFieldGadgetContextV1, nearestHuntFieldGadgetTraceV1,
@@ -55,7 +56,7 @@ const names = [
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "huntCloakDisturbance", "disturbCloak",
-  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim",
+  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "drawHunterProjectilePayloadV276", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim",
   "selectWeaponSlot", "wristCannonActionBlocked", "wristCannonAimAngle",
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",

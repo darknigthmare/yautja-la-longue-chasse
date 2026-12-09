@@ -5,9 +5,13 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
+import { nativeMimicryWriterModuleV276 } from "./helpers/mimicry-native-writer-v276.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
+const [source, clientSource] = await Promise.all([
+  readFile(root + "app/game/HuntCanvas.tsx", "utf8"), readFile(root + "app/game/GameClient.tsx", "utf8"),
+]);
+const nativeMimicryWriter = nativeMimicryWriterModuleV276(clientSource);
 function nativeSlice(start, end, from = 0) {
   const first = source.indexOf(start, from), last = source.indexOf(end, first + start.length);
   assert.ok(first >= 0 && last > first, `native callback is still identifiable: ${start}`);
@@ -33,6 +37,8 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     attachHoundV147, updateHoundV147, captureCheckpoint, restoreCheckpoint, houndTrackingCheckpointMatchesV4,
     serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, VIEW_WIDTH, VIEW_HEIGHT};
   export {defaultSave} from './save';
+  import {defaultSave as nativeDefaultSaveV4, writeSaveWithStatus as nativeWriteSaveV4} from './save';
+  import {createNativeMimicryWriterV276} from 'qa-native-mimicry-writer-v276';
   export {MISSION_BY_ID} from './data';
   export {createTrackMark} from './systems/huntSystems';
   export function decodeFieldCheckpointJson(text) { return deserializeActiveHuntCheckpoint(JSON.parse(text)); }
@@ -50,7 +56,9 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     let vocalAudio = null, openingInterruptedV14 = false;
     const openingActive = false;
     let mimicryStops = 0;
-    const mimicryAudioV275 = { stop: () => { mimicryStops++; } };
+    const nativeMimicryAudioV275 = createMimicryAudioV275({});
+    const mimicryAudioV275 = { ...nativeMimicryAudioV275,
+      stop: () => { mimicryStops++; nativeMimicryAudioV275.stop(); } };
     ${stopVocalsDeclaration}
     const setUi = () => {}, emitPersistence = () => {}, persistHuntRef = {current: null};
     ${blurCallback}
@@ -65,14 +73,37 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     const encounterRun = Number(game.huntRites.runId.slice(mission.id.length + 1));
     let failureCalls = 0;
     const resumeFailureRef = {current: () => { failureCalls++; }};
-    const mimicryProgramActionRefV275 = {current: () => {}};
-    const setUi = () => {};
+    // The full resume slice now installs both management callbacks. Bind their
+    // real writer/audio dependencies instead of approving persistence in a stub.
+    const disk = new Map(), key = 'native-support-resume-v4';
+    const storage = { get length() { return disk.size; }, key: index => [...disk.keys()][index] ?? null,
+      getItem: name => disk.get(name) ?? null, setItem: (name, value) => disk.set(name, value),
+      removeItem: name => disk.delete(name), clear: () => disk.clear() };
+    const seeded = nativeWriteSaveV4(nativeDefaultSaveV4('2026-12-08T12:00:00.000Z'), storage, key);
+    if (!seeded.persisted) throw Error('Native resume fixture campaign was not persisted: ' + seeded.failure);
+    const saveRef = {current: seeded.save}, pendingMimicryProgramRefV276 = {current: null};
+    let saveFailure = null, mimicryError = null, publishedUi = null;
+    const frozenMimicryClipIdsV275 = availableMimicryClipsV275([]).map(clip => clip.id);
+    const frozenMimicryProfileV276 = normalizeMimicryProfileV276(seeded.save.mimicryProfileV276,
+      {owner: seeded.save.createdAt, availableClipIds: frozenMimicryClipIdsV275});
+    const mimicryWriterRefV276 = {current: createNativeMimicryWriterV276({owner: seeded.save.createdAt,
+      storage, key, saveRef, setSave: next => { saveRef.current = next; }, setSaveFailure: failure => { saveFailure = failure; }})};
+    const mimicryProgramActionRefV275 = {current: null}, mimicryDeviceActionRefV276 = {current: null};
+    const mimicryAudioV275 = createMimicryAudioV275({});
+    const setMimicryPersistenceErrorV276 = message => { mimicryError = message; };
+    const setUi = next => { publishedUi = next; };
     const window = {queueMicrotask: callback => callback()};
     ${resumeGuard}
     return {invalidResume: Boolean(invalidResume), failureCalls, game};
   }
 `, resolveDir: root + "app/game", loader: "tsx" }, bundle: true, write: false, format: "cjs", platform: "node",
-  jsx: "automatic", loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent" });
+  jsx: "automatic", loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent",
+  plugins: [{ name: "native-support-campaign-writer", setup(builder) {
+    builder.onResolve({ filter: /^qa-native-mimicry-writer-v276$/ }, () => ({ path: "writer", namespace: "qa" }));
+    builder.onLoad({ filter: /.*/, namespace: "qa" }, () => ({ contents: nativeMimicryWriter,
+      loader: "ts", resolveDir: root + "app/game" }));
+  } }],
+});
 const loaded = { exports: {} }, page = { focused: true, hidden: false };
 runInNewContext(bundle.outputFiles[0].text, { module: loaded, exports: loaded.exports, require: createRequire(import.meta.url),
   TextEncoder, TextDecoder, document: { get hidden() { return page.hidden; }, hasFocus: () => page.focused },

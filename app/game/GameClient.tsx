@@ -1,5 +1,9 @@
 "use client";
-import { mimicryCapturedGoalsV275 } from "./systems/mimicryCapturedGoalsV275";
+import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
+import { retainUnchangedSaveReferencesV276 } from "./systems/mimicrySaveReferencesV276";
+import { createMimicryProfileV276 } from "./systems/mimicryProfileV276";
+import type { MimicryProgramV275 } from "./systems/mimicryProgramV275";
+import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { HuntFieldAudioProviderV275 } from "./HuntFieldAudioContextV275";
 import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1 } from "./systems/playerProstheticsV1";
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
@@ -1257,6 +1261,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [hydrated, setHydrated] = useState(false);
   const [nurseryPersistenceError, setNurseryPersistenceError] = useState<string | null>(null);
   const nurseryWriteAttemptRef = useRef<SaveWriteResult | null>(null);
+  const mimicryWriteAttemptRefV276 = useRef<SaveWriteResult | null>(null);
   const pendingSocialWriteRef = useRef<{ attempt: SaveWriteResult; updateSerialized: string } | null>(null);
   const reserveCapturePendingUpdateRefV1 = useRef<string | null>(null);
   const [reserveCaptureWritePendingV1, setReserveCaptureWritePendingV1] = useState(false);
@@ -1973,8 +1978,34 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return latest;
   }, []);
 
+  const reconcileMimicryAttemptV276 = useCallback((): SaveWriteFailure | null => {
+    const attempt = mimicryWriteAttemptRefV276.current;
+    if (!attempt) return null;
+    const reconciled = reconcileSaveWrite(attempt, entry.ownerCreatedAt);
+    if (reconciled.status === "refused") { setSaveFailure(reconciled.failure); return reconciled.failure; }
+    mimicryWriteAttemptRefV276.current = null;
+    if (reconciled.status === "confirmed") {
+      const confirmed = retainUnchangedSaveReferencesV276(saveRef.current, reconciled.save);
+      saveRef.current = confirmed; setSave(confirmed); setSaveFailure(null);
+    }
+    return null;
+  }, [entry.ownerCreatedAt]);
+
+  // Every direct campaign writer passes the same pending-profile boundary.
+  // A failed readback cannot strand a terminal result or authorize a later
+  // discovery to replace the exact unconfirmed bytes of the earlier attempt.
+  const writeCampaignAfterMimicryV276 = useCallback((next: SaveGame): SaveWriteResult => {
+    const failure = reconcileMimicryAttemptV276();
+    if (failure) return { save: next, persisted: false, failure };
+    const current = saveRef.current;
+    const requested = current.createdAt === next.createdAt && current.mimicryProfileV276
+      ? { ...next, mimicryProfileV276: current.mimicryProfileV276 } : next;
+    return writeSaveWithStatus(requested);
+  }, [reconcileMimicryAttemptV276]);
+
   const persist = useCallback((next: SaveGame) => {
     if (!sessionAliveRef.current) return saveRef.current;
+    if (reconcileMimicryAttemptV276()) return saveRef.current;
     if (pendingTrophyCommitRef.current) {
       setToast("Un résultat d’atelier attend sa confirmation. Réessayez sa sauvegarde ou exportez le résultat avant de modifier la campagne.");
       return saveRef.current;
@@ -1988,7 +2019,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return saveRef.current;
     }
     if (next.createdAt === saveRef.current.createdAt) {
-      next = { ...next, exploration: mergeExplorationProgress(saveRef.current.exploration, next.exploration) };
+      next = { ...next, exploration: mergeExplorationProgress(saveRef.current.exploration, next.exploration),
+        ...(saveRef.current.mimicryProfileV276 ? { mimicryProfileV276: saveRef.current.mimicryProfileV276 } : {}) };
     }
     const session = activeHuntSessionRef.current;
     if (session && isExplorationMission(session.missionId)) {
@@ -2038,7 +2070,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         next = pending.save;
       }
     }
-    const result = writeSaveWithStatus(next);
+    const result = writeCampaignAfterMimicryV276(next);
     saveRef.current = result.save;
     setSave(result.save);
     setSaveFailure(result.failure);
@@ -2050,7 +2082,32 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
     }
     return result.save;
-  }, [reconcileHuntWrite]);
+  }, [reconcileHuntWrite, reconcileMimicryAttemptV276, writeCampaignAfterMimicryV276]);
+
+  const commitMimicryProgramV276 = useCallback((program: MimicryProgramV275): boolean => {
+    if (!sessionAliveRef.current || saveRef.current.createdAt !== entry.ownerCreatedAt) return false;
+    if (reconcileMimicryAttemptV276()) return false;
+    if (campaignOperationRef.current || pendingTrophyCommitRef.current || nurseryWriteAttemptRef.current ||
+        pendingSocialWriteRef.current || pendingTerminalRunRef.current) return false;
+    const current = saveRef.current;
+    const profile = createMimicryProfileV276(program, { owner: current.createdAt,
+      availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, current.earthV171, current.createdAt)).map(clip => clip.id) });
+    if (!profile) return false;
+    const session = activeHuntSessionRef.current;
+    const next = { ...current, mimicryProfileV276: profile };
+    if (session && isExplorationMission(session.missionId)) {
+      const failure = explorationWriteFailure(session, next, reconcileHuntWrite());
+      if (failure) { setSaveFailure(failure); return false; }
+    }
+    const result = writeSaveWithStatus(next);
+    if (!result.persisted) {
+      if (result.failure === "write-failed") mimicryWriteAttemptRefV276.current = result;
+      setSaveFailure(result.failure); return false;
+    }
+    const confirmed = retainUnchangedSaveReferencesV276(current, result.save);
+    saveRef.current = confirmed; setSave(confirmed); setSaveFailure(null);
+    return true;
+  }, [entry.ownerCreatedAt, reconcileHuntWrite, reconcileMimicryAttemptV276]);
 
   const reconcileNurseryAttempt = useCallback((): boolean => {
     const attempt = nurseryWriteAttemptRef.current;
@@ -2088,7 +2145,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
       nurseryPersistenceHealthyRef.current = true; setNurseryPersistenceError(null); setSaveFailure(null); return true;
     }
-    const written = writeSaveWithStatus(next);
+    const written = writeCampaignAfterMimicryV276(next);
     if (!written.persisted) {
       nurseryPersistenceHealthyRef.current = false;
       if (written.failure === "write-failed") nurseryWriteAttemptRef.current = written;
@@ -2097,7 +2154,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     nurseryPersistenceHealthyRef.current = true;
     saveRef.current = written.save; setSave(written.save); setSaveFailure(null); setNurseryPersistenceError(null);
     return true;
-  }, [entry.ownerCreatedAt]);
+  }, [entry.ownerCreatedAt, writeCampaignAfterMimicryV276]);
   const checkpointNursery = useCallback((state: NurseryState): boolean => {
     if (!sessionAliveRef.current || !reconcileNurseryAttempt()) return false;
     // The terminal snapshot belongs exclusively to the completion transaction.
@@ -2681,7 +2738,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if(!departure.accepted){setToast(departure.reason);return false;}
       next={...next,...departure.patch};
     }
-    const result = writeSaveWithStatus(next);
+    const result = writeCampaignAfterMimicryV276(next);
     setSaveFailure(result.failure);
     if (!result.persisted) {
       if (result.failure === "write-failed") pendingSocialWriteRef.current = { attempt: result, updateSerialized };
@@ -2692,7 +2749,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     saveRef.current = result.save;
     setSave(result.save);
     return true;
-  }, [reconcileHuntWrite, trackReserveCaptureWriteV1]);
+  }, [reconcileHuntWrite, trackReserveCaptureWriteV1, writeCampaignAfterMimicryV276]);
 
   const flushHuntSupportServiceV2 = useCallback((): boolean => {
     const draft = supportServiceDraftRef.current;
@@ -5254,6 +5311,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const earthAccessV171 = earthOkavangoAccessV171(save, selectedShipId);
   const earthViewV171 = useMemo(() => inspectEarthOkavangoV171(save.earthV171, save.createdAt).view,
     [save.earthV171, save.createdAt]);
+  const mimicryCompletedV276 = useMemo(() => mimicryCapturedGoalsV276(earthViewV171.field, save.earthV171, save.createdAt),
+    [earthViewV171.field, save.earthV171, save.createdAt]);
   const goPlayerAnchorage = () => {
     const current = saveRef.current;
     if (screen !== "deck" || !voyageContextAvailable(current) || !hasPlayerAnchorageRank(current)) return;
@@ -5852,7 +5911,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // A sidecar can only survive a reload when its owning campaign snapshot is
     // durable too. Fresh profiles have not necessarily written the main save
     // yet, so establish that owner before the first hunt autosave.
-    const runtimeWrite = writeSaveWithStatus(normalizeSave(saveRef.current));
+    const runtimeWrite = writeCampaignAfterMimicryV276(normalizeSave(saveRef.current));
     const runtimeSave = runtimeWrite.save;
     if (!runtimeWrite.persisted) {
       saveRef.current = runtimeSave;
@@ -5934,7 +5993,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (runtimeSave.loadout.weaponIds.includes('recon-drone') && !supportDeparture.flight.lease.kind) {
       setToast('Départ sans éclaireur : le modèle équipé n’est pas préparé ou disponible au poste du clan.');
     }
-  }, [hunterGauntlet.equippedId, insertionPlan, persistSocialProgress, playSound, resumableHunt, save, selectedMission]);
+  }, [hunterGauntlet.equippedId, insertionPlan, persistSocialProgress, playSound, resumableHunt, save, selectedMission, writeCampaignAfterMimicryV276]);
 
   const resumeActiveHunt = useCallback(() => {
     if (saveRef.current.reserveHuntV1?.active) { setScreen("reserve-command"); return; }
@@ -6123,6 +6182,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [reconcileHuntWrite]);
 
   const persistExplorationProgress = useCallback((progress: ExplorationProgress) => {
+    // Discoveries remain in the native hunt while an earlier campaign write cannot be reconciled.
+    if (reconcileMimicryAttemptV276()) return;
     if (pendingTrophyCommitRef.current) { setToast("Une sauvegarde de trophée attend sa confirmation ; les découvertes ne peuvent pas remplacer cette archive."); return; }
     if (!sessionAliveRef.current) return;
     const session = activeHuntSessionRef.current;
@@ -6150,20 +6211,25 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     // Do not reload the campaign here: that would bless another tab's newer
     // bytes and defeat writeSaveWithStatus's optimistic concurrency check.
-    const written = writeSaveWithStatus(next);
+    const written = writeCampaignAfterMimicryV276(next);
     if (written.persisted || written.failure === "write-failed" ||
         written.failure === "read-failed" || written.failure === "storage-unavailable") {
       saveRef.current = written.save;
       setSave(written.save);
     }
     setSaveFailure(written.failure);
-  }, [reconcileHuntWrite]);
+  }, [reconcileHuntWrite, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276]);
 
   const completeMission = useCallback(
     (result: MissionResult, returnToDeck = false) => {
       if (pendingTrophyCommitRef.current) { setToast("Un rite attend sa sauvegarde ; le résultat de chasse ne peut pas remplacer la campagne."); return; }
       // Runtime callbacks can race at a terminal frame. Settle this run once.
       if (!sessionAliveRef.current || missionSettlementRef.current) return;
+      if (reconcileMimicryAttemptV276()) {
+        setPendingHuntResult({ result, returnToDeck });
+        setToast("Le résultat de chasse est conservé. Réessaie sa sauvegarde pour confirmer aussi les réglages des pièges.");
+        return;
+      }
       if (!checkHuntSessionForSettlement()) {
         if (activeHuntSessionRef.current) setPendingHuntResult({ result, returnToDeck });
         return;
@@ -6255,7 +6321,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (session) next = settleTribunalReparationHuntV147(current, next, result, session);
       setPendingHuntResult(null);
       missionSettlementRef.current = true;
-      const written = writeSaveWithStatus(next);
+      const written = writeCampaignAfterMimicryV276(next);
       if (queenHuntMessage) setToast(written.persisted ? queenHuntMessage : "Résultat du contrat de ruche non confirmé par la sauvegarde.");
       saveRef.current = written.save;
       setSave(written.save);
@@ -6296,7 +6362,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       );
       void playSound(result.outcome === "success" ? "victory" : "defeat");
     },
-    [checkHuntSessionForSettlement, clearHuntSession, playSound],
+    [checkHuntSessionForSettlement, clearHuntSession, playSound, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276],
   );
 
   const updateSettings = useCallback(
@@ -6367,7 +6433,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       current: saveRef.current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
       apply: current => { const selection = equipProducedArsenal(current, modelId); return selection.ok ? selection.save : null; },
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6383,7 +6449,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-    entry.ownerCreatedAt, playSound]);
+    entry.ownerCreatedAt, playSound, writeCampaignAfterMimicryV276]);
 
   const selectGear = useCallback(
     (gearId: GearId) => {
@@ -6495,7 +6561,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       current: saveRef.current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
       draft,
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6514,7 +6580,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound]);
+      entry.ownerCreatedAt, playSound, writeCampaignAfterMimicryV276]);
 
   /** V146: per-piece colours, outfits, clan palette and repairs share one durable write path. */
   const commitCustomizationV146 = useCallback((apply: CustomizationApplyV146, confirmation: string): boolean => {
@@ -6526,7 +6592,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       current: saveRef.current,
       expectedOwnerCreatedAt: entry.ownerCreatedAt,
       apply,
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6543,7 +6609,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound]);
+      entry.ownerCreatedAt, playSound, writeCampaignAfterMimicryV276]);
 
 
   const updateAppearance = useCallback(
@@ -6620,6 +6686,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   /** V147: trophy usages reuse the owner-bound durable write of V146 (nothing is announced before it is confirmed). */
   const commitTrophyUsageV147 = useCallback((action: TrophyUsageActionV147, confirmation: string): boolean => {
+    if (reconcileMimicryAttemptV276()) return false;
     if (!sessionAliveRef.current || screen !== "trophies" || settingsOpen ||
       campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue ||
       !!pendingTrophyCommitRef.current || !!pendingSocialWriteRef.current ||
@@ -6644,7 +6711,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         personalShipDisplayVisible: action.kind === "style-display" &&
           personalShipTrophyExhibitsV147(candidate).some(exhibit => exhibit.id === action.trophyId),
       }),
-      write: next => writeSaveWithStatus(next),
+      write: next => writeCampaignAfterMimicryV276(next),
       reconcile: (attempt, owner) => reconcileSaveWrite(attempt, owner),
     });
     if (!result.ok) {
@@ -6661,7 +6728,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
     return true;
   }, [screen, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
-      entry.ownerCreatedAt, playSound, atPersonalTrophyHall, gameFocusedV89, trophyWorkshop, resumableHunt]);
+      entry.ownerCreatedAt, playSound, atPersonalTrophyHall, gameFocusedV89, trophyWorkshop, resumableHunt, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276]);
 
   const refitTrophyHall = useCallback((command: Extract<MobilityCommand, { type: "refit-trophy-hall" }>) => {
     const current = saveRef.current;
@@ -6777,6 +6844,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
 
   const retryTrophyWorkshopSave = useCallback(() => {
+    if (reconcileMimicryAttemptV276()) return;
     const receipt = pendingTrophyCommitRef.current;
     if (!receipt || !sessionAliveRef.current) return;
     const allowed = !archiveTransferBusy && !archiveRecoveryIssue && !campaignOperationRef.current &&
@@ -6796,7 +6864,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setTrophyWorkshop(null);
     setToast(`${receipt.target.trophyName} · ${receipt.target.action} enregistré, grade ${receipt.grade}.`);
     void playSound("trophy");
-  }, [archiveTransferBusy, archiveRecoveryIssue, playSound, trophyRecovery]);
+  }, [archiveTransferBusy, archiveRecoveryIssue, playSound, trophyRecovery, reconcileMimicryAttemptV276]);
 
   const completeTrophyWorkshop = useCallback((result: TrophyWorkshopResult) => {
     if (!sessionAliveRef.current || !trophyRecovery.isIdle() || !trophyWorkshop || pendingTrophyCommitRef.current) return;
@@ -6824,6 +6892,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Réinitialisation non confirmée. Gardez cette session ouverte et exportez la campagne avant de réessayer.");
       return;
     }
+    mimicryWriteAttemptRefV276.current = null;
     const shipReset = resetShipProgressionWithStatus(written.save);
     arrivalStartupRef.current = false;
     arrivalMountedRunRef.current = null;
@@ -7008,6 +7077,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setSaveTransferMessage(`Import non confirmé (${result.failure ?? "erreur"}). Gardez cette session ouverte et exportez la campagne avant de réessayer.`);
       return;
     }
+    mimicryWriteAttemptRefV276.current = null;
     const huntReset = clearActiveHuntSave();
     const importedPit = loadPitSave({
       key: pitSaveStorageKey(result.save.createdAt),
@@ -7524,7 +7594,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   return (
     <HuntFieldAudioProviderV275 createSceneAudio={createSceneAudio} createYautjaVocalAudio={createYautjaVocalAudio}
-      mimicryCompletedV275={mimicryCapturedGoalsV275(earthViewV171.field)}>
+      mimicryCompletedV275={mimicryCompletedV276} mimicryProfileV276={save.mimicryProfileV276}
+      commitMimicryProgramV276={commitMimicryProgramV276}>
     <LastLooksContext.Provider value={{ ledger: save.lastLooks, commit: commitLastLook, playSound: playGameplaySound,
       effectsLevel: save.settings.masterVolume * save.settings.effectsVolume }}>
     <main
@@ -10003,14 +10074,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                               key={action}
                               className={completed ? "completed" : ""}
                               disabled={!available || pendingTrophyCommit !== null}
-                              onClick={() =>
+                              onClick={() => {
+                                if (reconcileMimicryAttemptV276()) return;
                                 setTrophyWorkshop({
                                   trophyId: trophy.id,
                                   trophyName: displayTrophyName,
                                   trophyImageUrl,
                                   action,
-                                })
-                              }
+                                });
+                              }}
                             >
                               {completed ? "✓ " : ""}
                               {TROPHY_WORKSHOP_LABELS[action]}
@@ -10170,7 +10242,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <HuntCanvas
             createYautjaVocalAudio={createYautjaVocalAudio}
             createSceneAudio={createSceneAudio}
-            mimicryCompletedV275={mimicryCapturedGoalsV275(earthViewV171.field)}
+            mimicryCompletedV275={mimicryCompletedV276}
             mission={selectedMission}
             externallyPaused={!!unreadableHuntRecoveryV2}
             houndV147={activeKennelHoundV147(save, huntResumePayload?.insertionShipId ?? selectedShipId)}

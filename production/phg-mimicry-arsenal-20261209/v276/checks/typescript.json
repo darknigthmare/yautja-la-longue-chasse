@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "status": "FAIL",
+  "base": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+  "root": "/workspace/scratch/df1b0e31088d/yautja",
+  "typescript": "5.9.3",
+  "strict": true,
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/HuntFieldAudioContextV275.tsx",
+    "app/game/components/HuntMimicryControlsV275.tsx",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/save.ts",
+    "app/game/systems/adultHydraSprite.ts",
+    "app/game/systems/huntDeviceRecoveryV276.ts",
+    "app/game/systems/huntWeaponEffectsV276.ts",
+    "app/game/systems/mimicryCapturedGoalsV276.ts",
+    "app/game/systems/mimicryProfileV276.ts",
+    "app/game/systems/mimicrySaveReferencesV276.ts",
+    "app/game/types.ts"
+  ],
+  "syntaxOnly": [
+    "app/game/GameClient.tsx"
+  ],
+  "groups": [
+    {
+      "targets": [
+        "app/game/systems/adultHydraSprite.ts",
+        "app/game/systems/huntDeviceRecoveryV276.ts"
+      ],
+      "sourceFiles": 929
+    },
+    {
+      "targets": [
+        "app/game/systems/huntWeaponEffectsV276.ts",
+        "app/game/systems/mimicryCapturedGoalsV276.ts",
+        "app/game/systems/mimicryProfileV276.ts"
+      ],
+      "sourceFiles": 930
+    },
+    {
+      "targets": [
+        "app/game/systems/mimicrySaveReferencesV276.ts",
+        "app/game/types.ts"
+      ],
+      "sourceFiles": 926
+    }
+  ],
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "289a3cb66a08a05517c783a32a1f4cec050a9caf3bc64099486cb6335b4787fc",
+    "app/game/HuntCanvas.tsx": "da564f648430e2181acf3bcd6ec4a8d92d2482131f68a5f65d17f4226d2ac0c4",
+    "app/game/HuntFieldAudioContextV275.tsx": "52b126569cfec0e68b4d10ca90be0bdc022c9d0dfa0ed863aeb699f115d99a7c",
+    "app/game/components/HuntMimicryControlsV275.tsx": "f9377f14d2d5cf03651b6aa08ff93bad19413c8c18c0583ac5db29873b0fd65d",
+    "app/game/isles/islesSceneV1.ts": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941",
+    "app/game/save.ts": "e836f25a5ef3b802a87a975419b2b8917b2491e0b211d54b585266e6215d74c1",
+    "app/game/systems/adultHydraSprite.ts": "697266279a7fca84587c651368d6efecccdb7b6b20b873c30ecde852ac7f7fda",
+    "app/game/systems/huntDeviceRecoveryV276.ts": "314bd50f7beae35582c46a3fda9bb22cba0436cb6dd2ee9dded958a2cee36ba4",
+    "app/game/systems/huntWeaponEffectsV276.ts": "6ac085fad24a7c18a4332ee5bb98e2187f222e46715b2e57aa7b8462813311d2",
+    "app/game/systems/mimicryCapturedGoalsV276.ts": "fa3457ca6b4bb93c7f15fdd83d5c2bc0902f490dab30142a6cc227820c9a9396",
+    "app/game/systems/mimicryProfileV276.ts": "f8f01669d0632b8c5484f9bb6f14e2516a92ab1d163d26345a69c681cd05eb4f",
+    "app/game/systems/mimicrySaveReferencesV276.ts": "14315d4f9cd5bdcc2b9055466d78d39c03763818d7742cd5e980c79b5a296994",
+    "app/game/types.ts": "9fdea5ae8979398d5a137da0dbb0a76a4e046382cfe7170baf7a05e7a39bf3ac"
+  },
+  "inputSha256": {
+    "../../../../tmp/yautja-phg-v275-worktree/scripts/check-phg-continuation-types-v276.mjs": "7bc29d390695eff74f294d784db465e00aee5b6d31260a83f2a4e7736dfebadf",
+    "app/game/GameClient.tsx": "289a3cb66a08a05517c783a32a1f4cec050a9caf3bc64099486cb6335b4787fc",
+    "app/game/HuntCanvas.tsx": "da564f648430e2181acf3bcd6ec4a8d92d2482131f68a5f65d17f4226d2ac0c4",
+    "app/game/HuntFieldAudioContextV275.tsx": "52b126569cfec0e68b4d10ca90be0bdc022c9d0dfa0ed863aeb699f115d99a7c",
+    "app/game/components/HuntMimicryControlsV275.tsx": "f9377f14d2d5cf03651b6aa08ff93bad19413c8c18c0583ac5db29873b0fd65d",
+    "app/game/isles/islesSceneV1.ts": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941",
+    "app/game/save.ts": "e836f25a5ef3b802a87a975419b2b8917b2491e0b211d54b585266e6215d74c1",
+    "app/game/systems/adultHydraSprite.ts": "697266279a7fca84587c651368d6efecccdb7b6b20b873c30ecde852ac7f7fda",
+    "app/game/systems/huntDeviceRecoveryV276.ts": "314bd50f7beae35582c46a3fda9bb22cba0436cb6dd2ee9dded958a2cee36ba4",
+    "app/game/systems/huntWeaponEffectsV276.ts": "6ac085fad24a7c18a4332ee5bb98e2187f222e46715b2e57aa7b8462813311d2",
+    "app/game/systems/mimicryCapturedGoalsV276.ts": "fa3457ca6b4bb93c7f15fdd83d5c2bc0902f490dab30142a6cc227820c9a9396",
+    "app/game/systems/mimicryProfileV276.ts": "f8f01669d0632b8c5484f9bb6f14e2516a92ab1d163d26345a69c681cd05eb4f",
+    "app/game/systems/mimicrySaveReferencesV276.ts": "14315d4f9cd5bdcc2b9055466d78d39c03763818d7742cd5e980c79b5a296994",
+    "app/game/types.ts": "9fdea5ae8979398d5a137da0dbb0a76a4e046382cfe7170baf7a05e7a39bf3ac",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+    "package.json": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+    "tsconfig.json": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d"
+  },
+  "inputFingerprint": "a10468004d8101398492e9c91c9a719f0cebafa8f5371f94bad41643ea22ee41",
+  "changedDuringCheck": [],
+  "targetSetChanged": false,
+  "incompleteTargets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/HuntFieldAudioContextV275.tsx",
+    "app/game/components/HuntMimicryControlsV275.tsx",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/save.ts"
+  ],
+  "diagnostics": [],
+  "checkpoints": {
+    "directory": "/tmp/phg-mimicry-types-v276/a10468004d8101398492e9c91c9a719f0cebafa8f5371f94bad41643ea22ee41",
+    "reusedGroups": []
+  },
+  "splitAttempts": [
+    {
+      "targets": [
+        "app/game/HuntFieldAudioContextV275.tsx",
+        "app/game/components/HuntMimicryControlsV275.tsx",
+        "app/game/save.ts",
+        "app/game/systems/adultHydraSprite.ts",
+        "app/game/systems/huntDeviceRecoveryV276.ts"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 4939,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "targets": [
+        "app/game/HuntFieldAudioContextV275.tsx",
+        "app/game/components/HuntMimicryControlsV275.tsx",
+        "app/game/save.ts"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 6112,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "targets": [
+        "app/game/HuntFieldAudioContextV275.tsx",
+        "app/game/components/HuntMimicryControlsV275.tsx"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 5805,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "targets": [
+        "app/game/systems/huntWeaponEffectsV276.ts",
+        "app/game/systems/mimicryCapturedGoalsV276.ts",
+        "app/game/systems/mimicryProfileV276.ts",
+        "app/game/systems/mimicrySaveReferencesV276.ts",
+        "app/game/types.ts"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 7635,
+      "error": null,
+      "stdout": "",
+      "stderr": "{\"phase\":\"program-created\",\"targets\":[\"app/game/systems/huntWeaponEffectsV276.ts\",\"app/game/systems/mimicryCapturedGoalsV276.ts\",\"app/game/systems/mimicryProfileV276.ts\",\"app/game/systems/mimicrySaveReferencesV276.ts\",\"app/game/types.ts\"],\"sourceFiles\":931,\"rssBytes\":791105536}\n"
+    }
+  ],
+  "workerFailures": [
+    {
+      "targets": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 4566,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "targets": [
+        "app/game/isles/islesSceneV1.ts"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 3561,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "targets": [
+        "app/game/HuntFieldAudioContextV275.tsx"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 3347,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "targets": [
+        "app/game/components/HuntMimicryControlsV275.tsx"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 6692,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "targets": [
+        "app/game/save.ts"
+      ],
+      "status": null,
+      "signal": "SIGKILL",
+      "durationMs": 5262,
+      "error": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": "Strict semantic/syntactic checks of the changed game modules, native HuntCanvas and model data; syntax only for GameClient. Not a full repository tsc or production build."
+}

@@ -993,6 +993,8 @@ export interface SaveGame {
   firstInterstellarV173?: import("./systems/firstInterstellarV173").FirstInterstellarStateV173 | null;
   /** Optional survey journal tied to the registered hull and R2-M023 return. */
   earthV171?: import("./systems/earthOkavangoV171").EarthOkavangoStateV171 | null;
+  /** V276: confirmed trap programming, isolated to this campaign; no deployed devices or free recordings. */
+  mimicryProfileV276?: import("./systems/mimicryProfileV276").MimicryProfileV276 | null;
   /** V160 : mini-arcs Lost Tribe / Serpent Clan, champ additif créé à la première épreuve acceptée. */
   minorArcsV160?: import("./systems/minorArcsV160").MinorArcsV160 | null;
   /** V163: contrats Queen Hunt et jalon firstQueenResolved ; champ additif, absent des anciennes sauvegardes. */

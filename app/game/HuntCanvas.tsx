@@ -44,6 +44,10 @@ import { resolveWeaponModelGameplay, resolveWeaponModelAttack, normalizeWeaponMe
   weaponModelChargeRatio, weaponModelAmmunitionCapacity, weaponModelMeleeWeaponFor, stepWeaponModelProjectileV275,
   applyWeaponBleed, isWeaponBleedSnapshot, tickWeaponBleed,
   type WeaponMechanicsState, type WeaponBleedState } from "./systems/weaponModelGameplay";
+import { resolveMimicryProgramV276, normalizeMimicryProfileV276, type MimicryProfileV276 } from "./systems/mimicryProfileV276";
+import { huntDeviceReadoutsV276, manageHuntDeviceV276, huntDeviceBlockerLabelV276,
+  type HuntDeviceReadoutV276, type HuntDeviceActionV276 } from "./systems/huntDeviceRecoveryV276";
+import { huntProjectileVisionV276, drawHuntWeaponBurnV276 } from "./systems/huntWeaponEffectsV276";
 import { applyWeaponBurnV275, isWeaponBurnSnapshotV275, tickWeaponBurnV275,
   type WeaponBurnStateV275 } from "./systems/phgWeaponBurnV275";
 import { cloneLaserMineNetwork, isLaserMineNetworkSnapshot, laserMineGeometryValid, laserMineLinks,
@@ -144,7 +148,7 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
-import { ADULT_HYDRA_ATLAS, adultHydraBileOrigin, adultHydraCue, drawAdultHydra, hydraAttackMotion, type HydraMotionEvent, type HydraSurfaceEvent } from "./systems/adultHydraSprite";
+import { ADULT_HYDRA_ATLAS, adultHydraBileOrigin, adultHydraCue, adultHydraBurnAttachmentV276, drawAdultHydra, hydraAttackMotion, type HydraMotionEvent, type HydraSurfaceEvent } from "./systems/adultHydraSprite";
 import { HydraBossSignature, HydraCombatHeads } from "./HydraHeadArchive";
 import { disabledHydraAttacks, hydraAttackAvailable, initialHydraVitals, strikeHydraHead, validHydraVitals, type HydraHead, type HydraVitals } from "./systems/hydraHeads";
 import { HuntFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
@@ -613,6 +617,8 @@ interface HuntCanvasProps {
   createSceneAudio?: () => import("./systems/sceneAudio").GameSceneAudio | null;
   /** Validated campaign captures, frozen when this hunt starts. */
   mimicryCompletedV275?: readonly string[];
+  mimicryProfileV276?: MimicryProfileV276 | null;
+  onPersistMimicryProgramV276?: (program: MimicryProgramV275) => boolean;
   onSound?(sound: GameSfxId): void;
   onMusicContext?(context: GameMusicContext | null): void;
   explorationProgress?: ExplorationProgress;
@@ -869,6 +875,8 @@ interface ProjectileState extends Vec2 {
   launchDelaySeconds?: number;
   /** Gear projectile; no synthetic WeaponId or weapon ammunition is granted. */
   netCaptureV275?: { durationSeconds: number };
+  /** Authored hostile attack payload; legacy archives omit it instead of guessing from paint. */
+  payloadV276?: "plasma";
 }
 
 type GoreParticle = HuntBloodParticleV270;
@@ -1509,6 +1517,7 @@ interface UiSnapshot {
   gearSlots: [GearSlotSnapshot, GearSlotSnapshot];
   mimicryProgramV275: MimicryProgramV275;
   mimicryDeviceCountV275: number;
+  mimicryDevicesV276: readonly HuntDeviceReadoutV276[];
   mimicryCaptionV275: string | null;
   checkpointLabel: string;
   plasmaLock: HuntPlasmaLock | null;
@@ -1595,6 +1604,7 @@ const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(un
 const EMPTY_UI: UiSnapshot = {
   mimicryProgramV275: cloneMimicryProgramV275(DEFAULT_MIMICRY_PROGRAM_V275),
   mimicryDeviceCountV275: 0,
+  mimicryDevicesV276: [],
   mimicryCaptionV275: null,
   visionMode: "normal",
   scoutOwnerV1: { x: 0, y: 0, facing: 1 },
@@ -3062,6 +3072,8 @@ function isValidSerializedHuntProjectile(value: JsonObject): boolean {
     (value.damage as number) >= 0 && (value.life as number) >= 0 &&
     (value.coverGraceSeconds as number) >= 0 && typeof value.hostile === "boolean" &&
     (value.hitEnemyIds === undefined || isStringArray(value.hitEnemyIds)) &&
+    (value.payloadV276 === undefined || value.payloadV276 === "plasma" && value.hostile === true &&
+      value.weaponId === null && value.source === "boss" && value.netCaptureV275 === undefined) &&
     (value.weaponModelId === undefined || typeof value.weaponModelId === "string" && /^[a-z0-9][a-z0-9-]{0,159}$/.test(value.weaponModelId)) &&
     (value.launchDelaySeconds === undefined || isFiniteJsonNumber(value.launchDelaySeconds) && value.launchDelaySeconds >= 0 && value.launchDelaySeconds <= 0.3) &&
     (value.netCaptureV275 === undefined || isJsonObject(value.netCaptureV275) &&
@@ -4640,6 +4652,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     climbing: state.player.climbing,
     mimicryProgramV275: cloneMimicryProgramV275(state.mimicryProgramV275),
     mimicryDeviceCountV275: state.traps.filter(isMimicryTrapV275).filter(mimicryTrapActiveV275).length + state.motionSensorsV275.length,
+    mimicryDevicesV276: state.paused ? huntDeviceReadoutsV276(huntDeviceStateV276(state), huntDeviceContextV276(state)) : [],
     mimicryCaptionV275: state.mimicryCaptionV275 && state.mimicryCaptionV275.until > state.elapsed ? state.mimicryCaptionV275.label : null,
     gearSlots: state.arsenal.slots.map((slot) => ({
       gearId: slot.gearId,
@@ -5473,8 +5486,15 @@ function drawHuntNetMeshV275(context: CanvasRenderingContext2D, center: Vec2, wi
   context.stroke(); context.restore();
 }
 
+/** One payload signature applies to native art, fallback paint and its trail. */
+function drawHunterProjectile(context: CanvasRenderingContext2D, state: GameState, appearance: HunterAppearance,
+  assets: AssetBank, projectile: ProjectileState): void {
+  withVisionSignature(context, huntProjectileVisionV276(projectile), () =>
+    drawHunterProjectilePayloadV276(context, state, appearance, assets, projectile));
+}
+
 /** Native thrown models and the selected caster effect follow real projectiles. */
-function drawHunterProjectile(
+function drawHunterProjectilePayloadV276(
   context: CanvasRenderingContext2D,
   state: GameState,
   appearance: HunterAppearance,
@@ -8654,6 +8674,7 @@ function renderGame(
       (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
     const signature = enemyVisionSignature(enemy, state.elapsed);
     if (enemy.boss) signature.mud = 1 - state.bossThermalVisibility;
+    let renderedAsAdultHydraV276 = false;
     withVisionSignature(context, signature, () => {
     const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
     if (skullStudy && drawTrophyWallCreatureV6(context, skullStudy,
@@ -8665,6 +8686,7 @@ function renderGame(
       // Study creatures use original modular anatomy rather than a false
       // photographically faithful film-prop body.
     } else if (enemy.boss && mission.id === "swamp-hydra" && assets.adultHydra) {
+      renderedAsAdultHydraV276 = true;
       const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
       const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
       drawAdultHydra(context, assets.adultHydra, enemy, state.elapsed, cue,
@@ -8731,6 +8753,14 @@ function renderGame(
       }
     }
 
+    if (enemy.weaponBurnV275) {
+      const targetPart = enemy.weaponBurnV275.targetPart;
+      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
+      const attachment = targetPart && renderedAsAdultHydraV276
+        ? adultHydraBurnAttachmentV276(enemy, targetPart, state.elapsed,
+            adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt), reducedMotion) : null;
+      drawHuntWeaponBurnV276(context, enemy, { reducedMotion, alpha, attachment });
+    }
     if (enemy.alive && (enemy.nettedUntilV275 ?? 0) > state.elapsed) drawHuntNetMeshV275(context,
       { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }, enemy.width * 1.08, enemy.height * 0.95);
     const decoy = enemy.boss ? state.bossMechanics.audioDecoy : undefined;
@@ -8903,8 +8933,7 @@ function renderGame(
       state.world.platforms, state.customTerrainV1?.state ?? null);
   }
   for (const projectile of state.projectiles) {
-    if ((projectile.launchDelaySeconds ?? 0) <= 0) withVisionSignature(context, { material: /plasma|energy/.test(projectile.weaponId ?? "") ? "plasma" : "metal" },
-      () => drawHunterProjectile(context, state, appearance, assets, projectile));
+    if ((projectile.launchDelaySeconds ?? 0) <= 0) drawHunterProjectile(context, state, appearance, assets, projectile);
   }
   drawHuntBloodV270(context, state.goreParticles, { reducedGore: state.reducedGore, reducedMotion,
     wrapParticle: (particle, draw) => {
@@ -9442,6 +9471,35 @@ function huntDeviceWorldV275(state:GameState) {
 function huntDeviceLineClearV275(state: GameState, from: {x:number;y:number}, to: {x:number;y:number}): boolean {
   return !huntStructuralBarrierV94(from, to, state.world.platforms) &&
     calculateLineOfSightOcclusion(from, to, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))) < .72;
+}
+
+function huntDeviceStateV276(state: GameState) {
+  return { traps: state.traps, motionSensors: state.motionSensorsV275, arsenal: state.arsenal,
+    audioEvents: state.mimicryAudioEventsV275 };
+}
+
+function huntDeviceContextV276(state: GameState) {
+  const player = state.player;
+  return { ownerId: "hunter", origin: { x: player.x + player.width / 2, y: player.y + player.height * .65 },
+    alive: player.health > 0 && state.phase !== "dead" && state.phase !== "finished",
+    grounded: player.grounded && !player.climbing,
+    handsFree: !state.huntRites.carryingCorpseId && !state.huntRites.operation && !state.fieldGadgetsV1?.operation &&
+      !state.trophyExtracting && !state.trophyCarried && !player.medicompTreatment && player.melee.phase === "idle" &&
+      player.weaponChargeSeconds <= 0 && !currentHuntSuspensionV271(state) &&
+      state.dropShip?.phase !== "boarding" && state.dropShip?.phase !== "departure",
+    elapsedSeconds: state.elapsed,
+    canReach: (from: Vec2, to: Vec2) => huntDeviceLineClearV275(state, from, to) };
+}
+
+/** A pause action still uses the actor's real position and physical permissions. */
+function manageNativeHuntDeviceV276(state: GameState, deviceId: string, action: HuntDeviceActionV276): boolean {
+  if (!state.paused || state.phase === "dead" || state.phase === "finished") return false;
+  const result = manageHuntDeviceV276(huntDeviceStateV276(state), { deviceId, action }, huntDeviceContextV276(state));
+  if (!result.ok) { announce(state, huntDeviceBlockerLabelV276(result.failure), 2.4); return false; }
+  state.traps = result.state.traps; state.motionSensorsV275 = result.state.motionSensors;
+  state.arsenal = result.state.arsenal; state.mimicryAudioEventsV275 = result.state.audioEvents;
+  state.mimicryCaptionV275 = { label: action === "recover" ? "Dispositif récupéré · une charge restituée" : "Dispositif neutralisé", until: state.elapsed + 2.4 };
+  return true;
 }
 
 /** Prepare and validate the physical placement before committing the slot debit. */
@@ -13329,6 +13387,7 @@ function fireHostileProjectile(
   vertical = 0,
   target: Vec2 = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height * 0.4 },
   origin?: Vec2,
+  payloadV276?: "plasma",
 ): void {
   const originX = origin?.x ?? enemy.x + enemy.width / 2;
   const originY = origin?.y ?? enemy.y + enemy.height * 0.35;
@@ -13349,6 +13408,7 @@ function fireHostileProjectile(
     source,
     weaponId: null,
     coverGraceSeconds: 0.14,
+    ...(payloadV276 && source === "boss" ? { payloadV276 } : {}),
   });
   emitNoise(
     state,
@@ -13984,6 +14044,7 @@ function executeBossAttack(
       attack.behavior === "disc" ? 720 : 650,
       attack.behavior === "plasma" ? "#ff4838" : mission.boss.color,
       "boss", 0, undefined, attackId === "hydra-spit" ? adultHydraBileOrigin(boss, state.elapsed) : undefined,
+      attack.behavior === "plasma" ? "plasma" : undefined,
     );
   }
 }
@@ -16927,6 +16988,8 @@ export default function HuntCanvas({
   createYautjaVocalAudio,
   createSceneAudio,
   mimicryCompletedV275,
+  mimicryProfileV276,
+  onPersistMimicryProgramV276,
   onMusicContext,
   explorationProgress,
   onExplorationProgress,
@@ -17078,7 +17141,17 @@ export default function HuntCanvas({
   const [frozenMimicryClipIdsV275] = useState(() => availableMimicryClipsV275(mimicryCompletedV275 ?? inheritedFieldAudioV275?.mimicryCompletedV275 ?? []).map(clip => clip.id));
   const sceneAudioFactoryRefV275 = useRef(effectiveSceneAudioV275);
   useEffect(() => { sceneAudioFactoryRefV275.current = effectiveSceneAudioV275; }, [effectiveSceneAudioV275]);
+  const [frozenMimicryProfileV276] = useState(() => {
+    const profile = mimicryProfileV276 ?? inheritedFieldAudioV275?.mimicryProfileV276;
+    return normalizeMimicryProfileV276(profile, { owner: profile?.owner ?? "", availableClipIds: frozenMimicryClipIdsV275 });
+  });
+  const mimicryWriterV276 = onPersistMimicryProgramV276 ?? inheritedFieldAudioV275?.commitMimicryProgramV276;
+  const mimicryWriterRefV276 = useRef(mimicryWriterV276);
+  useEffect(() => { mimicryWriterRefV276.current = mimicryWriterV276; }, [mimicryWriterV276]);
+  const [mimicryPersistenceErrorV276, setMimicryPersistenceErrorV276] = useState<string | null>(null);
+  const pendingMimicryProgramRefV276 = useRef<MimicryProgramV275 | null>(null);
   const mimicryProgramActionRefV275 = useRef<(value:MimicryProgramV275)=>void>(()=>undefined);
+  const mimicryDeviceActionRefV276 = useRef<(deviceId: string, action: HuntDeviceActionV276) => void>(() => undefined);
   const vocalFactoryRef = useRef(effectiveVocalAudioV275);
   useEffect(() => { vocalFactoryRef.current = effectiveVocalAudioV275; }, [effectiveVocalAudioV275]);
   const restartRef = useRef<() => void>(() => undefined);
@@ -17319,6 +17392,8 @@ export default function HuntCanvas({
     );
     game.nativeBoardingV13 = frozenNativeBoardingV13;
     game.mimicryAvailableClipIdsV275 = frozenMimicryClipIdsV275;
+    game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "new", profile: frozenMimicryProfileV276,
+      availableClipIds: frozenMimicryClipIdsV275 });
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
     const insertionRetryCheckpointV2 = captureCheckpoint(game, "retry");
@@ -17344,6 +17419,8 @@ export default function HuntCanvas({
         restoredRetry.checkpoint.enemies,restoredRetry.checkpoint.elapsed,riteSourceLabelV77,{flayingToolOwned:game.flayingToolOwned,maximumSpecimens:game.harvestDepotFreeV112,harvestArmorId:game.harvestArmorIdV112,...carcassGeometryV112(game.world)}));
     if (restoredHunt && !invalidResume) {
       game = restoreCheckpoint(game, restoredHunt.checkpoint, "resume");
+      game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "resume", profile: frozenMimicryProfileV276,
+        checkpointProgram: restoredHunt.checkpoint.mimicryProgramV275, availableClipIds: frozenMimicryClipIdsV275 });
       game.nextCheckpointIndex = Math.min(
         restoredHunt.nextCheckpointIndex,
         game.checkpointPositions.length,
@@ -17355,8 +17432,21 @@ export default function HuntCanvas({
     }
     mimicryProgramActionRefV275.current = value => {
       if (!game.paused || game.phase === "dead" || game.phase === "finished") return;
-      game.mimicryProgramV275 = normalizeMimicryProgramV275(value,game.mimicryAvailableClipIdsV275);
+      const program = normalizeMimicryProgramV275(value, game.mimicryAvailableClipIdsV275);
+      let confirmed = true;
+      try { confirmed = mimicryWriterRefV276.current?.(program) ?? true; } catch { confirmed = false; }
+      if (!confirmed) {
+        pendingMimicryProgramRefV276.current = program;
+        setMimicryPersistenceErrorV276("Enregistrement non confirmé. Les réglages actifs sont conservés ; réessaie pour mémoriser ta proposition.");
+        return;
+      }
+      pendingMimicryProgramRefV276.current = null; setMimicryPersistenceErrorV276(null);
+      game.mimicryProgramV275 = program;
       setUi(snapshot(game,mission));
+    };
+    mimicryDeviceActionRefV276.current = (deviceId, action) => {
+      if (manageNativeHuntDeviceV276(game, deviceId, action)) mimicryAudioV275.update(mimicryAudioFrameV275());
+      setUi(snapshot(game, mission));
     };
     const mimicryAudioFrameV275 = () => ({elapsedSeconds:game.elapsed,
       listener:{x:game.player.x+game.player.width/2,y:game.player.y+game.player.height*.48},
@@ -18022,7 +18112,9 @@ export default function HuntCanvas({
             frozenPlayerTraumaEnabledV1,
           );
       game.mimicryAvailableClipIdsV275=frozenMimicryClipIdsV275;
-      if(!retryFromCheckpoint)game.mimicryProgramV275=normalizeMimicryProgramV275(previousMimicryProgramV275,frozenMimicryClipIdsV275);
+      game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "retry", profile: frozenMimicryProfileV276,
+        currentProgram: previousMimicryProgramV275, checkpointProgram: game.mimicryProgramV275,
+        availableClipIds: frozenMimicryClipIdsV275 });
       if (anatomicalTraumaBeforeRetryV1) {
         game.playerAnatomicalTraumaV1 = { ...anatomicalTraumaBeforeRetryV1 };
         game.secondWindUsed = true;
@@ -18665,6 +18757,7 @@ export default function HuntCanvas({
       alive = false;
       vocalAudio?.dispose();mimicryAudioV275.dispose();clearHuntFacePerformance(game);
       mimicryProgramActionRefV275.current=()=>undefined;
+      mimicryDeviceActionRefV276.current=()=>undefined;
       dismissMissionOpeningRef.current = () => undefined;
       missionOpeningActiveRef.current = false;
       fieldPackActionRefV112.current=()=>undefined;
@@ -18705,6 +18798,7 @@ export default function HuntCanvas({
   }, [
     firstHuntGuideEnabled,
     frozenMimicryClipIdsV275,
+    frozenMimicryProfileV276,
     gauntletVisualId,
     frozenInsertion,
     frozenInsertionShipId,
@@ -19355,9 +19449,14 @@ export default function HuntCanvas({
                 Le point de reprise n’a pas été enregistré. Réessaie la sauvegarde avant de reprendre l’abordage.
               </p>}
               <FieldPackV112 {...ui.fieldPackV112} onAction={(action,id)=>fieldPackActionRefV112.current(action,id)}/>
-              {ui.gearSlots.some(slot=>slot.gearId === "audio-decoy" || slot.gearId === "snare") &&
+              {(ui.mimicryDeviceCountV275 > 0 || ui.gearSlots.some(slot=>slot.gearId === "audio-decoy" || slot.gearId === "snare" || slot.gearId === "motion-sensor")) &&
                 <HuntMimicryControlsV275 value={ui.mimicryProgramV275} availableClipIds={frozenMimicryClipIdsV275}
-                  activeDeviceCount={ui.mimicryDeviceCountV275} onChange={value=>mimicryProgramActionRefV275.current(value)} />}
+                  activeDeviceCount={ui.mimicryDeviceCountV275} onChange={value=>mimicryProgramActionRefV275.current(value)}
+                  programPersistence={mimicryPersistenceErrorV276 ? "failed" : mimicryWriterV276 ? "campaign" : "session"}
+                  persistenceStatusV276={mimicryPersistenceErrorV276}
+                  onRetryPersistenceV276={() => { if (pendingMimicryProgramRefV276.current) mimicryProgramActionRefV275.current(pendingMimicryProgramRefV276.current); }}
+                  deployedDevices={ui.mimicryDevicesV276}
+                  onDeviceAction={(id, action) => mimicryDeviceActionRefV276.current(id, action)} />}
               {companionOrders()}
               <div style={styles.modalActions}>
                 <button

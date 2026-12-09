@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "--max-old-space-size=1400",
+    "--test",
+    "--test-concurrency=1",
+    "tests/game-client-ship-flow.test.mjs"
+  ],
+  "startedAt": "2026-12-09T15:01:24.863Z",
+  "finishedAt": "2026-12-09T15:02:11.000Z",
+  "exitCode": 1,
+  "signal": null,
+  "counts": {
+    "tests": 1,
+    "suites": 0,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "status": "FAIL",
+  "sourceSha256": {
+    "tests/game-client-ship-flow.test.mjs": "3ade70ee10d56b0d98dcdb9290cf317a73ffc133d304f3907a4377ab31c83c6b",
+    "app/game/GameClient.tsx": "289a3cb66a08a05517c783a32a1f4cec050a9caf3bc64099486cb6335b4787fc",
+    "app/game/save.ts": "e836f25a5ef3b802a87a975419b2b8917b2491e0b211d54b585266e6215d74c1",
+    "app/game/systems/mimicrySaveReferencesV276.ts": "14315d4f9cd5bdcc2b9055466d78d39c03763818d7742cd5e980c79b5a296994"
+  },
+  "changedDuringRun": [],
+  "logSha256": "af0bd49facb83f57e485067dcb6cdfe902045a527082f1de06a75f46a3acfcd6",
+  "scope": "Existing full ship-flow callback suite with true V276 reconciliation/writer callbacks and unchanged save-reference helper; all existing assertions retained."
+}

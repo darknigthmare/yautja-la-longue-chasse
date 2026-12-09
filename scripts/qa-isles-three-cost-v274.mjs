@@ -8,7 +8,8 @@ import {createServer} from 'node:http';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {resolve,relative,extname} from 'node:path';
+import {resolve,relative,extname,dirname} from 'node:path';
+import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {cpus,platform,arch,totalmem} from 'node:os';
 import {build} from 'esbuild';
@@ -21,6 +22,11 @@ import {createPinnedNativeAudioServer20261208} from './qa-native-audio-server-20
 import {attachIslesRealtimeRelayV269} from './qa-isles-realtime-relay-v269.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
+// esbuild resolves a shared/symlinked node_modules directory to its real path.
+// Still instrument the exact installed Three module and retain its canonical
+// repository-relative evidence key; do not silently omit the engine probes.
+const require=createRequire(import.meta.url);
+const installedThree=resolve(dirname(require.resolve('three')),'three.module.js');
 const condition=process.env.ISLES_THREE_COST_STATE??'visible';
 assert.ok(['visible','cloaked'].includes(condition),'Condition must be visible or cloaked');
 const caseName=process.env.ISLES_THREE_COST_CASE??'baseline-v273-'+condition;
@@ -33,8 +39,9 @@ await mkdir(out,{recursive:true});
 const bundle=await build({absWorkingDir:root,entryPoints:{game:'tests/browser/isles-multiclient-v269.fixture.tsx',peer:'tests/browser/isles-vocal-peer-v270.fixture.ts'},bundle:true,write:false,
   platform:'browser',format:'esm',target:'es2022',jsx:'automatic',outdir:'fixture',loader:{'.module.css':'local-css'},external:['/game/*'],
   plugins:[{name:'explicit-v274-additive-three-profile',setup(builder){builder.onLoad({filter:/\.(?:tsx?|jsx?|mjs|json|css)$/},async args=>{
-    if(!args.path.startsWith(root)||(args.path.includes('node_modules')&&!args.path.endsWith('/node_modules/three/build/three.module.js')))return;
-    const bytes=await readFile(args.path),path=relative(root,args.path);sourceSha256[path]=sha(bytes);
+    const isThree=args.path===installedThree;
+    if(!isThree&&(!args.path.startsWith(root)||args.path.includes('node_modules')))return;
+    const bytes=await readFile(args.path),path=isThree?'node_modules/three/build/three.module.js':relative(root,args.path);sourceSha256[path]=sha(bytes);
     const transformed=instrumentThreeCostV274(path,bytes.toString('utf8'));if(transformed.audit)transforms[path]=transformed.audit;
     return{contents:transformed.contents,loader:path.endsWith('.module.css')?'local-css':extname(path)==='.mjs'?'js':extname(path).slice(1)};
   });}}],define:{'process.env.NODE_ENV':'"production"','process.env.NEXT_PUBLIC_ISLES_V1_QA':'"1"'},logLevel:'silent'});
@@ -71,6 +78,7 @@ const args=['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-
 const report={schema:1,status:'DIAGNOSTIC_INCOMPLETE',createdAt:new Date().toISOString(),caseName,...manifest,
   scope:'Full IslesMode scene and real lightweight Realtime peer; actual Three shadows, color phases and GL calls. Product sources unchanged by this diagnostic.',
   configuration:{viewport:{width:1000,height:760},deviceScaleFactor:1,chromiumArgs:args,seed:269,
+    startupActionTimeoutMs:60000,
     expectedLoadedScene:{zones:49,terrainTriangles:208158,instances:11530},warmupFramesPerWindow:2,samplesPerWindow:6,
     windows:['control-before','detailed','control-after'],localProfile:'classic / jungle',remoteProfile:'feral / feral',
     setupInput:'KeyL after native readiness; cloaked condition then uses public KeyC and waits for local cloak >0.99. One screenshot outside measurement.',
@@ -156,7 +164,9 @@ try{
   await context.addInitScript({content:`(${runtimeV273})();(${installThreeCostV274.toString()})();`});
   game=await context.newPage();peer=await context.newPage();
   for(const [name,page]of [['observer',game],['peer',peer]]){
-    page.setDefaultTimeout(15000);page.on('pageerror',error=>report.errors.push({page:name,error:error.message}));
+    // Initial native asset decoding can exceed the old UI-action timeout on a
+    // sparse checkout. This only bounds setup, before any measured window.
+    page.setDefaultTimeout(60000);page.on('pageerror',error=>report.errors.push({page:name,error:error.message}));
     page.on('crash',()=>report.crashes.push({page:name,at:new Date().toISOString()}));
     page.on('console',message=>{if(message.type()==='error')report.errors.push({page:name,error:message.text()});if(message.type()==='warning')report.warnings.push({page:name,error:message.text()});});
     native.observe(page,origin);
@@ -170,6 +180,7 @@ try{
   await game.locator('[data-isles-play-v1] > canvas').focus();
   const base=(await state()).actor;await peer.evaluate(value=>window.islesVocalPeerQA.place({x:value.x+5,y:value.y,z:value.z}),base);
   await game.waitForFunction(()=>window.__islesV1.stats().nativeRemoteReady===1,null,{timeout:240000});
+  game.setDefaultTimeout(15000);peer.setDefaultTimeout(15000);
   await game.keyboard.press('KeyL');await game.waitForTimeout(1000);
   if(condition==='cloaked'){await game.keyboard.press('KeyC');
     await game.waitForFunction(()=>window.__islesV1.actor().cloaked&&window.__islesV1.hunterVisuals().find(entry=>entry.id==='me')?.cloaked>.99,null,{timeout:15000});}
@@ -215,7 +226,9 @@ try{
   for(const [key,value]of Object.entries(report.configuration.expectedLoadedScene))assert.equal(report.after.stats[key],value,`Scene remains complete: ${key}`);
   assert.equal(report.after.stats.nativeRemoteReady,1);assert.equal(report.after.stats.hunterMissing,0);assert.equal(report.after.stats.nativeRemoteMissing,0);
   measurementComplete=true;
-}catch(error){failure=error;report.failure=String(error?.stack??error);console.error(report.failure);}
+}catch(error){failure=error;report.failure=String(error?.stack??error);console.error(report.failure);
+  if(game)try{report.failurePage=await game.evaluate(()=>({url:location.href,readyState:document.readyState,body:document.body.innerHTML.slice(0,24000)}));}catch{}
+}
 finally{
   if(game){
     if(!report.three)try{report.three=await game.evaluate(()=>window.__islesThreeCostV274?.report());}catch(error){report.errors.push({stage:'collect Three profile',error:String(error)});}

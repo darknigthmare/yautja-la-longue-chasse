@@ -1,0 +1,7 @@
+{
+  "status": "INCOMPLETE",
+  "exitCode": 137,
+  "signal": "SIGKILL",
+  "diagnostics": [],
+  "note": "Process killed before producing a diagnostic. Not a passing lint gate; the exact scope is included in the continuation CI."
+}

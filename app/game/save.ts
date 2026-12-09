@@ -1,3 +1,6 @@
+import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
+import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
+import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
 import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgressV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
@@ -1555,6 +1558,13 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.earthV171 === undefined ? {} : {
       earthV171: inspectEarthOkavangoV171(source.earthV171, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
+    ...(source.mimicryProfileV276 === undefined ? {} : {
+      mimicryProfileV276: normalizeMimicryProfileV276(source.mimicryProfileV276, {
+        owner: validIsoDate(source.createdAt, fallback.createdAt),
+        availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, source.earthV171,
+          validIsoDate(source.createdAt, fallback.createdAt))).map(clip => clip.id),
+      }),
+    }),
     // V160 : écrit seulement s'il existe déjà ; un registre illisible est retiré
     // ici, mais inspectSavePayload refuse avant tout import une version future.
     ...(source.minorArcsV160 === undefined || source.minorArcsV160 === null ? {} : {
@@ -2081,6 +2091,12 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   const earth = inspectEarthOkavangoV171(value.earthV171, campaignOwner);
   if (earth.status === "future-version") return { save: null, failure: "future-version" };
   if (earth.status === "invalid") return { save: null, failure: "invalid-save" };
+  if (value.mimicryProfileV276 !== undefined && value.mimicryProfileV276 !== null) {
+    const mimicry = inspectMimicryProfileV276(value.mimicryProfileV276, { owner: campaignOwner,
+      availableClipIds: availableMimicryClipsV275(mimicryCapturedGoalsV276(null, earth.state, campaignOwner)).map(clip => clip.id) });
+    if (mimicry.status === "future-version") return { save: null, failure: "future-version" };
+    if (mimicry.status !== "valid") return { save: null, failure: "invalid-save" };
+  }
   // V160 : un registre de mini-arcs plus récent ou d'un autre propriétaire n'est jamais effacé à l'import.
   if (value.minorArcsV160 !== undefined && value.minorArcsV160 !== null) {
     const arcs = inspectMinorArcsV160(value.minorArcsV160, typeof value.createdAt === "string" ? value.createdAt : "");
