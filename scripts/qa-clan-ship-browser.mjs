@@ -116,17 +116,18 @@ try {
       scene.querySelector(`[data-interior-service="${room}"]`)?.getAttribute('data-interior-ready') === 'true';
   }, roomId, { timeout: 45000 });
   const frames = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const waitForMovement = (axis, direction, start, minimum) => page.waitForFunction(({ axis, direction, start, minimum }) => {
+    const scene = document.querySelector('[data-clan-interior]');
+    if (!scene) return false;
+    const position = Number(scene.getAttribute(`data-interior-actor-${axis}`));
+    return direction * (position - start) > minimum;
+  }, { axis, direction, start, minimum }, { timeout: 5000 });
   const holdKeyUntilMovement = async (key, axis, direction, start, minimum) => {
     await page.keyboard.down(key);
     try {
       // CI frame delivery varies. Keep the real key held until the rendered
       // hunter crosses the same distance required by the assertion below.
-      await page.waitForFunction(({ axis, direction, start, minimum }) => {
-        const scene = document.querySelector('[data-clan-interior]');
-        if (!scene) return false;
-        const position = Number(scene.getAttribute(`data-interior-actor-${axis}`));
-        return direction * (position - start) > minimum;
-      }, { axis, direction, start, minimum }, { timeout: 5000 });
+      await waitForMovement(axis, direction, start, minimum);
     } finally {
       await page.keyboard.up(key);
     }
@@ -292,7 +293,9 @@ try {
   });
   await check('Gamepad analog movement controls the hunter without selecting an outer menu button', async () => {
     const start = await actor();
-    await axis(); await axis(1, 0); await page.waitForTimeout(400); await axis();
+    await axis(); await axis(1, 0);
+    try { await waitForMovement('x', 1, start.x, 80); }
+    finally { await axis(); }
     const end = await actor();
     assert.ok(end.x > start.x + 80, 'Analog input must move the real actor');
     assert.equal(end.room, 'hangar');
@@ -313,8 +316,7 @@ try {
     await page.waitForFunction(() => document.activeElement?.hasAttribute('data-interior-world'));
     await page.waitForFunction(() => document.querySelector('[data-clan-interior]')?.getAttribute('data-interior-moving') === 'true');
     const beforeKey = await actor();
-    await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(220); await page.keyboard.up('ArrowLeft');
-    await waitStopped();
+    await holdKeyUntilMovement('ArrowLeft', 'x', -1, beforeKey.x, 30);
     const interrupted = await actor();
     assert.ok(interrupted.x < beforeKey.x - 30, 'A direction must take control from the room route without another floor click');
     assert.equal(interrupted.room, 'hangar');
@@ -495,8 +497,7 @@ try {
       samePosition(await actor(), before, `The ${service} service must return to its physical approach point`);
       await page.waitForFunction(() => document.activeElement?.hasAttribute('data-interior-world'));
       if (service === 'clan-war') {
-        await page.keyboard.down('d'); await page.waitForTimeout(180); await page.keyboard.up('d');
-        await waitStopped();
+        await holdKeyUntilMovement('d', 'x', 1, before.x, 25);
         assert.ok((await actor()).x > before.x + 25, 'Walking must work immediately after closing the council');
       }
     }
@@ -649,7 +650,7 @@ try {
         const finger = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
         const beforeHold = await actor();
         await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [finger] });
-        await page.waitForTimeout(240);
+        await waitForMovement('x', -1, beforeHold.x, 30);
         await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...finger, x: finger.x + 75 }] });
         await page.waitForTimeout(80);
         await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
