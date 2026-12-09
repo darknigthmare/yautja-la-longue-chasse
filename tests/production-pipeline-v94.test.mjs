@@ -24,7 +24,7 @@ test('only the Next stage receives the default module-task limit and the parent 
  for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
   const call=calls[index];
   assert.equal(call.command,step.command);assert.deepEqual(call.args,step.args);
-  assert.deepEqual(call.options.env,step.id==='next'?{...before,NEXT_WEBPACK_PARALLELISM:'1'}:before);
+  assert.deepEqual(call.options.env,step.id==='next'?{...before,NEXT_WEBPACK_PARALLELISM:'2'}:before);
   if(step.id==='next')assert.notEqual(call.options.env,env);
   else assert.equal(call.options.env,env);
  }
@@ -38,7 +38,7 @@ test('only Next receives a conditional 3 GiB old-space cap when its actual probe
  assert.equal(result.ok,true);assert.equal(calls.length,8);assert.equal(probes.length,2);
  for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
   assert.equal(calls[index].command,step.command);assert.deepEqual(calls[index].args,step.args);
-  if(step.id==='next')assert.deepEqual(calls[index].options.env,{...env,NEXT_WEBPACK_PARALLELISM:'1',NODE_OPTIONS:'--trace-warnings --max-old-space-size=3072'});
+  if(step.id==='next')assert.deepEqual(calls[index].options.env,{...env,NEXT_WEBPACK_PARALLELISM:'2',NODE_OPTIONS:'--trace-warnings --max-old-space-size=3072'});
   else assert.equal(calls[index].options.env,env);
  }
  assert.equal(env.NODE_OPTIONS,'--trace-warnings');assert.equal(Object.hasOwn(env,'NEXT_WEBPACK_PARALLELISM'),false);
@@ -69,30 +69,74 @@ test('a non-reducing or unavailable candidate probe preserves the original heap 
   spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}}).ok,true);
  assert.equal(probes,1);assert.equal(calls.length,8);assert.ok(calls.every(call=>!Object.hasOwn(call.env,'NODE_OPTIONS')));
 });
-test('explicit heap limits, aliases, percentages and young-space limits are preserved verbatim',()=>{
- for(const option of ['--max-old-space-size=6144','--max-old-space-size 6144','--max_old_space_size=6144',
-  '--max-old-space-size="6144"','"--max-old-space-size=6144"','--max-old-space-size-percentage=70',
-  '--max_old_space_size_percentage=70','--max-heap-size=4096','--max_heap_size 4096','--max-semi-space-size=128']){
+test('high explicit limits, aliases, quoted values and percentages are replaced only after a reducing probe',()=>{
+ for(const option of ['--max-old-space-size=8192','--max-old-space-size 8192','--max_old_space_size=8192',
+  '--max-old-space-size="8192"','"--max-old-space-size=8192"','"--max_old_space_size" "8192"','--max-old-space-size-percentage=70',
+  '--max_old_space_size_percentage=70','--max-heap-size=8192','--max_heap_size 8192','--max-semi-space-size=128',
+  '--max-old-space-size=6144 --max_old_space_size 8192 --max-old-space-size-percentage=90']){
   const env=Object.freeze({NODE_OPTIONS:`--trace-warnings ${option}`}),calls=[];let probes=0;
   assert.equal(runProductionBuildV94({root,nextCli,env,log:()=>{},
-   probeMemory:()=>{probes++;return {...memoryFixture,heapLimitMiB:8192};},
+   probeMemory:()=>({...memoryFixture,heapLimitMiB:++probes===1?8384:3264}),
    spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}}).ok,true);
-  assert.equal(probes,1,option);assert.equal(calls.length,8,option);
-  assert.ok(calls.every(call=>call.env.NODE_OPTIONS===env.NODE_OPTIONS),option);
+  assert.equal(probes,2,option);assert.equal(calls.length,8,option);
+  for(const [index,step] of productionBuildStepsV94(root,nextCli).entries())
+   assert.equal(calls[index].env.NODE_OPTIONS,step.id==='next'?'--trace-warnings --max-old-space-size=3072':env.NODE_OPTIONS,option);
  }
 });
-test('explicit parent CLI memory arguments reach Next without forwarding unrelated CLI flags',()=>{
- for(const memoryArgs of [['--max-old-space-size=6144'],['--max_old_space_size','6144'],
-  ['--max-old-space-size-percentage=70'],['--max-heap-size','6144']]){
+test('low explicit heap budgets are preserved and a failed candidate cannot discard an existing CLI limit',()=>{
+ for(const candidate of [null,{...memoryFixture,heapLimitMiB:8384},{...memoryFixture,heapLimitMiB:8448}]){
+  const env=Object.freeze({NODE_OPTIONS:'--trace-warnings --max-old-space-size=8192'}),calls=[];let probes=0;
+  assert.equal(runProductionBuildV94({root,nextCli,env,execArgv:['--max_old_space_size','8192'],log:()=>{},
+   probeMemory:()=>++probes===2?candidate:{...memoryFixture,heapLimitMiB:8384},
+   spawn:(_command,args,options)=>{calls.push({args,options});return {status:0};}}).ok,true);
+  assert.equal(probes,3);assert.equal(calls.length,8);
+  assert.ok(calls.every(call=>call.options.env.NODE_OPTIONS===env.NODE_OPTIONS));
+  assert.deepEqual(calls[4].args,[nextCli,'build','--webpack']);
+ }
+ const env=Object.freeze({NODE_OPTIONS:'--max-old-space-size="768" --trace-warnings'}),calls=[];let probes=0;
+ runProductionBuildV94({root,nextCli,env,log:()=>{},probeMemory:()=>{probes++;return {...memoryFixture,heapLimitMiB:960};},
+  spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
+ assert.equal(probes,2);assert.equal(calls[4].env.NODE_OPTIONS,'--trace-warnings --max-old-space-size=768');
+ assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.env===env));
+});
+test('only high parent CLI memory arguments are replaced, and unrelated CLI flags never enter Next',()=>{
+ for(const memoryArgs of [['--max-old-space-size=8192'],['--max_old_space_size','8192'],
+  ['--max-old-space-size-percentage=70'],['--max-heap-size','8192']]){
+  for(const high of [false,true]){
   const calls=[],env=Object.freeze({NODE_OPTIONS:'--trace-warnings'});let probes=0;
   assert.equal(runProductionBuildV94({root,nextCli,env,execArgv:['--test',...memoryArgs],log:()=>{},
-   probeMemory:(_env,args)=>{probes++;assert.deepEqual(args,memoryArgs);return {...memoryFixture,heapLimitMiB:8192};},
+   probeMemory:(_env,args)=>{probes++;assert.deepEqual(args,probes===1?memoryArgs:[]);return {...memoryFixture,heapLimitMiB:high?(probes===1?8384:3264):2240};},
    spawn:(command,args,options)=>{calls.push({command,args,options});return {status:0};}}).ok,true);
-  assert.equal(probes,1);assert.equal(calls.length,8);
+  assert.equal(probes,2);assert.equal(calls.length,8);
   for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
-   assert.deepEqual(calls[index].args,step.id==='next'?[...memoryArgs,...step.args]:step.args);
-   assert.equal(calls[index].options.env.NODE_OPTIONS,env.NODE_OPTIONS);
+   assert.deepEqual(calls[index].args,step.args);
+   const memoryOption=high?'--max-old-space-size=3072':memoryArgs.join('=').replaceAll('_','-');
+   assert.equal(calls[index].options.env.NODE_OPTIONS,step.id==='next'?`--trace-warnings ${memoryOption}`:env.NODE_OPTIONS);
   }
+  }
+ }
+});
+test('rewriting memory options preserves quoted non-memory values and never rewrites malformed quotes',()=>{
+ const kept='--trace-warnings --require "/tmp/a path/with \\\"quotes\\\" and \\\\slashes.cjs" --title="--max-old-space-size=8192" --conditions="--max-old-space-size-percentage=70"';
+ const env=Object.freeze({NODE_OPTIONS:`${kept} --max_old_space_size "8192"`}),calls=[];let probes=0;
+ runProductionBuildV94({root,nextCli,env,log:()=>{},probeMemory:()=>({...memoryFixture,heapLimitMiB:++probes===1?8384:3264}),
+  spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
+ assert.equal(probes,2);assert.equal(calls[4].env.NODE_OPTIONS,`${kept} --max-old-space-size=3072`);
+ for(const nodeOptions of ['--require "unterminated --max-old-space-size=8192','--require "trailing\\']){
+  let attempted=0;const seen=[];
+  runProductionBuildV94({root,nextCli,env:{NODE_OPTIONS:nodeOptions},log:()=>{},probeMemory:()=>{attempted++;return {...memoryFixture,heapLimitMiB:8384};},
+   spawn:(_command,_args,options)=>{seen.push(options);return {status:0};}});
+  assert.equal(attempted,1);assert.ok(seen.every(call=>call.env.NODE_OPTIONS===nodeOptions));
+ }
+});
+test('an unverified Worker memory harmonization fails before the Next compiler is launched',()=>{
+ for(const [baseline,normalized] of [[{...memoryFixture,heapLimitMiB:960},null],[{...memoryFixture,heapLimitMiB:960},{...memoryFixture,heapLimitMiB:8384}],[null,null]]){
+  let probes=0;const calls=[],logs=[];
+  const result=runProductionBuildV94({root,nextCli,env:{NODE_OPTIONS:'--max-old-space-size=8192'},execArgv:['--max-old-space-size=768'],
+   log:line=>logs.push(line),probeMemory:()=>++probes===1?baseline:normalized,
+   spawn:(_command,args)=>{calls.push(args);return {status:0};}});
+  assert.deepEqual(result,{ok:false,step:'next',exitCode:1});assert.equal(calls.length,4);assert.equal(probes,baseline?2:1);
+  assert.match(logs.join('\n'),/worker-memory-policy-unverified/);assert.ok(calls.every(args=>!args.includes(nextCli)));
  }
 });
 test('the small native Node probe reports the effective heap without allocating a build workload',()=>{
@@ -103,13 +147,24 @@ test('the small native Node probe reports the effective heap without allocating 
  assert.equal(probeProductionMemoryV94({},[],()=>({status:0,stdout:'not a memory record'})),null);
 });
 test('an explicitly configured module-task limit remains intact for every production stage',()=>{
- for(const parallelism of ['2','12']){
+ for(const parallelism of ['1','2','3','4']){
   const env=Object.freeze({NEXT_WEBPACK_PARALLELISM:parallelism,NODE_OPTIONS:'--trace-warnings'}),calls=[];
   const result=runProductionBuildV94({root,nextCli,env,log:()=>{},spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
   assert.equal(result.ok,true);assert.equal(calls.length,8);
   assert.ok(calls.every(options=>options.env.NEXT_WEBPACK_PARALLELISM===parallelism));
   assert.ok(calls.every(options=>options.env.NODE_OPTIONS==='--trace-warnings'));
   assert.deepEqual(env,{NEXT_WEBPACK_PARALLELISM:parallelism,NODE_OPTIONS:'--trace-warnings'});
+ }
+});
+test('invalid or excessive module-task overrides are replaced only for Next and raw values are not logged',()=>{
+ for(const parallelism of ['0','-1','2.5','12','100','Infinity','', 'private-invalid-value']){
+  const env=Object.freeze({NEXT_WEBPACK_PARALLELISM:parallelism}),calls=[],logs=[];
+  assert.equal(runProductionBuildV94({root,nextCli,env,log:line=>logs.push(line),
+   spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}}).ok,true);
+  assert.equal(calls[4].env.NEXT_WEBPACK_PARALLELISM,'2');
+  assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.env===env));
+  assert.match(logs.join('\n'),/Webpack : 2 \(invalid-module-limit-replaced\)/);
+  assert.doesNotMatch(logs.join('\n'),/private-invalid-value/);
  }
 });
 for(let failed=0;failed<8;failed++)test(`production is fail-fast at stage ${failed+1}`,()=>{
@@ -151,6 +206,53 @@ test('the installed native Next webpack worker inherits the configured heap limi
   assert.equal(observed.nodeVersion,expected.nodeVersion);assert.equal(observed.heapLimitMiB,expected.heapLimitMiB);
   const compilation=readFileSync(createRequire(import.meta.url).resolve('next/dist/build/webpack-build/index.js'),'utf8');
   assert.match(compilation,/isolatedMemory:\s*false/);
+ } finally {rmSync(dir,{recursive:true,force:true});}
+});
+test('the real pipeline probes and Next worker agree after replacing external memory flags without losing preloads',t=>{
+ const dir=mkdtempSync(join(tmpdir(),'yautja-next-budget-'));
+ try {
+  const workerFile=join(dir,'memory-worker.cjs'),entryFile=join(dir,'memory-entry.cjs');
+  const preloadFile=join(dir,'preload with "quotes" and \\slash.cjs');
+  const workerClass=createRequire(import.meta.url).resolve('next/dist/lib/worker.js');
+  writeFileSync(preloadFile,"globalThis.YAUTJA_MEMORY_PRELOAD_V94='native-preload';\n");
+  writeFileSync(workerFile,"exports.memory=()=>({nodeVersion:process.version,heapLimitMiB:require('node:v8').getHeapStatistics().heap_size_limit/1048576,preload:globalThis.YAUTJA_MEMORY_PRELOAD_V94});\n");
+  writeFileSync(entryFile,`const {Worker}=require(${JSON.stringify(workerClass)});(async()=>{const worker=new Worker(${JSON.stringify(workerFile)},{exposedMethods:['memory'],isolatedMemory:false,numWorkers:1,maxRetries:0,debuggerPortOffset:-1});try{console.log(JSON.stringify(await worker.memory()));}finally{await worker.end();}})().catch(error=>{console.error(error);process.exitCode=1;});\n`);
+  const preloadOptions=`--trace-warnings --require ${JSON.stringify(preloadFile)}`;
+  for(const fixture of [
+   {name:'external NODE_OPTIONS',options:'--max_old_space_size="8192"',args:[]},
+   {name:'percentage and CLI',options:'--max-old-space-size-percentage=90',args:['--max-old-space-size=8192']},
+   {name:'boolean alias and percentage',retained:'--experimental-strip-types',options:'--max-old-space-size-percentage=90',args:[]},
+   {name:'external CLI',options:'',args:['--max_old_space_size=8192']},
+   {name:'low CLI and high environment',options:'--max-old-space-size=8192',args:['--max-old-space-size=768'],selectedMemory:'--max-old-space-size=768'},
+   {name:'duplicate memory aliases',options:'--max_old_space_size=8192 --max-old-space-size=768 --max_old_space_size=512',args:[],selectedMemory:'--max-old-space-size=512'},
+   {name:'native default',options:'',args:[]},
+  ]){
+   const retained=[preloadOptions,fixture.retained].filter(Boolean).join(' ');
+   const env=Object.freeze({...process.env,NODE_OPTIONS:[retained,fixture.options].filter(Boolean).join(' ')}),calls=[],probes=[];
+   let observed;
+   const result=runNativeProductionBuildV94({root,nextCli,env,execArgv:['--test',...fixture.args],log:()=>{},
+    probeMemory:(childEnv,args)=>{const memory=probeProductionMemoryV94(childEnv,args);probes.push(memory);return memory;},
+    spawn:(command,args,options)=>{
+     calls.push({args,options});
+     const nextIndex=args.indexOf(nextCli);
+     if(nextIndex<0)return {status:0};
+     const child=spawnSync(command,[...args.slice(0,nextIndex),entryFile],{cwd:dir,env:options.env,encoding:'utf8',timeout:10000});
+     assert.equal(child.status,0,child.error?.message??child.stderr);
+     observed=JSON.parse(child.stdout.trim());return child;
+    }});
+   assert.equal(result.ok,true);assert.equal(calls.length,8);assert.ok(probes[0]);
+   const reduced=probes.length===2&&probes[1]?.heapLimitMiB<probes[0].heapLimitMiB;
+   if(fixture.name!=='native default'&&!fixture.selectedMemory)assert.equal(reduced,true,fixture.name);
+   if(fixture.selectedMemory)assert.equal(reduced,false,fixture.name);
+   if(fixture.name==='native default'&&probes[0].heapLimitMiB<=3072)assert.equal(probes.length,1);
+   assert.equal(observed.heapLimitMiB,(reduced?probes[1]:probes[0]).heapLimitMiB);
+   assert.equal(observed.nodeVersion,process.version);assert.equal(observed.preload,'native-preload');
+   const selectedMemory=reduced?'--max-old-space-size=3072':fixture.selectedMemory;
+   assert.equal(calls[4].options.env.NODE_OPTIONS,selectedMemory?`${retained} ${selectedMemory}`:env.NODE_OPTIONS);
+   assert.deepEqual(calls[4].args,[nextCli,'build','--webpack']);
+   assert.ok(calls.filter((_,index)=>index!==4).every(call=>call.options.env===env));
+   t.diagnostic(`${fixture.name}: baseline ${probes[0].heapLimitMiB} MiB; Next worker ${observed.heapLimitMiB} MiB; preload preserved`);
+  }
  } finally {rmSync(dir,{recursive:true,force:true});}
 });
 function withDeploymentIgnore(inspect) {

@@ -5,9 +5,14 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 5865,
-  "bytes": 2420123791,
+  "files": 5879,
+  "bytes": 2422648463,
   "entries": [
+    {
+      "path": ".github/workflows/badlands-prime-20261209.yml",
+      "bytes": 5984,
+      "sha256": "f7b73ea7efa0adc93a53ab28ae19e37c87cc530daf02c1fd145d389eb736dfcc"
+    },
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
       "bytes": 5106,
@@ -2035,8 +2040,8 @@
     },
     {
       "path": "app/game/HomeworldHub.tsx",
-      "bytes": 252111,
-      "sha256": "cd4fea12478717a3e964b624a73b9f5afa9ebcef5046f27f6383f15071bbae0e"
+      "bytes": 252350,
+      "sha256": "70ff423fc391415b43b6987e08bc68b64b84d7eae6fa8554adb8f3ea1d1af534"
     },
     {
       "path": "app/game/HomeworldHuntDiscoveryPanelV243.module.css",
@@ -2500,8 +2505,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 891638,
-      "sha256": "95dcaa18c2e33c57e5e504d24795bc0ed2690073bc9f86117a5e9c42ec572ac1"
+      "bytes": 891931,
+      "sha256": "6a9ab29e778be61baa942e1e6e8a7da64e9f3ad111d2171e7b8c00a85579dbaa"
     },
     {
       "path": "app/game/HuntFieldGuideV112.tsx",
@@ -3385,8 +3390,8 @@
     },
     {
       "path": "app/game/PitSelectionFlow.tsx",
-      "bytes": 40257,
-      "sha256": "4c0b38960e372053f9d6a2c03450546c58b0e663849fe8e0da2e152733bc382b"
+      "bytes": 40399,
+      "sha256": "fe25941521ef6859795793853b5325d7409bef1d5a173092d50bf2c0cb284397"
     },
     {
       "path": "app/game/PitStagePreview.tsx",
@@ -6725,8 +6730,8 @@
     },
     {
       "path": "app/game/hunterDreadsV63.ts",
-      "bytes": 9467,
-      "sha256": "e8307b5505bd7bd3f011494fbd00d5ced06ebff86ddf98d2f2c06016ccae4b2f"
+      "bytes": 11604,
+      "sha256": "86367020651396e58ed84897a20406f567a6844787b098f29acac5175ff548ea"
     },
     {
       "path": "app/game/hunterEquipmentColors.ts",
@@ -7420,8 +7425,8 @@
     },
     {
       "path": "app/game/pitArenaRendering.ts",
-      "bytes": 49941,
-      "sha256": "efc6a16fc12c5499b56295575456dcf0a3210c93f4d2095ef9068a7b4b9d29e0"
+      "bytes": 51091,
+      "sha256": "e57ebf6c9b8584c324273048ac8ea39a40e16a5e51ededfc01cd0d7b7eaa3e1a"
     },
     {
       "path": "app/game/pitCampaignRivalMotion.ts",
@@ -11195,8 +11200,8 @@
     },
     {
       "path": "app/game/systems/mausoleum.ts",
-      "bytes": 20599,
-      "sha256": "39062bfb53b6807a1077f498b3f60185a919aa61b1c6fafc038a43ff46ba0a83"
+      "bytes": 20621,
+      "sha256": "d1c9317b2dcfe22dfa07047cbda9fb4234d3e4e301354270c91309f8c0b97d70"
     },
     {
       "path": "app/game/systems/mausoleumCinemaM058.ts",
@@ -11585,13 +11590,18 @@
     },
     {
       "path": "app/game/systems/pitArenaExtensions.ts",
-      "bytes": 5885,
-      "sha256": "e626bc78f26f1dfe143a0980decac44bf0fa73177f5ca31259440b2056b6cf45"
+      "bytes": 6215,
+      "sha256": "7b815d57d850ba04c8ce8302c8e704b70177a7849c46c95c883d267db4c2bc1a"
     },
     {
       "path": "app/game/systems/pitAuthoredMovesetsV92.ts",
       "bytes": 5683,
       "sha256": "af95ed0c703bb90083433dfd7de4e3af317568ef0e9051c80cd5aba46d378bf7"
+    },
+    {
+      "path": "app/game/systems/pitBadlandsArenaV1.ts",
+      "bytes": 1965,
+      "sha256": "5f1bbe4c75e762f11675d22a11d3bb14c34f3e39dd89e9250052f0eca2779b2d"
     },
     {
       "path": "app/game/systems/pitBonusRecordsV1.ts",
@@ -11645,8 +11655,8 @@
     },
     {
       "path": "app/game/systems/pitCharacterStages.ts",
-      "bytes": 8533,
-      "sha256": "1398ae9001d69dee5913007189998f921a6d9460fe864e980ea06c3dc7aa8ce1"
+      "bytes": 9115,
+      "sha256": "74b88032f992bae63c300e4165368e6bd6ad3e6b4d681ea6b52b449734a67808"
     },
     {
       "path": "app/game/systems/pitCircuit.ts",
@@ -11770,8 +11780,8 @@
     },
     {
       "path": "app/game/systems/pitLoreStages.ts",
-      "bytes": 4221,
-      "sha256": "78f46bfe0d473718127d4b9442a841eae445234ac23c4afb16dafab77b68789f"
+      "bytes": 4336,
+      "sha256": "b73d67a3205115361bf858012e517e701402afd432a2e2e8a27f10ce36a394bd"
     },
     {
       "path": "app/game/systems/pitLoreStagesV55.generated.json",
@@ -18919,6 +18929,31 @@
       "sha256": "d13c0601a9063c84992849f90004d5c22818a0713c636b318f44f28f9b4990a1"
     },
     {
+      "path": "dlc/predator-badlands/runtime/new-backdrops.json",
+      "bytes": 6593,
+      "sha256": "7a35df605bf021beadee8036bcd677fae892fa051350e07a63ab649124445651"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/tests/test_codex_player.py",
+      "bytes": 20413,
+      "sha256": "409be4b7e22b96e8f6ff68626848ba9f13254940812e3fa3d3aeec4d38c4e7d9"
+    },
+    {
+      "path": "dlc/predator-badlands/runtime/tests/test_player.py",
+      "bytes": 7587,
+      "sha256": "6bd3f3a493ab6a3c7379f459df928305c20930af3f7a7aafeda39ed4f1ed631c"
+    },
+    {
+      "path": "docs/BADLANDS_PRODUCTION_20261209.json",
+      "bytes": 85524,
+      "sha256": "b24d817b389fd71f87157f25867c5844b52bd8083b01e8700f4fd648f6846452"
+    },
+    {
+      "path": "docs/BADLANDS_REFERENCES_20261209.md",
+      "bytes": 23386,
+      "sha256": "640f3e16eaaedf6467210f1c9b1f7813d521db31c9a484948771883384edf294"
+    },
+    {
       "path": "docs/homeworld-clan-source-options-v115.json",
       "bytes": 165583,
       "sha256": "326820bb6dd2db67c74b53a67778acaf5431855b59b2b6e072b6a13ab89c4078"
@@ -23989,6 +24024,11 @@
       "sha256": "6138072ab42178bb616cb5ad403ed201180c2ee949037a19ea807a0822268a64"
     },
     {
+      "path": "public/game/badlands-codex-20261209/amber-cave.png",
+      "bytes": 2334946,
+      "sha256": "b8afe4815b4e261485c864d474487fe35628d03eb86c43331b2476db78047f26"
+    },
+    {
       "path": "public/game/clan-ship/interiors/archives-v1.webp",
       "bytes": 269652,
       "sha256": "49ebe43415f47dd338034964f8533c12585eef0e69c6441c28c9d14019d042fb"
@@ -27604,6 +27644,11 @@
       "sha256": "87360bb7cdd8ef2efb8d27b3d8e0c66ad8ee03a7307e0dbad7ef0b8ac730c964"
     },
     {
+      "path": "scripts/materialize-dlc-build-inputs.mjs",
+      "bytes": 7098,
+      "sha256": "fb92ea2c99ba926018d342c4def2313057dc8e81fd87aaf65a8b2e773041ba16"
+    },
+    {
       "path": "scripts/materialize-homeworld-npc-browser-v115.mjs",
       "bytes": 4951,
       "sha256": "453c409ce528c7a173e13aaf9bb069850b2d4fe7b03a160023cd636315ccbe6c"
@@ -27989,6 +28034,11 @@
       "sha256": "be2930ffa991107fb4abe55d50bcb04c430862f4be851ad57207d22c2c65a869"
     },
     {
+      "path": "scripts/qa-pit-badlands-amber-v1.mjs",
+      "bytes": 7803,
+      "sha256": "f592d1fa920f4d1b02a0ed891159c907378d44fc65b43e58ce9f3ce176c24c28"
+    },
+    {
       "path": "scripts/qa-pit-forward-throws-v109.mjs",
       "bytes": 27822,
       "sha256": "208f49f649883251688e36b85782b4467dc64690ef6f5836ee069c772c435ca2"
@@ -28090,8 +28140,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 209095,
-      "sha256": "b0650e1af9fdd1a6a546b03c7157396abe09da4222d48ce3b3dca10842c8da27"
+      "bytes": 209757,
+      "sha256": "fc408ff10cbd6e190c2fce2afc1bb43ae81a52c7aaeb86c9d075c017f58608b6"
     },
     {
       "path": "scripts/snapshot-runtime-v107.mjs",
@@ -28177,6 +28227,11 @@
       "path": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
       "bytes": 8349,
       "sha256": "097d154899ee4bcfa061be8fc8ec34eed5d988876e4dbe4e8b2a69cd4b528be9"
+    },
+    {
+      "path": "tests/browser/pit-badlands-preview-v1.fixture.tsx",
+      "bytes": 614,
+      "sha256": "0a30edd4b90961089067d3957285fa8a9f6049685f14d1d0bb860a997df10b62"
     },
     {
       "path": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
@@ -28302,6 +28357,11 @@
       "path": "tests/discovery-signals-hud-v112.test.mjs",
       "bytes": 5275,
       "sha256": "9423d1a6bfb1fa6cb024415e4313697acb1a2c954dbd616f74e1db70d03732e8"
+    },
+    {
+      "path": "tests/dlc-build-inputs.test.mjs",
+      "bytes": 7413,
+      "sha256": "5816c709ccba69b3344ada63aea5aa408d76d412c955aa7d8f7481a98f3afbe3"
     },
     {
       "path": "tests/earth-okavango-v171.test.mjs",
@@ -29059,6 +29119,11 @@
       "sha256": "c193ff9df8ebbe4513262ef0e3224c5cecfabf18c34697079b9f2ddd8dffb32a"
     },
     {
+      "path": "tests/hunter-dread-inertia-v1.test.mjs",
+      "bytes": 4681,
+      "sha256": "4067a71a8a92c6f858625b9b915446f04c5962a263623e5767649cb2194d8e3b"
+    },
+    {
       "path": "tests/hunter-forge-wear-v172.test.mjs",
       "bytes": 25799,
       "sha256": "8325cef34b395c9d12e051c1e6fe00279ceab1a134cb7769165a833c89a2a436"
@@ -29207,6 +29272,11 @@
       "path": "tests/pit-backward-throws-v112.test.mjs",
       "bytes": 15410,
       "sha256": "6ed85f35afcadae954f8e0441df25a2da630212a8819e223484b0ee3ef14bf27"
+    },
+    {
+      "path": "tests/pit-badlands-amber-cave-v1.test.mjs",
+      "bytes": 4993,
+      "sha256": "56a5c8471919ab6e9b05b74845a7c30871f46bce31da7b42e819895c08859707"
     },
     {
       "path": "tests/pit-browser-launch-observation-v112.test.mjs",

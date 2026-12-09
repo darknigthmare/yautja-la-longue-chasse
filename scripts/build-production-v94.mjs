@@ -10,6 +10,56 @@ const heapFlagV94=/^--(?:max[-_]old[-_]space[-_]size(?:[-_]percentage)?|max[-_]h
 const heapEnvFlagV94=/(?:^|\s|")--(?:max[-_]old[-_]space[-_]size(?:[-_]percentage)?|max[-_]heap[-_]size|max[-_]semi[-_]space[-_]size)(?==|\s|"|$)/;
 const memoryProbeV94=`const v8=require('node:v8'),os=require('node:os');console.log('YAUTJA_BUILD_MEMORY_V94 '+JSON.stringify({nodeVersion:process.version,heapLimitMiB:v8.getHeapStatistics().heap_size_limit/1048576,totalMemoryMiB:os.totalmem()/1048576,constrainedMemoryMiB:(process.constrainedMemory?.()??0)/1048576,availableMemoryMiB:(process.availableMemory?.()??0)/1048576}));`;
 
+/** NODE_OPTIONS uses double quotes and escapes within them, not shell parsing.
+ * Retain each untouched token's raw spelling so preload paths and other values
+ * keep their spaces, quotes and backslashes. Invalid input is never rewritten. */
+function partitionMemoryOptionsV94(input='') {
+  const tokens=[];let start=-1,value='',quoted=false;
+  for(let index=0;index<input.length;index++) {
+    const char=input[index];
+    if(char===' '&&!quoted) {
+      if(start!==-1)tokens.push({value,raw:input.slice(start,index)});
+      start=-1;value='';continue;
+    }
+    if(start===-1)start=index;
+    if(char==='\\'&&quoted) {
+      if(index+1===input.length)return null;
+      value+=input[++index];
+    } else if(char==='"')quoted=!quoted;
+    else value+=char;
+  }
+  if(quoted)return null;
+  if(start!==-1)tokens.push({value,raw:input.slice(start)});
+  const kept=[],memoryArgs=[];
+  for(let index=0;index<tokens.length;index++) {
+    const token=tokens[index];
+    if(heapFlagV94.test(token.value)) {
+      memoryArgs.push(token.value);
+      if(!token.value.includes('=')&&tokens[index+1]&&!tokens[index+1].value.startsWith('-'))memoryArgs.push(tokens[++index].value);
+      continue;
+    }
+    kept.push(token.raw);
+  }
+  return {retainedOptions:kept.join(' '),memoryArgs};
+}
+
+function canonicalMemoryOptionsV94(args) {
+  const options=new Map();
+  for(let index=0;index<args.length;index++) {
+    const arg=args[index],equals=arg.indexOf('=');
+    const flag=(equals<0?arg:arg.slice(0,equals)).replaceAll('_','-');
+    const value=equals<0?args[++index]:arg.slice(equals+1);
+    options.set(flag,value);
+  }
+  return [...options].map(([flag,value])=>`${flag}=${value}`).join(' ');
+}
+
+function nextParallelismV94(configured) {
+  const value=Number(configured);
+  const explicit=typeof configured==='string'&&configured.trim()!==''&&Number.isInteger(value)&&value>=1&&value<=4;
+  return {value:explicit?String(value):'2',policy:explicit?'explicit-bounded-tasks':configured===undefined?'default-two-tasks':'invalid-module-limit-replaced'};
+}
+
 /** A short Node process reports limits only; it allocates no test workload,
  * runs no compiler and enables neither GC tracing nor heap snapshots. */
 export function probeProductionMemoryV94(env,execArgv=[],spawn=spawnSync) {
@@ -25,7 +75,7 @@ export function probeProductionMemoryV94(env,execArgv=[],spawn=spawnSync) {
 }
 
 function nextMemoryV94(env,execArgv,probeMemory) {
-  // Keep explicit CLI memory flags as well as NODE_OPTIONS. Other parent CLI
+  // Probe explicit CLI memory flags as well as NODE_OPTIONS. Other parent CLI
   // flags (for example the test runner's --test) must not enter the Next CLI.
   const memoryArgs=[];
   for(let index=0;index<execArgv.length;index++) {
@@ -37,16 +87,38 @@ function nextMemoryV94(env,execArgv,probeMemory) {
   const baseline=probeMemory(env,memoryArgs);
   const explicit=memoryArgs.length>0||heapEnvFlagV94.test(env.NODE_OPTIONS??'');
   const diagnostic={policy:explicit?'explicit-memory-options-preserved':'native-default-preserved',baseline,candidate:null};
-  // 3 GiB old-space can INCREASE Node 24's native default on an 8 GiB host.
-  // Apply it only when an actual second probe proves a lower total heap limit.
-  // This bounds JS heap, not native/buffer RSS or all worker processes together.
-  if(!explicit&&baseline?.heapLimitMiB>3072) {
-    const candidateEnv={...env,NODE_OPTIONS:[env.NODE_OPTIONS,'--max-old-space-size=3072'].filter(Boolean).join(' ')};
-    const candidate=probeMemory(candidateEnv,memoryArgs);
-    diagnostic.candidate=candidate;
-    if(candidate&&candidate.heapLimitMiB<baseline.heapLimitMiB) {
-      diagnostic.policy='conditional-old-space-3072';
-      return {env:candidateEnv,execArgv:memoryArgs,diagnostic};
+  const partition=partitionMemoryOptionsV94(env.NODE_OPTIONS);
+  // The remote explicit heap was 8384 MiB in an 8192 MiB container. Replace
+  // conflicting memory options only if a second probe proves a lower heap;
+  // 3 GiB old-space must not raise Node 24's smaller native/local defaults.
+  // This bounds JS heap, not native/buffer RSS or all workers combined.
+  if(baseline?.heapLimitMiB>3072) {
+    if(partition!==null) {
+      const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,'--max-old-space-size=3072'].filter(Boolean).join(' ')};
+      const candidate=probeMemory(candidateEnv,[]);
+      diagnostic.candidate=candidate;
+      if(candidate&&candidate.heapLimitMiB<baseline.heapLimitMiB) {
+        diagnostic.policy=explicit?'conditional-old-space-3072-replaced-explicit':'conditional-old-space-3072';
+        return {env:candidateEnv,execArgv:[],diagnostic};
+      }
+    }
+  }
+  // Node gives CLI flags priority over NODE_OPTIONS. Next 16.3.5's Worker
+  // parses these in the opposite order, so a low CLI limit could become high
+  // again. Canonicalize memory aliases with CLI priority in one environment,
+  // and verify the same effective heap before letting that Worker inherit it.
+  if(partition&&(memoryArgs.length||partition.memoryArgs.length)) {
+    const nodeOptions=[partition.retainedOptions,canonicalMemoryOptionsV94([...partition.memoryArgs,...memoryArgs])].filter(Boolean).join(' ');
+    if(memoryArgs.length||nodeOptions!==env.NODE_OPTIONS) {
+      const normalizedEnv={...env,NODE_OPTIONS:nodeOptions};
+      const normalized=baseline?probeMemory(normalizedEnv,[]):null;
+      diagnostic.normalized=normalized;
+      if(baseline&&normalized?.heapLimitMiB===baseline.heapLimitMiB) {
+        diagnostic.policy='explicit-memory-options-harmonized';
+        return {env:normalizedEnv,execArgv:[],diagnostic};
+      }
+      diagnostic.policy='worker-memory-policy-unverified';
+      return {env,execArgv:memoryArgs,diagnostic,refused:true};
     }
   }
   if(!baseline)diagnostic.policy=explicit?'explicit-memory-options-preserved-probe-unavailable':'native-default-preserved-probe-unavailable';
@@ -75,15 +147,20 @@ export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,
   execArgv=process.execArgv,probeMemory=probeProductionMemoryV94}={}) {
   for(const step of productionBuildStepsV94(root,nextCli ?? nextExecutable(root))) {
     log(`[production] ${step.id}`);
-    // Next 16.3.5 reads this module-task limit without replacing its build
-    // worker. Four tasks still OOMed remotely: serialize by default as another
-    // hypothesis to qualify. Preserve explicit limits and all build checks.
+    // Next 16.3.5 reads this base module-task limit without replacing its build
+    // worker. Base 1 timed out remotely; try two tasks on the two-core runner,
+    // retaining explicit 1..4. This is a hypothesis, not a timing/RSS guarantee.
     let stepEnv=env,stepArgs=step.args;
     if(step.id==='next') {
-      const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:env.NEXT_WEBPACK_PARALLELISM??'1'},execArgv,probeMemory);
+      const parallelism=nextParallelismV94(env.NEXT_WEBPACK_PARALLELISM);
+      const memory=nextMemoryV94({...env,NEXT_WEBPACK_PARALLELISM:parallelism.value},execArgv,probeMemory);
       stepEnv=memory.env;stepArgs=[...memory.execArgv,...step.args];
-      log(`[production] Parallélisme des modules Webpack : ${stepEnv.NEXT_WEBPACK_PARALLELISM}`);
+      log(`[production] Parallélisme des modules Webpack : ${stepEnv.NEXT_WEBPACK_PARALLELISM} (${parallelism.policy})`);
       log(`[production] Configuration mémoire Next : ${JSON.stringify(memory.diagnostic)}`);
+      if(memory.refused) {
+        log('[production] Impossible de confirmer le budget mémoire transmis au Worker Next.');
+        return {ok:false,step:step.id,exitCode:1};
+      }
     }
     const result=spawn(step.command,stepArgs,{cwd:root,stdio:'inherit',shell:false,env:stepEnv});
     if(result.error || result.signal || result.status !== 0) {
