@@ -136,9 +136,11 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: npm run typecheck
       - name: Lint native session integration
-        run: node --max-old-space-size=3072 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/GameClient.tsx
+        # The typed campaign graph exceeded 3 GiB; keep both native lint passes
+        # sequential and give each the same 4 GiB budget as the typecheck above.
+        run: node --max-old-space-size=4096 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/GameClient.tsx
       - name: Lint mission rendering
-        run: node --max-old-space-size=3072 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/HuntCanvas.tsx
+        run: node --max-old-space-size=4096 node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/HuntCanvas.tsx
       - name: Lint updated combat, medical service, departure and UI code
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
