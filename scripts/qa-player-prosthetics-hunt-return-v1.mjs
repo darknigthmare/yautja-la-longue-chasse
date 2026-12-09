@@ -144,7 +144,7 @@ try {
     treated.prostheticsV1.traumas.length === 1 && treated.prostheticsV1.receipts.length === 2,
     treated.prostheticsV1);
   await capture("03-reconstructed-at-physical-station");
-  await page.getByRole("button", { name: "← Retour au pont physique", exact: true }).click();
+  await page.locator('[data-station-screen="medbay"]').getByRole("button", { name: "← Retour au pont · Échap", exact: true }).click();
   await page.waitForFunction(() => document.querySelector('[data-ship-interior]')?.getAttribute("data-suspended") === "false");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator('[data-campaign-menu="main"]').waitFor();
