@@ -6,6 +6,7 @@ import type { SaveGame } from "./types";
 import { ARMOR_BY_ID, GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
 import { useMenuGamepad } from "./useMenuGamepad";
+import { HUNT_GAMEPAD_LABELS_V112, normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import {
   getReserveHuntView, type ReserveHuntCommandV1 as ReserveCommand, type ReserveHuntContextV1,
   type ReserveHuntDraftV1,
@@ -29,7 +30,7 @@ type StepId = typeof STEPS[number]["id"];
 type SpeciesFilter = "all" | ReserveSpeciesV1;
 type View = ReturnType<typeof getReserveHuntView>;
 type CrewRow = View["allies"][number] | View["hounds"][number] | View["mounts"][number];
-type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1"; terrainRules: "habitat-v2"; medicalRules: "recovery-v1" } | { type: "archive" } | { type: "restock" };
+type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1"; terrainRules: "habitat-v3"; rescueRules: "support-rescue-v1"; medicalRules: "recovery-v1" } | { type: "archive" } | { type: "restock" };
 const SPECIES_LABELS: Record<ReserveSpeciesV1, string> = { human: "Humain", alien: "Extraterrestre", yautja: "Yautja ennemi" };
 const BIOME_LABELS = { jungle: "Jungle", desert: "Canyons arides", ice: "Monde glaciaire" };
 const EQUIPMENT = [
@@ -177,7 +178,9 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     requestAnimationFrame(() => { sectionHeading.current?.focus({ preventScroll: true }); sectionHeading.current?.scrollIntoView({ block: "nearest" }); });
   };
   const close = () => { if (confirm) setConfirm(false); else onClose(); };
-  useMenuGamepad(root, !blocked && (!active || view.phase === "debrief"), `${save.createdAt}:${active ? view.phase : step}:${market}`, close);
+  const menuButtons = normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
+  useMenuGamepad(root, !blocked && (!active || view.phase === "debrief"), `${save.createdAt}:${active ? view.phase : step}:${market}`, close,
+    { confirmButton: menuButtons.jump, backButton: menuButtons.interact });
   const submit = (intent: ConsoleIntent) => {
     if (blocked) return { ok: false, message: "La préparation est suspendue." };
     const id = `${view.state.revision}:${++sequence.current}`;
@@ -351,6 +354,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
               <p>Les tirs et les déplacements peuvent révéler ta position. Romps le contact derrière un couvert et change d’approche pendant que la proie recherche ta dernière position connue.</p>
               <p>Dans les zones de combat en profondeur, les refuges existent sur plusieurs plans. Les proies peuvent s’y cacher aussi. Immobilise-toi dans la végétation ; dans les jungles, rejoins un tronc marqué pour grimper puis bondir entre les branches reliées. Le flair, la proximité et les tirs en hauteur restent une menace.</p>
               <p>Une branche stable permet aussi une embuscade en chute : choisis une proie visible et une réception dégagée avant d’engager. Le point reste fixé pendant la descente ; une esquive peut faire manquer l’attaque. Neutralisation et frappe létale sont deux gestes distincts.</p>
+              {selectedCrew.length > 0 && <p data-reserve-rescue-briefing>Un compagnon à terre peut être stabilisé sur place. Rejoins-le à pied et maintiens Interagir pendant deux secondes, à l’abri des coups. Il regagne ensuite la navette par les passages du territoire ; sa blessure exige toujours des soins au retour.</p>}
               {plannedPrey.some(prey => prey.species === 'human') && <p>{draft.preyArmament === 'original' ? 'Humains armés : surveille leurs lignes de tir et profite de leur préparation pour changer de profondeur ou rejoindre un couvert.' : 'Humains désarmés : ils cherchent à s’éloigner du danger. Anticipe leur trajet et conserve une possibilité de capture.'}</p>}
               {plannedPrey.some(prey => prey.species === 'alien') && <p>Créatures : leurs armes naturelles restent actives. Une attaque préparée ouvre une occasion d’esquive ; la récupération permet de les neutraliser.</p>}
               {plannedPrey.some(prey => prey.species === 'yautja') && <p>Rivaux Yautja : leur rôle détermine leur approche. Garde une issue de repli et lis l’attaque annoncée avant de t’exposer.</p>}
@@ -382,7 +386,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
           <p className={styles.saveCaption}>{durable ? 'Préparation enregistrée dans cette campagne.' : 'Aucun départ engagé.'}</p>
         </aside>
       </div>
-      <div className={styles.bottomline}><div className={styles.footerHints}><span><kbd>Tab</kbd> Parcourir</span><span><kbd>Entrée</kbd> Choisir</span><span><kbd>B</kbd> Retour manette</span></div><span>CHASSE ORGANISÉE / {world.name.toLocaleUpperCase('fr')}</span><div className={styles.actions}>
+      <div className={styles.bottomline}><div className={styles.footerHints}><span><kbd>Tab</kbd> Parcourir</span><span><kbd>Entrée</kbd> Choisir</span><span><kbd>{HUNT_GAMEPAD_LABELS_V112[menuButtons.interact]}</kbd> Retour manette</span></div><span>CHASSE ORGANISÉE / {world.name.toLocaleUpperCase('fr')}</span><div className={styles.actions}>
         <button type="button" disabled={stageIndex === 0} onClick={() => navigate(STEPS[stageIndex - 1].id)}>← Étape précédente</button>
         {stageIndex < STEPS.length - 1 && <button type="button" onClick={() => navigate(STEPS[stageIndex + 1].id)}>Suivant · {STEPS[stageIndex + 1].label} →</button>}
       </div></div>
@@ -393,7 +397,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
         <p className={styles.note}>Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi. Les prises, blessures et évasions seront rapprochées au retour.</p>
         <p className={styles.note}>Récupération : {view.medical.modeLabel}. Une mise hors combat laisse un traumatisme du tronc, sans perte de membre. Les soins essentiels sont gratuits au retour.</p>
         {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules: 'habitat-v2', medicalRules: 'recovery-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
+        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules: 'habitat-v3', rescueRules: 'support-rescue-v1', medicalRules: 'recovery-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
       </div>
     </ClanWarCommandOverlay>
   </section>;

@@ -2,6 +2,7 @@
 
 import type { ReserveHuntFieldV1 } from "./systems/reserveHuntSimulationV1";
 import { reserveSceneRouteV2, type ReserveHuntWorldV2, type ReserveHuntSceneV2 } from "./systems/reserveHuntWorldsV2";
+import { reserveHuntSupportEvacuatingV1 } from "./systems/reserveHuntRescueV1";
 import styles from "./ReserveHuntTacticalMapV2.module.css";
 
 const MODE = { isometric: "Traque et orientation", side: "Passage vertical · à pied", belt: "Combat en profondeur" } as const;
@@ -68,7 +69,11 @@ export default function ReserveHuntTacticalMapV2({ field, world, destinationScen
     </ol>
     {field.supports.length > 0 && <div className={styles.squad} aria-label="Position du groupe de chasse"><h4>Signaux du groupe</h4>{field.supports.map(actor => {
       const actorScene = world.scenes.find(scene => scene.id === h.actors[actor.id]?.sceneId);
-      return <div key={actor.id}><strong>{actor.name}</strong><span>{actor.status === "extracted" ? "À bord" : actor.status === "down" ? "À terre" : actor.status === "descending" ? "En descente" : h.order === "hold" && field.phase !== "extraction" ? "Tient sa position" : "Sur le terrain"}</span><small>{actorScene?.name}</small><meter min={0} max={actor.maxHealth} value={actor.hp} aria-label={`Intégrité de ${actor.name}`} /></div>;
+      const evacuating = reserveHuntSupportEvacuatingV1(field, actor.id);
+      return <div key={actor.id} data-map-support={actor.id} data-support-rescue={actor.status === "down" && h.rescue ? "needed" : evacuating ? "evacuating" : "none"}>
+        <strong>{actor.name}</strong><span>{actor.status === "extracted" ? "À bord" : actor.status === "down" ? h.rescue ? "Secours nécessaire" : "À terre" : evacuating ? "Rejoint la navette" : actor.status === "descending" ? "En descente" : h.order === "hold" && field.phase !== "extraction" ? "Tient sa position" : "Sur le terrain"}</span><small>{actorScene?.name}</small><meter min={0} max={actor.maxHealth} value={actor.hp} aria-label={`Intégrité de ${actor.name}`} />
+        {actor.status === "down" && h.rescue && actorScene && <button type="button" className={styles.rescueCap} onClick={() => onDestination(actorScene.id)} data-map-rescue={actor.id}>Rejoindre {actor.name}<span>{actorScene.id === h.sceneId ? "Dans ce secteur" : "Cap sur son secteur"}</span></button>}
+      </div>;
     })}</div>}
   </section>;
 }

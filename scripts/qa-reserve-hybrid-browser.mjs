@@ -50,15 +50,35 @@ for(const name of [...inspectedSources].sort())
 let page=await browser.newPage({viewport:{width:1440,height:900}});
 const checks=[],errors=[],missing=[],terrainMetrics=[],aerialMetrics=[],resourceSamples=[];
 const diagnostics=await browser.newBrowserCDPSession();
+let heapPage=null,heapSession=null,resourceBusy=false;
 const resourceTimer=setInterval(async()=>{
+ if(resourceBusy)return;
+ resourceBusy=true;
  try{
   const {processInfo}=await diagnostics.send('SystemInfo.getProcessInfo');
   const processes=await Promise.all(processInfo.map(async process=>{
    const status=await fs.readFile(`/proc/${process.id}/status`,'utf8').catch(()=>'');
    return{type:process.type,rssKiB:Number(status.match(/^VmRSS:\s+(\d+)/m)?.[1]??0)};
   }));
-  const sample={at:Date.now(),processes};resourceSamples.push(sample);console.log('RESOURCE '+JSON.stringify(sample));
+  const sample={at:Date.now(),processes};
+  // RSS also includes native images and DOM. Record the JavaScript heap and
+  // its effective limit separately before attributing a renderer crash to V8.
+  try{
+   if(heapPage!==page){
+    await heapSession?.detach().catch(()=>{});
+    heapSession=await page.context().newCDPSession(page);heapPage=page;
+    await heapSession.send('Performance.enable');
+   }
+   const [{metrics},{result}]=await Promise.all([
+    heapSession.send('Performance.getMetrics'),
+    heapSession.send('Runtime.evaluate',{expression:'performance.memory?.jsHeapSizeLimit ?? null',returnByValue:true}),
+   ]);
+   sample.jsHeap={usedBytes:metrics.find(metric=>metric.name==='JSHeapUsedSize')?.value??null,
+    totalBytes:metrics.find(metric=>metric.name==='JSHeapTotalSize')?.value??null,limitBytes:result.value??null};
+  }catch{sample.jsHeap={unavailable:true};heapPage=null;heapSession=null;}
+  resourceSamples.push(sample);console.log('RESOURCE '+JSON.stringify(sample));
  }catch{/* Closing or a renderer crash must not hide the scenario's own error. */}
+ finally{resourceBusy=false;}
 },10000);resourceTimer.unref();
 const observePage=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push({url:r.url(),status:r.status()});});};
 observePage(page);
@@ -140,7 +160,7 @@ try {
  await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor({timeout:25000});
  check('New sortie freezes the V2 layout and charges only once',await page.evaluate(({marks,cost})=>window.__reserveQa.view.state.active.hybrid.version===2&&window.__reserveQa.save.profile.clanMarks===marks-cost,beforeLaunch));
  check('New sortie freezes tactical rules with the same manifest',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.tactics.version===1&&window.__reserveQa.view.state.lastCommand.encounterRules==='tactics-v1'));
- check('New sortie freezes habitat and canopy rules in the same launch receipt',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.habitat.version===1&&window.__reserveQa.view.state.active.hybrid.canopy.version===1&&window.__reserveQa.view.state.lastCommand.terrainRules==='habitat-v2'));
+ check('New sortie freezes habitat, canopy and rescue rules in the same launch receipt',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.habitat.version===2&&window.__reserveQa.view.state.active.hybrid.canopy.version===1&&window.__reserveQa.view.state.active.hybrid.rescue.version===1&&window.__reserveQa.view.state.lastCommand.terrainRules==='habitat-v3'&&window.__reserveQa.view.state.lastCommand.rescueRules==='support-rescue-v1'));
  check('Active terrain replaces the preparation masthead',await page.locator('[data-reserve-terrain-active="true"]').count()===1&&await page.getByText('LA LONGUE CHASSE / INTENDANCE',{exact:true}).count()===0);
  check('Scene starts paused until native resources are ready',(await getState()).fieldPaused==='true');
  const mapCheckpoint=await page.evaluate(()=>({field:JSON.stringify(window.__reserveQa.view.state.active),bytes:localStorage.getItem('reserve-qa')}));

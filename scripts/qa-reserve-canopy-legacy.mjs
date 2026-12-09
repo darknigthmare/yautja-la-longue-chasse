@@ -13,6 +13,7 @@ const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 if (!process.argv[2]) throw Error('Usage: node scripts/qa-reserve-canopy-legacy.mjs <report.json> [baseline-commit]');
 const reportFile = path.resolve(process.argv[2]);
 const ref = process.argv[3] ?? 'fc15b58065195598bda4ba33f1a8494380b34bd2';
+const includeCanopy = process.argv.includes('--include-canopy');
 if (!/^[a-f0-9]{40}$/i.test(ref)) throw Error('Baseline must be an exact 40-character commit SHA.');
 const requirePackage = createRequire(path.join(root, 'package.json'));
 const ts = requirePackage('typescript');
@@ -51,6 +52,7 @@ function source(revision) {
   return {
     v1: get('systems/reserveHuntSimulationV1.ts'), v2: get('systems/reserveHuntSimulationV2.ts'),
     tactics: get('systems/reserveHuntTacticsV1.ts'), habitat: get('systems/reserveHuntHabitatV1.ts'),
+    ...(includeCanopy ? { canopy: get('systems/reserveHuntCanopyV1.ts') } : {}),
     data: get('systems/reserveHuntHabitatWorldsV1.ts'), worlds: get('systems/reserveHuntWorldsV2.ts'),
     domain: get('systems/reserveHuntV1.ts'), saves: get('save.ts'), catalogue: get('systems/reserveHuntCatalogueV1.ts'),
     count: () => cache.size,
@@ -59,7 +61,7 @@ function source(revision) {
 }
 const baseline = source(ref), current = source(null);
 const report = { baseline: ref, current: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
-  comparesWorkingTree: true, startedAt, harnessSha256: sha256(fs.readFileSync(fileURLToPath(import.meta.url))),
+  comparesWorkingTree: true, includeCanopy, startedAt, harnessSha256: sha256(fs.readFileSync(fileURLToPath(import.meta.url))),
   scenarios: [], comparedSnapshots: 0, effectiveTicks: 0, pass: false };
 function create(api, worldId, contract, supports = true) {
   const draft = { ...api.domain.createReserveHuntV1('audit-owner').draft, worldId, headStartSeconds: 0,
@@ -72,8 +74,9 @@ function create(api, worldId, contract, supports = true) {
       { id: 'ally:hound', kind: 'hound', name: 'Molosse', maxHealth: 100 },
       { id: 'ally:mount', kind: 'mount', name: 'Monture', maxHealth: 200 }] : [] });
   if (contract !== 'v1') f = api.v2.upgradeReserveHuntFieldV2(f);
-  if (contract === 'tactics-v1' || contract === 'habitat-v1') f = api.tactics.enableReserveHuntTacticsV1(f);
-  if (contract === 'habitat-v1') f = api.habitat.enableReserveHuntHabitatV1(f);
+  if (['tactics-v1', 'habitat-v1', 'habitat-v2'].includes(contract)) f = api.tactics.enableReserveHuntTacticsV1(f);
+  if (contract === 'habitat-v1' || contract === 'habitat-v2') f = api.habitat.enableReserveHuntHabitatV1(f);
+  if (contract === 'habitat-v2') f = api.canopy.enableReserveHuntCanopyV1(f);
   return f;
 }
 function scenario(name, build, run) {
@@ -83,7 +86,8 @@ function scenario(name, build, run) {
     assert.equal(JSON.stringify(right), JSON.stringify(left), name + ' differs at tick ' + left.tick);
     assert(baseline.v1.reserveHuntFieldValidV1(left), name + ' baseline invalid at ' + left.tick);
     assert(current.v1.reserveHuntFieldValidV1(right), name + ' current invalid at ' + right.tick);
-    assert(!right.hybrid?.canopy, 'Old sortie acquired new optional extension');
+    assert(!right.hybrid?.rescue, 'Old sortie acquired new rescue rules');
+    if (!includeCanopy) assert(!right.hybrid?.canopy, 'Old sortie acquired new optional extension');
     stats.snapshots++; report.comparedSnapshots++;
   }
   compare();
@@ -124,7 +128,7 @@ function place(f, api, actorId, sceneId, point) {
   return f;
 }
 try {
-  for (const world of ['vharuun', 'avar-kesh', 'khar-duun', 'iskhel']) for (const contract of ['v1', 'v2', 'tactics-v1', 'habitat-v1']) {
+  for (const world of ['vharuun', 'avar-kesh', 'khar-duun', 'iskhel']) for (const contract of ['v1', 'v2', 'tactics-v1', 'habitat-v1', ...(includeCanopy ? ['habitat-v2'] : [])]) {
     scenario(world + ':' + contract, api => create(api, world, contract), s => {
       for (let n = 0; n < 360; n++) {
         const input = n < 120 ? {} : { move: Math.floor(n / 45) % 3 - 1, moveY: Math.floor(n / 60) % 3 - 1,
