@@ -208,17 +208,27 @@ try {
   const nativeTargets = async(surface)=>{
     const measured = await panel().locator('[data-interior-world]').evaluate(world=>{
       const scale=world.getBoundingClientRect().width/1440;
-      return {scale,buttons:Array.from(world.querySelectorAll('button')).map(button=>{
+      return {scale,roomId:world.closest('[data-clan-interior]')?.getAttribute('data-interior-room'),
+        buttons:Array.from(world.querySelectorAll('button')).map(button=>{
         const bounds=button.getBoundingClientRect();
         const label=button.querySelector('span:last-child')?.getBoundingClientRect();
         return {door:button.getAttribute('data-interior-door-target'),
           service:button.getAttribute('data-interior-service'),
+          anchorX:Number.parseFloat(button.parentElement.style.left),
+          anchorY:Number.parseFloat(button.parentElement.style.top),
           width:bounds.width,height:bounds.height,labelWidth:label?.width ?? null};
       })};
     });
     const doors=measured.buttons.filter(button=>button.door);
-    assert.equal(doors.length,2);
+    const room=clan.CLAN_SHIP_INTERIOR_ROOMS[measured.roomId];
+    assert.ok(room,'Native targets must belong to the currently rendered clan room');
+    assert.equal(new Set(doors.map(door=>door.door)).size,doors.length,'One native door per destination');
+    assert.deepEqual(doors.map(door=>door.door).sort(),room.doors.map(door=>door.targetRoomId).sort(),
+      'The scene must retain every authored door, including the added aviary and scout-bay passages');
     for (const door of doors) {
+      const authored=room.doors.find(candidate=>candidate.targetRoomId===door.door);
+      assert.equal(door.anchorX,authored.x,'Native door must retain its authored horizontal anchor');
+      assert.equal(door.anchorY,authored.y,'Native door must retain its authored threshold');
       assert.ok(Math.abs(door.width-196*measured.scale)<1,
         'the rescue panel must preserve the native door width inside its zero-width anchor');
       assert.ok(door.labelWidth>60*measured.scale,

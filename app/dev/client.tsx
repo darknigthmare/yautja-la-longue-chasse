@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import GameVersionBadge from "../game/GameVersionBadge";
 import { DEV_DESTINATIONS, resolveDevDestination, type DevDestination } from "./destinations";
@@ -22,6 +22,9 @@ const CATEGORIES = [
   { id: "missions", label: "Chasses" },
 ] as const;
 type Category = (typeof CATEGORIES)[number]["id"];
+const subscribeInteractivity = () => () => {};
+const clientInteractivity = () => true;
+const serverInteractivity = () => false;
 
 function searchable(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
@@ -48,6 +51,9 @@ class SceneBoundary extends Component<{ children: ReactNode; onExit: () => void 
 }
 
 export default function DevTravelClient({ initialDestinationId = null }: { initialDestinationId?: string | null }) {
+  // Server HTML is visible before React can handle its controls. Keep native
+  // controls disabled until hydration commits, so an early click is not lost.
+  const interactive = useSyncExternalStore(subscribeInteractivity, clientInteractivity, serverInteractivity);
   const [destination, setDestination] = useState<DevDestination | null>(() => resolveDevDestination(initialDestinationId) ?? null);
   const [epoch, setEpoch] = useState(0);
   const [category, setCategory] = useState<Category>("all");
@@ -113,7 +119,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
   const visible = DEV_DESTINATIONS.filter(item => (category === "all" || item.category === category)
     && (!search || searchable(`${item.label} ${item.description} ${item.id} ${item.walkthrough?.join(" ") ?? ""}`).includes(search)));
 
-  return <main className={styles.root} data-dev-travel>
+  return <main className={styles.root} data-dev-travel data-dev-interactive={interactive}>
     <header className={styles.header}>
       <Link className={styles.brand} href="/" prefetch={false} data-dev-quit>
         <span className={styles.brandMark} aria-hidden="true">Ⅲ</span>
@@ -128,9 +134,9 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
     {destination ? <>
       <section className={styles.toolbar} aria-label="Navigation des lieux de test">
         <div className={styles.activeLocation}>
-          <button className={styles.backButton} type="button" onClick={back} data-dev-back aria-keyshortcuts="F8" title="Choisir un lieu · F8">← Lieux</button>
+          <button className={styles.backButton} type="button" disabled={!interactive} onClick={back} data-dev-back aria-keyshortcuts="F8" title="Choisir un lieu · F8">← Lieux</button>
           <label>Point d’arrivée
-            <select value={destination.id} onChange={event => launch(event.target.value)} data-dev-destination>
+            <select value={destination.id} disabled={!interactive} onChange={event => launch(event.target.value)} data-dev-destination>
               {CATEGORIES.filter(item => item.id !== "all").map(group => <optgroup key={group.id} label={group.label}>
                 {DEV_DESTINATIONS.filter(item => item.category === group.id).map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
               </optgroup>)}
@@ -138,8 +144,8 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
           </label>
         </div>
         <div className={styles.toolbarActions}>
-          <button type="button" data-dev-reset onClick={() => { setEpoch(value => value + 1); setNotice("Nouvel essai démarré au point d’arrivée."); }}>Recommencer</button>
-          <button type="button" data-dev-copy-link onClick={copyLink}>Copier le lien</button>
+          <button type="button" disabled={!interactive} data-dev-reset onClick={() => { setEpoch(value => value + 1); setNotice("Nouvel essai démarré au point d’arrivée."); }}>Recommencer</button>
+          <button type="button" disabled={!interactive} data-dev-copy-link onClick={copyLink}>Copier le lien</button>
           <span className={styles.sessionLabel}>Session temporaire · campagne conservée · F8 : retour aux lieux</span>
         </div>
       </section>
@@ -173,12 +179,12 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </aside>
       </section>
       {notice && <p className={styles.notice} role="status" data-dev-notice>{notice}</p>}
-      <NativePaths onSelect={launch} />
+      <NativePaths onSelect={launch} disabled={!interactive} />
       <section className={styles.filters} aria-label="Trouver un lieu">
         <div className={styles.categories}>
-          {CATEGORIES.map(item => <button key={item.id} type="button" data-dev-category={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>{item.label}</button>)}
+          {CATEGORIES.map(item => <button key={item.id} type="button" disabled={!interactive} data-dev-category={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>{item.label}</button>)}
         </div>
-        <label className={styles.search}><span>Rechercher un lieu ou un essai</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Canopée, écurie, M017, marché…" data-dev-search /></label>
+        <label className={styles.search}><span>Rechercher un lieu ou un essai</span><input type="search" value={query} disabled={!interactive} onChange={event => setQuery(event.target.value)} placeholder="Canopée, écurie, M017, marché…" data-dev-search /></label>
       </section>
       <Suspense fallback={<p className={styles.loading} role="status">Inventaire des éléments connus en préparation…</p>}>
         <LoreCoverageInventoryV5 />
@@ -189,10 +195,10 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
           <div className={styles.cardTop}><span>{CATEGORIES.find(group => group.id === item.category)?.label}</span></div>
           <h3>{item.label}</h3>
           <p>{item.description}</p>
-          <button type="button" data-dev-launch={item.id} aria-label={`Entrer : ${item.label}`} onClick={() => launch(item.id)}>Entrer ici <span aria-hidden="true">↗</span></button>
+          <button type="button" disabled={!interactive} data-dev-launch={item.id} aria-label={`Entrer : ${item.label}`} onClick={() => launch(item.id)}>Entrer ici <span aria-hidden="true">↗</span></button>
         </article>)}
       </div>
-      {!visible.length && <section className={styles.empty}><h3>Aucun lieu ne correspond.</h3><p>Essaie un autre nom ou affiche toutes les destinations.</p><button type="button" onClick={() => { setQuery(""); setCategory("all"); }}>Afficher tous les lieux</button></section>}
+      {!visible.length && <section className={styles.empty}><h3>Aucun lieu ne correspond.</h3><p>Essaie un autre nom ou affiche toutes les destinations.</p><button type="button" disabled={!interactive} onClick={() => { setQuery(""); setCategory("all"); }}>Afficher tous les lieux</button></section>}
       <footer className={styles.footer}><span>Page de test accessible par l’adresse <code>/dev</code>.</span><span>Clavier, souris et commandes tactiles des scènes d’origine.</span></footer>
     </div>}
   </main>;

@@ -49,12 +49,12 @@ function NativePath({ label, description, children }: { label: string; descripti
   </li>;
 }
 
-export default function NativePaths({ onSelect }: { onSelect: (id: string) => void }) {
+export default function NativePaths({ onSelect, disabled = false }: { onSelect: (id: string) => void; disabled?: boolean }) {
   return <details className={styles.nativePaths} data-dev-native-paths>
     <summary>Autres parcours à vérifier</summary>
     <ul>
       {LOCAL_PATHS.map(path => resolveDevDestination(path.id) && <NativePath key={path.id} {...path}>
-        <button type="button" onClick={() => onSelect(path.id)}>Ouvrir cet essai</button>
+        <button type="button" disabled={disabled} onClick={() => onSelect(path.id)}>Ouvrir cet essai</button>
       </NativePath>)}
       <NativePath label="Conseil du clan · Console de guerre complète"
         description="Dans ta campagne, rejoins le conseil du vaisseau de clan pour les postes Conduite, Déploiement et Registres. Pour les quatre modes sans archive de campagne, utilise l’essai Guerre des clans du catalogue.">

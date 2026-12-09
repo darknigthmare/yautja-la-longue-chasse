@@ -17,6 +17,8 @@ import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 import postcss from 'postcss';
 import tailwind from '@tailwindcss/postcss';
+import {CURRENT_RUNTIME_INVENTORY_20261208} from './lib/runtime-candidate-receipt-20261208.mjs';
+import {nativeRigAttachment20261208, assertNativeRigAttachment20261208} from './lib/native-rig-equipment-observation-20261208.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const out=path.resolve(root,process.env.ASSET_RACCORDS_QA_OUTPUT??'outputs/qa-asset-raccords-20261120');
@@ -104,34 +106,66 @@ async function equipment(kind,expected){
   let paintHandle;
   try{paintHandle=await page.waitForFunction(nativePlayerPaintState,{selector,readyOnly:true},{polling:'raf',timeout:60000});paintReceipt.final=await paintHandle.jsonValue();}
   finally{paintReceipt.waitedMs=Date.now()-paintStarted;await paintHandle?.dispose();}
-  await page.waitForFunction(({selector,base,lid})=>{
+  await page.waitForFunction(({selector,base,lid,blade})=>{
     const roots=[...document.querySelectorAll(selector)].filter(node=>node.getClientRects().length>0);
-    return roots.length===1&&[base,lid].every(src=>[...roots[0].querySelectorAll('img[data-homeworld-layer="gauntlet"]')].some(img=>img.getAttribute('src')===src&&img.complete&&img.naturalWidth>0))&&roots[0].querySelectorAll('img[data-homeworld-layer="blade-housing"]').length===1&&[...roots[0].querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0);
-  },{selector,base:expected.gauntlet.base,lid:expected.gauntlet.lid});
+    if(roots.length!==1)return false;
+    const rig=roots[0],housing=rig.querySelectorAll('img[data-rig-slot="blade-housing"]');
+    return [['base',base],['lid',lid]].every(([part,src])=>{
+      const images=rig.querySelectorAll(`img[data-rig-slot="gauntlet-${part}"]`);
+      return images.length===1&&images[0].getAttribute('src')===src&&images[0].complete&&images[0].naturalWidth>0;
+    })&&housing.length===1&&housing[0].getAttribute('src')===blade&&[...rig.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0);
+  },{selector,base:expected.gauntlet.base,lid:expected.gauntlet.lid,blade:expected.bladeHousing});
   const observed=await actor.evaluate(node=>{
     const box=element=>{const r=element.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};
+    const image=img=>({slot:img.getAttribute('data-rig-slot'),src:img.getAttribute('src'),complete:img.complete,
+      width:img.naturalWidth,height:img.naturalHeight,bounds:box(img),
+      placement:{left:img.style.left,top:img.style.top,width:img.style.width,height:img.style.height},
+      transform:img.closest('[data-rig-placement]')?.style.transform??img.style.transform});
+    const armor=[...node.querySelectorAll('img[data-rig-slot^="armor-"]')].map(image);
     return{
       modular:!!node.querySelector('[data-modular-homeworld-character]'),
-      gauntlets:[...node.querySelectorAll('img[data-homeworld-layer="gauntlet"]')].map(img=>({part:img.getAttribute('data-gauntlet-part'),src:img.getAttribute('src'),complete:img.complete,width:img.naturalWidth,height:img.naturalHeight,transform:img.style.transform,bounds:box(img)})),
-      armor:[...new Set([...node.querySelectorAll('[data-armor-module]')].map(item=>item.getAttribute('data-armor-module')))].sort(),
-      blades:[...node.querySelectorAll('img[data-homeworld-layer="blade-housing"]')].map(img=>({src:img.getAttribute('src'),complete:img.complete,width:img.naturalWidth,height:img.naturalHeight,transform:img.style.transform})),
+      rigStatus:node.querySelector('[data-modular-homeworld-character]')?.getAttribute('data-modular-status'),
+      gauntlets:[...node.querySelectorAll('img[data-rig-slot="gauntlet-base"],img[data-rig-slot="gauntlet-lid"]')].map(img=>({...image(img),part:img.getAttribute('data-rig-slot').slice('gauntlet-'.length)})),
+      armor:[...new Set(armor.map(item=>item.slot.slice('armor-'.length).replace(/-wrap$/,'').replace(/-far$/,'')))].sort(),
+      armorImages:armor,
+      forearmCount:node.querySelectorAll('img[data-rig-slot="body-lower-arm-front"]').length,
+      forearm:node.querySelector('img[data-rig-slot="body-lower-arm-front"]')?image(node.querySelector('img[data-rig-slot="body-lower-arm-front"]')):null,
+      blades:[...node.querySelectorAll('img[data-rig-slot="blade-housing"]')].map(image),
       body:node.querySelector('[data-modular-homeworld-character]')?.getAttribute('data-body-morph'),
       socketBounds:box(node),
     };
   });
   observed.visual=await page.evaluate(nativePlayerPaintState,{selector});
   assert.ok(observed.modular);
+  assert.equal(observed.rigStatus,'native-equipped-rig');
   assert.ok(observed.visual.bounds.width>0&&observed.visual.bounds.height>0&&Object.values(observed.visual.bounds).every(Number.isFinite),'The native rendered sprite must have a positive finite rectangle.');
   assert.ok(observed.visual.intersectsNativeViewport&&observed.visual.intersectsBrowserViewport,'The actual sprite must intersect both its native scene viewport and the browser viewport.');
   assert.ok(observed.visual.ancestors.every(style=>style.display!=='none'&&style.visibility==='visible'&&style.opacity>0),'The real sprite and its ancestors must permit native painting.');
   assert.equal(observed.body,expected.bodyMorphId);
   assert.equal(observed.gauntlets.length,2);
+  assert.equal(observed.forearmCount,1);
+  assert.ok(observed.forearm?.complete&&observed.forearm.width>0&&observed.forearm.height>0);
   for(const part of ['base','lid']){
     const image=observed.gauntlets.find(item=>item.part===part);
     assert.equal(image?.src,expected.gauntlet[part]);assert.ok(image.complete&&image.width>0&&image.height>0);
     assert.ok(image.bounds.width>0&&image.bounds.height>0&&Object.values(image.bounds).every(Number.isFinite));
+    image.forearmRegistration=nativeRigAttachment20261208(observed.forearm.transform,image.transform);
+    assertNativeRigAttachment20261208(image.forearmRegistration,expected.gauntletRegistration,kind+': '+part);
   }
   assert.deepEqual(observed.armor,expected.armorModules);
+  assert.deepEqual(observed.armorImages.map(image=>image.slot).sort(),expected.armorAssets.flatMap(asset=>
+    asset.wrap?[asset.slot,asset.slot+'-wrap']:[asset.slot]).sort(),'Every worn native plate and its limb wrap must remain present exactly once.');
+  for(const asset of expected.armorAssets)for(const slot of asset.wrap?[asset.slot,asset.slot+'-wrap']:[asset.slot]){
+    const image=observed.armorImages.find(item=>item.slot===slot);
+    assert.equal(image?.src,asset.src,slot+' keeps its own native cut.');
+    assert.ok(image.complete&&image.width>0&&image.height>0);
+    assert.ok(image.bounds.width>0&&image.bounds.height>0&&Object.values(image.bounds).every(Number.isFinite));
+    for(const [property,value]of Object.entries({left:asset.placement.x/256*100,top:asset.placement.y/384*100,
+      width:asset.placement.width/256*100,height:asset.placement.height/384*100})){
+      assert.ok(image.placement[property].endsWith('%')&&Math.abs(parseFloat(image.placement[property])-value)<.0001,
+        slot+' retains its source placement: '+property);
+    }
+  }
   assert.equal(observed.blades.length,1);assert.equal(observed.blades[0].src,expected.bladeHousing);
   assert.ok(observed.blades[0].complete&&observed.blades[0].width>0);
   const disk=await campaign();
@@ -234,6 +268,9 @@ try{
       export {HOMEWORLD_REGIONS_V68,REGION_FAUNA_ART_V68} from './app/game/systems/homeworldRegionsV68';
       export {HOMEWORLD_BUILDING_ART_V64,HOMEWORLD_PROP_ART_V64,HOMEWORLD_GROUND_ART_V64,HOMEWORLD_INTERIOR_ART_V64} from './app/game/systems/homeworldArtV64';
       export {homeworldFaunaSourceUrlsV77} from './app/game/systems/homeworldFaunaV77';
+      export {hunterNativeArmorAsset} from './app/game/hunterNativeOutfits';
+      export {hunterNativeAccessoryForSource} from './app/game/hunterNativeAccessories';
+      export {gauntletFrontArmMatrixV145} from './app/game/systems/gauntletRigSpritesV139';
       export {HUNTER_ASSET_ROOT_V3,HUNTER_BODY_PART_IDS,hunterBodyPartPath,hunterBodyFullPath,hunterDreadPath,hunterArmorPath,hunterMaskRigPath,HUNTER_EQUIPMENT_V3} from './app/game/hunterVisuals';`,resolveDir:root,loader:'ts'},
     bundle:true,write:false,format:'cjs',platform:'node',jsx:'automatic',loader:{'.css':'empty'},external:['react','react-dom'],logLevel:'silent',
   });
@@ -260,21 +297,28 @@ try{
     assert.equal(parsed.save.profile.acquiredRankIdV166,'blooded');
     assert.equal(parsed.save.gauntletV134.equippedId,'city-hunter');assert.equal(parsed.save.appearance.presetId,'custom');
     assert.equal(parsed.save.loadout.armorId,'scout');
+    const armorPlates=api.homeworldArmorSlotsV114(save.appearance,'scout');
+    const nativeBlade=api.hunterNativeAccessoryForSource(save.appearance.bodyMorphId,api.HUNTER_EQUIPMENT_V3.wristblades.housing);
     const expected={ownerCreatedAt:save.createdAt,archive:JSON.parse(JSON.stringify(save.gauntletV134)),bodyMorphId:save.appearance.bodyMorphId,
       gauntlet:Object.fromEntries(['base','lid'].map(part=>[part,api.gauntletRigSpriteV139('city-hunter',part)])),
-      armorModules:[...new Set(api.homeworldArmorSlotsV114(save.appearance,'scout').map(part=>part.id))].sort(),
-      bladeHousing:api.HUNTER_EQUIPMENT_V3.wristblades.housing};
+      gauntletRegistration:api.gauntletFrontArmMatrixV145(save.appearance.bodyMorphId,true),
+      armorModules:[...new Set(armorPlates.map(part=>part.id))].sort(),
+      armorAssets:armorPlates.map(part=>({id:part.id,slot:'armor-'+part.id+(part.greave==='back'?'-far':''),wrap:!!part.wrap,
+        ...api.hunterNativeArmorAsset(save.appearance.bodyMorphId,part.id,part.greave??'front')})),
+      bladeHousing:nativeBlade?.src??api.HUNTER_EQUIPMENT_V3.wristblades.housing,
+      bladeHousingSource:api.HUNTER_EQUIPMENT_V3.wristblades.housing};
     admissions.push(JSON.parse(JSON.stringify({kind,regionId,save:parsed.save,expected,point:{id:point.id,label:point.label,levelId:point.levelId},arrival})));
   }
   report.admissions=admissions.map(({save,...entry})=>({...entry,save,saveSha256:hash(JSON.stringify(save)),classification:'DECLARED_OWNED_EQUIPMENT_AND_NATIVE_SAFE_CITY_APPROACH_NOT_PLAYED_ACQUISITION'}));
-  const runtimeInputsFile='docs/qa/current-integration-20261103/runtime-inputs.json';
+  const runtimeInputsFile=CURRENT_RUNTIME_INVENTORY_20261208;
   report.sourceHashes[runtimeInputsFile]=hash(await readFile(path.join(root,runtimeInputsFile)));
   const paths=new Set(JSON.parse(await readFile(path.join(root,runtimeInputsFile),'utf8')).entries.map(item=>item.path).filter(file=>file.startsWith('public/')));
   for(const {save,expected} of admissions){
     for(const src of [api.hunterBodyFullPath(save.appearance.bodyMorphId),api.hunterDreadPath(save.appearance.dreadStyleId),
       api.HUNTER_ASSET_ROOT_V3+'/body/'+save.appearance.bodyMorphId+'/net/full.webp',
       ...api.HUNTER_BODY_PART_IDS.map(part=>api.hunterBodyPartPath(save.appearance.bodyMorphId,part,save.appearance.headStyleId)),
-      ...expected.armorModules.map(part=>api.hunterArmorPath(part)),...Object.values(expected.gauntlet),expected.bladeHousing,
+      ...expected.armorModules.map(part=>api.hunterArmorPath(part)),...expected.armorAssets.map(part=>part.src),
+      ...Object.values(expected.gauntlet),expected.bladeHousing,expected.bladeHousingSource,
       ...(save.appearance.biomaskId?[api.hunterMaskRigPath(save.appearance.biomaskId)]:[])])paths.add('public'+src);
   }
   // The official snapshot is supplemented by the same native registries read
@@ -372,7 +416,9 @@ try{
         assert.equal(entryCheckpoint.regionId,regionId);assert.ok(Number.isFinite(entryCheckpoint.tick)&&Number.isFinite(entryCheckpoint.walked));
         journey.entryCheckpoint=entryCheckpoint;
         const next=await equipment(kind,expected);journey.observations.push({scene:kind,...next});
-        for(const part of ['base','lid'])assert.equal(next.gauntlets.find(item=>item.part===part).transform,first.gauntlets.find(item=>item.part===part).transform);
+        for(const part of ['base','lid'])assertNativeRigAttachment20261208(
+          next.gauntlets.find(item=>item.part===part).forearmRegistration,
+          first.gauntlets.find(item=>item.part===part).forearmRegistration,kind+': persistent '+part+' attachment');
         await capture(kind+'-02-outing',kind,true);return next;
       });
       await check(kind+': real keyboard movement advances the native scene and returns near its city threshold',async()=>{
@@ -437,7 +483,7 @@ try{
           const rect=node=>{const r=node.getBoundingClientRect(),style=getComputedStyle(node);return{x:r.x,y:r.y,width:r.width,height:r.height,display:style.display,visibility:style.visibility,opacity:style.opacity,transform:style.transform};};
           const visual=socket.querySelector('[data-modular-homeworld-character]'),ancestors=[];
           for(let current=visual;current;current=current.parentElement){const style=getComputedStyle(current);ancestors.push({tag:current.tagName,id:current.id,classes:String(current.className),display:style.display,visibility:style.visibility,opacity:style.opacity,animationName:style.animationName,animationDuration:style.animationDuration,animationPlayState:style.animationPlayState});}
-          return{socket:rect(socket),visual:visual?rect(visual):null,ancestors,gauntlets:[...socket.querySelectorAll('img[data-homeworld-layer="gauntlet"]')].map(img=>({src:img.getAttribute('src'),complete:img.complete,naturalWidth:img.naturalWidth,bounds:rect(img)}))};
+          return{socket:rect(socket),visual:visual?rect(visual):null,ancestors,gauntlets:[...socket.querySelectorAll('img[data-rig-slot="gauntlet-base"],img[data-rig-slot="gauntlet-lid"]')].map(img=>({src:img.getAttribute('src'),complete:img.complete,naturalWidth:img.naturalWidth,bounds:rect(img)}))};
         }),
         failedImages:[...document.images].filter(img=>img.complete&&img.naturalWidth===0).slice(0,32).map(img=>({src:img.getAttribute('src'),complete:img.complete,naturalWidth:img.naturalWidth})),
         pendingImages:[...document.images].filter(img=>!img.complete).slice(0,32).map(img=>img.getAttribute('src')),

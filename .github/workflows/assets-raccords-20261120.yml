@@ -1,6 +1,8 @@
 name: Current asset raccords - equipment and physical supports
 
 on:
+  push:
+    branches: [qualification/runtime-candidate-20261208]
   pull_request:
     branches: [main]
     paths:
@@ -15,6 +17,10 @@ on:
       - 'scripts/lib/runtime-audio-admission-20261208.mjs'
       - 'scripts/materialize-current-prop-catalogue-20261203.mjs'
       - 'scripts/runtime-v113-inputs.json'
+      - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/lib/runtime-candidate-receipt-20261208.mjs'
+      - 'scripts/lib/native-rig-equipment-observation-20261208.mjs'
+      - 'tests/runtime-candidate-receipt-20261208.test.mjs'
       - 'docs/qa/biome-decor-source-png-inputs-20261203.json'
       - 'tests/current-prop-catalogue-20261203.test.mjs'
       - 'production/RUNTIME_REPLACEMENTS_20261203.json'
@@ -28,9 +34,16 @@ on:
       - 'tests/environment-prop-registry-v19.test.mjs'
       - 'tests/clan-war-gauntlets-v133.test.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - '.github/workflows/assets-raccords-20261120.yml'
       - 'package*.json'
   workflow_dispatch:
+    inputs:
+      candidate_only:
+        description: 'Produce and preserve an exact candidate for independent review; no admission or gameplay qualification'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -43,6 +56,7 @@ env:
   ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
   NEXT_TELEMETRY_DISABLED: '1'
   ASSET_RACCORDS_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+  RUNTIME_CANDIDATE_ONLY: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/qualification/runtime-candidate-20261208') || (github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
 
 jobs:
   runtime-candidate:
@@ -85,16 +99,24 @@ jobs:
         run: node scripts/materialize-bible-runtime-20261203.mjs
       - name: Install the unchanged dependency lock without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check bounded candidate receipts and input scope before production
+        run: node --test tests/runtime-candidate-receipt-20261208.test.mjs tests/runtime-fingerprint-bounds-v113.test.mjs
       - name: Hydrate the exact current V19 pairs and original batch before the official snapshot
         run: node scripts/materialize-current-prop-catalogue-20261203.mjs
       - name: Generate the candidate only through the official V113 program
         id: candidate
         run: node scripts/materialize-asset-raccords-20261120.mjs candidate
       - name: Reproduce the candidate and fingerprint the exact current source
+        shell: bash
         run: |
-          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
-          node scripts/check-hunt-integration-source-v112.mjs --current
-          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json 2>&1 | tee outputs/qa-asset-raccords-20261120/runtime-reproduction.log
+          node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee outputs/qa-asset-raccords-20261120/current-source-check.log
+          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+      - name: State the generation-only qualification boundary
+        if: ${{ env.RUNTIME_CANDIDATE_ONLY == 'true' }}
+        run: >-
+          echo 'CANDIDATE ONLY: the official inventory was generated and reproduced on this exact commit.
+          Its artifact still requires independent review and admission. No browser, build, gameplay, artistic or global PR qualification is claimed.'
       - name: Preserve the official bytes, generator receipt and materialization pins
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -106,10 +128,11 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Require the committed current inventory to match the official generator
-        if: ${{ !cancelled() && steps.candidate.outcome == 'success' }}
-        run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+        if: ${{ !cancelled() && steps.candidate.outcome == 'success' && env.RUNTIME_CANDIDATE_ONLY != 'true' }}
+        run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
 
   verify:
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/qualification/runtime-candidate-20261208') && !(github.event_name == 'workflow_dispatch' && inputs.candidate_only) }}
     name: Equipment continuity, physical support bindings and native browser evidence
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -187,6 +210,9 @@ jobs:
           tests/clan-war-gauntlets-v133.test.mjs
           tests/fixtures/environment-prop-raccord-contract-20261120.mjs
           scripts/materialize-asset-raccords-20261120.mjs
+          scripts/lib/native-rig-equipment-observation-20261208.mjs
+          scripts/lib/runtime-candidate-receipt-20261208.mjs
+          tests/runtime-candidate-receipt-20261208.test.mjs
           scripts/materialize-current-prop-catalogue-20261203.mjs
           tests/current-prop-catalogue-20261203.test.mjs
           scripts/qa-asset-raccords-browser-20261120.mjs
@@ -226,7 +252,7 @@ jobs:
       - name: Render actual rigid support plans and record flexible binding metadata separately
         if: ${{ !cancelled() && (steps.native_gameclient.outcome == 'success' || steps.native_gameclient.outcome == 'failure') }}
         run: node scripts/qa-environment-prop-raccords-20261120.mjs
-      - name: Reproduce the actual new regression assertions on the unchanged main baseline
+      - name: Replay the original 2026-11-20 regression recipe on its unchanged historical baseline
         if: ${{ !cancelled() && (steps.native_gameclient.outcome == 'success' || steps.native_gameclient.outcome == 'failure') }}
         run: node scripts/materialize-asset-raccords-20261120.mjs red-baseline
       - name: Fingerprint final source and reject tracked changes from verification
@@ -234,7 +260,7 @@ jobs:
         run: |
           node scripts/check-hunt-integration-source-v112.mjs --current
           git diff --exit-code
-      - name: Preserve raw receipts, expected baseline failures and original captures
+      - name: Preserve raw receipts, dated historical regression failures and original captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

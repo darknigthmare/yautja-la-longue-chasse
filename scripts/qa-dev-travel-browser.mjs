@@ -596,7 +596,12 @@ try {
 
   await check('Category and accent-insensitive search filter actual destination buttons', async () => {
     await page.locator('[data-dev-category="clan"]').click();
-    assert.equal(await page.locator('[data-dev-launch]').count(), 8);
+    const expectedClanIds = seeded.destinations.filter(destination => destination.category === 'clan')
+      .map(destination => destination.id).sort();
+    assert.equal(new Set(expectedClanIds).size, expectedClanIds.length, 'Clan destinations must each have one identity.');
+    const displayedClanIds = await page.locator('[data-dev-launch]').evaluateAll(buttons =>
+      buttons.map(button => button.getAttribute('data-dev-launch')).sort());
+    assert.deepEqual(displayedClanIds, expectedClanIds, 'The category must expose each current clan destination exactly once.');
     await page.locator('[data-dev-search]').fill('entrainement');
     assert.equal(await page.locator('[data-dev-launch]').count(), 1);
     assert.equal(await page.locator('[data-dev-launch]').getAttribute('data-dev-launch'), 'clan-entrainement');

@@ -17,6 +17,7 @@ on:
       - 'scripts/qa-ship-interior-25d.mjs'
       - 'scripts/snapshot-runtime-v113.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - 'tests/ship-interior-25d.test.mjs'
       - 'tests/game-client-code-splitting.test.mjs'
       - 'tests/fixtures/clan-ship-browser-assets.json'
@@ -37,6 +38,7 @@ on:
       - 'scripts/qa-ship-interior-25d.mjs'
       - 'scripts/snapshot-runtime-v113.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - 'tests/ship-interior-25d.test.mjs'
       - 'tests/game-client-code-splitting.test.mjs'
       - 'tests/fixtures/clan-ship-browser-assets.json'
@@ -78,6 +80,7 @@ jobs:
             /.github/workflows/ship-interior-25d.yml
             /.openai/hosting.json
             /docs/qa/current-integration-20261103/runtime-inputs.json
+            /docs/qa/current-integration-20261208/runtime-inputs.json
             /public/**/manifest.json
             /public/audio/
             /public/game/ship-interior/
@@ -106,7 +109,7 @@ jobs:
             assert.match(file, /^public\/game\/[A-Za-z0-9._/-]+$/);
             assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));
           }
-          const { entries, files: canonicalCount } = JSON.parse(readFileSync('docs/qa/current-integration-20261103/runtime-inputs.json', 'utf8'));
+          const { entries, files: canonicalCount } = JSON.parse(readFileSync('docs/qa/current-integration-20261208/runtime-inputs.json', 'utf8'));
           assert.ok(Array.isArray(entries), 'The canonical snapshot must expose its exact runtime inputs');
           const canonicalPaths = entries.map(entry => entry.path);
           assert.equal(canonicalPaths.length, canonicalCount, 'The canonical runtime count must match its native entries');
@@ -131,7 +134,7 @@ jobs:
           mkdir -p outputs/qa-ship-interior-25d
           node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --write outputs/qa-ship-interior-25d/runtime-inputs.json
-          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
       - name: Strictly lint the new scene, geometry, browser recipe and loading contract
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0

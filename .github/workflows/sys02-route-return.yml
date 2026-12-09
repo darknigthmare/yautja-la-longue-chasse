@@ -172,6 +172,26 @@ jobs:
             /public/game/companions/actors-v1/manifest.json
             /public/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg
             /public/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
             /public/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp
             /public/game/assets/v3/actors/yautja/hunter/armor/registered/bracer.webp
             /public/game/assets/v3/actors/yautja/hunter/armor/registered/chest-classic.webp

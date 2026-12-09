@@ -8,10 +8,12 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as pause} from 'node:timers/promises';
 import {tmpdir} from 'node:os';
+import {CURRENT_RUNTIME_INVENTORY_20261208, HISTORICAL_RUNTIME_INVENTORY_20261103,
+  runtimeCandidateReceipt20261208, runtimeCandidateLog20261208} from './lib/runtime-candidate-receipt-20261208.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'outputs/qa-asset-raccords-20261120');
-const current = 'docs/qa/current-integration-20261103/runtime-inputs.json';
+const current = CURRENT_RUNTIME_INVENTORY_20261208;
 const git = args => execFileSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}).trim();
 const sha = raw => createHash('sha256').update(raw).digest('hex');
 const blob = raw => createHash('sha1').update('blob ' + raw.length + '\0').update(raw).digest('hex');
@@ -240,17 +242,24 @@ if (mode === 'runtime') {
   }
 } else if (mode === 'red-baseline') {
   const baseline = '351208cc9d3a7157e563a0426f9208aecab6c20e';
+  const recipeCommit = '8fed0176e7ddb9f175ad9310cf748fb944170a8b';
   const parent = await fs.mkdtemp(path.join(tmpdir(), 'yautja-assets-red-'));
   const directory = path.join(parent, 'checkout');
   const at = args => execFileSync('git', ['-C', directory, ...args], {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}).trim();
-  const overlays = ['tests/homeworld-player-equipment-raccords-20261120.test.mjs',
-    'tests/environment-prop-raccords-20261120.test.mjs', 'tests/fixtures/environment-prop-raccord-contract-20261120.mjs'];
-  const report = {schemaVersion: 1, sourceCommit, baselineCommit: baseline,
-    scope: 'Actual new Node regressions over an exact detached baseline; only three new test/contract files copied and existing node_modules linked. No production-code overlay or browser qualification.',
-    startedAt: new Date().toISOString(), overlays: [], results: [], browserExecuted: false, passed: false};
+  // The current SSR test also covers later native rigs whose production modules
+  // do not exist on this baseline. Replay the complete original dated recipe,
+  // not a current test that would fail merely because an import is unavailable.
+  const overlays = [
+    {path: 'tests/homeworld-player-equipment-raccords-20261120.test.mjs', gitBlob: '802e08e2b21728f5e28720d1dfed3e3ec9d2e495'},
+    {path: 'tests/environment-prop-raccords-20261120.test.mjs', gitBlob: '2236742adbe838e373c330f0d4d996bae8179f2c'},
+    {path: 'tests/fixtures/environment-prop-raccord-contract-20261120.mjs', gitBlob: '379aaf6875bf8d306afc801e2653a22ff457205e'},
+  ];
+  const report = {schemaVersion: 1, sourceCommit, baselineCommit: baseline, recipeCommit, recipeDate: '2026-11-20',
+    scope: 'Historical 2026-11-20 Node regression replay on its exact detached baseline. Only the three original test/contract blobs are copied byte-for-byte; installed node_modules are linked. Current SSR assertions run separately on the current head. No production-code overlay or browser qualification.',
+    startedAt: new Date().toISOString(), overlays: [], results: [], currentSSRReplayed: false, browserExecuted: false, passed: false};
   let created = false;
   try {
-    execFileSync('git', ['-c', 'protocol.file.allow=never', 'fetch', '--filter=blob:none', '--no-tags', '--depth=1', 'origin', baseline],
+    execFileSync('git', ['-c', 'protocol.file.allow=never', 'fetch', '--filter=blob:none', '--no-tags', '--depth=1', 'origin', baseline, recipeCommit],
       {cwd: root, stdio: 'inherit'});
     execFileSync('git', ['worktree', 'add', '--detach', '--no-checkout', directory, baseline], {cwd: root, stdio: 'inherit'});
     created = true;
@@ -265,20 +274,21 @@ if (mode === 'runtime') {
     report.baselineAppTree = at(['rev-parse', 'HEAD:app']);
     report.trackedStatusBefore = '';
     await fs.symlink(path.join(root, 'node_modules'), path.join(directory, 'node_modules'), 'dir');
-    for (const file of overlays) {
+    for (const {path: file, gitBlob} of overlays) {
       assert.equal(git(['ls-tree', baseline, '--', file]), '', 'Red overlay may only add a new test file: ' + file);
-      const raw = await fs.readFile(path.join(root, file));
-      assert.equal(blob(raw), git(['rev-parse', sourceCommit + ':' + file]));
+      assert.equal(git(['rev-parse', recipeCommit + ':' + file]), gitBlob, 'Historical recipe path must resolve to its original blob.');
+      const raw = execFileSync('git', ['show', recipeCommit + ':' + file], {cwd: root, maxBuffer: 1024 * 1024});
+      assert.equal(blob(raw), gitBlob, 'Historical recipe bytes must match the original Git object.');
       await fs.mkdir(path.dirname(path.join(directory, file)), {recursive: true});
       await fs.writeFile(path.join(directory, file), raw);
-      report.overlays.push({path: file, bytes: raw.length, sha256: sha(raw), gitBlob: blob(raw)});
+      report.overlays.push({path: file, sourceCommit: recipeCommit, bytes: raw.length, sha256: sha(raw), gitBlob});
     }
     const cases = [
-      {file: overlays[0], titles: [
+      {file: overlays[0].path, titles: [
         'hub: the actual custom player keeps its owner-resolved City Hunter kit',
         'region: the actual custom player keeps its owner-resolved City Hunter kit'],
         markers: ['The player must wear /game/assets/v139/rig-gauntlets/city-hunter/base.svg']},
-      {file: overlays[1], titles: [
+      {file: overlays[1].path, titles: [
         'room-plan climbs prefer their first independently declared available family',
         'the six reported raccord regressions use the intended family or explicit native fallback'],
         markers: ['j-canopy-vine/run0', 'feature-j-canopy-vine']},
@@ -309,8 +319,8 @@ if (mode === 'runtime') {
     assert.equal(at(['rev-parse', 'HEAD']), baseline);
     assert.equal(at(['rev-parse', 'HEAD:app']), report.baselineAppTree);
     assert.equal(git(['rev-parse', 'HEAD']), sourceCommit);
-    report.passed = true; report.classification = 'EXPECTED_BASELINE_REGRESSIONS';
-    console.log(JSON.stringify({sourceCommit, baselineCommit: baseline, classification: report.classification,
+    report.passed = true; report.classification = 'EXPECTED_HISTORICAL_20261120_REGRESSIONS';
+    console.log(JSON.stringify({sourceCommit, baselineCommit: baseline, recipeCommit, classification: report.classification,
       files: report.results.length, assertionsVerified: true, productionCodeUnchanged: true}));
   } catch (error) {
     report.failure = {name: error.name, message: error.message}; throw error;
@@ -328,7 +338,19 @@ if (mode === 'runtime') {
 } else {
   const file = path.join(output, 'runtime-inputs.candidate.json');
   await fs.mkdir(output, {recursive: true});
-  const before = await fs.readFile(path.join(root, current));
+  // A qualification branch may deliberately precede admission of its exact
+  // candidate. Preserve the dated historical inventory and any existing current
+  // admission; generation never writes either of them.
+  const protectedInventories = [], absentInventories = [];
+  for (const inventoryPath of [HISTORICAL_RUNTIME_INVENTORY_20261103, current]) {
+    try {
+      const raw = await fs.readFile(path.join(root, inventoryPath));
+      protectedInventories.push({path: inventoryPath, bytes: raw.length, sha256: sha(raw)});
+    } catch (error) {
+      if (error.code !== 'ENOENT' || inventoryPath === HISTORICAL_RUNTIME_INVENTORY_20261103) throw error;
+      absentInventories.push(inventoryPath);
+    }
+  }
   const command = [path.join(root, 'scripts/snapshot-runtime-v113.mjs'), '--write', file];
   const startedAt = new Date().toISOString();
   const result = spawnSync(process.execPath, command, {cwd: root, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024});
@@ -336,17 +358,25 @@ if (mode === 'runtime') {
   assert.ifError(result.error);
   assert.equal(result.signal, null);
   assert.equal(result.status, 0, 'Official snapshot generator failed. See runtime-generator.log.');
-  assert.deepEqual(await fs.readFile(path.join(root, current)), before, 'Candidate generation must not rewrite the committed current inventory.');
+  for (const before of protectedInventories) {
+    const after = await fs.readFile(path.join(root, before.path));
+    assert.equal(after.length, before.bytes, 'Candidate generation must not resize a retained inventory.');
+    assert.equal(sha(after), before.sha256, 'Candidate generation must not rewrite a retained inventory.');
+  }
+  for (const inventoryPath of absentInventories) {
+    const created = await fs.stat(path.join(root, inventoryPath)).then(() => true, error => {
+      if (error.code === 'ENOENT') return false;
+      throw error;
+    });
+    assert.equal(created, false, 'Candidate generation must not create its own admission.');
+  }
   const raw = await fs.readFile(file);
-  assert.ok(raw.length > 0 && raw.length <= 1024 * 1024, 'Candidate log is bounded to one MiB of source inventory.');
-  const metadata = {schemaVersion: 1, sourceCommit, startedAt, finishedAt: new Date().toISOString(),
+  const metadata = runtimeCandidateReceipt20261208(raw, {sourceCommit, startedAt, finishedAt: new Date().toISOString(),
     command: [process.execPath, 'scripts/snapshot-runtime-v113.mjs', '--write', 'outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json'],
     officialGenerator: 'scripts/snapshot-runtime-v113.mjs', exitCode: result.status,
     path: 'outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json',
-    bytes: raw.length, sha256: sha(raw), gitBlob: blob(raw), committedInventoryUnchanged: true};
+    protectedInventories, committedInventoryUnchanged: true,
+    workflowRunId: process.env.GITHUB_RUN_ID ?? null, workflowRunAttempt: process.env.GITHUB_RUN_ATTEMPT ?? null});
   await writeReport('runtime-generator-receipt.json', metadata);
-  const encoded = raw.toString('base64'), chunks = encoded.match(/.{1,16384}/g);
-  console.log('ASSET_RUNTIME_CANDIDATE_BEGIN ' + JSON.stringify({...metadata, chunks: chunks.length}));
-  chunks.forEach((chunk, index) => console.log('ASSET_RUNTIME_CANDIDATE_CHUNK ' + (index + 1) + '/' + chunks.length + ' ' + chunk));
-  console.log('ASSET_RUNTIME_CANDIDATE_END ' + metadata.sha256);
+  process.stdout.write(runtimeCandidateLog20261208(metadata));
 }

@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { build } from "esbuild";
+import {nativeRigAttachment20261208, assertNativeRigAttachment20261208} from "../scripts/lib/native-rig-equipment-observation-20261208.mjs";
 
 // These are presentation fixtures, not played campaign or artistic proofs.
 // Bundle the real parents. Only CSS class lookup is neutralized; React keeps
@@ -31,6 +32,11 @@ try {
         'export { createNurseryCampaign } from "./app/game/systems/nurseryCampaign.ts";',
         'export { readHunterGauntletV133 } from "./app/game/systems/useHunterGauntletV133.ts";',
         'export { DEFAULT_SHIP_ID } from "./app/game/shipCatalogue.ts";',
+        'export { hunterNativeArmorAsset } from "./app/game/hunterNativeOutfits.ts";',
+        'export { hunterNativeAccessoryForSource } from "./app/game/hunterNativeAccessories.ts";',
+        'export { HUNTER_EQUIPMENT_V3 } from "./app/game/hunterVisuals.ts";',
+        'export { gauntletFrontArmMatrixV145 } from "./app/game/systems/gauntletRigSpritesV139.ts";',
+        'export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";',
       ].join("\n"),
       resolveDir: root,
       loader: "tsx",
@@ -142,24 +148,79 @@ function renderPlayer(scene, save) {
   return playerSubtree(html, marker);
 }
 
-function assertGauntlet(player, id) {
+function assertGauntlet(player, id, save) {
   for (const part of ["base", "lid"]) {
     const source = "/game/assets/v139/rig-gauntlets/" + id + "/" + part + ".svg";
     assert.ok(player.includes('src="' + source + '"'), "The player must wear " + source);
+    assertNativeRigAttachment20261208(nativeRigAttachment20261208(rigTransform(player, "body-lower-arm-front"),
+      rigTransform(player, "gauntlet-" + part)), api.gauntletFrontArmMatrixV145(save.appearance.bodyMorphId, true), part);
   }
 }
+
+function rigTransform(player, slot) {
+  const placed = [...player.matchAll(/<span\b[^>]*>/g)].map(match => match[0])
+    .find(tag => tag.includes(`data-rig-placement="${slot}"`));
+  const transform = (placed ?? rigImage(player, slot)).match(/(?:;|style=")transform:([^;"<>]+)/)?.[1];
+  assert.ok(transform, "The native layer has its actual bone transform: " + slot);
+  return transform;
+}
+
+function rigImage(player, slot) {
+  const images = [...player.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
+    .filter(tag => tag.includes(`data-rig-slot="${slot}"`));
+  assert.equal(images.length, 1, "Exactly one native image must occupy " + slot);
+  return images[0];
+}
+
+function assertNativeArmor(player, save, plate, side = "front") {
+  const slot = `armor-${plate}${side === "back" ? "-far" : ""}`;
+  const asset = api.hunterNativeArmorAsset(save.appearance.bodyMorphId, plate, side);
+  const image = rigImage(player, slot);
+  assert.ok(image.includes(`src="${asset.src}"`), "The actual worn plate must use its body's native cut: " + slot);
+  const {x, y, width, height} = asset.placement;
+  for (const [property, value] of Object.entries({left: x / 256 * 100, top: y / 384 * 100,
+    width: width / 256 * 100, height: height / 384 * 100})) {
+    assert.ok(image.includes(`${property}:${value}%`), slot + " preserves its native " + property);
+  }
+}
+
+function assertBladeHousing(player, save) {
+  const source = api.HUNTER_EQUIPMENT_V3.wristblades.housing;
+  const cut = api.hunterNativeAccessoryForSource(save.appearance.bodyMorphId, source);
+  assert.ok(rigImage(player, "blade-housing").includes(`src="${cut?.src ?? source}"`),
+    "The equipped adult keeps the native blade housing for its own morphology.");
+}
+
+test("native wrist registration survives real rig movement while a displaced attachment is rejected", () => {
+  const save = adultSave(), transforms = new Set();
+  for (const [pose, phase, facing] of [["idle", 0, 1], ["run", .37, 1], ["run", .71, -1]]) {
+    const player = renderToStaticMarkup(React.createElement(api.HunterRigPreview, {
+      appearance: save.appearance, armorId: "scout", weaponIds: ["wristblades"], gearIds: [],
+      gauntletVariantId: "city-hunter", pose, phase, facing,
+    }));
+    assertGauntlet(player, "city-hunter", save);
+    const body = rigTransform(player, "body-lower-arm-front"), gauntlet = rigTransform(player, "gauntlet-base");
+    transforms.add(gauntlet);
+    const actual = nativeRigAttachment20261208(body, gauntlet);
+    assert.throws(() => assertNativeRigAttachment20261208({...actual, e: actual.e + 1},
+      api.gauntletFrontArmMatrixV145(save.appearance.bodyMorphId, true), "displaced native wrist"), /attachment changed/);
+  }
+  assert.equal(transforms.size, 3, "The test observes different real poses instead of freezing a global matrix.");
+});
 
 for (const scene of ["hub", "passage", "region"]) {
   test(scene + ": the actual custom player keeps its owner-resolved City Hunter kit", () => {
     const save = adultSave();
     assert.equal(ownedGauntlet(save), "city-hunter");
     const player = renderPlayer(scene, save);
-    assertGauntlet(player, "city-hunter");
+    assertGauntlet(player, "city-hunter", save);
     assert.doesNotMatch(player, /\/rig-gauntlets\/jungle-hunter\//);
-    assert.match(player, /data-armor-module="chest-classic"/);
-    assert.match(player, /data-armor-module="bracer"/);
-    assert.match(player, /data-armor-module="shin"/);
-    assert.match(player, /data-homeworld-layer="blade-housing"/);
+    assert.match(player, /data-modular-status="native-equipped-rig"/);
+    assertNativeArmor(player, save, "chest-classic");
+    assertNativeArmor(player, save, "bracer");
+    assertNativeArmor(player, save, "shin");
+    assertNativeArmor(player, save, "shin", "back");
+    assertBladeHousing(player, save);
   });
 
   test(scene + ": scout armor and a loadout without wristblades omit the same plates as the Hub", () => {
@@ -168,10 +229,12 @@ for (const scene of ["hub", "passage", "region"]) {
     save.inventory.unlockedArmorIds = [...new Set([...save.inventory.unlockedArmorIds, "scout"])];
     save.loadout = { ...save.loadout, armorId: "scout", weaponIds: ["combistick", "plasma-caster"] };
     const player = renderPlayer(scene, save);
-    assertGauntlet(player, "city-hunter");
-    assert.match(player, /data-armor-module="chest-classic"/);
+    assertGauntlet(player, "city-hunter", save);
+    assertNativeArmor(player, save, "chest-classic");
     assert.doesNotMatch(player, /data-armor-module="(?:bracer|thigh|thigh-lower|knee|shin)"/);
+    assert.doesNotMatch(player, /data-rig-slot="armor-(?:bracer|thigh|thigh-lower|knee|shin)(?:-far)?(?:-wrap)?"/);
     assert.doesNotMatch(player, /data-homeworld-layer="blade-housing"/);
+    assert.doesNotMatch(player, /data-rig-slot="blade-housing(?:-left)?"/);
   });
 
   test(scene + ": the actual player forwards custom anatomy, removed mask, swapped armor and its native weapon", () => {
@@ -204,6 +267,7 @@ for (const scene of ["hub", "passage", "region"]) {
     assert.ok(player.includes('src="/game/sprites/v5/film-plates/jungle-hunter.png"'));
     assert.doesNotMatch(player, /data-modular-homeworld-character/);
     assert.doesNotMatch(player, /data-homeworld-layer="gauntlet"/);
+    assert.doesNotMatch(player, /data-rig-slot="gauntlet-(?:base|lid)"/);
   });
 }
 
@@ -215,6 +279,7 @@ for (const scene of ["hub", "region"]) {
     const player = renderPlayer(scene, save);
     assert.doesNotMatch(player, /data-modular-homeworld-character/);
     assert.doesNotMatch(player, /data-homeworld-layer="(?:armor|gauntlet|blade-housing)"/);
+    assert.doesNotMatch(player, /data-rig-slot="(?:armor-[^"]+|gauntlet-(?:base|lid)|blade-housing(?:-left)?)"/);
   });
 }
 
@@ -223,8 +288,8 @@ test("an adult custom young morphology keeps the adult kit: morphology does not 
   save.appearance.bodyMorphId = "young";
   const player = renderPlayer("region", save);
   assert.match(player, /data-modular-homeworld-character/);
-  assertGauntlet(player, "city-hunter");
-  assert.match(player, /data-homeworld-layer="blade-housing"/);
+  assertGauntlet(player, "city-hunter", save);
+  assertBladeHousing(player, save);
 });
 
 test("the existing anatomical chooser remains without armor or wrist equipment", () => {
@@ -238,4 +303,5 @@ test("the existing anatomical chooser remains without armor or wrist equipment",
   }));
   assert.match(player, /data-modular-homeworld-character/);
   assert.doesNotMatch(player, /data-homeworld-layer="(?:armor|gauntlet|blade-housing)"/);
+  assert.doesNotMatch(player, /data-rig-slot="(?:armor-[^"]+|gauntlet-(?:base|lid)|blade-housing(?:-left)?)"/);
 });

@@ -49,6 +49,19 @@ assert(q.parseSaveImport(JSON.stringify(initial)).save, "Declared campaign must 
 if (scenario !== "clan") report.fixture = { owner: initial.createdAt, marks: initial.profile.clanMarks, honor: initial.profile.honor,
   rank: initial.profile.rankId, medicalRevision: initial.prostheticsV1.revision };
 let server, browser, page;
+const observeShipNavigation = async () => {
+  if (!page || page.isClosed()) return null;
+  return page.evaluate(() => {
+    const scene = document.querySelector('[data-ship-interior="2.5d"]');
+    if (!scene) return null;
+    return { room: scene.dataset.shipRoom, x: Number(scene.dataset.playerX), y: Number(scene.dataset.playerY),
+      nearby: scene.dataset.shipNearby, navigation: scene.dataset.shipNavigation, suspended: scene.dataset.suspended,
+      actorMoving: scene.querySelector('[data-ship-actor]')?.getAttribute('data-actor-moving'),
+      documentFocused: document.hasFocus(), viewportFocused: scene.contains(document.activeElement),
+      visibility: document.visibilityState, focusedTag: document.activeElement?.tagName,
+      status: scene.querySelector('[role="status"]')?.textContent };
+  }).catch(() => null);
+};
 try {
   console.log("Preparing " + runtimeKind + " GameClient host");
   if (runtimeKind === "bundle") server = await playerProstheticsBrowserHostV1(root, output);
@@ -86,10 +99,7 @@ try {
   await ship.focus();
   report.navigation = [];
   for (let step = 0; step < 8 && await ship.getAttribute("data-ship-room") !== "medical-bay"; step++) {
-    report.navigation.push(await ship.evaluate(element => ({ room: element.dataset.shipRoom,
-      x: Number(element.dataset.playerX), y: Number(element.dataset.playerY), nearby: element.dataset.shipNearby,
-      suspended: element.dataset.suspended, documentFocused: document.hasFocus(),
-      viewportFocused: element.contains(document.activeElement) })));
+    report.navigation.push(await observeShipNavigation());
     console.log("Native medical itinerary", JSON.stringify(report.navigation.at(-1)));
     await page.waitForFunction(() => {
       const scene = document.querySelector('[data-ship-interior]');
@@ -98,15 +108,25 @@ try {
     await page.locator('[data-ship-interact]').click();
   }
   check("Native walking and confirmed doors reach the medical room", await ship.getAttribute("data-ship-room") === "medical-bay");
-  // The chosen itinerary already walks from the last threshold to this post.
-  // Wait for that real movement to settle before the single interaction.
+  // The native itinerary may stop on loss of focus after a threshold. Use the
+  // same visible approach control available to the player; never inject a path
+  // or a position. It can also open the service if arrival precedes the click.
+  await page.bringToFront(); await ship.focus();
+  report.stationApproach = { before: await observeShipNavigation(), requested: false };
+  if (report.stationApproach.before?.nearby !== "medical-bay") {
+    report.stationApproach.requested = true;
+    checkpointReport();
+    await page.locator('[data-ship-approach-service]').click();
+  }
+  report.stationApproach.afterAction = await observeShipNavigation();
+  checkpointReport();
   await page.waitForFunction(() => {
     const scene = document.querySelector('[data-ship-interior]');
     return scene?.getAttribute("data-ship-nearby") === "medical-bay" && scene.getAttribute("data-ship-navigation") === "false";
   });
   report.station = await ship.evaluate(element => ({ room: element.dataset.shipRoom, x: Number(element.dataset.playerX), y: Number(element.dataset.playerY) }));
-  await page.locator('[data-ship-interact]').click();
   const workshop = page.locator('[data-player-prosthetics-workshop="v1"]');
+  if (!await workshop.isVisible()) await page.locator('[data-ship-interact]').click();
   await workshop.waitFor();
   check("The physical medical station opens the real reconstruction panel", await workshop.getByText("Infirmerie du vaisseau", { exact: true }).isVisible(), report.station);
   check("The overlay preserves the ship observation while suspending movement", await ship.getAttribute("data-suspended") === "true");
@@ -138,7 +158,8 @@ try {
   report.passed = true;
 } catch (error) {
   report.failure = error.message;
-  if (page) { report.body = (await page.locator("body").innerText().catch(() => "")).slice(0,12000);
+  if (page) { report.shipFailureNavigation = await observeShipNavigation();
+    report.body = (await page.locator("body").innerText().catch(() => "")).slice(0,12000);
     if (screenshots) await page.screenshot({ path: path.join(output, "failure.png"), fullPage: true }).catch(() => {}); }
   process.exitCode = 1;
 } finally {

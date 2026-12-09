@@ -13,6 +13,7 @@ on:
       - 'public/game/prologue/v47/village.png'
       - 'public/game/prologue/v47/arena.png'
       - 'docs/qa/current-integration-20261103/**'
+      - 'docs/qa/current-integration-20261208/**'
       - 'public/game/assets/v113/phg/**'
       - 'public/game/imports/v85/drive-latest/*.png'
       - 'public/game/assets/v125/phg-studies/atlas.webp'
@@ -627,6 +628,7 @@ jobs:
             /docs/*v112*
             /docs/qa/v112*/
             /docs/qa/current-integration-20261103/
+            /docs/qa/current-integration-20261208/
             /docs/suivi-production/v112*/
             /docs/v113-*
             /docs/qa/v113-*/
@@ -1600,7 +1602,7 @@ jobs:
           import assert from 'node:assert/strict';
           import { existsSync, readFileSync } from 'node:fs';
           import { execFileSync } from 'node:child_process';
-          const { entries, files } = JSON.parse(readFileSync('docs/qa/current-integration-20261103/runtime-inputs.json', 'utf8'));
+          const { entries, files } = JSON.parse(readFileSync('docs/qa/current-integration-20261208/runtime-inputs.json', 'utf8'));
           const paths = entries.map(entry => entry.path);
           assert.equal(paths.length, files, 'The canonical runtime count must match its entries');
           for (const file of paths) {
@@ -1614,7 +1616,7 @@ jobs:
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
           node scripts/materialize-current-prop-catalogue-20261203.mjs
-          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import {spawnSync} from 'node:child_process';

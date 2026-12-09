@@ -83,7 +83,7 @@ export default function GalaxyOperationalRadarV4({
       <span><strong>{summary.archives}</strong> archives</span>
       <span><strong>{summary.ports}</strong> ports</span>
       <span><strong>{summary.signals}</strong> signaux actifs</span>
-      {summary.eraLocked>0&&<span><strong>{summary.eraLocked}</strong> restrictions d'époque</span>}
+      {summary.eraLocked>0&&<span><strong>{summary.eraLocked}</strong> restrictions d&apos;époque</span>}
     </div>
     <div className={styles.toolbar}>
       <div className={styles.filters} aria-label="Filtrer les points d'intérêt de la carte">
@@ -132,7 +132,7 @@ export default function GalaxyOperationalRadarV4({
     <p className={styles.foot}>
       <strong>Important :</strong> les 30 mondes procéduraux de ClanWars ne
       possèdent pas tous de coordonnées de vol publiées dans le registre stellaire.
-      Ils restent consultables dans l'atlas, sans planète fictive ajoutée ici.
+      Ils restent consultables dans l&apos;atlas, sans planète fictive ajoutée ici.
       Les archives biomask sont des simulations de proies, pas des victimes de film ressuscitées.
     </p>
   </section>;

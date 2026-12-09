@@ -26,6 +26,7 @@ on:
       - 'tests/pod-audio.test.mjs'
       - 'scripts/qa-pod-systems.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
+      - 'docs/qa/current-integration-20261208/**'
       - '.github/workflows/pod-systems.yml'
   workflow_dispatch:
 
@@ -104,7 +105,7 @@ jobs:
             bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent',
           });
           const api = await import('data:text/javascript;base64,' + Buffer.from(compiled.outputFiles[0].text).toString('base64'));
-          const inventory = JSON.parse(readFileSync('docs/qa/current-integration-20261103/runtime-inputs.json', 'utf8'));
+          const inventory = JSON.parse(readFileSync('docs/qa/current-integration-20261208/runtime-inputs.json', 'utf8'));
           const save = api.defaultSave('2026-11-05T00:00:00.000Z');
           const cinematic = api.MISSIONS.flatMap(mission => Object.values(api.planetArrivalAssets(api.createPlanetArrival({
             ownerCreatedAt: save.createdAt, runId: 'pod-qa:' + mission.id, missionId: mission.id,
@@ -136,7 +137,7 @@ jobs:
         run: |
           mkdir -p outputs/qa-pod-systems
           node scripts/materialize-current-prop-catalogue-20261203.mjs
-          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
           node scripts/snapshot-runtime-v113.mjs --write outputs/qa-pod-systems/runtime-inputs.candidate.json
           git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json
       - name: Typecheck and lint the implemented systems

@@ -58,6 +58,10 @@ const bundle = await build({
     export * from "./app/game/userHunterPartCanvasV251.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/producedArsenal.ts";
+    export { modularWeaponKit } from "./app/game/modularWeapons.ts";
+    export { sampleMedicompV270 } from "./app/game/systems/medicompPresentationV270.ts";
+    export { markVisionImageImmutable } from "./app/game/visionCanvas.ts";
+    export { userHunterSlotVisionV269, withHunterVisionPartV269 } from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export { hunterWristbladeRegistrationMatrix } from "./app/game/hunterVisuals.ts";
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
@@ -580,7 +584,7 @@ test("the actual GameClient confirmation wears a new native mask and removes it 
 
 const huntSource = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", huntSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
+const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "currentHuntSuspensionV271", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
 const extracted = names.map(name => ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name).getText(ast));
 const nativeCode = ts.transpileModule(extracted.join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const bindFrame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
@@ -655,15 +659,23 @@ test("produced firearm launch point uses the very same retargeted hand as the mo
 test("an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle", () => {
   const selected = { ...chosen(), producedArsenalSelections: {
     wristblades: "alpha-wrist-blades", "wrist-cannon": "assassin-wrist-cannon-neca" } };
+  const cannon = m.modularWeaponKit("assassin-wrist-cannon-neca");
+  assert.ok(cannon, "the selected native wrist cannon now renders its articulated components");
+  assert.deepEqual(cannon.parts.map(part => part.id), ["mount-base", "support-arm", "cannon"]);
+  const expectedSlots = ["produced-wristblades-alpha-wrist-blade-long-r3", "produced-wristblades-alpha-wrist-blade-short",
+    ...cannon.parts.map(part => `produced-wrist-cannon-${part.id}`)].sort();
   let baseline, baselineMuzzle;
   for (const bodyMorphId of ["classic", "super", "feral", "young", "elder"]) {
     const appearance = { ...selected, bodyMorphId };
     const markup = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance, armorId: "hunter",
       weaponIds: ["wristblades", "wrist-cannon"], gearIds: [], aiming: true, bladesExtended: true, aimAngle: .3 }));
-    const placements = [...markup.matchAll(/<span[^>]*data-rig-placement="produced-wrist(?:-cannon|blades-[^"]+)"[^>]*>/g)].map(match => match[0]);
-    assert.equal(placements.length, 3);
-    if (baseline) assert.deepEqual(placements, baseline, bodyMorphId);
-    else baseline = placements;
+    const placements = [...markup.matchAll(/<span[^>]*data-rig-placement="(produced-wrist(?:-cannon(?:-[^"]+)?|blades-[^"]+))"[^>]*>/g)];
+    assert.deepEqual(placements.map(match => match[1]).sort(), expectedSlots,
+      "both native blades and all three native cannon parts remain attached");
+    for (const part of cannon.parts) assert.ok(markup.includes(part.src), part.src);
+    const transforms = placements.map(match => match[0]);
+    if (baseline) assert.deepEqual(transforms, baseline, bodyMorphId);
+    else baseline = transforms;
     const frame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: .3, wristAimAngle: .3 });
     const muzzle = runtime.hunterWeaponProjectileOrigin(frame, "wrist-cannon", .3, appearance);
     if (baselineMuzzle) assert.deepEqual(muzzle, baselineMuzzle, bodyMorphId);
