@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import fs from 'node:fs/promises';
 import {inspectCurrentCatalogue20261203,loadCurrentCatalogue20261203,currentCatalogueTree20261203,nativeRuntimePins20261208} from '../scripts/materialize-current-prop-catalogue-20261203.mjs';
@@ -17,11 +18,27 @@ function fixture(count){
   tree.set(file,{mode:'100644',type:'blob',id:(index+1).toString(16).padStart(40,'0')});
  return{specs,availableRuntimeIds,tree};
 }
-test('the official native snapshot mounts all 676 original inputs and its 20 additional sources before qualification',async()=>{
+test('the official native snapshot mounts every declared original and additive source without rewriting historical pins',async()=>{
  const root=fileURLToPath(new URL('../',import.meta.url));
  const native=JSON.parse(await fs.readFile(new URL('../docs/v113-runtime-public-inputs.json',import.meta.url),'utf8'));
  const before=JSON.stringify(native),pins=nativeRuntimePins20261208(native,currentCatalogueTree20261203(root));
- assert.equal(native.originalRuntimeInputs.length,676);assert.equal(pins.size,696);
+ const expectedPins=new Map();
+ for(const row of [...native.originalRuntimeInputs,...native.assets,...native.provenance]){
+  const previous=expectedPins.get(row.path);
+  if(previous)assert.deepEqual(row,previous,'Conflicting native pin: '+row.path);
+  else expectedPins.set(row.path,row);
+  assert.deepEqual(pins.get(row.path),row,'Every declared native record retains its exact bytes and SHA-256: '+row.path);
+ }
+ assert.equal(pins.size,expectedPins.size);
+ // Exact preserved prefix from public commit 455b76f5327291f5b05d4f60d91d3c4fe3e5279b,
+ // docs/v113-runtime-public-inputs.json blob 24386f51125a8787ce73b024a877aad36a1fd6b9.
+ // Later native PNG pins are additive; they do not replace these original records.
+ const historicalPins=native.originalRuntimeInputs.slice(0,676);
+ assert.equal(historicalPins.length,676);
+ const canonicalHistoricalPins=JSON.stringify(historicalPins.map(({path,bytes,sha256})=>({path,bytes,sha256}))
+  .sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0));
+ assert.equal(createHash('sha256').update(canonicalHistoricalPins).digest('hex'),
+  '628f134a4b8a453d7bab2a4fa337d51fffa2b57c88cde400c1029887e17810f0','The exact 676 historical native pins remain unchanged');
  const cntlip=native.originalRuntimeInputs.find(row=>row.path==='public/game/homeworld/city-v1/cntlip-service.webp');
  assert(cntlip,'The native Cnt’lip service is part of the original snapshot');
  assert.deepEqual(pins.get(cntlip.path),cntlip);
