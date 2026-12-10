@@ -9,6 +9,7 @@ import { playerProstheticsVisualV1, type PlayerProstheticsVisualV1 } from "./pla
 import { solveHunterRig, type HunterRigFrame } from "./hunterRig";
 import { sampleYautjaFaceV267 } from "./facialPerformanceV267";
 import { reserveArtNativeFrameStyleV1 } from "./reserveArtFrameV1";
+import ReserveHuntActorArtV5, { type ReserveHuntActorArtPropsV5 } from "./ReserveHuntActorArtV5";
 import type { SaveGame } from "./types";
 import type { ExpeditionMemberId } from "./systems/planetInsertion";
 import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
@@ -107,17 +108,10 @@ export function reserveDeploymentLandingFrameV1(age: number, facing: -1 | 1, che
   return solveHunterRig({ pose: "idle", facing, phase: 0, jointRotations, worldY: contact(idle) - contact(bent) });
 }
 
-function NativeArt({ art, facing = 1, frame = 0, width = 145 }: { art: ReserveArtV1; facing?: number; frame?: number; width?: number }) {
-  const nativeFrame = reserveArtNativeFrameStyleV1(art, width);
-  if (nativeFrame) return <span className={styles.sheet} aria-hidden="true" data-deployment-native-art={art.src}
-    data-deployment-art-source="native" data-reserve-native-frame={art.nativeFrame!.rect.join(":")}
-    style={{ ...nativeFrame, transform: `scaleX(${facing})` }} />;
-  const columns = art.columns ?? 1;
-  return art.kind === "sheet" ? <span className={styles.sheet} aria-hidden="true" data-deployment-native-art={art.src} style={{
-    width, height: width * .75, backgroundImage: `url("${art.src}")`, backgroundSize: `${columns * 100}% 100%`,
-    backgroundPosition: `${columns === 1 ? 0 : Math.min(columns - 1, frame) / (columns - 1) * 100}% 0`, transform: `scaleX(${facing})`,
-  }} /> : <img alt="" className={styles.nativeArt} data-deployment-art-source={art.src.startsWith("data:image/svg+xml") ? "procedural" : "native"}
-    data-deployment-native-art={art.src.startsWith("data:") ? undefined : art.src} src={art.src} draggable={false} style={{ width, transform: `scaleX(${facing})` }} />;
+function NativeArt({ pose = 'idle', tick = 0, facing = 1, ...props }:
+  Omit<ReserveHuntActorArtPropsV5, 'pose' | 'tick' | 'facing'> & Partial<Pick<ReserveHuntActorArtPropsV5, 'pose' | 'tick' | 'facing'>>) {
+  return <ReserveHuntActorArtV5 {...props} pose={pose} tick={tick} facing={facing} deployment
+    className={props.art.kind === 'sheet' || props.art.nativeFrame ? styles.sheet : styles.nativeArt} />;
 }
 function supportArt(actor: ReserveFieldSupportV1, save: SaveGame): ReserveArtV1 | null {
   if (actor.kind === "mount") { const art = mobilitySourceArt(actor.id); return art ? { src: art.src, kind: "image" } : null; }
@@ -154,8 +148,13 @@ function ActorBody({ event, field, save, reducedMotion, speed, prostheticsVisual
     const actor = field.prey.find(item => item.id === event.id), definition = actor && reservePreyV1(actor.definitionId);
     if (!actor || !definition) return null;
     const moving = !airborne && actor.status === "active" && speed > 1;
-    const frame = actor.status === "dead" || actor.status === "stunned" ? 5 : !reducedMotion && moving ? 1 + Math.floor(field.tick / 5) % 2 : 0;
-    return <NativeArt art={definition.art} facing={actor.facing} frame={frame} width={definition.species === "human" ? 145 : 168} />;
+    const pose = actor.status === 'dead' ? 'dead' : actor.status === 'stunned' ? 'restrained' : actor.status === 'captured' ? 'stasis' : moving ? 'walk' : 'idle';
+    const look = field.hybrid?.tactics?.prey[actor.id], scene = reserveHuntSceneV2(field.worldId, field.hybrid?.actors[actor.id]?.sceneId);
+    const direction = look && scene ? scene.mode === 'isometric'
+      ? { x: (look.lookX - look.lookY) * .72, y: (look.lookX + look.lookY) * .36 }
+      : { x: look.lookX, y: scene.mode === 'belt' ? look.lookY * .48 : 0 } : undefined;
+    return <NativeArt art={definition.art} definitionId={definition.id} facing={actor.facing} pose={pose} tick={field.tick}
+      reducedMotion={reducedMotion} direction={direction} width={definition.species === "human" ? 145 : 168} />;
   }
   if (event.kind === "support") {
     const actor = field.supports.find(item => item.id === event.id);

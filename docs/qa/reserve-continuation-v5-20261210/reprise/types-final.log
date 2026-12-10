@@ -1,0 +1,29 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Checked app/game/EarthDuelSceneV208.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/EndgamePanelV213.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/HuntCanvas.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveCaptureExpeditionPanelV2.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntActorArtV5.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntCommandV1.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntDeploymentSceneV1.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntFieldV2.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntIntakePanelV1.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/endgameCaptureArtV2.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/huntCaptureV2.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveCaptureCatalogueV2.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveCaptureExpeditionV2.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntArtCanvasV5.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntArtPresentationV5.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntCatalogueV1.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntLiveCapturePosesV5.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntNativeMobilityV1.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntSimulationV2.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntV1.ts: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-art-v5.fixture.tsx: 0 syntactic, 0 semantic diagnostics
+{
+  "status": "PASS_SCOPED",
+  "checkedTargets": 21,
+  "sourceFiles": 1632,
+  "diagnostics": []
+}

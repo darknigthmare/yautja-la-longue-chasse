@@ -422,6 +422,8 @@ import { boardHuntCaptureV2, createHuntCaptureRuntimeV2, huntCaptureTickV2, HUNT
   type HuntCaptureRuntimeV2, type HuntCaptureResultV2, type ReserveCaptureExpeditionConfigV2 } from "./systems/huntCaptureV2";
 import { reserveCaptureActorStatsV2, reserveCaptureCheckpointValidV2, reserveCaptureExpeditionSceneV2 } from "./systems/reserveCaptureExpeditionV2";
 import { reserveCaptureDefinitionV2, type ReserveCaptureProfileV2 } from "./systems/reserveCaptureCatalogueV2";
+import type { ReserveArtPoseV5 } from "./systems/reserveHuntArtPresentationV5";
+import { drawReserveHuntArtV5, preloadReserveHuntArtV5 } from "./systems/reserveHuntArtCanvasV5";
 import { huntCaptureHeavyPiecesV2, readHuntCaptureReturnV2 } from "./systems/huntCaptureReturnV2";
 import { decodeHuntCaptureNativeCheckpointV2 } from "./systems/huntCaptureCheckpointCodecV2";
 import {
@@ -1488,6 +1490,7 @@ interface AssetBank {
   enemyV7: Partial<Record<EnemyV7Id, HTMLImageElement | null>>;
   enemyV8: Partial<Record<string, HTMLImageElement | null>>;
   reserveCaptureArtV2?: HTMLImageElement | null;
+  reserveCaptureFramesV5?: Partial<Record<string, HTMLImageElement | null>>;
   enemyTrophies: Partial<Record<string, HTMLImageElement | null>>;
   campaignTrophies: Partial<Record<string, HTMLImageElement | null>>;
   mercenary: HTMLImageElement | null;
@@ -6118,17 +6121,20 @@ function drawSprite(
 
 /** Atlas crops and procedural source projections retain their registered
  * identity. No native profile is represented by another species' fallback. */
-function drawReserveCaptureProfileV2(context: CanvasRenderingContext2D, image: HTMLImageElement,
-  profile: ReserveCaptureProfileV2, enemy: EnemyState, elapsed: number, alpha: number): void {
-  const art = profile.art, crop = art.nativeFrame;
-  const columns = art.columns ?? 1, frame = enemyAnimationFrame(enemy, elapsed) % columns;
-  const sx = crop ? crop.rect[0] * image.naturalWidth / crop.sourceWidth : art.kind === 'sheet' ? frame * image.naturalWidth / columns : 0;
-  const sy = crop ? crop.rect[1] * image.naturalHeight / crop.sourceHeight : 0;
-  const sw = crop ? crop.rect[2] * image.naturalWidth / crop.sourceWidth : image.naturalWidth / (art.kind === 'sheet' ? columns : 1);
-  const sh = crop ? crop.rect[3] * image.naturalHeight / crop.sourceHeight : image.naturalHeight;
-  context.save(); context.globalAlpha *= alpha;
-  context.translate(enemy.x + enemy.width / 2, enemy.y); context.scale(enemy.facing, 1);
-  context.drawImage(image, sx, sy, sw, sh, -enemy.width / 2, 0, enemy.width, enemy.height); context.restore();
+function drawReserveCaptureProfileV2(context: CanvasRenderingContext2D, assets: AssetBank,
+  profile: ReserveCaptureProfileV2, enemy: EnemyState, elapsed: number, alpha: number,
+  secured: boolean, reducedMotion: boolean): boolean {
+  const pose: ReserveArtPoseV5 = !enemy.alive ? 'dead' : secured ? 'stasis'
+    : enemy.restrainedUntil > elapsed ? 'restrained' : enemy.hitFlash > 0 || enemy.hitStunSeconds > 0 ? 'hurt'
+      : enemy.telegraph > 0 || enemy.pendingAttackId ? 'attack' : Math.abs(enemy.velocityX) > 18 ? 'walk' : 'idle';
+  return !!drawReserveHuntArtV5(context, {
+    art: profile.art, definitionId: profile.reserveDefinitionId, profileSource: profile.source,
+    sourceDefinitionId: profile.definitionId, pose, facing: enemy.facing, tick: Math.floor(elapsed * 30),
+    direction: { x: enemy.facing, y: 0 }, reducedMotion,
+    // Native source controllers do not emit a committed RTS action semantic.
+    // The shared resolver holds the real body when that action is unavailable.
+  }, assets.reserveCaptureFramesV5 ?? {}, { x: enemy.x, y: enemy.y, width: enemy.width,
+    height: enemy.height, alpha }, assets.reserveCaptureArtV2);
 }
 
 function drawEnemySheetFrame(
@@ -10117,8 +10123,18 @@ function renderGame(
       const sprite = authoredActorSpriteV1(authoredActor, enemy, state.elapsed);
       drawHuntAuthoredSpriteV1(context, sprite, assets.authoredSpritesV1?.[sprite.src], enemy.x + enemy.width / 2,
         enemy.y + enemy.height, enemy.height, enemy.facing, alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1)));
-    } else if (captureProfile && !['hunt-ecology-v8', 'hunt-legacy-v7', 'hunt-base'].includes(captureProfile.source) && assets.reserveCaptureArtV2) {
-      drawReserveCaptureProfileV2(context, assets.reserveCaptureArtV2, captureProfile, enemy, state.elapsed, alpha);
+    } else if (captureProfile) {
+      const drawn = drawReserveCaptureProfileV2(context, assets, captureProfile, enemy, state.elapsed,
+        alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1)),
+        !!state.reserveCaptureV2?.secure, reducedMotion);
+      if (!drawn) {
+        // Never fall through to the physical controller's other-species proxy.
+        // A missing required source image also holds assetsReady below.
+        context.save(); context.globalAlpha *= alpha; context.strokeStyle = '#b2c3bd';
+        context.setLineDash([4, 4]); context.strokeRect(enemy.x, enemy.y, enemy.width, enemy.height);
+        context.fillStyle = '#dce7df'; context.font = '12px monospace'; context.textAlign = 'center';
+        context.fillText(captureProfile.name, enemy.x + enemy.width / 2, enemy.y - 8); context.restore();
+      }
     } else if (skullStudy && drawTrophyWallCreatureV6(context, skullStudy,
       enemy.x, enemy.y, enemy.width, enemy.height,
       enemy.facing < 0 ? -1 : 1, state.elapsed,
@@ -20338,11 +20354,18 @@ export default function HuntCanvas({
     );
     if (game.reserveCaptureV2) {
       const captureProfile = reserveCaptureDefinitionV2(game.reserveCaptureV2.config.profileSource, game.reserveCaptureV2.config.profileDefinitionId)!;
-      queueImage(captureProfile.art.src, image => {
-        assets.reserveCaptureArtV2 = image;
-        if (captureProfile.source === 'hunt-ecology-v8') assets.enemyV8[captureProfile.definitionId] = image;
-        if (captureProfile.source === 'hunt-legacy-v7') assets.enemyV7[captureProfile.definitionId as EnemyV7Id] = image;
-      });
+      assets.reserveCaptureFramesV5 = {};
+      loadTasks.push(preloadReserveHuntArtV5({ art: captureProfile.art,
+        definitionId: captureProfile.reserveDefinitionId, profileSource: captureProfile.source,
+        sourceDefinitionId: captureProfile.definitionId }, loadImage, (src, image) => {
+          if (!alive) return;
+          assets.reserveCaptureFramesV5![src] = image;
+          if (src === captureProfile.art.src) {
+            assets.reserveCaptureArtV2 = image;
+            if (captureProfile.source === 'hunt-ecology-v8') assets.enemyV8[captureProfile.definitionId] = image;
+            if (captureProfile.source === 'hunt-legacy-v7') assets.enemyV7[captureProfile.definitionId as EnemyV7Id] = image;
+          }
+        }));
     }
     if (mission.id === "swamp-hydra") {
       queueImage(ADULT_HYDRA_ATLAS, image => { assets.adultHydra = image; });
@@ -20391,6 +20414,10 @@ export default function HuntCanvas({
       if (alive) {
         const missing = authoredSpritesV1.filter(sprite => !assets.authoredSpritesV1?.[sprite.src]).map(sprite => sprite.src);
         missing.push(...playerProstheticMissingAssetsV1(appearance, assets, loadout));
+        if (game.reserveCaptureV2 && !assets.reserveCaptureArtV2) {
+          const profile = reserveCaptureDefinitionV2(game.reserveCaptureV2.config.profileSource, game.reserveCaptureV2.config.profileDefinitionId);
+          if (profile) missing.push(profile.art.src);
+        }
         const nativeVisualV3 = assets.nativePredationV3;
         if ((game.badBloodNativeV3 || game.enforcerPursuitV5) && nativeVisualV3) {
           const { appearance: look, assets: bank } = nativeVisualV3;

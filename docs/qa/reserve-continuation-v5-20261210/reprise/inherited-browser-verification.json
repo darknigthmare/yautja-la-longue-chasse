@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-10T12:07:21.831503+00:00",
+  "root": "/workspace/scratch/cfe314294240/yautja-reserve",
+  "kind": "inherited-browser-evidence-byte-verification",
+  "reports": [
+    {
+      "report": "outputs/reserve-art-v5/report.json",
+      "reportSha256": "9dfcb2f51a3bb4442b2b792c31f0362ad716696e3c14ba1c6a9fbcd404a4a037",
+      "status": "passed",
+      "checks": 349,
+      "finishedAt": "2026-12-10T11:15:51.088Z",
+      "gitHead": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+      "verification": {
+        "sourceHashes": {
+          "checked": 979,
+          "changed": [],
+          "missing": []
+        },
+        "assetHashes": {
+          "checked": 49,
+          "changed": [],
+          "missing": []
+        }
+      }
+    },
+    {
+      "report": "outputs/reserve-capture-v2/report.json",
+      "reportSha256": "715840fe5ed43796f0eb48212874e45b0d96488896385239533f9cc841bed36c",
+      "status": "passed",
+      "checks": 39,
+      "finishedAt": "2026-12-10T11:19:31.179Z",
+      "gitHead": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+      "verification": {
+        "sourceHashes": {
+          "checked": 960,
+          "changed": [],
+          "missing": []
+        },
+        "assetHashes": {
+          "checked": 154,
+          "changed": [],
+          "missing": []
+        }
+      }
+    }
+  ],
+  "note": "Read-only verification of prior browser proof against the continued worktree; not a new browser run or human artistic approval."
+}

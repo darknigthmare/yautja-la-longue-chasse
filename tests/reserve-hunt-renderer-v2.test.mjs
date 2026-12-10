@@ -5,6 +5,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 const source = homeworldSceneSsrV78();
 const { defaultSave } = source.load('app/game/save.ts');
 const { createReserveHuntV1 } = source.load('app/game/systems/reserveHuntV1.ts');
+const { reservePreyV1 } = source.load('app/game/systems/reserveHuntCatalogueV1.ts');
 const { createReserveHuntFieldV1, stepReserveHuntField } = source.load('app/game/systems/reserveHuntSimulationV1.ts');
 const { upgradeReserveHuntFieldV2, reserveHuntCanCaptureV2 } = source.load('app/game/systems/reserveHuntSimulationV2.ts');
 const { enableReserveHuntTacticsV1 } = source.load('app/game/systems/reserveHuntTacticsV1.ts');
@@ -142,12 +143,20 @@ test('interagir reste une commande physique contextuelle; la carte n’offre auc
   assert(!/button[^>]*data-portal/.test(html));
 });
 
-test('le rendu démarre en pause, honore les mouvements réduits et garde les atlas six cellules', () => {
-  const { save } = fixture('khar-duun', 'belt'), html = render(freeze(save), { reducedMotion: true });
+test('le rendu démarre en pause, honore les mouvements réduits et cadre une cellule native de l’atlas', () => {
+  const { save, prey } = fixture('khar-duun', 'belt'), html = render(freeze(save), { reducedMotion: true });
   assert.match(html, /data-field-paused="true"/);
   assert.match(html, /data-reduced-motion="true"/);
-  assert.match(html, /background-size:600% 100%/);
-  assert.match(html, /background-position:0% 0/);
+  const art = [...html.matchAll(/<span\b([^>]*\bdata-reserve-art-v5="[^"]+"[^>]*)><span data-reserve-art-window-v5="([^"]+)" style="([^"]*)"><\/span><\/span>/g)]
+    .find(([, attributes]) => attributes.includes(`data-reserve-art-src="${reservePreyV1(prey.definitionId).art.src}"`));
+  assert(art, 'La proie conserve son sprite source exact dans une fenêtre native.');
+  assert.match(art[1], /data-reserve-art-frame="0"/);
+  assert.match(art[1], /data-reserve-art-clip="native-sheet:0"/);
+  assert.equal(art[2], '0:0:256:192', 'Le mouvement réduit tient la première cellule 4:3, sans afficher la bande entière.');
+  assert.match(art[1], /width:145px;height:108\.75px/, 'Le cadre conserve les proportions de la cellule source.');
+  assert.match(art[3], /width:145px;height:108\.75px/);
+  assert.match(art[3], /background-size:870px 108\.75px/, 'Les six cellules reçoivent la même échelle uniforme.');
+  assert.match(art[3], /background-position:0px 0px/);
   assert.match(html, /aria-label="Pause de chasse"/);
   assert.match(html, /Sauvegarder et quitter/);
 });
