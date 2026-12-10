@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-10T10:03:17.831347+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=2",
+    "--test-reporter=tap",
+    "tests/hunter-native-hand-clip-v259.test.mjs",
+    "tests/hunter-head-v62.test.mjs",
+    "tests/hunter-equipment-hunt-integration-v258.test.mjs",
+    "tests/hunter-equipment-traversal-v258.test.mjs",
+    "tests/homeworld-traversal-avatar-v246.test.mjs",
+    "tests/hunter-body-identity-v253.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 8.176,
+  "counts": {
+    "tests": 37,
+    "suites": 0,
+    "pass": 37,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "scope": "New source-pixel clip tests, prior head clipping and affected Hunt/traversal/native-body regressions after final helper change",
+  "log": "native-clip-tests.tap"
+}

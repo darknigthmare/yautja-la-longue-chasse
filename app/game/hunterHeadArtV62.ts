@@ -5,13 +5,34 @@ export interface HunterLayerPlacement { x: number; y: number; width: number; hei
 /** Move the existing strand root to the rear scalp, shared by both articulated renderers. */
 export const HUNTER_HEAD_DREAD_OFFSET_V62 = { x: -33, y: 0 } as const;
 
+// V259: each 256×384 native front-hand plate also contains a detached leg island.
+// These per-morph envelopes preserve every hand pixel with alpha > 0, including
+// the Huntress thumb. Apply the same envelope to its net; do not alter source art.
+const NATIVE_FRONT_HAND_CLIPS_V259 = {
+  classic: [195, 210, 30, 32],
+  young: [193, 210, 34, 33],
+  huntress: [191, 211, 34, 27],
+  elder: [194, 211, 33, 38],
+  super: [202, 211, 35, 44],
+  feral: [195, 210, 34, 33],
+} as const satisfies Record<HunterBodyMorphId, readonly [number, number, number, number]>;
+
 // Measured detached island in the old Super upper-arm plate: 50 opaque pixels
 // at (182..189,94..104) belonged to the former jaw, not to the arm.
 export function hunterBodyPartClipV62(morphId: HunterBodyMorphId, partId: string) {
+  if (partId === "hand-front" && NATIVE_FRONT_HAND_CLIPS_V259[morphId]) {
+    return [NATIVE_FRONT_HAND_CLIPS_V259[morphId]] as const;
+  }
   return morphId === "super" && partId === "upper-arm-front"
     ? [[0, 0, 182, 384], [190, 0, 66, 384], [182, 105, 8, 279]] as const : undefined;
 }
 export function hunterBodyPartClipCssV62(morphId: HunterBodyMorphId, partId: string): string | undefined {
+  if (partId === "hand-front" && NATIVE_FRONT_HAND_CLIPS_V259[morphId]) {
+    const [x, y, width, height] = NATIVE_FRONT_HAND_CLIPS_V259[morphId];
+    const left = x / 256 * 100, right = (x + width) / 256 * 100;
+    const top = y / 384 * 100, bottom = (y + height) / 384 * 100;
+    return `polygon(${left}% ${top}%, ${right}% ${top}%, ${right}% ${bottom}%, ${left}% ${bottom}%)`;
+  }
   return hunterBodyPartClipV62(morphId, partId)
     ? "polygon(0% 0%, 71.09375% 0%, 71.09375% 27.34375%, 74.21875% 27.34375%, 74.21875% 0%, 100% 0%, 100% 100%, 0% 100%)" : undefined;
 }

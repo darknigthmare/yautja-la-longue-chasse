@@ -349,6 +349,8 @@ export interface HunterAppearance {
   armorStyleId: HunterArmorStyleId;
   /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
   officialSelectionsV181?: HunterOfficialSelectionsV181;
+  /** Independent archived knee-guard sources; cosmetic, optional and normalised. */
+  kneeGuardsV259?: import("./hunterKneeGuardsV259").HunterKneeGuardSelectionsV259;
   /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
   producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
   /** User-reference character and replaceable parts; cosmetic only, normalized by save.ts. */

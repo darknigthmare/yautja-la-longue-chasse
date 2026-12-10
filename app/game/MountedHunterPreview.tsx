@@ -9,8 +9,10 @@ import { goldenAngelScabbardAssetsV252 } from "./hunterGoldenAngelScabbardV252";
 import { feralBackpackAssetsV253 } from "./hunterFeralBackpackV253";
 import { hunterOfficialEquipmentAssetsV258 } from "./hunterOfficialEquipmentV258";
 import { hunterWristComputerBlockedV258 } from "./hunterEquipmentReadinessV258";
+import { hunterKneeGuardAssetsV259 } from "./hunterKneeGuardsV259";
 import { hunterLasershotAssetsV258 } from "./hunterOfficialEquipmentArsenalV258";
 import { producedArsenalVisualFor } from "./producedArsenal";
+import { useHunterImageRecoveryV258 } from "./useHunterImageRecoveryV258";
 import { mountedGripHandAssets, mountedHunterUsesGrip } from "./mountedGripHands";
 import { mountedBodyProfileAssets } from "./mountedBodyProfiles";
 import { preloadNativeImagesV94 } from "./systems/nativeImagePreloadV94";
@@ -47,6 +49,14 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
   const pose = useMemo(() => solveMountedHunterPose({ appearance, anchors: sample.anchors, riderScale: mount.riderScale,
     canvasWidth: mount.frameWidth, facing, action, phase: sample.phase, seatAmount, hurtAmount, bodyProfile }),
   [appearance, sample.anchors, mount.riderScale, mount.frameWidth, facing, action, sample.phase, seatAmount, hurtAmount, bodyProfile]);
+  const optionalEquipment = useHunterImageRecoveryV258([
+    ...hunterOfficialEquipmentAssetsV258(appearance, { gauntletVariantId,
+      blockGauntlet: hunterWristComputerBlockedV258(appearance, weaponIds) }),
+    ...hunterKneeGuardAssetsV259(appearance),
+  ], { preload: true });
+  const optionalLasershot = useHunterImageRecoveryV258(weaponIds.includes("wristblades")
+    ? hunterLasershotAssetsV258(producedArsenalVisualFor(appearance, "wristblades")) : [], { preload: true });
+  const optionalImageRecoveryV259 = { equipment: optionalEquipment, lasershot: optionalLasershot };
   // A stable value prevents native comparison appearances, recreated each animation
   // tick, from restarting preloading. Each source retains its own real dimensions.
   const scabbardAssets = goldenAngelScabbardAssetsV252(appearance, weaponIds);
@@ -55,9 +65,8 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
       .map(asset => ({ id: asset.assetId, src: asset.src, width: asset.placement.width, height: asset.placement.height })),
     ...scabbardAssets.map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
     ...feralBackpackAssetsV253(appearance).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
-    ...hunterOfficialEquipmentAssetsV258(appearance, { gauntletVariantId,
-      blockGauntlet: hunterWristComputerBlockedV258(appearance, weaponIds) }).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
-    ...(weaponIds.includes("wristblades") ? hunterLasershotAssetsV258(producedArsenalVisualFor(appearance, "wristblades")) : []),
+    // Optional plates/computers and Lasershot have a shared independent loader.
+    // Their fallbacks/retry controls never hide the healthy mounted composition.
     ...mountedGripHandAssets(appearance).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
     ...(bodyProfile ? mountedBodyProfileAssets(appearance).map(asset => ({ id: asset.sourcePartId, src: asset.src, width: asset.width, height: asset.height })) : []),
   ]);
@@ -98,20 +107,20 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
     data-mounted-rider={appearance.userVariant?.variantId ?? appearance.bodyMorphId} data-art-status="generated-unvalidated">
     {status === "ready" ? <div className={styles.layers} role="img" aria-label={label ?? `${mount.name}, ${action}, cavalier équipé`}>
       <div style={{ ...compositionStyle, zIndex: 1 }} aria-hidden="true" data-mounted-pass="far">
-        <HunterRigPreview appearance={appearance} armorId={armorId} gauntletVariantId={gauntletVariantId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
+        <HunterRigPreview appearance={appearance} armorId={armorId} gauntletVariantId={gauntletVariantId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry optionalImageRecoveryV259={optionalImageRecoveryV259}
           layerVisibility="far" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} mountedBodyProfileAmount={pose.bodyProfileAmount}
           facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       <img src={sample.frame.src} alt="" draggable={false} style={{ ...imageStyle, zIndex: 2 }} data-mounted-raster="base" />
       <div style={{ ...compositionStyle, zIndex: 3 }} aria-hidden="true" data-mounted-pass="near">
-        <HunterRigPreview appearance={appearance} armorId={armorId} gauntletVariantId={gauntletVariantId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
+        <HunterRigPreview appearance={appearance} armorId={armorId} gauntletVariantId={gauntletVariantId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry optionalImageRecoveryV259={optionalImageRecoveryV259}
           layerVisibility="near" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} mountedBodyProfileAmount={pose.bodyProfileAmount}
           facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>
       {sample.frame.foregroundSrc && <img src={sample.frame.foregroundSrc} alt="" draggable={false}
         style={{ ...imageStyle, zIndex: 4 }} data-mounted-raster="foreground" />}
       <div style={{ ...compositionStyle, zIndex: 5 }} aria-hidden="true" data-mounted-pass="grip">
-        <HunterRigPreview appearance={appearance} armorId={armorId} gauntletVariantId={gauntletVariantId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry
+        <HunterRigPreview appearance={appearance} armorId={armorId} gauntletVariantId={gauntletVariantId} weaponIds={weaponIds} gearIds={gearIds} rigFrame={pose.frame} mountedCarry optionalImageRecoveryV259={optionalImageRecoveryV259}
           layerVisibility="grip" mountedGripHands={mountedHunterUsesGrip(pose.seatAmount)} mountedBodyProfileAmount={pose.bodyProfileAmount}
           facing={facing} size="100%" phase={sample.phase} style={{ display: "block" }} />
       </div>

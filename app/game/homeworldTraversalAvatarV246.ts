@@ -19,6 +19,7 @@ import { feralBackpackV253, drawFeralBackpackLayerV253,
 import { hunterOfficialEquipmentLayersV258, drawHunterOfficialEquipmentLayerV258,
   type HunterOfficialEquipmentLayerV258 } from './hunterOfficialEquipmentV258';
 import { readyOfficialEquipmentLayersV258, hunterWristComputerBlockedV258 } from './hunterEquipmentReadinessV258';
+import { hunterKneeGuardLayersV259 } from './hunterKneeGuardsV259';
 import { hunterLasershotVisualV258, hunterLasershotRegistrationV258, hunterLasershotAssetsV258,
   hunterLasershotImagesReadyV258 } from './hunterOfficialEquipmentArsenalV258';
 import { modularWeaponKit, solveModularWeapon } from './modularWeapons';
@@ -74,8 +75,8 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   for (const layer of scabbard?.layers ?? []) layers.push({ id: layer.id, src: layer.visual.src,
     bone: layer.ownerBone, matrix: layer.matrix, z: layer.z, placement: layer.placement, scabbard: layer });
   const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
-  for (const layer of hunterOfficialEquipmentLayersV258(a, frame, { gauntletVariantId: visual.gauntletVariantId,
-    blockGauntlet: hunterWristComputerBlockedV258(a, weaponIds) }))
+  for (const layer of [...hunterOfficialEquipmentLayersV258(a, frame, { gauntletVariantId: visual.gauntletVariantId,
+    blockGauntlet: hunterWristComputerBlockedV258(a, weaponIds) }), ...hunterKneeGuardLayersV259(a, frame)])
     layers.push({ id: layer.id, src: layer.visual.src, bone: layer.ownerBone, matrix: layer.matrix, z: layer.z,
       placement: layer.placement, officialEquipment: layer });
   const claw = weaponIds.includes('wristblades') ? producedArsenalVisualFor(a, 'wristblades') : null;
@@ -121,7 +122,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
     const armor = (id: string, owner: HunterRigBoneId, z: number, far = false, wrap?: { part: HunterBodyPartId; z: number }) => {
       const source = hunterNativeArmorAsset(a.bodyMorphId, id, far ? 'back' : 'front');
       const layer: TraversalAvatarLayerV246 = { id: 'armor-' + id + '-' + owner, ...source, bone: owner, matrix: bone(owner), z,
-        nativeEquipmentSlot: id === hunterArmorPlate(a, 'chest') ? 'chest' : undefined,
+        nativeEquipmentSlot: id === 'knee' ? 'knee' : id === hunterArmorPlate(a, 'chest') ? 'chest' : undefined,
         filter: HUNTER_ARMOR_FILTERS_V114[a.armorTintId] + (far ? ' brightness(.72)' : ''),
         channel: 'armor', piece: far ? hunterFarGreaveColorPieceV178(a) : pieceForArmorSlotV146(id),
         decal: id === hunterArmorPlate(a, 'chest') ? 'armor' : undefined };

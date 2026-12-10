@@ -16,6 +16,7 @@ import { HUNTER_OFFICIAL_ADDITIONS_V183 } from "./hunterOfficialAdditionsV183";
 import { HUNTER_OFFICIAL_ADDITIONS_V184 } from "./hunterOfficialAdditionsV184";
 import { HUNTER_OFFICIAL_ADDITIONS_V185 } from "./hunterOfficialAdditionsV185";
 import { HUNTER_OFFICIAL_ADDITIONS_V186 } from "./hunterOfficialAdditionsV186";
+import { HUNTER_OFFICIAL_CITY_CASTER_V259 } from "./hunterOfficialCityCasterV259";
 import { PHG_OGRE_BIOMASK_ID_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
 import { applyHunterOfficialModularPartV250, hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
 import { applyHunterOfficialArsenalV251 } from "./hunterOfficialArsenalLinksV251";
@@ -2870,7 +2871,8 @@ export const HUNTER_OFFICIAL_VARIANTS_V181: readonly HunterOfficialVariantV181[]
   ...HUNTER_OFFICIAL_ADDITIONS_V183,
   ...HUNTER_OFFICIAL_ADDITIONS_V184,
   ...HUNTER_OFFICIAL_ADDITIONS_V185,
-  ...HUNTER_OFFICIAL_ADDITIONS_V186
+  ...HUNTER_OFFICIAL_ADDITIONS_V186,
+  ...HUNTER_OFFICIAL_CITY_CASTER_V259
 ]);
 
 /**

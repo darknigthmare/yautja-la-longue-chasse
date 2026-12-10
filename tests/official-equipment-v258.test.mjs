@@ -263,8 +263,8 @@ test("Lasershot waits for the real master or all nine articulated pieces and pre
 
 test("coverage totals are live, deduplicated and separate usable equipment from the remaining studies", () => {
   const totals = m.hunterCustomizationCoverageTotalsV258();
-  assert.equal(totals.referenceCount, 406);
-  assert.equal(totals.arsenalReferenceCount, 47); assert.equal(totals.accessoryReferenceCount, 5);
+  assert.equal(totals.referenceCount, 407);
+  assert.equal(totals.arsenalReferenceCount, 48); assert.equal(totals.accessoryReferenceCount, 5);
   assert.equal(totals.referenceOnlyCount, 248); assert.equal(totals.producedStudyCount, 5); assert.equal(totals.missingArtCount, 243);
   const categorySum = totals.runtimeModuleCount + totals.modularReferenceCount + totals.arsenalReferenceCount
     + totals.accessoryReferenceCount + totals.tintStudyCount + totals.materialStudyCount + totals.referenceOnlyCount;

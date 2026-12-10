@@ -38,6 +38,7 @@ import { hunterOfficialEquipmentAssetsV258, hunterOfficialEquipmentLayersV258,
 import { hunterLasershotHandV258, hunterLasershotVisualV258, hunterLasershotRegistrationV258,
   hunterLasershotImagesReadyV258 } from "./hunterOfficialEquipmentArsenalV258";
 import { readyOfficialEquipmentLayersV258, hunterWristComputerBlockedV258 } from "./hunterEquipmentReadinessV258";
+import { hunterKneeGuardAssetsV259, hunterKneeGuardLayersV259 } from "./hunterKneeGuardsV259";
 import { recordHunterMuzzleFlashV258, hunterMuzzleFlashSampleV258, hunterEffectIsMuzzleV258,
   drawHunterMuzzleFlashV258 } from "./hunterMuzzleFlashV258";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
@@ -1134,6 +1135,7 @@ function producedArsenalRuntimeVisuals(
   for (const visual of feralBackpackAssetsV253(appearance)) visuals.set(visual.id, visual);
   for (const visual of feralMedicompAssetsV258(appearance)) visuals.set(visual.id, visual);
   for (const visual of hunterOfficialEquipmentAssetsV258(appearance)) visuals.set(visual.id, visual);
+  for (const visual of hunterKneeGuardAssetsV259(appearance)) visuals.set(visual.id, visual);
   return [...visuals.values()];
 }
 
@@ -6809,11 +6811,11 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
 /** Equipment is visible only once its complete source assembly has decoded. */
 function readyHuntOfficialEquipmentV258(appearance: HunterAppearance, frame: HunterRigFrame, state: { player: Pick<PlayerState, "gauntletOpen"> },
   loadout: Loadout, assets: AssetBank, modularBody: boolean) {
-  return readyOfficialEquipmentLayersV258(hunterOfficialEquipmentLayersV258(appearance, frame, {
+  return readyOfficialEquipmentLayersV258([...hunterOfficialEquipmentLayersV258(appearance, frame, {
     gauntletVariantId: assets.hunterGauntletVariantId ?? "jungle-hunter", gauntletOpen: state.player.gauntletOpen,
     blockGauntlet: hunterWristComputerBlockedV258(appearance, loadout.weaponIds),
     modularBody,
-  }), source => assets.hunterProducedArsenal[source.id]);
+  }), ...hunterKneeGuardLayersV259(appearance, frame, { modularBody })], source => assets.hunterProducedArsenal[source.id]);
 }
 
 function huntLasershotHandReadyV258(appearance: HunterAppearance, loadout: Loadout, assets: AssetBank): boolean {
@@ -6876,7 +6878,8 @@ function drawUserHunterInHunt(
     }
   };
   for (const layer of officialEquipment) add(layer.z, () => {
-    withHunterVisionPartV269(context, userHunterSlotVisionV269(layer.role === "chest" ? "chest" : "gauntlet-front"), () =>
+    withHunterVisionPartV269(context, userHunterSlotVisionV269(layer.role === "chest" ? "chest"
+      : layer.role === "knee" ? layer.ownerBone === "legBackLower" ? "knee-back" : "knee-front" : "gauntlet-front"), () =>
       drawHunterOfficialEquipmentLayerV258(context, layer, assets.hunterProducedArsenal[layer.visual.id]));
   });
   const backpack = feralBackpackV253(appearance, frame);
@@ -7090,10 +7093,14 @@ function drawHunterLayeredParts(
   if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
   const officialEquipment = readyHuntOfficialEquipmentV258(appearance, frame, state, loadout, assets, false);
   const replacedNativeSlots = new Set(officialEquipment.flatMap(layer => layer.replacesNativeSlots));
-  const drawOfficialEquipment = (chest: boolean) => {
-    for (const layer of officialEquipment.filter(layer => (layer.role === "chest") === chest))
-      withHunterVisionPartV269(context, userHunterSlotVisionV269(chest ? "chest" : "gauntlet-front"), () =>
+  const drawOfficialEquipment = (section: "chest" | "gauntlet" | "knee-back" | "knee-front") => {
+    for (const layer of officialEquipment) {
+      const owner = layer.role === "knee" ? layer.ownerBone === "legBackLower" ? "knee-back" : "knee-front"
+        : layer.role === "chest" ? "chest" : "gauntlet";
+      if (owner !== section) continue;
+      withHunterVisionPartV269(context, userHunterSlotVisionV269(owner === "gauntlet" ? "gauntlet-front" : owner), () =>
         drawHunterOfficialEquipmentLayerV258(context, layer, assets.hunterProducedArsenal[layer.visual.id]));
+    }
   };
   const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
@@ -7199,22 +7206,25 @@ function drawHunterLayeredParts(
   }
 
   if (atomicBodyReady) {
+    // V145 far-side greave on the back shin (behind and around it), and the
+    // wristblades on the BACK forearm: both stay behind the body core.
     for (const partId of HUNTER_BACK_PARTS) {
       if (replacesBackHand && partId === "hand-back") continue;
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
-    }
-    // V145 far-side greave on the back shin (behind and around it), and the
-    // wristblades on the BACK forearm: both stay behind the body core.
-    if (loadout.armorId !== "scout") {
-      for (const part of ["thigh-lower", "shin"] as const) {
-        const greave: RegisteredLayerOptions = {
-          filter: armorTint === "none" ? "brightness(.72)" : `${armorTint} brightness(.72)`, chromatics: { appearance, channel: "armor", piece: hunterFarGreaveColorPieceV178(appearance) },
-          wear: wearFor("shin"),
-          placement: platePlacement(part, "back"),
-        };
-        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack, frame, "legBackLower", greave);
-        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack,
-          assets.hunterBodyParts["shin-back"], frame, "legBackLower", greave);
+      if (partId === "thigh-back") {
+        if (loadout.armorId !== "scout") {
+          for (const part of ["thigh-lower", "shin"] as const) {
+            const greave: RegisteredLayerOptions = {
+              filter: armorTint === "none" ? "brightness(.72)" : `${armorTint} brightness(.72)`, chromatics: { appearance, channel: "armor", piece: hunterFarGreaveColorPieceV178(appearance) },
+              wear: wearFor("shin"),
+              placement: platePlacement(part, "back"),
+            };
+            drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack, frame, "legBackLower", greave);
+            drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack,
+              assets.hunterBodyParts["shin-back"], frame, "legBackLower", greave);
+          }
+        }
+        drawOfficialEquipment("knee-back");
       }
     }
     if (hasWristblades) {
@@ -7263,6 +7273,7 @@ function drawHunterLayeredParts(
       player.facing,
     );
   }
+  if (!atomicBodyReady) drawOfficialEquipment("knee-back");
 
   // Armure centrale attachée au bassin et au torse.
   drawRegisteredLayer(
@@ -7281,7 +7292,7 @@ function drawHunterLayeredParts(
     { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest"),
       placement: platePlacement(hunterArmorPlate(appearance, "chest")) },
   );
-  drawOfficialEquipment(true);
+  drawOfficialEquipment("chest");
   drawHunterBeltLoadout(context, assets, frame, loadout, appearance);
 
   // V145 wrap, first pass: plates behind their limb (and behind the head for
@@ -7299,6 +7310,16 @@ function drawHunterLayeredParts(
     { image: assets.hunterArmor.shin, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
       placement: platePlacement("shin") } },
   ];
+  const drawFrontLegEquipment = () => {
+    for (const plate of frontLegPlates)
+      drawWrappedLayerV145(context, plate.image, assets.hunterBodyParts[plate.limb], frame, plate.bone, plate.options);
+    if (loadout.armorId !== "scout" && !replacedNativeSlots.has("knee")) drawRegisteredLayer(
+      context, assets.hunterArmor.knee, frame, "legFrontLower",
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee"),
+        placement: platePlacement("knee") },
+    );
+    drawOfficialEquipment("knee-front");
+  };
   drawRegisteredLayer(context, assets.hunterArmor.shoulder, frame, "armFrontUpper", shoulderPlate);
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
 
@@ -7309,8 +7330,10 @@ function drawHunterLayeredParts(
         now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused, alive: state.phase !== "dead" }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
+      if (partId === "shin-front") drawFrontLegEquipment();
     }
   }
+  if (!atomicBodyReady) drawFrontLegEquipment();
 
   // L'arme secondaire suit la main avant. La main est redessinée ensuite
   // pour que la poignée reste réellement prise dans les doigts.
@@ -7350,17 +7373,6 @@ function drawHunterLayeredParts(
       { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer"),
         placement: platePlacement("bracer") },
     );
-    for (const plate of frontLegPlates) {
-      drawWrappedLayerV145(context, plate.image, assets.hunterBodyParts[plate.limb], frame, plate.bone, plate.options);
-    }
-    drawRegisteredLayer(
-      context,
-      assets.hunterArmor.knee,
-      frame,
-      "legFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee"),
-        placement: platePlacement("knee") },
-    );
   }
 
   // Gantelet (V145) : l'ordinateur passe sur l'avant-bras AVANT, les lames
@@ -7394,7 +7406,7 @@ function drawHunterLayeredParts(
     },
   );
   }
-  drawOfficialEquipment(false);
+  drawOfficialEquipment("gauntlet");
   drawHunterWristCannon(context, state, loadout, assets, frame, appearance);
   drawHunterWeaponMechanisms(context, state, loadout, assets, frame, appearance);
   for (const visual of frontBlades) {

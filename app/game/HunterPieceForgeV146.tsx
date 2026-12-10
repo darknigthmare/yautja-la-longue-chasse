@@ -54,7 +54,7 @@ import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
-import { hunterAppearanceHasMask } from "./userHunterVariants";
+import { hunterAppearanceHasMask, userHunterVariantParts } from "./userHunterVariants";
 import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import { preserveBiomaskFitsV1 } from "./biomaskFitProfilesV1";
 import ProducedBodyStudy from "./ProducedBodyStudy";
@@ -63,6 +63,8 @@ import { applyHunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
 import { clearFeralBackpackV253, feralBackpackReferenceV253 } from "./hunterFeralBackpackV253";
 import { clearHunterOfficialEquipmentV258, hunterOfficialEquipmentV258 } from "./hunterOfficialEquipmentV258";
 import { clearFeralMedicompV258, feralMedicompReferenceV258 } from "./feralMedicompV258";
+import HunterKneeGuardChoiceV259 from "./HunterKneeGuardChoiceV259";
+import { hunterKneeGuardV259 } from "./hunterKneeGuardsV259";
 import { hunterCustomizationCoverageV249 } from "./hunterCustomizationCoverageV249";
 import styles from "./HunterPieceForgeV146.module.css";
 
@@ -146,9 +148,17 @@ export default function HunterPieceForgeV146({
 
   const dirty = JSON.stringify(normalizeHunterAppearanceV146(draft)) !== JSON.stringify(savedAppearance);
   const plateSlot = pieceId === "chest" || pieceId === "shoulder" ? pieceId : null;
-  const plateChanged = JSON.stringify(draft.armorPlateStyles) !== JSON.stringify(savedAppearance.armorPlateStyles);
+  const plateChanged = JSON.stringify(draft.armorPlateStyles) !== JSON.stringify(savedAppearance.armorPlateStyles)
+    || JSON.stringify(draft.kneeGuardsV259) !== JSON.stringify(savedAppearance.kneeGuardsV259);
   const piece = HUNTER_PIECES_V146.find(item => item.id === pieceId)!;
   const colors = draft.piecesV146?.[pieceId] ?? EMPTY;
+  const selectedKneeSourcesV259 = pieceId === "knee"
+    && Boolean(hunterKneeGuardV259(draft.kneeGuardsV259?.back) || hunterKneeGuardV259(draft.kneeGuardsV259?.front));
+  const previousKneeSlotsV259 = selectedKneeSourcesV259 && draft.userVariant
+    ? userHunterVariantParts(draft).filter(part => part.slot === "knee-back" || part.slot === "knee-front").map(part => part.slot)
+    : ["knee-front"];
+  const kneePigmentsUnavailableV259 = selectedKneeSourcesV259 && previousKneeSlotsV259.every(slot =>
+    hunterKneeGuardV259(draft.kneeGuardsV259?.[slot === "knee-back" ? "back" : "front"]));
   const laserSpectrum = hunterLaserSpectrum(draft);
   const laserCustom = customHunterLaserHex(draft);
   const morphologyProfile = hunterMorphologyProfileV185(draft.morphologyProfileIdV185);
@@ -449,6 +459,8 @@ export default function HunterPieceForgeV146({
     </div>}
 
     {tab === "catalogue" && <div className={styles.panel} data-workshop-catalogue-v249>
+      <HunterKneeGuardChoiceV259 appearance={draft} disabled={disabled}
+        onChange={next => { if (!disabled) setDraft(next); }} />
       <details className={styles.group}>
         <summary>Couverture de toutes les catégories</summary>
         <p className={styles.note}>Les pièces modulaires, les modèles d’arsenal et les accessoires raccordés sont comptés séparément des modules natifs et des études fixes restantes. Plusieurs pièces ou modèles liés à une même référence comptent une seule fois ; leur adaptation reste à valider.</p>
@@ -487,6 +499,8 @@ export default function HunterPieceForgeV146({
       <fieldset className={styles.editor} disabled={disabled || (Boolean(draft.userVariant) && NATIVE_ONLY_PIECES_V250.has(pieceId))}
         style={{ border: 0, minWidth: 0, margin: 0 }}>
         <h3>{piece.label}</h3>
+        {pieceId === "knee" && <HunterKneeGuardChoiceV259 appearance={draft} disabled={disabled}
+          onChange={next => { if (!disabled) setDraft(next); }} />}
         {pieceId === "biomask" && <BiomaskFitEditorV1 appearance={draft} disabled={disabled}
           onChange={next => { if (!disabled) { setDraft(next); inspectMask(next); } }} />}
         {draft.userVariant && NATIVE_ONLY_PIECES_V250.has(pieceId) && <p className={styles.note}>
@@ -505,8 +519,14 @@ export default function HunterPieceForgeV146({
           </select><span />
         </label>}
         {draft.userVariant && plateSlot && <p className={styles.note}>La forme de cette pièce se choisit dans « Variantes modulaires ». Les couleurs et finitions ci-dessous s’appliquent aux pièces présentes.</p>}
-        {save.loadout.armorId === "scout" && (pieceId === "thigh" || pieceId === "knee" || pieceId === "shin" || pieceId === "bracer") &&
+        {save.loadout.armorId === "scout" && (pieceId === "thigh" || pieceId === "knee" && !draft.kneeGuardsV259 || pieceId === "shin" || pieceId === "bracer") &&
           <p className={styles.note}>Cette pièce sera visible avec une armure équipée qui la porte.</p>}
+        {selectedKneeSourcesV259 && <p className={styles.note}>
+          {kneePigmentsUnavailableV259 ? "Les genouillères portées conservent leurs couleurs d’origine. Retire leur remplacement pour retrouver les réglages des pièces précédentes."
+            : "Les réglages ci-dessous colorent uniquement les genouillères précédentes encore portées."}
+        </p>}
+        <fieldset disabled={disabled || kneePigmentsUnavailableV259} data-knee-pigments-v259={pieceId === "knee" ? "true" : undefined}
+          className={styles.editor} aria-label="Couleurs et finition de la pièce" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         {ZONES.map(zone => piece.zones[zone] ? zoneInput(zone, `${ZONE_LABELS[zone]} : ${piece.zones[zone]}`) : null)}
         {piece.light && zoneInput("light", `Lumière : ${piece.light}`)}
         {pieceId !== "skin-pattern" && <label className={styles.zone}><span>Finition</span>
@@ -537,12 +557,12 @@ export default function HunterPieceForgeV146({
             {ZONES.filter(zone => piece.zones[zone]).map(zone => <option key={zone} value={zone}>{ZONE_LABELS[zone]}</option>)}
           </select><span />
         </label>
-        <HunterPigmentPicker label="Choisir dans toutes les palettes Yautja" disabled={disabled}
+        <HunterPigmentPicker label="Choisir dans toutes les palettes Yautja" disabled={disabled || kneePigmentsUnavailableV259}
           initialChannel={piece.channel ?? "armor"} currentHex={colors[piece.zones[paletteZone] ? paletteZone : "primary"]}
           onPick={hex => setDraft(current => applyHunterPigmentToPiece(current, pieceId,
             piece.zones[paletteZone] ? paletteZone : "primary", hex))}
           onPickColors={pigments => setDraft(current => applyHunterPigmentsToPiece(current, pieceId, pigments))} />
-        <p className={styles.note}>{pieceId === "skin-pattern"
+        {!selectedKneeSourcesV259 && <p className={styles.note}>{pieceId === "skin-pattern"
           ? "Ces deux teintes colorent le motif choisi dans « Peau ». Choisis « Aucun » pour retrouver le dessin de peau d’origine."
           : draft.userVariant
           ? "Les couleurs et finitions s’appliquent aux modules présents. Les zones suivent les ombres et reflets du dessin ; leur séparation artistique reste à valider. Les pigments des armes se règlent depuis leur famille d’équipement."
@@ -550,7 +570,8 @@ export default function HunterPieceForgeV146({
           ? "L’aperçu et le brassard porté reprennent le boîtier, le couvercle, les rivets et les éléments lumineux de ce modèle. Sans teinte de lumière locale, le brassard reprend la couleur d’écran réglée dans Lumières."
           : piece.light
           ? "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées. La couleur de lumière s'affichera avec ces planches."
-          : "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées."}</p>
+          : "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées."}</p>}
+        </fieldset>
       </fieldset>
     </div>}
 

@@ -14,12 +14,13 @@ const bundle = await build({
   stdin: { resolveDir: fileURLToPath(new URL('../app/game/', import.meta.url)), loader: 'tsx', contents: source + `
     export { makeGameState, createEmptyHunterAssetBank, solvePlayerRigFrame,
       readyHuntOfficialEquipmentV258, huntLasershotHandReadyV258,
-      drawProducedHunterArsenal, drawUserHunterInHunt, drawHunterLayeredParts };
+      drawProducedHunterArsenal, drawUserHunterInHunt, drawHunterLayeredParts, producedArsenalRuntimeVisuals };
     export { defaultSave } from './save';
     export { MISSION_BY_ID } from './data';
     export * from './hunterOfficialEquipmentV258';
     export * from './hunterOfficialEquipmentArsenalV258';
     export * from './feralMedicompV258';
+    export * from './hunterKneeGuardsV259';
     export * from './producedArsenal';
     export * from './hunterRig';
     export * from './modularWeapons';
@@ -281,4 +282,69 @@ test('medical contact redraws the replacement claw above the kit without revivin
     assert.equal(JSON.stringify({ appearance: f.appearance, state: f.state, loadout: f.loadout }), before,
       'medical presentation does not change paid treatment progress or equipment selection');
   }
+});
+
+function selectKnees(f) {
+  f.appearance = r.selectJungleKneePairV259(f.appearance);
+  const sources = r.hunterKneeGuardAssetsV259(f.appearance);
+  for (const source of sources)
+    f.assets.hunterProducedArsenal[source.id] = marker(source.id, source.width, source.height, source.src);
+  return sources;
+}
+
+test('Hunt preloads only the selected knee sources and deduplicates a source used on both sides', () => {
+  const f = fixture(false);
+  const sources = selectKnees(f);
+  const queue = r.producedArsenalRuntimeVisuals(f.appearance, f.loadout);
+  for (const source of sources) assert.equal(queue.filter(item => item.id === source.id).length, 1);
+  f.appearance = r.selectHunterKneeGuardV259(f.appearance, 'front', f.appearance.kneeGuardsV259.back);
+  assert.equal(r.producedArsenalRuntimeVisuals(f.appearance, f.loadout).filter(item => item.id === sources[0].id).length, 1);
+  f.appearance = r.clearHunterKneeGuardV259(f.appearance);
+  assert.equal(r.producedArsenalRuntimeVisuals(f.appearance, f.loadout).some(item => sources.some(source => source.id === item.id)), false);
+});
+
+test('Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha', () => {
+  for (const modular of [false, true]) for (const facing of [-1, 1]) {
+    const f = fixture(modular); f.loadout.armorId = 'hunter'; f.state.player.facing = facing;
+    f.assets.hunterArmor.knee = marker('native/knee');
+    const oldFront = modular ? bodySlot(f, 'knee-front') : 'native/knee';
+    const oldBack = modular ? bodySlot(f, 'knee-back') : null;
+    assert.ok(oldFront);
+    selectKnees(f);
+    const front = r.hunterKneeGuardV259(f.appearance.kneeGuardsV259.front).source;
+    const back = r.hunterKneeGuardV259(f.appearance.kneeGuardsV259.back).source;
+    const before = JSON.stringify({ appearance: f.appearance, state: f.state, loadout: f.loadout });
+    const ready = paint(f);
+    assert.equal(has(ready, oldFront), false);
+    if (oldBack) assert.equal(has(ready, oldBack), false);
+    for (const source of [front, back]) {
+      assert.equal(ready.filter(draw => draw.id === source.id).length, 1);
+      assert.equal(ready.find(draw => draw.id === source.id).alpha, .37, 'the actor opacity also applies to the selected knee');
+    }
+    const image = f.assets.hunterProducedArsenal[front.id];
+    for (const failure of [undefined, { ...image, complete: false }, { ...image, naturalWidth: image.width - 1 }]) {
+      f.assets.hunterProducedArsenal[front.id] = failure;
+      const partial = paint(f);
+      assert.equal(has(partial, oldFront), true);
+      assert.equal(has(partial, front.id), false);
+      assert.equal(has(partial, back.id), true);
+      if (oldBack) assert.equal(has(partial, oldBack), false);
+    }
+    assert.equal(JSON.stringify({ appearance: f.appearance, state: f.state, loadout: f.loadout }), before);
+  }
+});
+
+test('native knees stay in their leg passes before arms, hands and wrist equipment', () => {
+  const f = fixture(false); f.loadout.armorId = 'hunter';
+  selectKnees(f);
+  const front = r.hunterKneeGuardV259(f.appearance.kneeGuardsV259.front).source;
+  const back = r.hunterKneeGuardV259(f.appearance.kneeGuardsV259.back).source;
+  const draws = paint(f), index = id => draws.findIndex(draw => draw.id === id);
+  assert.ok(index(back.id) > index('native/body/thigh-back'));
+  assert.ok(index(back.id) < index('native/body/upper-arm-back'));
+  assert.ok(index(back.id) < index('native/body/torso'));
+  assert.ok(index(front.id) > index('native/body/shin-front'));
+  assert.ok(index(front.id) < index('native/body/foot-front'));
+  assert.ok(index(front.id) < index('native/body/upper-arm-front'));
+  assert.ok(index(front.id) < index('native/gauntlet-base'));
 });
