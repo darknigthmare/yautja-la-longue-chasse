@@ -1,5 +1,12 @@
 # Biomasks — ajustement par gabarit et tête équipée
 
+## Révision des essais du 10 décembre 2026
+
+La vérification initiale affichait encore des accessoires différents entre les deux rendus.
+À la demande de l'utilisateur, les nouveaux essais isolent l'anatomie et le biomask,
+sans armure, filet ni accessoires séparés. Voir la [revérification sans équipement](bare-anatomy/README.md).
+Les captures et reçus historiques ci-dessous restent conservés dans leur état d'origine.
+
 ## Résultat livré
 
 Le jeu peut conserver un réglage indépendant pour chaque couple masque/tête.

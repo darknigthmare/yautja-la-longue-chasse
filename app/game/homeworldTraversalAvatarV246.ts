@@ -30,12 +30,15 @@ import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV13
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
 import { userHunterPartChromaticsV250 } from './userHunterPartChromaticsV250';
 import { paintedUserHunterPartV251 } from './userHunterPartCanvasV251';
+import { biomaskInspectionAllowsUserSlotV1, type HunterInspectionModeV1 } from './hunterBiomaskInspectionV1';
 import type { HunterMarkIdV146 } from './systems/hunterCustomizationV146';
 import type { ArmorId, GearId, HunterAppearance, WeaponId } from './types';
 
 export interface TraversalPlayerVisualV246 {
   appearance: HunterAppearance; armorId: ArmorId; weaponIds: readonly WeaponId[]; gearIds?: readonly GearId[];
   gauntletVariantId?: string;
+  /** Visual inspection only: selected anatomy and biomask, without separate equipment or effects. */
+  inspectionMode?: HunterInspectionModeV1;
 }
 export interface TraversalAvatarLayerV246 {
   id: string; src: string; bone: HunterRigBoneId; matrix: AffineMatrix; z: number;
@@ -56,6 +59,25 @@ const BODY_ORDER: readonly HunterBodyPartId[] = ['thigh-back', 'shin-back', 'foo
 export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, input: HunterRigFrame, mounted = false): TraversalAvatarLayerV246[] {
   const { appearance: a, armorId, weaponIds, gearIds = [] } = visual;
   const frame = retargetUserHunterRigFrame(a, input), layers: TraversalAvatarLayerV246[] = [];
+  // Positive selection keeps future equipment slots out of the inspection. It
+  // also avoids requesting accessory images or changing the selected anatomy.
+  if (visual.inspectionMode === 'biomask') {
+    const user = userHunterVariantLayers(a, frame, true).filter(layer => biomaskInspectionAllowsUserSlotV1(layer.part.slot));
+    if (user.length) return user.map(({ part, matrix }) => ({ id: part.id, src: part.src,
+      placement: part.placement, bone: part.bone, matrix, z: part.z, userPartSlot: part.slot }));
+    const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
+    for (const [index, part] of BODY_ORDER.entries()) {
+      const owner = HUNTER_BODY_PART_BONES[part];
+      layers.push({ id: 'body-' + part, src: hunterBodyPartPath(a.bodyMorphId, part, a.headStyleId, a.biomaskId),
+        placement: hunterBodyPartPlacement(a.bodyMorphId, part, a.headStyleId), bone: owner, matrix: bone(owner),
+        z: 20 + index * 2, filter: hunterBodyPartColorV62(a.bodyMorphId, part, HUNTER_SKIN_FILTERS_V114[a.skinId]),
+        clip: hunterBodyPartClipV62(a.bodyMorphId, part) });
+    }
+    if (a.biomaskId) layers.push({ id: 'biomask', src: hunterMaskRigPath(a.biomaskId),
+      placement: hunterMaskRigPlacement(a.biomaskId, a.bodyMorphId, a.headStyleId), bone: 'head',
+      matrix: hunterMaskMatrixV1(a, bone('head')), z: 70 + hunterMaskFitV1(a).settings.depthOffset });
+    return layers.sort((a, b) => a.z - b.z);
+  }
   const backpack = feralBackpackV253(a, frame);
   if (backpack) layers.push({ id: backpack.id, src: backpack.visual.src, bone: backpack.ownerBone,
     matrix: backpack.matrix, z: backpack.z, placement: backpack.placement, backpack });
@@ -231,11 +253,19 @@ function patterned(original: HTMLImageElement | HTMLCanvasElement, layer: Traver
 export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: TraversalPlayerVisualV246,
   frame: HunterRigFrame, mounted = false, pass: HunterMountedLayerVisibility = 'all') {
   const a = visual.appearance;
+  const inspectingBiomask = visual.inspectionMode === 'biomask';
   const selected = traversalAvatarLayersV246(visual, frame, mounted).filter(layer => hunterMountedBoneVisible(layer.bone, pass));
   let ready = 0;
   for (const layer of selected) {
     const image = avatarImage(layer.src), mask = layer.maskSrc ? avatarImage(layer.maskSrc) : null;
     if (!image || layer.maskSrc && !mask) continue; ready++;
+    if (inspectingBiomask) {
+      const { a, b, c, d, e, f } = layer.matrix, p = layer.placement;
+      g.save(); g.transform(a, b, c, d, e, f); g.filter = layer.filter ?? 'none';
+      if (layer.clip) { g.beginPath(); for (const rect of layer.clip) g.rect(...rect); g.clip(); }
+      g.drawImage(image, p?.x ?? 0, p?.y ?? 0, p?.width ?? 256, p?.height ?? 384); g.restore();
+      continue;
+    }
     if (layer.backpack) {
       if (!drawFeralBackpackLayerV253(g, layer.backpack, image)) ready--;
       continue;

@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-10",
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "scope": "Transient biomask inspection in the real DOM and Canvas renderers: selected anatomy plus selected biomask only.",
+  "qualification": "Technical inspection passed for the documented cases; no artistic 1:1 approval and no new production fit calibration.",
+  "finalReport": "bare-final-20261210/report-all.json",
+  "browser": {
+    "passed": true,
+    "version": "158.0.8127.0",
+    "groups": 17,
+    "captures": 42,
+    "uniqueOriginalAssets": 123,
+    "layerChecks": 55,
+    "framedMaskCases": 30,
+    "minimumFramingMargin": {
+      "label": "jump-droite-jungle",
+      "minimumMarginCssPx": 8.91658187507079
+    },
+    "unavailableAssets": 0,
+    "skippedCases": 0,
+    "runtimeErrors": 0,
+    "httpErrors": 0,
+    "requestFailures": 0,
+    "cameras": {
+      "head": {
+        "cssSize": [
+          320,
+          264
+        ],
+        "rigScale": 2,
+        "translation": [
+          -120,
+          9
+        ]
+      },
+      "body": {
+        "cssSize": [
+          260,
+          384
+        ],
+        "rigScale": 1,
+        "translation": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "nodeTests": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "groups": [
+      {
+        "log": "unit-tests.log",
+        "passed": 35
+      },
+      {
+        "log": "legacy-sockets.log",
+        "passed": 2
+      }
+    ]
+  },
+  "staticChecks": {
+    "eslint": {
+      "passed": true,
+      "log": "lint.log",
+      "files": [
+        "app/game/hunterBiomaskInspectionV1.ts",
+        "app/game/hunterHeadArtV62.ts",
+        "tests/biomask-inspection-v1.test.mjs",
+        "scripts/qa-biomask-fit-v1.mjs"
+      ]
+    },
+    "qaScriptSyntax": true,
+    "typecheck": {
+      "status": "not-completed",
+      "exitCode": 137,
+      "heapMiB": 3072,
+      "diagnosticsProduced": false,
+      "reason": "Process terminated by the operating system; no TypeScript compliance result."
+    }
+  },
+  "corrections": [
+    {
+      "subject": "elder upper-arm-front",
+      "removedNonzeroAlphaPixels": 47,
+      "retainedMainArmPixels": 1767,
+      "method": "Shared DOM/Canvas clip; source image unchanged."
+    },
+    {
+      "subject": "feral upper-arm-front",
+      "removedNonzeroAlphaPixels": 16,
+      "retainedMainArmPixels": 1852,
+      "method": "Shared DOM/Canvas clip; source image unchanged."
+    },
+    {
+      "subject": "Super legacy masked close-up",
+      "method": "Wider shared camera, same 2x scale; all nontransparent mask pixels checked inside the viewport."
+    }
+  ],
+  "workingSources": [
+    {
+      "path": "scripts/qa-biomask-fit-v1.mjs",
+      "sha256": "15b1fc4f1af9ac66ad87d5bd8c25006f4e66f731428b66e88633451f69ee72fa"
+    },
+    {
+      "path": "app/game/BiomaskFitEditorV1.tsx",
+      "sha256": "57763d16a393e4a2f65726e4748ac635d438e9ca6ff98ff610a88f9032c91013"
+    },
+    {
+      "path": "app/game/BiomaskFitEditorV1.module.css",
+      "sha256": "96001563fe29aad196265ffe4d496cef1862e0bdd67e2240ee2c283d04e0e7c5"
+    },
+    {
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+    },
+    {
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "d8e3d2710d544b12c14d6c6e0d58c5e09cdd4c883c389a47a08b20ced84241fd"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "3ddc43d2ce7c5487b673045ad3d0846bd77e6f47f811565f8f5bfc831ea38bb4"
+    },
+    {
+      "path": "app/game/hunterBiomaskInspectionV1.ts",
+      "sha256": "cbd18de021f9d846456f5a8206fc8b612cf0577c0c147ff7c4487e8f4255ea55"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "sha256": "d1d226ca30a0bb50943508dbc6936b5e1f5bc18de9a47545706f35c57feeaee0"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+    }
+  ],
+  "integrity": {
+    "sourceHashesMatchFinalFiles": true,
+    "captureHashesMatchFiles": true,
+    "checks": "SHA-256 of every final working source and screenshot recorded in the browser report."
+  },
+  "historicalEvidence": "verification-before-corrections.json",
+  "limits": [
+    "Test adjustment values are not production calibrations or a 1:1 artistic validation.",
+    "Reference young/huntress currently reuse classic head artwork; distinct fit keys do not create distinct anatomy.",
+    "No worn equipment layers, net, separate dreadlocks, pigments, animated eyes or visual effects are permitted in these captures.",
+    "Details already painted into anatomical source images are retained; this mode does not repaint those images.",
+    "Fixture save/reload exercises the real fit-profile normalizer; campaign persistence has separate Node tests.",
+    "Physical shell volume and dedicated front/back artwork are outside this 2D inspection.",
+    "Full GameClient and deployed game were not exercised in this inspection fixture.",
+    "A connected light line on the Elder torso source has not been repainted or clipped.",
+    "No claim that all masks and all modular variants have been visually calibrated."
+  ]
+}

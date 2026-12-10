@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-12-10T08:06:55.089Z",
+  "variantId": "observations-spiked-tail",
+  "method": "Actual userHunterVariantLayers bundled via esbuild, filtered to USER_HUNTER_BODY_SLOTS plus mask",
+  "pose": "idle",
+  "facing": 1,
+  "phase": 0,
+  "sources": [
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+    },
+    {
+      "path": "app/game/data/userHunterVariants.json",
+      "sha256": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/thigh-back.png",
+      "kind": "body",
+      "slot": "thigh-back",
+      "partId": "observations-spiked-tail-thigh-back",
+      "sha": "bd88591fda3d08ad2f923bba950a4f879589e5b9"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/shin-back.png",
+      "kind": "body",
+      "slot": "shin-back",
+      "partId": "observations-spiked-tail-shin-back",
+      "sha": "0c23ce5d2b4fb67e0444e8265e751a562b3eb731"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/foot-back.png",
+      "kind": "body",
+      "slot": "foot-back",
+      "partId": "observations-spiked-tail-foot-back",
+      "sha": "291f62bd268ce443a2665ab78db124fb1db741eb"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+      "kind": "body",
+      "slot": "upper-arm-back",
+      "partId": "observations-spiked-tail-upper-arm-back",
+      "sha": "82fe2b4a65b85f318f8973a8d563b16e366068c6"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/forearm-back.png",
+      "kind": "body",
+      "slot": "forearm-back",
+      "partId": "observations-spiked-tail-forearm-back",
+      "sha": "e5694fdba85567e5d923c3a21f0c5698ea343d56"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/torso.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/torso.png",
+      "kind": "body",
+      "slot": "torso",
+      "partId": "observations-spiked-tail-torso",
+      "sha": "86f89d29fd2d6896ad6f788ca993e5a2b46ef9fe"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/pelvis.png",
+      "kind": "body",
+      "slot": "pelvis",
+      "partId": "observations-spiked-tail-pelvis",
+      "sha": "38ad86fc68d823de7b0859044a3a975ec80b6871"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/thigh-front.png",
+      "kind": "body",
+      "slot": "thigh-front",
+      "partId": "observations-spiked-tail-thigh-front",
+      "sha": "da1d814b74cba7cd5b5d0bddeb7ce893c2ec410f"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/shin-front.png",
+      "kind": "body",
+      "slot": "shin-front",
+      "partId": "observations-spiked-tail-shin-front",
+      "sha": "301c225ce9f26808f53a29e6252e370a21d04bda"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/foot-front.png",
+      "kind": "body",
+      "slot": "foot-front",
+      "partId": "observations-spiked-tail-foot-front",
+      "sha": "d50d902e9c8540ae075c8888db1df7471b7171d2"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+      "kind": "body",
+      "slot": "upper-arm-front",
+      "partId": "observations-spiked-tail-upper-arm-front",
+      "sha": "a04d0b21d90051f6717f6845aef0308cbc833105"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/forearm-front.png",
+      "kind": "body",
+      "slot": "forearm-front",
+      "partId": "observations-spiked-tail-forearm-front",
+      "sha": "6f2f2d30a632bab4ab8184cdfa2a9bdd9778256d"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/head.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/head.png",
+      "kind": "body",
+      "slot": "head",
+      "partId": "observations-spiked-tail-head",
+      "sha": "41982e6c3a461c4598fb838a441c12506cc9bee8"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/hand-back.png",
+      "kind": "body",
+      "slot": "hand-back",
+      "partId": "observations-spiked-tail-hand-back",
+      "sha": "1d61336e88dbc28b821c5e93b634bfed3c6ceec5"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/hand-front.png",
+      "kind": "body",
+      "slot": "hand-front",
+      "partId": "observations-spiked-tail-hand-front",
+      "sha": "a294050feee9289dd9381c738e51bc583bcca565"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/mask.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/mask.png",
+      "kind": "mask",
+      "slot": "mask",
+      "partId": "observations-spiked-tail-mask",
+      "sha": "4b5a701b04691413ea9afc11d78d45e5064ba8d6"
+    }
+  ]
+}

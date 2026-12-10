@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - 'app/game/biomaskFitProfilesV1.ts'
+      - 'app/game/hunterBiomaskInspectionV1.ts'
+      - 'app/game/hunterHeadArtV62.ts'
+      - 'public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp'
+      - 'public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp'
+      - 'public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp'
       - 'app/game/data/biomaskFitCatalogueV1.json'
       - 'app/game/BiomaskFitEditorV1*'
       - 'app/game/hunterVisuals.ts'
@@ -24,9 +29,11 @@ on:
       - 'app/dev/appearance-exercise.tsx'
       - 'tests/biomask-*fit-v1.test.mjs'
       - 'tests/biomask-fit-profiles-v1.test.mjs'
+      - 'tests/biomask-inspection-v1.test.mjs'
       - 'tests/user-hunter-part-fit-v251.test.mjs'
       - 'tests/biomask-socket-fit.test.mjs'
       - 'tsconfig.biomask-fit-v1.json'
+      - 'scripts/qa-biomask-fit-v1.mjs'
       - '.github/workflows/biomask-fit-v1.yml'
   workflow_dispatch:
 
@@ -53,10 +60,15 @@ jobs:
             /app/
             /types/
             /tests/biomask-fit-profiles-v1.test.mjs
+            /tests/biomask-inspection-v1.test.mjs
             /tests/biomask-modular-fit-v1.test.mjs
             /tests/biomask-native-render-fit-v1.test.mjs
             /tests/biomask-socket-fit.test.mjs
             /tests/user-hunter-part-fit-v251.test.mjs
+            /scripts/qa-biomask-fit-v1.mjs
+            /public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp
             /public/game/amengi-v1/runtime/manifest.json
             /public/game/amengi-v1/production-v2/manifest.json
             /public/game/assets/v15/trophies/manifest.json
@@ -82,6 +94,8 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: node node_modules/typescript/bin/tsc --project tsconfig.biomask-fit-v1.json --pretty false
       - name: Check fitting, persistence and existing limb retargeting
-        run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
+        run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/biomask-inspection-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
+      - name: Check browser harness syntax
+        run: node --check scripts/qa-biomask-fit-v1.mjs
       - name: Preserve historical sockets and open mandibles
         run: node --test --test-name-pattern='every wearable|full shells' tests/biomask-socket-fit.test.mjs

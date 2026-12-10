@@ -1,0 +1,18 @@
+ok: Bare and worn Super/Jungle use only loaded anatomy and mask layers
+ok: Per-pair position, proportions and pivot change the same DOM/Canvas matrix
+ok: Different morphs and masks retain independent settings
+ok: Save/reload restores profiles through the real normalizer
+ok: Reset clears only the current pair
+ok: Disabled and unequipped controls preserve the actual naked anatomy
+ok: Bare and worn attachments remain aligned in run/jump and both facings
+ok: The open Feral visor retains the uncovered head source
+ok: Mobile has no horizontal overflow and supports actual keyboard adjustment
+ok: Six reference morphs have distinct keys and photographed bare/worn anatomy
+ok: Legacy classic bare/worn inspection uses the exact available art
+ok: Legacy elder bare/worn inspection uses the exact available art
+ok: Legacy super bare/worn inspection uses the exact available art
+ok: Legacy feral bare/worn inspection uses the exact available art
+ok: Legacy huntress bare/worn inspection uses the exact available art
+ok: Legacy young bare/worn inspection uses the exact available art
+ok: Spiked Tail retains selected modular anatomy with no independent accessories or fallback
+{"passed":true,"tests":17,"captures":42,"loadedAssets":123,"unavailableAssets":0,"skippedCases":0,"report":"production/biomask-fit-v1/bare-anatomy/bare-final-20261210/report-all.json"}
