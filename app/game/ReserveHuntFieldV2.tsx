@@ -13,9 +13,12 @@ import ReserveHuntCanopyOverlayV1 from "./ReserveHuntCanopyOverlayV1";
 import ReserveHuntDeploymentSceneV1, { RESERVE_DEPLOYMENT_CARGO_ART_V1 } from "./ReserveHuntDeploymentSceneV1";
 import { reserveArtNativeFrameStyleV1 } from "./reserveArtFrameV1";
 import { useMenuGamepad } from "./useMenuGamepad";
+import { useReserveHuntDeploymentAudioV1 } from "./useReserveHuntDeploymentAudioV1";
 import { HUNTER_RIG_CANVAS, type HunterRigPose } from "./hunterRig";
 import { shipForId, shipProfileAssetPath } from "./shipCatalogue";
-import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from "./systems/planetInsertion";
+import type { ExpeditionMemberId } from "./systems/planetInsertion";
+import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
+import ReserveHuntEquipmentManifestV1 from "./ReserveHuntEquipmentManifestV1";
 import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import { RESERVE_HUNT_ACTIONS_V3 as ACTIONS, createReserveHuntGamepadV3, reserveHuntControlPromptV3,
   type ReserveHuntHeldControlV3 as HeldAction, type ReserveHuntInputModalityV3 } from "./systems/reserveHuntControlsV3";
@@ -308,6 +311,10 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const [destinationSceneId, setDestinationSceneId] = useState<string | null>(null);
   const [assetsReady, setAssetsReady] = useState(false), [assetError, setAssetError] = useState(""), [assetAttempt, setAssetAttempt] = useState(0);
   const terminal = done(snapshot);
+  const deployment = reserveHuntDeploymentReadoutV1(snapshot);
+  const deploymentAudio = useReserveHuntDeploymentAudioV1({ createSceneAudio, runId: snapshot.runId, tick: snapshot.tick, readout: deployment,
+    paused: paused || !!props.externallyPaused || !!failure,
+    enabled: props.save.settings.masterVolume > 0 && props.save.settings.effectsVolume > 0 });
   useEffect(() => { latest.current = props; }, [props]);
   useEffect(() => {
     const port = createSceneAudio?.() ?? null; audio.current = port;
@@ -324,33 +331,34 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
       expectedRevision: revision.current, commandId: `field-v2:${revision.current}:${durable.current.tick}`, frames: [...frames.current] };
     pending.current = command;
     const result = current.onCommand(command);
-    if (!result.ok) { pausedRef.current = true; setPaused(true); setFailure(result.message); clear(); audio.current?.stop(); return false; }
+    if (!result.ok) { pausedRef.current = true; setPaused(true); setFailure(result.message); clear(); audio.current?.stop(); deploymentAudio.stop(); return false; }
     revision.current = command.expectedRevision + 1; durable.current = field.current;
     frames.current = []; pending.current = null; setFailure(""); return true;
-  }, [clear]);
-  const pause = useCallback(() => { pausedRef.current = true; setPaused(true); clear(); audio.current?.stop(); flush(); }, [clear, flush]);
+  }, [clear, deploymentAudio]);
+  const pause = useCallback(() => { pausedRef.current = true; setPaused(true); clear(); audio.current?.stop(); deploymentAudio.stop(); flush(); }, [clear, deploymentAudio, flush]);
   // Browsers can emit blur, hidden and pagehide for the same departure. Flush
   // once through the canonical writer; a refused command waits for the user's
   // explicit retry instead of being retried by a second lifecycle event.
   const suspend = useCallback(() => {
-    pausedRef.current = true; setPaused(true); clear(); audio.current?.stop();
+    pausedRef.current = true; setPaused(true); clear(); audio.current?.stop(); deploymentAudio.stop();
     if (!pending.current) flush();
-  }, [clear, flush]);
+  }, [clear, deploymentAudio, flush]);
   const resume = useCallback(() => {
     if (latest.current.externallyPaused || !assetsReady || assetError || done(field.current) || !flush()) return;
-    clear(); audio.current?.unlock(); pausedRef.current = false; setPaused(false); firstButton.current?.blur(); requestAnimationFrame(() => viewRef.current?.focus({ preventScroll: true }));
-  }, [assetError, assetsReady, clear, flush]);
+    clear(); audio.current?.unlock(); deploymentAudio.unlock(); pausedRef.current = false; setPaused(false); firstButton.current?.blur(); requestAnimationFrame(() => viewRef.current?.focus({ preventScroll: true }));
+  }, [assetError, assetsReady, clear, deploymentAudio, flush]);
   const skipDeployment = useCallback(() => {
     if (pausedRef.current || latest.current.externallyPaused || !reserveHuntDeploymentActiveV1(field.current) || !flush()) return;
     // The same pure replay is used by the command reducer. Keep the candidate
     // and command together across quota refusal and readback reconciliation.
-    clear(); audio.current?.stop();
+    clear(); audio.current?.stop(); deploymentAudio.stop();
+    deploymentAudio.skip();
     const candidate = skipReserveHuntDeploymentV1(field.current);
     pending.current = { type: "deployment-skip", ownerCreatedAt: latest.current.save.createdAt,
       expectedRevision: revision.current, commandId: `deployment-skip:${revision.current}:${durable.current.tick}` };
     field.current = candidate; setSnapshot(candidate);
     if (flush()) requestAnimationFrame(() => viewRef.current?.focus({ preventScroll: true }));
-  }, [clear, flush]);
+  }, [clear, deploymentAudio, flush]);
   useEffect(() => {
     // A confirmed new departure starts once its real art is available. Mid-air
     // reloads retain the existing explicit pause/retry path.
@@ -358,9 +366,9 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     deploymentStarted.current = true; resume();
   }, [initial, assetsReady, assetError, props.externallyPaused, resume]);
   const exit = useCallback(() => {
-    pausedRef.current = true; setPaused(true); clear(); audio.current?.stop();
+    pausedRef.current = true; setPaused(true); clear(); audio.current?.stop(); deploymentAudio.stop();
     if (flush()) void latest.current.onExit();
-  }, [clear, flush]);
+  }, [clear, deploymentAudio, flush]);
   useImperativeHandle(props.exitRef, () => ({ saveAndExit: exit }), [exit]);
   const openMap = useCallback(() => { pause(); setPauseTab("map"); }, [pause]);
   const pauseBack = useCallback(() => { if (pauseTab === "map") setPauseTab("hunt"); else resume(); }, [pauseTab, resume]);
@@ -523,14 +531,14 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         const deploymentFinished = deploying && !reserveHuntDeploymentActiveV1(after);
         if (deploymentFinished) { clear(); accumulator = 0; }
         if (frames.current.length >= 30 || changedScene || deploymentFinished || done(after)) {
-          if (!flush() || done(after)) { pausedRef.current = true; setPaused(true); clear(); audio.current?.stop(); break; }
+          if (!flush() || done(after)) { pausedRef.current = true; setPaused(true); clear(); audio.current?.stop(); deploymentAudio.stop(); break; }
         }
         if (changedScene || deploymentFinished) break;
       }
       setSnapshot(field.current);
     };
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
-  }, [assetError, assetsReady, clear, enqueueOrder, flush, pause, resume, suspend]);
+  }, [assetError, assetsReady, clear, deploymentAudio, enqueueOrder, flush, pause, resume, suspend]);
 
   const hold = (id: HeldAction, event: PointerEvent<HTMLButtonElement>) => {
     if (pausedRef.current || props.externallyPaused || reserveHuntDeploymentActiveV1(field.current)) return;
@@ -542,8 +550,9 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const release = (id: HeldAction) => held.current.delete(id);
   const cancel = (id: HeldAction) => { held.current.delete(id); controlPulses.current.cancel(id); };
   const hybrid = snapshot.hybrid!, world = reserveHuntWorldV2(snapshot.worldId)!, scene = reserveHuntSceneV2(snapshot.worldId, hybrid.sceneId)!;
-  const deployment = reserveHuntDeploymentReadoutV1(snapshot), deploymentScene = reserveHuntSceneV2(snapshot.worldId, deployment.focusSceneId) ?? scene;
-  const player = snapshot.player, standard = snapshot.draft.equipment === "standard", scanning = snapshot.tick < hybrid.scanUntil;
+  const deploymentScene = reserveHuntSceneV2(snapshot.worldId, deployment.focusSceneId) ?? scene;
+  const worn = reserveHuntPlayerPresentationV1(snapshot, props.save), kit = reserveHuntEquipmentReadoutV1(snapshot, worn.appearance);
+  const player = snapshot.player, standard = kit.standard, scanning = snapshot.tick < hybrid.scanUntil;
   const habitat = reserveHuntHabitatReadoutV1(snapshot);
   const expandedHabitat = hybrid.habitat?.version === 3;
   const habitatScene = hybrid.habitat && reserveHuntHabitatSceneForRulesV1(scene.id, hybrid.habitat.version);
@@ -623,7 +632,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         elevatedHabitat ? -Math.min(220, hybrid.player.z * .85) : 0, Math.max(0, bounds.height - viewport.height / scale)) };
   const shake = props.save.settings.screenShake && !props.reducedMotion && !paused && snapshot.tick - hurtTick < 7 ? Math.sin(snapshot.tick * 2.7) * 2 * (1 - (snapshot.tick - hurtTick) / 7) : 0;
   const stageStyle: CSSProperties = { width: bounds.width, height: bounds.height, transform: `translate(${-camera.x * scale + shake}px,${-camera.y * scale}px) scale(${scale})` };
-  const weaponIds: readonly WeaponId[] = standard ? snapshot.loadout.weaponIds : snapshot.draft.equipment === "blades" ? ["wristblades"] : [];
+  const weaponIds: readonly WeaponId[] = kit.weaponIds;
   const speed = actorSpeeds.player ?? 0;
   const pose: HunterRigPose = diveActive ? dive.phase === "windup" ? "jump" : dive.phase === "dive" ? "fall" : "idle"
     : habitat.mode === "climb" || habitat.mode === "descend" ? "climb"
@@ -636,7 +645,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const feedback = reserveHuntTacticalFeedbackV1(snapshot).filter(event => contactById.has(event.preyId) || event.hitPlayer);
   const localSupports = snapshot.supports.filter(actor => hybrid.actors[actor.id]?.sceneId === scene.id && actor.status !== "extracted");
   const labels = labelPositions(scene, [
-    { id: "player", point: player, z: hybrid.player.z, text: props.save.profile.hunterName, offset: 26 },
+    { id: "player", point: player, z: hybrid.player.z, text: worn.name, offset: 26 },
     ...localPrey.map(prey => ({ id: prey.id, point: prey, z: hybrid.actors[prey.id].z,
       text: reservePreyLabelV1(prey.definitionId, prey.id) + (prey.status === "stunned" ? " · IMMOBILISÉ" : ""), offset: 14 })),
     ...localSupports.map(actor => ({ id: actor.id, point: actor, z: hybrid.actors[actor.id].z,
@@ -823,11 +832,12 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         })}
         {localSupports.map(actor => {
           const motion = hybrid.actors[actor.id], acolyte = actor.kind === "acolyte", art = supportArt(actor, props.save);
-          const loadout = acolyte ? expeditionMemberLoadout(actor.id as ExpeditionMemberId) : null, actorSpeed = actorSpeeds[actor.id] ?? 0;
+          const member = acolyte ? reserveHuntAcolytePresentationV1(snapshot, actor.id as ExpeditionMemberId) : null;
+          const loadout = member?.loadout, actorSpeed = actorSpeeds[actor.id] ?? 0;
           const actorPose: HunterRigPose = !motion.grounded ? motion.vz > 0 ? "jump" : "fall" : actor.status === "active" && actorSpeed > 1 ? "run" : "idle";
           return <div key={actor.id} className={`${styles.actor} ${styles.support}`} data-support-id={actor.id} data-support-status={actor.status} data-support-evacuating={reserveHuntSupportEvacuatingV1(snapshot, actor.id)} data-support-scene={motion.sceneId} style={actorStyle(actor)} data-actor-elevation={Math.round(motion.z)}>
             <i className={styles.shadow} /><div className={styles.actorArt} style={{ bottom: motion.z, opacity: actor.status === "down" ? .45 : 1, transform: actor.status === "down" ? "translateX(-50%) rotate(72deg)" : undefined, transformOrigin: "50% 100%" }}>
-              {acolyte && loadout ? <HunterRigPreview appearance={expeditionMemberAppearance(actor.id as ExpeditionMemberId)} armorId={loadout.armorId} weaponIds={loadout.weaponIds} gearIds={loadout.gearIds} size={122} facing={actor.facing} pose={actorPose}
+              {member && loadout ? <HunterRigPreview appearance={member.appearance} armorId={loadout.armorId} weaponIds={loadout.weaponIds} gearIds={loadout.gearIds} size={122} facing={actor.facing} pose={actorPose}
                 phase={props.reducedMotion ? 0 : snapshot.tick / 18} speed={props.reducedMotion ? 0 : actorSpeed} aiming={actor.status === "active" && actor.cooldown > 25} bladesExtended={actor.status === "active" && actor.cooldown > 25} />
                 : art ? <FieldArt art={art} facing={actor.facing} width={actor.kind === "mount" ? 220 : 135} /> : <div className={styles.telemetry}>Signal de {actor.name}</div>}
               <DropDevice transport={actor.transport} visible={actor.status === "descending"} />
@@ -839,14 +849,15 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
           <i className={styles.playerRing} /><i className={styles.shadow} style={{ opacity: 1 - clamp(hybrid.player.z / 700, 0, .8) }} />
           {scanning && <i className={styles.scanRing} style={{ width: props.reducedMotion ? 360 : 160 + ((snapshot.tick % 45) / 45) * 340, height: props.reducedMotion ? 140 : 65 + ((snapshot.tick % 45) / 45) * 130 }} />}
           <div className={styles.actorArt} style={{ bottom: hybrid.player.z + (player.mounted ? 26 : 0), filter: hybrid.dodgeUntil > snapshot.tick ? "drop-shadow(-12px 0 2px #c6d6ad66)" : undefined }}>
-            <HunterRigPreview appearance={props.save.appearance} armorId={snapshot.loadout.armorId} weaponIds={weaponIds} gearIds={standard ? snapshot.loadout.gearIds : []} size={PLAYER_RIG_SIZE} facing={player.facing} pose={pose}
-              showArmor={standard} showGauntlet={standard} maskWorn={standard && props.save.appearance.biomaskId !== null}
-              label={`${props.save.profile.hunterName} · ${standard ? "équipement personnel" : snapshot.draft.equipment === "blades" ? "lames seules" : "sans armes, armure ni appareils"}`}
+            <HunterRigPreview appearance={worn.appearance} armorId={snapshot.loadout.armorId} weaponIds={weaponIds} gearIds={kit.gearIds} size={PLAYER_RIG_SIZE} facing={player.facing} pose={pose}
+              showArmor={standard} showGauntlet={standard} maskWorn={kit.maskWorn}
+              label={`${worn.name} · ${standard ? "équipement personnel" : snapshot.draft.equipment === "blades" ? "lames seules" : "sans armes, armure ni appareils"}`}
+              gauntletVariantId={worn.gauntletVariantId} heavyWearV146={standard ? worn.heavyWear : undefined}
               phase={props.reducedMotion ? 0 : snapshot.tick / 18} speed={props.reducedMotion ? 0 : speed} verticalVelocity={hybrid.player.vz}
               aiming={player.cooldown > 12 && standard} aimAngle={shotTo ? Math.atan2(shotTo.y - shotFrom.y, shotTo.x - shotFrom.x) : undefined} bladesExtended={player.cooldown > 0 && weaponIds.includes("wristblades")} />
             <DropDevice transport="pod" visible={snapshot.phase === "insertion" && !hybrid.player.grounded} />
             {recentAttack && !rangedAttack && <i className={styles.attackArc} style={{ transform: `scaleX(${player.facing})` }} data-reserve-attack={recentAttack.kind} />}
-          </div><span className={styles.actorName} style={labels.player} data-actor-label="player">{props.save.profile.hunterName}</span>
+          </div><span className={styles.actorName} style={labels.player} data-actor-label="player">{worn.name}</span>
         </div>
         <ReserveHuntCanopyOverlayV1 scene={scene} player={player} z={hybrid.player.z} readout={dive} preview={showDiveReadout} expandedHabitat={expandedHabitat} viewScale={scale}
           feedback={diveFeedback} tick={snapshot.tick} reducedMotion={!!props.reducedMotion} />
@@ -934,6 +945,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
           {pauseTab === "map" ? <ReserveHuntTacticalMapV2 field={snapshot} world={world} destinationSceneId={destinationSceneId} onDestination={setDestinationSceneId} /> : <>
             <div className={styles.pauseBrief} style={{ backgroundImage: `linear-gradient(90deg,#08160ff2,#08160f88),url("${scene.background}")` }}><span>{world.name.toUpperCase()}</span><h4>{scene.name}</h4><p>{deployment.active ? deployment.label : scene.landmark}</p><small>{deployment.active ? "DÉPLOIEMENT AVANT LA CHASSE" : MODE[scene.mode]}</small></div>
             <div className={styles.pauseObjective}><div><span>{snapshot.phase === "extraction" ? "À BORD" : allResolved ? "RETOUR" : "OBJECTIF DE CHASSE"}</span><h4>{snapshot.phase === "extraction" ? "Rappeler le groupe" : allResolved ? "Rejoindre le vaisseau" : "Traquer les proies du manifeste"}</h4><p>{snapshot.phase === "extraction" ? "Tu es protégé à bord. Les alliés restent sur le terrain jusqu’à leur arrivée au point de retour." : allResolved ? "Les rencontres du manifeste sont résolues. Le retour confirme les prises et l’état du groupe." : "Observe les pistes, neutralise une proie puis maintiens Interagir près d’elle pour fermer le caisson."}</p></div><strong>{captured}<small>EN STASE / {snapshot.prey.length}</small></strong></div>
+            <ReserveHuntEquipmentManifestV1 field={snapshot} appearance={worn.appearance} />
             <div className={styles.pauseGuide}><p><b>{prompt("stun")}</b> Neutraliser · la jauge claire montre la perte de résistance.</p><p><b>{prompt("interact")}</b> Capturer, extraire ou franchir une entrée selon ta position.</p><p><b>{prompt("dodge")}</b> Esquiver · déplace-toi hors de la ligne d’une attaque annoncée.</p></div>
             {habitat.enabled && <section className={styles.habitatGuide} aria-label={expandedHabitat && !forestHabitat ? "Couverts du territoire" : "Arbres et couverts"}><h4>{expandedHabitat && !forestHabitat ? "Rompre la ligne de vue" : "Prendre la hauteur, perdre la trace"}</h4>
               {expandedHabitat && !forestHabitat ? <p>Les roches et les débris offrent des refuges. Rejoins leur appui avant de t’y immobiliser ; les rebords se gagnent en sautant.</p>

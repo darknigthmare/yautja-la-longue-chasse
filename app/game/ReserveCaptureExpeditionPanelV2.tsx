@@ -3,13 +3,15 @@
 /* Catalogued cutouts and controlled procedural source images stay unmodified. */
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SaveGame } from "./types";
 import { GEAR_BY_ID } from "./data";
 import { useMenuGamepad } from "./useMenuGamepad";
 import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import type { ReserveCaptureBodyKindV2, ReserveCaptureProfileV2, ReserveCaptureSourceV2 } from "./systems/reserveCaptureCatalogueV2";
 import type { reserveCaptureExpeditionReadoutV2 } from "./systems/reserveCaptureExpeditionV2";
+import { filterReserveCaptureCatalogueV3, reserveCaptureAvailabilityV3, RESERVE_CAPTURE_AVAILABILITY_FILTERS_V3,
+  type ReserveCaptureAvailabilityFilterV3 } from "./systems/reserveCaptureAvailabilityV3";
 import { reserveArtNativeFrameStyleV1 } from "./reserveArtFrameV1";
 import styles from "./ReserveCaptureExpeditionPanelV2.module.css";
 
@@ -52,19 +54,22 @@ function ProfileArt({ profile }: { profile: ReserveCaptureProfileV2 }) {
 export default function ReserveCaptureExpeditionPanelV2({ save, readout, blocked = false, pendingWrite = false, message = "", failure = "",
   scene, onLaunch, onSettle, onRetry, onClose }: ReserveCaptureExpeditionPanelPropsV2) {
   const panel = useRef<HTMLElement>(null);
-  const [query, setQuery] = useState(""), [family, setFamily] = useState("all"), [sourceFilter, setSourceFilter] = useState("all");
+  const reasonId = useId();
+  const [query, setQuery] = useState("");
+  const [family, setFamily] = useState<ReserveCaptureBodyKindV2 | "all">("all");
+  const [sourceFilter, setSourceFilter] = useState<ReserveCaptureSourceV2 | "all">("all");
+  const [availability, setAvailability] = useState<ReserveCaptureAvailabilityFilterV3>("all");
   const [page, setPage] = useState(0), [selectedId, setSelectedId] = useState<string | null>(null);
   const session = readout.session, active = !!session && session.status !== "settled";
   const sessionProfile = session ? readout.profiles.find(profile => profile.source === session.config.profileSource && profile.definitionId === session.config.profileDefinitionId) : undefined;
-  const selected = (active ? sessionProfile : undefined) ?? readout.profiles.find(profile => profile.reserveDefinitionId === selectedId)
-    ?? sessionProfile
-    ?? readout.profiles.find(profile => profile.available) ?? readout.profiles[0];
+  const selection = useMemo(() => filterReserveCaptureCatalogueV3(readout.profiles, { query, family, source: sourceFilter, availability }),
+    [readout.profiles, query, family, sourceFilter, availability]);
+  const filtered = selection.profiles;
+  const selected = (active ? sessionProfile : undefined) ?? filtered.find(profile => profile.reserveDefinitionId === selectedId)
+    ?? filtered.find(profile => profile.reserveDefinitionId === sessionProfile?.reserveDefinitionId)
+    ?? filtered.find(profile => reserveCaptureAvailabilityV3(profile).launchable) ?? filtered[0];
+  const selectedAvailability = selected ? reserveCaptureAvailabilityV3(selected) : null;
   const intact = selected?.bodyKind === "synthetic" || selected?.bodyKind === "flora";
-  const filtered = useMemo(() => {
-    const text = query.trim().toLocaleLowerCase("fr");
-    return readout.profiles.filter(profile => (family === "all" || profile.bodyKind === family) && (sourceFilter === "all" || profile.source === sourceFilter)
-      && (!text || `${profile.name} ${profile.origin} ${profile.role}`.toLocaleLowerCase("fr").includes(text)));
-  }, [readout.profiles, query, family, sourceFilter]);
   const currentPage = Math.min(page, Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1));
   const visible = filtered.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
   const inputLocked = blocked || pendingWrite || active;
@@ -76,13 +81,18 @@ export default function ReserveCaptureExpeditionPanelV2({ save, readout, blocked
     const request = requestAnimationFrame(() => panel.current?.querySelector<HTMLButtonElement>("[data-capture-expedition-retry]")?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(request);
   }, [pendingWrite, blocked]);
-  const profileButton = (profile: Profile) => <button key={profile.reserveDefinitionId} type="button" className={styles.profile}
+  const profileButton = (profile: Profile) => {
+    const state = reserveCaptureAvailabilityV3(profile);
+    return <button key={profile.reserveDefinitionId} type="button" className={styles.profile}
     aria-pressed={selected?.reserveDefinitionId === profile.reserveDefinitionId} disabled={inputLocked}
     data-capture-profile={profile.reserveDefinitionId} data-capture-profile-available={profile.available}
+    data-capture-profile-status={state.status}
     onClick={() => setSelectedId(profile.reserveDefinitionId)}>
     <span>{BODY_NAMES[profile.bodyKind]} · {profile.origin}</span><strong>{profile.name}</strong><small>{profile.role}</small>
-    <em>{profile.eligibility === "requires-combat-proof" ? "Hostilité à constater" : profile.available ? "Approche disponible" : "Départ indisponible"}</em>
+    <em>{state.label}</em><small className={styles.profileReason}>{state.reason}</small>
+    {state.condition && <small className={styles.profileCondition}>{state.condition}</small>}
   </button>;
+  };
   return <section ref={panel} className={styles.panel} aria-label="Expéditions de capture pour la Réserve" data-reserve-capture-expedition-v2
     data-capture-session-status={session?.status ?? "none"} data-capture-session-run={session?.config.sourceRunId ?? ""}
     data-capture-write-pending={pendingWrite}>
@@ -112,13 +122,23 @@ export default function ReserveCaptureExpeditionPanelV2({ save, readout, blocked
       <div className={styles.prepare}>
         <div className={styles.catalogue}>
           <div className={styles.filters}>
-            <label>Rechercher une proie<input type="search" value={query} disabled={inputLocked} placeholder="Nom, origine ou rôle" onChange={event => { setQuery(event.target.value); setPage(0); }} /></label>
-            <label>Famille<select value={family} disabled={inputLocked} onChange={event => { setFamily(event.target.value); setPage(0); }}><option value="all">Toutes les familles</option>{Object.entries(BODY_NAMES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
-            <label>Provenance<select value={sourceFilter} disabled={inputLocked} onChange={event => { setSourceFilter(event.target.value); setPage(0); }}><option value="all">Toutes les pistes</option>{Object.entries(SOURCE_NAMES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+            <label>Rechercher une proie<input type="search" value={query} disabled={inputLocked} placeholder="Nom, origine, rôle ou motif" onChange={event => { setQuery(event.target.value); setPage(0); }} /></label>
+            <label>Famille<select value={family} disabled={inputLocked} onChange={event => { setFamily(event.target.value as ReserveCaptureBodyKindV2 | "all"); setPage(0); }}><option value="all">Toutes les familles</option>{Object.entries(BODY_NAMES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+            <label>Provenance<select value={sourceFilter} disabled={inputLocked} onChange={event => { setSourceFilter(event.target.value as ReserveCaptureSourceV2 | "all"); setPage(0); }}><option value="all">Toutes les pistes</option>{Object.entries(SOURCE_NAMES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+            <label className={styles.availabilityFilter}>État de la piste<select value={availability} disabled={inputLocked} data-capture-availability-filter
+              onChange={event => { setAvailability(event.target.value as ReserveCaptureAvailabilityFilterV3); setPage(0); }}>
+              <option value="all">Tous les états ({selection.total})</option>
+              {RESERVE_CAPTURE_AVAILABILITY_FILTERS_V3.map(item => <option key={item.id} value={item.id}>{item.label} ({selection.counts[item.id]})</option>)}
+            </select></label>
           </div>
-          <div className={styles.catalogueHeading}><strong>{filtered.length} profils</strong><span>Choisis une fiche pour préparer l’approche.</span></div>
+          <div className={styles.catalogueHeading} role="status" aria-live="polite" aria-atomic="true" data-capture-filter-results>
+            <strong>{filtered.length} profils</strong><span>{availability === "all" ? "Choisis une fiche pour préparer l’approche." : RESERVE_CAPTURE_AVAILABILITY_FILTERS_V3.find(item => item.id === availability)?.label}</span>
+          </div>
+          <p className={styles.catalogueNote}>Une approche disponible ouvre une sortie : la prise doit être capturée puis ramenée au vaisseau.</p>
           <div className={styles.grid}>{visible.map(profileButton)}</div>
-          {!visible.length && <p className={styles.empty}>Aucun profil ne correspond à ces filtres.</p>}
+          {!visible.length && <div className={styles.empty}><p>Aucun profil ne correspond à ces filtres.</p>
+            <button type="button" disabled={inputLocked} onClick={() => { setQuery(""); setFamily("all"); setSourceFilter("all"); setAvailability("all"); setPage(0); }}>Effacer les filtres</button>
+          </div>}
           <div className={styles.pagination}><button type="button" disabled={inputLocked || currentPage === 0} onClick={() => setPage(currentPage - 1)}>Précédents</button>
             <span>Page {currentPage + 1} / {Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))}</span>
             <button type="button" disabled={inputLocked || (currentPage + 1) * PAGE_SIZE >= filtered.length} onClick={() => setPage(currentPage + 1)}>Suivants</button></div>
@@ -126,8 +146,14 @@ export default function ReserveCaptureExpeditionPanelV2({ save, readout, blocked
         {selected && <aside className={styles.selected} aria-label={`Préparation : ${selected.name}`} data-capture-selected={selected.reserveDefinitionId}>
           <div className={styles.portrait}><ProfileArt profile={selected} /></div><p className={styles.eyebrow}>{selected.origin}</p><h3>{selected.name}</h3><p className={styles.role}>{selected.role}</p>
           <p>{selected.description}</p><p className={styles.method}>{selected.captureLabel} · filet et sécurisation à portée.</p>
-          {selected.reason && <p className={selected.available ? styles.condition : styles.failure}>{selected.reason}</p>}
-          <button type="button" disabled={inputLocked || !selected.available} onClick={() => onLaunch(selected.source, selected.definitionId)} data-capture-expedition-launch>
+          {selectedAvailability && <div id={reasonId} className={selectedAvailability.launchable ? styles.condition : styles.failure}
+            data-capture-selected-status={selectedAvailability.status}>
+            <strong>{selectedAvailability.label}</strong><p>{selectedAvailability.reason}</p>
+            {selectedAvailability.condition && <p className={styles.requiredCondition}>{selectedAvailability.condition}</p>}
+          </div>}
+          <p className={styles.protectionNote}>Les personnages uniques, les alliés et non-combattants, ainsi que les cibles liées à une quête bloquante ou à une mort imposée restent exclus de la capture.</p>
+          <button type="button" disabled={inputLocked || !selectedAvailability?.launchable} aria-describedby={reasonId}
+            onClick={() => { if (selectedAvailability?.launchable) onLaunch(selected.source, selected.definitionId); }} data-capture-expedition-launch>
             {intact ? "Partir neutraliser cette unité" : "Partir capturer cette proie"}</button>
           {selected.artGap && <small className={styles.artNote}>{selected.artGap}</small>}
         </aside>}

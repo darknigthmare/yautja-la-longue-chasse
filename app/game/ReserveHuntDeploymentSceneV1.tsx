@@ -8,8 +8,10 @@ import HunterRigPreview from "./HunterRigPreview";
 import { solveHunterRig, type HunterRigFrame } from "./hunterRig";
 import { sampleYautjaFaceV267 } from "./facialPerformanceV267";
 import { reserveArtNativeFrameStyleV1 } from "./reserveArtFrameV1";
-import type { SaveGame, WeaponId } from "./types";
-import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from "./systems/planetInsertion";
+import type { SaveGame } from "./types";
+import type { ExpeditionMemberId } from "./systems/planetInsertion";
+import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
+import ReserveHuntEquipmentManifestV1 from "./ReserveHuntEquipmentManifestV1";
 import { mobilitySourceArt } from "./systems/mobility/sourceArt";
 import companions from "./data/companionCatalogueV56.json";
 import { COMPANION_PILOT_ART } from "./companionPilotArt";
@@ -85,17 +87,18 @@ function ActorBody({ event, field, save, reducedMotion, speed }: { event: Event;
   const age = field.tick - event.landTick;
   const verticalVelocity = Math.max(0, (reserveHuntDeploymentHeightV1(event, field.tick - 1) - event.height) * 30);
   if (event.kind === "player") {
-    const standard = field.draft.equipment === "standard";
-    const weaponIds: readonly WeaponId[] = standard ? field.loadout.weaponIds : field.draft.equipment === "blades" ? ["wristblades"] : [];
+    const worn = reserveHuntPlayerPresentationV1(field, save), kit = reserveHuntEquipmentReadoutV1(field, worn.appearance);
+    const { standard, weaponIds, gearIds, maskWorn } = kit;
     const landing = !airborne && age < 36 && !reducedMotion;
-    return <HunterRigPreview appearance={save.appearance} armorId={field.loadout.armorId} weaponIds={weaponIds}
-      gearIds={standard ? field.loadout.gearIds : []} size={132} facing={field.player.facing}
-      showArmor={standard} showGauntlet={standard} maskWorn={standard && save.appearance.biomaskId !== null}
-      label={`${save.profile.hunterName} · ${standard ? "équipement personnel" : field.draft.equipment === "blades" ? "lames seules" : "sans armes, armure ni appareils"}`}
+    return <HunterRigPreview appearance={worn.appearance} armorId={field.loadout.armorId} weaponIds={weaponIds}
+      gearIds={gearIds} size={132} facing={field.player.facing}
+      showArmor={standard} showGauntlet={standard} maskWorn={maskWorn}
+      label={`${worn.name} · ${standard ? "équipement personnel" : field.draft.equipment === "blades" ? "lames seules" : "sans armes, armure ni appareils"}`}
+      gauntletVariantId={worn.gauntletVariantId} heavyWearV146={standard ? worn.heavyWear : undefined}
       pose={airborne ? "fall" : "idle"} phase={reducedMotion || landing ? 0 : field.tick / 18} speed={0}
       verticalVelocity={verticalVelocity} bladesExtended={false} aiming={false}
       gauntletOpen={standard && landing && age >= 15 && age < 28}
-      facePerformance={sampleYautjaFaceV267({ morph: save.appearance.bodyMorphId, now: field.tick / 30, reduceMotion: reducedMotion })}
+      facePerformance={sampleYautjaFaceV267({ morph: worn.appearance.bodyMorphId, now: field.tick / 30, reduceMotion: reducedMotion })}
       rigFrame={landing ? reserveDeploymentLandingFrameV1(age, field.player.facing, standard) : undefined}
       rigFrameSource={landing ? "locomotion" : undefined} />;
   }
@@ -110,7 +113,7 @@ function ActorBody({ event, field, save, reducedMotion, speed }: { event: Event;
     const actor = field.supports.find(item => item.id === event.id);
     if (!actor) return null;
     if (actor.kind === "acolyte") {
-      const loadout = expeditionMemberLoadout(actor.id as ExpeditionMemberId), appearance = expeditionMemberAppearance(actor.id as ExpeditionMemberId);
+      const { loadout, appearance } = reserveHuntAcolytePresentationV1(field, actor.id as ExpeditionMemberId);
       const landing = !airborne && age < 26 && speed <= 1 && !reducedMotion;
       return <HunterRigPreview appearance={appearance} armorId={loadout.armorId}
         weaponIds={loadout.weaponIds} gearIds={loadout.gearIds} size={122} facing={actor.facing}
@@ -165,6 +168,7 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
   const scene = reserveHuntSceneV2(field.worldId, readout.focusSceneId);
   if (!readout.enabled || !readout.active || !scene || !field.hybrid) return null;
   const bounds = reserveSceneBoundsV2(scene), tick = field.tick;
+  const worn = reserveHuntPlayerPresentationV1(field, save);
   const actors = readout.events.map(event => {
     const prey = event.kind === "prey" ? field.prey.find(actor => actor.id === event.id) : undefined;
     const support = event.kind === "support" ? field.supports.find(actor => actor.id === event.id) : undefined;
@@ -202,7 +206,7 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
     transform: `translate(${-camera.x * camera.scale + shake}px,${-camera.y * camera.scale}px) scale(${camera.scale})` };
   const currentStage = STAGES.indexOf(readout.stage as typeof STAGES[number]);
   const active = released.find(actor => actor.event.kind === "player") ?? released.find(actor => actor.event.phase !== "ready") ?? released[0];
-  const visibleName = active?.event.kind === "player" ? save.profile.hunterName : active?.event.name;
+  const visibleName = active?.event.kind === "player" ? worn.name : active?.event.name;
   const remaining = Math.max(0, Math.ceil((readout.readyTick - tick) / 30));
   const freefall = actors.some(actor => !actor.hidden && actor.event.phase === "freefall");
   return <div className={styles.sequence} role="region" aria-label="Déploiement aérien de la Réserve" data-reserve-deployment-v1
@@ -220,7 +224,7 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
       {actors.map(({ event, point, landing, sceneId, hidden, visualHeight }) => {
         const age = tick - event.landTick, airborne = event.height > 0;
         const sway = airborne && !reducedMotion ? Math.sin((tick - event.releaseTick) / 15) * (event.phase === "braking" ? 2.2 : 4) : 0;
-        const name = event.kind === "player" ? save.profile.hunterName : event.name;
+        const name = event.kind === "player" ? worn.name : event.name;
         return <div key={event.id} className={styles.actor} hidden={hidden} data-deployment-actor={event.id} data-deployment-kind={event.kind}
           data-deployment-phase={event.phase} data-deployment-actor-scene={sceneId} data-deployment-height={event.height}
           data-deployment-visual-height={visualHeight} data-deployment-actor-x={point.x} data-deployment-actor-y={point.y}
@@ -244,6 +248,7 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
       <ol aria-label="Étapes du déploiement">{STAGES.map((stage, index) => <li key={stage} aria-current={index === currentStage ? "step" : undefined}
         data-complete={index < currentStage}><i />{STAGE_NAMES[index]}</li>)}</ol>
     </header>
+    <div className={styles.packManifest}><ReserveHuntEquipmentManifestV1 field={field} appearance={worn.appearance} compact /></div>
     <div className={styles.readout}>
       <div role="status" aria-live="polite"><span>{visibleName ?? "Manifeste confirmé"}</span><strong>{active ? PHASE_NAMES[active.event.phase] : "Ouverture du sas"}</strong>
         <small>{readout.stage === "head-start" ? "Les proies prennent l’avance choisie." : readout.stage === "cargo" ? "Le paquetage préparé rejoint le point d’insertion." : readout.stage === "ready" ? "Reprise d’appui · préparation du chasseur." : "La chasse commence après la réception du groupe."}</small></div>

@@ -19,6 +19,7 @@ on:
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
+      - 'app/game/useReserveHuntDeploymentAudioV1.ts'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -92,6 +93,9 @@ on:
       - 'tests/browser/reserve-capture-v2.fixture.tsx'
       - 'scripts/qa-reserve-capture-browser-v2.mjs'
       - 'scripts/qa-reserve-capture-worker-v2.mjs'
+      - 'scripts/qa-reserve-presentation-worker-v3.mjs'
+      - 'scripts/qa-reserve-presentation-browser-v3.mjs'
+      - 'tests/browser/reserve-presentation-v3.fixture.tsx'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -169,6 +173,7 @@ on:
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
+      - 'app/game/useReserveHuntDeploymentAudioV1.ts'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -242,6 +247,9 @@ on:
       - 'tests/browser/reserve-capture-v2.fixture.tsx'
       - 'scripts/qa-reserve-capture-browser-v2.mjs'
       - 'scripts/qa-reserve-capture-worker-v2.mjs'
+      - 'scripts/qa-reserve-presentation-worker-v3.mjs'
+      - 'scripts/qa-reserve-presentation-browser-v3.mjs'
+      - 'tests/browser/reserve-presentation-v3.fixture.tsx'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -599,6 +607,9 @@ jobs:
             tests/reserve-hunt-intake-v2.test.mjs \
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-hunt-presentation-v1.test.mjs \
+            tests/reserve-hunt-deployment-audio-v1.test.mjs \
+            tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
             tests/reserve-capture-intake-v2.test.mjs \
             tests/reserve-capture-expedition-v2.test.mjs \
@@ -687,6 +698,14 @@ jobs:
             app/game/ReserveCaptureExpeditionPanelV2.tsx \
             app/game/ReserveCaptureExpeditionRunV2.tsx \
             app/game/ReserveHuntDeploymentSceneV1.tsx \
+            app/game/ReserveHuntEquipmentManifestV1.tsx \
+            app/game/useReserveHuntDeploymentAudioV1.ts \
+            app/game/systems/reserveHuntPresentationV1.ts \
+            app/game/systems/reserveHuntDeploymentAudioV1.ts \
+            app/game/systems/reserveCaptureAvailabilityV3.ts \
+            scripts/qa-reserve-presentation-worker-v3.mjs \
+            scripts/qa-reserve-presentation-browser-v3.mjs \
+            tests/browser/reserve-presentation-v3.fixture.tsx \
             app/game/reserveArtFrameV1.ts \
             tests/game-client-reserve-capture-v2.test.mjs \
             tests/helpers/reserve-capture-runtime-v2.mjs \
@@ -715,6 +734,9 @@ jobs:
             tests/reserve-hunt-intake-v2.test.mjs \
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-hunt-presentation-v1.test.mjs \
+            tests/reserve-hunt-deployment-audio-v1.test.mjs \
+            tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
             tests/reserve-capture-intake-v2.test.mjs \
             tests/reserve-capture-expedition-v2.test.mjs \
@@ -797,6 +819,12 @@ jobs:
         env:
           RESERVE_CAPTURE_QA_OUTPUT: outputs/reserve-capture-v2
         run: node scripts/qa-reserve-capture-browser-v2.mjs 2>&1 | tee outputs/reserve-hunt-tactics/capture-v2-browser.log
+      - name: Exercise capture filters, frozen loadouts and synchronized deployment audio
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_PRESENTATION_QA_OUTPUT: outputs/reserve-presentation-v3
+        run: node scripts/qa-reserve-presentation-browser-v3.mjs 2>&1 | tee outputs/reserve-hunt-tactics/presentation-v3-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -809,5 +837,6 @@ jobs:
             outputs/reserve-hunt-habitat-v4/
             outputs/reserve-hunt-intake-v1/
             outputs/reserve-capture-v2/
+            outputs/reserve-presentation-v3/
           retention-days: 14
           if-no-files-found: warn
