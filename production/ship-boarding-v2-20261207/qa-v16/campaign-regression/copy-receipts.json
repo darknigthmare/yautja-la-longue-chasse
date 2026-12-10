@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "file": "08-fatal-campaign-result-after-reload.png",
+      "bytes": 29148,
+      "sha256": "e6f8774f4d6224d319c66e9485327fbd0af99ee2343a8f3e3b3b2876140713c5"
+    },
+    {
+      "file": "07-native-death-campaign-write-refused.png",
+      "bytes": 109568,
+      "sha256": "058ba0912e5f8ac80334b3b7a53ca1c49e7d41f68ca6b2cf2c44a2db35f9cabf"
+    },
+    {
+      "file": "06-stale-first-page-cannot-overwrite-return.png",
+      "bytes": 102384,
+      "sha256": "8b229a7fe34186549c33397ca296e012f5d88d35b647948dcbb40ebe5194ad93"
+    },
+    {
+      "file": "05-second-page-confirms-complete-return.png",
+      "bytes": 33188,
+      "sha256": "dc884633ccd93dece80292357f1215da19b168d470cfbabd246d048427622f4f"
+    },
+    {
+      "file": "diagnostic-before-native-release-race.png",
+      "bytes": 147586,
+      "sha256": "260da9e23618706c25a5dc5f4fb6a0162dfc8a5b64a7bd9e50b8823543ef6e41"
+    },
+    {
+      "file": "04-successful-campaign-after-reload.png",
+      "bytes": 29451,
+      "sha256": "aa93a5cf5d404d74e8c6ca8591b9ef30c0c79eb897265b8b3eab1b5e6a65754a"
+    },
+    {
+      "file": "03-return-confirmed-after-read-recovery.png",
+      "bytes": 155016,
+      "sha256": "94eb55c91c0c50659a1562ca865328b7d0ad5d1277a4e5f05f680c17bf435995"
+    },
+    {
+      "file": "02-campaign-result-write-refused.png",
+      "bytes": 102384,
+      "sha256": "8b229a7fe34186549c33397ca296e012f5d88d35b647948dcbb40ebe5194ad93"
+    },
+    {
+      "file": "01-native-return-passengers-embarked.png",
+      "bytes": 193896,
+      "sha256": "867178e700addf750c796423d7b292d2e4ac6abe4c2d176f5f7acacb6bec1309"
+    },
+    {
+      "file": "diagnostic-before-native-release-success.png",
+      "bytes": 149210,
+      "sha256": "4411a8f066d15f5efa9a0afa129e71e5cbd17ecaf0839b43e7d5fa176ca903f9"
+    },
+    {
+      "file": "result.json",
+      "bytes": 15677,
+      "sha256": "28cdd945aa3217d552e58d210ea2fe3b8236863530c1f143b6262911c6762b58"
+    },
+    {
+      "file": "v16-source-supplement.json",
+      "bytes": 4462,
+      "sha256": "8629dd7c96a66337e22c4a9ec76ca246f5da1431adad41c975fcf28fcba440c4"
+    },
+    {
+      "file": "run.log",
+      "bytes": 750,
+      "sha256": "9b0bf7b0c56fad4072ae1e55af85f171f11a01d26ac742001ccd44588bd4696f"
+    }
+  ],
+  "allCopiesByteIdentical": true,
+  "additionalV16SourceHashesVerifiedAfterRun": true
+}

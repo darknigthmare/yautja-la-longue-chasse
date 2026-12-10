@@ -1,0 +1,229 @@
+{
+  "schema": "yautja.homeworld-v241.source-tree-comparison.20261204.v1",
+  "sourceCommit": "375c8ae621231ec6de12f810e41655ec849e283c",
+  "targetCommit": "8b944fe2279e57c050df19138501dbbfb99a8b87",
+  "sourceTreeEntries": 37676,
+  "targetTreeEntries": 39700,
+  "targetBlobEntries": 39696,
+  "newArtImages": 29,
+  "allImagesAbsentByPathAndBlob": true,
+  "images": [
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/ancient-door.webp",
+      "sourceGitBlobSha": "9cd639eb19b7aa8f66a14e52f692b31c07022931",
+      "bytes": 154760,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/basalt-plinth.webp",
+      "sourceGitBlobSha": "2e063effed07d2024732210dfd63ff9b42e5b3b9",
+      "bytes": 151368,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/brazier.webp",
+      "sourceGitBlobSha": "c9a8c092fee7ab4f24206ceb307412cc7c85c500",
+      "bytes": 100142,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/cavern-corner.webp",
+      "sourceGitBlobSha": "3169c913fa6f3f3762f1f08f89f6fb4ba72a451a",
+      "bytes": 126760,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/cavern-floor.webp",
+      "sourceGitBlobSha": "de971d8517106931069173b46a10f810f1485739",
+      "bytes": 89186,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/cavern-wall.webp",
+      "sourceGitBlobSha": "af2a094e7d98587e4a900ccaa134e2a43cfa873c",
+      "bytes": 110644,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/cistern.webp",
+      "sourceGitBlobSha": "7b3d0f4f90c1cf6729b989c84dd90b59e867b7ac",
+      "bytes": 131458,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/crystal-cluster.webp",
+      "sourceGitBlobSha": "d2cad38c59225f9ad26b8013b2a641c1fa436f7d",
+      "bytes": 90288,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/entrance-left.webp",
+      "sourceGitBlobSha": "cd1675984613f58a4a87c9d450de829e3028c241",
+      "bytes": 85230,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/entrance-lintel.webp",
+      "sourceGitBlobSha": "05299e555c2f69e4c9de3df5b8854b32aa529a2c",
+      "bytes": 63524,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/entrance-right.webp",
+      "sourceGitBlobSha": "33e3b2e73a9ec38e773efc2184cdef267df2c71a",
+      "bytes": 92224,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/gate-left.webp",
+      "sourceGitBlobSha": "ec55c61e3e50cf07571b463264ff3c18c79e686d",
+      "bytes": 71756,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/gate-lintel.webp",
+      "sourceGitBlobSha": "21639b00f620e3755e503be109709dcdc21b89c8",
+      "bytes": 63936,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/gate-right.webp",
+      "sourceGitBlobSha": "baccf75f5951aa023e314b6826c2382171268977",
+      "bytes": 73714,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/memory-stele.webp",
+      "sourceGitBlobSha": "b1b7d8830bb64e095dabe13df2346506daf026e6",
+      "bytes": 103754,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/rear-wall.webp",
+      "sourceGitBlobSha": "5a325e0b15993822588b37449c2862c4f2830262",
+      "bytes": 147966,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/roof-canopy.webp",
+      "sourceGitBlobSha": "925f973511a357221254967c45f57667a03f199a",
+      "bytes": 88180,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/side-wall.webp",
+      "sourceGitBlobSha": "7a8eb1ae7ab63d93cb7ed365120b9a95744d6e77",
+      "bytes": 67640,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/stalagmites.webp",
+      "sourceGitBlobSha": "07e900df22dcd7a399d3c0834512c29291d23cb7",
+      "bytes": 81336,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/stone-bridge.webp",
+      "sourceGitBlobSha": "7c34f1602ef5fe11bc6142eb6d1bd2b6782bf337",
+      "bytes": 53860,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/stone-stair.webp",
+      "sourceGitBlobSha": "49e1cdf3aca0c1c9be7d1d26d6a510924902d78e",
+      "bytes": 139344,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/thermal-vent.webp",
+      "sourceGitBlobSha": "f98fe57d8ea00b3da261225d77881e4b1bc19fd2",
+      "bytes": 105052,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/watchtower.webp",
+      "sourceGitBlobSha": "908f7e191aa0c85b5a3f51f28028fcb724a8e6ec",
+      "bytes": 88392,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "public/game/homeworld/instances-v241/workbench.webp",
+      "sourceGitBlobSha": "0c606b75731fa2057ccb393197074ad8e341cca1",
+      "bytes": 105080,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-instances-v241/cave-components.png",
+      "sourceGitBlobSha": "51583bae263c5adad3d76122386bca7c84c65381",
+      "bytes": 1927997,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-instances-v241/clan-components.png",
+      "sourceGitBlobSha": "7646fc480193c4564687367acd9777738e1005a6",
+      "bytes": 1859848,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-instances-v241/assemblies/capitale-clan-et-services.png",
+      "sourceGitBlobSha": "176e563ef0a6692f7dcc9ba1a269c387f82acb0f",
+      "bytes": 1309335,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-instances-v241/assemblies/clan-citernes.png",
+      "sourceGitBlobSha": "37c6ae3b814913eb9ff9dba2c304bc397b3f5557",
+      "bytes": 1421906,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    },
+    {
+      "sourcePath": "art-source/homeworld-instances-v241/assemblies/grotte-couronne-froide.png",
+      "sourceGitBlobSha": "edf529705e7fbc1fb5a52c3b88ab9bd22f395c40",
+      "bytes": 1232719,
+      "targetPathExists": false,
+      "targetBlobPaths": []
+    }
+  ],
+  "styleReferences": [
+    {
+      "path": "public/game/homeworld/traversal-v232/first-city-ruins-waystation.png",
+      "sourceGitBlobSha": "f0f50a82b81ed2b766960ca0d484a63e8b162be4",
+      "targetGitBlobSha": null,
+      "sourceBlobTargetPaths": []
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/ancient-hunt-obelisk.png",
+      "sourceGitBlobSha": "904ad27666463b984032ee6cd16e3022e787a832",
+      "targetGitBlobSha": null,
+      "sourceBlobTargetPaths": []
+    }
+  ]
+}

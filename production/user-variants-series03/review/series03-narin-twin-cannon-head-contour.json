@@ -1,0 +1,66 @@
+{
+  "bodyHeadPolygon": [
+    [
+      0.36,
+      0
+    ],
+    [
+      0.65,
+      0
+    ],
+    [
+      0.65,
+      0.14
+    ],
+    [
+      0.615,
+      0.164
+    ],
+    [
+      0.617,
+      0.215
+    ],
+    [
+      0.596,
+      0.264
+    ],
+    [
+      0.57,
+      0.268
+    ],
+    [
+      0.562,
+      0.239
+    ],
+    [
+      0.516,
+      0.244
+    ],
+    [
+      0.47,
+      0.236
+    ],
+    [
+      0.447,
+      0.268
+    ],
+    [
+      0.42,
+      0.265
+    ],
+    [
+      0.407,
+      0.218
+    ],
+    [
+      0.41,
+      0.17
+    ],
+    [
+      0.38,
+      0.145
+    ]
+  ],
+  "coordinateSpace": "normalized-body-source",
+  "notes": "Candidate contour around natural skull, horns and mandibles; omit trapezius and shoulder pixels. To inspect after optional polygon support."
+}

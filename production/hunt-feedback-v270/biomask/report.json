@@ -1,0 +1,16 @@
+{
+  "scope": "Production voice-bank component + native field reducer in an isolated fixture; no full campaign run.",
+  "checks": [
+    "Rejected save starts no playback, waveform, memory or success state.",
+    "Accepted native radio A order plays its real MP3 and produces a PCM-derived trace.",
+    "Game pause and simulated visibilitychange stop playback/progress; explicit resume finishes analysis then confirms saved memory.",
+    "Replaying and seeking finish as restitution, never as a new capture.",
+    "Reload restores the recorded phrase without replaying capture feedback.",
+    "Radio B captures the two real phrases sequentially before the final memory acknowledgement.",
+    "390 px reduced-motion view has no sweep/overflow; muted playback and interruption preserve the confirmed memory.",
+    "Missing media keeps an empty trace and explicit transcript fallback; confirmed gameplay memory survives."
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "passed": true
+}

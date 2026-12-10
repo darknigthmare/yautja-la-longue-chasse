@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "weapons": [
+    {
+      "id": "armored-lost-sword-neca",
+      "label": "Armored Lost — épée (NECA Ultimate)",
+      "family": "sword",
+      "character": "Armored Lost",
+      "binding": "sword",
+      "source": "production/modular-weapons-20261207/generated/armored-lost-sword-neca.png",
+      "referenceIds": [
+        "neca-armored-lost-51585",
+        "neca-armored-lost-sword-layout"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-armored-lost-predator/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515851.jpg"
+      ],
+      "pivot": {
+        "x": 250,
+        "y": 375
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 170,
+        "rotationDegrees": -70,
+        "status": "working-placement"
+      },
+      "sourceView": "reference-derived-side-profile",
+      "hiddenSurfaceStatus": "opposite-face-and-hidden-tang-not-documented",
+      "note": "Épée NECA Ultimate Armored Lost 2020, reconstruite en profil depuis la photo finale 515851. Trois découpes à la même échelle native : poignée/pommeau, garde, lame entière. Tous les joints restent fixes : aucune rétraction, émission d’énergie ou lame amovible n’est démontrée par la référence. Les légères franges rouges du master sont conservées pour la reconstruction exacte. Les détails fins et proportions canoniques ne sont pas certifiés 1:1; la vue opposée reste inconnue.",
+      "parts": [
+        {
+          "id": "grip",
+          "label": "Poignée bleue et pommeau",
+          "pivot": {
+            "x": 250,
+            "y": 375
+          },
+          "region": {
+            "type": "remainder"
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "grip",
+          "z": 0
+        },
+        {
+          "id": "guard",
+          "label": "Garde bleue",
+          "parentId": "grip",
+          "pivot": {
+            "x": 477,
+            "y": 371
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                392,
+                280
+              ],
+              [
+                505,
+                280
+              ],
+              [
+                505,
+                326
+              ],
+              [
+                508,
+                381
+              ],
+              [
+                515,
+                424
+              ],
+              [
+                515,
+                455
+              ],
+              [
+                452,
+                455
+              ],
+              [
+                447,
+                408
+              ],
+              [
+                443,
+                367
+              ],
+              [
+                432,
+                338
+              ],
+              [
+                408,
+                326
+              ],
+              [
+                393,
+                316
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "housing",
+          "z": 2
+        },
+        {
+          "id": "blade",
+          "label": "Lame noire à tranchant rouge",
+          "parentId": "guard",
+          "pivot": {
+            "x": 508,
+            "y": 373
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                505,
+                0
+              ],
+              [
+                2172,
+                0
+              ],
+              [
+                2172,
+                724
+              ],
+              [
+                515,
+                724
+              ],
+              [
+                515,
+                424
+              ],
+              [
+                508,
+                381
+              ],
+              [
+                505,
+                326
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "blade",
+          "z": 1
+        }
+      ]
+    },
+    {
+      "id": "scout-long-range-blaster-neca",
+      "label": "Scout — fusil longue portée (NECA Ultimate)",
+      "family": "rifle",
+      "character": "Scout",
+      "binding": "rifle",
+      "source": "production/modular-weapons-20261207/generated/scout-long-range-blaster-neca.png",
+      "referenceIds": [
+        "neca-scout-51587",
+        "neca-scout-long-range-layout",
+        "neca-scout-handheld-pose"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-scout-predator/",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515871.jpg",
+        "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158711.jpg"
+      ],
+      "pivot": {
+        "x": 470,
+        "y": 394
+      },
+      "muzzle": {
+        "x": 2134,
+        "y": 274
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 175,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sourceView": "reference-derived-side-profile-extended",
+      "hiddenSurfaceStatus": "opposite-face-folded-backpack-and-far-side-underprojection-not-reconstructed",
+      "note": "Fusil longue portée NECA Ultimate Scout 2020, état déployé. Cinq pièces natives : corps avec prise, crosse arrière, canon, embout et projection inférieure visible. Tous les joints restent fixes. La fiche documente aussi un accessoire replié porté en sac dorsal; sa cinématique et ses surfaces cachées ne sont pas inventées ici. La vue officielle 5158711 montre deux éléments inférieurs en profondeur, superposés dans le profil principal : ce master ne compte qu’une projection visible, jamais un chargeur amovible ni une paire complète. Type de munition et alimentation non établis; le binding rifle exprime le comportement du jeu, pas une preuve de projectile cinétique. Échelle commune préservée; fidélité canonique 1:1 non certifiée.",
+      "parts": [
+        {
+          "id": "body",
+          "label": "Corps et prise principale",
+          "pivot": {
+            "x": 470,
+            "y": 394
+          },
+          "region": {
+            "type": "remainder"
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "grip",
+          "z": 0
+        },
+        {
+          "id": "stock",
+          "label": "Crosse arrière et raccord visible",
+          "parentId": "body",
+          "pivot": {
+            "x": 272,
+            "y": 376
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                259,
+                0
+              ],
+              [
+                259,
+                288
+              ],
+              [
+                249,
+                305
+              ],
+              [
+                267,
+                328
+              ],
+              [
+                305,
+                341
+              ],
+              [
+                311,
+                358
+              ],
+              [
+                311,
+                393
+              ],
+              [
+                301,
+                409
+              ],
+              [
+                285,
+                419
+              ],
+              [
+                0,
+                724
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "support",
+          "z": 1
+        },
+        {
+          "id": "barrel",
+          "label": "Canon long visible",
+          "parentId": "body",
+          "pivot": {
+            "x": 1558,
+            "y": 278
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                1555,
+                0
+              ],
+              [
+                1938,
+                0
+              ],
+              [
+                1938,
+                724
+              ],
+              [
+                1555,
+                724
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "body",
+          "z": 1
+        },
+        {
+          "id": "muzzle",
+          "label": "Embout et ailette terminale",
+          "parentId": "barrel",
+          "pivot": {
+            "x": 1995,
+            "y": 256
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                1938,
+                0
+              ],
+              [
+                2172,
+                0
+              ],
+              [
+                2172,
+                724
+              ],
+              [
+                1938,
+                724
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "muzzle",
+          "z": 2
+        },
+        {
+          "id": "underprojection",
+          "label": "Projection inférieure visible",
+          "parentId": "body",
+          "pivot": {
+            "x": 1077,
+            "y": 402
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                1048,
+                401
+              ],
+              [
+                1107,
+                397
+              ],
+              [
+                1118,
+                420
+              ],
+              [
+                1118,
+                724
+              ],
+              [
+                1038,
+                724
+              ],
+              [
+                1038,
+                420
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "support",
+          "z": 1
+        }
+      ]
+    },
+    {
+      "id": "blade-fighter-wing-gun-a-neca",
+      "label": "Blade Fighter — arme d’aile A (NECA, profil 4,5 pouces du jouet)",
+      "family": "rifle",
+      "character": "Blade Fighter",
+      "binding": "rifle",
+      "source": "production/modular-weapons-20261207/generated/blade-fighter-wing-gun-a-neca.png",
+      "referenceIds": [
+        "neca-bladefighter",
+        "neca-bladefighter-wing-gun-a-profile-s"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+        "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg"
+      ],
+      "pivot": {
+        "x": 1690,
+        "y": 466
+      },
+      "muzzle": {
+        "x": 180,
+        "y": 341
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 135,
+        "rotationDegrees": 0,
+        "flipX": true,
+        "status": "working-placement"
+      },
+      "sourceView": "reference-derived-side-profile-S-left-facing",
+      "hiddenSurfaceStatus": "opposite-face-vehicle-attachment-and-bore-not-established",
+      "note": "V2 reconstruite depuis le seul profil S de l’arme d’aile 4,5 pouces sur le plan NECA du Blade Fighter; A est un nom de production, pas une affectation gauche/droite. Le master reste dirigé vers la gauche comme le dessin; flipX au rendu uniquement. Quatre pièces fixes issues des mêmes pixels : corps et boucle de prise, fût strié, tête avant, tige et extrémité arrière. La V1 mélangée aux vues de dessus est rejetée. Le fabricant confirme que les armes d’aile sont amovibles et utilisables en main; aucun chargeur, recul mécanique ou articulation interne n’est démontré. Le point muzzle est un repère de tir du jeu sur l’avant axial visible, sans alésage canonique identifiable. Le dessin ne fait qu’environ cent pixels de large dans cette source : rapports fins, nombre exact des rainures, finition et face opposée restent à valider. Les trois cavités noires de la boucle ne sont pas déclarées ajours transparents. La dimension 4,5 pouces concerne le jouet, pas la taille fictive. Variante B distincte non incluse.",
+      "parts": [
+        {
+          "id": "body-grip",
+          "label": "Corps central et boucle de prise",
+          "pivot": {
+            "x": 1690,
+            "y": 466
+          },
+          "region": {
+            "type": "remainder"
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "grip",
+          "z": 0
+        },
+        {
+          "id": "barrel",
+          "label": "Fût strié avant",
+          "parentId": "body-grip",
+          "pivot": {
+            "x": 392,
+            "y": 334
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                389,
+                260
+              ],
+              [
+                966,
+                260
+              ],
+              [
+                966,
+                294
+              ],
+              [
+                980,
+                312
+              ],
+              [
+                995,
+                333
+              ],
+              [
+                1013,
+                359
+              ],
+              [
+                1030,
+                383
+              ],
+              [
+                1046,
+                407
+              ],
+              [
+                1046,
+                421
+              ],
+              [
+                389,
+                421
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "body",
+          "z": 1
+        },
+        {
+          "id": "front-head",
+          "label": "Tête avant et collerette",
+          "parentId": "barrel",
+          "pivot": {
+            "x": 350,
+            "y": 334
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                389,
+                0
+              ],
+              [
+                389,
+                724
+              ],
+              [
+                0,
+                724
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "muzzle",
+          "z": 2
+        },
+        {
+          "id": "rear-end",
+          "label": "Tige et extrémité arrière",
+          "parentId": "body-grip",
+          "pivot": {
+            "x": 1830,
+            "y": 326
+          },
+          "region": {
+            "type": "polygon",
+            "points": [
+              [
+                1825,
+                0
+              ],
+              [
+                2172,
+                0
+              ],
+              [
+                2172,
+                724
+              ],
+              [
+                1825,
+                724
+              ]
+            ]
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "role": "support",
+          "z": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "baseCommit": "13469367618af6c52c660d9788e2599f584cf56d",
+  "file": "tests/browser/reserve-hunt-v2.fixture.tsx",
+  "fileGitSha": "4da3cf7a8a2d5fa79174bb0a60d8bfd6ce038c37",
+  "fileSha256": "ea9c5d9d81596501a270858701bc67360fb55a7cbabee2699ba7a248e0e060c3",
+  "observedFailure": {
+    "runId": 48314444167,
+    "jobId": 148339969004,
+    "step": "Exercise preparation, traversal, diving attacks and tactical encounters",
+    "cause": "Capture input was held out of capture reach. The shared interaction could initiate climbing, then stay held while the actor remained perched.",
+    "snapshot": {
+      "scene": "vharuun-confluence",
+      "x": 277,
+      "y": 393,
+      "z": 158,
+      "canopyMode": "perch",
+      "perch": "vharuun-confluence:west:perch",
+      "fieldCaptured": 0
+    }
+  },
+  "baseSuccess": {
+    "commit": "421688b0a9f614d7d25589a84ac86c98ffd0bbea",
+    "runId": 48309121973,
+    "jobId": 148321269750,
+    "browserChecks": [
+      88,
+      31,
+      97
+    ]
+  },
+  "changes": [
+    "Request capture only when reserveHuntCanCaptureV2 permits it.",
+    "Request extraction only when grounded, at z < 1 and within the native extraction radius."
+  ],
+  "preserved": [
+    "Game engine",
+    "Real keyboard driver",
+    "Browser recipe",
+    "All existing assertions"
+  ],
+  "localValidation": {
+    "syntaxEsbuild": "PASS",
+    "eslintExitCode": 0,
+    "diffCheck": "PASS"
+  },
+  "limits": [
+    "No local A/B browser reproduction.",
+    "The preceding recipe, driver and engine sources were identical in the passing base and failing PR; a gameplay regression caused by V275 was not demonstrated.",
+    "Full browser validation of the corrected pilot is left to CI because critical Vharuun art is not materialized locally."
+  ]
+}

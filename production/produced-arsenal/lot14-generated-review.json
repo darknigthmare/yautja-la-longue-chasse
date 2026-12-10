@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "project": "Yautja — La Longue Chasse",
+  "reviewer": "arsenal_lot14; root cross-review completed",
+  "branchAtStart": "feat/customisation-arsenal-lot08",
+  "headAtStart": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+  "productionComplete": true,
+  "summary": {
+    "attempted": 2,
+    "generated": 2,
+    "retainedStudies": 2,
+    "rejected": 0,
+    "moderationBlocked": 0,
+    "newCompleteWeapons": 2,
+    "newDetachableWeaponModels": 0
+  },
+  "duplicateCheck": {
+    "head": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+    "sourcePath": "app/game/data/producedArsenal.json",
+    "targetIdsAbsent": {
+      "bad-blood-deluxe-sword-neca": true,
+      "bad-blood-ultimate-spear-neca": true
+    }
+  },
+  "images": [
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "nativePath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-b38778fa-13be-4a22-8293-b2c0a8813e5d.png",
+      "dimensions": [
+        724,
+        2172
+      ],
+      "mode": "RGBA",
+      "bytes": 693703,
+      "sha256": "edb0dcda7910b086415b8a6845e2b980a95d2fe6f9be978ccf5ea240b7c04c6f",
+      "gitBlobSha": "d4ab4e0e95825452d3f8c522d6675a1a02c40248",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaZero": 1328466,
+      "alphaPartial": 243450,
+      "alphaOpaque": 612,
+      "bboxAlphaNonzero": [
+        0,
+        0,
+        724,
+        2172
+      ],
+      "bboxAlpha8": [
+        287,
+        35,
+        446,
+        2147
+      ],
+      "bboxAlpha128": [
+        288,
+        37,
+        444,
+        2147
+      ],
+      "borderAlphaMaximum": 1,
+      "noSoftwareImageEdits": true,
+      "targetEntryId": "bad-blood-deluxe-sword-neca",
+      "labelFr": "Bad Blood — épée Deluxe NECA",
+      "assetPath": "public/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "referenceId": "lot14-neca-bad-blood-deluxe-2014-sword",
+      "referenceSource": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-bad-blood-deluxe-7-scale-action-figure",
+      "sourceVersion": "NECA Deluxe 2014; not the revised Ultimate 2018 paint variant",
+      "referenceImages": [
+        {
+          "path": "/tmp/lot14-arsenal/1300-Bad_Blood_01.jpg",
+          "imageUrl": "https://necaonline.com/wp-content/uploads/2014/04/1300-Bad_Blood_01.jpg",
+          "sourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-bad-blood-deluxe-7-scale-action-figure",
+          "publisher": "NECA",
+          "sourceKind": "manufacturer-primary-product-photo",
+          "sha256": "c81956dce5153d3b0c61273c96670739c26b9d63eae2e970e2bd5b4e268669fd",
+          "inspectedBeforeGeneration": true,
+          "transformation": "none"
+        }
+      ],
+      "candidateCalibration": {
+        "coordinateSpace": "native-pixels",
+        "pivot": {
+          "x": 361,
+          "y": 490
+        },
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 150,
+        "rotationDegrees": -90,
+        "anchor": "hand-grip",
+        "status": "working-placement"
+      },
+      "continuity": "licensed-figure",
+      "view": "source-visible-side-point-down",
+      "state": "default",
+      "prompt": "Use case: background-extraction. Asset type: one native transparent game equipment sprite for Yautja La Longue Chasse. Image 1 is the official NECA product photograph. Isolate and faithfully reproduce ONLY the separate Bad Blood sword on the far RIGHT of that photograph; ignore every character and every other accessory. Keep that sword's exact visible side and downward orientation: off-white flared bone-like pommel at the top, brown segmented wrapped grip, long rectangular dark grey textured ricasso below the grip, narrow long grey blade with the original irregular red painted markings, and the asymmetrically hooked, notched distal cutting edge at the bottom. Preserve the same long slender silhouette, blade-to-grip proportions, the specific two recesses near the curved point, and the irregular grey/red boundary. The red is the existing decoration on this licensed miniature; do not add dripping effects or extra marks. Do not straighten, mirror, redesign, widen, stylize, add a guard, invent runes, add a sheath, or turn the sword into a different weapon. Render the one complete object larger in a tall portrait canvas while keeping its source proportions and neutral realistic game-asset material treatment. Leave generous transparent margins around all extremities and preserve every opening with true transparent alpha. No character, hand, trophy, skull, body part, floor, backdrop, shadow plane, extra object, glow, frame, text, logo or watermark. Exactly one isolated connected sword, fully visible. This is a visual study of a fictional game object, not a technical blueprint. Do not claim certified 1:1 fidelity.",
+      "reviewFr": [
+        "La photo NECA Deluxe 2014 montre l’épée entière, isolée à droite. La photo Bad_Blood3.jpg confirme le côté visible et la prise sans être utilisée pour inventer les surfaces cachées.",
+        "La silhouette, le pommeau clair, les segments de poignée, la section rectangulaire et les deux creux proches de la pointe sont conservés. Aucun personnage ni trophée dans la sortie.",
+        "Les taches rouges, le grain du métal, les irrégularités du pommeau et les contours fins sont recomposés. La marge de 25 pixels sous la pointe est courte mais la silhouette opaque reste entière.",
+        "La version est celle de la figurine Deluxe 2014. Elle n’est pas assimilée à la décoration révisée Ultimate 2018 ni déclarée équivalente à une planche du comics.",
+        "Revue root : silhouette et identité conservées ; métal, usure et marques rouges recomposés."
+      ],
+      "copyMatchesNative": true,
+      "reviewVerdict": "retained-study",
+      "fitStatus": "working-placement",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "productionBatch": "LOT14",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "oneGenerationAttempt": true,
+      "generatedStartedUtc": "2026-12-05 06:40:26 UTC",
+      "generatedCompletedUtc": "2026-12-05 06:41:05 UTC",
+      "runtimeRecommendation": {
+        "useAsDefaultCompleteWeapon": true,
+        "binding": {
+          "kind": "weapon",
+          "id": "sword"
+        }
+      }
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "nativePath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-cac9a4b0-b09e-4b78-8663-17eef7b4fc78.png",
+      "dimensions": [
+        724,
+        2172
+      ],
+      "mode": "RGBA",
+      "bytes": 426874,
+      "sha256": "8b6f8b6710eb55f9a636e173fbc6e729a217443501a91623c99887bed44f3e05",
+      "gitBlobSha": "6704cdb5da61b6d8e9cf0012f8646d3dfe2fc44d",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaZero": 1416131,
+      "alphaPartial": 156172,
+      "alphaOpaque": 225,
+      "bboxAlphaNonzero": [
+        27,
+        21,
+        705,
+        2158
+      ],
+      "bboxAlpha8": [
+        275,
+        25,
+        449,
+        2147
+      ],
+      "bboxAlpha128": [
+        276,
+        26,
+        449,
+        2146
+      ],
+      "borderAlphaMaximum": 0,
+      "noSoftwareImageEdits": true,
+      "targetEntryId": "bad-blood-ultimate-spear-neca",
+      "labelFr": "Bad Blood — lance Ultimate NECA",
+      "assetPath": "public/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "referenceId": "lot14-neca-bad-blood-ultimate-2018-spear",
+      "referenceSource": "https://necaonline.com/2018/02/predator-7-scale-action-figures-ultimate-bad-blood-vs-enforcer-2-pack/",
+      "sourceVersion": "NECA Ultimate two-pack 2018; far-left Bad Blood accessory, not Enforcer telescoping spear",
+      "referenceImages": [
+        {
+          "path": "/tmp/lot14-arsenal/Bad-Blood-Enforcer-2-pack.jpg",
+          "imageUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Bad-Blood-Enforcer-2-pack.jpg",
+          "sourceUrl": "https://necaonline.com/2018/02/predator-7-scale-action-figures-ultimate-bad-blood-vs-enforcer-2-pack/",
+          "publisher": "NECA",
+          "sourceKind": "manufacturer-primary-product-photo",
+          "sha256": "de738cfd4333a56718fb443a045c92784f8e5bfa78a01ebef30ecca921575c1f",
+          "inspectedBeforeGeneration": true,
+          "transformation": "none"
+        }
+      ],
+      "candidateCalibration": {
+        "coordinateSpace": "native-pixels",
+        "pivot": {
+          "x": 362,
+          "y": 1270
+        },
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 210,
+        "rotationDegrees": 90,
+        "anchor": "hand-grip",
+        "status": "working-placement"
+      },
+      "continuity": "licensed-figure",
+      "view": "source-visible-side-upright",
+      "state": "default",
+      "prompt": "Use case: background-extraction. Asset type: one native transparent game equipment sprite for Yautja La Longue Chasse. Image 1 is the official NECA Ultimate Bad Blood vs Enforcer packout photograph. Isolate and faithfully reproduce ONLY the entire spear at the extreme FAR LEFT of the image, belonging to Bad Blood. It is the leftmost accessory with a broad pointed grey triangular head and a long brown shaft, NOT the silver double-ended Enforcer combistick on the right. Preserve the exact upright visible side: the broad spearhead with raised irregular ridges and two low flared corner lobes, its short narrow brown neck, the small lateral tapered peg visible on image-left just below the head, the long straight dark brown uneven textured shaft with its observed collars and changes of thickness, and the wrapped blunt lower end. Keep the head-to-shaft length ratio and the simple single-ended construction exactly as the reference. Do not invent extra blades, large teeth, feathers, cords, runes, a second tip, a technological mechanism, ornament, or a symmetric crossguard. Do not borrow parts from any other item in the photograph. Render only this one full spear larger in a tall portrait canvas, with neutral realistic game-asset lighting and the source's restrained grey metal and aged brown surface. Leave generous transparent margins around the pointed top, side peg and lower end. Use true transparent alpha throughout the background. No character, hand, trophy, skull, body part, other accessories, floor, backdrop, shadow plane, aura, frame, text, logo or watermark. Exactly one connected complete spear, entire silhouette visible. This is a visual study of a fictional game object, not a technical blueprint. Do not claim certified 1:1 fidelity.",
+      "reviewFr": [
+        "La photo officielle du pack Ultimate 2018 montre la lance complète de Bad Blood tout à gauche, avec une pointe large unique et une longue hampe brune. Le combistick Enforcer à droite est distinct et n’est pas utilisé.",
+        "La pointe triangulaire, les reliefs, le petit ergot latéral gauche et le bas émoussé sont conservés. Aucune seconde pointe, aucun mécanisme télescopique ni ornement ajouté.",
+        "Le grain de hampe et les variations d’épaisseur sont recomposés ; certaines bagues sont davantage arrondies. La référence de packout est limitée en définition, sans vue orthographique ni revers séparé.",
+        "Le PNG conserve l’orientation observée. La marge basse opaque est de 26 pixels ; toutes les extrémités restent visibles.",
+        "Revue root : silhouette et identité conservées ; relief du bois et nœuds légèrement amplifiés."
+      ],
+      "copyMatchesNative": true,
+      "reviewVerdict": "retained-study",
+      "fitStatus": "working-placement",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "productionBatch": "LOT14",
+      "tool": "image_gen.imagegen",
+      "transparentBackground": true,
+      "oneGenerationAttempt": true,
+      "generatedStartedUtc": "2026-12-05 06:40:26 UTC",
+      "generatedCompletedUtc": "2026-12-05 06:41:05 UTC",
+      "runtimeRecommendation": {
+        "useAsDefaultCompleteWeapon": true,
+        "binding": {
+          "kind": "weapon",
+          "id": "polearm"
+        }
+      }
+    }
+  ],
+  "exclusions": [],
+  "limitsFr": [
+    "Images générées non certifiées 1:1, sans validation artistique humaine.",
+    "Références NECA de deux éditions explicites, sans prétendre reproduire directement les planches du comics.",
+    "Profils de gameplay, équilibres et déblocages existants conservés.",
+    "Aucune transformation logicielle des PNG natifs.",
+    "Les identifiants de référence lot14-neca-* sont déclarés dans ce lot ; ils ne sont pas présentés comme des références historiques V181/V182."
+  ]
+}

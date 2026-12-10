@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "typescript": "5.9.3",
+  "diagnostics": 0,
+  "files": 1182,
+  "roots": [
+    "node_modules/next/types/global.d.ts",
+    "app/game/ModularWeaponInspector.tsx"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "finalized",
+  "date": "2026-12-08",
+  "weaponsAlreadyExisting": 2,
+  "additionalKits": 2,
+  "additionalParts": 9,
+  "joints": "all-fixed",
+  "files": {
+    "weapon-specs.json": "555498c59a53d539fec0bdff0be02d01b5b1f8e1bddb58c4f29221631f78e115",
+    "existing-catalogue.json": "6e4f4caddb477373eb5d1fed331b9aba8879a9460c13489cd02f5cbd17e41752",
+    "native-geometry-review.json": "09137dd2f8f6eae8076626121ebb2aa6fede6324b6104129f46205f97827aba9",
+    "native-review.md": "07896b0b08b9bf702da0a09fc97758abd150a0c03794ee2263c92416517526cf"
+  }
+}

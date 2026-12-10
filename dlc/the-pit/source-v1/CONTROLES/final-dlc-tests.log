@@ -1,0 +1,98 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> yautja-la-longue-chasse@1.0.0 pit:dlc:test
+> node --test tests/pit-dlc-*.test.mjs
+
+✔ DLC directory sits beside the executable in a release and in the project during development (1.18076ms)
+✔ missing DLC folders stay unavailable without creating folders or exposing absolute paths (14.806698ms)
+✔ one valid pack unlocks only its known ID and ignores unrelated directories and ZIP files (83.885887ms)
+✔ status and approved assets support GET and HEAD with no-store, type and content lengths (84.916389ms)
+✔ DLC requests are handled before renderer fallback and only allow registered asset names (37.037388ms)
+✔ encoded traversal, double decoding, malformed escapes, Windows paths and foreign origins cannot reach DLC bytes (11.93198ms)
+✔ one broken manifest cannot stop validation of another installed pack (31.778859ms)
+▶ a trusted manifest still requires valid JSON, identity, stage IDs, unique safe files and matching version
+  ✔ invalid manifest 0 (13.123919ms)
+  ✔ invalid manifest 1 (10.850898ms)
+  ✔ invalid manifest 2 (15.070935ms)
+  ✔ invalid manifest 3 (13.73675ms)
+  ✔ invalid manifest 4 (18.495292ms)
+  ✔ invalid manifest 5 (27.477135ms)
+  ✔ invalid manifest 6 (12.376502ms)
+  ✔ invalid manifest 7 (13.378721ms)
+  ✔ invalid manifest 8 (7.646649ms)
+  ✔ invalid manifest 9 (9.902998ms)
+  ✔ invalid manifest 10 (11.033373ms)
+  ✔ invalid manifest 11 (20.737931ms)
+  ✔ invalid manifest 12 (11.899844ms)
+✔ a trusted manifest still requires valid JSON, identity, stage IDs, unique safe files and matching version (188.8281ms)
+✔ every required asset is hashed; same-size corruption is detected even with original mtime (34.574098ms)
+✔ missing assets, missing manifest, pack removal and exact reinstallation are reevaluated without restarting (43.178909ms)
+✔ replacing an asset after status refresh cannot serve unverified response bytes (36.530044ms)
+▶ symlinks at asset, parent folder, pack, root and root ancestor levels are rejected
+  ✔ asset (26.656983ms)
+  ✔ assets (34.017054ms)
+  ✔ pack (28.72642ms)
+  ✔ root (18.847766ms)
+  ✔ ancestor (32.433229ms)
+✔ symlinks at asset, parent folder, pack, root and root ancestor levels are rejected (142.081272ms)
+✔ hard-linked assets are rejected even when their bytes match the catalogue (21.863947ms)
+✔ a missing, malformed or ambiguous core catalogue fails closed (17.818453ms)
+✔ every registered pack has its own route, second-sector art and neutral direct selection (4.084036ms)
+✔ a confirmed DLC border throw transfers both actors atomically, retaining health and all resolved combat resources (120.585404ms)
+✔ DLC transfer obeys KO precedence and resets to the correct first sector next round (1.627405ms)
+✔ public input replay preserves each DLC route deterministically and legacy V5 remains compatible (303.425087ms)
+✔ only installed live solo matches with the pack fighter or an opposing boss can start a challenge (1.316459ms)
+✔ real final wins unlock matching cosmetics once; losses and unfinished duels never unlock (66.399458ms)
+✔ perfect checks earlier chip damage across rounds, and time limits count active whole-match frames (634.251594ms)
+✔ only confirmed damaging special hits and counter techniques satisfy their challenge kinds (138.056586ms)
+✔ boss rewards are earned by defeating the boss, without making it a playable fighter (189.936061ms)
+✔ frame deduplication prevents multiplied hits and skipped simulation cannot issue rewards (109.080083ms)
+✔ validated profile sidecar survives uninstall, rejects forged rewards, isolates owners and retains dedupe across reload (108.771101ms)
+✔ sidecar persistence merges concurrent unlocks without resetting prior results or the base PIT save (60.065074ms)
+✔ the shipped eighteen packs expose thirty-six valid stages, deterministic routes and achievable authored challenge kinds (1197.983537ms)
+✔ updater patches a real ASAR and preserves every original asset, old bundle, empty directory and save (3102.034411ms)
+✔ a corrupted overlay is rejected before replacing any game file (1128.173921ms)
+▶ a partial or malicious overlay inventory cannot add paths outside the strict core allowlist
+  ✔ inventory 0 (379.721231ms)
+  ✔ inventory 1 (145.437677ms)
+  ✔ inventory 2 (143.69336ms)
+  ✔ inventory 3 (277.190545ms)
+✔ a partial or malicious overlay inventory cannot add paths outside the strict core allowlist (949.007591ms)
+✔ unlisted overlay files are refused even when every listed file is valid (464.760871ms)
+✔ another game's ASAR is never patched merely because its executable was renamed (361.305504ms)
+✔ V35 is refused because the compatibility overlay targets V41 and later (232.440275ms)
+▶ a future desktop version is never downgraded by the V43 updater
+  ✔ 1.0.44 (367.833187ms)
+  ✔ 1.1.0 (377.608743ms)
+✔ a future desktop version is never downgraded by the V43 updater (746.134539ms)
+✔ an absent base archive cannot be replaced by the update alone (205.977334ms)
+▶ symlinks in the overlay and archive header are refused
+  ✔ overlay file (349.101554ms)
+  ✔ ASAR link (291.925599ms)
+✔ symlinks in the overlay and archive header are refused (642.488481ms)
+✔ a release with external ASAR files is explicitly refused rather than creating an incomplete backup (419.965471ms)
+✔ restore recovers the exact original ASAR and backs up the current one without touching saved data (3100.493301ms)
+✔ restore can recover an interrupted install where the live app.asar is missing (1547.120551ms)
+✔ a corrupt backup cannot overwrite a working updated game (995.586892ms)
+✔ a valid backup repairs a present but truncated ASAR and preserves its broken bytes separately (1659.353652ms)
+✔ restore refuses a readable archive belonging to another game (1348.648584ms)
+✔ a Windows-style locked archive error reports failure and preserves the original game (2104.215151ms)
+✔ failure of the second rename rolls back the original ASAR before returning an error (1886.433717ms)
+✔ a metadata write failure after rollback never recommends a missing backup when the original is restored (1536.553718ms)
+✔ failure while initializing the update lock closes its handle and removes only its own lock (95.225802ms)
+✔ reinstallations create unique backups and preserve the earliest original (2578.588049ms)
+✔ the central match entry checks both fighters and the linked sectors before creating combat (115.112504ms)
+✔ saved replay and rematch stay untouched when a required pack has been removed (43.447623ms)
+✔ a lesson validates its actual replacement dummy before altering the free training session (9.231746ms)
+✔ Circuit checks missing fighters before selecting or persisting its next saved fight (7.671636ms)
+✔ Descent cannot replace a route or grant a noncombat reward while its DLC is missing (18.948267ms)
+✔ availability is refreshed before a launch and exiting cancels a pending verification (7.287976ms)
+✔ earned boss cosmetics appear on a playable fighter, use three global slots and survive temporary pack removal (230.360687ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 80
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25355.915742

@@ -1,0 +1,116 @@
+{
+  "baseline": "bf2f02d3065eff26a3b18f3d08935a9fa339530e",
+  "oldPaddingFraction": 0.32,
+  "results": [
+    {
+      "id": "clan-leader-tentacle-neca",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0.875,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 28771,
+      "maximumOverflowNativePixels": 719.2603959227212
+    },
+    {
+      "id": "wolf-chain-whip-avpr",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0.875,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 11000,
+      "maximumOverflowNativePixels": 383.01558820802245
+    },
+    {
+      "id": "lasershot-assault-cannon-neca",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 308,
+      "maximumOverflowNativePixels": 174.99578592905738
+    },
+    {
+      "id": "wolf-plasma-caster-avpr",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 89,
+      "maximumOverflowNativePixels": 148.50087271292858
+    },
+    {
+      "id": "wolf-articulated-arm",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 0,
+      "maximumOverflowNativePixels": 0
+    },
+    {
+      "id": "kwei-shield-badlands",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 10280,
+      "maximumOverflowNativePixels": 140.48103707956437
+    },
+    {
+      "id": "scar-plasma-caster-avp",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 12,
+      "maximumOverflowNativePixels": 71.48733200479086
+    },
+    {
+      "id": "celtic-plasma-caster-avp",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 4,
+      "maximumOverflowNativePixels": 64.6442298651292
+    },
+    {
+      "id": "chopper-plasma-caster-avp",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 31,
+      "maximumOverflowNativePixels": 57.860348048659205
+    },
+    {
+      "id": "scar-wrist-blades-avp",
+      "pose": {
+        "deployment": 0,
+        "attack": 1,
+        "phase": 0,
+        "explode": 1
+      },
+      "clippedPositiveAlphaPixels": 19515,
+      "maximumOverflowNativePixels": 94.7000000000001
+    }
+  ]
+}

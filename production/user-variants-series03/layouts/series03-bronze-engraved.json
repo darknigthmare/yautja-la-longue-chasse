@@ -1,0 +1,506 @@
+{
+  "id": "series03-bronze-engraved",
+  "full": [
+    140,
+    11,
+    732,
+    1516
+  ],
+  "body": [
+    140,
+    11,
+    732,
+    1516
+  ],
+  "bodyFile": "generated/series03-bronze-engraved-body-base-20261207b.png",
+  "alphaCutoff": 16,
+  "rigHeight": 342,
+  "bodyHandSideBoundary": 0.19,
+  "bodyHeadPolygon": [
+    [
+      0.340789474,
+      0.0
+    ],
+    [
+      0.664473684,
+      0.0
+    ],
+    [
+      0.676315789,
+      0.064814815
+    ],
+    [
+      0.643421053,
+      0.135582011
+    ],
+    [
+      0.596052632,
+      0.176587302
+    ],
+    [
+      0.575,
+      0.196428571
+    ],
+    [
+      0.425,
+      0.196428571
+    ],
+    [
+      0.401315789,
+      0.177248677
+    ],
+    [
+      0.360526316,
+      0.138227513
+    ],
+    [
+      0.339473684,
+      0.079365079
+    ]
+  ],
+  "equipmentCollectionId": "series03-bronze-engraved-equipment",
+  "defaultEquipmentExcludedSlots": [],
+  "gear": [],
+  "weapons": [],
+  "notes": [
+    "Nouvelle demande explicite de reprise du 7 décembre : une seule génération builtin image_gen d’une base Exiled Predator adulte non sexuelle, sans changement de moteur. Le refus historique reste conservé ; sa seule catégorie fournie était other, sans cause plus précise.",
+    "Base corporelle native distincte de l’étude équipée antérieure : peau brune mouchetée, membres et pieds entièrement visibles, short brun opaque permanent couvrant le bassin et le haut des cuisses. Les dreadlocks, le masque, les armures et les armes restent des équipements indépendants.",
+    "Le visage démasqué, les surfaces sous armure et les proportions de travail du corps entier sont reconstruits. Aucune identité de visage officiel Exiled n’est certifiée ; le motif cutané losangé demande revue pour le distinguer clairement d’un filet.",
+    "Le master RGBA est conservé octet pour octet. La future extraction utilise la normalisation alpha technique existante : valeurs inférieures à 16 mises à zéro, supérieures à 240 rendues opaques. Au seuil 16, la source possède une silhouette connexe unique sans fragment séparé.",
+    "Le rectangle body du kit équipé est uniquement requis par le format historique ; bodyFile fournit réellement la nouvelle base. Le kit est une copie identique de l’étude équipée antérieure, pas une nouvelle génération d’armures.",
+    "Quinze segments corporels propres sont prévus. Les quatorze équipements et trois armes déjà produits restent la propriété de la collection series03-bronze-engraved-equipment ; ils ne sont ni recopiés ni recréés dans ce personnage.",
+    "Le contour de tête proposé conserve le crâne et les mandibules en excluant les côtés du trapèze. Coudes, genoux, raccords du cou et attaches d’équipements doivent être vérifiés après compilation dans les six poses. Calage de travail, generated-unvalidated, fidélité 1:1 non certifiée.",
+    "Les pivots proposés sont maintenant enregistrés dans la bbox alpha réelle de bodyFile (131,12,760,1512) et utilisés ensemble pour les attaches runtime et les raccords opaques. Le raccord de tête est réduit à 2,5 % de la largeur source ; les pivots de membres restent des calages de travail issus de l’analyse corporelle, pas des articulations officielles certifiées.",
+    "Le canon cosmétique réutilisé conserve sa rotation de torse mais son ancre est traduite vers la vraie épaule avant par linkedEquipmentAnchors. Le contrat est partagé par le runtime et la preview ; les fichiers et métadonnées de la collection restent identiques."
+  ],
+  "sourceBindPoints": {
+    "root": {
+      "x": 0.5,
+      "y": 1.0
+    },
+    "pelvis": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "torso": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "head": {
+      "x": 0.5,
+      "y": 0.192460317
+    },
+    "armBackUpper": {
+      "x": 0.28,
+      "y": 0.23
+    },
+    "armBackLower": {
+      "x": 0.17,
+      "y": 0.365
+    },
+    "handBack": {
+      "x": 0.08,
+      "y": 0.5
+    },
+    "armFrontUpper": {
+      "x": 0.72,
+      "y": 0.23
+    },
+    "armFrontLower": {
+      "x": 0.83,
+      "y": 0.365
+    },
+    "handFront": {
+      "x": 0.92,
+      "y": 0.5
+    },
+    "legBackUpper": {
+      "x": 0.38,
+      "y": 0.5
+    },
+    "legBackLower": {
+      "x": 0.3,
+      "y": 0.7
+    },
+    "footBack": {
+      "x": 0.26,
+      "y": 0.93
+    },
+    "legFrontUpper": {
+      "x": 0.62,
+      "y": 0.5
+    },
+    "legFrontLower": {
+      "x": 0.7,
+      "y": 0.7
+    },
+    "footFront": {
+      "x": 0.74,
+      "y": 0.93
+    }
+  },
+  "sourceJointCapRadii": {
+    "head": 0.025
+  },
+  "linkedEquipmentAnchors": {
+    "series03-bronze-engraved-equipment-backpack": "armFrontUpper"
+  },
+  "bodySegmentTransfers": [
+    {
+      "from": "torso",
+      "to": "upper-arm-back",
+      "polygon": [
+        [
+          0.1315789474,
+          0.25
+        ],
+        [
+          0.2133407183,
+          0.25
+        ],
+        [
+          0.2153554621,
+          0.2516064247
+        ],
+        [
+          0.2175233065,
+          0.253161678
+        ],
+        [
+          0.2198391174,
+          0.2546620763
+        ],
+        [
+          0.22229741,
+          0.2561040664
+        ],
+        [
+          0.2248923624,
+          0.2574842329
+        ],
+        [
+          0.2276178288,
+          0.2587993073
+        ],
+        [
+          0.2304673543,
+          0.2600461749
+        ],
+        [
+          0.2334341902,
+          0.2612218828
+        ],
+        [
+          0.2365113102,
+          0.2623236464
+        ],
+        [
+          0.2396914264,
+          0.2633488565
+        ],
+        [
+          0.2429670072,
+          0.2642950849
+        ],
+        [
+          0.2463302951,
+          0.2651600907
+        ],
+        [
+          0.2497733244,
+          0.2659418252
+        ],
+        [
+          0.253287941,
+          0.266638437
+        ],
+        [
+          0.256865821,
+          0.2672482763
+        ],
+        [
+          0.2604984907,
+          0.2677698988
+        ],
+        [
+          0.2641773468,
+          0.2682020691
+        ],
+        [
+          0.2678936764,
+          0.2685437636
+        ],
+        [
+          0.2716386779,
+          0.2687941732
+        ],
+        [
+          0.275403482,
+          0.2689527047
+        ],
+        [
+          0.2791791722,
+          0.2690189828
+        ],
+        [
+          0.2829568064,
+          0.2689928503
+        ],
+        [
+          0.2867274379,
+          0.2688743693
+        ],
+        [
+          0.2904821365,
+          0.2686638203
+        ],
+        [
+          0.2942120097,
+          0.268361702
+        ],
+        [
+          0.297908224,
+          0.2679687299
+        ],
+        [
+          0.3015620254,
+          0.2674858347
+        ],
+        [
+          0.3,
+          0.2698412698
+        ],
+        [
+          0.2947368421,
+          0.2797619048
+        ],
+        [
+          0.2907894737,
+          0.2896825397
+        ],
+        [
+          0.2894736842,
+          0.3002645503
+        ],
+        [
+          0.2894736842,
+          0.3101851852
+        ],
+        [
+          0.2921052632,
+          0.3201058201
+        ],
+        [
+          0.2947368421,
+          0.330026455
+        ],
+        [
+          0.2947368421,
+          0.3399470899
+        ],
+        [
+          0.2921052632,
+          0.3498677249
+        ],
+        [
+          0.2868421053,
+          0.3597883598
+        ],
+        [
+          0.2868421053,
+          0.4001322751
+        ],
+        [
+          0.1315789474,
+          0.4001322751
+        ]
+      ]
+    },
+    {
+      "from": "torso",
+      "to": "upper-arm-front",
+      "polygon": [
+        [
+          0.8684210526,
+          0.25
+        ],
+        [
+          0.7866592817,
+          0.25
+        ],
+        [
+          0.7846671743,
+          0.2515893038
+        ],
+        [
+          0.7825252095,
+          0.2531285774
+        ],
+        [
+          0.7802383512,
+          0.2546142536
+        ],
+        [
+          0.7778118987,
+          0.2560428897
+        ],
+        [
+          0.775251475,
+          0.2574111749
+        ],
+        [
+          0.7725630136,
+          0.2587159385
+        ],
+        [
+          0.7697527446,
+          0.2599541568
+        ],
+        [
+          0.7668271804,
+          0.2611229605
+        ],
+        [
+          0.7637931006,
+          0.262219641
+        ],
+        [
+          0.7606575363,
+          0.2632416568
+        ],
+        [
+          0.7574277537,
+          0.2641866397
+        ],
+        [
+          0.7541112375,
+          0.2650523997
+        ],
+        [
+          0.7507156731,
+          0.2658369305
+        ],
+        [
+          0.7472489293,
+          0.2665384142
+        ],
+        [
+          0.7437190398,
+          0.2671552251
+        ],
+        [
+          0.7401341848,
+          0.2676859338
+        ],
+        [
+          0.7365026715,
+          0.2681293105
+        ],
+        [
+          0.7328329155,
+          0.2684843278
+        ],
+        [
+          0.729133421,
+          0.2687501629
+        ],
+        [
+          0.725412761,
+          0.2689261998
+        ],
+        [
+          0.7216795577,
+          0.2690120306
+        ],
+        [
+          0.7179424623,
+          0.2690074563
+        ],
+        [
+          0.7142101349,
+          0.2689124876
+        ],
+        [
+          0.7104912247,
+          0.2687273445
+        ],
+        [
+          0.7067943499,
+          0.268452456
+        ],
+        [
+          0.7031280773,
+          0.2680884593
+        ],
+        [
+          0.6995009031,
+          0.2676361978
+        ],
+        [
+          0.6959212327,
+          0.2670967195
+        ],
+        [
+          0.6923973616,
+          0.2664712746
+        ],
+        [
+          0.6889374558,
+          0.2657613126
+        ],
+        [
+          0.6855495333,
+          0.2649684786
+        ],
+        [
+          0.6868421053,
+          0.2698412698
+        ],
+        [
+          0.6894736842,
+          0.2797619048
+        ],
+        [
+          0.6921052632,
+          0.2896825397
+        ],
+        [
+          0.6947368421,
+          0.3002645503
+        ],
+        [
+          0.6960526316,
+          0.3101851852
+        ],
+        [
+          0.6973684211,
+          0.3201058201
+        ],
+        [
+          0.6947368421,
+          0.330026455
+        ],
+        [
+          0.6973684211,
+          0.3399470899
+        ],
+        [
+          0.7013157895,
+          0.3498677249
+        ],
+        [
+          0.7052631579,
+          0.3597883598
+        ],
+        [
+          0.7052631579,
+          0.4001322751
+        ],
+        [
+          0.8684210526,
+          0.4001322751
+        ]
+      ]
+    }
+  ]
+}

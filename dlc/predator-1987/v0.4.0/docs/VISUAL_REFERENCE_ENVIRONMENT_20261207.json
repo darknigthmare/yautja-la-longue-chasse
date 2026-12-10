@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "id": "predator-1987-environment-20261207",
+  "titleFr": "Photographies, câble et stockage — références et ressources candidates",
+  "createdOn": "2026-12-07",
+  "timeZone": "Europe/Paris",
+  "targetDlcVersion": "0.4.0",
+  "branch": "feat/predator-1987-scenes-20261207",
+  "baselineCommit": "8dc01e07f908471b53771f6e02831dd48223b324",
+  "language": "fr",
+  "scopeFr": "Production de trois ressources de décor guidées par des captures inspectées ; les fichiers du manifeste et du moteur appartiennent à l'intégration séparée.",
+  "summary": {
+    "generatedAssetCount": 3,
+    "generationCallCount": 3,
+    "blockedRequests": 0,
+    "sourcePngBytes": 4519347,
+    "inspectedReferencesRecorded": 11,
+    "sourcePngsPreserved": true
+  },
+  "methodFr": [
+    "URLs choisies dans l'audit existant du dépôt, téléchargées puis inspectées visuellement ; aucun numéro de capture inventé.",
+    "Contrôle des ressources existantes pour éviter les doublons : le récipient métallique du briefing est déjà dans le fond, la sacoche du pickup existe déjà.",
+    "Une génération builtin image_gen par ressource, chaque appel avec sa capture locale et un PNG du DLC pour le rendu.",
+    "Copie byte-identical des PNG natifs dans assets ; aucune retouche, aucun détourage programmatique, aucun redimensionnement de source.",
+    "Mesure de l'alpha, bounds au seuil >16, empreinte SHA-256, contrôle dimensionnel asset_report et inspection de la planche QA."
+  ],
+  "validation": {
+    "technicalChecksPassed": true,
+    "rasterReport": "QA_ENVIRONMENT_ASSETS_20261207.json",
+    "contactSheet": "ENVIRONMENT_CONTACT_20261207.png",
+    "contactSheetInspected": true,
+    "nativeSourceEqualityChecked": true,
+    "gameplayReviewedByThisReport": false,
+    "humanValidated": false,
+    "canonical1to1Validated": false,
+    "commentFr": "La conformité technique ne certifie ni fidélité artistique exacte ni comportement en jeu."
+  },
+  "references": [
+    {
+      "id": "avp-p87-010",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-010.jpg",
+      "file": "predator1-bluray-010.jpg",
+      "sha256": "5f13edc7cac8ec0c622fe6bc1f3f45c253983726233d021d01bcfec5caab51b7",
+      "visuallyInspected": true,
+      "observationFr": "Vue large du briefing : un câble ou cordon sombre fin descend au haut droit, en courbe lâche, depuis le bord supérieur vers le mur. Le matériau, la fixation et la terminaison ne sont pas identifiables.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-023",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-023.jpg",
+      "file": "predator1-bluray-023.jpg",
+      "sha256": "62f79a6fa60cc0ab61b27caf40d4fe7b64add354a61e31584d272152d4893de2",
+      "visuallyInspected": true,
+      "observationFr": "Insert sur la table : des tirages photographiques aériens à bord noir se recouvrent en haut à droite d'une grande carte. L'image dominante est mauve/brun, avec reliefs et vallée claire sinueuse. Le groupe est coupé au bord droit ; les petits repères saumon restent de fonction inconnue.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-026",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-026.jpg",
+      "file": "predator1-bluray-026.jpg",
+      "sha256": "3f36d9e566f31ba67866bd30f7e7b76a35b2bbc5d126f432e2b76e20c1793405",
+      "visuallyInspected": true,
+      "observationFr": "Un récipient métallique cylindrique sombre à nervures, couvercle bombé et petit robinet latéral apparaît à gauche derrière Dutch et Phillips. Il existe déjà comme détail interprété dans briefing-interior-background.png.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-090",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-090.jpg",
+      "file": "predator1-bluray-090.jpg",
+      "sha256": "52d90e2aa1e1f5e6b258211604932343291a9d518575af4cb66e154de1805c1b",
+      "visuallyInspected": true,
+      "observationFr": "Gros plan de Billy dans le feuillage ; aucun équipement abandonné au sol n'est identifiable.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-095",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+      "file": "predator1-bluray-095.jpg",
+      "sha256": "928c5b04d1639d8cfbc00be3068333ef6b8f6fe9e05288695facdc97dbda38f8",
+      "visuallyInspected": true,
+      "observationFr": "Restes suspendus dans les troncs et mousses ; aucun équipement distinct au sol n'est visible dans ce cadre.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-100",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-100.jpg",
+      "file": "predator1-bluray-100.jpg",
+      "sha256": "f6fe69d115be17265b6575c0cdd895be69ea70dc0898485ab0e57b61b8ca2548",
+      "visuallyInspected": true,
+      "observationFr": "Gros plan de Dutch près d'un tronc et du bord des restes suspendus ; aucun équipement abandonné identifiable.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-105",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-105.jpg",
+      "file": "predator1-bluray-105.jpg",
+      "sha256": "e69c5af15d8657aa9c7ec8feb417dcb453f001ba398cb692fa0681c70a35a18c",
+      "visuallyInspected": true,
+      "observationFr": "Jungle dense, lianes, tronc et fougères ; aucun matériel abandonné ne peut être distingué.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-110",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-110.jpg",
+      "file": "predator1-bluray-110.jpg",
+      "sha256": "2beb1a387f9cb4dbc5d0db75523c04706060a71261b1a3fb8d1da426ddb184ab",
+      "visuallyInspected": true,
+      "observationFr": "Canopée, tronc moussu et palme morte ; aucun matériel abandonné identifiable.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-123",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-123.jpg",
+      "file": "predator1-bluray-123.jpg",
+      "sha256": "33abb021f05d15cb2b0d9a9fcc562394c9ba955c172da42fbc0e44e56f915cab",
+      "visuallyInspected": true,
+      "observationFr": "Sacs de tissu pâle et contenant cylindrique en partie caché près de la cabane ; aucune preuve d'un jerrycan distinct ou de carburant.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-135",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-135.jpg",
+      "file": "predator1-bluray-135.jpg",
+      "sha256": "c8dfa5418fb00ae44982a3348b0d704b6204e8fa5f2398927fb38d259fbc6998",
+      "visuallyInspected": true,
+      "observationFr": "Petite sacoche de toile verte sur le plateau du pickup sous des mains gantées. Ce n'est pas un bidon rigide ; camp-satchel.png couvre déjà cet objet.",
+      "referencePixelsEmbeddedInDlc": false
+    },
+    {
+      "id": "avp-p87-173",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-173.jpg",
+      "file": "predator1-bluray-173.jpg",
+      "sha256": "c802b55d6ec7778448aa10c78a0bf371672d45b7944181fbf377bb7917d7e83f",
+      "visuallyInspected": true,
+      "observationFr": "Entrepôt sombre : grand panier rectangulaire tressé au premier plan gauche et piles de contenants olive contre la paroi droite. Des séparations horizontales et des traces de marquage illisibles sont visibles ; matière exacte et contenu non démontrés.",
+      "referencePixelsEmbeddedInDlc": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "recon-photographs",
+      "labelFr": "Photographies aériennes du briefing",
+      "file": "assets/recon-photographs.png",
+      "provenance": "art-source/recon-photographs.json",
+      "referenceIds": [
+        "avp-p87-023"
+      ],
+      "pixelSize": [
+        1536,
+        1024
+      ],
+      "sha256": "674d93ef62c7332fd7bd139574c26b77f3f652de764417de4e6e4e015764bb92",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 261,
+        "y": 36,
+        "width": 1012,
+        "height": 938
+      },
+      "boundsAlphaThreshold": 16,
+      "proposedIntegration": {
+        "filmScenes": [
+          "p87_04_briefing"
+        ],
+        "concept": "recon_photographs",
+        "type": "tabletop-prop",
+        "layer": "on-command-desk-or-detail-insert",
+        "anchor": "surface-center",
+        "supportPointPx": [
+          767,
+          505
+        ],
+        "supportPointWithinBounds": {
+          "u": 0.5,
+          "v": 0.5
+        },
+        "parentAsset": "command-desk",
+        "suggestedParentPointPx": [
+          390,
+          420
+        ],
+        "suggestedParentPointWithinBounds": {
+          "u": 0.17540842648323302,
+          "v": 0.40224032586558045
+        },
+        "placementFr": "Centre des tirages sur une surface libre à gauche du plateau, avec projection cohérente au plan du bureau ; sinon utiliser un insert de consultation distinct.",
+        "perspectiveWarning": "Native print plane is near overhead. Do not treat it as an upright floor prop; runtime projection or a detail insert must be visually checked."
+      },
+      "limitationsFr": [
+        "Le plan 023 confirme des tirages aériens superposés à bord noir, une image dominante mauve/brun et de petits repères saumon ; la fonction de ces repères n'est pas identifiée.",
+        "Les bords coupés, le nombre exact de tirages, les faces masquées et la géographie fine des photographies sont reconstruits. Aucun repère n'est présenté comme une punaise ou un texte transcrit.",
+        "La vue du PNG reste assez plongeante : le rendu doit traiter le groupe comme une surface posée sur table ou comme un insert de consultation. Une projection de table demeure une adaptation de jeu à vérifier en contexte.",
+        "Le bureau existant contient déjà des papiers à droite. Le placement proposé à gauche évite de superposer les nouveaux tirages à cette pile.",
+        "L'alpha maximal natif vaut 254. De faibles franges alpha atteignent le bord brut du canevas ; la silhouette au seuil alpha > 16 garde une marge. Aucun nettoyage de pixels."
+      ],
+      "technicalChecksPassed": true,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "briefing-hanging-cable",
+      "labelFr": "Câble suspendu du poste de commandement",
+      "file": "assets/briefing-hanging-cable.png",
+      "provenance": "art-source/briefing-hanging-cable.json",
+      "referenceIds": [
+        "avp-p87-010"
+      ],
+      "pixelSize": [
+        1024,
+        1536
+      ],
+      "sha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 459,
+        "y": 91,
+        "width": 144,
+        "height": 1351
+      },
+      "boundsAlphaThreshold": 16,
+      "proposedIntegration": {
+        "filmScenes": [
+          "p87_04_briefing"
+        ],
+        "concept": "hanging_cables",
+        "type": "wall-detail",
+        "layer": "briefing-wall",
+        "anchor": "top-visible-cable",
+        "supportPointPx": [
+          466.5,
+          91
+        ],
+        "supportPointWithinBounds": {
+          "u": 0.052083333333333336,
+          "v": 0
+        },
+        "lowerEndPx": [
+          538,
+          1441
+        ],
+        "placementFr": "À droite du poste de commandement, départ raccordé ou masqué par une poutre supérieure, extrémité basse masquée derrière un panneau architectural.",
+        "sceneRestriction": "Do not reuse this briefing evidence as a wreck cable."
+      },
+      "limitationsFr": [
+        "Le plan 010 montre un cordon/câble sombre fin descendant en courbe au haut droit du poste de commandement ; cette référence concerne le briefing, pas l'épave.",
+        "Le matériau exact, les fixations et les extrémités sont masqués ou hors champ. Le sprite ne rajoute ni prise, ni connecteur, ni attache mécanique.",
+        "La portion basse et la longueur totale du câble sont reconstruites ; ses extrémités doivent être masquées par l'architecture dans le rendu.",
+        "L'objet est volontairement fin. Sa lisibilité dépend de l'échelle et du contraste mural ; l'inspection de la planche QA ne constitue pas un contrôle en jeu.",
+        "L'alpha maximal natif vaut 254. La silhouette et ses faibles franges sont conservées sans retouche."
+      ],
+      "technicalChecksPassed": true,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "camp-storage-crates-stack",
+      "labelFr": "Pile de caisses de stockage du camp",
+      "file": "assets/camp-storage-crates-stack.png",
+      "provenance": "art-source/camp-storage-crates-stack.json",
+      "referenceIds": [
+        "avp-p87-173"
+      ],
+      "pixelSize": [
+        1774,
+        887
+      ],
+      "sha256": "80160c8637241cb0cd41e8bde105571b1721dc24717756e0b855d5c1a67e1052",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "bounds": {
+        "x": 66,
+        "y": 61,
+        "width": 1640,
+        "height": 761
+      },
+      "boundsAlphaThreshold": 16,
+      "proposedIntegration": {
+        "filmScenes": [
+          "p87_09_camp_assault"
+        ],
+        "concept": "storage_containers",
+        "type": "environment-prop",
+        "layer": "camp-storage-middle-ground",
+        "anchor": "front-base-contact",
+        "supportPointPx": [
+          819,
+          821
+        ],
+        "supportPointWithinBounds": {
+          "u": 0.45914634146341465,
+          "v": 0.9986859395532195
+        },
+        "placementFr": "À droite de l'espace de stockage, près de la paroi ou sous le toit ; éviter de multiplier des piles identiques dans toute la jungle.",
+        "relationship": "Generic closed storage containers; no ammunition-content alias.",
+        "doesNotCloseConcepts": [
+          "ammo_boxes",
+          "fuel_can"
+        ]
+      },
+      "limitationsFr": [
+        "Le plan 173 montre des contenants rectangulaires olive empilés à droite de l'entrepôt du camp. Leur nombre, leurs assemblages et leur matériau exact restent difficiles à distinguer.",
+        "La génération reconstruit un groupe bas à étages, son nombre de boîtes, ses couvercles, les surfaces occultées et une part de l'ordre d'empilement.",
+        "Le contenu n'est pas attesté : cette ressource ne prouve ni munitions ni carburant et ne ferme pas le manque ammo_boxes.",
+        "Les marquages du film ne sont pas lisibles à cette résolution et ne sont pas transcrits. L'ancienne longue caisse camp-wood-crate reste une ressource distincte.",
+        "De faibles franges alpha atteignent le bord brut du canevas ; la silhouette au seuil alpha > 16 garde une marge. PNG natif conservé sans nettoyage ni rééchantillonnage."
+      ],
+      "technicalChecksPassed": true,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ],
+  "coverageDecisions": [
+    {
+      "concept": "recon_photographs",
+      "decisionFr": "Ressource spécifique générée depuis le plan 023. Vue et raccord à la table à contrôler en jeu ; fidélité exacte non validée."
+    },
+    {
+      "concept": "hanging_cables",
+      "decisionFr": "Ressource spécifique issue du plan 010 du briefing. Ce lien ne fournit pas de preuve de câble dans l'épave."
+    },
+    {
+      "concept": "ammo_boxes",
+      "decisionFr": "Reste non confirmé : les caisses de stockage du plan 173 n'attestent pas leur contenu."
+    },
+    {
+      "concept": "fuel_can",
+      "decisionFr": "Reste non confirmé : les plans 123 et 135 montrent respectivement du stockage courant et une sacoche, sans jerrycan identifié."
+    },
+    {
+      "concept": "fallen_gear",
+      "decisionFr": "Reste sans ressource spécifique : aucun objet abandonné distinct retrouvé dans les plans 090, 095, 100, 105, 110 inspectés."
+    },
+    {
+      "concept": "briefing_metal_vessel",
+      "decisionFr": "Pas de nouvelle génération : détail déjà présent dans le fond du briefing."
+    }
+  ],
+  "limitationsFr": [
+    "Le nombre et la disposition des feuilles, les reliefs fins imprimés, les parties masquées du câble et la structure exacte de la pile de caisses restent reconstruits.",
+    "Les captures du film sont des références externes ; aucun de leurs fichiers JPEG n'est ajouté au DLC.",
+    "Les refus de génération historiques ne sont pas réessayés dans cette série.",
+    "Les champs humanValidated et canonical1to1Validated restent false pour chaque ressource."
+  ]
+}

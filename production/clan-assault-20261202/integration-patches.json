@@ -1,0 +1,46 @@
+{
+  "baseCommit": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+  "policy": "Apply each unique source anchor once. Central files remain owned by integration agent.",
+  "patches": [
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "search": "import {planWarAssaultWavesV140,planWarOuterIncidentsV140,type WarAssaultWaveV140} from \"./clanWarOpenBacklogV140\";",
+      "replace": "import {planWarAssaultWavesV140,planWarOuterIncidentsV140,type WarAssaultWaveV140} from \"./clanWarOpenBacklogV140\";\nimport {nextWarAssaultWaveV115} from \"./clanWarAssaultWaveQueueV115\";"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "search": "  spawnedWaves?:WarAssaultWaveV140[];",
+      "replace": "  spawnedWaves?:WarAssaultWaveV140[];\n  /** First tick admitted by the delayed-arrival queue; legacy history stays intact. */\n  reinforcementsSinceTick?:number;"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "search": "  const wave=planWarAssaultWavesV140(mission.targetId,rules).find(w=>w.turn===tick);",
+      "replace": "  const reinforcementsSinceTick=arena.reinforcementsSinceTick??tick;\n  const wave=nextWarAssaultWaveV115({\n    plan:planWarAssaultWavesV140(mission.targetId,rules),\n    spawnedWaves:arena.spawnedWaves??[],actors,tick,\n    notBeforeTick:reinforcementsSinceTick,wavesIssued,maximumWaves:profile.maximumWaves,\n  });"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "search": "    rivalRosterIds:[...roster],wavesIssued,spawnedWaves,",
+      "replace": "    rivalRosterIds:[...roster],wavesIssued,spawnedWaves,reinforcementsSinceTick,"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "search": "        !Array.isArray(a.surgeIssuedIds??[])||\n        (a.spawnedWaves!==undefined",
+      "replace": "        (a.reinforcementsSinceTick!==undefined&&(!Number.isSafeInteger(a.reinforcementsSinceTick)||\n          a.reinforcementsSinceTick<1||a.reinforcementsSinceTick>active.tick+1))||\n        !Array.isArray(a.surgeIssuedIds??[])||\n        (a.spawnedWaves!==undefined"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "search": "import ClanWarFieldSprite from \"./ClanWarFieldSprite\";",
+      "replace": "import ClanWarFieldSprite from \"./ClanWarFieldSprite\";\nimport ClanWarUnitSprite from \"./ClanWarUnitSprite\";\nimport {clanWarUnitSpriteSource} from \"./systems/clanWarUnitSprites\";"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "search": "          {assault.actors.map(actor=><g key={actor.id} opacity={actor.assaultCloak?.active ? 0.45 : 1} transform={\"translate(\"+(18+actor.x*9.6)+\",142)\"}>\n            <circle r=\"15\" fill={actor.side===\"ally\"?\"#8aa79b\":\"#ba7a69\"} stroke=\"#f0e4c6\" strokeWidth=\"2\"/>\n            <path d=\"M-8 13 L-12 29 M8 13 L12 29 M-15 -5 L-26 2 M15 -5 L26 2\" stroke=\"#eee1bd\" strokeWidth=\"4\"/>\n            <title>{actor.side===\"ally\"?teamsById(actor.teamId??\"\"):\"Opposition d'exercice\"} · vie {Math.max(0,actor.hp)}</title>\n          </g>)}",
+      "replace": "          {assault.actors.map(actor=>{\n            const unit=rules.units.find(item=>item.id===actor.unitId);\n            const facing=actor.side===\"ally\"?\"right\":\"left\";\n            const source=clanWarUnitSpriteSource(actor.unitId,facing,unit?.name);\n            const name=actor.side===\"ally\"?teamsById(actor.teamId??\"\"):(unit?.name??actor.unitId);\n            return <g key={actor.id} opacity={actor.assaultCloak?.active ? 0.45 : 1}\n              data-war-assault-actor={actor.id} data-war-assault-unit={actor.unitId}\n              data-war-assault-hp={actor.hp}>\n              {source?<ClanWarUnitSprite unitId={actor.unitId}\n                facing={facing} bodyHeight={78} expectedSourceLabel={unit?.name}\n                ground={{x:18+actor.x*9.6,y:175}}\n                label={name+\" · \"+(unit?.role??\"\")+\" · vie \"+Math.max(0,actor.hp)}/>:\n                <g transform={\"translate(\"+(18+actor.x*9.6)+\",142)\"}>\n                  <circle r=\"15\" fill={actor.side===\"ally\"?\"#8aa79b\":\"#ba7a69\"}/>\n                  <title>{name} · représentation tactique</title>\n                </g>}\n              <circle cx={18+actor.x*9.6} cy={184} r={3}\n                fill={actor.side===\"ally\"?\"#a8d7c6\":\"#edaa8c\"}/>\n              <text x={18+actor.x*9.6} y={204} textAnchor=\"middle\"\n                fill=\"#eee7ca\" fontSize=\"12\">{Math.max(0,actor.hp)}</text>\n            </g>;\n          })}"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "search": "        <p className={styles.explain}>Renforts d&apos;opposition source V6 :",
+      "replace": "        {(assault.spawnedWaves!==undefined&&planWarAssaultWavesV140(current.targetId,rules).some(wave=>\n          wave.turn>=(assault.reinforcementsSinceTick??current.tick+1)&&wave.turn<=current.tick&&\n          !assault.spawnedWaves?.some(issued=>issued.id===wave.id)))&&\n          <p role=\"status\">Des renforts attendent une ouverture sur leur ligne d&apos;arrivée.</p>}\n        <p className={styles.explain}>Renforts d&apos;opposition source V6 :"
+    }
+  ]
+}

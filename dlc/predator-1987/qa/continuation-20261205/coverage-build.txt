@@ -1,0 +1,97 @@
+{
+  "files": [
+    "SCENE_COVERAGE_CONTINUATION_20261205.md",
+    "SCENE_COVERAGE_CONTINUATION_20261205.json"
+  ],
+  "summary": {
+    "filmSequenceCount": 26,
+    "candidateIdCount": 246,
+    "baselinePngCount": 55,
+    "pngFilesPresent": 94,
+    "newPngCountSinceBaseline": 39,
+    "newPngIds": [
+      "anna-extraction-seated",
+      "blast-aftermath-background",
+      "boar",
+      "camp-metal-drum",
+      "camp-palm-screen",
+      "camp-satchel",
+      "camp-water-pump",
+      "camp-wood-crate",
+      "coastal-rowboat",
+      "command-chair",
+      "dillon-wounded",
+      "dillon-wounded-r2",
+      "dog-tags-hopper",
+      "duffel-bag",
+      "dutch-binoculars",
+      "dutch-explosive-arrow",
+      "dutch-extraction-seated",
+      "dutch-improvised-spear",
+      "dutch-torch",
+      "extraction-pilot",
+      "fern-cluster",
+      "final-rock-shelter",
+      "green-blood-leaf",
+      "guerrilla-hut-burned",
+      "hanging-vines",
+      "helicopter-bench-seat",
+      "helicopter-cabin-background",
+      "helicopter-insertion-background",
+      "hunter-biomask-existing-v62",
+      "hunter-trophy-skulls",
+      "hunter-wristbomb-open",
+      "hunter-wristbomb-open-r2",
+      "mac-minigun",
+      "mac-razor",
+      "medical-kit-open",
+      "poncho-wounded",
+      "sandbag-barricade",
+      "spike-trap",
+      "trap-net-torn"
+    ],
+    "newGeneratedPngCountSinceBaseline": 38,
+    "newReusedPngCountSinceBaseline": 1,
+    "manifestEntryCount": 94,
+    "sourceReadyPngCount": 92,
+    "galleryOnlyIds": [
+      "dillon-wounded",
+      "hunter-wristbomb-open"
+    ],
+    "archivedPngOutsideManifestCount": 2,
+    "chapterCountIncludingArrival": 30,
+    "chapterStepCountInspected": 98,
+    "sceneReviewLocationCount": 38,
+    "proceduralLinkIds": [
+      "camp-pump-belt",
+      "counterweight-suspension"
+    ],
+    "pngIdsSelectedInPlayableChapterSource": 92,
+    "requestedUnavailableOrBlockedIds": [],
+    "fileIdsNotSelectedInPlayableChapterSource": [
+      "dillon-wounded",
+      "hunter-wristbomb-open"
+    ],
+    "unmanifestedFileIds": [],
+    "hashMismatchIds": [],
+    "dimensionMismatchIds": [],
+    "newPngIdsWithoutProvenance": [],
+    "candidateRelationCounts": {
+      "no_specific_asset": 63,
+      "independent_static_candidate": 70,
+      "related_static_substitute": 70,
+      "procedural_placeholder": 13,
+      "composite_component": 30
+    },
+    "candidateCoverageStatusCounts": {
+      "unrepresented": 63,
+      "partial_static_or_substitute": 147,
+      "procedural_partial": 13,
+      "available_elsewhere_not_selected_for_this_beat": 23
+    },
+    "changedCandidateCount": 50,
+    "animatedAssetSequencesVerified": 0,
+    "canonical1to1ValidatedCount": 0,
+    "coverageIsCompletionPercentage": false
+  }
+}

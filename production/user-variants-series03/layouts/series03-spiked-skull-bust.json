@@ -1,0 +1,229 @@
+{
+  "full": [
+    30,
+    10,
+    460,
+    978
+  ],
+  "body": [
+    514,
+    35,
+    454,
+    951
+  ],
+  "weapons": [
+    {
+      "type": "plasma-caster",
+      "name": "Canon plasma crânien",
+      "crop": [
+        1367,
+        244,
+        94,
+        89
+      ],
+      "pivot": [
+        0.49,
+        0.83
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 65,
+      "muzzle": [
+        0.8,
+        0.42
+      ]
+    }
+  ],
+  "notes": [
+    "Référence de buste : hanches, jambes et pieds reconstruits, non attestés par la photo.",
+    "Masque crânien et dreadlocks séparés de la tête organique.",
+    "Canon isolé à sa jonction supérieure avec l’épaulière ; le dessous de fixation est reconstruit.",
+    "Crânes et collier du plastron restent groupés sur leur support de poitrine.",
+    "Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.",
+    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques."
+  ],
+  "id": "series03-spiked-skull-bust",
+  "bodyHandSideBoundary": 0.2,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque crânien ivoire à couronne noire",
+      "crop": [
+        1054,
+        4,
+        178,
+        233
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.3347969,
+        -0.012,
+        0.3304062,
+        0.21
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noirs à anneaux cuivre",
+      "crop": [
+        1267,
+        3,
+        228,
+        283
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "z": 17,
+      "target": [
+        0.2433031,
+        0.005,
+        0.5133939,
+        0.31
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière sombre stratifiée arrière",
+      "crop": [
+        1035,
+        261,
+        138,
+        159
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.12,
+        0.1995961,
+        0.29,
+        0.1608077
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière sombre stratifiée avant",
+      "crop": [
+        1299,
+        302,
+        152,
+        118
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.59,
+        0.2266805,
+        0.29,
+        0.1066391
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron nervuré et collier de petits os",
+      "crop": [
+        1131,
+        371,
+        215,
+        251
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.2680299,
+        0.19,
+        0.4639403,
+        0.26
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture à crânes et tablier",
+      "crop": [
+        1102,
+        604,
+        276,
+        277
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.2391342,
+        0.425,
+        0.5217317,
+        0.25
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard acier arrière",
+      "crop": [
+        1017,
+        459,
+        99,
+        148
+      ],
+      "rotationDegrees": -15,
+      "keepDisconnected": false,
+      "target": [
+        0.0160749,
+        0.35,
+        0.2178502,
+        0.16
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard acier avant",
+      "crop": [
+        1368,
+        461,
+        103,
+        147
+      ],
+      "rotationDegrees": 15,
+      "keepDisconnected": false,
+      "target": [
+        0.765,
+        0.353165,
+        0.22,
+        0.15367
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève arrière reconstruite",
+      "crop": [
+        1038,
+        797,
+        97,
+        213
+      ],
+      "rotationDegrees": -5,
+      "keepDisconnected": false,
+      "target": [
+        0.1908705,
+        0.72,
+        0.2182589,
+        0.24
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève avant reconstruite",
+      "crop": [
+        1351,
+        795,
+        98,
+        215
+      ],
+      "rotationDegrees": 5,
+      "keepDisconnected": false,
+      "target": [
+        0.5907106,
+        0.72,
+        0.2185788,
+        0.24
+      ]
+    }
+  ]
+}

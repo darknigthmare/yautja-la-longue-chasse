@@ -1,0 +1,49 @@
+{
+  "baseCommit": "2a97a9b93a4803cbcf4813bc052138468dadc076",
+  "scope": "Test harnesses only; production gameplay and renderers unchanged. All pre-existing assertions retained.",
+  "support": {
+    "command": "node --test --test-reporter=spec --test-concurrency=1 tests/hunt-hound-motion-v4.test.mjs tests/hunt-hound-art-v1.test.mjs tests/hound-tracking-v4.test.mjs tests/hunting-hounds-v147.test.mjs tests/hound-leash-v1.test.mjs tests/hunt-scout-target-v4.test.mjs tests/hunt-scout-orders-v4.test.mjs tests/hunt-scout-v1.test.mjs tests/hunt-scout-view-v1.test.mjs tests/hunt-support-native-v4.test.mjs tests/hunt-support-native-v1.test.mjs tests/hunt-field-gadgets-native-v1.test.mjs tests/hunt-field-gadget-bridge-v1.test.mjs tests/field-gadgets-v1.test.mjs",
+    "exitCode": 0,
+    "counts": {
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "support-interruption-tests.log",
+    "logSha256": "ec58493cc53a26d45981fd77a136b3a3397cc4ab95d0bcce150d69e1d3ee6ff4",
+    "change": "Inject host ref/state setter into the extracted resume wrapper; supply a counted mimicry reader to the real blur callback and assert one stop."
+  },
+  "bow": {
+    "receipt": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "node --experimental-strip-types --test tests/produced-bow-nocking-lot16.test.mjs",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "testFile": "tests/produced-bow-nocking-lot16.test.mjs",
+      "testFileSha256": "71981b3720fb2c62bbb6dd4751a407f92482bb55f40007b39808b9a1d7b24296",
+      "gitBlob": "03496601875cb0c781792385b6db851b5198ed2c",
+      "logPath": "/tmp/phg-bow-nocking-lot16-targeted.log",
+      "logSha256": "c5f6a3d38b2f34a4cc4a6db67452664270262cf564245d6429b90a48e22b763e",
+      "onlyChange": "Export the actual resolveWeaponModelGameplay into the existing API bundle injected into the VM.",
+      "allExistingAssertionsPreserved": true,
+      "productionRendererUnmodifiedByThisFix": true
+    },
+    "log": "bow-nocking-tests.log",
+    "logSha256": "c5f6a3d38b2f34a4cc4a6db67452664270262cf564245d6429b90a48e22b763e",
+    "change": "Export the actual resolveWeaponModelGameplay into the existing API bundle used by the extracted renderer."
+  },
+  "sourceSha256": {
+    "tests/hunt-support-native-v4.test.mjs": "0a5efecd8796dc84eddd94e543549f1a1f514959d4135c75f287fb7abc9fdb1b",
+    "tests/produced-bow-nocking-lot16.test.mjs": "71981b3720fb2c62bbb6dd4751a407f92482bb55f40007b39808b9a1d7b24296",
+    "app/game/HuntCanvas.tsx": "c91b0bb8e564a92a03b09c278f27ae54846552c019748c06f644d396a47807d8"
+  }
+}

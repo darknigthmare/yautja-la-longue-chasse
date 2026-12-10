@@ -1,0 +1,1986 @@
+{
+  "date": "2026-12-07",
+  "count": 32,
+  "qaOnly": true,
+  "assets": [
+    {
+      "id": "briefing-bottles",
+      "path": "../../../v0.4.0/assets/briefing-bottles.png",
+      "metadataPath": "../../../v0.4.0/art-source/briefing-bottles.json",
+      "group": "generated-environment-props",
+      "width": 1373,
+      "height": 1146,
+      "mode": "RGBA",
+      "bytes": 588802,
+      "sha256": "2fd9f354806360fd433707caed7ea1ccdf18e6ab0c3a08c331fe7ffb30a18803",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1287631,
+      "alphaZeroFraction": 0.818345,
+      "alphaBBox": [
+        0,
+        21,
+        1372,
+        1146
+      ],
+      "alpha128BBox": [
+        434,
+        70,
+        908,
+        1063
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        434,
+        70,
+        465,
+        83
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+          "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+        }
+      ],
+      "declaredLimitations": [
+        "Un groupe bouteille brune/verre inspiré de025, pas une collection de bouteilles arbitraire. Marques non lisibles au film. Petites surfaces masquées reconstruites."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Bouteille brune et verre associés au bureau de025, silhouettes simples lisibles. Les marques et détails du verre non lisibles dans le film ne sont pas inventés en texte. Les surfaces cachées restent reconstruites.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-68656199-f4c3-4873-8e37-960e06a776f6.png"
+    },
+    {
+      "id": "briefing-ceiling-fan",
+      "path": "../../../v0.4.0/assets/briefing-ceiling-fan.png",
+      "metadataPath": "../../../v0.4.0/art-source/briefing-ceiling-fan.json",
+      "group": "generated-environment-props",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 506887,
+      "sha256": "cab5346882a7f92e4b6fdaf4c9c062a3d32748241391ac35b595daf52532df79",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1311023,
+      "alphaZeroFraction": 0.833704,
+      "alphaBBox": [
+        35,
+        19,
+        2142,
+        684
+      ],
+      "alpha128BBox": [
+        40,
+        58,
+        2132,
+        644
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        40,
+        58,
+        40,
+        80
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+          "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+        }
+      ],
+      "declaredLimitations": [
+        "Vue fixe reconstruite depuis le ventilateur en mouvement du photogramme025. Nombre total et géométrie des pales partiellement masqués par le flou. Aucune animation de rotation dessinée."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Ventilateur sombre, barre de pales et moyeu cohérents avec la silhouette de025. Le nombre exact et la perspective des pales sont peu lisibles dans le plan sombre. Tige destinée à rejoindre le plafond; aucune animation propre.",
+        "rating": "partial-reference"
+      },
+      "nativeOutputBasename": "exec-2b8d1506-eae7-426a-9d48-3b1b4d3d8803.png"
+    },
+    {
+      "id": "briefing-green-lamp",
+      "path": "../../../v0.4.0/assets/briefing-green-lamp.png",
+      "metadataPath": "../../../v0.4.0/art-source/briefing-green-lamp.json",
+      "group": "generated-environment-props",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1855423,
+      "sha256": "5584e7d4b9a869a3fd98ba7fd1f2c9ffda7a5b71790120a60f8ca8cf0e4327fc",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 905265,
+      "alphaZeroFraction": 0.575552,
+      "alphaBBox": [
+        0,
+        9,
+        1002,
+        1536
+      ],
+      "alpha128BBox": [
+        157,
+        105,
+        871,
+        1435
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        157,
+        105,
+        153,
+        101
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-025.jpg",
+          "sha256": "d75b1c0ba0764bbc4772cf93b7d09ca3e96f545a0d11bbf6964a3a4309c94add"
+        }
+      ],
+      "declaredLimitations": [
+        "Silhouette globale du photogramme025 reprise. Détails de quincaillerie et surfaces fines reconstruits depuis un petit objet filmé. Éclairage et glow prépeints."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Lampe à globe clair verdâtre, montants et réservoir cohérents avec025. Capot, molette et détails fins reconstruits depuis une petite silhouette. Objet complet; lumière centrale reste lisible à64px.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-18fa224a-866f-4deb-a1a9-055f46f7fb98.png"
+    },
+    {
+      "id": "camp-fuel-jerrycan-red",
+      "path": "../../../v0.4.0/assets/camp-fuel-jerrycan-red.png",
+      "metadataPath": "../../../v0.4.0/art-source/camp-fuel-jerrycan-red.json",
+      "group": "generated-environment-props",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 1231720,
+      "sha256": "0491138ab6ac07d81f2247359d68dc7df82ce4468476d03029148861b4cc662e",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 930600,
+      "alphaZeroFraction": 0.591786,
+      "alphaBBox": [
+        65,
+        0,
+        2128,
+        724
+      ],
+      "alpha128BBox": [
+        211,
+        134,
+        1956,
+        593
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        211,
+        134,
+        216,
+        131
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        }
+      ],
+      "declaredLimitations": [
+        "Révision après seconde inspection croisée du photogramme137 : la pièce rouge supérieure gauche peut être le panneau intérieur de cabine/porte derrière l’ouvrant turquoise. Aucune preuve suffisante ne confirme son identité comme bidon.",
+        "La poignée, le bouchon et la partie inférieure de l’étude générée sont des reconstructions non attestées. Ne pas utiliser comme référence film exacte ni comme fermeture du manque fuel_can.",
+        "PNG natif conservé sans modification en étude, disabled / gallery-only."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "study-excluded",
+        "notes": "EXCLURE DU LOT CONFIRMÉ ET DU RUNTIME. La zone rouge de137 ne permet pas de distinguer de façon fiable un bidon du panneau intérieur de cabine/porte. L'identité de l'objet, sa poignée et son bouchon ne sont pas attestés. Tentative techniquement valide conservée comme étude, pas comme sprite film-faithful.",
+        "rating": "insufficient-reference"
+      },
+      "nativeOutputBasename": "exec-5c2f8bc0-2867-4152-b3e0-1a684360b8c4.png"
+    },
+    {
+      "id": "camp-pump-outflow",
+      "path": "../../../v0.4.0/assets/camp-pump-outflow.png",
+      "metadataPath": "../../../v0.4.0/art-source/camp-pump-outflow.json",
+      "group": "generated-environment-props",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1294953,
+      "sha256": "9ef95d9122042c0be08eec6d4ce401b03d0f14b8f41a135a71829292c4266594",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1339668,
+      "alphaZeroFraction": 0.851738,
+      "alphaBBox": [
+        57,
+        48,
+        1010,
+        1518
+      ],
+      "alpha128BBox": [
+        247,
+        197,
+        759,
+        1430
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        247,
+        197,
+        265,
+        106
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-133.jpg",
+          "sha256": "6528845a9dbec66695716a6fc78b78441afed4670ecbc58d80e3fd2e4ccb9cb6"
+        }
+      ],
+      "declaredLimitations": [
+        "Une phase d'eau fixe guidée par133, sans cycle de débit dessiné. À ancrer sur l'ouverture avant de camp-water-pump. Courbure et opacité reconstruites pour le format sprite."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "notes": "Jet orienté en bas/gauche cohérent avec l'eau visible en133. Son point de départ arrondi doit être masqué sous la sortie de pompe pour éviter un effet de flotteur. Extrémité effilée/spray reconstruit, une image statique; raccord/animation à contrôler dans le moteur.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-a5163ec2-fd30-420c-ac5f-43d9408b9de0.png"
+    },
+    {
+      "id": "jungle-canopy",
+      "path": "../../../v0.4.0/assets/jungle-canopy.png",
+      "metadataPath": "../../../v0.4.0/art-source/jungle-canopy.json",
+      "group": "generated-environment-props",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 2074345,
+      "sha256": "20c631fdd7c146586440c442a549395a5730105f9315ad5908f45561a853fbcb",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 736416,
+      "alphaZeroFraction": 0.468301,
+      "alphaBBox": [
+        0,
+        0,
+        2172,
+        704
+      ],
+      "alpha128BBox": [
+        11,
+        0,
+        2168,
+        691
+      ],
+      "solidBorderPixelCount": {
+        "top": 1377,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        11,
+        0,
+        4,
+        33
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-225.jpg",
+          "sha256": "31e145ebf4289ea56dd77a599bd9e645138688704bc10b76fa16de42cb744adc"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-111.jpg",
+          "sha256": "311353eb8cbb78230484c6a2299ab22bcc5e2f88034c56413618c810ae1f8aec"
+        }
+      ],
+      "declaredLimitations": [
+        "Couche de frange végétale dérivée des feuilles/lianes visibles225 et des palmes111. Nom canopy fonctionnel pour placement en haut de la scène.",
+        "111 regarde le sol entre des palmes ; aucun relevé d’une cime complète n’est revendiqué. Arrangement horizontal, raccords et chevauchements hors champ reconstruits.",
+        "Le haut de certaines feuilles/branches touche le bord natif ; couche destinée au haut du cadre, ce raccord doit rester masqué en composition."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "rating": "material-reference",
+        "notes": "Frange horizontale de feuilles et palmes guidée par225/111. Le plan111 regarde vers le sol, pas une cime complète; arrangement de canopée reconstruit. Haut du PNG volontairement occupé/coupé: positionner à la limite supérieure du cadre. Pas un arbre ou sommet complet film-exact."
+      },
+      "nativeOutputBasename": "exec-3477580e-fa01-40ca-b237-6c8ed097af8f.png"
+    },
+    {
+      "id": "jungle-fallen-branches",
+      "path": "../../../v0.4.0/assets/jungle-fallen-branches.png",
+      "metadataPath": "../../../v0.4.0/art-source/jungle-fallen-branches.json",
+      "group": "generated-environment-props",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 867820,
+      "sha256": "17a4f269ac1b72fd75b278da601c9f218a276b5148b50869d6e817a55a65171f",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1278599,
+      "alphaZeroFraction": 0.813085,
+      "alphaBBox": [
+        27,
+        21,
+        2139,
+        702
+      ],
+      "alpha128BBox": [
+        36,
+        24,
+        2136,
+        699
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        36,
+        24,
+        36,
+        25
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-548.jpg",
+          "sha256": "7bc1514b38bab640ccf9fa24987d4f4d82a89153d4219409647f797d7db639c3"
+        }
+      ],
+      "declaredLimitations": [
+        "Branches mortes couchées et rameaux nus attestés au premier plan du photogramme548. Groupe décor autonome, pas animation de chute.",
+        "Bas de certaines branches coupé et matière sombre en source : prolongements et détail d’écorce conservateurs reconstruits. Ne ferme pas à lui seul falling_branches comme événement."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "rating": "reference-guided",
+        "notes": "Bois mort au sol et rameaux nus attestés en548. Fourches/prolongements et texture détaillée reconstruits; aucun bout solide coupé dans le PNG. Les brindilles très sombres se perdent à64px sur vert: préférable en décor large. Pose fixe, ne prouve pas une animation de branches tombantes."
+      },
+      "nativeOutputBasename": "exec-ca7fc1c0-da00-4805-9a5b-33abd4f3ed30.png"
+    },
+    {
+      "id": "jungle-hanging-moss-curtain",
+      "path": "../../../v0.4.0/assets/jungle-hanging-moss-curtain.png",
+      "metadataPath": "../../../v0.4.0/art-source/jungle-hanging-moss-curtain.json",
+      "group": "generated-environment-props",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "bytes": 1992662,
+      "sha256": "69314b4da3ff5ae5d0e330ccb753d9887d59c1ec5a1180f40b526339134a870e",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 875141,
+      "alphaZeroFraction": 0.556523,
+      "alphaBBox": [
+        0,
+        21,
+        1254,
+        1254
+      ],
+      "alpha128BBox": [
+        47,
+        30,
+        1199,
+        1216
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        47,
+        30,
+        55,
+        38
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+          "sha256": "928c5b04d1639d8cfbc00be3068333ef6b8f6fe9e05288695facdc97dbda38f8"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        }
+      ],
+      "declaredLimitations": [
+        "Mousse grise filamenteuse et lianes pendantes attestées aux photogrammes093/095. Objet généré strictement végétal, sans aucun corps.",
+        "Arrangement en rideau et branche de suspension reconstruits à partir des fragments visibles ; aucun nœud ou cordage de corps identifié."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "rating": "material-reference",
+        "notes": "Mousse grise filamenteuse et lianes cohérentes avec093/095. La branche horizontale et l’arrangement de plusieurs rideaux sont reconstruits. Objet végétal seul, silhouette solide entièrement dans le cadre. Filaments très faibles atteignent certains bords alpha, sans partie solide coupée; effet global lisible à64px, détail meilleur à128px."
+      },
+      "nativeOutputBasename": "exec-9fcf89c3-bf14-42f4-a9f2-970fce986135.png"
+    },
+    {
+      "id": "jungle-heart-leaf",
+      "path": "../../../v0.4.0/assets/jungle-heart-leaf.png",
+      "metadataPath": "../../../v0.4.0/art-source/jungle-heart-leaf.json",
+      "group": "generated-environment-props",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1958518,
+      "sha256": "e29efcc80049e36bcbb46d313da8eeca4d5092615a155eb7a91990083da5dff2",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 834191,
+      "alphaZeroFraction": 0.530364,
+      "alphaBBox": [
+        0,
+        20,
+        998,
+        1506
+      ],
+      "alpha128BBox": [
+        44,
+        35,
+        975,
+        1499
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        44,
+        35,
+        49,
+        37
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-430.jpg",
+          "sha256": "902ebfb319ecb3a7ae963e621503afb5ef2efdc282c06568e4be21688ba7f456"
+        }
+      ],
+      "declaredLimitations": [
+        "Grande feuille verte large et nervurée attestée derrière Dillon au photogramme430. Une seule feuille autonome, pas de plante complète inventée.",
+        "Contour complet, pointe et portion de pétiole reconstruits car le film coupe et masque une partie de la feuille. Espèce botanique non certifiée.",
+        "Le PNG natif comporte une frange diffuse verte autour du bord de la feuille ; vérifier en composition. Aucune retouche effectuée."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "rating": "reference-guided",
+        "notes": "Feuille large nervurée cohérente avec430, silhouette entière/pointe/pétiole reconstruits. Espèce non identifiée. Pas de halo opaque relevé dans la composition réelle sur damier/vert malgré la frange visible dans certains aperçus bruts. Silhouette et nervure centrale restent lisibles à64px."
+      },
+      "nativeOutputBasename": "exec-3428a79f-6545-43ce-9948-846098456d9a.png"
+    },
+    {
+      "id": "jungle-orb-web",
+      "path": "../../../v0.4.0/assets/jungle-orb-web.png",
+      "metadataPath": "../../../v0.4.0/art-source/jungle-orb-web.json",
+      "group": "generated-environment-props",
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "bytes": 1637767,
+      "sha256": "aee693fd26dd7a6932287a86df3f67a49c8fd8f431cd526a8a2231116ace4947",
+      "alphaExtrema": [
+        0,
+        253
+      ],
+      "alphaZeroPixels": 899109,
+      "alphaZeroFraction": 0.571557,
+      "alphaBBox": [
+        29,
+        1,
+        1312,
+        1199
+      ],
+      "alpha128BBox": [
+        33,
+        12,
+        1300,
+        1188
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        33,
+        12,
+        12,
+        11
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-550.jpg",
+          "sha256": "44eeacb33bef0cdb3d9e21ec24082ec7eba70820168d66b2d0c6d2a056f17cc8"
+        }
+      ],
+      "declaredLimitations": [
+        "Toile orbiculaire humide attestée au photogramme550. Prop indépendant ; aucun animal ajouté.",
+        "Le pourtour masqué/coupé et certaines liaisons fines sont reconstruits. Densité et arrangement des fils ne sont pas une copie pixel à pixel."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "rating": "reference-guided",
+        "notes": "Toile orbiculaire attestée en550. Partie complète et accroches hors cadre reconstruites; densité et trajet des fils non identiques au plan. Aucun fil solide tronqué. Composition RGBA propre, max alpha253. Motif très fin à64px: privilégier au moins128px ou un insert; contraste à vérifier sur la scène."
+      },
+      "nativeOutputBasename": "exec-93575d29-98d4-4946-a104-604216d4037a.png"
+    },
+    {
+      "id": "previous-team-support-branch",
+      "path": "../../../v0.4.0/assets/previous-team-support-branch.png",
+      "metadataPath": "../../../v0.4.0/art-source/previous-team-support-branch.json",
+      "group": "generated-environment-props",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "bytes": 444699,
+      "sha256": "d1d7810c27b5be0c39c5c6d88203a7f6cac148e491eb02e366587cb1fe830ae1",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1426840,
+      "alphaZeroFraction": 0.906772,
+      "alphaBBox": [
+        23,
+        12,
+        1744,
+        887
+      ],
+      "alpha128BBox": [
+        323,
+        15,
+        1460,
+        874
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        323,
+        15,
+        314,
+        13
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        }
+      ],
+      "declaredLimitations": [
+        "Fourche végétale pâle visible à gauche093, orientée obliquement vers le haut et la droite. Support nu seulement, sans cordage ni corps.",
+        "Parties masquées par végétation/personnages et extrémités coupées reconstruites ; il ne s’agit pas d’un relevé exact de toute la branche support du film. Aucun nœud ou point de suspension particulier affirmé."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "rating": "partial-reference",
+        "notes": "Fourche pâle oblique guidée par la zone gauche de093. Les bouts cachés et l’attache basse sont reconstruits. Partie solide entièrement cadrée, sans corde ni corps. Aucun point de suspension particulier n’est établi; raccorder visuellement aux autres couches."
+      },
+      "nativeOutputBasename": "exec-b5f0e5d0-1bd7-4d22-8230-ad56d780c341.png"
+    },
+    {
+      "id": "trap-leaf-cover",
+      "path": "../../../v0.4.0/assets/trap-leaf-cover.png",
+      "metadataPath": "../../../v0.4.0/art-source/trap-leaf-cover.json",
+      "group": "generated-environment-props",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 1830709,
+      "sha256": "9d393b5a7774fe1ffd018c1e10d997f69df6fc25c356fb41ff6607d37fbd4dd3",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 868570,
+      "alphaZeroFraction": 0.55234,
+      "alphaBBox": [
+        15,
+        21,
+        2160,
+        700
+      ],
+      "alpha128BBox": [
+        18,
+        196,
+        2156,
+        662
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        18,
+        196,
+        16,
+        62
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg",
+          "sha256": "34166279881c88c39f48fcc5cc628e03e8d47bfa47da49ea26bc3d6fc566029a"
+        }
+      ],
+      "declaredLimitations": [
+        "Matière de couverture végétale du photogramme405, autonome du fond. Aucune mécanique de piège dessinée. Arrangement exact des feuilles reconstruit, pas copie pixel à pixel."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "notes": "Couverture plate de feuilles/brindilles cohérente avec405. Distribution des feuilles reconstruite; silhouette complète, bord irrégulier exploitable en surcouche. À64px la matière se lit comme une tache; pas l'arrangement exact de chaque feuille.",
+        "rating": "material-reference"
+      },
+      "nativeOutputBasename": "exec-64ebd0ec-8d0d-40cd-9d35-90adc512a9c8.png"
+    },
+    {
+      "id": "guerrilla-airborne",
+      "path": "../../../v0.4.0/assets/guerrilla-airborne.png",
+      "metadataPath": "../../../v0.4.0/art-source/guerrilla-airborne.json",
+      "group": "generated-fauna-enemies",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 2014453,
+      "sha256": "04062cf3b839195b7417425237b4c5f26206909fcb07f1d5f8471f7c9455032e",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 943667,
+      "alphaZeroFraction": 0.599967,
+      "alphaBBox": [
+        0,
+        32,
+        1528,
+        1024
+      ],
+      "alpha128BBox": [
+        151,
+        39,
+        1442,
+        990
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        151,
+        39,
+        94,
+        34
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-153.jpg",
+          "sha256": "461e9375e5b7a7731e5259b94c2fc0422fe94bf384fb6173ea762f1989db76a1"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-170.jpg",
+          "sha256": "8a8207d2d6292867392a846dcc2b072cfd0b33f5b3db847846c56f2e54dd9a19"
+        }
+      ],
+      "declaredLimitations": [
+        "Une pose de cascadeur projeté attestée par153 et170 ; ce n'est pas un cycle d'animation.",
+        "Caméra/face cachée et parties masquées par fumée reconstruits.",
+        "Corps intégralement habillé et intact ; aucun détail graphique généré.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Corps entier et membres lisibles. Pose guidée par153; angle et parties cachées reconstruits. Un seul instant de cascade, pas un cycle chute/impact. Lisible à64px, visage trop petit pour valider une ressemblance.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-3933f1ed-b4e8-457c-9458-92bcdd416ced.png"
+    },
+    {
+      "id": "guerrilla-camp-camo",
+      "path": "../../../v0.4.0/assets/guerrilla-camp-camo.png",
+      "metadataPath": "../../../v0.4.0/art-source/guerrilla-camp-camo.json",
+      "group": "generated-fauna-enemies",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1939315,
+      "sha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 979718,
+      "alphaZeroFraction": 0.622888,
+      "alphaBBox": [
+        0,
+        21,
+        1004,
+        1536
+      ],
+      "alpha128BBox": [
+        57,
+        43,
+        957,
+        1517
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        57,
+        43,
+        67,
+        19
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-150.jpg",
+          "sha256": "34ebd9fd5255ee41bfa4de367a9f848fac1f273cb2b43f686a6501072cf639ae"
+        }
+      ],
+      "declaredLimitations": [
+        "Figure basée exclusivement sur le guérillero à gauche de150, pas le tireur aux cheveux longs déjà disponible.",
+        "Moitié inférieure largement hors cadre dans la source : pantalon/bottes sobres reconstruits.",
+        "Motif de camouflage et détails du fusil simplifiés à la résolution de jeu.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Chapeau et veste camouflée suivent le personnage gauche de150. Posture de tir développée et jambes/bottes hors cadre reconstruites. Silhouette lisible à64px, détail du visage/camouflage non vérifiable à cette taille.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-b34a37e8-1e49-4383-89fa-aee7e2942953.png"
+    },
+    {
+      "id": "guerrilla-machine-gunner",
+      "path": "../../../v0.4.0/assets/guerrilla-machine-gunner.png",
+      "metadataPath": "../../../v0.4.0/art-source/guerrilla-machine-gunner.json",
+      "group": "generated-fauna-enemies",
+      "width": 1145,
+      "height": 1374,
+      "mode": "RGBA",
+      "bytes": 1138807,
+      "sha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1036669,
+      "alphaZeroFraction": 0.658943,
+      "alphaBBox": [
+        0,
+        9,
+        1135,
+        1374
+      ],
+      "alpha128BBox": [
+        16,
+        59,
+        1114,
+        1342
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        16,
+        59,
+        31,
+        32
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-151.jpg",
+          "sha256": "e9e2b38c685b77e3c6eebc2c93bbaebc02d1e9e9112fc839d4e8b18d046e6efa"
+        }
+      ],
+      "declaredLimitations": [
+        "Figure basée sur le servant au premier plan droit de151.",
+        "Bas des jambes occulté par emplacement : reconstruction sobre.",
+        "Arme et pose de service reconstruites depuis une seule vue latérale sombre ; modèle exact non revendiqué.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Correspond au garde à casquette du premier plan droit de151, portant un fusil à chargeur courbe. Ce PNG ne représente pas le servant d'arme fixe au fond du plan. Préférer le libellé Tireur du camp. Bas du corps et pose reconstruits.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-8eb4b875-b5e7-40cc-aa9b-ece42163a544.png"
+    },
+    {
+      "id": "guerrilla-olive-beret",
+      "path": "../../../v0.4.0/assets/guerrilla-olive-beret.png",
+      "metadataPath": "../../../v0.4.0/art-source/guerrilla-olive-beret.json",
+      "group": "generated-fauna-enemies",
+      "width": 1385,
+      "height": 1136,
+      "mode": "RGBA",
+      "bytes": 1326417,
+      "sha256": "74f423130cae9eeb87d69ee42b55cc6af6a7e8a8836484f7adb175db40bad1ed",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 938763,
+      "alphaZeroFraction": 0.596661,
+      "alphaBBox": [
+        35,
+        0,
+        1371,
+        1136
+      ],
+      "alpha128BBox": [
+        289,
+        5,
+        1125,
+        1131
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        289,
+        5,
+        260,
+        5
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-139.jpg",
+          "sha256": "d11110df232ed91f188867333b9dba5def7e5c401b97d70592eb52fd04058808"
+        }
+      ],
+      "declaredLimitations": [
+        "Vêtement et pose assise basés sur le garde au premier plan de139 ; face cachée du fusil et chaussures peu visibles reconstruites sobrement.",
+        "Pas d'identification comme chef revendiquée.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Béret, foulard brun, moustache, pantalon camouflage et fusil vertical cohérents avec139. La pose accroupie et les chaussures complètent des zones masquées. Visage reconnaissable comme type de figurant, pas identité certifiée.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-1d817253-9328-4da8-a1d7-194f11a617e2.png"
+    },
+    {
+      "id": "guerrilla-straw-hat",
+      "path": "../../../v0.4.0/assets/guerrilla-straw-hat.png",
+      "metadataPath": "../../../v0.4.0/art-source/guerrilla-straw-hat.json",
+      "group": "generated-fauna-enemies",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1736580,
+      "sha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1039462,
+      "alphaZeroFraction": 0.660872,
+      "alphaBBox": [
+        0,
+        9,
+        1011,
+        1514
+      ],
+      "alpha128BBox": [
+        42,
+        107,
+        1008,
+        1460
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        42,
+        107,
+        16,
+        76
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-128.jpg",
+          "sha256": "eb7952ffee8684bbb84a3e905633b7f04961f4b58f58fbdd9061129af6caeea8"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-130.jpg",
+          "sha256": "a4ac313507fb5b331c5a52f71ff127c384b20da9be41f8cdc8ea7cc6074fa5d7"
+        }
+      ],
+      "declaredLimitations": [
+        "Pose complète et bas des jambes reconstruits conservativement à partir des vues partiellement occultées.",
+        "Le modèle exact de l'arme n'est pas revendiqué ; silhouette longue noire observée dans la référence130.",
+        "Candidat guidé par références, sans validation humaine1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Chapeau de paille et chemise sombre cohérents avec128/130. La pose debout de combat remplace la position assise/masquée du plan. Modèle exact du fusil non établi. Silhouette complète et distincte à64px.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-9ef9b0a5-dd12-4bca-9af0-6ac6ee2ac6f0.png"
+    },
+    {
+      "id": "scorpion-yellow",
+      "path": "../../../v0.4.0/assets/scorpion-yellow.png",
+      "metadataPath": "../../../v0.4.0/art-source/scorpion-yellow.json",
+      "group": "generated-fauna-enemies",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1508132,
+      "sha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1334684,
+      "alphaZeroFraction": 0.848569,
+      "alphaBBox": [
+        17,
+        17,
+        1512,
+        1024
+      ],
+      "alpha128BBox": [
+        180,
+        71,
+        1349,
+        873
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        180,
+        71,
+        187,
+        151
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-211.jpg",
+          "sha256": "5037ed6b70d9a3249e1edbbaae323a92caad42f2b4feaac5c722cde6cdeffba9"
+        }
+      ],
+      "declaredLimitations": [
+        "Pose vivante, face supérieure et membres partiellement occultés reconstruits à partir du scorpion de la capture211.",
+        "Espèce zoologique non attribuée.",
+        "Candidat guidé par référence ; fidélité1:1 non validée humainement."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Silhouette ocre, pinces, pattes et queue bien détachées; aucun membre coupé. Le plan211 le montre tenu sur une lame, tandis que le sprite reconstruit une pose vivante libre. Espèce et proportions exactes non établies; rester assez grand pour lire les pattes.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-9c73ff02-55d8-46da-b1b9-11261da96f49.png"
+    },
+    {
+      "id": "vulture-flight",
+      "path": "../../../v0.4.0/assets/vulture-flight.png",
+      "metadataPath": "../../../v0.4.0/art-source/vulture-flight.json",
+      "group": "generated-fauna-enemies",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 2026318,
+      "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 997847,
+      "alphaZeroFraction": 0.634414,
+      "alphaBBox": [
+        0,
+        3,
+        1516,
+        1024
+      ],
+      "alpha128BBox": [
+        95,
+        10,
+        1430,
+        986
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        95,
+        10,
+        106,
+        38
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+          "sha256": "43deef47257a7186f966cd2bd7caf89b0c2038b38fc7cf18b921c945fcc07bf5"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        }
+      ],
+      "declaredLimitations": [
+        "Vol attesté par les oiseaux de92, silhouette alaire floue dans le mouvement film.",
+        "Pose unique ailes déployées, pas un cycle d'animation.",
+        "Espèce zoologique non attribuée.",
+        "Seul l'oiseau est représenté, aucun corps ni détail graphique.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Tête nue rosée et plumage sombre cohérents avec92/93: vautour, pas corbeau. Ailes complètes et lisibles; silhouette de vol reconstruite à partir d'un mouvement flou. Une pose, aucun battement animé.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-789a3686-524a-4693-8632-087a32f01c37.png"
+    },
+    {
+      "id": "vulture-perched",
+      "path": "../../../v0.4.0/assets/vulture-perched.png",
+      "metadataPath": "../../../v0.4.0/art-source/vulture-perched.json",
+      "group": "generated-fauna-enemies",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1599052,
+      "sha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1153115,
+      "alphaZeroFraction": 0.733131,
+      "alphaBBox": [
+        41,
+        28,
+        1504,
+        1008
+      ],
+      "alpha128BBox": [
+        258,
+        44,
+        1242,
+        1003
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        258,
+        44,
+        294,
+        21
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+          "sha256": "43deef47257a7186f966cd2bd7caf89b0c2038b38fc7cf18b921c945fcc07bf5"
+        }
+      ],
+      "declaredLimitations": [
+        "Vautour attesté dans la découverte de Hopper, captures92/93 ; espèce zoologique non attribuée.",
+        "Pose isolée et détails masqués par végétation reconstruits ; référence93 le montre au coin inférieur droit.",
+        "Seul l'oiseau est représenté, aucun corps ni détail graphique.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Famille visuelle du vautour confirmée par92/93. Pattes et plumage complets; position isolée et détails masqués reconstruits. À64px la tête et le bec restent identifiables. Espèce précise non attribuée.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-6715ce67-554e-4156-b938-81ad9da4ed9a.png"
+    },
+    {
+      "id": "camp-earth-ground",
+      "path": "../../../v0.4.0/assets/camp-earth-ground.png",
+      "metadataPath": "../../../v0.4.0/art-source/camp-earth-ground.json",
+      "group": "generated-ground-decor",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 774631,
+      "sha256": "17f43211027ba9dba37368675447bc7116cc4ab23c21fab677bb296e31c61c0a",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1310974,
+      "alphaZeroFraction": 0.833673,
+      "alphaBBox": [
+        0,
+        17,
+        2172,
+        724
+      ],
+      "alpha128BBox": [
+        6,
+        475,
+        2166,
+        590
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        6,
+        475,
+        6,
+        134
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        }
+      ],
+      "declaredLimitations": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "notes": "Bande de terre reconstruite depuis137, très fine et située bas dans le PNG (bbox solide hauteur≈115px). Respecter les bounds au rendu. Couleur/matière plausibles; continuité et topographie du film non reproduites. Raccord de répétition non validé.",
+        "rating": "material-reference"
+      },
+      "nativeOutputBasename": "exec-3becfe88-58d4-4abd-86b4-a00e40b9ff5c.png"
+    },
+    {
+      "id": "camp-helicopter-burned",
+      "path": "../../../v0.4.0/assets/camp-helicopter-burned.png",
+      "metadataPath": "../../../v0.4.0/art-source/camp-helicopter-burned.json",
+      "group": "generated-ground-decor",
+      "width": 1983,
+      "height": 793,
+      "mode": "RGBA",
+      "bytes": 1446350,
+      "sha256": "b976ace93fbbc5e024ff64c8b7d2f0739246ffb3eaff6661b086f25b1f9de4d3",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 869765,
+      "alphaZeroFraction": 0.553103,
+      "alphaBBox": [
+        0,
+        0,
+        1969,
+        793
+      ],
+      "alpha128BBox": [
+        26,
+        10,
+        1958,
+        773
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        26,
+        10,
+        25,
+        20
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-207.jpg",
+          "sha256": "c854be7e1c6180823ad29e878f077f29273d174e49e1d3810dfbffaccaf03838"
+        }
+      ],
+      "declaredLimitations": [
+        "Hélicoptère du camp visible en207, camouflage et état incendié observés. Queue, rotor et parties masquées par les acteurs reconstruits.",
+        "Modèle exact non établi par cette seule vue ; pose fixe, flammes peintes, pas de cycle animé."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Hélicoptère complet, patins et rotors dans le cadre. Porte latérale noircie avec petite flamme conforme à l'état de207. La queue, l'ensemble rotor et les surfaces absentes du plan sont reconstruits. Flamme statique; taille64px trop faible pour lire le dommage.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-adde2f95-d2c2-43d0-93ec-08ad4aa237f5.png"
+    },
+    {
+      "id": "jungle-ground-leaflitter",
+      "path": "../../../v0.4.0/assets/jungle-ground-leaflitter.png",
+      "metadataPath": "../../../v0.4.0/art-source/jungle-ground-leaflitter.json",
+      "group": "generated-ground-decor",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 1650509,
+      "sha256": "296991218f6b684e97b19fc40b499e8db13a9f25a3e3ab531d07e1ef81c13025",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 876660,
+      "alphaZeroFraction": 0.557485,
+      "alphaBBox": [
+        0,
+        9,
+        2172,
+        724
+      ],
+      "alpha128BBox": [
+        0,
+        247,
+        2172,
+        574
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 261,
+        "right": 265
+      },
+      "solidMargins": [
+        0,
+        247,
+        0,
+        150
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        }
+      ],
+      "declaredLimitations": [
+        "Bande de matière reconstruite à partir du sol observé ; répartition des feuilles et continuité hors champ adaptées au jeu.",
+        "Pose fixe ; raccord de répétition et échelle à contrôler dans le moteur."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "notes": "Matière de feuilles/terre inspirée de137; organisation des feuilles reconstruite. Pixels opaques atteignent les deux bords horizontaux, attendu pour une bande. Aucun contrôle de raccord bout-à-bout effectué; motif répété peut être visible.",
+        "rating": "material-reference"
+      },
+      "nativeOutputBasename": "exec-8dfcfb1c-2895-4dac-8584-f4e83297dcd5.png"
+    },
+    {
+      "id": "jungle-moss-trunk",
+      "path": "../../../v0.4.0/assets/jungle-moss-trunk.png",
+      "metadataPath": "../../../v0.4.0/art-source/jungle-moss-trunk.json",
+      "group": "generated-ground-decor",
+      "width": 1312,
+      "height": 1199,
+      "mode": "RGBA",
+      "bytes": 1261366,
+      "sha256": "330a80bbbecfba54efb6f1de89463f28c6f44cfd035e229bc12f5c9da5715573",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1068714,
+      "alphaZeroFraction": 0.679373,
+      "alphaBBox": [
+        0,
+        0,
+        1312,
+        1199
+      ],
+      "alpha128BBox": [
+        10,
+        10,
+        1304,
+        1182
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        10,
+        10,
+        8,
+        17
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-225.jpg",
+          "sha256": "31e145ebf4289ea56dd77a599bd9e645138688704bc10b76fa16de42cb744adc"
+        }
+      ],
+      "declaredLimitations": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "notes": "Tronc/racines/branche cohérents avec la famille végétale de225, silhouette entière reconstruite. Le sommet est sectionné horizontalement malgré une marge alpha: le root prévoit de le placer hors champ (720px haut à y570, top≈-150). À confirmer en scène. Largeur≈788px à cette échelle, branche potentiellement occultante.",
+        "rating": "partial-reference"
+      },
+      "nativeOutputBasename": "exec-56407e7f-5c10-45ee-9f38-ca2e11a2329a.png"
+    },
+    {
+      "id": "previous-team-hanging-shadow",
+      "path": "../../../v0.4.0/assets/previous-team-hanging-shadow.png",
+      "metadataPath": "../../../v0.4.0/art-source/previous-team-hanging-shadow.json",
+      "group": "generated-ground-decor",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1120048,
+      "sha256": "5bb64af222d76330ac0809a115027f77e7a6aecdeab0f361a95bbd2534cb91bc",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1329488,
+      "alphaZeroFraction": 0.845266,
+      "alphaBBox": [
+        31,
+        0,
+        1004,
+        1514
+      ],
+      "alpha128BBox": [
+        117,
+        0,
+        933,
+        1379
+      ],
+      "solidBorderPixelCount": {
+        "top": 26,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        117,
+        0,
+        91,
+        157
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+          "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+        }
+      ],
+      "declaredLimitations": [
+        "Adaptation volontaire en silhouettes ombrées des trois dépouilles suspendues de093. La composition et les directions des bras sont guidées par le plan ; les détails anatomiques du film ne sont pas reproduits.",
+        "Les figures sont traitées comme accessoire narratif distant, avec cordages et surfaces reconstruits. Relation partielle ; aucune fidélité visuelle 1:1 déclarée."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-adaptation",
+        "rating": "deliberate-adaptation",
+        "notes": "Adaptation narrative sombre des trois silhouettes inversées de093; détails anatomiques du film volontairement non reproduits. Figures entières, cordages reconstruits et coupés par le bord haut pour rejoindre un support. Les poses globales se lisent à128px, faible contraste à petite taille. Ne ferme pas une exigence de reproduction1:1 des dépouilles."
+      },
+      "nativeOutputBasename": "exec-776b2b05-3a63-4c98-924b-d4d970f8f3ba.png"
+    },
+    {
+      "id": "wet-jungle-ground",
+      "path": "../../../v0.4.0/assets/wet-jungle-ground.png",
+      "metadataPath": "../../../v0.4.0/art-source/wet-jungle-ground.json",
+      "group": "generated-ground-decor",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "bytes": 842400,
+      "sha256": "e6fa68e87d74f1a26d6570bc4a1d4be83d7c3d51a8d4130219a90f4c63665255",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1198896,
+      "alphaZeroFraction": 0.7624,
+      "alphaBBox": [
+        0,
+        113,
+        2172,
+        706
+      ],
+      "alpha128BBox": [
+        0,
+        370,
+        2172,
+        545
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 149,
+        "right": 161
+      },
+      "solidMargins": [
+        0,
+        370,
+        0,
+        179
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-497.jpg",
+          "sha256": "6fbc082ec38e5bf26b634120ba96a0f86b08f8d60b60cee54510d4c7163ecb46"
+        }
+      ],
+      "declaredLimitations": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "notes": "Bande sombre humide reconstruite depuis497; valeur plus sombre et projection latérale adaptée. Bords horizontaux occupés volontairement. Raccord et contraste avec les personnages à vérifier dans le moteur, pas validation film1:1.",
+        "rating": "material-reference"
+      },
+      "nativeOutputBasename": "exec-a00e064b-b38e-41f5-ad80-908d88de7134.png"
+    },
+    {
+      "id": "guerrilla-pickup-on-blocks",
+      "path": "../../../v0.4.0/assets/guerrilla-pickup-on-blocks.png",
+      "metadataPath": "../../../v0.4.0/art-source/guerrilla-pickup-on-blocks.json",
+      "group": "generated-medical-vehicle",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "bytes": 1833389,
+      "sha256": "3b49902d2a145165a781d5f4b89fe2f3315e98cb34336132b948638f49b1aaf3",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 716379,
+      "alphaZeroFraction": 0.455266,
+      "alphaBBox": [
+        26,
+        17,
+        1756,
+        878
+      ],
+      "alpha128BBox": [
+        30,
+        23,
+        1736,
+        874
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        30,
+        23,
+        38,
+        13
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+          "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-132.jpg",
+          "sha256": "0882df27b1648686d1e8409e1aaf5a723dca13bf263c46d095f772d166fae255"
+        }
+      ],
+      "declaredLimitations": [
+        "Reference-guided; unverified 1:1. Body front inherited from existing game asset. Supports and concealed undercarriage conservatively reconstructed. Belt, pump and water omitted for separate runtime layers."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Camion entier, jantes arrière nues, supports sous essieu et arrière dégagé. Avant hérité de l'asset existant; châssis/cales partiellement reconstruits. La courroie et la pompe doivent être composées séparément. Roue d'entraînement encore lisible à128px, limite à64px.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-a6b64c58-46f4-4724-906d-928c47f52399.png"
+    },
+    {
+      "id": "medical-oval-instrument-large",
+      "path": "../../../v0.4.0/assets/medical-oval-instrument-large.png",
+      "metadataPath": "../../../v0.4.0/art-source/medical-oval-instrument-large.json",
+      "group": "generated-medical-vehicle",
+      "width": 724,
+      "height": 2172,
+      "mode": "RGBA",
+      "bytes": 853504,
+      "sha256": "f2c9e8d79cece736642bd0181c0daffb81194eaa8461399f48dcd6c2bb355d94",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "alphaZeroPixels": 1221196,
+      "alphaZeroFraction": 0.776581,
+      "alphaBBox": [
+        141,
+        49,
+        702,
+        1971
+      ],
+      "alpha128BBox": [
+        145,
+        54,
+        593,
+        1909
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        145,
+        54,
+        131,
+        263
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        }
+      ],
+      "declaredLimitations": [
+        "Reference-guided; unverified 1:1, partially occluded surfaces conservatively reconstructed"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Tête ovale et forme générale cohérentes avec345. Crochet/manche complétés depuis les parties visibles et le style du kit. Tige très fine à64px: réserver au gros plan. Fonction exacte non attribuée.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-cda4aa5c-f788-4403-9007-2edad67f5c8f.png"
+    },
+    {
+      "id": "medical-oval-instrument-small",
+      "path": "../../../v0.4.0/assets/medical-oval-instrument-small.png",
+      "metadataPath": "../../../v0.4.0/art-source/medical-oval-instrument-small.json",
+      "group": "generated-medical-vehicle",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1037647,
+      "sha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1439901,
+      "alphaZeroFraction": 0.915464,
+      "alphaBBox": [
+        247,
+        21,
+        858,
+        1536
+      ],
+      "alpha128BBox": [
+        354,
+        153,
+        668,
+        1385
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        354,
+        153,
+        356,
+        151
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        }
+      ],
+      "declaredLimitations": [
+        "Reference-guided; unverified 1:1, partially occluded surfaces conservatively reconstructed"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Petit disque ovale et tige issus de345; longueur de poignée masquée par la pince reconstruite. Objet entier avec forte marge latérale. Tige devient environ un pixel à64px: usage de gros plan.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-f4fce679-249e-4f91-9406-820a7fdaaef7.png"
+    },
+    {
+      "id": "medical-surgical-clamp",
+      "path": "../../../v0.4.0/assets/medical-surgical-clamp.png",
+      "metadataPath": "../../../v0.4.0/art-source/medical-surgical-clamp.json",
+      "group": "generated-medical-vehicle",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "bytes": 1643298,
+      "sha256": "d4a6bf6ae929a9059a33a8158e405fc342e20fa634cfe7e9625c57ff5d13b897",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1202855,
+      "alphaZeroFraction": 0.764755,
+      "alphaBBox": [
+        17,
+        15,
+        988,
+        1536
+      ],
+      "alpha128BBox": [
+        96,
+        250,
+        928,
+        1281
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        96,
+        250,
+        96,
+        255
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        }
+      ],
+      "declaredLimitations": [
+        "Reference-guided; unverified 1:1, partially occluded surfaces conservatively reconstructed"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Cadre triangulaire, articulations et mors suivent le rangement visible en345. Métal cohérent, formes et mécanisme simplifiés en extraction. Trous alpha corrects; reconnaissable à64px. Pas une copie photogrammétrique.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-f32b696b-f709-48af-9231-59b4cb0caae3.png"
+    },
+    {
+      "id": "medical-tree-perch",
+      "path": "../../../v0.4.0/assets/medical-tree-perch.png",
+      "metadataPath": "../../../v0.4.0/art-source/medical-tree-perch.json",
+      "group": "generated-medical-vehicle",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 2087436,
+      "sha256": "a299ab7c51e057b7bbf1f28cbedab9d19b2430fea15b0b5a44437019ddf7eefc",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 929011,
+      "alphaZeroFraction": 0.590649,
+      "alphaBBox": [
+        15,
+        0,
+        1510,
+        1024
+      ],
+      "alpha128BBox": [
+        20,
+        5,
+        1507,
+        1011
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        20,
+        5,
+        29,
+        13
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-350.jpg",
+          "sha256": "36ad673349708e192f52670536b1151e653e475fb2d336ad7288bbfe93509905"
+        }
+      ],
+      "declaredLimitations": [
+        "Partial film evidence only. Local fork silhouette guided by frame350; branch areas hidden by Yautja and outside frame, bark detail, endpoints and seat surface conservatively reconstructed. Not an exact whole-tree reproduction."
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate-composition",
+        "notes": "Fourche locale guidée par350, en partie cachée par Yautja et le contrejour. Extrémités, assise et texture visibles du sprite sont reconstruites; ne pas présenter comme arbre entier identique au film. Forme lisible à64px.",
+        "rating": "partial-reference"
+      },
+      "nativeOutputBasename": "exec-1f5de14b-02d1-4ed1-8e97-3f2146ce65d4.png"
+    },
+    {
+      "id": "medical-veterinary-injector",
+      "path": "../../../v0.4.0/assets/medical-veterinary-injector.png",
+      "metadataPath": "../../../v0.4.0/art-source/medical-veterinary-injector.json",
+      "group": "generated-medical-vehicle",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 1522119,
+      "sha256": "8ace85adf1ea9fc6167e97523dc8324dd34c8c17f374ea3f324e39b64d2e8858",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1280810,
+      "alphaZeroFraction": 0.814317,
+      "alphaBBox": [
+        15,
+        7,
+        1524,
+        1002
+      ],
+      "alpha128BBox": [
+        18,
+        33,
+        1431,
+        998
+      ],
+      "solidBorderPixelCount": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "solidMargins": [
+        18,
+        33,
+        105,
+        26
+      ],
+      "byteIdenticalToNative": true,
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+          "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-348.jpg",
+          "sha256": "722464c25b6431938843a63882931206b13ba6008d19421ab43de2010c3dec22"
+        }
+      ],
+      "declaredLimitations": [
+        "Reference-guided; unverified 1:1, partially occluded surfaces conservatively reconstructed"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "visualReview": {
+        "status": "candidate",
+        "notes": "Poignée et barillet combinent345/348; la forme complète et certaines connexions ont été reconstruites. Aiguille entière, alpha des interstices correct. Le détail de la cage métallique demande un gros plan supérieur à128px.",
+        "rating": "reference-guided"
+      },
+      "nativeOutputBasename": "exec-1f01c6df-a951-41ef-97b6-b3b955cf6b52.png"
+    }
+  ],
+  "summary": {
+    "examinedPngCount": 32,
+    "nativeByteMatches": 32,
+    "realAlphaCount": 32,
+    "excludedStudies": [
+      "camp-fuel-jerrycan-red"
+    ],
+    "candidateCount": 31,
+    "pendingVisualReview": [],
+    "humanValidationClaimed": false,
+    "canonical1to1Claimed": false,
+    "runtimeEvidenceIncluded": false
+  },
+  "storageContext": {
+    "pathsRelativeTo": "this JSON file",
+    "nativeOutputs": "Original generation filenames identify the native output; the durable identical PNG and provenance are linked by path and metadataPath.",
+    "filmReferences": "Public source URLs and downloaded-file SHA-256 values; no local film JPEGs are included in this folder."
+  },
+  "runtimeEvidenceIncluded": false,
+  "runtimeReport": "../browser-final/film-completion-report.json",
+  "runtimeScope": "This native-image audit does not attest browser results or describe the current state of the separate runtime review."
+}

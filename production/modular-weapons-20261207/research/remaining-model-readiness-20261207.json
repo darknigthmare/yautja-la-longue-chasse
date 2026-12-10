@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-07",
+  "scope": "Read-only reference readiness after the six-kit next wave. No generation; no inventory or central specification changed.",
+  "recommendation": "Best evidenced next master: NECA Blade Fighter Capture Jaw, complete face in its closed state. A complete animated vehicle module is not yet demonstrated. Golden Angel cannon now has a complete small profile, suitable for a silhouette study but not an exact articulated arm claim.",
+  "candidates": [
+    {
+      "id": "blade-fighter-capture-jaw-neca",
+      "readiness": "master-possible-with-explicit-limits",
+      "identity": "NECA Blade Fighter vehicle, 2014 design / 2015 release; Capture Jaw named on the supplied NECA instruction sheet.",
+      "sources": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+        "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter3-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter_pkg8-1300x.jpg"
+      ],
+      "localReferences": [
+        "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-blade-fighter-final-design-copy2-1300x.jpg",
+        "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter1-1300x.jpg",
+        "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter3-1300x.jpg",
+        "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter_pkg8-1300x.jpg"
+      ],
+      "referenceControls": [
+        "production/modular-weapons-20261207/research/next-wave-references/blade-large-blades-reference-control.png",
+        "production/modular-weapons-20261207/research/next-wave-references/blade-instructions-reference-control.png"
+      ],
+      "visible": [
+        "Complete frontal outline and thin edge on the official drawing.",
+        "Closed and open positions visible in official vehicle views.",
+        "Black faces, silver edges, real openings, red root carriage and rear insertion rod visible in photographs.",
+        "Instruction sheet depicts insertion of the Capture Jaw rod into the front of the chassis."
+      ],
+      "possibleParts": [
+        "left blade half",
+        "right blade half",
+        "red root carriage",
+        "rear insertion rod"
+      ],
+      "limits": [
+        "The exact internal hinge centres and concealed root overlaps are not visible.",
+        "The official text says 19-inch blades; the design sheet annotates 19.5 inches. Both are toy dimensions, not fictional measurements.",
+        "A generated face master would not establish a hand weapon or complete vehicle mount, collision envelope or opening animation.",
+        "Do not count two views or two halves as two independently delivered weapons."
+      ]
+    },
+    {
+      "id": "golden-angel-plasma-caster-neca",
+      "readiness": "complete-low-resolution-profile-found",
+      "identity": "NECA Ultimate Elder The Golden Angel, 2018 announcement / 2019 release.",
+      "sources": [
+        "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/",
+        "https://toyhypeusa.com/2019/03/22/neca-toys-ultimate-elder-the-golden-angel-predator-figure-review/",
+        "https://media.toyhypeusa.com/2019/03/b75b5041-neca-toys-ultimate-elder-the-golden-angel-predator-figure-07.jpg",
+        "https://media.toyhypeusa.com/2019/03/9e7760d7-neca-toys-ultimate-elder-the-golden-angel-predator-figure-43.jpg"
+      ],
+      "localReferences": [
+        "production/modular-weapons-20261207/research/next-wave-references/golden-hype-07.jpg",
+        "production/modular-weapons-20261207/research/next-wave-references/golden-hype-43.jpg"
+      ],
+      "referenceControls": [
+        "production/modular-weapons-20261207/research/next-wave-references/golden-cannon-packaged-reference-control.png"
+      ],
+      "visible": [
+        "Photo 07 shows the complete detached shoulder assembly, cannon and support behind the blister, without head occlusion.",
+        "The cannon itself occupies approximately 85 source pixels in width.",
+        "Photo 43 shows the muzzle opening, side ribs, exposed support and shoulder mounting area at an oblique angle."
+      ],
+      "possibleParts": [
+        "cannon body",
+        "visible support segment",
+        "shoulder mounting assembly"
+      ],
+      "limits": [
+        "Blister distortion and limited resolution prevent exact fine-surface reconstruction.",
+        "No complete sharp orthographic side of the cannon, reverse side or measured hinge range was found.",
+        "A separate articulated arm kit would require an explicit scope and additional joint evidence.",
+        "Do not identify this model with a repainted Jungle or other Elder cannon without further proof."
+      ]
+    },
+    {
+      "id": "blade-fighter-articulated-cannons-neca",
+      "readiness": "insufficient-independent-module-reference",
+      "identity": "NECA Blade Fighter vehicle, the forward ball-jointed cannons; distinct from the removable wing guns and spear launcher.",
+      "sources": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter3-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg"
+      ],
+      "localReferences": [
+        "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter3-1300x.jpg",
+        "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-blade-fighter-final-design-copy2-1300x.jpg"
+      ],
+      "visible": [
+        "The manufacturer explicitly identifies ball-jointed cannons.",
+        "Side photo 3 shows a complete short silver barrel with ribbed tip and bronze attachment; vehicle views establish two forward mount positions."
+      ],
+      "limits": [
+        "No standalone full orthographic cannon-and-ball-joint reference was located.",
+        "The attachment is partially hidden by the vehicle and pilot; reverse faces and lateral differences are unverified.",
+        "The mechanical joint type is sourced, but a 2D exact pivot and safe opening range cannot be measured from these views.",
+        "No plasma, energy source or firing behaviour should be inferred solely from the name cannon."
+      ]
+    }
+  ],
+  "blockedExclusions": [
+    "wolf-laser-mine-avpr",
+    "oni-chain-whip-phg",
+    "blade-fighter-wing-gun-b-neca",
+    "blade-fighter-launcher-neca"
+  ],
+  "referenceControlsAreNotAssets": true,
+  "noGenerationLaunched": true
+}

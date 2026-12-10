@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "assetId": "camp-pump-outflow",
+  "generator": "OpenAI image_gen builtin",
+  "mode": "RGBA",
+  "prompt": "Use case: background-extraction. Asset type: transparent 2D water-effect sprite, one static phase, for the operating pump in Predator (1987). Image 1 is the actual film reference and shows the opaque blue-gray greenish water discharging downward from the round outlet at the pump's front-right. Image 2 is the existing game pump that will receive this separate overlay, not an object to redraw. Create ONLY the coherent short curving stream of water that exits the outlet and falls down, following the original film reference: thick narrow flow, slightly bent toward the lower-left, muted blue-gray with a few pale silver streaks and small broken droplets near the lower tip. Leave its top inlet edge clean to align against the existing circular outlet; the hardware is not part of this sprite. Full stream visible and isolated, vertical format with transparent margins. Painted cinematic 2D realism matching the pump sprite, very restrained highlights. Actual alpha transparency in all background pixels. No pipe, pump, truck, scenery, ground, puddle, person, blood, text, frame or watermark. Not a fantasy glowing waterfall. One static water state, no sprite sheet.",
+  "sourceOutput": "/workspace/scratch/c4a5c7de4410/generated_images/exec-a5163ec2-fd30-420c-ac5f-43d9408b9de0.png",
+  "outputPath": "/workspace/scratch/c4a5c7de4410/film-completion/generated-environment-props/camp-pump-outflow.png",
+  "references": [
+    {
+      "role": "film-screencap",
+      "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-133.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-133.jpg",
+      "sha256": "6528845a9dbec66695716a6fc78b78441afed4670ecbc58d80e3fd2e4ccb9cb6"
+    },
+    {
+      "role": "existing-game-art-style",
+      "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/camp-water-pump.png",
+      "url": null,
+      "sha256": "7d11d9972b3ee1410648dfdc95269f98650f86b0837e3e63a8401a2440a8cb0e"
+    }
+  ],
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "animationCompleted": false,
+  "runtimeIntegrated": true,
+  "notesFr": [
+    "Une phase d'eau fixe guidée par133, sans cycle de débit dessiné. À ancrer sur l'ouverture avant de camp-water-pump. Courbure et opacité reconstruites pour le format sprite."
+  ],
+  "width": 1024,
+  "height": 1536,
+  "bytes": 1294953,
+  "sha256": "9ef95d9122042c0be08eec6d4ce401b03d0f14b8f41a135a71829292c4266594",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": [
+    57,
+    48,
+    1010,
+    1518
+  ],
+  "id": "camp-pump-outflow",
+  "file": "assets/camp-pump-outflow.png",
+  "frames": 1,
+  "label": "Eau à la sortie de la pompe",
+  "limitations": [
+    "Une phase d'eau fixe guidée par133, sans cycle de débit dessiné. À ancrer sur l'ouverture avant de camp-water-pump. Courbure et opacité reconstruites pour le format sprite."
+  ],
+  "runtimeUsage": "scene"
+}

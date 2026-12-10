@@ -1,0 +1,43 @@
+{
+  "id": "heliport-ground",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one isolated detailed 2D game environment sprite based faithfully on the HELICOPTER LANDING PLATFORM in the first two film frames from Predator (1987). Third reference is only painted 2D art style, no creature. A wide low rectangular raised platform with dusty pale wooden deck, dark timber vertical fascia and block supports, short three-step improvised wooden staircase at front-right. Small red perimeter beacon lamps and a few small warm-white ground lamps as visible. NO giant painted H, NO circle, NO airport tarmac markings, NO modern rooftop helipad. Slight three-quarter view from human standing height, broad shallow deck perspective compatible with a lateral game, entire platform and staircase visible with margins. Muted grey tan wood and weathered grey blocks, subtle dusk lamp glow confined closely to each lamp. No helicopter, no people, no loose trees, no background or terrain beyond this platform. High-detail hand-painted semi-realistic game asset, crisp silhouette and material detail, coherent proportions. Single object with transparent alpha, no ground shadow, no text or labels.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-007.jpg",
+      "sha256": "16f71ca829d57ae4ede0d13e610ca2d5a4ccef26591dd38a9ae13695ca76bf1d"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-009.jpg",
+      "sha256": "07f5d413eb81a07e81cf64b8e8000792fd1e9f348de6191b433bf6a73516f811"
+    },
+    {
+      "role": "style-only",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2a93898daf2e49abcd4a7c38d040a684fa0d3979/art-source/v93/pit/jungle-hunter/004-jungle-hunter-masked-idle-r2-v93.png",
+      "sha256": "12d339692c1d34e72035f1b733979a570b6475e799c7d610bdf566b00abbfdc3"
+    }
+  ],
+  "file": "assets/heliport-ground.png",
+  "generatedSourceBasename": "exec-49a23056-66fc-46aa-9111-930311354260.png",
+  "sha256": "33401639ca0697b6907b9cae6d378f46636d4dfd8a5f685c065eb58966e50cc6",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 27,
+    "y": 83,
+    "width": 2106,
+    "height": 554
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

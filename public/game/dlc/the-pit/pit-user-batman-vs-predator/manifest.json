@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-batman-vs-predator",
+  "fighterId": "user-batman-vs-predator",
+  "title": "Predator — Batman vs Predator — Gotham — toits sous la pluie",
+  "stageIds": [
+    "arena-dlc-user-batman-vs-predator-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1843,
+      "sha256": "9fb1f3f0340c0a843c8b2e9af0d9d5bfd23654aff5f7398785ae77a50f5b73a7"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 29038,
+      "sha256": "628a5aac4985f5a213e3d95ecd4bb16ceba72a052afb8f6a55d8674b97c853bd"
+    }
+  ],
+  "content": {
+    "id": "pit-user-batman-vs-predator",
+    "fighterId": "user-batman-vs-predator",
+    "title": "Predator — Batman vs Predator — Gotham — toits sous la pluie",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://www.dc.com/graphic-novels/dc-comics/dark-horse-comics-batman-vs-predator",
+      "https://necaonline.com/2019/05/2019-convention-exclusives-complete-roundup-and-pre-sale-details/"
+    ],
+    "continuityNote": "Gotham est le cadre attesté par DC des trois séries Batman versus Predator nommées dans le pack. Toits recomposés pour le duel, sans prétendre que chaque chasseur a combattu sur cette terrasse précise.",
+    "intro": "Predator — Batman vs Predator entre en lice sur le terrain « Gotham — toits sous la pluie ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-batman-vs-predator-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-batman-vs-predator-duel",
+        "slug": "duel",
+        "name": "Gotham — toits sous la pluie · Predator — Batman vs Predator",
+        "setting": "Toits de Gotham, composition latérale originale pour les chasseurs des trois séries.",
+        "sector": 0,
+        "visualTheme": "Gotham — toits sous la pluie",
+        "landmarks": [],
+        "canonicalStatus": "Gotham est le cadre attesté par DC des trois séries Batman versus Predator nommées dans le pack. Toits recomposés pour le duel, sans prétendre que chaque chasseur a combattu sur cette terrasse précise.",
+        "palette": {
+          "sky": "#101e2c",
+          "ground": "#353e45",
+          "accent": "#a59a72"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-139-batman-gotham-rooftops",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-batman-vs-predator-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Predator — Batman vs Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-batman-vs-predator",
+        "role": "play-fighter",
+        "cosmeticReward": "user-batman-vs-predator-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-batman-vs-predator-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-batman-vs-predator-title-duel",
+        "type": "title",
+        "label": "Predator — Batman vs Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Gotham — toits sous la pluie.",
+        "exclusiveToPack": "user-batman-vs-predator"
+      }
+    ]
+  }
+}

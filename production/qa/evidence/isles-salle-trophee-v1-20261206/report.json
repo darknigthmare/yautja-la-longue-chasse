@@ -1,0 +1,144 @@
+{
+ "schema": 1,
+ "date": "2026-12-06",
+ "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+ "transport": "Phoenix hub stubbed in Node (routeWebSocket)",
+ "steps": [
+  {
+   "step": "Alpha crée la salle",
+   "s": 10,
+   "code": "NAWKYE"
+  },
+  {
+   "step": "Bravo rejoint",
+   "s": 20,
+   "hunters": [
+    "Alpha",
+    "Bravo"
+   ]
+  },
+  {
+   "step": "proie choisie",
+   "s": 20,
+   "target": {
+    "id": "250:337:0:1",
+    "species": "sanglier",
+    "label": "sanglier",
+    "model": "sanglier",
+    "x": 32051.26300179465,
+    "y": 129,
+    "z": 43219.025560709,
+    "yaw": -1.6676803938927318,
+    "state": "alert",
+    "airborne": false,
+    "dead": false,
+    "health01": 1
+   }
+  },
+  {
+   "step": "Bravo à 8 m, vu par Alpha",
+   "s": 21,
+   "remote": [
+    {
+     "name": "Bravo",
+     "x": 32043,
+     "z": 43219
+    }
+   ],
+   "before": {
+    "alpha": {
+     "log": [],
+     "honor": 0,
+     "profile": 0
+    },
+    "bravo": {
+     "log": [],
+     "honor": 0,
+     "profile": 0
+    }
+   }
+  },
+  {
+   "step": "coup de lame",
+   "s": 27,
+   "dead": true,
+   "alpha": {
+    "log": [
+     "sanglier touché",
+     "sanglier abattu · honneur + 6"
+    ],
+    "honor": 6,
+    "profile": 6
+   }
+  },
+  {
+   "step": "partage de l’honneur",
+   "s": 27,
+   "after": {
+    "alpha": {
+     "log": [
+      "sanglier touché",
+      "sanglier abattu · honneur + 6"
+     ],
+     "honor": 6,
+     "profile": 6
+    },
+    "bravo": {
+     "log": [
+      "Part d’une chasse commune · honneur + 2"
+     ],
+     "honor": 2,
+     "profile": 2
+    }
+   },
+   "trophies": [
+    {
+     "target": "250:337:0:1",
+     "kind": "animal",
+     "honor": 8,
+     "fault": false,
+     "near": [
+      {
+       "id": "16334f6c-8564-4f7d-a49d-a560eac1b58e",
+       "meters": 7.200000000000728
+      }
+     ],
+     "from": "5373eae5-4202-47bb-9d2d-881ef7af2026",
+     "by": "5373eae5-4202-47bb-9d2d-881ef7af2026"
+    }
+   ]
+  }
+ ],
+ "captures": [
+  {
+   "file": "01-alpha-bravo-a-8-m-de-la-proie.png",
+   "sha256": "3676989caf0d26027d438da0f35bba7aaf3ffdce643022da70eb7dc4d9508edd"
+  },
+  {
+   "file": "02-alpha-tueur-part-du-tueur.png",
+   "sha256": "edd686f2451a7ca7e314605260e419e05f190532113cbea3c35d396bea1acac8"
+  },
+  {
+   "file": "03-bravo-compagnon-part-commune.png",
+   "sha256": "713d78817c1a885e485072809e069172059f01ef98f9c5231014610c3c529049"
+  }
+ ],
+ "trophies": [
+  {
+   "target": "250:337:0:1",
+   "kind": "animal",
+   "honor": 8,
+   "fault": false,
+   "near": [
+    {
+     "id": "16334f6c-8564-4f7d-a49d-a560eac1b58e",
+     "meters": 7.200000000000728
+    }
+   ],
+   "from": "5373eae5-4202-47bb-9d2d-881ef7af2026",
+   "by": "5373eae5-4202-47bb-9d2d-881ef7af2026"
+  }
+ ],
+ "errors": [],
+ "seconds": 33
+}

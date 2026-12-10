@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "rabattage",
+    "name": "Piste de rabattage",
+    "setting": "Sous-bois de la planète-réserve, sentier de chasse original.",
+    "visualTheme": "Boue épaisse, troncs griffés, racines basses et brume verte ; passage praticable rectiligne.",
+    "landmarks": [
+      "Empreintes de bêtes dans le décor",
+      "Tronc griffé",
+      "Rocher bas servant de repère",
+      "Piste marquée par des piquets"
+    ],
+    "canonicalStatus": "Réserve attestée par le film ; piste précise originale.",
+    "palette": {
+      "sky": "#1a2b23",
+      "ground": "#4b4632",
+      "accent": "#bfa473"
+    },
+    "id": "arena-dlc-tracker-01",
+    "sector": 0
+  },
+  {
+    "slug": "meute",
+    "name": "Enclos de la meute",
+    "setting": "Zone de contention proposée au bord de la piste.",
+    "visualTheme": "Pieux massifs, traverses métalliques récupérées, câbles et niches vides en profondeur ; aucune bête ajoutée au combat neutre.",
+    "landmarks": [
+      "Barrière robuste entrebâillée",
+      "Attaches de contention abandonnées",
+      "Abri bas de bêtes hors écran principal",
+      "Mêmes empreintes de la piste"
+    ],
+    "canonicalStatus": "Enclos entièrement original, inspiré du rôle du personnage ; non attesté comme lieu du film.",
+    "palette": {
+      "sky": "#252a20",
+      "ground": "#55472e",
+      "accent": "#be914d"
+    },
+    "id": "arena-dlc-tracker-02",
+    "sector": 1
+  }
+]

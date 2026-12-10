@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "viewport": "1280 × 720",
+  "places": [
+    {
+      "id": "9.1",
+      "label": "Verdant",
+      "fps": 4.6,
+      "frameMs": {
+        "median": 217,
+        "p95": 283
+      },
+      "perFrameMs": {
+        "render": 1.81,
+        "simulate": 0.54,
+        "people": 0.06,
+        "fauna": 0.07,
+        "vehicles": 0.11
+      },
+      "simulatedMinute": {
+        "wallMs": 86,
+        "perStepMs": 0.024,
+        "shares": {
+          "people": "11 %",
+          "fauna": "15 %",
+          "vehicles": "24 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 208158,
+        "instances": 11530,
+        "drawCalls": 63,
+        "modelsReady": 0
+      },
+      "living": {
+        "people": 0,
+        "animals": 6,
+        "vehicles": 0
+      },
+      "heapMb": 83
+    },
+    {
+      "id": "4.3",
+      "label": "Calder Midtown",
+      "fps": 4.1,
+      "frameMs": {
+        "median": 250,
+        "p95": 300
+      },
+      "perFrameMs": {
+        "render": 2.54,
+        "simulate": 1.23,
+        "people": 0.57,
+        "fauna": 0.09,
+        "vehicles": 0.29
+      },
+      "simulatedMinute": {
+        "wallMs": 118,
+        "perStepMs": 0.032,
+        "shares": {
+          "people": "38 %",
+          "fauna": "11 %",
+          "vehicles": "27 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 178134,
+        "instances": 825,
+        "drawCalls": 119,
+        "modelsReady": 2
+      },
+      "living": {
+        "people": 8,
+        "animals": 7,
+        "vehicles": 1
+      },
+      "heapMb": 121
+    },
+    {
+      "id": "4.1",
+      "label": "Calder Downtown",
+      "fps": 3.3,
+      "frameMs": {
+        "median": 300,
+        "p95": 350
+      },
+      "perFrameMs": {
+        "render": 2.35,
+        "simulate": 2.08,
+        "people": 0.58,
+        "fauna": 0.81,
+        "vehicles": 0.28
+      },
+      "simulatedMinute": {
+        "wallMs": 317,
+        "perStepMs": 0.087,
+        "shares": {
+          "people": "43 %",
+          "fauna": "18 %",
+          "vehicles": "15 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 174608,
+        "instances": 980,
+        "drawCalls": 195,
+        "modelsReady": 9
+      },
+      "living": {
+        "people": 32,
+        "animals": 37,
+        "vehicles": 3
+      },
+      "heapMb": 103
+    },
+    {
+      "id": "2.1",
+      "label": "Hollowpine foret",
+      "fps": 6.1,
+      "frameMs": {
+        "median": 167,
+        "p95": 183
+      },
+      "perFrameMs": {
+        "render": 2.58,
+        "simulate": 0.36,
+        "people": 0.05,
+        "fauna": 0.1,
+        "vehicles": 0.02
+      },
+      "simulatedMinute": {
+        "wallMs": 82,
+        "perStepMs": 0.023,
+        "shares": {
+          "people": "12 %",
+          "fauna": "30 %",
+          "vehicles": "3 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 204964,
+        "instances": 15220,
+        "drawCalls": 155,
+        "modelsReady": 15
+      },
+      "living": {
+        "people": 0,
+        "animals": 14,
+        "vehicles": 0
+      },
+      "heapMb": 126
+    },
+    {
+      "id": "14.1",
+      "label": "Tallgrass savane",
+      "fps": 5.3,
+      "frameMs": {
+        "median": 200,
+        "p95": 217
+      },
+      "perFrameMs": {
+        "render": 1.56,
+        "simulate": 0.34,
+        "people": 0.04,
+        "fauna": 0.05,
+        "vehicles": 0.08
+      },
+      "simulatedMinute": {
+        "wallMs": 47,
+        "perStepMs": 0.013,
+        "shares": {
+          "people": "9 %",
+          "fauna": "12 %",
+          "vehicles": "29 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 172034,
+        "instances": 7501,
+        "drawCalls": 98,
+        "modelsReady": 15
+      },
+      "living": {
+        "people": 0,
+        "animals": 6,
+        "vehicles": 0
+      },
+      "heapMb": 95
+    },
+    {
+      "id": "10.2",
+      "label": "Shallows mer",
+      "fps": 7.7,
+      "frameMs": {
+        "median": 133,
+        "p95": 150
+      },
+      "perFrameMs": {
+        "render": 0.82,
+        "simulate": 0.81,
+        "people": 0.06,
+        "fauna": 0.08,
+        "vehicles": 0.02
+      },
+      "simulatedMinute": {
+        "wallMs": 75,
+        "perStepMs": 0.021,
+        "shares": {
+          "people": "17 %",
+          "fauna": "21 %",
+          "vehicles": "4 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 101814,
+        "instances": 0,
+        "drawCalls": 42,
+        "modelsReady": 20
+      },
+      "living": {
+        "people": 0,
+        "animals": 6,
+        "vehicles": 0
+      },
+      "heapMb": 83
+    }
+  ],
+  "captures": [
+    {
+      "file": "9.1-verdant.png",
+      "sha256": "ff13f8ef83d945e6878be0c945184daebde475463ac1984db108dc5b0e582245"
+    },
+    {
+      "file": "4.3-calder-midtown.png",
+      "sha256": "5b2618a4dedd9ee5c9d6acfa37609d6b6dbd9b54ed58b5e57b94a080202fb018"
+    },
+    {
+      "file": "4.1-calder-downtown.png",
+      "sha256": "650f77b0b64e14e31debb7abf40c553e693e68d7f170b0f48b1319a65073209c"
+    },
+    {
+      "file": "2.1-hollowpine-foret.png",
+      "sha256": "9c1750798094be0e8dab3330d4a3a92b1b9e5d6864293e84308878dabb91021f"
+    },
+    {
+      "file": "14.1-tallgrass-savane.png",
+      "sha256": "3daf839d64eb9574aeac6c5ed0eabcdacf6b92270eaa18173e9d75e706825ee9"
+    },
+    {
+      "file": "10.2-shallows-mer.png",
+      "sha256": "d95b2d9c41c3731d0a2b38ee7de06ef75e440fcbfb3e66c9ea4a18ad48d22bf1"
+    }
+  ],
+  "errors": []
+}

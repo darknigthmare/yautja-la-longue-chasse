@@ -1,0 +1,380 @@
+{
+  "schema": "yautja.rts-v238-published-source-files.v1",
+  "sourceRepository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "a4c2465094c94d9a7f627a4132e1e8fd25a2a6cb",
+  "sourcePr": 254,
+  "sourcePreviousCommit": "47f2f37b5788bf85224c5b490851732c7072664a",
+  "files": [
+    {
+      "path": "art-source/clan-war-v238/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27858a00e7ee28fa0f1d8ae41f922ee8c8479110",
+      "bytes": 7417
+    },
+    {
+      "path": "art-source/clan-war-v238/art-extraction-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bda5bb75973ab9fdc74f7be6473c9281cb37898",
+      "bytes": 42993
+    },
+    {
+      "path": "art-source/clan-war-v238/assault-registry-review-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "290d522a08049d103a3eca8bf19f32eca3590453",
+      "bytes": 1841
+    },
+    {
+      "path": "art-source/clan-war-v238/assault-registry-review.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65748c94864fd8f92205105f840f7e6c0fde6bf6",
+      "bytes": 7268
+    },
+    {
+      "path": "art-source/clan-war-v238/build-runtime-inventory.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3242431413f094ec70d148683f853ad458037e56",
+      "bytes": 6007
+    },
+    {
+      "path": "art-source/clan-war-v238/checkpoint-import-review-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa3d9413640d2fdbae2c377dd60ef760f86b9f76",
+      "bytes": 8291
+    },
+    {
+      "path": "art-source/clan-war-v238/checkpoint-import-review.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8d52d6d72c4ebe40d499f21ad7757a4808ef4f8",
+      "bytes": 9070
+    },
+    {
+      "path": "art-source/clan-war-v238/coastal-transport-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "135ba6806b752c4fdd8596dfee8ffc06e0a19b87",
+      "bytes": 1913742
+    },
+    {
+      "path": "art-source/clan-war-v238/collapse-rubble-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77f9b6c946915c3f21290e4b7d7d12eed8805173",
+      "bytes": 1253787
+    },
+    {
+      "path": "art-source/clan-war-v238/extract-art.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c9c4277315327ba8b63beb7be26d677ef26b5b9",
+      "bytes": 13666
+    },
+    {
+      "path": "art-source/clan-war-v238/mission-extraction-config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3e73c60255ad7134030f8fd6a35342db92671b6",
+      "bytes": 4388
+    },
+    {
+      "path": "art-source/clan-war-v238/mission-generation-prompts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f5a98e201c9f6b4d68404cdef9d7351d25e532d",
+      "bytes": 11084
+    },
+    {
+      "path": "art-source/clan-war-v238/relay-kit-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36e7ea9e6297162272802c15eae137cddbdf2fb5",
+      "bytes": 1843349
+    },
+    {
+      "path": "art-source/clan-war-v238/root-bridge-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9cddcfb6d63cf4c722eff593c21b2b3ae3196d9",
+      "bytes": 1921138
+    },
+    {
+      "path": "art-source/clan-war-v238/runtime-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62f58a5c921272bd25efe2e41d4a56de9337a22d",
+      "bytes": 261542
+    },
+    {
+      "path": "art-source/clan-war-v238/ssr-review-results.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a283a956b4a7d52d422c5d2a2574f9e9e4d075c9",
+      "bytes": 7138
+    },
+    {
+      "path": "art-source/clan-war-v238/ssr-review-results.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0186dd65b1dacbcbd1bdcdd78c9d97c0534d5f5",
+      "bytes": 809
+    },
+    {
+      "path": "art-source/clan-war-v238/ssr-review.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf1f61ee48349ea146a5f9d62c7bf398640176f5",
+      "bytes": 10475
+    },
+    {
+      "path": "art-source/clan-war-v238/support-extraction-config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8691d1f194a467550332b27c36e2b75b4f64262",
+      "bytes": 5130
+    },
+    {
+      "path": "art-source/clan-war-v238/u17-carry-left-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9362a8e72ea1c04dd000bbbe39aa06d18571b2ba",
+      "bytes": 1600666
+    },
+    {
+      "path": "art-source/clan-war-v238/u17-carry-right-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a6a91755b38e57a5668813b7940da190f4cacc9",
+      "bytes": 1692333
+    },
+    {
+      "path": "art-source/clan-war-v238/u18-stabilize-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b02756625620f2b020e158fb453bc4ae6bd96dc",
+      "bytes": 1843432
+    },
+    {
+      "path": "art-source/clan-war-v238/unit-generation-prompts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfbfeedf3727c334b4f63a1f62a53549e3695251",
+      "bytes": 13103
+    },
+    {
+      "path": "art-source/clan-war-v238/validation-preview-build.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03df85d125ef45f31bb67863e80c8ad92b0c161e",
+      "bytes": 103
+    },
+    {
+      "path": "art-source/clan-war-v238/validation-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31647cad11f052aad9cff536e32e9bc9d20e3870",
+      "bytes": 29386
+    },
+    {
+      "path": "art-source/clan-war-v238/validation-typescript.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    {
+      "path": "art-source/clan-war-v238/validation-ui-lint.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf8e9253c459ae0a0d396298f2291b6268ef1c1",
+      "bytes": 1092
+    },
+    {
+      "path": "art-source/clan-war-v238/validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0df8dc46d9f26fd28a104b81fcd0f8d01679b79b",
+      "bytes": 14021
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-coastal-transport.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b223cf72ca8b94ec5f155d93b13aea68aea1e907",
+      "bytes": 2041106
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-collapse-rubble.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8f09577173f3d1633411d799b61aaf1d4bf635b",
+      "bytes": 1552611
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-lock-active.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dddfec641c7b885e3abb4195338cb23709c616c4",
+      "bytes": 323319
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-lock-inactive.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9924dc1081504b8c22550eeb838fdf1f133c5faf",
+      "bytes": 307411
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-relay-box-broken.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02005d6886c0dcd5a545a381016ab4067d170bcd",
+      "bytes": 423841
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-relay-box-intact.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad7c3a568f2312a83b6063540864b356a183e856",
+      "bytes": 385484
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-relay-panel-broken.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12742d63ed069481586295aff1308baa0017216c",
+      "bytes": 303630
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-relay-panel-intact.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef1813c6da42113deb43f09967c3f29fb4eb9c1e",
+      "bytes": 412834
+    },
+    {
+      "path": "public/game/clan-war/v238/terrain/mission-root-bridge.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "484909f1efbcb7ac77be05ac4d7b94808655dd9d",
+      "bytes": 2211671
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/left/carry-00.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42dbe2548904ae664f68d5e9008b0558d3ba1586",
+      "bytes": 436741
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/left/carry-01.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1c7625cff6346c447855c18f8917aaceded6bad",
+      "bytes": 390614
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/left/carry-02.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b98954fd93e2dd41ad6c904c795bf47dbde4bf8",
+      "bytes": 445133
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/left/carry-03.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dba2e240f1d1a07cfc12075481ccacc25195744",
+      "bytes": 406773
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/right/carry-00.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b12c61f4c85c0771af5a9ed48307798d7892b0b",
+      "bytes": 436837
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/right/carry-01.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2e0827d43bf95f04426ba06f81c4f419321ac88",
+      "bytes": 396854
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/right/carry-02.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33aa2c5f43a8e16870b7f5572b0f458a97ce7c99",
+      "bytes": 441984
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u17/right/carry-03.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77d43be8cc9a1f4f8e8910ace904fafbbc25cb4a",
+      "bytes": 393456
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/left/stabilize-00.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc467f04154ef924cdbb273c6e9a55bdbea72f14",
+      "bytes": 240649
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/left/stabilize-01.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78fb8557c397d884d461786f828b535703bc2a5e",
+      "bytes": 250778
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/left/stabilize-02.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9d28488780000310921dbfc20f6a4e2e4e967f8",
+      "bytes": 256394
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/left/stabilize-03.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b2ab167ba906d9367b18e8bdf7761d78e4817dc",
+      "bytes": 252082
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/right/stabilize-00.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d251d5bea54727f14139db01a2c126062c0ef481",
+      "bytes": 241246
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/right/stabilize-01.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d62f98bb6bcec290625a14c0f8fc4b6079b8851a",
+      "bytes": 250117
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/right/stabilize-02.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3ecaafcddbd56c40629ae61fb894be0bab25390",
+      "bytes": 248955
+    },
+    {
+      "path": "public/game/clan-war/v238/units/u18/right/stabilize-03.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36a89677e7c1b6c8b548558a9f894ebcb775af80",
+      "bytes": 247012
+    }
+  ]
+}

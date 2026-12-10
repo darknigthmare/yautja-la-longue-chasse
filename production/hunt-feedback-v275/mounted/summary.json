@@ -1,0 +1,247 @@
+{
+  "status": "PARTIAL",
+  "fullMountedValidation": "BLOCKED",
+  "scope": "Actual mounted production HuntCanvas, real keyboard/pointer handlers and native rAF; controlled admission only; no direct simulation stepping.",
+  "attempts": [
+    {
+      "attempt": "attempt01",
+      "passed": false,
+      "passedChecks": 0,
+      "attemptedChecks": 1,
+      "failure": "AssertionError [ERR_ASSERTION]: all actual requested artwork must exist",
+      "missingAssets": [
+        "/game/hud/field/mask-off.webp"
+      ],
+      "pageErrors": []
+    },
+    {
+      "attempt": "attempt02",
+      "passed": false,
+      "passedChecks": 1,
+      "attemptedChecks": 2,
+      "failure": "locator.screenshot: Timeout 8641.262000000002ms exceeded.",
+      "missingAssets": [
+        "/game/hud/field/medicomp.webp"
+      ],
+      "pageErrors": []
+    },
+    {
+      "attempt": "attempt03",
+      "passed": false,
+      "passedChecks": 4,
+      "attemptedChecks": 5,
+      "failure": "page.waitForFunction: Target crashed ",
+      "missingAssets": [],
+      "pageErrors": []
+    },
+    {
+      "attempt": "attempt04",
+      "passed": false,
+      "passedChecks": 0,
+      "attemptedChecks": 0,
+      "failure": "Error: Build failed with 1 error:",
+      "missingAssets": [],
+      "pageErrors": []
+    },
+    {
+      "attempt": "attempt05",
+      "passed": false,
+      "passedChecks": 1,
+      "attemptedChecks": 2,
+      "failure": "page.evaluate: Target crashed ",
+      "missingAssets": [],
+      "pageErrors": [
+        "Chromium renderer crashed"
+      ]
+    },
+    {
+      "attempt": "attempt06",
+      "passed": false,
+      "passedChecks": 3,
+      "attemptedChecks": 4,
+      "failure": "page.waitForFunction: Timeout 12000ms exceeded.",
+      "missingAssets": [],
+      "pageErrors": []
+    },
+    {
+      "attempt": "attempt07",
+      "passed": false,
+      "passedChecks": 1,
+      "attemptedChecks": 2,
+      "failure": "page.waitForTimeout: Page crashed",
+      "missingAssets": [],
+      "pageErrors": [
+        "Chromium renderer crashed"
+      ]
+    }
+  ],
+  "historicalEvidence": {
+    "attempt": "attempt03",
+    "passedChecks": [
+      "native component finishes loading its requested artwork and admits through its real briefing button",
+      "keyboard Medicomp enters preparation; actual pause freezes treatment and Canvas without consuming its charge",
+      "resumed native treatment emits one real synthesized pain voice, consumes one dose and completes healing",
+      "real directional input interrupts preparation; explicit resume finishes with one remaining dose and no replayed first cry"
+    ],
+    "limitation": "Historical four-check partial run. It ended with Target crashed during the first rite check and is not a complete mounted validation. Its later audio snapshot was silent; use the retained nonzero sample from attempt06 for waveform evidence."
+  },
+  "productionSourceComparison": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "currentSha256": "d8173c69fda85f983ed10de39bd65263153c98bf09b67d39ee9218fc9a145fa2",
+      "attempt03Sha256": "d8173c69fda85f983ed10de39bd65263153c98bf09b67d39ee9218fc9a145fa2",
+      "attempt06Sha256": "d8173c69fda85f983ed10de39bd65263153c98bf09b67d39ee9218fc9a145fa2",
+      "matchesHistoricalAndLatest": true,
+      "attempt07Sha256": "d8173c69fda85f983ed10de39bd65263153c98bf09b67d39ee9218fc9a145fa2"
+    },
+    {
+      "path": "app/game/systems/huntBloodV270.ts",
+      "currentSha256": "1e3e3f98772ca25ca6bbcd07138c70cb261ac292cc9d4d3693f0fcae4a39e839",
+      "attempt03Sha256": "1e3e3f98772ca25ca6bbcd07138c70cb261ac292cc9d4d3693f0fcae4a39e839",
+      "attempt06Sha256": "1e3e3f98772ca25ca6bbcd07138c70cb261ac292cc9d4d3693f0fcae4a39e839",
+      "matchesHistoricalAndLatest": true,
+      "attempt07Sha256": "1e3e3f98772ca25ca6bbcd07138c70cb261ac292cc9d4d3693f0fcae4a39e839"
+    },
+    {
+      "path": "app/game/systems/huntFieldFeedbackV112.ts",
+      "currentSha256": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457",
+      "attempt03Sha256": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457",
+      "attempt06Sha256": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457",
+      "matchesHistoricalAndLatest": true,
+      "attempt07Sha256": "713d6451e500b9b9113790686238501c3782401cb443c560407731070efd5457"
+    },
+    {
+      "path": "app/game/systems/medicompPresentationV270.ts",
+      "currentSha256": "52e504b973afefd657cf1edd245dc9954fd619019a4628e16e4c98d78f7c2268",
+      "attempt03Sha256": "52e504b973afefd657cf1edd245dc9954fd619019a4628e16e4c98d78f7c2268",
+      "attempt06Sha256": "52e504b973afefd657cf1edd245dc9954fd619019a4628e16e4c98d78f7c2268",
+      "matchesHistoricalAndLatest": true,
+      "attempt07Sha256": "52e504b973afefd657cf1edd245dc9954fd619019a4628e16e4c98d78f7c2268"
+    },
+    {
+      "path": "app/game/systems/ritesOfHuntV77.ts",
+      "currentSha256": "f38bad8f0e393e33b9c4490c2b11a6d8b5b2cc68c3d69d6ea58014daf4baf179",
+      "attempt03Sha256": "f38bad8f0e393e33b9c4490c2b11a6d8b5b2cc68c3d69d6ea58014daf4baf179",
+      "attempt06Sha256": "f38bad8f0e393e33b9c4490c2b11a6d8b5b2cc68c3d69d6ea58014daf4baf179",
+      "matchesHistoricalAndLatest": true,
+      "attempt07Sha256": "f38bad8f0e393e33b9c4490c2b11a6d8b5b2cc68c3d69d6ea58014daf4baf179"
+    }
+  ],
+  "unproven": [
+    "Mounted analyze/flay/skull completion",
+    "Mounted carry/hang/re-hang after support loss",
+    "Complete campaign",
+    "Production build or deployed preview",
+    "Real speaker output or film-exact voice"
+  ],
+  "observedLimits": [
+    "Attempts03,05 and07 reported Chromium Target crashed or Page crashed; no root cause was established.",
+    "Attempt06 did not crash: 12-second harness timeout with 0.25 native cooldown seconds remaining. After increasing only state waits to45 seconds, attempt07 crashed earlier at the pause control; no further retries.",
+    "Canvas stayed 1280x720 with client and parent 1238x696.375; sampled JS heap was approximately37MB. No unbounded ResizeObserver growth was observed.",
+    "Headless Chromium default mutes speaker output; native synth receipt plus nonzero analyser RMS proves scheduled AudioContext waveform, not listening validation.",
+    "Production globals and module CSS were included in the final harness; only the unavailable build-time Tailwind import was omitted, explicitly recorded in reports."
+  ],
+  "setup": [
+    {
+      "action": "admit native Jungle Vey encounter on clear ground, no active opponents, 35% health, two charges",
+      "elapsed": 0,
+      "floorY": 624,
+      "x": 1100
+    }
+  ],
+  "scriptFrozen": true,
+  "fixtureFrozen": true,
+  "noFurtherRetry": true,
+  "files": {
+    "script": "scripts/qa-hunt-feedback-mounted-v275.mjs",
+    "fixture": "tests/browser/hunt-feedback-mounted-v275.fixture.jsx",
+    "diagnostic": "production/hunt-feedback-v275/mounted/diagnostic-retry07.log",
+    "previousDiagnostic": "production/hunt-feedback-v275/mounted/diagnostic-retry06.log"
+  },
+  "lastAttempt": {
+    "attempt": "attempt07",
+    "stateWaitTimeoutMs": 45000,
+    "wallBudgetMs": 360000,
+    "passedChecks": [
+      "native component finishes loading its requested artwork and admits through its real briefing button"
+    ],
+    "failure": "page.waitForTimeout: Page crashed",
+    "stage": "Native Medicomp preparation and pause control",
+    "cause": "Unknown. Page crashed is observed; no root cause is inferred."
+  },
+  "latestCompletedMedicompEvidence": {
+    "attempt": "attempt06",
+    "passedChecks": [
+      "native component finishes loading its requested artwork and admits through its real briefing button",
+      "keyboard Medicomp enters preparation; actual pause freezes treatment and Canvas without consuming its charge",
+      "resumed native treatment emits one real synthesized pain voice, consumes one dose and completes healing"
+    ],
+    "failureStage": "Waiting for native healCooldown to reach zero before the second treatment; no movement interruption attempt occurred in this run.",
+    "waitTimeoutMs": 12000,
+    "nativeElapsedAfterFirstHeal": 2.3999999999999964,
+    "nativeElapsedAtFailure": 4.149999999999991,
+    "cooldownAtFailure": 0.25000000000000205,
+    "lastState": {
+      "alive": true,
+      "assetsReady": true,
+      "elapsed": 4.149999999999991,
+      "paused": false,
+      "phase": "tracking",
+      "floorY": 624,
+      "canvas": {
+        "width": 1280,
+        "height": 720,
+        "clientWidth": 1238,
+        "clientHeight": 696.375,
+        "parentWidth": 1238,
+        "parentHeight": 696.375
+      },
+      "usedJSHeapSize": 37300000,
+      "player": {
+        "x": 1100,
+        "y": 508,
+        "health": 129.60000000000002,
+        "maxHealth": 160,
+        "medicomps": 1,
+        "healCooldown": 0.25000000000000205,
+        "grounded": true,
+        "facing": 1
+      },
+      "operation": null,
+      "corpses": [],
+      "events": [],
+      "harvested": [],
+      "carrying": null,
+      "inputs": {
+        "keyboard": [],
+        "touch": []
+      },
+      "sounds": [
+        {
+          "sound": "medicomp",
+          "elapsed": 1.1500000000000008
+        }
+      ],
+      "vocals": [
+        {
+          "cue": "pain",
+          "elapsed": 1.4166666666666665,
+          "accepted": true,
+          "source": "synth",
+          "duration": 0.75,
+          "audioTime": 23.132879818594105
+        }
+      ],
+      "particles": 0
+    },
+    "voiceWaveform": {
+      "state": "running",
+      "time": 23.370884353741495,
+      "rms": 0.0011498544446151427
+    },
+    "servedAssets": 151,
+    "missingAssets": [],
+    "pageErrors": [],
+    "httpErrors": []
+  }
+}

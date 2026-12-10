@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-08T17:02:59.755Z",
+  "status": "PASS",
+  "scope": "Actual Chromium Canvas: CSS paint alpha, material scopes, native gradient geometry, source preservation, black-backed additive sprite cache and shadows. Deterministic fixtures; not a new artwork, franchise fidelity or GPU performance certification.",
+  "sourceSha256": {
+    "tests/browser/vision-paint-v271.fixture.ts": "c779c96990b9c201d6385b48d65fad676169c25db16f2c945c92b9dd392aaf3d",
+    "app/game/visionCanvas.ts": "0d31026a06b5ae01a52a7a1652e21e5ca80b28271c6b16311b54bd090027ec97",
+    "app/game/visionPaintV271.ts": "7adfcd3dac7a16696a1cae2b12577b6dd8786f726032df586b6f7007320ccfbf",
+    "app/game/visionMaterials.ts": "443a1406e21df541e5af6111f68e7900afde84e5a92d6efcd3c154ca3dde1bc6"
+  },
+  "bundleSha256": "13dbd5e83e9b41b06544b24cc97f42490856fb4d0a0b1428a4f7872eda64c04b",
+  "checks": [
+    {
+      "name": "css-colours-alpha-four-spectra",
+      "status": "PASS",
+      "evidence": [
+        {
+          "mode": "normal",
+          "samples": [
+            [
+              255,
+              255,
+              255,
+              255
+            ],
+            [
+              255,
+              255,
+              255,
+              136
+            ],
+            [
+              255,
+              255,
+              255,
+              128
+            ],
+            [
+              255,
+              255,
+              255,
+              64
+            ],
+            [
+              255,
+              255,
+              255,
+              128
+            ]
+          ]
+        },
+        {
+          "mode": "thermal",
+          "samples": [
+            [
+              19,
+              67,
+              182,
+              255
+            ],
+            [
+              19,
+              67,
+              182,
+              136
+            ],
+            [
+              20,
+              68,
+              181,
+              128
+            ],
+            [
+              20,
+              68,
+              183,
+              64
+            ],
+            [
+              20,
+              68,
+              181,
+              128
+            ]
+          ]
+        },
+        {
+          "mode": "electro",
+          "samples": [
+            [
+              89,
+              14,
+              30,
+              255
+            ],
+            [
+              88,
+              13,
+              30,
+              136
+            ],
+            [
+              90,
+              14,
+              30,
+              128
+            ],
+            [
+              88,
+              16,
+              32,
+              64
+            ],
+            [
+              90,
+              14,
+              30,
+              128
+            ]
+          ]
+        },
+        {
+          "mode": "predtech",
+          "samples": [
+            [
+              12,
+              73,
+              26,
+              255
+            ],
+            [
+              11,
+              73,
+              26,
+              136
+            ],
+            [
+              12,
+              74,
+              26,
+              128
+            ],
+            [
+              12,
+              72,
+              28,
+              64
+            ],
+            [
+              12,
+              74,
+              26,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reused-style-signature-save-restore",
+      "status": "PASS",
+      "evidence": {
+        "cold": [
+          19,
+          67,
+          182,
+          255
+        ],
+        "warm": [
+          235,
+          21,
+          29,
+          255
+        ],
+        "natural": [
+          255,
+          255,
+          255,
+          255
+        ]
+      }
+    },
+    {
+      "name": "native-gradient-geometry-alpha-and-source",
+      "status": "PASS",
+      "evidence": [
+        {
+          "kind": "linear",
+          "visible": 6416,
+          "wronglyWarm": 0
+        },
+        {
+          "kind": "radial",
+          "visible": 4621,
+          "wronglyWarm": 0
+        },
+        {
+          "kind": "conic",
+          "visible": 6038,
+          "wronglyWarm": 0
+        }
+      ]
+    },
+    {
+      "name": "gradient-stop-update-and-native-rejection",
+      "status": "PASS",
+      "evidence": {
+        "before": [
+          6,
+          10,
+          50,
+          255
+        ],
+        "after": [
+          15,
+          48,
+          147,
+          255
+        ]
+      }
+    },
+    {
+      "name": "additive-atlas-neutral-black-and-cache-isolation",
+      "status": "PASS",
+      "evidence": [
+        {
+          "mode": "thermal",
+          "blend": "lighter",
+          "exterior": [
+            25,
+            48,
+            42,
+            255
+          ],
+          "core": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "opaque": [
+            242,
+            96,
+            91,
+            255
+          ]
+        },
+        {
+          "mode": "thermal",
+          "blend": "screen",
+          "exterior": [
+            25,
+            48,
+            42,
+            255
+          ],
+          "core": [
+            255,
+            249,
+            222,
+            255
+          ],
+          "opaque": [
+            242,
+            96,
+            91,
+            255
+          ]
+        },
+        {
+          "mode": "electro",
+          "blend": "lighter",
+          "exterior": [
+            25,
+            48,
+            42,
+            255
+          ],
+          "core": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "opaque": [
+            164,
+            165,
+            171,
+            255
+          ]
+        },
+        {
+          "mode": "electro",
+          "blend": "screen",
+          "exterior": [
+            25,
+            48,
+            42,
+            255
+          ],
+          "core": [
+            240,
+            249,
+            255,
+            255
+          ],
+          "opaque": [
+            164,
+            165,
+            171,
+            255
+          ]
+        },
+        {
+          "mode": "predtech",
+          "blend": "lighter",
+          "exterior": [
+            25,
+            48,
+            42,
+            255
+          ],
+          "core": [
+            237,
+            255,
+            230,
+            255
+          ],
+          "opaque": [
+            145,
+            178,
+            131,
+            255
+          ]
+        },
+        {
+          "mode": "predtech",
+          "blend": "screen",
+          "exterior": [
+            25,
+            48,
+            42,
+            255
+          ],
+          "core": [
+            216,
+            255,
+            199,
+            255
+          ],
+          "opaque": [
+            145,
+            178,
+            131,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shadow-spectrum-alpha-and-restoration",
+      "status": "PASS",
+      "evidence": [
+        20,
+        68,
+        181,
+        128
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "paint-materials-desktop.png",
+      "sha256": "87eba4e2fc8af18795f0136cbae2c11c73a5c65046201ba0ff4bf84d86c6fcb7"
+    },
+    {
+      "file": "paint-materials-mobile-390.png",
+      "sha256": "99b022859f59263b401c764519f259b887e5990d5a92a16a10617134b258d9ee"
+    }
+  ],
+  "errors": [],
+  "changedDuringCheck": [],
+  "finishedAt": "2026-12-08T17:03:00.250Z"
+}

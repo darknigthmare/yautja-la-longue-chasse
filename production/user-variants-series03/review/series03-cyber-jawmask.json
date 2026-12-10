@@ -1,0 +1,78 @@
+{
+  "id": "series03-cyber-jawmask",
+  "number": 11,
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "admittedToCompiled": true,
+  "cataloguesModifiedByThisAgent": false,
+  "runtimeGameplayTested": false,
+  "sourceReference": "956b9c5016dbf0a95213c10d07740724.webp",
+  "sourceReferenceSha256": "f63e13b0c705a4bacb68c8d2122e983bf2cc430f8e38301e67213e53144a0bdb",
+  "sourceKitSha256": "8fdcee89831b6054e25867f2805106effdcc8c417ee1be2c2c743583b8abcff6",
+  "sourceKitSize": [
+    1536,
+    1024
+  ],
+  "sourceAlphaRange": [
+    0,
+    254
+  ],
+  "sourceTransparentPixels": 704854,
+  "exportAlphaCutoff": 16,
+  "bodySegments": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "bodyAnatomyTop": 0,
+  "equipmentCount": 16,
+  "weaponCount": 2,
+  "maxEquipmentRelativeAspectError": 2.3317007535883505e-07,
+  "prompts": [
+    {
+      "path": "production/user-variants-series03/prompts/series03-cyber-jawmask.txt",
+      "sha256": "02c6c5c9eccf45f4461b0d54d3c7b5d6a7e79fc14c2360728c8b8a345913ad76"
+    }
+  ],
+  "limitations": [
+    "Adaptation native de la référence cybernétique. La base est démasquée, sans dreads ni métal sur le visage; short sombre opaque permanent et legwear gris à motif de résille.",
+    "La coque de bras est modulaire; les tissus sous cette coque, le dos, les jambes et pieds absents de la photo sont reconstruits. Les plaques et jambières inférieures sont des propositions conservatrices.",
+    "La seconde épaule proposée par le kit n'est pas montée: la référence laisse l'épaule opposée exposée. La lame se sépare du gantelet et le canon possède sa propre entrée d'arsenal.",
+    "Fidélité 1:1 non certifiée. Gravures fines, géométrie biomécanique et vues absentes nécessitent revue humaine. Ratios d'équipements conservés.",
+    "Le canon natif regarde à gauche; sa registration porte flipX=true pour viser vers +X sans retourner ni rééchantillonner ses pixels.",
+    "Chaque canon porté possède un lien explicite carriedWeaponEntryId vers son modèle actif. Le rendu conserve le canon cosmétique lorsque ce modèle est absent de l’équipement actif; lorsque le même modèle est rendu, il remplace uniquement sa propre représentation portée. Les autres supports et le second canon Narin restent indépendants.",
+    "La représentation portée du canon est réfléchie horizontalement par une transformation technique déclarée, dans le même sens +X que son modèle actif. Le point de base de sa potence est conservé par translation; ratio, hauteur et dessin source sont conservés."
+  ],
+  "visualReviewStatus": "assembled-contact-inspected-candidate",
+  "visualReviewDate": "2026-12-07",
+  "userArtValidation": false,
+  "layoutSha256": "6636f2a1010338f98723209c574737e2ac7d6dd8ff16cda8077ddd3e1589bc99",
+  "compiledSha256": "134373abe181df04b5b155297f393f1b1708fe992811e5ca9d34a93fad7b2614",
+  "weaponRegistrations": [
+    {
+      "type": "plasma-caster",
+      "flipX": true,
+      "pivot": [
+        0.48,
+        0.91
+      ],
+      "muzzle": [
+        0.11,
+        0.41
+      ]
+    },
+    {
+      "type": "wristblades",
+      "flipX": false,
+      "pivot": [
+        0.53,
+        0.86
+      ],
+      "muzzle": null
+    }
+  ],
+  "carriedWeapons": [
+    {
+      "slot": "backpack",
+      "carriedWeaponEntryId": "user-series03-cyber-jawmask-weapon-1",
+      "flipX": true
+    }
+  ]
+}

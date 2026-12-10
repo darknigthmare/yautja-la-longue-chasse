@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Collect the unchanged full TypeScript program's diagnostics with renewable caches."""
+import datetime
+import hashlib
+import json
+import os
+import pathlib
+import subprocess
+import time
+
+ROOT=pathlib.Path('/workspace/scratch/ba0c9f06b5e0/yautja')
+AUDIT=pathlib.Path('/workspace/scratch/80d70c1168ca/audit/homeworld-v241-followup-20261204')
+FOLDER=ROOT/'production/homeworld-v241-recovery-20261204/root-verification-logs'
+PREFIX='delegated-typecheck-api-v2'
+WORKER=AUDIT/(PREFIX+'-worker.cjs')
+SCOPE=FOLDER/(PREFIX+'-scope.json')
+FINAL=FOLDER/(PREFIX+'-result.json')
+FLAGS=['node','--max-old-space-size=2048','--max-semi-space-size=4','--optimize-for-size','--expose-gc']
+
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def sha256(data):return hashlib.sha256(data).hexdigest()
+def pin(path):
+    data=path.read_bytes()
+    return {'path':path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path),'bytes':len(data),'sha256':sha256(data)}
+def memory(pid):
+    result={}
+    try:
+        for line in pathlib.Path(f'/proc/{pid}/status').read_text().splitlines():
+            if line.startswith(('VmRSS:','VmHWM:','VmSize:')):
+                key,value=line.split(':',1);result[key+'KiB']=int(value.strip().split()[0])
+    except FileNotFoundError:pass
+    return result
+def write(path,value):
+    with path.open('x') as out:json.dump(value,out,ensure_ascii=False,indent=2);out.write('\n')
+
+assert not SCOPE.exists() and not FINAL.exists(), 'Do not overwrite or repeat a previous attempt.'
+before_config=pin(ROOT/'tsconfig.json')
+before_compiler=pin(ROOT/'node_modules/typescript/lib/typescript.js')
+worker_pin=pin(WORKER)
+worker_snapshot=FOLDER/(PREFIX+'-worker.source.txt')
+runner_snapshot=FOLDER/(PREFIX+'-runner.source.txt')
+with worker_snapshot.open('xb') as f:f.write(WORKER.read_bytes())
+with runner_snapshot.open('xb') as f:f.write(pathlib.Path(__file__).read_bytes())
+started_at=utc();start=time.monotonic()
+scope_hash=None;next_index=0;batches=[];diagnostics=[];full_count=None
+interrupted=False;failure=None
+print(json.dumps({'startedAtUtc':started_at,'mode':'Complete immutable TypeScript program in every process; all file semantic diagnostics collected once across renewable checker caches.'}),flush=True)
+while full_count is None or next_index<full_count:
+    batch_number=len(batches)+1
+    batch_prefix=f'{PREFIX}-batch-{batch_number:03d}'
+    request_path=FOLDER/(batch_prefix+'-request.json')
+    result_path=FOLDER/(batch_prefix+'-diagnostics.json')
+    log_path=FOLDER/(batch_prefix+'.log')
+    execution_path=FOLDER/(batch_prefix+'-execution.json')
+    write(request_path,{'startIndex':next_index,'expectedScopeSha256':scope_hash})
+    command=FLAGS+[str(WORKER),str(request_path),str(result_path),str(SCOPE)]
+    batch_started=utc();batch_start=time.monotonic();last_heartbeat=-10;samples=[]
+    print(json.dumps({'batch':batch_number,'startIndex':next_index,'command':command}),flush=True)
+    with log_path.open('xb') as output:
+        process=subprocess.Popen(command,cwd=ROOT,stdout=output,stderr=subprocess.STDOUT)
+        while True:
+            waited,status,usage=os.wait4(process.pid,os.WNOHANG)
+            if waited:
+                exit_code=os.waitstatus_to_exitcode(status);process.returncode=exit_code;break
+            elapsed=time.monotonic()-batch_start
+            if elapsed-last_heartbeat>=10:
+                sample={'elapsedSeconds':round(elapsed,3),**memory(process.pid)}
+                samples.append(sample);last_heartbeat=elapsed
+                print(json.dumps({'batch':batch_number,'progress':sample}),flush=True)
+            time.sleep(0.25)
+    execution={'batch':batch_number,'command':command,'workingDirectory':str(ROOT),'startedAtUtc':batch_started,'finishedAtUtc':utc(),
+               'exitCode':exit_code,'signal':-exit_code if exit_code<0 else None,'durationSeconds':round(time.monotonic()-batch_start,3),
+               'durationSamplingResolutionSeconds':0.25,'maxRssKiB':usage.ru_maxrss,'cpuUserSeconds':round(usage.ru_utime,3),'cpuSystemSeconds':round(usage.ru_stime,3),
+               'samples':samples,'log':pin(log_path)}
+    write(execution_path,execution)
+    batches.append({'batch':batch_number,'execution':pin(execution_path),'exitCode':exit_code,'durationSeconds':execution['durationSeconds'],'maxRssKiB':usage.ru_maxrss})
+    if exit_code<0 or not result_path.exists():
+        interrupted=exit_code<0;failure='Compiler process interrupted before a complete batch receipt.' if interrupted else 'Compiler process did not complete its batch receipt.'
+        break
+    result=json.loads(result_path.read_text())
+    batches[-1]['diagnosticsReceipt']=pin(result_path)
+    batches[-1]['checkedFileCount']=len(result['completedFiles'])
+    if scope_hash is None:
+        scope_hash=result['scopeSha256'];full_count=result['fullSourceFileCount']
+        assert sha256(SCOPE.read_bytes())==scope_hash
+    assert result['scopeSha256']==scope_hash and result['fullSourceFileCount']==full_count
+    assert result['startIndex']==next_index and result['nextIndex']>next_index
+    assert [f['index'] for f in result['completedFiles']]==list(range(next_index,result['nextIndex']))
+    next_index=result['nextIndex']
+    diagnostics+=result['diagnostics']
+    print(json.dumps({'batchCompleted':batch_number,'checkedFiles':next_index,'fullSourceFileCount':full_count,'batchDiagnostics':len(result['diagnostics']),'exitCode':exit_code,'maxRssKiB':usage.ru_maxrss}),flush=True)
+    if exit_code not in (0,1):failure='Unexpected compiler worker exit.';break
+assert before_config==pin(ROOT/'tsconfig.json')
+assert before_compiler==pin(ROOT/'node_modules/typescript/lib/typescript.js')
+assert worker_pin==pin(WORKER)
+unique={json.dumps(d,sort_keys=True,ensure_ascii=False):d for d in diagnostics}
+all_complete=full_count is not None and next_index==full_count and failure is None
+success=all_complete and not unique and all(b['exitCode']==0 for b in batches)
+result={'schema':'yautja.delegated-global-typecheck.api-execution.v1','status':'PASS' if success else 'INTERRUPTED' if interrupted else 'FAIL',
+        'startedAtUtc':started_at,'finishedAtUtc':utc(),'durationSeconds':round(time.monotonic()-start,3),'exitCode':0 if success else 1,
+        'nodeVersion':subprocess.check_output(['node','--version'],cwd=ROOT,text=True).strip(),
+        'typescriptVersion':json.loads((ROOT/'node_modules/typescript/package.json').read_text())['version'],
+        'scope':pin(SCOPE) if SCOPE.exists() else None,'fullSourceFileCount':full_count,'checkedSourceFileCount':next_index,'allFilesCompleted':all_complete,
+        'diagnosticCount':len(unique),'diagnostics':list(unique.values()),'failure':failure,'batches':batches,
+        'maxChildRssKiB':max(b['maxRssKiB'] for b in batches),'tsconfig':before_config,'tsconfigUnmodified':True,'compilerImplementation':before_compiler,'compilerUnmodified':True,
+        'workerSource':pin(worker_snapshot),'orchestratorSource':pin(runner_snapshot),
+        'method':{'program':'ts.createProgram with every parsed tsconfig rootName, projectReference and unchanged compiler option; noEmit:true and incremental:false from the same CLI option parser.',
+                  'diagnostics':['getConfigFileParsingDiagnostics','getOptionsDiagnostics','getSyntacticDiagnostics (all files)','getGlobalDiagnostics before and after each batch','getSemanticDiagnostics for every SourceFile, without nodesToCheck or cancellation','program.emit diagnostics with noEmit:true/incremental:false'],
+                  'declarationDiagnostics':'Not applicable: unchanged configuration has declaration:false/composite:false. Asserted in every batch.',
+                  'cacheManagement':'Every batch rebuilds the same complete program; only fully completed per-file semantic checks are retained; process exit releases all checker caches.',
+                  'coverage':'Every SourceFile, including dependencies, JSON modules and declaration files, is passed to the same API with existing skipLibCheck semantics; identical full scope names and byte hashes asserted in every batch.',
+                  'fullProgramScopeUnchanged':True,'diagnosticRulesUnchanged':True,'sourcesModified':False,'diagnosticsIgnored':False,
+                  'rssBoundaryMiB':1700,'nodeResourceFlags':FLAGS[1:],'batchTimeBoundarySeconds':40,'boundariesOnlyBetweenCompletedFileChecks':True}}
+write(FINAL,result)
+print(json.dumps({k:v for k,v in result.items() if k not in ['batches','diagnostics','method']},ensure_ascii=False),flush=True)
+raise SystemExit(0 if success else 1)

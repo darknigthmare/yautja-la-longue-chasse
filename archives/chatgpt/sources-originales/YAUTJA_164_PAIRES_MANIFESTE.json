@@ -1,0 +1,157 @@
+{
+  "projet": "Yautja : La Longue Chasse / The PIT",
+  "date": "2026-09-21",
+  "statistiques": {
+    "modeles_apparences": 164,
+    "paires_completes": 164,
+    "png_actifs": 328,
+    "png_nouveaux": 82,
+    "png_recuperes": 246,
+    "tetes_par_statut": {
+      "reference": 196,
+      "interpretation": 129,
+      "reference_partielle": 3
+    },
+    "par_famille": {
+      "01_FILMS": {
+        "nom": "Films — figurines NECA",
+        "modeles": 14,
+        "png": 28
+      },
+      "02_LOST_TRIBE": {
+        "nom": "Lost Tribe",
+        "modeles": 10,
+        "png": 20
+      },
+      "03_AVP": {
+        "nom": "AVP — figurines NECA",
+        "modeles": 9,
+        "png": 18
+      },
+      "04_KENNER": {
+        "nom": "Kenner — adaptations NECA",
+        "modeles": 11,
+        "png": 22
+      },
+      "05_COMICS_JEUX": {
+        "nom": "Comics et jeux — figurines NECA",
+        "modeles": 19,
+        "png": 38
+      },
+      "06_VARIANTES": {
+        "nom": "Variantes NECA",
+        "modeles": 21,
+        "png": 42
+      },
+      "07_FILMS_COMPLEMENTS": {
+        "nom": "Films — compléments",
+        "modeles": 11,
+        "png": 22
+      },
+      "08_JEUX_COMPLEMENTS": {
+        "nom": "Jeux — compléments",
+        "modeles": 32,
+        "png": 64
+      },
+      "09_COMICS_COMPLEMENTS": {
+        "nom": "Comics — compléments",
+        "modeles": 37,
+        "png": 74
+      }
+    },
+    "png_recuperes_corriges": 1
+  },
+  "archives": [
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_PARTIE_1_NECA_84_PAIRES_168_PNG.zip",
+      "bytes": 396348285,
+      "sha256": "ce8fa588f8c2cd9aab6fc60914f6f0c76102926db8ffb49f200842caeb597d5b",
+      "root": "YAUTJA_NECA_84_PAIRES",
+      "modeles": 84,
+      "png_actifs": 168
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_PARTIE_2_COMPLEMENTS_80_PAIRES_160_PNG.zip",
+      "bytes": 379233421,
+      "sha256": "4bc690475cb1692ada263eb1b8205cbf623791bde7fb060199978c8fe9b889bc",
+      "root": "YAUTJA_COMPLEMENTS_80_PAIRES",
+      "modeles": 80,
+      "png_actifs": 160
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_01_FILMS_28_PNG.zip",
+      "bytes": 63827245,
+      "sha256": "621d954edad14048cb3182fcda425369a8280d4cfba3b1818fcc2e035883c42e"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_02_LOST_TRIBE_20_PNG.zip",
+      "bytes": 45906847,
+      "sha256": "802fecdb200b4747133a043e9d294a8b8e5236d8156fe2bffc9219b2b9c10ad2"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_03_AVP_18_PNG.zip",
+      "bytes": 42418204,
+      "sha256": "1adeab2bb87b7f2c173719b14961a03db7cb213fa154cbc9b0f8d883caba399e"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_04_KENNER_22_PNG.zip",
+      "bytes": 48646130,
+      "sha256": "5e02535410514ff0b03edf6dd204e6c30df9115b24ad142591149e8faea990e0"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_05_COMICS_JEUX_38_PNG.zip",
+      "bytes": 85425618,
+      "sha256": "e13c73d4a82c922ac5bb47608af46487af3c6bfd247693d848dcf54e7fe059e4"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_06_VARIANTES_42_PNG.zip",
+      "bytes": 100940445,
+      "sha256": "62ec1888318146eb7cd82ef19db5d204cf081a1be6802a22926dedc5523163e3"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_07_FILMS_COMPLEMENTS_22_PNG.zip",
+      "bytes": 52798032,
+      "sha256": "63e85cb8c83b9afb7c710fcff2eb97a3ea8876f263ea8e095b882bce6ad949d1"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_08_JEUX_COMPLEMENTS_64_PNG.zip",
+      "bytes": 147837252,
+      "sha256": "953310da4dbe629eeaefb8bd8f4f2d9b40fb408be4640c0053d7993891082363"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_09_COMICS_COMPLEMENTS_74_PNG.zip",
+      "bytes": 178603611,
+      "sha256": "2c61bf749f6d57230f6ddad59742047641115dbce3ab3493cc5b3f4fa0164ec7"
+    },
+    {
+      "file": "/workspace/scratch/484ce51d09fc/deliverables/YAUTJA_82_NOUVELLES_VERSIONS.zip",
+      "bytes": 186004836,
+      "sha256": "21df1436f25d4da4cd904b8283e1abeeda31806933b562c85853edea1bb7e955"
+    }
+  ],
+  "nouveautes": {
+    "contreparties_principales_neca": 63,
+    "contreparties_films_jeux_comics_incompletes": 19,
+    "total_nouvelles_contreparties": 82,
+    "modeles_apparences_neca_complets": 84,
+    "modeles_apparences_complementaires": 80,
+    "tetes_nouvelles_reference": 36,
+    "tetes_nouvelles_interpretation": 46
+  },
+  "conservation": {
+    "png_actifs": 328,
+    "anciens_originaux_dans_historique": 5,
+    "suppression_de_source": false
+  },
+  "livraison": "Pack complet en deux parties autonomes : NECA84paires/168PNG et compléments80paires/160PNG. Neuf packs par famille et une archive des82nouvellescontreparties disponibles en alternative. Chaque partie et famille contient sa galerie et son catalogue restreint.",
+  "controle": "Tous les PNG actifs, hashes, paires, inventaires et archives ont passé les contrôles. Détails dans YAUTJA_164_PAIRES_CONTROLES.json.",
+  "limitations": [
+    "Adaptation 2D ; fidélité 1:1 non certifiée.",
+    "Des versions de tête sont des interprétations explicitement indiquées.",
+    "Les modèles comprennent variantes, apparences et classes ; 164 ne signifie pas 164 individus canoniques.",
+    "Une pose fixe par version, aucune animation.",
+    "Très petites marges d’Ancient Homeworld et écart au prompt des appendices de Warlord consignés dans les fiches.",
+    "Galerie contrôlée par concordance des données et syntaxe JS ; pas de test navigateur dans cet environnement."
+  ],
+  "fichier_unique_775Mo": "Non enregistré ; remplacé par les deux parties contenant exactement le même ensemble de sprites."
+}

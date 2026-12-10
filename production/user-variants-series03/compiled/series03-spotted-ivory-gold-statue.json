@@ -1,0 +1,1238 @@
+{
+  "variant": {
+    "id": "series03-spotted-ivory-gold-statue",
+    "name": "Sculpture ivoire/or mouchetée — dos",
+    "referenceId": "series03-spotted-ivory-gold-statue-ref",
+    "description": "Sculpture ivoire/or mouchetée — dos.",
+    "fullBodySrc": "/assets/user-variants/series03-spotted-ivory-gold-statue/full.png",
+    "referenceSrc": "/assets/user-variants/series03-spotted-ivory-gold-statue-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 96.23373,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 80.3506,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 67.35531,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 159.76627,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 175.6494,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 188.64469,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 110.67295,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 99.12158,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 93.34589,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 145.32705,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 156.87842,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 162.65411,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 615 × 1199 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Deux photos de la même sculpture utilisées ensemble : face n°39 et dos/profil n°38.; Base féminine en bustier ivoire et short brun opaques permanents ; visage entièrement alien reconstruit.; Peau ivoire/orange à taches sombres, masque argent cerclé d’or et grèves à volutes préservés.; Lance, lames et dague sont indépendantes ; les fourreaux demeurent sur leur sangle de cuisse.; Le vêtement permanent opaque constitue une adaptation de couverture de la sculpture.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "defaultPartIds": [
+      "series03-spotted-ivory-gold-statue-head",
+      "series03-spotted-ivory-gold-statue-torso",
+      "series03-spotted-ivory-gold-statue-pelvis",
+      "series03-spotted-ivory-gold-statue-upper-arm-back",
+      "series03-spotted-ivory-gold-statue-upper-arm-front",
+      "series03-spotted-ivory-gold-statue-forearm-back",
+      "series03-spotted-ivory-gold-statue-forearm-front",
+      "series03-spotted-ivory-gold-statue-hand-back",
+      "series03-spotted-ivory-gold-statue-hand-front",
+      "series03-spotted-ivory-gold-statue-thigh-back",
+      "series03-spotted-ivory-gold-statue-thigh-front",
+      "series03-spotted-ivory-gold-statue-shin-back",
+      "series03-spotted-ivory-gold-statue-shin-front",
+      "series03-spotted-ivory-gold-statue-foot-back",
+      "series03-spotted-ivory-gold-statue-foot-front",
+      "series03-spotted-ivory-gold-statue-mask",
+      "series03-spotted-ivory-gold-statue-dreads",
+      "series03-spotted-ivory-gold-statue-shoulder-back",
+      "series03-spotted-ivory-gold-statue-shoulder-front",
+      "series03-spotted-ivory-gold-statue-chest",
+      "series03-spotted-ivory-gold-statue-belt",
+      "series03-spotted-ivory-gold-statue-gauntlet-back",
+      "series03-spotted-ivory-gold-statue-gauntlet-front",
+      "series03-spotted-ivory-gold-statue-thigh-armor-back",
+      "series03-spotted-ivory-gold-statue-thigh-armor-front",
+      "series03-spotted-ivory-gold-statue-greave-back",
+      "series03-spotted-ivory-gold-statue-greave-front"
+    ],
+    "weaponEntryIds": [
+      "user-series03-spotted-ivory-gold-statue-weapon-1",
+      "user-series03-spotted-ivory-gold-statue-weapon-2",
+      "user-series03-spotted-ivory-gold-statue-weapon-3"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-spotted-ivory-gold-statue-head",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 107.24585,
+        "y": 25.41909,
+        "width": 42.21784,
+        "height": 74.50207
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-torso",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 91.63589,
+        "y": 78.28008,
+        "width": 73.08299,
+        "height": 114.59129
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-pelvis",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 93.40975,
+        "y": 159.16805,
+        "width": 71.30913,
+        "height": 80.17842
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-upper-arm-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 72.83299,
+        "y": 92.47095,
+        "width": 34.41286,
+        "height": 65.98755
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-upper-arm-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 149.10892,
+        "y": 92.11618,
+        "width": 35.12241,
+        "height": 66.34232
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-forearm-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 57.5778,
+        "y": 139.6556,
+        "width": 34.41286,
+        "height": 62.08506
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-forearm-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 164.00934,
+        "y": 139.6556,
+        "width": 34.41286,
+        "height": 62.08506
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-hand-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 56.86826,
+        "y": 188.61411,
+        "width": 22.35062,
+        "height": 29.44606
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-hand-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 177.13589,
+        "y": 188.61411,
+        "width": 21.99585,
+        "height": 28.73651
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-thigh-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 86.66909,
+        "y": 181.51867,
+        "width": 29.80083,
+        "height": 93.65975
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-thigh-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 139.53008,
+        "y": 181.51867,
+        "width": 30.1556,
+        "height": 93.65975
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-shin-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 79.57365,
+        "y": 252.11826,
+        "width": 29.44606,
+        "height": 97.91701
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-shin-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 147.68983,
+        "y": 252.11826,
+        "width": 29.09129,
+        "height": 97.91701
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-foot-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 68.9305,
+        "y": 334.42531,
+        "width": 26.96266,
+        "height": 30.51037
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-foot-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 160.10685,
+        "y": 334.42531,
+        "width": 29.80083,
+        "height": 30.1556
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-mask",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "mask",
+      "name": "Biomasque argent à contour doré",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 100.57392,
+        "y": 20.58,
+        "width": 54.85217,
+        "height": 68.4
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-dreads",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues cuivre et or",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/dreads.png",
+      "bone": "head",
+      "z": 17,
+      "placement": {
+        "x": 84.68237,
+        "y": 24.32623,
+        "width": 86.63527,
+        "height": 101.94757
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-shoulder-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "shoulder-back",
+      "name": "Épaulière argent stratifiée arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 70.24315,
+        "y": 89.83394,
+        "width": 43.31763,
+        "height": 56.43215
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-shoulder-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "shoulder-front",
+      "name": "Épaulière dorée avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 142.43921,
+        "y": 91.19161,
+        "width": 41.87371,
+        "height": 53.71678
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-chest",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "chest",
+      "name": "Harnais ajouré or et argent",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 91.90197,
+        "y": 93.54235,
+        "width": 72.19606,
+        "height": 86.63527
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-belt",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "belt",
+      "name": "Plaque pelvienne argent et or",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 91.90197,
+        "y": 167.74763,
+        "width": 72.19606,
+        "height": 57.92475
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-gauntlet-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "gauntlet-back",
+      "name": "Brassard doré arrière à anneau",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 52.46565,
+        "y": 146.09749,
+        "width": 42.77461,
+        "height": 53.34502
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-gauntlet-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "gauntlet-front",
+      "name": "Brassard doré segmenté avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 161.17667,
+        "y": 141.08756,
+        "width": 41.94074,
+        "height": 63.36489
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-thigh-armor-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "thigh-armor-back",
+      "name": "Sangle de cuisse et fourreau",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 77.46276,
+        "y": 202.64654,
+        "width": 40.42979,
+        "height": 53.10692
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-thigh-armor-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "thigh-armor-front",
+      "name": "Sangle de cuisse avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 140.99529,
+        "y": 204.54221,
+        "width": 37.54195,
+        "height": 25.37558
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-greave-back",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "greave-back",
+      "name": "Grève dorée à volutes arrière",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 77.63401,
+        "y": 259.00455,
+        "width": 37.19947,
+        "height": 90.8709
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-spotted-ivory-gold-statue-greave-front",
+      "variantId": "series03-spotted-ivory-gold-statue",
+      "slot": "greave-front",
+      "name": "Grève dorée à volutes avant",
+      "src": "/assets/user-variants/series03-spotted-ivory-gold-statue/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 141.93555,
+        "y": 259.05833,
+        "width": 35.66144,
+        "height": 90.76335
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-1",
+      "label": "Lance à hampe rouge et ferrures or · Sculpture ivoire/or mouchetée — dos",
+      "family": "combistick",
+      "character": "Sculpture ivoire/or mouchetée — dos",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "series03-spotted-ivory-gold-statue-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-spotted-ivory-gold-statue-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-spotted-ivory-gold-statue-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fb3bf39ee07bf8fcf3847b20253884b7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-2",
+      "label": "Deux lames fines argentées · Sculpture ivoire/or mouchetée — dos",
+      "family": "wristblades",
+      "character": "Sculpture ivoire/or mouchetée — dos",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-spotted-ivory-gold-statue-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-spotted-ivory-gold-statue-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-spotted-ivory-gold-statue-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fb3bf39ee07bf8fcf3847b20253884b7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-3",
+      "label": "Dague de hanche argentée · Sculpture ivoire/or mouchetée — dos",
+      "family": "sword",
+      "character": "Sculpture ivoire/or mouchetée — dos",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series03-spotted-ivory-gold-statue-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-spotted-ivory-gold-statue-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-series03-spotted-ivory-gold-statue-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fb3bf39ee07bf8fcf3847b20253884b7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-1.png",
+      "width": 34,
+      "height": 882,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 32,
+        "height": 880
+      },
+      "pivot": {
+        "x": 17.0,
+        "y": 485.1
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 210,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "2cda3b76ba7825ca56a85019f35b423c1fc663af8dd702f2b102972b77533358",
+      "bytes": 54708,
+      "referenceIds": [
+        "series03-spotted-ivory-gold-statue-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png",
+      "width": 50,
+      "height": 157,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 48,
+        "height": 156
+      },
+      "pivot": {
+        "x": 25.0,
+        "y": 15.700000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "5ef9f34707d9c10ff97ca8f67a050ace44f5f0dda027554fa995835dfbc43fcd",
+      "bytes": 12227,
+      "referenceIds": [
+        "series03-spotted-ivory-gold-statue-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-spotted-ivory-gold-statue-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-3.png",
+      "width": 40,
+      "height": 176,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 39,
+        "height": 174
+      },
+      "pivot": {
+        "x": 20.0,
+        "y": 35.2
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 70,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "0c6b7fe1af0c81ecf78968e14dfe0c1d142b46311abf71f1c06c0cd3b0ef76d5",
+      "bytes": 12440,
+      "referenceIds": [
+        "series03-spotted-ivory-gold-statue-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-spotted-ivory-gold-statue",
+    "sourceKitSha256": "9f266987caa29c3907d02c25acb9242bfd0a74b5b245762f61cfeb2c94f6e1dd",
+    "equipmentSources": {},
+    "fullCrop": [
+      35,
+      17,
+      404,
+      971
+    ],
+    "bodyCrop": [
+      462,
+      24,
+      407,
+      964
+    ],
+    "sourceBodySize": [
+      407,
+      964
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 3,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/head.png",
+        "width": 119,
+        "height": 210,
+        "sha256": "079d0090b81c9baeab1a35aa3b9e498abac39ba806410f45f8b72de2bf9e4fee",
+        "bytes": 48627,
+        "visiblePixels": 16281,
+        "transparentPixels": 8709,
+        "bounds": [
+          0,
+          0,
+          119,
+          210
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/torso.png",
+        "width": 206,
+        "height": 323,
+        "sha256": "ccac8591538e880f9af665a4400360df4d94b967736aeb2f93efee60c5b637a7",
+        "bytes": 111109,
+        "visiblePixels": 42733,
+        "transparentPixels": 23805,
+        "bounds": [
+          0,
+          0,
+          206,
+          323
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/pelvis.png",
+        "width": 201,
+        "height": 226,
+        "sha256": "36ec66355754517a5361547497c3ecc8e26863ae2bb452cf638d7dc2c01a5451",
+        "bytes": 54186,
+        "visiblePixels": 20631,
+        "transparentPixels": 24795,
+        "bounds": [
+          0,
+          0,
+          201,
+          226
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/upper-arm-back.png",
+        "width": 97,
+        "height": 186,
+        "sha256": "67c41ff60ceb5d3ad1e92cc6171fe1dff79b4ff4401904a8eef26b58bd4f7258",
+        "bytes": 17703,
+        "visiblePixels": 5711,
+        "transparentPixels": 12331,
+        "bounds": [
+          0,
+          0,
+          97,
+          186
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/upper-arm-front.png",
+        "width": 99,
+        "height": 187,
+        "sha256": "2955817ab65a3c881574aca3bd7467f0fe855d27df20c570fe1a67aeda2f5768",
+        "bytes": 19674,
+        "visiblePixels": 6354,
+        "transparentPixels": 12159,
+        "bounds": [
+          0,
+          0,
+          99,
+          187
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/forearm-back.png",
+        "width": 97,
+        "height": 175,
+        "sha256": "038ea9f4591a5fbd736de20755596d576d7110e997bc5eb418d6fc951fd5938c",
+        "bytes": 20022,
+        "visiblePixels": 6361,
+        "transparentPixels": 10614,
+        "bounds": [
+          0,
+          0,
+          97,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/forearm-front.png",
+        "width": 97,
+        "height": 175,
+        "sha256": "c60539fe07416ea96b0d5fe7795dd9c1321c2550f6c0fe525cf8fbd5321cc303",
+        "bytes": 20224,
+        "visiblePixels": 6442,
+        "transparentPixels": 10533,
+        "bounds": [
+          0,
+          0,
+          97,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/hand-back.png",
+        "width": 63,
+        "height": 83,
+        "sha256": "5149a2989ef500f90c2b0481dcd600c9fbf7f8e21449ec0f9d1e7d73d66b6fe6",
+        "bytes": 9109,
+        "visiblePixels": 2615,
+        "transparentPixels": 2614,
+        "bounds": [
+          0,
+          0,
+          63,
+          83
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/hand-front.png",
+        "width": 62,
+        "height": 81,
+        "sha256": "b4e36a2fa327446693dbb6e15d843f2681497d9d6ee556df52ebe105ae347b8e",
+        "bytes": 8707,
+        "visiblePixels": 2516,
+        "transparentPixels": 2506,
+        "bounds": [
+          0,
+          0,
+          62,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-back.png",
+        "width": 84,
+        "height": 264,
+        "sha256": "c66647a2e0d653a112d3c3d96867d4f29074d670ea8c47ce0327983dbe60b920",
+        "bytes": 41536,
+        "visiblePixels": 15421,
+        "transparentPixels": 6755,
+        "bounds": [
+          0,
+          0,
+          84,
+          264
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-front.png",
+        "width": 85,
+        "height": 264,
+        "sha256": "77545cd6694d1dcf3d805387634159e11aab3037667151651558fc29e49d79ee",
+        "bytes": 42422,
+        "visiblePixels": 16013,
+        "transparentPixels": 6427,
+        "bounds": [
+          0,
+          0,
+          85,
+          264
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/shin-back.png",
+        "width": 83,
+        "height": 276,
+        "sha256": "17b5ff60d58f35a5abe50e0fbcb56338d6cbb296a81169d34289e9f5222c3313",
+        "bytes": 36205,
+        "visiblePixels": 12949,
+        "transparentPixels": 9959,
+        "bounds": [
+          0,
+          0,
+          83,
+          276
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/shin-front.png",
+        "width": 82,
+        "height": 276,
+        "sha256": "d46e7503f5e9b27a1128f665064d87bc0ad647653d4e81cdfbc1694abb0b3758",
+        "bytes": 36068,
+        "visiblePixels": 13010,
+        "transparentPixels": 9622,
+        "bounds": [
+          0,
+          0,
+          82,
+          276
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/foot-back.png",
+        "width": 76,
+        "height": 86,
+        "sha256": "9f58e949cb770a1bcfd8957786b678c64271cf45ecefa3ac9cc199d47fe2d211",
+        "bytes": 11358,
+        "visiblePixels": 3712,
+        "transparentPixels": 2824,
+        "bounds": [
+          0,
+          0,
+          76,
+          86
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/foot-front.png",
+        "width": 84,
+        "height": 85,
+        "sha256": "50964d4acfc5045b43b1f266e401592fdf1c4111144df5dfb4505e9bfaa5cf12",
+        "bytes": 12348,
+        "visiblePixels": 3891,
+        "transparentPixels": 3249,
+        "bounds": [
+          0,
+          0,
+          84,
+          85
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/mask.png",
+        "width": 166,
+        "height": 207,
+        "sha256": "b94ae569e836d71f5683102093f516e08261b16c30d1e61f3e06796364acfcac",
+        "bytes": 66223,
+        "visiblePixels": 23028,
+        "transparentPixels": 11334,
+        "bounds": [
+          0,
+          0,
+          166,
+          207
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/dreads.png",
+        "width": 215,
+        "height": 253,
+        "sha256": "6c4b16747b2b6ba52a306b09f213cfcc74815f28daea7c3ebfeb5249c39f8a30",
+        "bytes": 77972,
+        "visiblePixels": 29604,
+        "transparentPixels": 24791,
+        "bounds": [
+          0,
+          0,
+          215,
+          253
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/shoulder-back.png",
+        "width": 109,
+        "height": 142,
+        "sha256": "4ddff98ea6d04c2fa3ebe01161e1cd8826d4b8d75427d301bdf4e2d650e4ef79",
+        "bytes": 28487,
+        "visiblePixels": 9111,
+        "transparentPixels": 6367,
+        "bounds": [
+          0,
+          0,
+          109,
+          142
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/shoulder-front.png",
+        "width": 99,
+        "height": 127,
+        "sha256": "31adf9addc81c6ffdbb512600d77e8f59de1d958ce1f58f34aff4936ae5ebf35",
+        "bytes": 20395,
+        "visiblePixels": 6263,
+        "transparentPixels": 6310,
+        "bounds": [
+          0,
+          0,
+          99,
+          127
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/chest.png",
+        "width": 190,
+        "height": 228,
+        "sha256": "9f531503b61f2746d66b9eead24a365a094c22103ce19f5c8ebe613b357d50f5",
+        "bytes": 65109,
+        "visiblePixels": 20497,
+        "transparentPixels": 22823,
+        "bounds": [
+          0,
+          0,
+          190,
+          228
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/belt.png",
+        "width": 172,
+        "height": 138,
+        "sha256": "1a54ebe250fd7a3008ad9021de73a2f7fab9e7316795eb2bedd8d9718540c40b",
+        "bytes": 33192,
+        "visiblePixels": 10242,
+        "transparentPixels": 13494,
+        "bounds": [
+          0,
+          0,
+          172,
+          138
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/gauntlet-back.png",
+        "width": 138,
+        "height": 172,
+        "sha256": "1943f8105f8816f8a0d3863677223b83419e2bae6c66abbceae8a19a4d0623f5",
+        "bytes": 26766,
+        "visiblePixels": 7915,
+        "transparentPixels": 15821,
+        "bounds": [
+          3,
+          19,
+          133,
+          149
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/gauntlet-front.png",
+        "width": 104,
+        "height": 156,
+        "sha256": "791a1c07d685a47c0595effeff4589c222db8c9a9dda55389388730fc8aaf6e3",
+        "bytes": 20479,
+        "visiblePixels": 6184,
+        "transparentPixels": 10040,
+        "bounds": [
+          7,
+          2,
+          102,
+          143
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-armor-back.png",
+        "width": 118,
+        "height": 155,
+        "sha256": "089f8e160c942946b9ae47b9428adb5ab4b47d236a43b5fc20b0f21bc90d1d1e",
+        "bytes": 24799,
+        "visiblePixels": 8247,
+        "transparentPixels": 10043,
+        "bounds": [
+          0,
+          0,
+          118,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/thigh-armor-front.png",
+        "width": 108,
+        "height": 73,
+        "sha256": "0c2e00e42b00cf1b4104155bfbc82e7250efa2ae2cd225b7c936da166f8b2613",
+        "bytes": 14370,
+        "visiblePixels": 5378,
+        "transparentPixels": 2506,
+        "bounds": [
+          0,
+          0,
+          108,
+          73
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/greave-back.png",
+        "width": 114,
+        "height": 275,
+        "sha256": "d3347de44fae1b33c14a7bbbe97e7d1ebe9485624d4ca40896f30278d6933292",
+        "bytes": 52923,
+        "visiblePixels": 17198,
+        "transparentPixels": 14152,
+        "bounds": [
+          1,
+          3,
+          112,
+          273
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/greave-front.png",
+        "width": 110,
+        "height": 277,
+        "sha256": "7c2060e2a1e6fc0aec8f845550038baef1dbfc2948879a4b316dfa7c782e4238",
+        "bytes": 52960,
+        "visiblePixels": 17251,
+        "transparentPixels": 13219,
+        "bounds": [
+          2,
+          3,
+          109,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-spotted-ivory-gold-statue/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "529ca8132f0147a4f61777252fda4b78f4e1778153041927446890f8d2f349c0",
+        "bytes": 1121901,
+        "visiblePixels": 419869,
+        "transparentPixels": 1152995,
+        "bounds": [
+          212,
+          82,
+          812,
+          1460
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-1.png",
+        "width": 34,
+        "height": 882,
+        "sha256": "2cda3b76ba7825ca56a85019f35b423c1fc663af8dd702f2b102972b77533358",
+        "bytes": 54708,
+        "visiblePixels": 18515,
+        "transparentPixels": 11473,
+        "bounds": [
+          0,
+          0,
+          34,
+          882
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png",
+        "width": 50,
+        "height": 157,
+        "sha256": "5ef9f34707d9c10ff97ca8f67a050ace44f5f0dda027554fa995835dfbc43fcd",
+        "bytes": 12227,
+        "visiblePixels": 3883,
+        "transparentPixels": 3967,
+        "bounds": [
+          0,
+          0,
+          50,
+          157
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-3.png",
+        "width": 40,
+        "height": 176,
+        "sha256": "0c6b7fe1af0c81ecf78968e14dfe0c1d142b46311abf71f1c06c0cd3b0ef76d5",
+        "bytes": 12440,
+        "visiblePixels": 3760,
+        "transparentPixels": 3280,
+        "bounds": [
+          0,
+          0,
+          40,
+          176
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.2,
+    "series": "series03",
+    "sourceReferenceSha256": "8c74ddb374cc5ab5e4082bcc6835dc81d00ac5389655a05583d6735223b15f95",
+    "layoutSha256": "13577ca2107869d5d4dc716f5da8dab93197c8dbfb2367971d16ff44a8461a4c",
+    "inventorySubjectSha256": "86901a6f64dfe9e36f0d4e98d5a0a8d3f83aafc68e0f63133892a3ba02143959"
+  }
+}

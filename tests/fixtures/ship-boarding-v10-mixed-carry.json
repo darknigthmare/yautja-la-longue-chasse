@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "ownerCreatedAt": "2026-12-07T21:35:00.000Z",
+  "tripId": "voyage-v159-4",
+  "contactId": "epine-ronce-grise",
+  "routeId": "route-oseris-cinder",
+  "atLeg": 2,
+  "shipClassId": "barge-ecorcheuse",
+  "seed": 25,
+  "approach": "stealth",
+  "decision": "leave",
+  "baseResult": {
+    "outcome": "captured",
+    "dishonour": 0,
+    "boardingCrewWitnessV6": {
+      "runId": "boarding-v6:voyage-v159-4:epine-ronce-grise",
+      "plan": {
+        "version": 1,
+        "method": "ship",
+        "team": "triad",
+        "memberIds": [
+          "karhek",
+          "saketh"
+        ]
+      },
+      "members": [
+        {
+          "id": "karhek",
+          "x": 2432,
+          "y": 364,
+          "health": 0,
+          "maxHealth": 100,
+          "status": "downed",
+          "order": "follow"
+        },
+        {
+          "id": "saketh",
+          "x": 2370,
+          "y": 568,
+          "health": 120,
+          "maxHealth": 120,
+          "status": "active",
+          "order": "hold"
+        }
+      ]
+    },
+    "boardingCaptivesWitnessV10": {
+      "version": 1,
+      "shipClassId": "barge-ecorcheuse",
+      "actors": [
+        {
+          "id": "barge-ecorcheuse-captive-01",
+          "name": "Captif de la soute",
+          "species": "offworld-noncombatant",
+          "origin": "project-original",
+          "x": 2408,
+          "y": 326,
+          "width": 48,
+          "height": 94,
+          "health": 0,
+          "maxHealth": 60,
+          "velocityX": 0,
+          "velocityY": -210,
+          "grounded": false,
+          "status": "downed"
+        }
+      ]
+    }
+  },
+  "escape": {
+    "status": "running",
+    "approach": "stealth",
+    "method": "none",
+    "mission": "return",
+    "route": [
+      {
+        "kind": "exit-airlock",
+        "label": "Sortie",
+        "from": 0,
+        "to": 700
+      },
+      {
+        "kind": "cargo-bay",
+        "label": "Soute",
+        "from": 700,
+        "to": 1500
+      },
+      {
+        "kind": "engine-room",
+        "label": "Machines",
+        "from": 1500,
+        "to": 2400
+      },
+      {
+        "kind": "airlock",
+        "label": "Sas",
+        "from": 2400,
+        "to": 3100
+      }
+    ],
+    "hazards": [],
+    "contacts": [],
+    "nativeHazardsV5": [],
+    "nativeElapsedV5": 0.1,
+    "nativeDamageRemainderV5": 0,
+    "crewV6": [
+      {
+        "id": "karhek",
+        "at": 652,
+        "health": 0,
+        "maxHealth": 100,
+        "order": "follow",
+        "status": "carried",
+        "physicalBodyV8": {
+          "x": 620,
+          "y": 287,
+          "width": 64,
+          "height": 112,
+          "velocityX": 0,
+          "velocityY": -210,
+          "grounded": false,
+          "climbing": true
+        },
+        "damageRemainderV8": 0
+      },
+      {
+        "id": "saketh",
+        "at": 730,
+        "health": 120,
+        "maxHealth": 120,
+        "order": "hold",
+        "status": "active",
+        "physicalBodyV8": {
+          "x": 698,
+          "y": 512,
+          "width": 64,
+          "height": 112,
+          "velocityX": 0,
+          "velocityY": 0,
+          "grounded": true,
+          "climbing": false
+        },
+        "damageRemainderV8": 0
+      }
+    ],
+    "captivesV10": [
+      {
+        "id": "barge-ecorcheuse-captive-01",
+        "status": "carried",
+        "health": 0,
+        "maxHealth": 60,
+        "body": {
+          "x": 628,
+          "y": 305,
+          "width": 48,
+          "height": 94,
+          "velocityX": 0,
+          "velocityY": -210,
+          "grounded": false,
+          "climbing": true
+        },
+        "damageRemainder": 0
+      }
+    ],
+    "returnWorldV7": {
+      "width": 3100,
+      "floorY": 624,
+      "minY": 0,
+      "platforms": [],
+      "climbables": [
+        {
+          "id": "ladder-cargo",
+          "kind": "ladder",
+          "x": 652,
+          "y": 300,
+          "width": 48,
+          "height": 324
+        }
+      ],
+      "hazards": []
+    },
+    "returnBodyV7": {
+      "x": 644,
+      "y": 279,
+      "width": 64,
+      "height": 120,
+      "velocityX": 0,
+      "velocityY": -210,
+      "grounded": false,
+      "climbing": true
+    },
+    "returnDamageRemainderV7": 0,
+    "breaches": [],
+    "sealedBreaches": [],
+    "valveSeconds": 0,
+    "oxygenPercent": 100,
+    "pressureDamageRemainder": 0,
+    "cleared": [],
+    "sabotageArmed": false,
+    "armingAt": 0,
+    "armingSeconds": 0,
+    "disarmHoldSecondsV5": 0,
+    "reactorDisarmedV5": false,
+    "armingRequiredSeconds": 0,
+    "distance": 3100,
+    "progress": 676,
+    "integrity": 100,
+    "energyPercent": 100,
+    "cloaked": false,
+    "hostileAlerts": 0,
+    "cuttingSeconds": 0,
+    "secondsTotal": 0,
+    "secondsLeft": 0,
+    "hatchSeconds": 0,
+    "hatchRequiredSeconds": 1.65,
+    "hatchSealed": false,
+    "shipSeparation": 0,
+    "requiredSeparation": 460,
+    "playerHullPercent": 100,
+    "event": "La chasse est accomplie. Retraverse les ponts et rejoins le sas d'amarrage."
+  }
+}

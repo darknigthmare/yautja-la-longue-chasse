@@ -1,0 +1,3307 @@
+[
+  {
+    "archive": "YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+    "archiveSha256": "46d66013f925ebb30f4326499cd9fc1093e7b71def02ad2ea943949ae3cf2c95",
+    "sourceRoot": "dlc/predator-1987/v0.3.0",
+    "matching": 29,
+    "mismatchingOrMissing": [
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/CHECKSUMS.sha256",
+        "path": "dlc/predator-1987/v0.3.0/CHECKSUMS.sha256",
+        "sha256": "9be173992b2e735a83b641ca88584ba4a692d0f1f91c30425bf8573bde0990db",
+        "bytes": 2910
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/README.md",
+        "path": "dlc/predator-1987/v0.3.0/README.md",
+        "sha256": "c1ec69d4893242cc277c6bd128a09f951b73dceebbdcfc5a54feb9a389dd3e2e",
+        "bytes": 3526
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/scripts/validate-pack.mjs",
+        "path": "dlc/predator-1987/v0.3.0/scripts/validate-pack.mjs",
+        "sha256": "ea6a965d76731e03ca4b4dc43bdfc42f5222cf5a89c1f783187e3a3670258c0a",
+        "bytes": 3661
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/05_predator_canop├⌐e.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/05_predator_canop├⌐e.png",
+        "sha256": "79ddd93304b4f29542a5b92c2278db59d796d38a3f1e2c6394fdc16921d68f5c",
+        "bytes": 39699
+      }
+    ],
+    "files": [
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/JOUER_PREDATOR_1987.html",
+        "path": "dlc/predator-1987/v0.3.0/JOUER_PREDATOR_1987.html",
+        "sha256": "5bf417c4545914d2fa9de23580adfaa38d0d29fcf61e1b058c400b3825a273f0",
+        "bytes": 74495
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/tests/installer.test.mjs",
+        "path": "dlc/predator-1987/v0.3.0/tests/installer.test.mjs",
+        "sha256": "0cd5db9705edffe8beb8fa43fd6b563ea06a0d5c535a49def66a407da372048f",
+        "bytes": 1458
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/tests/content.test.mjs",
+        "path": "dlc/predator-1987/v0.3.0/tests/content.test.mjs",
+        "sha256": "0adf234c97171091942a8626ecec6110a95928f9059ba430db5c5ab2384894bb",
+        "bytes": 1682
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/tests/standalone.test.mjs",
+        "path": "dlc/predator-1987/v0.3.0/tests/standalone.test.mjs",
+        "sha256": "9c8961175918138f923e00fcdcde3118fbcc7f359a719f71e6438201986110d0",
+        "bytes": 1109
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/tests/core.test.mjs",
+        "path": "dlc/predator-1987/v0.3.0/tests/core.test.mjs",
+        "sha256": "7a524a7f1db92ddfe7dbe5ce8e19652700c200eec6f4f5efe06aa89ff3c31292",
+        "bytes": 2487
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/DESINSTALLER_DLC_LOCAL.mjs",
+        "path": "dlc/predator-1987/v0.3.0/DESINSTALLER_DLC_LOCAL.mjs",
+        "sha256": "d027ca7a8e5878bc30f4ed70c52630da520b2be89c0af63056786cb64c01a130",
+        "bytes": 812
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/manifest.dlc.json",
+        "path": "dlc/predator-1987/v0.3.0/manifest.dlc.json",
+        "sha256": "41dbf3ea2c7ae8c0c785f570f99f051cfc6dc429ce22d821931587543b90d9dd",
+        "bytes": 2473
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/src/game-data.mjs",
+        "path": "dlc/predator-1987/v0.3.0/src/game-data.mjs",
+        "sha256": "a98315436d43d8c8415ed946e1ff675a8edbd1b66479e06270b7bcf9a61097d0",
+        "bytes": 62471
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/src/template.html",
+        "path": "dlc/predator-1987/v0.3.0/src/template.html",
+        "sha256": "1141e6288f32c534d8ac8f6c836f3af073859979e000f6f2be1ed88267d198a8",
+        "bytes": 3780
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/src/styles.css",
+        "path": "dlc/predator-1987/v0.3.0/src/styles.css",
+        "sha256": "4bb4d33507fb596cffc55acf48b78ca4e3f19414974079977e4091f5bee43e65",
+        "bytes": 6297
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/src/core.mjs",
+        "path": "dlc/predator-1987/v0.3.0/src/core.mjs",
+        "sha256": "7cd44e33f042a5e40b5f11b2fff27ff13facee0d10fd9432e33674e3fd753e69",
+        "bytes": 2837
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/src/game-data.json",
+        "path": "dlc/predator-1987/v0.3.0/src/game-data.json",
+        "sha256": "6b81d50cd26f3da860331779b552f0620d3c31f87f1dbf16b9f201964e573a78",
+        "bytes": 62444
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/src/browser-engine.js",
+        "path": "dlc/predator-1987/v0.3.0/src/browser-engine.js",
+        "sha256": "ac397efae081e50dd16a414e8a0c869e21bae814bbb40a26b81494d144cfd6d8",
+        "bytes": 27288
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/VALIDATION.json",
+        "path": "dlc/predator-1987/v0.3.0/VALIDATION.json",
+        "sha256": "f9b72d9c9487c2f0ce7e9a1ff73763caaa18a8ccb381b6a022b75f295a1293e0",
+        "bytes": 408
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/scripts/generate_content.py",
+        "path": "dlc/predator-1987/v0.3.0/scripts/generate_content.py",
+        "sha256": "027039bbbd0e9a9fe0b6b20fc709a36758b108fca5556ca61656e131dab32c98",
+        "bytes": 26864
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/scripts/build.mjs",
+        "path": "dlc/predator-1987/v0.3.0/scripts/build.mjs",
+        "sha256": "92aeb3cb8cc64bea3f61ed62d7bb1b13a83b7b214df3d4d450f8cf0ab28bf47e",
+        "bytes": 808
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/01_menu_previsualisation.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/01_menu_previsualisation.png",
+        "sha256": "ee566be81adc2e3c25c666bf3eaa30c28a374b69aa03bbd278b1b29891afb5bf",
+        "bytes": 62908
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/03_humains_piege_nocturne.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/03_humains_piege_nocturne.png",
+        "sha256": "afde30c1c32c0fe4a345bd2ea94e6fe5040fdb3de4c860fabc0d28aba81bf564",
+        "bytes": 36976
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/06_predator_thermique.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/06_predator_thermique.png",
+        "sha256": "669cfd163de3e7f63bad1b2dca6f838e1d4a08e445ab920f967141049050e958",
+        "bytes": 30872
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/02_humains_assaut_camp.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/02_humains_assaut_camp.png",
+        "sha256": "6c63e528d295fa2c9df38126340b6e66ac93886e164a9b9818600dd7efdd16f3",
+        "bytes": 34504
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/07_predator_duel_final.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/07_predator_duel_final.png",
+        "sha256": "e288b7066ac174f433ebe1fe9d55a5654e1cdeac142fc819b9fe64ea3257423b",
+        "bytes": 29845
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/04_humains_duel_boue.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/04_humains_duel_boue.png",
+        "sha256": "c89ee3e9831981ce223c10a46f4e87647c03865cee87a2f1f3add31709d6a4e6",
+        "bytes": 28530
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/CODEX_PREDATOR_1987.html",
+        "path": "dlc/predator-1987/v0.3.0/CODEX_PREDATOR_1987.html",
+        "sha256": "da0b793ea668129dbc27d9ce298f867d0ca7579fd75bc019c2627be8af1fbf1f",
+        "bytes": 7607
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/docs/FIDELITE_1_1.md",
+        "path": "dlc/predator-1987/v0.3.0/docs/FIDELITE_1_1.md",
+        "sha256": "fe33ae404c50f6774be63fce807c3b08b60639207b59a92070e5f688829d560c",
+        "bytes": 2362
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/docs/CODEX_LEVEL_DESIGN.md",
+        "path": "dlc/predator-1987/v0.3.0/docs/CODEX_LEVEL_DESIGN.md",
+        "sha256": "7fd03704c2ad8fc0e3982288a0bfe40197e523f2e8ced7024a3457ca496b1d0d",
+        "bytes": 16924
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/docs/PERSONNAGES_EQUIPEMENT.md",
+        "path": "dlc/predator-1987/v0.3.0/docs/PERSONNAGES_EQUIPEMENT.md",
+        "sha256": "07638dbf43aaae7d25281fe10f1ca023bbc637c28231fb6ebda57165135284aa",
+        "bytes": 2391
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/INSTALLER_DLC_LOCAL.mjs",
+        "path": "dlc/predator-1987/v0.3.0/INSTALLER_DLC_LOCAL.mjs",
+        "sha256": "24d9d651cc726cb65eb9cbeed2304a63e3debc46cf03983a190d51f0226168e4",
+        "bytes": 1554
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/JOUER_PREDATOR_1987.bat",
+        "path": "dlc/predator-1987/v0.3.0/JOUER_PREDATOR_1987.bat",
+        "sha256": "4a85732300b6f20f860ca40b34c76f936bf1f7aaae8963d387569a2dbf1a0f50",
+        "bytes": 51
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/RAPPORT_PREDATOR_1987.html",
+        "path": "dlc/predator-1987/v0.3.0/RAPPORT_PREDATOR_1987.html",
+        "sha256": "2102fbcb3bbcb0e21769455f0bcbd49dd6c706ff7dee531e0033392212b35c93",
+        "bytes": 353666
+      }
+    ],
+    "reviewedDifferences": [
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/CHECKSUMS.sha256",
+        "path": "dlc/predator-1987/v0.3.0/CHECKSUMS.sha256",
+        "sha256": "9be173992b2e735a83b641ca88584ba4a692d0f1f91c30425bf8573bde0990db",
+        "bytes": 2910,
+        "classification": "repository-import-maintenance",
+        "currentGitBlob": "65bf5b5f0284a7661490d8eeb67da593846b6d29",
+        "sameAsPR122": true
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/README.md",
+        "path": "dlc/predator-1987/v0.3.0/README.md",
+        "sha256": "c1ec69d4893242cc277c6bd128a09f951b73dceebbdcfc5a54feb9a389dd3e2e",
+        "bytes": 3526,
+        "classification": "repository-import-maintenance",
+        "currentGitBlob": "d94abddf173c9a2e477eaad727ee459c92cad98c",
+        "sameAsPR122": true
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/scripts/validate-pack.mjs",
+        "path": "dlc/predator-1987/v0.3.0/scripts/validate-pack.mjs",
+        "sha256": "ea6a965d76731e03ca4b4dc43bdfc42f5222cf5a89c1f783187e3a3670258c0a",
+        "bytes": 3661,
+        "classification": "repository-import-maintenance",
+        "currentGitBlob": "5cb698b7597ddbfdf240e38cb8ec2d3be18fe504",
+        "sameAsPR122": true
+      },
+      {
+        "member": "YAUTJA_DLC_PREDATOR_1987_V0_1/captures/05_predator_canop├⌐e.png",
+        "path": "dlc/predator-1987/v0.3.0/captures/05_predator_canop├⌐e.png",
+        "sha256": "79ddd93304b4f29542a5b92c2278db59d796d38a3f1e2c6394fdc16921d68f5c",
+        "bytes": 39699,
+        "classification": "normalized-archive-filename",
+        "matchingRepositoryPaths": [
+          "dlc/predator-1987/v0.3.0/captures/05_predator_canopee.png"
+        ]
+      }
+    ],
+    "nativeArtMissingAfterRenameCheck": 0
+  },
+  {
+    "archive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+    "archiveSha256": "2cc4ea74b0ef36503a78b7c326d4c47ef35ffb831ab6951c42be712a47ee1645",
+    "sourceRoot": "dlc/predator-2-1990/v0.3.0",
+    "matching": 32,
+    "mismatchingOrMissing": [],
+    "files": [
+      {
+        "member": "PREDATOR_2_DLC_V0_3/QA.md",
+        "path": "dlc/predator-2-1990/v0.3.0/QA.md",
+        "sha256": "84411cddace27f428da2b7517918a9f209e4f1f79e13486f125f9ebef43394ad",
+        "bytes": 488
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/CODEX_PREDATOR_2.html",
+        "path": "dlc/predator-2-1990/v0.3.0/CODEX_PREDATOR_2.html",
+        "sha256": "de8ca5b9a49139a1899b91b45d98a40c81818f5c27eb95855bfb11324b925dd9",
+        "bytes": 8570
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/SOURCES.md",
+        "path": "dlc/predator-2-1990/v0.3.0/SOURCES.md",
+        "sha256": "ad61a9062b3863535ab986b7dc4c0eea53c87966873cd6bda59a58645de548e6",
+        "bytes": 1094
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/README_V0_2.md",
+        "path": "dlc/predator-2-1990/v0.3.0/README_V0_2.md",
+        "sha256": "47491c3cfc9498ddf770e774ab78d500dc615dbe937e26aa3c7d36ee0d0c4d63",
+        "bytes": 1615
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/JOUER_PREDATOR_2_V0_3.html",
+        "path": "dlc/predator-2-1990/v0.3.0/JOUER_PREDATOR_2_V0_3.html",
+        "sha256": "9689c65a0a0acfda5a9d15003d97bbca5e3bc3452ab19c07308d2be068f927aa",
+        "bytes": 53184
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/MANIFEST_V0_3.json",
+        "path": "dlc/predator-2-1990/v0.3.0/MANIFEST_V0_3.json",
+        "sha256": "53fc025b03d54df2ea9cafd966de5aa71d12107436756b3bb2d3a1e2ab8cb214",
+        "bytes": 3305
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/JOUER_PREDATOR_2_V0_2.html",
+        "path": "dlc/predator-2-1990/v0.3.0/JOUER_PREDATOR_2_V0_2.html",
+        "sha256": "9dd7f4c51aa551e83359f2b987f23dd6d25ad94b67dbb44f3797f21f1cb87def",
+        "bytes": 49349
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/README_V0_3.md",
+        "path": "dlc/predator-2-1990/v0.3.0/README_V0_3.md",
+        "sha256": "649dc6ab3c2572e1fd8e7a8d874aa1d2e3d603cf706da4f5845a8a516b0378df",
+        "bytes": 909
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/JOUER_PREDATOR_2.html",
+        "path": "dlc/predator-2-1990/v0.3.0/JOUER_PREDATOR_2.html",
+        "sha256": "9689c65a0a0acfda5a9d15003d97bbca5e3bc3452ab19c07308d2be068f927aa",
+        "bytes": 53184
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/SOURCES_V0_2.md",
+        "path": "dlc/predator-2-1990/v0.3.0/SOURCES_V0_2.md",
+        "sha256": "941948b81a613ca1ab6a6af60462bf32ef42c6a4dce1019f4f7564ded022a30f",
+        "bytes": 756
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/README.md",
+        "path": "dlc/predator-2-1990/v0.3.0/README.md",
+        "sha256": "f70517a6b38372a7234093f54165eb5eca0f61dbb98be25ae30679b5340eab05",
+        "bytes": 2154
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/RAPPORT_VISUEL_PREDATOR_2.html",
+        "path": "dlc/predator-2-1990/v0.3.0/RAPPORT_VISUEL_PREDATOR_2.html",
+        "sha256": "ef8f6d673925545e58e350d180de2b5a7699c92795ce4ec3f25965fb90bbe968",
+        "bytes": 3632
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/data/systems_v03.json",
+        "path": "dlc/predator-2-1990/v0.3.0/data/systems_v03.json",
+        "sha256": "040a0b669e242fd728a1365a45d53a2f3ee25fbf65d2fb6b5a6ecaff3fbfc6cf",
+        "bytes": 568
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/tests/validate_v03.py",
+        "path": "dlc/predator-2-1990/v0.3.0/tests/validate_v03.py",
+        "sha256": "9839e530e04751851901605f10808aad1336a16fcfc9f347d82f87ccb7fe5a51",
+        "bytes": 524
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/freezer-pipe.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/freezer-pipe.svg",
+        "sha256": "9d41ff314774deea713263684b4010153ad208e16f02bbfc5dfd01117d7804b2",
+        "bytes": 420
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/net-projectile.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/net-projectile.svg",
+        "sha256": "96ff4a88d9166349d2ed13942078b505127acabe3c9790b1062c6a11eb33a728",
+        "bytes": 422
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/medical-tile.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/medical-tile.svg",
+        "sha256": "fa3ed34b0241aebbf3cbd2530888e92c18eb8e02c062d0ba3a74566cac89aec9",
+        "bytes": 420
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/disc-impact.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/disc-impact.svg",
+        "sha256": "8114073f098f9b18898e2b58c9893baba3e92b346599af168f8fd771428d96d2",
+        "bytes": 419
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/trophy-spine.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/trophy-spine.svg",
+        "sha256": "e3dee005118534b514c3931102537cacc126cfcb4440fba75d0ce70ec1176038",
+        "bytes": 420
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/ship-console.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/ship-console.svg",
+        "sha256": "0dd66edfbb89df9b2308400817d1b97f0a9c7c61388f4b4215f8ad2ec64dbf78",
+        "bytes": 420
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/subway-seat.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/subway-seat.svg",
+        "sha256": "892c6afb9d771b811304b0fa14957b85aa39b7ad8c6014accee8274e95dcded7",
+        "bytes": 419
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/ship-door.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/ship-door.svg",
+        "sha256": "fea641cf542fe8703dc901b571dbbfeb1f3fcce7ceae59f4ebb61ea3b53b1915",
+        "bytes": 417
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/sewer-ladder.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/sewer-ladder.svg",
+        "sha256": "5994feed28db0b775576ff309d2030cca9c7f7fbec28c4e26abd34fe0f031b1a",
+        "bytes": 420
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/trophy-skull.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/trophy-skull.svg",
+        "sha256": "aca4c35ef5f024a611921762ed6583851a9895bbedcedbcd6f75fd74479130a5",
+        "bytes": 420
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/owlf-uv-rig.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/owlf-uv-rig.svg",
+        "sha256": "4cf13f20efed6303e2490fc94a082a2caf9b36b2b5dca70581a4d09a9e267fc2",
+        "bytes": 419
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/meat-hook.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/meat-hook.svg",
+        "sha256": "e21c5c12e8a7b2de3acb0a2b2e397cda8acda1c95b84b2752c10c81309b6f5ea",
+        "bytes": 417
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/roof-water-pipe.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/roof-water-pipe.svg",
+        "sha256": "9eafe8882dfb63564b5fb757d48c8723b67677ac599de0fe2da9e023257ab1a2",
+        "bytes": 423
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/bathroom-mirror.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/bathroom-mirror.svg",
+        "sha256": "e8f2eed32c15fe25f4468b07903df1a3bf730cb37e4d52a8c58b8cfb8d95da82",
+        "bytes": 423
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/subway-door.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/subway-door.svg",
+        "sha256": "32249c2e3102e808068f643ab0f0ed1a3a80b46caaabbbd68bef695325d0ad1d",
+        "bytes": 419
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/ship-trophy-rack.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/ship-trophy-rack.svg",
+        "sha256": "e79011b32b0809d920306dfa6c636a4f6fadb83125ad8714186f71fed6dde61f",
+        "bytes": 424
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/predator-blood.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/predator-blood.svg",
+        "sha256": "085e18e99b1960148ed868c5bcc96eebb6e6275b777a47ae9ec7d6237ab19bc0",
+        "bytes": 422
+      },
+      {
+        "member": "PREDATOR_2_DLC_V0_3/assets/environment/owlf-nitrogen-tank.svg",
+        "path": "dlc/predator-2-1990/v0.3.0/assets/environment/owlf-nitrogen-tank.svg",
+        "sha256": "2de59eaa1c45dfe20b8b8af3a1af323ab43fead5e3e68c2042ad428619c55b1b",
+        "bytes": 426
+      }
+    ]
+  },
+  {
+    "archive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+    "archiveSha256": "f9525eae240c6573bf6ea3ba4010b637555ddbf22f675b4c855d3f9279d13883",
+    "sourceRoot": "dlc/jim-hopper/v0.5.0",
+    "matching": 59,
+    "mismatchingOrMissing": [],
+    "files": [
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/campaigns.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/campaigns.json",
+        "sha256": "78e7696e09b3d0dd9684cbac5457b81ecd744af023566fd70625d6af84f2bc03",
+        "bytes": 20079
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/canon.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/canon.json",
+        "sha256": "0a3a0be0650e9e119d85c8e3e8fbc331cae3ab554faee84f0e85c843fef3e0d8",
+        "bytes": 3635
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/event-mirror.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/event-mirror.json",
+        "sha256": "d66cb4ae13eca543106a35a69e7150f32666db1958ccacdcf636a181fb154074",
+        "bytes": 6082
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/achievements.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/achievements.json",
+        "sha256": "3e1d17065e81050b324447e3b25bb1d3e17420a410d67a70edf59025217e3bc6",
+        "bytes": 2218
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/rooms.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/rooms.json",
+        "sha256": "39246b2e01bd29ecd886272e33c41924a1a4264670639749a9095442f83b9b5c",
+        "bytes": 42734
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/encounters.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/encounters.json",
+        "sha256": "577c49634b808026ffb155f4f3a485f09efba30b8147e7be4ffcd50c5b34259c",
+        "bytes": 4791
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/optional-objectives.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/optional-objectives.json",
+        "sha256": "c1a0bc6645de21c57e05022431c831785e892cb370d906a3f5a70b6f99269746",
+        "bytes": 2422
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/predator-kit.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/predator-kit.json",
+        "sha256": "4869a64d0e20e6d09a9882bd1bf98bd95826ae3c0bd255dc3bc461558ade4c85",
+        "bytes": 1634
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/regions.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/regions.json",
+        "sha256": "e07c95d6ba28018b290daced3aa8b5cb144e8dd31dee4a1ff68cb9b52ce44a89",
+        "bytes": 4564
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/difficulties.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/difficulties.json",
+        "sha256": "587d7583813cd0d513d6721b202b5d7cb709fdec3f030ac788085732c24541a1",
+        "bytes": 413
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/squad.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/squad.json",
+        "sha256": "bdf4205466e9afad0a8ef5d84499b9ebf684f9281bc25825dac7ba761e51e410",
+        "bytes": 1676
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/data/intel.json",
+        "path": "dlc/jim-hopper/v0.5.0/data/intel.json",
+        "sha256": "fb84a927cdd02f8fb3cfab12af42e2fa0acdc9a03d06fe9d42ccf62eda00c2a3",
+        "bytes": 8217
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/tools/verify_dlc.py",
+        "path": "dlc/jim-hopper/v0.5.0/tools/verify_dlc.py",
+        "sha256": "4c2e20eb1d53dccc9c1d6de6a70321758b23df20096b3ad482028bc6756125ec",
+        "bytes": 5664
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/manifest.json",
+        "path": "dlc/jim-hopper/v0.5.0/manifest.json",
+        "sha256": "25d40522599bd2fbd88e06c30281c52409a262b20fc155ebcf4130f896466e7b",
+        "bytes": 584
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/REPORT_VISUEL_V0_5.html",
+        "path": "dlc/jim-hopper/v0.5.0/report/REPORT_VISUEL_V0_5.html",
+        "sha256": "94351ab1294942609362aa999ac6e05f614e4240c2b3a98655521256cfb1e94c",
+        "bytes": 8403
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/08_hopper_mobile_perimeter.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/08_hopper_mobile_perimeter.png",
+        "sha256": "1c988f92e930be5d3a3e1f89562b182b528d9c1db35a2e007bdb78492f63d909",
+        "bytes": 196424
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/11_hopper_ring.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/11_hopper_ring.png",
+        "sha256": "6482d140bb79fba15b1be039bf9af65953b09400e35ace68ae4cd5652e62c5fa",
+        "bytes": 220076
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/03_hopper_patrol.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/03_hopper_patrol.png",
+        "sha256": "e8cb94a059aa119d1bf74a8982b9101f2a4f57fccd581d8feb7bfe3a0c046484",
+        "bytes": 197633
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/02_hopper_wreck.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/02_hopper_wreck.png",
+        "sha256": "0127245f7e4ed6bdd518da7285d27e5471cd8df6c1f23b239d06ec1a7b472504",
+        "bytes": 195838
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/12_predator_thermal.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/12_predator_thermal.png",
+        "sha256": "8f993c92d09cc611bff44a93decd35fc2796dd444835b3707f16b9d664d1df74",
+        "bytes": 159622
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/09_hopper_echo.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/09_hopper_echo.png",
+        "sha256": "19cfc4ac70ef58d4fccf6e141540d57b18a9326e504ba603db7352224cc80f10",
+        "bytes": 208252
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/05_hopper_radio.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/05_hopper_radio.png",
+        "sha256": "1d5264503bb750ade7d633ac3a360229d9d3784e660e1713792ae894e6e78ee7",
+        "bytes": 194195
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/04_hopper_contact.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/04_hopper_contact.png",
+        "sha256": "3adc64a7ab6d08b35416c53d7c48135c74db7c916c9660ba1c15fc7cc95b3e1f",
+        "bytes": 207344
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/10_hopper_rain.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/10_hopper_rain.png",
+        "sha256": "0a6326ea35e1dfacff45436295698899d5e971a16a3ce4f18abee429fdef0640",
+        "bytes": 205198
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/06_hopper_spiral.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/06_hopper_spiral.png",
+        "sha256": "d598a423316fb88906470bd1ced5a91147de8bb6d7fbf95c37404c5f4983fffb",
+        "bytes": 225468
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/16_map_120.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/16_map_120.png",
+        "sha256": "769dd8f60fdff14fad1948cfda02fa31b62f5df18114cfc2fca5003bd96d015d",
+        "bytes": 160175
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/01_menu.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/01_menu.png",
+        "sha256": "b67a78badd52c9546a6274b0422a759b0fe47c0da513128b567ab0f0e5da18e8",
+        "bytes": 238133
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/18_end_human.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/18_end_human.png",
+        "sha256": "8891d23944174b1d2081e845fba9c3e1de32f6e72f2fb78229b72bdf627021f5",
+        "bytes": 381363
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/14_predator_rain.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/14_predator_rain.png",
+        "sha256": "ee5552fd0fdd66aedade11c8944827c7998af345d5acafa28c092cfc43e0f6a8",
+        "bytes": 180434
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/15_predator_ring.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/15_predator_ring.png",
+        "sha256": "85fff2386bb8d3ef694b107bf05e5756dabc8e918b006bf60103304034bb7ecf",
+        "bytes": 175289
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/07_hopper_triage.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/07_hopper_triage.png",
+        "sha256": "6c6f8cb775f3f568fdc65c2c1be05121441cc2fdfa82602fd7d4a91749b2c3fc",
+        "bytes": 193432
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/13_predator_echo.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/13_predator_echo.png",
+        "sha256": "253d382e6f3b3644f2b9a52298cb41e3d940091a6c6eb99f481c8e2f8c6ab5bb",
+        "bytes": 173378
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/report/screenshots/17_final_grove.png",
+        "path": "dlc/jim-hopper/v0.5.0/report/screenshots/17_final_grove.png",
+        "sha256": "59a61db23dcaeaa6dbac976d69c0b455661b0a38b923c3530c959dd149d2ee53",
+        "bytes": 194790
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/README.md",
+        "path": "dlc/jim-hopper/v0.5.0/README.md",
+        "sha256": "1b562fb6e6fb0e8c5f1f1bec4580dcc26a046c496aeab3b09f0f3fef17340e99",
+        "bytes": 4451
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/install/DESINSTALLER_LOCAL.mjs",
+        "path": "dlc/jim-hopper/v0.5.0/install/DESINSTALLER_LOCAL.mjs",
+        "sha256": "2677ceb9e5765e6274deaa502732862a1f2f4361a2b80316a452b4406821e70e",
+        "bytes": 335
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/install/INSTALLER_LOCAL.mjs",
+        "path": "dlc/jim-hopper/v0.5.0/install/INSTALLER_LOCAL.mjs",
+        "sha256": "67af0fadcd22fc4166214320036e98be8f06b0ccedd3855aa8bbcfb8705f5edb",
+        "bytes": 912
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/checksums.sha256",
+        "path": "dlc/jim-hopper/v0.5.0/checksums.sha256",
+        "sha256": "fd66dfd70842c221c454ead86e74e7bc24ebc150b02076e514327d223ca410cb",
+        "bytes": 5478
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/CHANGELOG.md",
+        "path": "dlc/jim-hopper/v0.5.0/CHANGELOG.md",
+        "sha256": "abe255a13b0ff15624e9b00c3d092f5a3077e5941a39fa879a86c097d19ff3e9",
+        "bytes": 1388
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/src/data.js",
+        "path": "dlc/jim-hopper/v0.5.0/src/data.js",
+        "sha256": "2129e657cefa1b30d5b7f6ba98aeb203a845db178ab56882f543370a50d409fa",
+        "bytes": 72934
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/src/index.html",
+        "path": "dlc/jim-hopper/v0.5.0/src/index.html",
+        "sha256": "4fd7ec3f1c576fa0507ffbbeb5ab0fa17de56b882a2cd2540f8eff8c2bbdc85c",
+        "bytes": 9417
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/src/game.js",
+        "path": "dlc/jim-hopper/v0.5.0/src/game.js",
+        "sha256": "9e9279b7f6ee470b48950cf11fc1ed81e5725f99b9ce383c4b8e5e4423610dc5",
+        "bytes": 64722
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/src/style.css",
+        "path": "dlc/jim-hopper/v0.5.0/src/style.css",
+        "sha256": "645948e26c2b09c16e335b530d21dad5952cc841e4c4ee88ab011ed1254105f8",
+        "bytes": 9321
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/tests/install_qa.py",
+        "path": "dlc/jim-hopper/v0.5.0/tests/install_qa.py",
+        "sha256": "67ccdbb45264a40d00f11565520c110b05ac23365f78159cf431fd61c15a1a81",
+        "bytes": 1929
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/tests/browser_qa.py",
+        "path": "dlc/jim-hopper/v0.5.0/tests/browser_qa.py",
+        "sha256": "dd8afd1d89dcbfc0228ed707c3be9b593e9620fc878b7fcbbd840f7a0566e242",
+        "bytes": 15040
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/FIDELITE_CANON.md",
+        "path": "dlc/jim-hopper/v0.5.0/docs/FIDELITE_CANON.md",
+        "sha256": "c62ce8ea65839126a1ebcb21568c4de6b112aa74e57f20f6db0ee44525232d0f",
+        "bytes": 1479
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/PRODUCTION_STRUCTURE.md",
+        "path": "dlc/jim-hopper/v0.5.0/docs/PRODUCTION_STRUCTURE.md",
+        "sha256": "3b1334f85c65656fd96746344999d07baba114b6d7c05afdf90e6142f091954d",
+        "bytes": 1209
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/SOURCES.md",
+        "path": "dlc/jim-hopper/v0.5.0/docs/SOURCES.md",
+        "sha256": "ffa8a98727eb6bfadf32d1632cdbcf198cb2f0884ebdd95be174f349c5cdf9d2",
+        "bytes": 963
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/QA.md",
+        "path": "dlc/jim-hopper/v0.5.0/docs/QA.md",
+        "sha256": "b3ffe131f9d7eddc3686ad2c47d0748ac5c2be2ab12aa7dbe4d68572fa14f9e1",
+        "bytes": 1037
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/QA_SUMMARY_V0_5.json",
+        "path": "dlc/jim-hopper/v0.5.0/docs/QA_SUMMARY_V0_5.json",
+        "sha256": "d11329e21c260036aa1ed4566c303fc883e89c21562ad1cffdd1bc0702c2f08a",
+        "bytes": 4414
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/QA_BROWSER_V0_5.json",
+        "path": "dlc/jim-hopper/v0.5.0/docs/QA_BROWSER_V0_5.json",
+        "sha256": "8befe23b9e0749e7440752b8f67349fbafa57d723f5da08c3f2c068090509cd0",
+        "bytes": 3244
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/DESIGN_V0_5.md",
+        "path": "dlc/jim-hopper/v0.5.0/docs/DESIGN_V0_5.md",
+        "sha256": "22f55077da387e30a2a3c5b0019226a05528f5c16ce701f2143d1eeb9d3b462a",
+        "bytes": 1481
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/ASSET_PLAN_1_TO_1.md",
+        "path": "dlc/jim-hopper/v0.5.0/docs/ASSET_PLAN_1_TO_1.md",
+        "sha256": "d632e2b90682b762d95eadb1296ca49361d34f065c01956a605a8976ef51bfc2",
+        "bytes": 7892
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/docs/QA_INSTALL_V0_5.json",
+        "path": "dlc/jim-hopper/v0.5.0/docs/QA_INSTALL_V0_5.json",
+        "sha256": "3f9a7d9a53f96b168ea29bc718c52319ff937eaa40f4bd9dce962956f27831a5",
+        "bytes": 235
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/LANCER_LOCAL.bat",
+        "path": "dlc/jim-hopper/v0.5.0/LANCER_LOCAL.bat",
+        "sha256": "372fcdbc481c3c7d53f1734bee1b85480f50440b0dced30baabf95834972225d",
+        "bytes": 56
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/assets/manifest.json",
+        "path": "dlc/jim-hopper/v0.5.0/assets/manifest.json",
+        "sha256": "b0ca61457c08e84eff8078affed2a5961fa13611e828b90b63d35c4a41ecd4fb",
+        "bytes": 19664
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/art-source/hopper-v05/README.md",
+        "path": "dlc/jim-hopper/v0.5.0/art-source/hopper-v05/README.md",
+        "sha256": "aecb9b0797b42bb22368d2852d95d6e04b14af44d667726e8ac470bc0117f520",
+        "bytes": 473
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/CODEX_HOPPER_V0_5.html",
+        "path": "dlc/jim-hopper/v0.5.0/CODEX_HOPPER_V0_5.html",
+        "sha256": "2f613115b4537a77c523271fa562104ec32ad66b322b9d22a8bb8cd615d043db",
+        "bytes": 52784
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/JOUER_PREDATOR_HOPPER_V0_5.html",
+        "path": "dlc/jim-hopper/v0.5.0/JOUER_PREDATOR_HOPPER_V0_5.html",
+        "sha256": "75b4645f0cfa5f94d4b7d8623a5c350b5a34ea2d0aedceccc0d9d1e45e47b95c",
+        "bytes": 156341
+      },
+      {
+        "member": "PREDATOR_HOPPER_DLC_V0_5/LANCER_LOCAL.sh",
+        "path": "dlc/jim-hopper/v0.5.0/LANCER_LOCAL.sh",
+        "sha256": "ab230a8f430affd6d8a4571f9bf96a9718b59939b33b4b270b5497517363dde7",
+        "bytes": 105
+      }
+    ]
+  },
+  {
+    "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+    "archiveSha256": "ac93d8a3e78ee6e445e68a1ad85dd34e9a8cf41889f0b9ad948809f057b8fcc5",
+    "sourceRoot": "dlc/killer-of-killers/v0.5.0",
+    "matching": 414,
+    "mismatchingOrMissing": [],
+    "files": [
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/CHANGELOG_V0_5_0.md",
+        "path": "dlc/killer-of-killers/v0.5.0/CHANGELOG_V0_5_0.md",
+        "sha256": "cf611512ff0203a01384f460038f999f2bef3ddf4f4e01e4dc834de387e1c2d9",
+        "bytes": 670
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/JOUER_PREDATOR_KILLER_OF_KILLERS_V0_5_0.html",
+        "path": "dlc/killer-of-killers/v0.5.0/JOUER_PREDATOR_KILLER_OF_KILLERS_V0_5_0.html",
+        "sha256": "fd732e828b7368d0c38a79bf3f5346615f81dc44a08fb9ca3fc68dbbd4e6a365",
+        "bytes": 13039
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/JOUER_PREDATOR_KILLER_OF_KILLERS_V0_5_0_STANDALONE.html",
+        "path": "dlc/killer-of-killers/v0.5.0/JOUER_PREDATOR_KILLER_OF_KILLERS_V0_5_0_STANDALONE.html",
+        "sha256": "3551dddaf1d10c2cfb13a90c9cb9eb5cd7c56e96f5ec776db223e1796375321a",
+        "bytes": 5530463
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/PACK_CONTENTS.json",
+        "path": "dlc/killer-of-killers/v0.5.0/PACK_CONTENTS.json",
+        "sha256": "4659e82925abfe375d2fcabfdcabdba5014d5028853f47b1f5953eebcea38d01",
+        "bytes": 394
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/README.md",
+        "path": "dlc/killer-of-killers/v0.5.0/README.md",
+        "sha256": "48fbe1c6498e22c870721aed97a8ff915b931d26b64a410b836da624a108c0d8",
+        "bytes": 984
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/SHA256SUMS.txt",
+        "path": "dlc/killer-of-killers/v0.5.0/SHA256SUMS.txt",
+        "sha256": "02e4eb51d4b458efa9e0d3f16bd9a73387a1ee1bd089413e3ba0101c6e46b0ad",
+        "bytes": 41683
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/collector_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/collector_attack.png",
+        "sha256": "854e834ac47bfbb7397e5bd5f7b264222cb42bb1dc1ad011feb82dd5b08b4c96",
+        "bytes": 110557
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/collector_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/collector_hurt.png",
+        "sha256": "5e7210871da5e6d4be8f430a7e5397917d7958655ee377587097356425e18568",
+        "bytes": 41322
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/collector_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/collector_idle.png",
+        "sha256": "52dad84b2bb70ef9269a7ccfabbed4beb7ab68a94d0bcf16fef56929e88c1567",
+        "bytes": 19488
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/collector_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/collector_interact.png",
+        "sha256": "167a35f86351c4e71686de6d5acd48da53782fdb34131a88104972aaaf46f206",
+        "bytes": 20930
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/collector_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/collector_ko.png",
+        "sha256": "fd85fc53e06629cfdb8acc22e4b781fe2d35e7395a1e15090a81a932f2f01fd0",
+        "bytes": 122134
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/collector_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/collector_special.png",
+        "sha256": "fc0a316093ec00549d3a191a4dae93916b4843a8d24a8f4fd5890997a078a619",
+        "bytes": 38452
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/collector_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/collector_walk.png",
+        "sha256": "ff89a563466a554c23987947d34d9ffe7114c668dc71f61e899c2b39699c7e7f",
+        "bytes": 23653
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/cyborg_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/cyborg_attack.png",
+        "sha256": "aa36fd65599ccc5029b02a75fe8edd4c769d75ee98483c9dd470a2af992adf5f",
+        "bytes": 106016
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/cyborg_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/cyborg_hurt.png",
+        "sha256": "332aafae4cde098757d7d8cf0c5293d2de281b592c0aa7252778fc75108b08b0",
+        "bytes": 40279
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/cyborg_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/cyborg_idle.png",
+        "sha256": "65b05767ddd24c5d446abdc4da458144d49f4b91bb3d92c4073c4f6df3146a63",
+        "bytes": 19317
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/cyborg_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/cyborg_interact.png",
+        "sha256": "60c470900d12185a2775f05ae7b2d5fce120975bfd97be49ffe96396fc039a20",
+        "bytes": 20773
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/cyborg_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/cyborg_ko.png",
+        "sha256": "d8011df6fb0a21e6b84b0bc4f9c6c0f2a3466d62bbee8dfbdff0d90ae76742ed",
+        "bytes": 116549
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/cyborg_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/cyborg_special.png",
+        "sha256": "ded75a5b6baaabe9bd80d19dd93d6309c7cf424136f76d3e33c8d2d7e31b8870",
+        "bytes": 38006
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/cyborg_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/cyborg_walk.png",
+        "sha256": "017c0537fae34349dfdaef2fa4c13dda482628e909d58a54e69ba99417889cdf",
+        "bytes": 22867
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/grendel_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_attack.png",
+        "sha256": "290b35f8f3c4f2bdbdd34a9f1460f1fcb919084c3407b70f537ae01657e6674d",
+        "bytes": 101060
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/grendel_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_hurt.png",
+        "sha256": "f03a37b8435af59dac7e5303e5f45375a8e7706262407f1114da22aeaf76fea0",
+        "bytes": 38782
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/grendel_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_idle.png",
+        "sha256": "64e68896e45cc35201ad45bad04ccbee22b4a9d54a749035bcfa9ac648214382",
+        "bytes": 18470
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/grendel_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_interact.png",
+        "sha256": "4d26164469ff1921e96444eeb0986547100be4aa15967662a6aea6fcd952904a",
+        "bytes": 19907
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/grendel_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_ko.png",
+        "sha256": "a3d0e2d68b43affdc8a6b6dbd41ce7ca550d7e692694fd4b9650064eaa0a29e7",
+        "bytes": 112348
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/grendel_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_special.png",
+        "sha256": "56e718d86fd0b50b79c12b01f5b9423284bf103a148664b29409b1be26ad420d",
+        "bytes": 36258
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/grendel_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/grendel_walk.png",
+        "sha256": "deb089036cbd848e424074130f730de4b8b653085da11514589999f28bd14577",
+        "bytes": 21802
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/kenji_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/kenji_attack.png",
+        "sha256": "d56d65a3dcb79d09636b379057956529ff354b5976089fedbad77be4331f2749",
+        "bytes": 84161
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/kenji_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/kenji_hurt.png",
+        "sha256": "444e4c7ab66246de6dacc953d648515fc298a6fe263890b45b73ebbe11aa3166",
+        "bytes": 31839
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/kenji_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/kenji_idle.png",
+        "sha256": "cc2e25f3368a74a0203f7f0bc99c9809638d53b71d120da8a7bdc3d274537e3b",
+        "bytes": 15211
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/kenji_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/kenji_interact.png",
+        "sha256": "3870adc3d22cc39b9596063dfc09cc9b495e3d26c8bd8f0842d177f5b60321c8",
+        "bytes": 16760
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/kenji_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/kenji_ko.png",
+        "sha256": "bbe574aa1bca6df70eff24f12a049fd08335231da6b2aca9f293366193bdc751",
+        "bytes": 93910
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/kenji_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/kenji_special.png",
+        "sha256": "e62e160baf1091daa4d782330343e864f290770f085bbb613609b36d4167f96b",
+        "bytes": 30811
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/kenji_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/kenji_walk.png",
+        "sha256": "e4c2a8b5f8d1db91e6a790954c57f1b82d5c271a4cebdf9fdc34671ca1324ad2",
+        "bytes": 17314
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/oni_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_attack.png",
+        "sha256": "10c138f42a7b9897ca41e4a65a170ce1b1d6b7da10734275e8b296f8ecdc90f0",
+        "bytes": 106043
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/oni_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_hurt.png",
+        "sha256": "28dbbfdf20a002d0194d50ea3fb62d7bbc952841b084467d45d9c91bac1d7b09",
+        "bytes": 40512
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/oni_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_idle.png",
+        "sha256": "0993eb087f042d9c1767c541564fc19306b16d3cea38a219f69837b3a2ec8a4c",
+        "bytes": 19586
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/oni_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_interact.png",
+        "sha256": "94ba9dec31319bd2726df4b3fffe99607733d54fda91deedad5cdce45332353c",
+        "bytes": 20988
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/oni_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_ko.png",
+        "sha256": "53777be22a96d2c07fa02184a71777b2d18c3fc73c45800f825fbf8c585bea37",
+        "bytes": 120426
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/oni_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_special.png",
+        "sha256": "de884caafe4f2833749a617179001848ea96f754510548182aefc1618fab79b4",
+        "bytes": 38343
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/oni_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/oni_walk.png",
+        "sha256": "b6fab24500a00382cfa9f90aa29d40d3fe0f8ebd7bfab47ff97a8cc4bbde3d77",
+        "bytes": 21827
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/torres_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/torres_attack.png",
+        "sha256": "00a6609bf216db635c8ed85b5f8cfe34414e60c1ddf75a1e282889ca24a5977e",
+        "bytes": 77639
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/torres_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/torres_hurt.png",
+        "sha256": "8cfa75199c0a7f7ebbe615486e32f7a873698f39ce947e8838571c6a441cffd6",
+        "bytes": 29806
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/torres_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/torres_idle.png",
+        "sha256": "5e6a28578ab25882395ce4b1d74b2ff2c2c6d20e91d9656e614b4f5031d7930a",
+        "bytes": 13542
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/torres_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/torres_interact.png",
+        "sha256": "ff1161249242045f8b58ccbb913642f2ad7919a19709f840b3bd2145ed2d2cc9",
+        "bytes": 14978
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/torres_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/torres_ko.png",
+        "sha256": "7a755c5a0600d2bc2c393ec950fc5b1a5a1be52ed01885478e85f40cff2cf1b0",
+        "bytes": 87123
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/torres_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/torres_special.png",
+        "sha256": "99fe1e6e2eab11a889130de115d6aa2f6343620ddbd7da99429c421b07f6860d",
+        "bytes": 26376
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/torres_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/torres_walk.png",
+        "sha256": "ecde671fd18aea43d0be0086b87c7b728d14e5323b06b66a1cdf1472c075612a",
+        "bytes": 15235
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/ursa_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_attack.png",
+        "sha256": "deb770efee7559f4e9082d7231fc32a0eec45b1c965376cba564f5df66133a54",
+        "bytes": 86221
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/ursa_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_hurt.png",
+        "sha256": "2add6da5558041b89ea24778b569b0bb5fa897ee13ebe519cde383bf2a18f01a",
+        "bytes": 32760
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/ursa_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_idle.png",
+        "sha256": "b9414b9154de3089ab4aae614cf4b5c16fc17b42f6592604b886cd910c3ea46e",
+        "bytes": 14105
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/ursa_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_interact.png",
+        "sha256": "5e6f2e556746f6a4ed34da60ed65219c75b6456da69be3cc38b55208cc14c48a",
+        "bytes": 15691
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/ursa_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_ko.png",
+        "sha256": "618bcb7a52099f43863df8af1c74f0ecba37bcad500667e0e410c062892fffa9",
+        "bytes": 97375
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/ursa_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_special.png",
+        "sha256": "9c5d8e7a59fd2ed5b8864188555804f9d9848ed7cf26448ff1d47e5b9d0837c5",
+        "bytes": 28755
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/ursa_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/ursa_walk.png",
+        "sha256": "51326f8eb6e433c0e94624ad49ea312619a708c1310ff5731d00c1a9bd4bb5f5",
+        "bytes": 16377
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/warlord_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_attack.png",
+        "sha256": "5286e6421517883ed6d906f96f0b3b39b94cab614a875052fa17912864b02e2d",
+        "bytes": 105175
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/warlord_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_hurt.png",
+        "sha256": "5a6f04374ee48c116dde5f17977ad601fda969857371e37d4d10c001d513c945",
+        "bytes": 39932
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/warlord_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_idle.png",
+        "sha256": "960374c140e0ccb117838aca658b8c672996d0c938d7e0aafafc50a7bed4a3d3",
+        "bytes": 19157
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/warlord_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_interact.png",
+        "sha256": "e9fb7fe709a3e77f598a1cbf71fd478ca713efc4579548afe6b9b692fe611a36",
+        "bytes": 20593
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/warlord_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_ko.png",
+        "sha256": "08eea24c9d7e9032aeb4cd1c9335b418cff055c1c6f1054b13f36943a9d65df4",
+        "bytes": 117527
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/warlord_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_special.png",
+        "sha256": "b5577e9251f954ee559bb1d4c0407269253adf83dc6ebb75e45281cbb2c65fe7",
+        "bytes": 37286
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/animations/warlord_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/animations/warlord_walk.png",
+        "sha256": "c34439c759a23f523c2ea6c689855970e37076e8d61c8bde8a3118e5c7bb749e",
+        "bytes": 22710
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/arena.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/arena.svg",
+        "sha256": "61f393c9477d70ec861718903115474d6cfcf9f0fd77319ca5e783f01c08e5b9",
+        "bytes": 960
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/atlantic_sky.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/atlantic_sky.svg",
+        "sha256": "bfa0f52ee2c7f881b95518576d994976793c3476b696d65f39e7b377f7c9de13",
+        "bytes": 961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/cryo_vault.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/cryo_vault.svg",
+        "sha256": "a789fa0a4520baf4505c8195bec1168a3fe4b823edcd11f8f7e38afc1d13bd76",
+        "bytes": 953
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/florida_garage.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/florida_garage.svg",
+        "sha256": "df32803247b49eaf7662e9b95ee4c446e5652bcfcc58e998bcdf25d0aae34e3e",
+        "bytes": 956
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/frozen_lake.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/frozen_lake.svg",
+        "sha256": "24e1bfb33d9857d0511df69054179c9554dff0ea1f6dfa93db1c03f1fc228ea9",
+        "bytes": 952
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/japan_garden.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/japan_garden.svg",
+        "sha256": "caabfb4d2e6ee12e408ff5994dfb5d4a25ee179c341f502b5a58ab8a26ba1877",
+        "bytes": 959
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/kawakami_day.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/kawakami_day.svg",
+        "sha256": "5579482be85436a05600565bc2f6cdc2cc34a8222beb89f1e4454b274ce67e24",
+        "bytes": 959
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/kawakami_night.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/kawakami_night.svg",
+        "sha256": "303e1b384f90684da96658abc98c519f406b6d610ee87c2a64c774ba28632701",
+        "bytes": 959
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/scandinavia_snow.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/scandinavia_snow.svg",
+        "sha256": "642cea987194b2f3ccb00073f7137bfa419e97202f4f878cb45e1541d7b853a1",
+        "bytes": 961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/uss_ranger.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/uss_ranger.svg",
+        "sha256": "af05d495add9f32c169619a8e2a1ebed1cf7bed143eb0323b3933657970d57a9",
+        "bytes": 953
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/yautja_shipyard.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/yautja_shipyard.svg",
+        "sha256": "6c07a7ef1cc801d48e0cdb78c0402509644a0ad201809faa0aa1f6f90478596a",
+        "bytes": 958
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/backgrounds/zoran_fortress.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/backgrounds/zoran_fortress.svg",
+        "sha256": "e57c281f5e954f691255011a38bbbfd3d351b29fa13d4522e6b26e4e913e482c",
+        "bytes": 962
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/anchor_ready.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/anchor_ready.png",
+        "sha256": "05c9ae3a461ba1702c893e961ac88aa1409670e06936b7e1d5904cc12c42d63b",
+        "bytes": 2933
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/arena_lift.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/arena_lift.png",
+        "sha256": "362d6050a00338e67e63e74c5bd9115ca56e52eb4f10f3489998cc34f7408186",
+        "bytes": 2034
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/bike_theft.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/bike_theft.png",
+        "sha256": "0d4736e98a3c4bb1664d5529373827b6b754712def3064794a6a2eb49beffa80",
+        "bytes": 1911
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/breakout.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/breakout.png",
+        "sha256": "9a34f9d80c223164f67a5430565d9788ff50a0c892711d13f9163c7eb8db5c24",
+        "bytes": 2644
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/brother_combo.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/brother_combo.png",
+        "sha256": "7d63497c176a929004f810f3379e04bb1854a8ca9a9fb7e0ec413e458a779583",
+        "bytes": 2679
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/capture_window.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/capture_window.png",
+        "sha256": "de9fc3a0bd45c994c2400a37a0c9e6f6cbcf76fbad28522f7bdd862b6743d49e",
+        "bytes": 3305
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/chain_whip.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/chain_whip.png",
+        "sha256": "c57088114c14c82c9574edb35ddef874d51903f98348d33209caf057068ba61e",
+        "bytes": 2534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/cloak_flicker.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/cloak_flicker.png",
+        "sha256": "e7352051cffab5a6dfe8d10fb0f960dbf9127889a959a22ad83e1864ef7430b1",
+        "bytes": 2666
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/collar_disable.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/collar_disable.png",
+        "sha256": "963dab20526861a3345c1cf4d8555c69b2943f85407c2e7d9d8614b895f13749",
+        "bytes": 3042
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/crossfire.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/crossfire.png",
+        "sha256": "5adf14b2b3ef804d24a2c096d907e64e3baa7ec838ff60ffacaad7c63af4edb8",
+        "bytes": 2504
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/cryo_wake.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/cryo_wake.png",
+        "sha256": "5289acf84224c6a9937a3912a3dc4b5771a36353d5f0d6de1a31610b06225ff4",
+        "bytes": 3065
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/death_signal.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/death_signal.png",
+        "sha256": "04f290373d49e7f9eda9abe2802b61bdab4d2db4b5715677f6f9ff4ea2358192",
+        "bytes": 2639
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/engine_blast.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/engine_blast.png",
+        "sha256": "c7af5b589ffc2cc2f53404fb7e2701f6890eeeb66925a9a55c7bdc5b8ff40541",
+        "bytes": 2584
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/fleet_launch.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/fleet_launch.png",
+        "sha256": "03389a693b541e17e9fd14f0e8fc73e2a6c6062c0b31d4166b60859fc90e4447",
+        "bytes": 2298
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/formation.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/formation.png",
+        "sha256": "ae32dc6f6bbc277e7b9bf63e1844bb908fa17d64a13a664f189d02d341b6789b",
+        "bytes": 2518
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/harpoon_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/harpoon_attack.png",
+        "sha256": "972cef03992cac83a05014ee1ab5c7262edf25b9429b0bc871cf9c8ce665a6e8",
+        "bytes": 2889
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/harpoon_destroy.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/harpoon_destroy.png",
+        "sha256": "04d3096f79483f39730813a39f72acc817502dfc4bedddbce2b68b7e466d8a2b",
+        "bytes": 3114
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/ice_cracks.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/ice_cracks.png",
+        "sha256": "b7e54a757fa7cefb2530fea2edd590ccac13c30d79b19dbb4418615ea22875d0",
+        "bytes": 2564
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/kenji_arm.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/kenji_arm.png",
+        "sha256": "2818e71071e3b008d9fe1a5ed47cd94bd35f785a94cc0e84877cacafed8c9673",
+        "bytes": 2443
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/net_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/net_attack.png",
+        "sha256": "9276554e46dca7ee6160a7eecf80ed438c429ef0e79b56558007bec4cb0a5380",
+        "bytes": 2361
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/roof_break.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/roof_break.png",
+        "sha256": "b4c6a5e2ea1686e809b783044501f0e52e1bf8790dec37442045e4d9710a7627",
+        "bytes": 2563
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/scramble.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/scramble.png",
+        "sha256": "ba3625c2bcce3863ae491c05596b3c770cabe12413daf4ba8c4c2d278afc6128",
+        "bytes": 2730
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/structure_collapse.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/structure_collapse.png",
+        "sha256": "ac8cde4fdb24be76f5ba97cf5a66cf1107f478cc68781d1fce28a29b4777d182",
+        "bytes": 3159
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/swallowed.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/swallowed.png",
+        "sha256": "ae76374b5bc114af66b12d30f6fbe12331eb4b97bcf2fe64186838b4bee5e1f2",
+        "bytes": 2843
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/target_lock.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/target_lock.png",
+        "sha256": "498f0c5dfe3fc1224deb9a60edd6835f9c1e9dcf720d2c492ad276b50a499291",
+        "bytes": 2851
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/thermal_disruption.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/thermal_disruption.png",
+        "sha256": "afcb02740f1fd577931ba794bdf18feab437a521f734f91865062670604e0abe",
+        "bytes": 3239
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/torres_pilot.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/torres_pilot.png",
+        "sha256": "f71b87c2b988a89c9881a157f10b4bdcec25fbb3dde24a47088feb26700fb34b",
+        "bytes": 2427
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/ursa_slide.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/ursa_slide.png",
+        "sha256": "e5ed849b4cac8e4b8fbc7ec276dd62c097cec3a2f43f8e8f9052c3c2f4cdd39f",
+        "bytes": 2497
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/warlord_phase1.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/warlord_phase1.png",
+        "sha256": "e9ba7862e35ba6c4dbc4fa56b3875b40d0b74a78271428186df3666d501686cd",
+        "bytes": 3186
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/events/weapon_offer.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/events/weapon_offer.png",
+        "sha256": "f1371b0695178e185daade9c09a89201acf120d813f8bfe2266a500fe0b6f23a",
+        "bytes": 2820
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/collector.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/collector.png",
+        "sha256": "274eed970082063fd269f0d8d5f332215a2590a163c725e96031125db357ca24",
+        "bytes": 32277
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/cyborg.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/cyborg.png",
+        "sha256": "8387952b5940257d6cec4ad17aab25fd04820faa5776b5b75f4b26056088fe04",
+        "bytes": 31272
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/grendel.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/grendel.png",
+        "sha256": "72406888fd8251b7154fbfdb41ef06cd853fd2bbd001bdafc832451851a9378a",
+        "bytes": 30345
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/kenji.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/kenji.png",
+        "sha256": "3f21e96a792be841ed655ed79f743d7e0c5ce05c9c6d5b344c7ab326d1d4f4bb",
+        "bytes": 22881
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/oni.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/oni.png",
+        "sha256": "552d04968b0148185cae1cfee13728512478b90534627f57f5d59826ac63db61",
+        "bytes": 30441
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/torres.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/torres.png",
+        "sha256": "219e8339d8292652c6223e808d70d74c6e60301e0a64c2d385816211f63a6964",
+        "bytes": 20323
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/ursa.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/ursa.png",
+        "sha256": "5b4ebc602c22f8a199bf83678ec9fbd390e2b13fc77cd9fe8c2979eecd98159d",
+        "bytes": 20897
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/sprites/warlord.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/sprites/warlord.png",
+        "sha256": "16e558620b309c5dbc4f1e53e43c08c0b6aebfb6d48a64901b5ab6dff337b60e",
+        "bytes": 32516
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/anders.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/anders.png",
+        "sha256": "4e9edcc1caee0e5a0922d2ba58e6728091160c68641a93aa71a4a805d62b157c",
+        "bytes": 4578
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/anders_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/anders_attack.png",
+        "sha256": "8197da73e91d6d2018c210673c8529950d8ddf7da9e7e7edbc69ba11352c11dd",
+        "bytes": 34955
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/anders_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/anders_hurt.png",
+        "sha256": "b0534b3785b7bd7033f69385763080eda68cc2983c30918bb2e9ec4c9cef3cca",
+        "bytes": 19011
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/anders_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/anders_idle.png",
+        "sha256": "fba4c12e1f7a667ad86f3117d01ac6de1ced959b1a51b876c095252fea7b1003",
+        "bytes": 8168
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/anders_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/anders_walk.png",
+        "sha256": "fba4c12e1f7a667ad86f3117d01ac6de1ced959b1a51b876c095252fea7b1003",
+        "bytes": 8168
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/backbiter.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/backbiter.png",
+        "sha256": "191907c2258758061eef510328d0c22836fb786c1bdf235961c9d3243529ab07",
+        "bytes": 4783
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/backbiter_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/backbiter_attack.png",
+        "sha256": "0f7f5c362aec242945e20cdbb42bdd1393a4ab073c400d03fc3f1ef18c9ec660",
+        "bytes": 33549
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/backbiter_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/backbiter_hurt.png",
+        "sha256": "2838a82295e55dca67ec2e9b0655845933f65a06e0c74e40add189c3d91b3ece",
+        "bytes": 18237
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/backbiter_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/backbiter_idle.png",
+        "sha256": "fff6d7dcd94e8da76c7b8d42b7319a31a467fac9638574d8475ca45eb41a5689",
+        "bytes": 7671
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/backbiter_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/backbiter_walk.png",
+        "sha256": "fff6d7dcd94e8da76c7b8d42b7319a31a467fac9638574d8475ca45eb41a5689",
+        "bytes": 7671
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/delgado.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/delgado.png",
+        "sha256": "4e490416292c5f72b8d115c7eef72410cb5495bfbc932a1a7273c2690bc6df36",
+        "bytes": 4238
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/delgado_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/delgado_attack.png",
+        "sha256": "82d18813500c0a4e399913ca5437e73bd7f04977fb667f749351f29d9d86aff2",
+        "bytes": 30480
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/delgado_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/delgado_hurt.png",
+        "sha256": "19e43badb051537ee978428d75319e9b660c42b6f155af00318e6e9abb425b09",
+        "bytes": 16769
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/delgado_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/delgado_idle.png",
+        "sha256": "793dc919b53b6eec6a158aa4a8022b7b7c739247334707c98932eb613c9f3f22",
+        "bytes": 7079
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/delgado_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/delgado_walk.png",
+        "sha256": "793dc919b53b6eec6a158aa4a8022b7b7c739247334707c98932eb613c9f3f22",
+        "bytes": 7079
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/dutch.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/dutch.png",
+        "sha256": "d9d88a14da29762d1df41551306580758d120cc2132868e18939bbd79e113918",
+        "bytes": 3936
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/dutch_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/dutch_attack.png",
+        "sha256": "815a82d1ecaea4a7580f1ff65201990f4f858bc9dfedfd21bca1cb378b907e27",
+        "bytes": 31597
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/dutch_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/dutch_hurt.png",
+        "sha256": "6045027a85cc4f7a2e891129520b476d2f61635c88bd1909aa66b63f9b41643c",
+        "bytes": 17361
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/dutch_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/dutch_idle.png",
+        "sha256": "ac7c27c1d7217661a67a8b8223499038c5441b7f35e1710541f0a46d46d0db58",
+        "bytes": 7271
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/dutch_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/dutch_walk.png",
+        "sha256": "ac7c27c1d7217661a67a8b8223499038c5441b7f35e1710541f0a46d46d0db58",
+        "bytes": 7271
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/freya.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/freya.png",
+        "sha256": "5a55b7282859fbe73aa5a47c41735b0ae23952f6bc857b33d3681a7da2541e4b",
+        "bytes": 4414
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/freya_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/freya_attack.png",
+        "sha256": "e4e29d4cc510a58bebcb1c721c772aab158dfd8037cb362739ee9ac65ab64971",
+        "bytes": 34118
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/freya_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/freya_hurt.png",
+        "sha256": "0e2abd1fdd138fb6d25c47a101111fc6ebfaca142c49410e04b1894a0475c61d",
+        "bytes": 18539
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/freya_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/freya_idle.png",
+        "sha256": "af9ee644a664a2c65cfa59e743873a72799edf47cc5443fa3c2560dec1f47480",
+        "bytes": 8064
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/freya_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/freya_walk.png",
+        "sha256": "af9ee644a664a2c65cfa59e743873a72799edf47cc5443fa3c2560dec1f47480",
+        "bytes": 8064
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/gunnar.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/gunnar.png",
+        "sha256": "faeb2cdb216a0bea0311fe67952c2986b48ad8aacf14864ca5dfca17af19bef7",
+        "bytes": 4515
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/gunnar_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/gunnar_attack.png",
+        "sha256": "ac548fba3da953eb3aa1035e41cf2eb65542df43857f5c0d0662ac74ac8bed8f",
+        "bytes": 34764
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/gunnar_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/gunnar_hurt.png",
+        "sha256": "e6db33afed1fb31a9eaf5d3863cd0f7fa3d62fbb41a97c7c9c2fb2ea88e78e66",
+        "bytes": 18932
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/gunnar_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/gunnar_idle.png",
+        "sha256": "0a9cd2ba455386a8bb3fda650dd60854e72916580b5c3857ed2238885d777486",
+        "bytes": 8197
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/gunnar_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/gunnar_walk.png",
+        "sha256": "0a9cd2ba455386a8bb3fda650dd60854e72916580b5c3857ed2238885d777486",
+        "bytes": 8197
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/harrigan.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/harrigan.png",
+        "sha256": "85f226f44b93f9e68f3bc26ca8d081159adec6ab229ee43740cc897f5d7e1067",
+        "bytes": 4149
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/harrigan_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/harrigan_attack.png",
+        "sha256": "0a7d270fef924fa319fe5194dced0c9762950684d0474896863e10fdf5c63837",
+        "bytes": 30389
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/harrigan_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/harrigan_hurt.png",
+        "sha256": "30504ddeb4941dc4d78e7f3394b373a9e8286d8661ec446c26bd536edf2d4fa6",
+        "bytes": 16740
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/harrigan_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/harrigan_idle.png",
+        "sha256": "f1741dd96de6f5c8bc0b369ed96a50fea8dd2c9ec602cda7b9bbf9bd103dcc9a",
+        "bytes": 7091
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/harrigan_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/harrigan_walk.png",
+        "sha256": "f1741dd96de6f5c8bc0b369ed96a50fea8dd2c9ec602cda7b9bbf9bd103dcc9a",
+        "bytes": 7091
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/ivar.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/ivar.png",
+        "sha256": "2cb0ba5828a00fb01025eed0a43809e1c5f92c1d8c24c238942787f2edcd0185",
+        "bytes": 4243
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/ivar_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/ivar_attack.png",
+        "sha256": "a8aca39a2ef247e32a2f697c5f0f2aa498fd6c64471f206762b7221a74f003fa",
+        "bytes": 34167
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/ivar_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/ivar_hurt.png",
+        "sha256": "fffe754ed378adf8de672189e33845d3767c3382a4df5521178165bfc1c0a448",
+        "bytes": 18683
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/ivar_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/ivar_idle.png",
+        "sha256": "058e796aac306d6f977d9262f0733b071f0a31f6a54797d7238c2d90a6a55a3e",
+        "bytes": 7970
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/ivar_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/ivar_walk.png",
+        "sha256": "058e796aac306d6f977d9262f0733b071f0a31f6a54797d7238c2d90a6a55a3e",
+        "bytes": 7970
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/kiyoshi.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/kiyoshi.png",
+        "sha256": "c2d77e07115067bec6a7f3230bbffb5d0b83e42b774721bc2820977c12f10ede",
+        "bytes": 4534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/kiyoshi_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/kiyoshi_attack.png",
+        "sha256": "2c2dfa28f3cfe6c265847e0071e4a60164916d7970b20b9d01e5116a33355fc1",
+        "bytes": 33362
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/kiyoshi_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/kiyoshi_hurt.png",
+        "sha256": "43bd424641c1426fa881a055f699aedb8bc54d81e6125b7fb3456a38c4c53b40",
+        "bytes": 18189
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/kiyoshi_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/kiyoshi_idle.png",
+        "sha256": "798fc6466280feb2022af09a70e1a0b62a4d4620e0bd06f600612f75f0fc1dbb",
+        "bytes": 7961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/kiyoshi_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/kiyoshi_walk.png",
+        "sha256": "798fc6466280feb2022af09a70e1a0b62a4d4620e0bd06f600612f75f0fc1dbb",
+        "bytes": 7961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/mrtorres.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/mrtorres.png",
+        "sha256": "6a1ae01bafb1a624d37c3e20b0afe0ab52d934cf44b2d0948466edc203203387",
+        "bytes": 4274
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/mrtorres_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/mrtorres_attack.png",
+        "sha256": "91deabcd3a516a7214a289596a9ad992ea5411a69b9887b20c16aaea33f967b1",
+        "bytes": 30138
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/mrtorres_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/mrtorres_hurt.png",
+        "sha256": "673a221cad34bfabed6e35854fe2aa042a3bed7fec28549cac36e2f67f48fb7b",
+        "bytes": 16580
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/mrtorres_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/mrtorres_idle.png",
+        "sha256": "d422468b8a1637263149da565c00f6664dccca0709756dd974110ba22270d527",
+        "bytes": 6986
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/mrtorres_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/mrtorres_walk.png",
+        "sha256": "d422468b8a1637263149da565c00f6664dccca0709756dd974110ba22270d527",
+        "bytes": 6986
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/naru.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/naru.png",
+        "sha256": "0d3c6c0928f0eed39faabf182a6d72ddd82f9d996df3e2b1698dd19309edf90a",
+        "bytes": 4349
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/naru_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/naru_attack.png",
+        "sha256": "cfc2e79b8f45877f09522616b59adb4f71fdf2ead0e14d8efa1ee81775b24a9d",
+        "bytes": 33291
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/naru_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/naru_hurt.png",
+        "sha256": "a67d00972483538ef21ec14721aedb8fa4abde05587dd57f547a743c529d6fdd",
+        "bytes": 18099
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/naru_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/naru_idle.png",
+        "sha256": "2199ea0817c166bcc51994b5e47b8ece72b275fd240329f772a05026dffce6e1",
+        "bytes": 7611
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/naru_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/naru_walk.png",
+        "sha256": "2199ea0817c166bcc51994b5e47b8ece72b275fd240329f772a05026dffce6e1",
+        "bytes": 7611
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/vandy.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/vandy.png",
+        "sha256": "c91a37eda71b20e1c88f4a875829ceb71e4d4b970177216171859e42154fd9af",
+        "bytes": 4451
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/vandy_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/vandy_attack.png",
+        "sha256": "2066d653e27f85fc7f44d871a4730587568d5836c3707f968ab1328453042f0d",
+        "bytes": 31983
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/vandy_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/vandy_hurt.png",
+        "sha256": "11bff4d18a13ca69f75a07d2f9534ac8989d6eacba03295daa25ee8a9890708f",
+        "bytes": 17534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/vandy_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/vandy_idle.png",
+        "sha256": "02344d58acec13a22e84a6a6a00ac02da4fbf11e2c44811084566a6cbdad0ded",
+        "bytes": 7490
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/vandy_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/vandy_walk.png",
+        "sha256": "02344d58acec13a22e84a6a6a00ac02da4fbf11e2c44811084566a6cbdad0ded",
+        "bytes": 7490
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/zoran.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/zoran.png",
+        "sha256": "41e267b0f5969dd21de2307e9e01e65e254295d39d165f94198a14d7c0d6cc74",
+        "bytes": 4518
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/zoran_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/zoran_attack.png",
+        "sha256": "c2ef0c7a5922748de5d7498f09d88058b2bf207d1bc07426f4032d9dc47db2f9",
+        "bytes": 34183
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/zoran_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/zoran_hurt.png",
+        "sha256": "fc52ed8b3eabd20c39ea78d5e49eed2558c1ff40910020864815a858b98c305b",
+        "bytes": 18688
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/zoran_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/zoran_idle.png",
+        "sha256": "28c2514a936eda5818cda45222b258c0cfe4ced81dbfe3be3aee046ccf292704",
+        "bytes": 8060
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/support/zoran_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/support/zoran_walk.png",
+        "sha256": "28c2514a936eda5818cda45222b258c0cfe4ced81dbfe3be3aee046ccf292704",
+        "bytes": 8060
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/adaptive.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/adaptive.svg",
+        "sha256": "6855c38163cabff9db9d9f6dc3cf81fd8e3be176ae68947a108931438bd76430",
+        "bytes": 535
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/backup.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/backup.svg",
+        "sha256": "f75e0d282d1a4469cb8801a39ff41f1af85bb0046852bbc71d68c03c8ebf1163",
+        "bytes": 532
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/boss_phase.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/boss_phase.svg",
+        "sha256": "2e5d0ec26b26392964c28d6540250a5da0c266ebd159f8ea786eeb6c7b214da3",
+        "bytes": 533
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/director.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/director.svg",
+        "sha256": "c3acf1e8664445d437e5d45f5526b4017540dc81fcbfc286bc49a52dc87d6c02",
+        "bytes": 534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/hazard.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/hazard.svg",
+        "sha256": "f5a51b0c41fd1b5cee0365f7bfa72d08c5a6d675a902c63ded8fbc14010c250f",
+        "bytes": 532
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/portable.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/portable.svg",
+        "sha256": "fbee75dcdcff9e55d02aacbd5d9387e957053d1638ef39fc17b09eab77f73feb",
+        "bytes": 536
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/pressure.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/pressure.svg",
+        "sha256": "fc1679af0d40d6243e8c93f90166ddf1dbc1dd3a8eeef115bf7de378c0c86e27",
+        "bytes": 534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/rank_s.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/rank_s.svg",
+        "sha256": "61d4cf702ad19eb8af22452a45ee445303766d52e8a1ac668ed22ca3f317ff2c",
+        "bytes": 532
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/records.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/records.svg",
+        "sha256": "fb6224b7ed64dd2cfc8b16e015afd45edadc3785810a77ad01f13901ec00dadd",
+        "bytes": 533
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/restart.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/restart.svg",
+        "sha256": "61f86ab017353645fbbbc47e3786797e91387f39cac0ed9934583cf111091350",
+        "bytes": 535
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/tactics.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/tactics.svg",
+        "sha256": "cc6139545028119745f416f43ac039e7f9e45c0d3688c823cb6f0d3597640dd7",
+        "bytes": 534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/assets/ui-v050/trials.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/assets/ui-v050/trials.svg",
+        "sha256": "7e959ca4597001319216e3ec76568dce84fc4961ffbbef5f35d0e5a42f55ea72",
+        "bytes": 535
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/data/campaigns.json",
+        "path": "dlc/killer-of-killers/v0.5.0/data/campaigns.json",
+        "sha256": "4abedbde8e2aac18934028a7b0d45f2c76e22ea4697dc36c3f38e649e44af061",
+        "bytes": 274126
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/data/content-v050.json",
+        "path": "dlc/killer-of-killers/v0.5.0/data/content-v050.json",
+        "sha256": "f3cd7d6f227434e7745eb263a027891b982187e11648c982ed69bbb4582d2e4e",
+        "bytes": 402905
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/ASSET_INVENTORY_V050.json",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/ASSET_INVENTORY_V050.json",
+        "sha256": "2869a1fd8de88fbf2ceca1ea41521fdf4a3da1862798d1ccbd806b26f04fbb4f",
+        "bytes": 28588
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/BOSS_BEHAVIORS_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/BOSS_BEHAVIORS_V050.md",
+        "sha256": "0b453855a700dacfe0c8d63e316569c183117f7eb86344628832e176554b4e96",
+        "bytes": 1213
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/DIRECTOR_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/DIRECTOR_V050.md",
+        "sha256": "258979f16eac8613261dc3bcd8a7547913009836ff830eaa403acc5598fdfcfc",
+        "bytes": 1008
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/FIDELITE_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/FIDELITE_V050.md",
+        "sha256": "52143520d36c1bc37e52d6638c064c82e678a87b6c7e737cbd309c07194dbb42",
+        "bytes": 895
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/LEVEL_BIBLE_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/LEVEL_BIBLE_V050.md",
+        "sha256": "6f629f28e6146c5b648ffb4c27d4ce813b5494893a5b49154fe959d8ad072311",
+        "bytes": 27281
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/QA_REPORT.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/QA_REPORT.md",
+        "sha256": "cd5659e27985d2f73b93bb470734c0eac058e80ff19f16ea94ec3ead4c71aa27",
+        "bytes": 1906
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/QA_REPORT_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/QA_REPORT_V050.md",
+        "sha256": "cd5659e27985d2f73b93bb470734c0eac058e80ff19f16ea94ec3ead4c71aa27",
+        "bytes": 1906
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/RAPPORT_VISUEL.html",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/RAPPORT_VISUEL.html",
+        "sha256": "6e93db3d8282ee2f6331b70458a0519f13fff1e2e3d86eabd4cebb7da73e6e6b",
+        "bytes": 2235
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/RAPPORT_VISUEL_V050.html",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/RAPPORT_VISUEL_V050.html",
+        "sha256": "6e93db3d8282ee2f6331b70458a0519f13fff1e2e3d86eabd4cebb7da73e6e6b",
+        "bytes": 2235
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/SOURCES_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/SOURCES_V050.md",
+        "sha256": "06d3a2723305e2368ecb7331344afd36fd6daba19032eb4d5163849352d84735",
+        "bytes": 509
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/TACTICAL_OBJECTIVES_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/TACTICAL_OBJECTIVES_V050.md",
+        "sha256": "7a864be6020f019e4a5457f3db22fa71b48a3125e1d963518a5126c95f553c0e",
+        "bytes": 5841
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/docs/TRIALS_V050.md",
+        "path": "dlc/killer-of-killers/v0.5.0/docs/TRIALS_V050.md",
+        "sha256": "1a930dbd7554dfb16a856e0921b5cf36c0ee20c866cb290f4932fa51dfe2246f",
+        "bytes": 1379
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/index.html",
+        "path": "dlc/killer-of-killers/v0.5.0/index.html",
+        "sha256": "fd732e828b7368d0c38a79bf3f5346615f81dc44a08fb9ca3fc68dbbd4e6a365",
+        "bytes": 13039
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/install/install-dlc.mjs",
+        "path": "dlc/killer-of-killers/v0.5.0/install/install-dlc.mjs",
+        "sha256": "a9b80681981997d36215cba0774e12dc9c4389c37521d04b1939fbd629b41d3c",
+        "bytes": 1014
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/install/uninstall-dlc.mjs",
+        "path": "dlc/killer-of-killers/v0.5.0/install/uninstall-dlc.mjs",
+        "sha256": "f09aa7dcca1ac9c5e59b04a610474cdfe2cee1298baaf4f9b78e2e4fc7475906",
+        "bytes": 516
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/manifest.json",
+        "path": "dlc/killer-of-killers/v0.5.0/manifest.json",
+        "sha256": "49d98d4ba373456ce250e5ade42da11c6abe9a9120bd0d79d5bd178c7c1b8b37",
+        "bytes": 723
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/collector_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/collector_attack.png",
+        "sha256": "854e834ac47bfbb7397e5bd5f7b264222cb42bb1dc1ad011feb82dd5b08b4c96",
+        "bytes": 110557
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/collector_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/collector_hurt.png",
+        "sha256": "5e7210871da5e6d4be8f430a7e5397917d7958655ee377587097356425e18568",
+        "bytes": 41322
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/collector_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/collector_idle.png",
+        "sha256": "52dad84b2bb70ef9269a7ccfabbed4beb7ab68a94d0bcf16fef56929e88c1567",
+        "bytes": 19488
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/collector_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/collector_interact.png",
+        "sha256": "167a35f86351c4e71686de6d5acd48da53782fdb34131a88104972aaaf46f206",
+        "bytes": 20930
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/collector_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/collector_ko.png",
+        "sha256": "fd85fc53e06629cfdb8acc22e4b781fe2d35e7395a1e15090a81a932f2f01fd0",
+        "bytes": 122134
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/collector_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/collector_special.png",
+        "sha256": "fc0a316093ec00549d3a191a4dae93916b4843a8d24a8f4fd5890997a078a619",
+        "bytes": 38452
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/collector_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/collector_walk.png",
+        "sha256": "ff89a563466a554c23987947d34d9ffe7114c668dc71f61e899c2b39699c7e7f",
+        "bytes": 23653
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/cyborg_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/cyborg_attack.png",
+        "sha256": "aa36fd65599ccc5029b02a75fe8edd4c769d75ee98483c9dd470a2af992adf5f",
+        "bytes": 106016
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/cyborg_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/cyborg_hurt.png",
+        "sha256": "332aafae4cde098757d7d8cf0c5293d2de281b592c0aa7252778fc75108b08b0",
+        "bytes": 40279
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/cyborg_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/cyborg_idle.png",
+        "sha256": "65b05767ddd24c5d446abdc4da458144d49f4b91bb3d92c4073c4f6df3146a63",
+        "bytes": 19317
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/cyborg_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/cyborg_interact.png",
+        "sha256": "60c470900d12185a2775f05ae7b2d5fce120975bfd97be49ffe96396fc039a20",
+        "bytes": 20773
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/cyborg_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/cyborg_ko.png",
+        "sha256": "d8011df6fb0a21e6b84b0bc4f9c6c0f2a3466d62bbee8dfbdff0d90ae76742ed",
+        "bytes": 116549
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/cyborg_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/cyborg_special.png",
+        "sha256": "ded75a5b6baaabe9bd80d19dd93d6309c7cf424136f76d3e33c8d2d7e31b8870",
+        "bytes": 38006
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/cyborg_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/cyborg_walk.png",
+        "sha256": "017c0537fae34349dfdaef2fa4c13dda482628e909d58a54e69ba99417889cdf",
+        "bytes": 22867
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/grendel_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/grendel_attack.png",
+        "sha256": "290b35f8f3c4f2bdbdd34a9f1460f1fcb919084c3407b70f537ae01657e6674d",
+        "bytes": 101060
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/grendel_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/grendel_hurt.png",
+        "sha256": "f03a37b8435af59dac7e5303e5f45375a8e7706262407f1114da22aeaf76fea0",
+        "bytes": 38782
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/grendel_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/grendel_idle.png",
+        "sha256": "64e68896e45cc35201ad45bad04ccbee22b4a9d54a749035bcfa9ac648214382",
+        "bytes": 18470
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/grendel_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/grendel_interact.png",
+        "sha256": "4d26164469ff1921e96444eeb0986547100be4aa15967662a6aea6fcd952904a",
+        "bytes": 19907
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/grendel_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/grendel_ko.png",
+        "sha256": "a3d0e2d68b43affdc8a6b6dbd41ce7ca550d7e692694fd4b9650064eaa0a29e7",
+        "bytes": 112348
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/grendel_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/grendel_special.png",
+        "sha256": "56e718d86fd0b50b79c12b01f5b9423284bf103a148664b29409b1be26ad420d",
+        "bytes": 36258
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/grendel_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/grendel_walk.png",
+        "sha256": "deb089036cbd848e424074130f730de4b8b653085da11514589999f28bd14577",
+        "bytes": 21802
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/kenji_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/kenji_attack.png",
+        "sha256": "d56d65a3dcb79d09636b379057956529ff354b5976089fedbad77be4331f2749",
+        "bytes": 84161
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/kenji_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/kenji_hurt.png",
+        "sha256": "444e4c7ab66246de6dacc953d648515fc298a6fe263890b45b73ebbe11aa3166",
+        "bytes": 31839
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/kenji_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/kenji_idle.png",
+        "sha256": "cc2e25f3368a74a0203f7f0bc99c9809638d53b71d120da8a7bdc3d274537e3b",
+        "bytes": 15211
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/kenji_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/kenji_interact.png",
+        "sha256": "3870adc3d22cc39b9596063dfc09cc9b495e3d26c8bd8f0842d177f5b60321c8",
+        "bytes": 16760
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/kenji_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/kenji_ko.png",
+        "sha256": "bbe574aa1bca6df70eff24f12a049fd08335231da6b2aca9f293366193bdc751",
+        "bytes": 93910
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/kenji_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/kenji_special.png",
+        "sha256": "e62e160baf1091daa4d782330343e864f290770f085bbb613609b36d4167f96b",
+        "bytes": 30811
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/kenji_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/kenji_walk.png",
+        "sha256": "e4c2a8b5f8d1db91e6a790954c57f1b82d5c271a4cebdf9fdc34671ca1324ad2",
+        "bytes": 17314
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/oni_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/oni_attack.png",
+        "sha256": "10c138f42a7b9897ca41e4a65a170ce1b1d6b7da10734275e8b296f8ecdc90f0",
+        "bytes": 106043
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/oni_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/oni_hurt.png",
+        "sha256": "28dbbfdf20a002d0194d50ea3fb62d7bbc952841b084467d45d9c91bac1d7b09",
+        "bytes": 40512
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/oni_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/oni_idle.png",
+        "sha256": "0993eb087f042d9c1767c541564fc19306b16d3cea38a219f69837b3a2ec8a4c",
+        "bytes": 19586
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/oni_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/oni_interact.png",
+        "sha256": "94ba9dec31319bd2726df4b3fffe99607733d54fda91deedad5cdce45332353c",
+        "bytes": 20988
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/oni_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/oni_ko.png",
+        "sha256": "53777be22a96d2c07fa02184a71777b2d18c3fc73c45800f825fbf8c585bea37",
+        "bytes": 120426
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/oni_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/oni_special.png",
+        "sha256": "de884caafe4f2833749a617179001848ea96f754510548182aefc1618fab79b4",
+        "bytes": 38343
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/oni_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/oni_walk.png",
+        "sha256": "b6fab24500a00382cfa9f90aa29d40d3fe0f8ebd7bfab47ff97a8cc4bbde3d77",
+        "bytes": 21827
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/torres_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/torres_attack.png",
+        "sha256": "00a6609bf216db635c8ed85b5f8cfe34414e60c1ddf75a1e282889ca24a5977e",
+        "bytes": 77639
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/torres_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/torres_hurt.png",
+        "sha256": "8cfa75199c0a7f7ebbe615486e32f7a873698f39ce947e8838571c6a441cffd6",
+        "bytes": 29806
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/torres_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/torres_idle.png",
+        "sha256": "5e6a28578ab25882395ce4b1d74b2ff2c2c6d20e91d9656e614b4f5031d7930a",
+        "bytes": 13542
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/torres_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/torres_interact.png",
+        "sha256": "ff1161249242045f8b58ccbb913642f2ad7919a19709f840b3bd2145ed2d2cc9",
+        "bytes": 14978
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/torres_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/torres_ko.png",
+        "sha256": "7a755c5a0600d2bc2c393ec950fc5b1a5a1be52ed01885478e85f40cff2cf1b0",
+        "bytes": 87123
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/torres_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/torres_special.png",
+        "sha256": "99fe1e6e2eab11a889130de115d6aa2f6343620ddbd7da99429c421b07f6860d",
+        "bytes": 26376
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/torres_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/torres_walk.png",
+        "sha256": "ecde671fd18aea43d0be0086b87c7b728d14e5323b06b66a1cdf1472c075612a",
+        "bytes": 15235
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/ursa_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/ursa_attack.png",
+        "sha256": "deb770efee7559f4e9082d7231fc32a0eec45b1c965376cba564f5df66133a54",
+        "bytes": 86221
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/ursa_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/ursa_hurt.png",
+        "sha256": "2add6da5558041b89ea24778b569b0bb5fa897ee13ebe519cde383bf2a18f01a",
+        "bytes": 32760
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/ursa_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/ursa_idle.png",
+        "sha256": "b9414b9154de3089ab4aae614cf4b5c16fc17b42f6592604b886cd910c3ea46e",
+        "bytes": 14105
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/ursa_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/ursa_interact.png",
+        "sha256": "5e6f2e556746f6a4ed34da60ed65219c75b6456da69be3cc38b55208cc14c48a",
+        "bytes": 15691
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/ursa_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/ursa_ko.png",
+        "sha256": "618bcb7a52099f43863df8af1c74f0ecba37bcad500667e0e410c062892fffa9",
+        "bytes": 97375
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/ursa_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/ursa_special.png",
+        "sha256": "9c5d8e7a59fd2ed5b8864188555804f9d9848ed7cf26448ff1d47e5b9d0837c5",
+        "bytes": 28755
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/ursa_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/ursa_walk.png",
+        "sha256": "51326f8eb6e433c0e94624ad49ea312619a708c1310ff5731d00c1a9bd4bb5f5",
+        "bytes": 16377
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/warlord_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/warlord_attack.png",
+        "sha256": "5286e6421517883ed6d906f96f0b3b39b94cab614a875052fa17912864b02e2d",
+        "bytes": 105175
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/warlord_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/warlord_hurt.png",
+        "sha256": "5a6f04374ee48c116dde5f17977ad601fda969857371e37d4d10c001d513c945",
+        "bytes": 39932
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/warlord_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/warlord_idle.png",
+        "sha256": "960374c140e0ccb117838aca658b8c672996d0c938d7e0aafafc50a7bed4a3d3",
+        "bytes": 19157
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/warlord_interact.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/warlord_interact.png",
+        "sha256": "e9fb7fe709a3e77f598a1cbf71fd478ca713efc4579548afe6b9b692fe611a36",
+        "bytes": 20593
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/warlord_ko.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/warlord_ko.png",
+        "sha256": "08eea24c9d7e9032aeb4cd1c9335b418cff055c1c6f1054b13f36943a9d65df4",
+        "bytes": 117527
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/warlord_special.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/warlord_special.png",
+        "sha256": "b5577e9251f954ee559bb1d4c0407269253adf83dc6ebb75e45281cbb2c65fe7",
+        "bytes": 37286
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/animations/warlord_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/animations/warlord_walk.png",
+        "sha256": "c34439c759a23f523c2ea6c689855970e37076e8d61c8bde8a3118e5c7bb749e",
+        "bytes": 22710
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/arena.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/arena.svg",
+        "sha256": "61f393c9477d70ec861718903115474d6cfcf9f0fd77319ca5e783f01c08e5b9",
+        "bytes": 960
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/atlantic_sky.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/atlantic_sky.svg",
+        "sha256": "bfa0f52ee2c7f881b95518576d994976793c3476b696d65f39e7b377f7c9de13",
+        "bytes": 961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/cryo_vault.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/cryo_vault.svg",
+        "sha256": "a789fa0a4520baf4505c8195bec1168a3fe4b823edcd11f8f7e38afc1d13bd76",
+        "bytes": 953
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/florida_garage.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/florida_garage.svg",
+        "sha256": "df32803247b49eaf7662e9b95ee4c446e5652bcfcc58e998bcdf25d0aae34e3e",
+        "bytes": 956
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/frozen_lake.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/frozen_lake.svg",
+        "sha256": "24e1bfb33d9857d0511df69054179c9554dff0ea1f6dfa93db1c03f1fc228ea9",
+        "bytes": 952
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/japan_garden.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/japan_garden.svg",
+        "sha256": "caabfb4d2e6ee12e408ff5994dfb5d4a25ee179c341f502b5a58ab8a26ba1877",
+        "bytes": 959
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/kawakami_day.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/kawakami_day.svg",
+        "sha256": "5579482be85436a05600565bc2f6cdc2cc34a8222beb89f1e4454b274ce67e24",
+        "bytes": 959
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/kawakami_night.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/kawakami_night.svg",
+        "sha256": "303e1b384f90684da96658abc98c519f406b6d610ee87c2a64c774ba28632701",
+        "bytes": 959
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/scandinavia_snow.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/scandinavia_snow.svg",
+        "sha256": "642cea987194b2f3ccb00073f7137bfa419e97202f4f878cb45e1541d7b853a1",
+        "bytes": 961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/uss_ranger.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/uss_ranger.svg",
+        "sha256": "af05d495add9f32c169619a8e2a1ebed1cf7bed143eb0323b3933657970d57a9",
+        "bytes": 953
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/yautja_shipyard.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/yautja_shipyard.svg",
+        "sha256": "6c07a7ef1cc801d48e0cdb78c0402509644a0ad201809faa0aa1f6f90478596a",
+        "bytes": 958
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/backgrounds/zoran_fortress.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/backgrounds/zoran_fortress.svg",
+        "sha256": "e57c281f5e954f691255011a38bbbfd3d351b29fa13d4522e6b26e4e913e482c",
+        "bytes": 962
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/anchor_ready.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/anchor_ready.png",
+        "sha256": "05c9ae3a461ba1702c893e961ac88aa1409670e06936b7e1d5904cc12c42d63b",
+        "bytes": 2933
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/arena_lift.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/arena_lift.png",
+        "sha256": "362d6050a00338e67e63e74c5bd9115ca56e52eb4f10f3489998cc34f7408186",
+        "bytes": 2034
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/bike_theft.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/bike_theft.png",
+        "sha256": "0d4736e98a3c4bb1664d5529373827b6b754712def3064794a6a2eb49beffa80",
+        "bytes": 1911
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/breakout.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/breakout.png",
+        "sha256": "9a34f9d80c223164f67a5430565d9788ff50a0c892711d13f9163c7eb8db5c24",
+        "bytes": 2644
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/brother_combo.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/brother_combo.png",
+        "sha256": "7d63497c176a929004f810f3379e04bb1854a8ca9a9fb7e0ec413e458a779583",
+        "bytes": 2679
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/capture_window.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/capture_window.png",
+        "sha256": "de9fc3a0bd45c994c2400a37a0c9e6f6cbcf76fbad28522f7bdd862b6743d49e",
+        "bytes": 3305
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/chain_whip.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/chain_whip.png",
+        "sha256": "c57088114c14c82c9574edb35ddef874d51903f98348d33209caf057068ba61e",
+        "bytes": 2534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/cloak_flicker.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/cloak_flicker.png",
+        "sha256": "e7352051cffab5a6dfe8d10fb0f960dbf9127889a959a22ad83e1864ef7430b1",
+        "bytes": 2666
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/collar_disable.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/collar_disable.png",
+        "sha256": "963dab20526861a3345c1cf4d8555c69b2943f85407c2e7d9d8614b895f13749",
+        "bytes": 3042
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/crossfire.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/crossfire.png",
+        "sha256": "5adf14b2b3ef804d24a2c096d907e64e3baa7ec838ff60ffacaad7c63af4edb8",
+        "bytes": 2504
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/cryo_wake.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/cryo_wake.png",
+        "sha256": "5289acf84224c6a9937a3912a3dc4b5771a36353d5f0d6de1a31610b06225ff4",
+        "bytes": 3065
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/death_signal.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/death_signal.png",
+        "sha256": "04f290373d49e7f9eda9abe2802b61bdab4d2db4b5715677f6f9ff4ea2358192",
+        "bytes": 2639
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/engine_blast.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/engine_blast.png",
+        "sha256": "c7af5b589ffc2cc2f53404fb7e2701f6890eeeb66925a9a55c7bdc5b8ff40541",
+        "bytes": 2584
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/fleet_launch.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/fleet_launch.png",
+        "sha256": "03389a693b541e17e9fd14f0e8fc73e2a6c6062c0b31d4166b60859fc90e4447",
+        "bytes": 2298
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/formation.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/formation.png",
+        "sha256": "ae32dc6f6bbc277e7b9bf63e1844bb908fa17d64a13a664f189d02d341b6789b",
+        "bytes": 2518
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/harpoon_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/harpoon_attack.png",
+        "sha256": "972cef03992cac83a05014ee1ab5c7262edf25b9429b0bc871cf9c8ce665a6e8",
+        "bytes": 2889
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/harpoon_destroy.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/harpoon_destroy.png",
+        "sha256": "04d3096f79483f39730813a39f72acc817502dfc4bedddbce2b68b7e466d8a2b",
+        "bytes": 3114
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/ice_cracks.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/ice_cracks.png",
+        "sha256": "b7e54a757fa7cefb2530fea2edd590ccac13c30d79b19dbb4418615ea22875d0",
+        "bytes": 2564
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/kenji_arm.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/kenji_arm.png",
+        "sha256": "2818e71071e3b008d9fe1a5ed47cd94bd35f785a94cc0e84877cacafed8c9673",
+        "bytes": 2443
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/net_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/net_attack.png",
+        "sha256": "9276554e46dca7ee6160a7eecf80ed438c429ef0e79b56558007bec4cb0a5380",
+        "bytes": 2361
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/roof_break.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/roof_break.png",
+        "sha256": "b4c6a5e2ea1686e809b783044501f0e52e1bf8790dec37442045e4d9710a7627",
+        "bytes": 2563
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/scramble.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/scramble.png",
+        "sha256": "ba3625c2bcce3863ae491c05596b3c770cabe12413daf4ba8c4c2d278afc6128",
+        "bytes": 2730
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/structure_collapse.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/structure_collapse.png",
+        "sha256": "ac8cde4fdb24be76f5ba97cf5a66cf1107f478cc68781d1fce28a29b4777d182",
+        "bytes": 3159
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/swallowed.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/swallowed.png",
+        "sha256": "ae76374b5bc114af66b12d30f6fbe12331eb4b97bcf2fe64186838b4bee5e1f2",
+        "bytes": 2843
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/target_lock.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/target_lock.png",
+        "sha256": "498f0c5dfe3fc1224deb9a60edd6835f9c1e9dcf720d2c492ad276b50a499291",
+        "bytes": 2851
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/thermal_disruption.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/thermal_disruption.png",
+        "sha256": "afcb02740f1fd577931ba794bdf18feab437a521f734f91865062670604e0abe",
+        "bytes": 3239
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/torres_pilot.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/torres_pilot.png",
+        "sha256": "f71b87c2b988a89c9881a157f10b4bdcec25fbb3dde24a47088feb26700fb34b",
+        "bytes": 2427
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/ursa_slide.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/ursa_slide.png",
+        "sha256": "e5ed849b4cac8e4b8fbc7ec276dd62c097cec3a2f43f8e8f9052c3c2f4cdd39f",
+        "bytes": 2497
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/warlord_phase1.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/warlord_phase1.png",
+        "sha256": "e9ba7862e35ba6c4dbc4fa56b3875b40d0b74a78271428186df3666d501686cd",
+        "bytes": 3186
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/events/weapon_offer.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/events/weapon_offer.png",
+        "sha256": "f1371b0695178e185daade9c09a89201acf120d813f8bfe2266a500fe0b6f23a",
+        "bytes": 2820
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/collector.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/collector.png",
+        "sha256": "274eed970082063fd269f0d8d5f332215a2590a163c725e96031125db357ca24",
+        "bytes": 32277
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/cyborg.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/cyborg.png",
+        "sha256": "8387952b5940257d6cec4ad17aab25fd04820faa5776b5b75f4b26056088fe04",
+        "bytes": 31272
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/grendel.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/grendel.png",
+        "sha256": "72406888fd8251b7154fbfdb41ef06cd853fd2bbd001bdafc832451851a9378a",
+        "bytes": 30345
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/kenji.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/kenji.png",
+        "sha256": "3f21e96a792be841ed655ed79f743d7e0c5ce05c9c6d5b344c7ab326d1d4f4bb",
+        "bytes": 22881
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/oni.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/oni.png",
+        "sha256": "552d04968b0148185cae1cfee13728512478b90534627f57f5d59826ac63db61",
+        "bytes": 30441
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/torres.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/torres.png",
+        "sha256": "219e8339d8292652c6223e808d70d74c6e60301e0a64c2d385816211f63a6964",
+        "bytes": 20323
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/ursa.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/ursa.png",
+        "sha256": "5b4ebc602c22f8a199bf83678ec9fbd390e2b13fc77cd9fe8c2979eecd98159d",
+        "bytes": 20897
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/sprites/warlord.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/sprites/warlord.png",
+        "sha256": "16e558620b309c5dbc4f1e53e43c08c0b6aebfb6d48a64901b5ab6dff337b60e",
+        "bytes": 32516
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/anders.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/anders.png",
+        "sha256": "4e9edcc1caee0e5a0922d2ba58e6728091160c68641a93aa71a4a805d62b157c",
+        "bytes": 4578
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/anders_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/anders_attack.png",
+        "sha256": "8197da73e91d6d2018c210673c8529950d8ddf7da9e7e7edbc69ba11352c11dd",
+        "bytes": 34955
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/anders_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/anders_hurt.png",
+        "sha256": "b0534b3785b7bd7033f69385763080eda68cc2983c30918bb2e9ec4c9cef3cca",
+        "bytes": 19011
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/anders_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/anders_idle.png",
+        "sha256": "fba4c12e1f7a667ad86f3117d01ac6de1ced959b1a51b876c095252fea7b1003",
+        "bytes": 8168
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/anders_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/anders_walk.png",
+        "sha256": "fba4c12e1f7a667ad86f3117d01ac6de1ced959b1a51b876c095252fea7b1003",
+        "bytes": 8168
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/backbiter.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/backbiter.png",
+        "sha256": "191907c2258758061eef510328d0c22836fb786c1bdf235961c9d3243529ab07",
+        "bytes": 4783
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/backbiter_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/backbiter_attack.png",
+        "sha256": "0f7f5c362aec242945e20cdbb42bdd1393a4ab073c400d03fc3f1ef18c9ec660",
+        "bytes": 33549
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/backbiter_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/backbiter_hurt.png",
+        "sha256": "2838a82295e55dca67ec2e9b0655845933f65a06e0c74e40add189c3d91b3ece",
+        "bytes": 18237
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/backbiter_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/backbiter_idle.png",
+        "sha256": "fff6d7dcd94e8da76c7b8d42b7319a31a467fac9638574d8475ca45eb41a5689",
+        "bytes": 7671
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/backbiter_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/backbiter_walk.png",
+        "sha256": "fff6d7dcd94e8da76c7b8d42b7319a31a467fac9638574d8475ca45eb41a5689",
+        "bytes": 7671
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/delgado.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/delgado.png",
+        "sha256": "4e490416292c5f72b8d115c7eef72410cb5495bfbc932a1a7273c2690bc6df36",
+        "bytes": 4238
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/delgado_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/delgado_attack.png",
+        "sha256": "82d18813500c0a4e399913ca5437e73bd7f04977fb667f749351f29d9d86aff2",
+        "bytes": 30480
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/delgado_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/delgado_hurt.png",
+        "sha256": "19e43badb051537ee978428d75319e9b660c42b6f155af00318e6e9abb425b09",
+        "bytes": 16769
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/delgado_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/delgado_idle.png",
+        "sha256": "793dc919b53b6eec6a158aa4a8022b7b7c739247334707c98932eb613c9f3f22",
+        "bytes": 7079
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/delgado_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/delgado_walk.png",
+        "sha256": "793dc919b53b6eec6a158aa4a8022b7b7c739247334707c98932eb613c9f3f22",
+        "bytes": 7079
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/dutch.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/dutch.png",
+        "sha256": "d9d88a14da29762d1df41551306580758d120cc2132868e18939bbd79e113918",
+        "bytes": 3936
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/dutch_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/dutch_attack.png",
+        "sha256": "815a82d1ecaea4a7580f1ff65201990f4f858bc9dfedfd21bca1cb378b907e27",
+        "bytes": 31597
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/dutch_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/dutch_hurt.png",
+        "sha256": "6045027a85cc4f7a2e891129520b476d2f61635c88bd1909aa66b63f9b41643c",
+        "bytes": 17361
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/dutch_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/dutch_idle.png",
+        "sha256": "ac7c27c1d7217661a67a8b8223499038c5441b7f35e1710541f0a46d46d0db58",
+        "bytes": 7271
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/dutch_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/dutch_walk.png",
+        "sha256": "ac7c27c1d7217661a67a8b8223499038c5441b7f35e1710541f0a46d46d0db58",
+        "bytes": 7271
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/freya.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/freya.png",
+        "sha256": "5a55b7282859fbe73aa5a47c41735b0ae23952f6bc857b33d3681a7da2541e4b",
+        "bytes": 4414
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/freya_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/freya_attack.png",
+        "sha256": "e4e29d4cc510a58bebcb1c721c772aab158dfd8037cb362739ee9ac65ab64971",
+        "bytes": 34118
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/freya_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/freya_hurt.png",
+        "sha256": "0e2abd1fdd138fb6d25c47a101111fc6ebfaca142c49410e04b1894a0475c61d",
+        "bytes": 18539
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/freya_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/freya_idle.png",
+        "sha256": "af9ee644a664a2c65cfa59e743873a72799edf47cc5443fa3c2560dec1f47480",
+        "bytes": 8064
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/freya_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/freya_walk.png",
+        "sha256": "af9ee644a664a2c65cfa59e743873a72799edf47cc5443fa3c2560dec1f47480",
+        "bytes": 8064
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/gunnar.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/gunnar.png",
+        "sha256": "faeb2cdb216a0bea0311fe67952c2986b48ad8aacf14864ca5dfca17af19bef7",
+        "bytes": 4515
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/gunnar_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/gunnar_attack.png",
+        "sha256": "ac548fba3da953eb3aa1035e41cf2eb65542df43857f5c0d0662ac74ac8bed8f",
+        "bytes": 34764
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/gunnar_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/gunnar_hurt.png",
+        "sha256": "e6db33afed1fb31a9eaf5d3863cd0f7fa3d62fbb41a97c7c9c2fb2ea88e78e66",
+        "bytes": 18932
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/gunnar_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/gunnar_idle.png",
+        "sha256": "0a9cd2ba455386a8bb3fda650dd60854e72916580b5c3857ed2238885d777486",
+        "bytes": 8197
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/gunnar_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/gunnar_walk.png",
+        "sha256": "0a9cd2ba455386a8bb3fda650dd60854e72916580b5c3857ed2238885d777486",
+        "bytes": 8197
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/harrigan.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/harrigan.png",
+        "sha256": "85f226f44b93f9e68f3bc26ca8d081159adec6ab229ee43740cc897f5d7e1067",
+        "bytes": 4149
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/harrigan_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/harrigan_attack.png",
+        "sha256": "0a7d270fef924fa319fe5194dced0c9762950684d0474896863e10fdf5c63837",
+        "bytes": 30389
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/harrigan_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/harrigan_hurt.png",
+        "sha256": "30504ddeb4941dc4d78e7f3394b373a9e8286d8661ec446c26bd536edf2d4fa6",
+        "bytes": 16740
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/harrigan_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/harrigan_idle.png",
+        "sha256": "f1741dd96de6f5c8bc0b369ed96a50fea8dd2c9ec602cda7b9bbf9bd103dcc9a",
+        "bytes": 7091
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/harrigan_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/harrigan_walk.png",
+        "sha256": "f1741dd96de6f5c8bc0b369ed96a50fea8dd2c9ec602cda7b9bbf9bd103dcc9a",
+        "bytes": 7091
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/ivar.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/ivar.png",
+        "sha256": "2cb0ba5828a00fb01025eed0a43809e1c5f92c1d8c24c238942787f2edcd0185",
+        "bytes": 4243
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/ivar_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/ivar_attack.png",
+        "sha256": "a8aca39a2ef247e32a2f697c5f0f2aa498fd6c64471f206762b7221a74f003fa",
+        "bytes": 34167
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/ivar_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/ivar_hurt.png",
+        "sha256": "fffe754ed378adf8de672189e33845d3767c3382a4df5521178165bfc1c0a448",
+        "bytes": 18683
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/ivar_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/ivar_idle.png",
+        "sha256": "058e796aac306d6f977d9262f0733b071f0a31f6a54797d7238c2d90a6a55a3e",
+        "bytes": 7970
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/ivar_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/ivar_walk.png",
+        "sha256": "058e796aac306d6f977d9262f0733b071f0a31f6a54797d7238c2d90a6a55a3e",
+        "bytes": 7970
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/kiyoshi.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/kiyoshi.png",
+        "sha256": "c2d77e07115067bec6a7f3230bbffb5d0b83e42b774721bc2820977c12f10ede",
+        "bytes": 4534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/kiyoshi_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/kiyoshi_attack.png",
+        "sha256": "2c2dfa28f3cfe6c265847e0071e4a60164916d7970b20b9d01e5116a33355fc1",
+        "bytes": 33362
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/kiyoshi_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/kiyoshi_hurt.png",
+        "sha256": "43bd424641c1426fa881a055f699aedb8bc54d81e6125b7fb3456a38c4c53b40",
+        "bytes": 18189
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/kiyoshi_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/kiyoshi_idle.png",
+        "sha256": "798fc6466280feb2022af09a70e1a0b62a4d4620e0bd06f600612f75f0fc1dbb",
+        "bytes": 7961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/kiyoshi_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/kiyoshi_walk.png",
+        "sha256": "798fc6466280feb2022af09a70e1a0b62a4d4620e0bd06f600612f75f0fc1dbb",
+        "bytes": 7961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/mrtorres.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/mrtorres.png",
+        "sha256": "6a1ae01bafb1a624d37c3e20b0afe0ab52d934cf44b2d0948466edc203203387",
+        "bytes": 4274
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/mrtorres_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/mrtorres_attack.png",
+        "sha256": "91deabcd3a516a7214a289596a9ad992ea5411a69b9887b20c16aaea33f967b1",
+        "bytes": 30138
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/mrtorres_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/mrtorres_hurt.png",
+        "sha256": "673a221cad34bfabed6e35854fe2aa042a3bed7fec28549cac36e2f67f48fb7b",
+        "bytes": 16580
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/mrtorres_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/mrtorres_idle.png",
+        "sha256": "d422468b8a1637263149da565c00f6664dccca0709756dd974110ba22270d527",
+        "bytes": 6986
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/mrtorres_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/mrtorres_walk.png",
+        "sha256": "d422468b8a1637263149da565c00f6664dccca0709756dd974110ba22270d527",
+        "bytes": 6986
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/naru.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/naru.png",
+        "sha256": "0d3c6c0928f0eed39faabf182a6d72ddd82f9d996df3e2b1698dd19309edf90a",
+        "bytes": 4349
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/naru_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/naru_attack.png",
+        "sha256": "cfc2e79b8f45877f09522616b59adb4f71fdf2ead0e14d8efa1ee81775b24a9d",
+        "bytes": 33291
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/naru_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/naru_hurt.png",
+        "sha256": "a67d00972483538ef21ec14721aedb8fa4abde05587dd57f547a743c529d6fdd",
+        "bytes": 18099
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/naru_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/naru_idle.png",
+        "sha256": "2199ea0817c166bcc51994b5e47b8ece72b275fd240329f772a05026dffce6e1",
+        "bytes": 7611
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/naru_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/naru_walk.png",
+        "sha256": "2199ea0817c166bcc51994b5e47b8ece72b275fd240329f772a05026dffce6e1",
+        "bytes": 7611
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/vandy.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/vandy.png",
+        "sha256": "c91a37eda71b20e1c88f4a875829ceb71e4d4b970177216171859e42154fd9af",
+        "bytes": 4451
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/vandy_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/vandy_attack.png",
+        "sha256": "2066d653e27f85fc7f44d871a4730587568d5836c3707f968ab1328453042f0d",
+        "bytes": 31983
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/vandy_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/vandy_hurt.png",
+        "sha256": "11bff4d18a13ca69f75a07d2f9534ac8989d6eacba03295daa25ee8a9890708f",
+        "bytes": 17534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/vandy_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/vandy_idle.png",
+        "sha256": "02344d58acec13a22e84a6a6a00ac02da4fbf11e2c44811084566a6cbdad0ded",
+        "bytes": 7490
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/vandy_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/vandy_walk.png",
+        "sha256": "02344d58acec13a22e84a6a6a00ac02da4fbf11e2c44811084566a6cbdad0ded",
+        "bytes": 7490
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/zoran.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/zoran.png",
+        "sha256": "41e267b0f5969dd21de2307e9e01e65e254295d39d165f94198a14d7c0d6cc74",
+        "bytes": 4518
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/zoran_attack.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/zoran_attack.png",
+        "sha256": "c2ef0c7a5922748de5d7498f09d88058b2bf207d1bc07426f4032d9dc47db2f9",
+        "bytes": 34183
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/zoran_hurt.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/zoran_hurt.png",
+        "sha256": "fc52ed8b3eabd20c39ea78d5e49eed2558c1ff40910020864815a858b98c305b",
+        "bytes": 18688
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/zoran_idle.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/zoran_idle.png",
+        "sha256": "28c2514a936eda5818cda45222b258c0cfe4ced81dbfe3be3aee046ccf292704",
+        "bytes": 8060
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/support/zoran_walk.png",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/support/zoran_walk.png",
+        "sha256": "28c2514a936eda5818cda45222b258c0cfe4ced81dbfe3be3aee046ccf292704",
+        "bytes": 8060
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/adaptive.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/adaptive.svg",
+        "sha256": "6855c38163cabff9db9d9f6dc3cf81fd8e3be176ae68947a108931438bd76430",
+        "bytes": 535
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/backup.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/backup.svg",
+        "sha256": "f75e0d282d1a4469cb8801a39ff41f1af85bb0046852bbc71d68c03c8ebf1163",
+        "bytes": 532
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/boss_phase.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/boss_phase.svg",
+        "sha256": "2e5d0ec26b26392964c28d6540250a5da0c266ebd159f8ea786eeb6c7b214da3",
+        "bytes": 533
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/director.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/director.svg",
+        "sha256": "c3acf1e8664445d437e5d45f5526b4017540dc81fcbfc286bc49a52dc87d6c02",
+        "bytes": 534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/hazard.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/hazard.svg",
+        "sha256": "f5a51b0c41fd1b5cee0365f7bfa72d08c5a6d675a902c63ded8fbc14010c250f",
+        "bytes": 532
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/portable.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/portable.svg",
+        "sha256": "fbee75dcdcff9e55d02aacbd5d9387e957053d1638ef39fc17b09eab77f73feb",
+        "bytes": 536
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/pressure.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/pressure.svg",
+        "sha256": "fc1679af0d40d6243e8c93f90166ddf1dbc1dd3a8eeef115bf7de378c0c86e27",
+        "bytes": 534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/rank_s.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/rank_s.svg",
+        "sha256": "61d4cf702ad19eb8af22452a45ee445303766d52e8a1ac668ed22ca3f317ff2c",
+        "bytes": 532
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/records.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/records.svg",
+        "sha256": "fb6224b7ed64dd2cfc8b16e015afd45edadc3785810a77ad01f13901ec00dadd",
+        "bytes": 533
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/restart.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/restart.svg",
+        "sha256": "61f86ab017353645fbbbc47e3786797e91387f39cac0ed9934583cf111091350",
+        "bytes": 535
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/tactics.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/tactics.svg",
+        "sha256": "cc6139545028119745f416f43ac039e7f9e45c0d3688c823cb6f0d3597640dd7",
+        "bytes": 534
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/assets/ui-v050/trials.svg",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/assets/ui-v050/trials.svg",
+        "sha256": "7e959ca4597001319216e3ec76568dce84fc4961ffbbef5f35d0e5a42f55ea72",
+        "bytes": 535
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/data/campaigns.json",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/data/campaigns.json",
+        "sha256": "4abedbde8e2aac18934028a7b0d45f2c76e22ea4697dc36c3f38e649e44af061",
+        "bytes": 274126
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/data/content-v050.json",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/data/content-v050.json",
+        "sha256": "f3cd7d6f227434e7745eb263a027891b982187e11648c982ed69bbb4582d2e4e",
+        "bytes": 402905
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/index.html",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/index.html",
+        "sha256": "fd732e828b7368d0c38a79bf3f5346615f81dc44a08fb9ca3fc68dbbd4e6a365",
+        "bytes": 13039
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/manifest.json",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/manifest.json",
+        "sha256": "49d98d4ba373456ce250e5ade42da11c6abe9a9120bd0d79d5bd178c7c1b8b37",
+        "bytes": 723
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/src/asset-data-v050.js",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/src/asset-data-v050.js",
+        "sha256": "7f9ef3f4749f1ac0b217edff3353d9ba00925ff86fe2ca43f0b454de7dc954ce",
+        "bytes": 8321
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/src/game-v050.css",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/src/game-v050.css",
+        "sha256": "18a34812a941008f6eed42c690aad3260a1faa515feed735211a3d625001af05",
+        "bytes": 14158
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/runtime/src/game-v050.js",
+        "path": "dlc/killer-of-killers/v0.5.0/runtime/src/game-v050.js",
+        "sha256": "826975dd4c36441962e1132b66c257658aa8f3a155f91b329b5e14aa24692745",
+        "bytes": 302856
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/01_v050_h01_director.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/01_v050_h01_director.png",
+        "sha256": "d2a153b0ea0b8c6c955c7a151c16e5a463ad9af1be2d7ec01d87d9fa19208218",
+        "bytes": 190579
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/02_director_profiles.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/02_director_profiles.png",
+        "sha256": "ca5343ad10e940ec81229d9b19668a653c53923c38309e7f6ce429f0084e8d85",
+        "bytes": 189961
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/03_tactical_h01.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/03_tactical_h01.png",
+        "sha256": "54191de9e3cedad4cd59be2af0cf3e1916966e27f5b7045b3029262719865dbf",
+        "bytes": 172812
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/04_trials.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/04_trials.png",
+        "sha256": "657dfd6476b72161e05d83066b4a0eae93e31d191cf324c162cc9095820625da",
+        "bytes": 189014
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/05_thin_ice_hazard.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/05_thin_ice_hazard.png",
+        "sha256": "e5242de00d9868b778bcabc2722515cc087bb4ba43b823f94818082a142db11d",
+        "bytes": 195792
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/06_flak_hazard.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/06_flak_hazard.png",
+        "sha256": "3aec6cf15cb3a677f8807a561df764127b281a3fe2f5ab2ae2ffab0b927e309f",
+        "bytes": 185957
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/07_warlord_advanced.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/07_warlord_advanced.png",
+        "sha256": "3546ca953242a5a0847316c09f05066299ef2f1d610a49f93378f63489d8854d",
+        "bytes": 188453
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/08_chapter_summary.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/08_chapter_summary.png",
+        "sha256": "e2b3be7c0a08b2082a01b3264083cf62625d5fd4ca6fb5bfb30d477d9cc808ea",
+        "bytes": 158516
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/09_records.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/09_records.png",
+        "sha256": "b1ede3e5fe3b2ce6a432b534b8ac06273e2c227fb2a6266e63bb45459bae975a",
+        "bytes": 195953
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/10_canon_predator_resolution.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/10_canon_predator_resolution.png",
+        "sha256": "2ee8f190edc308b57d4020f26e8cf649ceaa8ae89d8bb3e11d653b38d56df78d",
+        "bytes": 138954
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/screenshots-v050/11_mobile_v050.png",
+        "path": "dlc/killer-of-killers/v0.5.0/screenshots-v050/11_mobile_v050.png",
+        "sha256": "7ae433263b2349ff6ed7c111c2c0f1fa939b21f37b741ed32dd7ec10024689da",
+        "bytes": 13400
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/src/asset-data-v050.js",
+        "path": "dlc/killer-of-killers/v0.5.0/src/asset-data-v050.js",
+        "sha256": "7f9ef3f4749f1ac0b217edff3353d9ba00925ff86fe2ca43f0b454de7dc954ce",
+        "bytes": 8321
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/src/game-v050.css",
+        "path": "dlc/killer-of-killers/v0.5.0/src/game-v050.css",
+        "sha256": "18a34812a941008f6eed42c690aad3260a1faa515feed735211a3d625001af05",
+        "bytes": 14158
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/src/game-v050.js",
+        "path": "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "sha256": "826975dd4c36441962e1132b66c257658aa8f3a155f91b329b5e14aa24692745",
+        "bytes": 302856
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/tests/browser-qa-v050-results.json",
+        "path": "dlc/killer-of-killers/v0.5.0/tests/browser-qa-v050-results.json",
+        "sha256": "4aefb61f83c0d32bc375f44f3f5da3cbbf4b9b5b054384e83786d00a74844652",
+        "bytes": 9318
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/tests/browser-qa-v050.py",
+        "path": "dlc/killer-of-killers/v0.5.0/tests/browser-qa-v050.py",
+        "sha256": "d69b78be1b5dae72a63169ee22c8f807fd41c74e1b80f8249420db6e6f9831bf",
+        "bytes": 16643
+      },
+      {
+        "member": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0/tests/validate-content-v050.mjs",
+        "path": "dlc/killer-of-killers/v0.5.0/tests/validate-content-v050.mjs",
+        "sha256": "539f2c787538dac9b76445d620c73157f76ef1367d02e40c2e7d3a159bb7a9b2",
+        "bytes": 1228
+      }
+    ]
+  }
+]

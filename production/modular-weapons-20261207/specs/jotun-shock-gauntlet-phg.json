@@ -1,0 +1,159 @@
+{
+  "id": "jotun-shock-gauntlet-phg",
+  "label": "Jotun — gantelet sonique",
+  "family": "wrist-gauntlet",
+  "character": "Jotun",
+  "binding": "wrist-gauntlet",
+  "source": "production/modular-weapons-20261207/generated/jotun-shock-gauntlet-phg.png",
+  "sourceUrls": [
+    "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+    "https://forum.predator.illfonic.com/uploads/default/original/3X/b/b/bbe2ada00af2f753f9d9ffd8901ff8c734c81341.jpeg"
+  ],
+  "pivot": {
+    "x": 598,
+    "y": 460
+  },
+  "registration": {
+    "anchor": "wrist-gauntlet",
+    "rigPivot": {
+      "x": 197,
+      "y": 186
+    },
+    "longSideRigPx": 95,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Boîtier, manivelle, tige et émetteur découpés à échelle commune. Reprojection de profil et surfaces cachées reconstruites ; course angulaire de manivelle proposée pour animation, non mesure canonique. Émetteur sonique sans point laser.",
+  "parts": [
+    {
+      "id": "housing",
+      "label": "Boîtier et manchon",
+      "pivot": {
+        "x": 598,
+        "y": 460
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "housing",
+      "z": 2
+    },
+    {
+      "id": "crank",
+      "label": "Manivelle visible",
+      "parentId": "housing",
+      "pivot": {
+        "x": 981,
+        "y": 488
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            950,
+            451
+          ],
+          [
+            1000,
+            452
+          ],
+          [
+            1067,
+            537
+          ],
+          [
+            1088,
+            547
+          ],
+          [
+            1094,
+            583
+          ],
+          [
+            1081,
+            604
+          ],
+          [
+            1041,
+            611
+          ],
+          [
+            1020,
+            591
+          ],
+          [
+            969,
+            527
+          ],
+          [
+            948,
+            512
+          ],
+          [
+            943,
+            479
+          ]
+        ]
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -18,
+        "openDegrees": 0,
+        "minimum": -18,
+        "maximum": 18
+      },
+      "role": "lever",
+      "z": 3
+    },
+    {
+      "id": "emitter-stem",
+      "label": "Tige de l’émetteur",
+      "parentId": "housing",
+      "pivot": {
+        "x": 1259,
+        "y": 465
+      },
+      "region": {
+        "type": "rect",
+        "x": 1250,
+        "y": 379,
+        "width": 246,
+        "height": 170
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "body",
+      "z": 0
+    },
+    {
+      "id": "sonic-dish",
+      "label": "Coupelle sonique",
+      "parentId": "emitter-stem",
+      "pivot": {
+        "x": 1494,
+        "y": 465
+      },
+      "region": {
+        "type": "rect",
+        "x": 1496,
+        "y": 80,
+        "width": 278,
+        "height": 760
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "emitter",
+      "z": 1
+    }
+  ],
+  "includesHousing": true,
+  "muzzle": {
+    "x": 1664,
+    "y": 460
+  }
+}

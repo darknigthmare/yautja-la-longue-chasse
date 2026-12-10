@@ -1,0 +1,1256 @@
+{
+  "schema": "yautja.bounded-producer-audit.comparisons.v1",
+  "baselineCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "method": "Producer contents/PR-file metadata were captured through GitHub during the bounded audit. Compare SHA1 at the same path with the pinned baseline git tree. An equal subtree SHA proves equal descendant contents. Parsed JSON catalogues are compared completely without copying their full contents into this receipt.",
+  "scope": "Only the announced art, manifests and reader sources listed below; not a complete branch merge audit.",
+  "summary": {
+    "metadataRows": 145,
+    "metadataMatches": 121,
+    "semanticCatalogues": 3,
+    "semanticMatches": 3
+  },
+  "groups": [
+    {
+      "pr": 245,
+      "path": "dlc/killer-of-killers",
+      "sourceCommit": "03046b6866dbb6ee0c80bc61e87d85ea529525c2",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "dlc/killer-of-killers/archives",
+          "type": "dir",
+          "sourceGitSha": "7cae17eb8b5ac8a9d1a0be67ac20bef53ff913a9",
+          "baselineGitSha": null,
+          "same": false
+        }
+      ]
+    },
+    {
+      "pr": 244,
+      "path": "dlc/prey-2022",
+      "sourceCommit": "046b49129b560ee80f338a2bd0260ffa62345ad6",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "dlc/prey-2022/.gitattributes",
+          "type": "blob",
+          "sourceGitSha": "c8d895a1b09af81a55ad4ac8f0a5ae48c0816377",
+          "baselineGitSha": "c8d895a1b09af81a55ad4ac8f0a5ae48c0816377",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/.gitignore",
+          "type": "blob",
+          "sourceGitSha": "da148c7ae8cb2c17a2fe504d6334344388b929d5",
+          "baselineGitSha": "da148c7ae8cb2c17a2fe504d6334344388b929d5",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/IMPORT_VERIFICATION.json",
+          "type": "blob",
+          "sourceGitSha": "ef2883368a3e108cb27c4d613c3759f438f29345",
+          "baselineGitSha": "ef2883368a3e108cb27c4d613c3759f438f29345",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/README.md",
+          "type": "blob",
+          "sourceGitSha": "24cc5b267372a4bb5b68b73e976b707f6b4a59c4",
+          "baselineGitSha": "8688c477c55b1486f454858ee02aed296a7e2807",
+          "same": false
+        },
+        {
+          "path": "dlc/prey-2022/SCENERY.md",
+          "type": "blob",
+          "sourceGitSha": "f266db75c1230b21bd5d602641e9ef722cb50a7b",
+          "baselineGitSha": "f266db75c1230b21bd5d602641e9ef722cb50a7b",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/archives",
+          "type": "tree",
+          "sourceGitSha": "427e12b99e094112a7b4e5bb984cc83044454302",
+          "baselineGitSha": "427e12b99e094112a7b4e5bb984cc83044454302",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/art-source",
+          "type": "tree",
+          "sourceGitSha": "1942fee66630b9f2dedd46e9afd016c40526d892",
+          "baselineGitSha": "1942fee66630b9f2dedd46e9afd016c40526d892",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/distribution",
+          "type": "tree",
+          "sourceGitSha": "ca24c5fac39d163eb879c9867f26cc8945c77e3d",
+          "baselineGitSha": "ca24c5fac39d163eb879c9867f26cc8945c77e3d",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/qa",
+          "type": "tree",
+          "sourceGitSha": "cb596bfead0caa36f11f8552e89b8c62991be884",
+          "baselineGitSha": "cb596bfead0caa36f11f8552e89b8c62991be884",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/runtime",
+          "type": "tree",
+          "sourceGitSha": "92a18aedf29c55204d65f6d54f684ab2cb21a0e4",
+          "baselineGitSha": "92a18aedf29c55204d65f6d54f684ab2cb21a0e4",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/tools",
+          "type": "tree",
+          "sourceGitSha": "924cf18779843425788fef321aca6ce7998b017a",
+          "baselineGitSha": "924cf18779843425788fef321aca6ce7998b017a",
+          "same": true
+        },
+        {
+          "path": "dlc/prey-2022/v0.6.0",
+          "type": "tree",
+          "sourceGitSha": "c84c6557a1de92d7afe39c79ad38dda4ea8037bc",
+          "baselineGitSha": "c84c6557a1de92d7afe39c79ad38dda4ea8037bc",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 243,
+      "path": "dlc/predator-badlands",
+      "sourceCommit": "97a8b0df6765f66cebbe4e373e31d9c77b1baaef",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "dlc/predator-badlands/.gitattributes",
+          "type": "blob",
+          "sourceGitSha": "93a76e6c35b1d7a0c492932da2af4c7565f6a734",
+          "baselineGitSha": "93a76e6c35b1d7a0c492932da2af4c7565f6a734",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/ASSET_INVENTORY.json",
+          "type": "blob",
+          "sourceGitSha": "ee8e6c679e7378484b6dc6a052fa26c00cf361a7",
+          "baselineGitSha": "ee8e6c679e7378484b6dc6a052fa26c00cf361a7",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/IMPORT_STATUS.json",
+          "type": "blob",
+          "sourceGitSha": "4857048c9426d99e785951c484688cf8802d873c",
+          "baselineGitSha": "4857048c9426d99e785951c484688cf8802d873c",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/LIVRAISON_COMPLETE.md",
+          "type": "blob",
+          "sourceGitSha": "0c7efd0ed625f52bca81e0235991aea5b0b7ff9e",
+          "baselineGitSha": "0c7efd0ed625f52bca81e0235991aea5b0b7ff9e",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/LIVRAISON_LOCALE.md",
+          "type": "blob",
+          "sourceGitSha": "f6a716332a01f5dfa97ed03e1605111c58d823d3",
+          "baselineGitSha": "f6a716332a01f5dfa97ed03e1605111c58d823d3",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/PACKAGE_SHA256SUMS.txt",
+          "type": "blob",
+          "sourceGitSha": "938e7f3ff70e4e8b54c3790a106d14bfc9b7b7ce",
+          "baselineGitSha": "938e7f3ff70e4e8b54c3790a106d14bfc9b7b7ce",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/README.md",
+          "type": "blob",
+          "sourceGitSha": "e41db5787749e81066b3a5d9768e320b51ff69db",
+          "baselineGitSha": "e41db5787749e81066b3a5d9768e320b51ff69db",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/RECOVERY_20261117.md",
+          "type": "blob",
+          "sourceGitSha": "20488a2e8aaf8e15a4e38007f20a537409e39638",
+          "baselineGitSha": "20488a2e8aaf8e15a4e38007f20a537409e39638",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/historical",
+          "type": "tree",
+          "sourceGitSha": "4ab81fa616a5768064dfb4565184dd4fae312b3b",
+          "baselineGitSha": "396ef0c0467b97728c16fdabe3db54f564ee3273",
+          "same": false
+        },
+        {
+          "path": "dlc/predator-badlands/qa",
+          "type": "tree",
+          "sourceGitSha": "de4e44165505d3d90b2151d5636be02fca22d186",
+          "baselineGitSha": "de4e44165505d3d90b2151d5636be02fca22d186",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/releases",
+          "type": "tree",
+          "sourceGitSha": "41840bbe1795c20cf00bb5524e614ac5e12fb92f",
+          "baselineGitSha": "41840bbe1795c20cf00bb5524e614ac5e12fb92f",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/runtime",
+          "type": "tree",
+          "sourceGitSha": "05d1121d7e71e4ec7d07bc8af9bc9f342fa3eef4",
+          "baselineGitSha": "05d1121d7e71e4ec7d07bc8af9bc9f342fa3eef4",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/tools",
+          "type": "tree",
+          "sourceGitSha": "8a99c82557a012a2907a75ff80da081d0627d895",
+          "baselineGitSha": "8a99c82557a012a2907a75ff80da081d0627d895",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/v0.1.0",
+          "type": "tree",
+          "sourceGitSha": "2f689e3e13196bb94a0cbd4d9882d5bccc5ffe61",
+          "baselineGitSha": "2f689e3e13196bb94a0cbd4d9882d5bccc5ffe61",
+          "same": true
+        },
+        {
+          "path": "dlc/predator-badlands/v0.2.0",
+          "type": "tree",
+          "sourceGitSha": "1c10602a795abbd3a8db3aeb3ce819fee813a58a",
+          "baselineGitSha": "1c10602a795abbd3a8db3aeb3ce819fee813a58a",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 242,
+      "path": "dlc/predator-2-1990",
+      "sourceCommit": "86d1dd705f67b244aa743e35f3fafa0947e4d242",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "dlc/predator-2-1990/archives",
+          "type": "dir",
+          "sourceGitSha": "dc4bfc3a9af083872bec6010810fe8d09cbf7c87",
+          "baselineGitSha": null,
+          "same": false
+        },
+        {
+          "path": "dlc/predator-2-1990/qa",
+          "type": "dir",
+          "sourceGitSha": "0ebe563463680f1db84e63d1ddddb562e5613f87",
+          "baselineGitSha": null,
+          "same": false
+        }
+      ]
+    },
+    {
+      "pr": 241,
+      "path": "art-source/v214",
+      "sourceCommit": "73c69450c22c2504977c3a2aba8541ce692f238f",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "art-source/v214/field-biomasks",
+          "type": "tree",
+          "sourceGitSha": "67c09912512b8c8dc516c40eb52bfc4028fd2a5b",
+          "baselineGitSha": "67c09912512b8c8dc516c40eb52bfc4028fd2a5b",
+          "same": true
+        },
+        {
+          "path": "art-source/v214/training",
+          "type": "tree",
+          "sourceGitSha": "399ade76ee3d52509164116c43ede20160ff5f76",
+          "baselineGitSha": "399ade76ee3d52509164116c43ede20160ff5f76",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 241,
+      "path": "public/game/training",
+      "sourceCommit": "73c69450c22c2504977c3a2aba8541ce692f238f",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "public/game/training/v214",
+          "type": "tree",
+          "sourceGitSha": "abd44495174dd39ba047c758f8e75812d1854c23",
+          "baselineGitSha": "abd44495174dd39ba047c758f8e75812d1854c23",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 241,
+      "path": "public/game/interface/v214",
+      "sourceCommit": "73c69450c22c2504977c3a2aba8541ce692f238f",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "public/game/interface/v214/biomasks",
+          "type": "tree",
+          "sourceGitSha": "00953c3b9ab04afc60b482837cc01e95f1f37486",
+          "baselineGitSha": "00953c3b9ab04afc60b482837cc01e95f1f37486",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 234,
+      "path": "production/biomasks-editions",
+      "sourceCommit": "e1608beeeb25d383ba127603e00d5b0b8a92834e",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "production/biomasks-editions/aligner-calques.py",
+          "type": "blob",
+          "sourceGitSha": "24c1e98cca7a4b1f876b203f5837f0a5e1811f81",
+          "baselineGitSha": "24c1e98cca7a4b1f876b203f5837f0a5e1811f81",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/archives-115-qa.json",
+          "type": "blob",
+          "sourceGitSha": "9f597b27ff4b7ce6f11c9fe8b558af3678e8ca90",
+          "baselineGitSha": "9f597b27ff4b7ce6f11c9fe8b558af3678e8ca90",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/archives-115.json",
+          "type": "blob",
+          "sourceGitSha": "5b10ea911130fb1c472c15f23e088433cc7800fa",
+          "baselineGitSha": "5b10ea911130fb1c472c15f23e088433cc7800fa",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/calques-archives.json",
+          "type": "blob",
+          "sourceGitSha": "48634f6c1b2cd9de686e0b2a4baff878dc8038af",
+          "baselineGitSha": "48634f6c1b2cd9de686e0b2a4baff878dc8038af",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/calques-portes.json",
+          "type": "blob",
+          "sourceGitSha": "ed67be3826803fa26fb29cc5eba3d3fca46d8647",
+          "baselineGitSha": "ed67be3826803fa26fb29cc5eba3d3fca46d8647",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/couverture.md",
+          "type": "blob",
+          "sourceGitSha": "2d627592902893fb9348bbfaafd3fadd99a2ad4f",
+          "baselineGitSha": "2d627592902893fb9348bbfaafd3fadd99a2ad4f",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/essai-navigateur.mjs",
+          "type": "blob",
+          "sourceGitSha": "5e242ccf44320f430a3c912e5d989727dbdaa923",
+          "baselineGitSha": "5e242ccf44320f430a3c912e5d989727dbdaa923",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/essayage.md",
+          "type": "blob",
+          "sourceGitSha": "ea25c76b40e5d007f310a8cff03ffe990a2d3157",
+          "baselineGitSha": "ea25c76b40e5d007f310a8cff03ffe990a2d3157",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/portraits-phg-2019.json",
+          "type": "blob",
+          "sourceGitSha": "b6dd0b0da74f2813d4d5c269b52aa591fad4e573",
+          "baselineGitSha": "b6dd0b0da74f2813d4d5c269b52aa591fad4e573",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/reperes-mesures.json",
+          "type": "blob",
+          "sourceGitSha": "0329fa4a532bb22c3b62e8a35bf68a3dc996a601",
+          "baselineGitSha": "0329fa4a532bb22c3b62e8a35bf68a3dc996a601",
+          "same": true
+        },
+        {
+          "path": "production/biomasks-editions/sonde-essayage.jsx",
+          "type": "blob",
+          "sourceGitSha": "96d8107a95f7627e68373f13e4800a49e811a112",
+          "baselineGitSha": "96d8107a95f7627e68373f13e4800a49e811a112",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 236,
+      "path": "art-source",
+      "sourceCommit": "225cdaa8d5677b6c756aa3c98d875b85aaff4e83",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "art-source/the-pit",
+          "type": "tree",
+          "sourceGitSha": "ff19654c417a687d2cd7da03069df0c7891b9e1d",
+          "baselineGitSha": "ff19654c417a687d2cd7da03069df0c7891b9e1d",
+          "same": true
+        },
+        {
+          "path": "art-source/v200",
+          "type": "tree",
+          "sourceGitSha": "3fecb186c85cba96528cc8bcc077b8ebc81dad4b",
+          "baselineGitSha": "3fecb186c85cba96528cc8bcc077b8ebc81dad4b",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 236,
+      "path": "public/game/last-looks",
+      "sourceCommit": "225cdaa8d5677b6c756aa3c98d875b85aaff4e83",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "public/game/last-looks/regard-01-1.webp",
+          "type": "blob",
+          "sourceGitSha": "531609a9d69d82481f08a1b8430ab6de605c7b33",
+          "baselineGitSha": "531609a9d69d82481f08a1b8430ab6de605c7b33",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-01-2.webp",
+          "type": "blob",
+          "sourceGitSha": "84ef670f0bffae49cf787db84697947f66d164b2",
+          "baselineGitSha": "84ef670f0bffae49cf787db84697947f66d164b2",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-01-3.webp",
+          "type": "blob",
+          "sourceGitSha": "cfb23d1f4c0614174dae6679eaf5dbe279487538",
+          "baselineGitSha": "cfb23d1f4c0614174dae6679eaf5dbe279487538",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-06-1.webp",
+          "type": "blob",
+          "sourceGitSha": "33c3e2476efb6b5a012d1c0d5c695bf75cb248b4",
+          "baselineGitSha": "33c3e2476efb6b5a012d1c0d5c695bf75cb248b4",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-06-2.webp",
+          "type": "blob",
+          "sourceGitSha": "d6ffafa1e31288de5dc37d6c4106f9f1cfea04ff",
+          "baselineGitSha": "d6ffafa1e31288de5dc37d6c4106f9f1cfea04ff",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-06-3.webp",
+          "type": "blob",
+          "sourceGitSha": "3c6043518f9da1dfa8f3effa1ba2337ab21c6570",
+          "baselineGitSha": "3c6043518f9da1dfa8f3effa1ba2337ab21c6570",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-15-1.webp",
+          "type": "blob",
+          "sourceGitSha": "afb3a1264404f2465373d84be0d6e4353d2cfedf",
+          "baselineGitSha": "afb3a1264404f2465373d84be0d6e4353d2cfedf",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-15-2.webp",
+          "type": "blob",
+          "sourceGitSha": "67ac01316719a2e6fba46a02972a32b35278e5d0",
+          "baselineGitSha": "67ac01316719a2e6fba46a02972a32b35278e5d0",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-15-3.webp",
+          "type": "blob",
+          "sourceGitSha": "e18002cfdff4597870d32c11caf717be45342a7b",
+          "baselineGitSha": "e18002cfdff4597870d32c11caf717be45342a7b",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-23-1.webp",
+          "type": "blob",
+          "sourceGitSha": "deaca9e5febf1642c10439de0f1d9d9b5d35b981",
+          "baselineGitSha": "deaca9e5febf1642c10439de0f1d9d9b5d35b981",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-23-2.webp",
+          "type": "blob",
+          "sourceGitSha": "e296a9a159179547eeaf0ff83f2e88b03d238f0d",
+          "baselineGitSha": "e296a9a159179547eeaf0ff83f2e88b03d238f0d",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-23-3.webp",
+          "type": "blob",
+          "sourceGitSha": "5b412633e5d41d6e7cd815dc013f37a2ac91bc74",
+          "baselineGitSha": "5b412633e5d41d6e7cd815dc013f37a2ac91bc74",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-26-1.webp",
+          "type": "blob",
+          "sourceGitSha": "6bd5ac375f91985ffef669cd93f6f3e12abc6f5a",
+          "baselineGitSha": "6bd5ac375f91985ffef669cd93f6f3e12abc6f5a",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-26-2.webp",
+          "type": "blob",
+          "sourceGitSha": "d265968bd32e7616a5f75fac90f9772c1ebdc7cc",
+          "baselineGitSha": "d265968bd32e7616a5f75fac90f9772c1ebdc7cc",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-26-3.webp",
+          "type": "blob",
+          "sourceGitSha": "ca2c3d0d49e4b74e89981c3bd5890eaf5a61d39a",
+          "baselineGitSha": "ca2c3d0d49e4b74e89981c3bd5890eaf5a61d39a",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-37-1.webp",
+          "type": "blob",
+          "sourceGitSha": "4789c1c39297be98012998d66432b80926b932f8",
+          "baselineGitSha": "4789c1c39297be98012998d66432b80926b932f8",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-37-2.webp",
+          "type": "blob",
+          "sourceGitSha": "9c6813441c34ecce291e613148e31b0398101b61",
+          "baselineGitSha": "9c6813441c34ecce291e613148e31b0398101b61",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/regard-37-3.webp",
+          "type": "blob",
+          "sourceGitSha": "6505c82a0aaef6f465a8e44927fbe8e48485bde6",
+          "baselineGitSha": "6505c82a0aaef6f465a8e44927fbe8e48485bde6",
+          "same": true
+        },
+        {
+          "path": "public/game/last-looks/sons",
+          "type": "tree",
+          "sourceGitSha": "efc2442743e1e8a6ad34528e2a47cc897a374971",
+          "baselineGitSha": "efc2442743e1e8a6ad34528e2a47cc897a374971",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 234,
+      "path": "art-source/v200/portraits",
+      "sourceCommit": "e1608beeeb25d383ba127603e00d5b0b8a92834e",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "art-source/v200/portraits/README.md",
+          "type": "blob",
+          "sourceGitSha": "2f96f02d59051e4ed72d08d70d3a1eebb769317a",
+          "baselineGitSha": "fa894bcb4f30b31846a446d7fe6ee4939e81cf97",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/arena-steward.png",
+          "type": "blob",
+          "sourceGitSha": "2c65613cea8c82cee6072cabb3875d7631dd9dcc",
+          "baselineGitSha": "a9f060195dec92ca8c691ca7b21e5a1d5c596e42",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/clan-healer.png",
+          "type": "blob",
+          "sourceGitSha": "fe97a8787897d106dd317e80bdf736d8ab846f85",
+          "baselineGitSha": "0d18c905f01ca5235b6dd03c5930415512217f0f",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/crew-ash-scar.png",
+          "type": "blob",
+          "sourceGitSha": "ef41b016d84b935fadb5f50d103f42784e92432d",
+          "baselineGitSha": "32664eba513220e6fdf3e1fe57343a22b04742f0",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/crew-black-suture.png",
+          "type": "blob",
+          "sourceGitSha": "3476e93b06d31a662646a9dcf7c379e2a216f76e",
+          "baselineGitSha": "c55bdda9ab668b9088ef8094618f6f6a01342168",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/crew-cold-trace.png",
+          "type": "blob",
+          "sourceGitSha": "531de31f17c7a0af1afee21d899f95343d8910b6",
+          "baselineGitSha": "531de31f17c7a0af1afee21d899f95343d8910b6",
+          "same": true
+        },
+        {
+          "path": "art-source/v200/portraits/crew-iron-claw.png",
+          "type": "blob",
+          "sourceGitSha": "2683fd9999ec63b5e4f5f48630c88efc5511aa0c",
+          "baselineGitSha": "7391ff9fd6199d1158ad1d8be073cfdd54cca1bc",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/crew-star-watch.png",
+          "type": "blob",
+          "sourceGitSha": "8d1591e020c4372f9c6c37c267331ea1066585d1",
+          "baselineGitSha": "3935c09a17878db84fcbfe3c8b26685a5b758f80",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/crew-threshold-guard.png",
+          "type": "blob",
+          "sourceGitSha": "d1304566cc63dde42a7136895891250df7716df7",
+          "baselineGitSha": "9fe2985434af9e153971a151ba669716acf73cad",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/dock-officer.png",
+          "type": "blob",
+          "sourceGitSha": "0cd1706019736d5705028c52c4a1ac0a61881bf9",
+          "baselineGitSha": "d991dcd0ab104b285e2b7fcde5be88951e067a17",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/enforcer-captain.png",
+          "type": "blob",
+          "sourceGitSha": "4b77bc7cdf9d6ef6fc0e133a24ff41a382ad60e0",
+          "baselineGitSha": "4b77bc7cdf9d6ef6fc0e133a24ff41a382ad60e0",
+          "same": true
+        },
+        {
+          "path": "art-source/v200/portraits/forge-artisan.png",
+          "type": "blob",
+          "sourceGitSha": "386738830b537d05bcff83d88468623f350b7700",
+          "baselineGitSha": "386738830b537d05bcff83d88468623f350b7700",
+          "same": true
+        },
+        {
+          "path": "art-source/v200/portraits/hunt-king.png",
+          "type": "blob",
+          "sourceGitSha": "dff83e9ff913c22fe63222d7c3865e6105e5a3c9",
+          "baselineGitSha": "894946cfb6bb64ac4a1f98402198bb2afbdf715e",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/market-artisan.png",
+          "type": "blob",
+          "sourceGitSha": "8da4bce6bc5a16c62cbc355f431ca241b5d7ac03",
+          "baselineGitSha": "8da4bce6bc5a16c62cbc355f431ca241b5d7ac03",
+          "same": true
+        },
+        {
+          "path": "art-source/v200/portraits/memory-keeper.png",
+          "type": "blob",
+          "sourceGitSha": "098f63b082cbbd1b9bf3a897471274b089bd9568",
+          "baselineGitSha": "098f63b082cbbd1b9bf3a897471274b089bd9568",
+          "same": true
+        },
+        {
+          "path": "art-source/v200/portraits/rite-keeper.png",
+          "type": "blob",
+          "sourceGitSha": "77222e305cfb0b706e40c29cc3393b95b455c4c7",
+          "baselineGitSha": "2bee612f09bfbfc2f86cde19cd6b4d242c1771f3",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/terrace-instructor.png",
+          "type": "blob",
+          "sourceGitSha": "2b4a390b3ecf2904525739ce963038d46d08e161",
+          "baselineGitSha": "07826b809299d70a5ef6f27c29bc6900bbc85c96",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/trophy-herald.png",
+          "type": "blob",
+          "sourceGitSha": "3fb7390e28fad74468f2b4daf68e4007031e1dce",
+          "baselineGitSha": "4d7204b3368da922a16aac50614101a128d6ebc2",
+          "same": false
+        },
+        {
+          "path": "art-source/v200/portraits/undercity-witness.png",
+          "type": "blob",
+          "sourceGitSha": "0c11ea8fd08af30ede8e0ed22585c13757d24560",
+          "baselineGitSha": "8bda9dc3b123189d78701731b796b927ca3c628d",
+          "same": false
+        }
+      ]
+    },
+    {
+      "pr": 236,
+      "path": "content/the-pit/les-masques-brises",
+      "sourceCommit": "225cdaa8d5677b6c756aa3c98d875b85aaff4e83",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "content/the-pit/les-masques-brises/art-index.v1.json",
+          "type": "blob",
+          "sourceGitSha": "f04381ceab2ee4f244d7ddc3e638fc1c2a90558f",
+          "baselineGitSha": "f04381ceab2ee4f244d7ddc3e638fc1c2a90558f",
+          "same": true
+        },
+        {
+          "path": "content/the-pit/les-masques-brises/extension.v1.json",
+          "type": "blob",
+          "sourceGitSha": "70fd21041f9eb40b94a99606a4ec65f3eb1d9d6b",
+          "baselineGitSha": "70fd21041f9eb40b94a99606a4ec65f3eb1d9d6b",
+          "same": true
+        },
+        {
+          "path": "content/the-pit/les-masques-brises/poses.v209.json",
+          "type": "blob",
+          "sourceGitSha": "67bb85fde48a8753b24f52d2b6470472a2a27140",
+          "baselineGitSha": "67bb85fde48a8753b24f52d2b6470472a2a27140",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 236,
+      "path": "public/game/review/the-pit/les-masques-brises-v1",
+      "sourceCommit": "225cdaa8d5677b6c756aa3c98d875b85aaff4e83",
+      "comparison": "Git blob or subtree SHA1",
+      "items": [
+        {
+          "path": "public/game/review/the-pit/les-masques-brises-v1/animations",
+          "type": "tree",
+          "sourceGitSha": "c70cd5aa3481c1d123b7acea8d557cf72a3adbf9",
+          "baselineGitSha": "c70cd5aa3481c1d123b7acea8d557cf72a3adbf9",
+          "same": true,
+          "baselineFileCount": 99
+        },
+        {
+          "path": "public/game/review/the-pit/les-masques-brises-v1/bosses",
+          "type": "tree",
+          "sourceGitSha": "29ebbacc542f64d848f81b74c96edad54326a5ba",
+          "baselineGitSha": "29ebbacc542f64d848f81b74c96edad54326a5ba",
+          "same": true,
+          "baselineFileCount": 1
+        },
+        {
+          "path": "public/game/review/the-pit/les-masques-brises-v1/enemies",
+          "type": "tree",
+          "sourceGitSha": "b99395365899a543f40f168523b8c26f1471d665",
+          "baselineGitSha": "b99395365899a543f40f168523b8c26f1471d665",
+          "same": true,
+          "baselineFileCount": 1
+        },
+        {
+          "path": "public/game/review/the-pit/les-masques-brises-v1/fighters",
+          "type": "tree",
+          "sourceGitSha": "42e5266d79e3e569e6944d4fac2e255ffbcef5db",
+          "baselineGitSha": "42e5266d79e3e569e6944d4fac2e255ffbcef5db",
+          "same": true,
+          "baselineFileCount": 11
+        },
+        {
+          "path": "public/game/review/the-pit/les-masques-brises-v1/stages",
+          "type": "tree",
+          "sourceGitSha": "e60097cc3fea5f374d1bd055287cba5a48ec4246",
+          "baselineGitSha": "e60097cc3fea5f374d1bd055287cba5a48ec4246",
+          "same": true,
+          "baselineFileCount": 5
+        }
+      ]
+    },
+    {
+      "pr": 241,
+      "path": "V214 registration manifests and readers",
+      "sourceCommit": "73c69450c22c2504977c3a2aba8541ce692f238f",
+      "comparison": "Git blob SHA1",
+      "items": [
+        {
+          "path": "app/game/data/fieldBiomaskCellsV214.json",
+          "type": "blob",
+          "sourceGitSha": "9299f27a31e7e157aaa521024087af9e03996c80",
+          "baselineGitSha": "9299f27a31e7e157aaa521024087af9e03996c80",
+          "same": true
+        },
+        {
+          "path": "app/game/data/trainingHandAnchorsV214.json",
+          "type": "blob",
+          "sourceGitSha": "ee1a41d5199baf55bf323dad9d2ab17360630856",
+          "baselineGitSha": "ee1a41d5199baf55bf323dad9d2ab17360630856",
+          "same": true
+        },
+        {
+          "path": "app/game/systems/trainingCityArtV214.ts",
+          "type": "blob",
+          "sourceGitSha": "986c4cfda90772d98909d59aed392bb23a4a57ad",
+          "baselineGitSha": "986c4cfda90772d98909d59aed392bb23a4a57ad",
+          "same": true
+        },
+        {
+          "path": "app/game/trainingActorArtV214.ts",
+          "type": "blob",
+          "sourceGitSha": "3413945ec945547ec8603adc92d0f793131baef5",
+          "baselineGitSha": "3413945ec945547ec8603adc92d0f793131baef5",
+          "same": true
+        },
+        {
+          "path": "app/game/trainingArchetypesV214.ts",
+          "type": "blob",
+          "sourceGitSha": "3a3b40be73a64373b411ff73f32cbcc4e1acd37e",
+          "baselineGitSha": "3a3b40be73a64373b411ff73f32cbcc4e1acd37e",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 234,
+      "path": "Public biomasks, cinematics and arrivals",
+      "sourceCommit": "e1608beeeb25d383ba127603e00d5b0b8a92834e",
+      "comparison": "Git subtree SHA1",
+      "items": [
+        {
+          "path": "public/game/biomasks-20261113",
+          "type": "tree",
+          "sourceGitSha": "4d7b56bc75be2156a900919852885daaa386bb25",
+          "baselineGitSha": "4d7b56bc75be2156a900919852885daaa386bb25",
+          "same": true
+        },
+        {
+          "path": "public/game/biomasks-dual-20261113",
+          "type": "tree",
+          "sourceGitSha": "cd90c7a2217839a0fae34ebf062269890a49ab91",
+          "baselineGitSha": "cd90c7a2217839a0fae34ebf062269890a49ab91",
+          "same": true
+        },
+        {
+          "path": "public/game/biomasks-expansion-20261113",
+          "type": "tree",
+          "sourceGitSha": "f23c4a6d140e6916cead0ca043bc24794bac7833",
+          "baselineGitSha": "f23c4a6d140e6916cead0ca043bc24794bac7833",
+          "same": true
+        },
+        {
+          "path": "public/game/biomasks-lots40-20261113",
+          "type": "tree",
+          "sourceGitSha": "c1c19aef41f92afa4bf8d07e162043d3fa3e26c3",
+          "baselineGitSha": "c1c19aef41f92afa4bf8d07e162043d3fa3e26c3",
+          "same": true
+        },
+        {
+          "path": "public/game/biomasks-neutral-20261113",
+          "type": "tree",
+          "sourceGitSha": "08eecf8826678de439f24ecdb53cdd1c4789fcfb",
+          "baselineGitSha": "08eecf8826678de439f24ecdb53cdd1c4789fcfb",
+          "same": true
+        },
+        {
+          "path": "public/game/biomasks-primary-20261113",
+          "type": "tree",
+          "sourceGitSha": "d16122f00ac3b1ce57186ee197ce3da9d1a2de01",
+          "baselineGitSha": "d16122f00ac3b1ce57186ee197ce3da9d1a2de01",
+          "same": true
+        },
+        {
+          "path": "public/game/cinematics",
+          "type": "tree",
+          "sourceGitSha": "ae1e424bf11122d73c95392ec73f9630b665376f",
+          "baselineGitSha": "ae1e424bf11122d73c95392ec73f9630b665376f",
+          "same": true
+        },
+        {
+          "path": "public/game/planet-arrival",
+          "type": "tree",
+          "sourceGitSha": "220f1c0e27931696d17c9ef827c9c4a4c442716e",
+          "baselineGitSha": "220f1c0e27931696d17c9ef827c9c4a4c442716e",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 234,
+      "path": "public/game/interface",
+      "sourceCommit": "e1608beeeb25d383ba127603e00d5b0b8a92834e",
+      "comparison": "Git subtree SHA1",
+      "items": [
+        {
+          "path": "public/game/interface/companions",
+          "type": "tree",
+          "sourceGitSha": "91290542f0a1014c5d0fcce549831841aa194e9d",
+          "baselineGitSha": "91290542f0a1014c5d0fcce549831841aa194e9d",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/distinctions",
+          "type": "tree",
+          "sourceGitSha": "38bb82e50d4592304884e17058a0f5d9c8ef249f",
+          "baselineGitSha": "38bb82e50d4592304884e17058a0f5d9c8ef249f",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/gestes",
+          "type": "tree",
+          "sourceGitSha": "fb3c8798951eb6e6047766fda38d5da51e7c53e0",
+          "baselineGitSha": "fb3c8798951eb6e6047766fda38d5da51e7c53e0",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/korthas",
+          "type": "tree",
+          "sourceGitSha": "3235c38f8a1592934834b185174bbd1f553bc121",
+          "baselineGitSha": "3235c38f8a1592934834b185174bbd1f553bc121",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/patient-argos",
+          "type": "tree",
+          "sourceGitSha": "619442c816fe4215084047acc06475a038f8562f",
+          "baselineGitSha": "619442c816fe4215084047acc06475a038f8562f",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/postes",
+          "type": "tree",
+          "sourceGitSha": "2dc1e0224a659203c7c0b746118e1f4f2aa0a4b7",
+          "baselineGitSha": "2dc1e0224a659203c7c0b746118e1f4f2aa0a4b7",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/stations",
+          "type": "tree",
+          "sourceGitSha": "145935f296dcbd267236f4a33373e938087f1956",
+          "baselineGitSha": "145935f296dcbd267236f4a33373e938087f1956",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/triade",
+          "type": "tree",
+          "sourceGitSha": "aa5f12f9aff7608509c4f044022d9b8177813395",
+          "baselineGitSha": "aa5f12f9aff7608509c4f044022d9b8177813395",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/v200",
+          "type": "tree",
+          "sourceGitSha": "6c84d82f9f91bf0a3a5a1d87ee9969270dfda8d4",
+          "baselineGitSha": "6c84d82f9f91bf0a3a5a1d87ee9969270dfda8d4",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/v208",
+          "type": "tree",
+          "sourceGitSha": "737fa7ee9d902ca49321bd4a6f71cfec614f3b1b",
+          "baselineGitSha": "737fa7ee9d902ca49321bd4a6f71cfec614f3b1b",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/v209",
+          "type": "tree",
+          "sourceGitSha": "bec5ce13ca8cc7eb93e6c6f94841fe1f85033c59",
+          "baselineGitSha": "bec5ce13ca8cc7eb93e6c6f94841fe1f85033c59",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/v210",
+          "type": "tree",
+          "sourceGitSha": "c2bc0e92c714c3908ef8a24184ed5fe94008975e",
+          "baselineGitSha": "c2bc0e92c714c3908ef8a24184ed5fe94008975e",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/v211",
+          "type": "tree",
+          "sourceGitSha": "2263f218eeeebf1096313f35ace3063258d51ba5",
+          "baselineGitSha": "2263f218eeeebf1096313f35ace3063258d51ba5",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/v212",
+          "type": "tree",
+          "sourceGitSha": "4e2dc3f886f0774bce6354655a2555725c62204d",
+          "baselineGitSha": "4e2dc3f886f0774bce6354655a2555725c62204d",
+          "same": true
+        },
+        {
+          "path": "public/game/interface/v213",
+          "type": "tree",
+          "sourceGitSha": "8c9870b1b0765abddd19fd99eaa44c1fd0838c48",
+          "baselineGitSha": "8c9870b1b0765abddd19fd99eaa44c1fd0838c48",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 231,
+      "path": "Morphology source inventories and profile modules",
+      "sourceCommit": "db57a39cba170f93191010b58d46f3d5a69d9841",
+      "comparison": "Git blob SHA1",
+      "items": [
+        {
+          "path": "app/game/hunterMorphologyProfilesV185.ts",
+          "type": "blob",
+          "sourceGitSha": "eede9b4316ad0f77e6aa52613d854b79fb461a5f",
+          "baselineGitSha": "eede9b4316ad0f77e6aa52613d854b79fb461a5f",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterMorphologyProfilesV186.ts",
+          "type": "blob",
+          "sourceGitSha": "5062e2c0c3a6f810fe1deca04aff56d6f3703649",
+          "baselineGitSha": "5062e2c0c3a6f810fe1deca04aff56d6f3703649",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterOfficialAdditionsV182.ts",
+          "type": "blob",
+          "sourceGitSha": "1c3b05a3ad4c085921caf1949b287b0efa9070db",
+          "baselineGitSha": "1c3b05a3ad4c085921caf1949b287b0efa9070db",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterOfficialAdditionsV183.ts",
+          "type": "blob",
+          "sourceGitSha": "161dad85b7c8e5ca4d85dd99697bb89a455aa8b4",
+          "baselineGitSha": "161dad85b7c8e5ca4d85dd99697bb89a455aa8b4",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterOfficialAdditionsV184.ts",
+          "type": "blob",
+          "sourceGitSha": "4d73a3348b98502a9761e08654cc8fc070120747",
+          "baselineGitSha": "4d73a3348b98502a9761e08654cc8fc070120747",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterOfficialAdditionsV185.ts",
+          "type": "blob",
+          "sourceGitSha": "40c4757b7ca21b08eac1ca337d9890e9569035d4",
+          "baselineGitSha": "40c4757b7ca21b08eac1ca337d9890e9569035d4",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterOfficialAdditionsV186.ts",
+          "type": "blob",
+          "sourceGitSha": "ef3085fe8c1f1bcb79f013c294b848d22bd683d7",
+          "baselineGitSha": "ef3085fe8c1f1bcb79f013c294b848d22bd683d7",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterOfficialAssembliesV183.ts",
+          "type": "blob",
+          "sourceGitSha": "522f24a1914c930a6cecaf4e0893265b9b4dd050",
+          "baselineGitSha": "522f24a1914c930a6cecaf4e0893265b9b4dd050",
+          "same": true
+        },
+        {
+          "path": "app/game/hunterOfficialAssembliesV184.ts",
+          "type": "blob",
+          "sourceGitSha": "3acbd958285b1ebc84fa42666d7d620e6ffd8c4c",
+          "baselineGitSha": "3acbd958285b1ebc84fa42666d7d620e6ffd8c4c",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v180-art-backlog.csv",
+          "type": "blob",
+          "sourceGitSha": "585131915495c59da47a0e856915a4e53f4b98db",
+          "baselineGitSha": "585131915495c59da47a0e856915a4e53f4b98db",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v181-source-inventory.csv",
+          "type": "blob",
+          "sourceGitSha": "c3e23ff7e1fcc9c386cbc32d1e68450502158c8d",
+          "baselineGitSha": "c3e23ff7e1fcc9c386cbc32d1e68450502158c8d",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v182-new-variants.csv",
+          "type": "blob",
+          "sourceGitSha": "ef108ae2603d4bb17ccbbf875ade381c1144ec37",
+          "baselineGitSha": "ef108ae2603d4bb17ccbbf875ade381c1144ec37",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v183-new-variants.csv",
+          "type": "blob",
+          "sourceGitSha": "4ce44cd9bee3c7863e206604dfce7a20ab3a6419",
+          "baselineGitSha": "4ce44cd9bee3c7863e206604dfce7a20ab3a6419",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v184-confirmed-gaps.csv",
+          "type": "blob",
+          "sourceGitSha": "bb68d6cd07eec666fae05fc8e3c0a0eef042155e",
+          "baselineGitSha": "bb68d6cd07eec666fae05fc8e3c0a0eef042155e",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v185-art-angle-backlog.csv",
+          "type": "blob",
+          "sourceGitSha": "3a6e2408e9e29667e18647947005d38c4fa51ebc",
+          "baselineGitSha": "3a6e2408e9e29667e18647947005d38c4fa51ebc",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v185-morphology-parts.csv",
+          "type": "blob",
+          "sourceGitSha": "43bb413911eb3764f4ebe58100b63ffed9af29c2",
+          "baselineGitSha": "43bb413911eb3764f4ebe58100b63ffed9af29c2",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v185-morphology-profiles.csv",
+          "type": "blob",
+          "sourceGitSha": "d7bef9625163fe28a4a934c0aa8a47d385dd58e3",
+          "baselineGitSha": "d7bef9625163fe28a4a934c0aa8a47d385dd58e3",
+          "same": true
+        },
+        {
+          "path": "docs/customisation-yautja-v186-new-parts.csv",
+          "type": "blob",
+          "sourceGitSha": "58f537aa769d1591b924effaedb3eca32f6dc527",
+          "baselineGitSha": "58f537aa769d1591b924effaedb3eca32f6dc527",
+          "same": true
+        }
+      ]
+    },
+    {
+      "pr": 243,
+      "path": "Historical envelopes and installed Badlands player",
+      "sourceCommit": "97a8b0df6765f66cebbe4e373e31d9c77b1baaef",
+      "comparison": "Git blob SHA1",
+      "items": [
+        {
+          "path": "dlc/predator-badlands/historical/chat-delivery/.gitattributes",
+          "type": "blob",
+          "sourceGitSha": "b8818d643c8354f6052bc6417b2fa1d1ccc4fb5c",
+          "baselineGitSha": null,
+          "same": false
+        },
+        {
+          "path": "dlc/predator-badlands/historical/chat-delivery/BADLANDS_PR121_FICHIERS_MANQUANTS.patch",
+          "type": "blob",
+          "sourceGitSha": "df3fb839827f9418c3f92b988ac5e0ef36e8f558",
+          "baselineGitSha": null,
+          "same": false
+        },
+        {
+          "path": "dlc/predator-badlands/historical/chat-delivery/BADLANDS_PR121_IMPORT_COMPLET_28_FICHIERS.patch",
+          "type": "blob",
+          "sourceGitSha": "68ad52b60eca24258b1772bcd8ec5a9820747d6a",
+          "baselineGitSha": null,
+          "same": false
+        },
+        {
+          "path": "dlc/predator-badlands/historical/chat-delivery/BADLANDS_PR121_V02_RECONSTRUITE_COMPLET.zip",
+          "type": "blob",
+          "sourceGitSha": "7eaad84064c5ce6d4842c1d97c09344e102ac943",
+          "baselineGitSha": null,
+          "same": false
+        },
+        {
+          "path": "dlc/predator-badlands/historical/chat-delivery/INVENTAIRE.json",
+          "type": "blob",
+          "sourceGitSha": "97031ebc7deeed028008661195576a786c3b59ba",
+          "baselineGitSha": null,
+          "same": false
+        },
+        {
+          "path": "public/game/dlc/predator-badlands/index.html",
+          "type": "blob",
+          "sourceGitSha": "7a02ea2e27efcd9442887d801082eef17d81cd1c",
+          "baselineGitSha": "7a02ea2e27efcd9442887d801082eef17d81cd1c",
+          "same": true
+        }
+      ]
+    }
+  ],
+  "catalogues": [
+    {
+      "pr": 234,
+      "path": "app/game/data/biomaskEditions.json",
+      "sourceCommit": "e1608beeeb25d383ba127603e00d5b0b8a92834e",
+      "comparison": "Complete parsed JSON; array order retained, object keys sorted for digest; UTF-8 compact encoding",
+      "sourceCount": 315,
+      "baselineCount": 315,
+      "same": true,
+      "sourceSemanticSha256": "d43e36c5757bc3330e41543300050dd4b4d193b15ab5853d2d07137e6a135172",
+      "baselineSemanticSha256": "16dbf5de5fb09dc72ba44bfc20315d33385c8474bc6288f610c3ad52ee301248",
+      "baselineGitBlob": "ea872545443a44b998d25c609bd8afe530331e05"
+    },
+    {
+      "pr": 236,
+      "path": "app/game/data/lastLooksOriginal.json",
+      "sourceCommit": "225cdaa8d5677b6c756aa3c98d875b85aaff4e83",
+      "comparison": "Complete parsed JSON; array order retained, object keys sorted for digest; UTF-8 compact encoding",
+      "sourceCount": 9,
+      "baselineCount": 9,
+      "same": true,
+      "sourceSemanticSha256": "a900de13d0af61add867255c97bdad1d2d22951e0443fa8465943745a970cda4",
+      "baselineSemanticSha256": "a900de13d0af61add867255c97bdad1d2d22951e0443fa8465943745a970cda4",
+      "baselineGitBlob": "719cac0b0bab48bdd28aede3315f77e9e6f70bdd"
+    },
+    {
+      "pr": 236,
+      "path": "app/game/data/lastLooks.json",
+      "sourceCommit": "225cdaa8d5677b6c756aa3c98d875b85aaff4e83",
+      "comparison": "Complete parsed JSON; array order retained, object keys sorted for digest; UTF-8 compact encoding",
+      "sourceCount": 40,
+      "baselineCount": 40,
+      "same": true,
+      "sourceSemanticSha256": "511fe7e048f35dfd5a795eb6950371d7db545b21641a49cdf702925d1ed01607",
+      "baselineSemanticSha256": "511fe7e048f35dfd5a795eb6950371d7db545b21641a49cdf702925d1ed01607",
+      "baselineGitBlob": "cdc2e66257a027a3362f87101db6b685c7cd4507"
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "KOK/P2 archives",
+      "decision": "Keep extracted selected releases and existing older art overlays; archive envelope absence does not prove a missing runtime file.",
+      "evidence": "film-members.json"
+    },
+    {
+      "subject": "Prey README",
+      "decision": "Documentation differs; all listed runnable and art subtrees are identical."
+    },
+    {
+      "subject": "Badlands historical/chat-delivery",
+      "decision": "Two patches, one ZIP and its inventory/attributes are absent; installed source subtrees and player are identical."
+    },
+    {
+      "subject": "PR234 V200 portraits",
+      "decision": "Five native PNGs are identical; thirteen source PNGs are replaced by later baseline portraits. Preserve the baseline revisions.",
+      "baselineProvenance": "art-source/v200/portraits/README.md",
+      "baselineReadmeBlob": "fa894bcb4f30b31846a446d7fe6ee4939e81cf97",
+      "baselineLaterSourceMatchesPr236": true
+    },
+    {
+      "subject": "PR231 planned art",
+      "decision": "Producer explicitly labels 357 missing dedicated sprites and 260 four-view tasks as unproduced. No new image file is listed among the 68 PR changes; matching inventories do not establish produced sprites.",
+      "changedFilesInspected": 68,
+      "imageChangesInThoseFiles": []
+    },
+    {
+      "subject": "PR236 expanded PIT catalogue",
+      "decision": "Out of scope. Its 203 direct public children differ from the selected 18-pack baseline. This receipt does not certify or recommend importing that broader catalogue.",
+      "sourceRootTree": "1846f6307545b952f7c8860d94ca35d39773df00",
+      "baselineRootTree": "901724e443c309af7647446e9b5c34c87630e62d"
+    }
+  ],
+  "limits": [
+    "No archive redownload or extraction in this audit.",
+    "No fresh runtime test, visual fidelity or gameplay certification.",
+    "Do not infer that every older version is obsolete.",
+    "This snapshot excludes later Harrigan generation and reader changes in the current continuation."
+  ]
+}

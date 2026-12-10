@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-08T11:42:33.205Z",
+  "finishedAt": "2026-12-08T11:45:50.283Z",
+  "passed": true,
+  "checkoutCommit": "48e839e2bf0dcbbdd2547cfaeb215d283b197d37",
+  "sourceSha256": {
+    "app/game/ShipBoardingV1.tsx": "bce1165ccf1edab23bf585426e72edaa0b5a5fe42e727cbebb2928ed2b6dcc01",
+    "app/game/HuntCanvas.tsx": "1a19c66300de4e93dda32ce721e319b55d1494fa38c19482df2dcb9c9988a2fb",
+    "app/game/ShipBoardingNativeHudV13.tsx": "40badef4e43d42e3bf665dec3a9095cc0d6ec0b6706236a12c6f83ece07d3948",
+    "app/game/ShipBoardingV1.module.css": "3d78f2acbe0c3e92085e9e497aa88af3afda16689cd432c0d0d4e3e5639a2abe",
+    "app/game/systems/shipBoardingNativeSessionV13.ts": "a704d27e8a24b3874cae7e8be4c33269922057bd9470835073203d3318d8fbd3",
+    "app/game/systems/shipBoardingNativeSystemsV13.ts": "c21b8ac81f6835c8fa6737d15dc28b7fe1c08d2788c646a2d3c9115258056115",
+    "app/game/systems/shipBoardingNativeResumeV13.ts": "76ece0e891a4e9704f6821afaa98b3fdfa5c43f695771db2b8ceac51c5d40924",
+    "app/game/systems/shipBoardingResumeV4.ts": "5941bb4e41c0c1894ee6c494ba45133dd9a66d439d7781f8c3edc600b464d418",
+    "app/game/systems/shipBoardingResumeShapeV13.ts": "165e25eb3843bfa2854acde8109fa0c62bc505a465cb2de28f7b069a5bf1537a",
+    "app/game/systems/shipBoardingResolutionV2.ts": "c7f0784c2c77b9b1b75cd8d397944e06932cb3a76ab2fcc664354102bcc0fb9a",
+    "scripts/fixtures/ship-boarding-v13.tsx": "010826f02b642048726f762d4bfe18275da213b7db4c753642416a49120b21b1",
+    "scripts/qa-ship-boarding-v13.mjs": "3b8d2d1e9812a9d34c1ce3718682bc01be2098ddc9e10327bcff8b1b998354e8"
+  },
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "components": [
+    "ShipBoardingV1",
+    "HuntCanvas",
+    "ShipBoardingNativeHudV13"
+  ],
+  "results": [
+    {
+      "test": "same Canvas/state, live actors, ship-only pause with Wristcomp, physical arm/disarm, rescue, airborne hatch refusal and manual departure",
+      "status": "passed",
+      "fixture": {
+        "seed": 5,
+        "levelId": "ship-boarding-attack-barge-ecorcheuse-5-stealth",
+        "worldWidth": 5900,
+        "captiveId": "barge-ecorcheuse-captive-01",
+        "platforms": 13,
+        "ladders": 4,
+        "contact": {
+          "tripId": "voyage-v159-4",
+          "contactId": "browser-qa-native-barge",
+          "routeId": "route-oseris-cinder",
+          "atLeg": 2,
+          "shipClassId": "barge-ecorcheuse",
+          "seed": 5
+        }
+      },
+      "initialElapsed": 0.8666666666666677,
+      "liveElapsed": 1.1166666666666676,
+      "armedHoldSeconds": 2.2,
+      "disarmHoldSeconds": 5.5,
+      "finalOutcome": "extracted",
+      "clonedParentProps": 14,
+      "planetaryMapsInBoardingPause": false,
+      "wristcompPreserved": true
+    },
+    {
+      "test": "crew pickup preserves the actual wounded body and prevents a second passenger",
+      "status": "passed"
+    },
+    {
+      "test": "captive pickup preserves the actual wounded body and prevents a second passenger",
+      "status": "passed"
+    },
+    {
+      "test": "refused checkpoint freezes, retry retains explicit pause, native archive reloads enemies/shots; terminal receipt retries identically without replay",
+      "status": "passed",
+      "savedElapsed": 2.083333333333331,
+      "resumedElapsed": 2.4833333333333294,
+      "nativeArchiveVersion": 2,
+      "terminalAttempts": 3,
+      "acceptedTerminalReceipts": 1
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failures": [],
+  "missingAssets": [],
+  "gitBlobAssetsServed": 167,
+  "imageStatus": {
+    "total": 0,
+    "loaded": 0,
+    "missing": []
+  },
+  "screenshots": [
+    "/tmp/yautja-boarding-v13-run9/native-return-paused.png",
+    "/tmp/yautja-boarding-v13-run9/native-reactor-disarmed.png",
+    "/tmp/yautja-boarding-v13-run9/native-hatch-sealed.png",
+    "/tmp/yautja-boarding-v13-run9/native-carry-crew.png",
+    "/tmp/yautja-boarding-v13-run9/native-carry-captive.png",
+    "/tmp/yautja-boarding-v13-run9/native-checkpoint-refused.png",
+    "/tmp/yautja-boarding-v13-run9/native-checkpoint-resumed-paused.png",
+    "/tmp/yautja-boarding-v13-run9/native-terminal-result-refused.png"
+  ],
+  "scope": "Real host, native Canvas and native HUD with production checkpoint capture. Controlled body/objective poses in the unchanged generated ship, actual DOM buttons and keyboard. Parent inventory/loadout/appearance/control bindings cloned after each accepted checkpoint. No completed campaign, GameClient reward transaction, gamepad, touch, final art, audio or performance validation."
+}

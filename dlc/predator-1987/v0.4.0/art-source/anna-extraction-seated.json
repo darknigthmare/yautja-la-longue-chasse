@@ -1,0 +1,44 @@
+{
+  "id": "anna-extraction-seated",
+  "label": "Anna — assise dans l’hélicoptère d’extraction",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one independent complete full-body transparent 2D game sprite of Anna (Elpidia Carrillo) at the END of Predator (1987), seated in the extraction helicopter looking quietly toward Dutch. Reference 1 is the exact film face identity, wet dark hair swept to one side, tired eyes and subdued expression with faint dirt and small abrasions; Reference 2 is the existing full-body late-film game sprite and the detailed painted finish to preserve. Keep the same gray worn tank top, dark olive fatigue trousers, belt and boots. Change her pose into a natural seated pose, torso upright but tired, thighs supported horizontally, knees bent, both feet planted, hands relaxed together over her thighs. Three-quarter front view, body and gaze oriented slightly left toward the other passenger. Preserve her facial likeness and natural proportions; infer lower-body posture conservatively. Show one complete person, hair to boot soles, with a clean fully transparent background and clear margins. No chair, cabin, floor, backpack, weapon, extra figure, text, logo, border, vignette, cast shadow or brown halo. Restrained hand-painted realistic game sprite, soft neutral daylight; no glamour pose.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-639.jpg",
+      "sha256": "0cefaa984dadcff1e53a8128f8db50dfe4307157d02807be4ba107c64807c2d6"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/anna.png",
+      "sha256": "f7f81df946c039e26d4a54fbd8b7d46197f2ea4276757dc3754118ad37154f33"
+    }
+  ],
+  "file": "assets/anna-extraction-seated.png",
+  "generatedSourceBasename": "exec-79bab810-4f2a-4916-9d5b-497ae9581ec7.png",
+  "sha256": "8572b77a119a886c9ca870c77fe0f0a61f5b238e84cb4325a78bf836a5b3bf4c",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 176,
+    "y": 22,
+    "width": 676,
+    "height": 1499
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Le plan 639 documente le visage et l’expression, pas les jambes; la pose assise utilise la tenue tardive du sprite déjà présent.",
+    "Pose fixe; les gestes et l’embarquement restent à dessiner."
+  ]
+}

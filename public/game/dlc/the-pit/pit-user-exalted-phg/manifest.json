@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-exalted-phg",
+  "fighterId": "user-exalted-phg",
+  "title": "Exalted — Overgrowth — rivière des ruines",
+  "stageIds": [
+    "arena-dlc-user-exalted-phg-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2291,
+      "sha256": "e82dc9b92837b12b089fa674dc9c0745b7646c50fa96f6154d28e1e14dffb944"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 25744,
+      "sha256": "ba42e145bd8825d1a0e4e461bf9ce7c17ada17154853fc162fdc7da810db406b"
+    }
+  ],
+  "content": {
+    "id": "pit-user-exalted-phg",
+    "fighterId": "user-exalted-phg",
+    "title": "Exalted — Overgrowth — rivière des ruines",
+    "sourceWork": "Jeux — compléments",
+    "sourceUrls": [
+      "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+      "https://predator.illfonic.com/",
+      "https://store.steampowered.com/dlc/1556200/Predator_Hunting_Grounds/",
+      "https://www.avpcentral.com/exalted-predator",
+      "https://www.avpcentral.com/images/exalted-predator/exalted-predator-mask.webp",
+      "https://www.avpcentral.com/images/exalted-predator/exalted-predator-sword.webp",
+      "https://www.avpcentral.com/images/exalted-predator/exalted-predator-head.webp",
+      "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds__Exalted_Predator/",
+      "https://store.steampowered.com/app/3228980/"
+    ],
+    "continuityNote": "Personnage ou classe Hunting Grounds : décor commun du jeu proposé, aucun lieu exclusif attesté par cette tenue. Sa biographie historique nécessite ses propres références avant création d’une scène.",
+    "intro": "Exalted entre en lice sur le terrain « Overgrowth — rivière des ruines ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-exalted-phg-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-exalted-phg-duel",
+        "slug": "duel",
+        "name": "Overgrowth — rivière des ruines · Exalted",
+        "setting": "Vallée cachée d'Overgrowth : rivière sinueuse, ruines et jungle montagneuse sud-américaine.",
+        "sector": 0,
+        "visualTheme": "Overgrowth — rivière des ruines",
+        "landmarks": [],
+        "canonicalStatus": "Personnage ou classe Hunting Grounds : décor commun du jeu proposé, aucun lieu exclusif attesté par cette tenue. Sa biographie historique nécessite ses propres références avant création d’une scène.",
+        "palette": {
+          "sky": "#2e4236",
+          "ground": "#494b31",
+          "accent": "#c8bd78"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-exalted-phg-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Exalted dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-exalted-phg",
+        "role": "play-fighter",
+        "cosmeticReward": "user-exalted-phg-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-exalted-phg-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-exalted-phg-title-duel",
+        "type": "title",
+        "label": "Exalted · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Overgrowth — rivière des ruines.",
+        "exclusiveToPack": "user-exalted-phg"
+      }
+    ]
+  }
+}

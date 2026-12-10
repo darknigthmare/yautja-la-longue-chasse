@@ -1,0 +1,47 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "waterfall-background",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": false,
+  "prompt": "Use case: stylized-concept. Asset type: one opaque wide 2D game environment background for Predator (1987), the waterfall escape sequence. Images 1 and 2 are exact film location references. Reproduce the broad heavy white-gray waterfall curtain dropping from an irregular, nearly horizontal rock shelf, tall dark wet stone face, green moss and dense jungle canopy along the top; deep desaturated turquoise/gray pool below, foam and natural wet rocks. Image 1 controls the broad frontal composition and recognizable cliff silhouette. Image 2 controls rock material and pool water. Remove every person, no swimmers, no creatures, no active props. Image 3 controls only the detailed hand-painted realistic 2D game rendering, not its character, armor, grid, glows or backdrop. Wide landscape roughly 16:9, one complete frontal lateral stage view, waterfall across middle/upper image and water/stone ledges along the bottom, atmospheric mist but clearly readable terrain. Preserve the film's restrained gray-green palette and cool diffuse daylight. Do not invent a narrow ribbon waterfall, tropical blue lagoon, fantasy ruins, buildings, rope bridges or decorative statues. Fill all edges with environment, opaque background, no border, text, interface, labels, vignette or watermark. New painted reconstruction for lateral gameplay, recognizable to the film reference.",
+  "reference_images": [
+    "predator1-bluray-486.jpg",
+    "predator1-bluray-492.jpg",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify vegetation, water, rock and geography; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-d5188fab-928d-4d54-a687-ab9a5ecbfc23.png",
+  "output": "assets/waterfall-background.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "Perspective reconstructed for lateral 2D gameplay.",
+    "Near-shore ledges extend partly outside the source camera.",
+    "Characters and active props intentionally absent from this static environment layer."
+  ],
+  "file_verification": {
+    "id": "waterfall-background",
+    "pixelSize": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alphaExtrema": null,
+    "visibleBBoxAlphaGt16": [
+      0,
+      0,
+      1672,
+      941
+    ],
+    "sha256": "afe40f471dc986b4b40ae64b5b52fe9de06504df2905397e6b175fd1ef9ad6ad",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": null
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-486.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-492.jpg"
+  ]
+}

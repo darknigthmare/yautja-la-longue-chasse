@@ -1,0 +1,46 @@
+.tool {
+  margin: .8rem 0;
+  padding: .8rem;
+  border: 1px solid #776f57;
+}
+.tool legend { color: #efce93; }
+.tool p { line-height: 1.45; }
+.compare {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: .6rem;
+  background: #111612;
+  padding: .85rem .3rem;
+  border-radius: .25rem;
+}
+.compare figure { margin: 0; display: grid; justify-items: center; gap: .55rem; }
+.compare figcaption { font-size: .85rem; }
+.copper, .clay {
+  width: 5.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px #eed8a680, inset .1rem .1rem .4rem #0007;
+}
+.copper {
+  background: linear-gradient(125deg, #7d4c37, #bd8f63 42%, #886043 75%, #573726);
+  border-radius: 18% 16% 14% 16%;
+}
+.clay {
+  background: radial-gradient(at 40% 25%, #88776a, #5f5147 75%, #41382f);
+  border-radius: 22% 17% 21% 14%;
+}
+.marks { width: 72%; display: grid; justify-items: center; gap: .42rem; }
+.marks i {
+  display: block;
+  width: 54%;
+  height: .28rem;
+  border-radius: .18rem;
+  background: #402518;
+  box-shadow: 0 1px #e9c195;
+}
+.marks i:last-child { width: 97%; }
+.clay .marks i { background: #bfa38a; box-shadow: 0 2px 2px #302a22; }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tool [role="status"]:empty { display: none; }

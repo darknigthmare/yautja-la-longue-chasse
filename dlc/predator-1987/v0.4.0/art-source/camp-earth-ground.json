@@ -1,0 +1,41 @@
+{
+  "id": "camp-earth-ground",
+  "label": "Sol de terre sèche du camp",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Create ONE native transparent game sprite for a 2D cinematic side-scrolling Predator (1987) scene. Reconstruct only the dry reddish-brown compacted earthen ground visible around the pickup in the supplied actual film frame: dusty soil, sparse small dry leaf fragments, subtle wheel-compressed dirt, tiny pale stones. A very wide shallow horizontal walkable surface strip, shown at low side-view with a narrow visible top plane, roughly 4:1 canvas. Painterly realistic retro game asset, natural film colors, crisp organic texture readable at game scale. Ground occupies a continuous shallow band across the full width with its left and right ends cut straight at matching heights for repetition. Transparent sky above and transparent below the soil band, not a floating island, no pedestal, no cliff. No vehicle, pump, humans, vegetation clusters, additional props, text, frame or drop shadow. This is one modular ground surface, NOT a landscape or reference screenshot. Preserve the observed material; do not invent structures.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg",
+      "sha256": "f5396ad95cb74b84b256a05c7c9ce09ad1a85ae3b7db6348b11e974ff09b8c42"
+    }
+  ],
+  "file": "assets/camp-earth-ground.png",
+  "generatedSourceBasename": "exec-3becfe88-58d4-4abd-86b4-a00e40b9ff5c.png",
+  "sha256": "17f43211027ba9dba37368675447bc7116cc4ab23c21fab677bb296e31c61c0a",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 3,
+    "y": 475,
+    "width": 2164,
+    "height": 116
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+    "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+  ],
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

@@ -1,0 +1,12 @@
+✔ V8 declares eight distinct planets and mission ecology pools (1.609166ms)
+✔ each planet contains exactly 24 endemic and six common enemies (1.794957ms)
+✔ common enemies share one identity and one sprite across all planets (0.230798ms)
+✔ the global ecology registry exposes 198 production-ready unique species (0.850332ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 244.602895

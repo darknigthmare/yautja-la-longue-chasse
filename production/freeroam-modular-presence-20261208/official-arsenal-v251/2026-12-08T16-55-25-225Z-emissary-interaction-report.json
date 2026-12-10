@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "results": [
+    "Emissary #2 is an explicit cosmetic choice with draft/cancel/save/reload, without silently equipping rifle",
+    "normal arsenal equip uses the exact #2 image in both aim directions; old #1 selection, cancel and saved reload remain intact"
+  ],
+  "startedAt": "2026-12-08T16:55:25.225Z",
+  "mode": "emissary-only",
+  "lastStage": "completed",
+  "errors": [],
+  "missingLocalAssets": [],
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "browserProcesses": 1,
+  "launchArgs": [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--no-zygote",
+    "--single-process",
+    "--disable-gpu"
+  ],
+  "isolation": "Only the Emissary selection/equipment/persistence scenarios are run; no forced gallery decoding.",
+  "scope": "Production workshop, archive, actual rig, durable save writer and isolated LOT16 campaign. Fixture grants its own equipment; unlock refusal is verified separately by the V251 unit suite. No full-game or 1:1 art certification."
+}

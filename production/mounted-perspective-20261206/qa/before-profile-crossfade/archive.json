@@ -1,0 +1,22 @@
+{
+  "status": "PRESERVED_BEFORE_PROFILE_CROSSFADE_CORRECTION",
+  "reason": "Final visual review found opacity loss when the two profile versions use independent source-over fades. These test/lint results apply to the component before that correction.",
+  "testCount": 172,
+  "files": {
+    "test-command.json": "a3b62969c8a8f69e8625c11e7aa01ecf3352336ee4f023c296f32d1be92d9ddc",
+    "test-sources-before.json": "2a1cff663166a2a78487b2de1c2d4dce78a0f593b33c775fc568012109c566d9",
+    "test-sources-after.json": "2a1cff663166a2a78487b2de1c2d4dce78a0f593b33c775fc568012109c566d9",
+    "test-hash-scope.json": "72d2bba11a579165c89fe1f70c7270c5ef0fdf8222e56859f5f207d725979dd6",
+    "tests.json": "c7fc51b0dfff4ed78f70528d146ab5de936ed9d2efe487e9f0d523718bc67746",
+    "tests.log": "67a1ed555c5bb449bf2adb1dd0cc4b84a3a87257f6f925781f5bedbdc6f8b8a5",
+    "eslint-command.json": "6f540b080900718f75e3071630e21f48e4b910a056d1f3f0925fefc05c4a48e7",
+    "eslint-files.json": "f219b3082d146bce4ff64eae5e9df8922f2e7c9346cb286db4babb47bcc404a4",
+    "eslint-sources-before.json": "07e8a76af3dd56376b7b627fa95941ce3817922c831f50e401afb954e3cb04dd",
+    "eslint-sources-after.json": "07e8a76af3dd56376b7b627fa95941ce3817922c831f50e401afb954e3cb04dd",
+    "eslint.json": "a9b8ac67fad3517ee6a8b688fea42a6a2cd95c3047e00fcf1c95a464bebd897c",
+    "eslint-results.json": "715ba5e5db91220518ccfbf07580d8bf12e458b7730efcbd2c2a5022008cbf11",
+    "eslint.log": "de09340a900537ded3b2884c95bf576cc1a3adecec298204c2aa57e7c9957908"
+  },
+  "originalCjsLintDiagnostics": "production/mounted-perspective-20261206/qa/intermediate-eslint/",
+  "referenceResolution": "Archived reports retain their original bytes and original path strings. For any command, log or source-hash snapshot listed in this archive manifest, resolve its basename within this archive directory to obtain the preserved version."
+}

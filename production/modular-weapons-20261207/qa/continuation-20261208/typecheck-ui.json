@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "typescript": "5.9.3",
+  "strict": true,
+  "roots": [
+    "node_modules/next/types/global.d.ts",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/ModularWeaponInspector.tsx",
+    "app/game/ProducedArsenalSection.tsx"
+  ],
+  "sourceSha256": {
+    "node_modules/next/types/global.d.ts": "7caf3c4129eb3eadfa1a6033206d56145984ebbd46ada269509bcb64d508b9c1",
+    "app/game/HunterRigPreview.tsx": "3bf1708081b5efc6a4f9990e6145d9ad4349cb40221ddb6b1dbea8dc26f836ad",
+    "app/game/ModularWeaponInspector.tsx": "afaf0d1a63123abc7c6e19f36400a32b0c4ff9fe75a47b9c336dddcac93432c6",
+    "app/game/ProducedArsenalSection.tsx": "fc1d9ed57363f1fb8811d8f7dddc91396fa13f67a43286478c1acde4c81be337"
+  },
+  "changedDuringCheck": [],
+  "files": 788,
+  "diagnostics": [],
+  "scope": "Full pre-emit diagnostics of the three UI roots and their real dependency graph, with Next global types; not the entire repository or a production build."
+}

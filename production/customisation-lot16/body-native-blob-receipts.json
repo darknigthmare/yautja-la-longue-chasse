@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": "Only one immutable native generated PNG Git blob; no tree, commit, ref or pull request update.",
+  "tool": "github_create_blob",
+  "encoding": "base64",
+  "transport": "Original built-in image_gen data URL stored in functions.store; base64 decoded length matches native file size. Local git hash-object and SHA-256 verified before and after the API call.",
+  "blobs": [
+    {
+      "id": "cleopatra",
+      "path": "public/assets/produced-bodies/huntress-balanced-cleopatra-equipped-three-quarter-lot16.png",
+      "bytes": 2330960,
+      "sha": "3c1e0ac9aeed916d912b0b51dbed39a8ebf8ae12",
+      "expectedGitBlobSha": "3c1e0ac9aeed916d912b0b51dbed39a8ebf8ae12",
+      "sha256": "64c7bbad220351996ce518ea8ba09d60ee673fb9bfe298ef1af7334e9134ae09",
+      "verified": true
+    }
+  ],
+  "blobCount": 1,
+  "totalBytes": 2330960,
+  "nativePixelsModified": false,
+  "originalFilesModified": false,
+  "treesCreated": false,
+  "commitsCreated": false,
+  "refsModified": false,
+  "pullRequestsModified": false
+}

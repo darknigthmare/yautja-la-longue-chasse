@@ -1,0 +1,1 @@
+{"entries": 163, "assets": 182, "boundVisuals": 173, "auxiliaryAssets": 9, "checked": true, "verifiedPngFiles": 182, "nativeBytes": 75887988, "generationReviewFiles": 8, "retainedGenerationImagesVerified": 15, "output": "/workspace/scratch/301673352241/yautja/app/game/data/producedArsenal.json"}

@@ -1,0 +1,38 @@
+{
+  "id": "trap-net-torn",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Edit this existing transparent game sprite into one coherent damaged-state replacement of the SAME jungle rope net after the Jungle Hunter has cut his way out. Preserve exactly its rope thickness, woven material, brown-green palette, dry leaves, overall hanging curve, anchors, lighting, detailed hand-painted 2D art direction and the transparent canvas proportions. Change only the central lower third of the net: an irregular large slit cut open, frayed severed strands hanging down on either side, enough opening for a body to escape, no person or body in it. Keep the two upper suspension corners intact. It must remain the same recognisable net, not be redesigned. One independent sprite, not before-and-after panels, no text, no ground, no new backdrop. Preserve true transparency.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/trap-net-torn.png",
+  "generatedSourceBasename": "exec-788d20e7-94c2-49ee-b031-762e7b7fda41.png",
+  "sha256": "71a6790ed20e47f7862becc10a19843bb9a62a8661f97f33dffdb48e3dff51f0",
+  "width": 1839,
+  "height": 855,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 30,
+    "y": 22,
+    "width": 1782,
+    "height": 817
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
+    "Pose fixe; aucun mouvement dessiné image par image."
+  ],
+  "label": "Filet-piège — état déchiré"
+}

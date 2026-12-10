@@ -1,0 +1,1040 @@
+[
+  {
+    "id": "feral-combistick-collapsed",
+    "modelId": "feral-combistick",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+    "label": "Feral Ultimate — combistick",
+    "family": "combistick",
+    "character": "Feral",
+    "binding": "combistick",
+    "source": "public/assets/produced-arsenal/feral-combistick-collapsed.png",
+    "referenceIds": [
+      "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+    ],
+    "pivot": {
+      "x": 370,
+      "y": 930
+    },
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 80,
+      "rotationDegrees": 88.329,
+      "status": "working-placement"
+    },
+    "state": "folded",
+    "includesMount": false,
+    "sourceView": "existing-generated-front-projection-folded-state",
+    "hiddenSurfaceStatus": "deployed-full-assembly-and-internal-travel-not-established",
+    "note": "Trois pièces fixes extraites de l’état replié historique : poignée/colliers, pointe supérieure et extrémité inférieure. Les jonctions suivent les raccords métalliques visibles. La moitié à lame déjà cataloguée reste un compagnon distinct ; aucun état déployé complet ni course télescopique n’est reconstruit. Les pixels et l’inscription au rig sont ceux du catalogue antérieur.",
+    "parts": [
+      {
+        "id": "grip",
+        "label": "Poignée centrale sculptée et colliers visibles",
+        "pivot": {
+          "x": 370,
+          "y": 930
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "grip",
+        "z": 2
+      },
+      {
+        "id": "upper-blade",
+        "label": "Pointe supérieure dans l’état replié",
+        "parentId": "grip",
+        "pivot": {
+          "x": 366,
+          "y": 538
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 724,
+          "height": 544
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      },
+      {
+        "id": "lower-end",
+        "label": "Extrémité inférieure métallique dans l’état replié",
+        "parentId": "grip",
+        "pivot": {
+          "x": 369,
+          "y": 1338
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 1338,
+          "width": 724,
+          "height": 834
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      }
+    ]
+  },
+  {
+    "id": "golden-angel-sword-r2",
+    "modelId": "golden-angel-sword",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+    "label": "Golden Angel — épée",
+    "family": "sword",
+    "character": "Golden Angel",
+    "binding": "sword",
+    "source": "public/assets/produced-arsenal/golden-angel-sword-r2.png",
+    "referenceIds": [
+      "v182-golden-arme-golden-angel-epee"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/toy-fair/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-arcade-more"
+    ],
+    "pivot": {
+      "x": 800,
+      "y": 255
+    },
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 160,
+      "rotationDegrees": -116.801,
+      "status": "working-placement"
+    },
+    "state": "default",
+    "includesMount": false,
+    "sourceView": "existing-generated-oblique-front-projection",
+    "hiddenSurfaceStatus": "opposite-face-and-sheath-fit-not-established; blade-has-no-authored-extension",
+    "note": "Trois pièces fixes de la révision r2 déjà équipée : poignée avec pommeau, garde polygonale et lame entière. La section étroite de la lame reste solidaire ; sa différence de largeur ne démontre aucun mécanisme rétractable. Fourreau historique conservé comme compagnon du même modèle. Les données RGB sous alpha zéro ne sont pas un halo opaque et ne sont pas peintes ou nettoyées.",
+    "parts": [
+      {
+        "id": "grip-pommel",
+        "label": "Poignée annelée et pommeau",
+        "pivot": {
+          "x": 800,
+          "y": 255
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1024,
+              0
+            ],
+            [
+              1024,
+              464
+            ],
+            [
+              0,
+              87
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "grip",
+        "z": 2
+      },
+      {
+        "id": "guard",
+        "label": "Garde polygonale et insert rouge",
+        "parentId": "grip-pommel",
+        "pivot": {
+          "x": 716,
+          "y": 400
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              580,
+              290
+            ],
+            [
+              850,
+              290
+            ],
+            [
+              850,
+              505
+            ],
+            [
+              748,
+              466
+            ],
+            [
+              640,
+              427
+            ],
+            [
+              580,
+              405
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "housing",
+        "z": 3
+      },
+      {
+        "id": "blade",
+        "label": "Lame dentée et longue pointe continue",
+        "parentId": "guard",
+        "pivot": {
+          "x": 696,
+          "y": 446
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      }
+    ]
+  },
+  {
+    "id": "feral-spear-gun-neca-r2",
+    "modelId": "feral-spear-gun-neca",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+    "label": "Feral NECA — lance-projectiles",
+    "family": "spear-gun",
+    "character": "Feral",
+    "binding": "spear-gun",
+    "source": "public/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+    "referenceIds": [
+      "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+    ],
+    "pivot": {
+      "x": 561,
+      "y": 1050
+    },
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 115,
+      "rotationDegrees": 90.0,
+      "status": "working-placement"
+    },
+    "state": "default",
+    "includesMount": false,
+    "sourceView": "existing-generated-front-projection-closed-lateral-branches",
+    "hiddenSurfaceStatus": "reverse-face-and-opening-travel-not-established; three-visible-channels-do-not-prove-three-independent-projectiles",
+    "note": "La silhouette frontale étroite est cohérente avec l’accessoire entier de la photo officielle NECA Prey-FeralPredator1.jpg : ensemble supérieur à trois canaux, deux branches cuivrées repliées, bloc et long manche. Cinq pièces fixes, sans déduire une charnière, une course ou un chargement depuis cette seule vue. Le muzzle historique et toute la registration sont conservés sans correction de forme.",
+    "parts": [
+      {
+        "id": "central-block",
+        "label": "Bloc central et boîtier de mécanisme visibles",
+        "pivot": {
+          "x": 561,
+          "y": 746
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "body",
+        "z": 2
+      },
+      {
+        "id": "left-folded-branch",
+        "label": "Branche latérale gauche de l’image, fermée",
+        "parentId": "central-block",
+        "pivot": {
+          "x": 507,
+          "y": 667
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              456,
+              430
+            ],
+            [
+              501,
+              430
+            ],
+            [
+              501,
+              528
+            ],
+            [
+              519,
+              557
+            ],
+            [
+              519,
+              600
+            ],
+            [
+              530,
+              614
+            ],
+            [
+              519,
+              622
+            ],
+            [
+              519,
+              707
+            ],
+            [
+              456,
+              721
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "housing",
+        "z": 3
+      },
+      {
+        "id": "right-folded-branch",
+        "label": "Branche latérale droite de l’image, fermée",
+        "parentId": "central-block",
+        "pivot": {
+          "x": 615,
+          "y": 667
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              625,
+              430
+            ],
+            [
+              670,
+              430
+            ],
+            [
+              670,
+              721
+            ],
+            [
+              607,
+              707
+            ],
+            [
+              607,
+              621
+            ],
+            [
+              597,
+              610
+            ],
+            [
+              607,
+              599
+            ],
+            [
+              607,
+              557
+            ],
+            [
+              625,
+              528
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "housing",
+        "z": 3
+      },
+      {
+        "id": "upper-rails",
+        "label": "Ensemble supérieur à trois canaux visibles",
+        "parentId": "central-block",
+        "pivot": {
+          "x": 561,
+          "y": 613
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 1122,
+          "height": 614
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "barrel",
+        "z": 1
+      },
+      {
+        "id": "handle",
+        "label": "Long manche segmenté et talon",
+        "parentId": "central-block",
+        "pivot": {
+          "x": 561,
+          "y": 1050
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 846,
+          "width": 1122,
+          "height": 556
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "grip",
+        "z": 1
+      }
+    ],
+    "muzzle": {
+      "x": 561,
+      "y": 115
+    }
+  },
+  {
+    "id": "jungle-plasmacaster-barrel",
+    "modelId": "jungle-plasmacaster",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+    "label": "Jungle Hunter — canon d’épaule, module principal",
+    "family": "shoulder-cannon",
+    "character": "Jungle Hunter",
+    "binding": "plasma-caster",
+    "source": "public/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+    "referenceIds": [
+      "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1",
+      "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+    ],
+    "pivot": {
+      "x": 1081,
+      "y": 662
+    },
+    "registration": {
+      "anchor": "shoulder-cannon",
+      "rigPivot": {
+        "x": 151,
+        "y": 32
+      },
+      "longSideRigPx": 100,
+      "rotationDegrees": -5.356,
+      "status": "working-placement",
+      "flipX": true
+    },
+    "state": "default",
+    "includesMount": false,
+    "sourceView": "existing-generated-three-quarter-projection",
+    "hiddenSurfaceStatus": "opposite-face-and-internal-recoil-not-established; articulated-support-remains-independent",
+    "note": "Deux surfaces fixes du canon historique : corps arrière avec raccord inférieur et ensemble avant à tubes. La découpe suit la limite visible sous le carénage avant. Aucun recul interne ni tube caché n’est créé. Le bras articulé Jungle demeure un équipement indépendant ; ce kit de canon seul ne comprend pas ce support. Muzzle absent du catalogue historique : aucun nouveau point de tir n’est imposé par la découpe.",
+    "parts": [
+      {
+        "id": "housing",
+        "label": "Corps arrière et raccord inférieur du module",
+        "pivot": {
+          "x": 1081,
+          "y": 662
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "body",
+        "z": 2
+      },
+      {
+        "id": "barrel",
+        "label": "Fût avant, tubes et bouche visibles",
+        "parentId": "housing",
+        "pivot": {
+          "x": 900,
+          "y": 421
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              773,
+              0
+            ],
+            [
+              773,
+              253
+            ],
+            [
+              815,
+              282
+            ],
+            [
+              853,
+              315
+            ],
+            [
+              901,
+              338
+            ],
+            [
+              949,
+              354
+            ],
+            [
+              965,
+              371
+            ],
+            [
+              948,
+              416
+            ],
+            [
+              935,
+              486
+            ],
+            [
+              920,
+              502
+            ],
+            [
+              868,
+              514
+            ],
+            [
+              823,
+              529
+            ],
+            [
+              803,
+              566
+            ],
+            [
+              773,
+              615
+            ],
+            [
+              754,
+              638
+            ],
+            [
+              0,
+              660
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "barrel",
+        "z": 1
+      }
+    ]
+  },
+  {
+    "id": "city-combistick-extended",
+    "modelId": "city-combistick",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+    "label": "City Hunter — combistick",
+    "family": "combistick",
+    "character": "City Hunter",
+    "binding": "combistick",
+    "source": "public/assets/produced-arsenal/city-combistick-extended.png",
+    "referenceIds": [
+      "v183-city-arme-city-hunter-lance-deployee"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+      "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+    ],
+    "pivot": {
+      "x": 1080,
+      "y": 360
+    },
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 225,
+      "rotationDegrees": 0,
+      "status": "working-placement"
+    },
+    "state": "extended",
+    "includesMount": false,
+    "sourceView": "existing-generated-side-projection-extended-state",
+    "hiddenSurfaceStatus": "hidden-telescoping-sections-and-inter-state-scale-not-established",
+    "note": "Cinq pièces fixes de la vue déployée existante : noyau de prise avec carters, deux fûts cannelés et deux tiges terminales pointues. Les limites suivent les jonctions des carters et bagues visibles. La vue repliée est un autre master du même modèle avec sa propre registration historique ; aucune interpolation, correspondance d’échelle physique ou course télescopique complète n’est affirmée.",
+    "parts": [
+      {
+        "id": "central-grip",
+        "label": "Poignée centrale et carters sculptés",
+        "pivot": {
+          "x": 1080,
+          "y": 360
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "grip",
+        "z": 3
+      },
+      {
+        "id": "left-fluted-shaft",
+        "label": "Fût cannelé gauche et bagues visibles",
+        "parentId": "central-grip",
+        "pivot": {
+          "x": 871,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 365,
+          "y": 0,
+          "width": 506,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "shaft",
+        "z": 2
+      },
+      {
+        "id": "left-tip-rod",
+        "label": "Tige terminale et pointe gauches",
+        "parentId": "left-fluted-shaft",
+        "pivot": {
+          "x": 365,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 365,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      },
+      {
+        "id": "right-fluted-shaft",
+        "label": "Fût cannelé droit et bagues visibles",
+        "parentId": "central-grip",
+        "pivot": {
+          "x": 1301,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 1301,
+          "y": 0,
+          "width": 501,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "shaft",
+        "z": 2
+      },
+      {
+        "id": "right-tip-rod",
+        "label": "Tige terminale et pointe droites",
+        "parentId": "right-fluted-shaft",
+        "pivot": {
+          "x": 1802,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 1802,
+          "y": 0,
+          "width": 370,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      }
+    ]
+  },
+  {
+    "id": "city-combistick-collapsed",
+    "modelId": "city-combistick",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+    "label": "City Hunter — combistick",
+    "family": "combistick",
+    "character": "City Hunter",
+    "binding": "combistick",
+    "source": "public/assets/produced-arsenal/city-combistick-collapsed.png",
+    "referenceIds": [
+      "v183-city-arme-secondaire-city-hunter-lance-repliee"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+      "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+    ],
+    "pivot": {
+      "x": 1060,
+      "y": 362
+    },
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 70,
+      "rotationDegrees": 0,
+      "status": "working-placement"
+    },
+    "state": "folded",
+    "includesMount": false,
+    "sourceView": "existing-generated-side-projection-folded-state",
+    "hiddenSurfaceStatus": "internal-shafts-and-inter-state-scale-not-established",
+    "note": "Cinq pièces fixes de la vue compacte historique : poignée centrale, deux carters avec leurs collerettes et deux embouts. Ces pièces n’inventent pas les fûts cachés. La vue déployée appartient au même modèle ; le placement natif de chacun des deux masters est conservé exactement, sans mise à l’échelle croisée ni mécanisme continu supposé.",
+    "parts": [
+      {
+        "id": "central-grip",
+        "label": "Poignée centrale à reliefs métalliques",
+        "pivot": {
+          "x": 1060,
+          "y": 362
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "grip",
+        "z": 3
+      },
+      {
+        "id": "left-housing",
+        "label": "Carter sculpté gauche replié et collerette",
+        "parentId": "central-grip",
+        "pivot": {
+          "x": 878,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 278,
+          "y": 0,
+          "width": 600,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "housing",
+        "z": 2
+      },
+      {
+        "id": "left-endcap",
+        "label": "Embout pointu gauche replié",
+        "parentId": "left-housing",
+        "pivot": {
+          "x": 278,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 278,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      },
+      {
+        "id": "right-housing",
+        "label": "Carter sculpté droit replié et collerette",
+        "parentId": "central-grip",
+        "pivot": {
+          "x": 1225,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 1225,
+          "y": 0,
+          "width": 674,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "housing",
+        "z": 2
+      },
+      {
+        "id": "right-endcap",
+        "label": "Embout pointu droit replié",
+        "parentId": "right-housing",
+        "pivot": {
+          "x": 1899,
+          "y": 360
+        },
+        "region": {
+          "type": "rect",
+          "x": 1899,
+          "y": 0,
+          "width": 273,
+          "height": 724
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      }
+    ]
+  },
+  {
+    "id": "city-smart-disc-front",
+    "modelId": "city-smart-disc",
+    "catalogueSource": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+    "label": "City Hunter — Smart Disc, face",
+    "family": "throwing-disc",
+    "character": "City Hunter",
+    "binding": "smart-disc",
+    "source": "public/assets/produced-arsenal/city-smart-disc-front.png",
+    "referenceIds": [
+      "v183-city-dos-city-hunter-smart-disc-a-accrocher"
+    ],
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+      "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+    ],
+    "pivot": {
+      "x": 775,
+      "y": 512
+    },
+    "registration": {
+      "anchor": "hand-grip",
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 65,
+      "rotationDegrees": 0,
+      "status": "working-placement"
+    },
+    "state": "default",
+    "includesMount": false,
+    "sourceView": "existing-generated-front-oblique-projection",
+    "hiddenSurfaceStatus": "reverse-face-and-opening-kinematics-not-established",
+    "note": "Deux surfaces fixes suivent le relief du master : couronne périphérique avec tous ses ajours et moyeu central avec la traverse. Aucune moitié mobile, lame nouvelle ou état ouvert n’est déduit. Les transparences originales, y compris les ajours, et les métadonnées du modèle City existant sont conservées.",
+    "parts": [
+      {
+        "id": "disc-plate",
+        "label": "Couronne, plaque périphérique et ajours visibles",
+        "pivot": {
+          "x": 775,
+          "y": 512
+        },
+        "region": {
+          "type": "remainder"
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "blade",
+        "z": 1
+      },
+      {
+        "id": "central-hub",
+        "label": "Moyeu central en relief et traverse de prise",
+        "parentId": "disc-plate",
+        "pivot": {
+          "x": 775,
+          "y": 512
+        },
+        "region": {
+          "type": "polygon",
+          "points": [
+            [
+              772,
+              309
+            ],
+            [
+              813,
+              314
+            ],
+            [
+              854,
+              330
+            ],
+            [
+              893,
+              351
+            ],
+            [
+              924,
+              381
+            ],
+            [
+              949,
+              417
+            ],
+            [
+              965,
+              457
+            ],
+            [
+              971,
+              500
+            ],
+            [
+              966,
+              545
+            ],
+            [
+              952,
+              586
+            ],
+            [
+              928,
+              623
+            ],
+            [
+              896,
+              655
+            ],
+            [
+              858,
+              678
+            ],
+            [
+              817,
+              696
+            ],
+            [
+              774,
+              702
+            ],
+            [
+              731,
+              698
+            ],
+            [
+              691,
+              686
+            ],
+            [
+              654,
+              663
+            ],
+            [
+              621,
+              631
+            ],
+            [
+              598,
+              594
+            ],
+            [
+              584,
+              553
+            ],
+            [
+              580,
+              510
+            ],
+            [
+              584,
+              468
+            ],
+            [
+              598,
+              428
+            ],
+            [
+              621,
+              390
+            ],
+            [
+              650,
+              357
+            ],
+            [
+              687,
+              332
+            ],
+            [
+              729,
+              316
+            ]
+          ]
+        },
+        "joint": {
+          "type": "fixed"
+        },
+        "role": "grip",
+        "z": 2
+      }
+    ]
+  }
+]

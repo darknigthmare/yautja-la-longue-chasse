@@ -1,0 +1,443 @@
+{
+  "schema": "yautja.rts-v238-source-gallery.browser.20261204.v1",
+  "status": "PASS",
+  "checks": [
+    "32-images-separated-as-7-originals-and-25-crops-with-two-page-navigation",
+    "rts-v238-originals-filter-7",
+    "rts-v238-support-filter-16",
+    "rts-v238-mission-objects-filter-9",
+    "new-reference-poses-and-props-excluded-from-npc-filter",
+    "rts-v238-pr254:original:u17-carry-right-original-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:original:u17-carry-left-original-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:original:u18-stabilize-original-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:original:relay-kit-original-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:original:root-bridge-original-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:original:collapse-rubble-original-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:original:coastal-transport-original-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:right:carry-00-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:right:carry-01-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:right:carry-02-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:right:carry-03-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:left:carry-00-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:left:carry-01-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:left:carry-02-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u17:left:carry-03-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:right:stabilize-00-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:right:stabilize-01-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:right:stabilize-02-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:right:stabilize-03-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:left:stabilize-00-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:left:stabilize-01-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:left:stabilize-02-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:units:u18:left:stabilize-03-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-relay-box-intact-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-relay-panel-intact-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-lock-active-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-relay-box-broken-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-relay-panel-broken-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-lock-inactive-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-root-bridge-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-collapse-rubble-native-bytes-decoded-and-provenance-visible",
+    "rts-v238-pr254:image:terrain:mission-coastal-transport-native-bytes-decoded-and-provenance-visible",
+    "preserved-shortcut-customisation-88",
+    "preserved-shortcut-customisation-pr257-5",
+    "preserved-shortcut-customisation-pr257-lot09-8",
+    "preserved-shortcut-xeno-reconstructed-states-8",
+    "preserved-shortcut-badlands-reconstructed-sources-5",
+    "preserved-shortcut-badlands-v15-native-2",
+    "rts-shortcut-clears-prior-search-and-filters",
+    "escape-closes-real-library-component",
+    "seven-native-originals-composited-on-light-dark-magenta"
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "executedInputs": [
+    {
+      "path": "app/game/RecentSpriteLibraryV85.module.css",
+      "bytes": 4559,
+      "sha256": "6c9eb32b7d6a2855b203d495b3ce7b32803b10a4497986a9dcb8b7d3aaeb8e55"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "bytes": 15204,
+      "sha256": "279286077be9a9005734f0aafede8819b8881e9593d7e7e9255be8f6b0221091"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "bytes": 16453,
+      "sha256": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "bytes": 30954,
+      "sha256": "05b44f5da46aeb571ef260befaeb459d29d69626c345c7d718de5ee42b51154a"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredPitReferences20261204.json",
+      "bytes": 30275,
+      "sha256": "e43577ca7d85d840d139e0380d2c4d02960f055f52c372582ac6d258945933f5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredSprites20261204.json",
+      "bytes": 512329,
+      "sha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredTrophySources20261204.json",
+      "bytes": 294832,
+      "sha256": "22435d1458992edd9da25e1c3e86c53042a06fde0653634a429f7d7a3ebb5442"
+    },
+    {
+      "path": "app/game/data/badlandsLatestSpritesV85.json",
+      "bytes": 173136,
+      "sha256": "9042016ffca3d0eb2fbe5d1ba2337f0707626268e3fa074f01b946363a5b6fdd"
+    },
+    {
+      "path": "app/game/data/badlandsNativeV15Sources20261204.json",
+      "bytes": 9829,
+      "sha256": "fc87279148368ab2c6eeddc7dca2f40eba23206d15c78dd67bb896b2c56d67e9"
+    },
+    {
+      "path": "app/game/data/badlandsSourceRecovery20261204.json",
+      "bytes": 18975,
+      "sha256": "ce9af146d49a94dadf630e96cd4cff997483c682feec271259b298dbc9d455c4"
+    },
+    {
+      "path": "app/game/data/buriedCradleRecoveredStates20261204.json",
+      "bytes": 30717,
+      "sha256": "6e30ed5c83cfe022af23e6cd895734e4d0690317eb602c915eac83d2dd6e6237"
+    },
+    {
+      "path": "app/game/data/driveArchiveAuditSpritesV87.json",
+      "bytes": 716841,
+      "sha256": "be7fbfcc05d74e438be13a07b75293f1b14fe72c34ba8d0a0930df8eadfe065b"
+    },
+    {
+      "path": "app/game/data/driveCompletionSpritesV87.json",
+      "bytes": 369095,
+      "sha256": "7267498250b468ffcebaf4f7569be46ba7a65e67289d08747d51b8a634ef096f"
+    },
+    {
+      "path": "app/game/data/driveGarrisonsV86.json",
+      "bytes": 190614,
+      "sha256": "5aa39786925f13e9b1ae5534c024d4639b1468f98f927f83d46411ac211653d6"
+    },
+    {
+      "path": "app/game/data/driveLatestSpritesV85.json",
+      "bytes": 47664,
+      "sha256": "1d6a02cddccc0c670f0e97d5a54afc69f5c0e6887026049d54aabac318cf788a"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV87.json",
+      "bytes": 654894,
+      "sha256": "46fa01616c3e2d0c221665d2aa924f5bb8362cf55db3512c49ef9035c0ac7f05"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV88.json",
+      "bytes": 9276,
+      "sha256": "bfd18989a6b8ec0bf2f0d18127888033b0c1bbb7f45593db19b6ae0c26075258"
+    },
+    {
+      "path": "app/game/data/driveNewDepositsSpritesV89.json",
+      "bytes": 32698,
+      "sha256": "0d4db0124038354d2ded44bfc3eda6ac244d085de3527c39b4d9c54fd612cfb8"
+    },
+    {
+      "path": "app/game/data/enforcerAlternativesV107.json",
+      "bytes": 40589,
+      "sha256": "ce86ab0eac7dbfdad443319b2b7f5f818a3877c3952895de5dad274bc5057372"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV611.json",
+      "bytes": 86145,
+      "sha256": "8498df70b2079b2abc9b1a27894a99cd7ef86b453eb1bcacbf08f2babc0fc00b"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV612.json",
+      "bytes": 87629,
+      "sha256": "2b393e3a7d07f6b6a894af348ddc0e779846ee25e3377d35e8e74754afd259b2"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV613.json",
+      "bytes": 81966,
+      "sha256": "9222cf9561dd47538d75c903f50829205513147a65ecfea50f398f5ab85e0e52"
+    },
+    {
+      "path": "app/game/data/enforcerProductionV614.json",
+      "bytes": 49256,
+      "sha256": "721bf64fce4b7c88e98b139b690123f70e05e402c853e50032cca8ff43ad412a"
+    },
+    {
+      "path": "app/game/data/npcProductionV615.json",
+      "bytes": 52512,
+      "sha256": "3d3c2a15d29f9877ad5ceb8ff7cf135c6dbca4bf9235f3f922179b7eb18e0733"
+    },
+    {
+      "path": "app/game/data/recentApprovedHuntersV85.json",
+      "bytes": 15058,
+      "sha256": "0f2b0a279210cde6b29be259313e761f71355f8eb6b824ac81589756dec1d4e3"
+    },
+    {
+      "path": "app/game/data/recentNpcSourceMetadataV85.json",
+      "bytes": 656669,
+      "sha256": "3af8c3bbf341ea87918dfedbce5f725e3af3177f42f294cb7bcc78601460710f"
+    },
+    {
+      "path": "app/game/data/recentSpriteLibraryV85.json",
+      "bytes": 2570627,
+      "sha256": "27815ceda24e8698f43c2f8d6b6a52d7a02ce6c632527bdeab612c2e78cf6b6e"
+    },
+    {
+      "path": "app/game/data/rtsV238SourceRecovery20261204.json",
+      "bytes": 124248,
+      "sha256": "984959533eccb1d1e8f0eefd8f10b0eae0875d5da20aa4e3829f7f8ad85af237"
+    },
+    {
+      "path": "app/game/systems/recentSpriteCodexV85.ts",
+      "bytes": 3868,
+      "sha256": "c4c903a36a949fa6af8913edc66f2ce4e3c8d84882ebaf1e40dc1dab8b46d0eb"
+    },
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "bytes": 20401,
+      "sha256": "817d58326a7984f440ff8ad5db77380a1cc5831f9eb0127396e7d6971146406f"
+    },
+    {
+      "path": "scripts/qa-rts-v238-source-gallery-20261204.mjs",
+      "bytes": 12279,
+      "sha256": "6ad1b4a730bc90750fd9f40f1c99f8b239d2bec46ed812a4315822ffe22b0555"
+    }
+  ],
+  "nativeImagesDecoded": [
+    {
+      "id": "rts-v238-pr254:original:u17-carry-right-original",
+      "role": "original",
+      "width": 1448,
+      "height": 1086,
+      "references": 2
+    },
+    {
+      "id": "rts-v238-pr254:original:u17-carry-left-original",
+      "role": "original",
+      "width": 1448,
+      "height": 1086,
+      "references": 3
+    },
+    {
+      "id": "rts-v238-pr254:original:u18-stabilize-original",
+      "role": "original",
+      "width": 1448,
+      "height": 1086,
+      "references": 2
+    },
+    {
+      "id": "rts-v238-pr254:original:relay-kit-original",
+      "role": "original",
+      "width": 1448,
+      "height": 1086,
+      "references": 2
+    },
+    {
+      "id": "rts-v238-pr254:original:root-bridge-original",
+      "role": "original",
+      "width": 1536,
+      "height": 1024,
+      "references": 2
+    },
+    {
+      "id": "rts-v238-pr254:original:collapse-rubble-original",
+      "role": "original",
+      "width": 1254,
+      "height": 1254,
+      "references": 2
+    },
+    {
+      "id": "rts-v238-pr254:original:coastal-transport-original",
+      "role": "original",
+      "width": 1536,
+      "height": 1024,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:right:carry-00",
+      "role": "runtime-image",
+      "width": 729,
+      "height": 427,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:right:carry-01",
+      "role": "runtime-image",
+      "width": 600,
+      "height": 431,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:right:carry-02",
+      "role": "runtime-image",
+      "width": 746,
+      "height": 427,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:right:carry-03",
+      "role": "runtime-image",
+      "width": 602,
+      "height": 429,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:left:carry-00",
+      "role": "runtime-image",
+      "width": 711,
+      "height": 431,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:left:carry-01",
+      "role": "runtime-image",
+      "width": 586,
+      "height": 438,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:left:carry-02",
+      "role": "runtime-image",
+      "width": 721,
+      "height": 433,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u17:left:carry-03",
+      "role": "runtime-image",
+      "width": 617,
+      "height": 435,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:right:stabilize-00",
+      "role": "runtime-image",
+      "width": 268,
+      "height": 513,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:right:stabilize-01",
+      "role": "runtime-image",
+      "width": 340,
+      "height": 485,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:right:stabilize-02",
+      "role": "runtime-image",
+      "width": 341,
+      "height": 485,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:right:stabilize-03",
+      "role": "runtime-image",
+      "width": 267,
+      "height": 514,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:left:stabilize-00",
+      "role": "runtime-image",
+      "width": 272,
+      "height": 516,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:left:stabilize-01",
+      "role": "runtime-image",
+      "width": 358,
+      "height": 482,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:left:stabilize-02",
+      "role": "runtime-image",
+      "width": 352,
+      "height": 486,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:units:u18:left:stabilize-03",
+      "role": "runtime-image",
+      "width": 270,
+      "height": 518,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-relay-box-intact",
+      "role": "runtime-image",
+      "width": 449,
+      "height": 403,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-relay-panel-intact",
+      "role": "runtime-image",
+      "width": 422,
+      "height": 476,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-lock-active",
+      "role": "runtime-image",
+      "width": 452,
+      "height": 384,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-relay-box-broken",
+      "role": "runtime-image",
+      "width": 455,
+      "height": 440,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-relay-panel-broken",
+      "role": "runtime-image",
+      "width": 452,
+      "height": 354,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-lock-inactive",
+      "role": "runtime-image",
+      "width": 452,
+      "height": 383,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-root-bridge",
+      "role": "runtime-image",
+      "width": 1410,
+      "height": 815,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-collapse-rubble",
+      "role": "runtime-image",
+      "width": 1051,
+      "height": 714,
+      "references": 1
+    },
+    {
+      "id": "rts-v238-pr254:image:terrain:mission-coastal-transport",
+      "role": "runtime-image",
+      "width": 1238,
+      "height": 825,
+      "references": 1
+    }
+  ],
+  "browserBundleSha256": "a838456be6c41eb4842480ee4d3b1487f502753da12263660986b556461f5cb4",
+  "viewport": {
+    "width": 1440,
+    "height": 1500
+  },
+  "scope": "Real V85 source-library component and new V238 filter. Native images, original comparisons, pagination and previous pack counters; no external RTS gameplay, animation playback or canonical artistic certification."
+}

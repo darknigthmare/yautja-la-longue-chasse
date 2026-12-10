@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "assetId": "jungle-hanging-moss-curtain",
+  "generator": "OpenAI image_gen builtin",
+  "prompt": "Use case: background-extraction. Asset type: harmless vegetation only, one separate transparent hanging moss and liana curtain sprite for the Predator (1987) jungle game. In reference image 1, use only the long pale gray-green fibrous vegetation hanging vertically near the center-left and right edges, plus a few slender brown natural vines. Image 2 supplies the same setting's gray moss-covered branches and dangling plants. Extract and reconstruct only those environmental plant materials, completely excluding every person, corpse, animal, bodily element or red area visible in the source photographs. Make one irregular hanging curtain of delicate wispy gray-green moss threads in several unequal vertical tufts, mixed with three or four slender uneven ochre-brown liana strands, suspended from a narrow weathered horizontal branch at the top. Match the film's pale stringy moss, dark muted natural green-gray shadows and dry brown vines. No large green tropical fronds. Image 3 supplies only the detailed realistic painted 2D game-sprite style. Front view, whole branch and every hanging strand fully contained within a tall or square canvas with transparent margins. Many genuine alpha gaps through the fine vegetation and between strands, subtle jungle daylight, natural irregularity, no solid opaque forest backdrop. No people, remains, blood, flesh, bones, clothing, ropes, knots, creatures, text or watermark. One still vegetation prop only, not a scene or sheet.",
+  "sourceOutput": "/workspace/scratch/c4a5c7de4410/generated_images/exec-9fcf89c3-bf14-42f4-a9f2-970fce986135.png",
+  "outputPath": "/workspace/scratch/c4a5c7de4410/film-completion/generated-environment-props/jungle-hanging-moss-curtain.png",
+  "references": [
+    {
+      "role": "film-screencap",
+      "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-095.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+      "sha256": "928c5b04d1639d8cfbc00be3068333ef6b8f6fe9e05288695facdc97dbda38f8"
+    },
+    {
+      "role": "film-screencap",
+      "path": "/workspace/scratch/c4a5c7de4410/film-completion/audit/references/predator1-bluray-093.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+      "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+    },
+    {
+      "role": "existing-game-art-style",
+      "path": "/workspace/scratch/c4a5c7de4410/yautja-film-completion/dlc/predator-1987/v0.4.0/assets/fern-cluster.png",
+      "url": null,
+      "sha256": "21e3698f18286d3779e4f933682f39d2336035cd44809d22dc6f6f533bec48a8"
+    }
+  ],
+  "enabled": true,
+  "runtimeUsage": "scene",
+  "status": "generated-candidate",
+  "filmObjectIdentityConfirmed": true,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "animationCompleted": false,
+  "runtimeIntegrated": true,
+  "notesFr": [
+    "Mousse grise filamenteuse et lianes pendantes attestées aux photogrammes093/095. Objet généré strictement végétal, sans aucun corps.",
+    "Arrangement en rideau et branche de suspension reconstruits à partir des fragments visibles ; aucun nœud ou cordage de corps identifié."
+  ],
+  "width": 1254,
+  "height": 1254,
+  "mode": "RGBA",
+  "bytes": 1992662,
+  "sha256": "69314b4da3ff5ae5d0e330ccb753d9887d59c1ec5a1180f40b526339134a870e",
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": [
+    0,
+    21,
+    1254,
+    1254
+  ],
+  "alphaNonzeroPixels": 697375,
+  "alphaAtLeast128Pixels": 369866,
+  "alphaZeroPercent": 55.65,
+  "id": "jungle-hanging-moss-curtain",
+  "label": "Rideau de mousse et de lianes",
+  "file": "assets/jungle-hanging-moss-curtain.png",
+  "frames": 1,
+  "limitations": [
+    "Mousse grise filamenteuse et lianes pendantes attestées aux photogrammes093/095. Objet généré strictement végétal, sans aucun corps.",
+    "Arrangement en rideau et branche de suspension reconstruits à partir des fragments visibles ; aucun nœud ou cordage de corps identifié."
+  ]
+}

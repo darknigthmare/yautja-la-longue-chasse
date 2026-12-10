@@ -1,0 +1,32 @@
+{
+  "status": "local-incomplete-ci-required",
+  "scope": "Dependencies of actual blur/retry handlers after native paused mimicry preview integration",
+  "sourceHashes": {
+    "tests/hunt-jump-assist-runtime.test.mjs": "61f23ea6b8083b5a6fee5d5fe62757ed951fe3f1cde5c671ecc0c404cbec813c",
+    "tests/hunt-support-native-v4.test.mjs": "8555e62f3499f8b3aeb44b6c2763bf75f1f8fa11903b03bede59bb397ebea6c9",
+    "scripts/qa-hunt-scout-target-v4.mjs": "0921ac683427c4c29a735bc2daf356e72377cbe8485f7ee0451d0ebf3421c80e"
+  },
+  "syntax": "passed for all three files",
+  "scoutAdapter": {
+    "syntax": "passed",
+    "nativeDeclarations": [
+      "updatePointer",
+      "pointer",
+      "blur",
+      "keyboard",
+      "request",
+      "stopVocals",
+      "previewLifecycle"
+    ],
+    "browserExecuted": false
+  },
+  "localTests": {
+    "command": "node --test --test-reporter=spec --test-concurrency=1 tests/hunt-jump-assist-runtime.test.mjs tests/hunt-support-native-v4.test.mjs",
+    "exitCode": 1,
+    "completedCases": 0,
+    "workersFailedBeforeCaseResults": 2,
+    "diagnostic": "Both workers reported test failed without an assertion error or stack. No complete local result is claimed; cause not established by this reporter.",
+    "log": "preview-lifecycle-local.log"
+  },
+  "contract": "Original assertions preserved. Actual createMimicryPreviewV277 controller, actual stop and publication declarations execute. A controlled output port permits observing exactly one stop/dispose; no WebAudio playback is certified by these VM tests."
+}

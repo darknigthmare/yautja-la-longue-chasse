@@ -1,0 +1,648 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 955,
+  "nextIndex": 1075,
+  "completedFiles": [
+    {
+      "index": 955,
+      "path": "app/game/systems/homeworldStreetDecorV83.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 956,
+      "path": "app/game/systems/homeworldCivicPublicComplexV83.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 957,
+      "path": "app/game/systems/homeworldPortPublicComplexV84.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 958,
+      "path": "app/game/systems/homeworldInteriorsV64.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 959,
+      "path": "app/game/systems/homeworldReturnM039.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 960,
+      "path": "app/game/shipCatalogue.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 961,
+      "path": "app/game/systems/platformCollision.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 962,
+      "path": "app/game/systems/canopyTraversalV112.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 963,
+      "path": "app/game/systems/huntLevelCoherenceV157.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 964,
+      "path": "app/game/systems/huntExpansionLayoutsV157.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 965,
+      "path": "app/game/worldScreens.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 966,
+      "path": "app/game/systems/worldBlueprints.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 967,
+      "path": "app/game/systems/jumpAssist.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 968,
+      "path": "app/game/systems/buriedCradle.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 969,
+      "path": "app/game/systems/buriedCradleSnapshot.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 970,
+      "path": "app/game/systems/buriedCradleApproach.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 971,
+      "path": "app/game/systems/shipLevelLayout.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 972,
+      "path": "app/game/systems/shipInterior25d.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 973,
+      "path": "app/game/systems/buriedCradleReturn.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 974,
+      "path": "app/game/systems/buriedCradleCampaign.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 975,
+      "path": "app/game/systems/homeworldCoordinationM028.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 976,
+      "path": "app/game/systems/homeworldTriadM016.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 977,
+      "path": "app/game/galaxyRegistry.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 978,
+      "path": "app/game/data/shipAcquisitionSourceV89.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 979,
+      "path": "app/game/systems/shipAcquisitionV89.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 980,
+      "path": "app/game/systems/shipReceiptV161.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 981,
+      "path": "app/game/data/shipFlightSourceV87.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 982,
+      "path": "app/game/systems/shipFlightV87.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 983,
+      "path": "app/game/data/spaceRoutesSourceV159.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 984,
+      "path": "app/game/systems/w3S18RoutePost.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 985,
+      "path": "app/game/galaxyFlight.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 986,
+      "path": "app/game/systems/orbitalSignalsV175.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 987,
+      "path": "app/game/systems/spaceRoutesV159.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 988,
+      "path": "app/game/systems/firstInterstellarV173.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 989,
+      "path": "app/game/systems/homeworldRouteM034.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 990,
+      "path": "app/game/systems/homeworldRegionalLoopM014.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 991,
+      "path": "app/game/systems/homeworldPackTrialM029.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 992,
+      "path": "app/game/systems/earthExtractionWindows.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 993,
+      "path": "app/game/systems/justice.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 994,
+      "path": "app/game/systems/clanShipDocking.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 995,
+      "path": "app/game/systems/honorTribunalV147.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 996,
+      "path": "app/game/systems/earthPackOuting.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 997,
+      "path": "app/game/systems/earthFieldTraces.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 998,
+      "path": "app/game/systems/earthTargetMarks.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 999,
+      "path": "app/game/systems/earthFieldBlooded.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1000,
+      "path": "app/game/systems/earthCongoVoice.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1001,
+      "path": "app/game/systems/earthFieldAdjutant.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1002,
+      "path": "app/game/systems/earthFieldElite.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1003,
+      "path": "app/game/systems/earthFieldHuntsFichesV208.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1004,
+      "path": "app/game/systems/earthFieldHunts.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1005,
+      "path": "app/game/systems/earthFieldContracts.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1006,
+      "path": "app/game/systems/earthHiveContainment.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1007,
+      "path": "app/game/earthArchiveSitesV211.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1008,
+      "path": "app/game/systems/earthAncientRegister.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1009,
+      "path": "app/game/systems/earthArgosEscape.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1010,
+      "path": "app/game/systems/earthFieldTharKesh.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1011,
+      "path": "app/game/systems/earthFieldElder.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1012,
+      "path": "app/game/systems/earthPatientDossier.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1013,
+      "path": "app/game/systems/earthFieldJournal.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1014,
+      "path": "app/game/systems/earthWarriorGifts.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1015,
+      "path": "app/game/systems/earthLionSurveyV174.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1016,
+      "path": "app/game/systems/earthSundarbans.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1017,
+      "path": "app/game/systems/earthPantanal.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1018,
+      "path": "app/game/systems/earthOkavangoV171.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1019,
+      "path": "app/game/systems/homeworldAdjutantM029.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1020,
+      "path": "app/game/systems/homeworldSideStoryV66.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1021,
+      "path": "app/game/systems/homeworldExpedition.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1022,
+      "path": "app/game/systems/glassDesert.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1023,
+      "path": "app/game/systems/homeworldNpcMissionsV66.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1024,
+      "path": "app/game/systems/homeworldContractChainsV69.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1025,
+      "path": "app/game/systems/homeworldContractsV68.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1026,
+      "path": "app/game/systems/cntlipLedgerV77.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1027,
+      "path": "app/game/data/bibleSceneCulturalV86.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1028,
+      "path": "app/game/systems/bibleSourceV85.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1029,
+      "path": "app/game/systems/bibleSceneCulturalV86.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1030,
+      "path": "app/game/biomaskCatalogueV62.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1031,
+      "path": "app/game/systems/mausoleumCinemaM058.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1032,
+      "path": "app/game/data/archiveDlcCatalogue.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1033,
+      "path": "app/game/systems/archiveDlcMausoleum.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1034,
+      "path": "app/game/systems/mausoleum.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1035,
+      "path": "app/game/systems/homeworldInquiry.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1036,
+      "path": "app/game/systems/homeworld.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1037,
+      "path": "app/game/systems/firstHuntSoloV69.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1038,
+      "path": "app/game/systems/campaignSoloV69.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1039,
+      "path": "app/game/systems/firstHuntSoloV70.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1040,
+      "path": "app/game/systems/firstHuntSoloV70DepthsM017.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1041,
+      "path": "app/game/systems/firstHuntSoloV90.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1042,
+      "path": "app/game/systems/campaignSoloV90Progress.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1043,
+      "path": "app/game/systems/campaignSoloV70.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1044,
+      "path": "app/game/data/campaignTrainingSourceV90.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1045,
+      "path": "app/game/systems/campaignSoloV90.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1046,
+      "path": "app/game/systems/gameReserveExpeditionV107.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1047,
+      "path": "app/game/systems/gameReserveExpeditionV108.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1048,
+      "path": "app/game/systems/gameReserveLookoutV104.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1049,
+      "path": "app/game/systems/gameReserveGrandHuntData.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1050,
+      "path": "app/game/systems/gameReserveGrandHunt.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1051,
+      "path": "app/game/systems/gameReserveExpeditionV109.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1052,
+      "path": "app/game/systems/gameReserveV66.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1053,
+      "path": "app/game/data/shipPreparationSourceV88.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1054,
+      "path": "app/game/systems/physicalShipMotion.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1055,
+      "path": "app/game/systems/honorProgressionV166.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1056,
+      "path": "app/game/systems/clanShipCharterV209.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1057,
+      "path": "app/game/systems/clanShipCrewNames.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1058,
+      "path": "app/game/systems/elderNarrativeRank.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1059,
+      "path": "app/game/systems/clanShipSpaceEncounter.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1060,
+      "path": "app/game/systems/clanHullExteriorV172.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1061,
+      "path": "app/game/systems/clanHullProjectV171.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1062,
+      "path": "app/game/systems/warReturnR2M047.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1063,
+      "path": "app/game/systems/elderPassageJudgmentV168.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1064,
+      "path": "app/game/systems/elderMentoringV168.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1065,
+      "path": "app/game/systems/elderAssemblyV168.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1066,
+      "path": "app/game/systems/oserisReturnR2M053.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1067,
+      "path": "app/game/systems/successorTrialR2M054.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1068,
+      "path": "app/game/systems/elderWorkshopRecordV172.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1069,
+      "path": "app/game/systems/longMemoryR2M055.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1070,
+      "path": "app/game/systems/ancientHearingR2M056.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1071,
+      "path": "app/game/data/warCommandSourceR2M036.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1072,
+      "path": "app/game/clanWarBibleV6Source.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1073,
+      "path": "app/game/clanWarV85Source.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 1074,
+      "path": "app/game/systems/clanWarV85Data.ts",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 18.410408745,
+  "finalMemoryKiB": {
+    "rss": 1748984,
+    "heapTotal": 1618032,
+    "heapUsed": 1591438,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 38478303,
+    "systemCPUTime": 2914922,
+    "maxRSS": 1748984,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 550807,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 96,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20096,
+    "involuntaryContextSwitches": 828
+  }
+}

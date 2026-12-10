@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "completedAtUtc": "2026-12-05T07:06:05.939030+00:00",
+  "command": [
+    "node",
+    "scripts/qa-customisation-arsenal-lot14.mjs"
+  ],
+  "environment": {
+    "LOT14_BROWSER_PROVIDER": "/tmp/yautja-lot14-browser-tools/node_modules/@sparticuz/chromium"
+  },
+  "externalBrowserPackage": "@sparticuz/chromium@141.0.0",
+  "projectDependencyChanges": false,
+  "exitCode": 1,
+  "durationMs": 171421.568,
+  "inputsStable": true,
+  "changedInputs": [],
+  "inputSha256": {
+    "app/game/HuntCanvas.tsx": "b74c2bcb182577c538aceb071b106a30f84918ec159091d7eeca844f6d8a9078",
+    "app/game/HunterAssembliesForgeV188.tsx": "de1107dca6c9e1c6f0539614b7915f4af03c0ff72bc8cbc986d0cf5ca5418812",
+    "app/game/HunterPieceForgeV146.tsx": "4533e15566b57344f66b83a914329a54e5063638a3e5258673b74442dabc9dfc",
+    "app/game/HunterRigPreview.tsx": "4a692d0300ff96e0ce569b034e7ec3d2042a59884aa299267fc92e6eb079bfc1",
+    "app/game/PieceZoneLayerV148.tsx": "40a25b2cfde31927aeceb5dd2b979d343a5bf8432dbc587a627b382fffd25310",
+    "app/game/data/producedArsenal.json": "cdd5214e573034229323d557c6a35bc658cbd5836a1aca29ea0aabf1476fdf8f",
+    "app/game/data/producedBodyStudies.json": "0f4adfcd69459f4672587922d50800ebfdca48b4bb809db926d85e8c5b9031ad",
+    "app/game/hunterAssembliesV188.ts": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27",
+    "app/game/hunterCasterColorsV188.ts": "8ae0fcee49d0f5d6987e6ec855dfa2d515e080a6dc3aec73907bd6aaee82b44e",
+    "app/game/hunterLookAppearance.ts": "2c33b89697d63772591ca2e797cbbb275f61b2f90dd88275a4ffad9ffcf96277",
+    "app/game/hunterPieceZonesV148.ts": "cb58a9a6b7435db9444ccb5bbdbb7e8b32cc8fb27dd734097e33ef5b5ab4d09a",
+    "app/game/hunterRig.ts": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74",
+    "app/game/producedArsenal.ts": "3948fcd3a4e9a4329f8b67066c2518546681a93dd2e5802eb5ad9f27fb95ebc2",
+    "app/game/producedBodyStudies.ts": "d16d2024f21e67ee394551e11d028f52d3488321df2418508aa1b563a51e4b96",
+    "app/game/save.ts": "f0c9c62da005cbebd442bc5e2ab66afd1df6ded6ee34ad1e865e203c6c731bf7",
+    "package-lock.json": "46cee2f3e51c7258b618a6668228cf907d9a2df9c5febe82227f61cdc7bd46d9",
+    "package.json": "091480e9c7a82f21d0f6708e9cbd5e87f52646d0c2775f104cd9e83401e1647b",
+    "public/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png": "edb0dcda7910b086415b8a6845e2b980a95d2fe6f9be978ccf5ea240b7c04c6f",
+    "public/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png": "8b6f8b6710eb55f9a636e173fbc6e729a217443501a91623c99887bed44f3e05",
+    "public/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png": "d18eacdc59917f4b1dbe97a0a0df574f7ee2ba601711551e6ea0f96c1395de96",
+    "public/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png": "9bffd2c7475baee1f56a1f7292a0794e068fac05ffd09d30a61f0de0493c3e4e",
+    "scripts/qa-customisation-arsenal-lot14.mjs": "2e9e3a757fcc75408d0049021dbbfd2f1155b39e5fc5c1257affb803aa91e289",
+    "tests/browser/customisation-arsenal-lot14.fixture.tsx": "cf277179e04e9da7d79425a8aff8b8631e68c5bb885f92a4eaf7bc2ead3e59b4"
+  },
+  "log": "production/customisation-lot14/browser/run.log",
+  "logSha256": "b47320dadf15a68f8aa15a5e87ad4ceaf6ccb0f8759f24d1f4bd7f969cbe2100"
+}

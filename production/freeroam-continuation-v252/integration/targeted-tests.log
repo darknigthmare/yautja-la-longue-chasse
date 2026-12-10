@@ -1,0 +1,42 @@
+✔ named film morphologies reuse source IDs and survive save normalization without granting equipment (16.30599ms)
+✔ unconfirmed aliases do not become invented species or silently modify old saves (0.348295ms)
+✔ coverage accounts for all source categories and never promotes a fixed study to a runtime module (2.886974ms)
+✔ editing either belt position preserves the neighbour, authored IDs, colors and other mounts (0.777271ms)
+✔ backpack edits obey capacity and compartment compatibility without discarding other contents (0.522524ms)
+✔ all fine assembly fields persist together with an existing campaign without changing combat inventory (1.833535ms)
+✔ 44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath (158524.532426ms)
+✔ every linked model survives save normalization with the existing body, inventory and loadout intact (38.087996ms)
+✔ Warrior's axe and flail remain explicit alternatives and can restore a changed model (0.336058ms)
+✔ a source-only action and invalid cross-source models never choose a first matching weapon (0.301987ms)
+✔ an unregistered sheath is not promoted by its role alone (0.172526ms)
+✔ the explicit Emissary #2 appearance preserves the historical #1 default and uses the existing rifle equip gate (1.048071ms)
+✔ the Emissary #2 grip and launch point lie on the inspected retained source pixels (40.427604ms)
+✔ folded and deployed references share one model without forcing its pose or adding duplicate inventory (0.559068ms)
+✔ selecting a locked family's art does not bypass the existing campaign equip gate (0.26363ms)
+✔ coverage counts each arsenal reference once, retaining five unattached fixed studies and 251 outstanding records (2.517195ms)
+✔ the runtime loads only equipped native models, their states and pairs (7.067329ms)
+✔ the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried (3.658194ms)
+✔ both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons (9.367092ms)
+✔ produced melee models load from their selected family and enter the actual melee runtime (23.539305ms)
+✔ native hand sprites share placement and aim transforms, select compact states and preserve colors (4.508462ms)
+✔ new melee families enter the real melee runtime and the whip restrains only after contact (17.46726ms)
+✔ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (8.730481ms)
+✔ LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime (18.349936ms)
+✔ the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge (3.368846ms)
+✔ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (2.965609ms)
+✔ wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock (15.456966ms)
+✔ a wall stops the grapple before its control effect and manual recall preserves ammunition (2.748457ms)
+✔ spear and shuriken become physical pickups while rifle rounds are consumed (7.400602ms)
+✔ charged energy-rifle splash uses the real cover-aware collision path (4.55445ms)
+✔ native thrown sprites and selected caster effects render without borrowing rifle art (3.23058ms)
+✔ a modular body applies each chosen skin motif to exactly its fifteen anatomical cutouts (56.958463ms)
+✔ an uncustomized kit needs no painted surface and pattern unlock rules remain enforced (2.642591ms)
+﹣ browser: the actual hunting draw path and traversal preserve the same colours, motifs and source alpha (0.097794ms) # SKIP
+ℹ tests 34
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 167139.635901

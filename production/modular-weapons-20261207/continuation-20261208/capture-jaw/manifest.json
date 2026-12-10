@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "blade-fighter-capture-jaw-neca",
+  "modelId": "blade-fighter-capture-jaw-neca",
+  "visualId": "blade-fighter-capture-jaw-neca",
+  "label": "Blade Fighter — Capture Jaw, module de véhicule",
+  "kind": "standalone-native-vehicle-module-kit",
+  "status": "vehicle-integration-pending",
+  "runtimeEnabled": false,
+  "playable": false,
+  "equipmentScope": "vehicle-only",
+  "handheldRegistration": null,
+  "vehicleSocket": null,
+  "masterSrc": "master.png",
+  "masterSha256": "2693135e11fba1b18cbdde53f80ff5c7481cd01a437b6a6ba25e261124a619f6",
+  "masterBytes": 1536866,
+  "width": 724,
+  "height": 2172,
+  "sourceScale": 1,
+  "sourcePixelUnit": "native-pixel",
+  "sourceBounds": {
+    "x": 22,
+    "y": 33,
+    "width": 686,
+    "height": 2109
+  },
+  "bounds": {
+    "x": 27,
+    "y": 38,
+    "width": 670,
+    "height": 2094
+  },
+  "placementPivot": {
+    "x": 362,
+    "y": 2088
+  },
+  "pivotStatus": "master-pixel-placement-only-not-certified-hinge",
+  "sourceView": "reference-derived-closed-top-plane-candidate",
+  "includesMount": true,
+  "mountScope": "visible-red-root-and-rod-only-no-vehicle-chassis",
+  "includesHousing": true,
+  "hiddenSurfaceStatus": "not-visible-in-master-not-invented",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "maxAlphaError": 0,
+  "maxVisibleChannelError": 0,
+  "parts": [
+    {
+      "id": "root",
+      "label": "Racine rouge visible",
+      "parentId": null,
+      "src": "parts/root.png",
+      "sourceRect": {
+        "x": 193,
+        "y": 1337,
+        "width": 340,
+        "height": 338
+      },
+      "sourceBounds": {
+        "x": 193,
+        "y": 1337,
+        "width": 340,
+        "height": 338
+      },
+      "pivot": {
+        "x": 362,
+        "y": 1480
+      },
+      "localPivot": {
+        "x": 169,
+        "y": 143
+      },
+      "placement": {
+        "x": 193,
+        "y": 1337,
+        "scale": 1,
+        "rotationDegrees": 0
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "pivotStatus": "master-pixel-placement-only-not-certified-hinge",
+      "z": 2,
+      "role": "mount",
+      "width": 340,
+      "height": 338,
+      "sha256": "eefad19a9523bbb0a9bff248bf1b28e5aa399d6eaa6c2066520197295915bde2",
+      "bytes": 192814,
+      "visiblePixels": 78330,
+      "sourceScale": 1,
+      "nativeRgbaSha256": "c793c634a3ffd2d3afd43ac7c792471101267341088cb6f8c7c9b34ba2b6f0c4"
+    },
+    {
+      "id": "rear-rod",
+      "label": "Tige arrière et portion centrale exposée",
+      "parentId": "root",
+      "src": "parts/rear-rod.png",
+      "sourceRect": {
+        "x": 321,
+        "y": 1525,
+        "width": 81,
+        "height": 617
+      },
+      "sourceBounds": {
+        "x": 321,
+        "y": 1525,
+        "width": 81,
+        "height": 617
+      },
+      "pivot": {
+        "x": 362,
+        "y": 1654
+      },
+      "localPivot": {
+        "x": 41,
+        "y": 129
+      },
+      "placement": {
+        "x": 321,
+        "y": 1525,
+        "scale": 1,
+        "rotationDegrees": 0
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "pivotStatus": "master-pixel-placement-only-not-certified-hinge",
+      "z": 3,
+      "role": "support",
+      "width": 81,
+      "height": 617,
+      "sha256": "ff026a4d6d9d6d657d53a77066b93a61f0cdbd666d142f861470fd3768ef9de5",
+      "bytes": 94721,
+      "visiblePixels": 41037,
+      "sourceScale": 1,
+      "nativeRgbaSha256": "e4992c77a15deae23169b3b8b15ae93a818438d43b6d5dbe3ed354f603a7567d"
+    },
+    {
+      "id": "left-jaw",
+      "label": "Mâchoire gauche dans la vue du maître",
+      "parentId": "root",
+      "src": "parts/left-jaw.png",
+      "sourceRect": {
+        "x": 22,
+        "y": 33,
+        "width": 340,
+        "height": 2004
+      },
+      "sourceBounds": {
+        "x": 22,
+        "y": 33,
+        "width": 340,
+        "height": 2004
+      },
+      "pivot": {
+        "x": 294,
+        "y": 1350
+      },
+      "localPivot": {
+        "x": 272,
+        "y": 1317
+      },
+      "placement": {
+        "x": 22,
+        "y": 33,
+        "scale": 1,
+        "rotationDegrees": 0
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "pivotStatus": "master-pixel-placement-only-not-certified-hinge",
+      "z": 0,
+      "role": "blade",
+      "width": 340,
+      "height": 2004,
+      "sha256": "2f009acdea2da117abf8e842785377c6ad4ccf3add4e13f88ef9f61c9db90df6",
+      "bytes": 568366,
+      "visiblePixels": 217625,
+      "sourceScale": 1,
+      "nativeRgbaSha256": "20654ddb0a3b1d5e0c986b2894447654738169c15e37db5cc6c67b882a58c596"
+    },
+    {
+      "id": "right-jaw",
+      "label": "Mâchoire droite dans la vue du maître",
+      "parentId": "root",
+      "src": "parts/right-jaw.png",
+      "sourceRect": {
+        "x": 362,
+        "y": 34,
+        "width": 346,
+        "height": 1810
+      },
+      "sourceBounds": {
+        "x": 362,
+        "y": 34,
+        "width": 346,
+        "height": 1810
+      },
+      "pivot": {
+        "x": 430,
+        "y": 1350
+      },
+      "localPivot": {
+        "x": 68,
+        "y": 1316
+      },
+      "placement": {
+        "x": 362,
+        "y": 34,
+        "scale": 1,
+        "rotationDegrees": 0
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "pivotStatus": "master-pixel-placement-only-not-certified-hinge",
+      "z": 1,
+      "role": "blade",
+      "width": 346,
+      "height": 1810,
+      "sha256": "aed86d6826a1ab412b63553482b9a4460a8e17b656e2ff5d5201e09a6ac93a96",
+      "bytes": 576187,
+      "visiblePixels": 218300,
+      "sourceScale": 1,
+      "nativeRgbaSha256": "d1bb540c3a72b601c0a0efc361a15738dd4e851953fedbdae73be4b0f05961fe"
+    }
+  ],
+  "recomposedSrc": "recomposed.png",
+  "recomposedSha256": "ca785d771ed7da8ddf2ef46e45f5c2c54d144d996414e7cd21a5249694a0d322",
+  "previewSrc": "qa/cut-sheet.png",
+  "previewUsage": "inspection-only-never-runtime-master",
+  "verificationSrc": "qa/rgba-verification.json",
+  "cutDefinitionSrc": "cut-regions.json",
+  "gameplaySrc": "gameplay.json",
+  "gameplayDocumentSrc": "GAMEPLAY.md",
+  "integrationAuditSrc": "integration-audit.json",
+  "instructionsSrc": "README.md",
+  "viewerSrc": "index.html",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+    "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+    "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg",
+    "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter3-1300x.jpg",
+    "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter_pkg8-1300x.jpg"
+  ],
+  "sourceOriginalProjectPath": "production/modular-weapons-20261207/continuation-20261208/generated/blade-fighter-capture-jaw-neca.png",
+  "notesFr": [
+    "Une unité de chaque pièce est un pixel du maître ; ni redessin ni changement de perspective.",
+    "Gauche et droite décrivent la vue du maître, pas une attribution canonique au véhicule.",
+    "Les pivots servent au placement. Aucun angle ni articulation physique n’est certifié.",
+    "Les quatre joints restent fixes dans ce kit ; le gameplay décrit un futur montage véhicule.",
+    "Une recomposition exacte ne certifie pas la fidélité aux photographies ou au plan NECA."
+  ]
+}

@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-06",
+ "session": "01",
+ "viewport": "1100x700 (interact @1, shots @2)",
+ "animals": [
+  {
+   "species": "earth--black-maned-lion",
+   "prefix": "03-ct-01b-black-maned-lion",
+   "samples": [
+    {
+     "t": 1.4,
+     "enemy": {
+      "x": 4314,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 493,
+      "h": 116
+     }
+    },
+    {
+     "t": 1.6,
+     "enemy": {
+      "x": 4285,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 1.7,
+     "enemy": {
+      "x": 4263,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 1.9,
+     "enemy": {
+      "x": 4242,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 2,
+     "enemy": {
+      "x": 4220,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    },
+    {
+     "t": 2.2,
+     "enemy": {
+      "x": 4198,
+      "y": 482,
+      "h": 142,
+      "vx": -145,
+      "facing": -1,
+      "alive": true
+     },
+     "hunter": {
+      "x": 4149,
+      "y": 508,
+      "h": 116
+     }
+    }
+   ],
+   "all": [
+    "oseris-iv--frontier-poacher",
+    "oseris-iv--frontier-poacher",
+    "oseris-iv--frontier-poacher",
+    "earth--black-maned-lion (boss)"
+   ],
+   "facesTravel": true,
+   "feet": [
+    624,
+    624,
+    624,
+    624,
+    624,
+    624
+   ],
+   "kill": "strike",
+   "afterKill": {
+    "id": "mission-boss",
+    "archetype": "earth--black-maned-lion",
+    "x": 4308,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "vx": -171,
+    "facing": -1,
+    "health": 0,
+    "alive": false,
+    "active": true,
+    "death": 0.85,
+    "boss": true
+   },
+   "later": {
+    "id": "mission-boss",
+    "archetype": "earth--black-maned-lion",
+    "x": 4308,
+    "y": 482,
+    "w": 157,
+    "h": 142,
+    "vx": -171,
+    "facing": -1,
+    "health": 0,
+    "alive": false,
+    "active": true,
+    "death": 0.85,
+    "boss": true
+   }
+  }
+ ],
+ "shots": [
+  "03-ct-01b-black-maned-lion-a-vivant.png",
+  "03-ct-01b-black-maned-lion-b-vivant-pas.png",
+  "03-ct-01b-black-maned-lion-c-mort.png",
+  "03-ct-01b-black-maned-lion-d-mort-pose.png"
+ ],
+ "errors": [],
+ "launch": "EarthRealtimeV1 opened directly on T-CT-01B-chasse (its chain needs the Okavango lion survey or the Pantanal survey first)",
+ "seconds": 83
+}

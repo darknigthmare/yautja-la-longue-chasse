@@ -1,0 +1,13 @@
+.scene { margin: .5rem 0; border-top: 2px solid #b69251; background: #070505; clip-path: polygon(0 12px, 12px 0, 100% 0, 100% 100%, 0 100%); }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene figcaption { padding: .4rem .8rem; color: #ebd6b0; font-size: .85rem; background: #0b1519; }
+.hall { fill: #140d0b; }
+.robe { fill: #2b221c; stroke: #0c0806; }
+.mask { fill: #c9b48f; stroke: #4a3a28; }
+.circle { fill: none; stroke: #7a2a1a; stroke-width: 1.6; }
+.brazier { fill: #3a2c20; }
+.fire { fill: #ff8a3a; opacity: .8; animation: l03fire 1.2s ease-in-out infinite alternate; }
+.altar { fill: #3d342a; stroke: #b69251; }
+.skull { fill: #d8cbb0; }
+@keyframes l03fire { to { opacity: .5; transform: scaleY(1.15); } }
+@media (prefers-reduced-motion: reduce) { .fire { animation: none; } }

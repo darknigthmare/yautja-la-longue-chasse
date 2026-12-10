@@ -1,0 +1,14 @@
+{
+  "id": "body-classic-balanced-training-front",
+  "previousFailureId": "body-classic-balanced-training-front",
+  "attemptsThisLot": 1,
+  "prompt": "Use case: identity-preserve. Create ONE full-body front-view working template for the game's customization system, using the supplied figure as the species and proportion reference. Keep the distinctive alien head, mask, dreadlock roots, hands, clawed feet and nonhuman limb proportions. Pose: straight-on front, level camera with no perspective distortion, upright neutral stance, feet shoulder-width apart on a common baseline, arms slightly away from the torso at about 20 degrees, relaxed open hands. Clothing for this working template: a plain opaque matte charcoal long-sleeved fitted training tunic with high collar, plain charcoal training trousers and a simple dark fabric belt. This plain training outfit is a production adaptation. No armor plates, weapons, shoulder cannon, wrist devices, trophies, jewelry, rank insignia or other props. Maintain the creature's physical silhouette under the simple fabric without adding exaggerated seam decorations. High-resolution painted game character, natural surface detail, neutral soft studio light. Exactly one complete figure with head and toes fully inside a portrait canvas, 8 percent clear padding around the silhouette. Genuine transparent alpha background, no ground, no shadow plane, no glow, no text, no rulers or labels. FAMILY AND BUILD: adult traditional Classic Yautja, balanced athletic build. Preserve the reference's broad upper chest, long limbs, sturdy hands and feet, copper City Hunter mask and black predlocks. Use a moderate, balanced musculature, neither thin nor oversized. Keep the exact mask silhouette rather than inventing a new helmet. The template must show the whole body from the front and preserve the clearly nonhuman head and extremities.",
+  "sourceUrls": [
+    "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+  ],
+  "references": [
+    "/workspace/scratch/8fb556e0c371/references/lot02/city-neca-accessories.jpg"
+  ],
+  "result": "blocked-no-image",
+  "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 18920c86-dcbf-402e-9688-4b15ff6f43e1.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")"
+}

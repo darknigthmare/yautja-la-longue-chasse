@@ -1,0 +1,49 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "log-bridge",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE transparent independent 2D environment prop for Predator (1987), the enormous fallen natural tree trunk used as a bridge over the ravine. Images 1 and 2 show the real film tree: very thick pale gray-beige smooth mottled bark, long subtly curved trunk, dark branch scars and knots, a few broken stout branch/root stubs clustered toward one end. Match those bark colors and massive proportions. Transform the perspective into a clear full side-on lateral bridge sprite: one long nearly horizontal natural trunk, a gentle uneven walkable upper surface, modest broken end/root stubs visible at either end; no manufactured planks, railings, ropes, support pillars or carpentry. Do not copy the human, forest, ravine or sky. Image 3 gives only refined hand-painted realistic 2D game rendering, fine controlled edges and material detail, no armor or creatures. Full trunk isolated, all branches and both ends inside a generously padded transparent canvas, 8 percent margin, wide landscape image. True alpha transparency, no ground, drop shadow, background, checkerboard pixels, text, labels, grid or second view. Keep the end reconstruction restrained because the film crops parts of the whole tree; a complete game prop must not imply exact invisible geometry was photographed.",
+  "reference_images": [
+    "predator1-bluray-471.jpg",
+    "predator1-bluray-472.jpg",
+    "game-art-style.png"
+  ],
+  "reference_role": "Inspected film captures identify object shape and materials; game-art-style.png is rendering style only.",
+  "generated_source": "/workspace/scratch/0d37993f2377/generated_images/exec-d060e28d-f67f-4763-970e-ac01901f14da.png",
+  "output": "assets/log-bridge.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "Complete tree length, ends and far-side bark reconstructed from cropped perspective film views.",
+    "Lateral bridge projection is a game adaptation; the source is oblique."
+  ],
+  "file_verification": {
+    "id": "log-bridge",
+    "pixelSize": [
+      2172,
+      724
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      33,
+      168,
+      2133,
+      569
+    ],
+    "sha256": "0beb18b73a81b2c6297f92b8f53e26d2a55b675cb273b093a14fe6374759340e",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-471.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-472.jpg"
+  ]
+}

@@ -1,0 +1,56 @@
+name: Predator 1987 film continuation
+
+on:
+  pull_request:
+    paths:
+      - 'dlc/predator-1987/**'
+      - 'app/game/data/archiveDlcCatalogue.json'
+      - 'scripts/prepare-archive-dlc-runtime.mjs'
+      - 'tests/predator-1987-folder-packaging.test.mjs'
+      - '.github/workflows/predator-1987-continuation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: predator-1987-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify film sprites, scene routing and offline reader
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the exact source head and its runtime inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /app/game/data/
+            /scripts/
+            /dlc/predator-1987/v0.4.0/
+            /tests/predator-1987-folder-packaging.test.mjs
+      - name: Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install locked project dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium for actual file URL decoding
+        run: npx playwright-core install --with-deps chromium
+      - name: Verify source hashes and lossless image delivery
+        run: node dlc/predator-1987/v0.4.0/scripts/build.mjs
+      - name: Check scene states, persistence and packaging
+        run: |
+          export PREDATOR_CHROMIUM_PATH="$(node --input-type=module -e "import { chromium } from 'playwright-core'; process.stdout.write(chromium.executablePath());")"
+          node --test --test-concurrency=1 dlc/predator-1987/v0.4.0/tests/*.test.mjs tests/predator-1987-folder-packaging.test.mjs
+      - name: Prepare the actual Mausoleum reader
+        run: node scripts/prepare-archive-dlc-runtime.mjs predator-1987

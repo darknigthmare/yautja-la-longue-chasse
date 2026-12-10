@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-a-full-body-high-detail-png-style-character-illus",
+  "fighterId": "user-a-full-body-high-detail-png-style-character-illus",
+  "title": "Chasseur argenté aux longues lames — Cercle Obsidienne",
+  "stageIds": [
+    "arena-dlc-user-a-full-body-high-detail-png-style-character-illus-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1465,
+      "sha256": "8c15ff08efb8abd0643e6fa918a28bf7414f1ab0855e9d1b0db6dc72a72e7aa4"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 24074,
+      "sha256": "c846c3f7e318e2e57dad4ca51ab2b5d9e3472845128a3f8966fb63e33a04f85a"
+    }
+  ],
+  "content": {
+    "id": "pit-user-a-full-body-high-detail-png-style-character-illus",
+    "fighterId": "user-a-full-body-high-detail-png-style-character-illus",
+    "title": "Chasseur argenté aux longues lames — Cercle Obsidienne",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [],
+    "continuityNote": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Chasseur argenté aux longues lames entre en lice sur le terrain « Cercle Obsidienne ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-a-full-body-high-detail-png-style-character-illus-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-a-full-body-high-detail-png-style-character-illus-duel",
+        "slug": "duel",
+        "name": "Cercle Obsidienne · Chasseur argenté aux longues lames",
+        "setting": "Sol noir mat, deux piliers et aucune interaction compétitive",
+        "sector": 0,
+        "visualTheme": "Cercle Obsidienne",
+        "landmarks": [],
+        "canonicalStatus": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-081-cercle-obsidienne",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-a-full-body-high-detail-png-style-character-illus-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Chasseur argenté aux longues lames dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-a-full-body-high-detail-png-style-character-illus",
+        "role": "play-fighter",
+        "cosmeticReward": "user-a-full-body-high-detail-png-style-character-illus-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-a-full-body-high-detail-png-style-character-illus-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-a-full-body-high-detail-png-style-character-illus-title-duel",
+        "type": "title",
+        "label": "Chasseur argenté aux longues lames · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Obsidienne.",
+        "exclusiveToPack": "user-a-full-body-high-detail-png-style-character-illus"
+      }
+    ]
+  }
+}

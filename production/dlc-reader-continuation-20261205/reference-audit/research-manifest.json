@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "baselineCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "scope": "Read-only targeted research: Harrigan shotgun, historic WY panel announcement, third Njohrr piece",
+  "status": "NO_NEW_RECONSTRUCTIBLE_ASSET_IDENTIFIED",
+  "repoFilesWritten": 0,
+  "generatedImages": 0,
+  "images": [
+    {
+      "path": "archive-njohrr-auvent.png",
+      "width": 1942,
+      "height": 809,
+      "mode": "RGBA",
+      "bytes": 1181761,
+      "sha256": "d8c31f5716143ef9047b2c45deff33363a7007ebd6c2dc6d32d94c778068e66e",
+      "pixelsEdited": false,
+      "visuallyInspected": true,
+      "provenance": {
+        "kind": "existing-git-asset",
+        "sourcePath": "art-source/project-recovery-20261117/corpus/collections/Auvent courbe patiné de Njohrr.png",
+        "finding": "Architectural canopy; not worn armour; excluded from third-piece identification."
+      }
+    },
+    {
+      "path": "film-harrigan-shotgun.jpeg",
+      "width": 1800,
+      "height": 968,
+      "mode": "RGB",
+      "bytes": 422210,
+      "sha256": "4252f8b4ea97acf4e389a32952c20b777128c8c7be00cecb9aaa84b05d241c80",
+      "pixelsEdited": false,
+      "visuallyInspected": true,
+      "provenance": {
+        "kind": "studio-film-still",
+        "sourcePage": "https://www.20thcenturystudios.com/movies/predator-2",
+        "url": "https://lumiere-a.akamaihd.net/v1/images/image_8103d8a3.jpeg?region=0%2C0%2C1800%2C968",
+        "finding": "Front, left receiver and raised top sight visible; grip and rear partly occluded by hands/arm."
+      }
+    },
+    {
+      "path": "ravincent-wy-4.jpeg",
+      "width": 2500,
+      "height": 1496,
+      "mode": "RGB",
+      "bytes": 471794,
+      "sha256": "dca7aa6237b85adf5bf9b13eed4161578d31b8a5d7a9292a0660a0f6622760f4",
+      "pixelsEdited": false,
+      "visuallyInspected": true,
+      "provenance": {
+        "kind": "production-designer-set-photo",
+        "sourcePage": "https://www.ravincentworkshop.com/predator-badlands/",
+        "url": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1776641658490-WAECB95LV0CJVP143UOV/4.jpeg",
+        "finding": "WY laboratory; recognisable consoles are already covered by existing assets 120,121,165; no historical announcement identity proven."
+      }
+    },
+    {
+      "path": "ravincent-wy-1887.jpeg",
+      "width": 2500,
+      "height": 1875,
+      "mode": "RGB",
+      "bytes": 794844,
+      "sha256": "06c55b82e70bf1ac789985ca87bae0c07e1571c5273b8f00b27d9dc6fda15df8",
+      "pixelsEdited": false,
+      "visuallyInspected": true,
+      "provenance": {
+        "kind": "production-designer-set-photo",
+        "sourcePage": "https://www.ravincentworkshop.com/predator-badlands/",
+        "url": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1776641681436-1X252961GRXA4YC3U5CX/IMG_1887.jpeg",
+        "finding": "Kwei cockpit, not WY; local filename is not an identity claim."
+      }
+    },
+    {
+      "path": "ravincent-wy-23.jpeg",
+      "width": 2500,
+      "height": 1875,
+      "mode": "RGB",
+      "bytes": 703501,
+      "sha256": "8c248da3bdf7187accc8946387bf37d86d8bd23abe3175442280df3dadf17841",
+      "pixelsEdited": false,
+      "visuallyInspected": true,
+      "provenance": {
+        "kind": "production-designer-set-photo",
+        "sourcePage": "https://www.ravincentworkshop.com/predator-badlands/",
+        "url": "https://images.squarespace-cdn.com/content/v1/5bd830b9ebfc7f8841dba818/1776725863480-90DA8276L9X0BYTUUARY/1%2B%2823%29.jpeg",
+        "finding": "Kwei ship set exterior and honeycomb grille, not a new WY panel."
+      }
+    }
+  ],
+  "findings": {
+    "harrigan": "New 2018 primary auction description found, but no complete primary prop image retrieved; film still leaves grip/rear partly hidden. 2018 and 2026 lots not proven to be the same object.",
+    "wy": "Primary set photo confirms already inventoried objects. Unnamed historic announcement remains unmapped.",
+    "njohrr": "Official costume references found, but third historic piece not named; existing architectural canopy excluded."
+  },
+  "limitations": [
+    "Heritage and Propstore HTML downloads returned HTTP 403; indexed public descriptions were readable. No restricted access bypassed.",
+    "Weta costume concept images and official video frames were not visually inspected; no frame-level claims.",
+    "No Jotun or Upgrade retry."
+  ]
+}

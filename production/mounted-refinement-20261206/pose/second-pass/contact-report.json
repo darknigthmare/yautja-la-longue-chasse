@@ -1,0 +1,268 @@
+{
+  "status": "PASS",
+  "cases": 11232,
+  "riders": 52,
+  "frames": 36,
+  "thresholdSourcePixels": 0.05,
+  "worst": {
+    "series02-rhino-rider": 0.000006577557434783676,
+    "series02-biomech-rider": 2.3437142008433856e-13
+  },
+  "failures": [],
+  "measurements": [
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": "frame-01",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": "frame-02",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": "frame-03",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": "frame-04",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": "frame-05",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "idle",
+      "frame": "frame-06",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": "frame-01",
+      "maximumError": 0.000006577557434783676,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": "frame-02",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": "frame-03",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": "frame-04",
+      "maximumError": 0.000006577557434783676,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": "frame-05",
+      "maximumError": 0.000005455944854336465,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "walk",
+      "frame": "frame-06",
+      "maximumError": 0.000005455944854336465,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": "frame-01",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": "frame-02",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": "frame-03",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": "frame-04",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": "frame-05",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-rhino-rider",
+      "clip": "run",
+      "frame": "frame-06",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": "frame-01",
+      "maximumError": 1.6077746776921858e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": "frame-02",
+      "maximumError": 1.1718571004216928e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": "frame-03",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": "frame-04",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": "frame-05",
+      "maximumError": 2.3437142008433856e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "idle",
+      "frame": "frame-06",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": "frame-01",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": "frame-02",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": "frame-03",
+      "maximumError": 1.1368683772161603e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": "frame-04",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": "frame-05",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "walk",
+      "frame": "frame-06",
+      "maximumError": 2.2737367544323206e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": "frame-01",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": "frame-02",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": "frame-03",
+      "maximumError": 1.6077746776921858e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": "frame-04",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": "frame-05",
+      "maximumError": 1.2710574864626038e-13,
+      "status": "PASS"
+    },
+    {
+      "mount": "series02-biomech-rider",
+      "clip": "run",
+      "frame": "frame-06",
+      "maximumError": 2.2737367544323206e-13,
+      "status": "PASS"
+    }
+  ],
+  "artStatus": "generated-unvalidated",
+  "limitation": "Contact geometry only. Does not certify 1:1 art, anatomy silhouettes or animation quality."
+}

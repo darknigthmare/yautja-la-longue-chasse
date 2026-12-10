@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-07",
+  "scopeFr": "Passage ciblé des captures natives locales après audit initial. Aucune absence dans cet échantillon ne prouve une absence dans le film entier.",
+  "evidence": [
+    {
+      "id": "bonfire",
+      "classification": "insufficient-reference",
+      "frames": [
+        536,
+        542,
+        543,
+        544,
+        547,
+        554,
+        556,
+        557
+      ],
+      "observationFr": "536 montre un petit allumage/fumée ;542–544 et547 une torche portée/levée.554/556/557 montrent des flammes d’impact de la chasse, pas une preuve du grand feu de préparation historique. Aucun bonfire spécifique confirmé ou produit.",
+      "decisionFr": "Ne pas générer un feu de préparation arbitraire.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-536.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-542.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-543.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-544.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-547.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-554.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-556.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-557.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "billy_dropped_rifle",
+      "classification": "partial-object-location-insufficient",
+      "frames": [
+        471,
+        472,
+        474,
+        475,
+        476,
+        477
+      ],
+      "observationFr": "471 montre le long fusil composite porté par Billy.472 le montre déjà torse nu.476 en vision thermique laisse une silhouette sombre compatible avec une arme au bas du pont-tronc, mais pas de couleur ni de pose détaillée exploitable. Aucun sprite d’arme abandonnée produit ; référence supplémentaire nécessaire.",
+      "decisionFr": "L’arme portée est attestée ; la pose abandonnée exacte ne l’est pas dans ces captures.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-471.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-472.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-474.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-475.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-476.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-477.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "fallen_gear",
+      "classification": "not-identified-in-reviewed-frames",
+      "frames": [
+        90,
+        93,
+        94,
+        95,
+        100,
+        105
+      ],
+      "observationFr": "090/094/100/105 et093/095 inspectés : personnages, corps et végétation, sans équipement abandonné distinct assez lisible. Le manque historique reste en recherche ; ne pas substituer un sac ou une arme générique.",
+      "decisionFr": "Garder le concept historique ouvert sans inventer un équipement générique.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-090.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-094.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-100.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-105.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "jungle-heart-leaf",
+      "classification": "confirmed-generated-candidate",
+      "frames": [
+        430
+      ],
+      "observationFr": "Grande feuille verte nervurée derrière Dillon, une partie du contour masquée. PNG autonome généré avec contour conservateur reconstitué.",
+      "decisionFr": "Proposer en occultation de premier plan, sans validation1:1.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-430.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "jungle-hanging-moss-curtain",
+      "classification": "confirmed-generated-candidate",
+      "frames": [
+        93,
+        95
+      ],
+      "observationFr": "Mousse grise filamenteuse et longues lianes visibles. PNG strictement végétal ; ordre et support supérieur reconstruits.",
+      "decisionFr": "Proposer décor suspendu H03/L06 ; ne ferme ni hanging_remains ni rope_bindings.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "jungle-orb-web",
+      "classification": "confirmed-generated-candidate",
+      "frames": [
+        550
+      ],
+      "observationFr": "Grande toile orbiculaire humide, filaments gris argentés obliques, aucun animal distinct visible.",
+      "decisionFr": "Proposer décor de premier plan du secteur de chasse finale ; ne pas ajouter d’araignée.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-550.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "trophy_branch",
+      "classification": "partial-view-generated-reconstruction",
+      "frames": [
+        92,
+        93,
+        95,
+        100,
+        105
+      ],
+      "observationFr": "previous-team-support-branch généré depuis la fourche pâle oblique visible à gauche093, support végétal nu. Parties masquées et extrémités reconstruites ; aucun nœud, corps ni point d’attache inventé. La géométrie complète du support du film reste non certifiée. jungle-hanging-moss-curtain est le composant de végétation séparé.",
+      "decisionFr": "Support nu généré sous previous-team-support-branch, reconstruction déclarée ; ne ferme pas rope_bindings ou hanging_remains.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-100.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-105.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "ammo_boxes",
+      "classification": "existing-container-content-unidentified",
+      "frames": [
+        173
+      ],
+      "observationFr": "Les caisses olive visibles en173 ont déjà un sprite camp-storage-crates-stack. Leur contenu ne peut pas être identifié ; ne pas inventer une caisse de munitions distincte à partir de ces contenants.",
+      "decisionFr": "Réutiliser camp-storage-crates-stack, sans renommer son contenu.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-173.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "spent_cases",
+      "classification": "not-identified-in-reviewed-frames",
+      "frames": [
+        285,
+        290,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        309
+      ],
+      "observationFr": "285/290/296–306/309 inspectés : tirs, éclats, végétation et bande de cartouches chargées en302. Aucune douille éjectée distincte et assez nette pour relever une géométrie1:1 ; des points lumineux ne prouvent pas une forme précise. Aucun sprite dédié produit.",
+      "decisionFr": "Pas de nouveau sprite à partir de simples points lumineux.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-285.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-290.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-296.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-297.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-298.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-299.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-300.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-301.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-302.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-303.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-304.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-305.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-306.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-309.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "camp-fuel-jerrycan-red",
+      "classification": "unidentified-generated-study",
+      "frames": [
+        137
+      ],
+      "observationFr": "Révision137 : la pièce rouge supérieure gauche peut être le panneau intérieur de cabine/porte derrière l’ouvrant turquoise. camp-fuel-jerrycan-red est une étude générée non identifiée, enabled:false, gallery-only ; poignée/bouchon/formes non attestés. Ce manque reste ouvert.",
+      "decisionFr": "Conserver le PNG original, disabled/gallery-only ; fuel_can reste ouvert.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-137.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "previous-team-rope-bindings",
+      "classification": "insufficient-reference",
+      "frames": [
+        93,
+        95
+      ],
+      "observationFr": "093/095 : zones de chevilles/attache coupées ou masquées, pas de nœud ou cordage distinct assez lisible pour un accessoire exact. Les lianes d’Anna399 et la mousse générée ne prouvent pas ces attaches. Aucun sprite produit.",
+      "decisionFr": "Aucune génération de cordages exacts supposés.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-095.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "trap-tripwire-stakes",
+      "classification": "not-identified-in-reviewed-frames",
+      "frames": [
+        398,
+        400,
+        402,
+        403,
+        405,
+        531
+      ],
+      "observationFr": "398/400/402/403/405 attestent des lianes/cordages, mais aucun piquet autonome identifiable.531 appartient aux pieux du piège final déjà couverts par spike-trap. Aucun nouveau piquet de fil déclencheur inventé.",
+      "decisionFr": "Ne pas confondre fils, lianes et pieux finaux.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-398.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-400.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-402.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-403.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-531.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "jungle-fallen-branches",
+      "classification": "confirmed-generated-candidate",
+      "frames": [
+        225,
+        405,
+        548
+      ],
+      "observationFr": "Bois mort au sol et rameaux nus nettement visibles ;548 fournit une silhouette plus dégagée au premier plan. Sprite séparé généré depuis548. Les branches tombantes d’un événement restent un état différent.",
+      "decisionFr": "Composant décor autonome disponible ; aucune animation de chute revendiquée.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-225.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-405.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-548.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "jungle-canopy",
+      "classification": "confirmed-generated-candidate",
+      "frames": [
+        111,
+        225
+      ],
+      "observationFr": "Feuilles/lianes225 et palmes111 recomposées en frange supérieure autonome.111 regarde le sol ; ce sprite ne prétend pas relever une cime complète. Organisation et raccords reconstruits.",
+      "decisionFr": "Couche décor à placer en haut du cadre, bord supérieur natif à masquer en composition.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-111.jpg",
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-225.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "camp-helicopter-burned",
+      "classification": "confirmed-generated-by-parent",
+      "frames": [
+        207
+      ],
+      "observationFr": "Appareil de famille Huey au sol, camouflage olive/sombre, nez à droite, ouverture latérale en feu. Ce n’est ni le crash H02 ni l’appareil d’insertion intact.",
+      "decisionFr": "Nouveau PNG du parent ; modèle exact, queue et rotor partiellement reconstruits.",
+      "referenceUrls": [
+        "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-207.jpg"
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ],
+  "generationBlocksPreserved": [
+    {
+      "assetId": "dutch-improvised-bow",
+      "status": "blocked-no-output",
+      "reportedBy": "root",
+      "reasonFr": "Génération refusée par le filtre de la demande ; aucun PNG produit et aucun nouvel essai de contournement.",
+      "candidateIds": [
+        "improvised_bow"
+      ]
+    },
+    {
+      "assetId": "hunter-biomask-detached",
+      "status": "blocked-no-output",
+      "reportedBy": "root",
+      "reasonFr": "Sortie refusée par le générateur ; aucun PNG produit et aucun nouvel essai de contournement. Un PNG V62 distinct déjà présent dans le projet est réemployé sous hunter-biomask-existing-v62.",
+      "candidateIds": [
+        "hunter_biomask_detached"
+      ],
+      "existingAssetReusedSeparately": "hunter-biomask-existing-v62"
+    },
+    {
+      "assetId": "claymore-prop",
+      "status": "generation-blocked",
+      "outputPng": null,
+      "reasonFr": "Image generation tool safety system rejected the output (category illicit).",
+      "source": "GENERATION_BLOCKS_CONTINUATION_20261205.json",
+      "runtimeIntegrated": false
+    },
+    {
+      "id": "insertion-door-minigun",
+      "status": "generation-blocked",
+      "requestedAt": "2026-12-06",
+      "generator": "OpenAI image_gen builtin",
+      "prompt": "Use case: historical-scene\nAsset type: transparent 2D cinematic prop sprite for the helicopter insertion shot in Predator (1987).\nInput images: image 1 is actual film screencap059, the visual reference for the door-mounted gun, rear circular sight and the view from behind its operator. Image 2 is our empty insertion-door-background.png, the intended perspective, dim palette and painted game-art reference.\nPrimary request: create only the door-mounted GE M134 Minigun seen in this movie view, together with its short mounting bracket. It is the helicopter's mounted version, not Blain's handheld weapon. Match the dark matte metal silhouette and the film's round ring sight above the rear body. A compact rear grip area sits to the left/near camera, and the barrel assembly points outward toward the upper-right in the same perspective as the open door view. Keep the rear grips clearly exposed for a separate crew sprite to meet.\nComposition: a single complete assembled prop on a transparent canvas with a small margin around it. Three-quarter rear-left view, seen from just behind the operator, modestly foreshortened. Body and barrel extend roughly lower-left to upper-right. Include a short dark downward bracket ending in a simple attachment foot near the lower-middle of the sprite, to align with the door threshold socket. No tripod or large floor pedestal.\nStyle: highly detailed painted 2D game art, mostly dark gray-green and near-black with thin cool twilight edge highlights. Keep proportions plausible and low-key as in the actual frame, with readable silhouette at game scale.\nConstraints: actual alpha transparency. No human or hands, no helicopter door or scenery, no muzzle flash, no firing, no sparks, no shells, no arrows, no diagrams, no text, no watermark. Do not copy the other helicopter from the frame. This is a cinematic visual prop only, no instructional details.",
+      "transparentRequested": true,
+      "references": [
+        {
+          "role": "film-screencap",
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-059.jpg",
+          "sha256": "b3f6f4cea78cf8f97d809976f7ccb630db0efbe5c01d10cd2077e80a5c3c8aaa"
+        },
+        {
+          "role": "existing-game-asset-style-reference",
+          "url": "../assets/insertion-door-background.png",
+          "sha256": "81ed998b523528a042b33f561c7b5f47a86ca33f5f1f116244d99773bde3321c"
+        }
+      ],
+      "file": null,
+      "attempts": 1,
+      "result": {
+        "httpStatus": 400,
+        "errorCode": "moderation_blocked",
+        "category": "illicit",
+        "stage": "output",
+        "requestId": "e2794e20-ff15-49ff-8cad-b10d9388b418"
+      },
+      "reformulatedRetry": false,
+      "replacementGenerated": false,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "notesFr": [
+        "Aucun PNG reçu, aucun asset runtime ni manifeste créé pour cette demande.",
+        "Le mitrailleur humain est traité séparément comme insert naturel casque/épaules, sans mains ni arme tenue implicitement.",
+        "Le contrôle de génération ne fournit pas une nouvelle donnée de fidélité du film."
+      ],
+      "runtimeDisposition": "No weapon PNG or manifest item. H01 door-portrait uses only the naturally cropped human head/shoulders; the separate M134 need remains open.",
+      "assetId": "insertion-door-minigun",
+      "candidateIds": [
+        "door_m134"
+      ]
+    }
+  ],
+  "subsequentGenerationAttempt": {
+    "assetId": "billy-dropped-rifle",
+    "candidateId": "billy_dropped_rifle",
+    "status": "blocked-no-output",
+    "attemptCount": 1,
+    "newPngProduced": false,
+    "retried": false,
+    "referenceFrames": [
+      471,
+      476
+    ],
+    "reason": "HTTP400 moderation_blocked at output stage; returned category illicit",
+    "receipt": "../../../v0.4.0/art-source/blocked/billy-dropped-rifle.json",
+    "historicalBlocksRetried": false
+  }
+}

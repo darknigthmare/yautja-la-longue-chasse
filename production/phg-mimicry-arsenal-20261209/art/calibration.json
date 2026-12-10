@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "id": "alpha-sickle-phg",
+      "pose": "idle-right",
+      "anchor": "hand-grip",
+      "pivot": {
+        "x": 218,
+        "y": 229
+      },
+      "muzzle": null,
+      "loadedWidth": 1942,
+      "loadedHeight": 809,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "alpha-sickle-phg",
+      "pose": "aim-left",
+      "anchor": "hand-grip",
+      "pivot": {
+        "x": 44.16469333919503,
+        "y": 157.871171875253
+      },
+      "muzzle": null,
+      "loadedWidth": 1942,
+      "loadedHeight": 809,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "elder-sword-phg",
+      "pose": "idle-right",
+      "anchor": "hand-grip",
+      "pivot": {
+        "x": 218,
+        "y": 229
+      },
+      "muzzle": null,
+      "loadedWidth": 2172,
+      "loadedHeight": 724,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "elder-sword-phg",
+      "pose": "aim-left",
+      "anchor": "hand-grip",
+      "pivot": {
+        "x": 44.164693339195054,
+        "y": 157.871171875253
+      },
+      "muzzle": null,
+      "loadedWidth": 2172,
+      "loadedHeight": 724,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "city-wrist-launcher-phg",
+      "pose": "idle-right",
+      "anchor": "wrist-cannon",
+      "pivot": {
+        "x": 197.20000000000002,
+        "y": 185.8
+      },
+      "muzzle": {
+        "x": 219.2231161022014,
+        "y": 221.0454205073377
+      },
+      "loadedWidth": 1774,
+      "loadedHeight": 887,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "city-wrist-launcher-phg",
+      "pose": "aim-left",
+      "anchor": "wrist-cannon",
+      "pivot": {
+        "x": 92.08709904257177,
+        "y": 159.39532134330582
+      },
+      "muzzle": {
+        "x": 50.65271251795086,
+        "y": 162.62780071963832
+      },
+      "loadedWidth": 1774,
+      "loadedHeight": 887,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "oni-chain-whip-phg",
+      "pose": "idle-right",
+      "anchor": "wrist-gauntlet",
+      "pivot": {
+        "x": 200,
+        "y": 200
+      },
+      "muzzle": {
+        "x": 249.08122712130384,
+        "y": 302.7992321969457
+      },
+      "loadedWidth": 2172,
+      "loadedHeight": 724,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "oni-chain-whip-phg",
+      "pose": "aim-left",
+      "anchor": "wrist-gauntlet",
+      "pivot": {
+        "x": 77.96964483440412,
+        "y": 162.58553868390956
+      },
+      "muzzle": {
+        "x": -35.899145362727836,
+        "y": 159.3378294826233
+      },
+      "loadedWidth": 2172,
+      "loadedHeight": 724,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "feral-crossbolt-gun-phg",
+      "pose": "idle-right",
+      "anchor": "hand-grip",
+      "pivot": {
+        "x": 218,
+        "y": 229
+      },
+      "muzzle": {
+        "x": 328.71428571428567,
+        "y": 228.75369458128077
+      },
+      "loadedWidth": 2172,
+      "loadedHeight": 724,
+      "rigPixelScale": 1,
+      "withinCell": true
+    },
+    {
+      "id": "feral-crossbolt-gun-phg",
+      "pose": "aim-left",
+      "anchor": "hand-grip",
+      "pivot": {
+        "x": 44.164693339195,
+        "y": 157.87117187525294
+      },
+      "muzzle": {
+        "x": -64.80495431639278,
+        "y": 177.4499771861199
+      },
+      "loadedWidth": 2172,
+      "loadedHeight": 724,
+      "rigPixelScale": 1,
+      "withinCell": true
+    }
+  ],
+  "scope": "Original PNG bytes rendered at native rig scale with production transforms; schematic guide only, no full hunter art or animated chain proof.",
+  "pageErrors": []
+}

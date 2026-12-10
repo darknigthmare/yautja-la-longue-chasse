@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "baseline": "6233a9b826bc65370723bf92f56c7c5144b37f87",
+  "scope": "Semantic diagnostics for every modified/new TypeScript root; syntax diagnostics for the complete imported graph. Not a full project build.",
+  "roots": 9,
+  "ambientFiles": [
+    "tests/mobility/environment.d.ts"
+  ],
+  "sourceFiles": 1239,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "options": {
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  }
+}

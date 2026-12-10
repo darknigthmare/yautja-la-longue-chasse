@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "current": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/dlc-current-selection-20261205.test.mjs",
+      "tests/customisation-lot12-recovery-20261205.test.mjs",
+      "tests/rts-v239-v241-source-recovery-20261205.test.mjs",
+      "tests/predator-2018-source-recovery-20261205.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 3.198,
+    "counts": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "output": "✔ current LOT11/12 selection has the exact two native PNGs with real transparent foreground (102.764083ms)\n✔ all fourteen historical sweater records are identified by the current producer policy without rewriting them (3.985547ms)\n✔ six LOT11 training angles and the rejected LOT12 Berserker remain outside the imported selection (1.132173ms)\n✔ source snapshots and selected files preserve all fifteen pinned Git blobs (17.200904ms)\n✔ all 2976 historical records, 70 packs and complete codex constraints remain exact behind the documented selection decisions (101.014861ms)\n✔ exactly fourteen prior body views are archived by the current producer, retaining identity, original selection evidence and historical access (19.157868ms)\n✔ all 109 current deliveries are reachable once with their original PNG identities and complete provenance (88.75963ms)\n✔ the gallery renders current counters and separate shortcuts with historical selection notices (60.226096ms)\n✔ Fugitive preserves the generated PNG bytes and independently decoded native alpha (46.062487ms)\n✔ exactly one distinct static candidate is consultable without activating gameplay or artistic certification (3.779327ms)\n✔ the rejected Upgrade remains outside the gallery and its refused correction has no output (3.494578ms)\n✔ the local licensed reference resolves to the existing Git blob and the official film source stays explicit (19.799122ms)\n✔ selected current PNGs and copied producer evidence match the immutable published blobs (773.191652ms)\n✔ the gallery selection follows producer audits and never imports the three rejected V240 attempts (1.169619ms)\n✔ all 80 extracted images resolve to their exact original sheet and retain producer geometry (89.448191ms)\n✔ original reference links resolve to published repository files and never expose producer scratch paths (1.532545ms)\n✔ fresh decoding evidence covers every visible alpha silhouette and all copied RGBA rectangles (0.800404ms)\n✔ all three packs are accessible as static sources without becoming NPC bodies or claiming gameplay import (258.292768ms)\nℹ tests 18\nℹ suites 0\nℹ pass 18\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2976.907324\n"
+  },
+  "historical": {
+    "files": [
+      "tests/customisation-git-continuation-20261204.test.mjs",
+      "tests/customisation-lot09-source-recovery-20261204.test.mjs",
+      "tests/customisation-lot10-recovery-20261204.test.mjs",
+      "tests/rts-v238-source-recovery-20261204.test.mjs",
+      "tests/badlands-lighting-studies-20261204.test.mjs",
+      "tests/homeworld-v241-source-recovery-20261204.test.mjs",
+      "tests/homeworld-mmk-source-access-20261204.test.mjs"
+    ],
+    "namePattern": "earlier|baseline|source panel|LOT09 preserves|library exposes",
+    "exitCode": 0,
+    "counts": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "output": "✔ the historical 2760-record baseline retains complete values and order beside RTS32 and lighting2 (89.980801ms)\n✔ the source panel offers a distinct LOT08 filter without changing the existing LOT07 shortcut (80.515374ms)\n✔ LOT09 preserves every earlier manifest and adds each source only once to the real registry (14.344741ms)\n✔ the library exposes a separate LOT09 shortcut alongside the original LOT07 and LOT08 selections (78.87816ms)\n✔ the historical 2794-record baseline and 66 packs retain their full ordered values (108.138166ms)\n✔ MMK exposes the exact 83 current pass7 selections, including the 70 retained earlier selections (2.261354ms)\n✔ the historical 2804-record baseline and 67 packs retain complete values and order (299.868835ms)\n✔ the historical 2804-record baseline, 67 packs and full codex constraints preserve values and order beside V241, MMK and current V236 (251.452735ms)\n✔ 32 independently selectable source records never become NPC bodies or supersede earlier identities (30.163849ms)\n✔ the historical 2760-record baseline retains identities, hashes and selection evidence behind the LOT12 decisions (7.719098ms)\nℹ tests 10\nℹ suites 0\nℹ pass 10\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5089.856557\n"
+  },
+  "testedFiles": [
+    {
+      "path": "tests/dlc-current-selection-20261205.test.mjs",
+      "sha256": "08bbd91dc09650ba06c92a1d2443b0eb3874fcedf7dc6433f444b05729209cea"
+    },
+    {
+      "path": "tests/customisation-lot12-recovery-20261205.test.mjs",
+      "sha256": "f2c913cacbadb6ae5b36859cc8cc0a45f9cdb83b7862c54eb0635003a07d6c25"
+    },
+    {
+      "path": "tests/rts-v239-v241-source-recovery-20261205.test.mjs",
+      "sha256": "a8bc7dd26e032eff763a77950c33b88c5f06aa4638f24979598c863873e368c5"
+    },
+    {
+      "path": "tests/predator-2018-source-recovery-20261205.test.mjs",
+      "sha256": "ba3691d1060c5247cea488ab3e3c68643d2229cd46fc4582a599e90178e3d23c"
+    }
+  ]
+}

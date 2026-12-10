@@ -1,0 +1,13 @@
+{
+  "status": "INTERRUPTED",
+  "cause": "workspace disk full while writing diagnostics",
+  "affected": [
+    "browser screenshots/report",
+    "final tests log",
+    "missing-assets.json",
+    "production README"
+  ],
+  "testsExitCode": 7,
+  "browserExitCode": 1,
+  "recovery": "Fetched Git object cache moved to another existing runtime filesystem; missing registry restored from last published commit; README owner restoring; final diagnostics rerun after visual corrections. No public asset was modified by the failed writes."
+}

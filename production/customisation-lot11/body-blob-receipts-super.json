@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-04",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branchRefModified": false,
+  "nativePixelsModified": false,
+  "assets": [
+    {
+      "id": "super-balanced-training-profile-left-lot11",
+      "path": "public/assets/produced-bodies/super-balanced-training-profile-left-lot11.png",
+      "sha": "2cc2278ccdac699599ece2a5462761802dddfdf6",
+      "sha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+      "bytes": 1401281,
+      "gitBlobMatches": true
+    }
+  ]
+}

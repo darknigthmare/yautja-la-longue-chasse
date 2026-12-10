@@ -1,0 +1,87 @@
+name: Biomask fit by actual head
+
+on:
+  pull_request:
+    paths:
+      - 'app/game/biomaskFitProfilesV1.ts'
+      - 'app/game/data/biomaskFitCatalogueV1.json'
+      - 'app/game/BiomaskFitEditorV1*'
+      - 'app/game/hunterVisuals.ts'
+      - 'app/game/hunterLaserOptics.ts'
+      - 'app/game/hunterLookAppearance.ts'
+      - 'app/game/userHunterVariants.ts'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/HomeworldModularHunter.tsx'
+      - 'app/game/homeworldTraversalAvatarV246.ts'
+      - 'app/game/pitPersonalFighterArt.ts'
+      - 'app/game/pitPersonalFighterRenderingV147.ts'
+      - 'app/game/HunterLookBasics.tsx'
+      - 'app/game/HunterPieceForgeV146.tsx'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/dev/appearance-exercise.tsx'
+      - 'tests/biomask-*fit-v1.test.mjs'
+      - 'tests/biomask-fit-profiles-v1.test.mjs'
+      - 'tests/user-hunter-part-fit-v251.test.mjs'
+      - 'tests/biomask-socket-fit.test.mjs'
+      - 'tsconfig.biomask-fit-v1.json'
+      - '.github/workflows/biomask-fit-v1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biomask-fit-v1-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout source and required manifests
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /types/
+            /tests/biomask-fit-profiles-v1.test.mjs
+            /tests/biomask-modular-fit-v1.test.mjs
+            /tests/biomask-native-render-fit-v1.test.mjs
+            /tests/biomask-socket-fit.test.mjs
+            /tests/user-hunter-part-fit-v251.test.mjs
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+      - name: Use project Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies without desktop lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check types across fitting, saving and rendered integrations
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: node node_modules/typescript/bin/tsc --project tsconfig.biomask-fit-v1.json --pretty false
+      - name: Check fitting, persistence and existing limb retargeting
+        run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
+      - name: Preserve historical sockets and open mandibles
+        run: node --test --test-name-pattern='every wearable|full shells' tests/biomask-socket-fit.test.mjs

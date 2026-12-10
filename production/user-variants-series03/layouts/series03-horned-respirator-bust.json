@@ -1,0 +1,180 @@
+{
+  "id": "series03-horned-respirator-bust",
+  "full": [
+    15,
+    4,
+    433,
+    1013
+  ],
+  "body": [
+    447,
+    4,
+    429,
+    1013
+  ],
+  "alphaCutoff": 128,
+  "bodyHandSideBoundary": 0.19,
+  "bodyAnatomyTop": 0.1,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Respirateur argent et viseur jaune",
+      "crop": [
+        907,
+        122,
+        261,
+        190
+      ],
+      "target": [
+        0.34,
+        0.18,
+        0.32,
+        0.09672284
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks pâles épaisses",
+      "crop": [
+        1179,
+        30,
+        321,
+        508
+      ],
+      "target": [
+        0.28,
+        0.15,
+        0.44,
+        0.29636553
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "neck-wrap",
+      "name": "Écharpe grise plissée",
+      "crop": [
+        917,
+        334,
+        241,
+        215
+      ],
+      "target": [
+        0.33,
+        0.255,
+        0.34,
+        0.12902835
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture de tissu gris",
+      "crop": [
+        916,
+        550,
+        257,
+        71
+      ],
+      "target": [
+        0.32,
+        0.475,
+        0.36,
+        0.03765158
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Drapé gris extérieur",
+      "crop": [
+        903,
+        629,
+        277,
+        388
+      ],
+      "target": [
+        0.25,
+        0.505,
+        0.5,
+        0.29977706
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Bande textile de bras gauche",
+      "crop": [
+        1248,
+        601,
+        100,
+        141
+      ],
+      "target": [
+        0.035,
+        0.49,
+        0.145,
+        0.09006318
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Bande textile de bras droit",
+      "crop": [
+        1386,
+        601,
+        99,
+        141
+      ],
+      "target": [
+        0.82,
+        0.49,
+        0.145,
+        0.09107512
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Bande de cheville gauche",
+      "crop": [
+        1250,
+        831,
+        96,
+        104
+      ],
+      "target": [
+        0.19,
+        0.865,
+        0.14,
+        0.06480452
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Bande de cheville droite",
+      "crop": [
+        1388,
+        831,
+        96,
+        105
+      ],
+      "target": [
+        0.67,
+        0.865,
+        0.14,
+        0.06474112
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [],
+  "notes": [
+    "Buste sculpté comme référence: la couronne osseuse naturelle, les dreadlocks pâles, le respirateur, les éléments jaunes et l'écharpe sont les détails directement appuyés par l'image.",
+    "Tout le corps sous les épaules, les vêtements, avant-bras, chevilles et pieds sont reconstruits en style du jeu: ce personnage complet n'est pas certifiable 1:1 sur une seule vue de buste.",
+    "La base organique ne garde ni masque, ni dreads, ni chevillères: édition native ciblée des chevilles. Short opaque permanent. La grande couronne utilise une origine anatomique décalée de0.10 pour tête, mains et pivots.",
+    "Le seuil alpha128 supprime le voile de faible opacité de l'édition tout en conservant les surfaces et pièces isolées. Statut generated-unvalidated; silhouette et détails invisibles à revoir artistiquement."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "png_count": 12,
+  "all_rgba": true,
+  "all_1024x1536": true,
+  "all_alpha_transparent": true,
+  "no_silhouette_clipped_at_alpha32": true,
+  "original_png_bytes_preserved": true,
+  "catalog_cards": 12,
+  "source_images": 5,
+  "notes": [
+    "Contrôle visuel des références et des sprites effectué.",
+    "Les proportions sont adaptées à une garde en trois-quarts.",
+    "Pas de validation dans le moteur du jeu."
+  ]
+}

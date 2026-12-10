@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-homeworld-masque-evase",
+  "arenaId": "arena-dlc-user-homeworld-masque-evase-duel",
+  "runtimeArenaId": "arena-047-bassin-des-chasses",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/ad60e6f196070b855c52bfbebbdd443641659ed1e8c34d7ed0181a94e6a9081c.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/ad60e6f196070b855c52bfbebbdd443641659ed1e8c34d7ed0181a94e6a9081c.png",
+    "stanceSha256": "ad60e6f196070b855c52bfbebbdd443641659ed1e8c34d7ed0181a94e6a9081c",
+    "defaultVariantId": "homeworld-masque-evase-avec-casque-ad60e6f196"
+  },
+  "variants": [
+    {
+      "id": "homeworld-masque-evase-avec-casque-ad60e6f196",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/ad60e6f196070b855c52bfbebbdd443641659ed1e8c34d7ed0181a94e6a9081c.png",
+      "sha256": "ad60e6f196070b855c52bfbebbdd443641659ed1e8c34d7ed0181a94e6a9081c"
+    },
+    {
+      "id": "homeworld-masque-evase-sans-casque-50bead3c99",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/50bead3c99821aa6d5855284fc5d72b3f983c577ca15ff90aaecc36f25d7964e.png",
+      "sha256": "50bead3c99821aa6d5855284fc5d72b3f983c577ca15ff90aaecc36f25d7964e"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/bad-blood-predators"
+  ]
+}

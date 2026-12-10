@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "review": "phg-elder-wrist-visual-reference-v276",
+  "reviewDate": "2026-12-09",
+  "baselineCommit": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+  "reviewKind": "visual-reference-audit-not-artistic-certification",
+  "scope": [
+    "elder-sword-phg",
+    "city-wrist-launcher-phg"
+  ],
+  "sourceReferences": [
+    {
+      "id": "v276-elder-artist-primary",
+      "url": "https://musaabalazawi.artstation.com/projects/e0OBaG",
+      "author": "Musaab Shukri",
+      "sourceKind": "production-artist-portfolio",
+      "retrieval": "page-text-inspected; two embedded video clips unavailable",
+      "visualInspected": false,
+      "supports": [
+        "PHG production authorship",
+        "Elder Sword identity"
+      ],
+      "doesNotEstablish": [
+        "blade contour",
+        "engraving",
+        "material",
+        "grip proportions",
+        "reverse face"
+      ]
+    },
+    {
+      "id": "v276-city-illfonic-announcement",
+      "url": "https://blog.playstation.com/2020/07/17/july-free-update-comes-to-predator-hunting-grounds/",
+      "author": "Jordan Mathewson, IllFonic",
+      "sourceKind": "developer-announcement-on-publisher-site",
+      "retrieval": "page-text-inspected",
+      "visualInspected": false,
+      "supports": [
+        "City Hunter DLC includes Wrist Launcher"
+      ],
+      "doesNotEstablish": [
+        "open launcher mechanism geometry",
+        "muzzle section",
+        "mount dimensions"
+      ]
+    },
+    {
+      "id": "v276-city-official-pack-image",
+      "url": "https://image.api.playstation.com/vulcan/img/rnd/202007/2223/B8IPHg6e1m3lpp2Jlp5M0tuZ.png",
+      "sourceKind": "official-playstation-promotional-image",
+      "retrieval": "downloaded-and-inspected-at-native-resolution",
+      "visualInspected": true,
+      "supports": [
+        "City Hunter overall equipment appearance",
+        "gauntlet mounted along raised forearm"
+      ],
+      "doesNotEstablish": [
+        "open Wrist Launcher silhouette",
+        "hidden cuff face",
+        "projectile exit",
+        "hinge mechanics"
+      ],
+      "inspectedImage": {
+        "sha256": "a62e4b3cb6831097a516ac2c965eb34d9eaa5f1e95d1b217b3966c1a8d216c6f",
+        "bytes": 122741,
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "id": "v276-ninja-phg-primary",
+      "url": "https://nin-jacompany.com/projects/predator-hunting-grounds/",
+      "author": "Nin-Ja Company",
+      "sourceKind": "production-vendor-case-study",
+      "retrieval": "page-text-inspected; visual files unavailable for local inspection",
+      "visualInspected": false,
+      "supports": [
+        "vendor credits character and accessory implementation under Black Tower Studios and IllFonic",
+        "City Hunter named in work selection"
+      ],
+      "doesNotEstablish": [
+        "either target weapon geometry"
+      ]
+    },
+    {
+      "id": "v275-loadout-reinspected-v276",
+      "url": "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png",
+      "sourceKind": "community-posted-game-screenshot",
+      "retrieval": "downloaded-and-inspected-at-native-resolution",
+      "visualInspected": true,
+      "supports": [
+        "small Elder Sword inventory silhouette",
+        "small Wrist Launcher inventory silhouette",
+        "in-game names"
+      ],
+      "doesNotEstablish": [
+        "detailed engraving",
+        "precise dimensions",
+        "launcher muzzle geometry",
+        "identity of partially visible other gauntlet as launcher"
+      ],
+      "inspectedImage": {
+        "sha256": "90322a87a660877d8610e2d87567872fe4cdf65e70b60cd8375fc5eaec159e9a",
+        "bytes": 728379,
+        "width": 1200,
+        "height": 723
+      }
+    },
+    {
+      "id": "v276-city-gameplay-candidate",
+      "url": "https://www.youtube.com/watch?v=MnNtmJUaPXs",
+      "author": "PEMBY'S GAMING & ENTERTAINMENT WORLD",
+      "sourceKind": "third-party-firsthand-gameplay-candidate",
+      "retrieval": "metadata accessible; attempted video excerpt download failed; no frames inspected",
+      "visualInspected": false,
+      "supports": [],
+      "doesNotEstablish": [
+        "any geometry claim in this review"
+      ],
+      "metadataLocatorSeconds": 264,
+      "metadataLocatorCaution": "Chapter label only; footage at this timestamp has not been viewed."
+    }
+  ],
+  "assets": [
+    {
+      "id": "elder-sword-phg",
+      "file": "public/assets/produced-arsenal/elder-sword-phg.png",
+      "sha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+      "bytes": 746180,
+      "width": 2172,
+      "height": 724,
+      "boundsAlpha128": {
+        "x": 89,
+        "y": 254,
+        "width": 1993,
+        "height": 232
+      },
+      "alphaPositiveBBoxLTRB": [
+        0,
+        23,
+        2160,
+        696
+      ],
+      "partialAlphaPixelCount": 307402,
+      "alpha1To15PixelCount": 24705,
+      "pivot": {
+        "x": 335,
+        "y": 340
+      },
+      "muzzle": null,
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 150,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "nativeImageInspected": true,
+      "decision": "preserve-existing-native-image",
+      "pixelsChanged": false,
+      "referenceValidatedAsOneToOne": false
+    },
+    {
+      "id": "city-wrist-launcher-phg",
+      "file": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "bytes": 1755081,
+      "width": 1774,
+      "height": 887,
+      "boundsAlpha128": {
+        "x": 107,
+        "y": 103,
+        "width": 1548,
+        "height": 686
+      },
+      "alphaPositiveBBoxLTRB": [
+        0,
+        9,
+        1756,
+        887
+      ],
+      "partialAlphaPixelCount": 769536,
+      "alpha1To15PixelCount": 34060,
+      "pivot": {
+        "x": 850,
+        "y": 530
+      },
+      "muzzle": {
+        "x": 1650,
+        "y": 448
+      },
+      "registration": {
+        "anchor": "wrist-cannon",
+        "rigPivot": {
+          "x": 197.2,
+          "y": 185.8
+        },
+        "longSideRigPx": 80,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "nativeImageInspected": true,
+      "decision": "preserve-existing-native-image",
+      "pixelsChanged": false,
+      "referenceValidatedAsOneToOne": false
+    }
+  ],
+  "outcome": {
+    "newImagesGenerated": 0,
+    "nativeImagesModified": 0,
+    "catalogueModified": false,
+    "derivedAssetsModified": false,
+    "artStatusPromoted": false,
+    "reason": "No newly inspected visual reference establishes a precise geometric discrepancy strongly enough to justify replacing either reconstruction."
+  },
+  "confirmedObservations": {
+    "elder-sword-phg": [
+      "Current PNG: wrapped handle on the left, single broad blade, upper cutout near the raised tip, long engraved band.",
+      "Small inventory silhouette recognizably shares the handle/blade/tip organization.",
+      "Detailed engraving and material remain generated interpretations; the primary artist render has not been inspected."
+    ],
+    "city-wrist-launcher-phg": [
+      "Current PNG: wide rear cuff, ridged underside, front rectangular muzzle, raised three-part top cap.",
+      "The inventory icon is too small to validate the muzzle section, hidden cuff surface or top-cap articulation.",
+      "The partially visible blade-bearing gauntlet in the loadout capture must not be used as proof of the opposite launcher mechanism."
+    ]
+  },
+  "requiredEvidenceForFutureCorrection": {
+    "elder-sword-phg": [
+      "Readable primary side render of the PHG Elder Sword, including handle and tip in the same frame.",
+      "If engravings or reverse face are changed: a source showing that exact visible surface.",
+      "Compare normalized handle/blade proportions, cutout position/depth, edge contour and grip anchor before generation."
+    ],
+    "city-wrist-launcher-phg": [
+      "Readable PHG wrist side view with clearly identified firing direction, open cap and muzzle.",
+      "A firing frame or sequence linking the projectile exit to the physical launcher.",
+      "A rest or closed view if a separate closed-state sprite is required.",
+      "Recalibrate cuff pivot and muzzle against the observed geometry after any replacement."
+    ]
+  },
+  "technicalReviewLimit": "Dimensions, alpha bounds, hashes and attachment metadata describe the installed PNGs. They do not prove official proportions, physical scale, canonical fidelity or animation completeness.",
+  "preservation": "Historical V275 receipts, generation prompts, compiled-arsenal source, native PNGs and all global derivatives remain unchanged."
+}

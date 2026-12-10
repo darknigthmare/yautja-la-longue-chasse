@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "requestedAssetId": "valkyrie-phg-equipped-three-quarter-lot12",
+  "requestedStudyId": "valkyrie-phg-equipped-lot12",
+  "bodyMorphId": "huntress",
+  "buildId": "balanced",
+  "phgReferenceIds": [
+    "valkyrie"
+  ],
+  "profileIds": [],
+  "matchWithoutProfile": false,
+  "result": "deferred-insufficient-complete-source",
+  "generationAttempts": 0,
+  "retries": 0,
+  "imageGenerationRequested": false,
+  "generatedOriginal": null,
+  "assetPath": null,
+  "runtimeEntryCreated": false,
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "reason": "Les références primaires récupérables ne montrent pas tout le bas des jambes et les pieds. Une génération en pied exigerait de reconstruire cette partie du costume. Cette identité est différée pour préserver l’exigence de fidélité ; aucun appel imagegen n’a été effectué.",
+  "inspectedSources": [
+    {
+      "title": "IllFonic — visuel officiel Valkyrie Predator DLC",
+      "pageUrl": "https://predator.illfonic.com/",
+      "imageUrl": "https://img2.storyblok.com/fit-in/995x1101/f/115795/995x1101/1f72b30901/valkyrie-predator.png",
+      "localPath": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-illfonic.png",
+      "sha256": "e394276825314caf023a2af0e47a3800db3b2b32c77eb07417618a5ba3fa433b",
+      "bytes": 264082,
+      "dimensions": [
+        995,
+        1101
+      ],
+      "visuallyInspected": true,
+      "coverage": "Masque, haut du corps, ceinture, jupe en maille et partie des jambes ; bas des jambes et pieds hors cadre.",
+      "verdict": "incomplete-body-source"
+    },
+    {
+      "title": "PlayStation Blog — New year, new mode, new content for Predator: Hunting Grounds",
+      "pageUrl": "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/",
+      "localPath": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-official.jpg",
+      "sha256": "889ee3baba359202021ebfc112e54f268219654e7e13516ac42cb4f28584a1da",
+      "bytes": 219396,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "visuallyInspected": true,
+      "coverage": "Vue du personnage coupée au haut des cuisses et extrémités du masque hors cadre ; aucune vue complète des jambes.",
+      "verdict": "incomplete-body-source"
+    },
+    {
+      "title": "IllFonic Publishing sur Steam — Valkyrie Predator",
+      "pageUrl": "https://store.steampowered.com/app/1599486",
+      "imageUrl": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1599486/ss_25c90f87ee962303eec20235ed799b2915c4668b.1920x1080.jpg?t=1764097537",
+      "localPath": "/workspace/scratch/4dc85fec7c5a/references/lot12/valkyrie-steam-screenshot.jpg",
+      "sha256": "a107c809d281fc1f975ccf2f1e4afe4effb0a7cc42f93b819030b6358e9ddf50",
+      "bytes": 369158,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "visuallyInspected": true,
+      "coverage": "Visuel promotionnel avec texte ; personnage coupé à la ceinture. La résolution supérieure ne fournit pas la partie manquante du costume.",
+      "verdict": "incomplete-body-source"
+    }
+  ],
+  "documentedPrimaryLeads": [
+    {
+      "title": "Head Hoppers Studios — Valkyrie Predator: Game-res",
+      "url": "https://headhoppersstudios.artstation.com/projects/L3Wxev",
+      "sourceNature": "Portfolio du studio qui déclare avoir produit les rendus temps réel de Valkyrie pour Hunting Grounds, par Bhuvan Shrivastava avec direction artistique interne Tushank Jaiswal.",
+      "textRetrieved": true,
+      "imagesRetrieved": false,
+      "visuallyInspected": false,
+      "limitation": "Texte public accessible via recherche ; les images ne sont pas exposées dans la version indexée. Les accès HTTP publics essayés dans cette session ont répondu 403. Aucune image de ce portfolio utilisée comme référence visuelle.",
+      "nextUse": "Priorité documentaire pour obtenir une vue complète du modèle final, si elle devient accessible."
+    },
+    {
+      "title": "Ivan Dedov — Predator Hunting Grounds: Valkyrie Predator",
+      "url": "https://bardofsky.artstation.com/projects/ykm0Z8",
+      "sourceNature": "Portfolio du concepteur, qui crédite IllFonic et 20th Century Fox ; concept original et esquisses.",
+      "textRetrieved": true,
+      "imagesRetrieved": false,
+      "visuallyInspected": false,
+      "limitation": "Ce sont des concepts ; ne pas assimiler sans comparaison à une copie exacte du modèle PHG final. Images non récupérées dans cette session."
+    },
+    {
+      "title": "IllFonic Publishing sur Xbox — Valkyrie Predator DLC Pack",
+      "url": "https://www.xbox.com/fr-fr/games/store/-/9NMMPSWZ2ZPV",
+      "sourceNature": "Fiche éditeur officielle",
+      "textRetrieved": true,
+      "imagesRetrieved": false,
+      "visuallyInspected": false,
+      "limitation": "Fiche consultée ; aucun nouveau cliché complet local exploitable obtenu."
+    }
+  ],
+  "excludedReferences": [
+    "Aucun gabarit d’entraînement en tenue anthracite n’a servi de référence de costume ou de bas du corps."
+  ],
+  "requiredNextEvidence": "Une image primaire du modèle final PHG montrant le personnage entier, pieds et protections des jambes compris, dans une orientation reproductible. Vérifier la concordance du costume avant toute future production.",
+  "notAServiceRefusal": true
+}

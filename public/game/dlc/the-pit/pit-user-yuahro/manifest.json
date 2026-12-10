@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-yuahro",
+  "fighterId": "user-yuahro",
+  "title": "Yuahro — Passerelle de canopée",
+  "stageIds": [
+    "arena-dlc-user-yuahro-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1269,
+      "sha256": "6b111f61d714defa335afecf8c4d0afac2cbf8754b447d2367e25c8d2ba7804d"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26912,
+      "sha256": "57ceab8b79b778225052b098dcb89773d7363374d2df520aeb96e7bedfefd936"
+    }
+  ],
+  "content": {
+    "id": "pit-user-yuahro",
+    "fighterId": "user-yuahro",
+    "title": "Yuahro — Passerelle de canopée",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [],
+    "continuityNote": "Exposition forestière originale du projet. La piste Yuahro/Aftermath reste ouverte : l’auteur atteste la nouvelle, mais le nom et Pisgah demandent un passage primaire. Ce choix ne termine pas l’audit biographique.",
+    "intro": "Yuahro entre en lice sur le terrain « Passerelle de canopée ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-yuahro-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-yuahro-duel",
+        "slug": "duel",
+        "name": "Passerelle de canopée · Yuahro",
+        "setting": "Monde-jungle · pont suspendu sous l’orage",
+        "sector": 0,
+        "visualTheme": "Passerelle de canopée",
+        "landmarks": [],
+        "canonicalStatus": "Exposition forestière originale du projet. La piste Yuahro/Aftermath reste ouverte : l’auteur atteste la nouvelle, mais le nom et Pisgah demandent un passage primaire. Ce choix ne termine pas l’audit biographique.",
+        "palette": {
+          "sky": "#0e2220",
+          "ground": "#28372c",
+          "accent": "#79b57a"
+        }
+      }
+    ],
+    "runtimeArenaId": "canopy-causeway",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-yuahro-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Yuahro dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-yuahro",
+        "role": "play-fighter",
+        "cosmeticReward": "user-yuahro-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-yuahro-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-yuahro-title-duel",
+        "type": "title",
+        "label": "Yuahro · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Passerelle de canopée.",
+        "exclusiveToPack": "user-yuahro"
+      }
+    ]
+  }
+}

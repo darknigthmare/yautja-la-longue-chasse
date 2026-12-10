@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-ny-ytap",
+  "fighterId": "user-ny-ytap",
+  "title": "Ny Ytap — LV-363 — bord des failles",
+  "stageIds": [
+    "arena-dlc-user-ny-ytap-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1669,
+      "sha256": "a63da43945d18edf939c24a4dba57cd7b82a9c038ac47c8f8f21978a0874dd2c"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 21558,
+      "sha256": "c4132255187d5bbc1380ff5a8da0779f6d5af4b98a168e00ef25a94fa882d555"
+    }
+  ],
+  "content": {
+    "id": "pit-user-ny-ytap",
+    "fighterId": "user-ny-ytap",
+    "title": "Ny Ytap — LV-363 — bord des failles",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [
+      "https://media.titanbooks.com/rights/guides/files/autumn_-_winter_2022_fiction_rights_guide.pdf"
+    ],
+    "continuityNote": "LV-363 est le monde de Rift War attesté par Titan. Ny Ytap correspond à la piste orthographique Ny’ytap, dont le passage primaire reste à consulter. Faille partagée de l’œuvre, sans certification de l’identité ou des proportions.",
+    "intro": "Ny Ytap entre en lice sur le terrain « LV-363 — bord des failles ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-ny-ytap-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-ny-ytap-duel",
+        "slug": "duel",
+        "name": "LV-363 — bord des failles · Ny Ytap",
+        "setting": "Failles et végétation de LV-363 ; vue latérale et plateaux créés pour le combat.",
+        "sector": 0,
+        "visualTheme": "LV-363 — bord des failles",
+        "landmarks": [],
+        "canonicalStatus": "LV-363 est le monde de Rift War attesté par Titan. Ny Ytap correspond à la piste orthographique Ny’ytap, dont le passage primaire reste à consulter. Faille partagée de l’œuvre, sans certification de l’identité ou des proportions.",
+        "palette": {
+          "sky": "#273538",
+          "ground": "#42413b",
+          "accent": "#92b4aa"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-161-rift-war-lv363",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-ny-ytap-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Ny Ytap dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-ny-ytap",
+        "role": "play-fighter",
+        "cosmeticReward": "user-ny-ytap-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-ny-ytap-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-ny-ytap-title-duel",
+        "type": "title",
+        "label": "Ny Ytap · Victoire en exhibition",
+        "description": "Titre de profil gagné sur LV-363 — bord des failles.",
+        "exclusiveToPack": "user-ny-ytap"
+      }
+    ]
+  }
+}

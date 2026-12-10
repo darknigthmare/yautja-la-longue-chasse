@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-09T10:23:06.488Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "feat/yautja-face-stealth-audio-20261207",
+  "base": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+  "pinnedSourceCommit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+  "scope": "Sequential GitHub Contents API publication of the ten tested application files. UTF-8 bytes are loaded from git show of the pinned complete candidate, never from the working tree. This is not an atomic publication of the complete candidate tree.",
+  "authorization": "Existing user authorization; root delegated create helper then 9 guarded updates, no force/ref updates/main merge.",
+  "files": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "targetBlob": "98dc88720dfd02c270824ac0115117a7b34ba5b1",
+      "bytes": 628369,
+      "sha256": "7055fbbd1e16c513346e5597aae8e5db9060452604953638e20c84d76adf827b",
+      "utf8RoundTrip": true,
+      "baseBlob": "ffaf885c16bf25003fbe8f03a89f8ccdebb46651"
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "targetBlob": "e0348c605d2f7ace7a943444639b3851d334cce7",
+      "bytes": 167777,
+      "sha256": "bfb926545610bc2836a3fef1bd46636ea49ff562d7e941361ec96d9e451e0741",
+      "utf8RoundTrip": true,
+      "baseBlob": "98eb767b44d72feadae99245a17535a1f4a650f3"
+    },
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "targetBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed",
+      "bytes": 9655,
+      "sha256": "c41f1cb249080b61b8c0381c30a33a3238cd17997331d95b59ad9549a0ba89e7",
+      "utf8RoundTrip": true,
+      "baseBlob": "6df38b66920b85c1cc3c5b3357af144bb2827f52"
+    },
+    {
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "targetBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1",
+      "bytes": 21352,
+      "sha256": "cd872ff9985917bf2983656b744b7ec35ea7166675053520c93f9e0a5f33482b",
+      "utf8RoundTrip": true,
+      "baseBlob": "e6e8d2992734403602dc844ba58f12e5166499f2"
+    },
+    {
+      "path": "app/game/isles/islesNetClientV1.ts",
+      "targetBlob": "f11ef06c844e4459625f57634b74660cb6b345e0",
+      "bytes": 9523,
+      "sha256": "27a14974ca3d5b1ae491e3eaa36dd81ad96ab2ba2790e89d7a13ba07b905b662",
+      "utf8RoundTrip": true,
+      "baseBlob": "c2e3276144bfb9d7cb1afcf554de9f4fe93bfe93"
+    },
+    {
+      "path": "app/game/isles/islesRealtimeV1.ts",
+      "targetBlob": "e16399f60f948856ec69b29fa0a19953e41fec2c",
+      "bytes": 33683,
+      "sha256": "fce1834208779fa52fd4ee3a2e44d6cee280144dd6889d20bbc9265a5403313e",
+      "utf8RoundTrip": true,
+      "baseBlob": "3da66a5428085a1e9fc6c0741fa134a9c2dacc0a"
+    },
+    {
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "targetBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796",
+      "bytes": 5643,
+      "sha256": "acba1b5aa9c0b0ba6a89062d7c4ff1ed86f938e99d50b4be8a4d7603a6b9a411",
+      "utf8RoundTrip": true,
+      "baseBlob": "b7fea00bb51b2c54c1ceae3ff67b7633b38a16b6"
+    },
+    {
+      "path": "app/game/isles/islesSceneV1.ts",
+      "targetBlob": "2034752224e16b9b70a45a0f746cfa4f7f93aac7",
+      "bytes": 69908,
+      "sha256": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113",
+      "utf8RoundTrip": true,
+      "baseBlob": "a0439fa6db376adf86ad19882c9c4636fb473792"
+    },
+    {
+      "path": "app/game/isles/islesVisionV268.ts",
+      "targetBlob": "9c5d240cee93d89d6305c0657377eb917d1de096",
+      "bytes": 3470,
+      "sha256": "29751b7a6ebd4142071482161ca19396dc961268b3536d92af86dcacd91fd1ed",
+      "utf8RoundTrip": true,
+      "baseBlob": "7812236038b616b02b82496ff5386ada5a3da6b1"
+    },
+    {
+      "path": "app/game/isles/islesVocalOnsetV272.ts",
+      "targetBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556",
+      "bytes": 955,
+      "sha256": "6fbd6be2b4bb601902cd82f3043161421c9efe4f6016b83bf5b6d8f36eda32a7",
+      "utf8RoundTrip": true,
+      "baseBlob": null
+    }
+  ],
+  "operations": [
+    {
+      "index": 1,
+      "kind": "create_file",
+      "path": "app/game/isles/islesVocalOnsetV272.ts",
+      "startedAt": "2026-12-09T10:23:27.266Z",
+      "expectedHead": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+      "expectedOldBlob": null,
+      "expectedNewBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556",
+      "preflight": {
+        "gitHead": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+        "apiHead": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-before-1796811786488",
+        "fileAtExpectedHead": "NOT_FOUND"
+      },
+      "writeResult": {
+        "commit_sha": "4e9d44dbe468986fe5727d72e057ba87a5221bf8"
+      },
+      "returnedAt": "2026-12-09T10:23:29.939Z",
+      "postflight": {
+        "gitHead": "4e9d44dbe468986fe5727d72e057ba87a5221bf8",
+        "apiHead": "4e9d44dbe468986fe5727d72e057ba87a5221bf8",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-helper-after-1796811809939",
+        "blob": "155c28406f7e06ff26cb4ca6aed35a0cac884556",
+        "parents": [
+          "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9"
+        ]
+      },
+      "status": "verified",
+      "completedAt": "2026-12-09T10:24:07.712Z"
+    },
+    {
+      "index": 2,
+      "kind": "update_file",
+      "path": "app/game/huntFacePerformance.ts",
+      "startedAt": "2026-12-09T10:26:43.665Z",
+      "expectedHead": "4e9d44dbe468986fe5727d72e057ba87a5221bf8",
+      "expectedOldBlob": "6df38b66920b85c1cc3c5b3357af144bb2827f52",
+      "expectedNewBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed",
+      "preflight": {
+        "at": "2026-12-09T10:26:48.779Z",
+        "gitHead": "4e9d44dbe468986fe5727d72e057ba87a5221bf8",
+        "apiHead": "4e9d44dbe468986fe5727d72e057ba87a5221bf8",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-2-1796812003665",
+        "blob": "6df38b66920b85c1cc3c5b3357af144bb2827f52",
+        "blobRef": "4e9d44dbe468986fe5727d72e057ba87a5221bf8"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "6c07348c45fcd466044333a103bc18b47c67ccc5",
+        "content_sha": "083356ac02c3c1af2a9a682510539a904d3a4eed"
+      },
+      "returnedAt": "2026-12-09T10:26:51.147Z",
+      "postflight": {
+        "at": "2026-12-09T10:26:54.633Z",
+        "gitHead": "6c07348c45fcd466044333a103bc18b47c67ccc5",
+        "apiHead": "6c07348c45fcd466044333a103bc18b47c67ccc5",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-2-1796812011147",
+        "blob": "083356ac02c3c1af2a9a682510539a904d3a4eed",
+        "parents": [
+          "4e9d44dbe468986fe5727d72e057ba87a5221bf8"
+        ]
+      },
+      "completedAt": "2026-12-09T10:26:55.121Z"
+    },
+    {
+      "index": 3,
+      "kind": "update_file",
+      "path": "app/game/isles/islesVisionV268.ts",
+      "startedAt": "2026-12-09T10:26:55.487Z",
+      "expectedHead": "6c07348c45fcd466044333a103bc18b47c67ccc5",
+      "expectedOldBlob": "7812236038b616b02b82496ff5386ada5a3da6b1",
+      "expectedNewBlob": "9c5d240cee93d89d6305c0657377eb917d1de096",
+      "preflight": {
+        "at": "2026-12-09T10:26:59.094Z",
+        "gitHead": "6c07348c45fcd466044333a103bc18b47c67ccc5",
+        "apiHead": "6c07348c45fcd466044333a103bc18b47c67ccc5",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-3-1796812015487",
+        "blob": "7812236038b616b02b82496ff5386ada5a3da6b1",
+        "blobRef": "6c07348c45fcd466044333a103bc18b47c67ccc5"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "d2ac3d31ca2864800bc4f39a3d04056988007021",
+        "content_sha": "9c5d240cee93d89d6305c0657377eb917d1de096"
+      },
+      "returnedAt": "2026-12-09T10:27:01.248Z",
+      "postflight": {
+        "at": "2026-12-09T10:27:04.951Z",
+        "gitHead": "d2ac3d31ca2864800bc4f39a3d04056988007021",
+        "apiHead": "d2ac3d31ca2864800bc4f39a3d04056988007021",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-3-1796812021248",
+        "blob": "9c5d240cee93d89d6305c0657377eb917d1de096",
+        "parents": [
+          "6c07348c45fcd466044333a103bc18b47c67ccc5"
+        ]
+      },
+      "completedAt": "2026-12-09T10:27:05.419Z"
+    },
+    {
+      "index": 4,
+      "kind": "update_file",
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "startedAt": "2026-12-09T10:27:05.956Z",
+      "expectedHead": "d2ac3d31ca2864800bc4f39a3d04056988007021",
+      "expectedOldBlob": "e6e8d2992734403602dc844ba58f12e5166499f2",
+      "expectedNewBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1",
+      "preflight": {
+        "at": "2026-12-09T10:27:09.484Z",
+        "gitHead": "d2ac3d31ca2864800bc4f39a3d04056988007021",
+        "apiHead": "d2ac3d31ca2864800bc4f39a3d04056988007021",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-4-1796812025956",
+        "blob": "e6e8d2992734403602dc844ba58f12e5166499f2",
+        "blobRef": "d2ac3d31ca2864800bc4f39a3d04056988007021"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "408c2d04c5eb70664d9105d429098b3b0dc31df3",
+        "content_sha": "8dd3211e548f583e38cb3d533325488c2f17c5b1"
+      },
+      "returnedAt": "2026-12-09T10:27:12.100Z",
+      "postflight": {
+        "at": "2026-12-09T10:27:15.825Z",
+        "gitHead": "408c2d04c5eb70664d9105d429098b3b0dc31df3",
+        "apiHead": "408c2d04c5eb70664d9105d429098b3b0dc31df3",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-4-1796812032100",
+        "blob": "8dd3211e548f583e38cb3d533325488c2f17c5b1",
+        "parents": [
+          "d2ac3d31ca2864800bc4f39a3d04056988007021"
+        ]
+      },
+      "completedAt": "2026-12-09T10:27:16.335Z"
+    },
+    {
+      "index": 5,
+      "kind": "update_file",
+      "path": "app/game/isles/islesNetClientV1.ts",
+      "startedAt": "2026-12-09T10:27:16.863Z",
+      "expectedHead": "408c2d04c5eb70664d9105d429098b3b0dc31df3",
+      "expectedOldBlob": "c2e3276144bfb9d7cb1afcf554de9f4fe93bfe93",
+      "expectedNewBlob": "f11ef06c844e4459625f57634b74660cb6b345e0",
+      "preflight": {
+        "at": "2026-12-09T10:27:21.502Z",
+        "gitHead": "408c2d04c5eb70664d9105d429098b3b0dc31df3",
+        "apiHead": "408c2d04c5eb70664d9105d429098b3b0dc31df3",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-5-1796812036863",
+        "blob": "c2e3276144bfb9d7cb1afcf554de9f4fe93bfe93",
+        "blobRef": "408c2d04c5eb70664d9105d429098b3b0dc31df3"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b",
+        "content_sha": "f11ef06c844e4459625f57634b74660cb6b345e0"
+      },
+      "returnedAt": "2026-12-09T10:27:23.949Z",
+      "postflight": {
+        "at": "2026-12-09T10:27:27.720Z",
+        "gitHead": "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b",
+        "apiHead": "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-5-1796812043949",
+        "blob": "f11ef06c844e4459625f57634b74660cb6b345e0",
+        "parents": [
+          "408c2d04c5eb70664d9105d429098b3b0dc31df3"
+        ]
+      },
+      "completedAt": "2026-12-09T10:27:28.729Z"
+    },
+    {
+      "index": 6,
+      "kind": "update_file",
+      "path": "app/game/isles/islesRealtimeV1.ts",
+      "startedAt": "2026-12-09T10:27:29.261Z",
+      "expectedHead": "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b",
+      "expectedOldBlob": "3da66a5428085a1e9fc6c0741fa134a9c2dacc0a",
+      "expectedNewBlob": "e16399f60f948856ec69b29fa0a19953e41fec2c",
+      "preflight": {
+        "at": "2026-12-09T10:27:32.586Z",
+        "gitHead": "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b",
+        "apiHead": "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-6-1796812049261",
+        "blob": "3da66a5428085a1e9fc6c0741fa134a9c2dacc0a",
+        "blobRef": "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "9822738314eecac3cd65f08ac5833b177144383e",
+        "content_sha": "e16399f60f948856ec69b29fa0a19953e41fec2c"
+      },
+      "returnedAt": "2026-12-09T10:27:41.712Z",
+      "postflight": {
+        "at": "2026-12-09T10:27:45.997Z",
+        "gitHead": "9822738314eecac3cd65f08ac5833b177144383e",
+        "apiHead": "9822738314eecac3cd65f08ac5833b177144383e",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-6-1796812061712",
+        "blob": "e16399f60f948856ec69b29fa0a19953e41fec2c",
+        "parents": [
+          "ab191f0e67d8ddb8ad6d8d9b9c631777e1d2f28b"
+        ]
+      },
+      "completedAt": "2026-12-09T10:27:46.489Z"
+    },
+    {
+      "index": 7,
+      "kind": "update_file",
+      "path": "app/game/HuntCanvas.tsx",
+      "startedAt": "2026-12-09T10:27:47.003Z",
+      "expectedHead": "9822738314eecac3cd65f08ac5833b177144383e",
+      "expectedOldBlob": "ffaf885c16bf25003fbe8f03a89f8ccdebb46651",
+      "expectedNewBlob": "98dc88720dfd02c270824ac0115117a7b34ba5b1",
+      "preflight": {
+        "at": "2026-12-09T10:27:50.563Z",
+        "gitHead": "9822738314eecac3cd65f08ac5833b177144383e",
+        "apiHead": "9822738314eecac3cd65f08ac5833b177144383e",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-7-1796812067003",
+        "blob": "ffaf885c16bf25003fbe8f03a89f8ccdebb46651",
+        "blobRef": "9822738314eecac3cd65f08ac5833b177144383e"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3",
+        "content_sha": "98dc88720dfd02c270824ac0115117a7b34ba5b1"
+      },
+      "returnedAt": "2026-12-09T10:27:53.767Z",
+      "postflight": {
+        "at": "2026-12-09T10:27:57.935Z",
+        "gitHead": "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3",
+        "apiHead": "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-7-1796812073767",
+        "blob": "98dc88720dfd02c270824ac0115117a7b34ba5b1",
+        "parents": [
+          "9822738314eecac3cd65f08ac5833b177144383e"
+        ]
+      },
+      "completedAt": "2026-12-09T10:27:58.565Z"
+    },
+    {
+      "index": 8,
+      "kind": "update_file",
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "startedAt": "2026-12-09T10:27:59.204Z",
+      "expectedHead": "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3",
+      "expectedOldBlob": "b7fea00bb51b2c54c1ceae3ff67b7633b38a16b6",
+      "expectedNewBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796",
+      "preflight": {
+        "at": "2026-12-09T10:28:02.965Z",
+        "gitHead": "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3",
+        "apiHead": "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-8-1796812079204",
+        "blob": "b7fea00bb51b2c54c1ceae3ff67b7633b38a16b6",
+        "blobRef": "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "f3ede38891841a9b7152bbcb817d8fcdba077251",
+        "content_sha": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796"
+      },
+      "returnedAt": "2026-12-09T10:28:05.068Z",
+      "postflight": {
+        "at": "2026-12-09T10:28:08.889Z",
+        "gitHead": "f3ede38891841a9b7152bbcb817d8fcdba077251",
+        "apiHead": "f3ede38891841a9b7152bbcb817d8fcdba077251",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-8-1796812085068",
+        "blob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796",
+        "parents": [
+          "67b4e10c105939f3fe78445dcb85dcccd2ff1fc3"
+        ]
+      },
+      "completedAt": "2026-12-09T10:28:09.359Z"
+    },
+    {
+      "index": 9,
+      "kind": "update_file",
+      "path": "app/game/isles/islesSceneV1.ts",
+      "startedAt": "2026-12-09T10:28:10.029Z",
+      "expectedHead": "f3ede38891841a9b7152bbcb817d8fcdba077251",
+      "expectedOldBlob": "a0439fa6db376adf86ad19882c9c4636fb473792",
+      "expectedNewBlob": "2034752224e16b9b70a45a0f746cfa4f7f93aac7",
+      "preflight": {
+        "at": "2026-12-09T10:28:14.262Z",
+        "gitHead": "f3ede38891841a9b7152bbcb817d8fcdba077251",
+        "apiHead": "f3ede38891841a9b7152bbcb817d8fcdba077251",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-9-1796812090029",
+        "blob": "a0439fa6db376adf86ad19882c9c4636fb473792",
+        "blobRef": "f3ede38891841a9b7152bbcb817d8fcdba077251"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "ce659caaa741351a34d7933c7d926a157d59fe10",
+        "content_sha": "2034752224e16b9b70a45a0f746cfa4f7f93aac7"
+      },
+      "returnedAt": "2026-12-09T10:28:17.258Z",
+      "postflight": {
+        "at": "2026-12-09T10:28:21.255Z",
+        "gitHead": "ce659caaa741351a34d7933c7d926a157d59fe10",
+        "apiHead": "ce659caaa741351a34d7933c7d926a157d59fe10",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-9-1796812097258",
+        "blob": "2034752224e16b9b70a45a0f746cfa4f7f93aac7",
+        "parents": [
+          "f3ede38891841a9b7152bbcb817d8fcdba077251"
+        ]
+      },
+      "completedAt": "2026-12-09T10:28:21.822Z"
+    },
+    {
+      "index": 10,
+      "kind": "update_file",
+      "path": "app/game/IslesModeV1.tsx",
+      "startedAt": "2026-12-09T10:28:22.481Z",
+      "expectedHead": "ce659caaa741351a34d7933c7d926a157d59fe10",
+      "expectedOldBlob": "98eb767b44d72feadae99245a17535a1f4a650f3",
+      "expectedNewBlob": "e0348c605d2f7ace7a943444639b3851d334cce7",
+      "preflight": {
+        "at": "2026-12-09T10:28:27.189Z",
+        "gitHead": "ce659caaa741351a34d7933c7d926a157d59fe10",
+        "apiHead": "ce659caaa741351a34d7933c7d926a157d59fe10",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-pre-10-1796812102481",
+        "blob": "98eb767b44d72feadae99245a17535a1f4a650f3",
+        "blobRef": "ce659caaa741351a34d7933c7d926a157d59fe10"
+      },
+      "status": "verified",
+      "writeResult": {
+        "commit_sha": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "content_sha": "e0348c605d2f7ace7a943444639b3851d334cce7"
+      },
+      "returnedAt": "2026-12-09T10:28:30.083Z",
+      "postflight": {
+        "at": "2026-12-09T10:28:34.414Z",
+        "gitHead": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "apiHead": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-post-10-1796812110083",
+        "blob": "e0348c605d2f7ace7a943444639b3851d334cce7",
+        "parents": [
+          "ce659caaa741351a34d7933c7d926a157d59fe10"
+        ]
+      },
+      "completedAt": "2026-12-09T10:28:34.950Z"
+    }
+  ],
+  "status": "APPLICATION_FILES_PUBLISHED_AND_VERIFIED",
+  "currentExpectedHead": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+  "loadedContentVerification": {
+    "at": "2026-12-09T10:25:39.028Z",
+    "method": "Git SHA-1 over UTF-8 bytes held in JavaScript and Git blob header; all match the pinned candidate tree. HuntCanvas transferred in 20 chunks and IslesMode in 6 chunks.",
+    "checks": [
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "actualBlob": "98dc88720dfd02c270824ac0115117a7b34ba5b1",
+        "expectedBlob": "98dc88720dfd02c270824ac0115117a7b34ba5b1"
+      },
+      {
+        "path": "app/game/IslesModeV1.tsx",
+        "actualBlob": "e0348c605d2f7ace7a943444639b3851d334cce7",
+        "expectedBlob": "e0348c605d2f7ace7a943444639b3851d334cce7"
+      },
+      {
+        "path": "app/game/huntFacePerformance.ts",
+        "actualBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed",
+        "expectedBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed"
+      },
+      {
+        "path": "app/game/isles/islesHunterPresentationV269.ts",
+        "actualBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1",
+        "expectedBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1"
+      },
+      {
+        "path": "app/game/isles/islesNetClientV1.ts",
+        "actualBlob": "f11ef06c844e4459625f57634b74660cb6b345e0",
+        "expectedBlob": "f11ef06c844e4459625f57634b74660cb6b345e0"
+      },
+      {
+        "path": "app/game/isles/islesRealtimeV1.ts",
+        "actualBlob": "e16399f60f948856ec69b29fa0a19953e41fec2c",
+        "expectedBlob": "e16399f60f948856ec69b29fa0a19953e41fec2c"
+      },
+      {
+        "path": "app/game/isles/islesRemoteHunterV269.ts",
+        "actualBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796",
+        "expectedBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796"
+      },
+      {
+        "path": "app/game/isles/islesSceneV1.ts",
+        "actualBlob": "2034752224e16b9b70a45a0f746cfa4f7f93aac7",
+        "expectedBlob": "2034752224e16b9b70a45a0f746cfa4f7f93aac7"
+      },
+      {
+        "path": "app/game/isles/islesVisionV268.ts",
+        "actualBlob": "9c5d240cee93d89d6305c0657377eb917d1de096",
+        "expectedBlob": "9c5d240cee93d89d6305c0657377eb917d1de096"
+      },
+      {
+        "path": "app/game/isles/islesVocalOnsetV272.ts",
+        "actualBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556",
+        "expectedBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556"
+      }
+    ]
+  },
+  "publicationOrder": [
+    "app/game/isles/islesVocalOnsetV272.ts",
+    "app/game/huntFacePerformance.ts",
+    "app/game/isles/islesVisionV268.ts",
+    "app/game/isles/islesHunterPresentationV269.ts",
+    "app/game/isles/islesNetClientV1.ts",
+    "app/game/isles/islesRealtimeV1.ts",
+    "app/game/HuntCanvas.tsx",
+    "app/game/isles/islesRemoteHunterV269.ts",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/IslesModeV1.tsx"
+  ],
+  "finalVerification": {
+    "at": "2026-12-09T10:29:14.117Z",
+    "expectedHead": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+    "gitHead": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+    "apiHead": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+    "apiRefUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/ref/heads/feat/yautja-face-stealth-audio-20261207?nocache=contents-final-1796812150423",
+    "files": [
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "expectedBlob": "98dc88720dfd02c270824ac0115117a7b34ba5b1",
+        "actualBlob": "98dc88720dfd02c270824ac0115117a7b34ba5b1",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:11.138Z"
+      },
+      {
+        "path": "app/game/IslesModeV1.tsx",
+        "expectedBlob": "e0348c605d2f7ace7a943444639b3851d334cce7",
+        "actualBlob": "e0348c605d2f7ace7a943444639b3851d334cce7",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.893Z"
+      },
+      {
+        "path": "app/game/huntFacePerformance.ts",
+        "expectedBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed",
+        "actualBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.867Z"
+      },
+      {
+        "path": "app/game/isles/islesHunterPresentationV269.ts",
+        "expectedBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1",
+        "actualBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.809Z"
+      },
+      {
+        "path": "app/game/isles/islesNetClientV1.ts",
+        "expectedBlob": "f11ef06c844e4459625f57634b74660cb6b345e0",
+        "actualBlob": "f11ef06c844e4459625f57634b74660cb6b345e0",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.841Z"
+      },
+      {
+        "path": "app/game/isles/islesRealtimeV1.ts",
+        "expectedBlob": "e16399f60f948856ec69b29fa0a19953e41fec2c",
+        "actualBlob": "e16399f60f948856ec69b29fa0a19953e41fec2c",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.873Z"
+      },
+      {
+        "path": "app/game/isles/islesRemoteHunterV269.ts",
+        "expectedBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796",
+        "actualBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.842Z"
+      },
+      {
+        "path": "app/game/isles/islesSceneV1.ts",
+        "expectedBlob": "2034752224e16b9b70a45a0f746cfa4f7f93aac7",
+        "actualBlob": "2034752224e16b9b70a45a0f746cfa4f7f93aac7",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:11.103Z"
+      },
+      {
+        "path": "app/game/isles/islesVisionV268.ts",
+        "expectedBlob": "9c5d240cee93d89d6305c0657377eb917d1de096",
+        "actualBlob": "9c5d240cee93d89d6305c0657377eb917d1de096",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.827Z"
+      },
+      {
+        "path": "app/game/isles/islesVocalOnsetV272.ts",
+        "expectedBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556",
+        "actualBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556",
+        "ref": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+        "verifiedAt": "2026-12-09T10:29:10.822Z"
+      }
+    ],
+    "pr": {
+      "number": 267,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls/267?nocache=contents-final-1796812150423",
+      "htmlUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267",
+      "head": "2eb80518ae49d7ac47dc6f885c7413e272923c1f",
+      "branch": "feat/yautja-face-stealth-audio-20261207",
+      "base": "main",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    }
+  },
+  "completedAt": "2026-12-09T10:29:14.117Z",
+  "result": {
+    "applicationFilesVerified": 10,
+    "sequentialContentsCommits": 10,
+    "completeCandidateTreePublished": false,
+    "reason": "Only the ten tested application files were published in this action. Tests, recipes, supporting text and binary evidence were not copied by this recovery; full candidate 140c remains separately accessible. The PR remains open and draft; main was not changed."
+  }
+}

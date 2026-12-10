@@ -1,0 +1,27 @@
+✔ LOT13 both anatomy editors clear an incompatible named profile before draft preview (2.28295ms)
+✔ LOT13 both editors keep only compatible builds and profiles across all installed anatomies (11.519872ms)
+✔ LOT13 an explicit anatomy choice clears PHG identity even when the runtime body stays the same (0.372952ms)
+✔ LOT13 a Super Colossus to Young draft and its restored save have the same valid anatomy and equipment (8.37084ms)
+✔ LOT13 unknown anatomy identifiers leave the forge draft untouched (0.193327ms)
+✔ V185 source identities survive later supplied designs without inventing certified species or completed art (1.465088ms)
+✔ V185 lore semantics: no biological tail, no Hornhead race, Amengi is other species, Feral is an individual (0.403097ms)
+✔ V185 applies existing Feral or Super rig only, keeps masks, chromatics, backpack and cyber arms (2.259965ms)
+✔ V185 source profile survives save/outfit normalization, and old saves remain untouched (8.922328ms)
+✔ V185 manually changing the actual rig invalidates a mismatched morphology reference (0.450227ms)
+✔ V185 adds 37 individually sourced NECA parts and preserves the 362 earlier IDs (0.563765ms)
+✔ V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries (6.287237ms)
+✔ V185 UI and 399-source CSV are present, without claiming completed 1:1 art (1.88433ms)
+✔ three supplied references resolve to their own complete modular bodies and measured skeletons (9.344021ms)
+✔ actual exported PNGs retain transparency, anatomy and the exporter pixel evidence (1799.738854ms)
+✔ explicit profile selection replaces an unrelated body and persists without granting combat items (9.855989ms)
+✔ native anatomy selection becomes visible and old saves keep their original art until an explicit choice (1.166116ms)
+✔ mask and armour can be removed without losing the underlying body or its mounted anatomy (496.878251ms)
+✔ new body proportions retain saddle, hands and feet through transport turns and animation phases (1141.014371ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9144.153514

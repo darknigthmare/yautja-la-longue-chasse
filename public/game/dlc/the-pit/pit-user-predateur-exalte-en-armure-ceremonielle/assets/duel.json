@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-predateur-exalte-en-armure-ceremonielle",
+  "arenaId": "arena-dlc-user-predateur-exalte-en-armure-ceremonielle-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/0f95364d6a2ee74f3e45e3968f6bfca0bfc4bb9f6277a2a9e58beaca715c4946.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/0f95364d6a2ee74f3e45e3968f6bfca0bfc4bb9f6277a2a9e58beaca715c4946.png",
+    "stanceSha256": "0f95364d6a2ee74f3e45e3968f6bfca0bfc4bb9f6277a2a9e58beaca715c4946",
+    "defaultVariantId": "predateur-exalte-en-armure-ceremonielle-pose-0f95364d6a"
+  },
+  "variants": [
+    {
+      "id": "predateur-exalte-en-armure-ceremonielle-pose-0f95364d6a",
+      "name": "Pose fournie",
+      "sprite": "/game/sprites/v44/user-hunters/0f95364d6a2ee74f3e45e3968f6bfca0bfc4bb9f6277a2a9e58beaca715c4946.png",
+      "sha256": "0f95364d6a2ee74f3e45e3968f6bfca0bfc4bb9f6277a2a9e58beaca715c4946"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": []
+}

@@ -1,0 +1,1025 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-09",
+  "status": "PASS_TARGETED_PIXEL_AND_SHADOW_CHECKS",
+  "baseline": {
+    "path": "production/continuity-20261209-v274/shadow-reuse/baseline-01/verification.json",
+    "sha256": "2ccfb53b49b373a51da5a1345c05266b7b32f522f87e8c82ef56a34eb491c7e3"
+  },
+  "after": {
+    "path": "production/continuity-20261209-v274/shadow-reuse/after-01/verification.json",
+    "sha256": "cf4ab4184f4a2879c26f8748401802c94d1e8110717562f805e8bd38988941f3"
+  },
+  "sourcesCompared": 638,
+  "onlyChangedSource": [
+    "app/game/isles/islesSceneV1.ts"
+  ],
+  "productionBeforeSha256": "a61bf36b9f0d24bdcb8b7a18b770e67e1f6b2eac0383fdf983d103dcc5853113",
+  "productionAfterSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+  "observerSha256": "f9aab82a03b5f373c438cba37fd6af13c79c56bf9a99106fb3cfe89918e1d19c",
+  "browser": "158.0.8127.0",
+  "quality": {
+    "mapTiles": [
+      32,
+      32
+    ],
+    "streamRadius": 0,
+    "canvas": [
+      640,
+      480
+    ],
+    "nativeCanvas": [
+      384,
+      512
+    ],
+    "pixelRatio": 1,
+    "scenarios": [
+      "surface",
+      "underground-first"
+    ],
+    "snapshots": 24,
+    "quality": "Unchanged production antialiasing and 2048px shadows. Compact framing only."
+  },
+  "totals": {
+    "sceneHashes": 24,
+    "bodyHashes": 41,
+    "opticsHashes": 41,
+    "shadowUpdatesBefore": 40,
+    "shadowUpdatesAfter": 24,
+    "shadowDrawsBefore": 183,
+    "shadowDrawsAfter": 108,
+    "rgbaHashPairs": 106
+  },
+  "states": [
+    {
+      "scenario": "surface",
+      "state": "first-allocation-remote-fallback",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 34,
+      "shadowDrawsAfter": 17,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 17
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 17
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 17
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "two-native-cloaked-idle",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "two-native-pulse",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "entering-cloak",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "leaving-cloak",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "camera-move-run",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "leap-flight",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "leap-land",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "animated-caster-a",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "animated-caster-b",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "native-accessory-visible",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 2,
+      "shadowDrawsBefore": 9,
+      "shadowDrawsAfter": 9,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 5
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 5
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "native-accessory-hidden",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "explicit-shadow-invalidation",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 2,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 8,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "underground-entry",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 0,
+      "shadowUpdatesAfter": 0,
+      "shadowDrawsBefore": 0,
+      "shadowDrawsAfter": 0,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "return-surface",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "thermal",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 1,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 4,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 1,
+      "beforeByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "thermal-return-normal",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "night",
+      "sceneHashes": 1,
+      "bodyHashes": 2,
+      "opticsHashes": 2,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 8,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "last-refractor-disappears",
+      "sceneHashes": 1,
+      "bodyHashes": 1,
+      "opticsHashes": 1,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 1,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 4,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 1,
+      "beforeByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "visible-next-frame",
+      "sceneHashes": 1,
+      "bodyHashes": 1,
+      "opticsHashes": 1,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 1,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 4,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 1,
+      "beforeByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ]
+    },
+    {
+      "scenario": "surface",
+      "state": "all-hunters-departed",
+      "sceneHashes": 1,
+      "bodyHashes": 0,
+      "opticsHashes": 0,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 1,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 4,
+      "shadowDrawsAfter": 4,
+      "renderPasses": 1,
+      "beforeByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 4
+        }
+      ]
+    },
+    {
+      "scenario": "underground-first",
+      "state": "first-allocation-underground",
+      "sceneHashes": 1,
+      "bodyHashes": 1,
+      "opticsHashes": 1,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 6,
+      "shadowDrawsAfter": 3,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 3
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 3
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 3
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "underground-first",
+      "state": "underground-initialized",
+      "sceneHashes": 1,
+      "bodyHashes": 1,
+      "opticsHashes": 1,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 0,
+      "shadowUpdatesAfter": 0,
+      "shadowDrawsBefore": 0,
+      "shadowDrawsAfter": 0,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    },
+    {
+      "scenario": "underground-first",
+      "state": "first-return-surface",
+      "sceneHashes": 1,
+      "bodyHashes": 1,
+      "opticsHashes": 1,
+      "pixelComparison": "EXACT",
+      "shadowUpdatesBefore": 2,
+      "shadowUpdatesAfter": 1,
+      "shadowDrawsBefore": 6,
+      "shadowDrawsAfter": 3,
+      "renderPasses": 2,
+      "beforeByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 3
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 1,
+          "shadowDraws": 3
+        }
+      ],
+      "afterByPass": [
+        {
+          "target": "background",
+          "shadowUpdates": 1,
+          "shadowDraws": 3
+        },
+        {
+          "target": "main",
+          "shadowUpdates": 0,
+          "shadowDraws": 0
+        }
+      ]
+    }
+  ],
+  "faults": [
+    {
+      "target": "background",
+      "exceptionObserved": true,
+      "before": {
+        "shadowAutoAfter": true,
+        "targetRestored": false,
+        "nativeGroupsVisible": false,
+        "backgroundSamplersRestored": false
+      },
+      "after": {
+        "shadowAutoAfter": true,
+        "targetRestored": true,
+        "nativeGroupsVisible": true,
+        "backgroundSamplersRestored": true
+      },
+      "stateRecordedBeforeFixtureRecovery": true
+    },
+    {
+      "target": "main",
+      "exceptionObserved": true,
+      "before": {
+        "shadowAutoAfter": true,
+        "targetRestored": true,
+        "nativeGroupsVisible": true,
+        "backgroundSamplersRestored": true
+      },
+      "after": {
+        "shadowAutoAfter": true,
+        "targetRestored": true,
+        "nativeGroupsVisible": true,
+        "backgroundSamplersRestored": true
+      },
+      "stateRecordedBeforeFixtureRecovery": true
+    }
+  ],
+  "checksPassedBefore": 7,
+  "checksPassedAfter": 7,
+  "errorsBefore": [],
+  "errorsAfter": [],
+  "warningsBefore": [],
+  "warningsAfter": [],
+  "sourcesChangedDuringRunBefore": [],
+  "sourcesChangedDuringRunAfter": [],
+  "capturesPerRun": 36,
+  "visualInspection": [
+    {
+      "path": "production/continuity-20261209-v274/shadow-reuse/baseline-01/surface-two-native-pulse-scene.png",
+      "observation": "Deux silhouettes camouflées et leurs lentilles apparaissent dans la scène ; le caster Three projette une ombre visible au sol.",
+      "sha256": "27ae10f5f6708b18adb7c6da9b7dec70a483cf9cac8274cc25e9adad0ba26e9b"
+    },
+    {
+      "path": "production/continuity-20261209-v274/shadow-reuse/after-01/surface-native-accessory-visible-scene.png",
+      "observation": "L’accessoire visible ajouté par la fixture et son ombre sont présents ; la garde conserve les deux mises à jour.",
+      "sha256": "e38a5d7f5be9044be1ac8129cb0b8ea87c990647d083ab84543bbe3785616e2c"
+    },
+    {
+      "path": "production/continuity-20261209-v274/shadow-reuse/after-01/surface-leap-flight-local-body.png",
+      "observation": "Le corps natif complet est visible dans sa pose de bond, avec le masque, l’équipement et les dreadlocks.",
+      "sha256": "3123ac34f69a5436337b4f5408432ea360a59b2cac51016c2050d20b7180c128"
+    }
+  ],
+  "reviewedInvariants": [
+    "La garde parcourt les descendants visibles avant de masquer les groupes natifs.",
+    "Le fond est réellement rendu avant de suspendre la seconde mise à jour automatique.",
+    "Chaque image conserve sa première mise à jour ; aucune réutilisation interimage.",
+    "Le finally de la passe fond restaure cible, samplers et visibilité même en cas d’exception.",
+    "Le finally extérieur restaure la politique autoUpdate définie par applyUnderground.",
+    "Aucun paramètre de vision, d’animation, de résolution, d’ombres, de réseau ou de gameplay ne change."
+  ],
+  "explicitInvalidationScope": "Le test pose ensemble renderer.shadowMap.needsUpdate=true et sun.shadow.needsUpdate=true entre les passes. Il établit le respect de la demande globale, pas une demande par lumière isolée.",
+  "limitations": [
+    "Carte compacte et cadrage contrôlé : les compteurs ne mesurent pas les FPS du jeu complet ni le temps GPU.",
+    "Le caster animé de fixture est un vrai Mesh Three animé par AnimationMixer ; ce n’est pas un GLTF.",
+    "Les exceptions sont injectées via le vrai scene.onBeforeRender et vérifient les états possédés par Isles, pas la récupération interne de Three après toute exception arbitraire.",
+    "Une hypothétique demande light-only entre les passes n’est pas couverte ; aucun hook ou appel de ce type n’existe dans Isles actuel.",
+    "L’égalité technique des pixels et l’inspection des captures ne constituent pas une validation artistique humaine ni une certification de fidélité 1:1 à la franchise.",
+    "Ces résultats ne remplacent ni le profil de scènes complètes ni les deux recettes de continuité complémentaires."
+  ],
+  "followupGateCommands": [
+    {
+      "gate": "receiver13",
+      "script": "scripts/qa-isles-vocal-v272.mjs",
+      "environment": {
+        "CHROMIUM_PATH": "/tmp/chromium",
+        "ISLES_VOCAL_REPORT_DIR": "production/continuity-20261209-v274/isles-receiver13-after-01"
+      },
+      "expectedChecks": 13,
+      "viewport": [
+        1000,
+        760
+      ],
+      "deviceScaleFactor": 1,
+      "participants": "Un IslesMode complet et un émetteur léger au protocole réel",
+      "defaultTimeoutMs": 15000,
+      "initializationTimeoutMs": 240000,
+      "scriptSha256": "d00bca1a9245d09cb709ca5c83a6d7c1c3b31e3b9b33bdce172cd0ff20f2c50d",
+      "command": "CHROMIUM_PATH=/tmp/chromium ISLES_VOCAL_REPORT_DIR=production/continuity-20261209-v274/isles-receiver13-after-01 node scripts/qa-isles-vocal-v272.mjs",
+      "attemptsAllowed": 1
+    },
+    {
+      "gate": "multiclient21",
+      "script": "scripts/qa-isles-multiclient-v272.mjs",
+      "environment": {
+        "CHROMIUM_EXECUTABLE_PATH": "/tmp/chromium",
+        "ISLES_MULTICLIENT_REPORT_DIR": "production/continuity-20261209-v274/isles-multiclient21-after-01"
+      },
+      "expectedChecks": 21,
+      "viewport": [
+        1100,
+        800
+      ],
+      "deviceScaleFactor": 1,
+      "participants": "Deux scènes IslesMode complètes, relais Phoenix loopback puis vrai serveur WS local",
+      "defaultTimeoutMs": 45000,
+      "initializationTimeoutMs": 240000,
+      "scriptSha256": "b0caf42d6553993c9bd4ce59d68003b9039d2783f04b747614ccb28d5ef1be97",
+      "command": "CHROMIUM_EXECUTABLE_PATH=/tmp/chromium ISLES_MULTICLIENT_REPORT_DIR=production/continuity-20261209-v274/isles-multiclient21-after-01 node scripts/qa-isles-multiclient-v272.mjs",
+      "attemptsAllowed": 1
+    }
+  ],
+  "followupGatePolicy": "Exécutions séquentielles, une tentative par recette, scripts V272 inchangés, sorties V274 distinctes. Conserver FAIL et étapes non atteintes ; aucun élargissement des fenêtres de 250/750/560 ms."
+}

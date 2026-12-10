@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-09T10:37:52.797Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "checkpoint/yautja-v271-control-20261209",
+  "scope": "One real finalized V274 PNG, one Git Data commit, one expected-SHA non-forced ref update. No PR or main ref changes requested.",
+  "expectedHead": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+  "before": {
+    "method": "git ls-remote --heads origin checkpoint/yautja-v271-control-20261209",
+    "stdout": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9\trefs/heads/checkpoint/yautja-v271-control-20261209\n",
+    "matchedExpected": true
+  },
+  "artifact": {
+    "parentSha": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+    "baseTreeSha": "73bb705eb2aeb39bfc46c009444a21bd4edf7d3d",
+    "existingPath": "",
+    "proof": "production/continuity-20261209-v274/shadow-reuse/after-01/surface-native-accessory-visible-scene.png",
+    "bytes": 35196,
+    "sha256": "e38a5d7f5be9044be1ac8129cb0b8ea87c990647d083ab84543bbe3785616e2c",
+    "gitBlobSha": "209103b91679f0ce87e7fa10e03a6a92e26eca50",
+    "captureMatched": true
+  },
+  "steps": [
+    {
+      "operation": "create_blob",
+      "encoding": "base64",
+      "bytes": 35196,
+      "expectedBlobSha": "209103b91679f0ce87e7fa10e03a6a92e26eca50",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "209103b91679f0ce87e7fa10e03a6a92e26eca50"
+        },
+        "isError": false
+      },
+      "at": "2026-12-09T10:38:04.637Z"
+    },
+    {
+      "operation": "create_tree",
+      "baseTreeSha": "73bb705eb2aeb39bfc46c009444a21bd4edf7d3d",
+      "elements": [
+        {
+          "path": "production/continuity-20261209-v274/shadow-reuse/after-01/surface-native-accessory-visible-scene.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "209103b91679f0ce87e7fa10e03a6a92e26eca50"
+        }
+      ],
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "d97b136c84c98671f86cc398c4ccde15953a0b44"
+        },
+        "isError": false
+      },
+      "at": "2026-12-09T10:38:11.371Z"
+    },
+    {
+      "operation": "create_commit",
+      "parentSha": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+      "treeSha": "d97b136c84c98671f86cc398c4ccde15953a0b44",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "3c1c5852a894407308c2b83a187843e33c5a6406"
+        },
+        "isError": false
+      },
+      "at": "2026-12-09T10:38:31.818Z"
+    },
+    {
+      "operation": "git_fetch_created_commit",
+      "sha": "3c1c5852a894407308c2b83a187843e33c5a6406",
+      "result": {
+        "chunk_id": "60c248",
+        "wall_time_seconds": 4.282942342,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "at": "2026-12-09T10:38:48.123Z"
+    },
+    {
+      "operation": "verify_pinned_git_commit_and_blob_before_ref_update",
+      "result": {
+        "chunk_id": "064b09",
+        "wall_time_seconds": 4.069154161,
+        "exit_code": 0,
+        "original_token_count": 157,
+        "output": "{\n  \"commit\": \"3c1c5852a894407308c2b83a187843e33c5a6406\",\n  \"tree\": \"d97b136c84c98671f86cc398c4ccde15953a0b44\",\n  \"parents\": [\n    \"205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9\"\n  ],\n  \"diff\": \"A\\tproduction/continuity-20261209-v274/shadow-reuse/after-01/surface-native-accessory-visible-scene.png\",\n  \"entry\": \"100644 blob 209103b91679f0ce87e7fa10e03a6a92e26eca50\\tproduction/continuity-20261209-v274/shadow-reuse/after-01/surface-native-accessory-visible-scene.png\",\n  \"bytes\": 35196,\n  \"sha256\": \"e38a5d7f5be9044be1ac8129cb0b8ea87c990647d083ab84543bbe3785616e2c\",\n  \"bytesMatchLocal\": true,\n  \"onlyRequestedFileChanged\": true\n}\n"
+      },
+      "at": "2026-12-09T10:39:12.105Z"
+    },
+    {
+      "operation": "update_ref",
+      "request": {
+        "repository_full_name": "darknigthmare/yautja-la-longue-chasse",
+        "branch_name": "checkpoint/yautja-v271-control-20261209",
+        "expected_sha": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+        "force": false,
+        "sha": "3c1c5852a894407308c2b83a187843e33c5a6406"
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      },
+      "at": "2026-12-09T10:39:37.919Z"
+    }
+  ],
+  "status": "PASS_SINGLE_PNG_REF_ADVANCED",
+  "after": {
+    "method": "git ls-remote --heads origin checkpoint/yautja-v271-control-20261209",
+    "result": {
+      "chunk_id": "92285b",
+      "wall_time_seconds": 4.306668845,
+      "exit_code": 0,
+      "original_token_count": 23,
+      "output": "3c1c5852a894407308c2b83a187843e33c5a6406\trefs/heads/checkpoint/yautja-v271-control-20261209\n"
+    },
+    "at": "2026-12-09T10:39:47.904Z"
+  },
+  "finishedAt": "2026-12-09T10:40:38.096Z",
+  "result": {
+    "actualGitHead": "3c1c5852a894407308c2b83a187843e33c5a6406",
+    "commitSha": "3c1c5852a894407308c2b83a187843e33c5a6406",
+    "treeSha": "d97b136c84c98671f86cc398c4ccde15953a0b44",
+    "blobSha": "209103b91679f0ce87e7fa10e03a6a92e26eca50",
+    "expectedParent": "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9",
+    "updateRefAttempts": 1,
+    "forced": false,
+    "onlyRequestedFileChanged": true,
+    "pinnedBlobMatchesLocalBytes": true,
+    "otherRefsUpdatedByThisTask": [],
+    "interpretation": "One finalized 35,196-byte PNG was published through Git Data and a single non-forced, expected-SHA branch advancement. This establishes that this unit operation succeeds; no larger-batch capacity is inferred."
+  },
+  "pinnedGitVerification": {
+    "commit": "3c1c5852a894407308c2b83a187843e33c5a6406",
+    "tree": "d97b136c84c98671f86cc398c4ccde15953a0b44",
+    "parents": [
+      "205d785d6b192aaaf52e0f29c3ebe6211e1ba8f9"
+    ],
+    "diff": "A\tproduction/continuity-20261209-v274/shadow-reuse/after-01/surface-native-accessory-visible-scene.png",
+    "entry": "100644 blob 209103b91679f0ce87e7fa10e03a6a92e26eca50\tproduction/continuity-20261209-v274/shadow-reuse/after-01/surface-native-accessory-visible-scene.png",
+    "bytes": 35196,
+    "sha256": "e38a5d7f5be9044be1ac8129cb0b8ea87c990647d083ab84543bbe3785616e2c",
+    "bytesMatchLocal": true,
+    "onlyRequestedFileChanged": true
+  }
+}

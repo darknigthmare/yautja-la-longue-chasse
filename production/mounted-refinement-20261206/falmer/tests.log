@@ -1,0 +1,13 @@
+✔ eight distinct authored images preserve both original endpoint files and registrations (12.787072ms)
+✔ opening and closing visit every raster frame and finish on the exact selected endpoint (0.573222ms)
+✔ pause, reduced-motion gate and direction reversal preserve the currently visible image (0.265319ms)
+✔ loop holds each endpoint and manual stepping stays inside the authored range (0.297938ms)
+✔ a temporary frame changes only the actually equipped mask visual and never its save identity (37.365039ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1754.52586

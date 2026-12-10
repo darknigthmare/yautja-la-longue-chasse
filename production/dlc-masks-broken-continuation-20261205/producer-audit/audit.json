@@ -1,0 +1,630 @@
+{
+  "schema": "yautja.producer-art-delta-audit.20261205.v1",
+  "recordedAtUtc": "2026-12-05T07:21:31.697Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "integrationCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+  "scope": "Only deliveries after the three previous producer pins; artistic lots and archives eligible for the ongoing DLC source-gallery continuation.",
+  "readOnlyAudit": true,
+  "applicationFilesModified": false,
+  "conclusion": "Aucun nouveau lot artistique.",
+  "recommendation": {
+    "artisticAssetsToImport": 0,
+    "archivesToImport": 0,
+    "spriteRegistryChangeRequired": false,
+    "questWorkstream": "V244 is tracked separately in another conversation and is explicitly excluded from this continuation."
+  },
+  "producerHeads": [
+    {
+      "pullRequest": 257,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/257",
+      "branch": "feat/customisation-arsenal-lot08",
+      "previousPin": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+      "head": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+      "changed": false,
+      "state": "open",
+      "updatedAt": "2026-12-05T02:58:56Z"
+    },
+    {
+      "pullRequest": 254,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/254",
+      "branch": "feat/clan-war-rts25d-assault-art",
+      "previousPin": "009c81d9b7de0b621eb12cb4933600f6e1c44703",
+      "head": "009c81d9b7de0b621eb12cb4933600f6e1c44703",
+      "changed": false,
+      "state": "open",
+      "updatedAt": "2026-12-05T03:16:14Z"
+    },
+    {
+      "pullRequest": 255,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/255",
+      "branch": "feat/homeworld-traversee-v236",
+      "previousPin": "8c17e18d6163161177bd68afeecbd65bb13ea7cb",
+      "head": "4cf6730892774c20d75b8b4a4e376c7f7a7f8141",
+      "changed": true,
+      "state": "open",
+      "updatedAt": "2026-12-05T06:50:45Z"
+    }
+  ],
+  "homeworldDelta": {
+    "base": "8c17e18d6163161177bd68afeecbd65bb13ea7cb",
+    "head": "4cf6730892774c20d75b8b4a4e376c7f7a7f8141",
+    "status": "ahead",
+    "aheadBy": 1,
+    "behindBy": 0,
+    "totalCommits": 1,
+    "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/8c17e18d6163161177bd68afeecbd65bb13ea7cb...4cf6730892774c20d75b8b4a4e376c7f7a7f8141",
+    "changedFiles": 77,
+    "addedFiles": 61,
+    "modifiedFiles": 16,
+    "deletedFiles": 0,
+    "classificationCounts": {
+      "ci": 1,
+      "quest-runtime-or-integration": 20,
+      "quest-catalogue-json": 10,
+      "campaign-or-runtime-documentation": 3,
+      "quest-authoring-documentation": 14,
+      "qa-report": 13,
+      "qa-screenshot": 8,
+      "quest-tooling": 5,
+      "quest-tests": 3
+    },
+    "artSourcePaths": [],
+    "publicAssetPaths": [],
+    "archivePaths": [],
+    "changes": [
+      {
+        "path": ".github/workflows/homeworld-quests-v244.yml",
+        "status": "added",
+        "classification": "ci"
+      },
+      {
+        "path": "app/dev/campaign-exercise.tsx",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/dev/updates.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/HomeworldOpenWorldV225.tsx",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/HomeworldQuestPanelV244.module.css",
+        "status": "added",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/HomeworldQuestPanelV244.tsx",
+        "status": "added",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/MobilityGarage.tsx",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/data/quests-v244/ash-marches.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/cold-crown.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/first-city-ruins.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/forbidden-reserve.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/glass-desert.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/leviathan-coast.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/luminous-marshes.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/pillar-jungle.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/storm-chain.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/data/quests-v244/thermal-caves.json",
+        "status": "added",
+        "classification": "quest-catalogue-json"
+      },
+      {
+        "path": "app/game/homeworldEliteRendererV242.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/homeworldInstanceRendererV241.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/homeworldQuestRendererV244.ts",
+        "status": "added",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/homeworldTraversalRendererV231.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/save.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldHuntIntegrationV242.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldHuntsV242.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldInstancesV241.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldOpenWorldV225.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldQuestCatalogueV244.ts",
+        "status": "added",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldQuestTypesV244.ts",
+        "status": "added",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldQuestsV244.ts",
+        "status": "added",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/systems/homeworldTraversalCheckpointV236.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "app/game/types.ts",
+        "status": "modified",
+        "classification": "quest-runtime-or-integration"
+      },
+      {
+        "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+        "status": "modified",
+        "classification": "campaign-or-runtime-documentation"
+      },
+      {
+        "path": "docs/campagne/README.md",
+        "status": "modified",
+        "classification": "campaign-or-runtime-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/README.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/ash-marches.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/catalogue-summary.json",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/cold-crown.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/conception.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/first-city-ruins.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/forbidden-reserve.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/glass-desert.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/leviathan-coast.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/luminous-marshes.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/pillar-jungle.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/sources.json",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/storm-chain.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/campagne/quetes-regionales-v244/thermal-caves.md",
+        "status": "added",
+        "classification": "quest-authoring-documentation"
+      },
+      {
+        "path": "docs/homeworld-quests-v244.md",
+        "status": "added",
+        "classification": "campaign-or-runtime-documentation"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/README.md",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/browser-result.json",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/catalogue-check.json",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/garage-resume-diagnostic.json",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/lint-result.json",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/presentation.tap",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-branch.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-choice-mobile.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-choice.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-discovery.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-final-catalogue-points-branches.tap",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-garage-resume.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-hall-return.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-journal-desktop.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-journal-mobile.jpg",
+        "status": "added",
+        "classification": "qa-screenshot"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-regression-v236-v243.tap",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/quest-runtime-v244.tap",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/runtime-audit-result.json",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/runtime-verification.md",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/typecheck-result.json",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "docs/qa/homeworld-v244/verification-summary.json",
+        "status": "added",
+        "classification": "qa-report"
+      },
+      {
+        "path": "scripts/build-homeworld-quest-bible-v244.mjs",
+        "status": "added",
+        "classification": "quest-tooling"
+      },
+      {
+        "path": "scripts/check-homeworld-quests-v244-lint.mjs",
+        "status": "added",
+        "classification": "quest-tooling"
+      },
+      {
+        "path": "scripts/check-homeworld-quests-v244-types.mjs",
+        "status": "added",
+        "classification": "quest-tooling"
+      },
+      {
+        "path": "scripts/qa-homeworld-quests-v244.mjs",
+        "status": "added",
+        "classification": "quest-tooling"
+      },
+      {
+        "path": "scripts/verify-homeworld-quests-v244-browser.mjs",
+        "status": "added",
+        "classification": "quest-tooling"
+      },
+      {
+        "path": "tests/browser/homeworld-quests-v244.fixture.tsx",
+        "status": "added",
+        "classification": "quest-tests"
+      },
+      {
+        "path": "tests/homeworld-quest-presentation-v244.test.mjs",
+        "status": "added",
+        "classification": "quest-tests"
+      },
+      {
+        "path": "tests/homeworld-quests-v244.test.mjs",
+        "status": "added",
+        "classification": "quest-tests"
+      }
+    ]
+  },
+  "independentCatalogueRead": {
+    "method": "Read and parsed all ten JSON files directly at the pinned producer commit. Counts below are independently recomputed; file byte sizes and Git blob SHAs come from the GitHub directory response.",
+    "sourceCommit": "4cf6730892774c20d75b8b4a4e376c7f7a7f8141",
+    "allTenCataloguePathsAbsentFromIntegrationTree": true,
+    "quests": 200,
+    "distinctIds": 200,
+    "stages": 1140,
+    "decisions": 200,
+    "alternatives": 400,
+    "arcs": 40,
+    "standalone": 80,
+    "cultureStatuses": [
+      "original-compatible"
+    ],
+    "allPrerequisitesPresent": true,
+    "bytes": 887205,
+    "regions": [
+      {
+        "path": "app/game/data/quests-v244/ash-marches.json",
+        "sourceGitBlob": "ae4e8455ff7e33423d7bd5f5300d34a784c1de90",
+        "bytes": 87816,
+        "quests": 20,
+        "stages": 114,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/cold-crown.json",
+        "sourceGitBlob": "8b4ad14cd5fe5681240bc3016f19011845d067ce",
+        "bytes": 89697,
+        "quests": 20,
+        "stages": 116,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/first-city-ruins.json",
+        "sourceGitBlob": "ec34974cf5b26a02a1abff2257abdfdd157490ae",
+        "bytes": 91381,
+        "quests": 20,
+        "stages": 114,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/forbidden-reserve.json",
+        "sourceGitBlob": "5d8faffacd90177cd941fb9268f7c069ca195a79",
+        "bytes": 92669,
+        "quests": 20,
+        "stages": 115,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/glass-desert.json",
+        "sourceGitBlob": "0864656b8114fe552c6aa1466c87932c4b8da7e6",
+        "bytes": 86287,
+        "quests": 20,
+        "stages": 114,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/leviathan-coast.json",
+        "sourceGitBlob": "1610ae760f179f3b14f4f100ef2165f360f0a568",
+        "bytes": 89225,
+        "quests": 20,
+        "stages": 114,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/luminous-marshes.json",
+        "sourceGitBlob": "1824288b068ff0625aa704604b7d8460c33e14ff",
+        "bytes": 86588,
+        "quests": 20,
+        "stages": 112,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/pillar-jungle.json",
+        "sourceGitBlob": "e355fe885ad0bfca78154ced657a94d2f574fdfb",
+        "bytes": 87182,
+        "quests": 20,
+        "stages": 115,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/storm-chain.json",
+        "sourceGitBlob": "e26c8fd5511110a5e197d89b1d47033070398bc1",
+        "bytes": 86405,
+        "quests": 20,
+        "stages": 112,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      },
+      {
+        "path": "app/game/data/quests-v244/thermal-caves.json",
+        "sourceGitBlob": "a229e8cfb228cf3b2e39ca0bb6de6e89711e6ac4",
+        "bytes": 89955,
+        "quests": 20,
+        "stages": 114,
+        "decisions": 20,
+        "alternatives": 40,
+        "surface": 8,
+        "depths": 8,
+        "elite": 4
+      }
+    ]
+  },
+  "sourceStatus": {
+    "originalStories": true,
+    "cultureStatus": "original-compatible",
+    "durationStatus": "design-estimates-not-measured",
+    "newArtwork": false,
+    "publisherScopeDocument": "docs/homeworld-quests-v244.md",
+    "publisherProvenanceIndex": "docs/campagne/quetes-regionales-v244/sources.json",
+    "publisherQa": {
+      "path": "docs/qa/homeworld-v244/verification-summary.json",
+      "status": "passed-scoped",
+      "distinctNodeTestsReported": 87,
+      "browserScenariosReported": 6,
+      "independentlyRerun": false,
+      "note": "Producer-reported validation is not attributed to this read-only audit; it is scoped and is not a full human playthrough or global production build."
+    }
+  },
+  "integrationBoundary": {
+    "workstreamExcluded": "Homeworld V244 regional quests",
+    "noRuntimeImportOrMergePerformed": true,
+    "examplesOfProducerRuntimeDependenciesAbsentFromIntegrationTree": [
+      "app/game/systems/homeworldHuntsV242.ts",
+      "app/game/systems/homeworldHuntIntegrationV242.ts",
+      "app/game/homeworldEliteRendererV242.ts",
+      "app/game/homeworldInstanceRendererV241.ts",
+      "app/game/systems/homeworldInstancesV241.ts",
+      "app/game/systems/homeworldTraversalCheckpointV236.ts"
+    ],
+    "variantsOrModularityWorkstreamReviewed": false
+  }
+}

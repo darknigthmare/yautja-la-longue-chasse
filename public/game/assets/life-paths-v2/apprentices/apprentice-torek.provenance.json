@@ -1,0 +1,250 @@
+{
+  "id": "apprentice-torek",
+  "name": "Torek-Sa",
+  "provenance": "interpreted-modular-character-render",
+  "source": "HunterRigPreview(apprenticeAppearanceV2(\"apprentice-torek\"), apprenticePreviewLoadoutV2(\"apprentice-torek\"))",
+  "camera": {
+    "width": 768,
+    "height": 1024,
+    "size": 1000,
+    "left": -240,
+    "top": 0,
+    "pose": "idle",
+    "phase": 0,
+    "facing": 1
+  },
+  "appearance": {
+    "presetId": "custom",
+    "headStyleId": "legacy-clan",
+    "trophyAdornmentId": "none",
+    "laserColorId": "amber",
+    "bodyMorphId": "feral",
+    "skinId": "copper-mottle",
+    "biomaskId": "clan-os-grave",
+    "dreadStyleId": "feral",
+    "dreadTintId": "umber",
+    "armorStyleId": "feral",
+    "armorTintId": "bronze",
+    "armorPlateStyles": {
+      "shoulder": "shoulder-feral"
+    },
+    "piecesV146": {
+      "shoulder": {
+        "primary": "#77634C",
+        "secondary": "#4F3A2C",
+        "accent": "#B5A68C",
+        "light": null,
+        "finish": "matte"
+      },
+      "belt": {
+        "primary": "#5F4534",
+        "secondary": null,
+        "accent": null,
+        "light": null
+      },
+      "bracer": {
+        "primary": "#776F56",
+        "secondary": null,
+        "accent": null,
+        "light": null
+      }
+    }
+  },
+  "humanArtValidation": false,
+  "canonOneToOneCertified": false,
+  "missing": [],
+  "errors": [],
+  "outputSha256": "dd3d93f763c475e90e035b6f1a3dbced33b95c99f8d1e2b9061ede1b23349c06",
+  "assets": [
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/feral.webp",
+      "sha256": "30cc5a25592fa5e6687945f3179d5814955e13c9f9cfaf2420f44776d99655d6"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-back.webp",
+      "sha256": "dcd07f8e01150d271b0ae0148ddda5971b5a9015c96ae4fa796d9a24ceeb71a8"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-back.webp",
+      "sha256": "a6077a2460b8c503a95446d304d8aab9722e377c49555b25a6123dc8f300bf08"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-back.webp",
+      "sha256": "183d935718d7c4bccae45a922b8113252ddd1690b19d03a4b62922c192d6ac90"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/shin-back.webp",
+      "sha256": "9d0ff8fa11dd59343ed12d52328b82dc63583308dd38689653cebd683bea1968"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/thigh-back.webp",
+      "sha256": "893153ea9a704304c69f04bb0f3f2001e929f0069701d15714d305c29a8b2193"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-back.webp",
+      "sha256": "5d2004bf26a86bbd44d2fe84b1e2d9f04cfff7a65f1e3008e24dfcf5c3998908"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/lower-arm-back.webp",
+      "sha256": "d35df64fabb34a535774904efb46ece29264b41b740775cdb5ac7a27d9a90ac0"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/shin-front.webp",
+      "sha256": "03191b876ec1c8d7508bf91243eebc5cef1fcbf0733dece00d65369b0047aa73"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/pelvis.webp",
+      "sha256": "ce8b9f6edf847400be1947d42164f7d6f9a07487d69fb9ae37eed1976626a4d2"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-front.webp",
+      "sha256": "fe800ef6432c00494d767a60323b6c716980979b43cb4f53add2e1f0a9ec1ef0"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp",
+      "sha256": "0d34cfa1a55d912830d3079037996b61e14096894b2e265d2c426ba5b44d5f75"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-front.webp",
+      "sha256": "ec12aeff761ef1af95ad32d312f6a84098b48b0b028f35f9aa5d10a699cb006a"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-back.webp",
+      "sha256": "6ec082122fa4f0290ae970ceb9001f9d058224e6cdb016d8e71c88f30e5a97e9"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/hand-back.webp",
+      "sha256": "127fb489a57d1bfac243fab908c513b95c7ffa0cb7e5d9f63ad41ebf0095e214"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-back.webp",
+      "sha256": "67fefabfb7e494f5ad1bed1e9be1d371daa716b2f0f4d329b71d4c1be1d2c696"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/torso.webp",
+      "sha256": "2c08496ebd901bc89ceff6fca8dafcecae992891d1131973d281dd8af2e22636"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-front.webp",
+      "sha256": "6c96d058ee5665bf3d03513586b4cb1b30a06f1799ad292a79c780a56fe61d52"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-front.webp",
+      "sha256": "68de5e15de74e7c11d956bac8a003b0b3500c11ae9e9b3761afb39682621d2ae"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/upper-arm-front.webp",
+      "sha256": "7e715d2268df01f926e9e1c491692a8a4e7504baac06d66ca089909c2ef0a6f4"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-front.webp",
+      "sha256": "5505f73ec097ca8f8be3a727d915b6689eb2a2ad9536361d55e5a2c998b62473"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/pelvis.webp",
+      "sha256": "45e94dc3b79b92cf17248325be5b4fa3b3b7b253b19ec183564552a0cea09ef2"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/shoulder-feral.png",
+      "sha256": "545b19db53345b797204b9366aef9cfee359896f738897be117ba36630a2ffb6"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/thigh.png",
+      "sha256": "f6840a455d102541fdb76fb17da2b80c18e0e580308aa9082038085b131111f4"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/bracer.png",
+      "sha256": "e7da386eef75087d4cc70cc00c3c7b2c7a7ee53ac4b20bd8d9fe060709e9f177"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/belt.png",
+      "sha256": "73ff954c5fd3db9a5a31fbcb303c6da5976dcde168f58ad8b1aec66a04e67621"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/feral/gauntlet-factory-base.png",
+      "sha256": "f9ea5602c155b6705b3524af6fe671189994272a1bb1e6005a54aac2cd07b168"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/masks/registered/feral.webp",
+      "sha256": "e928965e3d41b230c25fdee3ae144c340a5bd8972c07a508737c997b52616c75"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/knee.png",
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/upper-arm-back.webp",
+      "sha256": "7a4e996b9a6b55a2a40827d1fdf74ff13abe02877667d345a7ebc1db4098df26"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/torso.webp",
+      "sha256": "8d855313a90c3128c120d63969874be26fbab4dc340f035b2774385c32e02ced"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/thigh-front.webp",
+      "sha256": "5cff49c973e8b54064029186b4eb942e100e95eb048ba85a7e2a1db57a5aeeea"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/hand-front.webp",
+      "sha256": "0a632774c72ccdb8fcd32dd00819a76d85b857b8952e3d504a157272829ad95d"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/lower-arm-front.webp",
+      "sha256": "7cf63bdf0b4483a22f90d8992294325edc7d2dc55015916cbd681b51f2e194a5"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/chest-classic.png",
+      "sha256": "7790533dac6536ebfd5334d16e1fd35890d9e7820c997614e360b3f7d12bc8d9"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/feral/gauntlet-factory-lid.png",
+      "sha256": "f6f1c1102e38d4a2fba1286e78dc933e306174f75a488e4402e3d2cbe5b728eb"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/shin-front.png",
+      "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/thigh-lower-front.png",
+      "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/thigh-lower-back.png",
+      "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/shin-back.png",
+      "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/feral/blade-housing.png",
+      "sha256": "b7eb359dde05bc1e7a1b8ca8a5a3ca85f13a22698949d01886df9b78aa91a055"
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/feral/blades.png",
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b"
+    },
+    {
+      "src": "/game/customisation/biomasks/rig-heads/feral-legacy-clan.webp",
+      "sha256": "6cad400277647f769b1d0e40bd5857031391cf343f793362444cc733f1882353"
+    }
+  ],
+  "sources": {
+    "app/game/HunterRigPreview.tsx": "05d17c64cfbf8bc4299e327e6c1eb061172663e520055d65b13c48b0a67be2e5",
+    "app/game/systems/acolyteProfilesV1.ts": "f0d1bcdbc4c3565264a8c41b5e9596db552cb3edeca6069c123c63696d19eeda",
+    "app/game/systems/apprenticeRosterV2.ts": "8d3001d8da36a92545a7c2ca2d129dc51b0c35fb8a54144d3d78a89bd9f30c0a",
+    "scripts/render-existing-cadet-cendre-portrait-v2.mjs": "bb9681e6b0d9f38b3664e85f556799a520cf81e63c08e7c1e5d8b8d901bbe182"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "publicationScope": "Immutable Git blob only; no commit, tree or branch/ref update by this agent.",
+  "blobs": [
+    {
+      "path": "public/assets/produced-bodies/berserker-neca-equipped-front-lot12.png",
+      "sha": "049cff834e547235c7d76632c8123270438dd984",
+      "sha256": "c6684e2f6ac9ace33384e784f522c195e10bb19528ba0c6416aee04f90685323",
+      "bytes": 2140956,
+      "encoding": "base64",
+      "matchesLocalGitHashObject": true,
+      "copyMatchesNative": true,
+      "reviewVerdict": "retained-archive-not-active",
+      "disposition": "archived-reference-mismatch"
+    }
+  ]
+}

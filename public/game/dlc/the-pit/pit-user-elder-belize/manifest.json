@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-elder-belize",
+  "fighterId": "user-elder-belize",
+  "title": "Elder — Belize — Cœur de Mangrove",
+  "stageIds": [
+    "arena-dlc-user-elder-belize-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1671,
+      "sha256": "078b482328837423c8a7ccdc2c20e15f6f4aaa6984b3537ae94673fbcb8a8ffc"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 28356,
+      "sha256": "2c64fc770b2e1b6fbf94dcf4023f0642d405d66300564c5f1becf10a9708ac88"
+    }
+  ],
+  "content": {
+    "id": "pit-user-elder-belize",
+    "fighterId": "user-elder-belize",
+    "title": "Elder — Belize — Cœur de Mangrove",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.avpcentral.com/predator-clans"
+    ],
+    "continuityNote": "Exposition originale dans le Cœur de Mangrove du projet. Le nom Elder — Belize reste une étiquette du pack, sans référence primaire individualisée accessible ; aucune pyramide, grotte-trophée ou religion n’est déduite.",
+    "intro": "Elder — Belize entre en lice sur le terrain « Cœur de Mangrove ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-elder-belize-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-elder-belize-duel",
+        "slug": "duel",
+        "name": "Cœur de Mangrove · Elder — Belize",
+        "setting": "Racines géantes et eau peu profonde sans ralentissement classé",
+        "sector": 0,
+        "visualTheme": "Cœur de Mangrove",
+        "landmarks": [],
+        "canonicalStatus": "Exposition originale dans le Cœur de Mangrove du projet. Le nom Elder — Belize reste une étiquette du pack, sans référence primaire individualisée accessible ; aucune pyramide, grotte-trophée ou religion n’est déduite.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-031-c-ur-de-mangrove",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-elder-belize-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Elder — Belize dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-elder-belize",
+        "role": "play-fighter",
+        "cosmeticReward": "user-elder-belize-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-elder-belize-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-elder-belize-title-duel",
+        "type": "title",
+        "label": "Elder — Belize · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cœur de Mangrove.",
+        "exclusiveToPack": "user-elder-belize"
+      }
+    ]
+  }
+}

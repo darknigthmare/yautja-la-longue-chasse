@@ -1,0 +1,1925 @@
+{
+  "schema": "yautja.recovered-art.v1",
+  "sourceCommit": "03046b6866dbb6ee0c80bc61e87d85ea529525c2",
+  "sourcePullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/245",
+  "sourceArchive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0.zip",
+  "archivePartsGitBlobs": [
+    "7471431f52063ec44d3b3f301eeebdfb5f85e160",
+    "30fc959c59fe607b89f7993bf6006dc8577eca44"
+  ],
+  "archiveSha256": "ae34d280b737f01ea07e693d5e101da392e4dac2a29300ce531ffeeca63282ec",
+  "archiveBytes": 15193737,
+  "announcementEvidence": "Personal Context 2026-09-29 V0.2 (48 sprite/prop designs), V0.3 (support/56 sheets), V0.5 (183 images, prototypes still needing detailed art); V0.4 package actual members verified against all five editions. Original conversation URL unavailable.",
+  "latestRuntime": "0.5.0",
+  "selection": "56 final image sources for 28 subjects, retained by V0.4 and without an identified standalone successor in V0.5. Excludes normalized renames, byte duplicates, obsolete UI/chapter cards and subjects conservatively covered by newer background/event art. Only images restored; original V0.5 source untouched.",
+  "excludedSuperseded": [
+    {
+      "id": "achievements",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "alert",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "arena_crowd",
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/arena.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent."
+    },
+    {
+      "id": "arena_gate",
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/arena.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent."
+    },
+    {
+      "id": "audio",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "back_biter",
+      "decision": "exclude-renamed-newer-art",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/support/backbiter.png"
+      ],
+      "reason": "Same named creature, with native 4-frame support sheets in V0.5."
+    },
+    {
+      "id": "boss",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "canon",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "carrier_deck",
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/uss_ranger.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent."
+    },
+    {
+      "id": "challenge",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "challenge_arena",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "challenge_bullet",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "challenge_shield",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "challenge_sword",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h01",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h02",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h03",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h04",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h05",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h06",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h07",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h08",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h09",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h10",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h11",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h12",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h13",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h14",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h15",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h16",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h17",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h18",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h19",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_h20",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_p01",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_p02",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_p03",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_p04",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_p05",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "chapter_p06",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "checkpoint",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "codex",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "command",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "companion",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "cryo_pod",
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/cryo_vault.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent."
+    },
+    {
+      "id": "cyborg_harpoon",
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/harpoon_attack.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite."
+    },
+    {
+      "id": "cyborg_net",
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/net_attack.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite."
+    },
+    {
+      "id": "explosive_collar",
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/collar_disable.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite."
+    },
+    {
+      "id": "film",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "gallery",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "ghost",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "honor",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "hunter",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "inventory",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "japan_bridge",
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/kawakami_day.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent."
+    },
+    {
+      "id": "map",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "medal_bronze",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "medal_gold",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "medal_silver",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "mirror",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "noise",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "oni_chainwhip",
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/chain_whip.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite."
+    },
+    {
+      "id": "patrol",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "reconstruction",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "save",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "scene",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "snow_palisade",
+      "decision": "exclude-conservative-composite-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/backgrounds/zoran_fortress.svg"
+      ],
+      "reason": "Existing V0.5 environment covers the visual subject. Conservative selection: old isolated schematic excluded; not asserted byte-equivalent."
+    },
+    {
+      "id": "stats",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "stealth",
+      "decision": "exclude-retired-ui-or-chapter-cards",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/src/game-v050.js",
+        "dlc/killer-of-killers/v0.5.0/data/content-v050.json"
+      ],
+      "reason": "Current DOM controls / chapter scenes / records replace this historical interface role. Do not revive earlier interface or title cards."
+    },
+    {
+      "id": "yautja_harpoon",
+      "decision": "exclude-conservative-event-successor",
+      "successors": [
+        "dlc/killer-of-killers/v0.5.0/assets/events/harpoon_destroy.png"
+      ],
+      "reason": "Existing V0.5 named event has this visual subject. Conservative selection: old schematic excluded; event image is not advertised as a new independent weapon sprite."
+    }
+  ],
+  "artisticStatus": "Reference gallery only. Schematic studies, including identical pictograms reused for distinct labelled subjects. Not approved replacements for gameplay, equipment, film fidelity or animation.",
+  "logicalAssets": 28,
+  "files": [
+    {
+      "id": "crop_circle",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/crop_circle.png",
+      "runtimePath": "assets/props-v020/crop_circle.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/crop_circle.png",
+      "bytes": 25817,
+      "sha256": "c5eca8467bef7a2500fdc23082a398e4bf018b21fb83042ffde1d4a632477225",
+      "gitBlob": "f02658afc371db14c0350e1ca1bd1a37df330d59",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        16
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "crop_circle",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/crop_circle.svg",
+      "runtimePath": "assets/props-v020/crop_circle.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/crop_circle.svg",
+      "bytes": 664,
+      "sha256": "3dfc271974baf3c84e5dfa2cd1281c67447366d5da826230799be5b2c8e9987d",
+      "gitBlob": "557026d205466125bdddd55359aa03d10076f29d",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "flak_battery",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/flak_battery.png",
+      "runtimePath": "assets/props-v020/flak_battery.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/flak_battery.png",
+      "bytes": 25187,
+      "sha256": "74e3b6f83fda4b647b7e633441bf9b30a730d313e17630df4261db087cbbc3ff",
+      "gitBlob": "d41e14ae71b0f179f3942e8b3135b6c908a7ca0a",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        14
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "flak_battery",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/flak_battery.svg",
+      "runtimePath": "assets/props-v020/flak_battery.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/flak_battery.svg",
+      "bytes": 654,
+      "sha256": "829f5ec9ce8988e49a3c19016f3c525bf88daa43c399bc277ed68bb78574de86",
+      "gitBlob": "298977d47f78bdbdba178b02e8af6823e341598d",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "japan_bamboo",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/japan_bamboo.png",
+      "runtimePath": "assets/props-v020/japan_bamboo.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_bamboo.png",
+      "bytes": 23533,
+      "sha256": "7a0537305f14328ad54b902beef5154e32b99cf0f121be09c630cb836eee31d3",
+      "gitBlob": "ddfd8285d91976a9199807c0c96f848b92e43bb2",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        18
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "japan_bamboo",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/japan_bamboo.svg",
+      "runtimePath": "assets/props-v020/japan_bamboo.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_bamboo.svg",
+      "bytes": 646,
+      "sha256": "c021cfaae1d7524db9d97b3bbf8a94a9d78ad7562e4d7f551fa7947e40b3bba6",
+      "gitBlob": "8cb40d9de9c18a857fd899562760679451316e38",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "japan_torii",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/japan_torii.png",
+      "runtimePath": "assets/props-v020/japan_torii.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_torii.png",
+      "bytes": 22023,
+      "sha256": "98e538b15ed3a4935d4c5963f398b8e86bd5110d26b07f9b7fc4e395980d84ce",
+      "gitBlob": "32884bae039227421e67fe33af4d983672bed4e5",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        16
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "japan_torii",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/japan_torii.svg",
+      "runtimePath": "assets/props-v020/japan_torii.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/japan_torii.svg",
+      "bytes": 644,
+      "sha256": "7e68ebf39a1c7f361173b4f7ec209c65263617e79e82ef38f6d8312fff329813",
+      "gitBlob": "9581505bfcaa551406935859530b479c653b253f",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "samurai_armor",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/samurai_armor.png",
+      "runtimePath": "assets/props-v020/samurai_armor.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/samurai_armor.png",
+      "bytes": 25181,
+      "sha256": "9f4e74836262bdd537d39d249ab8b235357160ac02b4f7dd93a1bbad692732a0",
+      "gitBlob": "6cff532e9d26cd0f40c3d1cf24df39896b5febc9",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        14
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "samurai_armor",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/samurai_armor.svg",
+      "runtimePath": "assets/props-v020/samurai_armor.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/samurai_armor.svg",
+      "bytes": 654,
+      "sha256": "c682a20fbb5d8e63132d838a063271abc2c770ece2431d222d9535f8d8aa9240",
+      "gitBlob": "ba76c0200537ad9b094d188d9b204314f470f55f",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "scout_ship",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/scout_ship.png",
+      "runtimePath": "assets/props-v020/scout_ship.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/scout_ship.png",
+      "bytes": 26248,
+      "sha256": "d51c2a2cfc33873c219f68b21bb462e587be9cc26a6abf8528274451f1fba0be",
+      "gitBlob": "3ab2463896911e8be96c01db5f5e6aa7b098f89a",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        18
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "scout_ship",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/scout_ship.svg",
+      "runtimePath": "assets/props-v020/scout_ship.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/scout_ship.svg",
+      "bytes": 658,
+      "sha256": "d95cd7f9555717f8e192682e76d9b441c311167db768f9adb69de44527dfc232",
+      "gitBlob": "be3a3bca4dca353c0867bf4eebc652a9c449a8a3",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "security_drone",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/security_drone.png",
+      "runtimePath": "assets/props-v020/security_drone.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/security_drone.png",
+      "bytes": 25414,
+      "sha256": "5f535da89ade8d3ed930e3e09cd003350ef5575ae13a484b5ef00f214085e26e",
+      "gitBlob": "4e2e78d116cd5b2dda648f6ba5d44546c7332ee2",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        14
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "security_drone",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/security_drone.svg",
+      "runtimePath": "assets/props-v020/security_drone.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/security_drone.svg",
+      "bytes": 658,
+      "sha256": "d7356df50820522140356f36a4a3cb310c5e3230898a5758a9bf31f5ff20f966",
+      "gitBlob": "9749bf7bee3279bc49e5fa157c821bd449549f5a",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "tetrabrachial",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/tetrabrachial.png",
+      "runtimePath": "assets/props-v020/tetrabrachial.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/tetrabrachial.png",
+      "bytes": 25956,
+      "sha256": "8ca528cfd8b75a1e0a214a498920a6b54c76d7da3e6fafe2f6f464e4562d2e25",
+      "gitBlob": "45320748e8aafee0737e3e764975cdca8c338f20",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        16
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "tetrabrachial",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/tetrabrachial.svg",
+      "runtimePath": "assets/props-v020/tetrabrachial.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/tetrabrachial.svg",
+      "bytes": 660,
+      "sha256": "5e9b255402615106d86f352d793451a7570bb66b779c0785b8bd862a2868844d",
+      "gitBlob": "6606905071f856aedd8bda121c67d48ae4eee07c",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "trophy_totem",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/trophy_totem.png",
+      "runtimePath": "assets/props-v020/trophy_totem.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/trophy_totem.png",
+      "bytes": 25743,
+      "sha256": "3f6ff1a7007f37f5cc817d6699fa147ceb5adbbf73d974012e1fff3a35e05aeb",
+      "gitBlob": "3409aa2db5626813cb619602a658e5086d43f036",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        14
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "trophy_totem",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/trophy_totem.svg",
+      "runtimePath": "assets/props-v020/trophy_totem.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/trophy_totem.svg",
+      "bytes": 657,
+      "sha256": "1a969580bc7eaba9c2fc174c1e325ea4308d4beb1786a636d63f5e10313f852a",
+      "gitBlob": "f89b8c812ad91380cec6817bda1595ee65d5a167",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "viking_longship",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/viking_longship.png",
+      "runtimePath": "assets/props-v020/viking_longship.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_longship.png",
+      "bytes": 24820,
+      "sha256": "75be07da25678dcdc9d8420695f795b628208b7f2a163f7b799e740f069175cb",
+      "gitBlob": "0f4b58a58c518121ea20b08045dfc04b30b13d1b",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        16
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "viking_longship",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/viking_longship.svg",
+      "runtimePath": "assets/props-v020/viking_longship.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_longship.svg",
+      "bytes": 655,
+      "sha256": "f7efe276abb9dbb878482b0e1d49e52cf55c6f36bf06d4a79bd20434db466c8d",
+      "gitBlob": "2e48ea566099a6960b137f2806891fc2edf0d1f8",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "viking_shieldwall",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/viking_shieldwall.png",
+      "runtimePath": "assets/props-v020/viking_shieldwall.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_shieldwall.png",
+      "bytes": 24971,
+      "sha256": "fa195cbc3964ade86cc87b232e08c2b093df8de36f4f00d1689969db2e177b1c",
+      "gitBlob": "8fd945f6b1c41f38f5ca3d245fd5f3afe144a673",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        16
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "viking_shieldwall",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/viking_shieldwall.svg",
+      "runtimePath": "assets/props-v020/viking_shieldwall.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/viking_shieldwall.svg",
+      "bytes": 655,
+      "sha256": "42c6e2f836aabd85a1a7e333651699936d10dc6e99b0163ac545cf13c7d28986",
+      "gitBlob": "d058688cc4f86e52c5ac14aa9b78bb9ef9f90f0e",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "wildcat",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/wildcat.png",
+      "runtimePath": "assets/props-v020/wildcat.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/wildcat.png",
+      "bytes": 23848,
+      "sha256": "c950bdda863f2859b7e1fa7a76022c8e43afffe31d83314d8b52b16c964aa229",
+      "gitBlob": "f34ded03b7c2d1cda8ba773f85d7be5159501086",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        14
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "wildcat",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/wildcat.svg",
+      "runtimePath": "assets/props-v020/wildcat.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/wildcat.svg",
+      "bytes": 650,
+      "sha256": "69a0bdbd71dd7af8481c1e3f1928210b4af02aca60f4f77eab3811b7cfde58e7",
+      "gitBlob": "c7714983a7383aaae1babb0e58dc5d47f88eac27",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "yautja_banner",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/yautja_banner.png",
+      "runtimePath": "assets/props-v020/yautja_banner.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_banner.png",
+      "bytes": 24928,
+      "sha256": "2deccd2a67e0d2f2d57c80b4a6ab6ef536811ad2591ddd3f36f9244c4e08d9ff",
+      "gitBlob": "32b21c6cb3d3534b6eae76d83cd203440ba738af",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        16
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "yautja_banner",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/yautja_banner.svg",
+      "runtimePath": "assets/props-v020/yautja_banner.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_banner.svg",
+      "bytes": 656,
+      "sha256": "22b3adbda7781c0f0e4236057ffc1e1b4e1e065c0a14d210307b511df10cf27e",
+      "gitBlob": "8092a78d38353588a6b602fa3e099ae85cc675c8",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "yautja_console",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/yautja_console.png",
+      "runtimePath": "assets/props-v020/yautja_console.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_console.png",
+      "bytes": 24672,
+      "sha256": "a8949db81a583c58d478f56a88ea84668d22ae5bd1a38aa738846731ef08f3cc",
+      "gitBlob": "47a689da8dd8e3bd63c71690abcd9eb901e4f4a1",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        16
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "yautja_console",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/yautja_console.svg",
+      "runtimePath": "assets/props-v020/yautja_console.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_console.svg",
+      "bytes": 653,
+      "sha256": "c7e91216040272b3c0acdadf119edf690396ed60a5ca15db96409b002eb9ab9e",
+      "gitBlob": "be0ffa663921aeb191bfc972db55c8eefa5ca90d",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "yautja_sentinel",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/yautja_sentinel.png",
+      "runtimePath": "assets/props-v020/yautja_sentinel.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_sentinel.png",
+      "bytes": 24904,
+      "sha256": "f24bb0bbd829eae5cfd4bf5c1a8fc0dc157816dba6374775668a2c165b25d4f7",
+      "gitBlob": "970d812b7b2fcd34cdafb8e3162a19b9df09a2c9",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        18
+      ],
+      "artAboveCaptionSha256": "79b86539901244451f4534dcec345a61c45560cf8e7fef2e6404f584aae087db"
+    },
+    {
+      "id": "yautja_sentinel",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/props-v020/yautja_sentinel.svg",
+      "runtimePath": "assets/props-v020/yautja_sentinel.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/props-v020/yautja_sentinel.svg",
+      "bytes": 656,
+      "sha256": "ddf040f8d42e3a1b8b27b486373540ba5bcde9238f02dde3fe1e42b15354af8f",
+      "gitBlob": "5117a7f737b36d89a24ce04b9b63c6c019d4b59a",
+      "width": 512,
+      "height": 512,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "arena_weaponrack",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/arena_weaponrack.png",
+      "runtimePath": "assets/sprites-v020/arena_weaponrack.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/arena_weaponrack.png",
+      "bytes": 12907,
+      "sha256": "f7c7ecf00333d7bcd61e40c9cb61c5f30d66fa42953ed3a120732558222a0fb2",
+      "gitBlob": "fcea737e8046be1e24c9472ba5f92949f040f5e5",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        14
+      ],
+      "artAboveCaptionSha256": "0654ec415ad9c1d0535c02e6fa6afeb6c54af3688110b80b822b20ee2ee86781"
+    },
+    {
+      "id": "arena_weaponrack",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/arena_weaponrack.svg",
+      "runtimePath": "assets/sprites-v020/arena_weaponrack.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/arena_weaponrack.svg",
+      "bytes": 636,
+      "sha256": "30144b0700cefe2bfc0221e3aa2b0606d7a7022c7fe5faf06f6cb7eec580962e",
+      "gitBlob": "c24a65b7070394a306ca99873e88d2c5f6725c27",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "cyborg_lash",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/cyborg_lash.png",
+      "runtimePath": "assets/sprites-v020/cyborg_lash.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_lash.png",
+      "bytes": 13546,
+      "sha256": "a5214b03dbf04a4471504eb5e4b3018b1a2af7b32dc45b12b11e5201022d9152",
+      "gitBlob": "0bd3edc2343800046b406fe7911711ea0bceaffa",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        12
+      ],
+      "artAboveCaptionSha256": "00e1a887d582d12dff7004aa30374221853c8d8ebff9d1b234ec32a04f2a3ce5"
+    },
+    {
+      "id": "cyborg_lash",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/cyborg_lash.svg",
+      "runtimePath": "assets/sprites-v020/cyborg_lash.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/cyborg_lash.svg",
+      "bytes": 632,
+      "sha256": "ac9c8242add5d7f100173523ecf70b9cf04c35b7393f0c7fa3e677a53a5892ce",
+      "gitBlob": "8698ea3af803d8d9c511d6c2231c4d92b9833aca",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "grendel_shock",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/grendel_shock.png",
+      "runtimePath": "assets/sprites-v020/grendel_shock.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/grendel_shock.png",
+      "bytes": 13286,
+      "sha256": "5e534a366071b2c4c9c36a2fe0e39f29511261edc67639f6ff624e244355c2c5",
+      "gitBlob": "bb8ae6c828e516f5e349eabde582fa2fe0cbca5f",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        10
+      ],
+      "artAboveCaptionSha256": "4949f06229ce0578d8ef9712c5643d1819555b3ba6f147b1474cd68a30e2a291"
+    },
+    {
+      "id": "grendel_shock",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/grendel_shock.svg",
+      "runtimePath": "assets/sprites-v020/grendel_shock.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/grendel_shock.svg",
+      "bytes": 630,
+      "sha256": "9a653083eecf650180ee5599c62a7dd1f00b4474ccb83e66aa3a6bf870ed377b",
+      "gitBlob": "dbb0d74f00c100b7ca9872fffa5d90508d77b505",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "hoverbike",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/hoverbike.png",
+      "runtimePath": "assets/sprites-v020/hoverbike.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/hoverbike.png",
+      "bytes": 11311,
+      "sha256": "3f550c0d79d5451cbe27f558faf620f3ee218f518f61a74d48c6a5fd949a63ad",
+      "gitBlob": "ab4b3a9520e3270150a004c31c582ba000010fa5",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        8
+      ],
+      "artAboveCaptionSha256": "a53e304d8e2576caa89ffc57619f8d14edcb57736c1b8699b24579bc05543ae8"
+    },
+    {
+      "id": "hoverbike",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/hoverbike.svg",
+      "runtimePath": "assets/sprites-v020/hoverbike.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/hoverbike.svg",
+      "bytes": 622,
+      "sha256": "c970120c4c68fad2a0833bff8fd4f1f5eac6b9b3f8b4d72f7d516fd13c7356f7",
+      "gitBlob": "899d60354d71dc4931a2f3283b112b18861b7b20",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "kenji_katana",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/kenji_katana.png",
+      "runtimePath": "assets/sprites-v020/kenji_katana.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/kenji_katana.png",
+      "bytes": 12437,
+      "sha256": "00f3b7cf786d613167c6bd524785c7f119cac80034800fa6d33347992576a0c7",
+      "gitBlob": "d216771278ef9393eeb5adafae8e3f9bb7f79b83",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        12
+      ],
+      "artAboveCaptionSha256": "028c40cea75ccd663e74429ec0b4a5a953db7e1dd44500765e60537a0bb40bf6"
+    },
+    {
+      "id": "kenji_katana",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/kenji_katana.svg",
+      "runtimePath": "assets/sprites-v020/kenji_katana.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/kenji_katana.svg",
+      "bytes": 628,
+      "sha256": "707ce87804bcc1341911534c6b36d476830c6b53fee7e392adf8663ed373d8d2",
+      "gitBlob": "6c18e8b9b61d8557a05593250f3af1febc18e0c5",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "oni_combistick",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/oni_combistick.png",
+      "runtimePath": "assets/sprites-v020/oni_combistick.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_combistick.png",
+      "bytes": 12567,
+      "sha256": "087f6382cfaa5cd59edf1074bf1651201b5a828882077e559f8ff4a17cf837b4",
+      "gitBlob": "99d45bef8bde7b621d58c26ec7f1ca7092c75603",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        8
+      ],
+      "artAboveCaptionSha256": "7289dc08d42ac5dce094a602c30b6011dbae4d9bee65d0699307d940e73c65fa"
+    },
+    {
+      "id": "oni_combistick",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/oni_combistick.svg",
+      "runtimePath": "assets/sprites-v020/oni_combistick.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_combistick.svg",
+      "bytes": 627,
+      "sha256": "868a39fb128897400e1f6eb5786fdc01ce968d5af3e1b6db42f0fc52559f484a",
+      "gitBlob": "ac7d4945813913413dcea89e6dd3d418aec43319",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "oni_mine",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/oni_mine.png",
+      "runtimePath": "assets/sprites-v020/oni_mine.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_mine.png",
+      "bytes": 12868,
+      "sha256": "3ca5e783a3bbf4dc7d9fc32adf51ec5f1efb75244878fda17afe880d576be674",
+      "gitBlob": "2bd0dc3b43519eabab049d93c479fa5d7c79a734",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        10
+      ],
+      "artAboveCaptionSha256": "337ea0b14f2142fd0d20497fba144337f5c7c2693953b097788cf9baacbe766a"
+    },
+    {
+      "id": "oni_mine",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/oni_mine.svg",
+      "runtimePath": "assets/sprites-v020/oni_mine.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/oni_mine.svg",
+      "bytes": 629,
+      "sha256": "addc970ed040573111b39c6a46b8b6beab2bd2a123b23cd10fcfdcd37a4cf02f",
+      "gitBlob": "7abf4f2cc8073c36a28b19a2e430d22698d20936",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "torres_flintlock",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/torres_flintlock.png",
+      "runtimePath": "assets/sprites-v020/torres_flintlock.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/torres_flintlock.png",
+      "bytes": 13369,
+      "sha256": "694187329081d3df1db4bc8534ba70d0f1b809b9427c5f93aeacc7558a5edec9",
+      "gitBlob": "186e097d0b1568af7fccb4b7311707bd4c12699a",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        10
+      ],
+      "artAboveCaptionSha256": "a9275a432e7f8cbfd688773f6fcb87a49d3fc2f07ed5da88114af4ccbe8a8908"
+    },
+    {
+      "id": "torres_flintlock",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/torres_flintlock.svg",
+      "runtimePath": "assets/sprites-v020/torres_flintlock.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/torres_flintlock.svg",
+      "bytes": 633,
+      "sha256": "994c3d4e80e9980a6442c0ff8442102eae567af6d4cde870c8f84ccb33db4264",
+      "gitBlob": "e2a03a292f5b709f973b2cf84f7d660657c04379",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "ursa_axe",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/ursa_axe.png",
+      "runtimePath": "assets/sprites-v020/ursa_axe.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_axe.png",
+      "bytes": 11838,
+      "sha256": "192520baaea6eae327fcbbf07ea818c6783e1a573c8c834c657f216711851eab",
+      "gitBlob": "60659eac8054427a1f38aa8375257f76d6e81e4e",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        10
+      ],
+      "artAboveCaptionSha256": "a30a2463b781c2e85fa2f85d3809de27850b59136fbf094a6d66b3182e5a8ea5"
+    },
+    {
+      "id": "ursa_axe",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/ursa_axe.svg",
+      "runtimePath": "assets/sprites-v020/ursa_axe.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_axe.svg",
+      "bytes": 630,
+      "sha256": "b58080f5c622e6ed558cc6b0081ed65c883292db232bb72d83fe8dc1eec409dc",
+      "gitBlob": "c986ef91d26d0a13ffbdc9ee9cbdf2cbb71c72d7",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "ursa_shield",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/ursa_shield.png",
+      "runtimePath": "assets/sprites-v020/ursa_shield.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_shield.png",
+      "bytes": 11744,
+      "sha256": "1ce3818da94ed4a725bc91523a2201e3e9628fbc113e01ae9c0bbfd9d64bff42",
+      "gitBlob": "f66140294be379230b0ffd9a538c7e0ba1889db5",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        10
+      ],
+      "artAboveCaptionSha256": "b2acbcdedd862ef266ae4e81d52fe8b33d2e0b40ac2c26296e03a951a948d72b"
+    },
+    {
+      "id": "ursa_shield",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/ursa_shield.svg",
+      "runtimePath": "assets/sprites-v020/ursa_shield.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/ursa_shield.svg",
+      "bytes": 626,
+      "sha256": "280d64f34d2d19b7eebcffa72ad0ab8b52959b17654352c7f8af0c4bd835d5f6",
+      "gitBlob": "ef4d9ac6c28a62bd7c0d47d06efbe0781cc7b8cd",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "warlord_boneaxe",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/warlord_boneaxe.png",
+      "runtimePath": "assets/sprites-v020/warlord_boneaxe.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_boneaxe.png",
+      "bytes": 12713,
+      "sha256": "c245e3cba15266bc386ca837388ab73b36b4d6b5adf31f96b0c78724cda735ba",
+      "gitBlob": "62054d6bbcf216cddd7ca306ae5cc91471126c30",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        10
+      ],
+      "artAboveCaptionSha256": "376ef19ac9708e59a127b6414d7592c46aa532785c1f615113be2882697d6767"
+    },
+    {
+      "id": "warlord_boneaxe",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/warlord_boneaxe.svg",
+      "runtimePath": "assets/sprites-v020/warlord_boneaxe.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_boneaxe.svg",
+      "bytes": 626,
+      "sha256": "8d30b3de6fd3b23ce90e19bea61768e115febefa5eaa6c7ccac11b636a6812be",
+      "gitBlob": "63a732fbbd770a618e9906321f9b02b4f1d011eb",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "warlord_spear",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/warlord_spear.png",
+      "runtimePath": "assets/sprites-v020/warlord_spear.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_spear.png",
+      "bytes": 12735,
+      "sha256": "f61fde006fdef1fb72ed9ad967d56f77158940c4446810d5554698b612fd22b4",
+      "gitBlob": "6de968cb57c23d83ed59d878ef151429e0040726",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        14
+      ],
+      "artAboveCaptionSha256": "f796f9d24730c2c28c1246fbc7fc975d78f85e307e3cae423a88c58f236366dc"
+    },
+    {
+      "id": "warlord_spear",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/warlord_spear.svg",
+      "runtimePath": "assets/sprites-v020/warlord_spear.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/warlord_spear.svg",
+      "bytes": 629,
+      "sha256": "63257130a6d39f108399c660140c87e0d053be1c49a34ea63302e3cf0604e841",
+      "gitBlob": "2b2924093ad816f5de349faacd328a88c771f9c0",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    },
+    {
+      "id": "wildcat_guns",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/wildcat_guns.png",
+      "runtimePath": "assets/sprites-v020/wildcat_guns.png",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/wildcat_guns.png",
+      "bytes": 14032,
+      "sha256": "8766ede2d3c6497881f4ce48cb54320d29ef00a8db7587ea20ffec6de8276dc6",
+      "gitBlob": "a421ef5c8c7fe2749831affe65aa80c36fa41df4",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        54,
+        12
+      ],
+      "artAboveCaptionSha256": "aa426cbbba9dcd9d3baf101e6f012b20ce89a1852414b843e5732b03aa4c24dd"
+    },
+    {
+      "id": "wildcat_guns",
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/assets/sprites-v020/wildcat_guns.svg",
+      "runtimePath": "assets/sprites-v020/wildcat_guns.svg",
+      "archiveMember": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0/assets/sprites-v020/wildcat_guns.svg",
+      "bytes": 634,
+      "sha256": "912459f5527380316b6011a16f3f0588b5cc795e950001df89a8139321589ba3",
+      "gitBlob": "54d497c34b634b7be4513b0c15a9ed545ecbc000",
+      "width": 512,
+      "height": 256,
+      "artisticContent": "original-schematic-study",
+      "runtimeRole": "reference-gallery-only",
+      "status": "recovered-byte-identical-no-newer-named-source",
+      "memberTimestamp": [
+        2026,
+        9,
+        29,
+        18,
+        43,
+        38
+      ]
+    }
+  ],
+  "semanticReview": {
+    "candidateFiles": 139,
+    "selectedFiles": 56,
+    "excludedFiles": 83,
+    "matrix": "dlc/killer-of-killers/recovered-art-through-v0.4.0/semantic-selection.json",
+    "shaMatchesInAllV05Files": 0
+  },
+  "sharedArtworkGroupsAboveCaption": [
+    [
+      "crop_circle",
+      "flak_battery",
+      "japan_bamboo",
+      "japan_torii",
+      "samurai_armor",
+      "scout_ship",
+      "security_drone",
+      "tetrabrachial",
+      "trophy_totem",
+      "viking_longship",
+      "viking_shieldwall",
+      "wildcat",
+      "yautja_banner",
+      "yautja_console",
+      "yautja_sentinel"
+    ]
+  ]
+}

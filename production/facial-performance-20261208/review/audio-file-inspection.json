@@ -1,0 +1,14 @@
+{
+  "channels": 1,
+  "sampleWidthBytes": 2,
+  "sampleRate": 48000,
+  "frames": 578402,
+  "durationSeconds": 12.050041666666667,
+  "sha256": "3b5b7663f52508b5f5a3f830f026db826191e54aeaed957233dda8ffeb12118b",
+  "bundleSha256": "ac3c5ec97f40b3d36fcf7e28510dcda70575f5d6b2bad3c170f855497c3159a7",
+  "peakAmplitude": 0.028106689453125,
+  "rmsAmplitude": 0.0023441865201340563,
+  "clippedSamples": 0,
+  "nonzeroSamples": 386897,
+  "scope": "Mesure du WAV réellement rendu par OfflineAudioContext ; aucune écoute artistique humaine certifiée."
+}

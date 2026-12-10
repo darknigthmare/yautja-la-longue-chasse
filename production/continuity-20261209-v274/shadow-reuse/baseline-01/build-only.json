@@ -1,0 +1,7 @@
+{
+  "chunk_id": "dbb7c5",
+  "wall_time_seconds": 1.953823054,
+  "exit_code": 0,
+  "original_token_count": 60,
+  "output": "{\"status\":\"BUNDLED_ONLY\",\"projectSources\":638,\"bundleSha256\":\"2a6d44d7181f1df1a698a0a2391429c2ec25fd88900795e09c4b1ca4b017e0e8\",\"observerSha256\":\"f9aab82a03b5f373c438cba37fd6af13c79c56bf9a99106fb3cfe89918e1d19c\",\"browserLaunched\":false}\n"
+}
