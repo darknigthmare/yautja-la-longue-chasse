@@ -69,7 +69,7 @@ for (const stage of ["accusation", "defense", "witnesses", "deliberation"]) {
     const paused = play(m, before, { type: "adjourn-trial" }, ADJOURNED);
     assert.equal(JSON.stringify(before), bytes, "the input remains intact");
     assert.equal(paused.tribunalV147.trial.adjournedAt, ADJOURNED);
-    assert.deepEqual(paused.tribunalV147.trial, { ...before.tribunalV147.trial, adjournedAt: ADJOURNED });
+    assert.deepEqual(paused.tribunalV147.trial, { ...before.tribunalV147.trial, adjournedAt: ADJOURNED, adjournmentRevision: 1 });
     assert.deepEqual(paused.tribunalV147.infractions, before.tribunalV147.infractions);
     assert.deepEqual(paused.tribunalV147.verdicts, before.tribunalV147.verdicts);
     assert.equal(paused.profile.honor, before.profile.honor);
@@ -101,7 +101,7 @@ for (const stage of ["accusation", "defense", "witnesses", "deliberation"]) {
     assert.equal(imported.failure, null);
     assert.deepEqual(imported.save.tribunalV147, paused.tribunalV147);
     const resumed = play(m, imported.save, { type: "resume-trial" }, RESUMED);
-    assert.deepEqual(resumed.tribunalV147, before.tribunalV147);
+    assert.deepEqual(resumed.tribunalV147, { ...before.tribunalV147, trial: { ...before.tribunalV147.trial, adjournmentRevision: 2 } });
     assert.equal(m.applyTribunalActionToSaveV147(resumed, { type: "resume-trial" }, RESUMED).result.ok, false);
   });
 }
@@ -135,6 +135,15 @@ test("v1/v2 hearings migrate intact; damaged adjournments and future versions ar
     damaged.tribunalV147.trial.adjournedAt = adjournedAt;
     assert.equal(m.parseSaveImport(JSON.stringify(damaged)).failure, "invalid-save");
   }
+  for (const adjournmentRevision of [undefined, 0, -1, 2, 1.5, Infinity, Number.MAX_SAFE_INTEGER]) {
+    const damaged = structuredClone(paused);
+    damaged.tribunalV147.trial.adjournmentRevision = adjournmentRevision;
+    assert.equal(m.normalizeHonorTribunalV147(damaged.tribunalV147), null);
+  }
+  const saturated = structuredClone(before);
+  saturated.tribunalV147.trial.adjournmentRevision = Number.MAX_SAFE_INTEGER - 1;
+  assert.ok(m.normalizeHonorTribunalV147(saturated.tribunalV147));
+  assert.equal(m.applyTribunalActionToSaveV147(saturated, { type: "adjourn-trial" }, ADJOURNED).result.ok, false);
   const damaged = structuredClone(paused);
   damaged.tribunalV147.trial.infractionId = "missing";
   assert.equal(m.normalizeHonorTribunalV147(damaged.tribunalV147), null);
@@ -158,8 +167,15 @@ test("durable adjournment rejects stale progress, verdicts and accidental hearin
   const removed = structuredClone(paused); removed.tribunalV147.trial = null;
   const rewound = structuredClone(paused); rewound.tribunalV147.trial.step = "accusation";
   const changedEvidence = structuredClone(paused); changedEvidence.tribunalV147.trial.presentedTraceIds = [];
-  for (const stale of [staleVerdict, removed, rewound, changedEvidence])
+  const prePause = { ...before, updatedAt: RESUMED };
+  for (const stale of [prePause, staleVerdict, removed, rewound, changedEvidence])
     assert.equal(m.isTribunalSaveSuccessorV147(paused, stale, threshold), false);
+  assert.equal(m.isTribunalSaveSuccessorV147(resumed, prePause, threshold), false);
+  const pausedAgain = play(m, resumed, { type: "adjourn-trial" }, RESUMED);
+  assert.equal(pausedAgain.tribunalV147.trial.adjournmentRevision, 3);
+  assert.equal(m.isTribunalSaveSuccessorV147(resumed, pausedAgain, threshold), true);
+  assert.equal(m.isTribunalSaveSuccessorV147(pausedAgain, resumed, threshold), false);
+  assert.equal(m.isTribunalSaveSuccessorV147(pausedAgain, paused, threshold), false);
 });
 
 test("failed storage preserves the durable step; retry, reload and resume use the same hearing", async () => {
@@ -175,11 +191,18 @@ test("failed storage preserves the durable step; retry, reload and resume use th
   assert.equal(m.writeSaveWithStatus(paused, storage).persisted, true);
   const reloaded = m.loadSave(storage);
   assert.deepEqual(reloaded.tribunalV147, paused.tribunalV147);
+  const prePause = { ...before, updatedAt: RESUMED };
+  assert.equal(m.writeSaveWithStatus(prePause, storage).persisted, false);
+  assert.deepEqual(m.loadSave(storage).tribunalV147, paused.tribunalV147);
   const resumed = play(m, reloaded, { type: "resume-trial" }, RESUMED);
   storage.fail = true;
   assert.equal(m.writeSaveWithStatus(resumed, storage).persisted, false);
   assert.equal(m.loadSave(storage).tribunalV147.trial.adjournedAt, ADJOURNED);
   storage.fail = false;
   assert.equal(m.writeSaveWithStatus(resumed, storage).persisted, true);
-  assert.deepEqual(m.loadSave(storage).tribunalV147.trial, before.tribunalV147.trial);
+  assert.deepEqual(m.loadSave(storage).tribunalV147.trial, { ...before.tribunalV147.trial, adjournmentRevision: 2 });
+  assert.equal(m.writeSaveWithStatus(prePause, storage).persisted, false);
+  const stripped = structuredClone(resumed); delete stripped.tribunalV147.trial.adjournmentRevision;
+  assert.equal(m.writeSaveWithStatus(stripped, storage).persisted, false);
+  assert.deepEqual(m.loadSave(storage).tribunalV147.trial, resumed.tribunalV147.trial);
 });

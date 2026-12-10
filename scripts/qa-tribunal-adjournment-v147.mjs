@@ -74,6 +74,7 @@ try {
       assert.ok(paused.tribunalV147.trial.adjournedAt);
       assert.deepEqual(paused.tribunalV147.trial, {
         ...checkpoint.tribunalV147.trial, adjournedAt: paused.tribunalV147.trial.adjournedAt,
+        adjournmentRevision: (checkpoint.tribunalV147.trial.adjournmentRevision ?? 0) + 1,
       });
       assert.deepEqual(paused.tribunalV147.verdicts, before.tribunalV147.verdicts);
       assert.equal(paused.profile.honor, before.profile.honor);
@@ -96,7 +97,9 @@ try {
       await page.keyboard.press("Enter");
       await page.getByRole("button", { name: "Ajourner l'audience", exact: true }).waitFor();
       const resumed = await read();
-      assert.deepEqual(resumed.tribunalV147, checkpoint.tribunalV147);
+      assert.deepEqual(resumed.tribunalV147, { ...checkpoint.tribunalV147, trial: {
+        ...checkpoint.tribunalV147.trial, adjournmentRevision: (checkpoint.tribunalV147.trial.adjournmentRevision ?? 0) + 2,
+      } });
       const overflow = await page.evaluate(() => ({
         document: document.documentElement.scrollWidth > innerWidth,
         panel: document.querySelector("main").scrollWidth > document.querySelector("main").clientWidth,
