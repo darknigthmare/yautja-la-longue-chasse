@@ -47,8 +47,14 @@ async function sourceBytes(path) {
   }
   return pending;
 }
-const records = JSON.parse(await readFile(resolve(root, "app/game/data/officialArsenalReferenceLinksV263.json"), "utf8")).links;
+const records = JSON.parse(await readFile(resolve(root, "app/game/data/officialArsenalReferenceLinksV264.json"), "utf8")).links;
 const cases = records;
+assert.equal(cases.length, 3, "V264 has exactly three reviewed source choices");
+assert.deepEqual(cases.map(spec => spec.referenceId).sort(), [
+  "arme-phganubis-anubis-eye-of-ra",
+  "official-v181-arme-exalted-dual-swords",
+  "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+].sort(), "the browser must exercise V264 rather than a previous reference lot");
 const manifest = JSON.parse(await readFile(resolve(root, "app/game/data/producedArsenal.json"), "utf8"));
 const types = { ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
 let browser, context, server, page, failure, scenario = "", failureEvidence;
@@ -158,6 +164,8 @@ try {
       body, didApply: !wasSelected, inventoryUnchanged: true, loadoutUnchanged: true, survivedReload: true, evidence });
     console.log(JSON.stringify({ scenario, status: "PASS" }));
   }
+  assert.equal(results.length, 6, "each V264 source must pass once on the native body and once on Hornhead");
+  assert.equal(captures.length, 12, "every passed case keeps its rig and catalogue capture");
   assert.deepEqual(errors, []); assert.deepEqual(missing, []); assert.deepEqual(httpFailures, []);
 } catch (error) {
   failure = String(error); process.exitCode = 1;
