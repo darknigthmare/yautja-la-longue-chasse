@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { trainingNurseryArtV214, trainingYouthArtV214 } from "./trainingActorArtV214";
 import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
-import { drawNurseryScene, loadNurseryArt, loadNurseryContinuityArtV72, type NurseryArtBank } from "./nurseryRendering";
+import { drawNurseryScene, type NurseryArtBank } from "./nurseryRendering";
+import { loadNurserySceneArtV4, type NurseryArtScopeV4 } from './nurserySceneArtV4';
+import { advanceChildhoodGestureV4, childhoodGestureForCommandV4, childhoodPartnerMayMoveV4, type ChildhoodGestureV4 } from './systems/childhoodGestureV4';
 import { nurseryVictoryDrawingTicksV71 } from "./systems/nurseryVictoryCompositionV71";
 import { controlActionShortcut } from "./controlBindingLabels";
 import { GameAudio } from "./sound";
@@ -85,44 +87,42 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   const mountedRef = useRef(true);
   const completionRef = useRef<{ receipt: NurseryCompletionReceipt; state: NurseryState } | null>(null);
   const completionBusyRef = useRef(false);
-  const [bank, setBank] = useState<NurseryArtBank | null>(null);
+  const [sceneArt, setSceneArt] = useState<{ scope: NurseryArtScopeV4; bank: NurseryArtBank } | null>(null);
   const [artError, setArtError] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [phase, setPhase] = useState(initial.phase);
   const [birthProgress, setBirthProgress] = useState(initial.opening?.birthPreludeV1);
   const birthProfile = useMemo(() => birthProfileForPreludeV1(props.originId, props.trainingKey, birthProgress), [props.originId, props.trainingKey, birthProgress]);
-  const [clanBackdrop, setClanBackdrop] = useState<HTMLImageElement | null>(null);
-  const [chapterBackdrop, setChapterBackdrop] = useState<HTMLImageElement | null>(null);
+  const [foyerBackdrop, setFoyerBackdrop] = useState<{ src: string; image: HTMLImageElement } | null>(null);
   const birthVisualRef = useRef({ clan: '', x: 0, stamp: 0, tick: 0 });
   const childhoodVisualRef = useRef({ scene: '', x: 0, allyX: null as number | null, stamp: 0, tick: 0 });
-  const clanImageSrc = birthProfile?.clan?.imageSrc;
-  const chapterImageSrc = birthProgress?.version === 2 && birthProgress.chaptersV3 ? childhoodBackdropSrcV3(birthProgress.identity.clanId) : undefined;
-  const birthTrainingKey = birthProfile?.identity
-    ? `${birthProfile.identity.body}-${birthProfile.identity.build}` as TrainingArchetypeKeyV214 : props.trainingKey;
-  useEffect(() => {
-    if (!clanImageSrc) return;
-    let active = true;
-    const image = new Image();
-    image.onload = () => { if (active && image.naturalWidth > 0) setClanBackdrop(image); };
-    image.onerror = () => { if (active) setClanBackdrop(null); };
-    image.src = clanImageSrc;
-    return () => { active = false; };
-  }, [clanImageSrc]);
-  useEffect(() => {
-    if (!chapterImageSrc) return;
-    let active = true;
-    const image = new Image();
-    image.onload = () => { if (active && image.naturalWidth > 0) setChapterBackdrop(image); };
-    image.onerror = () => { if (active) setChapterBackdrop(null); };
-    image.src = chapterImageSrc;
-    return () => { active = false; };
-  }, [chapterImageSrc]);
+  const childhoodGestureRef = useRef<ChildhoodGestureV4 | null>(null);
   const birthView = birthProfile && birthProgress ? replayBirthPreludeV1(birthProfile, birthProgress) : null;
   const birthPending = !!birthProgress && !birthView?.continued && (phase === "loading" || phase === "prompt");
   const childhoodProgress = birthProgress?.version === 2 ? birthProgress.chaptersV3 : undefined;
   const childhoodView = birthProgress?.version === 2 && childhoodProgress ? replayChildhoodChaptersV3(birthProgress.identity, childhoodProgress) : null;
   const childhoodPending = Boolean(birthView?.continued && childhoodView && childhoodView.phase !== 'complete' && phase === 'prompt');
   const childhoodScene = birthProgress?.version === 2 && childhoodView ? childhoodSceneV3(birthProgress.identity, childhoodView) : null;
+  const foyerBackdropSrc = birthPending ? birthProfile?.clan?.imageSrc
+    : childhoodPending && birthProgress?.version === 2 ? childhoodBackdropSrcV3(birthProgress.identity.clanId) : undefined;
+  const currentBackdrop = foyerBackdrop && foyerBackdrop.src === foyerBackdropSrc ? foyerBackdrop.image : null;
+  const clanBackdrop = birthPending ? currentBackdrop : null, chapterBackdrop = childhoodPending ? currentBackdrop : null;
+  const birthTrainingKey = birthProfile?.identity
+    ? `${birthProfile.identity.body}-${birthProfile.identity.build}` as TrainingArchetypeKeyV214 : props.trainingKey;
+  useEffect(() => {
+    if (!foyerBackdropSrc) return;
+    let active = true;
+    const image = new Image();
+    image.onload = () => { if (active && image.naturalWidth > 0) setFoyerBackdrop({ src: foyerBackdropSrc, image }); };
+    image.onerror = () => { if (active) setFoyerBackdrop(null); };
+    image.src = foyerBackdropSrc;
+    return () => { active = false; image.onload = null; image.onerror = null; image.src = ''; };
+  }, [foyerBackdropSrc]);
+  const artScope: NurseryArtScopeV4 = birthProgress?.version === 2 && (phase === 'loading' || phase === 'prompt') &&
+    (!birthView?.continued || childhoodView && childhoodView.phase !== 'complete') ? 'foyer' : 'complete';
+  // A partial bank never opens the subsequent duel or audience. Old checkpoints
+  // starting in those phases still request their original complete bank.
+  const bank = sceneArt?.scope === artScope ? sceneArt.bank : null;
   const [cohortCheckpoint, setCohortCheckpoint] = useState(initial.cohortV172);
   const cohort = phase === "cohort" ? cohortCheckpoint : undefined;
   const [openingCue, setOpeningCue] = useState(() => initial.opening && nurseryOpeningCue(initial.opening));
@@ -179,6 +179,8 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     let saved = false;
     try { saved = latestRef.current.onCheckpoint(next); } catch { /* The confirmed position and carried object remain authoritative. */ }
     if (!saved) { setSaveError('Le geste n’a pas pu être enregistré. Ta position, la charge et ton partenaire restent au dernier point confirmé.'); return; }
+    const before = replayChildhoodChaptersV3(birth.identity, birth.chaptersV3), after = replayChildhoodChaptersV3(birth.identity, chaptersV3);
+    childhoodGestureRef.current = before && after ? childhoodGestureForCommandV4(childhoodSceneV3(birth.identity, before), before, after, command) : null;
     adapterRef.current = createNurseryFrameAdapter(next); setBirthProgress(progress); setSaveError('');
     if (command === 'continue' || command === 'begin') clearInput();
     canvasRef.current?.focus();
@@ -224,12 +226,12 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     crowdRef.current?.setEnabled(!muted);
   }, [props.soundEnabled, props.masterVolume, props.effectsVolume, effectivePaused]);
   useEffect(() => {
-    let active = true;
-    Promise.all([loadNurseryArt(trainingNurseryArtV214(birthTrainingKey)), loadNurseryContinuityArtV72(trainingYouthArtV214(birthTrainingKey).actors.player)]).then(([result, continuityArt]) => {
-      if (active) { setBank({ ...result, ...continuityArt }); setArtError(""); }
-    }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Les images de la nurserie n’ont pas pu être chargées."); } });
-    return () => { active = false; };
-  }, [loadAttempt, birthTrainingKey]);
+    let active = true; const controller = new AbortController();
+    loadNurserySceneArtV4(trainingNurseryArtV214(birthTrainingKey), trainingYouthArtV214(birthTrainingKey).actors.player, artScope, controller.signal).then(result => {
+      if (active) { setSceneArt({ scope: artScope, bank: result }); setArtError(""); }
+    }).catch(error => { if (active) { setSceneArt(null); setArtError(error instanceof Error ? error.message : "Les images de la nurserie n’ont pas pu être chargées."); } });
+    return () => { active = false; controller.abort(); };
+  }, [loadAttempt, birthTrainingKey, artScope]);
   useEffect(() => {
     if (effectivePaused) {
       clearInput();
@@ -292,7 +294,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       const blocked = pausedRef.current || latestRef.current.externallyPaused === true;
       if (blocked) armedRef.current = false;
       else if (sample.neutral && releaseCodesRef.current.size === 0) armedRef.current = true;
-      if (childhoodBlocks && !blocked && armedRef.current && currentChildhoodView) {
+      if (childhoodBlocks && bank && !blocked && armedRef.current && currentChildhoodView) {
         const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade,
           wait = !!sample.actions.dodge, signal = !!sample.actions.pickup;
         if (currentChildhoodView.phase === 'briefing') { if (confirm && !birthConfirm) childhoodAct('begin'); }
@@ -305,7 +307,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           if (signal && !chapterSignal) childhoodAct('signal');
         }
         birthMove = move; birthConfirm = confirm; birthAlternate = alternate; birthWait = wait; chapterSignal = signal;
-      } else if (birthBlocks && !blocked && armedRef.current && currentBirthView) {
+      } else if (birthBlocks && bank && !blocked && armedRef.current && currentBirthView) {
         const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade, wait = !!sample.actions.dodge;
         if (currentBirthView.choice === null) {
           if (alternate && !birthAlternate) birthAct("choose-b");
@@ -335,13 +337,17 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         if (visual.scene !== scene.id) { visual.scene = scene.id; visual.x = drawChildhoodView.x; visual.allyX = drawChildhoodView.allyX; visual.tick = 0; }
         const delta = Math.min(50, Math.max(0, timestamp - visual.stamp)); visual.stamp = timestamp;
         const walking = Math.abs(drawChildhoodView.x - visual.x) > .015;
-        const allyWalking = visual.allyX !== null && drawChildhoodView.allyX !== null && Math.abs(drawChildhoodView.allyX - visual.allyX) > .015;
+        if (childhoodGestureRef.current?.sceneId !== scene.id) childhoodGestureRef.current = null;
+        const partnerMayMove = childhoodPartnerMayMoveV4(childhoodGestureRef.current, reducedMotion);
+        const allyWalking = partnerMayMove && visual.allyX !== null && drawChildhoodView.allyX !== null && Math.abs(drawChildhoodView.allyX - visual.allyX) > .015;
         if (!blocked) {
           visual.tick += delta / 16.67;
           visual.x = reducedMotion ? drawChildhoodView.x : visual.x + Math.sign(drawChildhoodView.x - visual.x) * Math.min(Math.abs(drawChildhoodView.x - visual.x), delta / 150);
-          if (drawChildhoodView.allyX !== null && visual.allyX !== null) visual.allyX = reducedMotion ? drawChildhoodView.allyX : visual.allyX + Math.sign(drawChildhoodView.allyX - visual.allyX) * Math.min(Math.abs(drawChildhoodView.allyX - visual.allyX), delta / 150);
+          if (partnerMayMove && drawChildhoodView.allyX !== null && visual.allyX !== null) visual.allyX = reducedMotion ? drawChildhoodView.allyX : visual.allyX + Math.sign(drawChildhoodView.allyX - visual.allyX) * Math.min(Math.abs(drawChildhoodView.allyX - visual.allyX), delta / 150);
         }
-        drawChildhoodChapterV3(ctx, drawBirth.identity, drawChildhoodView, bank, chapterBackdrop, visual.x, visual.allyX, walking, allyWalking, visual.tick, reducedMotion);
+        childhoodGestureRef.current = advanceChildhoodGestureV4(childhoodGestureRef.current, delta / 16.67, blocked,
+          reducedMotion || Math.abs(drawChildhoodView.x - visual.x) <= .015);
+        drawChildhoodChapterV3(ctx, drawBirth.identity, drawChildhoodView, bank, chapterBackdrop, visual.x, visual.allyX, walking, allyWalking, visual.tick, reducedMotion, childhoodGestureRef.current);
       } else if (birthBlocks && drawBirthView && currentBirthProfile) {
         if (currentBirthProfile.clan) {
           const visual = birthVisualRef.current;
@@ -365,7 +371,9 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         });
         ctx.restore();
         }
-      } else drawNurseryScene(ctx, presentation, bank, reducedMotion);
+      // The loading→prompt frame can still carry the previous frame's route
+      // flags. Never offer the foyer's partial bank to the village renderer.
+      } else drawNurseryScene(ctx, presentation, artScope === 'complete' ? bank : null, reducedMotion);
       canvas.dataset.birthArt = birthBlocks && currentBirthProfile?.clan ? clanBackdrop?.complete && clanBackdrop.naturalWidth > 0 ? "plate" : "geometry" : "legacy";
       canvas.dataset.birthClan = birthBlocks ? currentBirthProfile?.clan?.id ?? "legacy-courtyard" : "none";
       canvas.dataset.birthPrepared = birthBlocks ? String(drawBirthView?.prepared ?? false) : "";
@@ -383,6 +391,10 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       canvas.dataset.childhoodArt = childhoodBlocks ? chapterBackdrop?.complete && chapterBackdrop.naturalWidth > 0 ? 'plate' : 'geometry' : '';
       canvas.dataset.childhoodVisualX = childhoodBlocks ? childhoodVisualRef.current.x.toFixed(3) : '';
       canvas.dataset.childhoodVisualTick = childhoodBlocks ? String(Math.floor(childhoodVisualRef.current.tick)) : '';
+      canvas.dataset.childhoodGesture = childhoodBlocks ? childhoodGestureRef.current?.kind ?? 'none' : '';
+      canvas.dataset.childhoodGestureTick = childhoodBlocks ? String(Math.floor(childhoodGestureRef.current?.age ?? 0)) : '';
+      canvas.dataset.nurseryArtScope = bank ? artScope : 'loading';
+      canvas.dataset.nurseryLoadedImages = bank ? String(new Set([...bank.images.keys(), ...(bank.continuityImagesV72?.keys() ?? [])]).size) : '0';
       canvas.dataset.nurseryPhase = result.state.phase;
       canvas.dataset.nurseryTick = String(result.state.tick);
       canvas.dataset.nurseryPaused = String(blocked || !armedRef.current);
@@ -440,7 +452,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     };
     frameId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frameId);
-  }, [bank, clanBackdrop, chapterBackdrop, birthAct, childhoodAct, checkpoint, pause, reducedMotion, resume, submitCompletion]);
+  }, [bank, artScope, clanBackdrop, chapterBackdrop, birthAct, childhoodAct, checkpoint, pause, reducedMotion, resume, submitCompletion]);
 
   const setTouch = (action: NurseryTouchAction, down: boolean, event?: ReactPointerEvent<HTMLButtonElement>) => {
     if (down) {
@@ -494,7 +506,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           const gameControl = target instanceof HTMLElement && target.hasAttribute("data-nursery-action");
           if ((adapterRef.current.state.phase === "duel" || adapterRef.current.state.phase === "opening") && !pausedRef.current && !latestRef.current.externallyPaused && !gameControl) pause();
         }} />
-      {(!bank || phase === "loading") && <div className={styles.prompt} role="status"><p>{artError ? "Le prologue attend ses images." : "Chargement de la nurserie et de l'accueil du clan…"}</p>{artError && <><p className={styles.error}>{artError}</p><button type="button" onClick={() => setLoadAttempt(value => value + 1)}>Réessayer le chargement</button><button type="button" onClick={() => void exit()}>Retour au menu</button></>}</div>}
+      {(!bank || phase === "loading") && <div className={styles.prompt} role="status"><p>{artError ? "Le prologue attend ses images." : artScope === 'foyer' ? 'Chargement du foyer et de ses jeunes…' : "Chargement de la nurserie et de l'accueil du clan…"}</p>{artError && <><p className={styles.error}>{artError}</p><button type="button" onClick={() => setLoadAttempt(value => value + 1)}>Réessayer le chargement</button><button type="button" onClick={() => void exit()}>Retour au menu</button></>}</div>}
       {birthPending && bank && birthProfile && <div className={styles.birthMemory} hidden={effectivePaused} data-birth-memory={birthProfile.originId}>
         <p className={styles.storyChapter}>Naissance · {birthProfile.clan?.name ?? "mémoire du foyer"}</p><h2>{birthProfile.title}</h2>
         <p>{birthProfile.birth}</p><p className={styles.birthUpbringing}>{birthProfile.upbringing}</p>
@@ -602,7 +614,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       </div>
       {['field', 'return'].includes(childhoodView.phase) && <p className={styles.birthTerrain} data-childhood-terrain>
         {childhoodView.phase === 'field' ? childhoodActionBlockV3(birthProgress.identity, childhoodView) ?? 'Le geste est possible depuis cet appui.' : childhoodCanReportV3(childhoodView) ? 'Le guide peut maintenant recevoir le retour.' : 'Le retour doit être parcouru avant son compte rendu.'}
-        {' '}{childhoodScene.weather[childhoodView.weather]}{childhoodView.carrying && ` · Charge portée : souffle ${childhoodView.stamina}/5.`}
+        {' '}{childhoodScene.weather[childhoodView.weather]}{childhoodView.carrying && ` · Charge confiée : souffle ${childhoodView.stamina}/5.`}
       </p>}
       <p className={styles.cohortKeys}>Une pression par appui · Entrée / A : agir, partir ou rendre compte · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.blade, props.bindings)} / Y : observer · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.pickup, props.bindings)} / LB : signal · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.dodge, props.bindings)} / B : halte.</p>
     </div>}

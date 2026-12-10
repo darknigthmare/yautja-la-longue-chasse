@@ -1,8 +1,9 @@
-import { nurseryClipFrame, type NurseryArtBank, type NurseryActorAtlas } from './nurseryRendering';
+import { type NurseryArtBank, type NurseryActorAtlas } from './nurseryRendering';
 import { drawActorContactShadow, getSpriteContact } from './spriteContact';
 import { homeworldCivilianArtV72 } from './systems/homeworldIdentityV72';
 import { birthClanV2, type BirthClanIdentityV2 } from './systems/birthClansV2';
 import { childhoodSceneV3, type ChildhoodSceneV3, type ChildhoodViewV3 } from './systems/childhoodChaptersV3';
+import { childhoodActorFrameV4, childhoodCargoPositionV4, type ChildhoodGestureV4 } from './systems/childhoodGestureV4';
 
 /** Original exercise objects, never counted as canonical item sprites. They
  * remain separate from the existing Youngling atlas and use its hand anchor. */
@@ -68,18 +69,24 @@ function trace(ctx: CanvasRenderingContext2D, clan: BirthClanIdentityV2['clanId'
   ctx.restore();
 }
 function youngling(ctx: CanvasRenderingContext2D, bank: NurseryArtBank, atlas: NurseryActorAtlas, x: number, floor: number,
-  walk: boolean, tick: number, reduced: boolean, cargo?: { kind: ChildhoodSceneV3['prop']; secured: boolean }) {
-  const image = bank.images.get(atlas.src); if (!image) return;
-  const frame = nurseryClipFrame(atlas.clips[walk && !reduced ? 'walk' : 'idle'], reduced ? 0 : Math.floor(tick));
+  walk: boolean, tick: number, reduced: boolean, gesture: ChildhoodGestureV4 | null,
+  cargo?: { kind: ChildhoodSceneV3['prop']; secured: boolean; carrying: boolean }, recipient = false) {
+  const image = bank.images.get(atlas.src); if (!image) return null;
+  const frame = childhoodActorFrameV4(atlas, gesture, walk, Math.floor(tick), reduced, cargo?.carrying ?? false, recipient);
   const scale = 116 / atlas.bodyHeight, contact = getSpriteContact(image, frame.rect, frame.pivot[1]);
   const left = x - frame.pivot[0] * scale, top = floor - (frame.pivot[1] - (contact?.offsetY ?? 0)) * scale;
   drawActorContactShadow(ctx, x, floor, 18, 0);
   ctx.drawImage(image, ...frame.rect, left, top, frame.rect[2] * scale, frame.rect[3] * scale);
-  if (cargo) prop(ctx, cargo.kind, left + frame.handAnchor[0] * scale, top + frame.handAnchor[1] * scale + 18, cargo.secured);
+  const hand = { x: left + frame.handAnchor[0] * scale, y: top + frame.handAnchor[1] * scale + 18 };
+  if (cargo) {
+    const position = childhoodCargoPositionV4(gesture, cargo.carrying, hand, { x, y: floor - 4 }, reduced);
+    if (position) prop(ctx, cargo.kind, position.x, position.y, cargo.secured);
+  }
+  return hand;
 }
 export function drawChildhoodChapterV3(ctx: CanvasRenderingContext2D, identity: BirthClanIdentityV2, run: ChildhoodViewV3,
   bank: NurseryArtBank | null, backdrop: HTMLImageElement | null, visualX: number, visualAllyX: number | null,
-  walking: boolean, allyWalking: boolean, tick: number, reducedMotion: boolean): void {
+  walking: boolean, allyWalking: boolean, tick: number, reducedMotion: boolean, gesture: ChildhoodGestureV4 | null = null): void {
   const clan = birthClanV2(identity.clanId), scene = childhoodSceneV3(identity, run);
   const x = (station: number) => 112 + station * 92;
   const height = (station: number) => { const base = Math.max(0, Math.min(8, Math.floor(station))), fraction = station - base;
@@ -124,7 +131,8 @@ export function drawChildhoodChapterV3(ctx: CanvasRenderingContext2D, identity: 
       ctx.lineTo(x(objective.x) + 25, y - 7); ctx.lineTo(x(objective.x) + 25, y - 23); ctx.stroke();
     } else if (objective.kind === 'secure') {
       ctx.fillStyle = '#665341'; ctx.fillRect(x(objective.x) - 20, y - 23, 40, 7); ctx.fillRect(x(objective.x) - 17, y - 16, 5, 16); ctx.fillRect(x(objective.x) + 12, y - 16, 5, 16);
-    } else if (!(objective.kind === 'take' && done)) prop(ctx, objective.kind === 'relay' ? 'beacon' : scene.mode === 'relay' ? 'rubbing' : scene.prop, x(objective.x), y - 4, objective.kind === 'deliver' && done, run.signalReceived);
+    } else if (!(objective.kind === 'take' && done) && !(objective.kind === 'deliver' && gesture?.kind === 'deliver' && gesture.task === index))
+      prop(ctx, objective.kind === 'relay' ? 'beacon' : scene.mode === 'relay' ? 'rubbing' : scene.prop, x(objective.x), y - 4, objective.kind === 'deliver' && done, run.signalReceived);
     ctx.fillStyle = done ? '#a9bd92' : run.task === index ? '#ffd48c' : '#a9a092';
     ctx.beginPath(); ctx.arc(x(objective.x), y + 37, 12, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#18221b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(String(index + 1), x(objective.x), y + 42);
@@ -135,11 +143,30 @@ export function drawChildhoodChapterV3(ctx: CanvasRenderingContext2D, identity: 
       drawActorContactShadow(ctx, px, py, 18, 0); ctx.drawImage(image, rect.x, rect.y, rect.width, rect.height, px - art.pivot.x * scale, py - art.pivot.y * scale, rect.width * scale, rect.height * scale); }
     if (visualAllyX !== null && run.allyX !== null) {
       const direction = run.x >= run.allyX ? 'right' : 'left';
-      youngling(ctx, bank, bank.manifest.actors.rival[direction], x(visualAllyX) + 22, height(visualAllyX), allyWalking, tick, reducedMotion);
-      ctx.fillStyle = '#ccd9b6'; ctx.font = '13px sans-serif'; ctx.fillText(scene.ally ?? '', x(visualAllyX) + 22, height(visualAllyX) - 124);
+      youngling(ctx, bank, bank.manifest.actors.rival[direction], x(visualAllyX) + 22, height(visualAllyX), allyWalking, tick, reducedMotion, gesture, undefined, true);
+      const received = gesture?.kind === 'signal' && gesture.partnerReceived && (reducedMotion || gesture.age >= 20);
+      ctx.fillStyle = '#ccd9b6'; ctx.font = '13px sans-serif';
+      ctx.fillText(`${scene.ally ?? ''}${received ? ' · reçu' : ''}`, x(visualAllyX) + 22, height(visualAllyX) - 124);
     }
-    youngling(ctx, bank, bank.manifest.actors.player[run.facing === 1 ? 'right' : 'left'], x(visualX), height(visualX), walking, tick, reducedMotion,
-      run.carrying ? { kind: scene.mode === 'relay' ? 'rubbing' : scene.prop, secured: run.secured } : undefined);
+    const hand = youngling(ctx, bank, bank.manifest.actors.player[run.facing === 1 ? 'right' : 'left'], x(visualX), height(visualX), walking, tick, reducedMotion, gesture,
+      run.carrying || gesture?.kind === 'deliver' ? { kind: scene.mode === 'relay' ? 'rubbing' : scene.prop, secured: run.secured, carrying: run.carrying } : undefined);
+    if (gesture?.kind === 'signal' && hand) {
+      const target = gesture.partnerReceived && visualAllyX !== null
+        ? { x: x(visualAllyX) + 22, y: height(visualAllyX) - 103 }
+        : { x: x(7), y: height(7) - 47 };
+      const t = reducedMotion ? 1 : Math.min(1, gesture.age / 20);
+      ctx.strokeStyle = '#d9ecc2'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(hand.x, hand.y - 18, 8, -.8, .8); ctx.stroke();
+      if (!reducedMotion && t < 1) {
+        ctx.fillStyle = '#d9ecc2'; ctx.beginPath(); ctx.arc(hand.x + (target.x - hand.x) * t,
+          hand.y - 18 + (target.y - hand.y + 18) * t, 3, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.arc(target.x, target.y, 11, 0, Math.PI * 2); ctx.stroke();
+        if (!gesture.partnerReceived) {
+          ctx.fillStyle = '#edf4d8'; ctx.font = '12px sans-serif'; ctx.fillText('Reçu', target.x, target.y - 17);
+        }
+      }
+    }
   }
   if (scene.mode === 'relay' && run.signalReceived) {
     ctx.strokeStyle = '#ddf7b5'; ctx.lineWidth = 2; ctx.setLineDash([6, 9]); ctx.beginPath(); ctx.moveTo(x(4), height(4) - 45); ctx.lineTo(x(7), height(7) - 45); ctx.stroke(); ctx.setLineDash([]);
@@ -148,6 +175,6 @@ export function drawChildhoodChapterV3(ctx: CanvasRenderingContext2D, identity: 
   ctx.fillStyle = '#07100eea'; ctx.fillRect(18, 18, 924, 61); ctx.textAlign = 'left'; ctx.fillStyle = clan.palette[2]; ctx.font = 'bold 18px sans-serif';
   ctx.fillText(`${run.chapter + 1}/2 · ${scene.title}`, 32, 43, 885); ctx.fillStyle = '#d3ddc5'; ctx.font = '14px sans-serif'; ctx.fillText(scene.place, 32, 66, 885);
   ctx.fillStyle = '#07100eea'; ctx.fillRect(18, 492, 924, 34); ctx.fillStyle = '#d4dfc5'; ctx.font = '14px sans-serif';
-  ctx.fillText(`${scene.weather[run.weather]} · ${run.carrying ? `Charge portée · souffle ${run.stamina}/5` : scene.ally ? `${scene.ally} : appui ${run.allyX}` : 'Guide au retour'}`, 32, 514, 885);
+  ctx.fillText(`${scene.weather[run.weather]} · ${run.carrying ? `${gesture?.kind === 'rest' ? 'Halte avec la charge' : 'Charge portée'} · souffle ${run.stamina}/5` : scene.ally ? `${scene.ally} : appui ${run.allyX}` : 'Guide au retour'}`, 32, 514, 885);
   ctx.restore();
 }

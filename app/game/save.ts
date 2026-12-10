@@ -140,7 +140,8 @@ import { inspectClanShipTrophyHearing } from "./systems/clanShipTrophyHearing";
 import { inspectClanShipReturnEscort, evaluateClanShipReturnEscortCampaign } from "./systems/clanShipReturnEscort";
 import { inspectPlanetArrival } from "./systems/planetArrival";
 import { inspectPlanetArrivalRun } from "./systems/planetArrivalRun";
-import { expeditionTrioReady, inspectExpeditionRoster } from "./systems/planetInsertion";
+import { expeditionTrioReady, expeditionInsertionContinuityV4, inspectExpeditionRoster } from "./systems/planetInsertion";
+import { companionDeathWriteAllowedV4 } from "./systems/companionDeathCampaignV4";
 import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shipInsertionEnergy";
 import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipAppearance";
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
@@ -1997,7 +1998,9 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
        arrival.state?.insertion?.team === 'triad') &&
       !evaluateClanShipAccess(value as unknown as Pick<SaveGame, 'prologue'>).allowed) return { save: null, failure: 'invalid-save' };
   if (arrival.state?.insertion?.team === 'triad' && !expeditionTrioReady(expedition.state,
-      arrival.state.ownerCreatedAt, arrival.state.personalShipId, arrival.state.insertion)) return { save: null, failure: 'invalid-save' };
+      arrival.state.ownerCreatedAt, arrival.state.personalShipId, arrival.state.insertion) &&
+      !expeditionInsertionContinuityV4(expedition.state, arrival.state.ownerCreatedAt,
+        arrival.state.personalShipId, arrival.state.insertion, arrival.state)) return { save: null, failure: 'invalid-save' };
   if (arrival.state) {
     const progress = isRecord(value.missionProgress) ? value.missionProgress[arrival.state.missionId] : null;
     if (!isRecord(progress) || progress.status === "locked" || progress.attempts !== arrival.state.encounterRun ||
@@ -2682,6 +2685,7 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!companionDeathWriteAllowedV4(previous, requested)) return failed("save-conflict", previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
       if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||

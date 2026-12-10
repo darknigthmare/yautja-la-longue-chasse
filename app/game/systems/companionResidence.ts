@@ -33,8 +33,10 @@ import { isCadetSparringMentorV25, cadetSparringMentorV25,
   type CadetSparringMentorIdV25 } from './cadetMentorsV25';
 import { companionWardrobeBaseV21 } from './companionWardrobeV21';
 
-import { companionLoyaltyContractV1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1 } from './companionLoyaltyContractsV1';
+import { companionLoyaltyContractV1, COMPANION_LOYALTY_CAPACITY_V1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1 } from './companionLoyaltyContractsV1';
+import { apprenticeLoyaltyResponseV4 } from './apprenticeFieldLoyaltyV4';
 import type { HuntInsertionOutcome } from './huntInsertion';
+import { validCompanionDeathReceiptV4 } from './companionDeathV4';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS } from './clanShipInterior';
 import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
@@ -503,7 +505,7 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (contacts.filter(contact => contact.stage === 'accepted').length > 1) return invalid;
   const loyalty: LoyaltyArcV1[] = [];
   if (hasLoyalty) {
-    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 33) return invalid;
+    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > COMPANION_LOYALTY_CAPACITY_V1) return invalid;
     for (const arc of raw.loyalty) {
       if (!object(arc) || !exact(arc, ['id', 'chapterIndex', 'status', 'receipts', 'lastChoiceId']) ||
           !isLoyalPilotV1(arc.id) || loyalty.some(existing => existing.id === arc.id) ||
@@ -718,6 +720,7 @@ export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionM
   if (companionReservedForRescue(save, id)) return 'Cet allié est réservé à la sortie de secours. Attends le retour du cotre.';
   const partner = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state?.members.find(entry => entry.id === id);
   if (!partner || partner.assignedShipId !== shipId) return 'Affectation à cette coque requise.';
+  if (partner.availability === 'dead') return 'Ce chasseur est décédé. Son dossier demeure au registre, sans nouveau départ.';
   if (partner.availability === 'missing') return 'Un rapatriement du clan est nécessaire.';
   if (partner.availability === 'recovering') return 'Des soins du clan sont nécessaires.';
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
@@ -764,10 +767,15 @@ export function evaluateCompanionResidenceCampaign(state: CompanionResidenceStat
     if (member.deployment) {
       const progress = save.missionProgress?.[member.deployment.missionId];
       const partner = save.expeditionRoster?.members.find(entry => entry.id === member.id);
+      const arrival = save.planetArrival;
+      const ownCasualtyV4 = partner?.availability === 'dead' && arrival?.status === 'complete' &&
+        arrival.missionId === member.deployment.missionId && arrival.encounterRun === member.deployment.encounterRun &&
+        validCompanionDeathReceiptV4(partner.deathV4, { memberId: member.id, runId: arrival.runId,
+          missionId: member.deployment.missionId, encounterRun: member.deployment.encounterRun });
       if (!companionResidenceDefinition(member.id)?.fieldReady || !progress || progress.status === 'locked' ||
           progress.attempts !== member.deployment.encounterRun || member.assignment?.kind !== 'personal' ||
           member.assignment.shipId !== member.deployment.shipId || partner?.assignedShipId !== member.deployment.shipId ||
-          partner.availability !== 'ready')
+          partner.availability !== 'ready' && !ownCasualtyV4)
         return { allowed: false, reason: 'Le déploiement doit appartenir à la tentative et à la coque réellement engagées.' };
     }
   }
@@ -886,6 +894,7 @@ export function companionAtRefit(context: CompanionResidenceContext): boolean {
 export function companionResidenceAvailability(save: CompanionCampaign, member: CompanionResident): CompanionAvailability {
   const kennelRecord = isResidentHoundIdV147(member.id) ? save.houndsV147?.hounds.find(hound => hound.catalogueId === member.id) : undefined;
   if (kennelRecord?.condition === 'dead') return 'dead';
+  if (inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state?.members.some(entry => entry.id === member.id && entry.availability === 'dead')) return 'dead';
   if (member.relation === 'suspended') return 'suspended';
   // Historical hunters are physically absent after the film's fate, even in
   // legacy saves whose older quarters have not been reconciled yet.
@@ -963,7 +972,7 @@ export function companionCareOfferV28(context: CompanionResidenceContext, id: Co
   if (!fieldMember || !definition?.fieldReady || !companionHasRecruitment(save, id)) return null;
   const roster = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state;
   const entry = roster?.members.find(member => member.id === fieldMember.id);
-  if (!entry || entry.availability === 'ready') return null;
+  if (!entry || entry.availability === 'ready' || entry.availability === 'dead') return null;
   const inspected = inspectCompanionResidence(save.companionResidence, save.createdAt);
   const state = inspected.state ?? createCompanionResidence(save.createdAt);
   const member = state.members.find(candidate => candidate.id === id);
@@ -1205,6 +1214,12 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   }
   if (action.type === 'begin-loyalty' || action.type === 'loyalty-respond') {
     if (!archive) return refuse('Parle avec ton compagnon aux archives pour commencer ou conclure son chapitre.');
+    // V4 apprentices keep the same supervised-learning agreement before a new
+    // chapter or debrief; adding a story cannot restore suspended clan rights.
+    if (isNativeApprenticeV3(action.id)) {
+      const issue = apprenticeDepartureGateV3(save, action.id);
+      if (issue) return refuse(issue);
+    }
     const member = next.members.find(entry => entry.id === action.id);
     if (isHistoricalYoungBloodV1(action.id) && historicalYoungBloodGateV1(save, action.id)?.includes("est parti"))
       return refuse('Sa mission cinématographique a commencé : la loyauté historique ne progresse plus. Les archives restent conservées.');
@@ -1215,7 +1230,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     const existing = completed.find(entry => entry.id === action.id);
     if (action.type === 'begin-loyalty') {
       if (existing) return same('Cet arc personnel a déjà commencé ou son serment est consigné.');
-      if (completed.length >= 33) return refuse('Le registre des trente-trois histoires est déjà rempli.');
+      if (completed.length >= COMPANION_LOYALTY_CAPACITY_V1) return refuse('Chaque histoire personnelle du registre possède déjà son dossier.');
       next.loyalty = [...completed, { id: action.id, chapterIndex: 0, status: 'active',
         receipts: [], lastChoiceId: null }];
       return finish('Première étape personnelle acceptée. Pars en chasse avec ce compagnon physiquement affecté à la triade.');
@@ -1225,16 +1240,17 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     if (!chapter || existing.receipts.at(-1)?.questId !== chapter.questId)
       return refuse('Ce chapitre ne possède pas une preuve de terrain valide.');
     const choice = chapter.choiceOptions.find(entry => entry.id === action.choiceId);
-    if (!choice?.accepted) return refuse('Le compagnon refuse cette conclusion ; écoute sa conviction et étudie les preuves.');
+    const personalResponse = apprenticeLoyaltyResponseV4(action.id, existing.chapterIndex, action.choiceId);
+    if (!choice?.accepted) return refuse(personalResponse ?? 'Le compagnon refuse cette conclusion ; écoute sa conviction et étudie les preuves.');
     existing.chapterIndex += 1;
     existing.lastChoiceId = choice.id;
     existing.status = existing.chapterIndex === LOYALTY_CHAPTERS_COUNT_V1
       ? (choice.ending === 'independent' ? 'independent' : 'pledged') : 'active';
-    return finish(existing.status === 'pledged'
+    return finish(personalResponse ?? (existing.status === 'pledged'
       ? 'Serment de chasse personnel conclu. L’allié conserve son autonomie et son vrai poste.'
       : existing.status === 'independent'
         ? 'L’allié reconnaît ton honneur mais reprend son propre chemin sans service imposé.'
-        : 'Choix personnel consigné. Le prochain chapitre exige une nouvelle chasse avec le compagnon.');
+        : 'Choix personnel consigné. Le prochain chapitre exige une nouvelle chasse avec le compagnon.'));
   }
 
   if (action.type === 'begin-cadet-drill' || action.type === 'begin-cadet-sparring' ||
@@ -1429,6 +1445,8 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     member.assignment?.kind === 'personal' || member.installation?.host.kind === 'personal' || member.refit?.host.kind === 'personal'))
     return refuse('Le réaménagement exige la coque personnelle au quai. Elle est restée au signal de détresse.');
   const availability = companionResidenceAvailability(save, member);
+  if (availability === 'dead' && !isResidentHoundIdV147(id) && action.type !== 'cancel-refit' && action.type !== 'reserve')
+    return refuse(`${definition.name} est décédé. Son identité et ses acquis restent au registre ; aucun soin ou nouvel aménagement ne le ramène.`);
   if (action.type === 'forge-bracer' || action.type === 'set-bracer-worn' || action.type === 'repair-bracer') {
     if (!isOriginalYautjaWardrobeEligibleV21(id) || !definition.fieldReady)
       return refuse('Seul un chasseur Yautja original recruté peut porter ce brassard.');

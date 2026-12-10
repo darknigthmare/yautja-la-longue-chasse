@@ -284,8 +284,10 @@ import { createPlanetArrival, inspectPlanetArrival, completePlanetArrivalHandoff
 import { deriveMenuSceneKeyV1 } from "./systems/menuSceneKeyV1";
 import { inspectPlanetArrivalRun, type PlanetArrivalRun } from "./systems/planetArrivalRun";
 import { DEFAULT_PLAN, assignExpeditionMember, expeditionMember, expeditionMemberIds, expeditionTrioReady, isExpeditionCrewId,
+  getExpeditionDeathsV4, recordExpeditionDeathsV4,
   normalizePlanetInsertionPlan, recruitExpeditionMember, reserveExpeditionMember, samePlanetInsertion, settleExpeditionOutcome, shipSupportsSurfaceInsertion,
   type ExpeditionMemberId, type PlanetInsertionPlan } from "./systems/planetInsertion";
+import { companionDeathResumeAllowedV4 } from "./systems/companionDeathCampaignV4";
 import InsertionPlanPanel from "./InsertionPlanPanel";
 import { SHIP_INSERTION_ENERGY, debitShipInsertionCloak, hasShipInsertionDebit, rechargeShipInsertionEnergy,
   shipInsertionCharge } from "./systems/shipInsertionEnergy";
@@ -573,7 +575,14 @@ const ReserveHuntFieldV1 = React.lazy(() => import("./ReserveHuntFieldV1"));
 const ReserveHuntFieldV2 = React.lazy(() => import("./ReserveHuntFieldV2"));
 const ReserveCaptureExpeditionPanelV2 = React.lazy(() => import("./ReserveCaptureExpeditionPanelV2"));
 const ReserveCaptureExpeditionRunV2 = React.lazy(() => import("./ReserveCaptureExpeditionRunV2"));
-const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
+// Reuse the decoder from the already-loaded native scene. The full Canvas
+// remains lazy; its host never substitutes an unchecked snapshot cast.
+let readCompanionDeathsFromCanvasV4: typeof import("./HuntCanvas")["readCompanionDeathsV4"] | null = null;
+const HuntCanvas = React.lazy(async () => {
+  const scene = await import("./HuntCanvas");
+  readCompanionDeathsFromCanvasV4 = scene.readCompanionDeathsV4;
+  return scene;
+});
 const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
 const ShipHub = React.lazy(() => import("./ShipHub"));
@@ -802,7 +811,7 @@ function huntConfiguration(save: SaveGame, gauntletVariantId: string, elapsed = 
 
 function normalizeHuntConfiguration(
   baseSave: SaveGame,
-  sidecar: Pick<ActiveHuntSaveV1, 'configuration' | 'difficultyId'>,
+  sidecar: Pick<ActiveHuntSaveV1, 'configuration' | 'difficultyId' | 'runId'>,
 ): SaveGame | null {
   const configuration = sidecar.configuration;
   const medical = inspectPlayerProstheticsV1(configuration.prostheticsV1, baseSave.createdAt);
@@ -828,7 +837,8 @@ function normalizeHuntConfiguration(
     (insertion.method === 'ship' && (!isShipId(configuration.insertionShipId) || !shipSupportsSurfaceInsertion(configuration.insertionShipId))) ||
     (insertion.team === 'triad' && (!isShipId(configuration.insertionShipId) ||
       !expeditionCrewMatchesCabins(baseSave) ||
-      !expeditionTrioReady(baseSave.expeditionRoster, baseSave.createdAt, configuration.insertionShipId, insertion))) ||
+      !expeditionTrioReady(baseSave.expeditionRoster, baseSave.createdAt, configuration.insertionShipId, insertion) &&
+      !companionDeathResumeAllowedV4(baseSave, sidecar.runId, configuration.insertionShipId, insertion))) ||
     (insertion.shipCloak ? !hasShipInsertionDebit(baseSave.shipInsertionEnergy, baseSave.createdAt,
       configuration.insertionEnergyRunId, configuration.insertionShipId) : configuration.insertionEnergyRunId !== undefined)
   ) {
@@ -5918,6 +5928,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return sidecar !== null && activeHuntWriteFailureRef.current === null;
   }, [persistActiveHunt]);
 
+  const persistCompanionDeathsV4 = useCallback((payload: HuntPersistencePayload): boolean => {
+    const current = saveRef.current, session = activeHuntSessionRef.current;
+    if (!sessionAliveRef.current || !session || !readCompanionDeathsFromCanvasV4 ||
+        current.createdAt !== session.ownerSaveCreatedAt || missionSettlementRef.current || pendingTerminalRunRef.current) return false;
+    const plan = normalizePlanetInsertionPlan(session.configuration.insertion), shipId = session.configuration.insertionShipId;
+    if (!plan || plan.team !== 'triad' || !isShipId(shipId) ||
+        !companionDeathResumeAllowedV4(current, session.runId, shipId, plan) ||
+        current.planetArrival?.missionId !== session.missionId || current.planetArrival.encounterRun !== session.encounterRun) return false;
+    const receipts = readCompanionDeathsFromCanvasV4(payload, {
+      runId: session.runId, missionId: session.missionId, encounterRun: session.encounterRun, plan,
+    });
+    if (!receipts?.length) return false;
+    const roster = recordExpeditionDeathsV4(current.expeditionRoster, current.createdAt, session.runId, plan, shipId, receipts);
+    if (!roster || !persistSocialProgress({ expeditionRoster: roster })) return false;
+    // The permanent fact is written first. If the checkpoint write fails,
+    // the same frozen candidate is retried and an older checkpoint receives
+    // this campaign's terminal receipts before it can simulate again.
+    return persistActiveHuntCheckpoint(payload);
+  }, [persistActiveHuntCheckpoint, persistSocialProgress]);
+
   const mountArrivalHunt = useCallback((arrival: PlanetArrivalState, run: PlanetArrivalRun): boolean => {
     if (saveRef.current.reserveHuntV1?.active) return false;
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return false;
@@ -7487,6 +7517,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     WEAPONS.find((weapon) => weapon.id === save.loadout.weaponIds[1]) ??
     WEAPONS[0];
   const activeMissionSave = huntRuntimeSave ?? save;
+  const knownCompanionDeathsV4 = useMemo(() => getExpeditionDeathsV4(save.expeditionRoster, save.createdAt),
+    [save.expeditionRoster, save.createdAt]);
   const lineageField = useMemo(() => heritageFieldRouteV152(
     normalizeHeritageV152(save.heritageV152, save.createdAt)?.inheritance ?? null,
   ), [save.createdAt, save.heritageV152]);
@@ -10550,7 +10582,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               activeMissionSave,
               huntResumePayload?.insertionPlan ?? DEFAULT_PLAN,
               huntResumePayload?.insertionShipId ?? selectedShipId,
-              {missionId:selectedMission.id,encounterRun:activeMissionSave.missionProgress[selectedMission.id].attempts},
+              {missionId:selectedMission.id,encounterRun:activeMissionSave.missionProgress[selectedMission.id].attempts,
+                runId:huntResumePayload?.insertionRunId},
             )}
             companionWardrobesV21={activeMissionSave.companionResidence?.wardrobesV21 ?? []}
             companionTrainingV23={activeMissionSave.companionResidence?.trainingV23 ?? []}
@@ -10581,6 +10614,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               huntResumePayload?.retryCheckpoint ?? null
             }
             onPersistHunt={persistActiveHuntCheckpoint}
+            onCompanionDeathsV4={persistCompanionDeathsV4}
+            knownCompanionDeathsV4={knownCompanionDeathsV4}
             onSuspendHunt={suspendActiveHunt}
             onInvalidateHunt={invalidateActiveHuntPersistence}
             hardcore={hardcoreStatusV155(activeMissionSave) === "alive"}
@@ -10651,7 +10686,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               persisted={!saveFailure && !pendingHuntResult} />
             {lastResult.insertionOutcome?.plan.team === 'triad' && <section aria-label="Bilan de la triade" className="source-badge">
               <h2>Retour de la triade</h2>
-              {lastResult.insertionOutcome.members.map(member => <p key={member.id}>{expeditionMember(member.id)?.name} : {lastResult.insertionOutcome?.leftBehind.includes(member.id)
+              {lastResult.insertionOutcome.members.map(member => <p key={member.id}>{expeditionMember(member.id)?.name} : {member.status === 'dead'
+                ? 'décédé dans la lave — dossier et souvenirs conservés'
+                : lastResult.insertionOutcome?.leftBehind.includes(member.id)
                 ? 'resté sur le terrain — rapatriement du clan nécessaire'
                 : lastResult.insertionOutcome?.injured.includes(member.id) ? 'extrait — soins nécessaires' : 'extrait — apte au prochain départ'}</p>)}
             </section>}

@@ -125,7 +125,7 @@ test("HuntCanvas captures bounded snapshots at safe lifecycle boundaries", () =>
   assert.match(huntSource, /game\.elapsed - lastPersistedElapsed >= 15/);
   assert.match(huntSource, /window\.addEventListener\("pagehide", onBlur\)/);
   assert.match(huntSource, /emitPersistence\(suspendHuntRef\.current\)/);
-  const invalidResumeBlock = huntSource.match(/const invalidResume =[\s\S]*?(?=\n    if \(restoredHunt && !invalidResume\))/)?.[0];
+  const invalidResumeBlock = huntSource.match(/let invalidResume =[\s\S]*?(?=\n    if \(restoredHunt && !invalidResume\))/)?.[0];
   assert.ok(invalidResumeBlock);
   assert.match(invalidResumeBlock, /\(resumeSnapshot != null && !restoredHunt\)/);
   assert.match(invalidResumeBlock, /\(resumeRetryCheckpoint != null && !restoredRetry\)/);
@@ -135,6 +135,7 @@ test("HuntCanvas captures bounded snapshots at safe lifecycle boundaries", () =>
   assert.match(invalidResumeBlock, /!restoreHuntInsertion\(saved\.checkpoint\.insertion, game\.insertion\.runId, game\.world\)/);
   assert.match(invalidResumeBlock, /!samePlanetInsertion\(saved\.checkpoint\.insertion\?\.plan, game\.insertion\.plan\)/);
   assert.match(huntSource, /else if \(invalidResume\) \{\s*game\.paused = true;\s*window\.queueMicrotask\(\(\) => resumeFailureRef\.current\?\.\(\)\)/);
+  assert.match(huntSource, /!restoreConfirmedCompanionDeathsV4\(game, companionDeathCallbacksRefV4\.current\.known \?\? \[\], encounterRun\)/);
   assert.match(huntSource, />\s*Suspendre et sauvegarder\s*</);
 });
 

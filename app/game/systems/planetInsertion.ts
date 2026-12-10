@@ -1,6 +1,7 @@
 import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
 import type { HunterAppearance, Loadout, MissionId } from '../types';
 import type { HuntInsertionOutcome } from './huntInsertion';
+import { validCompanionDeathReceiptV4, sameCompanionDeathV4, type CompanionDeathReceiptV4 } from './companionDeathV4';
 import type { ClanShipOperationsState } from './clanShipOperations';
 import type { CompanionResidenceState } from './companionResidence';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
@@ -227,7 +228,9 @@ export const EXPEDITION_ROSTER_VERSION = 2 as const;
 export interface ExpeditionRoster {
   version: typeof EXPEDITION_ROSTER_VERSION;
   ownerCreatedAt: string;
-  members: { id: ExpeditionMemberId; assignedShipId: ShipId | null; availability: 'ready' | 'recovering' | 'missing' }[];
+  members: { id: ExpeditionMemberId; assignedShipId: ShipId | null; availability: 'ready' | 'recovering' | 'missing' | 'dead';
+    /** Additive V4 receipt; absent from all earlier living and missing records. */
+    deathV4?: CompanionDeathReceiptV4 }[];
   /** A repeated completion cannot heal, lose or debit the same hunters twice. */
   settledRunIds: string[];
 }
@@ -247,13 +250,18 @@ export function inspectExpeditionRoster(value: unknown, owner: string): {
       new Set(value.settledRunIds).size !== value.settledRunIds.length) return invalid;
   const members: ExpeditionRoster['members'] = [];
   for (const raw of value.members) {
-    if (!record(raw) || !exact(raw, ['id', 'assignedShipId', 'availability']) || !expeditionMember(raw.id) ||
+    if (record(raw) && record(raw.deathV4) && typeof raw.deathV4.version === 'number' && raw.deathV4.version > 1)
+      return { status: 'future-version', state: null };
+    if (!record(raw) || !exact(raw, ['id', 'assignedShipId', 'availability', ...(Object.hasOwn(raw, 'deathV4') ? ['deathV4'] : [])]) || !expeditionMember(raw.id) ||
         (value.version === 1 && isExpeditionCrewId(raw.id)) ||
         (!isShipId(raw.assignedShipId) && !(value.version === EXPEDITION_ROSTER_VERSION && raw.assignedShipId === null)) ||
-        !['ready', 'recovering', 'missing'].includes(raw.availability as string) ||
+        !['ready', 'recovering', 'missing', 'dead'].includes(raw.availability as string) ||
+        (raw.availability === 'dead') !== Object.hasOwn(raw, 'deathV4') ||
+        Object.hasOwn(raw, 'deathV4') && (value.version !== EXPEDITION_ROSTER_VERSION || !validCompanionDeathReceiptV4(raw.deathV4, { memberId: raw.id as string })) ||
         members.some(member => member.id === raw.id)) return invalid;
     members.push({ id: raw.id as ExpeditionMemberId, assignedShipId: raw.assignedShipId as ShipId | null,
-      availability: raw.availability as ExpeditionRoster['members'][number]['availability'] });
+      availability: raw.availability as ExpeditionRoster['members'][number]['availability'],
+      ...(raw.deathV4 ? { deathV4: { ...raw.deathV4 as CompanionDeathReceiptV4 } } : {}) });
   }
   return { status: 'valid', state: { version: EXPEDITION_ROSTER_VERSION, ownerCreatedAt: owner, members, settledRunIds: [...value.settledRunIds] as string[] } };
 }
@@ -283,6 +291,7 @@ export function assignExpeditionMember(roster: ExpeditionRoster | null | undefin
   if (!owner || !isShipId(shipId) || !expeditionMember(id)) throw new TypeError('Affectation de triade invalide.');
   const current = inspectExpeditionRoster(roster, owner).state;
   if (!current?.members.some(member => member.id === id)) throw new TypeError('Un compagnon recruté est requis avant son affectation.');
+  if (current.members.some(member => member.id === id && member.availability === 'dead')) throw new TypeError('Un décès enregistré ne permet aucune nouvelle affectation.');
   return { ...current, members: current.members.map(member => member.id === id ? { ...member, assignedShipId: shipId } : member) };
 }
 
@@ -302,6 +311,51 @@ export function expeditionTrioReady(roster: ExpeditionRoster | null | undefined,
     entry.assignedShipId === shipId && entry.availability === 'ready'));
 }
 
+export function getExpeditionDeathsV4(roster: unknown, owner: string): CompanionDeathReceiptV4[] {
+  return inspectExpeditionRoster(roster, owner).state?.members.flatMap(member => member.deathV4 ? [{ ...member.deathV4 }] : []) ?? [];
+}
+
+/** Ordinary writes may add an observed death, never remove, replace or heal a
+ * previously committed one. Importing another campaign keeps its own owner. */
+export function expeditionDeathsPreservedV4(previous: unknown, next: unknown, owner: string): boolean {
+  const before = inspectExpeditionRoster(previous, owner), after = inspectExpeditionRoster(next, owner);
+  if (before.status === 'invalid-save' || before.status === 'future-version' || after.status === 'invalid-save' || after.status === 'future-version') return false;
+  return (before.state?.members ?? []).every(member => !member.deathV4 ||
+    after.state?.members.some(row => row.id === member.id && row.availability === 'dead' && row.deathV4 && sameCompanionDeathV4(member.deathV4!, row.deathV4)));
+}
+
+/** An already completed insertion can keep its own casualty. This is never
+ * used as a departure gate: expeditionTrioReady remains strictly living. */
+export function expeditionInsertionContinuityV4(roster: unknown, owner: string, shipId: ShipId,
+  plan: PlanetInsertionPlan, binding: { status: string; runId: string; missionId: string; encounterRun: number }): boolean {
+  const current = inspectExpeditionRoster(roster, owner).state, normalized = normalizePlanetInsertionPlan(plan);
+  if (!current || normalized?.team !== 'triad') return false;
+  return expeditionMemberIds(normalized).every(id => current.members.some(member => member.id === id && member.assignedShipId === shipId &&
+    (member.availability === 'ready' || binding.status === 'complete' && member.availability === 'dead' &&
+      validCompanionDeathReceiptV4(member.deathV4, { memberId: id, runId: binding.runId, missionId: binding.missionId, encounterRun: binding.encounterRun }))));
+}
+
+/** The host supplies receipts from the fully decoded native checkpoint, then
+ * commits this registry before acknowledging the simulation's terminal fact. */
+export function recordExpeditionDeathsV4(roster: unknown, owner: string, runId: string,
+  plan: PlanetInsertionPlan, shipId: ShipId, receipts: readonly CompanionDeathReceiptV4[]): ExpeditionRoster | null {
+  const current = inspectExpeditionRoster(roster, owner).state, normalized = normalizePlanetInsertionPlan(plan);
+  if (!current || normalized?.team !== 'triad' || !Array.isArray(receipts) || receipts.length > 2 ||
+      new Set(receipts.map(row => row.memberId)).size !== receipts.length) return null;
+  const selected = expeditionMemberIds(normalized);
+  if (receipts.some(row => !validCompanionDeathReceiptV4(row, { runId }) || !selected.includes(row.memberId)) ||
+      selected.some(id => !current.members.some(member => member.id === id && member.assignedShipId === shipId &&
+        (member.availability === 'ready' || member.availability === 'dead' && member.deathV4?.runId === runId)))) return null;
+  for (const receipt of receipts) {
+    const member = current.members.find(member => member.id === receipt.memberId)!;
+    if (member.deathV4 && !sameCompanionDeathV4(member.deathV4, receipt)) return null;
+  }
+  return { ...current, members: current.members.map(member => {
+    const receipt = receipts.find(row => row.memberId === member.id);
+    return receipt ? { ...member, availability: 'dead', deathV4: { ...receipt } } : member;
+  }) };
+}
+
 /** Campaign consequences are applied in the same transaction as the mission result. */
 export function settleExpeditionOutcome(roster: ExpeditionRoster | null | undefined, owner: string,
   expectedRunId: string, expectedPlan: PlanetInsertionPlan, shipId: ShipId, outcome: HuntInsertionOutcome | undefined): ExpeditionRoster | null {
@@ -309,10 +363,16 @@ export function settleExpeditionOutcome(roster: ExpeditionRoster | null | undefi
   if (!current || !record(outcome) || outcome.version !== 1 || outcome.runId !== expectedRunId || expectedPlan.team !== 'triad' ||
       !samePlanetInsertion(outcome.plan, expectedPlan) || current.settledRunIds.includes(expectedRunId)) return null;
   const selected = expeditionMemberIds(expectedPlan);
-  if (!expeditionTrioReady(current, owner, shipId, expectedPlan) || !Array.isArray(outcome.members) || outcome.members.length !== 2 ||
+  if (!selected.every(id => current.members.some(member => member.id === id && member.assignedShipId === shipId &&
+      (member.availability === 'ready' || member.availability === 'dead' && member.deathV4?.runId === expectedRunId))) ||
+      !Array.isArray(outcome.members) || outcome.members.length !== 2 ||
       !Array.isArray(outcome.extracted) || !Array.isArray(outcome.leftBehind) || !Array.isArray(outcome.injured)) return null;
   if (outcome.members.some(member => !record(member) || !selected.includes(member.id) ||
-      !['extracted', 'left-behind'].includes(member.status) || !Number.isFinite(member.health) ||
+      !['extracted', 'left-behind', 'dead'].includes(member.status) || !Number.isFinite(member.health) ||
+      (member.status === 'dead') !== Object.hasOwn(member, 'deathV4') ||
+      member.status === 'dead' && (member.health !== 0 || !validCompanionDeathReceiptV4(member.deathV4, { memberId: member.id, runId: expectedRunId }) ||
+        !current.members.some(row => row.id === member.id && row.availability === 'dead' && row.deathV4 && sameCompanionDeathV4(row.deathV4, member.deathV4!))) ||
+      current.members.some(row => row.id === member.id && row.availability === 'dead') && member.status !== 'dead' ||
       member.maxHealth !== EXPEDITION_MEMBER_HEALTH[member.id] ||
       member.health < 0 || member.health > member.maxHealth || (member.status === 'extracted' && member.health === 0 &&
         !expectedRunId.startsWith('boarding-v6:'))) ||
@@ -323,7 +383,7 @@ export function settleExpeditionOutcome(roster: ExpeditionRoster | null | undefi
       !matches(outcome.leftBehind, outcome.members.filter(member => member.status === 'left-behind').map(member => member.id)) ||
       !matches(outcome.injured, outcome.members.filter(member => member.status === 'extracted' && member.health < member.maxHealth).map(member => member.id))) return null;
   return { ...current, settledRunIds: [...current.settledRunIds, expectedRunId].slice(-64), members: current.members.map(member => ({
-    ...member, availability: !selected.includes(member.id) ? member.availability
+    ...member, availability: !selected.includes(member.id) || member.availability === 'dead' ? member.availability
       : outcome.leftBehind.includes(member.id) ? 'missing' : outcome.injured.includes(member.id) ? 'recovering' : 'ready',
   })) };
 }
@@ -333,7 +393,7 @@ export function careForExpeditionMember(roster: ExpeditionRoster | null | undefi
   id: ExpeditionMemberId, clanMarks: number, expectedAvailability: 'recovering' | 'missing'): { roster: ExpeditionRoster; clanMarks: number; cost: number } | null {
   const current = inspectExpeditionRoster(roster, owner).state;
   const member = current?.members.find(entry => entry.id === id);
-  if (!current || !member || member.availability === 'ready' || member.availability !== expectedAvailability || !Number.isSafeInteger(clanMarks)) return null;
+  if (!current || !member || member.availability === 'ready' || member.availability === 'dead' || member.availability !== expectedAvailability || !Number.isSafeInteger(clanMarks)) return null;
   const cost = EXPEDITION_CARE_COST[member.availability];
   if (clanMarks < cost) return null;
   return { cost, clanMarks: clanMarks - cost, roster: { ...current, members: current.members.map(entry => entry.id === id

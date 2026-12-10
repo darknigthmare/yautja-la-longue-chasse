@@ -512,6 +512,8 @@ import {
   evaluateCompanionMeleeV27, hurtHuntCompanion, missingHuntCompanions, restoreHuntInsertion, stepHuntCompanions,
   type HuntCompanion, type HuntInsertionState,
 } from "./systems/huntInsertion";
+import { COMPANION_LAVA_RESCUE_SECONDS_V4, cloneCompanionMortalityV4, createCompanionMortalityV4,
+  retainCompanionDeathsV4, sameCompanionDeathV4, type CompanionDeathReceiptV4 } from "./systems/companionDeathV4";
 import { hunterFarGreaveColorPieceV178, chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { camouflageVisibilityV146, heavyHitPieceV146, missionWearV146, wearFilterV146, type CustomizationV146, type HunterMarkIdV146, type SkinPatternIdV146 } from "./systems/hunterCustomizationV146";
@@ -573,6 +575,9 @@ import type {
 interface NativePredationConfigV3 { runId: string; targetId: NativePredationTargetIdV3; consent: boolean }
 interface NativePredationMarkerV3 extends NativePredationConfigV3 { assault: boolean; killed: boolean; extracted?: boolean }
 interface HuntCanvasProps {
+  /** Confirm the campaign tombstone and this exact native checkpoint together. */
+  onCompanionDeathsV4?(payload: HuntPersistencePayload): boolean;
+  knownCompanionDeathsV4?: readonly CompanionDeathReceiptV4[];
   /** Original adult encounter. The host owns its causal journal and judicial consequences. */
   nativePredationV3?: NativePredationConfigV3;
   onNativePredationStrikeV3?(strike: NativePredationStrikeV3, persistence: NativePredationPersistenceV3): boolean;
@@ -1301,6 +1306,7 @@ interface InputHub {
 }
 
 interface GameState {
+  companionDeathBlockedV4?: boolean;
   badBloodNativeV3?: NativePredationMarkerV3;
   nativePredationBlockedV3?: boolean;
   authoredRuntimeV1?: HuntAuthoredRuntimeV1;
@@ -1503,6 +1509,7 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
 
 interface UiSnapshot {
+  companionDeathBlockedV4?: boolean;
   nativePredationBlockedV3?: boolean;
   nativePredationV3?: NativePredationMarkerV3;
   authoredV1?: {
@@ -1530,7 +1537,7 @@ interface UiSnapshot {
     method: PlanetInsertionPlan['method']; searchRemaining: number;
     team: PlanetInsertionPlan['team']; runId: string; shipId: ShipId | null;
     members: (Pick<HuntCompanion, 'id' | 'health' | 'maxHealth' | 'order' | 'status' | 'x' | 'y' | 'blockedSeconds'> &
-      { distance: number; canAid: boolean; canLeave: boolean; meleeV27: CompanionMeleeReadoutV27 })[];
+      { distance: number; canAid: boolean; canLeave: boolean; lavaRescueSecondsV4: number | null; meleeV27: CompanionMeleeReadoutV27 })[];
   };
   fieldPackV112: {
     carried:import("./systems/harvestInventoryV112").FieldSpecimenV112[];
@@ -3069,11 +3076,12 @@ function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinit
     const member = state.insertion.companions.find(entry => entry.id === strike.memberId)!;
     emitNoise(state, 'melee', .46, 250, { x: member.x + member.width / 2, y: member.y + member.height / 2 }, member.id);
   }
+  checkpointCompanionDeathsV4(state);
 }
 
 type HuntCompanionCommand = HuntTacticalOrderV25 | 'aid' | 'leave';
 function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command: HuntCompanionCommand): boolean {
-  if (!state.insertion || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished' ||
+  if (!state.insertion || state.companionDeathBlockedV4 || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished' ||
       state.trophyExtracting || state.dropShip?.phase === 'boarding' || state.dropShip?.phase === 'departure') return false;
   const member = state.insertion.companions.find(entry => entry.id === id);
   if (!member) return false;
@@ -3083,14 +3091,17 @@ function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command:
   if (state.boardingReturnV13?.phase === "return" && command === "leave") return false;
   const name = expeditionMember(id)!.name;
   if (command === 'aid') {
-    if (!aidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)))) return false;
+    if (!aidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)), state.insertion.mortalityV4)) return false;
     announce(state, `${name} stabilisé : une charge de médicomp utilisée.`, 3);
   } else if (command === 'leave') {
     if (state.phase !== 'extraction' || !state.player.grounded ||
         Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) > 115 ||
         !missingHuntCompanions(state.insertion, state.world).some(entry => entry.id === id)) return false;
     member.status = 'left-behind'; member.velocityX = 0; member.velocityY = 0; member.climbing = false;
-    announce(state, `${name} reste sur place. Son rapatriement devra être organisé au vaisseau.`, 5);
+    const exposure = state.insertion.mortalityV4?.exposures.find(row => row.memberId === id);
+    announce(state, exposure
+      ? `${name} reste dans la lave. Le danger continue jusqu’au départ : ${Math.ceil(COMPANION_LAVA_RESCUE_SECONDS_V4 - exposure.seconds)} s avant un décès définitif.`
+      : `${name} reste sur place. Son rapatriement devra être organisé au vaisseau.`, 5);
   } else {
     if (member.status !== 'active') return false;
     // Extraction is a PHYSICAL return order, only available in the real
@@ -3674,6 +3685,7 @@ function serializeActiveHuntCheckpoint(
 
 /** Active archives cannot claim an evacuation or start hoisting actors toward an absent ship. */
 function insertionCheckpointConsistent(checkpoint: MissionCheckpointPayload, insertion: HuntInsertionState, world: WorldBlueprint): boolean {
+  if (insertion.mortalityV4?.deaths.some(receipt => receipt.atSeconds > checkpoint.elapsed + 1e-8)) return false;
   if (insertion.podRecovery?.destroyedAt !== undefined && insertion.podRecovery.destroyedAt !== null &&
       insertion.podRecovery.destroyedAt > checkpoint.elapsed) return false;
   if (insertion.podRecovery?.alertedIds.some(id => !checkpoint.enemies.some(enemy => enemy.id === id))) return false;
@@ -3689,7 +3701,7 @@ function insertionCheckpointConsistent(checkpoint: MissionCheckpointPayload, ins
       ship.phaseElapsedSeconds > (ship.phase === 'boarding' ? DROP_SHIP_TIMING.boardingSeconds : DROP_SHIP_TIMING.departureSeconds) ||
       ship.totalElapsedSeconds < DROP_SHIP_TIMING.approachSeconds - .01 || ship.totalElapsedSeconds < ship.phaseElapsedSeconds) return false;
   const progress = dropShipVisual(ship, world.extraction.x).boardingProgress;
-  return insertion.companions.every(member => member.status === 'left-behind' || member.status === 'boarding' &&
+  return insertion.companions.every(member => member.status === 'left-behind' || member.status === 'dead' || member.status === 'boarding' &&
     Math.abs(member.x + member.width / 2 - world.extraction.x) <= 130 &&
     Math.abs(member.y + member.height - (world.floorY - progress * 335)) <= 2 &&
     member.velocityX === 0 && member.velocityY === 0 && !member.climbing);
@@ -4089,11 +4101,81 @@ function persistencePayloadFor(state: GameState): HuntPersistencePayload | null 
   };
 }
 
+/** Host-facing reader: the entire native snapshot is decoded before its
+ * terminal facts are allowed into the permanent campaign roster. */
+export function readCompanionDeathsV4(payload: HuntPersistencePayload, expected: {
+  runId: string; missionId: string; encounterRun: number; plan: PlanetInsertionPlan;
+}): CompanionDeathReceiptV4[] | null {
+  const decoded = deserializeActiveHuntCheckpoint(payload.snapshot);
+  const insertion = decoded?.checkpoint.insertion, mortality = insertion?.mortalityV4;
+  const matchesExpedition = (checkpoint: MissionCheckpointPayload) =>
+    checkpoint.huntRites?.missionId === expected.missionId &&
+    checkpoint.huntRites.runId === huntRitesRunIdV77(expected.missionId, expected.encounterRun) &&
+    !!checkpoint.insertion && samePlanetInsertion(checkpoint.insertion.plan, expected.plan) &&
+    (!checkpoint.insertion.mortalityV4 || checkpoint.insertion.mortalityV4.runId === expected.runId &&
+      checkpoint.insertion.mortalityV4.missionId === expected.missionId &&
+      checkpoint.insertion.mortalityV4.encounterRun === expected.encounterRun);
+  if (!decoded || !insertion || !mortality || mortality.runId !== expected.runId || mortality.missionId !== expected.missionId ||
+      mortality.encounterRun !== expected.encounterRun || !matchesExpedition(decoded.checkpoint) ||
+      decoded.checkpoint.elapsed !== payload.elapsed) return null;
+  if (payload.retryCheckpoint !== null) {
+    const retry = deserializeActiveHuntCheckpoint(payload.retryCheckpoint);
+    if (!retry || !matchesExpedition(retry.checkpoint) || retry.checkpoint.elapsed > payload.elapsed ||
+        retry.checkpoint.insertion?.mortalityV4?.deaths.some(receipt =>
+          !mortality.deaths.some(current => sameCompanionDeathV4(current, receipt)))) return null;
+  }
+  return mortality.deaths.map(receipt => ({ ...receipt }));
+}
+
+interface CompanionDeathLifecycleV4 {
+  write: (payload: HuntPersistencePayload) => boolean;
+  confirmed: string;
+  pending: HuntPersistencePayload | null;
+}
+const companionDeathLifecycleV4 = new WeakMap<GameState, CompanionDeathLifecycleV4>();
+
+function attachCompanionDeathLifecycleV4(state: GameState, write: CompanionDeathLifecycleV4['write']): void {
+  companionDeathLifecycleV4.set(state, { write, confirmed: '[]', pending: null });
+}
+
+/** Durable campaign receipts also cover the crash window between the campaign
+ * write and its separate active-hunt sidecar. Unrelated expeditions stay out. */
+function restoreConfirmedCompanionDeathsV4(state: GameState, receipts: readonly CompanionDeathReceiptV4[], encounterRun: number): boolean {
+  const own = receipts.filter(receipt => receipt.runId === state.insertionRunId);
+  if (!own.length) return true;
+  state.insertion.mortalityV4 ??= createCompanionMortalityV4(state.insertionRunId, state.world.missionId, encounterRun);
+  if (!retainCompanionDeathsV4(state.insertion.mortalityV4, state.insertion.companions, own, state.world)) return false;
+  state.elapsed = Math.max(state.elapsed, ...own.map(receipt => receipt.atSeconds));
+  return true;
+}
+
+/** The candidate is captured once, then retained verbatim on a failed or
+ * uncertain write. A death is never announced as durable before the host ACK. */
+function checkpointCompanionDeathsV4(state: GameState, retry = false): boolean {
+  const mortality = state.insertion.mortalityV4, lifecycle = companionDeathLifecycleV4.get(state);
+  if (!mortality || !lifecycle) return true;
+  if (state.companionDeathBlockedV4 && !retry) return false;
+  const key = JSON.stringify(mortality.deaths);
+  if (!lifecycle.pending && key === lifecycle.confirmed) return true;
+  lifecycle.pending ??= persistencePayloadFor(state);
+  let accepted = false;
+  try { accepted = lifecycle.pending !== null && lifecycle.write(lifecycle.pending) === true; } catch { /* Refusal freezes the exact candidate. */ }
+  if (!accepted) {
+    state.companionDeathBlockedV4 = true; state.paused = true;
+    announce(state, 'Le décès attend la confirmation de la sauvegarde. La scène reste figée.', 8, 'tactical');
+    return false;
+  }
+  lifecycle.pending = null; lifecycle.confirmed = key; state.companionDeathBlockedV4 = false;
+  announce(state, 'Décès confirmé dans la lave. Le dossier du compagnon est conservé ; aucun soin ne le ramènera.', 8, 'tactical');
+  return true;
+}
+
 function restoreCheckpoint(
   state: GameState,
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
+  if (state.companionDeathBlockedV4) return state;
   if (!nativePredationCheckpointMatchesV3(state, checkpoint) || state.badBloodNativeV3 && mode === "retry")
     return { ...state, paused: true, message: "Cette rencontre ne peut pas effacer un acte enregistré.", messageTimer: 8 };
   if ((state.reserveCaptureV2 !== undefined) !== (checkpoint.reserveCaptureV2 !== undefined) ||
@@ -4137,6 +4219,13 @@ function restoreCheckpoint(
   if (state.insertion && (!restoredInsertion || !samePlanetInsertion(restoredInsertion.plan, state.insertion.plan) ||
     !insertionCheckpointConsistent(checkpoint, restoredInsertion, restoredWorldV112))) return { ...state, paused: true,
     message: 'La triade ne correspond pas à cette rencontre ; reprise refusée.', messageTimer: 5 };
+  if (restoredInsertion && state.insertion.mortalityV4?.deaths.length) {
+    restoredInsertion.mortalityV4 ??= createCompanionMortalityV4(state.insertion.mortalityV4.runId,
+      state.insertion.mortalityV4.missionId, state.insertion.mortalityV4.encounterRun);
+    if (!retainCompanionDeathsV4(restoredInsertion.mortalityV4, restoredInsertion.companions,
+      state.insertion.mortalityV4.deaths, restoredWorldV112)) return { ...state, paused: true,
+      message: 'Ce point de reprise contredit le décès confirmé d’un compagnon.', messageTimer: 8 };
+  }
   const restoredRites = checkpoint.huntRites===undefined
     ? state.huntRites ? {...state.huntRites,elapsed:checkpoint.elapsed,corpses:[],operation:null,honorDelta:0,awareness:0,fear:0,completedEventIds:[],carryingCorpseId:null,specimensV112:[],stashedSpecimensV112:[]} : undefined
     : restoreRitesRuntimeV77(checkpoint.huntRites, state.huntRites.runId,
@@ -4264,7 +4353,7 @@ function restoreCheckpoint(
     world,
     phase: checkpoint.phase,
     paused: mode === "resume",
-    elapsed: checkpoint.elapsed,
+    elapsed: Math.max(checkpoint.elapsed, ...(restoredInsertion?.mortalityV4?.deaths.map(receipt => receipt.atSeconds) ?? [])),
     // Retry retains knowledge discovered during this hunt; resume trusts only
     // authored ids from its saved checkpoint. Old saves reveal the current room.
     visitedScreenIds: discoverWorldScreen(
@@ -5045,6 +5134,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   };
   return {
     nativePredationBlockedV3: state.nativePredationBlockedV3,
+    companionDeathBlockedV4: state.companionDeathBlockedV4,
     nativePredationV3: state.badBloodNativeV3,
     ...(state.customLevel?.authoredScene ? { authoredV1: {
       missionKey: state.customLevel.authoredScene.missionKey,
@@ -5096,6 +5186,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
         const { reason, cooldownSeconds } = evaluateCompanionMeleeV27(state.insertion, member, companionCombatInputV27);
         return {
           id: member.id, health: member.health, maxHealth: member.maxHealth, order: member.order, status: member.status,
+          lavaRescueSecondsV4: state.insertion.mortalityV4?.exposures.some(row => row.memberId === member.id)
+            ? Math.max(0, COMPANION_LAVA_RESCUE_SECONDS_V4 - state.insertion.mortalityV4.exposures.find(row => row.memberId === member.id)!.seconds) : null,
           x: member.x, y: member.y, blockedSeconds: member.blockedSeconds,
           meleeV27: { reason, cooldownSeconds },
           distance: Math.round(distance({ x: member.x + member.width / 2, y: member.y + member.height / 2 },
@@ -6722,13 +6814,13 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     const definition = expeditionMember(member.id)!;
     const centerX = member.x + member.width / 2;
     context.save();
-    if (member.status === 'downed' || member.status === 'left-behind' && member.health === 0) {
+    if (member.status === 'downed' || member.status === 'dead' || member.status === 'left-behind' && member.health === 0) {
       context.translate(centerX, member.y + member.height - 8);
       context.rotate(-Math.PI / 2);
       context.translate(-centerX, -member.y - member.height);
     }
     drawHunterLayered(context, renderState, visual.loadout, visual.appearance, visual.assets, member.status === 'left-behind' ? .6 : 1,
-      false, undefined, { alive: true }); // A downed companion is still alive and can receive aid.
+      false, undefined, { alive: member.status !== 'dead' }); // Downed remains alive; only a terminal receipt changes this.
     context.restore();
     context.save();
     context.fillStyle = '#07100fd9'; context.fillRect(centerX - 38, member.y - 25, 76, 5);
@@ -6736,6 +6828,11 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     context.fillRect(centerX - 38, member.y - 25, 76 * member.health / member.maxHealth, 5);
     context.font = '700 11px system-ui, sans-serif'; context.textAlign = 'center';
     context.fillText(definition.name, centerX, member.y - 32);
+    const critical = state.insertion.mortalityV4?.exposures.find(row => row.memberId === member.id);
+    if (critical || member.status === 'dead') {
+      context.fillStyle = '#ffb2a1';
+      context.fillText(member.status === 'dead' ? 'DÉCÉDÉ' : `LAVE · STABILISER ${Math.ceil(COMPANION_LAVA_RESCUE_SECONDS_V4 - critical!.seconds)} s`, centerX, member.y - 47);
+    }
     if (member.attackFlash > 0) {
       context.strokeStyle = definition.color; context.lineWidth = 3; context.beginPath();
       context.arc(centerX + member.facing * 38, member.y + 52, 46,
@@ -17442,6 +17539,7 @@ function stepGame(
   trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
   cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
 ): void {
+  if (state.companionDeathBlockedV4) { state.paused = true; input.pressed.clear(); return; }
   if (state.badBloodNativeV3 && (state.nativePredationBlockedV3 || nativePredationRuntimeV3.get(state)?.finished)) {
     state.paused = true; input.pressed.clear(); return;
   }
@@ -17644,6 +17742,7 @@ function stepHuntSimulation(
   }
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
   if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
+  if (state.companionDeathBlockedV4) return;
   if (state.boardingCaptivesV10?.length)
     stepBoardingCaptivesV10(state.boardingCaptivesV10.filter(actor =>
       boardingNativePassengerOnDeckV13(state.boardingReturnV13, "captive", actor.id)),
@@ -18003,6 +18102,7 @@ function createEmptyHunterAssetBank(): AssetBank {
 // ---------------------------------------------------------------------------
 
 export default function HuntCanvas({
+  onCompanionDeathsV4, knownCompanionDeathsV4,
   nativePredationV3, onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3,
   playerRecoverySpeedV1 = 1,
   playerInjuryModeV1 = "standard",
@@ -18090,6 +18190,10 @@ export default function HuntCanvas({
   useEffect(() => { nativePredationCallbacksRefV3.current = { onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3 }; },
     [onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3]);
   const retryNativePredationRefV3 = useRef<() => void>(() => undefined);
+  const companionDeathCallbacksRefV4 = useRef({ write: onCompanionDeathsV4, known: knownCompanionDeathsV4 });
+  useEffect(() => { companionDeathCallbacksRefV4.current = { write: onCompanionDeathsV4, known: knownCompanionDeathsV4 }; },
+    [onCompanionDeathsV4, knownCompanionDeathsV4]);
+  const retryCompanionDeathRefV4 = useRef<() => void>(() => undefined);
   const isAuthoredMemory = frozenCustomLevel?.authoredScene?.extractionMode === 'memory';
   const [frozenReserveCaptureV2] = useState(() => {
     if (!reserveCaptureV2) return undefined;
@@ -18350,6 +18454,7 @@ export default function HuntCanvas({
   }, [onSound]);
 
   const huntDialogOpen = !externallyPaused && (
+    ui.companionDeathBlockedV4 ||
     !!ui.supportExitPromptV2 ||
     (missionOpeningOpen && assetsReady) ||
     (!missionOpeningOpen && ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
@@ -18490,13 +18595,16 @@ export default function HuntCanvas({
       availableClipIds: frozenMimicryClipIdsV275 });
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
+    if (resumeSnapshot == null && companionDeathCallbacksRefV4.current.write && !frozenCustomLevel &&
+        !frozenNativeBoardingV13 && game.insertion.plan.team === 'triad')
+      game.insertion.mortalityV4 = createCompanionMortalityV4(game.insertionRunId, mission.id, encounterRun);
     const insertionRetryCheckpointV2 = captureCheckpoint(game, "retry");
     const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel);
     const restoredRetry = deserializeActiveHuntCheckpoint(
       resumeRetryCheckpoint,
       frozenCustomLevel,
     );
-    const invalidResume =
+    let invalidResume =
       (resumeSnapshot != null && !restoredHunt) ||
       (resumeRetryCheckpoint != null && !restoredRetry) ||
       [restoredHunt, restoredRetry].some(saved => saved && (
@@ -18509,6 +18617,8 @@ export default function HuntCanvas({
         !huntSupportCheckpointMatchesV2(game, saved.checkpoint) ||
         !fieldSupplyCheckpointMatchesV3(game, saved.checkpoint) ||
         !houndTrackingCheckpointMatchesV4(game, saved.checkpoint) ||
+        saved.checkpoint.insertion?.mortalityV4 && (saved.checkpoint.insertion.mortalityV4.runId !== game.insertionRunId ||
+          saved.checkpoint.insertion.mortalityV4.missionId !== mission.id || saved.checkpoint.insertion.mortalityV4.encounterRun !== encounterRun) ||
         !restoreHuntInsertion(saved.checkpoint.insertion, game.insertion.runId, game.world) ||
         !samePlanetInsertion(saved.checkpoint.insertion?.plan, game.insertion.plan))) ||
       (restoredHunt && !restoreRitesRuntimeV77(restoredHunt.checkpoint.huntRites,game.huntRites.runId,mission.id,
@@ -18528,6 +18638,15 @@ export default function HuntCanvas({
       game.paused = true;
       window.queueMicrotask(() => resumeFailureRef.current?.());
     }
+    if (!invalidResume && !restoreConfirmedCompanionDeathsV4(game, companionDeathCallbacksRefV4.current.known ?? [], encounterRun)) {
+      invalidResume = true; game.paused = true;
+      window.queueMicrotask(() => resumeFailureRef.current?.());
+    }
+    if (game.insertion.mortalityV4 && !invalidResume) attachCompanionDeathLifecycleV4(game,
+      payload => companionDeathCallbacksRefV4.current.write?.(payload) === true);
+    retryCompanionDeathRefV4.current = () => {
+      checkpointCompanionDeathsV4(game, true); inputRef.current.pressed.clear(); setUi(snapshot(game, mission));
+    };
     mimicryProgramActionRefV275.current = value => {
       if (!game.paused || game.phase === "dead" || game.phase === "finished") return;
       const program = normalizeMimicryProgramV275(value, game.mimicryAvailableClipIdsV275);
@@ -19227,6 +19346,7 @@ export default function HuntCanvas({
     });
 
     const restart = () => {
+      if (game.companionDeathBlockedV4) return;
       if (game.badBloodNativeV3) return;
       if (frozenReserveCaptureV2) return;
       // V155: a Hardcore death is final; the retry and relay are never offered.
@@ -19241,6 +19361,7 @@ export default function HuntCanvas({
       const visitedBeforeRetry = game.visitedScreenIds;
       const explorationBeforeRetry = game.exploration;
       const anatomicalTraumaBeforeRetryV1 = game.playerAnatomicalTraumaV1;
+      const mortalityBeforeRetryV4 = game.insertion.mortalityV4 ? cloneCompanionMortalityV4(game.insertion.mortalityV4) : undefined;
       game = game.lastCheckpoint
         ? restoreCheckpoint(game, game.lastCheckpoint)
         : makeGameState(
@@ -19277,6 +19398,15 @@ export default function HuntCanvas({
       game.nativeBoardingV13 = frozenNativeBoardingV13;
       attachNativeBoardingPersistenceV13();
       nativeDecisionNotifiedV13 = false;
+      if (mortalityBeforeRetryV4) {
+        game.insertion.mortalityV4 ??= createCompanionMortalityV4(mortalityBeforeRetryV4.runId,
+          mortalityBeforeRetryV4.missionId, mortalityBeforeRetryV4.encounterRun);
+        if (!retainCompanionDeathsV4(game.insertion.mortalityV4, game.insertion.companions, mortalityBeforeRetryV4.deaths, game.world)) {
+          game.paused = true; game.companionDeathBlockedV4 = true;
+        }
+        game.elapsed = Math.max(game.elapsed, ...mortalityBeforeRetryV4.deaths.map(receipt => receipt.atSeconds));
+        attachCompanionDeathLifecycleV4(game, payload => companionDeathCallbacksRefV4.current.write?.(payload) === true);
+      }
       if (!retryFromCheckpoint && frozenHound) {
         attachHoundV147(game, frozenHound);
         if (game.houndFieldV147 && houndBeforeRetry) {
@@ -19403,6 +19533,7 @@ export default function HuntCanvas({
     const emitPersistence = (
       handler: ((payload: HuntPersistencePayload) => void | boolean) | undefined,
     ) => {
+      if (game.companionDeathBlockedV4) return;
       if (game.badBloodNativeV3) {
         if (!game.nativePredationBlockedV3 && !nativePredationRuntimeV3.get(game)?.finished)
           checkpointNativePredationV3(game);
@@ -19442,6 +19573,7 @@ export default function HuntCanvas({
       emitPersistence(persistHuntRef.current);
     }
     togglePauseRef.current = () => {
+      if (game.companionDeathBlockedV4) return;
       if (game.nativePredationBlockedV3 || nativePredationRuntimeV3.get(game)?.finished) return;
       if (game.phase === "dead" || game.phase === "finished" || game.boardingCheckpointBlockedV13 || game.supportExitPromptV2 ||
           game.boardingReturnV13?.phase === "decision") return;
@@ -19466,12 +19598,14 @@ export default function HuntCanvas({
       emitPersistence(persistHuntRef.current);
     };
     reportFailureRef.current = () => {
+      if (game.companionDeathBlockedV4) return;
       if (game.badBloodNativeV3) { finishNativePredationV3(game, "failed"); return; }
       if (game.failureReported) return;
       game.failureReported = true;
       finishRef.current(resultFor(game, mission, difficulty, "failed"));
     };
     requestAbortRef.current = () => {
+      if (game.companionDeathBlockedV4) return;
       if (game.badBloodNativeV3) { finishNativePredationV3(game, game.player.health <= 0 ? "failed" : "abandoned"); setUi(snapshot(game, mission)); return; }
       // V155: abandoning cannot turn a Hardcore death into an interrupted hunt.
       if (hardcoreHunt && game.phase === "dead") return;
@@ -19492,6 +19626,7 @@ export default function HuntCanvas({
       );
     };
     requestRetreatRefV1.current = () => {
+      if (game.companionDeathBlockedV4) return;
       if (game.badBloodNativeV3) return;
       if (!game.paused || openingActive || game.supportExitPromptV2 || game.phase === "dead" || game.phase === "finished") return;
       if (game.customLevel?.authoredScene?.extractionMode === 'memory') {
@@ -20162,9 +20297,9 @@ export default function HuntCanvas({
           loyaltyMasteryDamage: frozenLoyaltyMasteryV26.get(member.id),
           pledged: frozenLoyaltyPledges.has(member.id),
         });
-        const unavailable = !assetsReady || missionOpeningOpen || ui.phase === 'dead' || ui.phase === 'finished' ||
+        const unavailable = !assetsReady || missionOpeningOpen || ui.companionDeathBlockedV4 || ui.phase === 'dead' || ui.phase === 'finished' ||
           ui.dropShipPhase === 'boarding' || ui.dropShipPhase === 'departure';
-        const stateLabel = member.status === 'downed' ? 'À stabiliser' : member.status === 'boarding' ? 'Embarque' :
+        const stateLabel = member.status === 'dead' ? 'Décédé · lave' : member.status === 'downed' ? 'À stabiliser' : member.status === 'boarding' ? 'Embarque' :
           member.status === 'extracted' ? 'Évacué' : member.status === 'left-behind' ? 'Laissé sur place' :
           member.blockedSeconds > 1 ? 'Passage bloqué' :
           member.order === 'hold' ? 'Tient la position' :
@@ -20176,6 +20311,9 @@ export default function HuntCanvas({
           data-hunt-companion-order={member.order} style={{ borderLeft: `3px solid ${definition.color}`, paddingLeft: 10 }}>
           <strong style={{ color: definition.color }}>{definition.name}</strong>{' · '}{stateLabel}{' · '}
           {Math.ceil(member.health)}/{member.maxHealth}{' · '}{member.distance <= 125 ? 'à portée' : member.distance < 350 ? 'près de toi' : 'éloigné'}
+          {member.lavaRescueSecondsV4 !== null && <p role="alert" data-companion-lava-rescue-v4={member.id}
+            style={{ color: '#ffb2a1', margin: '6px 0' }}>État critique dans la lave · {Math.ceil(member.lavaRescueSecondsV4)} s pour stabiliser.
+            Rejoins-le avec un médicomp. Douze secondes continues à terre dans la lave entraînent un décès définitif.</p>}
           <p data-hunt-companion-close-kit-v27={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
             Mêlée : {companionCloseCombatLabelV27(closeKitV27)}
             {' '}· portée {closeKitV27.reach}.
@@ -20211,7 +20349,7 @@ export default function HuntCanvas({
                 onClick={()=>dispatchCompanionCommand(member.id,order)}>
                 {HUNT_TACTICAL_LABELS_V25[order]}
               </button>)}
-            {member.health < member.maxHealth && member.status !== 'left-behind' && <button type="button" style={styles.secondaryButton}
+            {member.health < member.maxHealth && member.status !== 'left-behind' && member.status !== 'dead' && <button type="button" style={styles.secondaryButton}
               disabled={unavailable || !member.canAid} onClick={() => dispatchCompanionCommand(member.id, 'aid')}
               aria-label={`Stabiliser ${definition.name} : une charge de médicomp`}>Stabiliser · 1 médicomp</button>}
             {member.canLeave && <button type="button" style={styles.ghostButton} disabled={unavailable}
@@ -20223,8 +20361,11 @@ export default function HuntCanvas({
             Il rejoint la balise, puis attend l’embarquement pour être évacué.
           </p>}
           {member.status === 'downed' && <p style={{ margin: '6px 0', fontSize: 12 }}>Rejoins-le sur un appui dégagé et utilise une charge pour le remettre en mouvement.</p>}
+          {member.status === 'dead' && <p style={{ margin: '6px 0', fontSize: 12 }}>Le décès reste inscrit dans son dossier. Aucun soin, rapatriement ou nouveau départ ne le ramène.</p>}
           {member.blockedSeconds > 1 && member.status === 'active' && <p style={{ margin: '6px 0', fontSize: 12 }}>Il attend devant l’obstacle. Reviens vers un passage praticable pour le guider.</p>}
-          {member.canLeave && <p style={{ margin: '6px 0', fontSize: 12 }}>Partir sans lui le laisse indisponible. Un rapatriement devra être organisé au vaisseau.</p>}
+          {member.canLeave && <p style={{ margin: '6px 0', fontSize: 12 }}>{member.lavaRescueSecondsV4 !== null
+            ? 'Le laisser sur place ne stoppe pas la lave. Le compte à rebours continue tant que la chasse se déroule ; un décès empêche tout rapatriement.'
+            : 'Partir sans lui le laisse indisponible. Un rapatriement devra être organisé au vaisseau.'}</p>}
         </div>;
       })}
     </div>
@@ -20383,9 +20524,10 @@ export default function HuntCanvas({
       </section>}
 
       {!isAuthoredMemory && (ui.insertion.members.length > 0 || ui.insertion.method === 'ship' || ui.podRecovery) && <details className={presentationStyles.fieldLoadV112}
-        open={ui.phase === 'extraction' || ui.podRecovery?.phase === 'countdown' ? true : undefined}>
+        open={ui.phase === 'extraction' || ui.podRecovery?.phase === 'countdown' || ui.insertion.members.some(member => member.lavaRescueSecondsV4 !== null) ? true : undefined}>
         <summary>{ui.insertion.method === 'ship' ? 'Vaisseau posé' : 'Capsules au sol'}{' · '}
           {ui.insertion.members.length > 0 ? 'Triade · ordres et état' : 'Chasseur seul'}
+          {ui.insertion.members.some(member => member.lavaRescueSecondsV4 !== null) ? ' · COMPAGNON EN DANGER DANS LA LAVE' : ''}
           {ui.insertion.searchRemaining > 0 ? ` · Point d’insertion recherché ${Math.ceil(ui.insertion.searchRemaining)} s` : ''}</summary>
         {!huntDialogOpen && companionOrders()}
         {ui.podRecovery && <div data-hunt-pod-panel>
@@ -20644,6 +20786,17 @@ export default function HuntCanvas({
           </HuntViewportDialogV79>
         ) : null}
 
+        {ui.companionDeathBlockedV4 && <HuntViewportDialogV79>
+          <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
+            <div role="dialog" aria-modal="true" aria-labelledby="companion-death-save-title-v4" ref={huntDialogRef} tabIndex={-1} style={styles.modal}>
+              <h2 id="companion-death-save-title-v4">Retour de sauvegarde attendu</h2>
+              <p>Un compagnon a succombé à son exposition à la lave. La scène reste figée pendant l’enregistrement de ce fait et du point de reprise exact.</p>
+              <button type="button" data-companion-death-retry-v4 style={styles.primaryButton}
+                onClick={() => retryCompanionDeathRefV4.current()}>Réessayer cet enregistrement</button>
+              <button type="button" style={styles.secondaryButton} onClick={() => window.location.reload()}>Relire la sauvegarde confirmée</button>
+            </div>
+          </div>
+        </HuntViewportDialogV79>}
         {ui.nativePredationBlockedV3 && <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
             <div role="dialog" aria-modal="true" aria-labelledby="native-predation-save-title" ref={huntDialogRef} tabIndex={-1} style={styles.modal}>
@@ -20655,7 +20808,7 @@ export default function HuntCanvas({
             </div>
           </div>
         </HuntViewportDialogV79>}
-        {!ui.nativePredationBlockedV3 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
+        {!ui.companionDeathBlockedV4 && !ui.nativePredationBlockedV3 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
             <div

@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- native quarter assets preserve their original ratio */
 import { memo, useId, useMemo, useState } from 'react';
 import type { SaveGame } from './types';
+import { MISSION_BY_ID } from './data';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import CadetSparringArenaV24 from './CadetSparringArenaV24';
@@ -378,6 +379,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     companionResidenceAvailability(controlled.save, member) === 'ready';
   const availability = member ? companionResidenceAvailability(save, member) : definition.source === 'triad'
     ? save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.availability ?? 'missing' : 'ready';
+  const deathV4 = save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.deathV4;
   const atBracerArmory=ready && availability==='ready' && member?.relation==='active' &&
     !!member.installation && !member.deployment && !member.refit && !reservedForTraining &&
     stationId === (site==='personal'?'wall-armory':'armurerie') &&
@@ -392,11 +394,15 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const art = artKey && artKey in COMPANION_QUARTER_ART ? COMPANION_QUARTER_ART[artKey as keyof typeof COMPANION_QUARTER_ART] : null;
   const deployment = member?.deployment;
   const hasPost = !!(member?.assignment || historicClan || oldTriad?.assignedShipId);
-  const statusGlyph = deployment ? 'on-mission' : availability === 'ready' ? (hasPost ? 'active' : 'reserve') : null;
+  const statusGlyph = deployment && availability !== 'dead' ? 'on-mission' : availability === 'ready' ? (hasPost ? 'active' : 'reserve') : null;
   const ships = [...new Set(ownedShipIds)].filter(shipId => companionBerthCapacity({ kind: 'personal', shipId }, state) > 0);
   const target: CompanionHost = destination === 'clan' ? { kind: 'clan', shipId: 'avp-predator-mothership' } : { kind: 'personal', shipId: destination.slice(9) as ShipId };
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
-    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{statusGlyph && <CompanionGlyph id={statusGlyph} />}{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
+    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{statusGlyph && <CompanionGlyph id={statusGlyph} />}{deployment && availability !== 'dead' ? 'En mission' : availabilityLabel[availability]}</span></header>
+    {deathV4 && <p className={styles.requirement} data-companion-memorial-v4={definition.id}>
+      Décès confirmé après une exposition prolongée à la lave. Son identité, sa tenue et ses acquis demeurent dans ce dossier.
+      Aucun soin ni rapatriement ne permet son retour ; son emplacement peut être libéré après clôture de la sortie.
+    </p>}
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
     {reservedForTraining && <p className={styles.requirement} data-companion-training-reservation-v25={definition.id}>
       Ce chasseur participe à une séance au cercle. Termine ou annule la séance avant de modifier sa tenue ou son brassard.
@@ -632,7 +638,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       {loyalty && loyaltyChapter && <>
         <p data-loyalty-chapter={loyaltyChapter.questId}>
           Chapitre {loyaltyChapter.chapter} / 6 · {loyaltyChapter.title}.
-          Chasse de terrain : {loyaltyChapter.missionId} · score minimum {loyaltyChapter.requiredScore} · {loyaltyChapter.requiredScans} scans.
+          Chasse de terrain : {MISSION_BY_ID[loyaltyChapter.missionId].title} · score minimum {loyaltyChapter.requiredScore} · {loyaltyChapter.requiredScans} scans de groupe.
           La présence réelle de {definition.name} dans les deux partenaires est obligatoire.
         </p>
         <p>{loyaltyChapter.fieldChallenge}</p>
@@ -642,6 +648,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         {loyalty.status === 'awaiting-debrief' && <>
           <p>Preuve enregistrée : {loyalty.receipts.at(-1)?.completedAt.slice(0,10)} · {loyalty.receipts.at(-1)?.score} points.
             {loyaltyChapter.objective}</p>
+          {loyaltyChapter.chapter === 6 && <p>Votre décision conclut ces six retours. Le serment maintient son accord de chasse ; une route indépendante conserve toute son histoire, mais ferme ses départs dans ta triade.</p>}
           {loyaltyChapter.choiceOptions.map(choice=><button type="button" key={choice.id} disabled={!canDebrief}
             data-companion-loyalty-choice={loyaltyChapter.questId+':'+choice.id}
             onClick={()=>act({type:'loyalty-respond',id:loyaltyContract.id,choiceId:choice.id})}>{choice.label}</button>)}
@@ -752,20 +759,20 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {refit ? <div className={styles.refit}>
       <strong>{refit.stage === 'funded' ? 'Fournitures réservées' : 'Réaménagement programmé'}</strong><p>{companionHostLabel(refit.host)} · {refit.stage === 'funded' ? refit.reservedMarks : definition.installationCost} marques{refit.stage === 'funded' ? ' en réserve' : ' à réserver'}</p>
       <p>L’affectation précédente reste active jusqu’à la confirmation des travaux.</p>
-      <div className={styles.actions}><button type="button" disabled={!ready || !atDock || !!deployment || availability === 'missing' || availability === 'suspended'}
+      <div className={styles.actions}><button type="button" disabled={!ready || !atDock || !!deployment || availability === 'missing' || availability === 'suspended' || availability === 'dead'}
         data-companion-action={`${refit.stage === 'funded' ? 'complete-refit' : 'fund-refit'}:${definition.id}`}
         onClick={() => act({ type: refit.stage === 'funded' ? 'complete-refit' : 'fund-refit', id: definition.id })}>{refit.stage === 'funded' ? 'Confirmer les travaux' : 'Réserver les fournitures'}</button>
         <button type="button" disabled={!ready} data-companion-action={`cancel-refit:${definition.id}`} onClick={() => act({ type: 'cancel-refit', id: definition.id })}>Annuler{refit.reservedMarks ? ' et rembourser' : ''}</button></div>
     </div> : <>
-      <label className={styles.destination} htmlFor={selectId}><span><CompanionGlyph id="assign" />Préparer une affectation</span><select id={selectId} value={destination} disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing'} onChange={event => setDestination(event.target.value)}>
+      <label className={styles.destination} htmlFor={selectId}><span><CompanionGlyph id="assign" />Préparer une affectation</span><select id={selectId} value={destination} disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing' || availability === 'dead'} onChange={event => setDestination(event.target.value)}>
         {ships.map(shipId => <option key={shipId} value={`personal:${shipId}`}>{shipForId(shipId).name} · personnel</option>)}
         <option value="clan" disabled={!save.clanShipOperations?.mandateAccepted}>Clan Ship · vaisseau du clan</option>
       </select></label>
-      <button type="button" disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing'} data-companion-action={`plan-refit:${definition.id}`}
+      <button type="button" disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing' || availability === 'dead'} data-companion-action={`plan-refit:${definition.id}`}
         onClick={() => act({ type: 'plan-refit', id: definition.id, host: target })}>Programmer le quartier · {definition.installationCost} marques</button>
       <div className={styles.actions}>
-        {(member?.assignment || historicClan || oldTriad?.assignedShipId) && <button type="button" disabled={!ready || !atDock || !!deployment} onClick={() => act({ type: 'reserve', id: definition.id })}><CompanionGlyph id="reserve" />Placer en réserve</button>}
-        {(member?.assignment || historicClan || member?.relation === 'suspended') && <button type="button" disabled={!ready || !atDock || !!deployment}
+        {(member?.assignment || historicClan || oldTriad?.assignedShipId) && <button type="button" disabled={!ready || !atDock || !!deployment} onClick={() => act({ type: 'reserve', id: definition.id })}><CompanionGlyph id="reserve" />{availability === 'dead' ? 'Libérer le quartier · conserver le dossier' : 'Placer en réserve'}</button>}
+        {availability !== 'dead' && (member?.assignment || historicClan || member?.relation === 'suspended') && <button type="button" disabled={!ready || !atDock || !!deployment}
           onClick={() => act({ type: member?.relation === 'suspended' ? 'resume' : 'suspend', id: definition.id })}>{member?.relation === 'suspended' ? 'Reprendre l’accord' : 'Suspendre l’affectation'}</button>}
       </div>
     </>}

@@ -41,6 +41,19 @@ export function restartGameForTest(game, mission, save, frozenHound) {
   const hardcoreHunt = false, loadout = save.loadout, inventory = save.inventory;
   const difficulty = 'hunter', appearance = save.appearance, reducedGore = false, screenShake = false;
   const ecologyRunSeed = 44;
+  // Supply the current callback's frozen owners explicitly. This scenario is
+  // a normal solo hunt without a boarding, capture, trauma or supply lease;
+  // browser audio is outside this CPU fixture. The callback and every hound
+  // state/retry assertion below remain the production implementation.
+  const frozenReserveCaptureV2 = undefined, frozenPreyContinuityV1 = undefined;
+  const frozenBoardingCaptivesV10 = undefined, frozenPlayerRecoverySpeedV1 = 1;
+  const frozenSupportSortieV2 = undefined, frozenFieldSupplyFlightV3 = undefined;
+  const frozenPlayerInjuryModeV1 = 'standard', frozenPlayerTraumaEnabledV1 = false;
+  const frozenNativeBoardingV13 = false, frozenMimicryClipIdsV275 = [], frozenMimicryProfileV276 = null;
+  const stopMimicryPreviewV277 = () => undefined, makeMimicryAudioV275 = () => ({ dispose() {} });
+  let mimicryAudioV275 = makeMimicryAudioV275(), nativeDecisionNotifiedV13 = false;
+  const attachNativeBoardingPersistenceV13 = () => undefined;
+  const companionDeathCallbacksRefV4 = { current: { write: () => true } };
   ${restartStatements}
   return game;
 }

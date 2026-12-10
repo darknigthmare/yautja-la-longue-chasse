@@ -1,4 +1,4 @@
-name: Life paths V3 — native apprentices, clan chapters and predation
+name: Life paths V4 — childhood, apprentice loyalty and permanent losses
 on:
   push:
     branches: [main]
@@ -6,6 +6,12 @@ on:
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/BadBloodNativeHuntV3*'
       - 'app/game/childhoodChapterRenderingV3.ts'
+      - 'app/game/nurseryRendering.ts'
+      - 'app/game/nurserySceneArtV4.ts'
+      - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/InsertionPlanPanel.tsx'
+      - 'app/game/systems/childhoodGestureV4.ts'
+      - 'app/game/systems/huntInsertion.ts'
       - 'app/game/systems/badBloodNativeV3.ts'
       - 'app/game/systems/childhoodChaptersV3.ts'
       - 'app/game/systems/hardcoreV155.ts'
@@ -34,9 +40,30 @@ on:
       - 'public/game/assets/life-paths-v3/**'
       - 'public/game/childhood/v2/**'
       - 'public/game/childhood/v3/**'
+      - 'public/game/prologue/v47/**'
+      - 'public/game/prologue/v72/**'
+      - 'public/game/training/v214/**'
+      - 'public/game/homeworld/v72/civilian-roles-atlas.png'
+      - 'public/game/homeworld/v72/civic-specialists-spaced-atlas.png'
+      - 'art-source/v214/training/motion/png.mjs'
+      - 'app/game/nurseryArtManifest.ts'
+      - 'app/game/youthArtManifest.ts'
+      - 'app/game/trainingActorArtV214.ts'
+      - 'app/game/trainingArchetypesV214.ts'
+      - 'app/game/data/trainingHandAnchorsV214.json'
+      - 'app/game/spriteContact.ts'
+      - 'app/game/systems/homeworldIdentityV72.ts'
+      - 'app/game/data/homeworldIdentityArtV72.json'
+      - 'tests/birth-origins-v1.test.mjs'
+      - 'tests/training-prologue-v214.test.mjs'
       - 'tests/*life*'
       - 'tests/*native*v3*'
       - 'tests/childhood-chapters-v3.test.mjs'
+      - 'tests/childhood-presentation-v4.test.mjs'
+      - 'tests/apprentice-loyalty-v4.test.mjs'
+      - 'tests/companion-death*-v4.test.mjs'
+      - 'tests/companion-loyalty-mastery-bridge-v26.test.mjs'
+      - 'tests/hunt-hound-runtime-v147.test.mjs'
       - 'tests/birth-clans-v2.test.mjs'
       - 'tests/apprentice-mentorship-v2.test.mjs'
       - 'tests/bad-blood-predation-v2.test.mjs'
@@ -47,6 +74,8 @@ on:
       - 'tests/hunter-social-standing-v1.test.mjs'
       - 'tests/helpers/**'
       - 'scripts/verify-life-paths-v3-assets.mjs'
+      - 'scripts/qa-childhood-chapters-v4.mjs'
+      - 'scripts/qa-apprentice-loyalty-v4.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/life-paths-v3.yml'
@@ -55,6 +84,12 @@ on:
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/BadBloodNativeHuntV3*'
       - 'app/game/childhoodChapterRenderingV3.ts'
+      - 'app/game/nurseryRendering.ts'
+      - 'app/game/nurserySceneArtV4.ts'
+      - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/InsertionPlanPanel.tsx'
+      - 'app/game/systems/childhoodGestureV4.ts'
+      - 'app/game/systems/huntInsertion.ts'
       - 'app/game/systems/badBloodNativeV3.ts'
       - 'app/game/systems/childhoodChaptersV3.ts'
       - 'app/game/systems/hardcoreV155.ts'
@@ -83,9 +118,30 @@ on:
       - 'public/game/assets/life-paths-v3/**'
       - 'public/game/childhood/v2/**'
       - 'public/game/childhood/v3/**'
+      - 'public/game/prologue/v47/**'
+      - 'public/game/prologue/v72/**'
+      - 'public/game/training/v214/**'
+      - 'public/game/homeworld/v72/civilian-roles-atlas.png'
+      - 'public/game/homeworld/v72/civic-specialists-spaced-atlas.png'
+      - 'art-source/v214/training/motion/png.mjs'
+      - 'app/game/nurseryArtManifest.ts'
+      - 'app/game/youthArtManifest.ts'
+      - 'app/game/trainingActorArtV214.ts'
+      - 'app/game/trainingArchetypesV214.ts'
+      - 'app/game/data/trainingHandAnchorsV214.json'
+      - 'app/game/spriteContact.ts'
+      - 'app/game/systems/homeworldIdentityV72.ts'
+      - 'app/game/data/homeworldIdentityArtV72.json'
+      - 'tests/birth-origins-v1.test.mjs'
+      - 'tests/training-prologue-v214.test.mjs'
       - 'tests/*life*'
       - 'tests/*native*v3*'
       - 'tests/childhood-chapters-v3.test.mjs'
+      - 'tests/childhood-presentation-v4.test.mjs'
+      - 'tests/apprentice-loyalty-v4.test.mjs'
+      - 'tests/companion-death*-v4.test.mjs'
+      - 'tests/companion-loyalty-mastery-bridge-v26.test.mjs'
+      - 'tests/hunt-hound-runtime-v147.test.mjs'
       - 'tests/birth-clans-v2.test.mjs'
       - 'tests/apprentice-mentorship-v2.test.mjs'
       - 'tests/bad-blood-predation-v2.test.mjs'
@@ -96,6 +152,8 @@ on:
       - 'tests/hunter-social-standing-v1.test.mjs'
       - 'tests/helpers/**'
       - 'scripts/verify-life-paths-v3-assets.mjs'
+      - 'scripts/qa-childhood-chapters-v4.mjs'
+      - 'scripts/qa-apprentice-loyalty-v4.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/life-paths-v3.yml'
@@ -112,7 +170,7 @@ jobs:
   qualification:
     name: Native bodies, save transactions and chapter assets
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Checkout the source graph and only the required runtime assets
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -153,6 +211,21 @@ jobs:
             /public/game/assets/life-paths-v2/apprentices/
             /public/game/childhood/v2/
             /public/game/childhood/v3/
+            /public/game/prologue/v47/*.png
+            /public/game/prologue/v72/*.png
+            /public/game/training/v214/classic-balanced/nursery-*.png
+            /public/game/training/v214/classic-balanced/youth-*.png
+            /public/game/training/v214/feral-balanced/nursery-*.png
+            /public/game/training/v214/feral-balanced/youth-*.png
+            /public/game/training/v214/super-balanced/nursery-*.png
+            /public/game/training/v214/super-balanced/youth-*.png
+            /public/game/training/v214/young-lean/nursery-*.png
+            /public/game/training/v214/young-lean/youth-*.png
+            /public/game/training/v214/super-colossal/nursery-*.png
+            /public/game/training/v214/super-colossal/youth-*.png
+            /public/game/homeworld/v72/civilian-roles-atlas.png
+            /public/game/homeworld/v72/civic-specialists-spaced-atlas.png
+            /art-source/v214/training/motion/png.mjs
       - name: Use Node 24 as declared by package.json
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -183,8 +256,38 @@ jobs:
           node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 \
             tests/hunt-opening-v78.test.mjs tests/game-client-active-hunt.test.mjs \
             tests/life-activities-v2.test.mjs tests/companion-residence.test.mjs \
-            tests/planet-insertion.test.mjs \
+            tests/planet-insertion.test.mjs tests/companion-loyalty-mastery-bridge-v26.test.mjs tests/hunt-hound-runtime-v147.test.mjs \
+            tests/birth-origins-v1.test.mjs tests/birth-clans-v2.test.mjs \
+            tests/nursery-presentation-v47.test.mjs tests/nursery-victory-composition-v71.test.mjs \
+            tests/nursery-continuity-v72.test.mjs tests/training-prologue-v214.test.mjs \
             2>&1 | tee outputs/life-paths-v3/regressions.log
+      - name: Run V4 loyalty, gestures and native death transactions
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          mkdir -p outputs/life-paths-v4
+          for suite in childhood-presentation-v4 apprentice-loyalty-v4 companion-death-v4 companion-death-campaign-v4; do
+            node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v4/${suite}.log"
+          done
+      - name: Install Chromium from the locked Playwright version
+        id: chromium
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 10
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Play the twelve childhood sorties in Chromium
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          CHILDHOOD_QA_OUTPUT: outputs/life-paths-v4/childhood
+        run: node scripts/qa-childhood-chapters-v4.mjs
+      - name: Exercise the apprentice loyalty dossier in Chromium
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          APPRENTICE_LOYALTY_QA_OUTPUT: outputs/life-paths-v4/loyalty
+        run: node scripts/qa-apprentice-loyalty-v4.mjs
       - name: Verify and fully decode the six original clan grounds
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
@@ -194,7 +297,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: life-paths-v3-qualification
-          path: outputs/life-paths-v3/
+          name: life-paths-v4-qualification
+          path: |
+            outputs/life-paths-v3/
+            outputs/life-paths-v4/
           retention-days: 14
           if-no-files-found: warn
