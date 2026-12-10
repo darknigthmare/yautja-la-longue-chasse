@@ -3079,6 +3079,17 @@
     "tests/apprentice-twenty-v7.test.mjs",
     "tests/browser/apprentice-guidance-v7.fixture.tsx",
     "tests/helpers/apprentice-guidance-browser-v7.mjs",
-    "tests/helpers/apprentice-twenty-v7.mjs"
+    "tests/helpers/apprentice-twenty-v7.mjs",
+    "scripts/qa-life-memory-v8.mjs",
+    "tests/chronology-arrivals-v8.test.mjs",
+    "tests/chronology-campaign-v8.test.mjs",
+    "tests/life-path-memory-v8.test.mjs",
+    "tests/helpers/chronology-campaign-v8.mjs",
+    "tests/helpers/life-memory-v8-fixtures.mjs",
+    "tests/browser/life-memory-v8.fixture.tsx",
+    "tests/space-routes-v159.test.mjs",
+    "tests/space-route-return-sys02.test.mjs",
+    "tests/galactic-chronology-v1.test.mjs",
+    "tests/temporal-departure-warning-v1.test.mjs"
   ]
 }

@@ -1,0 +1,79 @@
+TAP version 13
+# Subtest: all twenty actual preparations remain proposals, without an invented personal return
+ok 1 - all twenty actual preparations remain proposals, without an invented personal return
+  ---
+  duration_ms: 2285.692112
+  type: 'test'
+  ...
+# Subtest: the native personal return keeps Unblooded until the actual archive recognition
+ok 2 - the native personal return keeps Unblooded until the actual archive recognition
+  ---
+  duration_ms: 679.913331
+  type: 'test'
+  ...
+# Subtest: the living dossier and final memorial report the same personal proof and witness
+ok 3 - the living dossier and final memorial report the same personal proof and witness
+  ---
+  duration_ms: 50.237383
+  type: 'test'
+  ...
+# Subtest: current injury, disappearance or suspended agreement never removes the past rite
+ok 4 - current injury, disappearance or suspended agreement never removes the past rite
+  ---
+  duration_ms: 21.173582
+  type: 'test'
+  ...
+# Subtest: a later native lava casualty stays dead beside its earned rite after export and import
+not ok 5 - a later native lava casualty stays dead beside its earned rite after export and import
+  ---
+  duration_ms: 9.131934
+  type: 'test'
+  location: '/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/life-path-memory-v8.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Le retour ne correspond pas au registre des compagnons.
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/life-path-memory-v8.test.mjs:121:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: old cadet histories and old saves keep their earlier teaching without a fabricated V5 rite
+ok 6 - old cadet histories and old saves keep their earlier teaching without a fabricated V5 rite
+  ---
+  duration_ms: 822.159584
+  type: 'test'
+  ...
+# Subtest: unreadable, foreign and future registers explain missing facts without a false live status
+ok 7 - unreadable, foreign and future registers explain missing facts without a false live status
+  ---
+  duration_ms: 42.939874
+  type: 'test'
+  ...
+# Subtest: inspection neither advances the world nor aliases a proof into the save
+ok 8 - inspection neither advances the world nor aliases a proof into the save
+  ---
+  duration_ms: 17.321202
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6596.816389

@@ -1,13 +1,9 @@
 import type { SaveGame } from '../types';
-import { MISSION_BY_ID } from '../data';
 import { getLifePathViewV1, inspectLifePathsV1 } from './lifePathsV1';
 import { hardcoreStatusV155, normalizeHardcoreV155 } from './hardcoreV155';
 import { blackGodStatusV162, normalizeBlackGodV162 } from './blackGodV162';
 import { HERITAGE_BONUS_HONOR_V152, heritageMaskLabelV152, heritageWeaponLabelV152,
   isFutureHeritageV152, normalizeHeritageV152, type HeritageTestamentV152 } from './heritageV152';
-import { inspectApprenticeMentorshipV2 } from './apprenticeMentorshipV2';
-import { companionResidenceAvailability, inspectCompanionResidence } from './companionResidence';
-import { expeditionMember } from './planetInsertion';
 
 /** A read-only view of the existing owners of death, retirement and inheritance.
  * It is never a write capability, a second testament or an inferred death.
@@ -96,31 +92,10 @@ export function successionSourceGateV6(save: SaveGame): SuccessionSourceGateV6 {
  * is copied to the heir. The testament retains its original sealing snapshot. */
 export function successionReadoutV6(save: SaveGame): SuccessionReadoutV6 {
   const gate = successionSourceGateV6(save), life = getLifePathViewV1(save);
-  const mentorship = inspectApprenticeMentorshipV2(save.apprenticeMentorshipV2, save.createdAt);
-  const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
-  const memoryWarning = mentorship.status === 'future-version' || residence.status === 'future-version'
-    ? 'Un registre de compagnons provient d’une version plus récente ; ses personnes ne sont pas interprétées.'
-    : mentorship.status === 'invalid-save' || residence.status === 'invalid-save'
-      ? 'Un registre de compagnons est illisible ; les faits qui en dépendent restent à vérifier.' : null;
-  const apprentices: SuccessionApprenticeMemoryV6[] = life.apprentices.map(pupil => {
-    const record = mentorship.state?.records.find(row => row.id === pupil.id), trial = record?.trialV5;
-    const member = residence.state?.members.find(row => row.id === pupil.id);
-    const availability = member ? ({ ready: 'Disponible au dernier relevé', recovering: 'Soins au dernier relevé',
-      missing: 'Disparu au dernier relevé', suspended: 'Accord suspendu au dernier relevé', dead: 'Mort consignée' } as const)[companionResidenceAvailability(save, member)] : null;
-    const stage = trial?.status === 'blooded' ? 'Blooded · reconnaissance personnelle confirmée'
-      : trial?.status === 'awaiting-ceremony' ? 'Épreuve revenue · reconnaissance encore à accomplir'
-        : trial?.status === 'prepared' ? 'Épreuve proposée · aucun retour personnel validé' : pupil.stage;
-    const proof = trial?.receipt ? { mission: MISSION_BY_ID[trial.receipt.native.intent.missionId].title,
-      returnedAt: trial.receipt.completedAt,
-      witness: expeditionMember(trial.receipt.native.intent.witnessId)?.name ?? 'Témoin enregistré',
-      ceremony: trial.ceremony?.kind ?? null } : null;
-    return { id: pupil.id, name: pupil.name, stage, trust: pupil.trust,
-      ...(pupil.priorCourse ? { priorCourse: pupil.priorCourse } : {}), personalRite: trial?.status ?? 'none', proof, availability };
-  });
   return { ...gate, ownerCreatedAt: save.createdAt, hunterName: save.profile.hunterName.trim() || 'Chasseur sans nom',
     rank: life.identity.rank, origin: life.identity.origin, birthClan: life.identity.birthClan,
     historicalRoles: [...new Set(life.identity.roles.map(role => role.startsWith('Enforcer') ? 'Enforcer'
       : role.startsWith('Fédération') ? 'Chef de fédération' : role.startsWith('Mentor') ? 'Mentor' : role))],
-    apprentices, memoryWarning, maskLabel: heritageMaskLabelV152(gate.testament?.maskId ?? null),
+    apprentices: life.apprentices, memoryWarning: life.memoryWarning, maskLabel: heritageMaskLabelV152(gate.testament?.maskId ?? null),
     weaponLabel: heritageWeaponLabelV152(gate.testament?.weaponId ?? null), bonusHonor: HERITAGE_BONUS_HONOR_V152 };
 }

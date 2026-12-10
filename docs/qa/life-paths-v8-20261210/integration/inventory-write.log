@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Sparse runtime reader requires the exact current HEAD
++ actual - expected
+
++ 'f102ded1fb6d12bf8876bc1e2f7ac9c40b0af78a'
+- 'c807c8a64dd3016e3e596387ca2c6bc56ce880c9'
+
+    at withSparseGitRuntimeV6 (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/lib/runtime-sparse-git-v6.mjs:139:10)
+    at async file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:132:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'f102ded1fb6d12bf8876bc1e2f7ac9c40b0af78a',
+  expected: 'c807c8a64dd3016e3e596387ca2c6bc56ce880c9',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

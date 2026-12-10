@@ -32,7 +32,7 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
       Les seuils voyages/années sont des paramètres proposés pour la campagne, pas des dates de la bible validées.
       Les voyages Warp historiques sont des branches séparées et ne font pas reculer cette année.</p>
     <p data-chronology-completed-trips={t.completedVoyageSequence}>
-      {t.completedVoyageSequence} arrivée(s) identifiées dans le journal.
+      L’époque déjà vécue est conservée. Seule une nouvelle arrivée confirmée peut faire avancer cette chronologie.
       {t.nextYear!==null?" Prochain cycle : "+t.nextYear+" dans "+t.nextVoyages+" arrivée(s) validée(s).":
         "Dernier cycle de l'échelle actuellement disponible."}
     </p>
@@ -50,7 +50,7 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
         {" "}{entry.arrivalsRemaining===0
           ?"Échéance déjà atteinte : départ en attente de réconciliation."
           : entry.arrivalsRemaining===1
-            ?"Dernier voyage possible : le prochain départ interstellaire déclenchera sa sortie."
+            ?"Dernier voyage possible : la prochaine arrivée interstellaire confirmée déclenchera sa sortie."
             : entry.arrivalsRemaining+" arrivées spatiales restent avant le seuil."}
         <div style={{fontSize:12,opacity:.9,marginTop:4}}>
           {entry.state==="contact"?"Contact personnel en cours. ":

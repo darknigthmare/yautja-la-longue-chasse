@@ -180,6 +180,7 @@ import { settleQueenDescentActionV1, type QueenDescentActionResultV1 } from './s
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { confirmedMainlineYearV1 } from './systems/galacticChronologyV1';
+import { nextArrivalSequenceV8 } from './systems/chronologyArrivalClockV8';
 import { historicalDepartureOnArrivalV1 } from './systems/historicalDepartureV1';
 import { galacticYearAfterArrivalsV1, temporalDepartureWarningV1, temporalDeparturePreflightBlockV1,
   temporalHistoricalSaveIntegrityV1, temporalConsentForTripV1, temporalConsentMatchesV1, temporalWarningFingerprintV1,
@@ -3996,10 +3997,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return refused("Le relais interrompt ce départ. Reprends son contrôle avant d’engager la route.");
     let preparedArrivalReview:TemporalConsentV1|undefined;
     if(journeyStart&&newTrip) {
-      // Warn at MISSION LAUNCH, not after the last leg. The predicted year
-      // comes from the NEXT completed trip ID; intermediate legs do not
-      // themselves advance the mainline.
-      const futureYear=galacticYearAfterArrivalsV1(result.state.tripSequence);
+      // Warn at launch using the next confirmed arrival. Cancelled or
+      // returning departures keep their trip IDs without ageing the crew.
+      const nextArrival=nextArrivalSequenceV8(result.state,current.createdAt);
+      if(nextArrival===null)return refused("Le calendrier des arrivées n'est pas lisible. Aucun départ n'a été enregistré.");
+      const futureYear=galacticYearAfterArrivalsV1(nextArrival);
       const integrity=temporalHistoricalSaveIntegrityV1(current,futureYear);
       if(integrity)return refused(integrity);
       const warning=temporalDepartureWarningV1(current,futureYear);

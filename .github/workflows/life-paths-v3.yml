@@ -1,4 +1,4 @@
-name: Life paths V7 — twenty apprentices, field guidance and succession
+name: Life paths V8 — real arrivals, apprentice memory and succession
 on:
   push:
     branches: [main]
@@ -96,6 +96,18 @@ on:
       - 'scripts/qa-apprentice-trial-v5.mjs'
       - 'scripts/qa-apprentice-rig-fit-v6.mjs'
       - 'scripts/qa-apprentice-guidance-v7.mjs'
+      - 'app/game/GalacticChronologyPanelV1.tsx'
+      - 'app/game/systems/galacticChronologyV1.ts'
+      - 'app/game/systems/chronologyArrivalClockV8.ts'
+      - 'app/game/systems/spaceRoutesV159.ts'
+      - 'scripts/qa-life-memory-v8.mjs'
+      - 'tests/chronology-arrivals-v8.test.mjs'
+      - 'tests/chronology-campaign-v8.test.mjs'
+      - 'tests/life-path-memory-v8.test.mjs'
+      - 'tests/browser/life-memory-v8.fixture.tsx'
+      - 'tests/space-routes-v159.test.mjs'
+      - 'tests/galactic-chronology-v1.test.mjs'
+      - 'tests/temporal-departure-warning-v1.test.mjs'
       - 'tests/apprentice-guidance-v7.test.mjs'
       - 'tests/apprentice-twenty-v7.test.mjs'
       - 'tests/browser/apprentice-guidance-v7.fixture.tsx'
@@ -208,6 +220,18 @@ on:
       - 'scripts/qa-apprentice-trial-v5.mjs'
       - 'scripts/qa-apprentice-rig-fit-v6.mjs'
       - 'scripts/qa-apprentice-guidance-v7.mjs'
+      - 'app/game/GalacticChronologyPanelV1.tsx'
+      - 'app/game/systems/galacticChronologyV1.ts'
+      - 'app/game/systems/chronologyArrivalClockV8.ts'
+      - 'app/game/systems/spaceRoutesV159.ts'
+      - 'scripts/qa-life-memory-v8.mjs'
+      - 'tests/chronology-arrivals-v8.test.mjs'
+      - 'tests/chronology-campaign-v8.test.mjs'
+      - 'tests/life-path-memory-v8.test.mjs'
+      - 'tests/browser/life-memory-v8.fixture.tsx'
+      - 'tests/space-routes-v159.test.mjs'
+      - 'tests/galactic-chronology-v1.test.mjs'
+      - 'tests/temporal-departure-warning-v1.test.mjs'
       - 'tests/apprentice-guidance-v7.test.mjs'
       - 'tests/apprentice-twenty-v7.test.mjs'
       - 'tests/browser/apprentice-guidance-v7.fixture.tsx'
@@ -586,6 +610,16 @@ jobs:
         run: |
           mkdir -p outputs/life-paths-v7/apprentice-twenty
           node --test --test-reporter=tap --test-concurrency=1 tests/apprentice-twenty-v7.test.mjs tests/apprentice-guidance-v7.test.mjs 2>&1 | tee outputs/life-paths-v7/apprentice-twenty/tests.log
+      - name: Verify completed-arrival calendar, durable warnings and apprentice memory
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          mkdir -p outputs/life-paths-v8
+          for suite in chronology-arrivals-v8 chronology-campaign-v8 life-path-memory-v8 galactic-chronology-v1 space-routes-v159 temporal-departure-warning-v1; do
+            node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v8/${suite}.log"
+          done
       - name: Install Chromium from the locked Playwright version
         id: chromium
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -644,6 +678,13 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=1536
           APPRENTICE_GUIDANCE_QA_OUTPUT: outputs/life-paths-v7/hud
         run: node scripts/qa-apprentice-guidance-v7.mjs
+      - name: Inspect the native life dossier and memorial on desktop and touch
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+          LIFE_MEMORY_QA_OUTPUT: outputs/life-paths-v8/browser
+        run: node scripts/qa-life-memory-v8.mjs
       - name: Verify and fully decode the six original clan grounds
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
@@ -653,12 +694,13 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: life-paths-v7-qualification
+          name: life-paths-v8-qualification
           path: |
             outputs/life-paths-v3/
             outputs/life-paths-v4/
             outputs/life-paths-v5/
             outputs/life-paths-v6/
             outputs/life-paths-v7/
+            outputs/life-paths-v8/
           retention-days: 14
           if-no-files-found: warn

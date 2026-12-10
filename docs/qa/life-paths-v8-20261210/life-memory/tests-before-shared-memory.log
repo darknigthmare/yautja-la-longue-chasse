@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: all twenty actual preparations remain proposals, without an invented personal return
+ok 1 - all twenty actual preparations remain proposals, without an invented personal return
+  ---
+  duration_ms: 4633.316545
+  type: 'test'
+  ...
+# Subtest: the native personal return keeps Unblooded until the actual archive recognition
+ok 2 - the native personal return keeps Unblooded until the actual archive recognition
+  ---
+  duration_ms: 734.982358
+  type: 'test'
+  ...
+# Subtest: the living dossier and final memorial report the same personal proof and witness
+ok 3 - the living dossier and final memorial report the same personal proof and witness
+  ---
+  duration_ms: 48.555966
+  type: 'test'
+  ...
+# Subtest: current injury, disappearance or suspended agreement never removes the past rite
+ok 4 - current injury, disappearance or suspended agreement never removes the past rite
+  ---
+  duration_ms: 22.671993
+  type: 'test'
+  ...
+# Subtest: a later native lava casualty stays dead beside its earned rite after export and import
+ok 5 - a later native lava casualty stays dead beside its earned rite after export and import
+  ---
+  duration_ms: 36.492509
+  type: 'test'
+  ...
+# Subtest: old cadet histories and old saves keep their earlier teaching without a fabricated V5 rite
+ok 6 - old cadet histories and old saves keep their earlier teaching without a fabricated V5 rite
+  ---
+  duration_ms: 1106.875431
+  type: 'test'
+  ...
+# Subtest: unreadable, foreign and future registers explain missing facts without a false live status
+ok 7 - unreadable, foreign and future registers explain missing facts without a false live status
+  ---
+  duration_ms: 42.307452
+  type: 'test'
+  ...
+# Subtest: inspection neither advances the world nor aliases a proof into the save
+ok 8 - inspection neither advances the world nor aliases a proof into the save
+  ---
+  duration_ms: 17.316159
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8578.045625

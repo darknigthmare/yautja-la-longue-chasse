@@ -1,0 +1,7 @@
+{
+  "command": "node --max-old-space-size=2600 --expose-gc scripts/check-life-paths-v5-types.mjs --scope=v8",
+  "exitCode": 137,
+  "observed": "Process killed after reporting 11 targets and 3050 source files, before the first semantic result. Not a passing check.",
+  "hostMemAvailableKiBObservedAfterwards": 1524356,
+  "nextAction": "Single isolated retry with 1200 MiB heap to trigger collection earlier; no target or compiler rule is removed."
+}

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: source : 36 incidents V6, 10 bases, STATE5-17 à 20, empreinte du classeur
+ok 1 - source : 36 incidents V6, 10 bases, STATE5-17 à 20, empreinte du classeur
+  ---
+  duration_ms: 2.445671
+  type: 'test'
+  ...
+# Subtest: routes typées : chaque incident dans un seul type, réseau sur les systèmes existants
+ok 2 - routes typées : chaque incident dans un seul type, réseau sur les systèmes existants
+  ---
+  duration_ms: 0.28028
+  type: 'test'
+  ...
+# Subtest: refus sans vaisseau possédé (STATE5-17) et vaisseau amarré
+ok 3 - refus sans vaisseau possédé (STATE5-17) et vaisseau amarré
+  ---
+  duration_ms: 4.543682
+  type: 'test'
+  ...
+# Subtest: incident déterministe par identifiant de voyage, sans hasard caché
+ok 4 - incident déterministe par identifiant de voyage, sans hasard caché
+  ---
+  duration_ms: 1.317022
+  type: 'test'
+  ...
+# Subtest: boucle complète : incident bloquant, conséquence appliquée une seule fois, arrivée (STATE5-18/19)
+ok 5 - boucle complète : incident bloquant, conséquence appliquée une seule fois, arrivée (STATE5-18/19)
+  ---
+  duration_ms: 2.937167
+  type: 'test'
+  ...
+# Subtest: reprise de sauvegarde en plein voyage, incident en attente
+ok 6 - reprise de sauvegarde en plein voyage, incident en attente
+  ---
+  duration_ms: 23.435823
+  type: 'test'
+  ...
+# Subtest: ancienne sauvegarde intacte, version future et propriétaire étranger refusés
+ok 7 - ancienne sauvegarde intacte, version future et propriétaire étranger refusés
+  ---
+  duration_ms: 8.994905
+  type: 'test'
+  ...
+# Subtest: itinéraire multi-système minimal sur le réseau V159, hors incidents
+ok 8 - itinéraire multi-système minimal sur le réseau V159, hors incidents
+  ---
+  duration_ms: 6.268114
+  type: 'test'
+  ...
+# Subtest: accord W3-S18 : poste confirmé, décision explicite, passage borné et arrivée durable
+ok 9 - accord W3-S18 : poste confirmé, décision explicite, passage borné et arrivée durable
+  ---
+  duration_ms: 194.654692
+  type: 'test'
+  ...
+# Subtest: rendu SSR du poste de route et intégration à la carte
+ok 10 - rendu SSR du poste de route et intégration à la carte
+  ---
+  duration_ms: 596.196373
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8086.437841

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "initialChecks": 97,
+  "finalChecks": 111,
+  "finalStatus": "passed",
+  "captures": 16,
+  "captureBytesUnchangedBetweenPasses": true,
+  "visuallyReviewed": [
+    "mobile-deceased-dossier.png",
+    "desktop-returned-memorial.png"
+  ],
+  "reviewNotes": "Blooded remains visible with the later recorded death; an unrecognized return retains its witness and care state. Text is readable in the two inspected crops. Automated bounds now cover both dossier and memorial; 320px page errors are observed.",
+  "initialScopeCorrections": [
+    "The first text-bounds check measured only the dossier pupil.",
+    "The first 320px page did not observe pageerror."
+  ],
+  "allFinalChecksPassed": true
+}

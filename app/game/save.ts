@@ -106,6 +106,7 @@ import { normalizeReserveCaptureExpeditionV2, reserveCaptureExpeditionSaveValidV
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159, spacePersonalShipV159 } from "./systems/spaceRoutesV159";
+import { chronologyArrivalClockSuccessorV8 } from "./systems/chronologyArrivalClockV8";
 import {activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF} from "./systems/spaceRescuePresenceR1EF";
 import {spaceRescueContactBlockedV1} from "./systems/spaceTravelBoardingV1";
 import { spaceRescueClanVisitSuccessorR1E } from "./systems/spaceRescueContinuityR1E";
@@ -2697,6 +2698,8 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!chronologyArrivalClockSuccessorV8(previous.spaceRoutesV159, requested.spaceRoutesV159, previous.createdAt))
+        return failed("save-conflict", previous);
       if (!companionDeathWriteAllowedV4(previous, requested)) return failed("save-conflict", previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
