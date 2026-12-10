@@ -1,0 +1,279 @@
+{
+  "schema": "yautja.remote-ci-blocker.v1",
+  "sourceCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "workflow": "Current asset raccords - equipment and physical supports",
+  "workflowFile": ".github/workflows/assets-raccords-20261120.yml",
+  "runId": 48536763953,
+  "jobId": 149118040918,
+  "jobName": "Official current runtime candidate and required inventory check",
+  "source": "GitHub Actions job log retrieved by GitHub connector",
+  "status": "failure",
+  "failure": "Current sound.ts changed legitimately in V280, but the materializer still required the preceding exact source blob. Candidate and verify jobs failed before generation; no artifact was produced.",
+  "expectedOldSoundBlob": "44df195efb746332cb29c919deca7f434cfc0f14",
+  "actualSoundBlob": "88393c48a18ab5cc166896aae724a5d981c51562",
+  "artifactCount": 0,
+  "logExcerpt": "2026-12-10T12:10:35.7935132Z   NEXT_TELEMETRY_DISABLED: 1\n2026-12-10T12:10:35.7935501Z   ASSET_RACCORDS_SOURCE_COMMIT: 1b909364ba462a39eeb57b0a055b7cfd1f632f11\n2026-12-10T12:10:35.7936112Z   RUNTIME_CANDIDATE_ONLY: false\n2026-12-10T12:10:35.7936385Z ##[endgroup]\n2026-12-10T12:10:50.2811622Z node:internal/modules/run_main:123\n2026-12-10T12:10:50.2812385Z     triggerUncaughtException(\n2026-12-10T12:10:50.2812707Z     ^\n2026-12-10T12:10:50.2812800Z \n2026-12-10T12:10:50.2813225Z AssertionError [ERR_ASSERTION]: Final source must preserve the declared current audio producer: app/game/sound.ts\n2026-12-10T12:10:50.2813670Z + actual - expected\n2026-12-10T12:10:50.2813826Z \n2026-12-10T12:10:50.2814120Z + '88393c48a18ab5cc166896aae724a5d981c51562'\n2026-12-10T12:10:50.2814456Z - '44df195efb746332cb29c919deca7f434cfc0f14'\n2026-12-10T12:10:50.2814697Z \n2026-12-10T12:10:50.2815075Z     at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/materialize-bible-runtime-20261203.mjs:183:10 {\n2026-12-10T12:10:50.2815651Z   generatedMessage: false,\n2026-12-10T12:10:50.2815906Z   code: 'ERR_ASSERTION',\n2026-12-10T12:10:50.2816219Z   actual: '88393c48a18ab5cc166896aae724a5d981c51562',\n2026-12-10T12:10:50.2816597Z   expected: '44df195efb746332cb29c919deca7f434cfc0f14',\n2026-12-10T12:10:50.2816924Z   operator: 'strictEqual',\n2026-12-10T12:10:50.2817174Z   diff: 'simple'\n2026-12-10T12:10:50.2817395Z }\n2026-12-10T12:10:50.2817481Z \n2026-12-10T12:10:50.2817617Z Node.js v22.23.5\n2026-12-10T12:10:50.2884557Z ##[error]Process completed with exit code 1.\n2026-12-10T12:10:50.2995648Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n2026-12-10T12:10:50.2996021Z with:\n2026-12-10T12:10:50.2996351Z   name: asset-raccords-runtime-1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "correctiveScope": "V281 adds an exact provenance transition that retains every historical receipt and reproduces all 81 slots and 41 audio recordings with the current source, without inventory admission.",
+  "jobs": [
+    {
+      "id": 149118040334,
+      "name": "Equipment continuity, physical support bindings and native browser evidence",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48536763953,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the exact source head",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Materialize exact official current inputs",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Install the unchanged dependency lock without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Prepare exact GameClient resources without claiming a browser pass",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Prepare only the physical support images resolved by current production exports",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Fingerprint the current source before qualification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Generate Next types and check the whole application",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Strict lint of changed presentation, registry, test and QA sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Execute current parent rendering, real selectors and adjacent regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Materialize exact DLC inputs and every declared native PIT pack",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Build the actual Next production application",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Smoke the compiled Next HTTP server and required resources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Play the real GameClient equipment continuity journeys",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17
+        },
+        {
+          "name": "Render actual rigid support plans and record flexible binding metadata separately",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18
+        },
+        {
+          "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19
+        },
+        {
+          "name": "Fingerprint final source and reject tracked changes from verification",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20
+        },
+        {
+          "name": "Preserve raw receipts, dated historical regression failures and original captures",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 21
+        },
+        {
+          "name": "Post Node 22",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 41
+        },
+        {
+          "name": "Post Checkout the exact source head",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43
+        }
+      ]
+    },
+    {
+      "id": 149118040918,
+      "name": "Official current runtime candidate and required inventory check",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48536763953,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the exact source head and bounded current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Materialize exact official paths and preserve historical public bytes",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Install the unchanged dependency lock without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Check bounded candidate receipts and input scope before production",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Check merged optics, voices, carcass transport and physical signatures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Hydrate the exact current V19 pairs and original batch before the official snapshot",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Generate the candidate only through the official V113 program",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Reproduce the candidate and fingerprint the exact current source",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "State the generation-only qualification boundary",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Preserve the official bytes, generator receipt and materialization pins",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 12
+        },
+        {
+          "name": "Require the committed current inventory to match the official generator",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Post Node 22",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25
+        },
+        {
+          "name": "Post Checkout the exact source head and bounded current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ]
+}

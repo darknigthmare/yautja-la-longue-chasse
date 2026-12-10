@@ -248,6 +248,9 @@ try {
   assert.equal(await devices.getByRole("button", { name: /^Récupérer/ }).isDisabled(), true);
   assert.equal(await devices.getByRole("button", { name: /^Neutraliser/ }).isDisabled(), true);
   await page.evaluate(() => window.huntMimicryManagementV276.admitWall(false));
+  // The fixture requests a native React snapshot; wait for its DOM commit
+  // before reading enabled state, rather than racing the scheduled render.
+  await devices.getByText("Un obstacle empêche de l’atteindre.", { exact: true }).waitFor({ state: "hidden" });
   assert.equal(await devices.getByRole("button", { name: /^Récupérer/ }).isEnabled(), true);
   mark("native solid wall occlusion blocks both local actions; removing the admitted wall restores access");
 

@@ -25,8 +25,11 @@ on:
       - 'tests/expedition-roster-assignment.test.mjs'
       - 'tests/pod-audio.test.mjs'
       - 'scripts/qa-pod-systems.mjs'
-      - 'scripts/runtime-v113-inputs.json'
+      - 'scripts/materialize-current-source-inputs-v281.mjs'
       - 'scripts/lib/exact-runtime-materialization-20261209.mjs'
+      - 'scripts/lib/runtime-candidate-receipt-20261208.mjs'
+      - 'tests/runtime-declared-source-ci-v281.test.mjs'
+      - 'scripts/runtime-v113-inputs.json'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
       - 'docs/qa/current-integration-20261208/**'
       - '.github/workflows/pod-systems.yml'
@@ -155,6 +158,8 @@ jobs:
       - name: Check the reviewed current inventory and preserve an official candidate
         run: |
           mkdir -p outputs/qa-pod-systems
+          node scripts/materialize-current-source-inputs-v281.mjs outputs/qa-pod-systems/declared-source-materialization.json
+          node --test tests/runtime-declared-source-ci-v281.test.mjs
           node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
           node scripts/snapshot-runtime-v113.mjs --write outputs/qa-pod-systems/runtime-inputs.candidate.json

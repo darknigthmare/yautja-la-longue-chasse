@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T12:08:37.746170+00:00",
+  "sourceBaseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "qualifiedSourceSha256": {
+    "scripts/materialize-current-source-inputs-v281.mjs": "3bf3091b5735fda4b7483be2a177d9284364170fb215637de5719baf60018ad4",
+    "tests/runtime-declared-source-ci-v281.test.mjs": "57e3f88910e1c34ef69e08323eb37cf069c7c18eefd00686783473aa78494999",
+    ".github/workflows/ship-interior-25d.yml": "576b158899ba4ecf9b92f56539d82e55398229c19367bdc2b1fd4d76631d30ca",
+    ".github/workflows/pod-systems.yml": "c3948771f95d8470b35afef736e19d9eccb8056cad3d727933d48210a80fd8a3",
+    ".github/workflows/clan-quest-dialogue.yml": "55ca2241943af60c1a5e64715e0bd960bbc8041f96eb6ad1647e4d262ff8aaba",
+    ".github/workflows/audit-v94.yml": "dd820a6ff5b99c1ec478409cbc2b0a006489b11da50c449421edc9e0a7ff7f66"
+  },
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/runtime-declared-source-ci-v281.test.mjs",
+        "tests/runtime-candidate-receipt-20261208.test.mjs"
+      ],
+      "exitCode": 0,
+      "log": "sparse-and-admission-tests.log",
+      "logSha256": "f01fc02f4503b1b7b418fcba95a852190247d13fb881df229945445cbcda51de"
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "scripts/materialize-current-source-inputs-v281.mjs",
+        "tests/runtime-declared-source-ci-v281.test.mjs"
+      ],
+      "exitCode": 0,
+      "log": "lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tests": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limits": [
+    "Real isolated Git sparse repositories; not a replay of the full multi-gigabyte GitHub checkout.",
+    "Historical and current admission files remain unchanged. Current source admission is still a separate required gate."
+  ]
+}

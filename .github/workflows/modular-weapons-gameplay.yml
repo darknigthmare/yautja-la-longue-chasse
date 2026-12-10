@@ -30,6 +30,10 @@ on:
       - 'tests/*v278.test.mjs'
       - 'tests/*v279.test.mjs'
       - 'tests/*v280.test.mjs'
+      - 'tests/*v281.test.mjs'
+      - 'app/game/isles/islesRemoteAudioV270.ts'
+      - 'app/game/isles/islesVocalOcclusionV281.ts'
+      - 'scripts/qa-isles-vocal-occlusion-v281.mjs'
       - 'app/game/sound.ts'
       - 'app/game/isles/islesAudioEngineV1.ts'
       - 'app/game/isles/islesRemoteHunterV269.ts'
@@ -154,6 +158,7 @@ jobs:
             /scripts/export-modular-weapons.mjs
             /scripts/qa-modular-weapons.mjs
             /scripts/test-phg-continuation-v276.mjs
+            /scripts/qa-isles-vocal-occlusion-v281.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
             /scripts/build-audio-manifest.mjs
             /types/
@@ -199,6 +204,9 @@ jobs:
           app/game/sound.ts app/game/isles/islesAudioEngineV1.ts app/game/isles/islesRemoteHunterV269.ts
           app/game/isles/islesSceneV1.ts app/game/systems/phgOniChainRenderingV280.ts
           app/game/producedArsenal.ts app/game/HunterRigPreview.tsx tests/*v280.test.mjs
+          app/game/isles/islesRemoteAudioV270.ts app/game/isles/islesVocalOcclusionV281.ts
+          app/game/systems/huntDeviceRecoveryV276.ts tests/*v281.test.mjs
+          scripts/qa-isles-vocal-occlusion-v281.mjs
           --max-warnings=0
       - name: Check the combat and arsenal UI dependency graphs in separate processes
         run: |
@@ -212,7 +220,8 @@ jobs:
             ? ['app/game/HuntCanvas.tsx']
             : process.env.YAUTJA_TYPECHECK_TARGET === 'ui'
             ? ['app/game/HunterRigPreview.tsx', 'app/game/ModularWeaponInspector.tsx', 'app/game/ProducedArsenalSection.tsx']
-            : ['app/game/sound.ts', 'app/game/isles/islesAudioEngineV1.ts', 'app/game/isles/islesRemoteHunterV269.ts'])];
+            : ['app/game/sound.ts', 'app/game/isles/islesAudioEngineV1.ts', 'app/game/isles/islesRemoteHunterV269.ts',
+               'app/game/isles/islesRemoteAudioV270.ts', 'app/game/isles/islesVocalOcclusionV281.ts', 'app/game/IslesModeV1.tsx'])];
           const program = ts.createProgram(roots, {...parsed.options, noEmit: true, incremental: false});
           const diagnostics = ts.getPreEmitDiagnostics(program);
           console.log(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
@@ -307,6 +316,7 @@ jobs:
             /production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs
             /scripts/qa-phg-native-art-v280.mjs
             /scripts/qa-phg-oni-chain-v280.mjs
+            /scripts/qa-isles-vocal-occlusion-v281.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
             /scripts/game-build-identity.ts
             /desktop/
@@ -358,6 +368,10 @@ jobs:
         env:
           QA_ISLES_AUDIO_V280_OUT: ${{ runner.temp }}/phg-native-ui-v277/isles-audio-v280.json
         run: node production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs "$CHROMIUM_PATH"
+      - name: Verify remote vocal obstruction and continuous native facial receipts
+        env:
+          QA_ISLES_OCCLUSION_V281_OUT: ${{ runner.temp }}/phg-native-ui-v277/isles-vocal-occlusion-v281.json
+        run: node scripts/qa-isles-vocal-occlusion-v281.mjs
       - name: Render source-based PHG revisions on the native modular hunter
         env:
           QA_PHG_ART_V280_OUT: ${{ runner.temp }}/phg-native-ui-v277/phg-art-v280

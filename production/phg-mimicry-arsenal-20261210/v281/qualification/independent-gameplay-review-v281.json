@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "audio_face_audit",
+  "scope": "Independent gameplay review of PHG V281 noise/device lifecycle and detector recovery receipt",
+  "result": "PASS",
+  "blockingFindings": [],
+  "checks": [
+    "Reconciliation mutates only ongoing programmable source noiseEvents; aiBrains and bossMechanics acquired memory are not cleared.",
+    "In the real simulation updateHuntTraps precedes updateHuntSignals and updateRegularEnemy; projectile/melee neutralization also reconciles immediately after physical removal.",
+    "Only matching decoyDeviceId:mimicry:pulseSerial identifiers are recognized as ongoing programmable calls; legacy pulses and unrelated footprints/noises remain untouched.",
+    "Moving speaker changes x/y only; event id, creation time, duration and pulse serial remain stable, so memory is not relabelled as a new emission.",
+    "The recovery parser admits only the sensor active boundary with pulseSerial=0 and pulseInSeconds=0, retaining owner, phase, stock, chronology, physical range and unique paid identity checks.",
+    "Real updateRegularEnemy acquired the nearby lure with its native acoustic localization uncertainty. The identical lastKnownTarget remained after native neutralization and another real perception update; suspicion decayed normally."
+  ],
+  "additionalProbe": {
+    "path": "review-native-ai.mjs",
+    "log": "review-native-ai-final.log",
+    "result": "PASS",
+    "actualMemoryBefore": {
+      "x": 1071.4639539159891,
+      "y": 619
+    },
+    "actualMemoryAfter": {
+      "x": 1071.4639539159891,
+      "y": 619
+    }
+  },
+  "notes": [
+    "The first probe expected exact noise coordinates; native perception intentionally estimates x with uncertainty. The final probe asserts a point near the lure, separate from the remote hunter, and equality of the acquired memory before/after removal. No product or canonical test was changed for this independent review.",
+    "This review adds no campaign-wide gameplay certification."
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "1c6e1ab0ca5c47cfdb15be89a0fa28230dd8c3b68015b73093396de4266b3421",
+    "app/game/systems/huntDeviceRecoveryV276.ts": "7847ffd6169055fb26db451d92bae5cff3e1c22b098d1e1868e3514310d2fe4f",
+    "tests/phg-device-lifecycle-native-v281.test.mjs": "2399dc247fe9a2990d7cba8440996ec92b9762271c7d19d5d30017212aed5441",
+    "tests/hunt-device-recovery-v276.test.mjs": "5990dc32ceccf46beaa816ac657b7b1e11ea4198fe9e903b22a70bbb3aa7c88c"
+  }
+}

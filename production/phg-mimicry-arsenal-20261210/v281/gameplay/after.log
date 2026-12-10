@@ -1,0 +1,16 @@
+✔ paused neutralization stops further AI hearing but preserves remembered contact and unrelated noise (37.168319ms)
+✔ a physical projectile contact removes the device noise before another actor perceives it (4.775923ms)
+✔ gap removes the ongoing call without refund or a phantom AI source (3.738209ms)
+✔ expired removes the ongoing call without refund or a phantom AI source (3.839801ms)
+✔ a removed corpse anchor stops the lure while leaving the corpse and unrelated sound ledger intact (7.866702ms)
+✔ a continuous recorded call follows its physical corpse speaker without resetting its pulse or creating another event (6.086676ms)
+✔ restoring an older archive drops its extinct programmable speaker but preserves legacy pulses and real footprints (22.935743ms)
+✔ the just-armed detector can be recovered before its first pulse and its exact receipt survives the native archive codec (18.904645ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4598.353618

@@ -14,6 +14,10 @@ on:
       - 'production/quetes-vivantes-20261109/**'
       - 'production/quetes-vivantes-suite-20261109/**'
       - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/materialize-current-source-inputs-v281.mjs'
+      - 'scripts/lib/exact-runtime-materialization-20261209.mjs'
+      - 'scripts/lib/runtime-candidate-receipt-20261208.mjs'
+      - 'tests/runtime-declared-source-ci-v281.test.mjs'
       - 'scripts/runtime-v113-inputs.json'
       - 'scripts/lib/exact-runtime-materialization-20261209.mjs'
       - 'docs/qa/current-integration-20261208/**'
@@ -89,6 +93,8 @@ jobs:
           NODE
       - name: Check official current inventory without rewriting evidence
         run: |
+          node scripts/materialize-current-source-inputs-v281.mjs outputs/qa-clan-dialogue-20261109/declared-source-materialization.json
+          node --test tests/runtime-declared-source-ci-v281.test.mjs
           node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
       - name: Full TypeScript
