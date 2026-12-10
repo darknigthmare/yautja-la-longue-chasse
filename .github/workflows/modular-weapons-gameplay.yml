@@ -62,6 +62,7 @@ on:
       - 'tests/browser/isles-phg-v283.fixture.tsx'
       - 'scripts/qa-isles-phg-v284.mjs'
       - 'tests/browser/isles-phg-v284.fixture.tsx'
+      - 'tests/fixtures/isles-phg-assets-v284.json'
       - 'scripts/qa-native-public-server-v94-20261203.mjs'
       - 'scripts/qa-native-audio-server-20261208.mjs'
       - 'app/game/systems/phgOniChainRenderingV280.ts'
@@ -382,13 +383,14 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Materialize only the observed native fixture assets
+      - name: Materialize only the bounded native fixture assets
         run: |
           node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs';
           import {execFileSync} from 'node:child_process';
           const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json',
-            'tests/fixtures/phg-crossbolt-assets-v282.json', 'tests/fixtures/isles-native-assets-v277.json']
+            'tests/fixtures/phg-crossbolt-assets-v282.json', 'tests/fixtures/isles-native-assets-v277.json',
+            'tests/fixtures/isles-phg-assets-v284.json']
             .flatMap(file => JSON.parse(readFileSync(file, 'utf8')).assets))];
           if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
             throw new Error('Invalid bounded native asset list');

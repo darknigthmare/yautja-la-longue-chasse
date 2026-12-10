@@ -60,6 +60,42 @@ La compilation diagnostique intermédiaire avait réussi. La première tentative
 
 Les typages ciblés interrompus par SIGKILL et le lint altitude interrompu sont **incomplets**. Aucun build global, succès de déploiement ou validation intégrale du jeu n'est déduit des tests ciblés. Les résultats d'une reprise navigateur doivent être ajoutés dans un nouveau dossier, avec les sources exactes, après ce point de sauvegarde.
 
+## Qualification native après reprise
+
+Les cinq parcours ci-dessous sont validés sur la production du checkpoint `38c42225bc5fe760c2e21642899b78b81ec6b9a5`. Les trois compilations finales produisent exactement les mêmes JavaScript et CSS ; elles ont chacune 988 modules. Les corrections intermédiaires concernent le serveur et la préparation des ressources de la recette, sans changer le jeu ni ses scénarios.
+
+| Parcours natif | Contrôles réussis | Preuve conservée |
+| --- | ---: | --- |
+| Crossbolt : modèle, chargeur, pause, changement, recharge et voix continue au retrait du masque | 8/8 | `isles/browser-final-03/crossbolt/verification.json` |
+| Jotun : action sans masque, coût, effet, refus de relance et pause | 6/6 | `isles/browser-final-04/jotun/verification.json` |
+| Bouclier Feral : activation, ressource, garde, refus de relance et pause | 6/6 | `isles/browser-final-04/shield/verification.json` |
+| Drone Witch : stock, déplacement, ressource, pause et perte de liaison | 8/8 | `isles/browser-final-04/drone/verification.json` |
+| Lanceur City : approche publique, impact, brûlure, impulsion attribuée et ressources complètes | 6/6 | `isles/browser-final-05/burn/verification.json` |
+
+Cela représente **34 contrôles réussis sur cinq parcours**, obtenus dans trois exécutions. Le bilan `isles/native-qualification/verification.json` confirme aussi la couverture des **118 ressources distinctes observées** par les listes CI. Les rapports globaux final03 et final04 restent en échec pour leurs derniers parcours : ils ne deviennent pas des exécutions intégralement vertes. Les parcours réussis ont zéro erreur, zéro avertissement et aucune source modifiée pendant leur exécution.
+
+Jotun final03 révélait quatre images de pièces non servies. Le serveur lit maintenant les kits au commit de compilation et vérifie l'identité des PNG réellement demandés. La liste CI matérialise également ces ressources. Le test exige toujours zéro image manquante.
+
+Burn final04 avait réussi ses cinq vérifications de jeu avant une requête interrompue sur `/audio/manifest.json`. L'absence de chronologie de cette requête empêche de distinguer rétrospectivement le délai du chargeur et son annulation à la fermeture. La reprise précharge un ensemble borné de ressources Git exactes et consigne les événements réseau, en conservant toutes les gardes d'erreur. Burn final05 réussit **6/6** : ses deux requêtes du manifeste audio répondent 200 et se terminent, sans annulation.
+
+L'effet Jotun a été observé prêt par la vue de lecture seule ; sa capture tardive ne montre pas nettement l'onde fugace et ne constitue pas une validation artistique de celle-ci. Les scénarios ne certifient pas Falconer, l'éclaireur de clan, le repérage du gantelet Jungle, le bras articulé, le saignement Samurai, la brûlure de l'épée du Père ni le multijoueur dans le navigateur : leurs contrôles de comportement gardent leur portée propre.
+
+## Correction du banc de reprise de sauvegarde
+
+La CI de la source V283 signalait huit erreurs `reconcileHuntMimicryNoiseV281 is not defined`. Le helper existait dans la production, mais le bundle extrait pour `hunt-exploration-save-runtime.test.mjs` ne l'exportait pas vers son contexte isolé. Le correctif ajoute uniquement cet export réel. Aucune assertion, aucun scénario ni aucun seuil n'est modifié.
+
+Le défaut a été reproduit localement après le rétablissement de l'environnement : **3 cas réussis et 8 échecs avant**, puis **11/11 réussis après**. Les deux passes utilisent exactement le même `HuntCanvas.tsx` publié en V284. La vérification inverse du remplacement retrouve les octets du test initial. Les preuves sont dans `v284/harness-restore/` ; cette correction de test est ajoutée au commit de qualification qui suit le point de sauvegarde applicatif `38c42225bc5fe760c2e21642899b78b81ec6b9a5`.
+
+Les échecs V283 des workflows Ship/Pod sur la comparaison d'inventaire V113 restent des contrôles distincts. Aucun inventaire admis ni reçu historique n'a été changé pour les masquer.
+
+## Contrat de parité des équipements de soutien
+
+La boucle de parité historique assimilait toute famille sans vitesse de projectile à une arme de mêlée infligeant des dégâts sous sa propre identité. L'arrivée des gantelets, boucliers, bras et drones dans le catalogue a rendu cette attente incorrecte : la chasse native utilise déjà les lames de poignet pour leur mêlée de secours. La première base V268 ne contenait pas encore ces quatre familles ; les quatre échecs sont apparus avec l'extension du catalogue, avant V284.
+
+Les **43 cas restent présents**. Les quatre cas concernés exigent maintenant des dégâts réels avec l'identité des lames, leur coût d'endurance et l'absence de débit ou d'activation du soutien. Ils vérifient ensuite chaque véritable action primaire, avec un modèle explicitement équipé : garde directionnelle et expiration, assistance temporaire au plasmacaster, observation limitée à la position réellement vue, ou drone physique avec stock et ressources finis. Refus du brouillage, double déclenchement et pause sont également contrôlés. Les modèles non offensifs ne reçoivent aucun dégât inventé.
+
+Le fichier original échoue sur **4 cas et en réussit 39** ; le correctif passe **43/43**, sans changer la production entre les deux exécutions. L'original, le patch complet et les sorties avant/après sont conservés dans `v284/legacy-parity/`. Ces 43 cas sont distincts des 57 nouveaux cas V284 et des 11 cas de reprise ; le décompte final indique les fichiers et versions de chaque exécution, sans additionner les répétitions.
+
 ## Relecture du cadre de production
 
 Les actions sont reliées à des équipements identifiés, à ce que le chasseur ou son éclaireur peut observer et au code d'honneur déjà géré par chaque mode. Les états, poses, couleurs et images d'un modèle ne deviennent pas des objets supplémentaires. Les coutumes originales et les capacités adaptées au jeu restent distinguées de leurs références de franchise.

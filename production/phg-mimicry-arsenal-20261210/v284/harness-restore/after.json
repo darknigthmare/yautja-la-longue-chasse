@@ -1,0 +1,40 @@
+{
+  "startedAt": "2026-12-10T15:09:53.383504+00:00",
+  "endedAt": "2026-12-10T15:09:57.755612+00:00",
+  "durationSeconds": 4.372,
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/hunt-exploration-save-runtime.test.mjs"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "sourcesBefore": {
+    "tests/hunt-exploration-save-runtime.test.mjs": "12f019774bb2b05883df39316e7e3c3305e239f5e58caf43ff311b84a81afa25",
+    "app/game/HuntCanvas.tsx": "67c4d709d52fc1d89dbcdfdead36e117aa218f74a9c2c5671742735094c172ff"
+  },
+  "sourcesAfter": {
+    "tests/hunt-exploration-save-runtime.test.mjs": "12f019774bb2b05883df39316e7e3c3305e239f5e58caf43ff311b84a81afa25",
+    "app/game/HuntCanvas.tsx": "67c4d709d52fc1d89dbcdfdead36e117aa218f74a9c2c5671742735094c172ff"
+  },
+  "tapSummary": [
+    "# tests 11",
+    "# suites 0",
+    "# pass 11",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 4287.148568"
+  ],
+  "missingHelperMentions": 0,
+  "logSha256": "e94b4869b4b161cf35662a4d0715110046f41f3df1ff58bb8783519d088792ff",
+  "execution": "Actual local run after executor reconnection; after exposing the real production helper in the harness export."
+}

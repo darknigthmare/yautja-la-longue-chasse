@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-10T15:10:20.151018+00:00",
+  "scope": "Expose the existing reconcileHuntMimicryNoiseV281 implementation in the isolated checkpoint test harness. No production edit, stub, assertion change, skip, dependency or workflow change.",
+  "testFile": "tests/hunt-exploration-save-runtime.test.mjs",
+  "oneReplacement": {
+    "before": "export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2,nativePredationCheckpointMatchesV3};",
+    "after": "export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2,nativePredationCheckpointMatchesV3,reconcileHuntMimicryNoiseV281};",
+    "reversePatchSha256": "019213063b31d27cff602c4961c9ebcc10393c216715bff6cfd1906749b9ff22",
+    "exactBeforeBytesRecovered": true
+  },
+  "before": {
+    "receipt": "before.json",
+    "log": "before.log",
+    "tests": 11,
+    "passed": 3,
+    "failed": 8,
+    "cause": "ReferenceError: reconcileHuntMimicryNoiseV281 is not defined"
+  },
+  "after": {
+    "receipt": "after.json",
+    "log": "after.log",
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "titles": [
+      "checkpoint captures detached discovery and saves/restores it through the real checksum schema",
+      "vertical camera position is derived from the hunter and never serialized",
+      "legacy checkpoints reveal only their actual room and foreign ids never enter the map",
+      "retry preserves knowledge found after the checkpoint without revealing skipped rooms",
+      "a newly entered sector is discovered before the checkpoint on the same simulation frame",
+      "checksum-valid but malformed combat snapshots are rejected before restoration",
+      "pilot acquisitions survive retry and resume without stacking the permanent energy bonus",
+      "legacy hunter embedded in a new floor returns safely to insertion with objectives intact",
+      "real jump handler grants one aerial pulse only and requires neutral after action locks",
+      "ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions",
+      "jump buffers and coyote timers never survive checkpoint roundtrip"
+    ],
+    "sourceSha256": {
+      "tests/hunt-exploration-save-runtime.test.mjs": "12f019774bb2b05883df39316e7e3c3305e239f5e58caf43ff311b84a81afa25",
+      "app/game/HuntCanvas.tsx": "67c4d709d52fc1d89dbcdfdead36e117aa218f74a9c2c5671742735094c172ff"
+    }
+  },
+  "qualification": "Actual focused local runs after executor restoration. No project typecheck, lint rerun, build, browser qualification or CI rerun performed by this correction."
+}

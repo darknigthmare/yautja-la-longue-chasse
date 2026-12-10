@@ -24,7 +24,7 @@ const fileSha=async path=>{
   const hash=createHash("sha256");for await(const chunk of createReadStream(path))hash.update(chunk);return hash.digest("hex");
 };
 const sourceFiles=["scripts/qa-isles-phg-v284.mjs","scripts/qa-native-public-server-v94-20261203.mjs",
-  "scripts/qa-native-audio-server-20261208.mjs","package-lock.json"];
+  "scripts/qa-native-audio-server-20261208.mjs","tests/fixtures/isles-phg-assets-v284.json","package-lock.json"];
 const changedSources=async sources=>{
   const changed=[];for(const [file,hash]of Object.entries(sources))try{
     if(await fileSha(resolve(root,file))!==hash)changed.push(file);
@@ -116,6 +116,30 @@ async function compile(){
   console.log(JSON.stringify({phase:"compile",status:report.status,modules:report.moduleCount,outputs:report.outputs}));
 }
 
+async function prepareNativeAssets(sourceCommit,manifestHash){
+  // Resolve the bounded V284 fixture leaves before a browser has live audio
+  // deadlines. A promisor fetch here cannot starve the HTTP server's event loop.
+  const manifestPath="tests/fixtures/isles-phg-assets-v284.json",bytes=await readFile(resolve(root,manifestPath));
+  assert.equal(sha(bytes),manifestHash,"Prepared native asset inventory must match the source snapshot");
+  const paths=JSON.parse(bytes.toString("utf8")).assets;
+  assert.ok(Array.isArray(paths)&&paths.every(path=>/^\/(game|assets|audio|sprites)\//.test(path)&&!path.includes("..")&&!path.includes("\\")),"Invalid bounded native asset list");
+  const required=[...new Set([...paths,"/audio/manifest.json"])].map(path=>"public"+path);
+  const report={sourceCommit,manifestPath,manifestSha256:manifestHash,startedAt:new Date().toISOString(),assets:[],
+    scope:"Exact Git blobs prepared before Chromium; no game state, asset substitution or request-failure exception."};
+  const tree=execFileSync("git",["ls-tree","-z",sourceCommit,"--",...required],{cwd:root,encoding:"utf8",maxBuffer:1024*1024});
+  const entries=new Map(tree.split("\0").filter(Boolean).map(entry=>{
+    const parsed=/^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/.exec(entry);assert.ok(parsed,"Native inventory leaves must be regular Git blobs");return[parsed[3],parsed[2]];
+  }));
+  for(const path of required){
+    const gitBlob=entries.get(path);assert.ok(gitBlob,"Missing committed native fixture resource: "+path);
+    const started=performance.now();
+    const blob=execFileSync("git",["cat-file","blob",gitBlob],{cwd:root,maxBuffer:32*1024*1024});
+    assert.equal(createHash("sha1").update("blob "+blob.length+"\0").update(blob).digest("hex"),gitBlob,"Prepared bytes must match HEAD");
+    report.assets.push({path,gitBlob,bytes:blob.length,sha256:sha(blob),readMilliseconds:performance.now()-started});
+  }
+  report.status="PASS";report.finishedAt=new Date().toISOString();return report;
+}
+
 async function runBrowser(caseName){
   const compileReport=JSON.parse(await readFile(resolve(out,"compile.json"),"utf8"));
   assert.equal(compileReport.status,"PASS");
@@ -133,6 +157,15 @@ async function runBrowser(caseName){
   const assetIds=new Set(catalog.entries.filter(entry=>modelIds.includes(entry.id)).flatMap(entry=>entry.visuals.map(v=>v.assetId)));
   const allowed=new Set(catalog.assets.filter(asset=>assetIds.has(asset.id)).map(asset=>"public"+asset.src));
   allowed.add("public/assets/phg-crossbolt-v282/crossbolt.png");
+  const kitManifestPath="app/game/data/modularWeaponKits.json";
+  const kitManifestBytes=execFileSync("git",["show",compileReport.sourceCommit+":"+kitManifestPath],{cwd:root,maxBuffer:8*1024*1024});
+  assert.equal(sha(kitManifestBytes),compileReport.sources[kitManifestPath],"Native kit declarations must match the compiled source");
+  const kitParts=new Map(JSON.parse(kitManifestBytes.toString("utf8")).kits.filter(kit=>modelIds.includes(kit.modelId))
+    .flatMap(kit=>kit.parts.map(part=>["public"+part.src,{modelId:kit.modelId,partId:part.id,sha256:part.sha256,bytes:part.bytes}])));
+  for(const path of kitParts.keys()){
+    assert.ok(/^public\/assets\/modular-weapons\/[^/]+\/[^/]+\.png$/.test(path)&&!path.includes("..")&&!path.includes("\\"),"Invalid declared native kit path");
+    allowed.add(path);
+  }
   const served=new Map();
   const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Isles · PHG V284</title><link rel="stylesheet" href="/fixture.css"><style>body{margin:0;background:#07110e;color:#eef6ef;font:15px system-ui}*{box-sizing:border-box}button{cursor:pointer}</style><body><div id="root"></div><script type="module" src="/fixture.js"></script>';
   const server=createServer(async(req,res)=>{
@@ -148,6 +181,8 @@ async function runBrowser(caseName){
         // Read exact committed bytes for this request, without retaining their
         // buffers between requests or substituting missing native art.
         const bytes=execFileSync("git",["show",compileReport.sourceCommit+":"+gitPath],{cwd:root,maxBuffer:8*1024*1024});
+        const part=kitParts.get(gitPath);
+        if(part){assert.equal(bytes.length,part.bytes,"Native kit part bytes: "+gitPath);assert.equal(sha(bytes),part.sha256,"Native kit part SHA256: "+gitPath);}
         const previous=served.get(gitPath);served.set(gitPath,{path:gitPath,bytes:bytes.length,sha256:sha(bytes),requests:(previous?.requests??0)+1});
         res.writeHead(200,{"content-type":"image/png","cache-control":"no-store"});res.end(bytes);return;
       }
@@ -158,7 +193,8 @@ async function runBrowser(caseName){
   await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
   const origin=`http://127.0.0.1:${server.address().port}`;
   const report={schema:1,case:caseName,createdAt:new Date().toISOString(),sourceCommit:compileReport.sourceCommit,
-    sourceSha256:compileReport.sources,bundle:compileReport.outputs,checks:[],captures:[],errors:[],warnings:[],phases:[],
+    sourceSha256:compileReport.sources,bundle:compileReport.outputs,checks:[],captures:[],errors:[],warnings:[],phases:[],resourceEvents:[],
+    modularKitSource:{path:kitManifestPath,sourceCommit:compileReport.sourceCommit,sha256:sha(kitManifestBytes),parts:[...kitParts].map(([path,part])=>({path,...part}))},
     scope:"Complete production IslesMode with native Canvas/Three, actual audio bus, ordinary buttons, keyboard and mouse. QA observations are read-only.",
     limitations:["No multiplayer transport is exercised.","Software WebGL does not certify target performance or franchise 1:1 art.",
       "Process memory is observational; a crash without a diagnostic cause is not automatically attributed to an OOM."]};
@@ -180,6 +216,9 @@ async function runBrowser(caseName){
     weaponText:document.querySelector("[data-isles-weapon]")?.textContent,magazineText:document.querySelector("[data-isles-magazine]")?.textContent};});
   const capture=async name=>{const path=resolve(caseDir,name+".png");await page.screenshot({path});report.captures.push({file:name+".png",sha256:await fileSha(path)});};
   try{
+    report.nativePreparation=await prepareNativeAssets(compileReport.sourceCommit,compileReport.sources["tests/fixtures/isles-phg-assets-v284.json"]);
+    await writeJson(resolve(caseDir,"native-preparation.json"),report.nativePreparation);
+    await observe("pinned-v284-assets-prepared");
     await observe("before-browser-launch");
     browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??"/tmp/chromium",headless:true,
       args:["--no-sandbox","--disable-dev-shm-usage","--autoplay-policy=no-user-gesture-required","--in-process-gpu","--no-zygote","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
@@ -187,6 +226,17 @@ async function runBrowser(caseName){
     page=await browser.newPage({viewport:report.viewport,deviceScaleFactor:1});
     page.on("pageerror",e=>report.errors.push(e.message));page.on("crash",()=>report.errors.push("Page crashed"));
     page.on("console",m=>{if(m.type()==="warning")report.warnings.push(m.text());if(m.type()==="error")report.errors.push(m.text());});
+    const requestIds=new WeakMap();let nextRequestId=0;const networkStarted=performance.now();
+    const traceRequest=(event,request,extra={})=>{
+      const url=new URL(request.url());if(url.origin!==origin)return;
+      if(!requestIds.has(request))requestIds.set(request,++nextRequestId);
+      report.resourceEvents.push({id:requestIds.get(request),event,path:url.pathname,at:new Date().toISOString(),
+        elapsedMilliseconds:performance.now()-networkStarted,phase:report.phases.at(-1)?.label,...extra});
+    };
+    page.on("request",request=>traceRequest("request",request));
+    page.on("response",response=>traceRequest("response",response.request(),{status:response.status()}));
+    page.on("requestfinished",request=>traceRequest("finished",request));
+    page.on("requestfailed",request=>traceRequest("failed",request,{failure:request.failure()?.errorText}));
     cdp=await page.context().newCDPSession(page);await cdp.send("Performance.enable");
     await page.route("**/*",route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());native.observe(page,origin);
     await page.goto(origin+"/?case="+encodeURIComponent(caseName));await observe("document-loaded");

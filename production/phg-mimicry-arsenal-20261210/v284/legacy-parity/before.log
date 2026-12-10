@@ -1,0 +1,348 @@
+TAP version 13
+# Subtest: equipped wristblades reaches a real target with its shared weapon identity
+ok 1 - equipped wristblades reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 52.681034
+  type: 'test'
+  ...
+# Subtest: equipped combistick reaches a real target with its shared weapon identity
+ok 2 - equipped combistick reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 9.713353
+  type: 'test'
+  ...
+# Subtest: equipped plasma-caster reaches a real target with its shared weapon identity
+ok 3 - equipped plasma-caster reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 7.621952
+  type: 'test'
+  ...
+# Subtest: equipped yautja-bow reaches a real target with its shared weapon identity
+ok 4 - equipped yautja-bow reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 2.307366
+  type: 'test'
+  ...
+# Subtest: equipped smart-disc reaches a real target with its shared weapon identity
+ok 5 - equipped smart-disc reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 11.53615
+  type: 'test'
+  ...
+# Subtest: equipped polearm reaches a real target with its shared weapon identity
+ok 6 - equipped polearm reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 3.71078
+  type: 'test'
+  ...
+# Subtest: equipped sword reaches a real target with its shared weapon identity
+ok 7 - equipped sword reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 9.785872
+  type: 'test'
+  ...
+# Subtest: equipped heavy-melee reaches a real target with its shared weapon identity
+ok 8 - equipped heavy-melee reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 2.071591
+  type: 'test'
+  ...
+# Subtest: equipped rifle reaches a real target with its shared weapon identity
+ok 9 - equipped rifle reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 6.594454
+  type: 'test'
+  ...
+# Subtest: equipped energy-rifle reaches a real target with its shared weapon identity
+ok 10 - equipped energy-rifle reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 6.504189
+  type: 'test'
+  ...
+# Subtest: equipped spear-gun reaches a real target with its shared weapon identity
+ok 11 - equipped spear-gun reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 8.274426
+  type: 'test'
+  ...
+# Subtest: equipped shuriken reaches a real target with its shared weapon identity
+ok 12 - equipped shuriken reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 2.216379
+  type: 'test'
+  ...
+# Subtest: equipped hook reaches a real target with its shared weapon identity
+ok 13 - equipped hook reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 2.489109
+  type: 'test'
+  ...
+# Subtest: equipped grappling-hook reaches a real target with its shared weapon identity
+ok 14 - equipped grappling-hook reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 2.206474
+  type: 'test'
+  ...
+# Subtest: equipped whip reaches a real target with its shared weapon identity
+ok 15 - equipped whip reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 12.422804
+  type: 'test'
+  ...
+# Subtest: equipped wrist-cannon reaches a real target with its shared weapon identity
+ok 16 - equipped wrist-cannon reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 1.627702
+  type: 'test'
+  ...
+# Subtest: equipped wrist-gauntlet reaches a real target with its shared weapon identity
+not ok 17 - equipped wrist-gauntlet reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 17.075384
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:38:32'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:53:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: equipped wrist-shield reaches a real target with its shared weapon identity
+not ok 18 - equipped wrist-shield reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 1.105035
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:38:32'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:53:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: equipped articulated-arm reaches a real target with its shared weapon identity
+not ok 19 - equipped articulated-arm reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 0.979706
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:38:32'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:53:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: equipped recon-drone reaches a real target with its shared weapon identity
+not ok 20 - equipped recon-drone reaches a real target with its shared weapon identity
+  ---
+  duration_ms: 1.08226
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:38:32'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-parity-v268.test.mjs:53:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pause freezes charges, projectiles, defenses, heat, resources and medicomp time
+ok 21 - pause freezes charges, projectiles, defenses, heat, resources and medicomp time
+  ---
+  duration_ms: 0.545682
+  type: 'test'
+  ...
+# Subtest: melee hit boxes reject a target behind the hunter, cover, and duplicate damage within one swing
+ok 22 - melee hit boxes reject a target behind the hunter, cover, and duplicate damage within one swing
+  ---
+  duration_ms: 10.064091
+  type: 'test'
+  ...
+# Subtest: projectiles stop at actual cover and cannot hit a target behind it
+ok 23 - projectiles stop at actual cover and cannot hit a target behind it
+  ---
+  duration_ms: 0.633474
+  type: 'test'
+  ...
+# Subtest: smart disc uses bounded steering and returns ammunition to the hunter once recalled
+ok 24 - smart disc uses bounded steering and returns ammunition to the hunter once recalled
+  ---
+  duration_ms: 1.570496
+  type: 'test'
+  ...
+# Subtest: recoverable combistick is picked up once and enables its melee again
+ok 25 - recoverable combistick is picked up once and enables its melee again
+  ---
+  duration_ms: 5.62937
+  type: 'test'
+  ...
+# Subtest: medicomp channels, consumes one charge on completion and cancels on walking or damage
+ok 26 - medicomp channels, consumes one charge on completion and cancels on walking or damage
+  ---
+  duration_ms: 1.063081
+  type: 'test'
+  ...
+# Subtest: parry is consumed by one real hit; dodge has a finite invulnerability window
+ok 27 - parry is consumed by one real hit; dodge has a finite invulnerability window
+  ---
+  duration_ms: 10.003871
+  type: 'test'
+  ...
+# Subtest: plasma overheat gates further energy shots and cools during simulation only
+ok 28 - plasma overheat gates further energy shots and cools during simulation only
+  ---
+  duration_ms: 9.673553
+  type: 'test'
+  ...
+# Subtest: netgun and snare cause real restraint; sensor and decoy persist at deployed world positions
+ok 29 - netgun and snare cause real restraint; sensor and decoy persist at deployed world positions
+  ---
+  duration_ms: 0.989932
+  type: 'test'
+  ...
+# Subtest: charged leap preview agrees with real movement and plants the landing without residual glide
+ok 30 - charged leap preview agrees with real movement and plants the landing without residual glide
+  ---
+  duration_ms: 10.686048
+  type: 'test'
+  ...
+# Subtest: leap requires a clear dry landing inside the map and cannot charge during healing
+ok 31 - leap requires a clear dry landing inside the map and cannot charge during healing
+  ---
+  duration_ms: 1.845771
+  type: 'test'
+  ...
+# Subtest: spectral signatures preserve cold vegetation, warm living bodies and warm wounded humans
+ok 32 - spectral signatures preserve cold vegetation, warm living bodies and warm wounded humans
+  ---
+  duration_ms: 1.069531
+  type: 'test'
+  ...
+# Subtest: shared save appearance and loadout are copied without changing campaign storage or ownership
+ok 33 - shared save appearance and loadout are copied without changing campaign storage or ownership
+  ---
+  duration_ms: 12.527793
+  type: 'test'
+  ...
+# Subtest: real inventory upgrades carry through to armor, weapon damage, ammunition and gadget cooldowns
+ok 34 - real inventory upgrades carry through to armor, weapon damage, ammunition and gadget cooldowns
+  ---
+  duration_ms: 1.590697
+  type: 'test'
+  ...
+# Subtest: an absent or foreign ship sidecar never grants a companion habitat
+ok 35 - an absent or foreign ship sidecar never grants a companion habitat
+  ---
+  duration_ms: 2.825526
+  type: 'test'
+  ...
+# Subtest: controller uses saved button swaps; disconnected controllers and tiny drift cannot move or fire
+ok 36 - controller uses saved button swaps; disconnected controllers and tiny drift cannot move or fire
+  ---
+  duration_ms: 0.57036
+  type: 'test'
+  ...
+# Subtest: explicit keyboard remapping replaces the Isles action and clears the old shortcut
+ok 37 - explicit keyboard remapping replaces the Isles action and clears the old shortcut
+  ---
+  duration_ms: 0.614836
+  type: 'test'
+  ...
+# Subtest: real reverse hunt reducer still records surrender faults and rejects ranged duel hits
+ok 38 - real reverse hunt reducer still records surrender faults and rejects ranged duel hits
+  ---
+  duration_ms: 2.56241
+  type: 'test'
+  ...
+# Subtest: aiming at an elevated observed target changes the real projectile trajectory
+ok 39 - aiming at an elevated observed target changes the real projectile trajectory
+  ---
+  duration_ms: 14.406453
+  type: 'test'
+  ...
+# Subtest: a parried real attacker enables one wristblade riposte and expired opportunities do not persist
+ok 40 - a parried real attacker enables one wristblade riposte and expired opportunities do not persist
+  ---
+  duration_ms: 2.684314
+  type: 'test'
+  ...
+# Subtest: advanced techniques retain native projection impulses, execution damage and an aerial rebound
+ok 41 - advanced techniques retain native projection impulses, execution damage and an aerial rebound
+  ---
+  duration_ms: 3.820816
+  type: 'test'
+  ...
+# Subtest: the same emport modifiers change both the leap preview and real landing
+ok 42 - the same emport modifiers change both the leap preview and real landing
+  ---
+  duration_ms: 5.253184
+  type: 'test'
+  ...
+# Subtest: subject bridge preserves living downed humans and stops exposing a truly removed corpse
+ok 43 - subject bridge preserves living downed humans and stops exposing a truly removed corpse
+  ---
+  duration_ms: 1.24809
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 39
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4611.149269

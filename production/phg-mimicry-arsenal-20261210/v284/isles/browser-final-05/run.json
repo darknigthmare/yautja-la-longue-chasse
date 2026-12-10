@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-10T15:28:40.581Z",
+  "sourceCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "status": "PASS",
+  "stages": [
+    {
+      "stage": "compile",
+      "startedAt": "2026-12-10T15:28:40.590Z",
+      "finishedAt": "2026-12-10T15:28:42.684Z",
+      "code": 0,
+      "signal": null,
+      "samples": 19,
+      "sampleIntervalMs": 100,
+      "sampledPeakTreeRssBytes": 602873856,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "burn",
+      "startedAt": "2026-12-10T15:28:42.684Z",
+      "finishedAt": "2026-12-10T15:29:10.607Z",
+      "code": 0,
+      "signal": null,
+      "samples": 28,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1139073024,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    }
+  ],
+  "temporaryDirectory": "/dev/shm/yautja-isles-v284-RHL3FX",
+  "scope": "Native scene proof with isolated compilation/browser processes. A completed compilation is not a gameplay success.",
+  "cases": [
+    "burn"
+  ],
+  "finishedAt": "2026-12-10T15:29:10.607Z",
+  "reproducibleBundleRetained": false
+}

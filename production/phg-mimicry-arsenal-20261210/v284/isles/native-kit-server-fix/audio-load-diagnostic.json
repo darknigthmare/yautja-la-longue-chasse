@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-10T15:27:48.155993+00:00",
+  "sourceCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "scope": "Harness loading preparation and prospective diagnostics; production code unchanged.",
+  "priorProof": {
+    "path": "production/phg-mimicry-arsenal-20261210/v284/isles/browser-final-04/burn/verification.json",
+    "sha256": "ae9735e3ae5b82e1b9efc6fa4fe2adc8a05f36da543907d2455b9c50fc03fd02",
+    "status": "FAIL",
+    "passedBehaviorChecks": 5,
+    "httpErrors": [
+      {
+        "url": "http://127.0.0.1:38065/audio/manifest.json",
+        "failure": "net::ERR_ABORTED"
+      }
+    ],
+    "consoleErrors": [],
+    "hubMountedAt": "2026-12-10T15:21:58.007Z",
+    "sceneReadyAt": "2026-12-10T15:23:10.688Z",
+    "hubToReadyMilliseconds": 72681.0,
+    "manifestBlobActuallyServed": {
+      "path": "public/audio/manifest.json",
+      "mode": "100644",
+      "gitBlob": "32ff533597e5b74250fbb72455bc0f21e64501e1",
+      "bytes": 22528,
+      "sha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+      "transport": "immutable-git-blob"
+    },
+    "gitRemoteHttpSamples": {
+      "count": 68,
+      "firstAt": "2026-12-10T15:21:59.998Z",
+      "lastAt": "2026-12-10T15:23:08.174Z"
+    }
+  },
+  "audioContract": {
+    "file": "app/game/audioFiles.ts",
+    "sha256": "2ec8944e6b3ae7654893f2bc46741d2c8cd2836bc369bf3309c5b706feb02d27",
+    "manifestTimeoutMilliseconds": 8000,
+    "retryMilliseconds": 60000,
+    "loadTrigger": "Real GameAudio unlock/load demand",
+    "abortSources": [
+      "Timeout controller in loadManifest",
+      "dispose aborts outstanding controllers"
+    ],
+    "noProductionChange": true
+  },
+  "retrospectiveLimit": "The prior requestfailed record contains no event timestamp or abort source. The observed long scene load and Git subprocesses justify moving bounded blob retrieval before Chromium; they do not prove which controller aborted this request, and the original failure remains intact.",
+  "preparation": {
+    "manifest": "tests/fixtures/isles-phg-assets-v284.json",
+    "declaredAndObservedPaths": 29,
+    "extraManifest": "/audio/manifest.json",
+    "source": "Regular Git blobs at the compiled HEAD; Git SHA1 verified before browser launch",
+    "assetsChanged": false,
+    "browserResolutionChanged": false,
+    "assertionsRelaxed": false,
+    "prospectiveTrace": "Per-request local URL, id, request/response/finished/failed events, timestamp, elapsed milliseconds and phase."
+  },
+  "files": {
+    "scripts/qa-isles-phg-v284.mjs": {
+      "sha256": "7880b83dd45766bf787b2553372694df985fea5e2d08284ed310c6b464137f26",
+      "bytes": 38630
+    },
+    "tests/fixtures/isles-phg-assets-v284.json": {
+      "sha256": "5ba2dd23a494b0f0b311ea7bf67f3796d861e3b0fb162db2af619bb3e4ef74b2",
+      "bytes": 2537
+    },
+    ".github/workflows/modular-weapons-gameplay.yml": {
+      "sha256": "8c5c4ca6529d6b59fb8c41f19a6921d4dc8d7f2ae7a5e58df83605ada2bdc1f6",
+      "bytes": 26884
+    }
+  },
+  "sourceChecks": {
+    "nodeSyntax": "PASS exit0",
+    "eslint": "PASS exit0"
+  },
+  "status": "PREPARED_FOR_TARGETED_BURN_RETRY"
+}
