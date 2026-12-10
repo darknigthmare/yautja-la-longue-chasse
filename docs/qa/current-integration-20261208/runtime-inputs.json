@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6792,
-  "bytes": 2762302923,
+  "files": 6793,
+  "bytes": 2762316871,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -180,8 +180,8 @@
     },
     {
       "path": ".github/workflows/life-paths-v3.yml",
-      "bytes": 49433,
-      "sha256": "c170e408110385ce7fccf078cda0a115fe3c73a6c406b8e063f48aa33010d0a3"
+      "bytes": 51252,
+      "sha256": "00c6d4204285defed8a937362b36c5fb285f7b11501707e6616e571ea013c13a"
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
@@ -215,8 +215,8 @@
     },
     {
       "path": ".github/workflows/player-prosthetics-v1.yml",
-      "bytes": 19431,
-      "sha256": "8405a290e683faa3a8a53dd2163beff15528af0ca436a2961745982266e07b65"
+      "bytes": 19649,
+      "sha256": "b41aa13f2ce1914e99e18918affab4cd5aef2d1a3e8986d79eb0f9058eea5e6e"
     },
     {
       "path": ".github/workflows/produced-arsenal-assets.yml",
@@ -31540,8 +31540,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 252433,
-      "sha256": "54e5632e34b27f794015933ee690c32e27afa895e481cf295cc4068ee4939f59"
+      "bytes": 252482,
+      "sha256": "e3aad86be97743af928bb3e18d378bbf3b3e9108ffb26a2bf81f577821a8e5c4"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -31640,8 +31640,8 @@
     },
     {
       "path": "tests/amengi-game-client-v1.test.mjs",
-      "bytes": 27509,
-      "sha256": "c2ca44d4c6d15f887cf54f88e1c62203e27e1727c547825eb7268a2bcae54303"
+      "bytes": 27647,
+      "sha256": "ec14e4a9d53adce4e867dadae9b68c40f1ebf27571c7de38953e6a2ba1509d59"
     },
     {
       "path": "tests/amengi-native-hunt-v1.test.mjs",
@@ -32344,14 +32344,19 @@
       "sha256": "e8f07ca9d09dbc41444698f3f99c46ebf3050a034eba2062a0e81e899a21f254"
     },
     {
+      "path": "tests/game-client-code-splitting.test.mjs",
+      "bytes": 10943,
+      "sha256": "03a7d37c4b0a79040a6fca0c14990e97a1231b7b77a2288a97abbd709c34cf73"
+    },
+    {
       "path": "tests/game-client-exploration-persistence.test.mjs",
       "bytes": 21677,
       "sha256": "d37aae492171ae23288b5741b220360c233b8f95324d3e2f91b033481e053848"
     },
     {
       "path": "tests/game-client-reserve-capture-v2.test.mjs",
-      "bytes": 30531,
-      "sha256": "06a3a5d76d0ec465aa1faee3c14e8e7f30c838c8b8d5e5f51e1005e375c743d9"
+      "bytes": 30563,
+      "sha256": "f9b675143cb05e1526ee179f6afa29e825b731fa956d3dbc7ecc89ed809fa4ef"
     },
     {
       "path": "tests/game-client-ship-flow.test.mjs",
@@ -33425,8 +33430,8 @@
     },
     {
       "path": "tests/life-paths-v1.test.mjs",
-      "bytes": 30694,
-      "sha256": "21681e4a28b6d3d3f0c41f99f5fe801d9fdce83b8438b968872eaa16a23375a5"
+      "bytes": 30713,
+      "sha256": "04ef3a945c7a678288bcdd9fdd1a09f997b57cf8fc2f215a66a5290b3cad5f4b"
     },
     {
       "path": "tests/mimicry-audio-v275.test.mjs",
@@ -33755,8 +33760,8 @@
     },
     {
       "path": "tests/reserve-hunt-routing-v1.test.mjs",
-      "bytes": 11752,
-      "sha256": "4437e3b1b3a311c5b11b0d60fd77c504785fa5a47a04dd6fe8cfc0783a5668d6"
+      "bytes": 12316,
+      "sha256": "a9aa65475e87e8ab116961c6297de448eff27bfcad8ddf43070daca3d6c45dae"
     },
     {
       "path": "tests/residence-scenes-v154.test.mjs",
@@ -33865,8 +33870,8 @@
     },
     {
       "path": "tests/trophy-workshop-commit-v94.test.mjs",
-      "bytes": 22141,
-      "sha256": "15561d59c45a2f6c6e924246ab0d598b634849d8a8f6f473ee431c3de3e12f08"
+      "bytes": 22307,
+      "sha256": "8df5eb3fd3ce1d46c56a0cf0178e03014011f7d9350607a1459bb63ada211e32"
     },
     {
       "path": "tests/user-hunter-part-fit-v251.test.mjs",

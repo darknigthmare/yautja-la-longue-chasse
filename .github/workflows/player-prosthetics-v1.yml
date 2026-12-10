@@ -12,6 +12,7 @@ on:
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
@@ -31,6 +32,7 @@ on:
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
@@ -123,6 +125,7 @@ jobs:
             /tests/player-prosthetics-v1.test.mjs
             /tests/player-prosthetics-browser-reload-v1.test.mjs
             /tests/player-prosthetics-return-v1.test.mjs
+            /tests/helpers/homeworld-scene-ssr-v78.mjs
             /tests/campaign-checkpoint-navigation-v1.test.mjs
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/poses.v209.json
@@ -156,6 +159,7 @@ jobs:
               'tests/player-prosthetics-v1.test.mjs',
               'tests/player-prosthetics-browser-reload-v1.test.mjs',
               'tests/player-prosthetics-return-v1.test.mjs',
+              'tests/helpers/homeworld-scene-ssr-v78.mjs',
               'tests/campaign-checkpoint-navigation-v1.test.mjs',
               'scripts/lib/read-public-asset-v252.mjs', 'desktop/LocalLink.tsx']
           record['recipeInputSha256'] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in sources}

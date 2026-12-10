@@ -4,13 +4,16 @@
   "browserChecks": 94,
   "capturesChecked": 4,
   "domainSourcesChecked": 4,
-  "runtimeInputsOnDiskChecked": 3918,
+  "targetedCorrectionTestsPassed": 125,
+  "runtimeInputsOnDiskChecked": 3919,
   "runtimeInputsFromVerifiedGitSnapshot": 2874,
-  "runtimeManifestSha256": "1cb6cd6a0b88f608a1e203275a42b5a674ea64207f4fdd7a6d1dbeaf50adf9a6",
-  "yamlParsed": true,
-  "gitFallbackHead": "768d181085e2994785bda3c1940d8f994da8e996",
+  "runtimeManifestSha256": "5f617040b57113c7fa27aec394876a9b8f2783d8aa5549cca04b86b3cd1b9842",
+  "workflowsParsed": 2,
+  "nativeNavigationHarnesses": 4,
+  "correctiveRegressionSuites": 7,
+  "gitFallbackHead": "c442d2d31b25d524d18fec97f795254a6fa7a916",
   "limits": [
-    "This integrity check verifies bytes and metadata; it is not an additional functional or TypeScript test.",
-    "The Git fallback bytes were verified by the preceding full write/check cycle; no Git source changed afterward."
+    "This integrity receipt verifies bytes and metadata. The 125 functional tests have separate command logs and receipts.",
+    "The preceding complete runtime snapshot write/check verified physical and Git fallback inputs. All application files remain identical to published V10 c442d2d3."
   ]
 }

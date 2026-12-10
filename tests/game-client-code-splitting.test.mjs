@@ -36,14 +36,69 @@ test("TSX import inspection permits types but rejects multiline and side-effect 
   assert.equal(eagerImportModules('import { type Props } from "./PitExperienceV79";').size, 0);
 });
 
+function hasLazyModuleLoader(source, componentName, moduleName) {
+  const file = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const declarations = file.statements.filter(ts.isVariableStatement).flatMap(statement =>
+    statement.declarationList.declarations).filter(declaration =>
+    ts.isIdentifier(declaration.name) && declaration.name.text === componentName);
+  if (declarations.length !== 1) return false;
+  const initializer = declarations[0].initializer;
+  if (!initializer || !ts.isCallExpression(initializer) || initializer.arguments.length !== 1) return false;
+  const callee = initializer.expression;
+  if (!ts.isPropertyAccessExpression(callee) || !ts.isIdentifier(callee.expression) ||
+      callee.expression.text !== "React" || callee.name.text !== "lazy") return false;
+  const loader = initializer.arguments[0];
+  if (!ts.isArrowFunction(loader) && !ts.isFunctionExpression(loader)) return false;
+  function unwrap(expression) {
+    while (expression && (ts.isParenthesizedExpression(expression) || ts.isAwaitExpression(expression)))
+      expression = expression.expression;
+    return expression;
+  }
+  function importsModule(expression) {
+    const call = unwrap(expression);
+    return !!call && ts.isCallExpression(call) && call.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      call.arguments.length === 1 && ts.isStringLiteral(call.arguments[0]) && call.arguments[0].text === moduleName;
+  }
+  if (!ts.isBlock(loader.body)) return importsModule(loader.body);
+  const importedBindings = new Set();
+  for (const statement of loader.body.statements) {
+    if (ts.isVariableStatement(statement) && (statement.declarationList.flags & ts.NodeFlags.Const)) {
+      for (const declaration of statement.declarationList.declarations)
+        if (ts.isIdentifier(declaration.name) && importsModule(declaration.initializer))
+          importedBindings.add(declaration.name.text);
+    }
+    if (ts.isReturnStatement(statement)) {
+      const returned = unwrap(statement.expression);
+      return importsModule(returned) || !!returned && ts.isIdentifier(returned) && importedBindings.has(returned.text);
+    }
+  }
+  return false;
+}
+
+test("lazy module inspection accepts the async decoder bridge and rejects preloaded or unrelated modules", () => {
+  for (const loader of [
+    '() => import("./HuntCanvas")',
+    'async () => { const scene = await import("./HuntCanvas"); readDeaths = scene.readCompanionDeathsV4; return scene; }',
+  ]) assert.equal(hasLazyModuleLoader(`const HuntCanvas = React.lazy(${loader});`, "HuntCanvas", "./HuntCanvas"), true);
+
+  for (const source of [
+    'const ready = import("./HuntCanvas"); const HuntCanvas = React.lazy(() => ready);',
+    'const HuntCanvas = import("./HuntCanvas");',
+    'const HuntCanvas = React.lazy(async () => { const scene = await import("./OtherCanvas"); return scene; });',
+    'const HuntCanvas = React.lazy(() => { const later = () => import("./HuntCanvas"); return import("./OtherCanvas"); });',
+  ]) assert.equal(hasLazyModuleLoader(source, "HuntCanvas", "./HuntCanvas"), false, source);
+
+  const eagerSource = 'import HuntCanvasModule from "./HuntCanvas"; const HuntCanvas = React.lazy(() => Promise.resolve(HuntCanvasModule));';
+  assert.equal(hasLazyModuleLoader(eagerSource, "HuntCanvas", "./HuntCanvas"), false);
+  assert.equal(eagerImportModules(eagerSource).has("./HuntCanvas"), true);
+});
+
 test("GameClient lazily loads every heavyweight game surface", async () => {
   const source = await readFile(gameClientUrl, "utf8");
   const eagerModules = eagerImportModules(source);
 
-  assert.match(
-    source,
-    /const HuntCanvas = React\.lazy\(\(\) => import\("\.\/HuntCanvas"\)\)/,
-  );
+  assert(hasLazyModuleLoader(source, "HuntCanvas", "./HuntCanvas"),
+    "HuntCanvas must import and return its native module inside the React.lazy loader");
   assert.match(
     source,
     /const ShipHub = React\.lazy\(\(\) => import\("\.\/ShipHub"\)\)/,

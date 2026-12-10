@@ -1,15 +1,27 @@
 {
-  "baseHead": "768d181085e2994785bda3c1940d8f994da8e996",
+  "baseHead": "c442d2d31b25d524d18fec97f795254a6fa7a916",
   "nodeOptions": "--max-old-space-size=640",
   "commands": [
-    "node scripts/snapshot-runtime-v113.mjs --write docs/qa/current-integration-20261208/runtime-inputs.json --git-fallback 768d181085e2994785bda3c1940d8f994da8e996",
-    "node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json --git-fallback 768d181085e2994785bda3c1940d8f994da8e996"
+    "node scripts/snapshot-runtime-v113.mjs --write docs/qa/current-integration-20261208/runtime-inputs.json --git-fallback c442d2d31b25d524d18fec97f795254a6fa7a916",
+    "node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json --git-fallback c442d2d31b25d524d18fec97f795254a6fa7a916"
   ],
   "writeExitCode": 0,
   "checkExitCode": 0,
-  "files": 6792,
-  "sourceBytes": 2762302923,
-  "manifestBytes": 1314732,
-  "manifestSha256": "1cb6cd6a0b88f608a1e203275a42b5a674ea64207f4fdd7a6d1dbeaf50adf9a6",
-  "gitReadReceipt": "runtime-inputs-git-read.json"
+  "files": 6793,
+  "sourceBytes": 2762316871,
+  "manifestBytes": 1314909,
+  "manifestSha256": "5f617040b57113c7fa27aec394876a9b8f2783d8aa5549cca04b86b3cd1b9842",
+  "gitReadReceipt": "runtime-inputs-git-read.json",
+  "runs": [
+    {
+      "mode": "--write",
+      "exitCode": 0,
+      "elapsedSeconds": 36.697
+    },
+    {
+      "mode": "--check",
+      "exitCode": 0,
+      "elapsedSeconds": 35.857
+    }
+  ]
 }

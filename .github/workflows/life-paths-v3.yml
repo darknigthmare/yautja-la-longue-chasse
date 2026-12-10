@@ -131,6 +131,14 @@ on:
       - 'tests/helpers/warp-prototype-search-campaign-v10.mjs'
       - 'tests/browser/warp-prototype-search-v10.fixture.tsx'
       - 'scripts/qa-warp-prototype-search-v10.mjs'
+      - 'tests/life-paths-v1.test.mjs'
+      - 'tests/game-client-code-splitting.test.mjs'
+      - 'tests/player-prosthetics-return-v1.test.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/trophy-workshop-commit-v94.test.mjs'
+      - 'tests/reserve-hunt-routing-v1.test.mjs'
+      - 'tests/amengi-game-client-v1.test.mjs'
+      - 'tests/game-client-reserve-capture-v2.test.mjs'
       - 'tests/chronology-arrivals-v8.test.mjs'
       - 'tests/chronology-campaign-v8.test.mjs'
       - 'tests/life-path-memory-v8.test.mjs'
@@ -286,6 +294,14 @@ on:
       - 'tests/helpers/warp-prototype-search-campaign-v10.mjs'
       - 'tests/browser/warp-prototype-search-v10.fixture.tsx'
       - 'scripts/qa-warp-prototype-search-v10.mjs'
+      - 'tests/life-paths-v1.test.mjs'
+      - 'tests/game-client-code-splitting.test.mjs'
+      - 'tests/player-prosthetics-return-v1.test.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/trophy-workshop-commit-v94.test.mjs'
+      - 'tests/reserve-hunt-routing-v1.test.mjs'
+      - 'tests/amengi-game-client-v1.test.mjs'
+      - 'tests/game-client-reserve-capture-v2.test.mjs'
       - 'tests/chronology-arrivals-v8.test.mjs'
       - 'tests/chronology-campaign-v8.test.mjs'
       - 'tests/life-path-memory-v8.test.mjs'
@@ -630,6 +646,10 @@ jobs:
             app/game/systems/warpPrototypeSearchCampaignV10.ts app/game/systems/warpPrototypeSearchV10.ts \
             tests/warp-prototype-search-v10.test.mjs tests/warp-prototype-search-campaign-v10.test.mjs \
             tests/helpers/warp-prototype-search-campaign-v10.mjs tests/browser/warp-prototype-search-v10.fixture.tsx \
+            tests/life-paths-v1.test.mjs tests/game-client-code-splitting.test.mjs \
+            tests/player-prosthetics-return-v1.test.mjs \
+            tests/trophy-workshop-commit-v94.test.mjs tests/reserve-hunt-routing-v1.test.mjs \
+            tests/amengi-game-client-v1.test.mjs tests/game-client-reserve-capture-v2.test.mjs \
             scripts/qa-warp-prototype-search-v10.mjs 2>&1 | tee outputs/life-paths-v10/lint.log
       - name: Run V3 native bodies, journals and chapter regressions
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -722,6 +742,16 @@ jobs:
           mkdir -p outputs/life-paths-v10
           for suite in warp-prototype-search-v10 warp-prototype-search-campaign-v10 galaxy-flight-v10 first-interstellar-v173; do
             node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v10/${suite}.log"
+          done
+      - name: Verify native navigation, history, loading and medical return
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=3072
+        run: |
+          mkdir -p outputs/life-paths-v10
+          for suite in life-paths-v1 game-client-code-splitting trophy-workshop-commit-v94 reserve-hunt-routing-v1 amengi-game-client-v1 game-client-reserve-capture-v2 player-prosthetics-return-v1; do
+            node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v10/${suite}.log"
           done
       - name: Install Chromium from the locked Playwright version
         id: chromium

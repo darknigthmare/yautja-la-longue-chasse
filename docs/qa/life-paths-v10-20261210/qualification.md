@@ -63,6 +63,23 @@ La signature, la balise et les étapes sont des créations pour **La Longue Chas
 
 ## Inventaire officiel
 
-L'inventaire V113 a été écrit puis reproduit avec le fallback Git du head V9 exact. Il couvre **6 792 entrées**, soit **2 762 302 923 octets** de sources et ressources. Le fichier généré mesure **1 314 732 octets** et porte le SHA-256 `1cb6cd6a0b88f608a1e203275a42b5a674ea64207f4fdd7a6d1dbeaf50adf9a6`.
+L'inventaire V113 a été écrit puis reproduit après les corrections d'intégration et leur étape CI, avec le fallback Git du commit V10 `c442d2d31b25d524d18fec97f795254a6fa7a916`. Il couvre **6 793 entrées**, soit **2 762 316 871 octets** de sources et ressources. Le fichier généré mesure **1 314 909 octets** et porte le SHA-256 `5f617040b57113c7fa27aec394876a9b8f2783d8aa5549cca04b86b3cd1b9842`.
 
 Les nouvelles recettes, les tests réellement exécutés par le workflow et leurs helpers sont déclarés dans `runtime-v113-inputs.json`. Les ressources absentes du checkout partiel sont lues depuis les blobs suivis ; les quatre nouveaux fichiers applicatifs sont inclus par l'énumération de `app/`. Les rapports générés restent exclus de leurs propres entrées. Les [journaux d'écriture et de contrôle](integration/inventory-verification.json) conservent les commandes et leurs résultats.
+
+## Corrections d'intégration révélées par la première CI V10
+
+Le premier commit V10 publié, `c442d2d31b25d524d18fec97f795254a6fa7a916`, a permis d'identifier quatre échecs d'intégration. Le [reçu détaillé](integration/ci-harness-corrections.json) relie chaque correction à son job et aux extraits conservés.
+
+- Le job V94 compte 203 succès sur 204 tests : son environnement VM n'avait pas reçu le nouveau helper natif `activeWarpPrototypeSearchV10`, évalué au début de `go()`. Le correctif raccorde le vrai helper dans quatre harnais : trophées, routage Réserve, capture Réserve et Amengi, en conservant leurs assertions.
+- L'ancien workflow V2 attendait un libellé dépassé dans le panneau de vie. La confiance du nouvel accord reste 50 et celle du parcours de cadet reste 60 ; seules les paroles attendues par le test sont alignées avec le rendu historique déjà présent en V9.
+- Le checkout sélectif médical omettait `homeworld-scene-ssr-v78.mjs`. Le workflow des prothèses inclut maintenant ce helper dans son checkout, ses déclencheurs et son relevé des sources.
+- Le test de découpage JavaScript exigeait une forme textuelle unique de `React.lazy`. L'analyse AST accepte le wrapper asynchrone existant, vérifie que le module réellement importé est retourné et conserve les contrôles contre les imports immédiats.
+
+Aucun fichier applicatif n'est modifié par ce lot correctif. Les trois derniers défauts étaient déjà présents à la tête V9. Leurs corrections n'ajoutent pas de progression ni de récompense à la campagne.
+
+Après le retour de l'environnement local, les sept suites ciblées ont réussi **125 tests sur 125**, sans échec ni test ignoré : parcours de vie 15, trophées 55, routage Réserve 16, Amengi 10, captures Réserve 15, retour après soin 10 et chargement différé 4. Les [six parcours](integration/corrections-tests/verification.json) et le [contrôle de chargement](integration/code-splitting-correction/receipt.json) conservent leurs logs et empreintes. Le lint commun des sept fichiers a également réussi.
+
+Le workflow V10 exécute désormais ces sept suites séquentiellement avec le plafond de 3 072 Mio, en complément du TypeScript global, des suites V10 et des recettes navigateur. Tous leurs fichiers et le helper SSR sont pris en compte par les déclencheurs ; le test de chargement différé rejoint l'inventaire des sources.
+
+À la lecture du premier run V10, la compilation TypeScript complète, le lint, les régressions V3 à V9 et l'étape des quatre suites V10/vol/V173 ont réussi. Les recettes navigateur sont encore en cours à ce point de publication. Le résultat distant complet et celui du commit correctif seront indiqués dans la PR ; cette étape réussie n'est pas présentée comme une recette entière terminée.

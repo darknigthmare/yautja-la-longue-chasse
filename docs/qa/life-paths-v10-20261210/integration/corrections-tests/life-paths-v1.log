@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: the 21 authored operations have physical routes, ordered objectives and a separate return
+ok 1 - the 21 authored operations have physical routes, ordered objectives and a separate return
+  ---
+  duration_ms: 5.795517
+  type: 'test'
+  ...
+# Subtest: walls, boundaries, distant objectives and premature extraction do not spend a turn
+ok 2 - walls, boundaries, distant objectives and premature extraction do not spend a turn
+  ---
+  duration_ms: 0.469333
+  type: 'test'
+  ...
+# Subtest: danger follows its rhythm, removes safety margins and never awards a failed outing
+ok 3 - danger follows its rhythm, removes safety margins and never awards a failed outing
+  ---
+  duration_ms: 0.295283
+  type: 'test'
+  ...
+# Subtest: 96 turns end an outing; abandon and retry preserve failures without rewards or phantom deaths
+ok 4 - 96 turns end an outing; abandon and retry preserve failures without rewards or phantom deaths
+  ---
+  duration_ms: 48.740507
+  type: 'test'
+  ...
+# Subtest: Enforcer appointment, pursuit and return are earned sequentially and cannot be duplicated
+ok 5 - Enforcer appointment, pursuit and return are earned sequentially and cannot be duplicated
+  ---
+  duration_ms: 16.518199
+  type: 'test'
+  ...
+# Subtest: an open Enforcer panel rechecks authority on every move and debrief; safe withdrawal stays possible
+ok 6 - an open Enforcer panel rechecks authority on every move and debrief; safe withdrawal stays possible
+  ---
+  duration_ms: 11.350954
+  type: 'test'
+  ...
+# Subtest: voluntary exile and established Bad Blood open distinct outings without inventing crimes
+ok 7 - voluntary exile and established Bad Blood open distinct outings without inventing crimes
+  ---
+  duration_ms: 23.589318
+  type: 'test'
+  ...
+# Subtest: career archives reject malformed history, foreign owners, future versions and invented completions
+ok 8 - career archives reject malformed history, foreign owners, future versions and invented completions
+  ---
+  duration_ms: 19.960739
+  type: 'test'
+  ...
+# Subtest: each consenting cadet needs its own real training receipt; one apprentice cannot lend proof to the other
+ok 9 - each consenting cadet needs its own real training receipt; one apprentice cannot lend proof to the other
+  ---
+  duration_ms: 238.805967
+  type: 'test'
+  ...
+# Subtest: Adjutant requires the sourced appointment, not a profile label, honor total or invented function
+ok 10 - Adjutant requires the sourced appointment, not a profile label, honor total or invented function
+  ---
+  duration_ms: 16.566131
+  type: 'test'
+  ...
+# Subtest: federation needs an actual clan title, completed conquest and three distinct played agreements
+ok 11 - federation needs an actual clan title, completed conquest and three distinct played agreements
+  ---
+  duration_ms: 113.318844
+  type: 'test'
+  ...
+# Subtest: repeated failed negotiations remain recoverable after three later agreements
+ok 12 - repeated failed negotiations remain recoverable after three later agreements
+  ---
+  duration_ms: 43.429589
+  type: 'test'
+  ...
+# Subtest: retirement requires an Elder, a sealed legacy and a settled campaign at a coherent date
+ok 13 - retirement requires an Elder, a sealed legacy and a settled campaign at a coherent date
+  ---
+  duration_ms: 4.694878
+  type: 'test'
+  ...
+# Subtest: a fabricated retirement cannot be attached to a different last command or an empty testament
+ok 14 - a fabricated retirement cannot be attached to a different last command or an empty testament
+  ---
+  duration_ms: 0.382904
+  type: 'test'
+  ...
+# Subtest: the real save writer keeps career revisions atomic and a retired slot read-only except settings
+ok 15 - the real save writer keeps career revisions atomic and a retired slot read-only except settings
+  ---
+  duration_ms: 14.487708
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13745.076937

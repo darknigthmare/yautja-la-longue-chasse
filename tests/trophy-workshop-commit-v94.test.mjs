@@ -6,6 +6,7 @@ export * from './app/game/systems/trophyWorkshopCommitV94';
 export * from './app/game/save';
 export * from './app/game/systems/mimicrySaveReferencesV276';
 export { activeLifeActivityV2 } from './app/game/systems/lifeActivitiesV2';
+export { activeWarpPrototypeSearchV10 } from './app/game/systems/warpPrototypeSearchCampaignV10';
 export { blackGodStatusV162 } from './app/game/systems/blackGodV162';
 export { tribunalAccessV147 } from './app/game/systems/honorTribunalV147';
 export { currentSpaceRescueRecoveryR1EH } from './app/game/systems/spaceRescueRecoveryPresenceR1EH';
@@ -129,6 +130,7 @@ for(const name of ['persist','persistNursery','persistSocialProgress','go','laun
  }
  // These callbacks check campaign access before they reach the rite guard.
  env.blackGodStatusV162 = a.blackGodStatusV162;
+ env.activeWarpPrototypeSearchV10 = a.activeWarpPrototypeSearchV10;
  env.tribunalAccessV147 = a.tribunalAccessV147;
  env.normalizeSpaceRoutesV159 = a.normalizeSpaceRoutesV159;
  // These callbacks also read the current location before the rite guard to

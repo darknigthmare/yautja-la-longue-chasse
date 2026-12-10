@@ -2786,6 +2786,7 @@
     "tests/fixtures/preserve-v6-source-20261102/grand-hunts-904cfa.test.mjs.txt",
     "tests/game-client-active-hunt.test.mjs",
     "tests/game-client-exploration-persistence.test.mjs",
+    "tests/game-client-code-splitting.test.mjs",
     "tests/game-client-reserve-capture-v2.test.mjs",
     "tests/game-client-ship-flow.test.mjs",
     "tests/game-client-solo-v70-integration.test.mjs",

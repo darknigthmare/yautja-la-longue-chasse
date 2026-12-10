@@ -2,8 +2,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
+import { build } from 'esbuild';
 import ts from 'typescript';
 import { activeLifeActivityV2 } from '../app/game/systems/lifeActivitiesV2.ts';
+
+const warpSearchBundle = await build({
+  stdin: { contents: "export { activeWarpPrototypeSearchV10 } from './app/game/systems/warpPrototypeSearchCampaignV10';",
+    resolveDir: process.cwd(), loader: 'ts' },
+  bundle: true, write: false, platform: 'node', format: 'esm', logLevel: 'silent',
+});
+const { activeWarpPrototypeSearchV10 } = await import('data:text/javascript;base64,' +
+  Buffer.from(warpSearchBundle.outputFiles[0].text).toString('base64'));
 
 const source = readFileSync(new URL('../app/game/GameClient.tsx', import.meta.url), 'utf8');
 const tree = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -21,6 +30,7 @@ function nodeWhere(predicate) {
 
 function actualFunction(node, environment) {
   environment.activeLifeActivityV2 = activeLifeActivityV2;
+  environment.activeWarpPrototypeSearchV10 = activeWarpPrototypeSearchV10;
   const compiled = ts.transpileModule(`const actual = ${node.getText(tree)};`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
