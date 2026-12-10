@@ -63,12 +63,16 @@
           "run": "npx eslint --max-warnings=0 app/game/systems/huntContactRadioV1.ts tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs\nnpx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck app/game/systems/huntContactRadioV1.ts"
         },
         {
+          "name": "Mounted production HuntCanvas radio and native checkpoint",
+          "run": "node scripts/qa-hunt-contact-radio-v1.mjs"
+        },
+        {
           "name": "Preserve summaries",
           "if": "always()",
           "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
           "with": {
             "name": "sys17-contact-radio-${{ github.sha }}",
-            "path": "outputs/phase2-alerts/*.log\noutputs/phase2-alerts/*.txt\noutputs/phase2-alerts/*.json\noutputs/phase2-alerts/*.png",
+            "path": "outputs/phase2-alerts/**/*.log\noutputs/phase2-alerts/**/*.txt\noutputs/phase2-alerts/**/*.json\noutputs/phase2-alerts/**/*.png",
             "if-no-files-found": "warn",
             "retention-days": 30
           }
