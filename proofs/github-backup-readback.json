@@ -1,0 +1,21 @@
+{
+  "remote_commit": "fc55eb554088169e5f68429de7b255066aaed8b8",
+  "branch": "archive/gpt-local-files-20261210",
+  "method": "Independent git fetch then git show from remote commit; SHA256 comparison with immutable local archives",
+  "files": [
+    {
+      "name": "Yautja_Travaux_Locaux_20261210.zip",
+      "bytes": 4397209,
+      "sha256": "f1648f6b29aa382d2094ce286772f24326386655a830ab345f2e3e27819a24b9",
+      "git_blob_sha1": "219a4c4dd76a4a6229e044efdb609fe1d2910cf5",
+      "verified": true
+    },
+    {
+      "name": "Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip",
+      "bytes": 7816703,
+      "sha256": "c99f958e9ed37bf3c74ff8c2049566ac66fc885988ce6f2f8041a2303778fbc1",
+      "git_blob_sha1": "fb373d3dd437e904775254e7c34b594b8a3c51bc",
+      "verified": true
+    }
+  ]
+}

@@ -22,6 +22,42 @@
       "unbacked_count": 141,
       "issues": [],
       "name": "Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip"
+    },
+    {
+      "bytes": 6805051,
+      "sha256": "c6c240dbd34f6db12cb345df9f7572c51b0b5a54bf20372bdd811763eb49a22a",
+      "git_blob_sha1": "0cb62b215f2466e12c49cf0c1fe8d845d0a4b389",
+      "file_count": 71,
+      "archive_entry_count": 73,
+      "source_bytes": 8798301,
+      "requested_file_count": 71,
+      "excluded_count": 0,
+      "zip_crc": "PASS",
+      "source_byte_checks": "PASS",
+      "secrets_scan": "PASS",
+      "scan_rules": [
+        "private-key",
+        "openai-key",
+        "github-token",
+        "aws-access-key",
+        "slack-token",
+        "google-api-key",
+        "google-oauth-token",
+        "huggingface-token",
+        "stripe-live-secret",
+        "signed-url-credential",
+        "credentialed-http-url"
+      ],
+      "private_marker_scan": "PASS",
+      "private_marker_hits": 0,
+      "name": "Yautja_Variantes_Archives_20261210.zip"
     }
-  ]
+  ],
+  "files_considered_for_cleanup": {
+    "exact_git_files": 465,
+    "new_archived_variants": 71,
+    "total": 536,
+    "total_bytes": 639142258,
+    "state": "backed up; not yet removed from saved files"
+  }
 }
