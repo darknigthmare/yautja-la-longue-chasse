@@ -6,8 +6,10 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantById, userHunterVariantLayers } from "./userHunterVariants";
 import { biomaskInspectionAllowsUserSlotV1, type HunterInspectionModeV1 } from "./hunterBiomaskInspectionV1";
 import HunterFaceLayer from "./HunterFaceLayer";
+import HunterDreadAdornmentV264 from "./HunterDreadAdornmentV264";
 import HunterMaskEyeOverlay from "./HunterMaskEyeOverlay";
 import type { YautjaFaceSampleV267 } from "./facialPerformanceV267";
+import type { YautjaFaceIntentV269 } from "./facialMixerV269";
 import { PLAYER_PROSTHETIC_ARM_ART_V1, playerProstheticArmLayersV1, playerProstheticArmLocalMatrixV1,
   playerProstheticReplacesSurfaceV1, playerMissingArmForBoneV1, type PlayerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import GoldenAngelScabbardLayersV252 from "./GoldenAngelScabbardLayersV252";
@@ -164,6 +166,8 @@ export interface HunterRigPreviewProps {
   /** Optional physical strand angles supplied by the existing Homeworld simulation. */
   dreadAngles?: readonly number[];
   facePerformance?: YautjaFaceSampleV267;
+  /** Attention/effort supplied by an interactive workshop or its owning scene. */
+  faceIntent?: YautjaFaceIntentV269;
 }
 
 const ARMOR_LABEL: Record<ArmorId, string> = {
@@ -455,6 +459,7 @@ export function HunterRigPreview({
   mountedCarry = false,
   dreadAngles,
   facePerformance,
+  faceIntent,
 }: HunterRigPreviewProps) {
   const inspectingBiomask = inspectionMode === "biomask";
   const visibleClinicalBone = (bone: HunterRigBoneId, pass: HunterMountedLayerVisibility) =>
@@ -907,6 +912,8 @@ export function HunterRigPreview({
       </span>}
   </>;
 
+  const resolvedDreadAngles = dreadAngles ?? HUNTER_DREAD_STRANDS_V63.map((_, index) =>
+    Math.max(-.13, Math.min(.34, speed / 1100 + verticalVelocity / 8000)) + Math.sin(phase * Math.PI * 2 + index) * .018);
   const contents = inspectingBiomask ? (
     <>
       {userVariantFailed && <span role="status" data-user-variant-error style={{ position: "absolute", insetInline: 0,
@@ -929,7 +936,14 @@ export function HunterRigPreview({
               return next;
             }));
           return <span key={`${layer.renderKey}:retry-${userAssetRetryAttempt}`} data-mounted-body-layer={layer.renderKey}
-            style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>{base}</span>;
+            style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
+            {layer.part.slot === "head" ? <HunterFaceLayer src={layer.part.src} part={layer.part} placement={layer.part.placement}
+              appearance={appearance} fallback={base} performance={facePerformance} intent={faceIntent} maskWorn={maskWorn}
+              style={{ ...fullCanvasImage, zIndex: layer.part.z, transform: cssMatrix(layer.matrix), opacity: blending ? 1 : layer.opacity }} />
+              : <UserHunterPaintedSurfaceV251 appearance={appearance} part={layer.part} base={base}
+                slot={`user-variant-${layer.part.slot}`}
+                style={{ ...fullCanvasImage, zIndex: layer.part.z, transform: cssMatrix(layer.matrix), opacity: blending ? 1 : layer.opacity }} />}
+          </span>;
         });
         return blending ? <span key={partId} data-mounted-body-crossfade={partId}
           style={{ ...fullCanvasImage, zIndex: layers[0].part.z, isolation: "isolate" }}>{images}</span> : images;
@@ -942,9 +956,18 @@ export function HunterRigPreview({
         const path = hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId, wornMask);
         const placement = hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId);
         includeFrameLayer(matrix, placement);
-        return registeredLayerBase(path, matrix, 20 + index * 2, `body-${partId}`,
-          hunterBodyPartColorV62(appearance.bodyMorphId, partId, HUNTER_SKIN_FILTERS_V114[appearance.skinId]),
+        const filter = hunterBodyPartColorV62(appearance.bodyMorphId, partId, HUNTER_SKIN_FILTERS_V114[appearance.skinId]);
+        const base = registeredLayerBase(path, matrix, 20 + index * 2, `body-${partId}`, filter,
           undefined, placement, hunterBodyPartClipCssV62(appearance.bodyMorphId, partId));
+        const layerStyle = { ...fullCanvasImage, zIndex: 20 + index * 2, transform: cssMatrix(matrix) };
+        return partId === "head" && placement && !faceCovered
+          ? <HunterFaceLayer key={partId} src={path} placement={placement} appearance={appearance} fallback={base}
+              style={layerStyle} baseFilter={filter} performance={facePerformance} intent={faceIntent} maskWorn={faceCovered} />
+          : <span key={partId}>
+              <ChromaticSurfaceV113 appearance={appearance} channel="skin" piece="skin"
+                maskPath={path} placement={placement} style={layerStyle} baseFilter={filter} base={base} />
+              <SkinPatternSurfaceV146 appearance={appearance} maskPath={path} placement={placement} style={layerStyle} />
+            </span>;
       })}
       {!userVariantActive && hunterMountedBoneVisible("head", layerVisibility) && maskWorn && appearance.biomaskId &&
         registeredLayerBase(hunterMaskRigPath(appearance.biomaskId), maskMatrix, 70 + maskDepthOffset,
@@ -999,9 +1022,12 @@ export function HunterRigPreview({
             () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }));
           return <span key={layer.renderKey} data-mounted-body-layer={layer.renderKey}
             style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
-            <UserHunterPaintedSurfaceV251 appearance={appearance} part={layer.part} base={base}
-              slot={`user-variant-${layer.part.slot}`}
+            {layer.part.slot === "head" ? <HunterFaceLayer src={layer.part.src} part={layer.part} placement={layer.part.placement}
+              appearance={appearance} fallback={base} performance={facePerformance} intent={faceIntent} maskWorn={maskWorn}
               style={{ ...fullCanvasImage, zIndex: layer.part.z, transform: cssMatrix(layer.matrix), opacity: blending ? 1 : layer.opacity }} />
+              : <UserHunterPaintedSurfaceV251 appearance={appearance} part={layer.part} base={base}
+              slot={`user-variant-${layer.part.slot}`}
+              style={{ ...fullCanvasImage, zIndex: layer.part.z, transform: cssMatrix(layer.matrix), opacity: blending ? 1 : layer.opacity }} />}
           </span>;
         });
         // Add premultiplied samples only within this part. Source-over between
@@ -1013,8 +1039,10 @@ export function HunterRigPreview({
 
       {clinicalArmContents}
 
+      {visibleClinicalBone("head", layerVisibility) && <HunterDreadAdornmentV264
+        appearance={appearance} frame={frame} angles={resolvedDreadAngles} />}
       {!userVariantActive && visibleClinicalBone("head", layerVisibility) && solveHunterDreadsV63(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId,
-        dreadAngles ?? HUNTER_DREAD_STRANDS_V63.map((_, index) => Math.max(-.13, Math.min(.34, speed / 1100 + verticalVelocity / 8000)) + Math.sin(phase * Math.PI * 2 + index) * .018)
+        resolvedDreadAngles
       ).map((strand, index) => {
         includeFrameLayer(strand.matrix);
         return (
@@ -1080,7 +1108,7 @@ export function HunterRigPreview({
         const layerStyle = { ...fullCanvasImage, zIndex: z, transform: cssMatrix(matrix), clipPath };
         if (partId === "head" && placement && !faceCovered) return [
           <HunterFaceLayer key="native-facial-surface" src={path} placement={placement} appearance={appearance}
-            style={layerStyle} baseFilter={skinFilter} performance={facePerformance}/>
+            style={layerStyle} baseFilter={skinFilter} performance={facePerformance} intent={faceIntent} maskWorn={faceCovered}/>
         ];
         return [
           <ChromaticSurfaceV113 key={`chromatic-skin-${partId}`} appearance={appearance} channel="skin" piece="skin"
@@ -1160,7 +1188,7 @@ export function HunterRigPreview({
 
       {/* V145 side dreadlocks: in front of the near shoulder, under a worn biomask. */}
       {!userVariantActive && visibleClinicalBone("head", layerVisibility) && solveHunterSideDreadsV145(frame, appearance.bodyMorphId, appearance.dreadStyleId, appearance.headStyleId,
-        dreadAngles ?? HUNTER_DREAD_STRANDS_V63.map((_, index) => Math.max(-.13, Math.min(.34, speed / 1100 + verticalVelocity / 8000)) + Math.sin(phase * Math.PI * 2 + index) * .018)
+        resolvedDreadAngles
       ).map((strand, index) => {
         includeFrameLayer(strand.matrix);
         return (

@@ -46,7 +46,9 @@ function triangle(ctx: CanvasRenderingContext2D, image: CanvasImageSource, src: 
  * Pigments/marks already baked into a rig-sized source move with the skin.
  */
 export function composeYautjaFacialRasterV267(source: CanvasImageSource, placement: HunterLayerPlacement, sample: YautjaFaceSampleV267, sourceIsRigSized = false, rasterScale: 1 | 2 | 3 = 1): HTMLCanvasElement | null {
-  if (sample.jawOpen < .001 && sample.throatCompression < .001 && sample.upperFaceTension < .001 && Math.max(sample.leftBlink,sample.rightBlink) < .001 && Math.abs(sample.browLift) < .001 && Math.max(Math.abs(sample.gazeX),Math.abs(sample.gazeY)) < .001 && Object.values(sample.mandibles).every(value=>Math.abs(value)<.001)) return null;
+  const shaped = sample.anatomy?.mandibles === "asymmetric" || sample.anatomy?.mandibles === "broken-tusk"
+    || !!sample.anatomy?.tusks && sample.anatomy.tusks !== "natural";
+  if (!shaped && sample.jawOpen < .001 && sample.throatCompression < .001 && sample.upperFaceTension < .001 && Math.max(sample.leftBlink,sample.rightBlink) < .001 && Math.abs(sample.browLift) < .001 && Math.max(Math.abs(sample.gazeX),Math.abs(sample.gazeY)) < .001 && Object.values(sample.mandibles).every(value=>Math.abs(value)<.001)) return null;
   const scale=rasterScale===2||rasterScale===3?rasterScale:1;
   const s = scratch(source,scale); if (!s) return null;
   const { base, context, original, output } = s;

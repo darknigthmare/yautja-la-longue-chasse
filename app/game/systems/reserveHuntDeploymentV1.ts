@@ -5,6 +5,7 @@ import type { ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 import type { ReserveTransportV1 } from './reserveHuntCatalogueV1';
 import { reservePreyLabelV1 } from './reserveHuntCatalogueV1';
 import { reserveHuntInsertionPositionsV2, RESERVE_HYBRID_PHYSICS_V2 } from './reserveHuntSimulationV2';
+import { RESERVE_EXPANSE_SUFFIX_V3 } from './reserveHuntExpanseV3';
 
 export const RESERVE_DEPLOYMENT_RULES_V1 = 'airdrop-v1' as const;
 export type ReserveHuntDeploymentKindV1 = 'player' | 'prey' | 'support' | 'cargo';
@@ -34,30 +35,32 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 const duration = (transport: ReserveTransportV1) => transport === 'heavy' ? 168 : transport === 'pod' ? 132 : 150;
 
 function manifest(field: ReserveHuntFieldV1): ReserveHuntDeploymentStateV1 {
+  const expanded = field.worldId.endsWith(RESERVE_EXPANSE_SUFFIX_V3), descent = expanded ? 240 : 150;
+  const fallTicks = expanded ? 108 : 36;
   const positions = reserveHuntInsertionPositionsV2(field);
   const events: ReserveHuntDeploymentEventV1[] = field.prey.flatMap((actor, index) => {
     if (actor.source !== 'stasis') return [];
-    const releaseTick = 18 + index * 18, landTick = releaseTick + duration(actor.transport);
+    const releaseTick = (expanded ? 90 : 18) + index * 18, landTick = releaseTick + duration(actor.transport) + (expanded ? 90 : 0);
     return [{ ...positions.prey[index], kind: 'prey' as const, name: reservePreyLabelV1(actor.definitionId, actor.id),
-      transport: actor.transport, releaseTick, openTick: releaseTick + 36, landTick, readyTick: landTick + 18 }];
+      transport: actor.transport, releaseTick, openTick: releaseTick + fallTicks, landTick, readyTick: landTick + 18 }];
   });
   const preyReadyTick = Math.max(0, ...events.map(event => event.readyTick));
   // The chosen head start starts after the last prey is ready and precedes
   // cargo release. A separate descent leaves each landing readable even at 0 s.
-  const hunterLand = Math.max(240, preyReadyTick + 210 + field.draft.headStartSeconds * 30);
-  const readyTick = hunterLand + 36, hunterReleaseTick = hunterLand - 150;
+  const hunterLand = Math.max(expanded ? 420 : 240, preyReadyTick + descent + 60 + field.draft.headStartSeconds * 30);
+  const readyTick = hunterLand + 36, hunterReleaseTick = hunterLand - descent;
   const cargoLand = hunterLand - 60;
   events.push({ id: `cargo:${field.runId}:loadout`, kind: 'cargo', name: 'Caisse du paquetage de chasse',
-    ...positions.cargo, transport: 'parachute', releaseTick: cargoLand - 150,
-    openTick: cargoLand - 114, landTick: cargoLand, readyTick: cargoLand + 18 });
+    ...positions.cargo, transport: 'parachute', releaseTick: cargoLand - descent,
+    openTick: cargoLand - descent + fallTicks, landTick: cargoLand, readyTick: cargoLand + 18 });
   field.supports.forEach((actor, index) => {
     const landTick = hunterLand - 30 - index * 9;
-    const releaseTick = Math.max(0, landTick - duration(actor.transport));
+    const releaseTick = Math.max(0, landTick - duration(actor.transport) - (expanded ? 90 : 0));
     events.push({ ...positions.supports[index], kind: 'support', name: actor.name, transport: actor.transport,
-      releaseTick, openTick: releaseTick + 36, landTick, readyTick: landTick + 18 });
+      releaseTick, openTick: releaseTick + fallTicks, landTick, readyTick: landTick + 18 });
   });
   events.push({ id: 'player', kind: 'player', name: 'Chasseur', ...positions.player, transport: 'parachute',
-    releaseTick: hunterReleaseTick, openTick: hunterReleaseTick + 42, landTick: hunterLand, readyTick });
+    releaseTick: hunterReleaseTick, openTick: hunterReleaseTick + (expanded ? 114 : 42), landTick: hunterLand, readyTick });
   return { version: 1, rules: RESERVE_DEPLOYMENT_RULES_V1, runId: field.runId, readyTick, preyReadyTick, hunterReleaseTick,
     loadout: { weaponIds: [...field.loadout.weaponIds], gearIds: [...field.loadout.gearIds], equipment: field.draft.equipment }, events };
 }

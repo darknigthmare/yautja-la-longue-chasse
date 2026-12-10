@@ -2,6 +2,8 @@ import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { PRESERVED_BIOMASKS_V62, REFERENCE_BIOMASKS_V62 } from "./biomaskCatalogueV62";
 import { Y_A_U_T_J_A_CONCEPT_MASKS_V133 } from "./conceptBiomasksV133.ts";
 import { HUNTER_ASSET_ROOT_V3, hunterMaskThumbnailPath } from "./hunterVisuals.ts";
+import { HUNTER_DREAD_ARRANGEMENTS_V264 } from "./hunterDreadStylesV264";
+import { HUNTER_DREAD_PIGMENTS_V264 } from "./hunterDreadPigmentsV264";
 import type {
   ArmorTintId,
   BiomaskId,
@@ -80,6 +82,10 @@ export const DREAD_OPTIONS: ReadonlyArray<{
     detail: "Tresse à bandes rouges",
     image: `${HUNTER_ASSET_ROOT_V3}/dreads/huntress.webp`,
   },
+  ...HUNTER_DREAD_ARRANGEMENTS_V264.map(style => ({
+    id: style.id, label: style.label, detail: style.detail,
+    image: `${HUNTER_ASSET_ROOT_V3}/dreads/${style.texture}.webp`,
+  })),
 ];
 
 export const ARMOR_STYLE_OPTIONS: ReadonlyArray<{
@@ -125,9 +131,13 @@ export const DREAD_TINT_OPTIONS: ReadonlyArray<{
   label: string;
   swatch: string;
 }> = [
-  { id: "obsidian", label: "Obsidienne", swatch: "#17181b" },
-  { id: "umber", label: "Terre d’ombre", swatch: "#4b3428" },
-  { id: "ashen", label: "Cendre", swatch: "#8a8881" },
+  { id: "obsidian", label: "Obsidienne", swatch: HUNTER_DREAD_PIGMENTS_V264.obsidian },
+  { id: "umber", label: "Terre d’ombre", swatch: HUNTER_DREAD_PIGMENTS_V264.umber },
+  { id: "ashen", label: "Cendre", swatch: HUNTER_DREAD_PIGMENTS_V264.ashen },
+  { id: "copper", label: "Cuivre rouge", swatch: HUNTER_DREAD_PIGMENTS_V264.copper },
+  { id: "bone", label: "Os clair", swatch: HUNTER_DREAD_PIGMENTS_V264.bone },
+  { id: "moss", label: "Mousse", swatch: HUNTER_DREAD_PIGMENTS_V264.moss },
+  { id: "blue-black", label: "Noir bleuté", swatch: HUNTER_DREAD_PIGMENTS_V264["blue-black"] },
 ];
 
 export const ARMOR_TINT_OPTIONS: ReadonlyArray<{
@@ -138,5 +148,9 @@ export const ARMOR_TINT_OPTIONS: ReadonlyArray<{
   { id: "gunmetal", label: "Métal canon", swatch: "#75818a" },
   { id: "bronze", label: "Bronze du clan", swatch: "#98704b" },
   { id: "obsidian", label: "Obsidienne", swatch: "#272b31" },
+  { id: "crimson", label: "Rouge cramoisi", swatch: "#8e3c38" },
+  { id: "rust", label: "Patine rouille", swatch: "#986144" },
+  { id: "bone", label: "Ivoire patiné", swatch: "#c4b797" },
+  { id: "jade", label: "Patine de jade", swatch: "#5d7a60" },
 ];
 

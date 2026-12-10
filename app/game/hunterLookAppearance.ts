@@ -12,6 +12,8 @@ export type HunterLookField =
   | "bodyBuildIdV180"
   | "dreadAdornmentIdV180"
   | "faceMandiblesIdV180"
+  | "faceTusksIdV264"
+  | "piecesV146"
   | "faceEyesIdV180"
   | "backpackIdV180"
   | "backArmorIdV180"

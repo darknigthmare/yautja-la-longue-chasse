@@ -1,0 +1,59 @@
+{
+  "status": "PASS_SCOPED_REVIEW",
+  "baseCommit": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+  "dateParis": "2026-12-11",
+  "strictTypecheck": {
+    "status": "PASS",
+    "files": 57,
+    "scope": "Strict syntactic and semantic diagnostics of every app/browser-fixture TypeScript file changed since the recorded base, including untracked files and resolving real dependencies. Not a full repository tsc or production build."
+  },
+  "eslint": {
+    "status": "PASS",
+    "files": 75
+  },
+  "browser": {
+    "reserve": {
+      "checks": 21,
+      "errors": 0,
+      "missingAssets": 0,
+      "changedSources": []
+    },
+    "workshop": {
+      "checks": 18,
+      "errors": 0,
+      "missingAssets": 0
+    }
+  },
+  "domainChecks": {
+    "initialBatch": {
+      "tests": 173,
+      "pass": 148,
+      "fail": 25,
+      "followup": "Twenty missing native-asset assertions re-run successfully after exact base restoration; five historical scene fixture failures corrected and re-run. See archived initial log and follow-up logs."
+    },
+    "habitatAndMaskAttachment": {
+      "tests": 29,
+      "pass": 29
+    },
+    "historicalTerrainSuites": {
+      "tests": 80,
+      "pass": 80
+    },
+    "deploymentComposition": {
+      "tests": 9,
+      "pass": 9
+    },
+    "anatomyIncludingBrowser": {
+      "tests": 20,
+      "pass": 20,
+      "evidence": "Tool stdout reported by anatomy worker and three screenshots; no persisted stdout log."
+    }
+  },
+  "noAggregateTestTotal": "Suites overlap. Counts are per invocation and must not be added as unique tests.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "globalTypecheck": "Not completed locally: memory limits; scoped strict check succeeded.",
+  "productionBuild": "Not certified by this work",
+  "deployment": "Not deployed by this change",
+  "finalSourceHashesMatch": true
+}

@@ -185,6 +185,8 @@ export type HunterMorphologyProfileIdV185 =
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
 export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
 export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
+/** Cosmetic tooth shapes deform the selected head's own pixels; they grant no combat stats. */
+export type HunterFaceTusksIdV264 = "natural" | "long" | "hooked" | "broken-left" | "broken-right";
 export type HunterFaceEyesIdV180 = "natural" | "clouded" | "scarred";
 export type HunterBackpackIdV180 = "none" | "field-pack" | "trophy-frame" | "caster-rack" | "survival-pack";
 export type HunterBackArmorIdV180 = "none" | "spine-plates" | "ceremonial" | "reinforced" | "bone";
@@ -306,14 +308,18 @@ export type DreadStyleId =
   | "elder"
   | "temple"
   | "feral"
-  | "huntress";
+  | "huntress"
+  | "thick"
+  | "thin"
+  | "swept"
+  | "crest";
 
-export type DreadTintId = "obsidian" | "umber" | "ashen";
+export type DreadTintId = "obsidian" | "umber" | "ashen" | "copper" | "bone" | "moss" | "blue-black";
 
 /** The preserved V3 head is an original clan design, not a named film likeness. */
 export type HunterHeadStyleId = "reference" | "legacy-clan";
 
-export type ArmorTintId = "gunmetal" | "bronze" | "obsidian";
+export type ArmorTintId = "gunmetal" | "bronze" | "obsidian" | "crimson" | "rust" | "bone" | "jade";
 
 export type LaserColorId = "crimson" | "electric" | "amber" | "violet" | "cyan";
 
@@ -362,6 +368,7 @@ export interface HunterAppearance {
   bodyBuildIdV180?: HunterBodyBuildIdV180;
   dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
   faceMandiblesIdV180?: HunterFaceMandiblesIdV180;
+  faceTusksIdV264?: HunterFaceTusksIdV264;
   faceEyesIdV180?: HunterFaceEyesIdV180;
   backpackIdV180?: HunterBackpackIdV180;
   backArmorIdV180?: HunterBackArmorIdV180;

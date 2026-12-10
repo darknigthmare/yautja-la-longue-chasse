@@ -7,6 +7,7 @@ import { normalizeHexV146 } from "./hunterPiecesV146.ts";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { fitUserHunterForeignPartV251 } from "./userHunterPartFitV251";
 import { modularBiomaskFitKeyV1, resolveBiomaskFitV1 } from "./biomaskFitProfilesV1";
+import { fitModularBiomaskAnatomyV264, modularBiomaskSourceRegistrationV264 } from "./hunterBiomaskAnatomyV264";
 
 /** Each anatomy segment stays present. Equipment can be replaced or removed independently. */
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
@@ -439,6 +440,7 @@ export function userHunterVariantLayers(appearance: UserHunterBiomaskAppearanceV
   const variant = userHunterVariantById(appearance.userVariant?.variantId);
   const parts = userHunterVariantParts(appearance, maskWorn);
   const maskFit = variant ? resolveUserHunterBiomaskFitV1(appearance, parts, variant.id) : null;
+  const selectedHead = parts.find(part => part.slot === "head");
   return parts
     .filter(part => !part.carriedWeaponEntryId || !renderedWeaponEntryIds.includes(part.carriedWeaponEntryId))
     .map(part => {
@@ -452,6 +454,20 @@ export function userHunterVariantLayers(appearance: UserHunterBiomaskAppearanceV
         const shoulder = transformPoint(relativeBoneMatrix(targetFrame, sourceFrame, anchor), source);
         const carried = transformPoint(matrix, source);
         matrix = { ...matrix, e: matrix.e + shoulder.x - carried.x, f: matrix.f + shoulder.y - carried.y };
+      }
+      if (part.slot === "mask" && selectedHead) {
+        const maskOwner = userHunterVariantById(part.variantId);
+        const sourceHead = maskOwner?.defaultPartIds.map(id => USER_HUNTER_CATALOGUE.parts.find(candidate => candidate.id === id))
+          .find(candidate => candidate?.slot === "head");
+        if (sourceHead) {
+          const headSourceFrame = variantBindFrame(selectedHead.variantId);
+          const headMatrix = selectedHead.variantId !== appearance.userVariant?.variantId
+            ? fitUserHunterForeignPartV251(targetFrame, headSourceFrame, "head")
+            : relativeBoneMatrix(targetFrame, headSourceFrame, "head");
+          matrix = part.variantId === selectedHead.variantId ? headMatrix
+            : fitModularBiomaskAnatomyV264(sourceHead, selectedHead, headMatrix);
+          matrix = multiplyAffine(matrix, modularBiomaskSourceRegistrationV264(part, sourceHead));
+        }
       }
       // The correction belongs to the source mask before its animated head
       // transform. Canvas and DOM then share the same reflection and pivot.

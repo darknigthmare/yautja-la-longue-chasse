@@ -1,3 +1,5 @@
+import { buildReserveExpanseWorldV3 } from './reserveHuntExpanseV3';
+
 /** Authored reserve terrain. These four worlds and their landmarks are original
  * game locations; the camera grammar adapts hunting/exploration to existing art.
  * Ground x/y, elevation z and projected screen pixels are deliberately separate. */
@@ -555,7 +557,9 @@ const ISKHEL = buildWorld({
 
 
 export const RESERVE_HUNT_WORLDS_V2: readonly ReserveHuntWorldV2[] = [VHARUUN, AVAR_KESH, KHAR_DUUN, ISKHEL];
-export const reserveHuntWorldV2 = (id: unknown): ReserveHuntWorldV2 | undefined => RESERVE_HUNT_WORLDS_V2.find(world => world.id === id);
+export const RESERVE_HUNT_WORLDS_V3: readonly ReserveHuntWorldV2[] = RESERVE_HUNT_WORLDS_V2.map(buildReserveExpanseWorldV3);
+export const reserveHuntWorldV2 = (id: unknown): ReserveHuntWorldV2 | undefined =>
+  RESERVE_HUNT_WORLDS_V2.find(world => world.id === id) ?? RESERVE_HUNT_WORLDS_V3.find(world => world.id === id);
 export const reserveHuntSceneV2 = (worldId: unknown, sceneId: unknown): ReserveHuntSceneV2 | undefined => reserveHuntWorldV2(worldId)?.scenes.find(scene => scene.id === sceneId);
 
 /** Returns physical scene-to-scene steps only. Renderers must not use this as a

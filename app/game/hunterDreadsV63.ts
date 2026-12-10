@@ -1,6 +1,8 @@
 import type { DreadStyleId, HunterBodyMorphId, HunterHeadStyleId } from './types';
 import { invertAffine, multiplyAffine, relativeBoneMatrix, solveHunterRig, transformPoint, type AffineMatrix, type HunterRigFrame, type RigPoint } from './hunterRig';
 import profiles from './data/hunterDreadProfilesV63.json';
+import { hunterDreadTextureV264, hunterDreadRearArrangementV264, hunterDreadSideArrangementV264,
+  type HunterDreadTextureV264 } from './hunterDreadStylesV264';
 
 /** Every existing bitmap is a single curved strand, registered to this collar. */
 export const HUNTER_DREAD_SOURCE_ROOT = { x: 143, y: 43 } as const;
@@ -136,10 +138,10 @@ function contactCount(matrix: AffineMatrix, scale: number, samples: readonly Sam
 export function solveHunterDreadsV63(frame: HunterRigFrame, morph: HunterBodyMorphId, style: DreadStyleId,
   headStyle: HunterHeadStyleId = 'reference', angles: readonly number[] = []): HunterDreadLayerV63[] {
   const head = relativeBoneMatrix(frame, BIND, 'head'), socket = hunterDreadSocketV63(morph, headStyle);
-  const bodies = colliders(frame, morph), samples = profiles[style].samples;
-  return HUNTER_DREAD_STRANDS_V63.map((strand, index) => {
+  const bodies = colliders(frame, morph), samples = profiles[hunterDreadTextureV264(style)].samples;
+  return hunterDreadRearArrangementV264(style, HUNTER_DREAD_STRANDS_V63).map((strand, index) => {
     const root = { x: socket.x + strand.x, y: socket.y + strand.y };
-    const requested = clamp(strand.rest + finite(angles[index] ?? 0), -.25, 1.15);
+    const requested = clamp(strand.rest + finite(angles[index % HUNTER_DREAD_STRANDS_V63.length] ?? 0), -.25, 1.15);
     let angle = requested, matrix = layerMatrix(head, root, strand.scale, angle);
     let contacts = contactCount(matrix, strand.scale, samples, bodies);
     if (contacts) {
@@ -166,7 +168,7 @@ export function solveHunterDreadsV63(frame: HunterRigFrame, morph: HunterBodyMor
  * space; they are drawn IN FRONT of the torso and shoulder armour (but under a
  * worn biomask) and swing with the same spring angles as the rear strands.
  */
-export const HUNTER_DREAD_SIDE_STRANDS_V145: Readonly<Record<DreadStyleId, readonly { x: number; y: number; rest: number; scale: number }[]>> = {
+export const HUNTER_DREAD_SIDE_STRANDS_V145: Readonly<Record<HunterDreadTextureV264, readonly { x: number; y: number; rest: number; scale: number }[]>> = {
   classic: [{ x: 4, y: 4, rest: -.3, scale: .62 }, { x: 8, y: 10, rest: -.4, scale: .56 }, { x: 11, y: 16, rest: -.5, scale: .5 }],
   ringed: [{ x: 4, y: 4, rest: -.3, scale: .62 }, { x: 8, y: 10, rest: -.4, scale: .56 }, { x: 11, y: 16, rest: -.5, scale: .5 }],
   braided: [{ x: 4, y: 4, rest: -.28, scale: .64 }, { x: 8, y: 10, rest: -.38, scale: .58 }, { x: 11, y: 16, rest: -.48, scale: .52 }],
@@ -181,7 +183,7 @@ export const HUNTER_DREAD_SIDE_STRANDS_V145: Readonly<Record<DreadStyleId, reado
 export function solveHunterSideDreadsV145(frame: HunterRigFrame, morph: HunterBodyMorphId, style: DreadStyleId,
   headStyle: HunterHeadStyleId = 'reference', angles: readonly number[] = []): HunterDreadLayerV63[] {
   const head = relativeBoneMatrix(frame, BIND, 'head'), socket = hunterDreadSocketV63(morph, headStyle);
-  const strands = HUNTER_DREAD_SIDE_STRANDS_V145[style] ?? HUNTER_DREAD_SIDE_STRANDS_V145.classic;
+  const strands = hunterDreadSideArrangementV264(style, HUNTER_DREAD_SIDE_STRANDS_V145[hunterDreadTextureV264(style)]);
   return strands.map((strand, index) => {
     const root = { x: socket.x + strand.x, y: socket.y + strand.y };
     // Reuse the rear springs (same motion), damped: side strands rest against the shoulder.

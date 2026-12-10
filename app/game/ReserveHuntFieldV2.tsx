@@ -30,6 +30,8 @@ import { reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveTrans
 import { stepReserveHuntField, RESERVE_HUNT_HZ_V1, type ReserveHuntInputV1, type ReserveHuntFieldV1 as FieldState, type ReserveFieldSupportV1 } from "./systems/reserveHuntSimulationV1";
 import { RESERVE_HYBRID_PHYSICS_V2, reserveHuntAttackReadoutV2, reserveHuntCanCaptureV2, skipReserveHuntDeploymentV1, type ReserveHuntAttackReadoutV2, type ReserveSquadOrderV2 } from "./systems/reserveHuntSimulationV2";
 import { reserveHuntDeploymentActiveV1, reserveHuntDeploymentReadoutV1 } from "./systems/reserveHuntDeploymentV1";
+import { reserveHuntPreyDimensionsV3, reserveHuntSupportDimensionsV3 } from "./systems/reserveHuntVisualScaleV3";
+import { reserveOriginalIdV3 } from "./systems/reserveHuntExpanseV3";
 import { reserveHuntTacticalContactsV1, reserveHuntTacticalFeedbackV1, type ReserveTacticalAttackKindV1 } from "./systems/reserveHuntTacticsV1";
 import { reserveHuntHabitatReadoutV1, reserveHuntActorCoverV1 } from "./systems/reserveHuntHabitatV1";
 import { reserveHuntHabitatSceneForRulesV1 } from "./systems/reserveHuntHabitatWorldsV2";
@@ -236,7 +238,7 @@ function rectPoints(scene: ReserveHuntSceneV2, rect: ReserveRectV2, z = 0) {
 function SceneGround({ scene }: { scene: ReserveHuntSceneV2 }) {
   const bounds = reserveSceneBoundsV2(scene), pattern = `reserve-floor-${scene.id}`;
   const floor = reserveSceneProjectV2(scene, { x: 0, y: scene.height / 2 }).y;
-  const crop = scene.worldId === "khar-duun" ? FLOOR_CROP.desert : scene.worldId === "iskhel" ? FLOOR_CROP.ice : FLOOR_CROP.jungle;
+  const crop = reserveOriginalIdV3(scene.worldId) === "khar-duun" ? FLOOR_CROP.desert : reserveOriginalIdV3(scene.worldId) === "iskhel" ? FLOOR_CROP.ice : FLOOR_CROP.jungle;
   const groundOrigin = reserveSceneProjectV2(scene, { x: 0, y: 0 });
   const groundCenter = reserveSceneProjectV2(scene, { x: scene.width / 2, y: scene.height / 2 });
   const textureTransform = scene.mode === "isometric" ? `matrix(.72 .36 -.72 .36 ${groundOrigin.x} ${groundOrigin.y})`
@@ -266,8 +268,8 @@ function SceneGround({ scene }: { scene: ReserveHuntSceneV2 }) {
     </> : <>
       <g mask={scene.mode === "isometric" ? `url(#${pattern}-natural-edge)` : undefined}>
         <polygon points={rectPoints(scene, { x: -800, y: scene.mode === "isometric" ? -800 : 0, width: scene.width + 1600, height: scene.height + 1600 })} fill={scene.groundColor} />
-        <polygon points={rectPoints(scene, { x: -800, y: scene.mode === "isometric" ? -800 : 0, width: scene.width + 1600, height: scene.height + 1600 })} fill={`url(#${pattern})`} opacity={scene.worldId === "iskhel" ? .58 : .72} />
-        <polygon points={rectPoints(scene, { x: -800, y: scene.mode === "isometric" ? -800 : 0, width: scene.width + 1600, height: scene.height + 1600 })} fill="#12231b" opacity={scene.worldId === "khar-duun" ? .1 : .22} />
+        <polygon points={rectPoints(scene, { x: -800, y: scene.mode === "isometric" ? -800 : 0, width: scene.width + 1600, height: scene.height + 1600 })} fill={`url(#${pattern})`} opacity={reserveOriginalIdV3(scene.worldId) === "iskhel" ? .58 : .72} />
+        <polygon points={rectPoints(scene, { x: -800, y: scene.mode === "isometric" ? -800 : 0, width: scene.width + 1600, height: scene.height + 1600 })} fill="#12231b" opacity={reserveOriginalIdV3(scene.worldId) === "khar-duun" ? .1 : .22} />
       </g>
       {scene.surfaces.map(surface => <polygon key={surface.id} points={rectPoints(scene, surface)} fill={surface.kind === "water" || surface.kind === "ice" ? "#88bbb2" : surface.kind === "sand" ? "#b3a17d" : "#687c4e"} fillOpacity=".12" stroke="#b0c1a8" strokeOpacity=".12" />)}
       {scene.obstacles.map(obstacle => <polygon key={obstacle.id} points={rectPoints(scene, obstacle)} fill="#000" fillOpacity=".3" stroke="#9da58b" strokeOpacity=".16" data-reserve-obstacle={obstacle.id} />)}
@@ -446,7 +448,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     const sources = [...new Set([NATIVE_FLOOR_SRC, shipProfileAssetPath(initial.shipId), ...world.scenes.flatMap(scene => [scene.background, ...scene.props.map(prop => prop.art)]),
       ...(initial.deploymentV1 ? [RESERVE_DEPLOYMENT_CARGO_ART_V1] : []),
       ...(initial.hybrid?.habitat ? reserveHuntHabitatAssetsV1(world, initial.hybrid.habitat.version) : []),
-      PLATFORM_SUPPORT_ART[initial.worldId === "khar-duun" ? "desert" : initial.worldId === "iskhel" ? "ice" : "jungle"].src,
+      PLATFORM_SUPPORT_ART[reserveOriginalIdV3(initial.worldId) === "khar-duun" ? "desert" : reserveOriginalIdV3(initial.worldId) === "iskhel" ? "ice" : "jungle"].src,
       ...Array.from(viewRef.current?.querySelectorAll<HTMLImageElement>("img") ?? []).map(img => img.currentSrc || img.src),
       ...initial.prey.map(prey => reservePreyV1(prey.definitionId)!.art.src), ...initial.supports.map(actor => supportArt(actor, latest.current.save)?.src).filter((src): src is string => !!src)])];
     Promise.all(sources.map(src => new Promise<void>((resolve, reject) => {
@@ -595,7 +597,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const habitat = reserveHuntHabitatReadoutV1(snapshot);
   const expandedHabitat = hybrid.habitat?.version === 3;
   const habitatScene = hybrid.habitat && reserveHuntHabitatSceneForRulesV1(scene.id, hybrid.habitat.version);
-  const forestHabitat = world.id === "vharuun" || world.id === "avar-kesh";
+  const forestHabitat = reserveOriginalIdV3(world.id) === "vharuun" || reserveOriginalIdV3(world.id) === "avar-kesh";
   const traversing = ["climb", "leap", "descend"].includes(habitat.mode);
   const elevatedHabitat = habitat.enabled && habitat.mode !== "ground";
   const nativePlatform = expandedHabitat && scene.mode === "side" && habitat.mode === "ground" && hybrid.player.grounded && hybrid.player.z > 0;
@@ -690,7 +692,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     ...localSupports.map(actor => ({ id: actor.id, point: actor, z: hybrid.actors[actor.id].z,
       text: actor.name + supportLabel(actor), offset: 14 })),
   ]);
-  const supportArtSrc = PLATFORM_SUPPORT_ART[scene.worldId === "khar-duun" ? "desert" : scene.worldId === "iskhel" ? "ice" : "jungle"];
+  const supportArtSrc = PLATFORM_SUPPORT_ART[reserveOriginalIdV3(scene.worldId) === "khar-duun" ? "desert" : reserveOriginalIdV3(scene.worldId) === "iskhel" ? "ice" : "jungle"];
   const nearPortal = !elevatedHabitat && hybrid.player.grounded && hybrid.player.z < 1 ? scene.portals.find(portal => distance(player, portal) <= portal.radius) : undefined;
   const suggestedPortal = route && route.length > 1 ? scene.portals.find(portal => portal.targetSceneId === route[1]) : destination ? undefined : [...scene.portals].filter(portal => !player.mounted || portal.clearance === "wide")
     .sort((a, b) => Number(hybrid.visitedSceneIds.includes(a.targetSceneId)) - Number(hybrid.visitedSceneIds.includes(b.targetSceneId))
@@ -866,7 +868,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             <div className={styles.actorArt} style={{ bottom: motion.z, opacity: prey.status === "dead" ? .45 : 1, filter: hit ? "brightness(1.7)" : undefined }}>
               <FieldArt art={definition.art} definitionId={definition.id} pose={pose} tick={snapshot.tick} reducedMotion={props.reducedMotion}
                 facing={prey.facing} direction={direction} attackKind={attack?.kind} attackAgeTicks={attack ? snapshot.tick - attack.startedTick : 0}
-                width={definition.species === "human" ? 145 : 168} />
+                {...reserveHuntPreyDimensionsV3(definition)} />
               <DropDevice transport={prey.transport} visible={prey.status === "descending"} />
               {prey.status === "captured" && <div className={styles.stasisCage}><span>STASE</span></div>}
               {hit && <span className={styles.impact} data-reserve-impact={hybrid.lastAttack?.kind} />}
@@ -888,7 +890,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             <i className={styles.shadow} /><div className={styles.actorArt} style={{ bottom: motion.z, opacity: actor.status === "down" ? .45 : 1, transform: actor.status === "down" ? "translateX(-50%) rotate(72deg)" : undefined, transformOrigin: "50% 100%" }}>
               {member && loadout ? <HunterRigPreview appearance={member.appearance} armorId={loadout.armorId} weaponIds={loadout.weaponIds} gearIds={loadout.gearIds} size={122} facing={actor.facing} pose={actorPose}
                 phase={props.reducedMotion ? 0 : snapshot.tick / 18} speed={props.reducedMotion ? 0 : actorSpeed} aiming={actor.status === "active" && actor.cooldown > 25} bladesExtended={actor.status === "active" && actor.cooldown > 25} />
-                : art ? <FieldArt art={art} facing={actor.facing} width={actor.kind === "mount" ? 220 : 135} /> : <div className={styles.telemetry}>Signal de {actor.name}</div>}
+                : art ? <FieldArt art={art} facing={actor.facing} {...reserveHuntSupportDimensionsV3(actor.kind)} /> : <div className={styles.telemetry}>Signal de {actor.name}</div>}
               <DropDevice transport={actor.transport} visible={actor.status === "descending"} />
             </div><span className={styles.actorName} style={labels[actor.id]} data-actor-label={actor.id}>{actor.name}{supportLabel(actor)}</span>
             {actor.status === "down" && rescue.enabled && <svg className={styles.rescueSignal} viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18" /><path d="M21 11v20M11 21h20" /></svg>}

@@ -15,11 +15,13 @@ import {
   type ReserveHuntDraftV1,
 } from "./systems/reserveHuntV1";
 import {
-  RESERVE_HUNT_MAX_PREY_V1, RESERVE_TRANSPORT_LABELS_V1, reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveSpeciesV1,
+  RESERVE_HUNT_MAX_PREY_V1, RESERVE_TRANSPORT_LABELS_V1, reserveWorldV1, reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveSpeciesV1,
 } from "./systems/reserveHuntCatalogueV1";
 import ReserveHuntTerrainMapV2 from "./ReserveHuntTerrainMapV2";
 import ReserveHuntIntakePanelV1, { type ReserveHuntCommandResponseV1 } from "./ReserveHuntIntakePanelV1";
 import { reserveHuntWorldV2 } from "./systems/reserveHuntWorldsV2";
+import { reserveExpanseIdV3, reserveOriginalIdV3 } from "./systems/reserveHuntExpanseV3";
+import { shipProfileAssetPath, shipForId } from "./shipCatalogue";
 import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
 import { reserveHuntSupportReturnReadoutV1 } from "./systems/reserveHuntReturnReadoutV1";
 import type { ExpeditionMemberId } from "./systems/planetInsertion";
@@ -201,7 +203,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     retryButton.current?.scrollIntoView({ block: "nearest" });
   }, [pendingCommand]);
   const view = getReserveHuntView(save, context), draft = view.state.draft;
-  const world = view.worlds.find(candidate => candidate.id === draft.worldId) ?? view.worlds[0];
+  const world = reserveWorldV1(draft.worldId) ?? view.worlds[0];
   const territory = reserveHuntWorldV2(world.id)!;
   const drop = territory.dropZones.find(zone => zone.id === draft.dropZoneId) ?? territory.dropZones[0];
   const stage = STEPS.find(candidate => candidate.id === step)!;
@@ -253,7 +255,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   const durable = Boolean(save.reserveHuntV1);
   const header = <>
     <div className={styles.topline}>
-      <div className={styles.identity}><ConsoleSigil className={styles.sigil} /><span>LA LONGUE CHASSE / INTENDANCE</span></div>
+      <div className={styles.identity}><ConsoleSigil className={styles.sigil} /><span>LA LONGUE CHASSE / PUPITRE DU CLAN</span></div>
       <div className={styles.network}><i className={styles.light} /><span>{active ? "Liaison de terrain" : "Liaison orbitale"}</span><button type="button" className={styles.back} onClick={close}><span aria-hidden="true">←</span> Retour</button></div>
     </div>
     <header className={styles.masthead}>
@@ -263,7 +265,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     </header>
   </>;
 
-  return <section ref={root} className={styles.console} inert={blocked} aria-labelledby={titleId} data-reserve-command-v1={view.phase}
+  return <section ref={root} className={styles.console} inert={blocked} aria-labelledby={titleId} data-reserve-command-v1={view.phase} data-reserve-console-version="3"
     data-reserve-command-revision={view.state.revision} data-reserve-terrain-active={terrainActive} onKeyDown={handleKey}>
     <div className={styles.commandBody} inert={Boolean(pendingCommand)}>
     {terrainActive ? <h1 id={titleId} className={styles.srOnly}>Réserve · {world.name}</h1> : header}
@@ -289,15 +291,22 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
 
           {step === "world" && <div className={styles.worldLayout}>
             <div className={styles.worldList} role="group" aria-label="Réserves disponibles">
-              {view.worlds.map((entry, index) => <button key={entry.id} type="button" className={styles.worldCard} data-selected={draft.worldId === entry.id} aria-pressed={draft.worldId === entry.id}
+              {view.worlds.map((entry, index) => <button key={entry.id} type="button" className={styles.worldCard} data-selected={reserveOriginalIdV3(draft.worldId) === reserveOriginalIdV3(entry.id)} aria-pressed={reserveOriginalIdV3(draft.worldId) === reserveOriginalIdV3(entry.id)}
                 onClick={() => configure({ worldId: entry.id, dropZoneId: entry.dropZones[0].id })}>
                 <Image unoptimized className={styles.worldBackdrop} src={entry.background} alt="" width={800} height={450} />
-                <span className={styles.worldIndex}>RÉSERVE 0{index + 1}</span><strong>{entry.name}</strong><small>{BIOME_LABELS[entry.biome]}</small>
+                <span className={styles.worldIndex}>TERRITOIRE 0{index + 1}<span aria-hidden="true"> ⌬</span></span><strong>{entry.name}</strong><small>{BIOME_LABELS[entry.biome]}</small><span className={styles.worldExtent}>Sept grands secteurs · accès reliés</span>
               </button>)}
             </div>
             <article className={styles.planetPanel}><div className={styles.planetInfo}><div><strong>{world.name.toLocaleUpperCase("fr")}</strong><small>{BIOME_LABELS[world.biome]} · terrain de traque</small></div><span className={styles.planetBadge}>COORDONNÉES LIÉES</span></div>
-              <div className={styles.globeArea} aria-hidden="true"><div className={styles.globeCross} /><div className={styles.orbit} /><div className={styles.globe}><Image unoptimized src={world.background} width={400} height={400} alt="" className={styles.globeImage} /></div><span className={styles.orbitLabel}>Aperçu du biome<br />Sonde d’intendance</span></div>
+              <div className={styles.orbitalPreview}>
+                <Image unoptimized src={world.background} alt="" fill className={styles.worldBackdrop} />
+                <div className={styles.orbitalContours} aria-hidden="true" />
+                {view.context.shipId && <div className={styles.transportPreview}><Image unoptimized src={shipProfileAssetPath(view.context.shipId)} width={560} height={210} alt={shipForId(view.context.shipId).name} /><span>VAISSEAU D’INSERTION</span></div>}
+                <div className={styles.targetMark} aria-hidden="true"><i /><i /><i /></div>
+                <span className={styles.previewCaption}>Sonde du clan <strong>{territory.scenes.find(scene => scene.id === territory.entrySceneId)?.name}</strong></span>
+              </div>
               <p className={styles.worldDescription}>{territory.description}</p><dl className={styles.worldFacts}><div><dt>Territoire</dt><dd>{territory.scenes.length} secteurs reliés</dd></div><div><dt>Approches</dt><dd>3 formes de terrain</dd></div><div><dt>Charge du secteur</dt><dd>{world.capacity} unités</dd></div></dl>
+              {reserveExpanseIdV3(world.id) !== world.id && <div className={styles.legacyTerrain}><p>Cette préparation conserve son ancien terrain.</p><button type="button" onClick={() => configure({ worldId: reserveExpanseIdV3(world.id) })}>Choisir les grands secteurs</button></div>}
             </article>
           </div>}
 

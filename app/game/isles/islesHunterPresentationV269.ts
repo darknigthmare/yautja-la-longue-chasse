@@ -115,10 +115,10 @@ export function buildIslesHunterAppearanceV269(input: unknown): IslesHunterAppea
     bodyMorphId: raw.bodyMorphId as HunterAppearance["bodyMorphId"],
     headStyleId: raw.headStyleId === "legacy-clan" ? "legacy-clan" : "reference",
     skinId: raw.skinId as HunterAppearance["skinId"], biomaskId: raw.biomaskId as HunterAppearance["biomaskId"],
-    dreadStyleId: pick(raw.dreadStyleId, ["classic", "ringed", "braided", "veteran", "elder", "temple", "feral", "huntress"] as const, "classic"),
-    dreadTintId: pick(raw.dreadTintId, ["obsidian", "umber", "ashen"] as const, "obsidian"),
+    dreadStyleId: pick(raw.dreadStyleId, ["classic", "ringed", "braided", "veteran", "elder", "temple", "feral", "huntress", "thick", "thin", "swept", "crest"] as const, "classic"),
+    dreadTintId: pick(raw.dreadTintId, ["obsidian", "umber", "ashen", "copper", "bone", "moss", "blue-black"] as const, "obsidian"),
     armorStyleId: pick(raw.armorStyleId, ["classic", "city", "avp", "super", "feral"] as const, "classic"),
-    armorTintId: pick(raw.armorTintId, ["gunmetal", "bronze", "obsidian"] as const, "bronze"),
+    armorTintId: pick(raw.armorTintId, ["gunmetal", "bronze", "obsidian", "crimson", "rust", "bone", "jade"] as const, "bronze"),
     trophyAdornmentId: pick(raw.trophyAdornmentId, ["none", "skull-spine"] as const, "none"),
     laserColorId: pick(raw.laserColorId, ["crimson", "electric", "amber", "violet", "cyan"] as const, "crimson"),
   };

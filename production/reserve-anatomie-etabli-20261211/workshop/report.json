@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "checks": [
+    "hornhead: direct family selects real kit and survives reload",
+    "hornhead: matching reconstructed rear view is actually decoded",
+    "spiked: direct family selects real kit and survives reload",
+    "spiked: matching reconstructed rear view is actually decoded",
+    "upgraded: direct family selects real kit and survives reload",
+    "upgraded: matching reconstructed rear view is actually decoded",
+    "Upgraded keeps its anatomy and its borrowed Hornhead mask through reload",
+    "independent modular hair, copper tint and bone ornaments are rendered together",
+    "all six native families have independently loaded reconstructed rear views",
+    "a non-balanced build is explicitly labelled as a balanced rear reference",
+    "four additional strand arrangements are selectable through the real drawer",
+    "independent ornament images are mounted on the actual dread layers",
+    "sixteen base pigments exposed and jade choice committed",
+    "tusk selection changes 553 rendered pixels",
+    "interactive roar changes the facial raster without changing the save",
+    "historical static head disables facial controls; reference head restores them without losing saved choices",
+    "view and expression tools preserve the equipped loadout",
+    "mobile 390px has no horizontal overflow"
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "failure": null,
+  "scope": "Real HunterLookBasics in an isolated browser save fixture; not the full GameClient campaign."
+}

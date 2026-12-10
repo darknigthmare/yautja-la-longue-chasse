@@ -5,6 +5,10 @@
 
 import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import { shipForId, shipProfileAssetPath } from "./shipCatalogue";
+import { reserveHuntOrbitalShotV3 } from "./systems/reserveHuntOrbitalShotV3";
+import { reserveHuntPreyDimensionsV3, reserveHuntSupportDimensionsV3 } from "./systems/reserveHuntVisualScaleV3";
+import { reserveHuntArtSourceFrameV5 } from "./systems/reserveHuntArtPresentationV5";
 import { playerProstheticsVisualV1, type PlayerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import { solveHunterRig, type HunterRigFrame } from "./hunterRig";
 import { sampleYautjaFaceV267 } from "./facialPerformanceV267";
@@ -82,10 +86,14 @@ function bodySize(event: Event, field: ReserveHuntFieldV1, save: SaveGame) {
   const prey = event.kind === "prey" ? field.prey.find(actor => actor.id === event.id) : undefined;
   const definition = prey && reservePreyV1(prey.definitionId);
   const art = support ? supportArt(support, save) : definition?.art;
-  const width = support ? support.kind === "mount" ? 220 : 135 : definition?.species === "human" ? 145 : 168;
-  const nativeFrame = art && reserveArtNativeFrameStyleV1(art, width);
+  const dimensions = support ? reserveHuntSupportDimensionsV3(support.kind)
+    : definition ? reserveHuntPreyDimensionsV3(definition) : { width: 168, maxHeight: 160 };
+  const width = dimensions.width;
+  const nativeFrame = art && reserveArtNativeFrameStyleV1(art, width, dimensions.maxHeight);
+  const frame = art && reserveHuntArtSourceFrameV5(art);
+  const scale = frame ? Math.min(width / frame.rect[2], dimensions.maxHeight / frame.rect[3]) : 1;
   return nativeFrame ? { width: Number(nativeFrame.width), height: Number(nativeFrame.height) }
-    : { width, height: art?.kind === "sheet" ? width * .75 : 160 };
+    : frame ? { width: frame.rect[2] * scale, height: frame.rect[3] * scale } : { width, height: dimensions.maxHeight };
 }
 
 /** A brief authored landing uses the existing bones and registered equipment.
@@ -154,7 +162,7 @@ function ActorBody({ event, field, save, reducedMotion, speed, prostheticsVisual
       ? { x: (look.lookX - look.lookY) * .72, y: (look.lookX + look.lookY) * .36 }
       : { x: look.lookX, y: scene.mode === 'belt' ? look.lookY * .48 : 0 } : undefined;
     return <NativeArt art={definition.art} definitionId={definition.id} facing={actor.facing} pose={pose} tick={field.tick}
-      reducedMotion={reducedMotion} direction={direction} width={definition.species === "human" ? 145 : 168} />;
+      reducedMotion={reducedMotion} direction={direction} {...reserveHuntPreyDimensionsV3(definition)} />;
   }
   if (event.kind === "support") {
     const actor = field.supports.find(item => item.id === event.id);
@@ -170,7 +178,7 @@ function ActorBody({ event, field, save, reducedMotion, speed, prostheticsVisual
         rigFrame={landing ? reserveDeploymentLandingFrameV1(age, actor.facing, false) : undefined} rigFrameSource={landing ? "locomotion" : undefined} />;
     }
     const art = supportArt(actor, save);
-    return art ? <NativeArt art={art} facing={actor.facing} width={actor.kind === "mount" ? 220 : 135} /> : <span className={styles.telemetry}>Signal de {actor.name}</span>;
+    return art ? <NativeArt art={art} facing={actor.facing} {...reserveHuntSupportDimensionsV3(actor.kind)} /> : <span className={styles.telemetry}>Signal de {actor.name}</span>;
   }
   return <img className={styles.cargo} src={RESERVE_DEPLOYMENT_CARGO_ART_V1} alt="Caisse du paquetage déjà préparé" draggable={false}
     data-deployment-native-art={RESERVE_DEPLOYMENT_CARGO_ART_V1} data-deployment-cargo-equipment={field.draft.equipment} />;
@@ -221,6 +229,52 @@ function LandingDust({ age, reducedMotion, heavy }: { age: number; reducedMotion
     {!reducedMotion && [0, 1, 2, 3, 4, 5].map(index => <ellipse key={index} cx={29 + index * 24} cy={38 - Math.sin(index * 2.1) * 8 - amount * 12}
       rx={13 + index % 3 * 3} ry={8 + index % 2 * 4} fill="#b8b19b" opacity=".55" />)}
   </svg>;
+}
+
+/** A side-on exterior establishes the actual departing ship and the roster
+ * leaving its bay. The horizon, clouds and speed trails are original VFX. */
+function Stratosphere({ field, save, readout, viewport, reducedMotion, clinical }: {
+  field: ReserveHuntFieldV1; save: SaveGame; readout: ReserveHuntDeploymentReadoutV1;
+  viewport: { width: number; height: number }; reducedMotion: boolean; clinical: PlayerProstheticsVisualV1 | null;
+}) {
+  const shot = reserveHuntOrbitalShotV3(field, readout);
+  if (!shot) return null;
+  const narrow = viewport.width < 700, shipWidth = Math.min(820, viewport.width * (narrow ? .88 : .78));
+  const skyHeight = viewport.height, tick = field.tick;
+  return <div className={styles.stratosphere} aria-hidden="true" data-reserve-stratosphere-v3={shot.phase}
+    data-stratosphere-group={shot.group} data-stratosphere-opacity={shot.opacity}
+    style={{ opacity: shot.opacity }}>
+    <div className={styles.orbitalStars} />
+    <div className={styles.planetLimb} />
+    <div className={styles.stratoShip} data-stratosphere-ship={field.shipId} style={{
+      width: shipWidth, left: viewport.width * .43, top: skyHeight * (narrow ? .4 : .28),
+      transform: `translate(-50%,-50%) rotate(-3deg) translateX(${reducedMotion ? 0 : Math.max(0, tick - shot.first) * .18}px)`,
+    }}><img src={shipProfileAssetPath(field.shipId)} alt="" draggable={false} />
+      <span className={styles.bayGlow} />
+      <span className={styles.shipTrail} />
+    </div>
+    <div className={styles.stratoCaption}><span>STRATOSPHÈRE</span><strong>{shipForId(field.shipId).name}</strong>
+      <small>{shot.phase === 'bay' ? 'Sas de dépose ouvert' : shot.phase === 'clouds' ? 'Traversée des nuages · freinage' : 'Chute libre · séparation du groupe'}</small></div>
+    {shot.events.map((event, index) => {
+      if (event.phase === 'waiting') return null;
+      const age = Math.max(0, tick - event.releaseTick), fall = clamp(age / Math.max(1, event.openTick - event.releaseTick));
+      const crowdScale = Math.min(1, (narrow ? 3 : 4) / shot.events.length);
+      const scale = (narrow ? .34 : .5) * crowdScale;
+      const lane = shot.events.length === 1 ? 0 : index / (shot.events.length - 1) - .5;
+      const x = viewport.width * (.43 + lane * .46 * (.2 + fall * .8));
+      const y = skyHeight * (narrow ? .52 + fall * .3 : .46 + fall * .3);
+      return <div className={styles.stratoActor} key={event.id} data-stratosphere-actor={event.id}
+        data-stratosphere-phase={event.phase} data-stratosphere-kind={event.kind} data-stratosphere-release-tick={event.releaseTick}
+        style={{ left: x, top: y, transform: `translate(-50%,-100%) scale(${scale}) rotate(${reducedMotion ? 0 : event.phase === 'freefall' ? Math.sin(age / 17 + index) * 8 : Math.sin(age / 23) * 2}deg)` }}>
+        <Transport event={event} tick={tick} reducedMotion={reducedMotion} cutout={null} />
+        <ActorBody event={event} field={field} save={save} reducedMotion={reducedMotion} speed={0}
+          prostheticsVisualV1={event.kind === 'player' ? clinical : undefined} />
+        {event.phase === 'freefall' && !reducedMotion && <span className={styles.fallTrail} />}
+      </div>;
+    })}
+    <div className={styles.cloudBank} style={{ transform: `translateY(${reducedMotion ? 0 : -(tick - shot.start) * .18}px)` }} />
+    <div className={styles.orbitalFrame} />
+  </div>;
 }
 
 export default function ReserveHuntDeploymentSceneV1({ field, save, readout, viewport, paused, reducedMotion, handoff, ground, actorSpeeds = {}, onSkip }: ReserveHuntDeploymentScenePropsV1) {
@@ -326,8 +380,9 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
     {freefall && !reducedMotion && <svg className={styles.wind} viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
       {[0, 1, 2, 3, 4, 5, 6].map(index => { const y = ((tick * 17 + index * 91) % 720) - 120; return <path key={index} d={`M${55 + index * 149} ${y}v${32 + index % 3 * 24}`} />; })}
     </svg>}
+    <Stratosphere field={field} save={save} readout={readout} viewport={viewport} reducedMotion={reducedMotion} clinical={clinical} />
     <div className={styles.topShade} />
-    <div className={styles.callouts} data-deployment-callouts aria-hidden="true">
+    <div className={styles.callouts} data-deployment-callouts aria-hidden="true" style={{ opacity: 1 - (reserveHuntOrbitalShotV3(field, readout)?.opacity ?? 0) }}>
       <svg className={styles.calloutLeaders} viewBox={`0 0 ${viewport.width} ${viewport.height}`} preserveAspectRatio="none">
         {composition.callouts.map(label => <g key={label.id} data-deployment-leader={label.id} data-focal={label.focal}>
           <path d={`M${label.anchor.x} ${label.anchor.y}L${label.end.x} ${label.end.y}`} />

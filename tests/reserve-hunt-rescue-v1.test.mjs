@@ -15,9 +15,10 @@ const worlds = source.load('app/game/systems/reserveHuntWorldsV2.ts');
 const habitatData = source.load('app/game/systems/reserveHuntHabitatWorldsV1.ts');
 const SCENE = 'vharuun-floodplain';
 
+// Fixed historical geometry: the current preparation default has a separate layout.
 function create({ kind = 'acolyte', enabled = true, modernHabitat = true } = {}) {
   let field = canopy.enableReserveHuntCanopyV1(habitat.enableReserveHuntHabitatV1(tactics.enableReserveHuntTacticsV1(v2.upgradeReserveHuntFieldV2(sim.createReserveHuntFieldV1({
-    runId: 'rescue:unit:1', shipId: 'game-preserve-ship', draft: { ...domain.createReserveHuntV1('rescue-unit').draft, headStartSeconds: 0 },
+    runId: 'rescue:unit:1', shipId: 'game-preserve-ship', draft: { ...domain.createReserveHuntV1('rescue-unit').draft, worldId: 'vharuun', headStartSeconds: 0 },
     loadout: saves.defaultSave().loadout, paidCost: 76, launchRevision: 1,
     prey: [{ id: 'prey:0', definitionId: 'sere-voss', source: 'stasis' }],
     supports: [{ id: 'support:0', kind, name: 'Soutien de recette', maxHealth: kind === 'mount' ? 180 : 100 }],
