@@ -1,0 +1,85 @@
+name: The Isles local handshake diagnostic 37489611
+
+on:
+  push:
+    branches:
+      - qualification/isles-local-handshake-37489611
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  isles-network-v277:
+    name: The Isles V277 native ${{ matrix.scenario }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [multiclient]
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /types/
+            /docs/**/*.md
+            /docs/**/*.json
+            /content/**/*.json
+            /public/**/*.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Materialize the exact native Isles assets
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const {assets} = JSON.parse(readFileSync('tests/fixtures/isles-native-assets-v277.json', 'utf8'));
+          if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
+            throw new Error('Invalid bounded Isles asset list');
+          execFileSync('git', ['sparse-checkout', 'add', '--stdin'], {input: assets.map(path => '/public' + path).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit']});
+          NODE
+      - name: Install locked dependencies and browser
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          import {chromium} from 'playwright-core';
+          const executable = chromium.executablePath();
+          appendFileSync(process.env.GITHUB_ENV, 'CHROMIUM_PATH=' + executable + '\nCHROMIUM_EXECUTABLE_PATH=' + executable + '\n');
+          NODE
+      - name: Verify the native probes remain additive
+        run: >-
+          node --test scripts/qa-isles-v273-render-profile.test.mjs
+          scripts/qa-isles-three-cost-v274.test.mjs
+          scripts/qa-isles-runtime-observer-v277.test.mjs
+      - name: Exercise the unchanged voice, pose and biomask freshness gates
+        env:
+          ISLES_CONTINUATION_REPORT_DIR: ${{ runner.temp }}/isles-v277-${{ matrix.scenario }}
+        run: node scripts/qa-isles-continuation-v277.mjs --case=${{ matrix.scenario }}
+      - name: Preserve native reports, screenshots and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isles-v277-${{ matrix.scenario }}
+          path: ${{ runner.temp }}/isles-v277-${{ matrix.scenario }}/
+          if-no-files-found: warn
+          retention-days: 30
