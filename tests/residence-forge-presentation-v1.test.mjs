@@ -16,7 +16,10 @@ const built = await build({
     'export {default as Scene} from "./app/game/HomeworldResidenceForgeV1.tsx";',
   ].join("\n"), resolveDir: root, loader: "tsx" },
   bundle: true, platform: "node", format: "esm", write: false,
-  jsx: "automatic", loader: { ".json": "json", ".css": "empty" }, logLevel: "silent",
+  jsx: "automatic", loader: { ".json": "json" }, logLevel: "silent",
+  plugins: [{ name: "css-module-dom-only", setup(build) {
+    build.onLoad({ filter: /\.module\.css$/ }, () => ({ contents: "export default {};", loader: "js" }));
+  } }],
 });
 const api = await import("data:text/javascript;base64," +
   Buffer.from(built.outputFiles[0].text).toString("base64"));

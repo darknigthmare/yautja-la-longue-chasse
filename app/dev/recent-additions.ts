@@ -23,10 +23,96 @@ export interface DevRecentAddition {
   action: { destinationId: string; label: string } | { href: string; label: string };
 }
 
-/** Navigation reviewed on candidate d9338db8, compared with main 47e43fe3.
+/** Navigation reviewed on candidate 5fe6d69a, compared with main 47e43fe3.
  * Source documents are pinned to that candidate by the catalogue panel.
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
+  {
+    "id": "residence-forge-visible",
+    "title": "Foyer · Appliques forgées visibles",
+    "access": "campaign",
+    "summary": "Retrouver l’original forgé à son emplacement dans la demeure et vérifier son retrait pendant les déplacements.",
+    "keywords": [
+      "foyer",
+      "demeure",
+      "résidence",
+      "applique",
+      "forge",
+      "original",
+      "exposition",
+      "déménagement"
+    ],
+    "steps": [
+      "Rejoins une demeure admissible dans ta campagne, puis fabrique une applique avec les matériaux et conditions affichés dans son panneau.",
+      "Place l’original via les emplacements du coffre ou de l’établi, entre dans la demeure et compare son support de mémoire ou d’exposition.",
+      "Décroche, emballe ou déplace l’original, puis reviens vérifier son emplacement après reprise."
+    ],
+    "scope": "Cet accès utilise ta campagne et son registre V149. Le dessin distingue les supports, l’établi et les coffrets fermés ; il n’ajoute aucune collision ni lampe de simulation. La forme de l’applique est une création originale du jeu.",
+    "source": "docs/gameplay/RESIDENCE_FORGE_VISIBLE_V1_2026-12-10.md",
+    "action": {
+      "href": "/",
+      "label": "Rejoindre la demeure en campagne"
+    }
+  },
+  {
+    "id": "tribunal-adjournment",
+    "title": "Tribunal · Ajourner et reprendre l’audience",
+    "access": "campaign",
+    "summary": "Suspendre une audience ouverte sans verdict, puis retrouver ses pièces, témoins et étape dans le dossier de justice.",
+    "keywords": [
+      "justice",
+      "tribunal",
+      "audience",
+      "procès",
+      "ajournement",
+      "reprise",
+      "témoin",
+      "verdict"
+    ],
+    "steps": [
+      "Ouvre le dossier de justice de ta campagne et choisis une audience disponible avec ses conditions normales.",
+      "Avant le verdict, utilise Ajourner l’audience ; ferme puis rouvre le dossier et vérifie que le même procès attend sa reprise.",
+      "Reprends l’audience, compare l’étape, les pièces et les témoins conservés, puis poursuis selon les règles du tribunal."
+    ],
+    "scope": "L’ajournement et la reprise attendent une écriture confirmée et ne prononcent aucune sanction. La campagne et son procès sont réels ; le déplacement physique des témoins, l’escorte et les quatre parcours originaux restent hors de ce lot.",
+    "source": "docs/tribunal-ajournement-sys06-20261210.md",
+    "action": {
+      "href": "/",
+      "label": "Ouvrir le dossier de justice en campagne"
+    }
+  },
+  {
+    "id": "arsenal-reference-links-v263",
+    "title": "Arsenal · Références Feral et Dek",
+    "access": "session",
+    "summary": "Comparer deux raccords exacts à des apparences existantes dans le vrai catalogue des pièces.",
+    "keywords": [
+      "arsenal",
+      "catalogue",
+      "référence",
+      "NECA",
+      "Feral",
+      "Camo",
+      "Reveal",
+      "Dek",
+      "Bone",
+      "Bison",
+      "fouet",
+      "gantelet",
+      "V263"
+    ],
+    "steps": [
+      "Dans la personnalisation, ouvre Forge puis Catalogue des pièces et recherche Feral Camo Reveal ou Dek Bone Bison.",
+      "Ouvre la référence du gantelet Feral ou du fouet Dek et compare son modèle existant avec sa source de la même édition.",
+      "Essaie le choix d’apparence dans l’aperçu ; le corps et l’emport restent ceux du profil de cet essai."
+    ],
+    "scope": "Cet essai de personnalisation garde ses changements en mémoire. Les deux raccords ne donnent aucune arme ni statistique et ne créent aucun PNG. La revue artistique et les autres références de l’arsenal restent distinctes.",
+    "source": "docs/official-arsenal-reference-links-v263.md",
+    "action": {
+      "destinationId": "dev-hunter-appearance",
+      "label": "Ouvrir le catalogue des pièces"
+    }
+  },
   {
     id: "biomask-cycle-lab", title: "Biomask · Gestes, impacts et reprise", access: "lab",
     summary: "Comparer le retrait, la pose, le dépôt et la récupération du même masque dans le compositeur natif.",

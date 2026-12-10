@@ -142,6 +142,8 @@ export interface TribunalTrialV147 {
   presentedTraceIds: string[]; calledWitnessIds: string[]; openedAt: string;
   /** Adjournment pauses this same hearing without erasing what was heard. */
   adjournedAt?: string;
+  /** Monotone receipt retained after resumption; stale pre-pause writes cannot resume it. */
+  adjournmentRevision?: number;
 }
 
 export type TribunalOutcomeV147 = "acquitted" | "blame" | "judgment" | "exile";
@@ -304,6 +306,12 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
   t.secondChanceUsed = value.secondChanceUsed === true;
   if (record(value.trial)) {
     const raw = value.trial;
+    // An odd receipt denotes pause; an even one denotes its explicit resumption.
+    const revision = raw.adjournmentRevision;
+    if (revision !== undefined && (typeof revision !== "number" || !Number.isSafeInteger(revision) ||
+        revision <= 0 || revision >= Number.MAX_SAFE_INTEGER ||
+        revision % 2 !== (raw.adjournedAt === undefined ? 0 : 1))) return null;
+    if (raw.adjournedAt !== undefined && revision === undefined) return null;
     // Never silently resume a damaged or future-dated adjournment.
     if (raw.adjournedAt !== undefined && (!isoOk(raw.adjournedAt) || !isoOk(raw.openedAt) ||
         Date.parse(raw.adjournedAt) < Date.parse(raw.openedAt))) return null;
@@ -313,8 +321,9 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
       t.trial = { infractionId: infraction.id, judge: judgeForJurisdictionV147(infraction.jurisdiction), step: raw.step, openedAt: raw.openedAt,
         presentedTraceIds: Array.isArray(raw.presentedTraceIds) ? defense.filter(id => (raw.presentedTraceIds as unknown[]).includes(id)) : [],
         calledWitnessIds: Array.isArray(raw.calledWitnessIds) ? callable.filter(id => (raw.calledWitnessIds as unknown[]).includes(id)) : [],
+        ...(revision === undefined ? {} : { adjournmentRevision: revision as number }),
         ...(raw.adjournedAt === undefined ? {} : { adjournedAt: raw.adjournedAt as string }) };
-    } else if (raw.adjournedAt !== undefined) return null;
+    } else if (raw.adjournedAt !== undefined || revision !== undefined) return null;
   }
   return t;
 }
@@ -592,6 +601,9 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       if (trial.adjournedAt !== undefined) return reply(true, "L’audience est déjà ajournée ; le dossier reste conservé.");
       if (!isoOk(context.now) || Date.parse(context.now) < Date.parse(trial.openedAt))
         return reply(false, "La date d’ajournement ne correspond pas à cette audience.");
+      if ((trial.adjournmentRevision ?? 0) >= Number.MAX_SAFE_INTEGER - 1)
+        return reply(false, "Le registre des ajournements de cette audience est plein.");
+      trial.adjournmentRevision = (trial.adjournmentRevision ?? 0) + 1;
       trial.adjournedAt = context.now;
       return reply(true, "Audience ajournée. Les pièces et les témoignages déjà entendus restent conservés ; aucun verdict n’est prononcé.");
     }
@@ -599,6 +611,7 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       if (!trial || !infraction || trial.adjournedAt === undefined) return reply(false, "Aucune audience ajournée à reprendre.");
       if (!isoOk(context.now) || Date.parse(context.now) < Date.parse(trial.adjournedAt))
         return reply(false, "La date de reprise précède l’ajournement.");
+      trial.adjournmentRevision = (trial.adjournmentRevision ?? 0) + 1;
       delete trial.adjournedAt;
       return reply(true, "L’audience reprend à l’étape conservée, avec les pièces et les témoignages déjà entendus.");
     }

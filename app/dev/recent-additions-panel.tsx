@@ -30,7 +30,7 @@ export default function RecentAdditionsPanel({ onSelect, disabled, filters, onFi
         onChange={event => onFiltersChange({ ...filters, access: event.target.value as DevRecentFilter })}>
         <option value="all">Accès et chantiers</option>
         {Object.entries(DEV_RECENT_ACCESS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        <option value="development">Chantiers en cours</option>
+        <option value="development">Chantiers et lots composés</option>
       </select></label>
       <p className={styles.count} role="status" aria-live="polite">{visible.length} / {DEV_RECENT_ADDITIONS.length} accès · {workstreams.length} / {DEV_DEVELOPMENT_WORKSTREAMS.length} chantiers</p>
     </div>
@@ -48,14 +48,14 @@ export default function RecentAdditionsPanel({ onSelect, disabled, filters, onFi
       </article>)}
     </div>
     {!!workstreams.length && <section className={styles.workstreams} aria-labelledby={`${id}-workstreams`} data-dev-workstreams>
-      <h3 id={`${id}-workstreams`} className={styles.groupTitle}>Chantiers en cours</h3>
-      <p className={styles.workstreamIntro}>Ces jalons sont suivis sur des branches dédiées. Leur présence ici donne accès aux changements sur GitHub ; les accès jouables du catalogue restent ceux du candidat consulté.</p>
+      <h3 id={`${id}-workstreams`} className={styles.groupTitle}>Chantiers et lots composés</h3>
+      <p className={styles.workstreamIntro}>Les lots marqués présents appartiennent au candidat consulté. Les autres fiches suivent leurs branches et précisent le jalon composé ; leurs suites ouvertes ne deviennent pas des accès jouables.</p>
       <p className={styles.review}>État relevé le <time dateTime={DEV_WORKSTREAM_REVIEW.reviewedAt}>10 décembre 2026 à {DEV_WORKSTREAM_REVIEW.timeLabel}</time> et comparé à la <a href={`https://github.com/darknigthmare/yautja-la-longue-chasse/commit/${DEV_WORKSTREAM_REVIEW.baseCommit}`} target="_blank" rel="noreferrer">version de référence <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>. Le catalogue est relu sur le <a href={`https://github.com/darknigthmare/yautja-la-longue-chasse/commit/${DEV_WORKSTREAM_REVIEW.catalogueCommit}`} target="_blank" rel="noreferrer">candidat consulté <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>. Les liens de PR permettent de consulter les évolutions après ce relevé.</p>
       <div className={styles.grid}>{workstreams.map(item => <article key={item.id} className={styles.card} data-dev-workstream={item.id}>
-        <span className={styles.badge} data-access="development">{item.status === "draft" ? "PR en brouillon" : "PR ouverte"} · branche dédiée</span>
+        <span className={styles.badge} data-access="development">{item.status === "composed" ? "Présent dans ce candidat" : item.status === "draft" ? "PR en brouillon · branche dédiée" : "PR ouverte · branche dédiée"}</span>
         <h4>{item.title}</h4><p className={styles.summary}>{item.summary}</p>
         <details><summary>Portée de ce jalon</summary><p className={styles.scope}>{item.scope}</p>
-          <a className={styles.source} href={devWorkstreamPullRequestUrl(item)} target="_blank" rel="noreferrer" data-dev-workstream-pr={item.id}>Suivre la PR #{item.pullRequest} <span className={styles.srOnly}>(GitHub, nouvel onglet)</span>↗</a>
+          {item.pullRequest && <a className={styles.source} href={devWorkstreamPullRequestUrl(item)} target="_blank" rel="noreferrer" data-dev-workstream-pr={item.id}>Suivre la PR #{item.pullRequest} <span className={styles.srOnly}>(GitHub, nouvel onglet)</span>↗</a>}
         </details>
         <a className={styles.action} href={devWorkstreamUrl(item)} target="_blank" rel="noreferrer" data-dev-workstream-link={item.id}>
           Voir les changements <span className={styles.srOnly}>(GitHub, nouvel onglet)</span><span aria-hidden="true">↗</span>

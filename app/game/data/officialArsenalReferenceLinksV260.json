@@ -77,15 +77,15 @@
       "referenceId": "v184-feral-arme-feral-crossbolt-gun",
       "slot": "arme",
       "modelId": "feral-crossbolt-gun-phg",
-      "assetId": "feral-crossbolt-gun-phg",
-      "assetSha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
-      "sourceReferenceId": "v275-feral-crossbolt-gun-phg-reference",
+      "assetId": "feral-crossbolt-gun-phg-v280",
+      "assetSha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+      "sourceReferenceId": "phg-feral-crossbolt-official-v280",
       "referenceSourceUrl": "https://predator.illfonic.com/news/patch-notes-3-00/",
-      "assetSourceUrl": "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg",
-      "primaryEvidenceUrl": "https://predator.illfonic.com/news/patch-notes-3-00/",
+      "assetSourceUrl": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "primaryEvidenceUrl": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
       "weaponId": "spear-gun",
       "state": "default",
-      "note": "Crossbolt Gun de Feral raccordé à son modèle PHG existant et à sa sortie de tir. Le lance-projectiles de figurine NECA et la référence de munition Crossbolt restent des éléments séparés."
+      "note": "Crossbolt Gun de Feral raccordé au master PHG V280 déjà produit d’après trois captures officielles Steam. L’ancien enregistrement V275 est archivé séparément ; ses panneaux ornementaux non étayés ne redeviennent pas la source active. Identité, famille, munition et emport sont conservés. La poignée partiellement masquée et les surfaces cachées restent reconstruites ; aucun projectile séparé ni fidélité 1:1 ne sont certifiés."
     },
     {
       "referenceId": "arme-phgvalkyrie-valkyrie-norse-hammer",

@@ -34,7 +34,7 @@ const compilation = await build({ absWorkingDir: root, entryPoints: [entry], out
   } }],
 });
 const report = { scope: "Actual DevTravelClient, CSS modules and Ahab exercise in an esbuild component fixture; not a Next production or gameplay qualification.",
-  checks: [], errors: [], missingAssets: [], storageWrites: [], captures: [],
+  checks: [], errors: [], missingAssets: [], httpErrors: [], storageWrites: [], captures: [],
   bundleBytes: Object.values(compilation.metafile.outputs).reduce((sum, item) => sum + item.bytes, 0),
   sources: [],
 };
@@ -83,14 +83,19 @@ try {
   const page = await context.newPage();
   page.setDefaultTimeout(30000);
   page.on("pageerror", error => report.errors.push(error.message));
-  page.on("response", response => { if (response.status() >= 400 && new URL(response.url()).pathname.startsWith("/game/")) report.missingAssets.push(new URL(response.url()).pathname); });
+  page.on("response", response => {
+    if (response.status() < 400) return;
+    const path = new URL(response.url()).pathname;
+    report.httpErrors.push({ path, status: response.status() });
+    if (path.startsWith("/game/") || path.startsWith("/assets/")) report.missingAssets.push(path);
+  });
   await page.goto(baseUrl + "/setup");
   await page.evaluate(() => { localStorage.setItem("catalogue-proof", "campaign-kept"); sessionStorage.setItem("catalogue-proof", "session-kept"); });
   await page.goto(baseUrl + "/dev");
   await page.locator('[data-dev-travel][data-dev-interactive="true"]').waitFor();
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 28);
-  assert.equal(await page.locator("[data-dev-workstream]").count(), 10);
-  report.checks.push("28 available entries and 10 published branch checkpoints");
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 31);
+  assert.equal(await page.locator("[data-dev-workstream]").count(), 13);
+  report.checks.push("31 available entries and 13 dated source or composed checkpoints");
   for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987"]) {
     const card = page.locator(`[data-dev-recent-card="${id}"]`);
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
@@ -104,10 +109,23 @@ try {
   assert.equal(await cycleLab.locator('a[href="/dev/biomask-lifecycle"]').count(), 1);
   assert.equal(await cycleLab.locator("[data-dev-recent-launch]").count(), 0);
   await cycleLab.locator("summary").click();
-  assert.match(await cycleLab.locator('a').first().getAttribute("href"), /\/blob\/d9338db893c5ac937aed83f5053fc651f95e2572\/docs\/gameplay\/biomask-lifecycle-v1\.md$/);
+  assert.match(await cycleLab.locator('a').first().getAttribute("href"), /\/blob\/5fe6d69a41bb23c28dec86ac16438a0f2cd3d913\/docs\/gameplay\/biomask-lifecycle-v1\.md$/);
   report.checks.push("Existing cycle lab remains a separate workshop with a pinned source document");
+  for (const id of ["residence-forge-visible", "tribunal-adjournment"]) {
+    const card = page.locator('[data-dev-recent-card="' + id + '"]');
+    assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
+    assert.equal(await card.locator('a[href="/"]').count(), 1);
+    const checkpoint = page.locator('[data-dev-workstream="' + id + '"]');
+    assert.match(await checkpoint.locator('[data-access="development"]').innerText(), /Présent dans ce candidat/);
+    assert.equal(await checkpoint.locator("[data-dev-workstream-pr]").count(), 0);
+  }
+  const exactReferences = page.locator('[data-dev-recent-card="arsenal-reference-links-v263"]');
+  assert.equal(await exactReferences.locator('[data-dev-recent-launch="dev-hunter-appearance"]').count(), 1);
+  report.checks.push("Three composed lots expose real campaign or appearance access without invented PR links");
 
-  await page.locator("[data-dev-recent-additions]").scrollIntoViewIfNeeded();
+
+  await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
+  await page.locator('[data-dev-recent-card="residence-forge-visible"]').evaluate(element => element.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: path.join(output, "catalogue-overview-desktop.png") });
   report.captures.push("catalogue-overview-desktop.png");
 
@@ -149,9 +167,9 @@ try {
   assert.match(await integration.locator('[data-access="development"]').innerText(), /PR en brouillon/);
   await integration.locator("summary").click();
   assert.match(await integration.locator("[data-dev-workstream-pr]").getAttribute("href"), /\/pull\/321$/);
-  assert.match(await integration.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/d9338db893c5ac937aed83f5053fc651f95e2572$/);
+  assert.match(await integration.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/5fe6d69a41bb23c28dec86ac16438a0f2cd3d913$/);
   report.checks.push("Open biomask PR and draft integration candidate retain their distinct statuses and traceable review links");
-  await page.locator("[data-dev-recent-additions]").scrollIntoViewIfNeeded();
+  await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(output, "catalogue-desktop.png") });
   report.captures.push("catalogue-desktop.png");
 
@@ -159,18 +177,26 @@ try {
   assert.equal(await page.locator('[data-dev-card="dev-war-operations"]').count(), 1);
   report.checks.push("Destination search matches independent words in reverse order");
 
+  await page.locator("[data-dev-recent-search]").fill("");
+  await page.locator("[data-dev-recent-access]").selectOption("all");
+  await page.locator("[data-dev-search]").fill("");
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 31);
+  assert.equal(await page.locator("[data-dev-workstream]").count(), 13);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("[data-dev-recent-additions]").scrollIntoViewIfNeeded();
+  await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
   const width = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
   assert.ok(width.document <= width.viewport + 1, JSON.stringify(width));
+  await page.locator('[data-dev-recent-card="residence-forge-visible"]').evaluate(element => element.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: path.join(output, "catalogue-mobile.png") });
   report.captures.push("catalogue-mobile.png");
-  report.checks.push("390px catalogue has no horizontal overflow");
+  report.checks.push("390px full catalogue (31 entries and 13 checkpoints) has no horizontal overflow");
 
   const storage = await page.evaluate(() => ({ local: localStorage.getItem("catalogue-proof"), session: sessionStorage.getItem("catalogue-proof") }));
   assert.deepEqual(storage, { local: "campaign-kept", session: "session-kept" });
   assert.deepEqual(report.storageWrites, []);
   assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.missingAssets, []);
+  assert.deepEqual(report.httpErrors, []);
   report.checks.push("Persistent storage untouched and no uncaught browser errors");
   report.passed = true;
   console.log(JSON.stringify({ passed: true, checks: report.checks.length, bundleBytes: report.bundleBytes, missingAssets: report.missingAssets.length, output }));

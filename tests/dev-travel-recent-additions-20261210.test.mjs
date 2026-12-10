@@ -17,7 +17,7 @@ test("recent entries resolve existing destinations and source documents, with di
   // every exact document path in Git's tree without fetching any file content.
   const sourcePaths = new Set(execFileSync("git", ["ls-tree", "--full-tree", "-r", "--name-only", "-z", "HEAD", "--",
     ...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))], { encoding: "utf8" }).split("\0"));
-  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 28);
+  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 31);
   for (const item of recent.DEV_RECENT_ADDITIONS) {
     assert.ok(sourcePaths.has(item.source), item.source);
     assert.ok(item.steps.length >= 2 && item.scope.length > 30, item.id);
@@ -40,6 +40,9 @@ test("recent search combines terms, ignores French accents and preserves the acc
   assert.deepEqual(recent.filterDevRecentAdditions("", "development"), []);
   assert.deepEqual(recent.filterDevRecentAdditions("RTS assaut").map(item => item.id), ["clan-war"]);
   assert.deepEqual(recent.filterDevRecentAdditions("iles ferry").map(item => item.id), ["isles"]);
+  assert.deepEqual(recent.filterDevRecentAdditions("foyer applique", "campaign").map(item => item.id), ["residence-forge-visible"]);
+  assert.deepEqual(recent.filterDevRecentAdditions("tribunal ajournement", "campaign").map(item => item.id), ["tribunal-adjournment"]);
+  assert.deepEqual(recent.filterDevRecentAdditions("V263 Feral", "session").map(item => item.id), ["arsenal-reference-links-v263"]);
   for (const [query, id] of [["Amengi P01", "amengi-campaigns"], ["arsenal tentacule", "arsenal-articulated"],
     ["voliere drone", "hunt-support-facilities"], ["compagnons embarquement", "companion-departure"], ["1987 bivouac", "predator-1987"]]) {
     assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign").map(item => item.id), [id]);
@@ -51,7 +54,7 @@ test("recent catalogue server render exposes real links and disables pre-hydrati
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,
     filters: { query: "", access: "all" }, onFiltersChange: () => assert.fail("render must not change filters"),
     onSelect: () => assert.fail("render must not travel") });
-  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 28);
+  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 31);
   const actions = html.match(/<button\b[^>]*data-dev-recent-launch=[^>]*>/g) ?? [];
   assert.ok(actions.length >= 5);
   assert.ok(actions.every(button => /\bdisabled=""/.test(button)));
@@ -60,20 +63,25 @@ test("recent catalogue server render exposes real links and disables pre-hydrati
   assert.match(html, /href="\/dev\/biomask-lifecycle"/);
   assert.match(html, /Parcours de campagne/);
   assert.match(html, /href="\/pit-lab"/);
-  assert.equal((html.match(/data-dev-workstream=/g) ?? []).length, 10);
+  assert.equal((html.match(/data-dev-workstream=/g) ?? []).length, 13);
 });
 
 test("branch checkpoints only expose pinned GitHub changes and never create a playable destination", () => {
-  assert.equal(new Set(development.DEV_DEVELOPMENT_WORKSTREAMS.map(item => item.id)).size, 10);
+  assert.equal(new Set(development.DEV_DEVELOPMENT_WORKSTREAMS.map(item => item.id)).size, 13);
   assert.equal(development.DEV_WORKSTREAM_REVIEW.baseCommit, "47e43fe35612d761af98f25980b3b424db43290c");
   for (const item of development.DEV_DEVELOPMENT_WORKSTREAMS) {
     assert.match(item.commit, /^[a-f0-9]{40}$/);
     const url = new URL(development.devWorkstreamUrl(item));
     assert.equal(url.origin, "https://github.com");
     assert.equal(url.pathname, `/darknigthmare/yautja-la-longue-chasse/commit/${item.commit}`);
-    assert.ok(Number.isInteger(item.pullRequest) && item.pullRequest > 0);
-    assert.ok(["draft", "open"].includes(item.status));
-    assert.equal(development.devWorkstreamPullRequestUrl(item), `https://github.com/darknigthmare/yautja-la-longue-chasse/pull/${item.pullRequest}`);
+    if (item.status === "composed") {
+      assert.equal(item.pullRequest, undefined);
+      assert.equal(development.devWorkstreamPullRequestUrl(item), undefined);
+    } else {
+      assert.ok(Number.isInteger(item.pullRequest) && item.pullRequest > 0);
+      assert.ok(["draft", "open"].includes(item.status));
+      assert.equal(development.devWorkstreamPullRequestUrl(item), `https://github.com/darknigthmare/yautja-la-longue-chasse/pull/${item.pullRequest}`);
+    }
     assert.equal(destinations.resolveDevDestination(item.id), undefined);
   }
   assert.deepEqual(development.filterDevDevelopmentWorkstreams("Trophées V282").map(item => item.id), ["trophies-v282"]);
@@ -86,7 +94,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     assert.match(matches[0].scope, /n’appartient pas au candidat consulté/);
     assert.equal(recent.filterDevRecentAdditions(query).length, 0);
   }
-  assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "d9338db893c5ac937aed83f5053fc651f95e2572");
+  assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "5fe6d69a41bb23c28dec86ac16438a0f2cd3d913");
 
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,
     filters: { query: "Trophées V282", access: "development" }, onFiltersChange: () => assert.fail("render must not change filters"),
@@ -95,7 +103,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
   assert.doesNotMatch(html, /data-dev-recent-launch|data-dev-recent-card/);
   assert.match(html, /PR en brouillon/);
   assert.match(html, /href="https:\/\/github.com\/darknigthmare\/yautja-la-longue-chasse\/pull\/317"/);
-  assert.match(html, /dateTime="2026-12-10T19:03:46Z"/);
+  assert.match(html, /dateTime="2026-12-10T19:16:03Z"/);
 });
 
 test("controlled catalogue filters can restore a session search without persistent storage", () => {

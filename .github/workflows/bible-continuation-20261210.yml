@@ -1,0 +1,114 @@
+{
+  "name": "Bible continuation — tribunal, residence, references and dev",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/bible-continuation-lots-20261210"
+      ]
+    },
+    "pull_request": {
+      "branches": [
+        "main"
+      ],
+      "paths": [
+        "app/**",
+        "tests/**",
+        "scripts/**",
+        "production/BIBLE_CONTINUATION_20261210.*",
+        ".github/workflows/bible-continuation-20261210.yml"
+      ]
+    },
+    "workflow_dispatch": null
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "bible-continuation-20261210-${{ github.event.pull_request.number || github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "targeted": {
+      "name": "Exact-source regressions and isolated browser recipes",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "CHROMIUM_EXECUTABLE": "/usr/bin/google-chrome",
+        "CHROMIUM_PATH": "/usr/bin/google-chrome",
+        "TRIBUNAL_QA_OUTPUT": "outputs/qa-bible-continuation-20261210/tribunal-browser",
+        "QA_OUTPUT_DIR": "outputs/qa-bible-continuation-20261210/residence-browser",
+        "NODE_OPTIONS": "--max-old-space-size=4096"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact source and bounded resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.event.pull_request.head.sha || github.sha }}",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/production/BIBLE_CONTINUATION_20261210.json\n/production/BIBLE_CONTINUATION_20261210.xlsx\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund"
+        },
+        {
+          "name": "Typecheck complete source",
+          "run": "node node_modules/next/dist/bin/next typegen\nnpm run typecheck"
+        },
+        {
+          "name": "Gameplay and catalogue regressions",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261210\nnode --experimental-strip-types --test --test-concurrency=1 \\\n  tests/dev-travel-recent-additions-20261210.test.mjs \\\n  tests/tribunal-adjournment-v147.test.mjs \\\n  tests/honor-tribunal-v147.test.mjs \\\n  tests/tribunal-reparation-save.test.mjs \\\n  tests/tribunal-reparation-hunt-v147.test.mjs \\\n  tests/hunt-code-tribunal-v1.test.mjs \\\n  tests/earth-hunt-tribunal.test.mjs \\\n  tests/reserve-tribunal-culture-v19.test.mjs \\\n  tests/residence-forge-v1.test.mjs \\\n  tests/residence-forge-presentation-v1.test.mjs \\\n  tests/hunter-official-references-v263.test.mjs \\\n  tests/hunter-official-arsenal-v251.test.mjs \\\n  tests/hunter-official-arsenal-references-v260.test.mjs \\\n  2>&1 | tee outputs/qa-bible-continuation-20261210/node-tests.log"
+        },
+        {
+          "name": "Scoped lint",
+          "run": "npx eslint --max-warnings=0 app/dev/development-workstreams.ts app/dev/recent-additions.ts app/dev/recent-additions-panel.tsx app/game/HomeworldResidenceForgeV1.tsx app/game/systems/residenceForgePresentationV1.ts app/game/HonorTribunalPanelV147.tsx app/game/systems/honorTribunalV147.ts app/game/systems/tribunalReparationSaveV147.ts app/game/hunterOfficialArsenalReferencesV263.ts scripts/build-bible-continuation-20261210.mjs"
+        },
+        {
+          "name": "Reproduce Excel bytes",
+          "run": "node scripts/build-bible-continuation-20261210.mjs --check"
+        },
+        {
+          "name": "Isolated tribunal panel",
+          "run": "node scripts/qa-tribunal-adjournment-v147.mjs"
+        },
+        {
+          "name": "Residence presentation and transfer",
+          "run": "node scripts/qa-residence-forge-browser-20261210.mjs"
+        },
+        {
+          "name": "Developer catalogue and return navigation",
+          "run": "node scripts/qa-dev-catalogue-browser-20261210.mjs"
+        },
+        {
+          "name": "Forge reference choices and persistent appearance",
+          "run": "node scripts/qa-official-arsenal-v263.mjs"
+        },
+        {
+          "name": "Preserve targeted receipts and screenshots",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "bible-continuation-${{ github.event.pull_request.head.sha || github.sha }}",
+            "path": "outputs/qa-bible-continuation-20261210/**/*.json\noutputs/qa-bible-continuation-20261210/**/*.log\noutputs/qa-bible-continuation-20261210/**/*.png\noutputs/qa-dev-catalogue-completion-20261210/report.json\noutputs/qa-dev-catalogue-completion-20261210/*.png\noutputs/qa-bible-continuation-20261210/**/*.jpg",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}

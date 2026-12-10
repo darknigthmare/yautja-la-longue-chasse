@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-10",
+  "mainCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "integrationBase": "d9338db893c5ac937aed83f5053fc651f95e2572",
+  "scope": "Quatre lots de continuation après examen des branches et PR. Les résultats locaux et la nouvelle qualification GitHub sont distincts; aucune clôture globale de la Bible ni certification artistique 1:1.",
+  "lots": [
+    {
+      "id": "SYS06-R1-07",
+      "priority": "P1",
+      "title": "Ajourner et reprendre une audience",
+      "state": "partially-implemented",
+      "delivered": "Dossier, pièces et témoins conservés; reprise explicite et révision persistante contre les anciennes sauvegardes.",
+      "verification": "85/85 tests locaux, 8/8 scénarios du panneau, lint réussi; nouvelles sources à rejouer dans CI.",
+      "remaining": "Audience physique, parcours naturel complet, équivalence manette/tactile et autres points SYS-06.",
+      "evidence": "docs/tribunal-ajournement-sys06-20261210.md"
+    },
+    {
+      "id": "RESIDENCE-FORGE-V1",
+      "priority": "P1",
+      "title": "Objets forgés visibles au foyer",
+      "state": "integrated-targeted-local-pass",
+      "delivered": "Original à son emplacement enregistré; pièce portée cachée, établi, coffre et déménagement cohérents.",
+      "verification": "13/13 tests locaux, deux parcours 1280/390 et lint réussis; fixture finale typée, cadrage relu.",
+      "remaining": "Art complet des meubles et trophées, collisions/lumières et parcours naturel complet.",
+      "evidence": "docs/gameplay/RESIDENCE_FORGE_VISIBLE_V1_2026-12-10.md"
+    },
+    {
+      "id": "ARSENAL-REFERENCE-V263",
+      "priority": "P1",
+      "title": "Références Feral, Dek et Crossbolt",
+      "state": "integrated-targeted-local-pass",
+      "delivered": "Deux éditions exactes raccordées aux modèles existants; lien Crossbolt corrigé vers le master V280; archive V260 conservée.",
+      "verification": "22/22 tests locaux; six confirmations/reprises Forge dans un harnais local; pixels, identités et empreintes vérifiés.",
+      "remaining": "232 références sans illustration/raccord dans cette base; generated-unvalidated et revue artistique humaine conservés.",
+      "evidence": "docs/official-arsenal-reference-links-v263.md"
+    },
+    {
+      "id": "DEV-CATALOGUE",
+      "priority": "P1",
+      "title": "Accès et versions des chantiers",
+      "state": "integrated-targeted-local-pass",
+      "delivered": "31 accès, 13 jalons; destinations existantes, versions composées distinctes des PR ouvertes, lab biomask et stockage séparé explicités.",
+      "verification": "9/9 tests locaux, 11/11 contrôles navigateur, aucune erreur JS/HTTP ni écriture stockage, lint réussi.",
+      "remaining": "Les nouveaux modes des PR non composées restent ouverts; la nouvelle CI reproduit les sources publiées.",
+      "evidence": "docs/qa/dev-catalogue-integration-20261210/README.md"
+    }
+  ],
+  "sourcePRs": [
+    {
+      "id": "#323",
+      "title": "Ajoute les vues FPS mobile et poste aux chasses natives et aux Îles",
+      "head": "fac494d65f2b5cd768976e071ce7d97ee8b5251e",
+      "state": "open",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/323"
+    },
+    {
+      "id": "#322",
+      "title": "Planètes : 92 astres, orbites persistantes et 40 reconnaissances natives",
+      "head": "b07e94055244da175d0cc0c535fdc4709c3bdb55",
+      "state": "open",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322"
+    },
+    {
+      "id": "#321",
+      "title": "Reprise GitHub 4 : huit PR, clinique et biomasks composés",
+      "head": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+      "state": "open",
+      "composition": "Intégration poursuivie depuis sa qualification d933",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321"
+    },
+    {
+      "id": "#320",
+      "title": "Dev : 27 accès, huit chantiers suivis et retour aux filtres",
+      "head": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "state": "open",
+      "composition": "Port ciblé du catalogue; PR entière non déclarée fusionnée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/320"
+    },
+    {
+      "id": "#319",
+      "title": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
+      "head": "8a535b4829800832c3a04e0e927c7f541200b87d",
+      "state": "open",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/319"
+    },
+    {
+      "id": "#318",
+      "title": "Personnages modulaires V258–V262 : Canopy, appuis mobiles et arsenal",
+      "head": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+      "state": "open",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318"
+    },
+    {
+      "id": "#317",
+      "title": "V282 — Anatomies de proies, prélèvements variés et victoires avec trophée",
+      "head": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+      "state": "open",
+      "composition": "Tête déjà ancêtre de d933",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/317"
+    },
+    {
+      "id": "#316",
+      "title": "Biomasks : essais sans équipement, reprises d’images et audit de couverture",
+      "head": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
+      "state": "open",
+      "composition": "Tête déjà ancêtre de d933",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/316"
+    },
+    {
+      "id": "#315",
+      "title": "Parcours de vie V9 : enquête du prototype, décès historiques et succession",
+      "head": "768d181085e2994785bda3c1940d8f994da8e996",
+      "state": "open",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315"
+    },
+    {
+      "id": "#314",
+      "title": "Réserve V6 — chasseur modulaire, captifs lisibles et faunes animées",
+      "head": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+      "state": "open",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314"
+    },
+    {
+      "id": "#312",
+      "title": "PHG V278–V284 : voix continues, équipements actifs et statuts Isles",
+      "head": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "state": "open",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312"
+    }
+  ],
+  "limits": [
+    "129 tests ciblés et recettes isolées ont réussi localement; un build, une campagne complète et les nouvelles sources CI restent des qualifications distinctes.",
+    "Les reçus et captures locaux ne sont pas supposés présents dans GitHub; les recettes publiées reproduisent les artefacts via la nouvelle CI.",
+    "Le candidat officiel d933 est historique pour les nouvelles sources. Une admission séparée reste nécessaire.",
+    "Les autres points de la Bible ne changent pas de statut."
+  ]
+}
