@@ -3034,6 +3034,10 @@
     "tests/yautja-translation-v67.test.mjs",
     "tests/youth-campaign.test.mjs",
     "tsconfig.biomask-fit-v1.json",
-    "vercel.json"
+    "vercel.json",
+    "scripts/qa-hunt-harvest-preview-browser-20261109.mjs",
+    "scripts/qa-hunt-ground-deposit-composition-v112.mjs",
+    "scripts/qa-hunt-ground-campaign-v112.mjs",
+    "tests/browser/hunt-harvest-preview-20261109.fixture.jsx"
   ]
 }

@@ -24,14 +24,16 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-me
   builder.onLoad({filter:/.*/,namespace:'v112-native'},async()=>{
    const source=await fs.readFile(path.join(root,'app/game/HuntCanvas.tsx'),'utf8');
    const ast=ts.createSourceFile('HuntCanvas.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-   let arrow;const visit=node=>{
-    if(!arrow&&ts.isBinaryExpression(node)&&node.left.getText(ast)==='riteMenuActionRef.current'&&ts.isArrowFunction(node.right)&&node.right.parameters.length===1)arrow=node.right;
+   const handlers=[];const visit=node=>{
+    if(ts.isBinaryExpression(node)&&node.left.getText(ast)==='riteMenuActionRef.current'&&ts.isArrowFunction(node.right)&&node.right.parameters[0]?.name.getText(ast)==='action')handlers.push(node.right);
     ts.forEachChild(node,visit);
-   };visit(ast);assert.ok(arrow,'The actual production rite menu action must be exercised');
+   };visit(ast);assert.equal(handlers.length,1,'one native ritual action callback, excluding its cleanup assignment');
+   const arrow=handlers[0];assert.ok(arrow,'The actual production rite menu action must be exercised');
+   assert.deepEqual(arrow.parameters.map(parameter=>parameter.name.getText(ast)),['action','method']);
    return{loader:'tsx',resolveDir:path.join(root,'app/game'),contents:source+'\n'+
     'export const __huntRuntimeQaV112={makeGameState,makeEnemy,damageEnemy,updatePlayer,updateHuntRitesV77,riteContextV77,huntRiteMenuSnapshotV77,riteRuntimeOptionsV112,renderGame,pollGamepad,stepGame,flushCorpseRiteGamepadV112,HUNT_CONTROL_ACTIONS,isHeldKeyboardAction,VIEW_WIDTH,VIEW_HEIGHT};\n'+
     'export {MISSION_BY_ID} from "./data"; export {ENEMY_TROPHY_GAMEPLAY_V18_ASSETS} from "./enemyTrophyGameplayV18";\n'+
-    'export function __runRiteMenuQaV112(game,mission,action){const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};const handler='+arrow.getText(ast)+';return handler(action);}\n'+
+    'export function __runRiteMenuQaV112(game,mission,action,method){const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};const handler='+arrow.getText(ast)+';return handler(action,method);}\n'+
     'import {MISSION_BY_ID as __missionsQaV112} from "./data"; import {ENEMY_TROPHY_GAMEPLAY_V18_ASSETS as __trophiesQaV112} from "./enemyTrophyGameplayV18";Object.assign(__huntRuntimeQaV112,{MISSION_BY_ID:__missionsQaV112,ENEMY_TROPHY_GAMEPLAY_V18_ASSETS:__trophiesQaV112});'};
   });
  }}]});

@@ -102,9 +102,11 @@ async function waitForMountedRiteV112({action,corpseId,read,start,
     if(partId){
      const added=observed.harvested.filter(item=>!initial.harvested.some(before=>before.id===item.id));
      if(added.length!==1||observed.harvested.length!==initial.harvested.length+1||added[0].id!==specimenId||
-      added[0].sourceId!==sourceId||added[0].speciesId!==initial.corpse.sourceEnemyId||added[0].partId!==partId||added[0].stage!=='raw')
+      added[0].sourceId!==sourceId||added[0].speciesId!==initial.corpse.sourceEnemyId||added[0].partId!==partId||added[0].stage!=='raw'||
+       (added[0].methodV281??null)!==(initial.timing.methodV281??null))
       fail('physical-specimen-mismatch');
     }else if(JSON.stringify(observed.harvested)!==JSON.stringify(initial.harvested))fail('unexpected-specimen');
+     if(action==='flay'&&(observed.corpse.flayMethodV281??null)!==(initial.timing.methodV281??null))fail('completed-method-mismatch');
     const simulationSeconds=initial.timing.simulationSeconds;
     const remainingSimulationSeconds=seen?
      (initial.timing.baseSeconds-previousWork)*simulationSeconds/initial.timing.baseSeconds:simulationSeconds;
@@ -124,7 +126,8 @@ async function waitForMountedRiteV112({action,corpseId,read,start,
    const operation=observed.operation;
    if(operation){
     if(operation.corpseId!==corpseId||operation.action!==action)fail('operation-changed');
-    const identity=JSON.stringify([operation.corpseId,operation.action,operation.startHealth,operation.supportId,operation.confirmedDishonor]);
+    if((operation.methodV281??null)!==(initial.timing.methodV281??null))fail('operation-method-changed');
+     const identity=JSON.stringify([operation.corpseId,operation.action,operation.startHealth,operation.supportId,operation.confirmedDishonor,operation.methodV281,operation.techniqueV281]);
     if(seen&&identity!==operationIdentity)fail('operation-changed');
     if(!Number.isFinite(operation.elapsed)||operation.elapsed<0)fail('invalid-work-clock');
     if(seen&&operation.elapsed+epsilon<previousWork)fail('work-clock-regressed');
@@ -149,16 +152,16 @@ async function waitForMountedRiteV112({action,corpseId,read,start,
   error.riteWaitV112=diagnostic;throw error;}
  finally{diagnostic.finishedWallMs=now()-startedAt;}
 }
-function readMountedRiteV112(page,action,corpseId){
- return page.evaluate(({action,corpseId})=>{
+function readMountedRiteV112(page,action,corpseId,method){
+ return page.evaluate(({action,corpseId,method})=>{
   const runtime=window.__huntLifecycleV112?.runtime;if(!runtime)return null;
   const game=runtime.game,rites=game.huntRites,corpse=rites.corpses.find(body=>body.id===corpseId);
   return {alive:runtime.alive,runId:rites.runId,elapsed:game.elapsed,riteElapsed:rites.elapsed,browserNow:performance.now(),
    phase:game.phase,paused:game.paused,health:game.player.health,grounded:game.player.grounded,climbing:game.player.climbing,
-   corpse:corpse?{id:corpse.id,sourceEnemyId:corpse.sourceEnemyId,analyzed:corpse.analyzed,flayed:corpse.flayed,erased:corpse.erased}:null,
-   operation:rites.operation,timing:runtime.riteTiming(action,corpseId),events:rites.completedEventIds,harvested:rites.specimensV112??[],
+   corpse:corpse?{id:corpse.id,sourceEnemyId:corpse.sourceEnemyId,analyzed:corpse.analyzed,flayed:corpse.flayed,flayMethodV281:corpse.flayMethodV281,erased:corpse.erased}:null,
+   operation:rites.operation,timing:runtime.riteTiming(action,corpseId,method),events:rites.completedEventIds,harvested:rites.specimensV112??[],
    inputs:{keyboard:[...runtime.input.keyboardHeld],touch:[...runtime.input.touchHeld],gamepad:[...runtime.input.gamepadHeld]}};
- },{action,corpseId});
+ },{action,corpseId,method});
 }
 const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-lifecycle-v112.fixture.jsx'],
  bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',external:['/game/*'],
@@ -172,9 +175,9 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     const marker='    const fixedStep = 1 / 60;';
     assert.equal(source.split(marker).length,2,'One production lifecycle instrumentation point');
     source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun,\n'+
-     '      riteTiming(action,corpseId){const corpse=game.huntRites.corpses.find(body=>body.id===corpseId);if(!corpse)return null;\n'+
+     '      riteTiming(action,corpseId,method){const corpse=game.huntRites.corpses.find(body=>body.id===corpseId);if(!corpse)return null;\n'+
      '        const options=riteRuntimeOptionsV112(game);return {baseSeconds:riteOperationSecondsV77(action,corpse.sourceEnemyId),\n'+
-     '          simulationSeconds:riteOperationSecondsV77(action,corpse.sourceEnemyId,options.toolWorkMultiplier),toolCondition:options.toolCondition};}\n'+
+     '          simulationSeconds:riteOperationSecondsV77(action,corpse.sourceEnemyId,options.toolWorkMultiplier,method),methodV281:method??null,toolCondition:options.toolCondition};}\n'+
      '    });\n'+marker);
     return{loader:'tsx',resolveDir,contents:source+'\nexport const __qaApiV112={makeEnemy,damageEnemy,createDropShipArrival};\n'};
    }
@@ -249,8 +252,19 @@ try{
  const state=()=>page.evaluate(()=>window.__huntLifecycleV112.state());
  const performRite=async(action,locator)=>{
   const corpseId=(await state()).corpses[0]?.id;assert.ok(corpseId,'One real corpse is required');
-  try{riteWaits.push(await waitForMountedRiteV112({action,corpseId,
-   read:()=>readMountedRiteV112(page,action,corpseId),start:()=>locator.click()}));}
+   // Freeze the method chosen by the actual menu before clicking. Operation
+   // progress keeps its native base-work units; only simulation duration uses
+   // the selected method and current tool condition.
+   let method;
+   if(action==='flay'||action.startsWith('harvest-')){
+    method=await locator.evaluate(control=>{
+     const selected=control.closest('[data-hunt-rites-v77]')?.querySelectorAll('[data-rite-method-v281][aria-pressed="true"]');
+     return selected?.length===1?selected[0].getAttribute('data-rite-method-v281'):null;
+    });
+    assert.ok(method==='quick'||method==='careful','One actual menu method must be selected before native work');
+   }
+   try{riteWaits.push(await waitForMountedRiteV112({action,corpseId,
+   read:()=>readMountedRiteV112(page,action,corpseId,method),start:()=>locator.click()}));}
   catch(error){if(error.riteWaitV112)riteWaits.push(error.riteWaitV112);throw error;}
  };
  const frame=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
