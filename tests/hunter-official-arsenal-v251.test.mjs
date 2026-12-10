@@ -175,7 +175,7 @@ test("selecting a locked family's art does not bypass the existing campaign equi
   assert.deepEqual(result.save.loadout, locked.loadout);
 });
 
-test("coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies", () => {
+test("coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains four unattached studies after linking the existing Ahab study", () => {
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
   assert.equal(total("referenceCount"), 407);
@@ -184,8 +184,8 @@ test("coverage counts exact and documented arsenal links once, separates mounted
   assert.equal(total("accessoryReferenceCount"), 5);
   assert.equal(total("runtimeModuleCount"), 72);
   assert.equal(total("referenceOnlyCount"), 235);
-  assert.equal(total("producedStudyCount"), 5);
-  assert.equal(total("missingArtCount"), 230);
+  assert.equal(total("producedStudyCount"), 4);
+  assert.equal(total("missingArtCount"), 231);
   const v264Ids = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
   const v264Models = v264Ids.map(id => api.hunterOfficialArsenalLinksV251(id));
   assert.deepEqual(v264Models.map(choices => choices.length), [1, 1]);

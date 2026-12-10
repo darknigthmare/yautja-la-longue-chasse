@@ -3,7 +3,7 @@
   "asOf": "2026-12-10",
   "mainCommit": "47e43fe35612d761af98f25980b3b424db43290c",
   "integrationBase": "d9338db893c5ac937aed83f5053fc651f95e2572",
-  "scope": "Sept lots de continuation, avec cinq P0 radio partiellement implémentés. Les contrôles historiques H et a48e restent liés à leurs vraies têtes; les suites radio, forge, V264, /dev et la composition attendent leur propre CI. Aucune clôture globale de la Bible ni certification artistique 1:1.",
+  "scope": "Sept lots de continuation et registre cumulatif R7 complet. Cinq P0 radio restent partiellement implémentés. Les qualifications par lot, dont /dev et V264, gardent leurs têtes réelles; la nouvelle composition attend sa propre CI. Aucune clôture globale de la Bible ni certification artistique 1:1.",
   "lots": [
     {
       "id": "SYS06-R1-07",
@@ -32,17 +32,17 @@
       "state": "integrated-targeted-ci-pass",
       "delivered": "Deux éditions exactes raccordées aux modèles existants; lien Crossbolt corrigé vers le master V280; archive V260 conservée.",
       "verification": "22 tests et six choix/reprises Forge sur H : CI 48653941742 réussie. La suite V264 a sa propre preuve à produire.",
-      "remaining": "La suite V264 raccorde deux références supplémentaires; 230 références sans illustration/raccord sont attendues après qualification. Exalted reste ouvert faute de paire confirmée.",
+      "remaining": "La suite V264 raccorde deux références supplémentaires; 231 références sans illustration/raccord sont attendues après qualification. Exalted reste ouvert faute de paire confirmée.",
       "evidence": "docs/official-arsenal-reference-links-v263.md"
     },
     {
       "id": "DEV-CATALOGUE",
       "priority": "P1",
       "title": "Accès et versions des chantiers",
-      "state": "implemented-ci-pending",
+      "state": "integrated-targeted-ci-pass",
       "delivered": "34 accès, 16 jalons; radio et outil via campagne, Anubis/Ahab via apparence temporaire; liens documentaires sur I0 réel, métadonnées PR datées.",
-      "verification": "I1 61dd602c : neuf tests et treize contrôles navigateur publiés, 34 documents I0 vérifiés dans Git. CI 48665991952 en attente; aucun PASS actuel déduit.",
-      "remaining": "Qualification de la page composée et des recettes; les suites PR non composées restent ouvertes.",
+      "verification": "I1 61dd602c : CI 48665991952 réussie,9/9 tests, typage et lint complets,13/13 contrôles navigateur,34 documents I0,0 image manquante; filtres/focus/stockage/390px vérifiés. Ce résultat ne qualifie pas une autre tête.",
+      "remaining": "La composition finale garde sa CI ; les suites PR non composées restent ouvertes.",
       "evidence": "docs/qa/dev-catalogue-integration-20261210/README.md"
     },
     {
@@ -69,10 +69,10 @@
       "id": "ARSENAL-REFERENCE-V264",
       "priority": "P1",
       "title": "Anubis Eye of Ra et Ahab trois lames",
-      "state": "implemented-ci-pending",
+      "state": "integrated-targeted-ci-pass",
       "delivered": "Deux liens vers masters existants de l’édition exacte. Exalted refusé : le master et sa référence ne confirment qu’une lame. Aucun PNG ou statut artistique changé.",
-      "verification": "28 tests prévus, quatre scénarios Forge et huit captures sur Classic/Hornhead; source 8b0e4628 et CI 48661768400 encore en attente. Comptages61/235/230 attendus.",
-      "remaining": "230 références encore sans illustration/raccord; Exalted et les cinq études restent ouverts. Aperçu sans armure ni preuve de campagne complète ou de fidélité artistique 1:1.",
+      "verification": "Sur cb35bd61 : CI 48671559689 réussie,28/28 tests, typage et lint complets; quatre scénarios Forge/huit captures/61 ressources, sans erreur HTTP ni source modifiée. Partition 61/235/4/231 et six études sources conservées vérifiées.",
+      "remaining": "231 références encore sans illustration/raccord. Six études sources conservées ; quatre restent non raccordées. Exalted reste ouvert. Aperçu sans armure, campagne complète et fidélité artistique 1:1 non qualifiées.",
       "evidence": "docs/official-arsenal-reference-links-v264.md"
     }
   ],
@@ -88,7 +88,7 @@
     {
       "id": "#322",
       "title": "Planètes : orbites persistantes, 120 régions et camps durables",
-      "head": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+      "head": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
       "state": "open",
       "composition": "Suite actuelle à 120 régions non composée ; ses destinations ne deviennent pas jouables par ce suivi.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322"
@@ -170,12 +170,19 @@
     "Les 129 contrôles ciblés et quatre recettes historiques ont réussi sur H a7fc0084 (run48653941742). Ce résultat ne devient pas une réussite de la composition suivante.",
     "Le service de forge a147 tests réussis sur a48e; ses corrections de recette/lint et la nouvelle composition doivent réussir leurs propres vérifications.",
     "Les cinq P0 SYS17 engagés restent partiellement implémentés. Réserve finie, graphes locaux et AUD07 ne sont pas fermés.",
-    "Les comptes V264 :61 raccords/235 références seules/230manquants sont des attentes tant que les tests de sa tête n’ont pas tourné. Aucune preuve de paire Exalted n’est inventée.",
+    "La partition V264 vérifiée sur 8b0 est 61 raccords/235 références seules, dont 4 études non raccordées et 231 manquants. Les deux attentes obsolètes sont corrigées dans cb35 ; le navigateur de cette nouvelle tête reste en attente.",
     "L’audit d’export recense421 sources consommées, dont303 PNG existants non couverts par G. L’extension d’inventaire vérifiera leurs octets sans promouvoir leur statut artistique.",
     "Les têtes externes #315 V10, #322 :120 régions et #314 V8 ont avancé et restent explicitement non composées. main observé 47e43fe.",
-    "Les livres de suivi, reçus et inventaires historiques gardent leurs identités. La nouvelle génération officielle, sa revue des octets et la CI générale restent des étapes distinctes."
+    "Les livres de suivi, reçus et inventaires historiques gardent leurs identités. La nouvelle génération officielle, sa revue des octets et la CI générale restent des étapes distinctes.",
+    "La feuille Bible R7 lit directement les 246 lignes du registre cumulatif ; elle distingue les exigences de l’implémentation et ne transforme pas une recette publiée en qualification."
   ],
-  "reviewedAtUtc": "2026-12-10T22:55:00Z",
+  "reviewedAtUtc": "2026-12-10T23:36:37Z",
   "codeCheckpoint": "c11d3392e3ff4145c551ea18b38cd6a8dfa088f4",
-  "devCheckpoint": "61dd602c91ff370106ee22caeed509162456277c"
+  "devCheckpoint": "61dd602c91ff370106ee22caeed509162456277c",
+  "sourcePRsAsOfUtc": "2026-12-10T23:36:37Z",
+  "bibleRegistry": {
+    "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
+    "tasks": 246,
+    "sourceRowsReadDirectly": true
+  }
 }

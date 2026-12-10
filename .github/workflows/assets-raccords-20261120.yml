@@ -39,6 +39,8 @@ on:
       - 'scripts/lib/runtime-candidate-receipt-20261208.mjs'
       - 'scripts/lib/native-rig-equipment-observation-20261208.mjs'
       - 'tests/runtime-candidate-receipt-20261208.test.mjs'
+      - 'scripts/emit-runtime-inventory-delta-v113.mjs'
+      - 'tests/runtime-inventory-delta-v113.test.mjs'
       - 'scripts/materialize-declared-runtime-inputs-v113.mjs'
       - 'tests/materialize-declared-runtime-inputs-v113.test.mjs'
       - 'docs/qa/biome-decor-source-png-inputs-20261203.json'
@@ -165,6 +167,12 @@ jobs:
           node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json 2>&1 | tee outputs/qa-asset-raccords-20261120/runtime-reproduction.log
           node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee outputs/qa-asset-raccords-20261120/current-source-check.log
           git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+      - name: Emit only the validated bounded public inventory metadata delta
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/runtime-inventory-delta-v113.test.mjs
+          node scripts/emit-runtime-inventory-delta-v113.mjs docs/qa/current-integration-20261208/runtime-inputs.json outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json outputs/qa-asset-raccords-20261120/runtime-inventory-delta.json | tee outputs/qa-asset-raccords-20261120/runtime-inventory-delta.jsonl
       - name: State the generation-only qualification boundary
         if: ${{ env.RUNTIME_CANDIDATE_ONLY == 'true' }}
         run: >-
@@ -278,6 +286,8 @@ jobs:
           tests/fixtures/environment-prop-raccord-contract-20261120.mjs
           scripts/materialize-asset-raccords-20261120.mjs
           scripts/materialize-declared-runtime-inputs-v113.mjs
+          scripts/emit-runtime-inventory-delta-v113.mjs
+          tests/runtime-inventory-delta-v113.test.mjs
           tests/materialize-declared-runtime-inputs-v113.test.mjs
           scripts/lib/native-rig-equipment-observation-20261208.mjs
           scripts/lib/runtime-candidate-receipt-20261208.mjs
