@@ -1,0 +1,224 @@
+TAP version 13
+# Subtest: native audio-decoy destroyed in flight never arms, emits or refunds after resume
+not ok 1 - native audio-decoy destroyed in flight never arms, emits or refunds after resume
+  ---
+  duration_ms: 14.955797
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:91:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the native projectile must intercept a flying device
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:95:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: native snare destroyed in flight never arms, emits or refunds after resume
+not ok 2 - native snare destroyed in flight never arms, emits or refunds after resume
+  ---
+  duration_ms: 3.211674
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:91:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the native projectile must intercept a flying device
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:95:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: native motion-sensor destroyed in flight never arms, emits or refunds after resume
+not ok 3 - native motion-sensor destroyed in flight never arms, emits or refunds after resume
+  ---
+  duration_ms: 3.842119
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:91:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the native projectile must intercept a flying device
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:95:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: the first wall or flying device decides the native shot contact in both orders
+not ok 4 - the first wall or flying device decides the native shot contact in both orders
+  ---
+  duration_ms: 6.395086
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:118:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the exposed flying device is struck before the wall
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:123:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a flying device only intercepts fire when it is ahead of the actual actor contact
+not ok 5 - a flying device only intercepts fire when it is ahead of the actual actor contact
+  ---
+  duration_ms: 5.57735
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:130:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:137:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: native projectile radius governs grazing device contact during flight and after landing
+not ok 6 - native projectile radius governs grazing device contact during flight and after landing
+  ---
+  duration_ms: 5.41703
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:144:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    landed boss: use the shot's actual radius
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:151:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a paid Combistick remains one recoverable weapon after intercepting a flying trap
+not ok 7 - a paid Combistick remains one recoverable weapon after intercepting a flying trap
+  ---
+  duration_ms: 5.983929
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:156:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:166:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a returning Smart Disc deposits once when a flying device blocks its final path
+not ok 8 - a returning Smart Disc deposits once when a flying device blocks its final path
+  ---
+  duration_ms: 3.544493
+  type: 'test'
+  location: '/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:179:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/.phg-device-flight-baseline-v278.test.mjs:190:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3904.754743

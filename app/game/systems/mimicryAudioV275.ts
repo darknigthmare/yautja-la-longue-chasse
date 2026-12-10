@@ -102,7 +102,7 @@ export function createMimicryAudioV275(options: MimicryAudioOptionsV275) {
       }
       const spatial = mimicrySpatialAudioV275(frame.listener, voice.source, frame.obstacles);
       if (spatial.gain <= 0) { release(id); continue; }
-      try { voice.channel.setSpatial(spatial.gain, spatial.pan); } catch { failures++; release(id); }
+      try { voice.channel.setSpatial(spatial.gain, spatial.pan, spatial.occlusion > 0 ? spatial.lowpassHz : null); } catch { failures++; release(id); }
     }
     return true;
   };
@@ -136,8 +136,10 @@ export function createMimicryAudioV275(options: MimicryAudioOptionsV275) {
           const recorded = options.createSceneAudio?.() ?? null;
           channel = recorded;
           if (recorded) {
-            recorded.setSpatial(spatial.gain, spatial.pan);
-            if (!recorded.playRecorded(recording, { gain: 1, pan: 0, lowpassHz: spatial.lowpassHz, preserveEnvelope: true })) {
+            recorded.setSpatial(spatial.gain, spatial.pan, spatial.occlusion > 0 ? spatial.lowpassHz : null);
+            // Obstruction belongs to the moving channel. Keeping it in the
+            // sample filter would leave the recording muffled after a wall clears.
+            if (!recorded.playRecorded(recording, { gain: 1, pan: 0, lowpassHz: 12_000, preserveEnvelope: true })) {
               recorded.stop(); recorded.dispose(); channel = null; released++;
             }
           }
@@ -147,6 +149,7 @@ export function createMimicryAudioV275(options: MimicryAudioOptionsV275) {
           if (vocal) {
             receipt = vocal.cue(clip.id === "yautja-roar" ? "roar" : "click", {
               maskClosed: false, variant: (event.serial - 1) % 3, gain: spatial.gain, pan: spatial.pan,
+              lowpassHz: spatial.occlusion > 0 ? spatial.lowpassHz : null,
             });
             if (!receipt) { vocal.stop(); vocal.dispose(); channel = null; released++; }
           }

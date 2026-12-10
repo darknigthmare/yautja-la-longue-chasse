@@ -10365,12 +10365,14 @@ function activateGearSlot(
 }
 
 /** Projectile caller truncates its segment at the first wall/actor. */
-function hitHuntDeviceV275(state: GameState, from: {x:number;y:number}, to: {x:number;y:number}): {x:number;y:number} | null {
+function hitHuntDeviceV275(state: GameState, from: {x:number;y:number}, to: {x:number;y:number}, projectileRadius = 3): {x:number;y:number} | null {
+  // Deployment has already spent the charge. Flying and arming devices are
+  // physical targets too; only terminal devices are excluded from contact.
   const devices = [
-    ...state.traps.filter(isMimicryTrapV275).filter(trap=>mimicryTrapActiveV275(trap) && trap.mimicryV275.phase !== "flying"),
-    ...state.motionSensorsV275.filter(device=>motionDetectorActiveV275(device) && device.phase !== "flying"),
+    ...state.traps.filter(isMimicryTrapV275).filter(mimicryTrapActiveV275),
+    ...state.motionSensorsV275.filter(motionDetectorActiveV275),
   ];
-  const hit = devices.map(device=>({device,time:sweptProjectileImpactTime(from,to,3,
+  const hit = devices.map(device=>({device,time:sweptProjectileImpactTime(from,to,projectileRadius,
     {x:device.x-12,y:device.y-10,width:24,height:16})})).filter(item=>item.time !== null)
     .sort((a,b)=>a.time!-b.time!)[0];
   if (!hit) return null;
@@ -16096,7 +16098,7 @@ function updateProjectiles(
       const end = { x: movementStart.x + (movementEnd.x - movementStart.x) * stopTime,
         y: movementStart.y + (movementEnd.y - movementStart.y) * stopTime };
       deviceSweepStartTimeV275 = stopTime;
-      const hit = hitHuntDeviceV275(state, start, end);
+      const hit = hitHuntDeviceV275(state, start, end, projectile.radius);
       if (!hit) return false;
       projectile.x = hit.x; projectile.y = hit.y;
       if (projectile.recovery === "pickup") {

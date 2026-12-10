@@ -19,6 +19,11 @@ const tests = [
   "tests/hunt-weapon-effects-native-v276.test.mjs",
   "tests/mimicry-preview-v277.test.mjs",
   "tests/phg-disc-recovery-native-v277.test.mjs",
+  "tests/phg-device-flight-native-v278.test.mjs",
+  "tests/mimicry-occlusion-v278.test.mjs",
+  "tests/scene-audio.test.mjs",
+  "tests/yautja-spatial-vocal-v270.test.mjs",
+  "tests/yautja-vocal-restoration.test.mjs",
   "tests/game-client-ship-flow.test.mjs",
 ];
 const result = spawnSync(process.execPath, ["--test", "--test-reporter=spec", "--test-concurrency=1", ...tests], {
