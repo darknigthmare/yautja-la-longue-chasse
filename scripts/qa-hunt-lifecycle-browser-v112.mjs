@@ -195,6 +195,8 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./systems/temporalDepartureWarningV1";\n'+
     'import {inspectSpaceRoutesV159} from "./systems/spaceRoutesV159";\n'+
     'import {forgeReinforcedFieldToolV1} from "./systems/fieldToolForgeV1";\n'+
+    'import {actFieldToolServiceV1} from "./systems/fieldToolServiceV1";\n'+
+    'import {loadActiveHuntSave} from "./systems/activeHuntSave";\n'+
     'import {settleCampaignHuntSupportV2} from "./huntSupportCampaignV2";\n'+
     'import {settleCampaignFieldSupplyV3} from "./fieldSupplyCampaignV3";\n'+
     'import {settleCampaignBiomaskV2} from "./biomaskCampaignBridgeV2";\n'+

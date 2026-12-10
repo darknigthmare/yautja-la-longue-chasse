@@ -26,10 +26,24 @@ export interface FieldToolForgeReceiptV1 {
   clanId: "CL7" | "CL15";
   materialUnits: 2;
 }
+/** One native reinforcement order; the owned tool remains deposited until reception.
+ * Missing data is legacy: no order, material or upgrade is invented.
+ */
+export interface FieldToolServiceV1 {
+  version: 1;
+  id: "flaying-tool-reinforcement-v1";
+  source: "bone" | "CL7" | "CL15";
+  status: "working" | "paused" | "ready" | "received";
+  workDone: number;
+  revision: number;
+  lastAction: "deposit" | "work" | "pause" | "resume" | "receive";
+  materials: Array<{speciesId:string;partId:string;label:string;count:number;qualityTotal:number}>;
+}
 export interface HarvestInventoryV112 {
   version: 1; specimens: FieldSpecimenV112[]; toolCondition: number;
   reinforcedTool?: true;
   forgedToolReceiptV1?: FieldToolForgeReceiptV1;
+  fieldToolServiceV1?: FieldToolServiceV1;
   toolUseIds: string[]; jobs: ConservationJobV112[];
   settledEncounterRuns: Partial<Record<MissionId,number>>;
   archive: Array<{speciesId:string;partId:string;label:string;count:number;qualityTotal:number}>;
@@ -80,6 +94,40 @@ export function normalizeFieldSpecimenV112(raw:unknown): FieldSpecimenV112 | nul
     ...(anatomyV282?{anatomyV282}:{}),
   };
 }
+export function normalizeFieldToolServiceV1(raw:unknown):FieldToolServiceV1|null {
+  if(!object(raw) || Object.keys(raw).length!==8 || raw.version!==1 || raw.id!=="flaying-tool-reinforcement-v1" ||
+    !["bone","CL7","CL15"].includes(String(raw.source)) ||
+    !["working","paused","ready","received"].includes(String(raw.status)) ||
+    !["deposit","work","pause","resume","receive"].includes(String(raw.lastAction)) ||
+    !Number.isSafeInteger(raw.workDone) || !bounded(raw.workDone,0,3) ||
+    !Number.isSafeInteger(raw.revision) || !bounded(raw.revision,0,Number.MAX_SAFE_INTEGER) ||
+    !Array.isArray(raw.materials) || raw.materials.length<1 || raw.materials.length>2) return null;
+  const source=raw.source as FieldToolServiceV1["source"];
+  const status=raw.status as FieldToolServiceV1["status"];
+  const lastAction=raw.lastAction as FieldToolServiceV1["lastAction"];
+  if((status==="ready" || status==="received") !== (raw.workDone===3) ||
+    (raw.revision===0)!==(lastAction==="deposit") ||
+    raw.revision<raw.workDone ||
+    (status==="received")!==(lastAction==="receive") ||
+    (status==="paused" && lastAction!=="pause") ||
+    (status==="ready" && lastAction!=="work") ||
+    (status==="working" && !["deposit","work","resume"].includes(lastAction))) return null;
+  const materials:FieldToolServiceV1["materials"]=[];
+  for(const entry of raw.materials) {
+    if(!object(entry) || Object.keys(entry).length!==5 ||
+      !id(entry.speciesId)||!id(entry.partId)||!id(entry.label) ||
+      !Number.isSafeInteger(entry.count)||!bounded(entry.count,1,2) ||
+      !Number.isSafeInteger(entry.qualityTotal)||!bounded(entry.qualityTotal,0,entry.count*100) ||
+      (source==="bone" ? entry.partId!=="bone" :
+        entry.speciesId!=="echange-clan-v147" || entry.partId!==source) ||
+      materials.some(row=>row.speciesId===entry.speciesId&&row.partId===entry.partId))return null;
+    materials.push({speciesId:entry.speciesId,partId:entry.partId,label:entry.label,
+      count:entry.count,qualityTotal:entry.qualityTotal});
+  }
+  if(materials.reduce((sum,row)=>sum+row.count,0)!==2)return null;
+  return {version:1,id:"flaying-tool-reinforcement-v1",source,status,workDone:raw.workDone,revision:raw.revision,lastAction,materials};
+}
+
 /** Missing additive data migrates empty; present malformed/future data is refused. */
 export function normalizeHarvestInventoryV112(raw:unknown): HarvestInventoryV112 | null {
   if (raw===undefined) return emptyHarvestInventoryV112();
@@ -91,6 +139,11 @@ export function normalizeHarvestInventoryV112(raw:unknown): HarvestInventoryV112
   if(!object(raw.settledEncounterRuns)||Object.entries(raw.settledEncounterRuns).some(([key,value])=>
     !MISSION_IDS.includes(key as MissionId)||!Number.isSafeInteger(value)||(value as number)<0)||
     !Array.isArray(raw.archive)||raw.archive.length>512)return null;
+  const service=raw.fieldToolServiceV1===undefined?undefined:normalizeFieldToolServiceV1(raw.fieldToolServiceV1);
+  if(raw.fieldToolServiceV1!==undefined && !service)return null;
+  if(service && ((service.status==="received")!==(raw.reinforcedTool===true) ||
+    (service.source!=="bone" && service.status==="received" &&
+      (!object(raw.forgedToolReceiptV1) || raw.forgedToolReceiptV1.clanId!==service.source))))return null;
   const receipt = raw.forgedToolReceiptV1;
   if (receipt !== undefined &&
       (!object(receipt) || Object.keys(receipt).length !== 3 ||
@@ -136,6 +189,7 @@ export function normalizeHarvestInventoryV112(raw:unknown): HarvestInventoryV112
       completed.some(j=>!CONSERVATION_STEPS_V112.slice(0,stages.indexOf(item.stage)).some(s=>s.to===j.toStage))) return null;
   }
   return {version:1,specimens:typed,toolCondition:raw.toolCondition,
+    ...(service?{fieldToolServiceV1:service}:{}),
     ...(raw.reinforcedTool===true?{reinforcedTool:true}:{}),
     ...(receipt && object(receipt) ? {forgedToolReceiptV1:{
       version:1 as const, clanId:receipt.clanId as FieldToolForgeReceiptV1["clanId"],
@@ -236,6 +290,8 @@ export function deliverHarvestV112(save:SaveGame,rawItems:unknown,rawUseIds:unkn
     (items as FieldSpecimenV112[]).slice(0,index).some(other=>other.sourceId===s.sourceId&&anatomyItemsConflictV282(other,s))))
     return refuse("Le trophée demande un reçu de prélèvement unique sur les parties encore présentes de cette proie.");
   if(uses.length&&!save.inventory.fieldToolIds.includes("flaying-tool"))return refuse("Aucun outil acquis pour ces opérations.");
+  if(uses.length&&ledger.fieldToolServiceV1&&ledger.fieldToolServiceV1.status!=="received")
+    return refuse("Outil absent du portage : aucun prélèvement attribué pendant son dépôt à la forge.");
   const next=[...ledger.specimens];
   if(success)for(const value of items as FieldSpecimenV112[]) {
     const previous=next.find(x=>x.id===value.id||x.sourceId===value.sourceId&&anatomyItemsConflictV282(x,value));
@@ -296,6 +352,8 @@ export function resumeConservationV112(save:SaveGame,jobId:string):ConservationA
 export function repairFieldToolV112(save:SaveGame):ConservationActionResultV112 {
   const ledger=normalizeHarvestInventoryV112(save.inventory.harvestV112);
   if(!ledger||!save.inventory.fieldToolIds.includes("flaying-tool"))return {ok:false,save,message:"Acquérez d'abord l'outil de dépeçage."};
+  if(ledger.fieldToolServiceV1 && ledger.fieldToolServiceV1.status!=="received")
+    return {ok:false,save,message:"Le Flaying Tool est déposé à la forge. Reprenez-le après le travail."};
   if(ledger.toolCondition===100)return {ok:false,save,message:"L'outil est déjà affûté."};
   return {ok:true,message:"Outil affûté gratuitement. Les reçus d'usure restent conservés.",
     save:{...save,inventory:{...save.inventory,harvestV112:{...ledger,toolCondition:100}}}};

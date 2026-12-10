@@ -156,6 +156,7 @@ jobs:
             /scripts/build-modular-weapons.mjs
             /scripts/build-produced-arsenal-manifest.py
             /scripts/export-modular-weapons.mjs
+            /scripts/lib/modular-export-calibration-v258.mjs
             /scripts/qa-modular-weapons.mjs
             /scripts/test-phg-continuation-v276.mjs
             /scripts/qa-isles-vocal-occlusion-v281.mjs

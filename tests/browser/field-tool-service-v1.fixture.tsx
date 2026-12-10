@@ -1,0 +1,72 @@
+import React,{useRef,useState} from "react";
+import {createRoot} from "react-dom/client";
+import HuntFieldGuideV112 from "../../app/game/HuntFieldGuideV112";
+import ConservationPanelV112,{type ConservationPanelActionV112} from "../../app/game/ConservationPanelV112";
+import {defaultSave,loadSaveWithStatus,writeSaveWithStatus,reconcileSaveWrite,SAVE_STORAGE_KEY} from "../../app/game/save";
+import {commitHunterCustomizationV146} from "../../app/game/systems/hunterCustomizationPersistenceV146";
+import {ownsFieldToolV111,fieldToolAvailableV111,quoteFieldToolV111} from "../../app/game/systems/fieldToolsV111";
+// @ts-expect-error - the browser recipe resolves this virtual module with the actual GameClient callback.
+import {makeConservationCallback} from "field-tool-host";
+let failure:"normal"|"before"|"after"="normal";
+const storage:Storage={
+  getItem:key=>localStorage.getItem(key),removeItem:key=>localStorage.removeItem(key),clear:()=>localStorage.clear(),
+  key:index=>localStorage.key(index),get length(){return localStorage.length;},
+  setItem(key,value){
+    if(key===SAVE_STORAGE_KEY&&failure==="before"){failure="normal";throw new Error("fixture refused write");}
+    localStorage.setItem(key,value);
+    if(key===SAVE_STORAGE_KEY&&failure==="after"){failure="normal";throw new Error("fixture lost acknowledgement");}
+  },
+};
+function initial(){
+  const loaded=loadSaveWithStatus(storage);if(loaded.loaded)return loaded.save;
+  const save=defaultSave("2026-12-10T20:00:00.000Z");
+  save.inventory.fieldToolIds=["flaying-tool"];save.inventory.harvestV112!.toolCondition=60;
+  save.inventory.harvestV112!.archive=[{speciesId:"echange-clan-v147",partId:"CL7",label:"Métal du clan",count:5,qualityTotal:377}];
+  const written=writeSaveWithStatus(save,storage);if(!written.persisted)throw new Error(written.failure??"bootstrap");
+  return written.save;
+}
+function Fixture(){
+  const [save,setSave]=useState(initial),saveRef=useRef(save),stale=useRef(save);
+  const [screen,setScreen]=useState<"armory"|"trophies">("armory"),[status,setStatus]=useState("");
+  const commit=(update:{profile:typeof save.profile;inventory:typeof save.inventory})=>{
+    const result=commitHunterCustomizationV146({
+      current:saveRef.current,expectedOwnerCreatedAt:save.createdAt,
+      apply:current=>({...current,...update}),write:next=>writeSaveWithStatus(next,storage),
+      reconcile:(attempt,owner)=>reconcileSaveWrite(attempt,owner,storage),
+    });
+    if(!result.ok)return false;
+    saveRef.current=result.save;setSave(result.save);return true;
+  };
+  const callback=makeConservationCallback({
+    saveRef,entry:{ownerCreatedAt:save.createdAt},screen,settingsOpen:false,archiveTransferBusy:false,
+    archiveRecoveryIssue:null,campaignSaveBusy:false,activeHuntSessionRef:{current:null},persistSocialProgress:commit,
+  });
+  const ledger=save.inventory.harvestV112!,order=ledger.fieldToolServiceV1;
+  return <main style={{maxWidth:960,margin:"auto",fontFamily:"system-ui",padding:12,color:"#e6f1e9",background:"#101916"}}>
+    <h1>Recette de composant · commande de forge</h1>
+    <p>Partie temporaire préparée, panneau et callback de campagne réels ; navigation de scène non montée.</p>
+    <nav><button onClick={()=>setScreen("armory")}>Armurerie</button>{" "}
+      <button onClick={()=>setScreen("trophies")}>Salle des trophées</button></nav>
+    <p data-service-summary data-ownership={String(ownsFieldToolV111(save.inventory,"flaying-tool"))}
+      data-available={String(fieldToolAvailableV111(save.inventory,"flaying-tool"))}
+      data-status={order?.status??"none"} data-work={order?.workDone??0}
+      data-stock={ledger.archive.reduce((sum,row)=>sum+row.count,0)} data-condition={ledger.toolCondition}
+      data-purchase={quoteFieldToolV111(save,"flaying-tool").failure}>
+      Poste {screen} · original possédé {ownsFieldToolV111(save.inventory,"flaying-tool")?"oui":"non"}
+      {" · "}disponible {fieldToolAvailableV111(save.inventory,"flaying-tool")?"oui":"non"}</p>
+    <HuntFieldGuideV112 bindings={save.settings.controlBindings} phase="running" climbing={false} grounded
+      stamina={100} corpseNearby={false} toolOwned={fieldToolAvailableV111(save.inventory,"flaying-tool")}
+      toolDeposited={!!order&&order.status!=="received"} toolCondition={ledger.toolCondition}/>
+    <div><button onClick={()=>{failure="before";setStatus("Prochaine écriture refusée");}}>Refuser la prochaine écriture</button>{" "}
+      <button onClick={()=>{failure="after";setStatus("Prochain accusé perdu");}}>Perdre le prochain accusé</button>{" "}
+      <button onClick={()=>{
+        loadSaveWithStatus(storage);
+        const result=writeSaveWithStatus(stale.current,storage);
+        setStatus(result.persisted?"Écriture ancienne acceptée":"Écriture ancienne refusée");
+      }}>Tenter une ancienne écriture</button></div>
+    <p role="status" data-fixture-status>{status}</p>
+    <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks} atForge={screen==="armory"}
+      reducedMotion onAction={(action:ConservationPanelActionV112,id:string)=>callback(action,id)}/>
+  </main>;
+}
+createRoot(document.getElementById("root")!).render(<Fixture/>);

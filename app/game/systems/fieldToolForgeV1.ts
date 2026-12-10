@@ -1,6 +1,7 @@
 import type { PlayerInventory, SaveGame } from "../types";
 import { fieldToolWearPerUseV112, normalizeHarvestInventoryV112,
-  type FieldToolForgeReceiptV1 } from "./harvestInventoryV112";
+} from "./harvestInventoryV112";
+import { depositFieldToolServiceV1 } from "./fieldToolServiceV1";
 import { EXCHANGE_MATERIAL_SPECIES_V147, TROPHY_EXCHANGE_CLANS_V147 } from "./trophyUsagesV147";
 
 /**
@@ -47,18 +48,20 @@ export function fieldToolForgeQuoteV1(
     a.partId === clanId);
   const availableUnits = found?.count ?? 0;
   const alreadyReinforced = !!state?.reinforcedTool;
+  const ordered=!!state?.fieldToolServiceV1;
   const reason = !state ? "Réserve ancienne ou incohérente : aucune matière ne peut être consommée." :
     !known ? "Ce clan n'est pas un fournisseur de métal de forge reconnu pour cette recette." :
     !inventory.fieldToolIds.includes(FIELD_TOOL_FORGE_V1.toolId)
       ? "Acquiers d'abord le Flaying Tool à l'armurerie." :
+    ordered ? "Le Flaying Tool possède déjà une commande ; reprends son travail ou sa remise sans payer de nouveau." :
     alreadyReinforced ? "Le Flaying Tool est déjà renforcé : pas de nouvelle pièce ni de second paiement." :
     !atForge ? "Rends-toi à l'armurerie réelle ; l'atelier des trophées ne peut installer ce renfort." :
     availableUnits < FIELD_TOOL_FORGE_V1.materialUnits
       ? "Échange un trophée préparé avec ce clan contre au moins deux unités de matériau."
-      : "Deux matériaux réellement conservés seront consommés. Usure de 5 à 4 points par utilisation.";
+      : "Deux matériaux seront payés au dépôt. Le renfort sera posé après trois gestes confirmés et la remise de l’outil.";
   return {
     ok: !!state && !!known && inventory.fieldToolIds.includes(FIELD_TOOL_FORGE_V1.toolId) &&
-      !alreadyReinforced && atForge && availableUnits >= FIELD_TOOL_FORGE_V1.materialUnits,
+      !alreadyReinforced && !ordered && atForge && availableUnits >= FIELD_TOOL_FORGE_V1.materialUnits,
     reason, clanId,
     clanName: clan?.name ?? "Clan inconnu",
     availableUnits,
@@ -95,22 +98,7 @@ export function forgeReinforcedFieldToolV1(
     entry.speciesId === source.speciesId && entry.partId === source.partId
       ? remaining > 0 ? [{ ...entry, count: remaining, qualityTotal: remainingQuality }] : []
       : [entry]);
-  const proof: FieldToolForgeReceiptV1 = {
-    version: 1, clanId: clanId as FieldToolForgeReceiptV1["clanId"],
-    materialUnits: FIELD_TOOL_FORGE_V1.materialUnits,
-  };
-  const forged = normalizeHarvestInventoryV112({
-    ...current, archive, reinforcedTool: true, forgedToolReceiptV1: proof,
-  });
-  if (!forged || !forged.reinforcedTool ||
-      forged.forgedToolReceiptV1?.clanId !== clanId) return refuse(
-        "Forge non validée : aucun matériau ni droit modifié.");
-
-  return {
-    ok: true,
-    message: "Flaying Tool renforcé avec deux matériaux de " + quote.clanName +
-      ". Usure : " + FIELD_TOOL_FORGE_V1.baseWear + " → " +
-      FIELD_TOOL_FORGE_V1.reinforcedWear + " par utilisation. Aucune marque, récompense de rang ou deuxième outil accordé.",
-    save: { ...save, inventory: { ...save.inventory, harvestV112: forged } },
-  };
+  const paid=normalizeHarvestInventoryV112({...current,archive});
+  if(!paid)return refuse("Débit non conservable : aucun matériau dépensé.");
+  return depositFieldToolServiceV1(save,paid,clanId as "CL7"|"CL15",context);
 }

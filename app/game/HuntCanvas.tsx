@@ -1,4 +1,7 @@
 "use client";
+import { createHuntContactRadioV1, cloneHuntContactRadioV1, queueHuntContactRadioV1,
+  stepHuntContactRadioV1, restoreHuntContactRadioV1,
+  type HuntContactRadioV1, type HuntRadioActorV1 } from "./systems/huntContactRadioV1";
 import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
   type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
   type NativePredationResultV3 } from "./systems/badBloodNativeV3";
@@ -179,7 +182,7 @@ import { createMotionDetectorV275, stepMotionDetectorV275, cloneMotionDetectorV2
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
 import {carriedFieldSpecimensV112,moveFieldSpecimenV112,fieldStashCanTakeV112,stepFieldStashesV112,fieldStashGeometryValidV112} from "./systems/fieldStashV112";
 import { stepCarcassTransportV277 } from "./systems/carcassTransportV277";
-import { ownsFieldToolV111 } from "./systems/fieldToolsV111";
+import { fieldToolAvailableV111 } from "./systems/fieldToolsV111";
 import { applyAnatomyDamageV112, anatomyIntegrityV112, anatomyPartsV112 } from "./systems/anatomyHarvestV112";
 import { anatomyPartDescriptorV282, anatomyFootprintV282 } from "./systems/anatomyProfilesV282";
 import { sharedAnatomyFieldLockedReasonV282, sharedAnatomyTrophyLockedReasonV282 } from "./systems/sharedAnatomyStockV282";
@@ -1040,6 +1043,7 @@ interface MissionCheckpointPayload {
   boardingReturnV13?: BoardingNativeSessionV13;
   boardingRaisedAlertIdsV13?: string[];
   ecosystem?: CorpseDiscoveryStateV112;
+  contactRadioV1?: HuntContactRadioV1;
   huntRites?: RitesOfHuntV77;
   fieldTrophyVictoryV282?: HuntTrophyVictoryStateV282 | null;
   riteOperationDamageStart?: number | null;
@@ -1617,6 +1621,7 @@ interface GameState {
   /** Transient biomask lock, reacquired after resuming a hunt. */
   plasmaLock: HuntPlasmaLock | null;
   ecosystem: CorpseDiscoveryStateV112;
+  contactRadioV1: HuntContactRadioV1;
   huntAccessibility?: HuntAccessibilityV112;
   ritualAssistV112?: RitualAssistStateV112;
   /** Campaign inventory owns the tool; never trust a hunt checkpoint to grant it. */
@@ -2837,7 +2842,8 @@ function makeGameState(
     plasmaColorV146: lightColorV146(appearance, "plasma", "") || undefined,
     plasmaLock: null,
     ecosystem: createCorpseDiscoveryV112(huntRitesRunIdV77(mission.id, ecologyRunSeed)),
-    flayingToolOwned: ownsFieldToolV111(inventory, "flaying-tool"),
+    contactRadioV1: createHuntContactRadioV1(huntRitesRunIdV77(mission.id, ecologyRunSeed), customLevel?.id ?? mission.id),
+    flayingToolOwned: fieldToolAvailableV111(inventory, "flaying-tool"),
     harvestArmorIdV112: loadout.armorId,
     harvestDepotFreeV112: HARVEST_DEPOT_LIMIT_V112 - harvest.specimens.length,
     riteToolInitialConditionV112: harvest.toolCondition,
@@ -3822,6 +3828,7 @@ function captureCheckpoint(
       boardingRaisedAlertIdsV13: [...(state.boardingRaisedAlertIdsV13 ?? [])],
     } : {}),
     ecosystem: state.ecosystem ? JSON.parse(JSON.stringify(state.ecosystem)) : undefined,
+    contactRadioV1: cloneHuntContactRadioV1(state.contactRadioV1),
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
     fieldTrophyVictoryV282: state.fieldTrophyVictoryV282 ? JSON.parse(JSON.stringify(state.fieldTrophyVictoryV282)) : null,
     ...(state.fieldGadgetsV1 ? { fieldGadgetsV1: normalizeFieldGadgetsV1(state.fieldGadgetsV1,
@@ -4516,6 +4523,10 @@ function deserializeActiveHuntCheckpoint(
         checkpoint.huntRites.corpses as unknown as RitesOfHuntV77["corpses"],
         discoveryActorsV112(checkpoint.enemies as unknown as EnemyState[]),checkpoint.elapsed as number))return null;
   }
+  if (checkpoint.contactRadioV1 !== undefined && (!isJsonObject(checkpoint.huntRites) ||
+    !restoreHuntContactRadioV1(checkpoint.contactRadioV1, checkpoint.huntRites.runId as string,
+      customLevel?.id ?? checkpoint.huntRites.missionId as string,
+      contactRadioActorsV1(checkpoint.enemies as unknown as EnemyState[]), checkpoint.elapsed as number))) return null;
   if (checkpoint.insertion !== undefined) {
     if (!isJsonObject(checkpoint.huntRites) || typeof checkpoint.huntRites.runId !== 'string' ||
       typeof checkpoint.huntRites.missionId !== 'string' || !restoreHuntInsertion(checkpoint.insertion, checkpoint.huntRites.runId,
@@ -4735,6 +4746,10 @@ function restoreCheckpoint(
   const restoredEcosystem=restoreCorpseDiscoveryV112(checkpoint.ecosystem,state.huntRites?.runId??"legacy",
     restoredRites?.corpses??[],discoveryActorsV112(checkpoint.enemies),checkpoint.elapsed);
   if(!restoredEcosystem)return {...state,paused:true,message:"Les événements de découverte ne correspondent pas aux proies et témoins ; reprise refusée.",messageTimer:5};
+  const restoredContactRadioV1 = restoreHuntContactRadioV1(checkpoint.contactRadioV1, state.huntRites.runId,
+    state.customLevel?.id ?? state.world.missionId, contactRadioActorsV1(checkpoint.enemies), checkpoint.elapsed);
+  if (!restoredContactRadioV1) return { ...state, paused: true,
+    message: "Les transmissions radio ne correspondent pas aux témoins de cette chasse ; reprise refusée.", messageTimer: 5 };
   const player = clonePlayerState(checkpoint.player);
   player.biomaskV1 = mode === "retry" ? biomaskForRetryV1(state)
     : checkpoint.player.biomaskV1 === undefined
@@ -4840,6 +4855,7 @@ function restoreCheckpoint(
     boardingFinishReportedV13: false,
     plasmaLock: null,
     ecosystem: restoredEcosystem,
+    contactRadioV1: restoredContactRadioV1,
     huntRites: restoredRites ?? state.huntRites,
     fieldTrophyVictoryV282: restoredRites ? restoreFieldTrophyVictoryV282(checkpoint.fieldTrophyVictoryV282,restoredRites) : null,
     cancelFieldVictoryVoiceV282: false,
@@ -12048,6 +12064,27 @@ function enemyUsesContactRadio(enemy: EnemyState): boolean {
   return enemy.kind !== "beast" && (group === "human" || group === "bad-blood" || group === "automaton");
 }
 
+function contactRadioActorsV1(enemies:readonly EnemyState[]):HuntRadioActorV1[] {
+  return enemies.map(enemy=>({id:enemy.id,factionId:enemy.factionId,
+    x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2,alive:enemy.alive,active:enemy.active,
+    radio:enemyUsesContactRadio(enemy)}));
+}
+/** Receive delayed contact once, before the ordinary enemy decision/movement.
+ * Receipt and content already belong to the same checkpoint-owned update. */
+function updateHuntContactRadioV1(state:GameState):void {
+  const update=stepHuntContactRadioV1(state.contactRadioV1,state.elapsed,contactRadioActorsV1(state.enemies));
+  state.contactRadioV1=update.state;
+  for(const message of update.deliveries){
+    const ally=state.enemies.find(enemy=>enemy.id===message.recipient);
+    if(!ally)continue;
+    const received=receiveAiAlert(state.aiBrains[ally.id]??createAiBrain(ally.id,ally.kind),
+      message.observation.position,[message.origin]);
+    state.aiBrains[ally.id]=received.mode==="search"
+      ? {...received,lostContactSeconds:Math.max(received.lostContactSeconds,state.elapsed-message.observation.observedAt)}
+      : received;
+  }
+}
+
 function discoveryActorsV112(enemies:readonly EnemyState[]):DiscoveryActorV112[] {
   return enemies.map(enemy=>{
     const definition=ecologyV8EnemyForId(enemy.archetype);
@@ -15745,16 +15782,26 @@ function updateRegularEnemy(
     for (const allyId of aiStep.brain.alertedAllyIds) {
       const ally = state.enemies.find((candidate) => candidate.id === allyId);
       if (!ally) continue;
+      if (senderUsesRadio && enemyUsesContactRadio(ally) && aiStep.hasDirectContact) {
+        state.contactRadioV1 = queueHuntContactRadioV1(state.contactRadioV1, {
+          id: `contact:${enemy.id}:${aiStep.brain.coordinationEpoch}`,
+          observerId: enemy.id, observedAt: state.elapsed,
+          position: aiStep.brain.lastKnownTarget, uncertainty: 0,
+        }, [allyId], contactRadioActorsV1(state.enemies));
+        continue;
+      }
+      if (state.world.missionId === ACHERON_VACUUM_MISSION) continue;
+      const allyPosition = { x: ally.x + ally.width / 2, y: ally.y + ally.height / 2 };
+      if (!perceivedNoise(contactCall, {
+        position: allyPosition, elapsedSeconds: state.elapsed,
+        hearingMultiplier: (ally.kind === "beast" ? 1.28 : ally.kind === "yautja" ? 1.15 : 1) * detectionMultiplier,
+        occlusion: Math.max(calculateLineOfSightOcclusion(selfPosition, allyPosition, intactCovers),
+          huntStructuralBarrierV94(selfPosition, allyPosition, state.world.platforms) ? 1 : 0),
+        wind: sampleWind(state.world.wind, state.elapsed, allyPosition.x),
+      })) continue;
       const allyBrain = state.aiBrains[allyId] ?? createAiBrain(allyId, ally.kind);
-      state.aiBrains[allyId] = receiveAiAlert(
-        allyBrain,
-        // A radio report carries the sender's last observation. A local cry
-        // only draws an unequipped receiver toward the caller, not hidden prey.
-        senderUsesRadio && enemyUsesContactRadio(ally)
-          ? aiStep.brain.lastKnownTarget
-          : selfPosition,
-        aiStep.brain.alertedAllyIds,
-      );
+      // An audible local cry supplies the caller, never the hidden hunter.
+      state.aiBrains[allyId] = receiveAiAlert(allyBrain, selfPosition, aiStep.brain.alertedAllyIds);
     }
   }
 
@@ -18830,6 +18877,7 @@ function stepHuntSimulation(
       stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
     return;
   }
+  updateHuntContactRadioV1(state);
   const enemyXsBeforeV1 = state.customLevel?.terrain?.primitives ? state.enemies.map(enemy => enemy.x) : null;
   for (const enemy of state.enemies) {
     updateRegularEnemy(state, enemy, mission, delta);
@@ -21839,7 +21887,8 @@ export default function HuntCanvas({
       />}
       {!frozenCustomLevel && activeAccessibility.fieldGuide && <HuntFieldGuideV112 bindings={activeBindings} gamepadButtons={activeAccessibility.gamepadButtons}
         phase={ui.phase} climbing={ui.climbing} grounded={ui.grounded} stamina={ui.stamina} corpseNearby={!!ui.huntRiteMenu}
-        gripExhausted={ui.gripExhaustedV112} toolOwned={ownsFieldToolV111(inventory,"flaying-tool")}
+        gripExhausted={ui.gripExhaustedV112} toolOwned={fieldToolAvailableV111(inventory,"flaying-tool")}
+          toolDeposited={!!inventory.harvestV112?.fieldToolServiceV1 && inventory.harvestV112.fieldToolServiceV1.status!=="received"}
         toolCondition={ui.toolConditionV112} fieldLoad={ui.fieldLoadV112}
         navigation={ui.canopyNavigationV112} gripInput={activeAccessibility.gripInput} rite={ui.huntRiteMenu}/>}
       {/* Bloc : objectif courant annoncé aux lecteurs d’écran. */}

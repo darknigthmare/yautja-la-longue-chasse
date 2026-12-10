@@ -55,6 +55,7 @@ import {normalizeHomeworldArchiveContinuationV111,archiveContinuationActiveV111}
 import {emptyHarvestInventoryV112,normalizeHarvestInventoryV112,deliverHarvestV112} from "./systems/harvestInventoryV112";
 import { normalizeHuntAccessibilityV112, DEFAULT_HUNT_ACCESSIBILITY_V112 } from "./systems/huntAccessibilityV112";
 import { normalizeFieldToolIdsV111 } from "./systems/fieldToolsV111";
+import { preservesFieldToolServiceV1 } from "./systems/fieldToolServiceSaveGuardV1";
 import { DEFAULT_CHROMATICS_V113, hasCustomChromaticsV113, migrateLegacyPhgAppearanceV115 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
 import {normalizeHomeworldArchiveV106} from './systems/homeworldArchiveLedgerV106';
@@ -2451,7 +2452,7 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
     const raw=value.inventory.harvestV112;
     if(isRecord(raw)&&Number(raw.version)>1)return {save:null,failure:"future-version"};
     const harvest=normalizeHarvestInventoryV112(raw);
-    if(!harvest || (harvest.reinforcedTool &&
+    if(!harvest || ((harvest.reinforcedTool || harvest.fieldToolServiceV1) &&
         (!Array.isArray(value.inventory.fieldToolIds) || !value.inventory.fieldToolIds.includes("flaying-tool"))))
       return {save:null,failure:"invalid-save"};
   }
@@ -2720,6 +2721,7 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!preservesFieldToolServiceV1(previous, requested)) return failed("save-conflict", previous);
       if (!companionDeathWriteAllowedV4(previous, requested)) return failed("save-conflict", previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);

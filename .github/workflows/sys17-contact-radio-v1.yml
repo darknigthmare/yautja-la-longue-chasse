@@ -1,0 +1,84 @@
+{
+  "name": "SYS17 contact radio — real HuntCanvas and checkpoint",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/sys17-contact-radio-v1"
+      ]
+    },
+    "workflow_dispatch": null
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "sys17-contact-radio-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "targeted": {
+      "name": "Radio packets and native HuntCanvas checkpoints",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "CHROMIUM_EXECUTABLE_PATH": "/usr/bin/google-chrome",
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "YAUTJA_CONTACT_RADIO_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact source and bounded resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.event.pull_request.head.sha || github.sha }}",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund"
+        },
+        {
+          "name": "Source identity",
+          "run": "mkdir -p outputs/phase2-alerts\nprintf '%s\\n' \"$GITHUB_SHA\" > outputs/phase2-alerts/source-head.txt"
+        },
+        {
+          "name": "Packets, real decisions and both native checkpoint decoders",
+          "shell": "bash",
+          "run": "set -o pipefail\nnode --experimental-strip-types --test --test-concurrency=1 tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs tests/biomask-capture-checkpoint-v1.test.mjs tests/corpse-discovery-v112.test.mjs 2>&1 | tee outputs/phase2-alerts/node-tests.log"
+        },
+        {
+          "name": "Scoped radio static checks",
+          "run": "npx eslint --max-warnings=0 app/game/systems/huntContactRadioV1.ts tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs\nnpx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck app/game/systems/huntContactRadioV1.ts"
+        },
+        {
+          "name": "Mounted production HuntCanvas radio and native checkpoint",
+          "run": "node scripts/qa-hunt-contact-radio-v1.mjs"
+        },
+        {
+          "name": "Preserve summaries",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "sys17-contact-radio-${{ github.sha }}",
+            "path": "outputs/phase2-alerts/**/*.log\noutputs/phase2-alerts/**/*.txt\noutputs/phase2-alerts/**/*.json\noutputs/phase2-alerts/**/*.png",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}

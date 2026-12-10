@@ -5,7 +5,9 @@ import {existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
+import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
+import {calibrateModularExportV258} from './lib/modular-export-calibration-v258.mjs';
 import sharp from 'sharp';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const destination=process.argv[2];
@@ -13,7 +15,11 @@ if(!destination||!path.isAbsolute(destination))throw Error('Provide an absolute 
 const out=path.resolve(destination),production=path.join(root,'production/modular-weapons-20261207');
 const readJson=async p=>JSON.parse(await readFile(p,'utf8'));
 const spec=await readJson(path.join(production,'spec.json'));
-const catalog=await readJson(path.join(production,'compiled-arsenal.json'));
+const historicalBytes=await readFile(path.join(production,'compiled-arsenal.json'));
+const historicalCatalog=JSON.parse(historicalBytes.toString('utf8'));
+const calibrationBytes=await readFile(path.join(root,'app/game/data/hunterMuzzleFlashV258.json'));
+const calibration=JSON.parse(calibrationBytes.toString('utf8'));
+const catalog=calibrateModularExportV258(historicalCatalog,calibration);
 const installedCatalog=await readJson(path.join(root,'app/game/data/producedArsenal.json'));
 const exportAssetIds=new Set(catalog.entries.flatMap(entry=>entry.visuals.map(view=>view.assetId)));
 const installedAssets=new Map(installedCatalog.assets.map(asset=>[asset.id,asset]));
@@ -51,6 +57,17 @@ await writeFile(path.join(out,'native-geometry.json'),JSON.stringify({
   catalogueEntries:catalog.entries,
   masters:catalog.assets.map(asset=>({...asset,projectSrc:asset.src,src:'masters/'+asset.id+'.png'})),
 },null,2)+'\n');
+await writeFile(path.join(out,'export-calibration-v258.json'),JSON.stringify({
+  schemaVersion:1,
+  scope:'Current V258 muzzle metadata only; native pixels, pivots, registrations, source references and historical extraction records are unchanged.',
+  producer:'scripts/build-produced-arsenal-manifest.py#include_muzzle_calibration_v258',
+  sourceManifest:{path:'app/game/data/hunterMuzzleFlashV258.json',sha256:createHash('sha256').update(calibrationBytes).digest('hex')},
+  historicalCatalogue:{path:'production/modular-weapons-20261207/compiled-arsenal.json',
+    gitBlob:createHash('sha1').update('blob '+historicalBytes.length+'\0').update(historicalBytes).digest('hex'),
+    archive:'historical-compiled-arsenal.json'},
+  barrel:calibration.barrel,artStatus:'generated-unvalidated',canonicalFidelity:'not-certified-1-to-1',
+},null,2)+'\n');
+await copyFile(path.join(production,'compiled-arsenal.json'),path.join(out,'historical-compiled-arsenal.json'));
 await writeFile(path.join(out,'gameplay.json'),JSON.stringify({...gameplay,models:gameplay.models.filter(m=>modelIds.has(m.id))},null,2)+'\n');
 await copyFile(path.join(production,'verification.json'),path.join(out,'pixel-verification.json'));
 await copyFile(path.join(production,'gameplay/model-register.md'),path.join(out,'GAMEPLAY.md'));
@@ -136,7 +153,7 @@ for(const [source,target] of reportFiles){
 await writeFile(path.join(out,'GAMEPLAY-MECANIQUES.md'),await reportText('gameplay/README.md'));
 const references=catalog.entries.map(w=>`## ${w.label}\n\n${w.note}\n\n${w.sourceUrls.map(u=>'- '+u).join('\n')}`).join('\n\n');
 await writeFile(path.join(out,'REFERENCES.md'),'# Références et limites artistiques\n\nAucun de ces maîtres générés ne porte une certification canonique 1:1.\n\n'+references+'\n');
-await writeFile(path.join(out,'LIRE_MOI.md'),`# Yautja — arsenal modulaire\n\n${modelIds.size} modèles équipables, ${kits.kits.length} kits de vues, ${catalog.assets.length} images maîtres/compagnons et ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces PNG séparées. Un modèle peut posséder plusieurs états et un compagnon ne devient pas une nouvelle arme.\n\nLe bilan actuel se trouve dans **BILAN-20261208C.md**, avec ses reçus locaux dans **VERIFICATION-20261208C.json**, **TESTS-20261208C.json** et **NAVIGATEUR-20261208C.json**. Les résultats distants postérieurs sont liés depuis ce bilan ; les reçus locaux conservent leur périmètre et leur date. Les documents des vagues antérieures sont conservés comme historique et portent leurs propres périmètres.\n\nOuvrir **index.html** pour examiner les assemblages, écarter les pièces, afficher les pivots et tester le déploiement. Ce fichier fonctionne avec les dossiers voisins ; conserver leur organisation.\n\n## Importer dans un logiciel d’animation\n\n- Chaque PNG de pièce conserve les pixels de son maître : une unité source = un pixel, sans redimensionnement individuel.\n- Le rectangle source donne la position du coin supérieur gauche de chaque découpe dans le maître.\n- Le pivot est exprimé dans les coordonnées du maître ; le pivot local d’une découpe vaut pivot − sourceRect.xy.\n- Les relations parentId et joint définissent les mouvements proposés. L’assemblage au déploiement 1 reconstitue exactement l’image source.\n- Appliquer le même facteur de taille à toutes les pièces d’un modèle.\n\nLes valeurs du jeu, les amplitudes d’animation et les placements sur le personnage sont des choix de La Longue Chasse. Les faces cachées absentes des références restent absentes. Le contrôle pixel par pixel ne certifie pas la fidélité aux œuvres.\n\n**planche-apercu.png** est une planche de vignettes réduites, chacune ajustée à sa case. Pour l’échelle de travail, utiliser exclusivement les PNG natifs et les coordonnées JSON.\n\nLes références et les réserves sont dans REFERENCES.md ; les actions et valeurs réellement implémentées sont dans GAMEPLAY.md et gameplay.json.\n\n## Capture Jaw, module véhicule séparé\n\nLe dossier **vehicle-capture-jaw** contient un maître complet, quatre pièces natives supplémentaires et son propre **index.html**. La fiche de gameplay de ce module est une proposition détaillée ; son attaque véhicule reste non raccordée au jeu. Ses quatre pièces ne sont pas incluses dans le total des pièces équipables ci-dessus. L’inspecteur ne simule aucun mouvement mécanique non vérifié.\n`);
+await writeFile(path.join(out,'LIRE_MOI.md'),`# Yautja — arsenal modulaire\n\n${modelIds.size} modèles équipables, ${kits.kits.length} kits de vues, ${catalog.assets.length} images maîtres/compagnons et ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces PNG séparées. Un modèle peut posséder plusieurs états et un compagnon ne devient pas une nouvelle arme.\n\nLe bilan actuel se trouve dans **BILAN-20261208C.md**, avec ses reçus locaux dans **VERIFICATION-20261208C.json**, **TESTS-20261208C.json** et **NAVIGATEUR-20261208C.json**. Les résultats distants postérieurs sont liés depuis ce bilan ; les reçus locaux conservent leur périmètre et leur date. Les documents des vagues antérieures sont conservés comme historique et portent leurs propres périmètres.\n\nLa calibration de bouche V258 est explicitée dans **export-calibration-v258.json**. Le catalogue de découpe daté est conservé octet pour octet dans **historical-compiled-arsenal.json** ; seul le point déjà installé du canon Jungle est ajouté aux métadonnées exportées. Aucun pixel, pivot ou montage n’est modifié.\n\nOuvrir **index.html** pour examiner les assemblages, écarter les pièces, afficher les pivots et tester le déploiement. Ce fichier fonctionne avec les dossiers voisins ; conserver leur organisation.\n\n## Importer dans un logiciel d’animation\n\n- Chaque PNG de pièce conserve les pixels de son maître : une unité source = un pixel, sans redimensionnement individuel.\n- Le rectangle source donne la position du coin supérieur gauche de chaque découpe dans le maître.\n- Le pivot est exprimé dans les coordonnées du maître ; le pivot local d’une découpe vaut pivot − sourceRect.xy.\n- Les relations parentId et joint définissent les mouvements proposés. L’assemblage au déploiement 1 reconstitue exactement l’image source.\n- Appliquer le même facteur de taille à toutes les pièces d’un modèle.\n\nLes valeurs du jeu, les amplitudes d’animation et les placements sur le personnage sont des choix de La Longue Chasse. Les faces cachées absentes des références restent absentes. Le contrôle pixel par pixel ne certifie pas la fidélité aux œuvres.\n\n**planche-apercu.png** est une planche de vignettes réduites, chacune ajustée à sa case. Pour l’échelle de travail, utiliser exclusivement les PNG natifs et les coordonnées JSON.\n\nLes références et les réserves sont dans REFERENCES.md ; les actions et valeurs réellement implémentées sont dans GAMEPLAY.md et gameplay.json.\n\n## Capture Jaw, module véhicule séparé\n\nLe dossier **vehicle-capture-jaw** contient un maître complet, quatre pièces natives supplémentaires et son propre **index.html**. La fiche de gameplay de ce module est une proposition détaillée ; son attaque véhicule reste non raccordée au jeu. Ses quatre pièces ne sont pas incluses dans le total des pièces équipables ci-dessus. L’inspecteur ne simule aucun mouvement mécanique non vérifié.\n`);
 const entryTitles=Object.fromEntries(catalog.entries.map(e=>[e.id,e.label]));
 const stateTitles={folded:'replié',extended:'déployé',deployed:'déployé',coiled:'enroulé',alternate:'autre vue',default:'vue principale'};
 const titles=Object.fromEntries(kits.kits.map(k=>[k.id,`${entryTitles[k.modelId]}${k.id!==k.modelId?' · '+(stateTitles[catalog.entries.find(e=>e.id===k.modelId)?.visuals.find(v=>v.assetId===k.visualId)?.state]??'vue principale'):''}`]));
