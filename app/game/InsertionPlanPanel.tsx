@@ -124,8 +124,10 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
         const blocker = blockers.get(member.id);
         const departure = departures.get(member.id);
         const unavailable = entry && entry.availability !== 'ready';
-        const needsCare = entry?.availability === 'recovering' || entry?.availability === 'missing';
-        const careCost = needsCare ? EXPEDITION_CARE_COST[entry.availability] : 0;
+        const careAvailability = entry?.availability === 'recovering' || entry?.availability === 'missing'
+          ? entry.availability : null;
+        const needsCare = careAvailability !== null;
+        const careCost = careAvailability ? EXPEDITION_CARE_COST[careAvailability] : 0;
         const canRecruit = departure ? departure.legacy.canRecruit || departure.canRegisterInstalled : !entry;
         const canAssign = departure ? departure.legacy.canAssign : entry && !unavailable && !assigned && !clanCrew;
         const canReserve = departure ? departure.legacy.canReserve : entry?.assignedShipId && !clanCrew;
@@ -151,7 +153,7 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
               {clanCrew ? 'Inscrire depuis l’alcôve équipée' : `Recruter ${member.name}`}
             </button>}
             {careAvailable && <button type="button" className="ghost-button" disabled={busy}
-              onClick={() => onCare(member.id, entry.availability as 'recovering' | 'missing')}>
+              onClick={() => { if (careAvailability) onCare(member.id, careAvailability); }}>
               {entry.availability === 'missing' ? 'Organiser le rapatriement' : 'Rejoindre les soins'} · {careCost} marques au poste
             </button>}
             {canAssign && <button type="button" className="ghost-button" disabled={busy}

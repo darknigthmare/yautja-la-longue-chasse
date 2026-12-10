@@ -25,7 +25,7 @@ export function apprenticeFieldDossierV3(save: SaveGame, id: string) {
       : apprenticeDepartureGateV3(save, id);
   return { id: actor.id, profile: { ...actor, health: EXPEDITION_MEMBER_HEALTH[actor.id], attack: EXPEDITION_MEMBER_ATTACK[actor.id] }, gate,
     protected: [inspection.status, expedition.status].some(status => status === 'future-version' || status === 'invalid-save'),
-    recruited: companionHasRecruitment(save, id), contactStage: contact?.stage ?? null,
+    recruited: companionHasRecruitment(save, actor.id), contactStage: contact?.stage ?? null,
     availability: member ? companionResidenceAvailability(save, member) : 'camp' as const,
     deployed: !!member?.deployment, installed: !!member?.installation,
     mastery, receipts: record?.receipts ?? [], death, loyalty,
