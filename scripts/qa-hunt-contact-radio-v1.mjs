@@ -16,7 +16,9 @@ const out=path.resolve(root,process.env.YAUTJA_CONTACT_RADIO_OUTPUT??"outputs/ph
 await fs.mkdir(out,{recursive:true});
 const native=createPinnedNativePublicServerV94({root});
 const sourceHead=native.evidence().sourceCommit;
-if(process.env.GITHUB_SHA)assert.equal(sourceHead,process.env.GITHUB_SHA,"radio fixture must use the exact workflow head");
+const expectedSourceHead=process.env.YAUTJA_CONTACT_RADIO_SOURCE_COMMIT??
+ (process.env.GITHUB_EVENT_NAME==="pull_request"?undefined:process.env.GITHUB_SHA);
+if(expectedSourceHead)assert.equal(sourceHead,expectedSourceHead,"radio fixture must use the exact selected workflow head");
 let runtimeHash;
 const bundle=await build({absWorkingDir:root,entryPoints:["tests/browser/hunt-contact-radio-v1.fixture.jsx"],
  bundle:true,write:false,jsx:"automatic",platform:"browser",outfile:"fixture.js",logLevel:"silent",external:["/game/*"],

@@ -24,7 +24,8 @@
         "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
         "NEXT_TELEMETRY_DISABLED": "1",
         "CHROMIUM_EXECUTABLE_PATH": "/usr/bin/google-chrome",
-        "NODE_OPTIONS": "--max-old-space-size=4096"
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "YAUTJA_CONTACT_RADIO_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}"
       },
       "steps": [
         {
