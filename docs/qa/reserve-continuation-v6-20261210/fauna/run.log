@@ -1,0 +1,552 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS desktop: delayed-walk: the required original finishes loading without waiting for any optional atlas
+PASS desktop: dune-burrower/delayed-walk: real original pixels remain visible without borrowing another identity
+PASS desktop: canopy-prowler/delayed-walk: real original pixels remain visible without borrowing another identity
+PASS desktop: ash-salamander/delayed-walk: real original pixels remain visible without borrowing another identity
+PASS desktop: mire-hydra-young/delayed-walk: real original pixels remain visible without borrowing another identity
+PASS desktop: spore-bearer/delayed-walk: real original pixels remain visible without borrowing another identity
+PASS desktop: obsidian-sentry/delayed-walk: real original pixels remain visible without borrowing another identity
+PASS desktop: Actual optional atlas requests are held behind the route barrier
+PASS desktop: delayed-living: the required original finishes loading without waiting for any optional atlas
+PASS desktop: dune-burrower/delayed-living: real original pixels remain visible without borrowing another identity
+PASS desktop: canopy-prowler/delayed-living: real original pixels remain visible without borrowing another identity
+PASS desktop: ash-salamander/delayed-living: real original pixels remain visible without borrowing another identity
+PASS desktop: mire-hydra-young/delayed-living: real original pixels remain visible without borrowing another identity
+PASS desktop: spore-bearer/delayed-living: real original pixels remain visible without borrowing another identity
+PASS desktop: obsidian-sentry/delayed-living: real original pixels remain visible without borrowing another identity
+PASS desktop: dune-burrower/restrained/0/1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/restrained/0/1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/restrained/0/1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/restrained/0/1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/restrained/0/1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/restrained/0/1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: dune-burrower/restrained: decoded DOM and Canvas show matching body pixels
+PASS desktop: canopy-prowler/restrained: decoded DOM and Canvas show matching body pixels
+PASS desktop: ash-salamander/restrained: decoded DOM and Canvas show matching body pixels
+PASS desktop: mire-hydra-young/restrained: decoded DOM and Canvas show matching body pixels
+PASS desktop: spore-bearer/restrained: decoded DOM and Canvas show matching body pixels
+PASS desktop: obsidian-sentry/restrained: decoded DOM and Canvas show matching body pixels
+PASS desktop: dune-burrower/stasis/0/1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/stasis/0/1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/stasis/0/1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/stasis/0/1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/stasis/0/1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/stasis/0/1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: dune-burrower/stasis: decoded DOM and Canvas show matching body pixels
+PASS desktop: canopy-prowler/stasis: decoded DOM and Canvas show matching body pixels
+PASS desktop: ash-salamander/stasis: decoded DOM and Canvas show matching body pixels
+PASS desktop: mire-hydra-young/stasis: decoded DOM and Canvas show matching body pixels
+PASS desktop: spore-bearer/stasis: decoded DOM and Canvas show matching body pixels
+PASS desktop: obsidian-sentry/stasis: decoded DOM and Canvas show matching body pixels
+PASS desktop: dune-burrower: Chromium decodes the authored 1536 by 1024 transparent atlas
+PASS desktop: dune-burrower: all six source cells retain their visible alpha inside their exact crops
+PASS desktop: dune-burrower: four walk drawings and two captive drawings contain distinct decoded pixels
+PASS desktop: canopy-prowler: Chromium decodes the authored 1536 by 1024 transparent atlas
+PASS desktop: canopy-prowler: all six source cells retain their visible alpha inside their exact crops
+PASS desktop: canopy-prowler: four walk drawings and two captive drawings contain distinct decoded pixels
+PASS desktop: ash-salamander: Chromium decodes the authored 1536 by 1024 transparent atlas
+PASS desktop: ash-salamander: all six source cells retain their visible alpha inside their exact crops
+PASS desktop: ash-salamander: four walk drawings and two captive drawings contain distinct decoded pixels
+PASS desktop: mire-hydra-young: Chromium decodes the authored 1536 by 1024 transparent atlas
+PASS desktop: mire-hydra-young: all six source cells retain their visible alpha inside their exact crops
+PASS desktop: mire-hydra-young: four walk drawings and two captive drawings contain distinct decoded pixels
+PASS desktop: spore-bearer: Chromium decodes the authored 1536 by 1024 transparent atlas
+PASS desktop: spore-bearer: all six source cells retain their visible alpha inside their exact crops
+PASS desktop: spore-bearer: four walk drawings and two captive drawings contain distinct decoded pixels
+PASS desktop: obsidian-sentry: Chromium decodes the authored 1536 by 1024 transparent atlas
+PASS desktop: obsidian-sentry: all six source cells retain their visible alpha inside their exact crops
+PASS desktop: obsidian-sentry: four walk drawings and two captive drawings contain distinct decoded pixels
+PASS desktop: dune-burrower/walk/0/1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/walk/0/1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/walk/0/1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/walk/0/1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/walk/0/1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/walk/0/1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: dune-burrower/walk-0: decoded DOM and Canvas show matching body pixels
+PASS desktop: canopy-prowler/walk-0: decoded DOM and Canvas show matching body pixels
+PASS desktop: ash-salamander/walk-0: decoded DOM and Canvas show matching body pixels
+PASS desktop: mire-hydra-young/walk-0: decoded DOM and Canvas show matching body pixels
+PASS desktop: spore-bearer/walk-0: decoded DOM and Canvas show matching body pixels
+PASS desktop: obsidian-sentry/walk-0: decoded DOM and Canvas show matching body pixels
+PASS desktop: dune-burrower/walk/5/1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/walk/5/1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/walk/5/1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/walk/5/1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/walk/5/1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/walk/5/1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: dune-burrower/walk-1: decoded DOM and Canvas show matching body pixels
+PASS desktop: canopy-prowler/walk-1: decoded DOM and Canvas show matching body pixels
+PASS desktop: ash-salamander/walk-1: decoded DOM and Canvas show matching body pixels
+PASS desktop: mire-hydra-young/walk-1: decoded DOM and Canvas show matching body pixels
+PASS desktop: spore-bearer/walk-1: decoded DOM and Canvas show matching body pixels
+PASS desktop: obsidian-sentry/walk-1: decoded DOM and Canvas show matching body pixels
+PASS desktop: dune-burrower/walk/10/1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/walk/10/1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/walk/10/1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/walk/10/1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/walk/10/1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/walk/10/1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: dune-burrower/walk-2: decoded DOM and Canvas show matching body pixels
+PASS desktop: canopy-prowler/walk-2: decoded DOM and Canvas show matching body pixels
+PASS desktop: ash-salamander/walk-2: decoded DOM and Canvas show matching body pixels
+PASS desktop: mire-hydra-young/walk-2: decoded DOM and Canvas show matching body pixels
+PASS desktop: spore-bearer/walk-2: decoded DOM and Canvas show matching body pixels
+PASS desktop: obsidian-sentry/walk-2: decoded DOM and Canvas show matching body pixels
+PASS desktop: dune-burrower/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: dune-burrower/walk-3: decoded DOM and Canvas show matching body pixels
+PASS desktop: canopy-prowler/walk-3: decoded DOM and Canvas show matching body pixels
+PASS desktop: ash-salamander/walk-3: decoded DOM and Canvas show matching body pixels
+PASS desktop: mire-hydra-young/walk-3: decoded DOM and Canvas show matching body pixels
+PASS desktop: spore-bearer/walk-3: decoded DOM and Canvas show matching body pixels
+PASS desktop: obsidian-sentry/walk-3: decoded DOM and Canvas show matching body pixels
+PASS desktop: dune-burrower: all four walk frames visibly differ at the existing 30 Hz clock
+PASS desktop: dune-burrower: original and all four walk drawings keep their visible solid ground contact within one raster pixel
+PASS desktop: canopy-prowler: all four walk frames visibly differ at the existing 30 Hz clock
+PASS desktop: canopy-prowler: original and all four walk drawings keep their visible solid ground contact within one raster pixel
+PASS desktop: ash-salamander: all four walk frames visibly differ at the existing 30 Hz clock
+PASS desktop: ash-salamander: original and all four walk drawings keep their visible solid ground contact within one raster pixel
+PASS desktop: mire-hydra-young: all four walk frames visibly differ at the existing 30 Hz clock
+PASS desktop: mire-hydra-young: original and all four walk drawings keep their visible solid ground contact within one raster pixel
+PASS desktop: spore-bearer: all four walk frames visibly differ at the existing 30 Hz clock
+PASS desktop: spore-bearer: original and all four walk drawings keep their visible solid ground contact within one raster pixel
+PASS desktop: obsidian-sentry: all four walk frames visibly differ at the existing 30 Hz clock
+PASS desktop: obsidian-sentry: original and all four walk drawings keep their visible solid ground contact within one raster pixel
+PASS desktop: dune-burrower: tick 4 respects the six-FPS cadence and wrap
+PASS desktop: canopy-prowler: tick 4 respects the six-FPS cadence and wrap
+PASS desktop: ash-salamander: tick 4 respects the six-FPS cadence and wrap
+PASS desktop: mire-hydra-young: tick 4 respects the six-FPS cadence and wrap
+PASS desktop: spore-bearer: tick 4 respects the six-FPS cadence and wrap
+PASS desktop: obsidian-sentry: tick 4 respects the six-FPS cadence and wrap
+PASS desktop: dune-burrower: tick 9 respects the six-FPS cadence and wrap
+PASS desktop: canopy-prowler: tick 9 respects the six-FPS cadence and wrap
+PASS desktop: ash-salamander: tick 9 respects the six-FPS cadence and wrap
+PASS desktop: mire-hydra-young: tick 9 respects the six-FPS cadence and wrap
+PASS desktop: spore-bearer: tick 9 respects the six-FPS cadence and wrap
+PASS desktop: obsidian-sentry: tick 9 respects the six-FPS cadence and wrap
+PASS desktop: dune-burrower: tick 14 respects the six-FPS cadence and wrap
+PASS desktop: canopy-prowler: tick 14 respects the six-FPS cadence and wrap
+PASS desktop: ash-salamander: tick 14 respects the six-FPS cadence and wrap
+PASS desktop: mire-hydra-young: tick 14 respects the six-FPS cadence and wrap
+PASS desktop: spore-bearer: tick 14 respects the six-FPS cadence and wrap
+PASS desktop: obsidian-sentry: tick 14 respects the six-FPS cadence and wrap
+PASS desktop: dune-burrower: tick 19 respects the six-FPS cadence and wrap
+PASS desktop: canopy-prowler: tick 19 respects the six-FPS cadence and wrap
+PASS desktop: ash-salamander: tick 19 respects the six-FPS cadence and wrap
+PASS desktop: mire-hydra-young: tick 19 respects the six-FPS cadence and wrap
+PASS desktop: spore-bearer: tick 19 respects the six-FPS cadence and wrap
+PASS desktop: obsidian-sentry: tick 19 respects the six-FPS cadence and wrap
+PASS desktop: dune-burrower: tick 20 respects the six-FPS cadence and wrap
+PASS desktop: canopy-prowler: tick 20 respects the six-FPS cadence and wrap
+PASS desktop: ash-salamander: tick 20 respects the six-FPS cadence and wrap
+PASS desktop: mire-hydra-young: tick 20 respects the six-FPS cadence and wrap
+PASS desktop: spore-bearer: tick 20 respects the six-FPS cadence and wrap
+PASS desktop: obsidian-sentry: tick 20 respects the six-FPS cadence and wrap
+PASS desktop: dune-burrower/walk/15/-1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/walk/15/-1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/walk/15/-1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/walk/15/-1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/walk/15/-1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/walk/15/-1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: dune-burrower/walk-left: decoded DOM and Canvas show matching body pixels
+PASS desktop: canopy-prowler/walk-left: decoded DOM and Canvas show matching body pixels
+PASS desktop: ash-salamander/walk-left: decoded DOM and Canvas show matching body pixels
+PASS desktop: mire-hydra-young/walk-left: decoded DOM and Canvas show matching body pixels
+PASS desktop: spore-bearer/walk-left: decoded DOM and Canvas show matching body pixels
+PASS desktop: obsidian-sentry/walk-left: decoded DOM and Canvas show matching body pixels
+PASS desktop: dune-burrower: left-facing pixels reflect the whole registered body without vertical mirroring
+PASS desktop: canopy-prowler: left-facing pixels reflect the whole registered body without vertical mirroring
+PASS desktop: ash-salamander: left-facing pixels reflect the whole registered body without vertical mirroring
+PASS desktop: mire-hydra-young: left-facing pixels reflect the whole registered body without vertical mirroring
+PASS desktop: spore-bearer: left-facing pixels reflect the whole registered body without vertical mirroring
+PASS desktop: obsidian-sentry: left-facing pixels reflect the whole registered body without vertical mirroring
+PASS desktop: Pause holds the existing tick and every rendered frame without a wall-clock animation
+PASS desktop: dune-burrower/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: dune-burrower: selected frame, provenance and pending review are explicit
+PASS desktop: dune-burrower: source pixels fit one declared cell without stretching
+PASS desktop: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: canopy-prowler/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS desktop: canopy-prowler: source pixels fit one declared cell without stretching
+PASS desktop: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: ash-salamander/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: ash-salamander: selected frame, provenance and pending review are explicit
+PASS desktop: ash-salamander: source pixels fit one declared cell without stretching
+PASS desktop: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: mire-hydra-young/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS desktop: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS desktop: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: spore-bearer/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: spore-bearer: selected frame, provenance and pending review are explicit
+PASS desktop: spore-bearer: source pixels fit one declared cell without stretching
+PASS desktop: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: obsidian-sentry/walk/15/1: both production renderers select the exact original atlas crop
+PASS desktop: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS desktop: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS desktop: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS desktop: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS desktop: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS desktop: Reduced motion holds the first real walk drawing across later ticks
+PASS desktop: dune-burrower/idle: no missing action is relabelled as a new walk or captive pose
+PASS desktop: canopy-prowler/idle: no missing action is relabelled as a new walk or captive pose
+PASS desktop: ash-salamander/idle: no missing action is relabelled as a new walk or captive pose
+PASS desktop: mire-hydra-young/idle: no missing action is relabelled as a new walk or captive pose
+PASS desktop: spore-bearer/idle: no missing action is relabelled as a new walk or captive pose
+PASS desktop: obsidian-sentry/idle: no missing action is relabelled as a new walk or captive pose
+PASS desktop: dune-burrower/attack: no missing action is relabelled as a new walk or captive pose
+PASS desktop: canopy-prowler/attack: no missing action is relabelled as a new walk or captive pose
+PASS desktop: ash-salamander/attack: no missing action is relabelled as a new walk or captive pose
+PASS desktop: mire-hydra-young/attack: no missing action is relabelled as a new walk or captive pose
+PASS desktop: spore-bearer/attack: no missing action is relabelled as a new walk or captive pose
+PASS desktop: obsidian-sentry/attack: no missing action is relabelled as a new walk or captive pose
+PASS desktop: dune-burrower/hurt: no missing action is relabelled as a new walk or captive pose
+PASS desktop: canopy-prowler/hurt: no missing action is relabelled as a new walk or captive pose
+PASS desktop: ash-salamander/hurt: no missing action is relabelled as a new walk or captive pose
+PASS desktop: mire-hydra-young/hurt: no missing action is relabelled as a new walk or captive pose
+PASS desktop: spore-bearer/hurt: no missing action is relabelled as a new walk or captive pose
+PASS desktop: obsidian-sentry/hurt: no missing action is relabelled as a new walk or captive pose
+PASS desktop: dune-burrower/dead: no missing action is relabelled as a new walk or captive pose
+PASS desktop: canopy-prowler/dead: no missing action is relabelled as a new walk or captive pose
+PASS desktop: ash-salamander/dead: no missing action is relabelled as a new walk or captive pose
+PASS desktop: mire-hydra-young/dead: no missing action is relabelled as a new walk or captive pose
+PASS desktop: spore-bearer/dead: no missing action is relabelled as a new walk or captive pose
+PASS desktop: obsidian-sentry/dead: no missing action is relabelled as a new walk or captive pose
+PASS desktop: The desktop gallery fits the actual viewport
+PASS mobile: dune-burrower/walk/15/1: both production renderers select the exact original atlas crop
+PASS mobile: dune-burrower: selected frame, provenance and pending review are explicit
+PASS mobile: dune-burrower: source pixels fit one declared cell without stretching
+PASS mobile: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: canopy-prowler/walk/15/1: both production renderers select the exact original atlas crop
+PASS mobile: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS mobile: canopy-prowler: source pixels fit one declared cell without stretching
+PASS mobile: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: ash-salamander/walk/15/1: both production renderers select the exact original atlas crop
+PASS mobile: ash-salamander: selected frame, provenance and pending review are explicit
+PASS mobile: ash-salamander: source pixels fit one declared cell without stretching
+PASS mobile: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: mire-hydra-young/walk/15/1: both production renderers select the exact original atlas crop
+PASS mobile: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS mobile: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS mobile: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: spore-bearer/walk/15/1: both production renderers select the exact original atlas crop
+PASS mobile: spore-bearer: selected frame, provenance and pending review are explicit
+PASS mobile: spore-bearer: source pixels fit one declared cell without stretching
+PASS mobile: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: obsidian-sentry/walk/15/1: both production renderers select the exact original atlas crop
+PASS mobile: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS mobile: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS mobile: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: The real mobile motion preference reaches the production resolver
+PASS mobile: The mobile gallery has no horizontal overflow
+PASS mobile: dune-burrower/stasis/15/1: both production renderers select the exact original atlas crop
+PASS mobile: dune-burrower: selected frame, provenance and pending review are explicit
+PASS mobile: dune-burrower: source pixels fit one declared cell without stretching
+PASS mobile: dune-burrower: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: dune-burrower: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: dune-burrower: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: canopy-prowler/stasis/15/1: both production renderers select the exact original atlas crop
+PASS mobile: canopy-prowler: selected frame, provenance and pending review are explicit
+PASS mobile: canopy-prowler: source pixels fit one declared cell without stretching
+PASS mobile: canopy-prowler: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: canopy-prowler: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: canopy-prowler: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: ash-salamander/stasis/15/1: both production renderers select the exact original atlas crop
+PASS mobile: ash-salamander: selected frame, provenance and pending review are explicit
+PASS mobile: ash-salamander: source pixels fit one declared cell without stretching
+PASS mobile: ash-salamander: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: ash-salamander: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: ash-salamander: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: mire-hydra-young/stasis/15/1: both production renderers select the exact original atlas crop
+PASS mobile: mire-hydra-young: selected frame, provenance and pending review are explicit
+PASS mobile: mire-hydra-young: source pixels fit one declared cell without stretching
+PASS mobile: mire-hydra-young: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: mire-hydra-young: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: mire-hydra-young: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: spore-bearer/stasis/15/1: both production renderers select the exact original atlas crop
+PASS mobile: spore-bearer: selected frame, provenance and pending review are explicit
+PASS mobile: spore-bearer: source pixels fit one declared cell without stretching
+PASS mobile: spore-bearer: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: spore-bearer: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: spore-bearer: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: obsidian-sentry/stasis/15/1: both production renderers select the exact original atlas crop
+PASS mobile: obsidian-sentry: selected frame, provenance and pending review are explicit
+PASS mobile: obsidian-sentry: source pixels fit one declared cell without stretching
+PASS mobile: obsidian-sentry: the original V5 footprint stays fixed while stride and captive contours change
+PASS mobile: obsidian-sentry: both renderers preserve the measured foot pivot and logical facing
+PASS mobile: obsidian-sentry: actual visible Canvas pixels fit the stage and rendering keeps input unchanged
+PASS mobile: dune-burrower/mobile-stasis: decoded DOM and Canvas show matching body pixels
+PASS mobile: canopy-prowler/mobile-stasis: decoded DOM and Canvas show matching body pixels
+PASS mobile: ash-salamander/mobile-stasis: decoded DOM and Canvas show matching body pixels
+PASS mobile: mire-hydra-young/mobile-stasis: decoded DOM and Canvas show matching body pixels
+PASS mobile: spore-bearer/mobile-stasis: decoded DOM and Canvas show matching body pixels
+PASS mobile: obsidian-sentry/mobile-stasis: decoded DOM and Canvas show matching body pixels
+PASS unavailable: optional-atlas-unavailable: the required original finishes loading without waiting for any optional atlas
+PASS unavailable: dune-burrower/optional-atlas-unavailable: real original pixels remain visible without borrowing another identity
+PASS unavailable: canopy-prowler/optional-atlas-unavailable: real original pixels remain visible without borrowing another identity
+PASS unavailable: ash-salamander/optional-atlas-unavailable: real original pixels remain visible without borrowing another identity
+PASS unavailable: mire-hydra-young/optional-atlas-unavailable: real original pixels remain visible without borrowing another identity
+PASS unavailable: spore-bearer/optional-atlas-unavailable: real original pixels remain visible without borrowing another identity
+PASS unavailable: obsidian-sentry/optional-atlas-unavailable: real original pixels remain visible without borrowing another identity
+PASS unavailable: Only the deliberately unavailable optional atlases produce image errors
+PASS unavailable: stasis-without-optional-atlas: the required original finishes loading without waiting for any optional atlas
+PASS unavailable: dune-burrower/stasis-without-optional-atlas: real original pixels remain visible without borrowing another identity
+PASS unavailable: canopy-prowler/stasis-without-optional-atlas: real original pixels remain visible without borrowing another identity
+PASS unavailable: ash-salamander/stasis-without-optional-atlas: real original pixels remain visible without borrowing another identity
+PASS unavailable: mire-hydra-young/stasis-without-optional-atlas: real original pixels remain visible without borrowing another identity
+PASS unavailable: spore-bearer/stasis-without-optional-atlas: real original pixels remain visible without borrowing another identity
+PASS unavailable: obsidian-sentry/stasis-without-optional-atlas: real original pixels remain visible without borrowing another identity
+PASS unavailable: Only the deliberately unavailable optional atlases produce image errors
+PASS resources: dune-burrower: delivered optional atlas bytes match their manifest SHA256
+PASS resources: canopy-prowler: delivered optional atlas bytes match their manifest SHA256
+PASS resources: ash-salamander: delivered optional atlas bytes match their manifest SHA256
+PASS resources: mire-hydra-young: delivered optional atlas bytes match their manifest SHA256
+PASS resources: spore-bearer: delivered optional atlas bytes match their manifest SHA256
+PASS resources: obsidian-sentry: delivered optional atlas bytes match their manifest SHA256
+PASS resources: dune-burrower: original fallback source bytes are unchanged
+PASS resources: canopy-prowler: original fallback source bytes are unchanged
+PASS resources: ash-salamander: original fallback source bytes are unchanged
+PASS resources: mire-hydra-young: original fallback source bytes are unchanged
+PASS resources: spore-bearer: original fallback source bytes are unchanged
+PASS resources: obsidian-sentry: original fallback source bytes are unchanged
+PASS resources: Optional missing-file simulation did not delete or alter an asset
+PASS resources: No unexpected browser errors or resource failures
+PASS resources: At most three Git readers resolve absent original worktree assets
+PASSED: 549 checks, 6 screenshots; /tmp/reserve-original-fauna-v6-aligned

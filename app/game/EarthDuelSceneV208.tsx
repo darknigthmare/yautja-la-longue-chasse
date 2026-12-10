@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { EARTH_TARGET_SPRITES } from "./earthTargetSpritesV209";
+import EarthDuelHunterV6, { type EarthDuelHunterPresentationV6 } from "./EarthDuelHunterV6";
 import type { EarthCueSprite, EarthFieldHuntView } from "./systems/earthFieldHunts";
 import type { ReserveArtV1 } from "./systems/reserveHuntCatalogueV1";
 import styles from "./EarthDuelSceneV208.module.css";
@@ -15,12 +16,14 @@ export const EARTH_DUEL_KEYS_V208: Readonly<Record<string, string>> = Object.fre
 });
 const E_ORDER = ["finish", "identify", "harvest"] as const;
 
-export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction, spareLabel, finishLabel, defenselessAtDecision, unarmedAtDecision, captureMethod, hasBiomask = true, targetArt }: {
+export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSprite, opening, actions, blocked, onAction, spareLabel, finishLabel, defenselessAtDecision, unarmedAtDecision, captureMethod, hasBiomask = true, targetArt, playerPresentation, exchange = 0, reducedMotion = false }: {
   sourceId?: string; cueSprite?: EarthCueSprite; phase?: EarthFieldHuntView["phase"];
   target: string; cue: "charge" | "guard" | "danger" | "escape" | null; opening: boolean;
   actions: readonly string[]; blocked: boolean; onAction: (action: string) => void; spareLabel?: string;
   finishLabel?: string; defenselessAtDecision?: boolean; unarmedAtDecision?: boolean; captureMethod?: "net"; hasBiomask?: boolean;
   targetArt?: Omit<ReserveArtV1, 'kind'> & { kind?: 'image' | 'sheet'; width: number; height: number; groundY: number };
+  playerPresentation?: EarthDuelHunterPresentationV6;
+  exchange?: number; reducedMotion?: boolean;
 }) {
   const onGround = phase === "down" || phase === "identified" || phase === "secured";
   const carverSurrenders = sourceId === "T-CT-04A" && phase === "decision";
@@ -57,11 +60,14 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
       : unarmedAtDecision && phase === "decision" ? target + " ne porte aucune arme ; aucun combat n’a eu lieu"
       : recordedSurrender ? target + " a abandonné son arme ; les mains sont ouvertes" : "Affrontement avec " + target}>
       <rect width="600" height="180" className={styles.bg} /><path d="M0 150 L600 150 L600 180 L0 180 Z" className={styles.ground} />
-      <g transform="translate(170 150)" className={styles.hunter}><path d="M-11 0 L-8 -44 L-15 -78 Q0 -94 15 -78 L8 -44 L11 0 Z" />
+      {playerPresentation ? <EarthDuelHunterV6 presentation={playerPresentation} hasBiomask={hasBiomask}
+        phase={phase} exchange={exchange} captureMethod={captureMethod} reducedMotion={reducedMotion} blocked={blocked} />
+        : <g transform="translate(170 150)" className={styles.hunter}
+          data-earth-duel-hunter="schematic" data-earth-duel-hunter-limit="presentation-not-supplied"><path d="M-11 0 L-8 -44 L-15 -78 Q0 -94 15 -78 L8 -44 L11 0 Z" />
         {hasBiomask && <>
           <path data-earth-duel-biomask d="M-14 -78 Q0 -104 14 -78 Z" className={styles.mask} />
           <circle cx="-5" cy="-84" r="2" className={styles.laser} /><circle cx="1" cy="-87" r="2" className={styles.laser} /><circle cx="7" cy="-84" r="2" className={styles.laser} />
-        </>}</g>
+        </>}</g>}
       <g transform="translate(420 150)" className={styles.target}>{recordedSurrender
           ? <g className={styles.surrendered} data-earth-duel-surrendered={sourceId}>
             <circle cy={kneeling ? -54 : -84} r="9" />

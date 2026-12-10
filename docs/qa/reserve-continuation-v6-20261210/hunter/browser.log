@@ -1,0 +1,142 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS desktop: classic-equipped: production native rig replaces the schematic hunter
+PASS desktop: classic-equipped: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: classic-equipped: scene remains 600x180 and the registered body stays inside it
+PASS desktop: classic-equipped: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: classic-equipped: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: classic-equipped: native encounter text agrees with the current reducer state
+PASS desktop: native prelude opens a source-backed live encounter without an invented phase
+PASS desktop: original target image is decoded beside the modular hunter
+PASS desktop: desktop viewport displays the full authored 600x180 frame
+PASS desktop: actual heavy armor, gauntlet, both utility devices and wear are carried through
+PASS desktop: combistick is folded on the body while wrist blades stay retracted
+PASS desktop: elapsed time alone advances neither the native pose nor the encounter
+PASS desktop: typing action letters in an input dispatches no combat command
+PASS desktop: modified shortcuts dispatch no combat command
+PASS desktop: suspended controls block keyboard and production action buttons
+PASS desktop: suspension removes interpolation on all transformed rig layers
+PASS desktop: click: parry advances one native command
+PASS desktop: keyboard: strike advances one native command
+PASS desktop: confirmed exchanges drive the authored hold sample
+PASS desktop: body, equipped layers, painted surfaces and wear share the same easing
+PASS desktop: mask-removed: production native rig replaces the schematic hunter
+PASS desktop: mask-removed: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: mask-removed: scene remains 600x180 and the registered body stays inside it
+PASS desktop: mask-removed: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: mask-removed: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: mask-removed: native encounter text agrees with the current reducer state
+PASS desktop: removed biomask reveals the native face and removes its wear overlay
+PASS desktop: no selected mask asset cannot invent a worn mask
+PASS desktop: classic: production native rig replaces the schematic hunter
+PASS desktop: classic: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: classic: scene remains 600x180 and the registered body stays inside it
+PASS desktop: classic: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: classic: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: classic: native encounter text agrees with the current reducer state
+PASS desktop: classic: selected body identity reaches the real rig
+PASS desktop: elder: production native rig replaces the schematic hunter
+PASS desktop: elder: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: elder: scene remains 600x180 and the registered body stays inside it
+PASS desktop: elder: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: elder: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: elder: native encounter text agrees with the current reducer state
+PASS desktop: elder: selected body identity reaches the real rig
+PASS desktop: super: production native rig replaces the schematic hunter
+PASS desktop: super: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: super: scene remains 600x180 and the registered body stays inside it
+PASS desktop: super: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: super: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: super: native encounter text agrees with the current reducer state
+PASS desktop: super: selected body identity reaches the real rig
+PASS desktop: feral: production native rig replaces the schematic hunter
+PASS desktop: feral: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: feral: scene remains 600x180 and the registered body stays inside it
+PASS desktop: feral: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: feral: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: feral: native encounter text agrees with the current reducer state
+PASS desktop: feral: selected body identity reaches the real rig
+PASS desktop: huntress: production native rig replaces the schematic hunter
+PASS desktop: huntress: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: huntress: scene remains 600x180 and the registered body stays inside it
+PASS desktop: huntress: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: huntress: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: huntress: native encounter text agrees with the current reducer state
+PASS desktop: huntress: selected body identity reaches the real rig
+PASS desktop: young: production native rig replaces the schematic hunter
+PASS desktop: young: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: young: scene remains 600x180 and the registered body stays inside it
+PASS desktop: young: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: young: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: young: native encounter text agrees with the current reducer state
+PASS desktop: young: selected body identity reaches the real rig
+PASS desktop: assassin-proxy: production native rig replaces the schematic hunter
+PASS desktop: assassin-proxy: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: assassin-proxy: scene remains 600x180 and the registered body stays inside it
+PASS desktop: assassin-proxy: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: assassin-proxy: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: assassin-proxy: native encounter text agrees with the current reducer state
+PASS desktop: assassin-proxy: selected body identity reaches the real rig
+PASS desktop: six native morphologies load distinct body cutouts
+PASS desktop: authored tall and young statures remain different at one scene scale
+PASS desktop: Assassin anatomy stays explicitly marked as a proxy awaiting dedicated art
+PASS desktop: modular-rhino: production native rig replaces the schematic hunter
+PASS desktop: modular-rhino: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: modular-rhino: scene remains 600x180 and the registered body stays inside it
+PASS desktop: modular-rhino: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: modular-rhino: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: modular-rhino: native encounter text agrees with the current reducer state
+PASS desktop: installed Rhino body and selected modular mask load without legacy fallback
+PASS desktop: modular-rhino-bare: production native rig replaces the schematic hunter
+PASS desktop: modular-rhino-bare: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: modular-rhino-bare: scene remains 600x180 and the registered body stays inside it
+PASS desktop: modular-rhino-bare: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: modular-rhino-bare: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: modular-rhino-bare: native encounter text agrees with the current reducer state
+PASS desktop: removing the modular mask is independent of the legacy mask id
+PASS desktop: alternate-kit: production native rig replaces the schematic hunter
+PASS desktop: alternate-kit: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: alternate-kit: scene remains 600x180 and the registered body stays inside it
+PASS desktop: alternate-kit: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: alternate-kit: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: alternate-kit: native encounter text agrees with the current reducer state
+PASS desktop: changing equipment replaces armor and both gear slots with their decoded native assets
+PASS desktop: keyboard: feint advances one native command
+PASS desktop: click: strike advances one native command
+PASS desktop: keyboard: pursue advances one native command
+PASS desktop: click: strike advances one native command
+PASS desktop: live-decision: production native rig replaces the schematic hunter
+PASS desktop: live-decision: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: live-decision: scene remains 600x180 and the registered body stays inside it
+PASS desktop: live-decision: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: live-decision: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: live-decision: native encounter text agrees with the current reducer state
+PASS desktop: real native exchanges reach a living net decision with the expected dialogue
+PASS desktop: no lethal or trophy action appears in the live capture decision
+PASS desktop: unavailable lethal keyboard action has no effect at the capture decision
+PASS desktop: native release closes the capture without a captive, pending admission or dishonor
+PASS mobile-reduced: mobile-largest: production native rig replaces the schematic hunter
+PASS mobile-reduced: mobile-largest: all equipped image layers are decoded and a body source has visible pixels
+PASS mobile-reduced: mobile-largest: scene remains 600x180 and the registered body stays inside it
+PASS mobile-reduced: mobile-largest: body and equipment retain one ground registration and no horizontal page overflow
+PASS mobile-reduced: mobile-largest: capture keeps the equipped weapons stowed and never aims a laser
+PASS mobile-reduced: mobile-largest: native encounter text agrees with the current reducer state
+PASS mobile-reduced: OS reduced-motion preference is forwarded into the production pose
+PASS mobile-reduced: largest supported body preserves the 600x180 frame on a narrow viewport
+PASS mobile-reduced: click: parry advances one native command
+PASS mobile-reduced: keyboard: strike advances one native command
+PASS mobile-reduced: reduced motion keeps pose sample fixed while real commands continue
+PASS mobile-reduced: keyboard: feint advances one native command
+PASS mobile-reduced: click: strike advances one native command
+PASS mobile-reduced: keyboard: pursue advances one native command
+PASS mobile-reduced: click: strike advances one native command
+PASS mobile-reduced: mobile-decision: production native rig replaces the schematic hunter
+PASS mobile-reduced: mobile-decision: all equipped image layers are decoded and a body source has visible pixels
+PASS mobile-reduced: mobile-decision: scene remains 600x180 and the registered body stays inside it
+PASS mobile-reduced: mobile-decision: body and equipment retain one ground registration and no horizontal page overflow
+PASS mobile-reduced: mobile-decision: capture keeps the equipped weapons stowed and never aims a laser
+PASS mobile-reduced: mobile-decision: native encounter text agrees with the current reducer state
+PASS mobile-reduced: mobile native capture reaches the same living decision
+PASS integrity: no browser exception, HTTP failure or missing native resource
+PASS integrity: all executed source and served asset hashes remain unchanged through the recipe
+{"passed":true,"checks":139,"screenshots":18,"sourceHashes":940,"assetHashes":291,"out":"/tmp/reserve-endgame-hunter-v6-aligned"}

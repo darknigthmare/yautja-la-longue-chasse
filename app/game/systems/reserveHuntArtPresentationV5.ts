@@ -4,6 +4,7 @@ import { resolveCombatArtV235, combatFrameV235, resolveClanWarFaunaV239, clanWar
 import { HOMEWORLD_YOUTH_MOTION_ART_V74, homeworldYouthDirectionV74, homeworldYouthFrameV74 } from './homeworldYouthMotionV74';
 import { ENEMY_V7_DEFINITIONS } from '../enemyRosterV7';
 import { RESERVE_LIVE_CAPTURE_POSE_OVERRIDES_V5 } from './reserveHuntLiveCapturePosesV5';
+import { RESERVE_ORIGINAL_FAUNA_LIVING_POSES_V6, reserveOriginalFaunaMotionV6, reserveOriginalFaunaSourcePivotV6 } from './reserveOriginalFaunaMotionV6';
 
 export type ReserveArtPoseV5 = 'idle' | 'walk' | 'attack' | 'hurt' | 'restrained' | 'stasis' | 'dead';
 export type ReserveArtOriginV5 = NonNullable<ReserveArtV1['origin']>;
@@ -34,6 +35,9 @@ export interface ReserveHuntArtPresentationV5 {
   pivot?: readonly [number, number]; referenceWidth?: number; referenceHeight?: number;
 }
 const nativeV7Fps = new Map(ENEMY_V7_DEFINITIONS.map(entry => [entry.sheetPath, entry.animationFps]));
+const defaultLivingPoses: ReserveArtPoseOverridesV5 = Object.freeze({
+  ...RESERVE_LIVE_CAPTURE_POSE_OVERRIDES_V5, ...RESERVE_ORIGINAL_FAUNA_LIVING_POSES_V6,
+});
 const unitSources = new Map(Array.from({ length: 30 }, (_, index) => {
   const id = `W3-U${String(index + 1).padStart(2, '0')}`;
   return [resolveCombatArtV235(id, 'right', 'idle')!.frames[0].src, id] as const;
@@ -48,7 +52,7 @@ const exactYouth = (art: ReserveArtV1) => art.src === youthIdle.source.src
 const poseOverride = (input: ReserveHuntArtPresentationInputV5): {
   frame: ReserveLivingPoseFrameV5; origin: ReserveArtOriginV5; artisticStatus?: string;
 } | undefined => {
-  const entry = (input.poseOverrides ?? RESERVE_LIVE_CAPTURE_POSE_OVERRIDES_V5)[input.art.src];
+  const entry = (input.poseOverrides ?? defaultLivingPoses)[input.art.src];
   const frame = entry?.poses[input.pose] ?? (input.pose === 'stasis' ? entry?.poses.restrained : undefined);
   return frame ? { frame, origin: entry.origin ?? origin(input.art), artisticStatus: entry.artisticStatus ?? input.art.artisticStatus } : undefined;
 };
@@ -89,6 +93,17 @@ export function resolveReserveHuntArtPresentationV5(input: ReserveHuntArtPresent
       const base = reserveHuntArtSourceFrameV5(art);
       return base && override.referenceBodyHeight ? base.rect[2] / base.rect[3] * override.referenceBodyHeight : undefined;
     })() };
+  const original = reserveOriginalFaunaMotionV6(art.src);
+  if (original && pose === 'walk') {
+    const frameIndex = reducedMotion ? 0 : Math.floor(tick / 30 * original.fps) % original.walk.length;
+    const frame = original.walk[frameIndex];
+    return { art: { src: frame.src, kind: 'image', nativeFrame: {
+      sourceWidth: frame.sourceWidth, sourceHeight: frame.sourceHeight, rect: frame.rect } },
+      frameIndex, flipX: (facing * original.nativeFacing) as -1 | 1, pose,
+      clipId: `original-v6:${original.id}:walk`, animated: !reducedMotion, fallback: null,
+      origin: 'generated-original', artisticStatus: original.artisticStatus, pivot: frame.pivot,
+      referenceWidth: frame.referenceBodyWidth, referenceHeight: frame.referenceBodyHeight };
+  }
   const unitId = unitSources.get(art.src);
   const side = facing === -1 ? 'left' : 'right';
   if (unitId) {
@@ -136,8 +151,10 @@ export function resolveReserveHuntArtPresentationV5(input: ReserveHuntArtPresent
     : pose === 'attack' ? 3 : pose === 'walk' && !reducedMotion ? 1 + Math.floor(tick / 30 * fps) % 2 : 0 : 0;
   return { art, frameIndex, flipX: (facing * (art.nativeFacing ?? 1)) as -1 | 1, pose,
     clipId: isSheet ? `native-sheet:${frameIndex}` : 'native-still', animated: isSheet && pose === 'walk' && !reducedMotion,
+    pivot: reserveOriginalFaunaSourcePivotV6(art.src, art.nativeFrame?.rect),
     origin: origin(art), artisticStatus: art.artisticStatus,
-    fallback: living(pose) ? isSheet ? 'living-native-hurt' : 'living-native-still' : pose === 'dead' && !isSheet ? 'native-still-no-death-pose' : null };
+    fallback: living(pose) ? isSheet ? 'living-native-hurt' : 'living-native-still' : pose === 'dead' && !isSheet ? 'native-still-no-death-pose'
+      : original && (pose === 'attack' || pose === 'hurt') ? 'native-action-unavailable' : null };
 }
 
 /** Display this while a newly selected native PNG is still loading. Original
@@ -146,6 +163,7 @@ export function reserveHuntArtFallbackPresentationV5(input: ReserveHuntArtPresen
   const { art, pose, facing } = input;
   return { art, pose, frameIndex: art.kind === 'sheet' ? pose === 'dead' ? 5 : living(pose) || pose === 'hurt' ? 4 : 0 : 0,
     flipX: (facing * (art.nativeFacing ?? 1)) as -1 | 1, clipId: 'native-source-fallback', animated: false,
+    pivot: reserveOriginalFaunaSourcePivotV6(art.src, art.nativeFrame?.rect),
     origin: origin(art), artisticStatus: art.artisticStatus,
     fallback: living(pose) ? art.kind === 'sheet' ? 'living-native-hurt' : 'living-native-still' : 'native-source-loading' };
 }
@@ -174,6 +192,8 @@ export function reserveHuntArtPresentationSourcesV5(input: Pick<ReserveHuntArtPr
   if (input.art.src === faunaSource) for (const facing of ['left', 'right'] as const)
     resolveClanWarFaunaV239('understory-prey', facing)?.frames.forEach(frame => paths.add(frame.src));
   if (exactYouth(input.art)) for (const entry of Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources)) paths.add(entry.src);
-  for (const frame of Object.values((input.poseOverrides ?? RESERVE_LIVE_CAPTURE_POSE_OVERRIDES_V5)[input.art.src]?.poses ?? {})) if (frame) paths.add(frame.src);
+  const original = reserveOriginalFaunaMotionV6(input.art.src);
+  if (original) paths.add(original.src);
+  for (const frame of Object.values((input.poseOverrides ?? defaultLivingPoses)[input.art.src]?.poses ?? {})) if (frame) paths.add(frame.src);
   return [...paths];
 }

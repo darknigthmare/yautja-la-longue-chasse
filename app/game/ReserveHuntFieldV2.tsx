@@ -862,7 +862,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             <i className={styles.shadow} style={{ opacity: 1 - clamp(motion.z / 700, 0, .8) }} />
             <div className={styles.actorArt} style={{ bottom: motion.z, opacity: prey.status === "dead" ? .45 : 1, filter: hit ? "brightness(1.7)" : undefined }}>
               <FieldArt art={definition.art} definitionId={definition.id} pose={pose} tick={snapshot.tick} reducedMotion={props.reducedMotion}
-                facing={prey.facing} direction={direction} attackKind={attack?.kind} attackAgeTicks={attack ? snapshot.tick - attack.startedTick : 0}
+                facing={prey.facing} direction={direction} captivityCue={contact.visibility === "visible"} attackKind={attack?.kind} attackAgeTicks={attack ? snapshot.tick - attack.startedTick : 0}
                 width={definition.species === "human" ? 145 : 168} />
               <DropDevice transport={prey.transport} visible={prey.status === "descending"} />
               {prey.status === "captured" && <div className={styles.stasisCage}><span>STASE</span></div>}

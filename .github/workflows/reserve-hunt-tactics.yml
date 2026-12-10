@@ -10,20 +10,25 @@ on:
       - 'app/game/EndgamePanelV213.tsx'
       - 'app/game/EarthDuelSceneV208.tsx'
       - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/EarthDuelHunterV6.tsx'
       - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/systems/reserveOriginalFaunaMotionV6.ts'
+      - 'app/game/systems/reserveCaptivityCueV6.ts'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
       - 'app/game/useReserveHuntDeploymentAudioV1.ts'
       - 'app/game/data/reserveLiveCapturePosesV5.json'
       - 'app/game/data/reserveEndgameArtV5.json'
+      - 'app/game/data/reserveOriginalFaunaMotionV6.json'
       - 'docs/art/reserve-live-capture-v5-provenance.json'
       - 'docs/art/reserve-endgame-v5-provenance.json'
+      - 'docs/art/reserve-original-fauna-v6-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -88,6 +93,7 @@ on:
       - 'app/game/data/clanWarVisualAssetsV235.json'
       - 'app/game/data/clanWarTacticalEffectsV236.json'
       - 'public/game/reserve-v5/**'
+      - 'public/game/reserve-v6/**'
       - 'public/game/clan-war/v240/units/u01/**'
       - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
@@ -109,6 +115,15 @@ on:
       - 'scripts/qa-reserve-art-browser-v5.mjs'
       - 'scripts/qa-reserve-art-worker-v5.mjs'
       - 'tests/browser/reserve-art-v5.fixture.tsx'
+      - 'tests/browser/reserve-captive-readability-v6.fixture.tsx'
+      - 'tests/browser/reserve-endgame-hunter-v6-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v6.fixture.tsx'
+      - 'tests/reserve-captive-readability-v6.test.mjs'
+      - 'tests/reserve-original-fauna-motion-v6.test.mjs'
+      - 'scripts/qa-reserve-captive-readability-v6.mjs'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v6.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v6.mjs'
+      - 'scripts/check-reserve-continuation-v6-types.mjs'
       - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
       - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
@@ -179,20 +194,25 @@ on:
       - 'app/game/EndgamePanelV213.tsx'
       - 'app/game/EarthDuelSceneV208.tsx'
       - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/EarthDuelHunterV6.tsx'
       - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/systems/reserveOriginalFaunaMotionV6.ts'
+      - 'app/game/systems/reserveCaptivityCueV6.ts'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
       - 'app/game/useReserveHuntDeploymentAudioV1.ts'
       - 'app/game/data/reserveLiveCapturePosesV5.json'
       - 'app/game/data/reserveEndgameArtV5.json'
+      - 'app/game/data/reserveOriginalFaunaMotionV6.json'
       - 'docs/art/reserve-live-capture-v5-provenance.json'
       - 'docs/art/reserve-endgame-v5-provenance.json'
+      - 'docs/art/reserve-original-fauna-v6-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -257,6 +277,7 @@ on:
       - 'app/game/data/clanWarVisualAssetsV235.json'
       - 'app/game/data/clanWarTacticalEffectsV236.json'
       - 'public/game/reserve-v5/**'
+      - 'public/game/reserve-v6/**'
       - 'public/game/clan-war/v240/units/u01/**'
       - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
@@ -278,6 +299,15 @@ on:
       - 'scripts/qa-reserve-art-browser-v5.mjs'
       - 'scripts/qa-reserve-art-worker-v5.mjs'
       - 'tests/browser/reserve-art-v5.fixture.tsx'
+      - 'tests/browser/reserve-captive-readability-v6.fixture.tsx'
+      - 'tests/browser/reserve-endgame-hunter-v6-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v6.fixture.tsx'
+      - 'tests/reserve-captive-readability-v6.test.mjs'
+      - 'tests/reserve-original-fauna-motion-v6.test.mjs'
+      - 'scripts/qa-reserve-captive-readability-v6.mjs'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v6.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v6.mjs'
+      - 'scripts/check-reserve-continuation-v6-types.mjs'
       - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
       - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
@@ -366,6 +396,7 @@ jobs:
             /app/
             /docs/art/reserve-live-capture-v5-provenance.json
             /docs/art/reserve-endgame-v5-provenance.json
+            /docs/art/reserve-original-fauna-v6-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -414,7 +445,7 @@ jobs:
     # Keep the browser's OS/font baseline stable instead of inheriting a new
     # ubuntu-latest image and its large system-library upgrades mid-recipe.
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Checkout the complete source graph and selected runtime assets
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -428,6 +459,7 @@ jobs:
             /app/
             /docs/art/reserve-live-capture-v5-provenance.json
             /docs/art/reserve-endgame-v5-provenance.json
+            /docs/art/reserve-original-fauna-v6-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -456,6 +488,7 @@ jobs:
             /public/game/sprites/v7/enemies/
             /public/game/sprites/v4/
             /public/game/reserve-v5/
+            /public/game/reserve-v6/
             /public/game/clan-war/v240/units/u01/
             /public/game/homeworld/v74/youth/unblooded-*.png
             /public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png
@@ -650,6 +683,9 @@ jobs:
             tests/reserve-hunt-art-presentation-v5.test.mjs \
             tests/reserve-hunt-art-canvas-v5.test.mjs \
             tests/reserve-hunt-endgame-art-v5.test.mjs \
+            tests/reserve-hunt-endgame-hunter-v6.test.mjs \
+            tests/reserve-captive-readability-v6.test.mjs \
+            tests/reserve-original-fauna-motion-v6.test.mjs \
             tests/reserve-capture-v242-protection-v5.test.mjs \
             tests/reserve-hunt-native-mobility-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
@@ -710,6 +746,7 @@ jobs:
             app/game/ClanChroniclePanel.tsx \
             app/game/EndgamePanelV213.tsx \
             app/game/EarthDuelSceneV208.tsx \
+            app/game/EarthDuelHunterV6.tsx \
             app/game/ReserveHuntIntakePanelV1.tsx \
             app/game/ReserveHuntCommandV1.tsx \
             app/game/ReserveHuntFieldV2.tsx \
@@ -756,12 +793,21 @@ jobs:
             app/game/systems/reserveHuntReturnReadoutV1.ts \
             app/game/ReserveHuntActorArtV5.tsx \
             app/game/systems/reserveHuntArtPresentationV5.ts \
+            app/game/systems/reserveOriginalFaunaMotionV6.ts \
+            app/game/systems/reserveCaptivityCueV6.ts \
             app/game/systems/reserveHuntArtCanvasV5.ts \
             app/game/systems/reserveHuntLiveCapturePosesV5.ts \
             app/game/systems/reserveHuntNativeMobilityV1.ts \
             scripts/qa-reserve-art-browser-v5.mjs \
             scripts/qa-reserve-art-worker-v5.mjs \
             tests/browser/reserve-art-v5.fixture.tsx \
+            tests/browser/reserve-captive-readability-v6.fixture.tsx \
+            tests/browser/reserve-endgame-hunter-v6-fixture.tsx \
+            tests/browser/reserve-original-fauna-v6.fixture.tsx \
+            scripts/qa-reserve-captive-readability-v6.mjs \
+            scripts/qa-reserve-endgame-hunter-browser-v6.mjs \
+            scripts/qa-reserve-original-fauna-browser-v6.mjs \
+            scripts/check-reserve-continuation-v6-types.mjs \
             app/game/systems/reserveHuntDeploymentCompositionV2.ts \
             app/game/reserveArtFrameV1.ts \
             tests/game-client-reserve-capture-v2.test.mjs \
@@ -797,6 +843,9 @@ jobs:
             tests/reserve-hunt-art-presentation-v5.test.mjs \
             tests/reserve-hunt-art-canvas-v5.test.mjs \
             tests/reserve-hunt-endgame-art-v5.test.mjs \
+            tests/reserve-hunt-endgame-hunter-v6.test.mjs \
+            tests/reserve-captive-readability-v6.test.mjs \
+            tests/reserve-original-fauna-motion-v6.test.mjs \
             tests/reserve-capture-v242-protection-v5.test.mjs \
             tests/reserve-hunt-native-mobility-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
@@ -905,6 +954,24 @@ jobs:
         env:
           RESERVE_ART_QA_OUTPUT: outputs/reserve-art-v5
         run: node scripts/qa-reserve-art-browser-v5.mjs 2>&1 | tee outputs/reserve-hunt-tactics/art-v5-browser.log
+      - name: Exercise equipped Endgame hunter, mask removal and native capture commands
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_ENDGAME_HUNTER_QA_OUTPUT: outputs/reserve-endgame-hunter-v6
+        run: node scripts/qa-reserve-endgame-hunter-browser-v6.mjs 2>&1 | tee outputs/reserve-hunt-tactics/endgame-hunter-v6-browser.log
+      - name: Exercise captive visibility without changing opaque pixels or revealing cover
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          RESERVE_CAPTIVE_QA_OUTPUT: outputs/reserve-captive-readability-v6
+        run: node scripts/qa-reserve-captive-readability-v6.mjs 2>&1 | tee outputs/reserve-hunt-tactics/captive-readability-v6-browser.log
+      - name: Exercise six original walk cycles and living poses in both renderers
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          RESERVE_ORIGINAL_FAUNA_QA_OUTPUT: outputs/reserve-original-fauna-v6
+        run: node scripts/qa-reserve-original-fauna-browser-v6.mjs 2>&1 | tee outputs/reserve-hunt-tactics/original-fauna-v6-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -920,5 +987,8 @@ jobs:
             outputs/reserve-presentation-v3/
             outputs/reserve-return-v4/
             outputs/reserve-art-v5/
+            outputs/reserve-endgame-hunter-v6/
+            outputs/reserve-captive-readability-v6/
+            outputs/reserve-original-fauna-v6/
           retention-days: 14
           if-no-files-found: warn

@@ -3,6 +3,13 @@
 .stage > svg { display: block; width: 100%; height: auto; }
 .bg { fill: #0c1312; } .ground { fill: #1d241f; }
 .hunter path:first-child { fill: #3d4a3a; stroke: #12180f; } .mask { fill: #a8957a; } .laser { fill: #e4472f; }
+.hunterShadow { fill: #000; opacity: .55; }
+.hunterRig { position: relative; pointer-events: none; }
+/* Body, fitted plates, painted surfaces and wear share the same interpolation.
+   Easing only the image slot would detach the other surfaces from their bones. */
+.nativeHunter .hunterRig * { transition: transform .18s ease-out; }
+.nativeHunter[data-earth-duel-hunter-suspended="true"] .hunterRig *,
+.nativeHunter[data-earth-duel-hunter-reduced-motion="true"] .hunterRig * { transition: none; }
 .target path { fill: #5a4a3a; stroke: #1b1f17; }
 .body { transition: transform .2s; transform-origin: 0 0; }
 .surrendered circle, .target .surrendered path { fill: #b69b76; stroke: #1b1f17; }
@@ -14,4 +21,4 @@
 .shield { fill: #b6925188; }
 .opening { fill: none; stroke: #ffe3cf; stroke-width: 2; stroke-dasharray: 4 6; }
 .keys { margin: 0; padding: .35rem .7rem; color: #e6dcc6; font-size: .75rem; background: #0b1519; border-top: 1px solid #6d5a3a; }
-@media (prefers-reduced-motion: reduce) { .body { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .body, .nativeHunter .hunterRig * { transition: none; } }
