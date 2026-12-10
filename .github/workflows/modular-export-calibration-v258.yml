@@ -56,7 +56,7 @@
             "persist-credentials": false,
             "filter": "blob:none",
             "sparse-checkout-cone-mode": false,
-            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/export-modular-weapons.mjs\n/scripts/lib/modular-export-calibration-v258.mjs\n/tests/modular-export-calibration-v258.test.mjs\n"
+            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/\n/tests/modular-export-calibration-v258.test.mjs\n"
           }
         },
         {
