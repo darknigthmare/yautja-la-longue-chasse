@@ -88,9 +88,19 @@ try {
   await page.evaluate(() => { localStorage.setItem("catalogue-proof", "campaign-kept"); sessionStorage.setItem("catalogue-proof", "session-kept"); });
   await page.goto(baseUrl + "/dev");
   await page.locator('[data-dev-travel][data-dev-interactive="true"]').waitFor();
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 22);
-  assert.equal(await page.locator("[data-dev-workstream]").count(), 7);
-  report.checks.push("22 available entries and 7 published branch checkpoints");
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 27);
+  assert.equal(await page.locator("[data-dev-workstream]").count(), 8);
+  report.checks.push("27 available entries and 8 published branch checkpoints");
+  for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987"]) {
+    const card = page.locator(`[data-dev-recent-card="${id}"]`);
+    assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
+    assert.equal(await card.locator('a[href="/"]').count(), 1);
+    assert.equal(await card.locator("[data-dev-recent-launch]").count(), 0);
+  }
+  report.checks.push("Five restored campaign guides keep their real menu access and never launch a temporary fixture");
+  await page.locator("[data-dev-recent-additions]").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(output, "catalogue-overview-desktop.png") });
+  report.captures.push("catalogue-overview-desktop.png");
 
   await page.locator("[data-dev-recent-search]").fill("Ahab references");
   await page.locator("[data-dev-recent-access]").selectOption("session");
@@ -116,6 +126,22 @@ try {
   assert.equal(await page.locator("[data-dev-workstream]").count(), 1);
   assert.match(await page.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/f8e21b0206c604a9e4165e7f98dea7a1080e1186$/);
   report.checks.push("Branch filter offers a pinned GitHub link and no game launch");
+
+  await page.locator("[data-dev-recent-search]").fill("biomask pose");
+  const lifecycle = page.locator('[data-dev-workstream="biomask-lifecycle"]');
+  assert.equal(await lifecycle.count(), 1);
+  assert.match(await lifecycle.locator('[data-access="development"]').innerText(), /PR ouverte/);
+  await lifecycle.locator("summary").click();
+  assert.match(await lifecycle.locator("[data-dev-workstream-pr]").getAttribute("href"), /\/pull\/319$/);
+  await page.locator("[data-dev-recent-search]").fill("integration clinique");
+  const integration = page.locator('[data-dev-workstream="integration-resume"]');
+  assert.equal(await integration.count(), 1);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
+  assert.match(await integration.locator('[data-access="development"]').innerText(), /PR en brouillon/);
+  await integration.locator("summary").click();
+  assert.match(await integration.locator("[data-dev-workstream-pr]").getAttribute("href"), /\/pull\/321$/);
+  assert.match(await integration.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/d361649b4344638cc45a139bffd2611458d63174$/);
+  report.checks.push("Open biomask PR and draft integration candidate retain their distinct statuses and traceable review links");
   await page.locator("[data-dev-recent-additions]").scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(output, "catalogue-desktop.png") });
   report.captures.push("catalogue-desktop.png");

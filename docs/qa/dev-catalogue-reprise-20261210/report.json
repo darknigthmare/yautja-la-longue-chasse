@@ -1,0 +1,61 @@
+{
+  "scope": "Actual DevTravelClient, CSS modules and Ahab exercise in an esbuild component fixture; not a Next production or gameplay qualification.",
+  "checks": [
+    "27 available entries and 8 published branch checkpoints",
+    "Five restored campaign guides keep their real menu access and never launch a temporary fixture",
+    "Ahab native exercise and return by F8: filters, focus and URL preserved",
+    "Ahab native exercise and return by button: filters, focus and URL preserved",
+    "Branch filter offers a pinned GitHub link and no game launch",
+    "Open biomask PR and draft integration candidate retain their distinct statuses and traceable review links",
+    "Destination search matches independent words in reverse order",
+    "390px catalogue has no horizontal overflow",
+    "Persistent storage untouched and no uncaught browser errors"
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "storageWrites": [],
+  "captures": [
+    "catalogue-overview-desktop.png",
+    "catalogue-desktop.png",
+    "catalogue-mobile.png"
+  ],
+  "bundleBytes": 27514165,
+  "sources": [
+    {
+      "path": "app/dev/client.tsx",
+      "bytes": 12533,
+      "sha256": "9949a8d05fbeddb4d2496608b8cfd9fa73411cf0a409ad5e9d756da3a2a226dd"
+    },
+    {
+      "path": "app/dev/recent-additions.ts",
+      "bytes": 27106,
+      "sha256": "9325d0f7ae38aabe884a34aa0dc7f881391c9e9b189f258eb2b7a7e2dd9c2280"
+    },
+    {
+      "path": "app/dev/recent-additions-panel.tsx",
+      "bytes": 6266,
+      "sha256": "ab802b895b0ed484e3df80c0bf4ac60a4a5421da9336c41153a2a3b0c612baa1"
+    },
+    {
+      "path": "app/dev/recent-additions.module.css",
+      "bytes": 4079,
+      "sha256": "f959d40fb8f4f082b77c5a35f9f0882d859b3ac6344e8c982d8b04822a027224"
+    },
+    {
+      "path": "app/dev/development-workstreams.ts",
+      "bytes": 6935,
+      "sha256": "b976c9668688cbd8af1fab63f985638d6b9ad718a1abb00c4f4326b50e68dc8c"
+    },
+    {
+      "path": "app/dev/search.ts",
+      "bytes": 404,
+      "sha256": "23ee756868e1c01632f0bc24b53187620eaa1bd100255e252e18356ddfee569a"
+    },
+    {
+      "path": "scripts/qa-dev-catalogue-browser-20261210.mjs",
+      "bytes": 11936,
+      "sha256": "725655f31dd8c0e214782f074c2e80d40d447563da677ece9ba2515b0446d47e"
+    }
+  ],
+  "passed": true
+}
