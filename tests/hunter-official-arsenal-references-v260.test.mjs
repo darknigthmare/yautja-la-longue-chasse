@@ -134,10 +134,10 @@ test("the existing masters and modular pieces retain their exact bytes, dimensio
 test("current coverage removes nine missing references without inventing models or completing absent views", () => {
   const totals = api.hunterCustomizationCoverageTotalsV258();
   assert.equal(totals.referenceCount, 407);
-  assert.equal(totals.arsenalReferenceCount, 57);
-  assert.equal(totals.referenceOnlyCount, 239);
+  assert.equal(totals.arsenalReferenceCount, 59);
+  assert.equal(totals.referenceOnlyCount, 237);
   assert.equal(totals.producedStudyCount, 5);
-  assert.equal(totals.missingArtCount, 234);
+  assert.equal(totals.missingArtCount, 232);
   const jotun = links.filter(link => link.entry.id === "jotun-shock-gauntlet-phg");
   assert.equal(jotun.length, 2);
   assert.strictEqual(jotun[0].entry, jotun[1].entry);

@@ -8,6 +8,7 @@ import { readPublicAssetV252 } from "../scripts/lib/read-public-asset-v252.mjs";
 const root = new URL("../", import.meta.url).pathname;
 const { outputFiles } = await build({ stdin: { resolveDir: root, loader: "ts", contents: [
   'export * from "./app/game/hunterOfficialArsenalReferencesV263";',
+  'export * from "./app/game/hunterOfficialArsenalReferencesV260";',
   'export * from "./app/game/hunterOfficialArsenalLinksV251";',
   'export * from "./app/game/producedArsenal";',
   'export { applyHunterOfficialVariantV181, HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181 as references } from "./app/game/hunterOfficialVariantsV181";',
@@ -117,4 +118,27 @@ test("the added references count once each while their other states remain the s
   assert.equal(totals.missingArtCount, 0);
   const whip = api.producedArsenalById("dek-whip-neca");
   assert.deepEqual(whip.visuals.map(visual => visual.state).sort(), ["coiled", "extended"]);
+});
+
+test("Crossbolt's existing reference follows the corrected V280 master and refuses its stale source calibration", () => {
+  const id = "v184-feral-arme-feral-crossbolt-gun";
+  const spec = api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V260.find(row => row.referenceId === id);
+  const links = api.hunterOfficialArsenalLinksV251(id);
+  assert.equal(links.length, 1);
+  assert.equal(spec.assetId, "feral-crossbolt-gun-phg-v280");
+  assert.equal(spec.sourceReferenceId, "phg-feral-crossbolt-official-v280");
+  assert.equal(spec.assetSha256, "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4");
+  assert.equal(spec.assetSourceUrl, "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/");
+  assert.equal(links[0].entry.id, "feral-crossbolt-gun-phg");
+  assert.equal(links[0].entry.binding.id, "spear-gun");
+  assert.equal(links[0].visuals[0].id, spec.assetId);
+  assert.equal(links[0].visuals[0].muzzle.x, 2115);
+  assert.equal(links[0].visuals[0].muzzle.y, 260);
+  const stale = { ...spec, assetId: "feral-crossbolt-gun-phg",
+    assetSha256: "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+    sourceReferenceId: "v275-feral-crossbolt-gun-phg-reference",
+    assetSourceUrl: "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg" };
+  assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV260(api.PRODUCED_ARSENAL, [stale]), []);
+  assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV260(api.PRODUCED_ARSENAL,
+    [{ ...spec, assetSha256: stale.assetSha256 }]), []);
 });

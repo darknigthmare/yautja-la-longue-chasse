@@ -179,13 +179,13 @@ test("coverage counts exact and documented arsenal links once, separates mounted
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
   assert.equal(total("referenceCount"), 407);
-  assert.equal(total("arsenalReferenceCount"), 57);
+  assert.equal(total("arsenalReferenceCount"), 59);
   assert.equal(total("modularReferenceCount"), 6);
   assert.equal(total("accessoryReferenceCount"), 5);
   assert.equal(total("runtimeModuleCount"), 72);
-  assert.equal(total("referenceOnlyCount"), 239);
+  assert.equal(total("referenceOnlyCount"), 237);
   assert.equal(total("producedStudyCount"), 5);
-  assert.equal(total("missingArtCount"), 234);
+  assert.equal(total("missingArtCount"), 232);
   const warrior = api.references.find(reference => reference.id === warriorId);
   const one = api.hunterCustomizationCoverageV249([warrior, warrior], []);
   assert.equal(one.reduce((sum, row) => sum + row.arsenalReferenceCount, 0), 1);
