@@ -16,7 +16,7 @@ const output = resolve(root, process.env.OFFICIAL_ARSENAL_QA_OUTPUT ?? "outputs/
 const startedAt = new Date().toISOString(), attempt = resolve(output, "attempts", startedAt.replace(/[:.]/g, "-"));
 await mkdir(attempt, { recursive: true });
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
-const sourceHashes = {}, assets = new Map(), missing = [], errors = [], results = [], captures = [];
+const sourceHashes = {}, assets = new Map(), missing = [], errors = [], httpFailures = [], results = [], captures = [];
 const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/official-arsenal-v264.fixture.tsx"],
   bundle: true, write: false, format: "esm", jsx: "automatic", platform: "browser", target: "es2022",
   external: ["/game/*", "/assets/*"], outfile: "/tmp/official-arsenal-v260/fixture.js", logLevel: "silent",
@@ -90,7 +90,11 @@ try {
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--no-zygote", "--disable-gpu"] });
   context = await browser.newContext({ viewport: { width: 1340, height: 980 }, deviceScaleFactor: 1 });
   page = await context.newPage();
-  page.on("pageerror", error => errors.push(String(error))); page.setDefaultTimeout(45000);
+  page.on("pageerror", error => errors.push(String(error)));
+  page.on("response", response => { if (response.status() >= 400) httpFailures.push({
+    scenario, path: new URL(response.url()).pathname, status: response.status(),
+  }); });
+  page.setDefaultTimeout(45000);
   await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   const saved = async () => JSON.parse(await page.locator("[data-saved]").textContent());
   const preview = async () => JSON.parse(await page.locator("[data-preview]").textContent());
@@ -148,12 +152,13 @@ try {
       assert.match(kit.groupZIndex, /^-?\d+$/, `group depth for ${kit.modelId}`);
       assert.ok(kit.layers.every(layer => /^-?\d+$/.test(layer.parentZIndex)), `integer internal depth for ${kit.modelId}`);
     }
-    await restoredCard.scrollIntoViewIfNeeded(); await capture(scenario);
+    await page.locator("[data-rig-inspection]").scrollIntoViewIfNeeded(); await capture(`${scenario}-rig`);
+    await restoredCard.scrollIntoViewIfNeeded(); await capture(`${scenario}-catalogue`);
     results.push({ name: scenario, status: "PASS", referenceId: spec.referenceId, modelId: spec.modelId,
       body, didApply: !wasSelected, inventoryUnchanged: true, loadoutUnchanged: true, survivedReload: true, evidence });
     console.log(JSON.stringify({ scenario, status: "PASS" }));
   }
-  assert.deepEqual(errors, []); assert.deepEqual(missing, []);
+  assert.deepEqual(errors, []); assert.deepEqual(missing, []); assert.deepEqual(httpFailures, []);
 } catch (error) {
   failure = String(error); process.exitCode = 1;
   if (page) { failureEvidence = await observe().catch(() => null); await capture("failure").catch(() => {}); }
@@ -164,9 +169,9 @@ try {
   if (changedSources.length) { failure ??= "Production sources changed during the browser run"; process.exitCode = 1; }
   const report = { scope: "Actual HunterPieceForgeV146 catalogue action and confirmation, exact arsenal source selection, localStorage-backed normalized SaveGame after reload, native and Hornhead body previews through the existing V260 inspection appearance, with native armor disabled through the unchanged inspection policy. Three V264 references: Anubis Eye of Ra, Exalted two-hand swords and Ahab three-blade wrist weapon. Isolated component recipe, not full campaign or human artistic 1:1 validation.",
     startedAt, finishedAt: new Date().toISOString(), status: failure ? "FAIL" : "PASS", scenario, failure, failureEvidence,
-    results, captures, errors, missing, sourceHashes, changedSources, bundleSha256: sha(js), assets: Object.fromEntries(assets) };
+    results, captures, errors, missing, httpFailures, sourceHashes, changedSources, bundleSha256: sha(js), assets: Object.fromEntries(assets) };
   await writeFile(resolve(attempt, "report.json"), JSON.stringify(report, null, 2) + "\n");
   await writeFile(resolve(output, "latest-report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({ status: report.status, scenarios: results.length, captures: captures.length,
-    assets: assets.size, errors, missing, changedSources, failure }));
+    assets: assets.size, errors, missing, httpFailures, changedSources, failure }));
 }
