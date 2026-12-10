@@ -1,0 +1,55 @@
+diff --git a/app/game/systems/spaceRoutesV159.ts b/app/game/systems/spaceRoutesV159.ts
+--- a/app/game/systems/spaceRoutesV159.ts
++++ b/app/game/systems/spaceRoutesV159.ts
+@@ -191,18 +191,33 @@
+-/** Proposé : réseau tracé entre les 12 systèmes déjà présents (`galaxyRegistry.ts`). */
+-export const SPACE_ROUTES_V159: readonly SpaceRouteV159[] = Object.freeze([
+-  route('system-oseris', 'system-nivalis', 'clan'),
+-  route('system-nivalis', 'system-cinder', 'clan'),
+-  route('system-oseris', 'system-cinder', 'humaine'),
+-  route('system-oseris', 'system-kaail', 'clan'),
+-  route('system-kaail', 'system-acheron', 'humaine'),
+-  route('system-kaail', 'system-vardos', 'humaine'),
+-  route('system-acheron', 'system-vardos', 'humaine'),
+-  route('system-naraka', 'system-serekh', 'clan'),
+-  route('system-nivalis', 'system-naraka', 'sauvage'),
+-  route('system-cinder', 'system-pelagos', 'sauvage'),
+-  route('system-pelagos', 'system-mycora', 'sauvage'),
+-  route('system-mycora', 'system-naraka', 'sauvage'),
+-  route('system-vardos', 'system-umbra', 'interdite'),
+-  route('system-umbra', 'system-tempest', 'interdite'),
+-  route('system-pelagos', 'system-tempest', 'interdite'),
+-]);
++/** Original chart routes. The fifteen historical links and their IDs remain
++ * unchanged so active manifests, deterministic incidents and receipts reload.
++ * The nine frontier links below connect the six survey systems without
++ * assigning them a clan owner, a human era or a new ship entitlement. */
++export const SPACE_ROUTES_V159: readonly SpaceRouteV159[] = Object.freeze([
++  route('system-oseris', 'system-nivalis', 'clan'),
++  route('system-nivalis', 'system-cinder', 'clan'),
++  route('system-oseris', 'system-cinder', 'humaine'),
++  route('system-oseris', 'system-kaail', 'clan'),
++  route('system-kaail', 'system-acheron', 'humaine'),
++  route('system-kaail', 'system-vardos', 'humaine'),
++  route('system-acheron', 'system-vardos', 'humaine'),
++  route('system-naraka', 'system-serekh', 'clan'),
++  route('system-nivalis', 'system-naraka', 'sauvage'),
++  route('system-cinder', 'system-pelagos', 'sauvage'),
++  route('system-pelagos', 'system-mycora', 'sauvage'),
++  route('system-mycora', 'system-naraka', 'sauvage'),
++  route('system-vardos', 'system-umbra', 'interdite'),
++  route('system-umbra', 'system-tempest', 'interdite'),
++  route('system-pelagos', 'system-tempest', 'interdite'),
++  // Jardins Extérieurs: a return to Oseris and a loop between the three worlds.
++  route('system-oseris', 'system-eryndor', 'sauvage'),
++  route('system-eryndor', 'system-sequoia', 'sauvage'),
++  route('system-sequoia', 'system-khar-sul', 'sauvage'),
++  route('system-khar-sul', 'system-eryndor', 'sauvage'),
++  // Confins des Marées: an approach from Pelagos and its own return loop.
++  route('system-pelagos', 'system-aruun', 'sauvage'),
++  route('system-aruun', 'system-velsith', 'sauvage'),
++  route('system-velsith', 'system-thren', 'sauvage'),
++  route('system-thren', 'system-aruun', 'sauvage'),
++  // One frontier crossing joins the new sectors without bypassing old routes.
++  route('system-khar-sul', 'system-velsith', 'sauvage'),
++]);

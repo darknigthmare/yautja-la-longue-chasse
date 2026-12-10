@@ -1,0 +1,135 @@
+*** Begin Patch
+*** Update File: app/game/HuntCanvas.tsx
+@@
+ "use client";
++import { usePlanetarySceneActivityV1 } from './PlanetaryClockContextV1';
++import { planetarySceneCheckpointEnvelopeValidV1, stampPlanetarySceneCheckpointV1,
++  type PlanetarySceneIdentityV1, type PlanetarySceneMarkerV1 } from './systems/planetarySceneCheckpointV1';
+@@
+ interface HuntCanvasProps {
++  /** One source-owned planetary survey; its journal owns departure and return. */
++  planetarySceneV1?: PlanetarySceneIdentityV1;
+@@
+-  onSuspendHunt?(payload: HuntPersistencePayload): void;
++  onSuspendHunt?(payload: HuntPersistencePayload): void | boolean;
+@@
+ interface MissionCheckpointPayload {
++  planetarySceneV1?: PlanetarySceneMarkerV1;
+@@
+ interface GameState {
++  planetarySceneV1?: PlanetarySceneIdentityV1;
++  planetaryCheckpointBlockedV1?: boolean;
+@@
+ function deserializeActiveHuntCheckpoint(
+   snapshot: JsonObject | null | undefined,
+   customLevel: HuntCustomLevelV1 | null = null,
++  planetarySceneV1?: PlanetarySceneIdentityV1,
+ ): RestoredActiveHuntSnapshot | null {
+-  // Authored V1 intentionally restarts at insertion. Never interpret a legacy
+-  // checkpoint as a physical restore of its independent mechanism state.
+-  if (customLevel?.authoredScene) return null;
++  // Only an explicitly owned planetary scene can restore authored operations.
++  // Every other authored encounter keeps its historical checkpoint policy.
++  if (customLevel?.authoredScene && (!planetarySceneV1 ||
++    !planetarySceneCheckpointEnvelopeValidV1(snapshot, planetarySceneV1, customLevel))) return null;
++  if (snapshot?.checkpoint && isJsonObject(snapshot.checkpoint) && snapshot.checkpoint.planetarySceneV1 !== undefined &&
++    (!planetarySceneV1 || !planetarySceneCheckpointEnvelopeValidV1(snapshot, planetarySceneV1, customLevel))) return null;
+@@
+ function persistencePayloadFor(state: GameState): HuntPersistencePayload | null {
+-  if (state.customLevel?.authoredScene) return null;
++  if (state.customLevel?.authoredScene && !state.planetarySceneV1) return null;
+@@
+-  const snapshot = serializeActiveHuntCheckpoint(
++  let snapshot = serializeActiveHuntCheckpoint(
+@@
+   );
+   if (!snapshot) return null;
++  if (state.planetarySceneV1) {
++    if (!state.customLevel?.authoredScene || !state.authoredRuntimeV1) return null;
++    snapshot = stampPlanetarySceneCheckpointV1(snapshot, state.planetarySceneV1, state.customLevel, state.authoredRuntimeV1);
++    return snapshot ? { snapshot, retryCheckpoint: null, elapsed: state.elapsed } : null;
++  }
+@@
+   const restoredGame: GameState = {
+     ...state,
++    ...(state.planetarySceneV1 && checkpoint.planetarySceneV1 ? {
++      authoredRuntimeV1: structuredClone(checkpoint.planetarySceneV1.authoredRuntime),
++      planetaryCheckpointBlockedV1: false,
++    } : {}),
+@@
+ export default function HuntCanvas({
++  planetarySceneV1,
+@@
+   const [frozenCustomLevel] = useState(() => customLevel ?? null);
++  const [frozenPlanetarySceneV1] = useState(() => planetarySceneV1 ? { ...planetarySceneV1 } : undefined);
++  const [planetaryCheckpointBlockedV1, setPlanetaryCheckpointBlockedV1] = useState(false);
++  const retryPlanetaryCheckpointRefV1 = useRef<() => void>(() => undefined);
+@@
+   const [openingGuideCollapsed, setOpeningGuideCollapsed] = useState(true);
++  usePlanetarySceneActivityV1(assetsReady && !externallyPaused && !missionOpeningOpen && !ui.paused &&
++    ui.phase !== 'dead' && ui.phase !== 'finished' && !planetaryCheckpointBlockedV1);
+@@
+-    if (frozenNativePredationV3) configureNativePredationV3(game, frozenNativePredationV3, difficulty);
++    if (frozenNativePredationV3) configureNativePredationV3(game, frozenNativePredationV3, difficulty);
++    game.planetarySceneV1 = frozenPlanetarySceneV1;
+@@
+-    const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel);
++    const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel, frozenPlanetarySceneV1);
+@@
+       resumeRetryCheckpoint,
+       frozenCustomLevel,
++      frozenPlanetarySceneV1,
+@@
+       } else {
+         const payload = persistencePayloadFor(game);
+-        if (!payload) return;
+-        if (handler?.(payload) === false && game.reserveCaptureV2) {
++        if (!payload) {
++          if (game.planetarySceneV1 && game.phase !== 'dead' && game.phase !== 'finished') {
++            game.paused = true; game.planetaryCheckpointBlockedV1 = true;
++            setPlanetaryCheckpointBlockedV1(true); setUi(snapshot(game, mission));
++          }
++          return;
++        }
++        if (handler?.(payload) === false && (game.reserveCaptureV2 || game.planetarySceneV1)) {
+           game.paused = true;
+-          announce(game, 'La preuve de capture attend sa sauvegarde. Réessaie l’enregistrement avant de poursuivre cette même expédition.', 8, 'tactical');
++          if (game.planetarySceneV1) { game.planetaryCheckpointBlockedV1 = true; setPlanetaryCheckpointBlockedV1(true); }
++          announce(game, 'Le point de reprise attend sa sauvegarde. Réessaie l’enregistrement avant de poursuivre cette même expédition.', 8, 'tactical');
+           setUi(snapshot(game, mission)); return;
+         }
++        if (game.planetarySceneV1) { game.planetaryCheckpointBlockedV1 = false; setPlanetaryCheckpointBlockedV1(false); }
+@@
+       lastCapturePersistenceKeyV2 = capturePersistenceKeyV2();
+     };
++    retryPlanetaryCheckpointRefV1.current = () => { emitPersistence(persistHuntRef.current); setUi(snapshot(game, mission)); };
+@@
+     togglePauseRef.current = () => {
++      if (game.planetaryCheckpointBlockedV1) return;
+@@
+     requestAbortRef.current = () => {
++      if (game.planetaryCheckpointBlockedV1) return;
+@@
+               {ui.boardingCheckpointBlockedV13 && <p role="alert" style={styles.modalCopy}>
+@@
+               </p>}
++              {planetaryCheckpointBlockedV1 && <p role="alert" style={styles.modalCopy}>
++                La position et les relevés attendent leur enregistrement. La reconnaissance reste suspendue.
++              </p>}
+@@
+-                  disabled={ui.boardingCheckpointBlockedV13}
++                  disabled={ui.boardingCheckpointBlockedV13 || planetaryCheckpointBlockedV1}
+@@
+                   Reprendre
+                 </button>
++                {planetaryCheckpointBlockedV1 && <button type="button" data-planetary-checkpoint-retry
++                  onClick={() => retryPlanetaryCheckpointRefV1.current()} style={styles.primaryButton}>
++                  Réessayer la sauvegarde
++                </button>}
+@@
+-                {!frozenNativePredationV3 && !isShipBoardingHost && !isAuthoredMemory && <button
++                {!frozenPlanetarySceneV1 && !frozenNativePredationV3 && !isShipBoardingHost && !isAuthoredMemory && <button
+@@
+-                  {isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
++                  {frozenPlanetarySceneV1 ? 'Interrompre la reconnaissance' : isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
+*** End Patch

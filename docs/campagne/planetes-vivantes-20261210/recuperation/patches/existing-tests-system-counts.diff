@@ -1,0 +1,17 @@
+diff --git a/tests/space-itineraries-v3.test.mjs b/tests/space-itineraries-v3.test.mjs
+--- a/tests/space-itineraries-v3.test.mjs
++++ b/tests/space-itineraries-v3.test.mjs
+@@ -18,3 +18,3 @@
+ test("short, cautious and clan-based routes all traverse only actual V159 edges", () => {
+-  assert.equal(ids.length, 12);
++  assert.equal(ids.length, 18);
+   for (const from of ids) {
+diff --git a/tests/space-traffic-patrol-v3.test.mjs b/tests/space-traffic-patrol-v3.test.mjs
+--- a/tests/space-traffic-patrol-v3.test.mjs
++++ b/tests/space-traffic-patrol-v3.test.mjs
+@@ -42,3 +42,3 @@
+-test("12 registered systems produce deterministic Yautja patrols, not an invented galaxy", () => {
+-  assert.equal(registry.GALAXY_SYSTEM_REGISTRY.length, 12);
++test("18 registered systems produce deterministic Yautja patrols from the shared registry", () => {
++  assert.equal(registry.GALAXY_SYSTEM_REGISTRY.length, 18);
+   for (const system of registry.GALAXY_SYSTEM_REGISTRY) {
