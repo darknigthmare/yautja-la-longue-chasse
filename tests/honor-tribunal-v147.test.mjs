@@ -466,13 +466,13 @@ test("failed, old, violating or malformed hunt reports cannot repair a sentence"
   assert.equal(m.applyTribunalActionV147(sentenced, { type: "complete-reparation" }, ctx({ missionsCompleted: 999, now: RETURNED })).ok, false);
 });
 
-test("legacy pending reparation migrates to v2 without inventing a hunt and can earn a new return", async () => {
+test("legacy pending reparation migrates without inventing a hunt and can earn a new return", async () => {
   const m = await bundle, recorded = record(m, null, "kill-defenseless-or-unworthy");
   const legacy = playTrial(m, recorded.tribunal, recorded.infractionId).tribunal;
   legacy.version = 1; delete legacy.reparation.orderedAt; delete legacy.reparation.hunt;
   const serialized = JSON.stringify(legacy), restored = m.normalizeHonorTribunalV147(JSON.parse(serialized));
   assert.equal(JSON.stringify(legacy), serialized);
-  assert.equal(restored.version, 2);
+  assert.equal(restored.version, m.HONOR_TRIBUNAL_VERSION_V147);
   assert.equal(restored.reparation.orderedAt, NOW);
   assert.equal(restored.reparation.hunt, null);
   assert.equal(m.applyTribunalActionV147(restored, { type: "complete-reparation" }, ctx({ missionsCompleted: 999, now: RETURNED })).ok, false);

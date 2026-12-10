@@ -33,7 +33,7 @@ import type { ClanShipDockingStatus } from "./clanShipDocking";
 import { CHRONICLE_RANK_IDS, type ChronicleRankId } from "./clanChronicle";
 import { parseTribunalReparationHuntV147, reparationReturnReadyV147, type TribunalReparationHuntV147 } from "./tribunalReparationHuntV147";
 
-export const HONOR_TRIBUNAL_VERSION_V147 = 2 as const;
+export const HONOR_TRIBUNAL_VERSION_V147 = 3 as const;
 
 // ---------------------------------------------------------------------------
 // Infractions du clan jouable — tableau de la bible, sans loi universelle
@@ -140,6 +140,8 @@ export type TribunalTrialStepV147 = "accusation" | "defense" | "witnesses" | "de
 export interface TribunalTrialV147 {
   infractionId: string; judge: TribunalJudgeV147; step: TribunalTrialStepV147;
   presentedTraceIds: string[]; calledWitnessIds: string[]; openedAt: string;
+  /** Adjournment pauses this same hearing without erasing what was heard. */
+  adjournedAt?: string;
 }
 
 export type TribunalOutcomeV147 = "acquitted" | "blame" | "judgment" | "exile";
@@ -220,10 +222,10 @@ function uniqueById<T extends { id: string }>(items: (T | null)[], max: number):
 
 /** Lecture tolérante : les éléments invalides sont écartés, une version inconnue donne null. */
 export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | null {
-  if (!record(value) || (value.version !== 1 && value.version !== HONOR_TRIBUNAL_VERSION_V147)) return null;
+  if (!record(value) || (value.version !== 1 && value.version !== 2 && value.version !== HONOR_TRIBUNAL_VERSION_V147)) return null;
   // v1 stores only a count. Keep old verdicts, including completed repairs, but
   // never infer an unrecorded hunt's conduct for a still-pending sentence.
-  if (value.version === 2 && value.reparation != null && (!record(value.reparation) ||
+  if (value.version !== 1 && value.reparation != null && (!record(value.reparation) ||
       !isoOk(value.reparation.orderedAt) || (value.reparation.hunt !== null &&
         !parseTribunalReparationHuntV147(value.reparation.hunt)))) return null;
   const t = emptyHonorTribunalV147();
@@ -290,7 +292,7 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
   }
   // v2 carries a bound trial. Never drop a damaged sentence and then clear its
   // freeze as if it had been performed. v1 retains its historical tolerance.
-  if (value.version === 2 && ((value.reparation != null && !t.reparation) ||
+  if (value.version !== 1 && ((value.reparation != null && !t.reparation) ||
       (value.freeze != null && !t.freeze) || (value.exile != null && !t.exile) ||
       (t.reparation && (!t.freeze || t.freeze.verdictId !== t.reparation.verdictId)) ||
       (t.freeze && !t.exile && t.reparation?.verdictId !== t.freeze.verdictId) ||
@@ -302,13 +304,17 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
   t.secondChanceUsed = value.secondChanceUsed === true;
   if (record(value.trial)) {
     const raw = value.trial;
+    // Never silently resume a damaged or future-dated adjournment.
+    if (raw.adjournedAt !== undefined && (!isoOk(raw.adjournedAt) || !isoOk(raw.openedAt) ||
+        Date.parse(raw.adjournedAt) < Date.parse(raw.openedAt))) return null;
     const infraction = t.infractions.find(i => i.id === raw.infractionId);
     if (infraction && !infraction.verdictId && oneOf(raw.step, ["accusation", "defense", "witnesses", "deliberation"] as const) && isoOk(raw.openedAt)) {
       const defense = defenseTraces(infraction).map(tr => tr.id), callable = callableWitnesses(infraction).map(w => w.id);
       t.trial = { infractionId: infraction.id, judge: judgeForJurisdictionV147(infraction.jurisdiction), step: raw.step, openedAt: raw.openedAt,
         presentedTraceIds: Array.isArray(raw.presentedTraceIds) ? defense.filter(id => (raw.presentedTraceIds as unknown[]).includes(id)) : [],
-        calledWitnessIds: Array.isArray(raw.calledWitnessIds) ? callable.filter(id => (raw.calledWitnessIds as unknown[]).includes(id)) : [] };
-    }
+        calledWitnessIds: Array.isArray(raw.calledWitnessIds) ? callable.filter(id => (raw.calledWitnessIds as unknown[]).includes(id)) : [],
+        ...(raw.adjournedAt === undefined ? {} : { adjournedAt: raw.adjournedAt as string }) };
+    } else if (raw.adjournedAt !== undefined) return null;
   }
   return t;
 }
@@ -367,7 +373,7 @@ export interface TribunalDeliberationV147 {
 /** Ce que le juge retient de ce qui a été montré. Pur : ne modifie rien. */
 export function deliberateV147(t: HonorTribunalV147, trial: TribunalTrialV147): TribunalDeliberationV147 | null {
   const i = t.infractions.find(x => x.id === trial.infractionId);
-  if (!i) return null;
+  if (!i || trial.adjournedAt !== undefined) return null;
   const presented = i.traces.filter(tr => trial.presentedTraceIds.includes(tr.id));
   const called = i.witnesses.filter(w => trial.calledWitnessIds.includes(w.id));
   const baseGravity = baseGravityV147(t, i);
@@ -446,18 +452,19 @@ export function tribunalExileDeclarationV147(t: HonorTribunalV147 | null | undef
 }
 
 export interface TribunalStatusV147 {
-  pendingCount: number; trialOpen: boolean; frozen: boolean; exiled: boolean; definitiveExile: boolean;
+  pendingCount: number; trialOpen: boolean; trialAdjourned: boolean; frozen: boolean; exiled: boolean; definitiveExile: boolean;
   reparationPending: boolean; canSurrender: boolean; label: string;
 }
 export function tribunalStatusV147(t: HonorTribunalV147 | null | undefined): TribunalStatusV147 {
   const s = t ?? emptyHonorTribunalV147();
   const pendingCount = s.infractions.filter(i => !i.verdictId).length;
+  const trialAdjourned = s.trial?.adjournedAt !== undefined;
   const exiled = !!s.exile, definitiveExile = !!s.exile?.definitive;
   const canSurrender = exiled && !definitiveExile && !s.exile!.surrendered && !s.secondChanceUsed;
   const exileLabel = tribunalExileDeclarationV147(s) === "bad-blood" ? "Exilé · déclaré Bad Blood" : "Exilé du clan";
   const label = definitiveExile ? `${exileLabel} · définitif` : exiled ? (s.exile!.surrendered ? `${exileLabel} · épreuve imposée en cours` : exileLabel)
-    : s.freeze ? "Rang gelé · épreuve de réparation due" : s.trial ? "Procès en cours" : pendingCount ? "Affaire en attente de procès" : "Aucune affaire";
-  return { pendingCount, trialOpen: !!s.trial, frozen: !!s.freeze, exiled, definitiveExile,
+    : s.freeze ? "Rang gelé · épreuve de réparation due" : trialAdjourned ? "Audience ajournée" : s.trial ? "Procès en cours" : pendingCount ? "Affaire en attente de procès" : "Aucune affaire";
+  return { pendingCount, trialOpen: !!s.trial && !trialAdjourned, trialAdjourned, frozen: !!s.freeze, exiled, definitiveExile,
     reparationPending: !!s.reparation, canSurrender, label };
 }
 
@@ -510,6 +517,8 @@ export function recordInfractionV147(value: HonorTribunalV147 | null | undefined
 export type TribunalActionV147 =
   | { type: "open-trial"; infractionId: string }
   | { type: "hear-accusation" }
+  | { type: "adjourn-trial" }
+  | { type: "resume-trial" }
   | { type: "present-evidence"; traceId: string }
   | { type: "close-evidence" }
   | { type: "call-witness"; witnessId: string }
@@ -566,6 +575,9 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
   });
   const trial = t.trial;
   const infraction = trial ? t.infractions.find(i => i.id === trial.infractionId) : undefined;
+  if (trial?.adjournedAt !== undefined && action.type !== "resume-trial" && action.type !== "adjourn-trial" &&
+      action.type !== "surrender" && action.type !== "complete-reparation")
+    return reply(false, "L’audience est ajournée. Reprends-la avant de poursuivre le procès.");
   switch (action.type) {
     case "open-trial": {
       if (t.trial) return reply(false, "Un procès est déjà ouvert : il doit aller jusqu'au verdict.");
@@ -574,6 +586,21 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       if (!i || i.verdictId) return reply(false, "Aucune affaire en attente sous ce nom.");
       t.trial = { infractionId: i.id, judge: judgeForJurisdictionV147(i.jurisdiction), step: "accusation", presentedTraceIds: [], calledWitnessIds: [], openedAt: context.now };
       return reply(true, `${JUDGE_LABELS_V147[t.trial.judge]} ouvre le procès : ${INFRACTION_BY_ID[i.kind].label}. L'accusation parle d'abord.`);
+    }
+    case "adjourn-trial": {
+      if (!trial || !infraction) return reply(false, "Aucune audience à ajourner.");
+      if (trial.adjournedAt !== undefined) return reply(true, "L’audience est déjà ajournée ; le dossier reste conservé.");
+      if (!isoOk(context.now) || Date.parse(context.now) < Date.parse(trial.openedAt))
+        return reply(false, "La date d’ajournement ne correspond pas à cette audience.");
+      trial.adjournedAt = context.now;
+      return reply(true, "Audience ajournée. Les pièces et les témoignages déjà entendus restent conservés ; aucun verdict n’est prononcé.");
+    }
+    case "resume-trial": {
+      if (!trial || !infraction || trial.adjournedAt === undefined) return reply(false, "Aucune audience ajournée à reprendre.");
+      if (!isoOk(context.now) || Date.parse(context.now) < Date.parse(trial.adjournedAt))
+        return reply(false, "La date de reprise précède l’ajournement.");
+      delete trial.adjournedAt;
+      return reply(true, "L’audience reprend à l’étape conservée, avec les pièces et les témoignages déjà entendus.");
     }
     case "hear-accusation": {
       if (!trial || !infraction || trial.step !== "accusation") return reply(false, "L'accusation n'a rien à présenter maintenant.");
