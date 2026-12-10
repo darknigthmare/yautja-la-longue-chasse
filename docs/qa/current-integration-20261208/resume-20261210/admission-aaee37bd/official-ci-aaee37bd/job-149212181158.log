@@ -1,0 +1,400 @@
+﻿2026-12-10T14:24:07.8117339Z Current runner version: '2.338.2'
+2026-12-10T14:24:07.8137061Z ##[group]Runner Image Provisioner
+2026-12-10T14:24:07.8137699Z Hosted Compute Agent
+2026-12-10T14:24:07.8138088Z Version: 20261111.635
+2026-12-10T14:24:07.8138493Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T14:24:07.8139018Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T14:24:07.8139486Z Worker ID: {c23edb0c-d6db-4381-8500-b3146aa0631d}
+2026-12-10T14:24:07.8139953Z Region: centralus
+2026-12-10T14:24:07.8140322Z Cloud: Azure
+2026-12-10T14:24:07.8140676Z ##[endgroup]
+2026-12-10T14:24:07.8141582Z ##[group]Operating System
+2026-12-10T14:24:07.8141998Z Ubuntu
+2026-12-10T14:24:07.8142326Z 24.04.5
+2026-12-10T14:24:07.8142719Z LTS
+2026-12-10T14:24:07.8143098Z ##[endgroup]
+2026-12-10T14:24:07.8143523Z ##[group]Runner Image
+2026-12-10T14:24:07.8143931Z Image: ubuntu-24.04
+2026-12-10T14:24:07.8144284Z Version: 20261129.29.1
+2026-12-10T14:24:07.8145133Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T14:24:07.8146096Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T14:24:07.8146890Z ##[endgroup]
+2026-12-10T14:24:07.8147602Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:24:07.8149152Z Contents: read
+2026-12-10T14:24:07.8149501Z Metadata: read
+2026-12-10T14:24:07.8149923Z ##[endgroup]
+2026-12-10T14:24:07.8151369Z Secret source: Actions
+2026-12-10T14:24:07.8152012Z Cache mode: write
+2026-12-10T14:24:07.8152673Z Prepare workflow directory
+2026-12-10T14:24:07.8527563Z Prepare all required actions
+2026-12-10T14:24:07.8575428Z Getting action download info
+2026-12-10T14:24:08.2702458Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T14:24:08.3742079Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T14:24:08.4834407Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T14:24:08.6998402Z Complete job name: castle-arrival
+2026-12-10T14:24:08.7529180Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T14:24:08.7529746Z with:
+2026-12-10T14:24:08.7530035Z   ref: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:08.7530405Z   persist-credentials: false
+2026-12-10T14:24:08.7530705Z   filter: blob:none
+2026-12-10T14:24:08.7530987Z   sparse-checkout-cone-mode: false
+2026-12-10T14:24:08.7534937Z   sparse-checkout: /*
+!/*/
+/app/
+/content/the-pit/les-masques-brises/
+/scripts/
+/tests/
+/desktop/
+/build/
+/.openai/hosting.json
+/public/**/manifest.json
+/public/game/ship-interior/
+/public/game/interface/v200/drawer.webp
+/public/game/hud/field/chronometer.webp
+/public/game/hud/field/cloak-off.webp
+/public/game/hud/field/endurance.webp
+/public/game/hud/field/energy.webp
+/public/game/hud/field/integrity.webp
+/public/game/hud/v202/objective-scanner.webp
+/public/game/interface/v213/biomasks/jungle.webp
+/public/game/vfx/v209/oseris-iv/ambiance.webp
+/public/game/vfx/v209/oseris-iv/annonce-attaque.webp
+/public/game/vfx/v209/oseris-iv/extraction.webp
+/public/game/vfx/v209/oseris-iv/impact.webp
+/public/game/vfx/v209/oseris-iv/mort-boss.webp
+/public/game/planet-arrival/
+/public/game/cinematics/batch-01-20261105/
+/production/wolf-castle-arrival-20261104/art-manifest*.json
+/production/wolf-castle-arrival-20261104/runtime-art-v2.json
+/public/game/interface/
+/public/game/customisation/biomasks/rig-heads/
+/public/game/ships/
+/public/game/hud/
+/public/game/vfx/
+
+2026-12-10T14:24:08.7539196Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:24:08.7541383Z   token: ***
+2026-12-10T14:24:08.7541640Z   ssh-strict: true
+2026-12-10T14:24:08.7541913Z   ssh-user: git
+2026-12-10T14:24:08.7542173Z   clean: true
+2026-12-10T14:24:08.7542426Z   fetch-depth: 1
+2026-12-10T14:24:08.7542683Z   fetch-tags: false
+2026-12-10T14:24:08.7543145Z   show-progress: true
+2026-12-10T14:24:08.7543412Z   lfs: false
+2026-12-10T14:24:08.7543661Z   submodules: false
+2026-12-10T14:24:08.7543933Z   set-safe-directory: true
+2026-12-10T14:24:08.7544245Z   allow-unsafe-pr-checkout: false
+2026-12-10T14:24:08.7544647Z env:
+2026-12-10T14:24:08.7544902Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:24:08.7545230Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:24:08.7545630Z   WOLF_ARRIVAL_SOURCE_COMMIT: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:08.7546063Z   WOLF_ARRIVAL_HEADED: 1
+2026-12-10T14:24:08.7546347Z ##[endgroup]
+2026-12-10T14:24:08.9752129Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:24:08.9753985Z ##[group]Getting Git version info
+2026-12-10T14:24:08.9754665Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:24:08.9755423Z [command]/usr/bin/git version
+2026-12-10T14:24:08.9832850Z git version 2.56.1
+2026-12-10T14:24:08.9867855Z ##[endgroup]
+2026-12-10T14:24:08.9901259Z Temporarily overriding HOME='/home/runner/work/_temp/9118c1d2-fbb2-449e-8afa-6058b22e8cb8' before making global git config changes
+2026-12-10T14:24:08.9910145Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:24:08.9911710Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:24:08.9924778Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:24:08.9940234Z ##[group]Initializing the repository
+2026-12-10T14:24:08.9941445Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:24:09.0045736Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T14:24:09.0055508Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T14:24:09.0057036Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T14:24:09.0058023Z hint: call:
+2026-12-10T14:24:09.0058558Z hint:
+2026-12-10T14:24:09.0059195Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T14:24:09.0060293Z hint:
+2026-12-10T14:24:09.0061056Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T14:24:09.0062155Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T14:24:09.0063031Z hint:
+2026-12-10T14:24:09.0063564Z hint: 	git branch -m <name>
+2026-12-10T14:24:09.0064161Z hint:
+2026-12-10T14:24:09.0064932Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T14:24:09.0066361Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T14:24:09.0069057Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:24:09.0127228Z ##[endgroup]
+2026-12-10T14:24:09.0130817Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:24:09.0131636Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T14:24:09.0208386Z ##[endgroup]
+2026-12-10T14:24:09.0209133Z ##[group]Setting up auth
+2026-12-10T14:24:09.0214923Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:24:09.0252150Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:24:09.0602194Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:24:09.0640623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:24:09.0857178Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:24:09.0898087Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:24:09.1103491Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T14:24:09.1149317Z ##[endgroup]
+2026-12-10T14:24:09.1149944Z ##[group]Fetching the repository
+2026-12-10T14:24:09.1158724Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:09.6533288Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:24:09.6535533Z  * branch            aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb -> FETCH_HEAD
+2026-12-10T14:24:09.6538640Z ##[endgroup]
+2026-12-10T14:24:09.6539586Z ##[group]Determining the checkout info
+2026-12-10T14:24:09.6540639Z ##[endgroup]
+2026-12-10T14:24:09.6541552Z ##[group]Setting up sparse checkout
+2026-12-10T14:24:09.6542759Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T14:24:09.6584410Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T14:24:09.6614073Z .git/info/sparse-checkout
+2026-12-10T14:24:09.6620920Z ##[endgroup]
+2026-12-10T14:24:09.6621860Z ##[group]Checking out the ref
+2026-12-10T14:24:09.6624044Z [command]/usr/bin/git checkout --progress --force aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:22.4491242Z Updating files:   0% (1/7738)
+2026-12-10T14:24:22.4540471Z Updating files:   1% (78/7738)
+2026-12-10T14:24:22.4600258Z Updating files:   2% (155/7738)
+2026-12-10T14:24:22.4648583Z Updating files:   3% (233/7738)
+2026-12-10T14:24:22.4709245Z Updating files:   4% (310/7738)
+2026-12-10T14:24:22.4758772Z Updating files:   5% (387/7738)
+2026-12-10T14:24:22.4833978Z Updating files:   6% (465/7738)
+2026-12-10T14:24:22.4883236Z Updating files:   7% (542/7738)
+2026-12-10T14:24:22.4932683Z Updating files:   8% (620/7738)
+2026-12-10T14:24:22.4987655Z Updating files:   9% (697/7738)
+2026-12-10T14:24:22.5043915Z Updating files:  10% (774/7738)
+2026-12-10T14:24:22.5083909Z Updating files:  11% (852/7738)
+2026-12-10T14:24:22.5208235Z Updating files:  12% (929/7738)
+2026-12-10T14:24:22.5357240Z Updating files:  13% (1006/7738)
+2026-12-10T14:24:22.5454317Z Updating files:  14% (1084/7738)
+2026-12-10T14:24:22.5522077Z Updating files:  15% (1161/7738)
+2026-12-10T14:24:22.5770406Z Updating files:  16% (1239/7738)
+2026-12-10T14:24:22.5911623Z Updating files:  17% (1316/7738)
+2026-12-10T14:24:22.5960649Z Updating files:  18% (1393/7738)
+2026-12-10T14:24:22.6019233Z Updating files:  19% (1471/7738)
+2026-12-10T14:24:22.6085622Z Updating files:  20% (1548/7738)
+2026-12-10T14:24:22.6150458Z Updating files:  21% (1625/7738)
+2026-12-10T14:24:22.6206378Z Updating files:  22% (1703/7738)
+2026-12-10T14:24:22.6265726Z Updating files:  23% (1780/7738)
+2026-12-10T14:24:22.6331360Z Updating files:  24% (1858/7738)
+2026-12-10T14:24:22.6386769Z Updating files:  25% (1935/7738)
+2026-12-10T14:24:22.6439869Z Updating files:  26% (2012/7738)
+2026-12-10T14:24:22.6484631Z Updating files:  27% (2090/7738)
+2026-12-10T14:24:22.6531080Z Updating files:  28% (2167/7738)
+2026-12-10T14:24:22.6577991Z Updating files:  29% (2245/7738)
+2026-12-10T14:24:22.6633692Z Updating files:  30% (2322/7738)
+2026-12-10T14:24:22.6682006Z Updating files:  31% (2399/7738)
+2026-12-10T14:24:22.6744335Z Updating files:  32% (2477/7738)
+2026-12-10T14:24:22.6790611Z Updating files:  33% (2554/7738)
+2026-12-10T14:24:22.6853442Z Updating files:  34% (2631/7738)
+2026-12-10T14:24:22.6901008Z Updating files:  35% (2709/7738)
+2026-12-10T14:24:22.6953853Z Updating files:  36% (2786/7738)
+2026-12-10T14:24:22.7008607Z Updating files:  37% (2864/7738)
+2026-12-10T14:24:22.7682200Z Updating files:  38% (2941/7738)
+2026-12-10T14:24:22.8150624Z Updating files:  39% (3018/7738)
+2026-12-10T14:24:22.8194451Z Updating files:  40% (3096/7738)
+2026-12-10T14:24:22.8247827Z Updating files:  41% (3173/7738)
+2026-12-10T14:24:22.8316965Z Updating files:  42% (3250/7738)
+2026-12-10T14:24:22.8338795Z Updating files:  43% (3328/7738)
+2026-12-10T14:24:22.8389054Z Updating files:  44% (3405/7738)
+2026-12-10T14:24:22.8418087Z Updating files:  45% (3483/7738)
+2026-12-10T14:24:22.8465546Z Updating files:  46% (3560/7738)
+2026-12-10T14:24:22.8539883Z Updating files:  47% (3637/7738)
+2026-12-10T14:24:22.9354931Z Updating files:  48% (3715/7738)
+2026-12-10T14:24:23.0311572Z Updating files:  49% (3792/7738)
+2026-12-10T14:24:23.0629956Z Updating files:  50% (3869/7738)
+2026-12-10T14:24:23.1404481Z Updating files:  51% (3947/7738)
+2026-12-10T14:24:23.1455961Z Updating files:  52% (4024/7738)
+2026-12-10T14:24:23.1502984Z Updating files:  53% (4102/7738)
+2026-12-10T14:24:23.1555039Z Updating files:  54% (4179/7738)
+2026-12-10T14:24:23.1600086Z Updating files:  55% (4256/7738)
+2026-12-10T14:24:23.1643600Z Updating files:  56% (4334/7738)
+2026-12-10T14:24:23.1686600Z Updating files:  57% (4411/7738)
+2026-12-10T14:24:23.1724422Z Updating files:  58% (4489/7738)
+2026-12-10T14:24:23.1770097Z Updating files:  59% (4566/7738)
+2026-12-10T14:24:23.1836758Z Updating files:  60% (4643/7738)
+2026-12-10T14:24:23.1891590Z Updating files:  61% (4721/7738)
+2026-12-10T14:24:23.1953716Z Updating files:  62% (4798/7738)
+2026-12-10T14:24:23.2013957Z Updating files:  63% (4875/7738)
+2026-12-10T14:24:23.2080672Z Updating files:  64% (4953/7738)
+2026-12-10T14:24:23.2146605Z Updating files:  65% (5030/7738)
+2026-12-10T14:24:23.2197810Z Updating files:  66% (5108/7738)
+2026-12-10T14:24:23.2244933Z Updating files:  67% (5185/7738)
+2026-12-10T14:24:23.2292422Z Updating files:  68% (5262/7738)
+2026-12-10T14:24:23.2340140Z Updating files:  69% (5340/7738)
+2026-12-10T14:24:23.2382444Z Updating files:  70% (5417/7738)
+2026-12-10T14:24:23.2422598Z Updating files:  71% (5494/7738)
+2026-12-10T14:24:23.2460413Z Updating files:  72% (5572/7738)
+2026-12-10T14:24:23.2499468Z Updating files:  73% (5649/7738)
+2026-12-10T14:24:23.2549358Z Updating files:  74% (5727/7738)
+2026-12-10T14:24:23.2594533Z Updating files:  75% (5804/7738)
+2026-12-10T14:24:23.2638081Z Updating files:  76% (5881/7738)
+2026-12-10T14:24:23.2685760Z Updating files:  77% (5959/7738)
+2026-12-10T14:24:23.2725894Z Updating files:  78% (6036/7738)
+2026-12-10T14:24:23.2845077Z Updating files:  79% (6114/7738)
+2026-12-10T14:24:23.4831199Z Updating files:  79% (6174/7738)
+2026-12-10T14:24:23.4879495Z Updating files:  80% (6191/7738)
+2026-12-10T14:24:23.4922971Z Updating files:  81% (6268/7738)
+2026-12-10T14:24:23.4957543Z Updating files:  82% (6346/7738)
+2026-12-10T14:24:23.5002898Z Updating files:  83% (6423/7738)
+2026-12-10T14:24:23.5050218Z Updating files:  84% (6500/7738)
+2026-12-10T14:24:23.5094451Z Updating files:  85% (6578/7738)
+2026-12-10T14:24:23.5143878Z Updating files:  86% (6655/7738)
+2026-12-10T14:24:23.5196385Z Updating files:  87% (6733/7738)
+2026-12-10T14:24:23.5239965Z Updating files:  88% (6810/7738)
+2026-12-10T14:24:23.5294080Z Updating files:  89% (6887/7738)
+2026-12-10T14:24:23.5338005Z Updating files:  90% (6965/7738)
+2026-12-10T14:24:23.5378237Z Updating files:  91% (7042/7738)
+2026-12-10T14:24:23.5424825Z Updating files:  92% (7119/7738)
+2026-12-10T14:24:23.5471144Z Updating files:  93% (7197/7738)
+2026-12-10T14:24:23.5513852Z Updating files:  94% (7274/7738)
+2026-12-10T14:24:23.5565090Z Updating files:  95% (7352/7738)
+2026-12-10T14:24:23.5615173Z Updating files:  96% (7429/7738)
+2026-12-10T14:24:23.5660107Z Updating files:  97% (7506/7738)
+2026-12-10T14:24:23.5704739Z Updating files:  98% (7584/7738)
+2026-12-10T14:24:23.5736986Z Updating files:  99% (7661/7738)
+2026-12-10T14:24:23.5737371Z Updating files: 100% (7738/7738)
+2026-12-10T14:24:23.5737666Z Updating files: 100% (7738/7738), done.
+2026-12-10T14:24:23.6128272Z Note: switching to 'aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb'.
+2026-12-10T14:24:23.6128474Z 
+2026-12-10T14:24:23.6128616Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T14:24:23.6128897Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T14:24:23.6129171Z state without impacting any branches by switching back to a branch.
+2026-12-10T14:24:23.6129566Z 
+2026-12-10T14:24:23.6129679Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T14:24:23.6129950Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T14:24:23.6130099Z 
+2026-12-10T14:24:23.6130165Z   git switch -c <new-branch-name>
+2026-12-10T14:24:23.6130268Z 
+2026-12-10T14:24:23.6130331Z Or undo this operation with:
+2026-12-10T14:24:23.6130428Z 
+2026-12-10T14:24:23.6130483Z   git switch -
+2026-12-10T14:24:23.6130555Z 
+2026-12-10T14:24:23.6130681Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T14:24:23.6130857Z 
+2026-12-10T14:24:23.6131042Z HEAD is now at aaee37b Compose pinned continuations, preserve clinical state and repair runtime provenance
+2026-12-10T14:24:23.6217267Z ##[endgroup]
+2026-12-10T14:24:23.6268888Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T14:24:23.6300591Z aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:23.6309738Z ##[group]Removing auth
+2026-12-10T14:24:23.6312700Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:24:23.6353816Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:24:23.6634993Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:24:23.6671672Z http.https://github.com/.extraheader
+2026-12-10T14:24:23.6679079Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:24:23.6719385Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:24:23.6992883Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:24:23.7031687Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:24:23.7305693Z ##[endgroup]
+2026-12-10T14:24:23.7497059Z ##[group]Run node --input-type=module <<'NODE'
+2026-12-10T14:24:23.7497380Z [36;1mnode --input-type=module <<'NODE'[0m
+2026-12-10T14:24:23.7497573Z [36;1mimport assert from 'node:assert/strict';[0m
+2026-12-10T14:24:23.7497798Z [36;1mimport { readFileSync, existsSync } from 'node:fs';[0m
+2026-12-10T14:24:23.7498027Z [36;1mimport { execFileSync } from 'node:child_process';[0m
+2026-12-10T14:24:23.7498357Z [36;1mconst { paths } = JSON.parse(readFileSync('tests/fixtures/wolf-arrival-browser-assets.json', 'utf8'));[0m
+2026-12-10T14:24:23.7498690Z [36;1massert.equal(new Set(paths).size, paths.length);[0m
+2026-12-10T14:24:23.7498891Z [36;1mfor (const file of paths) {[0m
+2026-12-10T14:24:23.7499093Z [36;1m  assert.match(file, /^public\/game\/[A-Za-z0-9._/-]+$/);[0m
+2026-12-10T14:24:23.7499382Z [36;1m  assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));[0m
+2026-12-10T14:24:23.7499614Z [36;1m}[0m
+2026-12-10T14:24:23.7499964Z [36;1mexecFileSync('git', ['sparse-checkout', 'add', '--stdin'], { input: paths.map(file => '/' + file).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit'] });[0m
+2026-12-10T14:24:23.7500470Z [36;1massert.deepEqual(paths.filter(file => !existsSync(file)), [], 'Every declared visual must exist');[0m
+2026-12-10T14:24:23.7500805Z [36;1mconsole.log('Campaign assets included:', paths.length);[0m
+2026-12-10T14:24:23.7501003Z [36;1mNODE[0m
+2026-12-10T14:24:23.7541905Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:24:23.7542063Z env:
+2026-12-10T14:24:23.7542191Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:24:23.7542353Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:24:23.7542556Z   WOLF_ARRIVAL_SOURCE_COMMIT: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:23.7542774Z   WOLF_ARRIVAL_HEADED: 1
+2026-12-10T14:24:23.7543063Z ##[endgroup]
+2026-12-10T14:24:29.2810379Z Campaign assets included: 390
+2026-12-10T14:24:29.2931243Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T14:24:29.2931479Z with:
+2026-12-10T14:24:29.2931600Z   node-version: 22
+2026-12-10T14:24:29.2931724Z   cache: npm
+2026-12-10T14:24:29.2931849Z   always-auth: false
+2026-12-10T14:24:29.2931985Z   check-latest: false
+2026-12-10T14:24:29.2933272Z   token: ***
+2026-12-10T14:24:29.2933390Z env:
+2026-12-10T14:24:29.2933517Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:24:29.2933678Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:24:29.2933882Z   WOLF_ARRIVAL_SOURCE_COMMIT: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:29.2934099Z   WOLF_ARRIVAL_HEADED: 1
+2026-12-10T14:24:29.2934236Z ##[endgroup]
+2026-12-10T14:24:29.3989020Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T14:24:29.3992186Z (node:2234) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:24:29.3992910Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:24:29.3994619Z ##[group]Environment details
+2026-12-10T14:24:29.7162192Z node: v22.23.5
+2026-12-10T14:24:29.7162496Z npm: 10.9.9
+2026-12-10T14:24:29.7162675Z yarn: 1.22.22
+2026-12-10T14:24:29.7163221Z ##[endgroup]
+2026-12-10T14:24:29.7176565Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-10T14:24:29.7978321Z /home/runner/.npm
+2026-12-10T14:24:29.9580520Z Cache hit for: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:24:29.9658028Z (node:2234) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T14:24:31.1545532Z Received 125829120 of 213540764 (58.9%), 119.8 MBs/sec
+2026-12-10T14:24:31.6975843Z Received 213540764 of 213540764 (100.0%), 131.8 MBs/sec
+2026-12-10T14:24:31.6976300Z Cache Size: ~204 MB (213540764 B)
+2026-12-10T14:24:31.6997462Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6b480914-cbf9-48f2-b35c-967cd6ad8854/cache.tzst -P -C /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse --use-compress-program unzstd
+2026-12-10T14:24:31.9863710Z Cache restored successfully
+2026-12-10T14:24:31.9958815Z Cache restored from key: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:24:32.0276874Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T14:24:32.0277180Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T14:24:32.0319566Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:24:32.0319728Z env:
+2026-12-10T14:24:32.0319867Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:24:32.0320040Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:24:32.0320252Z   WOLF_ARRIVAL_SOURCE_COMMIT: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:32.0320486Z   WOLF_ARRIVAL_HEADED: 1
+2026-12-10T14:24:32.0320632Z ##[endgroup]
+2026-12-10T14:24:32.5921110Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T14:24:32.5921779Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T14:24:32.5922250Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T14:24:32.5922711Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T14:24:32.5923083Z npm warn EBADENGINE }
+2026-12-10T14:24:35.2711771Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T14:24:35.4020140Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T14:24:39.6199232Z 
+2026-12-10T14:24:39.6200065Z added 557 packages in 8s
+2026-12-10T14:24:39.7325439Z ##[group]Run npm run typecheck
+2026-12-10T14:24:39.7325636Z [36;1mnpm run typecheck[0m
+2026-12-10T14:24:39.7361528Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:24:39.7361685Z env:
+2026-12-10T14:24:39.7361813Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:24:39.7362101Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:24:39.7362303Z   WOLF_ARRIVAL_SOURCE_COMMIT: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:24:39.7362518Z   WOLF_ARRIVAL_HEADED: 1
+2026-12-10T14:24:39.7362659Z ##[endgroup]
+2026-12-10T14:24:39.8006587Z 
+2026-12-10T14:24:39.8007150Z > yautja-la-longue-chasse@1.0.0 typecheck
+2026-12-10T14:24:39.8007465Z > tsc --noEmit
+2026-12-10T14:24:39.8007552Z 
+2026-12-10T14:26:11.9266152Z ##[error]tests/browser/isles-vision-render-v272.fixture.ts(36,21): error TS7053: Element implicitly has an 'any' type because expression of type 'VisionRenderMode' can't be used to index type 'Record<"normal" | "thermal" | "electro" | "predtech", [string, string]>'.
+2026-12-10T14:26:11.9273249Z   Property 'native-red' does not exist on type 'Record<"normal" | "thermal" | "electro" | "predtech", [string, string]>'.
+2026-12-10T14:26:12.2843944Z ##[error]Process completed with exit code 2.
+2026-12-10T14:26:12.2919921Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-10T14:26:12.2920178Z with:
+2026-12-10T14:26:12.2920371Z   name: wolf-arrival-browser-e8842f505ac8b64969501a5378f69eab2548f499
+2026-12-10T14:26:12.2920612Z   path: outputs/qa-wolf-arrival/
+2026-12-10T14:26:12.2920774Z   if-no-files-found: warn
+2026-12-10T14:26:12.2920921Z   retention-days: 14
+2026-12-10T14:26:12.2921054Z   compression-level: 6
+2026-12-10T14:26:12.2921188Z   overwrite: false
+2026-12-10T14:26:12.2921322Z   include-hidden-files: false
+2026-12-10T14:26:12.2921464Z env:
+2026-12-10T14:26:12.2921589Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:26:12.2921754Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:26:12.2921967Z   WOLF_ARRIVAL_SOURCE_COMMIT: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:26:12.2922185Z   WOLF_ARRIVAL_HEADED: 1
+2026-12-10T14:26:12.2922323Z ##[endgroup]
+2026-12-10T14:26:12.4157372Z (node:2337) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:26:12.4158110Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:26:12.4180510Z ##[warning]No files were found with the provided path: outputs/qa-wolf-arrival/. No artifacts will be uploaded.
+2026-12-10T14:26:12.4409069Z Post job cleanup.
+2026-12-10T14:26:12.5063831Z [command]/usr/bin/git version
+2026-12-10T14:26:12.5100102Z git version 2.56.1
+2026-12-10T14:26:12.5126137Z Temporarily overriding HOME='/home/runner/work/_temp/5c816ffe-082d-45ac-8fdd-dc1559484b4c' before making global git config changes
+2026-12-10T14:26:12.5127404Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:26:12.5130359Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:26:12.5166314Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:26:12.5199324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:26:12.5537689Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:26:12.5602344Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:26:12.5902504Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:26:12.5950387Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:26:12.6418221Z Cleaning up orphan processes
+2026-12-10T14:26:12.6670274Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

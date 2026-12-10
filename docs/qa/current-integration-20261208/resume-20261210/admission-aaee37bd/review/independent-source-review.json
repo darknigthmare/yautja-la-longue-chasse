@@ -1,0 +1,554 @@
+{
+  "schema": "yautja.independent-source-review.v1",
+  "reviewedAtUtc": "2026-12-10T14:03:54.354543+00:00",
+  "reviewer": "revue_clinique",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_REVIEWED_SCOPE",
+  "workspace": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+  "repositoryMutationByReviewer": false,
+  "concurrentCommitObserved": {
+    "headAtReviewStart": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+    "headAtReceipt": "92a00ae0075cce4d58290bb84ca735c40ba1a118",
+    "note": "The integration agent committed during this read-only review. The receipt binds the consulted file bytes separately and records both trees; the reviewer changed no checkout file or Git state."
+  },
+  "testsExecutedDuringThisReview": [],
+  "treesConsulted": {
+    "publishedPrior": {
+      "commit": "d361649b4344638cc45a139bffd2611458d63174",
+      "tree": "f94a8a08008dd6d9481fbde2cb54c8edcbd76843"
+    },
+    "composedFiveSuites": {
+      "commit": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+      "tree": "8c6fe0f9ad4193c3be0699e942578c45cadde7f7"
+    },
+    "reserveFixed": {
+      "commit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+      "tree": "00b565f108fac624b63c49661aa265bc93296923"
+    },
+    "modularFixed": {
+      "commit": "16084af4470a79508b0f32b3acc2c19b28865965",
+      "tree": "c7039600793e3744e1074860a21df62f57404d15"
+    },
+    "audioV280Historical": {
+      "commit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+      "tree": "15225d7edb549e61b629f047ac1e2d59cd9a62f9"
+    },
+    "headAtReceipt": {
+      "commit": "92a00ae0075cce4d58290bb84ca735c40ba1a118",
+      "tree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e"
+    }
+  },
+  "reviewedFiles": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1136593,
+      "sha256": "f62810f4212dfefbdedd70017bb3fcf54bdc75bfc0dd9e5604515a5e6831dd2c",
+      "gitBlob": "89a29338103b5b1dcd9ee058c5050274b670b125",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 748060,
+      "sha256": "1f90d1253eb2fe73669da7adcc71edcd64ffadb98ce248bd00ae44a255638d25",
+      "gitBlob": "27f2c2516c41e864fbd89a5b34ac3549c6c3efd8",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 187213,
+      "sha256": "419abde6284c195b2a827e2952bc42d3f6b6d358e58fc355ee7a81b6feb9b08c",
+      "gitBlob": "bf7e381d422364a7c41a8d8536f2d11b21b4e9cf",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/sound.ts",
+      "bytes": 56967,
+      "sha256": "47feec2b66faa775703396ffb22994eb9761a8b24717303adaa6c56e20b8ceed",
+      "gitBlob": "f6f7cde0f28882fad1d5c509b4e05b648043c7e0",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/biomaskPresentationV1.ts",
+      "bytes": 23210,
+      "sha256": "06b42373ff2a4c1e51a82fa4b7358a0cff8d3bee85bc0395dcdc760505b93145",
+      "gitBlob": "84cc709f4aa587a31b9faa7a534f1c5f9f063c3b",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "bytes": 32600,
+      "sha256": "25851ef01ada833de312a3664634844448e1887f151dcae4697f620f1a212771",
+      "gitBlob": "4dcd783c45bf4b0f49cd70c6f0a86ac4edaf6a3c",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 81663,
+      "sha256": "dd9add30e530522f80784c2ce661d541c650cdb7b6ec50f3f622c5d8e9cbbcd1",
+      "gitBlob": "919794284cbb315e9991d2b52f90928ae2d55af0",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/MountedHunterPreview.tsx",
+      "bytes": 12784,
+      "sha256": "e8c75692609c8d865b3e726bafbab95df9f52ff8cb07d83450228ea3bceb3e48",
+      "gitBlob": "822995a915e40e005c2ad237f52beda92d3902ed",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/playerProstheticsVisualV1.ts",
+      "bytes": 9470,
+      "sha256": "13fa4468a96966347cfafab5fdaaf76f0864c8dcf724f1f47bc94c5acccc49fe",
+      "gitBlob": "94ee49e6ffbeff0abb3265300e512134feb79668",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "bytes": 30723,
+      "sha256": "7e7d641aa410c495b6b0e4ab561192d3e04d95c08a887fd39e62ffbf7671f6ec",
+      "gitBlob": "e822464366ccc469170b32c2836a68d41fb8ede3",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/systems/biomaskCampaignV2.ts",
+      "bytes": 36998,
+      "sha256": "328370a77a9e63aac71bfe9073e7d4e48a303a3230a0343fc11c056566f4ac0f",
+      "gitBlob": "822d786c653e4765ebeee8f736194a1370af9186",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/systems/enforcerPursuitV5.ts",
+      "bytes": 38959,
+      "sha256": "cf732b5aca5477c4700f450901fbad8135e6be72b912a1ce51691a5bf5a9f526",
+      "gitBlob": "d17e91253b810819eb5dfdfdbd070619d7199932",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "scripts/lib/runtime-audio-composition-20261210.mjs",
+      "bytes": 6878,
+      "sha256": "28b09f90b40f642ee2ca93e23529572f432114de31cef98794c50ea0ebe2fd07",
+      "gitBlob": "1f326e7cad427015f182d0d0fa61e32f2fdbad30",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "scripts/lib/runtime-audio-admission-20261208.mjs",
+      "bytes": 3933,
+      "sha256": "7cc23f43809f7e493759bc98d2f5bb872f414d490b582d4dbe25e86c1c95cba2",
+      "gitBlob": "a7726214642e653e099a8eb81b75061014134665",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "scripts/lib/runtime-audio-generation-20261208.mjs",
+      "bytes": 7268,
+      "sha256": "65dd7d97f871089b7b6d6bbb8501bc100b10b492b17141aea7c9584360bc39d1",
+      "gitBlob": "088788cc69532f93a84692ddc4a1d0f0d7b231a9",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "bytes": 12835,
+      "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+      "gitBlob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "scripts/lib/runtime-audio-sound-v281.mjs",
+      "bytes": 5506,
+      "sha256": "286734fe9de8de2366d6b9ea97f0ae16fb716e16acbc6985c53290f1013f02b5",
+      "gitBlob": "cd7a7f01c4f2b5b27e0140a1da72d07ce9b2e848",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "scripts/materialize-bible-runtime-20261203.mjs",
+      "bytes": 23938,
+      "sha256": "f33f8b0cf7f542b7131dbdffe52f08a987007aab5083ecab75c41960f63b5022",
+      "gitBlob": "699e4abf6971a3fe04985626a07394ef970dbc4d",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+      "bytes": 26269,
+      "sha256": "33f35b85dc21a391dfddd44bc9190d3385f164516ecf90f3d261188ac957c5ca",
+      "gitBlob": "a1e52714f9f913862592c2c178e6d022db649974",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "tests/clinical-inspection-regression.test.mjs",
+      "bytes": 9345,
+      "sha256": "3af25e65dfccd917ad9c7e034275232c2421a4950445ab3d4590a9ddd8a295bd",
+      "gitBlob": "bb3ae54fe2dcb06c26b30f76fa17cd2615b5c7ed",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "tests/clinical-biomask-enforcer-coexistence.test.mjs",
+      "bytes": 9566,
+      "sha256": "d3ec0e71b6823b248527af3050eb05ac1eec3a9c9b42423f975072a540d38360",
+      "gitBlob": "ac2713ed96dd15b189e43c85c7a5468136089b08",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "tests/player-prosthetics-return-v1.test.mjs",
+      "bytes": 15950,
+      "sha256": "ef9908409180bd691e3508e62ffb7ac0b18627337bc1d6423d2fa22983594ffc",
+      "gitBlob": "b6e32ceda7c25f98533eeaa541fa811546f8b526",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "tests/hunter-equipment-hunt-integration-v258.test.mjs",
+      "bytes": 23697,
+      "sha256": "a5e5b87a008451cd3ad693948b9891e5f3246d3e577b7bacda26accd0b278ae1",
+      "gitBlob": "45810ebd60e06d8dc0c7f0a79c978b79a19d0925",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "tests/game-client-ship-flow.test.mjs",
+      "bytes": 120248,
+      "sha256": "4103f2372558349b284ae8648c48a902fdcb27b21ef9992f6d6e2f972b721927",
+      "gitBlob": "619229da8899426ad42471da5b1f5c770f61ca68",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "tests/gauntlet-mission-resume-v142.test.mjs",
+      "bytes": 16994,
+      "sha256": "a69a94fd7397a510bb99c03a54c3bd823bf0fba0ec36ee98a45071f7fcdca726",
+      "gitBlob": "6563812902924591849dc4a5c51cc4cabdb4946a",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 262446,
+      "sha256": "c4128f4ab13a49d43da7614953bc9403cd35ce99f284e7b09944c5f3660fa456",
+      "gitBlob": "7f18069f2232d6bfc8b6adb0a0167ecc84b5609d",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "bytes": 217042,
+      "sha256": "ce4d2e9c0329266336eff5d8914b1fd62a3572c8f6dfd7f41cda85a732d10480",
+      "gitBlob": "9033c2f3217f221d1c603d0d7907d6fad28e8ac2",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/data/reserveEndgameArtV5.json",
+      "bytes": 2928,
+      "sha256": "a2da5613f7f7c4ddd7ed39fc34217b708465c2cb08a230327209d764d3390c79",
+      "gitBlob": "dec91db5278838a14b3d5326624fa162d749317f",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/data/reserveLiveCapturePosesV5.json",
+      "bytes": 7341,
+      "sha256": "23f219a2b8a3ec43ed88fdc79146180e736782795efd8374dba71c99aa7fd564",
+      "gitBlob": "244afa96429ab436de49f5962c7e6a9f15c06a1e",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "app/game/data/canopyGliderV260.json",
+      "bytes": 5488,
+      "sha256": "3d5b59023ab51d8bedacebd264afbd73854ccf6cb41f87c4f7ae528a05c19445",
+      "gitBlob": "8bb7994ccbd634865e97bc25f6c9020586eb5346",
+      "readFrom": "worktree"
+    },
+    {
+      "path": "docs/art/reserve-endgame-v5-provenance.json",
+      "bytes": 23188,
+      "sha256": "0a8ef3334cd0b164603fe7fa3a59d3240100bc9086ade20929cf5e318a7355d9",
+      "gitBlob": "064dc9ee47ecb3f56289d129cc164bd52c874703",
+      "readFrom": "HEAD Git object"
+    },
+    {
+      "path": "docs/art/reserve-live-capture-v5-provenance.json",
+      "bytes": 31926,
+      "sha256": "719a9a4e10139c4d95d9ea41f25c93fd5a13afdd4f1d2dcb972833a85b6b1d72",
+      "gitBlob": "626e5b85c27a6fad0feb4e727a4fc1ae620fac5c",
+      "readFrom": "HEAD Git object"
+    },
+    {
+      "path": "production/freeroam-continuation-v260/canopy/source-restoration.json",
+      "bytes": 11216,
+      "sha256": "dbeb5f97ff691b3e00e11603cbda8a16de28c68a761e5f83919833863717bdac",
+      "gitBlob": "5b663ef212ac2b0481bdbdbace8ee95e780c7fd9",
+      "readFrom": "HEAD Git object"
+    },
+    {
+      "path": ".github/workflows/hunt-closure-v112.yml",
+      "bytes": 27791,
+      "sha256": "b4d188ff9931019af3251dabf1f56fe8e97d47598a621591f1d12d1de038d3ed",
+      "gitBlob": "c35a14bc647813776174ee1780b1318b677291ca",
+      "readFrom": "worktree"
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17829,
+      "sha256": "91603e55b72e0de18dddd428539ac87d4ae5c359cfc103af67935d88137b5cb9",
+      "gitBlob": "510b0785d528358a6d877c73f75deb154194b88d",
+      "readFrom": "worktree"
+    },
+    {
+      "path": ".github/workflows/player-prosthetics-v1.yml",
+      "bytes": 22784,
+      "sha256": "bf478d72cc53fb6462d799fb3dd3e3e131ce386ca4fdcf36dbfb9bc7640a29df",
+      "gitBlob": "19aff74ca31a8b6ae7b93bcc9d67360e95722435",
+      "readFrom": "worktree"
+    }
+  ],
+  "reviewedFilesFingerprintSha256": "c42d07d8e61f291f201a32f0c78b1fb4e431fbf5ce66e07e6c4cd4a53e08777a",
+  "huntCanvasChange": {
+    "baseline": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+    "addedLines": [
+      "    frozenProstheticsVisualV1,"
+    ],
+    "removedLines": [],
+    "conclusion": "The effect now declares its existing frozen clinical input. The value is cloned once by useState and remains stable for this hunt; adding it does not subscribe the simulation to later external appearance changes."
+  },
+  "audio": {
+    "soundBytes": 56967,
+    "soundSha256": "47feec2b66faa775703396ffb22994eb9761a8b24717303adaa6c56e20b8ceed",
+    "soundGitBlob": "f6f7cde0f28882fad1d5c509b4e05b648043c7e0",
+    "unchangedFromPublishedD361": true,
+    "sourceCommitObjectBytes": 739,
+    "sourceCommitObjectSha256": "0c28d861b5d03166e4037b773e7529183318a150c581cb5f5967405aec712976",
+    "historicalFiles": [
+      {
+        "path": "scripts/lib/runtime-audio-admission-20261208.mjs",
+        "baseline": "d361649b4344638cc45a139bffd2611458d63174",
+        "sha256": "7cc23f43809f7e493759bc98d2f5bb872f414d490b582d4dbe25e86c1c95cba2",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/lib/runtime-audio-generation-20261208.mjs",
+        "baseline": "d361649b4344638cc45a139bffd2611458d63174",
+        "sha256": "65dd7d97f871089b7b6d6bbb8501bc100b10b492b17141aea7c9584360bc39d1",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+        "baseline": "d361649b4344638cc45a139bffd2611458d63174",
+        "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+        "unchanged": true
+      },
+      {
+        "path": "public/audio/manifest.json",
+        "baseline": "d361649b4344638cc45a139bffd2611458d63174",
+        "sha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+        "unchanged": true
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "baseline": "d361649b4344638cc45a139bffd2611458d63174",
+        "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+        "unchanged": true
+      },
+      {
+        "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+        "baseline": "d361649b4344638cc45a139bffd2611458d63174",
+        "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+        "unchanged": true
+      },
+      {
+        "path": "scripts/lib/runtime-audio-sound-v281.mjs",
+        "baseline": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+        "sha256": "286734fe9de8de2366d6b9ea97f0ae16fb716e16acbc6985c53290f1013f02b5",
+        "unchanged": true
+      }
+    ],
+    "proceduralCueIds": [
+      "mask-unlatch",
+      "mask-air-release",
+      "mask-seat",
+      "mask-connect",
+      "mask-boot",
+      "mask-handle",
+      "mask-ground",
+      "mask-damage",
+      "mask-failure"
+    ],
+    "sourceDispatchCountEach": 1,
+    "conclusion": "The new verifier revalidates the historical chain, then binds the already-published combined sound source. Historical producer, manifest, V280 component and recording receipts remain separate. The tests preserve exact historical receipt equality and reject stale/altered current source, fabricated provenance, altered historical source and missing/corrupted recordings. Nine procedural cues are not counted as recorded-manifest slots. GameAudio dispatch tests cover synthesis, suspended transport and absence of duplicate synthesis when a recording is available."
+  },
+  "publicInputs": {
+    "existingPinCount": 676,
+    "existingPinsPreservedExactly": true,
+    "newPinCount": 15,
+    "currentPinCount": 691,
+    "sourceSnapshotAndPriorProvenanceUnchanged": true,
+    "additionsOnlyToRuntimeAndR7ExtensionLists": true,
+    "assets": [
+      {
+        "path": "public/game/mobility/canopy-v260/deployed.png",
+        "bytes": 2022347,
+        "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+        "gitBlob": "4a3875a7b74a728cad05115442142655ba3080ea",
+        "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965",
+        "manifest": "app/game/data/canopyGliderV260.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/mobility/canopy-v260/folded.png",
+        "bytes": 1593050,
+        "sha256": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb",
+        "gitBlob": "1fd2f0c69038f0ebcadf34e19c76d145fa23034e",
+        "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965",
+        "manifest": "app/game/data/canopyGliderV260.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/mobility/canopy-v260/opening-half.png",
+        "bytes": 1869421,
+        "sha256": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db",
+        "gitBlob": "5b2d19d5f9e10919f269deaace25838ad0a43ea2",
+        "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965",
+        "manifest": "app/game/data/canopyGliderV260.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/mobility/canopy-v260/opening-quarter.png",
+        "bytes": 1629149,
+        "sha256": "4cb80a46ecfc7484671aa9e6e47b3238ef14e67452089a99b82d88a3f2a93acc",
+        "gitBlob": "866a313cee9833fd76f5dae792ac5fe2e8ebb6b3",
+        "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965",
+        "manifest": "app/game/data/canopyGliderV260.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/endgame/ash-salamander.png",
+        "bytes": 1491997,
+        "sha256": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5",
+        "gitBlob": "1f5d1f3de69ca12fb42cf291a4dfe659120b927d",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveEndgameArtV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/endgame/canopy-prowler.png",
+        "bytes": 1880257,
+        "sha256": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48",
+        "gitBlob": "6cf8e78810c6b85b29d895effbab49b2a69b92e9",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveEndgameArtV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/endgame/dune-burrower.png",
+        "bytes": 2026415,
+        "sha256": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb",
+        "gitBlob": "559978430b1c091f9de32f07c3a6bf6bc53f2bf7",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveEndgameArtV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/endgame/mire-hydra-young.png",
+        "bytes": 1700786,
+        "sha256": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58",
+        "gitBlob": "212d566ac7248e46dcd3ef1e0ff8e14d6c1662ad",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveEndgameArtV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/endgame/obsidian-sentry.png",
+        "bytes": 1662769,
+        "sha256": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c",
+        "gitBlob": "2b7ca79714cbd2263d01a11cee6d3396e931988b",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveEndgameArtV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/endgame/spore-bearer.png",
+        "bytes": 2456329,
+        "sha256": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de",
+        "gitBlob": "46704debecaf6f7e18d2c6ee2b536f99e79b2416",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveEndgameArtV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+        "bytes": 1483156,
+        "sha256": "5ab57078404b22bf6388c2c8ac4251af9b43fdc21870a8b6561e7b9296df7d59",
+        "gitBlob": "9aefc5694b5f5c7a4433d17a05db23deb8bd43f7",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveLiveCapturePosesV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+        "bytes": 1442401,
+        "sha256": "8edde9801ddf2d0007951234261511ea8fc19038715a8aa939929595859abda2",
+        "gitBlob": "5500892999a15b5a714788658a54c1700df96bd6",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveLiveCapturePosesV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+        "bytes": 1147003,
+        "sha256": "b688dde0f411d1b278560919bc40adb5f737d67ae9e263bd08e441f1ef2c0f82",
+        "gitBlob": "de565b6813d3607e26ae5be2d65fc52e8d7d0713",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveLiveCapturePosesV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+        "bytes": 1542288,
+        "sha256": "4f9b66a740d9686c8c7d7c671be6403d21d9e1fbc3b9fde7cc428472afaf78d8",
+        "gitBlob": "6911ac9dae7920dd4aeef3fa02acc19cc724e829",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveLiveCapturePosesV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      },
+      {
+        "path": "public/game/reserve-v5/poses/xeno-drone-live-capture.png",
+        "bytes": 1221724,
+        "sha256": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49",
+        "gitBlob": "9442a01d89af6672788f3e8f72a550030c175edd",
+        "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "manifest": "app/game/data/reserveLiveCapturePosesV5.json",
+        "matchesDeclaredPinAndComponentObject": true
+      }
+    ],
+    "artStatus": "Reserve endgame origin generated-original with human-review-pending; provenance generated-integrating. Capture poses generated-needs-human-review / generated-integrating with no canonical certification. Canopy generated-unvalidated and original-not-franchise-replica. No art approval is granted by this source review."
+  },
+  "clinicalPersistence": {
+    "sourcesUnchangedFromComposedBaseline": [
+      "app/game/GameClient.tsx",
+      "app/game/save.ts",
+      "app/game/homeworldTraversalAvatarV246.ts",
+      "app/game/HunterRigPreview.tsx",
+      "app/game/MountedHunterPreview.tsx",
+      "app/game/playerProstheticsVisualV1.ts",
+      "app/game/systems/playerProstheticsV1.ts",
+      "app/game/systems/biomaskCampaignV2.ts",
+      "app/game/systems/enforcerPursuitV5.ts"
+    ],
+    "conclusion": "The social writer type and serialized retry identity retain prostheticsV1, biomaskCampaignV2 and enforcerPursuitV5 together. The durable writer keeps owner, successor and balance checks. Import validation rejects foreign/invalid clinical or mask ledgers and inconsistent Enforcer/justice state. Hunt configuration keeps the departure clinical snapshot and validates original departure identity plus biomask appearance/lease before resume."
+  },
+  "inspectionAndRendering": {
+    "conclusion": "V260 anatomy review strips equipment on an appearance copy, explicitly retains prosthetic layers and removes missing-arm surfaces. Biomask inspection retains the selected physical mask and the clinical arm. maskWorn=false stays authoritative. DOM, traversal and mounted paths preserve clinical surfaces; ready Lasershot suppresses the replaced hand and failed readiness restores the actual clinical hand. All three mounted passes receive the clinical projection and absent-arm equipment is excluded.",
+    "supportingBehavioralSources": [
+      "tests/clinical-inspection-regression.test.mjs",
+      "tests/clinical-biomask-enforcer-coexistence.test.mjs",
+      "tests/player-prosthetics-visual-v1.test.mjs",
+      "tests/hunter-equipment-hunt-integration-v258.test.mjs"
+    ]
+  },
+  "priorEvidence": {
+    "shipFlowCoverage": "ci-old-d361/ship-harness-coverage.json",
+    "shipFlowNamedCasesPassed": 64,
+    "shipFlowWholeFilePassClaimed": false,
+    "gauntlet": "ci-old-d361/gauntlet-harness-corrected.tap",
+    "gauntletPassed": 7,
+    "clinicalTargeted": "clinical-targeted-after-harness.tap",
+    "clinicalCoexistence": "clinical-biomask-enforcer-coexistence.tap"
+  },
+  "findings": [],
+  "limits": [
+    "This is a read-only source and byte-pin review of the recorded scope, not an official runtime admission, browser playthrough, deployment receipt or whole-repository test run.",
+    "The audio helper and test source were reviewed; the 36 audio tests were not rerun by this review. Actual listening is outside this receipt.",
+    "No images were generated, modified or artistically certified.",
+    "The earlier documented leg/eye clinical projection gap remains outside this frozen arm-rendering fix; this review does not certify leg or ocular artwork.",
+    "All 64 ship-flow cases passed in separate named groups. Earlier whole-file local attempts ended with SIGKILL and remain failures of execution, not a monolithic PASS."
+  ]
+}

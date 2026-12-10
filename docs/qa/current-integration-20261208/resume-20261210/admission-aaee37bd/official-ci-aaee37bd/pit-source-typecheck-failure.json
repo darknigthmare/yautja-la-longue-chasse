@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "head": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "runId": 48563588957,
+  "jobId": 149212181795,
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48563588957/job/149212181795",
+  "step": "Typecheck the live game",
+  "command": "npm run typecheck / tsc --noEmit",
+  "exitCode": 2,
+  "diagnosticCount": 1,
+  "diagnostics": [
+    "2026-12-10T14:25:26.0556624Z ##[error]tests/browser/isles-vision-render-v272.fixture.ts(36,21): error TS7053: Element implicitly has an 'any' type because expression of type 'VisionRenderMode' can't be used to index type 'Record<\"normal\" | \"thermal\" | \"electro\" | \"predtech\", [string, string]>'."
+  ],
+  "log": "pit-source-job-149212181795.log",
+  "logBytes": 63400,
+  "logSha256": "eda1a1dd63d90d6a6e9ae86497ecdb497b509d2e2450a80307f5ae7b95b4b132",
+  "sourceMutationPerformed": false,
+  "fixtureGitBlob": "f5985145c4818ed4967a38580ebf3ac20e260509",
+  "fixtureSameInCommits": [
+    "d361649b4344638cc45a139bffd2611458d63174",
+    "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+    "92a00ae0075cce4d58290bb84ca735c40ba1a118"
+  ],
+  "proposedScope": [
+    "tests/browser/isles-vision-render-v272.fixture.ts"
+  ],
+  "proposal": "Use VisionRenderMode for the fixture painter palette and render helper, add explicit native-red source test colours and exercise native-red in the existing actual WebGL pixel-preservation loop; leave four selectable electronic VisionMode values unchanged.",
+  "frameContractComparison": {
+    "d361649b4344638cc45a139bffd2611458d63174": {
+      "visionField": "visionMode?: VisionMode;",
+      "interfaceSha256": "61706e6a327a66042edc1cd0deeaff470e0076d9a78503665487952159cf00a1"
+    },
+    "338ffbe9115c41ee667c5ebb62f08b7e0ca78757": {
+      "visionField": "visionMode?: VisionRenderMode;",
+      "interfaceSha256": "a458a5f517481f540cb0e2401b5dfa2b9e009a00183df085a0eafcc7101bc2ac"
+    },
+    "92a00ae0075cce4d58290bb84ca735c40ba1a118": {
+      "visionField": "visionMode?: VisionRenderMode;",
+      "interfaceSha256": "a458a5f517481f540cb0e2401b5dfa2b9e009a00183df085a0eafcc7101bc2ac"
+    }
+  },
+  "v136SparseIncludesFixture": true,
+  "v136Pattern": "/tests/",
+  "attributionCorrection": "The first diagnosis inferred a pre-existing d361 problem from the unchanged fixture and VisionRenderMode alias. That inference was incorrect: ModularHunterCanvasFrame.visionMode was VisionMode at d361 and was broadened to VisionRenderMode by source head #319. V136 includes the fixture at both heads."
+}

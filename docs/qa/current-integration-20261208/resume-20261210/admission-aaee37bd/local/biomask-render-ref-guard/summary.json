@@ -1,0 +1,119 @@
+{
+  "status": "SOURCE_FIX_READY_LOCAL_HOST_PASS_LINT_AND_SAVE_RESOURCE_LIMITED",
+  "recordedAt": "2026-12-10T14:43:32.462837+00:00",
+  "baseCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "baseTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "qualificationScope": "Working source based on published AAEE plus the explicitly hashed biomask edit; this is not a successful lint of unmodified AAEE or a qualified new published commit.",
+  "sources": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "headBlob": "27f2c2516c41e864fbd89a5b34ac3549c6c3efd8",
+      "workingBlob": "b381bc8fb4fa67efcf2037e2f4b206305050e0c4",
+      "sha256": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+      "bytes": 749193
+    },
+    {
+      "path": "tests/biomask-campaign-host-v2.test.mjs",
+      "headBlob": "db1d787bb886581e91aecde415896c7116219686",
+      "workingBlob": "f330b699b0b0cd29f0493fd50574e801ae4410f6",
+      "sha256": "e1a03be9dc1188d86828228b9c629f46aa38d7a043a2a07b2ce81fdf746444e7",
+      "bytes": 31188
+    }
+  ],
+  "sourcePatch": {
+    "path": "source.patch",
+    "bytes": 19848,
+    "sha256": "9a3036bb89da2a76ab8ccd1ff1ba424cdb240e8b48a01e1045260f7f22a36047"
+  },
+  "changes": [
+    "Display context derives only from React save/state and an observation strictly bound to the displayed owner; absent/foreign ship observation remains remote.",
+    "Event context no longer accepts a display switch and freshly reads live save, observer and session/hunt refs at each command.",
+    "No transaction guards, campaign writer, rescue gate, debit, retry reconciliation or rule configuration were relaxed.",
+    "Host tests extract actual production display expressions, callbacks and appearance helper; use real ship position/access, reducer, writer and readback."
+  ],
+  "validation": [
+    {
+      "check": "Campaign reducer",
+      "result": "PASS",
+      "tests": 25,
+      "evidence": "targeted-tests-01.log",
+      "note": "The overall first attempt failed because the separate host/save file processes stopped before subtests; its reducer cases passed."
+    },
+    {
+      "check": "Actual campaign host including 21 new display/transaction cases",
+      "result": "PASS",
+      "tests": 33,
+      "evidence": "targeted-host-03.json",
+      "seconds": 8.867,
+      "heapMiB": 384
+    },
+    {
+      "check": "GameClient full source real hook rules, including refs",
+      "result": "UNCONFIRMED_SIGKILL",
+      "processExitCode": -9,
+      "seconds": 6.971,
+      "evidence": "hooks-lint-01.json",
+      "heapMiB": 512,
+      "diagnosticsProduced": false
+    },
+    {
+      "check": "Separate existing campaign save test file",
+      "result": "UNCONFIRMED_SIGKILL",
+      "evidence": "targeted-tests-02-heap384.log",
+      "subtestsExecuted": 0,
+      "note": "No restart after explicit SIGKILL."
+    }
+  ],
+  "earlierFailuresRetained": [
+    {
+      "evidence": "targeted-tests-01.json",
+      "note": "Spec reporter recorded two file-level stops without signal diagnostics, reducer 25/25 passed."
+    },
+    {
+      "evidence": "targeted-tests-02-heap384.json",
+      "note": "Host 31/33, with two newly written event-count assertions incorrectly omitting the actual writer recovery copy; save file SIGKILL. Final tests now assert exact primary/backup key sequence; debit, revision and persistence checks are unchanged."
+    }
+  ],
+  "runtime": {
+    "node": "v24.22.3",
+    "packages": {
+      "eslint": "9.39.4",
+      "eslint-plugin-react-hooks": "7.1.1",
+      "@typescript-eslint/parser": "8.59.3",
+      "typescript": "5.9.3"
+    },
+    "officialNodeDifference": "Official prior workflow uses Node 22; local checks used Node 24."
+  },
+  "limits": [
+    "No full Next build, TypeScript build or repository-wide lint was run.",
+    "The three-rule full-source lint did not finish and cannot be reported as passing; official CI must decide this gate.",
+    "The separate pre-existing save test did not run its subtests locally; host tests nevertheless execute the actual campaign writer/readback/reconciliation.",
+    "The host fixture supplies React publication slots and unrelated activity gates as its pre-existing design does; physical workshop access and transaction implementations are not replaced.",
+    "No commit, push, inventory rewrite, admission update or new runtime candidate was performed by this agent."
+  ],
+  "protectedFilesObserved": [
+    {
+      "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+      "bytes": 630955,
+      "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+      "matchesRecordedPreFixSha256": true,
+      "workingTreeMatchesHead": true
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "bytes": 1296281,
+      "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+      "matchesRecordedPreFixSha256": true,
+      "workingTreeMatchesHead": true
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "bytes": 1500,
+      "sha256": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799",
+      "matchesRecordedPreFixSha256": true,
+      "workingTreeMatchesHead": true
+    }
+  ],
+  "workingStatusAtReceipt": "M app/game/GameClient.tsx\n M scripts/qa-hunt-lifecycle-browser-v112.mjs\n M tests/biomask-campaign-host-v2.test.mjs\n M tests/browser/hunt-lifecycle-v112.fixture.jsx\n M tests/browser/isles-vision-render-v272.fixture.ts\n M tests/conservation-persistence-ui-v112.test.mjs\n M tests/hunt-exploration-save-runtime.test.mjs\n M tests/hunt-jump-assist-runtime.test.mjs\n?? docs/qa/current-integration-20261208/history/pre-aaee37bd/\n?? docs/qa/current-integration-20261208/resume-20261210/admission-aaee37bd/",
+  "otherChangesOwner": "Other listed source changes and documentation are managed by root/etat_github, not attributed to this biomask patch."
+}

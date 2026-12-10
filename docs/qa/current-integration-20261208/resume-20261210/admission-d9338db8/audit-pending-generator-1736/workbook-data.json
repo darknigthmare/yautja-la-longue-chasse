@@ -1,0 +1,297 @@
+{
+  "finalized": true,
+  "evidenceApproved": true,
+  "sourceCommit": "d9338db893c5ac937aed83f5053fc651f95e2572",
+  "observationLabel": "10 décembre 2026, 17 h 36 Paris. Source d933 publiée ; génération finale en file GitHub. Qualification générale, admission finale et fusion encore attendues.",
+  "summaryRows": [
+    {
+      "label": "Source publiée",
+      "value": "Source d9338db8 publiée",
+      "detail": "Huit PR composées, puis trois lots de corrections. Six fichiers dans le dernier lot ; 106 contrôles ciblés passent sur leurs mêmes octets.",
+      "status": "PR 321 en consolidation",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d9338db893c5ac937aed83f5053fc651f95e2572"
+    },
+    {
+      "label": "Audio vérifié",
+      "value": "Transition composée conservée",
+      "detail": "81 déclarations et 41 enregistrements reproduits ; neuf effets biomask procéduraux suivis séparément.",
+      "status": "Matérialisation complète réussie",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/scripts/lib/runtime-audio-composition-20261210.mjs"
+    },
+    {
+      "label": "Génération officielle",
+      "value": "20bd revue ; d933 en file",
+      "detail": "Le candidat intermédiaire 20bd a réussi sa génération et deux revues. Le job final d933 attend un exécuteur et n’a encore exécuté aucune étape.",
+      "status": "Admission finale en attente",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48589656671"
+    },
+    {
+      "label": "Clinique composée",
+      "value": "Bras et registres cohérents",
+      "detail": "66 tests médicaux passent pendant la composition. Bras intact, absent et reconstruit vérifiés dans Chromium ; jambes et yeux incomplets.",
+      "status": "Limites graphiques explicites",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/docs/qa/current-integration-20261210/resume-github-4"
+    },
+    {
+      "label": "Fusion et déploiement",
+      "value": "Qualification globale attendue",
+      "detail": "La source corrigée est publiée sur la branche de qualification. La PR 321 reste en brouillon sur AAEE, avant la publication de la future admission.",
+      "status": "Fusion et déploiement non confirmés",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321"
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "title": "Inventaire et fidélité des assets",
+      "state": "Le candidat officiel intermédiaire contient 7 018 fichiers, 691 pins runtime et 21 assets matérialisés. Deux revues des octets concordent. Les 34 contrôles du catalogue actuel passent ; la fidélité artistique garde son statut explicite.",
+      "next": "Terminer la génération puis l’admission du candidat d933. Revoir les biomasks sans équipement. Lors de la suite #318, raccorder au CSV la 408e entrée City avec sa provenance actuelle.",
+      "acceptance": "Inventaire exact et garde intact. Références, réglages et état artistique cohérents entre jeu, Dev et suivi.",
+      "sourceLabel": "PR 321",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321",
+      "status": "Candidat intermédiaire revu ; final en file"
+    },
+    {
+      "rank": 2,
+      "title": "Animation modulaire",
+      "state": "Les inspections préservent les vrais membres absents ou reconstruits. Tests de couches : 64 compositions. Chromium : 3/3 cas sur une anatomie et une pose, avec 21 assets exacts.",
+      "next": "Suivre le parcours V260 avec Lasershot, monture et changement de vue ; étendre ensuite la comparaison visuelle aux autres gabarits et membres.",
+      "acceptance": "Aucun doublon biologique, prothèse omise, masque réapparu ou prise flottante après changement de vue.",
+      "sourceLabel": "PR 318",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/tests/clinical-inspection-regression.test.mjs",
+      "status": "Comportement vérifié ; trois rendus natifs réussis"
+    },
+    {
+      "rank": 3,
+      "title": "Blessures et reconstruction",
+      "state": "Bras, propriétaires et coût atomique vérifiés. Jambes et yeux restent sans projection clinique ; les six suites de PR relues ne l’ajoutent pas. Six sources de jambe ref12 existent dans Git, sans preuve de raccord au joueur.",
+      "next": "Raccorder cuisse, tibia et pied aux rendus et aux bottes/genoux. Définir la représentation du relais oculaire et vérifier la reprise de ces dossiers.",
+      "acceptance": "Le membre biologique ne réapparaît pas. Soins essentiels gratuits, pose élective consentie et un seul débit. Adaptations de clan identifiées.",
+      "sourceLabel": "Projection actuelle",
+      "status": "À poursuivre",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d9338db893c5ac937aed83f5053fc651f95e2572/app/game/playerProstheticsVisualV1.ts"
+    },
+    {
+      "rank": 4,
+      "title": "Grottes et continuité Amengi",
+      "state": "Le dernier suivi des campagnes et de leurs parcours est conservé. Cette reprise ne requalifie pas les routes Amengi ni INT-01.",
+      "next": "Comparer les parcours natifs à leurs reçus, puis jouer les seuils, le dépôt et le retour avec le même chasseur et les mêmes individus.",
+      "acceptance": "Individus, blessures, objets et règlement conservés à chaque seuil. Mémoire ancestrale isolée de la campagne présente.",
+      "sourceLabel": "Intégration Amengi",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/c8345f74a01ef491f1145fd20d71f72c0cf04766/docs/campagne/amengi/INTEGRATION_NATIVE_V2.md",
+      "status": "À poursuivre"
+    },
+    {
+      "rank": 5,
+      "title": "Captures, Réserve et abordage",
+      "state": "Sur AAEE, les 563 régressions métier Réserve et huit recettes navigateur passent. Réserve V5 conserve le dossier clinique et distingue vol, sol, milieu aquatique et lave.",
+      "next": "Intégrer séparément les nouvelles évolutions V6 apparues depuis cette composition. Suivre ensuite le captif identifié de l’abordage au clan.",
+      "acceptance": "Aucun débit ni caisson consommé sur départ refusé. Retour sans duplication de captif, d’objet ou de reçu.",
+      "sourceLabel": "PR 314",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
+      "status": "Étapes Réserve vertes ; job global encore rouge sur AAEE"
+    },
+    {
+      "rank": 6,
+      "title": "Compagnons et chronologie",
+      "state": "Le bras reconstruit, le biomask usé et Enforcer sont conservés dans les tests de coexistence. Les 31 cas de quatre harnais de vie passent sur le même arbre que 20bd.",
+      "next": "Prolonger cette continuité jusqu’au retour des compagnons et au saut temporel, avec leurs témoins et héritiers.",
+      "acceptance": "Les trois registres restent intacts après mutation et reprise. Identité des compagnons, témoin et héritier distincts.",
+      "sourceLabel": "PR 315",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/tests/clinical-biomask-enforcer-coexistence.test.mjs",
+      "status": "Continuité vérifiée sur les cas exercés"
+    },
+    {
+      "rank": 7,
+      "title": "IA et mémoire des alarmes",
+      "state": "PHG V281 réconcilie les dispositifs et l’occlusion. Les 21 contrôles natifs multiclient Isles passent sur 20bd/acf2, sans erreur, crash, source audio restante ni modification de campagne.",
+      "next": "Reprendre le réseau d’alertes persistant et qualifier séparément les ajouts PHG V284 apparus après cette composition.",
+      "acceptance": "Pas de pulse fantôme ni de connaissance créée sans perception. Les messages déjà reçus restent conservés.",
+      "sourceLabel": "PR 312",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312",
+      "status": "Multiclient natif : 21/21"
+    },
+    {
+      "rank": 8,
+      "title": "Armes, économie et ateliers",
+      "state": "La clôture legacy ne crée aucun masque. Elle reconnaît uniquement le règlement attendu après panne et vérifie les vrais reçus avant nettoyage. Les contrats actuels conservent leur reprise et le dernier état biomask confirmé.",
+      "next": "Suivre la qualification navigateur complète puis jouer usure, perte réelle, retour, réparation et nouvelle sortie avec le même objet.",
+      "acceptance": "Un seul paiement et règlement. Pas de masque intact régénéré, de propriétaire échangé ou de soin du porteur implicite.",
+      "sourceLabel": "Correctif de clôture",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d9338db893c5ac937aed83f5053fc651f95e2572",
+      "status": "65 cas de reprise, 33 hôte et 8 navire verts"
+    },
+    {
+      "rank": 9,
+      "title": "Temple, rites et justice",
+      "state": "Le Temple et la justice gardent les états de leurs audits précédents. Aucun nouveau parcours global du Temple n’est exécuté dans cette reprise.",
+      "next": "Revoir la mission partielle à partir de ses derniers reçus et jouer les audiences avec absence de preuve, contrainte puis acte établi.",
+      "acceptance": "Rite fondé sur les actes et témoins recevables. Pas de condamnation sans preuve ni de règlement dupliqué.",
+      "sourceLabel": "Interception V5",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2/docs/gameplay/enforcer-pursuit-v5-20261210.md",
+      "status": "À poursuivre"
+    },
+    {
+      "rank": 10,
+      "title": "The PIT et retour au clan",
+      "state": "Le suivi de carrière et de retour au clan est conservé. La composition des huit PR ne constitue pas une qualification du roster et des campagnes The PIT.",
+      "next": "Qualifier un rang avec clips, pièges, défaite non létale, victoire, rechargement et retour au clan.",
+      "acceptance": "Même avatar et même continuité. Gain unique et aucun décès de campagne créé par une défaite non létale.",
+      "sourceLabel": "Carrière The PIT",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/c8345f74a01ef491f1145fd20d71f72c0cf04766/app/game/systems/pitCampaignCareer.ts",
+      "status": "À poursuivre"
+    }
+  ],
+  "evidenceRows": [
+    {
+      "area": "Publication",
+      "source": "d9338db893c5ac937aed83f5053fc651f95e2572",
+      "result": "Trois lots correctifs après AAEE ; arbres API comparés aux arbres locaux. Six fichiers dans le dernier lot, 106 contrôles ciblés verts.",
+      "limit": "Six PR sources ont avancé de 14 commits encore nouveaux. Leur intégration n’est pas déclarée achevée ; PR 322 hors lot.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d9338db893c5ac937aed83f5053fc651f95e2572"
+    },
+    {
+      "area": "Audio : échec initial",
+      "source": "d361 ; job 149175292766",
+      "result": "Le job officiel Node 22 a confirmé le même désalignement sonore que la reproduction locale.",
+      "limit": "Aucun candidat officiel produit par cette ancienne tête.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48553172861/job/149175292766"
+    },
+    {
+      "area": "Audio : correction",
+      "source": "Source composée publiée + chaîne historique",
+      "result": "36 tests ciblés passent. Matérialisation Bible entière réussie sur aaee37bd.",
+      "limit": "Les neuf effets procéduraux restent distincts des 41 enregistrements ; pas de certification d’écoute.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/docs/qa/current-integration-20261210/resume-github-4"
+    },
+    {
+      "area": "Clinique composée",
+      "source": "Sept fichiers du workflow médical",
+      "result": "66 tests passent. Inspection, retour et coexistence clinique/biomask/Enforcer couverts.",
+      "limit": "Preuves comportementales et SSR. Les jambes et yeux ne sont pas déclarés graphiquement terminés.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/docs/qa/current-integration-20261210/resume-github-4"
+    },
+    {
+      "area": "Rendu natif des bras",
+      "source": "aaee37bd ; Chromium 158.0.8127.0",
+      "result": "3/3 cas passent, 21 assets exacts, aucune erreur navigateur. Absence réelle et trois images de prothèse peintes une fois chacune.",
+      "limit": "Une anatomie, bras droit et pose fixe. Fixtures médicales déclarées ; aucun parcours clinique complet ni avis artistique.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/scripts/qa-biomask-factory-native-v1.mjs"
+    },
+    {
+      "area": "Retour au vaisseau",
+      "source": "64 noms distincts ; 16 groupes exécutés",
+      "result": "64/64 cas verts par groupes, aucun cas omis. Les deux nouvelles écritures biomask ont leur bail et leur séquence vérifiés.",
+      "limit": "L’exécution monolithique locale a reçu SIGKILL ; elle reste consignée comme interrompue.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/docs/qa/current-integration-20261210/resume-github-4"
+    },
+    {
+      "area": "Prélèvements par anatomie",
+      "source": "Chantier de dépeçage existant + catalogue V282",
+      "result": "10 tests passent. Les cinq parties sont épuisables ; dent puis mâchoire partielle ne dupliquent pas la dent.",
+      "limit": "Vrais types de proie dans la fixture. Aucune nouvelle image ni validation de fluidité.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/tests/hunt-skinning-worksite-20261109.test.mjs"
+    },
+    {
+      "area": "Reproduction locale",
+      "source": "aaee37bd ; Node 24.22.3",
+      "result": "Huit étapes réussies : 16 + 96 tests, catalogue, génération, reproduction et contrôle de 6 561 sources.",
+      "limit": "Un manifeste absent du sparse local a été repris depuis Git. Les 6 561 sources ont aussi été rehachées indépendamment.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/.github/workflows/assets-raccords-20261120.yml"
+    },
+    {
+      "area": "Candidat runtime",
+      "source": "20bd8ceb ; 7 018 fichiers ; 2 800 274 611 octets",
+      "result": "Artefact officiel 16421052239, run 48578038034 : ZIP, 13 fichiers, empreinte de 6 561 sources et références concordent dans deux revues.",
+      "limit": "Intermédiaire ; reçu brut NOT_ADMITTED conservé. La branche de génération ne lance pas la qualification globale.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48578038034"
+    },
+    {
+      "area": "Pigments",
+      "source": "Rapport régénéré sur les 13 entrées réelles",
+      "result": "923 palettes conservées, 3 869 échantillons, 25 531 pigments distincts. Trois lignes de palette actualisées.",
+      "limit": "Aucune couleur créée. Ancien rapport archivé ; ce comptage ne certifie pas les couleurs de la franchise.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb/docs/qa/current-integration-20261210/resume-github-4/color-coverage-regeneration.json"
+    },
+    {
+      "area": "TypeScript et CI",
+      "source": "CI AAEE achevée ; source corrigée d933",
+      "result": "83 anciens checks terminés : 36 succès, 45 échecs, 1 annulé, 1 ignoré. Corrections de typage, refs, harnais, oracle, catalogue et inventaire préparées.",
+      "limit": "Les succès locaux ne remplacent pas TypeScript, build et navigateur sur la tête à admettre. La génération finale est en file.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48589656671"
+    },
+    {
+      "area": "Catalogue actuel",
+      "source": "Arbre acf2 = 20bd ; Node 24.22.3",
+      "result": "34/34 contrôles passent après matérialisation exacte des 274 images requises. Anciennes lignes conservées ; une référence City ajoutée.",
+      "limit": "L’essai initial arrêté sur deux PNG manquants reste documenté. Aucun statut generated-unvalidated promu.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/20bd8cebbc0c8b2823a7043b3dec9bdb0b712eff"
+    },
+    {
+      "area": "The Isles natif",
+      "source": "Arbre acf2 = 20bd ; Chromium 158.0.8127.0",
+      "result": "21/21 contrôles, 122 assets et 29 sons servis sans erreur ; cycle physique du masque terminé avant le flash manuel ; nettoyage des ressources réussi.",
+      "limit": "Premier essai sans JSON dynamique arrêté avant navigateur. Aucun label de fidélité artistique attribué.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/20bd8cebbc0c8b2823a7043b3dec9bdb0b712eff/scripts/qa-isles-multiclient-v272.mjs"
+    },
+    {
+      "area": "Réserve officielle",
+      "source": "AAEE ; résultats de sous-étapes",
+      "result": "563/563 régressions métier et huit recettes navigateur réussies ; capacité et contrats contrôlés.",
+      "limit": "Le job reste rouge sur les harnais partagés et le lint ; les étapes vertes ne sont pas déclarées qualification globale. Captures non relues ici.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48563589298/job/149212188436"
+    },
+    {
+      "area": "Harnais de vie",
+      "source": "Arbre acf2 = 20bd ; quatre fichiers",
+      "result": "31/31 cas, zéro skip, sources inchangées avant et après. Fonctions réellement importées au lieu de références absentes.",
+      "limit": "Une preuve comportementale ciblée ; les autres parcours conservent leurs propres sources et reçus.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/20bd8cebbc0c8b2823a7043b3dec9bdb0b712eff"
+    },
+    {
+      "area": "Oracle dépeçage",
+      "source": "d933 ; mêmes octets que le probe relu",
+      "result": "Le JSON original est décodé dans le contexte VM du validateur. Neuf contrôles ciblés confirment identité et refus des corruptions.",
+      "limit": "Ce contrôle ne remplace pas l’exécution du navigateur complet ni celle du reducer. Il ne répare et ne simplifie aucun registre biomask.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d9338db893c5ac937aed83f5053fc651f95e2572/scripts/qa-skinning-canopy-durable-browser-20261109.mjs"
+    },
+    {
+      "area": "Reprise après panne",
+      "source": "Six fichiers figés, local e239 = API d933",
+      "result": "65/65 harnais complets, 33/33 hôte et 8/8 cas navire sélectionnés ; zéro skip. Anciennes assertions conservées, pertes réglées une seule fois.",
+      "limit": "Les essais 51/54, 57/59 et 62/65 restent archivés comme échecs. Les 8 cas navire ne requalifient pas les 64 cas du fichier entier.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d9338db893c5ac937aed83f5053fc651f95e2572"
+    }
+  ],
+  "historyRows": [
+    {
+      "label": "Six feuilles d’origine",
+      "source": "Audit du 9 décembre 2026",
+      "result": "Conservation des contenus, formules, valeurs calculées et liens.",
+      "limit": "Les résultats anciens conservent leurs références et leur date.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/421688b0a9f614d7d25589a84ac86c98ffd0bbea/docs/audit-global-20261209/REPRISE_ENVOIS_GITHUB_2_20261209.md"
+    }
+  ],
+  "pendingPublication": false,
+  "sourceTree": "528186b7be06cf7076cc1c0b577510f015916e4c",
+  "officialGenerationPending": true,
+  "auditBoundary": "PUBLISHED_SOURCE_WITH_OFFICIAL_GENERATION_PENDING",
+  "sourceReviewReferences": [
+    {
+      "path": "ci-fixes-third-batch/publication-receipt.json",
+      "sha256": "fbdddad2c6dad94b65b63cbffe59d8de0213ca1620a8b3b71b4bf5ce073b73df"
+    },
+    {
+      "path": "third-lot-qualification-index.json",
+      "sha256": "e03b42d8884a51836b392c0bea1d275de114bed011567d57598808970e8849d6"
+    },
+    {
+      "path": "independent-third-source-review-20261210.json",
+      "sha256": "35a00cb81bd7cb4675a93527aeb961306c2c5550082e5ce8ae1a3f034065d7a1"
+    },
+    {
+      "path": "independent-third-source-review-20261210-addendum.json",
+      "sha256": "62716db9aa66a2de3f69e36f9893b00457ca3557bbeb8a9bff70ac81d5a9ae80"
+    }
+  ]
+}

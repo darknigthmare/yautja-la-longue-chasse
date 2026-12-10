@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-10T14:43:28.497791+00:00",
+  "durationSeconds": 5.78,
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/gauntlet-mission-v141.test.mjs",
+    "tests/hunt-exploration-save-runtime.test.mjs",
+    "tests/hunt-jump-assist-runtime.test.mjs"
+  ],
+  "nodeVersion": "v24.22.3",
+  "exitCode": 1,
+  "sourcesBefore": {
+    "app/game/HuntCanvas.tsx": "f62810f4212dfefbdedd70017bb3fcf54bdc75bfc0dd9e5604515a5e6831dd2c",
+    "tests/gauntlet-mission-v141.test.mjs": "b9c08ac574d3792095b66665447bafe160f68b4002faa261b5e6982b10615f76",
+    "tests/hunt-exploration-save-runtime.test.mjs": "37c0c1d8696397c71ccb9c01946e5dbf108fc66c9f73ba76c2787880f176fbf0",
+    "tests/hunt-jump-assist-runtime.test.mjs": "019b8a1a127f496c4e46205a63a0a07cf841162fbf9cf859c200a947efa19660"
+  },
+  "sourcesAfter": {
+    "app/game/HuntCanvas.tsx": "f62810f4212dfefbdedd70017bb3fcf54bdc75bfc0dd9e5604515a5e6831dd2c",
+    "tests/gauntlet-mission-v141.test.mjs": "b9c08ac574d3792095b66665447bafe160f68b4002faa261b5e6982b10615f76",
+    "tests/hunt-exploration-save-runtime.test.mjs": "37c0c1d8696397c71ccb9c01946e5dbf108fc66c9f73ba76c2787880f176fbf0",
+    "tests/hunt-jump-assist-runtime.test.mjs": "019b8a1a127f496c4e46205a63a0a07cf841162fbf9cf859c200a947efa19660"
+  },
+  "sourcesUnchangedDuringRun": true,
+  "log": "boarding-corrected.tap",
+  "logBytes": 2338,
+  "logSha256": "946d5d8ec24d7ec179e0b3719c55e3747a6bc83ad6f818dd306024ec0f3c9156",
+  "scope": "Existing official 30-case gauntlet, exploration and jump-assist group, executed locally after two harness binding corrections. No full-game or GitHub CI qualification claimed."
+}

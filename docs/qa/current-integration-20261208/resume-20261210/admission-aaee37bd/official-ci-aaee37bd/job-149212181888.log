@@ -1,0 +1,442 @@
+﻿2026-12-10T14:23:51.8545494Z Current runner version: '2.338.2'
+2026-12-10T14:23:51.8567988Z ##[group]Runner Image Provisioner
+2026-12-10T14:23:51.8568745Z Hosted Compute Agent
+2026-12-10T14:23:51.8569409Z Version: 20261207.648
+2026-12-10T14:23:51.8570268Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-10T14:23:51.8571064Z Build Date: 2026-12-07T12:11:09Z
+2026-12-10T14:23:51.8571796Z Worker ID: {c7468436-f76d-43f8-9a27-146e48b87155}
+2026-12-10T14:23:51.8572504Z Region: us-east-1
+2026-12-10T14:23:51.8573033Z Cloud: AWS
+2026-12-10T14:23:51.8573529Z ##[endgroup]
+2026-12-10T14:23:51.8575101Z ##[group]Operating System
+2026-12-10T14:23:51.8575745Z Ubuntu
+2026-12-10T14:23:51.8576301Z 26.04.1
+2026-12-10T14:23:51.8576786Z LTS
+2026-12-10T14:23:51.8577290Z ##[endgroup]
+2026-12-10T14:23:51.8577832Z ##[group]Runner Image
+2026-12-10T14:23:51.8578477Z Image: ubuntu-26.04
+2026-12-10T14:23:51.8579036Z Version: 20261207.23.1
+2026-12-10T14:23:51.8580507Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261207.23/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T14:23:51.8582041Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261207.23
+2026-12-10T14:23:51.8583140Z ##[endgroup]
+2026-12-10T14:23:51.8584231Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:23:51.8586415Z Contents: read
+2026-12-10T14:23:51.8586973Z Metadata: read
+2026-12-10T14:23:51.8587552Z ##[endgroup]
+2026-12-10T14:23:51.8589659Z Secret source: Actions
+2026-12-10T14:23:51.8590903Z Cache mode: write
+2026-12-10T14:23:51.8591601Z Prepare workflow directory
+2026-12-10T14:23:51.8978570Z Prepare all required actions
+2026-12-10T14:23:51.9038926Z Getting action download info
+2026-12-10T14:23:52.1829677Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T14:23:52.9517853Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T14:23:53.1337282Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T14:23:53.4820558Z Complete job name: Full repository typecheck and production frontend build
+2026-12-10T14:23:53.5715790Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T14:23:53.5717181Z with:
+2026-12-10T14:23:53.5717952Z   persist-credentials: false
+2026-12-10T14:23:53.5718817Z   filter: blob:none
+2026-12-10T14:23:53.5719638Z   sparse-checkout-cone-mode: false
+2026-12-10T14:23:53.5735865Z   sparse-checkout: /package.json
+/package-lock.json
+/app/
+/content/the-pit/les-masques-brises/
+/scripts/
+/tests/
+/types/
+/desktop/
+/db/
+/drizzle/
+/worker/
+/drizzle.config.ts
+/next-env.d.ts
+/next.config.ts
+/tsconfig.json
+/proxy.ts
+/vite.config.ts
+/postcss.config.mjs
+/eslint.config.mjs
+/.openai/hosting.json
+/build/sites-vite-plugin.ts
+/public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+/public/game/assets/v17/enemy-trophies/manifest.json
+/public/game/assets/v16/franchise-trophies/manifest.json
+/public/game/assets/v14/hunter-kit/manifest.json
+/public/game/assets/v15/trophies/manifest.json
+/public/game/assets/v28/sprite-review/manifest.json
+/public/game/clan-ship/props/manifest.json
+/public/game/companions/actors-v1/manifest.json
+/public/game/assets/v134/gauntlets/jungle-hunter/
+/public/game/assets/v135/gauntlets/
+/public/game/assets/v136/gauntlets/
+/public/game/assets/v139/rig-gauntlets/
+/public/game/assets/v3/actors/yautja/hunter/
+/public/game/the-pit/campaign-rivals/
+/dlc/prey-2022/tools/
+/dlc/prey-2022/runtime/
+/dlc/prey-2022/v0.6.0/src/
+/dlc/prey-2022/v0.6.0/assets/icons/
+/dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
+/public/game/interface/v209/climat/givre-peripherique.webp
+/public/game/interface/v209/hydre/remplissage.webp
+/public/game/interface/v213/biomasks/jungle.webp
+# Exact prepare-runtime.mjs inputs: 93 native files, 4,449,018 bytes at ab8843a.
+# Excludes historical ZIPs, distribution copies, art-source and QA tools.
+/dlc/prey-2022/tools/prepare-runtime.mjs
+/dlc/prey-2022/tools/attach-sprites.mjs
+/dlc/prey-2022/tools/attach-props.mjs
+/dlc/prey-2022/tools/attach-scenery.mjs
+/public/game/amengi-v1/runtime/manifest.json
+/public/game/amengi-v1/production-v2/manifest.json
+
+2026-12-10T14:23:53.5752355Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:23:53.5758660Z   token: ***
+2026-12-10T14:23:53.5759408Z   ssh-strict: true
+2026-12-10T14:23:53.5760259Z   ssh-user: git
+2026-12-10T14:23:53.5761031Z   clean: true
+2026-12-10T14:23:53.5761786Z   fetch-depth: 1
+2026-12-10T14:23:53.5762527Z   fetch-tags: false
+2026-12-10T14:23:53.5763319Z   show-progress: true
+2026-12-10T14:23:53.5764116Z   lfs: false
+2026-12-10T14:23:53.5764829Z   submodules: false
+2026-12-10T14:23:53.5765623Z   set-safe-directory: true
+2026-12-10T14:23:53.5766486Z   allow-unsafe-pr-checkout: false
+2026-12-10T14:23:53.5767652Z env:
+2026-12-10T14:23:53.5768616Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:23:53.5769435Z ##[endgroup]
+2026-12-10T14:23:56.1152505Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:23:56.1154583Z ##[group]Getting Git version info
+2026-12-10T14:23:56.1155298Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:23:56.1156272Z [command]/usr/bin/git version
+2026-12-10T14:23:56.1156656Z git version 2.56.1
+2026-12-10T14:23:56.1158149Z ##[endgroup]
+2026-12-10T14:23:56.1163423Z Temporarily overriding HOME='/home/runner/work/_temp/81161682-1b66-40df-b740-5c72ff94cb33' before making global git config changes
+2026-12-10T14:23:56.1164339Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:23:56.1166299Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:23:56.1582421Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:23:56.1584164Z ##[group]Initializing the repository
+2026-12-10T14:23:56.1587328Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:23:56.2217179Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T14:23:56.2218255Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T14:23:56.2219040Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T14:23:56.2219555Z hint: call:
+2026-12-10T14:23:56.2220625Z hint:
+2026-12-10T14:23:56.2221094Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T14:23:56.2221503Z hint:
+2026-12-10T14:23:56.2221855Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T14:23:56.2222432Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T14:23:56.2222828Z hint:
+2026-12-10T14:23:56.2223093Z hint: 	git branch -m <name>
+2026-12-10T14:23:56.2223378Z hint:
+2026-12-10T14:23:56.2223760Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T14:23:56.2239827Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T14:23:56.2248090Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:23:56.2299915Z ##[endgroup]
+2026-12-10T14:23:56.2300603Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:23:56.2302553Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T14:23:56.2322832Z ##[endgroup]
+2026-12-10T14:23:56.2327254Z ##[group]Setting up auth
+2026-12-10T14:23:56.2327667Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:23:56.2348979Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:23:56.6617386Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:23:56.6638853Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:23:56.6812722Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:23:56.6830914Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:23:56.7002415Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T14:23:56.7026199Z ##[endgroup]
+2026-12-10T14:23:56.7032356Z ##[group]Fetching the repository
+2026-12-10T14:23:56.7033478Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +e8842f505ac8b64969501a5378f69eab2548f499:refs/remotes/pull/321/merge
+2026-12-10T14:23:57.2126212Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:23:57.2127054Z  * [new ref]         e8842f505ac8b64969501a5378f69eab2548f499 -> pull/321/merge
+2026-12-10T14:23:57.2129823Z ##[endgroup]
+2026-12-10T14:23:57.2130714Z ##[group]Determining the checkout info
+2026-12-10T14:23:57.2132471Z ##[endgroup]
+2026-12-10T14:23:57.2133025Z ##[group]Setting up sparse checkout
+2026-12-10T14:23:57.2144634Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T14:23:57.2170455Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T14:23:57.2186341Z .git/info/sparse-checkout
+2026-12-10T14:23:57.2192360Z ##[endgroup]
+2026-12-10T14:23:57.2192719Z ##[group]Checking out the ref
+2026-12-10T14:23:57.2195492Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/321/merge
+2026-12-10T14:24:04.7071287Z Updating files:   0% (1/7581)
+2026-12-10T14:24:04.7113035Z Updating files:   1% (76/7581)
+2026-12-10T14:24:04.7160783Z Updating files:   2% (152/7581)
+2026-12-10T14:24:04.7196908Z Updating files:   3% (228/7581)
+2026-12-10T14:24:04.7249100Z Updating files:   4% (304/7581)
+2026-12-10T14:24:04.7286729Z Updating files:   5% (380/7581)
+2026-12-10T14:24:04.7354264Z Updating files:   6% (455/7581)
+2026-12-10T14:24:04.7391959Z Updating files:   7% (531/7581)
+2026-12-10T14:24:04.7426954Z Updating files:   8% (607/7581)
+2026-12-10T14:24:04.7474974Z Updating files:   9% (683/7581)
+2026-12-10T14:24:04.7518678Z Updating files:  10% (759/7581)
+2026-12-10T14:24:04.7552144Z Updating files:  11% (834/7581)
+2026-12-10T14:24:04.7661673Z Updating files:  12% (910/7581)
+2026-12-10T14:24:04.7783405Z Updating files:  13% (986/7581)
+2026-12-10T14:24:04.7895774Z Updating files:  14% (1062/7581)
+2026-12-10T14:24:04.7960749Z Updating files:  15% (1138/7581)
+2026-12-10T14:24:04.8167873Z Updating files:  16% (1213/7581)
+2026-12-10T14:24:04.8361698Z Updating files:  17% (1289/7581)
+2026-12-10T14:24:04.8394796Z Updating files:  18% (1365/7581)
+2026-12-10T14:24:04.8439002Z Updating files:  19% (1441/7581)
+2026-12-10T14:24:04.8502509Z Updating files:  20% (1517/7581)
+2026-12-10T14:24:04.8555967Z Updating files:  21% (1593/7581)
+2026-12-10T14:24:04.8603304Z Updating files:  22% (1668/7581)
+2026-12-10T14:24:04.8653837Z Updating files:  23% (1744/7581)
+2026-12-10T14:24:04.8700306Z Updating files:  24% (1820/7581)
+2026-12-10T14:24:04.8759643Z Updating files:  25% (1896/7581)
+2026-12-10T14:24:04.8804604Z Updating files:  26% (1972/7581)
+2026-12-10T14:24:04.8842723Z Updating files:  27% (2047/7581)
+2026-12-10T14:24:04.8878097Z Updating files:  28% (2123/7581)
+2026-12-10T14:24:04.8918418Z Updating files:  29% (2199/7581)
+2026-12-10T14:24:04.8961116Z Updating files:  30% (2275/7581)
+2026-12-10T14:24:04.9003382Z Updating files:  31% (2351/7581)
+2026-12-10T14:24:04.9042615Z Updating files:  32% (2426/7581)
+2026-12-10T14:24:04.9095620Z Updating files:  33% (2502/7581)
+2026-12-10T14:24:04.9146709Z Updating files:  34% (2578/7581)
+2026-12-10T14:24:04.9190587Z Updating files:  35% (2654/7581)
+2026-12-10T14:24:04.9235187Z Updating files:  36% (2730/7581)
+2026-12-10T14:24:04.9277281Z Updating files:  37% (2805/7581)
+2026-12-10T14:24:05.0769532Z Updating files:  38% (2881/7581)
+2026-12-10T14:24:05.0808417Z Updating files:  39% (2957/7581)
+2026-12-10T14:24:05.0829430Z Updating files:  40% (3033/7581)
+2026-12-10T14:24:05.0841233Z Updating files:  41% (3109/7581)
+2026-12-10T14:24:05.0853525Z Updating files:  42% (3185/7581)
+2026-12-10T14:24:05.0867492Z Updating files:  43% (3260/7581)
+2026-12-10T14:24:05.0900434Z Updating files:  44% (3336/7581)
+2026-12-10T14:24:05.0911420Z Updating files:  45% (3412/7581)
+2026-12-10T14:24:05.0923023Z Updating files:  46% (3488/7581)
+2026-12-10T14:24:05.0937740Z Updating files:  47% (3564/7581)
+2026-12-10T14:24:05.0950658Z Updating files:  48% (3639/7581)
+2026-12-10T14:24:05.0965105Z Updating files:  49% (3715/7581)
+2026-12-10T14:24:05.1019445Z Updating files:  50% (3791/7581)
+2026-12-10T14:24:05.1151860Z Updating files:  51% (3867/7581)
+2026-12-10T14:24:05.1184690Z Updating files:  52% (3943/7581)
+2026-12-10T14:24:05.1230252Z Updating files:  53% (4018/7581)
+2026-12-10T14:24:05.1275700Z Updating files:  54% (4094/7581)
+2026-12-10T14:24:05.1309329Z Updating files:  55% (4170/7581)
+2026-12-10T14:24:05.1341898Z Updating files:  56% (4246/7581)
+2026-12-10T14:24:05.1376585Z Updating files:  57% (4322/7581)
+2026-12-10T14:24:05.1407513Z Updating files:  58% (4397/7581)
+2026-12-10T14:24:05.1455446Z Updating files:  59% (4473/7581)
+2026-12-10T14:24:05.1511520Z Updating files:  60% (4549/7581)
+2026-12-10T14:24:05.1567275Z Updating files:  61% (4625/7581)
+2026-12-10T14:24:05.1623373Z Updating files:  62% (4701/7581)
+2026-12-10T14:24:05.1670630Z Updating files:  63% (4777/7581)
+2026-12-10T14:24:05.1739514Z Updating files:  64% (4852/7581)
+2026-12-10T14:24:05.1793588Z Updating files:  65% (4928/7581)
+2026-12-10T14:24:05.1833840Z Updating files:  66% (5004/7581)
+2026-12-10T14:24:05.1877360Z Updating files:  67% (5080/7581)
+2026-12-10T14:24:05.1912799Z Updating files:  68% (5156/7581)
+2026-12-10T14:24:05.1954536Z Updating files:  69% (5231/7581)
+2026-12-10T14:24:05.1988043Z Updating files:  70% (5307/7581)
+2026-12-10T14:24:05.2020268Z Updating files:  71% (5383/7581)
+2026-12-10T14:24:05.2049834Z Updating files:  72% (5459/7581)
+2026-12-10T14:24:05.2079510Z Updating files:  73% (5535/7581)
+2026-12-10T14:24:05.2123894Z Updating files:  74% (5610/7581)
+2026-12-10T14:24:05.2159756Z Updating files:  75% (5686/7581)
+2026-12-10T14:24:05.2193961Z Updating files:  76% (5762/7581)
+2026-12-10T14:24:05.2236948Z Updating files:  77% (5838/7581)
+2026-12-10T14:24:05.2267429Z Updating files:  78% (5914/7581)
+2026-12-10T14:24:05.4737851Z Updating files:  79% (5989/7581)
+2026-12-10T14:24:05.4780312Z Updating files:  80% (6065/7581)
+2026-12-10T14:24:05.4812925Z Updating files:  81% (6141/7581)
+2026-12-10T14:24:05.4837645Z Updating files:  82% (6217/7581)
+2026-12-10T14:24:05.4877291Z Updating files:  83% (6293/7581)
+2026-12-10T14:24:05.4915969Z Updating files:  84% (6369/7581)
+2026-12-10T14:24:05.4951150Z Updating files:  85% (6444/7581)
+2026-12-10T14:24:05.4988579Z Updating files:  86% (6520/7581)
+2026-12-10T14:24:05.5037609Z Updating files:  87% (6596/7581)
+2026-12-10T14:24:05.5068596Z Updating files:  88% (6672/7581)
+2026-12-10T14:24:05.5114289Z Updating files:  89% (6748/7581)
+2026-12-10T14:24:05.5150544Z Updating files:  90% (6823/7581)
+2026-12-10T14:24:05.5184691Z Updating files:  91% (6899/7581)
+2026-12-10T14:24:05.5222733Z Updating files:  92% (6975/7581)
+2026-12-10T14:24:05.5258643Z Updating files:  93% (7051/7581)
+2026-12-10T14:24:05.5292901Z Updating files:  94% (7127/7581)
+2026-12-10T14:24:05.5333933Z Updating files:  95% (7202/7581)
+2026-12-10T14:24:05.5376033Z Updating files:  96% (7278/7581)
+2026-12-10T14:24:05.5418669Z Updating files:  97% (7354/7581)
+2026-12-10T14:24:05.5448880Z Updating files:  98% (7430/7581)
+2026-12-10T14:24:05.5484545Z Updating files:  99% (7506/7581)
+2026-12-10T14:24:05.5485029Z Updating files: 100% (7581/7581)
+2026-12-10T14:24:05.5485297Z Updating files: 100% (7581/7581), done.
+2026-12-10T14:24:05.5919219Z Note: switching to 'refs/remotes/pull/321/merge'.
+2026-12-10T14:24:05.5919580Z 
+2026-12-10T14:24:05.5919770Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T14:24:05.5920388Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T14:24:05.5920808Z state without impacting any branches by switching back to a branch.
+2026-12-10T14:24:05.5921036Z 
+2026-12-10T14:24:05.5921214Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T14:24:05.5921874Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T14:24:05.5922072Z 
+2026-12-10T14:24:05.5922209Z   git switch -c <new-branch-name>
+2026-12-10T14:24:05.5922372Z 
+2026-12-10T14:24:05.5922463Z Or undo this operation with:
+2026-12-10T14:24:05.5922614Z 
+2026-12-10T14:24:05.5922699Z   git switch -
+2026-12-10T14:24:05.5922826Z 
+2026-12-10T14:24:05.5922993Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T14:24:05.5923235Z 
+2026-12-10T14:24:05.5923510Z HEAD is now at e8842f5 Merge aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb into 47e43fe35612d761af98f25980b3b424db43290c
+2026-12-10T14:24:05.5952541Z ##[endgroup]
+2026-12-10T14:24:05.5999248Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T14:24:05.6019672Z e8842f505ac8b64969501a5378f69eab2548f499
+2026-12-10T14:24:05.6027589Z ##[group]Removing auth
+2026-12-10T14:24:05.6030605Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:24:05.6052520Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:24:05.7845641Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:24:05.7864106Z http.https://github.com/.extraheader
+2026-12-10T14:24:05.7870379Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:24:05.7893490Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:24:05.8147871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:24:05.8168093Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:24:05.8405768Z ##[endgroup]
+2026-12-10T14:24:05.8604515Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T14:24:05.8604854Z with:
+2026-12-10T14:24:05.8605058Z   node-version: 22
+2026-12-10T14:24:05.8605302Z   always-auth: false
+2026-12-10T14:24:05.8605542Z   check-latest: false
+2026-12-10T14:24:05.8607367Z   token: ***
+2026-12-10T14:24:05.8607572Z env:
+2026-12-10T14:24:05.8607773Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:24:05.8608036Z ##[endgroup]
+2026-12-10T14:24:06.1385363Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T14:24:06.1387995Z (node:2476) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:24:06.1388675Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:24:06.1390007Z ##[group]Environment details
+2026-12-10T14:24:10.7672466Z node: v22.23.5
+2026-12-10T14:24:10.7672881Z npm: 10.9.9
+2026-12-10T14:24:10.7673077Z yarn: 1.22.22
+2026-12-10T14:24:10.7673760Z ##[endgroup]
+2026-12-10T14:24:10.7781087Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T14:24:10.7781560Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T14:24:10.8974101Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:24:10.8974378Z env:
+2026-12-10T14:24:10.8974614Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:24:10.8974876Z ##[endgroup]
+2026-12-10T14:24:12.1870312Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T14:24:12.1870936Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T14:24:12.1871627Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T14:24:12.1872008Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T14:24:12.1872384Z npm warn EBADENGINE }
+2026-12-10T14:24:14.0101049Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T14:24:14.0476194Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T14:24:20.1600733Z 
+2026-12-10T14:24:20.1602182Z added 557 packages in 9s
+2026-12-10T14:24:20.1898074Z ##[group]Run npm run typecheck
+2026-12-10T14:24:20.1898391Z [36;1mnpm run typecheck[0m
+2026-12-10T14:24:20.1915297Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:24:20.1915665Z env:
+2026-12-10T14:24:20.1915889Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:24:20.1916133Z ##[endgroup]
+2026-12-10T14:24:20.2632772Z 
+2026-12-10T14:24:20.2633567Z > yautja-la-longue-chasse@1.0.0 typecheck
+2026-12-10T14:24:20.2634065Z > tsc --noEmit
+2026-12-10T14:24:20.2634330Z 
+2026-12-10T14:25:53.2196248Z ##[error]tests/browser/isles-vision-render-v272.fixture.ts(36,21): error TS7053: Element implicitly has an 'any' type because expression of type 'VisionRenderMode' can't be used to index type 'Record<"normal" | "thermal" | "electro" | "predtech", [string, string]>'.
+2026-12-10T14:25:53.2202519Z   Property 'native-red' does not exist on type 'Record<"normal" | "thermal" | "electro" | "predtech", [string, string]>'.
+2026-12-10T14:25:53.3643434Z ##[error]Process completed with exit code 2.
+2026-12-10T14:25:53.3734055Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T14:25:53.3734372Z with:
+2026-12-10T14:25:53.3734627Z   name: yautja-v142-real-hunt-suspend-resume-chrome
+2026-12-10T14:25:53.3734947Z   path: outputs/gauntlet-real-hunt-v142/
+2026-12-10T14:25:53.3735235Z   retention-days: 30
+2026-12-10T14:25:53.3735466Z   if-no-files-found: warn
+2026-12-10T14:25:53.3735778Z   compression-level: 6
+2026-12-10T14:25:53.3736005Z   overwrite: false
+2026-12-10T14:25:53.3736235Z   include-hidden-files: false
+2026-12-10T14:25:53.3736679Z env:
+2026-12-10T14:25:53.3736892Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:25:53.3737150Z ##[endgroup]
+2026-12-10T14:25:53.4958187Z (node:2561) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:25:53.4958965Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:25:53.4980870Z ##[warning]No files were found with the provided path: outputs/gauntlet-real-hunt-v142/. No artifacts will be uploaded.
+2026-12-10T14:25:53.5085408Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T14:25:53.5085732Z with:
+2026-12-10T14:25:53.5085981Z   name: yautja-actor-rig-pose-qa-v140
+2026-12-10T14:25:53.5086259Z   path: outputs/gauntlet-pose-v140/
+2026-12-10T14:25:53.5086510Z   retention-days: 30
+2026-12-10T14:25:53.5086740Z   if-no-files-found: warn
+2026-12-10T14:25:53.5087007Z   compression-level: 6
+2026-12-10T14:25:53.5087249Z   overwrite: false
+2026-12-10T14:25:53.5087483Z   include-hidden-files: false
+2026-12-10T14:25:53.5087717Z env:
+2026-12-10T14:25:53.5087930Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:25:53.5088183Z ##[endgroup]
+2026-12-10T14:25:53.6343269Z (node:2575) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:25:53.6344323Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:25:53.6355672Z ##[warning]No files were found with the provided path: outputs/gauntlet-pose-v140/. No artifacts will be uploaded.
+2026-12-10T14:25:53.6489853Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T14:25:53.6490483Z with:
+2026-12-10T14:25:53.6490766Z   name: gauntlet-browser-qa-v137
+2026-12-10T14:25:53.6491173Z   path: outputs/gauntlet-v137-browser/
+2026-12-10T14:25:53.6491527Z   retention-days: 30
+2026-12-10T14:25:53.6491844Z   if-no-files-found: warn
+2026-12-10T14:25:53.6492208Z   compression-level: 6
+2026-12-10T14:25:53.6492522Z   overwrite: false
+2026-12-10T14:25:53.6493164Z   include-hidden-files: false
+2026-12-10T14:25:53.6493500Z env:
+2026-12-10T14:25:53.6493777Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:25:53.6494118Z ##[endgroup]
+2026-12-10T14:25:53.7743409Z (node:2587) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:25:53.7744376Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:25:53.7754917Z ##[warning]No files were found with the provided path: outputs/gauntlet-v137-browser/. No artifacts will be uploaded.
+2026-12-10T14:25:53.7882348Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T14:25:53.7882725Z with:
+2026-12-10T14:25:53.7883016Z   name: gauntlet-dual-view-browser-v137
+2026-12-10T14:25:53.7883410Z   path: outputs/gauntlet-v137-war-browser/
+2026-12-10T14:25:53.7883803Z   retention-days: 30
+2026-12-10T14:25:53.7884139Z   if-no-files-found: warn
+2026-12-10T14:25:53.7884483Z   compression-level: 6
+2026-12-10T14:25:53.7884798Z   overwrite: false
+2026-12-10T14:25:53.7885106Z   include-hidden-files: false
+2026-12-10T14:25:53.7885395Z env:
+2026-12-10T14:25:53.7885622Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:25:53.7885952Z ##[endgroup]
+2026-12-10T14:25:53.9094093Z (node:2599) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:25:53.9094827Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:25:53.9105155Z ##[warning]No files were found with the provided path: outputs/gauntlet-v137-war-browser/. No artifacts will be uploaded.
+2026-12-10T14:25:53.9207331Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T14:25:53.9207685Z with:
+2026-12-10T14:25:53.9207941Z   name: yautja-real-archive-gauntlet-v144-chrome
+2026-12-10T14:25:53.9208286Z   path: outputs/gauntlet-campaign-v144/
+2026-12-10T14:25:53.9208556Z   retention-days: 30
+2026-12-10T14:25:53.9208787Z   if-no-files-found: warn
+2026-12-10T14:25:53.9209115Z   compression-level: 6
+2026-12-10T14:25:53.9209356Z   overwrite: false
+2026-12-10T14:25:53.9209583Z   include-hidden-files: false
+2026-12-10T14:25:53.9209852Z env:
+2026-12-10T14:25:53.9210262Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:25:53.9210540Z ##[endgroup]
+2026-12-10T14:25:54.0392793Z (node:2611) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:25:54.0393861Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:25:54.0419323Z ##[warning]No files were found with the provided path: outputs/gauntlet-campaign-v144/. No artifacts will be uploaded.
+2026-12-10T14:25:54.0522947Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T14:25:54.0523236Z with:
+2026-12-10T14:25:54.0523477Z   name: yautja-real-clan-war-v143-chrome
+2026-12-10T14:25:54.0523767Z   path: outputs/clan-war-real-panel-v143/
+2026-12-10T14:25:54.0524080Z   retention-days: 30
+2026-12-10T14:25:54.0524317Z   if-no-files-found: warn
+2026-12-10T14:25:54.0524587Z   compression-level: 6
+2026-12-10T14:25:54.0524825Z   overwrite: false
+2026-12-10T14:25:54.0525051Z   include-hidden-files: false
+2026-12-10T14:25:54.0525295Z env:
+2026-12-10T14:25:54.0525505Z   AUDIT_CHROME_CHANNEL: chrome
+2026-12-10T14:25:54.0525746Z ##[endgroup]
+2026-12-10T14:25:54.1754215Z (node:2623) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:25:54.1757714Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:25:54.1780925Z ##[warning]No files were found with the provided path: outputs/clan-war-real-panel-v143/. No artifacts will be uploaded.
+2026-12-10T14:25:54.1912671Z Post job cleanup.
+2026-12-10T14:25:54.2672124Z [command]/usr/bin/git version
+2026-12-10T14:25:54.2700326Z git version 2.56.1
+2026-12-10T14:25:54.2724489Z Temporarily overriding HOME='/home/runner/work/_temp/259c4515-b337-49ab-ae18-906788a61ce2' before making global git config changes
+2026-12-10T14:25:54.2725944Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:25:54.2727818Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:25:54.2755257Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:25:54.2779036Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:25:54.3061958Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:25:54.3107616Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:25:54.3365308Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:25:54.3386254Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:25:54.3724194Z Cleaning up orphan processes
+2026-12-10T14:25:54.3952429Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

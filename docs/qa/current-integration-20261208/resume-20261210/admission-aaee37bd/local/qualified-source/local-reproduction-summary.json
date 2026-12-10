@@ -1,0 +1,211 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "sourceTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "node": "v24.22.3",
+  "officialWorkflowNodeMajor": 22,
+  "officialArtifactReceived": false,
+  "scope": "Local reproduction on the published source; not a GitHub-produced artifact or admission.",
+  "protectedInitial": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+    "docs/qa/current-integration-20261208/runtime-inputs.json": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "docs/qa/current-integration-20261208/admission.json": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+  },
+  "initialAttempt": "local-reproduction-progress.json",
+  "localSparseCorrection": "local-sparse-manifest-hydration.json",
+  "stages": [
+    {
+      "name": "01-bible-materialization",
+      "command": [
+        "node",
+        "scripts/materialize-bible-runtime-20261203.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 18.58,
+      "log": "01-bible-materialization.log",
+      "bytes": 188,
+      "sha256": "a570cbdf563d42f2fd42c7d30e16113bfb58daafdb6576dd35e9c1651feb8f44"
+    },
+    {
+      "name": "02-receipt-and-bounds-tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/runtime-candidate-receipt-20261208.test.mjs",
+        "tests/runtime-fingerprint-bounds-v113.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.39,
+      "log": "02-receipt-and-bounds-tests.log",
+      "bytes": 1838,
+      "sha256": "deb963de80031d844174e6d612cd0479320f74785209b623ca9691ee808b6b61"
+    },
+    {
+      "name": "03-consolidation-tests-after-local-hydration",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=spec",
+        "--test-concurrency=1",
+        "tests/runtime-audio-mimicry-20261209.test.mjs",
+        "tests/isles-optics-clock-v272.test.mjs",
+        "tests/isles-vocal-onset-v272.test.mjs",
+        "tests/isles-remote-audio-dispatch-v272.test.mjs",
+        "tests/isles-vision-render-v272.test.mjs",
+        "tests/isles-presentation-v269.test.mjs",
+        "tests/isles-remote-hunter-v269.test.mjs",
+        "tests/isles-shadow-reuse-v274.test.mjs",
+        "tests/hunt-carcass-transport-v277.test.mjs",
+        "tests/hunt-ritual-visibility-v277.test.mjs",
+        "tests/hunt-blood-motion-preference-v277.test.mjs",
+        "tests/hunt-physical-signatures-integration-v1.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 42.319,
+      "log": "03-consolidation-tests-after-local-hydration.log",
+      "bytes": 11404,
+      "sha256": "0d4dd6e316384fd344a0578f03a0fe221f952604a923e4bf23284f8a0f991af6"
+    },
+    {
+      "name": "04-prop-catalogue-materialization",
+      "command": [
+        "node",
+        "scripts/materialize-current-prop-catalogue-20261203.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 47.08,
+      "log": "04-prop-catalogue-materialization.log",
+      "bytes": 319,
+      "sha256": "f70502be9b9d732fe6d2f84f3b78cdf4ea51b13839d71b7a78f5dec15e3501c3"
+    },
+    {
+      "name": "05-local-candidate",
+      "command": [
+        "node",
+        "scripts/materialize-asset-raccords-20261120.mjs",
+        "candidate"
+      ],
+      "exitCode": 0,
+      "seconds": 51.245,
+      "log": "05-local-candidate.log",
+      "bytes": 1472,
+      "sha256": "3efe3a06509a24ec5428995dd39247435f239a8c1cd6fc65bef32fcaca4f91bf"
+    },
+    {
+      "name": "06-local-reproduction",
+      "command": [
+        "node",
+        "scripts/snapshot-runtime-v113.mjs",
+        "--check",
+        "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json"
+      ],
+      "exitCode": 0,
+      "seconds": 24.387,
+      "log": "06-local-reproduction.log",
+      "bytes": 184,
+      "sha256": "7c89c144e66c3d191099f370ce541f7349d23dc8119b9dcf03bc4079218dd96e"
+    },
+    {
+      "name": "07-current-source-check",
+      "command": [
+        "node",
+        "scripts/check-hunt-integration-source-v112.mjs",
+        "--current"
+      ],
+      "exitCode": 0,
+      "seconds": 3.463,
+      "log": "07-current-source-check.log",
+      "bytes": 300,
+      "sha256": "b9a904f5b314307719ae81fb53d9b052debff0c1dc7eee5311bccd83f4f23c29"
+    },
+    {
+      "name": "08-protected-inventory-status",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "docs/qa/current-integration-20261103/runtime-inputs.json",
+        "docs/qa/current-integration-20261208/"
+      ],
+      "exitCode": 0,
+      "seconds": 0.023,
+      "log": "08-protected-inventory-status.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "initialConsolidationFailure": {
+    "name": "03-consolidation-tests",
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/runtime-audio-mimicry-20261209.test.mjs",
+      "tests/isles-optics-clock-v272.test.mjs",
+      "tests/isles-vocal-onset-v272.test.mjs",
+      "tests/isles-remote-audio-dispatch-v272.test.mjs",
+      "tests/isles-vision-render-v272.test.mjs",
+      "tests/isles-presentation-v269.test.mjs",
+      "tests/isles-remote-hunter-v269.test.mjs",
+      "tests/isles-shadow-reuse-v274.test.mjs",
+      "tests/hunt-carcass-transport-v277.test.mjs",
+      "tests/hunt-ritual-visibility-v277.test.mjs",
+      "tests/hunt-blood-motion-preference-v277.test.mjs",
+      "tests/hunt-physical-signatures-integration-v1.test.mjs"
+    ],
+    "exitCode": 1,
+    "seconds": 24.772,
+    "log": "03-consolidation-tests.log",
+    "bytes": 14674,
+    "sha256": "d9730c114ae8a8209bf995ff1c36980df29f33196c966c167c4f06326b1fe6b5"
+  },
+  "protectedCurrent": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+    "docs/qa/current-integration-20261208/runtime-inputs.json": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "docs/qa/current-integration-20261208/admission.json": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+  },
+  "protectedUnchanged": true,
+  "trackedStatus": "",
+  "result": "ALL_EIGHT_LOCAL_STAGES_PASSED_AFTER_EXACT_OFFICIAL_MANIFEST_HYDRATION",
+  "artifactCopies": [
+    {
+      "source": "/home/agent/yautja-review-fc986ffe88ca/outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "copy": "runtime-inputs.candidate.json",
+      "bytes": 1355919,
+      "sha256": "1d37dafeae5cff79f8612d2e799ebdd35ed822c335eef0d1620f61c1b3e7971b"
+    },
+    {
+      "source": "/home/agent/yautja-review-fc986ffe88ca/outputs/qa-asset-raccords-20261120/runtime-generator-receipt.json",
+      "copy": "runtime-generator-receipt.json",
+      "bytes": 1451,
+      "sha256": "f5842d2a1d22052f141ed73378a273b83c1ee456d4fee210d52ddffeb98ed53e"
+    },
+    {
+      "source": "/home/agent/yautja-review-fc986ffe88ca/outputs/qa-asset-raccords-20261120/runtime-generator.log",
+      "copy": "runtime-generator.log",
+      "bytes": 235,
+      "sha256": "8a01e818efedddc8dc36779c6276af56cbf03c722a01ca52b2aa81c09bf8b8ed"
+    },
+    {
+      "source": "/home/agent/yautja-review-fc986ffe88ca/outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json",
+      "copy": "audio-composition-transition-20261210.json",
+      "bytes": 9676,
+      "sha256": "223b4a079fc400b35640e4a9fe1b4be0fe34fad5b4b9c4bd9ab022b0c3a8c055"
+    },
+    {
+      "source": "/home/agent/yautja-review-fc986ffe88ca/outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json",
+      "copy": "audio-slot-source-transition-v281.json",
+      "bytes": 9215,
+      "sha256": "fd45dce903cbd5c3ccf7846fa06bd8a281503e2cae4b11e3b0b9474b9a73508f"
+    },
+    {
+      "source": "/home/agent/yautja-review-fc986ffe88ca/outputs/qa-bible-final-20261203/audio-producer-atomic-transition.json",
+      "copy": "audio-producer-atomic-transition.json",
+      "bytes": 9170,
+      "sha256": "cf851c3e9efc51c55ed9426e778d60b9358f5253dd6a6b89b9f7e02abd416d8e"
+    }
+  ]
+}

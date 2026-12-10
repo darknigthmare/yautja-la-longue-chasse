@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-12-10T14:30:47.096229+00:00",
+  "reviewer": "independent /root/revue_clinique",
+  "status": "FIXTURE_DIFF_COHERENT_RUNTIME_EXCLUDED_CURRENT_SOURCE_INCLUDED",
+  "scope": "Read-only source review of the uncommitted native-red browser fixture correction and its inventory scope. Report written outside the repository. No admission decision.",
+  "repository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+  "baseCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "baseTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "observedHead": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "observedBranch": "integration/admission-aaee-20261210",
+  "trackedChangesAgainstAaee": [
+    "tests/browser/isles-vision-render-v272.fixture.ts"
+  ],
+  "fixture": {
+    "path": "tests/browser/isles-vision-render-v272.fixture.ts",
+    "before": {
+      "bytes": 13025,
+      "sha256": "7aecbece8fe57ced58ebf59aa6bb6bfc08b18e241a3130f7ab4edd350a385736",
+      "gitBlob": "f5985145c4818ed4967a38580ebf3ac20e260509"
+    },
+    "after": {
+      "bytes": 13097,
+      "sha256": "36ad809957b7c5eca47b2537469d0a7747d2ccbe850381bac237b7edf5359b6b",
+      "gitBlob": "489b91d6af7dfac6a33007c7a150ba7ca2d640db"
+    },
+    "diffSha256": "ee928b3cbfacc5e440d1c5d77aec804e048acea683d3decb15b0b1053a3fefd8",
+    "diff": "diff --git a/tests/browser/isles-vision-render-v272.fixture.ts b/tests/browser/isles-vision-render-v272.fixture.ts\nindex f5985145c4..489b91d6af 100644\n--- a/tests/browser/isles-vision-render-v272.fixture.ts\n+++ b/tests/browser/isles-vision-render-v272.fixture.ts\n@@ -2,7 +2,7 @@ import {Raycaster, Vector2, Vector3, type Camera, type Mesh, type Material, type\n import {createIslesSceneV1, type IslesViewEntityV1, type IslesViewStateV1} from \"../../app/game/isles/islesSceneV1\";\n import type {IslesMapV1} from \"../../app/game/isles/islesMapV1\";\n import type {ModularHunterCanvasFrame} from \"../../app/game/HuntCanvas\";\n-import type {VisionMode} from \"../../app/game/visionMaterials\";\n+import type {VisionRenderMode} from \"../../app/game/visionMaterials\";\n \n type Check = {name: string; status: \"PASS\" | \"FAIL\"; details?: unknown; error?: string};\n const result: {ready: boolean; checks: Check[]; error?: string; scope: string; resourcesAfterDispose?: unknown} = {\n@@ -26,9 +26,10 @@ const rgb = (hex: string) => [1, 3, 5].map(start => parseInt(hex.slice(start, st\n const source = document.createElement(\"canvas\"), optics = document.createElement(\"canvas\");\n source.width = optics.width = 384; source.height = optics.height = 512;\n const sourceContext = source.getContext(\"2d\")!;\n-const nativeColours: Record<VisionMode, [string, string]> = {\n+const nativeColours: Record<VisionRenderMode, [string, string]> = {\n   normal: [\"#cc2355\", \"#20bdda\"], thermal: [\"#f2a418\", \"#165bd1\"],\n   electro: [\"#e9f4f9\", \"#380818\"], predtech: [\"#bee8a6\", \"#08331b\"],\n+  \"native-red\": [\"#e8450a\", \"#600303\"],\n };\n const painter = {canvas: source, maskOpticsCanvas: optics, maskOpticsIntensity: 0,\n   footAnchor: {x: .5, y: 436 / 512}, missingAssets: [] as string[],\n@@ -52,7 +53,7 @@ const marker: IslesViewEntityV1 = {id: \"aim\", kind: \"marker\", x: 4, y: 0, z: 10,\n const vehicle: IslesViewEntityV1 = {id: \"bus\", kind: \"vehicle\", x: 10, y: 0, z: 10, facing: 0, color: \"#d128bc\", size: [3, 2, 2]};\n const hunter: IslesViewEntityV1 = {id: \"me\", kind: \"yautja\", x: 17, y: 0, z: 10, facing: 0, hunterFrame: {seconds: 1, pose: \"idle\"}};\n let seconds = 0;\n-function render(vision: VisionMode, moving = false) {\n+function render(vision: VisionRenderMode, moving = false) {\n   const view: IslesViewStateV1 = {target: {x: 12, y: 0, z: 10}, feet: {x: 12, y: 0, z: 10}, yaw: 0, zoomHalfHeight: 8,\n     entities: [marker, {...vehicle, moving}, hunter], vision, thermal: vision === \"thermal\", seconds: ++seconds};\n   scene.render(view);\n@@ -152,7 +153,7 @@ async function run() {\n   });\n   await check(\"already coloured native canvas crosses the actual attachment shader exactly once\", async () => {\n     const samples = [];\n-    for (const vision of [\"normal\", \"thermal\", \"electro\", \"predtech\"] as const) {\n+    for (const vision of [\"normal\", \"thermal\", \"electro\", \"predtech\", \"native-red\"] as const) {\n       render(vision);\n       const plane = meshes(actor(hunter)).find(mesh => mesh.name === \"native-modular-hunter\"); expect(plane, \"Native attachment missing\");\n       const width = 3.2 * 384 / 512;\n"
+  },
+  "sourceConclusions": [
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "claim": "The Record and render helper now accept the real VisionRenderMode union, including native-red. The existing frame default for an undefined visionMode is unchanged; native-red is not coerced to normal.",
+      "evidence": [
+        "tests/browser/isles-vision-render-v272.fixture.ts:5",
+        "tests/browser/isles-vision-render-v272.fixture.ts:29-37",
+        "tests/browser/isles-vision-render-v272.fixture.ts:56-59",
+        "app/game/visionMaterials.ts:5-14"
+      ]
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "claim": "The two added deterministic colours are exact existing native-red palette stops: #e8450a = [232,69,10] at heat .7 and #600303 = [96,3,3] at heat 0. No new artistic certification is inferred.",
+      "evidence": [
+        "tests/browser/isles-vision-render-v272.fixture.ts:32",
+        "app/game/visionMaterials.ts:65-70"
+      ]
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "claim": "The actual WebGL pixel comparison loop now includes all five rendering states, retains both sampled colours and the existing equality tolerance, and does not add a selectable or saved electronic preference.",
+      "evidence": [
+        "tests/browser/isles-vision-render-v272.fixture.ts:154-165",
+        "app/game/visionMaterials.ts:5-14"
+      ]
+    }
+  ],
+  "runtimeScope": {
+    "fixtureExcludedFromReviewedLocalCandidate": true,
+    "fixtureInDeclaredSourceInputs": false,
+    "candidate": {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/qualified-source/runtime-inputs.candidate.json",
+      "bytes": 1355919,
+      "sha256": "1d37dafeae5cff79f8612d2e799ebdd35ed822c335eef0d1620f61c1b3e7971b",
+      "gitBlob": "8c9475d0fdad417e86c45ff3dd26bd167c82f010",
+      "files": 7018,
+      "runtimeBytes": 2800258781
+    },
+    "declaredSourceInputs": 3261,
+    "collectorEvidence": [
+      "scripts/snapshot-runtime-v112.mjs:125-162",
+      "scripts/snapshot-runtime-v113.mjs:30-66",
+      "scripts/snapshot-runtime-v113.mjs:106-116"
+    ],
+    "reason": "The runtime inventory enumerates inherited native inputs, current app sources, declared recipes and actual relative imports. Neither this browser fixture nor its browser driver is in the reviewed candidate. The sole source diff modifies an absent fixture and does not alter a declared input or a path into the collector.",
+    "expectedCandidateEffect": "No runtime-entry or candidate-byte change from this fixture-only diff. This is a scope conclusion from the reviewed local candidate and unchanged collector inputs, not a new generator execution or an official artifact review.",
+    "officialArtifactReviewed": false
+  },
+  "currentSourceScope": {
+    "fixtureExcluded": false,
+    "fixtureIncluded": true,
+    "baselineEntry": {
+      "path": "tests/browser/isles-vision-render-v272.fixture.ts",
+      "bytes": 13025,
+      "sha256": "7aecbece8fe57ced58ebf59aa6bb6bfc08b18e241a3130f7ab4edd350a385736"
+    },
+    "baselineSummary": {
+      "result": "PASS_CURRENT_SOURCE_INPUTS",
+      "sourceRef": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+      "files": 6561,
+      "bytes": 205367353,
+      "inventorySha256": "7273082057c01a7573e346b623c5d7b03c256d30a822568495054741937aac33",
+      "currentSourceCovered": true,
+      "runtimeExecuted": false,
+      "historicalInventoryRewritten": false
+    },
+    "evidence": [
+      "scripts/check-hunt-integration-source-v112.mjs:17-19",
+      "scripts/check-hunt-integration-source-v112.mjs:24-29",
+      "scripts/check-hunt-integration-source-v112.mjs:42-48"
+    ],
+    "reason": "The current source fingerprint includes every tracked path under tests/, including browser fixtures. It hashes actual checkout bytes and checks each Git blob against HEAD.",
+    "uncommittedOutcome": "--current cannot certify the modified fixture against aaee HEAD; its blob is 489b91d6af7dfac6a33007c7a150ba7ca2d640db instead of f5985145c4818ed4967a38580ebf3ac20e260509.",
+    "afterCommitRequirement": "Produce a fresh current-source fingerprint tied to the actual fixture-fix commit. Preserve the aaee receipt and its 7273082057c01a7573e346b623c5d7b03c256d30a822568495054741937aac33 inventory hash as historical evidence.",
+    "admissionEffect": "A commit containing this fixture correction is not a QA-directory-only change. Do not claim onlyAdmissionFolderChangedAfterGeneration=true for that combined diff; track the fixture source transition separately."
+  },
+  "protectedActiveAdmissionFiles": [
+    {
+      "path": "docs/qa/current-integration-20261208/README.md",
+      "bytes": 356,
+      "sha256": "02cb4ca747799f4e492b87d4caf8bb80e2e07a249a9ff9b8c73590dc97ec53db",
+      "gitBlob": "61e6056ff2bec307831e02a330f33476bce4bc52",
+      "identicalToAaee": true
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "bytes": 1500,
+      "sha256": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799",
+      "gitBlob": "fb5b70e3e2ceb375dfadc6270cb5d3aa1cbaf1a2",
+      "identicalToAaee": true
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "bytes": 1296281,
+      "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+      "gitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f",
+      "identicalToAaee": true
+    }
+  ],
+  "consultedFiles": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4263,
+      "sha256": "438f35200c84acf7de98bb738b036b9b00ee571be8949bca0f4c1754127ae7ed",
+      "gitBlob": "5bd5902696d6b4403e9c154933edf6d53a23c8e0",
+      "identicalToAaee": true
+    },
+    {
+      "path": "docs/GAMEDEV_AGENT_GUIDE.md",
+      "bytes": 18467,
+      "sha256": "a25fc2a1c65366428bc02d629a82e5bf56e24bf7c33958a8a70c1c5e83bb3c0f",
+      "gitBlob": "798581fda6323dcde5263063fc34ca37692dce8e",
+      "identicalToAaee": true
+    },
+    {
+      "path": "tests/browser/isles-vision-render-v272.fixture.ts",
+      "bytes": 13097,
+      "sha256": "36ad809957b7c5eca47b2537469d0a7747d2ccbe850381bac237b7edf5359b6b",
+      "gitBlob": "489b91d6af7dfac6a33007c7a150ba7ca2d640db",
+      "identicalToAaee": false
+    },
+    {
+      "path": "app/game/visionMaterials.ts",
+      "bytes": 8387,
+      "sha256": "fafa484f368782d617fd31435e9d790ab5b443e97eb36cdc61a44f5a26411777",
+      "gitBlob": "150db2b3387edc0e615b4216778d6561d60a5ad1",
+      "identicalToAaee": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "bytes": 10110,
+      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d",
+      "identicalToAaee": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "bytes": 7690,
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "identicalToAaee": true
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 262446,
+      "sha256": "c4128f4ab13a49d43da7614953bc9403cd35ce99f284e7b09944c5f3660fa456",
+      "gitBlob": "7f18069f2232d6bfc8b6adb0a0167ecc84b5609d",
+      "identicalToAaee": true
+    },
+    {
+      "path": "scripts/check-hunt-integration-source-v112.mjs",
+      "bytes": 4165,
+      "sha256": "6dfb6fb21c9ecf47b1b1545b2a4d0a903a9684bedc99ca9121a0eb689358d619",
+      "gitBlob": "4b512e28324a652732af8fa5c47de0eb4dd008ca",
+      "identicalToAaee": true
+    },
+    {
+      "path": "scripts/qa-isles-vision-render-v272.mjs",
+      "bytes": 7724,
+      "sha256": "6a0e53b78589bcc254c40a7c2224ca8615789f976d9f10fd9651fcca0b4bf53f",
+      "gitBlob": "c44becb905ebc14775fb4d8c58a988a6dc3a6c31",
+      "identicalToAaee": true
+    },
+    {
+      "path": "tests/isles-vision-render-v272.test.mjs",
+      "bytes": 12689,
+      "sha256": "7d0c42e6f2c26650af0d49c9c512d09cb9b63fb008d889bbb23ce582e8c75fa0",
+      "gitBlob": "e69b0bc5b9ee1dea0edb10e6d8b2ec33d725a67d",
+      "identicalToAaee": true
+    }
+  ],
+  "reviewInputs": [
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/independent-local-candidate-review-details.json.gz",
+      "bytes": 975998,
+      "sha256": "391c0c4cc0b5995504e40ff123f8445391506cd1d0680d81eabb1e97978ee275",
+      "gitBlob": "330d45521dfb7820dee4792c2b1d0b15400c9e74"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/qualified-source/07-current-source-check.log",
+      "bytes": 300,
+      "sha256": "b9a904f5b314307719ae81fb53d9b052debff0c1dc7eee5311bccd83f4f23c29",
+      "gitBlob": "fbd0319224c179b27857a0ed2b50726e2ee60468"
+    }
+  ],
+  "limitations": [
+    "No full TypeScript, unit-test, browser or generator execution by this reviewer.",
+    "The parent reported an official PIT TS7053 failure; this review did not independently fetch that remote log.",
+    "No official artifact is reviewed or admitted by this receipt.",
+    "The previous aaee local proofs remain tied to aaee; they do not automatically certify the modified source fingerprint."
+  ],
+  "mutations": {
+    "repositoryFilesChangedByReviewer": [],
+    "admissionChangedByReviewer": false,
+    "gitChangedByReviewer": false,
+    "reportOnlyOutsideRepository": true
+  }
+}

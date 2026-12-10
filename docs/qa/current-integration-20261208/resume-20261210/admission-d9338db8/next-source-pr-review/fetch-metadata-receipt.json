@@ -1,0 +1,37 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "pack.threads=2",
+    "-c",
+    "pack.windowMemory=64m",
+    "fetch",
+    "--no-tags",
+    "--no-write-fetch-head",
+    "--no-recurse-submodules",
+    "--refmap=",
+    "--filter=blob:none",
+    "origin",
+    "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+    "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+    "aea581fc79bb133bfd3d8211d6e12f403f2fb40e"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 7.832,
+  "objectDirectory": "/home/agent/next-source-pr-metadata-20261210/objects",
+  "downloadedObjectTypes": {
+    "commit": 5,
+    "tree": 208
+  },
+  "objectFilesBytes": 757394,
+  "freeBytesBefore": {
+    "/workspace/scratch/fc986ffe88ca": 77053952,
+    "/home/agent": 4961112064
+  },
+  "freeBytesAfter": {
+    "/workspace/scratch/fc986ffe88ca": 77053952,
+    "/home/agent": 4960346112
+  },
+  "fetchLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checkoutOrRefMoved": false
+}

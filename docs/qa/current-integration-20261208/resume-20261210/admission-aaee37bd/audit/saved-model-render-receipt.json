@@ -1,0 +1,9 @@
+{
+  "status": "PASS_SAVED_CELL_MODEL_RENDER",
+  "sourceSha256": "8323762a964f6084a4ed00ac30c28b296da24fefb346a741338e324fdc685329",
+  "cells": 420,
+  "effectiveStyles": 14,
+  "computedPriorityCount": 10,
+  "method": "Read-only model of exact saved worksheet values, formula and effective cell style; artifact import exited137 twice. Final XLSX unchanged.",
+  "nativeExcelApplicationExecuted": false
+}

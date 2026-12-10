@@ -1,0 +1,219 @@
+{
+  "status": "INDEPENDENT_LOCAL_CANDIDATE_REVIEW_COMPLETE_NO_ADMISSION_WRITTEN",
+  "reviewedAtUtc": "2026-12-10T14:16:53.022079+00:00",
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "sourceTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "previousSourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "previousSourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
+  "officialArtifactReceived": false,
+  "officialWorkflowSuccessClaimed": false,
+  "candidate": {
+    "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/qualified-source/runtime-inputs.candidate.json",
+    "files": 7018,
+    "runtimeBytes": 2800258781,
+    "bytes": 1355919,
+    "sha256": "1d37dafeae5cff79f8612d2e799ebdd35ed822c335eef0d1620f61c1b3e7971b",
+    "gitBlob": "8c9475d0fdad417e86c45ff3dd26bd167c82f010"
+  },
+  "rawGeneratorReceipt": {
+    "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/qualified-source/runtime-generator-receipt.json",
+    "bytes": 1451,
+    "sha256": "f5842d2a1d22052f141ed73378a273b83c1ee456d4fee210d52ddffeb98ed53e",
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "workflowRunId": null,
+    "preservedRaw": true
+  },
+  "comparison": {
+    "unchangedSameRowAndGitObject": 6483,
+    "added": 332,
+    "modified": 203,
+    "removed": 0,
+    "allCurrentEntriesBoundToSourceGitTree": true,
+    "allAddedAndModifiedInputsDirectlyRehashed": true,
+    "allModifiedPriorInputsDirectlyRehashed": true
+  },
+  "public": {
+    "previousEntries": 1796,
+    "currentEntries": 1829,
+    "unchangedPreviousEntries": 1795,
+    "removedPreviousEntries": 0,
+    "changedPreviousEntries": [
+      "public/assets/produced-arsenal/previews/manifest.json"
+    ],
+    "previewManifestChange": {
+      "sourceCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+      "allPreviousRecordsAndMetadataUnchanged": true,
+      "addedRecords": [
+        {
+          "id": "elder-sword-phg-v280",
+          "src": "/assets/produced-arsenal/previews/elder-sword-phg-v280.webp",
+          "nativeSrc": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+          "width": 512,
+          "height": 171,
+          "nativeSha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138",
+          "sha256": "17417c40438fa8f60f528b10c520c9ff0502eae2dcc311a43f3b58f08e48a03b"
+        },
+        {
+          "id": "war-club-phg-v280",
+          "src": "/assets/produced-arsenal/previews/war-club-phg-v280.webp",
+          "nativeSrc": "/assets/produced-arsenal/war-club-phg-v280.png",
+          "width": 512,
+          "height": 256,
+          "nativeSha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+          "sha256": "8de298b6fc245d9a858e1d03ef9b3f37299064a9b9f0d6dc2577ecfb687086e8"
+        },
+        {
+          "id": "feral-crossbolt-gun-phg-v280",
+          "src": "/assets/produced-arsenal/previews/feral-crossbolt-gun-phg-v280.webp",
+          "nativeSrc": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+          "width": 512,
+          "height": 171,
+          "nativeSha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+          "sha256": "e68b2450193361363d43b48a26fb95683237f7ca6ecc9f9f57aa428b256e8e54"
+        }
+      ]
+    },
+    "addedEntries": [
+      "public/assets/official-equipment-v258/city-computer-lid-exterior.png",
+      "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+      "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+      "public/assets/produced-arsenal/previews/elder-sword-phg-v280.webp",
+      "public/assets/produced-arsenal/previews/feral-crossbolt-gun-phg-v280.webp",
+      "public/assets/produced-arsenal/previews/war-club-phg-v280.webp",
+      "public/assets/produced-arsenal/war-club-phg-v280.png",
+      "public/assets/user-variants/ref12-crowned-cyber-hunter/forearm-back.png",
+      "public/assets/user-variants/ref12-crowned-cyber-hunter/forearm-front.png",
+      "public/assets/user-variants/ref12-crowned-cyber-hunter/hand-back.png",
+      "public/assets/user-variants/ref12-crowned-cyber-hunter/hand-front.png",
+      "public/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-back.png",
+      "public/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-front.png",
+      "public/game/customisation/biomasks/rig-heads/huntress-reference.webp",
+      "public/game/customisation/biomasks/rig-heads/super-reference-city-v2.png",
+      "public/game/customisation/biomasks/rig-heads/young-reference.webp",
+      "public/game/mobility/canopy-v260/deployed.png",
+      "public/game/mobility/canopy-v260/folded.png",
+      "public/game/mobility/canopy-v260/opening-half.png",
+      "public/game/mobility/canopy-v260/opening-quarter.png",
+      "public/game/reserve-v5/endgame/ash-salamander.png",
+      "public/game/reserve-v5/endgame/canopy-prowler.png",
+      "public/game/reserve-v5/endgame/dune-burrower.png",
+      "public/game/reserve-v5/endgame/mire-hydra-young.png",
+      "public/game/reserve-v5/endgame/obsidian-sentry.png",
+      "public/game/reserve-v5/endgame/spore-bearer.png",
+      "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+      "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+      "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+      "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+      "public/game/reserve-v5/poses/xeno-drone-live-capture.png",
+      "public/game/sprites/v62/heads/huntress-head.png",
+      "public/game/sprites/v62/heads/young-head.png"
+    ],
+    "historicalV113PinsUnchanged": 676,
+    "currentRuntimePinsVerified": 691,
+    "currentNativeAssetsVerified": 21,
+    "currentNativeProvenancesVerified": 10,
+    "continuationFifteenVerifiedAgainstExactComponentObjectsAndManifests": [
+      "public/game/mobility/canopy-v260/deployed.png",
+      "public/game/mobility/canopy-v260/folded.png",
+      "public/game/mobility/canopy-v260/opening-half.png",
+      "public/game/mobility/canopy-v260/opening-quarter.png",
+      "public/game/reserve-v5/endgame/ash-salamander.png",
+      "public/game/reserve-v5/endgame/canopy-prowler.png",
+      "public/game/reserve-v5/endgame/dune-burrower.png",
+      "public/game/reserve-v5/endgame/mire-hydra-young.png",
+      "public/game/reserve-v5/endgame/obsidian-sentry.png",
+      "public/game/reserve-v5/endgame/spore-bearer.png",
+      "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+      "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+      "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+      "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+      "public/game/reserve-v5/poses/xeno-drone-live-capture.png"
+    ]
+  },
+  "sourceFingerprint": {
+    "files": 6561,
+    "bytes": 205367353,
+    "inventorySha256": "7273082057c01a7573e346b623c5d7b03c256d30a822568495054741937aac33",
+    "allSourceFilesIndependentlyStreamHashedAgainstGitObjects": true,
+    "declaredSourceInputsCovered": 3261,
+    "allCurrentApplicationFilesCovered": true,
+    "matchesLocalCurrentSourceLog": true,
+    "readBufferBytes": 262144
+  },
+  "audio": {
+    "slots": 81,
+    "recordings": 41,
+    "allRecordingPinsDirectlyVerifiedAgainstPublishedGitBytes": true,
+    "historicalProducerAndV280ReceiptRetained": true,
+    "composedSourceExact": true,
+    "proceduralBiomaskCueCount": 9,
+    "proceduralCuesCountedAsRecordings": false
+  },
+  "logsVerified": [
+    {
+      "path": "01-bible-materialization.log",
+      "bytes": 188,
+      "sha256": "a570cbdf563d42f2fd42c7d30e16113bfb58daafdb6576dd35e9c1651feb8f44",
+      "exitCode": 0
+    },
+    {
+      "path": "02-receipt-and-bounds-tests.log",
+      "bytes": 1838,
+      "sha256": "deb963de80031d844174e6d612cd0479320f74785209b623ca9691ee808b6b61",
+      "exitCode": 0
+    },
+    {
+      "path": "03-consolidation-tests-after-local-hydration.log",
+      "bytes": 11404,
+      "sha256": "0d4dd6e316384fd344a0578f03a0fe221f952604a923e4bf23284f8a0f991af6",
+      "exitCode": 0
+    },
+    {
+      "path": "04-prop-catalogue-materialization.log",
+      "bytes": 319,
+      "sha256": "f70502be9b9d732fe6d2f84f3b78cdf4ea51b13839d71b7a78f5dec15e3501c3",
+      "exitCode": 0
+    },
+    {
+      "path": "05-local-candidate.log",
+      "bytes": 1472,
+      "sha256": "3efe3a06509a24ec5428995dd39247435f239a8c1cd6fc65bef32fcaca4f91bf",
+      "exitCode": 0
+    },
+    {
+      "path": "06-local-reproduction.log",
+      "bytes": 184,
+      "sha256": "7c89c144e66c3d191099f370ce541f7349d23dc8119b9dcf03bc4079218dd96e",
+      "exitCode": 0
+    },
+    {
+      "path": "07-current-source-check.log",
+      "bytes": 300,
+      "sha256": "b9a904f5b314307719ae81fb53d9b052debff0c1dc7eee5311bccd83f4f23c29",
+      "exitCode": 0
+    },
+    {
+      "path": "08-protected-inventory-status.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0
+    }
+  ],
+  "localSnapshotReproductionConfirmed": true,
+  "protectedInventoriesAndAdmissionUnchanged": true,
+  "trackedWorkingTreeClean": true,
+  "details": {
+    "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/independent-local-candidate-review-details.json.gz",
+    "bytes": 975998,
+    "sha256": "391c0c4cc0b5995504e40ff123f8445391506cd1d0680d81eabb1e97978ee275"
+  },
+  "repositoryFilesModifiedByReviewer": false,
+  "gitRefsModifiedByReviewer": false,
+  "admissionDecisionWritten": false,
+  "limits": [
+    "Local reproduction only; the raw receipt has no GitHub run or attempt. An official artifact is still required.",
+    "Local Node is v24.22.3 whereas the official workflow requests Node 22; the independent receipt does not substitute for that execution.",
+    "The first local consolidation attempt failed because one manifest was absent from the sparse checkout; its log is retained separately. The official checkout wildcard includes the exact manifest.",
+    "No browser journey, compiled deployment, listening test or human art validation was performed by this review."
+  ]
+}

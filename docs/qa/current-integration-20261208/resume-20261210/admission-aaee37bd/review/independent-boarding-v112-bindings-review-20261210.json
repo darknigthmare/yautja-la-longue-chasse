@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-12-10T14:48:07.773736+00:00",
+  "reviewer": "independent /root/revue_clinique",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_REVIEWED_HARNESS_BINDINGS",
+  "baseCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "observedHead": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "scope": "Read-only review of the five boarding/V112 harness files at the listed exact bytes. No production gameplay change, test execution or official admission by this reviewer.",
+  "files": [
+    {
+      "path": "tests/hunt-exploration-save-runtime.test.mjs",
+      "before": {
+        "bytes": 21265,
+        "sha256": "db5aa7599ef53a16c7fe2f741ed0f05998ae47bb0a347b1d229546c1f14bf25b",
+        "gitBlob": "4e3d853fc9607504de943fefe14ed159b2da5c43"
+      },
+      "after": {
+        "bytes": 21295,
+        "sha256": "37c0c1d8696397c71ccb9c01946e5dbf108fc66c9f73ba76c2787880f176fbf0",
+        "gitBlob": "877d0b43192f0fdc626703018389640985de6d81"
+      },
+      "inPriorRuntimeCandidate": true,
+      "inCurrentSourceScope": true
+    },
+    {
+      "path": "tests/hunt-jump-assist-runtime.test.mjs",
+      "before": {
+        "bytes": 25987,
+        "sha256": "737e9424c72d47b52e444688d0f91de3d94fe00488ba84827275743b4a85744d",
+        "gitBlob": "c387fb91565d886b6bd5226d62d675d045ff6dd2"
+      },
+      "after": {
+        "bytes": 26247,
+        "sha256": "019b8a1a127f496c4e46205a63a0a07cf841162fbf9cf859c200a947efa19660",
+        "gitBlob": "06864647b9d80351ac19c73e71a3d97cb6755597"
+      },
+      "inPriorRuntimeCandidate": true,
+      "inCurrentSourceScope": true
+    },
+    {
+      "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+      "before": {
+        "bytes": 42010,
+        "sha256": "dd4738af8da46b93fb59c8b7184ae2f58ccfaf48112fb271da8bb91b7976c383",
+        "gitBlob": "ad7c7d020d7c1d003bdf3214e4a5bfd3909c5c0f"
+      },
+      "after": {
+        "bytes": 42250,
+        "sha256": "2632641cd0fa6c1e35d2899a3e3ca57fe72436f1a517355183910b8419abd161",
+        "gitBlob": "adb3c9b8968358c0977aada6a4e697281243e0fc"
+      },
+      "inPriorRuntimeCandidate": true,
+      "inCurrentSourceScope": true
+    },
+    {
+      "path": "tests/conservation-persistence-ui-v112.test.mjs",
+      "before": {
+        "bytes": 22249,
+        "sha256": "7c3aa8ef093678bb3fd2bfe7e5e709dd8a6e29b36476ec67f701dd4021c44333",
+        "gitBlob": "c7ba36bc0da7143a0cfaebfd749f4935fe467756"
+      },
+      "after": {
+        "bytes": 22297,
+        "sha256": "476c151dca977e150763918676380a94f9751d24425ba70bde5e51e847b9235f",
+        "gitBlob": "8198d5638f9cfc7caefeeed7c3569eeaacfb21a0"
+      },
+      "inPriorRuntimeCandidate": true,
+      "inCurrentSourceScope": true
+    },
+    {
+      "path": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+      "before": {
+        "bytes": 10250,
+        "sha256": "63fa45c0aebbac15b0e1bf6d3a02bdb231e9d1fcea0e2c91d8126c5d9655c481",
+        "gitBlob": "d1d5fe88aa50ee84c1084873565f40011bea7ed9"
+      },
+      "after": {
+        "bytes": 10319,
+        "sha256": "317419b6a84c36d5353c9153b8273ecd9f2d6ac4fee1eac6d9bfb9ed6ac6533f",
+        "gitBlob": "9316fe0af01f5d0521623bb639d7e9a050d7a61b"
+      },
+      "inPriorRuntimeCandidate": true,
+      "inCurrentSourceScope": true
+    }
+  ],
+  "combinedDiffSha256": "36ec502f9ec48a0b9f3091afc4e4f7bd0dea44ab218e1e666595805819e9f1a0",
+  "findings": [
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "path": "tests/hunt-exploration-save-runtime.test.mjs",
+      "claim": "The in-memory complete native bundle exports the real reconcileHuntMimicryNoiseV281. The existing nativeHelpers injection supplies that production helper to the extracted restoreCheckpoint VM; no no-op or permissive eligibility replacement was introduced."
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "path": "tests/hunt-jump-assist-runtime.test.mjs",
+      "claim": "The retry VM captures the optional campaign biomask flight before creating handlers. Its default movement fixture invokes real makeGameState without a campaign flight, yielding undefined as in the production frozen initializer. If a flight is present it is copied rather than shared."
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+      "claim": "The browser generator extracts real isJsonObject and legacyHuntBiomaskIdentityV2 through the existing extractor, which supports function declarations. It imports the real campaign settlement, identity and appearance normalizer. Existing source-byte fingerprints, callback extraction and no-undef verification remain in place."
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "path": "tests/conservation-persistence-ui-v112.test.mjs",
+      "claim": "The Node session supplies initial sequence zero, and isolated terminal preflight supplies an empty pendingSocialWriteRef. The diff preserves every existing assertion and the actual generated-module no-undef check."
+    },
+    {
+      "status": "CORRECTED_DURING_REVIEW",
+      "path": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+      "claim": "The initially proposed Node-only correction left the mounted browser session without a sequence and departure mask identity. The reviewed final fixture now sets sequence zero and clones appearance from the actual mounted HuntCanvas handle into biomaskAppearanceV2. The generator exposes the received production appearance parameter, avoiding a later wardrobe reread. No runtime fallback or weakening of identity/sequence guards was introduced."
+    }
+  ],
+  "resolvedIssueEvidence": [
+    "app/game/GameClient.tsx:1279-1281",
+    "app/game/GameClient.tsx completeMission session.sequence + 1 and legacyHuntBiomaskIdentityV2(session.configuration)",
+    "app/game/systems/biomaskCampaignV2.ts:362-373",
+    "tests/browser/hunt-lifecycle-v112.fixture.jsx:49-55"
+  ],
+  "limits": [
+    "The boarding 30-case group and conservation file execution are delegated to etat_github; no outcome is asserted in this source-only receipt.",
+    "The mounted native browser recipe has not been reviewed as executed in this receipt.",
+    "Fixture session admission remains a declared harness boundary, not a full campaign walkthrough.",
+    "The baseline aaee receipts remain historical; changed runtime source/test bytes require the new official candidate and a fresh current-source fingerprint."
+  ],
+  "mutations": {
+    "repositoryFilesChangedByReviewer": [],
+    "gitChangedByReviewer": false,
+    "admissionChangedByReviewer": false,
+    "reportOnlyOutsideRepository": true
+  }
+}

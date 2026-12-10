@@ -1,0 +1,72 @@
+{
+  "status": "PASS_SAVED_WORKBOOK_CELLS_STYLES_AND_VISUAL_MODEL",
+  "sourceCommit": "d9338db893c5ac937aed83f5053fc651f95e2572",
+  "sourceTree": "528186b7be06cf7076cc1c0b577510f015916e4c",
+  "auditBoundary": "PUBLISHED_SOURCE_WITH_OFFICIAL_GENERATION_PENDING",
+  "workbookSha256": "54b1d4045fedeb019284080de2ef8d1fc91ea26218ab440aa59d8f57f1817f61",
+  "visualReviewPerformed": true,
+  "visualReviewAtUtc": "2026-12-10T16:37:56.891980+00:00",
+  "visualScope": "Root viewed the three images rendered from the actual saved worksheet cell/style model. The observed queue and the boundaries of earlier evidence are explicit. No native Excel execution is claimed.",
+  "checks": {
+    "style": "PASS new sheet",
+    "formula": "PASS new sheet",
+    "worksheetOrderAndErrorCache": "PASS seven sheets",
+    "historicalWorksheetPartsByteExact": 6,
+    "historicalFormulasPreserved": 5,
+    "historicalNativeLinksPreserved": 112,
+    "newNativeLinks": 33,
+    "priorityFormulaMutation": "10 -> 9 -> 10",
+    "savedCellModelRendering": {
+      "cells": 420,
+      "effectiveStyles": 14,
+      "computedPriorityCount": 10
+    }
+  },
+  "artifacts": [
+    {
+      "file": "AUDIT_PRIORITES_YAUTJA_REPRISE4_20261210.xlsx",
+      "bytes": 55359,
+      "sha256": "54b1d4045fedeb019284080de2ef8d1fc91ea26218ab440aa59d8f57f1817f61"
+    },
+    {
+      "file": "append-verification.json",
+      "bytes": 1417,
+      "sha256": "e4ad0ffbd83ed6df70e827b12357334319473ef4be9e62b5e7bbe5fe672e7746"
+    },
+    {
+      "file": "sheet-build-receipt.json",
+      "bytes": 266,
+      "sha256": "b63f150995411d2f4b1d0d091f9789e98fabdb279513b5ffa7de6640c722279b"
+    },
+    {
+      "file": "saved-model-render-receipt.json",
+      "bytes": 474,
+      "sha256": "8c9af544ccfc36249fee7d3b8cee9d979a988540db0cb9470719609fab7b5b82"
+    },
+    {
+      "file": "workbook-pipeline-receipt.json",
+      "bytes": 5635,
+      "sha256": "dd6b0716bd33086824a8766e8cf4f00f9c5561891c7d53d43e9f440f390c23b0"
+    },
+    {
+      "file": "saved-overview.png",
+      "bytes": 161968,
+      "sha256": "9b6902a6299158782286d3b7b1082014e460b21f06121cf68fa801f4106dba65"
+    },
+    {
+      "file": "saved-priorities.png",
+      "bytes": 231305,
+      "sha256": "4c811d0396cb48b3fd3ed21066b773d60cfd21af1e33a6518ce067114100cf03"
+    },
+    {
+      "file": "saved-evidence.png",
+      "bytes": 265680,
+      "sha256": "f60fbebf9e797d2b276440f22ed746e758857e5cb7693e9708c06660416c1f8c"
+    },
+    {
+      "file": "sheet-links.json",
+      "bytes": 6270,
+      "sha256": "bce120d1102378e4d75a3dd79a7e640ca00da6438a11848dd0688304a765586b"
+    }
+  ]
+}

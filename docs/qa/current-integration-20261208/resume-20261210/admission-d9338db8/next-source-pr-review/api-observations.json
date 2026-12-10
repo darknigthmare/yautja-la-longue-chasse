@@ -1,0 +1,375 @@
+{
+  "schema": "yautja.next-source-pr-api-observations.v1",
+  "observedAtUtc": "2026-12-10T16:17:39.229Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "integration": "d9338db893c5ac937aed83f5053fc651f95e2572",
+  "comparisonFileListWarning": "GitHub compare file arrays are capped at 300 and are not used as complete path counts; full tree-only local diffs follow.",
+  "pulls": [
+    {
+      "number": 312,
+      "title": "PHG V278–V284 : voix continues, équipements actifs et statuts Isles",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312",
+      "branch": "feat/phg-vocalisations-continuation-v278-20261210",
+      "currentHead": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "composedHead": "e719cf69027e59c325f28a698e73173767bb84b3",
+      "previousLateObservedHead": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "advancedSinceLateObservation": false,
+      "baseBranch": "main",
+      "baseSha": "47e43fe35612d761af98f25980b3b424db43290c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeableAgainstPrBase": true,
+      "updatedAt": "2026-12-10T15:56:10Z",
+      "prDiffAgainstCurrentMain": {
+        "commits": 10,
+        "changedFiles": 802,
+        "additions": 227209,
+        "deletions": 1335
+      },
+      "comparisons": {
+        "delta": {
+          "base": "e719cf69027e59c325f28a698e73173767bb84b3",
+          "head": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+          "status": "ahead",
+          "aheadBy": 4,
+          "behindBy": 0,
+          "totalCommits": 4,
+          "mergeBase": "e719cf69027e59c325f28a698e73173767bb84b3",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/e719cf69027e59c325f28a698e73173767bb84b3...e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+        },
+        "old-integration": {
+          "base": "e719cf69027e59c325f28a698e73173767bb84b3",
+          "head": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "status": "ahead",
+          "aheadBy": 29,
+          "behindBy": 0,
+          "totalCommits": 29,
+          "mergeBase": "e719cf69027e59c325f28a698e73173767bb84b3",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/e719cf69027e59c325f28a698e73173767bb84b3...d9338db893c5ac937aed83f5053fc651f95e2572"
+        },
+        "integration-head": {
+          "base": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "head": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+          "status": "diverged",
+          "aheadBy": 4,
+          "behindBy": 29,
+          "totalCommits": 4,
+          "mergeBase": "e719cf69027e59c325f28a698e73173767bb84b3",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/d9338db893c5ac937aed83f5053fc651f95e2572...e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+        }
+      }
+    },
+    {
+      "number": 314,
+      "title": "Réserve V6 — chasseur modulaire, captifs lisibles et faunes animées",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
+      "branch": "codex/reserve-loadout-deployment-20261210",
+      "currentHead": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+      "composedHead": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+      "previousLateObservedHead": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+      "advancedSinceLateObservation": true,
+      "baseBranch": "main",
+      "baseSha": "47e43fe35612d761af98f25980b3b424db43290c",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeableAgainstPrBase": true,
+      "updatedAt": "2026-12-10T16:06:10Z",
+      "prDiffAgainstCurrentMain": {
+        "commits": 5,
+        "changedFiles": 384,
+        "additions": 300121,
+        "deletions": 238
+      },
+      "comparisons": {
+        "delta": {
+          "base": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+          "head": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+          "status": "ahead",
+          "aheadBy": 2,
+          "behindBy": 0,
+          "totalCommits": 2,
+          "mergeBase": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+          "returnedFileCount": 235,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/08ac600fe0c50058381ec134e019a19f912e2fc9...9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a"
+        },
+        "old-integration": {
+          "base": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+          "head": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "status": "ahead",
+          "aheadBy": 32,
+          "behindBy": 0,
+          "totalCommits": 32,
+          "mergeBase": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/08ac600fe0c50058381ec134e019a19f912e2fc9...d9338db893c5ac937aed83f5053fc651f95e2572"
+        },
+        "integration-head": {
+          "base": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "head": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+          "status": "diverged",
+          "aheadBy": 2,
+          "behindBy": 32,
+          "totalCommits": 2,
+          "mergeBase": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+          "returnedFileCount": 235,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/d9338db893c5ac937aed83f5053fc651f95e2572...9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a"
+        }
+      }
+    },
+    {
+      "number": 315,
+      "title": "Parcours de vie V9 : enquête du prototype, décès historiques et succession",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315",
+      "branch": "feature/life-paths-v4-20261210",
+      "currentHead": "768d181085e2994785bda3c1940d8f994da8e996",
+      "composedHead": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+      "previousLateObservedHead": "768d181085e2994785bda3c1940d8f994da8e996",
+      "advancedSinceLateObservation": false,
+      "baseBranch": "main",
+      "baseSha": "47e43fe35612d761af98f25980b3b424db43290c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeableAgainstPrBase": true,
+      "updatedAt": "2026-12-10T15:36:16Z",
+      "prDiffAgainstCurrentMain": {
+        "commits": 8,
+        "changedFiles": 521,
+        "additions": 274908,
+        "deletions": 522
+      },
+      "comparisons": {
+        "delta": {
+          "base": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+          "head": "768d181085e2994785bda3c1940d8f994da8e996",
+          "status": "ahead",
+          "aheadBy": 7,
+          "behindBy": 0,
+          "totalCommits": 7,
+          "mergeBase": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2...768d181085e2994785bda3c1940d8f994da8e996"
+        },
+        "old-integration": {
+          "base": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+          "head": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "status": "ahead",
+          "aheadBy": 34,
+          "behindBy": 0,
+          "totalCommits": 34,
+          "mergeBase": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2...d9338db893c5ac937aed83f5053fc651f95e2572"
+        },
+        "integration-head": {
+          "base": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "head": "768d181085e2994785bda3c1940d8f994da8e996",
+          "status": "diverged",
+          "aheadBy": 4,
+          "behindBy": 31,
+          "totalCommits": 4,
+          "mergeBase": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/d9338db893c5ac937aed83f5053fc651f95e2572...768d181085e2994785bda3c1940d8f994da8e996"
+        }
+      }
+    },
+    {
+      "number": 318,
+      "title": "Personnages modulaires V258–V262 : Canopy, appuis mobiles et arsenal",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318",
+      "branch": "fix/modular-characters-recovery-v258-20261210",
+      "currentHead": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+      "composedHead": "16084af4470a79508b0f32b3acc2c19b28865965",
+      "previousLateObservedHead": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+      "advancedSinceLateObservation": true,
+      "baseBranch": "main",
+      "baseSha": "47e43fe35612d761af98f25980b3b424db43290c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeableAgainstPrBase": true,
+      "updatedAt": "2026-12-10T16:09:53Z",
+      "prDiffAgainstCurrentMain": {
+        "commits": 6,
+        "changedFiles": 1089,
+        "additions": 834932,
+        "deletions": 302
+      },
+      "comparisons": {
+        "delta": {
+          "base": "16084af4470a79508b0f32b3acc2c19b28865965",
+          "head": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+          "status": "ahead",
+          "aheadBy": 2,
+          "behindBy": 0,
+          "totalCommits": 2,
+          "mergeBase": "16084af4470a79508b0f32b3acc2c19b28865965",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/16084af4470a79508b0f32b3acc2c19b28865965...3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a"
+        },
+        "old-integration": {
+          "base": "16084af4470a79508b0f32b3acc2c19b28865965",
+          "head": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "status": "ahead",
+          "aheadBy": 31,
+          "behindBy": 0,
+          "totalCommits": 31,
+          "mergeBase": "16084af4470a79508b0f32b3acc2c19b28865965",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/16084af4470a79508b0f32b3acc2c19b28865965...d9338db893c5ac937aed83f5053fc651f95e2572"
+        },
+        "integration-head": {
+          "base": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "head": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+          "status": "diverged",
+          "aheadBy": 2,
+          "behindBy": 31,
+          "totalCommits": 2,
+          "mergeBase": "16084af4470a79508b0f32b3acc2c19b28865965",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/d9338db893c5ac937aed83f5053fc651f95e2572...3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a"
+        }
+      }
+    },
+    {
+      "number": 319,
+      "title": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/319",
+      "branch": "feature/biomask-lifecycle-v1-20261210",
+      "currentHead": "8a535b4829800832c3a04e0e927c7f541200b87d",
+      "composedHead": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+      "previousLateObservedHead": "8a535b4829800832c3a04e0e927c7f541200b87d",
+      "advancedSinceLateObservation": false,
+      "baseBranch": "main",
+      "baseSha": "47e43fe35612d761af98f25980b3b424db43290c",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeableAgainstPrBase": true,
+      "updatedAt": "2026-12-10T14:59:54Z",
+      "prDiffAgainstCurrentMain": {
+        "commits": 3,
+        "changedFiles": 211,
+        "additions": 33497,
+        "deletions": 305
+      },
+      "comparisons": {
+        "delta": {
+          "base": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+          "head": "8a535b4829800832c3a04e0e927c7f541200b87d",
+          "status": "ahead",
+          "aheadBy": 1,
+          "behindBy": 0,
+          "totalCommits": 1,
+          "mergeBase": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+          "returnedFileCount": 111,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/338ffbe9115c41ee667c5ebb62f08b7e0ca78757...8a535b4829800832c3a04e0e927c7f541200b87d"
+        },
+        "old-integration": {
+          "base": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+          "head": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "status": "ahead",
+          "aheadBy": 33,
+          "behindBy": 0,
+          "totalCommits": 33,
+          "mergeBase": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/338ffbe9115c41ee667c5ebb62f08b7e0ca78757...d9338db893c5ac937aed83f5053fc651f95e2572"
+        },
+        "integration-head": {
+          "base": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "head": "8a535b4829800832c3a04e0e927c7f541200b87d",
+          "status": "diverged",
+          "aheadBy": 1,
+          "behindBy": 33,
+          "totalCommits": 1,
+          "mergeBase": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+          "returnedFileCount": 111,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/d9338db893c5ac937aed83f5053fc651f95e2572...8a535b4829800832c3a04e0e927c7f541200b87d"
+        }
+      }
+    },
+    {
+      "number": 320,
+      "title": "Dev : 27 accès, huit chantiers suivis et retour aux filtres",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/320",
+      "branch": "feat/dev-catalogue-completion-20261210",
+      "currentHead": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "composedHead": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+      "previousLateObservedHead": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "advancedSinceLateObservation": false,
+      "baseBranch": "main",
+      "baseSha": "47e43fe35612d761af98f25980b3b424db43290c",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeableAgainstPrBase": true,
+      "updatedAt": "2026-12-10T15:16:41Z",
+      "prDiffAgainstCurrentMain": {
+        "commits": 2,
+        "changedFiles": 15,
+        "additions": 868,
+        "deletions": 32
+      },
+      "comparisons": {
+        "delta": {
+          "base": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+          "head": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+          "status": "ahead",
+          "aheadBy": 1,
+          "behindBy": 0,
+          "totalCommits": 1,
+          "mergeBase": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+          "returnedFileCount": 12,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/78cd94e850deb8d8873b9b5ec7ca0b04c23ed048...aea581fc79bb133bfd3d8211d6e12f403f2fb40e"
+        },
+        "old-integration": {
+          "base": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+          "head": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "status": "ahead",
+          "aheadBy": 34,
+          "behindBy": 0,
+          "totalCommits": 34,
+          "mergeBase": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+          "returnedFileCount": 300,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/78cd94e850deb8d8873b9b5ec7ca0b04c23ed048...d9338db893c5ac937aed83f5053fc651f95e2572"
+        },
+        "integration-head": {
+          "base": "d9338db893c5ac937aed83f5053fc651f95e2572",
+          "head": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+          "status": "diverged",
+          "aheadBy": 1,
+          "behindBy": 34,
+          "totalCommits": 1,
+          "mergeBase": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+          "returnedFileCount": 12,
+          "tooLargeFlag": null,
+          "compareUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/d9338db893c5ac937aed83f5053fc651f95e2572...aea581fc79bb133bfd3d8211d6e12f403f2fb40e"
+        }
+      }
+    }
+  ]
+}

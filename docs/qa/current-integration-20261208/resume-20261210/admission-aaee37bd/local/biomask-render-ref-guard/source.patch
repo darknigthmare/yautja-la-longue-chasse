@@ -1,0 +1,279 @@
+diff --git a/app/game/GameClient.tsx b/app/game/GameClient.tsx
+index 27f2c2516c..b381bc8fb4 100644
+--- a/app/game/GameClient.tsx
++++ b/app/game/GameClient.tsx
+@@ -3045,12 +3045,28 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
+   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
+     pendingHuntResult, persistSocialProgress, playerWorkshopPresenceV1, resumableHunt, screen, settingsOpen]);
+ 
+-  const biomaskWorkshopContextV2 = useCallback((display = false): BiomaskWorkshopContextV2 => {
++  // Display only the confirmed owner-bound observation. Transactions below
++  // re-read the live actor and session; a rendered quote grants no service access.
++  const biomaskWorkshopDisplayPresenceV2: BiomaskWorkshopPresenceV2 = hubLocation === "homeworld"
++    ? homeworldBiomaskWorkshopPresenceV2(save)
++    : hubLocation === "deck" && biomaskWorkshopDisplayV2?.ownerCreatedAt === save.createdAt
++      ? biomaskWorkshopDisplayV2.presence : { kind: "remote", inInteractionRange: false };
++  const biomaskWorkshopDisplayContextV2: BiomaskWorkshopContextV2 = {
++    ...biomaskWorkshopDisplayPresenceV2, ownerCreatedAt: save.createdAt,
++    active: hydrated && save.createdAt === entry.ownerCreatedAt && !newGamePhase &&
++      (screen === "armory" || screen === "customization"),
++    accessible: hubLocation !== "homeworld" || tribunalAccessV147(save.tribunalV147).city,
++    paused: !gameFocusedV89 || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy,
++    huntActive: !!(pendingHuntResult || resumableHunt || save.biomaskCampaignV2?.activeSortie || save.planetArrival ||
++      save.planetArrivalRun || save.spaceBoardingResumeV4 || save.reserveHuntV1?.active ||
++      save.reserveCaptureExpeditionV2 && save.reserveCaptureExpeditionV2.status !== "settled"),
++  };
++
++  const biomaskWorkshopContextV2 = useCallback((): BiomaskWorkshopContextV2 => {
+     const current = saveRef.current;
+     const presence: BiomaskWorkshopPresenceV2 = hubLocation === "homeworld"
+       ? homeworldBiomaskWorkshopPresenceV2(current)
+-      : hubLocation === "deck" ? display && biomaskWorkshopDisplayV2?.ownerCreatedAt === current.createdAt
+-        ? biomaskWorkshopDisplayV2.presence : shipBiomaskWorkshopPresenceV2(biomaskWorkshopObserverRefV2.current?.() ?? null)
++      : hubLocation === "deck" ? shipBiomaskWorkshopPresenceV2(biomaskWorkshopObserverRefV2.current?.() ?? null)
+         : { kind: "remote", inInteractionRange: false };
+     return { ...presence, ownerCreatedAt: current.createdAt,
+       active: sessionAliveRef.current && current.createdAt === entry.ownerCreatedAt && !newGamePhase &&
+@@ -3060,7 +3076,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
+       huntActive: !!(pendingHuntResult || resumableHunt || activeHuntSessionRef.current || current.planetArrival ||
+         current.planetArrivalRun || current.spaceBoardingResumeV4 || current.reserveHuntV1?.active ||
+         current.reserveCaptureExpeditionV2 && current.reserveCaptureExpeditionV2.status !== "settled") };
+-  }, [archiveRecoveryIssue, archiveTransferBusy, biomaskWorkshopDisplayV2, campaignSaveBusy, entry.ownerCreatedAt,
++  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt,
+     gameFocusedV89, hubLocation, newGamePhase, pendingHuntResult, resumableHunt, screen, settingsOpen]);
+ 
+   const openBiomaskWorkshopV2 = useCallback(() => {
+@@ -3098,11 +3114,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
+     <h3>Établi du biomask</h3>
+     <p>Consulte les pièces enregistrées et l’intégrité du masque équipé. Les réparations se font au poste de l’armurerie du vaisseau ou à l’établi des Forges du monde natal.</p>
+     {!biomaskWorkshopOpenV2 ? <button type="button" className="alien-button" onClick={openBiomaskWorkshopV2}
+-      disabled={!biomaskWorkshopContextV2(true).active || biomaskWorkshopContextV2(true).paused}>Ouvrir l’établi du biomask</button>
++      disabled={!biomaskWorkshopDisplayContextV2.active || biomaskWorkshopDisplayContextV2.paused}>Ouvrir l’établi du biomask</button>
+       : <Suspense fallback={<p>Ouverture de l’établi…</p>}><BiomaskWorkshopPanelV2
+         state={save.biomaskCampaignV2} ownerCreatedAt={save.createdAt} appearance={campaignAppearanceV146(save)}
+         selectedMaskId={hunterBiomaskIdentityV2(campaignAppearanceV146(save))} clanMarks={save.profile.clanMarks}
+-        context={biomaskWorkshopContextV2(true)} onCommand={commitBiomaskWorkshopV2}
++        context={biomaskWorkshopDisplayContextV2} onCommand={commitBiomaskWorkshopV2}
+         onClose={() => setBiomaskWorkshopOpenV2(false)} /></Suspense>}
+   </section>;
+ 
+diff --git a/tests/biomask-campaign-host-v2.test.mjs b/tests/biomask-campaign-host-v2.test.mjs
+index db1d787bb8..f330b699b0 100644
+--- a/tests/biomask-campaign-host-v2.test.mjs
++++ b/tests/biomask-campaign-host-v2.test.mjs
+@@ -15,33 +15,52 @@ const masks = source.load('app/game/systems/biomaskCampaignV2.ts');
+ const lifecycle = source.load('app/game/systems/biomaskLifecycleV1.ts');
+ const bridge = source.load('app/game/biomaskCampaignBridgeV2.ts');
+ const identity = source.load('app/game/systems/biomaskIdentityV2.ts');
++const workshopAccess = source.load('app/game/systems/biomaskWorkshopAccessV2.ts');
++const shipInterior = source.load('app/game/systems/shipInterior25d.ts');
++const customization = source.load('app/game/systems/hunterCustomizationV146.ts');
++const tribunal = source.load('app/game/systems/honorTribunalV147.ts');
+ const client = ts.createSourceFile('GameClient.tsx', readFileSync(new URL('../app/game/GameClient.tsx', import.meta.url), 'utf8'),
+   ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+ const callbacks = ['persistSocialProgress', 'persistActiveHunt', 'persistActiveHuntCheckpoint',
+   'suspendActiveHunt', 'retireArrivalRecovery', 'completeMission'];
+-const declarations = new Map();
++const workshopCallbacks = ['biomaskWorkshopContextV2', 'openBiomaskWorkshopV2', 'commitBiomaskWorkshopV2'];
++const displayValues = ['biomaskWorkshopDisplayPresenceV2', 'biomaskWorkshopDisplayContextV2'];
++const declarations = new Map(), displayDeclarations = new Map();
+ function visit(node) {
+-  if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && callbacks.includes(node.name.text)) {
++  if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && [...callbacks, ...workshopCallbacks].includes(node.name.text)) {
+     assert.equal(declarations.has(node.name.text), false, `one production callback: ${node.name.text}`);
+     assert(node.initializer && ts.isCallExpression(node.initializer));
+     const callback = node.initializer.arguments[0];
+     assert(ts.isArrowFunction(callback) || ts.isFunctionExpression(callback));
+     declarations.set(node.name.text, callback.getText(client));
+   }
++  if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && displayValues.includes(node.name.text)) {
++    assert.equal(displayDeclarations.has(node.name.text), false, `one production display value: ${node.name.text}`);
++    assert(node.initializer);
++    displayDeclarations.set(node.name.text, node.initializer.getText(client));
++  }
+   ts.forEachChild(node, visit);
+ }
+ visit(client);
+-assert.equal(declarations.size, callbacks.length);
+-const helpers = ['isJsonObject', 'legacyHuntBiomaskIdentityV2', 'reserveIntakeStateChangedV1'].map(name => {
++assert.equal(declarations.size, callbacks.length + workshopCallbacks.length);
++assert.equal(displayDeclarations.size, displayValues.length);
++function productionHelper(name) {
+   const found = client.statements.filter(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
+   assert.equal(found.length, 1, `one production helper: ${name}`);
+   return found[0].getText(client);
+-});
++}
++const helpers = ['isJsonObject', 'legacyHuntBiomaskIdentityV2', 'reserveIntakeStateChangedV1'].map(productionHelper);
+ const compiled = ts.transpileModule([
+   ...helpers,
+   ...callbacks.map(name => `const ${name} = ${declarations.get(name)};`),
+   `return { ${callbacks.join(', ')} };`,
+ ].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
++const compiledWorkshop = ts.transpileModule([
++  productionHelper('campaignAppearanceV146'),
++  ...displayValues.map(name => `const ${name} = ${displayDeclarations.get(name)};`),
++  ...workshopCallbacks.map(name => `const ${name} = ${declarations.get(name)};`),
++  `return { displayContext: biomaskWorkshopDisplayContextV2, ${workshopCallbacks.join(', ')} };`,
++].join('\n'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
+ 
+ const OWNER = '2026-12-10T12:00:00.000Z';
+ const MAIN_KEY = 'biomask-host-main-v2';
+@@ -309,3 +328,157 @@ test('a later authenticated legacy run imports its own damage instead of replayi
+   assert.equal(after.lastReturn.report.outcome, 'abandoned');
+   assert.equal(after.pieces[0].condition, 20);
+ });
++
++/** Re-render the actual display expressions and callbacks with React state
++ * inputs. Live refs, physical observation, reducers and the campaign writer
++ * remain separate, so an earlier displayed quote cannot become authority. */
++function mountWorkshop() {
++  const setup = mount();
++  const returned = masks.settleBiomaskSortieV2(setup.saveRef.current.biomaskCampaignV2,
++    masks.biomaskReturnFromRuntimeV2(setup.flight, setup.runtime, 1, 'extracted'));
++  assert(returned.ok, returned.message);
++  const written = saves.writeSaveWithStatus({ ...setup.saveRef.current,
++    biomaskCampaignV2: returned.state, profile: { ...setup.saveRef.current.profile, clanMarks: 100 } }, setup.device, MAIN_KEY);
++  assert(written.persisted, written.failure);
++  setup.saveRef.current = setup.view.renderedSave = written.save;
++  setup.environment.activeHuntSessionRef.current = null;
++  setup.device.events.length = 0;
++  const physical = { current: { roomId: 'wall-armory', ...shipInterior.SHIP_INTERIOR_25D_ROOMS['wall-armory'].station.approach }, reads: 0 };
++  const observed = workshopAccess.shipBiomaskWorkshopPresenceV2(physical.current);
++  assert.deepEqual(observed, { kind: 'ship-armory', inInteractionRange: true });
++  const environment = { ...setup.environment, ...masks, ...workshopAccess, ...customization, ...tribunal,
++    persistSocialProgress: setup.host.persistSocialProgress,
++    hydrated: true, hubLocation: 'deck', screen: 'armory', newGamePhase: null,
++    gameFocusedV89: true, settingsOpen: false, archiveTransferBusy: false, archiveRecoveryIssue: null,
++    campaignSaveBusy: false, pendingHuntResult: null, resumableHunt: null, biomaskWorkshopOpenV2: false,
++    biomaskWorkshopDisplayV2: { ownerCreatedAt: OWNER, presence: observed },
++    biomaskWorkshopObserverRefV2: { current: () => { physical.reads++; return physical.current; } },
++    // Rescue ownership is an independent activity gate, as in the other host
++    // fixtures above. Its current refusal must still be obeyed by this callback.
++    rescuePhysicalActivityRefusalR1EE: () => setup.view.rescueRefusal ?? null,
++    setBiomaskWorkshopOpenV2: value => { environment.biomaskWorkshopOpenV2 = value; },
++  };
++  const render = (overrides = {}) => {
++    const values = { ...environment, save: setup.view.renderedSave, ...overrides };
++    return new Function(...Object.keys(values), compiledWorkshop)(...Object.values(values));
++  };
++  const command = { type: 'repair', maskId: 'jungle', expectedRevision: returned.state.revision };
++  const open = () => {
++    render().openBiomaskWorkshopV2();
++    assert.equal(environment.biomaskWorkshopOpenV2, true);
++    const host = render();
++    const quote = masks.quoteBiomaskWorkshopV2(setup.saveRef.current.biomaskCampaignV2, command,
++      host.displayContext, setup.saveRef.current.profile.clanMarks);
++    assert(quote.ok, quote.message); assert(quote.cost > 0);
++    return { host, quote };
++  };
++  return { ...setup, environment, physical, render, command, open };
++}
++
++test('workshop display reads only React save and confirmed owner observation, never refs or the live observer', () => {
++  const setup = mountWorkshop();
++  const forbidden = { get current() { assert.fail('A display expression read a live ref'); } };
++  const refs = { saveRef: forbidden, sessionAliveRef: forbidden, activeHuntSessionRef: forbidden,
++    biomaskWorkshopObserverRefV2: forbidden };
++  const confirmed = setup.render(refs).displayContext;
++  assert.equal(confirmed.kind, 'ship-armory'); assert.equal(confirmed.inInteractionRange, true);
++  assert.equal(confirmed.active, true); assert.equal(confirmed.huntActive, false);
++  for (const observation of [null, { ownerCreatedAt: 'another-owner', presence: { kind: 'ship-armory', inInteractionRange: true } }]) {
++    const display = setup.render({ ...refs, biomaskWorkshopDisplayV2: observation }).displayContext;
++    assert.equal(display.kind, 'remote'); assert.equal(display.inInteractionRange, false);
++  }
++  const foreign = setup.render({ ...refs, save: { ...setup.view.renderedSave, createdAt: 'another-owner' } }).displayContext;
++  assert.equal(foreign.kind, 'remote'); assert.equal(foreign.active, false);
++  assert.equal(setup.render({ ...refs, hydrated: false }).displayContext.active, false);
++  assert.equal(setup.physical.reads, 0, 'Rendering cannot ask the ship actor for transaction authority');
++  assert.equal(setup.device.events.length, 0);
++});
++
++for (const [label, change] of [
++  ['observer removed', setup => { setup.environment.biomaskWorkshopObserverRefV2.current = null; }],
++  ['actor leaves the post', setup => { setup.physical.current = null; }],
++  ['actor is out of range', setup => { setup.physical.current = { roomId: 'wall-armory', x: 32, y: 32 }; }],
++  ['campaign owner changes', setup => { setup.saveRef.current = { ...setup.saveRef.current, createdAt: 'another-owner' }; }],
++  ['session expires', setup => { setup.environment.sessionAliveRef.current = false; }],
++  ['live hunt starts before React publication', setup => { setup.environment.activeHuntSessionRef.current = setup.session; }],
++  ['focus is lost', setup => { setup.environment.gameFocusedV89 = false; }],
++  ['settings pause opens', setup => { setup.environment.settingsOpen = true; }],
++  ['archive transfer starts', setup => { setup.environment.archiveTransferBusy = true; }],
++  ['archive recovery blocks the save', setup => { setup.environment.archiveRecoveryIssue = 'Pending recovery'; }],
++  ['campaign checkpoint starts', setup => { setup.environment.campaignSaveBusy = true; }],
++  ['hunt result becomes pending', setup => { setup.environment.pendingHuntResult = { result: {} }; }],
++  ['a resumable hunt appears', setup => { setup.environment.resumableHunt = { runId: 'new-hunt' }; }],
++  ['physical rescue takes ownership', setup => { setup.view.rescueRefusal = 'Recovery owns the actor'; }],
++  ['workshop is closed', setup => { setup.environment.biomaskWorkshopOpenV2 = false; }],
++]) {
++  test(`a favourable displayed biomask quote cannot pay after ${label}`, () => {
++    const setup = mountWorkshop(), { host } = setup.open();
++    const displayed = structuredClone(host.displayContext), before = setup.device.data.get(MAIN_KEY);
++    change(setup);
++    const currentBeforeClick = JSON.stringify(setup.saveRef.current);
++    const result = setup.render().commitBiomaskWorkshopV2(setup.command);
++    assert.equal(result.ok, false, label);
++    assert.deepEqual(host.displayContext, displayed, 'The earlier display remains only an observation');
++    assert.equal(JSON.stringify(setup.saveRef.current), currentBeforeClick, 'A refused click cannot alter current memory');
++    assert.equal(setup.device.data.get(MAIN_KEY), before, 'A refused click cannot charge or repair the durable record');
++    assert.equal(setup.device.events.length, 0);
++  });
++}
++
++test('a same-turn biomask callback reobserves the actor even while its rendered quote remains favourable', () => {
++  const setup = mountWorkshop(), { host } = setup.open();
++  const reads = setup.physical.reads, before = setup.device.data.get(MAIN_KEY);
++  setup.physical.current = null;
++  assert.equal(host.displayContext.inInteractionRange, true);
++  assert.equal(host.commitBiomaskWorkshopV2(setup.command).ok, false);
++  assert.equal(setup.physical.reads, reads + 1);
++  assert.equal(setup.device.data.get(MAIN_KEY), before); assert.equal(setup.device.events.length, 0);
++});
++
++test('a same-turn biomask callback refuses the old displayed price after the live balance is spent', () => {
++  const setup = mountWorkshop(), { host, quote } = setup.open();
++  assert(quote.ok); assert.equal(setup.view.renderedSave.profile.clanMarks, 100);
++  setup.saveRef.current = { ...setup.saveRef.current, profile: { ...setup.saveRef.current.profile, clanMarks: 0 } };
++  const before = setup.device.data.get(MAIN_KEY), current = JSON.stringify(setup.saveRef.current);
++  assert.equal(host.commitBiomaskWorkshopV2(setup.command).ok, false);
++  assert.equal(JSON.stringify(setup.saveRef.current), current);
++  assert.equal(setup.device.data.get(MAIN_KEY), before); assert.equal(setup.device.events.length, 0);
++});
++
++test('confirmed biomask repair debits once and replay after a real save reload does not write again', () => {
++  const setup = mountWorkshop(), { host, quote } = setup.open();
++  assert.equal(host.commitBiomaskWorkshopV2(setup.command).ok, true);
++  const first = setup.device.data.get(MAIN_KEY), ledger = setup.saveRef.current.biomaskCampaignV2;
++  assert.equal(setup.saveRef.current.profile.clanMarks, 100 - quote.cost);
++  assert.equal(ledger.pieces[0].condition, 100); assert.equal(ledger.lastWorkshop.cost, quote.cost);
++  assert.equal(host.commitBiomaskWorkshopV2(setup.command).ok, true, 'An already recorded command is idempotent');
++  setup.saveRef.current = setup.view.renderedSave = saves.normalizeSave(JSON.parse(first));
++  assert.equal(setup.render().commitBiomaskWorkshopV2(setup.command).ok, true);
++  assert.equal(setup.device.data.get(MAIN_KEY), first);
++  assert.equal(setup.saveRef.current.profile.clanMarks, 100 - quote.cost);
++  // The confirmed writer also keeps one recovery copy; neither replay writes.
++  assert.deepEqual(setup.device.events.filter(event => event.type === 'write').map(event => event.key),
++    [MAIN_KEY, `${MAIN_KEY}.backup`]);
++});
++
++for (const failure of ['blocked write', 'uncertain confirmation']) {
++  test(`biomask repair retries a ${failure} through the real campaign writer without double debit`, () => {
++    const setup = mountWorkshop(), { host, quote } = setup.open();
++    if (failure === 'blocked write') setup.device.blockMain = true;
++    else setup.device.uncertainMainOnce = true;
++    const before = setup.device.data.get(MAIN_KEY);
++    assert.equal(host.commitBiomaskWorkshopV2(setup.command).ok, false);
++    assert.equal(setup.saveRef.current.profile.clanMarks, 100);
++    assert.equal(setup.saveRef.current.biomaskCampaignV2.pieces[0].condition, 37);
++    if (failure === 'blocked write') assert.equal(setup.device.data.get(MAIN_KEY), before);
++    setup.device.blockMain = false;
++    assert.equal(host.commitBiomaskWorkshopV2(setup.command).ok, true);
++    assert.equal(setup.saveRef.current.profile.clanMarks, 100 - quote.cost);
++    assert.equal(setup.saveRef.current.biomaskCampaignV2.pieces[0].condition, 100);
++    const confirmed = setup.device.data.get(MAIN_KEY);
++    assert.equal(host.commitBiomaskWorkshopV2(setup.command).ok, true);
++    assert.equal(setup.device.data.get(MAIN_KEY), confirmed);
++    assert.deepEqual(setup.device.events.filter(event => event.type === 'write').map(event => event.key),
++      failure === 'blocked write' ? [MAIN_KEY, MAIN_KEY, `${MAIN_KEY}.backup`] : [MAIN_KEY]);
++  });
++}

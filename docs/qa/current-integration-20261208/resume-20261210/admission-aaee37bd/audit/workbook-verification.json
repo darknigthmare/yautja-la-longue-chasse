@@ -1,0 +1,67 @@
+{
+  "status": "PASS_SAVED_WORKBOOK_CELLS_STYLES_AND_VISUAL_MODEL",
+  "scope": "The authored sheet and the effective cells, formula, widths, row heights and styles extracted from the final saved XLSX were both rendered and visually inspected. All original worksheet bytes, formulas, caches and links remain preserved. The direct full-XLSX importer was killed with exit137; the bounded saved-cell rendering succeeded. No native Excel execution is claimed.",
+  "checks": {
+    "style": "PASS on new sheet",
+    "formula": "PASS new sheet",
+    "worksheetOrderAndErrorCache": "PASS seven sheets",
+    "historicalWorksheetPartsByteExact": 6,
+    "historicalFormulasPreserved": 5,
+    "historicalNativeLinksPreserved": 112,
+    "newNativeLinks": 27,
+    "priorityFormulaMutation": "10 -> 9 -> 10",
+    "savedCellModelRendering": "PASS; 420 cells, 14 effective styles, priority count10"
+  },
+  "artifacts": [
+    {
+      "file": "new-overview.png",
+      "bytes": 149692,
+      "sha256": "d18eebaaeec517d7206df4475301064dd9e7c66f173be18319e586072b1ab9d6"
+    },
+    {
+      "file": "new-priorities.png",
+      "bytes": 215671,
+      "sha256": "7b4ddacae0825bd323adf186b10b10e3f599b78ef75d2591d1bd689af1efae32"
+    },
+    {
+      "file": "new-evidence.png",
+      "bytes": 171517,
+      "sha256": "2aa5edba8fb855c781b9244c78af38ecde51b36bf94673026a1321486db811fb"
+    },
+    {
+      "file": "AUDIT_PRIORITES_YAUTJA_REPRISE4_20261210.xlsx",
+      "bytes": 54113,
+      "sha256": "8323762a964f6084a4ed00ac30c28b296da24fefb346a741338e324fdc685329"
+    },
+    {
+      "file": "append-verification.json",
+      "bytes": 1417,
+      "sha256": "a30df297e002b86254b7c9a52bc4f0a68c4660ad070ef3dff7925d1e973bc818"
+    },
+    {
+      "file": "sheet-build-receipt.json",
+      "bytes": 266,
+      "sha256": "ee90f4f0e3c52d7d668e482318d374e95fb8a118e0b1daefb82ff89e2d6f8311"
+    },
+    {
+      "file": "saved-overview.png",
+      "bytes": 149692,
+      "sha256": "d18eebaaeec517d7206df4475301064dd9e7c66f173be18319e586072b1ab9d6"
+    },
+    {
+      "file": "saved-priorities.png",
+      "bytes": 215671,
+      "sha256": "7b4ddacae0825bd323adf186b10b10e3f599b78ef75d2591d1bd689af1efae32"
+    },
+    {
+      "file": "saved-evidence.png",
+      "bytes": 171517,
+      "sha256": "2aa5edba8fb855c781b9244c78af38ecde51b36bf94673026a1321486db811fb"
+    },
+    {
+      "file": "saved-model-render-receipt.json",
+      "bytes": 400,
+      "sha256": "e3e3fa95ce919c8df4340028cbab28a8491a8e234d3fbca93851335cadaec063"
+    }
+  ]
+}

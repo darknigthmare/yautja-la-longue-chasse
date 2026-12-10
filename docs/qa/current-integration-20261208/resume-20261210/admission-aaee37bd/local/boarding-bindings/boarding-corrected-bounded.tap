@@ -1,0 +1,38 @@
+✔ the live mission chooses each real V139 source over the V3 fallback (3.185992ms)
+✔ missing or rejected V139 art uses old V3 only then, without throwing or awarding a game stat (0.377966ms)
+✔ unknown identity cannot inject an arbitrary asset path into active hunt (0.187612ms)
+✔ the real HuntCanvas preloads per-hunter assets once and preserves battle rigs (458.62555ms)
+✔ checkpoint captures detached discovery and saves/restores it through the real checksum schema (9.297527ms)
+✔ vertical camera position is derived from the hunter and never serialized (2.731191ms)
+✔ legacy checkpoints reveal only their actual room and foreign ids never enter the map (3.528926ms)
+✔ retry preserves knowledge found after the checkpoint without revealing skipped rooms (1.273948ms)
+✔ a newly entered sector is discovered before the checkpoint on the same simulation frame (20.150713ms)
+✔ checksum-valid but malformed combat snapshots are rejected before restoration (14.20697ms)
+✔ pilot acquisitions survive retry and resume without stacking the permanent energy bonus (5.442342ms)
+✔ legacy hunter embedded in a new floor returns safely to insertion with objectives intact (1.268991ms)
+✔ real jump handler grants one aerial pulse only and requires neutral after action locks (14.148953ms)
+✔ ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions (3.79902ms)
+✔ jump buffers and coyote timers never survive checkpoint roundtrip (4.3729ms)
+✔ real keyboard handlers keep jump held, create only fresh edges and release the upward jump (603.412491ms)
+✔ real movement and swept floor collision produce a higher held jump and no repeated jump on landing (633.339244ms)
+✔ real gamepad A supplies held jump separately from the edge and release cuts ascent (267.804202ms)
+✔ walking off a real ledge grants coyote time without spending boost, then expires (561.144266ms)
+✔ buffered landing launches on the collision frame without consuming the optional boost (709.519035ms)
+✔ ground and coyote assistance cannot invent the persistent ability or allow repeated airborne boosts (482.205521ms)
+✔ stepGame clears pending jump on pause and requires release before accepting another press (243.358123ms)
+✔ focus loss clears all input devices and ignores held A until neutral on return (497.67897ms)
+✔ real retry handler clears buffered and held inputs while preserving acquired traversal (243.678513ms)
+✔ real retry without checkpoint resets the guide from the new hunt and keeps it disabled outside Vey (508.391746ms)
+✔ direction plus jump launches from each support without spending an aerial boost (2061.222069ms)
+✔ a real support leap preserves momentum and catches the next vine with up and direction held (284.882671ms)
+✔ an active support wins over an earlier overlapping climbable (239.486201ms)
+✔ exhaustion cannot be bypassed by airborne regeneration or checkpoint resume (247.196349ms)
+✔ climb snapshot fields accept legacy checkpoints and reject malformed optional values (286.479833ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17770.201735

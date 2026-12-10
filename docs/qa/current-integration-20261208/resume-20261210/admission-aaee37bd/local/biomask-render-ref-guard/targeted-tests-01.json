@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=spec",
+    "tests/biomask-campaign-host-v2.test.mjs",
+    "tests/biomask-campaign-v2.test.mjs",
+    "tests/biomask-campaign-save-v2.test.mjs"
+  ],
+  "workingSourcesBefore": {
+    "app/game/GameClient.tsx": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+    "tests/biomask-campaign-host-v2.test.mjs": "126701867941f990660e456935583903466f9d30d8906cff9af90dc68122111e"
+  },
+  "scope": "Actual extracted host display/callbacks and actual campaign reducer/writer; modified source fixture remains distinct from unmodified published AAEE.",
+  "exitCode": 1,
+  "seconds": 5.346,
+  "workingSourcesAfter": {
+    "app/game/GameClient.tsx": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+    "tests/biomask-campaign-host-v2.test.mjs": "126701867941f990660e456935583903466f9d30d8906cff9af90dc68122111e"
+  },
+  "log": "targeted-tests-01.log",
+  "logSha256": "05d21db734a78e5f4dd587cb38032e5caa953d1afd0a52b820efee9142cf4c9f"
+}

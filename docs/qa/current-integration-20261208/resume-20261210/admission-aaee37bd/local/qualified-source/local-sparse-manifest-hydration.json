@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "command": [
+    "git",
+    "sparse-checkout",
+    "add",
+    "--skip-checks",
+    "/public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+  ],
+  "exitCode": 0,
+  "seconds": 13.73,
+  "reason": "Match one file already included by official checkout pattern /public/**/manifest.json; no tracked source change.",
+  "priorFailureLog": "03-consolidation-tests.log",
+  "materialized": {
+    "path": "public/game/assets/v18/enemy-trophy-gameplay/manifest.json",
+    "bytes": 479128,
+    "sha256": "d00682b031b5920180f359b17bf1ff6ee30635c096688341003f34bcc4274c90",
+    "gitBlob": "a79a97b8fa7116c6e0e41647b62d59aef070a377"
+  },
+  "trackedStatus": ""
+}

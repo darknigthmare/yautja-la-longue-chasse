@@ -1,0 +1,3 @@
+MONO_WASM: WebAssembly resource does not have the expected content type "application/wasm", so falling back to slower ArrayBuffer instantiation.
+Inspect result written to file: /workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210/reprise-sheet.xlsx.inspect.ndjson
+{"status":"NEW_SHEET_AUTHORED","stage":"final","priorities":10,"links":33,"lastRow":47,"outputDir":"/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210"}

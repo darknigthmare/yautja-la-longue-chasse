@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: host checkpoints commit the sidecar first and a refused campaign write blocks suspension
+ok 1 - host checkpoints commit the sidecar first and a refused campaign write blocks suspension
+  ---
+  duration_ms: 38.727618
+  type: 'test'
+  ...
+# Subtest: a failed sidecar write cannot publish campaign wear ahead of its recoverable checkpoint
+ok 2 - a failed sidecar write cannot publish campaign wear ahead of its recoverable checkpoint
+  ---
+  duration_ms: 2.623863
+  type: 'test'
+  ...
+# Subtest: completeMission retains the terminal result while a prior campaign checkpoint still cannot be confirmed
+ok 3 - completeMission retains the terminal result while a prior campaign checkpoint still cannot be confirmed
+  ---
+  duration_ms: 6.885361
+  type: 'test'
+  ...
+# Subtest: completeMission reconciles an actually stored checkpoint before entering terminal settlement
+ok 4 - completeMission reconciles an actually stored checkpoint before entering terminal settlement
+  ---
+  duration_ms: 6.579677
+  type: 'test'
+  ...
+# Subtest: retireArrivalRecovery can clean an already settled extracted sidecar without rewriting its receipt
+ok 5 - retireArrivalRecovery can clean an already settled extracted sidecar without rewriting its receipt
+  ---
+  duration_ms: 7.753441
+  type: 'test'
+  ...
+# Subtest: retireArrivalRecovery can clean an already settled failed sidecar without rewriting its receipt
+ok 6 - retireArrivalRecovery can clean an already settled failed sidecar without rewriting its receipt
+  ---
+  duration_ms: 7.01181
+  type: 'test'
+  ...
+# Subtest: retireArrivalRecovery can clean an already settled abandoned sidecar without rewriting its receipt
+ok 7 - retireArrivalRecovery can clean an already settled abandoned sidecar without rewriting its receipt
+  ---
+  duration_ms: 6.234806
+  type: 'test'
+  ...
+# Subtest: legacy retirement binds damage to the frozen departure appearance after the current wardrobe changes
+ok 8 - legacy retirement binds damage to the frozen departure appearance after the current wardrobe changes
+  ---
+  duration_ms: 3.714994
+  type: 'test'
+  ...
+# Subtest: legacy extracted cleanup preserves the exact terminal receipt despite an older healthier sidecar
+ok 9 - legacy extracted cleanup preserves the exact terminal receipt despite an older healthier sidecar
+  ---
+  duration_ms: 4.88334
+  type: 'test'
+  ...
+# Subtest: legacy failed cleanup preserves the exact terminal receipt despite an older healthier sidecar
+ok 10 - legacy failed cleanup preserves the exact terminal receipt despite an older healthier sidecar
+  ---
+  duration_ms: 5.115478
+  type: 'test'
+  ...
+# Subtest: legacy cleanup cannot retire a different owner, run, mission or piece through its repeated-return shortcut
+ok 11 - legacy cleanup cannot retire a different owner, run, mission or piece through its repeated-return shortcut
+  ---
+  duration_ms: 2.816301
+  type: 'test'
+  ...
+# Subtest: a later authenticated legacy run imports its own damage instead of replaying the old terminal receipt
+ok 12 - a later authenticated legacy run imports its own damage instead of replaying the old terminal receipt
+  ---
+  duration_ms: 4.315078
+  type: 'test'
+  ...
+# Subtest: workshop display reads only React save and confirmed owner observation, never refs or the live observer
+ok 13 - workshop display reads only React save and confirmed owner observation, never refs or the live observer
+  ---
+  duration_ms: 3.800717
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after observer removed
+ok 14 - a favourable displayed biomask quote cannot pay after observer removed
+  ---
+  duration_ms: 3.754718
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after actor leaves the post
+ok 15 - a favourable displayed biomask quote cannot pay after actor leaves the post
+  ---
+  duration_ms: 3.170653
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after actor is out of range
+ok 16 - a favourable displayed biomask quote cannot pay after actor is out of range
+  ---
+  duration_ms: 3.019156
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after campaign owner changes
+ok 17 - a favourable displayed biomask quote cannot pay after campaign owner changes
+  ---
+  duration_ms: 2.671074
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after session expires
+ok 18 - a favourable displayed biomask quote cannot pay after session expires
+  ---
+  duration_ms: 3.983591
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after live hunt starts before React publication
+ok 19 - a favourable displayed biomask quote cannot pay after live hunt starts before React publication
+  ---
+  duration_ms: 3.398665
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after focus is lost
+ok 20 - a favourable displayed biomask quote cannot pay after focus is lost
+  ---
+  duration_ms: 10.606788
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after settings pause opens
+ok 21 - a favourable displayed biomask quote cannot pay after settings pause opens
+  ---
+  duration_ms: 3.341258
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after archive transfer starts
+ok 22 - a favourable displayed biomask quote cannot pay after archive transfer starts
+  ---
+  duration_ms: 2.642391
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after archive recovery blocks the save
+ok 23 - a favourable displayed biomask quote cannot pay after archive recovery blocks the save
+  ---
+  duration_ms: 2.282301
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after campaign checkpoint starts
+ok 24 - a favourable displayed biomask quote cannot pay after campaign checkpoint starts
+  ---
+  duration_ms: 2.60857
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after hunt result becomes pending
+ok 25 - a favourable displayed biomask quote cannot pay after hunt result becomes pending
+  ---
+  duration_ms: 2.429321
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after a resumable hunt appears
+ok 26 - a favourable displayed biomask quote cannot pay after a resumable hunt appears
+  ---
+  duration_ms: 2.731114
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after physical rescue takes ownership
+ok 27 - a favourable displayed biomask quote cannot pay after physical rescue takes ownership
+  ---
+  duration_ms: 2.402391
+  type: 'test'
+  ...
+# Subtest: a favourable displayed biomask quote cannot pay after workshop is closed
+ok 28 - a favourable displayed biomask quote cannot pay after workshop is closed
+  ---
+  duration_ms: 2.318124
+  type: 'test'
+  ...
+# Subtest: a same-turn biomask callback reobserves the actor even while its rendered quote remains favourable
+ok 29 - a same-turn biomask callback reobserves the actor even while its rendered quote remains favourable
+  ---
+  duration_ms: 2.10786
+  type: 'test'
+  ...
+# Subtest: a same-turn biomask callback refuses the old displayed price after the live balance is spent
+ok 30 - a same-turn biomask callback refuses the old displayed price after the live balance is spent
+  ---
+  duration_ms: 2.611885
+  type: 'test'
+  ...
+# Subtest: confirmed biomask repair debits once and replay after a real save reload does not write again
+ok 31 - confirmed biomask repair debits once and replay after a real save reload does not write again
+  ---
+  duration_ms: 4.434997
+  type: 'test'
+  ...
+# Subtest: biomask repair retries a blocked write through the real campaign writer without double debit
+ok 32 - biomask repair retries a blocked write through the real campaign writer without double debit
+  ---
+  duration_ms: 5.378592
+  type: 'test'
+  ...
+# Subtest: biomask repair retries a uncertain confirmation through the real campaign writer without double debit
+ok 33 - biomask repair retries a uncertain confirmation through the real campaign writer without double debit
+  ---
+  duration_ms: 4.324702
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8772.744405

@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "sourceTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "command": [
+    "node",
+    "scripts/qa-biomask-factory-native-v1.mjs"
+  ],
+  "node": "v24.22.3",
+  "browserPreflight": {
+    "/usr/bin/chromium": {
+      "exitCode": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/chromium: 9: [: 5225701376: unexpected operator\n/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\n"
+    },
+    "/tmp/chromium": {
+      "exitCode": 0,
+      "stdout": "Chromium 158.0.8127.0\n",
+      "stderr": ""
+    }
+  },
+  "protectedBefore": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+    "docs/qa/current-integration-20261208/runtime-inputs.json": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "docs/qa/current-integration-20261208/admission.json": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+  },
+  "output": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/native-factory-aaee",
+  "sourceMutationsAuthorized": false,
+  "admissionMutationsAuthorized": false,
+  "scope": "Existing three-case native Canvas factory recipe, production module/image bytes; declared medical reducer fixtures.",
+  "instrumentation": "Existing recipe adds only a read-only loadout snapshot to the in-memory bundle and observes unchanged native drawImage."
+}

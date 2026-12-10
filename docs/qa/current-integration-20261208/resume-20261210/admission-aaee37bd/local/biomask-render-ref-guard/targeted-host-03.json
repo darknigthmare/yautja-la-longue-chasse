@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/biomask-campaign-host-v2.test.mjs"
+  ],
+  "workingSourcesBefore": {
+    "app/game/GameClient.tsx": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+    "tests/biomask-campaign-host-v2.test.mjs": "e1a03be9dc1188d86828228b9c629f46aa38d7a043a2a07b2ce81fdf746444e7"
+  },
+  "reason": "Retest host only after correcting two write-event assertions to include the confirmed real writer recovery copy. No save test restart after its recorded SIGKILL.",
+  "heapMiB": 384,
+  "exitCode": 0,
+  "seconds": 8.867,
+  "workingSourcesAfter": {
+    "app/game/GameClient.tsx": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+    "tests/biomask-campaign-host-v2.test.mjs": "e1a03be9dc1188d86828228b9c629f46aa38d7a043a2a07b2ce81fdf746444e7"
+  },
+  "log": "targeted-host-03.log",
+  "logSha256": "dd08542555e0fc00d6e677c639d04c73fca9a630ddf3e7c93ab465953b795c9f"
+}

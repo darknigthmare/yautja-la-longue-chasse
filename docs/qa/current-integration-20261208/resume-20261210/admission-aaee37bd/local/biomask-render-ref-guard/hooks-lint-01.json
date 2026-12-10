@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "command": [
+    "node",
+    "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/lint-gameclient-hooks.mjs"
+  ],
+  "workingSourcesBefore": {
+    "app/game/GameClient.tsx": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+    "tests/biomask-campaign-host-v2.test.mjs": "e1a03be9dc1188d86828228b9c629f46aa38d7a043a2a07b2ce81fdf746444e7"
+  },
+  "scope": "Actual complete GameClient source with installed real rules-of-hooks, exhaustive-deps and refs. No repository config or source directive changed.",
+  "node": "v24.22.3",
+  "heapMiB": 512,
+  "exitCode": -9,
+  "seconds": 6.971,
+  "workingSourcesAfter": {
+    "app/game/GameClient.tsx": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+    "tests/biomask-campaign-host-v2.test.mjs": "e1a03be9dc1188d86828228b9c629f46aa38d7a043a2a07b2ce81fdf746444e7"
+  },
+  "log": "hooks-lint-01.log",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

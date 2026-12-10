@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "expectedTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "steps": [
+    {
+      "command": [
+        "git",
+        "fetch",
+        "--filter=blob:none",
+        "--no-tags",
+        "origin",
+        "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb"
+      ],
+      "exitCode": 0,
+      "seconds": 4.958,
+      "logBytes": 144,
+      "logSha256": "24be486a53905b35e8d725676c8a10163cf5ec297a2355c8539965f21ac116a1"
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb"
+      ],
+      "exitCode": 0,
+      "seconds": 8.346,
+      "logBytes": 194,
+      "logSha256": "055f926cdf5b7d4eac0e25291e0687ded0093ec515fd40f42bbe633283b44db6"
+    },
+    {
+      "command": [
+        "git",
+        "sparse-checkout",
+        "add",
+        "--stdin"
+      ],
+      "patterns": [
+        "/build/",
+        "/worker/",
+        "/.openai/hosting.json"
+      ],
+      "exitCode": 0,
+      "seconds": 8.609,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "workingDirectory": "/home/agent/yautja-review-fc986ffe88ca",
+  "node": "v24.22.3",
+  "officialWorkflowNodeMajor": 22,
+  "npmCiExecuted": false,
+  "dependencyReuseReason": "Exact unchanged package-lock",
+  "packageLockSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+  "nodeModules": "/workspace/scratch/cd1b1a8c3960/yautja/node_modules",
+  "trackedStatus": "",
+  "officialArtifactReceived": false
+}

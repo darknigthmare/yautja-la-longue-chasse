@@ -1,0 +1,138 @@
+{
+  "sourceCommit": "d9338db893c5ac937aed83f5053fc651f95e2572",
+  "sourceDataSha256": "a307b542668b9d277d93c18eae577fe08e903562b60e048a9f8cf1eff400168b",
+  "steps": [
+    {
+      "name": "build",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/yautja-audit-reprise4-fc986ffe88ca/build.mjs",
+        "final",
+        "/workspace/scratch/fc986ffe88ca/reprise4-evidence/workbook-data.json"
+      ],
+      "startedAtUtc": "2026-12-10T16:36:56.358913+00:00",
+      "finishedAtUtc": "2026-12-10T16:36:59.270699+00:00",
+      "exitCode": 0,
+      "log": "pipeline-build.log",
+      "logBytes": 441,
+      "logSha256": "d3110e98cef2cbfc10d85085acfbd72434820ebfc3ac3945f902f8dbadda63d1"
+    },
+    {
+      "name": "new-sheet-format",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/.codex/skills/builtins/spreadsheets/container_tools/set_default_font.py",
+        "/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210/reprise-sheet.xlsx",
+        "--font",
+        "Helvetica Neue",
+        "--middle",
+        "--print-one-wide",
+        "Reprise 4 10-12"
+      ],
+      "startedAtUtc": "2026-12-10T16:36:59.271119+00:00",
+      "finishedAtUtc": "2026-12-10T16:36:59.357935+00:00",
+      "exitCode": 0,
+      "log": "pipeline-new-sheet-format.log",
+      "logBytes": 17,
+      "logSha256": "0517b0320c48e5ae011c04bf28581435e4aa623277abac6a89a0da2ce79fd975"
+    },
+    {
+      "name": "new-sheet-style",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/.codex/skills/builtins/spreadsheets/container_tools/check_style.py",
+        "/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210/reprise-sheet.xlsx",
+        "--font",
+        "Helvetica Neue",
+        "--middle",
+        "--body-size",
+        "10",
+        "--title",
+        "Reprise 4 10-12!B2:G2",
+        "--neutral-header",
+        "Reprise 4 10-12!B12:G12",
+        "--neutral-header",
+        "Reprise 4 10-12!C26:G26"
+      ],
+      "startedAtUtc": "2026-12-10T16:36:59.358357+00:00",
+      "finishedAtUtc": "2026-12-10T16:36:59.414249+00:00",
+      "exitCode": 0,
+      "log": "pipeline-new-sheet-style.log",
+      "logBytes": 1049,
+      "logSha256": "9c2649b2f7cb937f0a86b45ee1d3ece0119b63ecec5283aa66338dc5680fff03"
+    },
+    {
+      "name": "new-sheet-formulas",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/.codex/skills/builtins/spreadsheets/container_tools/check_formulas.py",
+        "/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210/reprise-sheet.xlsx",
+        "--scope",
+        "Reprise 4 10-12!B1:G60"
+      ],
+      "startedAtUtc": "2026-12-10T16:36:59.414718+00:00",
+      "finishedAtUtc": "2026-12-10T16:36:59.628590+00:00",
+      "exitCode": 0,
+      "log": "pipeline-new-sheet-formulas.log",
+      "logBytes": 60,
+      "logSha256": "905c34f3538c1294119a652b62d37f921a4b444b137fcdce86301c5655408737"
+    },
+    {
+      "name": "append-preserving-history",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/yautja-audit-reprise4-fc986ffe88ca/append_artifact_sheet.py"
+      ],
+      "startedAtUtc": "2026-12-10T16:36:59.628998+00:00",
+      "finishedAtUtc": "2026-12-10T16:36:59.705008+00:00",
+      "exitCode": 0,
+      "log": "pipeline-append-preserving-history.log",
+      "logBytes": 1319,
+      "logSha256": "1c9b825b015485b8a2b51a656e38d2396726ee0b2bd579e2cf085e27e478bd69"
+    },
+    {
+      "name": "saved-worksheet-order",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/home/agent/.codex/skills/builtins/spreadsheets/container_tools/check_worksheet_order.py",
+        "/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210/AUDIT_PRIORITES_YAUTJA_REPRISE4_20261210.xlsx"
+      ],
+      "startedAtUtc": "2026-12-10T16:36:59.705432+00:00",
+      "finishedAtUtc": "2026-12-10T16:36:59.739836+00:00",
+      "exitCode": 0,
+      "log": "pipeline-saved-worksheet-order.log",
+      "logBytes": 75,
+      "logSha256": "b869db2eabfa89d21a4b3960c6cb55e697658b323b09374764a9f448bd2c010c"
+    },
+    {
+      "name": "extract-saved-model",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/yautja-audit-reprise4-fc986ffe88ca/extract_saved_visual_model.py",
+        "/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210/AUDIT_PRIORITES_YAUTJA_REPRISE4_20261210.xlsx",
+        "/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210"
+      ],
+      "startedAtUtc": "2026-12-10T16:36:59.740190+00:00",
+      "finishedAtUtc": "2026-12-10T16:37:00.140773+00:00",
+      "exitCode": 0,
+      "log": "pipeline-extract-saved-model.log",
+      "logBytes": 176,
+      "logSha256": "8bfaba578e81a6649fc5b00b2d21f3ed47efc6b14f7d31dc6f66e0bc8606f115"
+    },
+    {
+      "name": "render-saved-model",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/yautja-audit-reprise4-fc986ffe88ca/render_saved_model.mjs"
+      ],
+      "startedAtUtc": "2026-12-10T16:37:00.141696+00:00",
+      "finishedAtUtc": "2026-12-10T16:37:01.789633+00:00",
+      "exitCode": 0,
+      "log": "pipeline-render-saved-model.log",
+      "logBytes": 52,
+      "logSha256": "25fc772ac99434fdb9e2a4b81d747e3bba694e6fbce285f4d745115fab4b19ee"
+    }
+  ],
+  "complete": true,
+  "visualReviewPerformed": false
+}

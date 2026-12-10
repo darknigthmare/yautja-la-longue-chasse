@@ -1,0 +1,45 @@
+✖ tests/biomask-campaign-host-v2.test.mjs (2513.855972ms)
+✖ tests/biomask-campaign-save-v2.test.mjs (2586.312897ms)
+✔ only an absent legacy field initializes; invalid, future and foreign data never reset ownership (3.03447ms)
+✔ registering the selected piece twice neither duplicates it nor repairs damage or loss (1.175542ms)
+✔ fresh departures carry the exact damaged piece into the following mission (0.914511ms)
+✔ failure and voluntary abandonment preserve a carried mask instead of inventing extra punishment (0.561582ms)
+✔ a mask actually left on the ground is lost at every terminal outcome and cannot respawn on departure (1.810304ms)
+✔ suspending on the ground preserves coordinates, damage and pickup progress without closing ownership (0.763013ms)
+✔ actual field recovery returns one damaged object and allows normal settlement (0.378037ms)
+✔ a recovered broken shell remains unusable across missions until an explicit workshop repair (0.377957ms)
+✔ legacy checkpoint adoption preserves partial removal, actual damage and fixed ground targets (0.406409ms)
+✔ explicit legacy absence never grants a replacement; a foreign or healthier legacy item is refused (0.615883ms)
+✔ a terminal V1 report imports actual wear and loss in one revision, then replays without a second settlement (0.824676ms)
+✔ legacy terminal adoption can reduce prior wear but cannot heal, revive loss or consume an active lease (0.812889ms)
+✔ sidecar reports are monotone, owner-bound and unable to heal or swap identity (0.42043ms)
+✔ departure and terminal callbacks are idempotent and a settled run cannot reopen (0.330956ms)
+✔ unreadable-sidecar abandonment uses only the last confirmed state and is repeat-safe (0.522994ms)
+✔ selecting another exact piece preserves the previous loss and supports user-created piece ids (0.541762ms)
+✔ a deliberately unmasked departure has no physical piece and cannot invent one through a report (0.166289ms)
+✔ flight attestation compares seed, selection, owner, mission and lease without sharing nested state (0.315914ms)
+✔ workshop quotes show actual fractional-damage costs and insufficient funds cannot alter the piece (0.416814ms)
+✔ full repair debits the real balance once, keeps identity and rejects a repeated charge (0.862753ms)
+✔ paid restoration makes a lost piece available without healing it or duplicating the ground object (0.407541ms)
+✔ remote, suspended, occupied and stale workshop contexts cannot perform a transaction (0.66061ms)
+✔ a late duplicate return after repair cannot reapply damage or replace the workshop receipt (0.28684ms)
+✔ campaign parsing rejects duplicate pieces, impossible clocks, malformed runtimes and accessor input (0.497686ms)
+✔ successor validation rejects silent healing, revived loss, removal and arbitrary higher revisions (0.926039ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5257.76236
+
+✖ failing tests:
+
+test at tests/biomask-campaign-host-v2.test.mjs:1:1
+✖ tests/biomask-campaign-host-v2.test.mjs (2513.855972ms)
+  'test failed'
+
+test at tests/biomask-campaign-save-v2.test.mjs:1:1
+✖ tests/biomask-campaign-save-v2.test.mjs (2586.312897ms)
+  'test failed'

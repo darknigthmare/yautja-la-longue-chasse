@@ -1,0 +1,1531 @@
+{
+  "schema": "yautja.next-source-pr-review.v1",
+  "reviewedAtUtc": "2026-12-10T16:29:50.222227+00:00",
+  "observedHeadsAtUtc": "2026-12-10T16:17:39.229Z",
+  "reconfirmedHeadsAtUtc": "2026-12-10T16:27:16.859Z",
+  "reviewer": "/root/revue_clinique",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "targetSource": "d9338db893c5ac937aed83f5053fc651f95e2572",
+  "targetTree": "528186b7be06cf7076cc1c0b577510f015916e4c",
+  "scope": "Read-only planning of #312/#314/#315/#318/#319/#320 after the already composed heads. No merge, branch/PR mutation, admission change, test or browser job.",
+  "ancestrySummary": {
+    "allSixComposedHeadsAlreadyInD933": true,
+    "noneOfSixCurrentHeadsAlreadyInD933": true,
+    "newCommitsNotInD933": 14,
+    "additionalAlreadyAncestralCommitsIn315": [
+      {
+        "sha": "74a2032654278ad877e38f68ececc9d2a208ab14",
+        "parents": [
+          "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+        ],
+        "date": "2026-12-10T09:23:24+01:00",
+        "subject": "feat(dev): expose recent work and an isolated native reserve session"
+      },
+      {
+        "sha": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+        "parents": [
+          "74a2032654278ad877e38f68ececc9d2a208ab14"
+        ],
+        "date": "2026-12-10T09:51:22+01:00",
+        "subject": "docs(qa): admit the exact developer-page runtime inventory"
+      },
+      {
+        "sha": "47e43fe35612d761af98f25980b3b424db43290c",
+        "parents": [
+          "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+          "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+        ],
+        "date": "2026-12-10T10:35:57+01:00",
+        "subject": "Improve /dev discovery and add isolated Reserve exercise (#313)"
+      }
+    ]
+  },
+  "pulls": [
+    {
+      "number": 312,
+      "title": "PHG V278–V284 : voix continues, équipements actifs et statuts Isles",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312",
+      "branch": "feat/phg-vocalisations-continuation-v278-20261210",
+      "composedHead": "e719cf69027e59c325f28a698e73173767bb84b3",
+      "currentHead": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "draft": true,
+      "state": "open",
+      "advancedSinceLateObservation": false,
+      "commitsSinceComposed": [
+        {
+          "sha": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+          "parents": [
+            "e719cf69027e59c325f28a698e73173767bb84b3"
+          ],
+          "date": "2026-12-10T14:49:53+01:00",
+          "subject": "PHG V282: preserve carried lures and face receipts, render native Crossbolt bolt"
+        },
+        {
+          "sha": "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4",
+          "parents": [
+            "2d498d035e70fd456f2ab68c42fe43edf84d16bf"
+          ],
+          "date": "2026-12-10T15:29:48+01:00",
+          "subject": "fix: continue live biomask vocals and PHG Isles mechanics (V283)"
+        },
+        {
+          "sha": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+          "parents": [
+            "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4"
+          ],
+          "date": "2026-12-10T16:13:27+01:00",
+          "subject": "feat(isles): connect PHG activations and confirmed weapon statuses (V284 checkpoint)"
+        },
+        {
+          "sha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+          "parents": [
+            "38c42225bc5fe760c2e21642899b78b81ec6b9a5"
+          ],
+          "date": "2026-12-10T16:33:15+01:00",
+          "subject": "test(isles): qualify V284 native PHG flows and repair support contracts"
+        }
+      ],
+      "commitsNotInD933": [
+        {
+          "sha": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+          "parents": [
+            "e719cf69027e59c325f28a698e73173767bb84b3"
+          ],
+          "date": "2026-12-10T14:49:53+01:00",
+          "subject": "PHG V282: preserve carried lures and face receipts, render native Crossbolt bolt"
+        },
+        {
+          "sha": "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4",
+          "parents": [
+            "2d498d035e70fd456f2ab68c42fe43edf84d16bf"
+          ],
+          "date": "2026-12-10T15:29:48+01:00",
+          "subject": "fix: continue live biomask vocals and PHG Isles mechanics (V283)"
+        },
+        {
+          "sha": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+          "parents": [
+            "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4"
+          ],
+          "date": "2026-12-10T16:13:27+01:00",
+          "subject": "feat(isles): connect PHG activations and confirmed weapon statuses (V284 checkpoint)"
+        },
+        {
+          "sha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+          "parents": [
+            "38c42225bc5fe760c2e21642899b78b81ec6b9a5"
+          ],
+          "date": "2026-12-10T16:33:15+01:00",
+          "subject": "test(isles): qualify V284 native PHG flows and repair support contracts"
+        }
+      ],
+      "commitsAlreadyInD933": [],
+      "oldHeadIsAncestorOfD933": true,
+      "currentHeadIsAncestorOfD933": false,
+      "changedPathsSinceComposed": 401,
+      "changeTypes": {
+        "M": 28,
+        "A": 373
+      },
+      "categories": {
+        "workflows": 1,
+        "application": 22,
+        "docs": 3,
+        "production": 340,
+        "public-images": 1,
+        "scripts": 7,
+        "tests": 27
+      },
+      "sameFinalContentAsD933": [],
+      "differentContentOnPathsAlsoChangedInD933": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/isles/islesSceneV1.ts",
+        "scripts/runtime-v113-inputs.json",
+        "tests/golden-angel-scabbard-render-v252.test.mjs",
+        "tests/hunt-exploration-save-runtime.test.mjs",
+        "tests/modular-weapon-melee-render.test.mjs",
+        "tests/produced-arsenal-aim.test.mjs",
+        "tests/produced-arsenal-hunt-runtime.test.mjs",
+        "tests/produced-bow-nocking-lot16.test.mjs"
+      ],
+      "criticalPathsTouched": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/IslesModeV1.tsx",
+        "scripts/runtime-v113-inputs.json",
+        "app/game/systems/sceneAudio.ts",
+        "app/game/systems/yautjaVocalAudio.ts",
+        "app/game/isles/islesRemoteAudioV270.ts"
+      ],
+      "applicationPaths": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/huntFacePerformance.ts",
+        "app/game/isles/islesBossV1.ts",
+        "app/game/isles/islesCompanionTargetV268.ts",
+        "app/game/isles/islesEquipmentV268.ts",
+        "app/game/isles/islesHunterPresentationV269.ts",
+        "app/game/isles/islesHunterSupportV268.ts",
+        "app/game/isles/islesPeopleV1.ts",
+        "app/game/isles/islesPlasmaLockV284.ts",
+        "app/game/isles/islesProjectileCollisionV283.ts",
+        "app/game/isles/islesRemoteAudioV270.ts",
+        "app/game/isles/islesRemoteHunterV269.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/isles/islesWeaponActivationsV284.ts",
+        "app/game/isles/islesWeaponEffectMeshV284.ts",
+        "app/game/isles/islesWeaponFeedbackV284.ts",
+        "app/game/isles/islesWeaponStatusesV284.ts",
+        "app/game/systems/phgCrossboltV282.ts",
+        "app/game/systems/sceneAudio.ts",
+        "app/game/systems/yautjaVocalAudio.ts"
+      ],
+      "workflowPaths": [
+        ".github/workflows/modular-weapons-gameplay.yml"
+      ]
+    },
+    {
+      "number": 314,
+      "title": "Réserve V6 — chasseur modulaire, captifs lisibles et faunes animées",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
+      "branch": "codex/reserve-loadout-deployment-20261210",
+      "composedHead": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+      "currentHead": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+      "draft": false,
+      "state": "open",
+      "advancedSinceLateObservation": true,
+      "commitsSinceComposed": [
+        {
+          "sha": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+          "parents": [
+            "08ac600fe0c50058381ec134e019a19f912e2fc9"
+          ],
+          "date": "2026-12-10T14:39:28+01:00",
+          "subject": "Réserve V6 : chasseur modulaire, captifs lisibles et six faunes animées"
+        },
+        {
+          "sha": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+          "parents": [
+            "b78edcca2fbc0340989215ac3007b51df3c0c2f2"
+          ],
+          "date": "2026-12-10T17:06:01+01:00",
+          "subject": "feat(reserve): add articulated net captures and original fauna actions"
+        }
+      ],
+      "commitsNotInD933": [
+        {
+          "sha": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+          "parents": [
+            "08ac600fe0c50058381ec134e019a19f912e2fc9"
+          ],
+          "date": "2026-12-10T14:39:28+01:00",
+          "subject": "Réserve V6 : chasseur modulaire, captifs lisibles et six faunes animées"
+        },
+        {
+          "sha": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+          "parents": [
+            "b78edcca2fbc0340989215ac3007b51df3c0c2f2"
+          ],
+          "date": "2026-12-10T17:06:01+01:00",
+          "subject": "feat(reserve): add articulated net captures and original fauna actions"
+        }
+      ],
+      "commitsAlreadyInD933": [],
+      "oldHeadIsAncestorOfD933": true,
+      "currentHeadIsAncestorOfD933": false,
+      "changedPathsSinceComposed": 235,
+      "changeTypes": {
+        "M": 16,
+        "A": 219
+      },
+      "categories": {
+        "workflows": 1,
+        "application": 26,
+        "docs": 4,
+        "qa-docs": 164,
+        "public-images": 17,
+        "scripts": 8,
+        "tests": 15
+      },
+      "sameFinalContentAsD933": [],
+      "differentContentOnPathsAlsoChangedInD933": [
+        "app/game/GameClient.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx",
+        "tests/reserve-hunt-presentation-v1.test.mjs"
+      ],
+      "criticalPathsTouched": [
+        "app/game/GameClient.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx"
+      ],
+      "applicationPaths": [
+        "app/game/EarthDuelCaptureNetV7.tsx",
+        "app/game/EarthDuelFaunaV7.tsx",
+        "app/game/EarthDuelHunterV6.tsx",
+        "app/game/EarthDuelSceneV208.module.css",
+        "app/game/EarthDuelSceneV208.tsx",
+        "app/game/EndgamePanelV213.tsx",
+        "app/game/GameClient.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/ReserveHuntActorArtV5.tsx",
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx",
+        "app/game/data/reserveOriginalFaunaActionsV7.json",
+        "app/game/data/reserveOriginalFaunaMotionV6.json",
+        "app/game/earthDuelFaunaPresentationV7.ts",
+        "app/game/earthDuelNetGestureV7.ts",
+        "app/game/hunterNetThrowV7.ts",
+        "app/game/systems/reserveCaptivityCueV6.ts",
+        "app/game/systems/reserveHuntArtCanvasV5.ts",
+        "app/game/systems/reserveHuntArtPresentationV5.ts",
+        "app/game/systems/reserveHuntPresentationV1.ts",
+        "app/game/systems/reserveHuntSupportArtV7.ts",
+        "app/game/systems/reserveHuntV1.ts",
+        "app/game/systems/reserveOriginalFaunaActionTimelineV7.ts",
+        "app/game/systems/reserveOriginalFaunaActionsV7.ts",
+        "app/game/systems/reserveOriginalFaunaMotionV6.ts",
+        "app/game/useEarthDuelNetGestureV7.ts"
+      ],
+      "workflowPaths": [
+        ".github/workflows/reserve-hunt-tactics.yml"
+      ]
+    },
+    {
+      "number": 315,
+      "title": "Parcours de vie V9 : enquête du prototype, décès historiques et succession",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315",
+      "branch": "feature/life-paths-v4-20261210",
+      "composedHead": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+      "currentHead": "768d181085e2994785bda3c1940d8f994da8e996",
+      "draft": true,
+      "state": "open",
+      "advancedSinceLateObservation": false,
+      "commitsSinceComposed": [
+        {
+          "sha": "74a2032654278ad877e38f68ececc9d2a208ab14",
+          "parents": [
+            "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+          ],
+          "date": "2026-12-10T09:23:24+01:00",
+          "subject": "feat(dev): expose recent work and an isolated native reserve session"
+        },
+        {
+          "sha": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+          "parents": [
+            "74a2032654278ad877e38f68ececc9d2a208ab14"
+          ],
+          "date": "2026-12-10T09:51:22+01:00",
+          "subject": "docs(qa): admit the exact developer-page runtime inventory"
+        },
+        {
+          "sha": "47e43fe35612d761af98f25980b3b424db43290c",
+          "parents": [
+            "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+            "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+          ],
+          "date": "2026-12-10T10:35:57+01:00",
+          "subject": "Improve /dev discovery and add isolated Reserve exercise (#313)"
+        },
+        {
+          "sha": "c807c8a64dd3016e3e596387ca2c6bc56ce880c9",
+          "parents": [
+            "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2"
+          ],
+          "date": "2026-12-10T14:51:50+01:00",
+          "subject": "Complete life paths V6 and V7: succession, apprentice memory, native field guidance and twenty-profile qualification"
+        },
+        {
+          "sha": "f24ccb7398c66593f54a0d544f36fe1d0ad04fee",
+          "parents": [
+            "c807c8a64dd3016e3e596387ca2c6bc56ce880c9"
+          ],
+          "date": "2026-12-10T15:16:15+01:00",
+          "subject": "fix(life-paths): count real arrivals and preserve apprentice memory"
+        },
+        {
+          "sha": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+          "parents": [
+            "f24ccb7398c66593f54a0d544f36fe1d0ad04fee",
+            "47e43fe35612d761af98f25980b3b424db43290c"
+          ],
+          "date": "2026-12-10T16:06:54+01:00",
+          "subject": "Merge main into life paths V8 and preserve exact inventory inputs"
+        },
+        {
+          "sha": "768d181085e2994785bda3c1940d8f994da8e996",
+          "parents": [
+            "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63"
+          ],
+          "date": "2026-12-10T16:34:46+01:00",
+          "subject": "Parcours de vie V9 : relevé du prototype et mémoire des décès"
+        }
+      ],
+      "commitsNotInD933": [
+        {
+          "sha": "c807c8a64dd3016e3e596387ca2c6bc56ce880c9",
+          "parents": [
+            "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2"
+          ],
+          "date": "2026-12-10T14:51:50+01:00",
+          "subject": "Complete life paths V6 and V7: succession, apprentice memory, native field guidance and twenty-profile qualification"
+        },
+        {
+          "sha": "f24ccb7398c66593f54a0d544f36fe1d0ad04fee",
+          "parents": [
+            "c807c8a64dd3016e3e596387ca2c6bc56ce880c9"
+          ],
+          "date": "2026-12-10T15:16:15+01:00",
+          "subject": "fix(life-paths): count real arrivals and preserve apprentice memory"
+        },
+        {
+          "sha": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+          "parents": [
+            "f24ccb7398c66593f54a0d544f36fe1d0ad04fee",
+            "47e43fe35612d761af98f25980b3b424db43290c"
+          ],
+          "date": "2026-12-10T16:06:54+01:00",
+          "subject": "Merge main into life paths V8 and preserve exact inventory inputs"
+        },
+        {
+          "sha": "768d181085e2994785bda3c1940d8f994da8e996",
+          "parents": [
+            "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63"
+          ],
+          "date": "2026-12-10T16:34:46+01:00",
+          "subject": "Parcours de vie V9 : relevé du prototype et mémoire des décès"
+        }
+      ],
+      "commitsAlreadyInD933": [
+        {
+          "sha": "74a2032654278ad877e38f68ececc9d2a208ab14",
+          "parents": [
+            "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+          ],
+          "date": "2026-12-10T09:23:24+01:00",
+          "subject": "feat(dev): expose recent work and an isolated native reserve session"
+        },
+        {
+          "sha": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+          "parents": [
+            "74a2032654278ad877e38f68ececc9d2a208ab14"
+          ],
+          "date": "2026-12-10T09:51:22+01:00",
+          "subject": "docs(qa): admit the exact developer-page runtime inventory"
+        },
+        {
+          "sha": "47e43fe35612d761af98f25980b3b424db43290c",
+          "parents": [
+            "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+            "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+          ],
+          "date": "2026-12-10T10:35:57+01:00",
+          "subject": "Improve /dev discovery and add isolated Reserve exercise (#313)"
+        }
+      ],
+      "oldHeadIsAncestorOfD933": true,
+      "currentHeadIsAncestorOfD933": false,
+      "changedPathsSinceComposed": 435,
+      "changeTypes": {
+        "M": 56,
+        "A": 379
+      },
+      "categories": {
+        "workflows": 1,
+        "application": 45,
+        "docs": 8,
+        "qa-docs": 335,
+        "scripts": 12,
+        "tests": 34
+      },
+      "sameFinalContentAsD933": [
+        "app/dev/exercise-fixtures.ts",
+        "app/dev/exercise.tsx",
+        "app/dev/reserve-exercise.tsx",
+        "app/dev/reserve-fixture.ts",
+        "app/dev/updates.ts",
+        "app/game/InsertionPlanPanel.tsx",
+        "docs/dev-travel.md",
+        "docs/qa/current-integration-20261208/history/daca980d/README.md",
+        "docs/qa/current-integration-20261208/history/daca980d/admission.json",
+        "docs/qa/current-integration-20261208/history/daca980d/ancestry-f10d72cb-addendum.json",
+        "docs/qa/current-integration-20261208/history/daca980d/candidate-git-byte-review.json",
+        "docs/qa/current-integration-20261208/history/daca980d/candidate-review.json",
+        "docs/qa/current-integration-20261208/history/daca980d/consolidation-regressions.log",
+        "docs/qa/current-integration-20261208/history/daca980d/current-source-check.log",
+        "docs/qa/current-integration-20261208/history/daca980d/incoming-pr307-5cbc1dbf.json",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-11ddb605.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-1c60a7b9.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-1e3f1ed4.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-2bb340e4.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-5397f06e.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-5ad1aa6b.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-75986d47.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-9a09e65a.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-b03ae7f0.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-bb237ada.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-daca980d.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-artifact-f33a2902.zip",
+        "docs/qa/current-integration-20261208/history/daca980d/official-job.log.gz",
+        "docs/qa/current-integration-20261208/history/daca980d/official-job.receipt.json",
+        "docs/qa/current-integration-20261208/history/daca980d/official-jobs.json",
+        "docs/qa/current-integration-20261208/history/daca980d/previous-admission-archive.json",
+        "docs/qa/current-integration-20261208/history/daca980d/recovery-proof-attachment.json",
+        "docs/qa/current-integration-20261208/history/daca980d/recovery-provenance.json",
+        "docs/qa/current-integration-20261208/history/daca980d/recovery-published-admission.json",
+        "docs/qa/current-integration-20261208/history/daca980d/recovery-spec.json",
+        "docs/qa/current-integration-20261208/history/daca980d/remote-evidence.json",
+        "docs/qa/current-integration-20261208/history/daca980d/root-review.json",
+        "docs/qa/current-integration-20261208/history/daca980d/runtime-generator-receipt.json",
+        "docs/qa/current-integration-20261208/history/daca980d/runtime-generator.log",
+        "docs/qa/current-integration-20261208/history/daca980d/runtime-inputs.json",
+        "docs/qa/current-integration-20261208/history/daca980d/runtime-reproduction.log",
+        "docs/qa/current-integration-20261208/history/daca980d/secondary-current-source-check.log",
+        "docs/qa/current-integration-20261208/history/daca980d/secondary-delta-git-byte-checks.json",
+        "docs/qa/current-integration-20261208/history/daca980d/secondary-generator-receipt.json",
+        "docs/qa/current-integration-20261208/history/daca980d/secondary-runtime-reproduction.log",
+        "docs/qa/current-integration-20261208/history/daca980d/secondary-source-inputs.json.gz",
+        "docs/qa/current-integration-20261208/history/daca980d/source-check-recovery.log",
+        "docs/qa/current-integration-20261208/official-artifact-74a20326.zip",
+        "docs/qa/current-integration-20261208/official-evidence-74a20326.json",
+        "docs/qa/current-integration-20261208/official-job-74a20326.log.gz",
+        "docs/qa/dev-recent-20261210/README.md",
+        "docs/qa/dev-recent-20261210/browser-harness.mjs",
+        "docs/qa/dev-recent-20261210/browser-report.json",
+        "docs/qa/dev-recent-20261210/ci-targeted-tests.log",
+        "docs/qa/dev-recent-20261210/recent-desktop.png",
+        "docs/qa/dev-recent-20261210/recent-mobile.png",
+        "docs/qa/dev-recent-20261210/tests.log",
+        "docs/qa/dev-recent-20261210/typecheck-targeted.json",
+        "docs/qa/dev-recent-20261210/typecheck-targeted.log",
+        "docs/qa/dev-recent-20261210/typecheck-targeted.mjs",
+        "tests/dev-travel-hydration.test.mjs"
+      ],
+      "differentContentOnPathsAlsoChangedInD933": [
+        "app/dev/client.tsx",
+        "app/dev/recent-additions-panel.tsx",
+        "app/dev/recent-additions.module.css",
+        "app/dev/recent-additions.ts",
+        "app/game/GameClient.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx",
+        "app/game/save.ts",
+        "docs/qa/current-integration-20261208/README.md",
+        "docs/qa/current-integration-20261208/admission.json",
+        "docs/qa/current-integration-20261208/candidate-review.json",
+        "docs/qa/current-integration-20261208/previous-admission-archive.json",
+        "docs/qa/current-integration-20261208/root-review.json",
+        "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+        "docs/qa/current-integration-20261208/runtime-generator.log",
+        "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "docs/qa/current-integration-20261208/runtime-reproduction.log",
+        "scripts/qa-childhood-chapters-v4.mjs",
+        "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+        "scripts/runtime-v113-inputs.json",
+        "tests/apprentice-native-v3.test.mjs",
+        "tests/dev-travel-recent-additions-20261210.test.mjs",
+        "tests/game-client-exploration-persistence.test.mjs",
+        "tests/game-client-ship-flow.test.mjs",
+        "tests/gauntlet-mission-resume-v142.test.mjs",
+        "tests/hunt-exploration-save-runtime.test.mjs",
+        "tests/hunt-opening-v78.test.mjs",
+        "tests/player-prosthetics-return-v1.test.mjs"
+      ],
+      "criticalPathsTouched": [
+        "app/game/GameClient.tsx",
+        "app/game/save.ts",
+        "app/game/HuntCanvas.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx",
+        "scripts/runtime-v113-inputs.json"
+      ],
+      "applicationPaths": [
+        "app/dev/client.tsx",
+        "app/dev/exercise-fixtures.ts",
+        "app/dev/exercise.tsx",
+        "app/dev/recent-additions-panel.tsx",
+        "app/dev/recent-additions.module.css",
+        "app/dev/recent-additions.ts",
+        "app/dev/reserve-exercise.tsx",
+        "app/dev/reserve-fixture.ts",
+        "app/dev/updates.ts",
+        "app/game/ApprenticeTrialFieldHudV7.module.css",
+        "app/game/ApprenticeTrialFieldHudV7.tsx",
+        "app/game/CampaignFrontEnd.tsx",
+        "app/game/CampaignMainMenu.module.css",
+        "app/game/CampaignMainMenu.tsx",
+        "app/game/CompanionResidencePanel.tsx",
+        "app/game/GalacticChronologyPanelV1.tsx",
+        "app/game/GameClient.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/InsertionPlanPanel.tsx",
+        "app/game/LifeMemoryV2.tsx",
+        "app/game/LifePathsPanelV1.tsx",
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx",
+        "app/game/SuccessionReviewPanelV6.module.css",
+        "app/game/SuccessionReviewPanelV6.tsx",
+        "app/game/WarpEpochsPanelV165.tsx",
+        "app/game/WarpPrototypeLeadSceneV9.module.css",
+        "app/game/WarpPrototypeLeadSceneV9.tsx",
+        "app/game/save.ts",
+        "app/game/systems/apprenticeLifeReadoutV8.ts",
+        "app/game/systems/apprenticeTrialGuidanceV7.ts",
+        "app/game/systems/apprenticeTrialNativeV5.ts",
+        "app/game/systems/campaignSlots.ts",
+        "app/game/systems/chronologyArrivalClockV8.ts",
+        "app/game/systems/galacticChronologyV1.ts",
+        "app/game/systems/historicalCompanionDeadlinesV13.ts",
+        "app/game/systems/historicalDepartureV1.ts",
+        "app/game/systems/lifePathsV1.ts",
+        "app/game/systems/spaceRoutesV159.ts",
+        "app/game/systems/successionV6.ts",
+        "app/game/systems/temporalDepartureWarningV1.ts",
+        "app/game/systems/warpEpochsV165.ts",
+        "app/game/systems/warpPrototypeLeadCampaignV9.ts",
+        "app/game/systems/warpPrototypeLeadV9.ts"
+      ],
+      "workflowPaths": [
+        ".github/workflows/life-paths-v3.yml"
+      ]
+    },
+    {
+      "number": 318,
+      "title": "Personnages modulaires V258–V262 : Canopy, appuis mobiles et arsenal",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318",
+      "branch": "fix/modular-characters-recovery-v258-20261210",
+      "composedHead": "16084af4470a79508b0f32b3acc2c19b28865965",
+      "currentHead": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+      "draft": true,
+      "state": "open",
+      "advancedSinceLateObservation": true,
+      "commitsSinceComposed": [
+        {
+          "sha": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+          "parents": [
+            "16084af4470a79508b0f32b3acc2c19b28865965"
+          ],
+          "date": "2026-12-10T14:49:21+01:00",
+          "subject": "fix: continue modular pilots and equipment (V261)"
+        },
+        {
+          "sha": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+          "parents": [
+            "4a52cf14eb968210470515db7a8db2fdd06e4a80"
+          ],
+          "date": "2026-12-10T17:07:34+01:00",
+          "subject": "fix(modular): carry, glide and acquire Canopy with independent utility footplates (V262)"
+        }
+      ],
+      "commitsNotInD933": [
+        {
+          "sha": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+          "parents": [
+            "16084af4470a79508b0f32b3acc2c19b28865965"
+          ],
+          "date": "2026-12-10T14:49:21+01:00",
+          "subject": "fix: continue modular pilots and equipment (V261)"
+        },
+        {
+          "sha": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+          "parents": [
+            "4a52cf14eb968210470515db7a8db2fdd06e4a80"
+          ],
+          "date": "2026-12-10T17:07:34+01:00",
+          "subject": "fix(modular): carry, glide and acquire Canopy with independent utility footplates (V262)"
+        }
+      ],
+      "commitsAlreadyInD933": [],
+      "oldHeadIsAncestorOfD933": true,
+      "currentHeadIsAncestorOfD933": false,
+      "changedPathsSinceComposed": 608,
+      "changeTypes": {
+        "A": 587,
+        "M": 21
+      },
+      "categories": {
+        "application": 32,
+        "other": 14,
+        "docs": 11,
+        "production": 506,
+        "public-images": 11,
+        "scripts": 12,
+        "tests": 22
+      },
+      "sameFinalContentAsD933": [],
+      "differentContentOnPathsAlsoChangedInD933": [
+        "app/game/MobilityGarage.tsx",
+        "app/game/data/producedArsenal.json",
+        "tests/produced-arsenal-aim.test.mjs"
+      ],
+      "criticalPathsTouched": [],
+      "applicationPaths": [
+        "app/game/CanopyFlightSchoolV262.tsx",
+        "app/game/HomeworldOpenWorldV225.tsx",
+        "app/game/MobilityGarage.tsx",
+        "app/game/canopyWingRasterV262.ts",
+        "app/game/canopyWingRigV261.ts",
+        "app/game/data/canopyCarryV262.json",
+        "app/game/data/canopyWingRigV261.json",
+        "app/game/data/homeworldUtilityFootplatesV262.json",
+        "app/game/data/homeworldUtilityStationsV261.json",
+        "app/game/data/modularWeaponKits.json",
+        "app/game/data/producedArsenal.json",
+        "app/game/homeworldCanopyCarryPresentationV262.ts",
+        "app/game/homeworldCanopyGliderV260.ts",
+        "app/game/homeworldTraversalRendererV231.ts",
+        "app/game/homeworldUtilityFootplatesV262.ts",
+        "app/game/homeworldUtilityStationsV261.ts",
+        "app/game/hunterOfficialArsenalLinksV251.ts",
+        "app/game/hunterOfficialCityReferenceV262.ts",
+        "app/game/hunterOfficialCitySupportV261.ts",
+        "app/game/hunterOfficialVariantsV181.ts",
+        "app/game/systems/acquisitionProgressionV1.ts",
+        "app/game/systems/homeworldCanopyCarryEquipmentV262.ts",
+        "app/game/systems/homeworldCanopyCarryModelV262.ts",
+        "app/game/systems/homeworldCanopyCarryV262.ts",
+        "app/game/systems/homeworldCanopyFlightModelV262.ts",
+        "app/game/systems/homeworldCanopyFlightV262.ts",
+        "app/game/systems/homeworldInstancesV241.ts",
+        "app/game/systems/homeworldOpenWorldV225.ts",
+        "app/game/systems/homeworldTraversalCheckpointV236.ts",
+        "app/game/systems/mobility/canopyTrainingV262.ts",
+        "app/game/systems/mobility/catalogue.ts",
+        "app/game/systems/mobility/ledger.ts"
+      ],
+      "workflowPaths": []
+    },
+    {
+      "number": 319,
+      "title": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/319",
+      "branch": "feature/biomask-lifecycle-v1-20261210",
+      "composedHead": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+      "currentHead": "8a535b4829800832c3a04e0e927c7f541200b87d",
+      "draft": false,
+      "state": "open",
+      "advancedSinceLateObservation": false,
+      "commitsSinceComposed": [
+        {
+          "sha": "8a535b4829800832c3a04e0e927c7f541200b87d",
+          "parents": [
+            "338ffbe9115c41ee667c5ebb62f08b7e0ca78757"
+          ],
+          "date": "2026-12-10T15:57:05+01:00",
+          "subject": "feat(biomask): connect localized impacts, peer lifecycle and specialized campaign hosts"
+        }
+      ],
+      "commitsNotInD933": [
+        {
+          "sha": "8a535b4829800832c3a04e0e927c7f541200b87d",
+          "parents": [
+            "338ffbe9115c41ee667c5ebb62f08b7e0ca78757"
+          ],
+          "date": "2026-12-10T15:57:05+01:00",
+          "subject": "feat(biomask): connect localized impacts, peer lifecycle and specialized campaign hosts"
+        }
+      ],
+      "commitsAlreadyInD933": [],
+      "oldHeadIsAncestorOfD933": true,
+      "currentHeadIsAncestorOfD933": false,
+      "changedPathsSinceComposed": 111,
+      "changeTypes": {
+        "M": 29,
+        "A": 82
+      },
+      "categories": {
+        "application": 27,
+        "docs": 5,
+        "production": 59,
+        "scripts": 4,
+        "tests": 14,
+        "other": 2
+      },
+      "sameFinalContentAsD933": [],
+      "differentContentOnPathsAlsoChangedInD933": [
+        "app/game/GameClient.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/isles/islesRemoteHunterV269.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/save.ts",
+        "app/game/systems/reserveCaptureExpeditionV2.ts"
+      ],
+      "criticalPathsTouched": [
+        "app/game/GameClient.tsx",
+        "app/game/save.ts",
+        "app/game/HuntCanvas.tsx",
+        "app/game/IslesModeV1.tsx"
+      ],
+      "applicationPaths": [
+        "app/game/GameClient.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/ReserveCaptureExpeditionRunV2.tsx",
+        "app/game/ShipBoardingV1.tsx",
+        "app/game/SpaceTravelBoardingHandoffV1.tsx",
+        "app/game/isles/islesBiomaskCombatV3.ts",
+        "app/game/isles/islesBiomaskNetworkV3.ts",
+        "app/game/isles/islesBiomaskV1.ts",
+        "app/game/isles/islesFreeHuntV1.ts",
+        "app/game/isles/islesHunterPresentationV269.ts",
+        "app/game/isles/islesNetClientV1.ts",
+        "app/game/isles/islesPeopleV1.ts",
+        "app/game/isles/islesRealtimeV1.ts",
+        "app/game/isles/islesRemoteHunterV269.ts",
+        "app/game/isles/islesReverseHuntV1.ts",
+        "app/game/isles/islesRoomV1.ts",
+        "app/game/isles/islesSaveV1.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/isles/islesShotContactV3.ts",
+        "app/game/save.ts",
+        "app/game/systems/biomaskBoardingV3.ts",
+        "app/game/systems/biomaskReserveCaptureV3.ts",
+        "app/game/systems/biomaskReserveEntryV3.ts",
+        "app/game/systems/reserveCaptureExpeditionV2.ts",
+        "app/game/systems/shipBoardingNativeResumeV14.ts",
+        "app/game/systems/shipBoardingSupportCampaignV14.ts"
+      ],
+      "workflowPaths": []
+    },
+    {
+      "number": 320,
+      "title": "Dev : 27 accès, huit chantiers suivis et retour aux filtres",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/320",
+      "branch": "feat/dev-catalogue-completion-20261210",
+      "composedHead": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+      "currentHead": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "draft": true,
+      "state": "open",
+      "advancedSinceLateObservation": false,
+      "commitsSinceComposed": [
+        {
+          "sha": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+          "parents": [
+            "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048"
+          ],
+          "date": "2026-12-10T14:26:13+01:00",
+          "subject": "Dev: restore five campaign guides and trace current workstream PRs"
+        }
+      ],
+      "commitsNotInD933": [
+        {
+          "sha": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+          "parents": [
+            "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048"
+          ],
+          "date": "2026-12-10T14:26:13+01:00",
+          "subject": "Dev: restore five campaign guides and trace current workstream PRs"
+        }
+      ],
+      "commitsAlreadyInD933": [],
+      "oldHeadIsAncestorOfD933": true,
+      "currentHeadIsAncestorOfD933": false,
+      "changedPathsSinceComposed": 12,
+      "changeTypes": {
+        "M": 6,
+        "A": 6
+      },
+      "categories": {
+        "application": 3,
+        "docs": 1,
+        "qa-docs": 6,
+        "scripts": 1,
+        "tests": 1
+      },
+      "sameFinalContentAsD933": [],
+      "differentContentOnPathsAlsoChangedInD933": [],
+      "criticalPathsTouched": [],
+      "applicationPaths": [
+        "app/dev/development-workstreams.ts",
+        "app/dev/recent-additions-panel.tsx",
+        "app/dev/recent-additions.ts"
+      ],
+      "workflowPaths": []
+    }
+  ],
+  "sharedChangedPaths": [
+    {
+      "path": "app/dev/recent-additions-panel.tsx",
+      "prs": [
+        315,
+        320
+      ]
+    },
+    {
+      "path": "app/dev/recent-additions.ts",
+      "prs": [
+        315,
+        320
+      ]
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "prs": [
+        314,
+        315,
+        319
+      ]
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "prs": [
+        312,
+        315,
+        319
+      ]
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "prs": [
+        312,
+        314,
+        315
+      ]
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "prs": [
+        312,
+        319
+      ]
+    },
+    {
+      "path": "app/game/ReserveHuntCommandV1.tsx",
+      "prs": [
+        314,
+        315
+      ]
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV2.tsx",
+      "prs": [
+        314,
+        315
+      ]
+    },
+    {
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "prs": [
+        312,
+        319
+      ]
+    },
+    {
+      "path": "app/game/isles/islesPeopleV1.ts",
+      "prs": [
+        312,
+        319
+      ]
+    },
+    {
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "prs": [
+        312,
+        319
+      ]
+    },
+    {
+      "path": "app/game/isles/islesSceneV1.ts",
+      "prs": [
+        312,
+        319
+      ]
+    },
+    {
+      "path": "app/game/save.ts",
+      "prs": [
+        315,
+        319
+      ]
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "prs": [
+        312,
+        315
+      ]
+    },
+    {
+      "path": "tests/dev-travel-recent-additions-20261210.test.mjs",
+      "prs": [
+        315,
+        320
+      ]
+    },
+    {
+      "path": "tests/hunt-exploration-save-runtime.test.mjs",
+      "prs": [
+        312,
+        315
+      ]
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "prs": [
+        312,
+        318
+      ]
+    }
+  ],
+  "criticalPathMatrix": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "prs": [
+        314,
+        315,
+        319
+      ]
+    },
+    {
+      "path": "app/game/save.ts",
+      "prs": [
+        315,
+        319
+      ]
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "prs": [
+        312,
+        315,
+        319
+      ]
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "prs": [
+        312,
+        314,
+        315
+      ]
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "prs": [
+        312,
+        319
+      ]
+    },
+    {
+      "path": "app/game/ReserveHuntCommandV1.tsx",
+      "prs": [
+        314,
+        315
+      ]
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV2.tsx",
+      "prs": [
+        314,
+        315
+      ]
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "prs": [
+        312,
+        315
+      ]
+    },
+    {
+      "path": "app/game/sound.ts",
+      "prs": []
+    },
+    {
+      "path": "app/game/systems/sceneAudio.ts",
+      "prs": [
+        312
+      ]
+    },
+    {
+      "path": "app/game/systems/yautjaVocalAudio.ts",
+      "prs": [
+        312
+      ]
+    },
+    {
+      "path": "app/game/isles/islesRemoteAudioV270.ts",
+      "prs": [
+        312
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "shared-campaign-boundaries",
+      "prs": [
+        314,
+        315,
+        319
+      ],
+      "level": "high",
+      "basis": "Different resulting blobs on shared integration paths; line-level merge conflicts have not been simulated.",
+      "paths": [
+        "app/game/GameClient.tsx",
+        "app/game/save.ts"
+      ],
+      "finding": "Reserve presentation, life-path succession/chronology and specialized biomask boarding/capture hosts meet the campaign writer. Preserve d933 fresh ownership/sidecar guards, exact pending settlement, legacy no-ledger absence, workshop display/live transaction separation and clinical/Enforcer state during composition."
+    },
+    {
+      "id": "isles-canvas-audio",
+      "prs": [
+        312,
+        315,
+        319
+      ],
+      "level": "high",
+      "basis": "Observed shared source paths and incoming commit topics.",
+      "paths": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/isles/islesRemoteHunterV269.ts",
+        "app/game/isles/islesHunterPresentationV269.ts"
+      ],
+      "finding": "PHG V283/V284 voice/activation/status changes share the canvas and Isles actor lifecycle with localized biomask impacts and networking. Apprentice guidance also changes HuntCanvas. Reconcile physical worn/stowed/online state and save payloads together; the standalone sound.ts admission correction is not touched by any of these deltas."
+    },
+    {
+      "id": "foreign-active-admission",
+      "prs": [
+        315
+      ],
+      "level": "high",
+      "basis": "Nine active Q paths have different Git blob results from d933.",
+      "paths": [
+        "docs/qa/current-integration-20261208/README.md",
+        "docs/qa/current-integration-20261208/admission.json",
+        "docs/qa/current-integration-20261208/candidate-review.json",
+        "docs/qa/current-integration-20261208/previous-admission-archive.json",
+        "docs/qa/current-integration-20261208/root-review.json",
+        "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+        "docs/qa/current-integration-20261208/runtime-generator.log",
+        "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "docs/qa/current-integration-20261208/runtime-reproduction.log"
+      ],
+      "finding": "Treat these incoming receipts and inventories as historical evidence attached to their own source. Archive them; never replace the current d933/future-source admission with this branch evidence."
+    },
+    {
+      "id": "runtime-input-recomposition",
+      "prs": [
+        312,
+        315,
+        314,
+        318
+      ],
+      "level": "high",
+      "basis": "The exact manifest script path is changed by #312 and #315; 29 new public PNG paths occur in #312/#314/#318.",
+      "paths": [
+        "scripts/runtime-v113-inputs.json"
+      ],
+      "finding": "Compose the declaration changes and retain historical pins. The next combined source needs its own candidate/official receipt and review of the new paths/provenance; branch-local generated inventories do not establish combined admission."
+    },
+    {
+      "id": "new-city-catalogue-row",
+      "prs": [
+        318
+      ],
+      "level": "concrete-integration-gate",
+      "basis": "Read the added HUNTER_OFFICIAL_CITY_SUPPORT_V261 one-entry array and its spread into V181; the delta contains neither the inventory CSV nor the V186 cardinality test.",
+      "paths": [
+        "app/game/hunterOfficialCitySupportV261.ts",
+        "app/game/hunterOfficialVariantsV181.ts",
+        "docs/customisation-yautja-v181-source-inventory.csv",
+        "tests/hunter-morphology-v186.test.mjs"
+      ],
+      "finding": "Adds city-neca-short-mount-study-v261-reference. Relative to d933, the registry would grow from 407 to 408 while the current CSV remains at 407 records unless composed explicitly. Existing provenance describes a separate generated NECA short-mount study, reference-a-illustrer, not a certified HCG replacement. Use that existing source; no new asset generation or artistic promotion is implied."
+    },
+    {
+      "id": "reserve-dev-overlap",
+      "prs": [
+        314,
+        315,
+        320
+      ],
+      "level": "medium",
+      "basis": "Observed common files and different final OIDs.",
+      "paths": [
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx",
+        "app/dev/recent-additions-panel.tsx",
+        "app/dev/recent-additions.ts"
+      ],
+      "finding": "Reserve V6/V7 actor/net/fauna updates meet the isolated-exercise changes carried through life-paths. The /dev follow-up restores guides and tracks workstreams, but its integration card still points to d361; update published-state labels only when the corresponding source/admission is actually ready."
+    },
+    {
+      "id": "mobility-arsenal",
+      "prs": [
+        318,
+        312
+      ],
+      "level": "medium",
+      "basis": "Different integration blobs for MobilityGarage/producedArsenal and a shared aim test.",
+      "paths": [
+        "app/game/MobilityGarage.tsx",
+        "app/game/data/producedArsenal.json",
+        "tests/produced-arsenal-aim.test.mjs"
+      ],
+      "finding": "Canopy carry/glide/acquisition and vehicle footplate geometry are new work. Preserve the existing equipment identity and native-source links when composing the arsenal changes and PHG aim harness."
+    }
+  ],
+  "clinicalProjection": {
+    "question": "Does any of these six deltas implement clinical leg/eye projection?",
+    "answer": "No such projection is added in the examined six deltas.",
+    "helperPath": "app/game/playerProstheticsVisualV1.ts",
+    "helperGitBlobAtD933": "94ee49e6ffbeff0abb3265300e512134feb79668",
+    "helperSha256": "13fa4468a96966347cfafab5fdaaf76f0864c8dcf724f1f47bc94c5acccc49fe",
+    "helperTouchedByAnyDelta": false,
+    "otherProstheticsSourcePathsTouched": [],
+    "prostheticsTestDelta": [
+      {
+        "pr": 315,
+        "path": "tests/player-prosthetics-return-v1.test.mjs"
+      }
+    ],
+    "baselineContract": "The actual d933 helper exposes arms and missingArms and iterates only left-arm/right-arm.",
+    "applicationDiffPathsExamined": 155,
+    "method": "Searched changed lines in all application deltas, read the matching contexts, the actual d933 helper, and the complete V262 utility footplate module. This is a source review, not a browser or asset-rendering test.",
+    "falsePositiveClarification": "V262 footplates reposition vehicle support surfaces relative to foot contacts. fixedEye/movingEye are actuator eyes, not anatomical eyes. /dev prosthetics/medical wording does not implement a visual projection.",
+    "newClinicalImplementationClaimed": false,
+    "scanEvidence": {
+      "path": "/home/agent/next-source-pr-metadata-20261210/clinical-projection-delta-scan.json",
+      "bytes": 11935,
+      "sha256": "360441aa554ee15f6d6e1da224d7f747b3c611bc4b12051dd3091105dd13beb2"
+    },
+    "patches": [
+      {
+        "pr": 312,
+        "path": "/home/agent/next-source-pr-metadata-20261210/pr-312-application.patch",
+        "bytes": 200314,
+        "sha256": "e14eb36ce816517b329e730382f0181ad610c4bef76344c174c9efbf095faf84",
+        "matchedChangedLines": 0
+      },
+      {
+        "pr": 314,
+        "path": "/home/agent/next-source-pr-metadata-20261210/pr-314-application.patch",
+        "bytes": 169914,
+        "sha256": "3a56ec9aa1d5e604c541ed463ed5aa467ddaf0549329704f6848c50a09386b5f",
+        "matchedChangedLines": 0
+      },
+      {
+        "pr": 315,
+        "path": "/home/agent/next-source-pr-metadata-20261210/pr-315-application.patch",
+        "bytes": 259500,
+        "sha256": "448a769ef9ed11f2f7e9e9ec445e0f3adcd28ca483be8038c6b8f407a2ace120",
+        "matchedChangedLines": 7
+      },
+      {
+        "pr": 318,
+        "path": "/home/agent/next-source-pr-metadata-20261210/pr-318-application.patch",
+        "bytes": 236508,
+        "sha256": "426461fba0c59513499ebe4ac6d5d1d9a98adf6375a48e1994105b072be32080",
+        "matchedChangedLines": 1
+      },
+      {
+        "pr": 319,
+        "path": "/home/agent/next-source-pr-metadata-20261210/pr-319-application.patch",
+        "bytes": 188091,
+        "sha256": "f98a1d9d3025a88f3c2bbd7db37e37a984cc96de6f60f34fe2b49d53facfdc4b",
+        "matchedChangedLines": 0
+      },
+      {
+        "pr": 320,
+        "path": "/home/agent/next-source-pr-metadata-20261210/pr-320-application.patch",
+        "bytes": 19788,
+        "sha256": "5451ca590f80f05986075ce50ddeb8d50af44e0374ec508afce389460b7ca9a7",
+        "matchedChangedLines": 1
+      }
+    ]
+  },
+  "publicAssets": {
+    "newPngCount": 29,
+    "allAdded": true,
+    "newOrModifiedPublicAudioCount": 0,
+    "items": [
+      {
+        "pr": 312,
+        "path": "public/assets/phg-crossbolt-v282/crossbolt.png",
+        "status": "A",
+        "gitBlob": "5101c1f2e9320370e6e5a57fc4ded9797b3112ec"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v6/endgame/ash-salamander-motion-capture.png",
+        "status": "A",
+        "gitBlob": "0a6186748c4d40a3b92ff646b1e924292c92c5f0"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v6/endgame/canopy-prowler-motion-capture.png",
+        "status": "A",
+        "gitBlob": "f7e3436ba00db62d6c4f8420ee5e1418254b0e90"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v6/endgame/dune-burrower-motion-capture.png",
+        "status": "A",
+        "gitBlob": "b9614d492a0b2c8771a3a32d1db30b9f4204bd04"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v6/endgame/mire-hydra-young-motion-capture.png",
+        "status": "A",
+        "gitBlob": "3104699cf2ec66cfa10570212af9de103ab70874"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v6/endgame/obsidian-sentry-motion-capture.png",
+        "status": "A",
+        "gitBlob": "57ae7bf319a8362d94542270bd49ceabb5a04939"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v6/endgame/spore-bearer-motion-capture.png",
+        "status": "A",
+        "gitBlob": "1e89c335f3ca121d40471f4942aaedcfbae652fb"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/ash-salamander-actions.png",
+        "status": "A",
+        "gitBlob": "8a68e51b678d688d8fd2b714f57d95186eddd579"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+        "status": "A",
+        "gitBlob": "8c54de7ac0ba4f99ed412c3ac715b92de7c0a645"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/canopy-prowler-actions.png",
+        "status": "A",
+        "gitBlob": "bf4edfd9a5abb63bcc300877d1ebfd987a247d05"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+        "status": "A",
+        "gitBlob": "d5863037cab426d36182254fce41184ceb59cb4f"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/dune-burrower-actions.png",
+        "status": "A",
+        "gitBlob": "dfc766cb27f6eab167bb95cb3a7dd98d8bc779e8"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+        "status": "A",
+        "gitBlob": "fa79402b86b7809255135c57571ab6329e501686"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+        "status": "A",
+        "gitBlob": "67cc5cdb911c7973a2da02dec608467e0ed5eb8b"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+        "status": "A",
+        "gitBlob": "35b79370c602bd37f30bbf017cfa1f0f6801bb38"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+        "status": "A",
+        "gitBlob": "c1dd549520164074bb7bb6cf329a69ec216ebf76"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/spore-bearer-actions.png",
+        "status": "A",
+        "gitBlob": "d10b092b081b41b1474668e45fec91ad0d051d0c"
+      },
+      {
+        "pr": 314,
+        "path": "public/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+        "status": "A",
+        "gitBlob": "9050ba81116e2190212642912bc9e61cccbc5525"
+      },
+      {
+        "pr": 318,
+        "path": "public/assets/modular-weapons/city-neca-short-mount-study-v261/cannon.png",
+        "status": "A",
+        "gitBlob": "5fbb2b553281f926d716d2e7410331e06f995cab"
+      },
+      {
+        "pr": 318,
+        "path": "public/assets/modular-weapons/city-neca-short-mount-study-v261/mounting-foot.png",
+        "status": "A",
+        "gitBlob": "8576f9f944035a0463f3953c85e41e71b0b0f35b"
+      },
+      {
+        "pr": 318,
+        "path": "public/assets/modular-weapons/city-neca-short-mount-study-v261/short-post.png",
+        "status": "A",
+        "gitBlob": "e6dcab01f5bab52c885f1e2f3af6d407620a8263"
+      },
+      {
+        "pr": 318,
+        "path": "public/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+        "status": "A",
+        "gitBlob": "9db4523cd6e41339ceb4adfeb889ce39425f4903"
+      },
+      {
+        "pr": 318,
+        "path": "public/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+        "status": "A",
+        "gitBlob": "3276c08a8ca38b836cb9e9ebd0cb7794c1ddf5b8"
+      },
+      {
+        "pr": 318,
+        "path": "public/game/mobility/utility-v261/mobile-forge-r1.png",
+        "status": "A",
+        "gitBlob": "21a066cc295098639b502ed79dc645d998d650ee"
+      },
+      {
+        "pr": 318,
+        "path": "public/game/mobility/utility-v261/trophy-thief-sled-r1.png",
+        "status": "A",
+        "gitBlob": "a06d54697fd9704624aa55a0403bf47155e21149"
+      },
+      {
+        "pr": 318,
+        "path": "public/game/mobility/utility-v262/footrest-actuator-parts-r1.png",
+        "status": "A",
+        "gitBlob": "e6aa875915d53c60274c3322449902fd3753a2d3"
+      },
+      {
+        "pr": 318,
+        "path": "public/game/mobility/utility-v262/grand-trophy-hauler-floor-r1.png",
+        "status": "A",
+        "gitBlob": "c30d070f1a5e99f9524dd989adba50b29a1b192a"
+      },
+      {
+        "pr": 318,
+        "path": "public/game/mobility/utility-v262/mobile-forge-floor-r1.png",
+        "status": "A",
+        "gitBlob": "bd2fb2813000e9d85601a9838b4d8d48b1924d7c"
+      },
+      {
+        "pr": 318,
+        "path": "public/game/mobility/utility-v262/trophy-thief-sled-floor-r1.png",
+        "status": "A",
+        "gitBlob": "207f21668f8468eed800169d5d4e4b26834bb317"
+      }
+    ],
+    "reviewLimit": "Only paths and Git object identities were examined. No public image/audio blob was fetched, opened or generated; no artistic or provenance validation is claimed."
+  },
+  "outOfScope": {
+    "number": 322,
+    "title": "Planètes : 92 astres, orbites persistantes et 40 reconnaissances natives",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322",
+    "head": "feature/planetes-vivantes-suite-20261210",
+    "headSha": "b07e94055244da175d0cc0c535fdc4709c3bdb55",
+    "state": "open",
+    "draft": true,
+    "scope": "Not audited; excluded from the six-PR lot at parent request."
+  },
+  "method": {
+    "apiObservations": {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/next-source-pr-review/api-observations.json",
+      "bytes": 16444,
+      "sha256": "fcbcae94e2758b42741a78de5748f83dd73607125c26f58dbb3bc14936223015"
+    },
+    "finalMetadataCheck": {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/next-source-pr-review/final-metadata-check.json",
+      "bytes": 2296,
+      "sha256": "a41d355a3b26e9382ad9d304b5f16c063b28ebc52a1887a63a28db664ab42be7"
+    },
+    "completeTreeDeltaEvidence": {
+      "path": "/home/agent/next-source-pr-metadata-20261210/tree-deltas.json",
+      "bytes": 679366,
+      "sha256": "02099dd3a3068146979b1f07260268da5053b1e351ee797ab66a46a90653f737"
+    },
+    "metadataFetch": {
+      "command": [
+        "git",
+        "-c",
+        "pack.threads=2",
+        "-c",
+        "pack.windowMemory=64m",
+        "fetch",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "--no-recurse-submodules",
+        "--refmap=",
+        "--filter=blob:none",
+        "origin",
+        "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+        "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+        "aea581fc79bb133bfd3d8211d6e12f403f2fb40e"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 7.832,
+      "objectDirectory": "/home/agent/next-source-pr-metadata-20261210/objects",
+      "downloadedObjectTypes": {
+        "commit": 5,
+        "tree": 208
+      },
+      "objectFilesBytes": 757394,
+      "freeBytesBefore": {
+        "/workspace/scratch/fc986ffe88ca": 77053952,
+        "/home/agent": 4961112064
+      },
+      "freeBytesAfter": {
+        "/workspace/scratch/fc986ffe88ca": 77053952,
+        "/home/agent": 4960346112
+      },
+      "fetchLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checkoutOrRefMoved": false
+    },
+    "applicationSourceFetch": {
+      "purpose": "Read application-only delta hunks for actual clinical leg/eye projection; no public, art-source or production asset blob is requested.",
+      "requestedApplicationBlobCount": 61,
+      "exitCode": 0,
+      "durationSeconds": 8.909,
+      "objectDirectory": "/home/agent/next-source-pr-metadata-20261210/source-objects",
+      "downloadedObjectTypes": {
+        "blob": 61
+      },
+      "unmappedBlobs": [],
+      "objectFilesBytes": 593423,
+      "freeBytesBefore": {
+        "/workspace/scratch/fc986ffe88ca": 76996608,
+        "/home/agent": 4959617024
+      },
+      "freeBytesAfter": {
+        "/workspace/scratch/fc986ffe88ca": 76996608,
+        "/home/agent": 4959014912
+      },
+      "fetchLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checkoutOrRefMoved": false
+    },
+    "sourceReadPlan": {
+      "path": "/home/agent/next-source-pr-metadata-20261210/clinical-source-read-plan.json",
+      "bytes": 45796,
+      "sha256": "e0daf5bedc6dff531beb2cac056a8c5c0856a8b159a606255ec70c9d76a1261e"
+    },
+    "diffMode": "--no-renames --no-ext-diff; complete tree metadata counts, then application-only --no-textconv hunks for the clinical clarification",
+    "apiCaveat": "The API compare returns at most 300 file entries; counts above use the complete local tree-only diff. PR changed_files against main is not substituted for the delta since composition.",
+    "mergeCaveat": "GitHub mergeable=true refers to main, not d933. No merge-tree or merge experiment was run; shared changed paths are conflict risks, not a claim that every hunk conflicts."
+  },
+  "limits": [
+    "Incoming Q files from #315 remain branch-specific historical evidence, never authority for the new combined admission.",
+    "New source behavior, rendering quality and asset provenance are not qualified by metadata or this source-only clarification.",
+    "These heads are a time-stamped snapshot; later movement requires a new comparison.",
+    "The qualified checkout and its tracked files were not written. All additional Git objects and expanded patch intermediates live under /home."
+  ]
+}

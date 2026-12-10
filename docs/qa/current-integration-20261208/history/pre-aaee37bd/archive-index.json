@@ -1,0 +1,28 @@
+{
+  "status": "PRE_ADMISSION_STATE_PRESERVED",
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "retainedInventorySource": "648a12082152edb9309630912ac0dfdde391e50b",
+  "files": [
+    {
+      "path": "docs/qa/current-integration-20261208/README.md",
+      "archivePath": "docs/qa/current-integration-20261208/history/pre-aaee37bd/README.md",
+      "bytes": 356,
+      "sha256": "02cb4ca747799f4e492b87d4caf8bb80e2e07a249a9ff9b8c73590dc97ec53db",
+      "gitBlob": "61e6056ff2bec307831e02a330f33476bce4bc52"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "archivePath": "docs/qa/current-integration-20261208/history/pre-aaee37bd/admission.json",
+      "bytes": 1500,
+      "sha256": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799",
+      "gitBlob": "fb5b70e3e2ceb375dfadc6270cb5d3aa1cbaf1a2"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "archivePath": "docs/qa/current-integration-20261208/history/pre-aaee37bd/runtime-inputs.json",
+      "bytes": 1296281,
+      "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+      "gitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f"
+    }
+  ]
+}

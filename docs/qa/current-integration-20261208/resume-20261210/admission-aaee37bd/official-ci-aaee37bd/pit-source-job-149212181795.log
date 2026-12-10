@@ -1,0 +1,913 @@
+﻿2026-12-10T14:22:32.2213722Z Current runner version: '2.338.2'
+2026-12-10T14:22:32.2239474Z ##[group]Runner Image Provisioner
+2026-12-10T14:22:32.2240339Z Hosted Compute Agent
+2026-12-10T14:22:32.2241075Z Version: 20261111.635
+2026-12-10T14:22:32.2241707Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T14:22:32.2242477Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T14:22:32.2243207Z Worker ID: {b27d127f-54af-4713-bca1-8765f294e800}
+2026-12-10T14:22:32.2243932Z Region: southcentralus
+2026-12-10T14:22:32.2244574Z Cloud: Azure
+2026-12-10T14:22:32.2245145Z ##[endgroup]
+2026-12-10T14:22:32.2247022Z ##[group]Operating System
+2026-12-10T14:22:32.2247704Z Ubuntu
+2026-12-10T14:22:32.2248224Z 26.04.1
+2026-12-10T14:22:32.2248828Z LTS
+2026-12-10T14:22:32.2249343Z ##[endgroup]
+2026-12-10T14:22:32.2249916Z ##[group]Runner Image
+2026-12-10T14:22:32.2250591Z Image: ubuntu-26.04
+2026-12-10T14:22:32.2251159Z Version: 20261129.15.1
+2026-12-10T14:22:32.2252539Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T14:22:32.2254115Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T14:22:32.2255157Z ##[endgroup]
+2026-12-10T14:22:32.2256643Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:22:32.2258932Z Actions: read
+2026-12-10T14:22:32.2259536Z Contents: read
+2026-12-10T14:22:32.2260208Z Metadata: read
+2026-12-10T14:22:32.2260763Z ##[endgroup]
+2026-12-10T14:22:32.2263015Z Secret source: Actions
+2026-12-10T14:22:32.2264091Z Cache mode: write
+2026-12-10T14:22:32.2265243Z Prepare workflow directory
+2026-12-10T14:22:32.2656752Z Prepare all required actions
+2026-12-10T14:22:32.2727179Z Getting action download info
+2026-12-10T14:22:32.6293335Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T14:22:32.7287183Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T14:22:32.8948288Z Complete job name: source
+2026-12-10T14:22:32.9831246Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T14:22:32.9832346Z with:
+2026-12-10T14:22:32.9832811Z   persist-credentials: false
+2026-12-10T14:22:32.9833338Z   fetch-depth: 2
+2026-12-10T14:22:32.9833801Z   filter: blob:none
+2026-12-10T14:22:32.9834284Z   sparse-checkout-cone-mode: false
+2026-12-10T14:22:32.9837624Z   sparse-checkout: /*
+!/*/
+/.openai/
+/app/
+/lib/
+/types/
+/desktop/
+/worker/
+/build/
+/script*/
+/tests/
+/docs/the-pit/
+/public/game/review/the-pit/greyback-unmasked-20261127/
+/art-source/the-pit/continuation-20261127/greyback-unmasked/
+/content/the-pit/
+/public/game/review/the-pit/les-masques-brises-v1/
+/art-source/the-pit/les-masques-brises-v1/
+/public/**/manifest.json
+/public/game/dialogues/v85/bible-dialogues-index.json
+/content/the-pit/les-masques-brises/poses.v209.json
+
+2026-12-10T14:22:32.9840685Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:22:32.9844620Z   token: ***
+2026-12-10T14:22:32.9845090Z   ssh-strict: true
+2026-12-10T14:22:32.9845660Z   ssh-user: git
+2026-12-10T14:22:32.9846091Z   clean: true
+2026-12-10T14:22:32.9846517Z   fetch-tags: false
+2026-12-10T14:22:32.9846967Z   show-progress: true
+2026-12-10T14:22:32.9847427Z   lfs: false
+2026-12-10T14:22:32.9847845Z   submodules: false
+2026-12-10T14:22:32.9848299Z   set-safe-directory: true
+2026-12-10T14:22:32.9848827Z   allow-unsafe-pr-checkout: false
+2026-12-10T14:22:32.9849715Z env:
+2026-12-10T14:22:32.9850174Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:22:32.9850721Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:22:32.9851217Z ##[endgroup]
+2026-12-10T14:22:33.2523109Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:22:33.2526320Z ##[group]Getting Git version info
+2026-12-10T14:22:33.2527746Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:22:33.2529375Z [command]/usr/bin/git version
+2026-12-10T14:22:33.2553593Z git version 2.56.1
+2026-12-10T14:22:33.2587024Z ##[endgroup]
+2026-12-10T14:22:33.2602586Z Temporarily overriding HOME='/home/runner/work/_temp/775a4097-186b-4761-a05e-c6df24fe96e9' before making global git config changes
+2026-12-10T14:22:33.2626957Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:22:33.2629650Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:22:33.2687813Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:22:33.2693881Z ##[group]Initializing the repository
+2026-12-10T14:22:33.2699793Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:22:33.2808658Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T14:22:33.2810891Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T14:22:33.2812943Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T14:22:33.2814692Z hint: call:
+2026-12-10T14:22:33.2815953Z hint:
+2026-12-10T14:22:33.2817168Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T14:22:33.2818540Z hint:
+2026-12-10T14:22:33.2819860Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T14:22:33.2821959Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T14:22:33.2823772Z hint:
+2026-12-10T14:22:33.2825059Z hint: 	git branch -m <name>
+2026-12-10T14:22:33.2828216Z hint:
+2026-12-10T14:22:33.2830110Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T14:22:33.2832998Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T14:22:33.2839178Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:22:33.2900974Z ##[endgroup]
+2026-12-10T14:22:33.2903119Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:22:33.2904802Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T14:22:33.2962333Z ##[endgroup]
+2026-12-10T14:22:33.2964004Z ##[group]Setting up auth
+2026-12-10T14:22:33.2965914Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:22:33.3015305Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:22:33.3612608Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:22:33.3663292Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:22:33.3965910Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:22:33.4003273Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:22:33.4286234Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T14:22:33.4326945Z ##[endgroup]
+2026-12-10T14:22:33.4328411Z ##[group]Fetching the repository
+2026-12-10T14:22:33.4339437Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +e8842f505ac8b64969501a5378f69eab2548f499:refs/remotes/pull/321/merge
+2026-12-10T14:22:34.0979993Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:22:34.1007520Z  * [new ref]         e8842f505ac8b64969501a5378f69eab2548f499 -> pull/321/merge
+2026-12-10T14:22:34.1011793Z ##[endgroup]
+2026-12-10T14:22:34.1013237Z ##[group]Determining the checkout info
+2026-12-10T14:22:34.1014519Z ##[endgroup]
+2026-12-10T14:22:34.1016371Z ##[group]Setting up sparse checkout
+2026-12-10T14:22:34.1017490Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T14:22:34.1043966Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T14:22:34.1068788Z .git/info/sparse-checkout
+2026-12-10T14:22:34.1078035Z ##[endgroup]
+2026-12-10T14:22:34.1079455Z ##[group]Checking out the ref
+2026-12-10T14:22:34.1083154Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/321/merge
+2026-12-10T14:22:45.2671815Z Updating files:   0% (1/7113)
+2026-12-10T14:22:45.2728487Z Updating files:   1% (72/7113)
+2026-12-10T14:22:45.2800338Z Updating files:   2% (143/7113)
+2026-12-10T14:22:45.2859540Z Updating files:   3% (214/7113)
+2026-12-10T14:22:45.2909055Z Updating files:   4% (285/7113)
+2026-12-10T14:22:45.2980995Z Updating files:   5% (356/7113)
+2026-12-10T14:22:45.3041464Z Updating files:   6% (427/7113)
+2026-12-10T14:22:45.3134565Z Updating files:   7% (498/7113)
+2026-12-10T14:22:45.3190958Z Updating files:   8% (570/7113)
+2026-12-10T14:22:45.3258614Z Updating files:   9% (641/7113)
+2026-12-10T14:22:45.3318363Z Updating files:  10% (712/7113)
+2026-12-10T14:22:45.3381521Z Updating files:  11% (783/7113)
+2026-12-10T14:22:45.3430154Z Updating files:  12% (854/7113)
+2026-12-10T14:22:45.3571480Z Updating files:  13% (925/7113)
+2026-12-10T14:22:45.3700466Z Updating files:  14% (996/7113)
+2026-12-10T14:22:45.3869182Z Updating files:  15% (1067/7113)
+2026-12-10T14:22:45.3959785Z Updating files:  16% (1139/7113)
+2026-12-10T14:22:45.4206214Z Updating files:  17% (1210/7113)
+2026-12-10T14:22:45.4459958Z Updating files:  18% (1281/7113)
+2026-12-10T14:22:45.4519389Z Updating files:  19% (1352/7113)
+2026-12-10T14:22:45.4575039Z Updating files:  20% (1423/7113)
+2026-12-10T14:22:45.4642230Z Updating files:  21% (1494/7113)
+2026-12-10T14:22:45.4725907Z Updating files:  22% (1565/7113)
+2026-12-10T14:22:45.4809014Z Updating files:  23% (1636/7113)
+2026-12-10T14:22:45.4882215Z Updating files:  24% (1708/7113)
+2026-12-10T14:22:45.4950677Z Updating files:  25% (1779/7113)
+2026-12-10T14:22:45.5036943Z Updating files:  26% (1850/7113)
+2026-12-10T14:22:45.5103627Z Updating files:  27% (1921/7113)
+2026-12-10T14:22:45.5170048Z Updating files:  28% (1992/7113)
+2026-12-10T14:22:45.5226771Z Updating files:  29% (2063/7113)
+2026-12-10T14:22:45.5306377Z Updating files:  30% (2134/7113)
+2026-12-10T14:22:45.5366512Z Updating files:  31% (2206/7113)
+2026-12-10T14:22:45.5432248Z Updating files:  32% (2277/7113)
+2026-12-10T14:22:45.5499339Z Updating files:  33% (2348/7113)
+2026-12-10T14:22:45.5558420Z Updating files:  34% (2419/7113)
+2026-12-10T14:22:45.5636748Z Updating files:  35% (2490/7113)
+2026-12-10T14:22:45.5692966Z Updating files:  36% (2561/7113)
+2026-12-10T14:22:45.5772869Z Updating files:  37% (2632/7113)
+2026-12-10T14:22:45.5832463Z Updating files:  38% (2703/7113)
+2026-12-10T14:22:45.5894132Z Updating files:  39% (2775/7113)
+2026-12-10T14:22:45.5946935Z Updating files:  40% (2846/7113)
+2026-12-10T14:22:45.7203698Z Updating files:  41% (2917/7113)
+2026-12-10T14:22:45.7558084Z Updating files:  42% (2988/7113)
+2026-12-10T14:22:45.7775403Z Updating files:  43% (3059/7113)
+2026-12-10T14:22:45.7831101Z Updating files:  44% (3130/7113)
+2026-12-10T14:22:45.7918837Z Updating files:  45% (3201/7113)
+2026-12-10T14:22:45.8199917Z Updating files:  46% (3272/7113)
+2026-12-10T14:22:45.8451007Z Updating files:  47% (3344/7113)
+2026-12-10T14:22:45.9032545Z Updating files:  48% (3415/7113)
+2026-12-10T14:22:45.9197601Z Updating files:  48% (3427/7113)
+2026-12-10T14:22:45.9260519Z Updating files:  49% (3486/7113)
+2026-12-10T14:22:45.9350823Z Updating files:  50% (3557/7113)
+2026-12-10T14:22:45.9420519Z Updating files:  51% (3628/7113)
+2026-12-10T14:22:45.9476222Z Updating files:  52% (3699/7113)
+2026-12-10T14:22:45.9529288Z Updating files:  53% (3770/7113)
+2026-12-10T14:22:45.9576660Z Updating files:  54% (3842/7113)
+2026-12-10T14:22:45.9627528Z Updating files:  55% (3913/7113)
+2026-12-10T14:22:45.9696674Z Updating files:  56% (3984/7113)
+2026-12-10T14:22:45.9773682Z Updating files:  57% (4055/7113)
+2026-12-10T14:22:45.9846167Z Updating files:  58% (4126/7113)
+2026-12-10T14:22:45.9922289Z Updating files:  59% (4197/7113)
+2026-12-10T14:22:45.9991180Z Updating files:  60% (4268/7113)
+2026-12-10T14:22:46.0118158Z Updating files:  61% (4339/7113)
+2026-12-10T14:22:46.0197459Z Updating files:  62% (4411/7113)
+2026-12-10T14:22:46.0256494Z Updating files:  63% (4482/7113)
+2026-12-10T14:22:46.0318044Z Updating files:  64% (4553/7113)
+2026-12-10T14:22:46.0376404Z Updating files:  65% (4624/7113)
+2026-12-10T14:22:46.0435073Z Updating files:  66% (4695/7113)
+2026-12-10T14:22:46.0487652Z Updating files:  67% (4766/7113)
+2026-12-10T14:22:46.0540345Z Updating files:  68% (4837/7113)
+2026-12-10T14:22:46.0584377Z Updating files:  69% (4908/7113)
+2026-12-10T14:22:46.0631271Z Updating files:  70% (4980/7113)
+2026-12-10T14:22:46.0684280Z Updating files:  71% (5051/7113)
+2026-12-10T14:22:46.0747654Z Updating files:  72% (5122/7113)
+2026-12-10T14:22:46.0802514Z Updating files:  73% (5193/7113)
+2026-12-10T14:22:46.0855320Z Updating files:  74% (5264/7113)
+2026-12-10T14:22:46.0916849Z Updating files:  75% (5335/7113)
+2026-12-10T14:22:46.0965751Z Updating files:  76% (5406/7113)
+2026-12-10T14:22:46.1433910Z Updating files:  77% (5478/7113)
+2026-12-10T14:22:46.3637235Z Updating files:  78% (5549/7113)
+2026-12-10T14:22:46.3703623Z Updating files:  79% (5620/7113)
+2026-12-10T14:22:46.3745937Z Updating files:  80% (5691/7113)
+2026-12-10T14:22:46.3795798Z Updating files:  81% (5762/7113)
+2026-12-10T14:22:46.3857048Z Updating files:  82% (5833/7113)
+2026-12-10T14:22:46.3910807Z Updating files:  83% (5904/7113)
+2026-12-10T14:22:46.3964351Z Updating files:  84% (5975/7113)
+2026-12-10T14:22:46.4028673Z Updating files:  85% (6047/7113)
+2026-12-10T14:22:46.4086374Z Updating files:  86% (6118/7113)
+2026-12-10T14:22:46.4141042Z Updating files:  87% (6189/7113)
+2026-12-10T14:22:46.4226459Z Updating files:  88% (6260/7113)
+2026-12-10T14:22:46.4268372Z Updating files:  89% (6331/7113)
+2026-12-10T14:22:46.4320395Z Updating files:  90% (6402/7113)
+2026-12-10T14:22:46.4377098Z Updating files:  91% (6473/7113)
+2026-12-10T14:22:46.4432938Z Updating files:  92% (6544/7113)
+2026-12-10T14:22:46.4488969Z Updating files:  93% (6616/7113)
+2026-12-10T14:22:46.4544761Z Updating files:  94% (6687/7113)
+2026-12-10T14:22:46.4607734Z Updating files:  95% (6758/7113)
+2026-12-10T14:22:46.4667461Z Updating files:  96% (6829/7113)
+2026-12-10T14:22:46.4722751Z Updating files:  97% (6900/7113)
+2026-12-10T14:22:46.4781634Z Updating files:  98% (6971/7113)
+2026-12-10T14:22:46.4816593Z Updating files:  99% (7042/7113)
+2026-12-10T14:22:46.4817123Z Updating files: 100% (7113/7113)
+2026-12-10T14:22:46.4817528Z Updating files: 100% (7113/7113), done.
+2026-12-10T14:22:46.5405931Z Note: switching to 'refs/remotes/pull/321/merge'.
+2026-12-10T14:22:46.5406440Z 
+2026-12-10T14:22:46.5406782Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T14:22:46.5407585Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T14:22:46.5408420Z state without impacting any branches by switching back to a branch.
+2026-12-10T14:22:46.5408895Z 
+2026-12-10T14:22:46.5409216Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T14:22:46.5409972Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T14:22:46.5410416Z 
+2026-12-10T14:22:46.5410589Z   git switch -c <new-branch-name>
+2026-12-10T14:22:46.5410893Z 
+2026-12-10T14:22:46.5411059Z Or undo this operation with:
+2026-12-10T14:22:46.5411347Z 
+2026-12-10T14:22:46.5411494Z   git switch -
+2026-12-10T14:22:46.5411705Z 
+2026-12-10T14:22:46.5412084Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T14:22:46.5412628Z 
+2026-12-10T14:22:46.5413248Z HEAD is now at e8842f5 Merge aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb into 47e43fe35612d761af98f25980b3b424db43290c
+2026-12-10T14:22:46.5476361Z ##[endgroup]
+2026-12-10T14:22:46.5525293Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T14:22:46.5550451Z e8842f505ac8b64969501a5378f69eab2548f499
+2026-12-10T14:22:46.5563163Z ##[group]Removing auth
+2026-12-10T14:22:46.5568652Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:22:46.5604473Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:22:46.5989555Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:22:46.6015423Z http.https://github.com/.extraheader
+2026-12-10T14:22:46.6024880Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:22:46.6061257Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:22:46.6423213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:22:46.6454823Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:22:46.6814238Z ##[endgroup]
+2026-12-10T14:22:46.7081884Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T14:22:46.7082292Z with:
+2026-12-10T14:22:46.7082484Z   node-version: 22
+2026-12-10T14:22:46.7082694Z   always-auth: false
+2026-12-10T14:22:46.7082907Z   check-latest: false
+2026-12-10T14:22:46.7085521Z   token: ***
+2026-12-10T14:22:46.7085921Z env:
+2026-12-10T14:22:46.7086117Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:22:46.7086380Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:22:46.7086605Z ##[endgroup]
+2026-12-10T14:22:46.8682676Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T14:22:46.8686856Z (node:2521) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:22:46.8688135Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:22:46.8690548Z ##[group]Environment details
+2026-12-10T14:22:47.2812023Z node: v22.23.5
+2026-12-10T14:22:47.2812294Z npm: 10.9.9
+2026-12-10T14:22:47.2812564Z yarn: 1.22.22
+2026-12-10T14:22:47.2813359Z ##[endgroup]
+2026-12-10T14:22:47.2964274Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T14:22:47.2964775Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T14:22:47.3009068Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:22:47.3009327Z env:
+2026-12-10T14:22:47.3009535Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:22:47.3009809Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:22:47.3010051Z ##[endgroup]
+2026-12-10T14:22:48.1171671Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T14:22:48.1172957Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T14:22:48.1174190Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T14:22:48.1175441Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T14:22:48.1176693Z npm warn EBADENGINE }
+2026-12-10T14:22:51.2097784Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T14:22:51.2346811Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T14:23:01.9703594Z 
+2026-12-10T14:23:01.9715444Z added 557 packages in 15s
+2026-12-10T14:23:02.0465277Z ##[group]Run node --experimental-strip-types --test --test-concurrency=1 tests/pit-content-access-v1.test.mjs tests/pit-selection-presentation-v1.test.mjs tests/pitSelectionFlow.test.ts tests/pit-save.test.mjs tests/pitHonors.test.ts tests/pit-honor-gallery-v1.test.mjs tests/pit-honor-route-game-client.test.mjs tests/pit-bonus-trial-v1.test.mjs tests/pit-masks-broken-prologue.test.mjs tests/pit-precision-trial-v1.test.mjs
+2026-12-10T14:23:02.0468700Z [36;1mnode --experimental-strip-types --test --test-concurrency=1 tests/pit-content-access-v1.test.mjs tests/pit-selection-presentation-v1.test.mjs tests/pitSelectionFlow.test.ts tests/pit-save.test.mjs tests/pitHonors.test.ts tests/pit-honor-gallery-v1.test.mjs tests/pit-honor-route-game-client.test.mjs tests/pit-bonus-trial-v1.test.mjs tests/pit-masks-broken-prologue.test.mjs tests/pit-precision-trial-v1.test.mjs[0m
+2026-12-10T14:23:02.0505353Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:23:02.0505833Z env:
+2026-12-10T14:23:02.0506078Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:23:02.0506351Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:23:02.0506577Z ##[endgroup]
+2026-12-10T14:23:02.1063920Z TAP version 13
+2026-12-10T14:23:02.7487680Z # Subtest: bonus preparation preserves identity and source state, clears combat objects and freezes until explicit ready start
+2026-12-10T14:23:02.7525186Z ok 1 - bonus preparation preserves identity and source state, clears combat objects and freezes until explicit ready start
+2026-12-10T14:23:02.7526523Z   ---
+2026-12-10T14:23:02.7526939Z   duration_ms: 3.082437
+2026-12-10T14:23:02.7527361Z   type: 'test'
+2026-12-10T14:23:02.7527697Z   ...
+2026-12-10T14:23:02.7528625Z # Subtest: four genuine low blocks and normal counters finish a bonus without rounds, victories or rewards
+2026-12-10T14:23:02.7530063Z ok 2 - four genuine low blocks and normal counters finish a bonus without rounds, victories or rewards
+2026-12-10T14:23:02.7530880Z   ---
+2026-12-10T14:23:02.7531214Z   duration_ms: 17.264373
+2026-12-10T14:23:02.7531621Z   type: 'test'
+2026-12-10T14:23:02.7531949Z   ...
+2026-12-10T14:23:02.7532949Z # Subtest: the twelve historical fighters use real compatible attacks, including a distinct dummy for City Hunter
+2026-12-10T14:23:02.7534487Z ok 3 - the twelve historical fighters use real compatible attacks, including a distinct dummy for City Hunter
+2026-12-10T14:23:02.7535343Z   ---
+2026-12-10T14:23:02.7535820Z   duration_ms: 94.469693
+2026-12-10T14:23:02.7536219Z   type: 'test'
+2026-12-10T14:23:02.7536596Z   ...
+2026-12-10T14:23:02.7537544Z # Subtest: high guard, preemptive attacks and a guard held through the opening cannot counterfeit success
+2026-12-10T14:23:02.7539012Z ok 4 - high guard, preemptive attacks and a guard held through the opening cannot counterfeit success
+2026-12-10T14:23:02.7539857Z   ---
+2026-12-10T14:23:02.7540188Z   duration_ms: 13.507143
+2026-12-10T14:23:02.7540575Z   type: 'test'
+2026-12-10T14:23:02.7540907Z   ...
+2026-12-10T14:23:02.7542062Z # Subtest: technical moves and throws do not replace the required normal riposte; assistance changes limits and rank explicitly
+2026-12-10T14:23:02.7543944Z ok 5 - technical moves and throws do not replace the required normal riposte; assistance changes limits and rank explicitly
+2026-12-10T14:23:02.7544914Z   ---
+2026-12-10T14:23:02.7545254Z   duration_ms: 27.426147
+2026-12-10T14:23:02.7546751Z   type: 'test'
+2026-12-10T14:23:02.7547134Z   ...
+2026-12-10T14:23:02.7548093Z # Subtest: frame ownership, terminal states and replaying the same actual input stream are deterministic
+2026-12-10T14:23:02.7549618Z ok 6 - frame ownership, terminal states and replaying the same actual input stream are deterministic
+2026-12-10T14:23:02.7550439Z   ---
+2026-12-10T14:23:02.7550767Z   duration_ms: 13.642607
+2026-12-10T14:23:02.7551158Z   type: 'test'
+2026-12-10T14:23:02.7551484Z   ...
+2026-12-10T14:23:02.7552501Z # Subtest: pause/blur transport discards wall time and stale steps, and resumes the same combat and objective tick
+2026-12-10T14:23:02.7554572Z ok 7 - pause/blur transport discards wall time and stale steps, and resumes the same combat and objective tick
+2026-12-10T14:23:02.7555504Z   ---
+2026-12-10T14:23:02.7556093Z   duration_ms: 1.609932
+2026-12-10T14:23:02.7556480Z   type: 'test'
+2026-12-10T14:23:02.7556820Z   ...
+2026-12-10T14:23:02.7557695Z # Subtest: the terminal time boundary never ticks beyond the authored duration
+2026-12-10T14:23:02.7558572Z ok 8 - the terminal time boundary never ticks beyond the authored duration
+2026-12-10T14:23:02.7558950Z   ---
+2026-12-10T14:23:02.7559148Z   duration_ms: 0.249206
+2026-12-10T14:23:02.7559906Z   type: 'test'
+2026-12-10T14:23:02.7560251Z   ...
+2026-12-10T14:23:02.7561050Z # Subtest: a personal record is written only on explicit success opt-in, roundtrips and does not duplicate
+2026-12-10T14:23:02.7562085Z ok 9 - a personal record is written only on explicit success opt-in, roundtrips and does not duplicate
+2026-12-10T14:23:02.7562552Z   ---
+2026-12-10T14:23:02.7562749Z   duration_ms: 11.928579
+2026-12-10T14:23:02.7562985Z   type: 'test'
+2026-12-10T14:23:02.7563179Z   ...
+2026-12-10T14:23:02.7563819Z # Subtest: corrupt, future or foreign records are preserved; failed writes, absent owner and archive transfer cannot claim persistence
+2026-12-10T14:23:02.7564811Z ok 10 - corrupt, future or foreign records are preserved; failed writes, absent owner and archive transfer cannot claim persistence
+2026-12-10T14:23:02.7565347Z   ---
+2026-12-10T14:23:02.7565533Z   duration_ms: 5.536961
+2026-12-10T14:23:02.7566177Z   type: 'test'
+2026-12-10T14:23:02.7566498Z   ...
+2026-12-10T14:23:02.7567306Z # Subtest: an accepted archive near the size bound is preserved byte for byte if the new best would exceed the readable limit
+2026-12-10T14:23:02.7568210Z ok 11 - an accepted archive near the size bound is preserved byte for byte if the new best would exceed the readable limit
+2026-12-10T14:23:02.7568706Z   ---
+2026-12-10T14:23:02.7568890Z   duration_ms: 3.410732
+2026-12-10T14:23:02.7569102Z   type: 'test'
+2026-12-10T14:23:02.7569313Z   ...
+2026-12-10T14:23:03.1173762Z # Subtest: the existing 18 distinctions expose inspectable locks without adding roster locks
+2026-12-10T14:23:03.1175481Z ok 12 - the existing 18 distinctions expose inspectable locks without adding roster locks
+2026-12-10T14:23:03.1176546Z   ---
+2026-12-10T14:23:03.1176959Z   duration_ms: 10.938336
+2026-12-10T14:23:03.1177473Z   type: 'test'
+2026-12-10T14:23:03.1177856Z   ...
+2026-12-10T14:23:03.1180236Z # Subtest: a real Arcade completion reveals one permanent slot, survives save/load, and is idempotent
+2026-12-10T14:23:03.1182353Z ok 13 - a real Arcade completion reveals one permanent slot, survives save/load, and is idempotent
+2026-12-10T14:23:03.1183612Z   ---
+2026-12-10T14:23:03.1184362Z   duration_ms: 8.122558
+2026-12-10T14:23:03.1185085Z   type: 'test'
+2026-12-10T14:23:03.1185479Z   ...
+2026-12-10T14:23:03.1186518Z # Subtest: AND/OR groups retain their alternatives and malformed rules cannot unlock
+2026-12-10T14:23:03.1187749Z ok 14 - AND/OR groups retain their alternatives and malformed rules cannot unlock
+2026-12-10T14:23:03.1188508Z   ---
+2026-12-10T14:23:03.1188881Z   duration_ms: 0.423442
+2026-12-10T14:23:03.1189305Z   type: 'test'
+2026-12-10T14:23:03.1189670Z   ...
+2026-12-10T14:23:03.1190609Z # Subtest: conditions do not fabricate a grant; only an explicit claim policy produces claimable
+2026-12-10T14:23:03.1192021Z ok 15 - conditions do not fabricate a grant; only an explicit claim policy produces claimable
+2026-12-10T14:23:03.1192847Z   ---
+2026-12-10T14:23:03.1193210Z   duration_ms: 0.703867
+2026-12-10T14:23:03.1193626Z   type: 'test'
+2026-12-10T14:23:03.1193974Z   ...
+2026-12-10T14:23:03.1194885Z # Subtest: ownership, installation and composition remain distinct without losing permanent rights
+2026-12-10T14:23:03.1199645Z ok 16 - ownership, installation and composition remain distinct without losing permanent rights
+2026-12-10T14:23:03.1200491Z   ---
+2026-12-10T14:23:03.1200842Z   duration_ms: 4.340642
+2026-12-10T14:23:03.1201248Z   type: 'test'
+2026-12-10T14:23:03.1202149Z   ...
+2026-12-10T14:23:03.1203141Z # Subtest: secret names, rule trees and detailed reason text do not leak through accessible presentation
+2026-12-10T14:23:03.1225964Z ok 17 - secret names, rule trees and detailed reason text do not leak through accessible presentation
+2026-12-10T14:23:03.1227166Z   ---
+2026-12-10T14:23:03.1227741Z   duration_ms: 0.880617
+2026-12-10T14:23:03.1228461Z   type: 'test'
+2026-12-10T14:23:03.1228860Z   ...
+2026-12-10T14:23:03.1229958Z # Subtest: an expired or unavailable external source cannot remove a permanent reward or invent active access
+2026-12-10T14:23:03.1232224Z ok 18 - an expired or unavailable external source cannot remove a permanent reward or invent active access
+2026-12-10T14:23:03.1233563Z   ---
+2026-12-10T14:23:03.1234092Z   duration_ms: 3.405893
+2026-12-10T14:23:03.1234672Z   type: 'test'
+2026-12-10T14:23:03.1235176Z   ...
+2026-12-10T14:23:03.1236174Z # Subtest: wrong owners and forged local rewards cannot confer content access
+2026-12-10T14:23:03.1237467Z ok 19 - wrong owners and forged local rewards cannot confer content access
+2026-12-10T14:23:03.1238321Z   ---
+2026-12-10T14:23:03.1238731Z   duration_ms: 1.863406
+2026-12-10T14:23:03.1239172Z   type: 'test'
+2026-12-10T14:23:03.1239699Z   ...
+2026-12-10T14:23:03.1240780Z # Subtest: unknown cosmetic strings keep the existing honors display behavior without mutation or new rights
+2026-12-10T14:23:03.1242397Z ok 20 - unknown cosmetic strings keep the existing honors display behavior without mutation or new rights
+2026-12-10T14:23:03.1243342Z   ---
+2026-12-10T14:23:03.1243722Z   duration_ms: 3.090673
+2026-12-10T14:23:03.1244145Z   type: 'test'
+2026-12-10T14:23:03.1244511Z   ...
+2026-12-10T14:23:03.1245518Z # Subtest: eligible random choices and fallback exclude locks, missing resources and incompatible slots
+2026-12-10T14:23:03.1247451Z ok 21 - eligible random choices and fallback exclude locks, missing resources and incompatible slots
+2026-12-10T14:23:03.1248354Z   ---
+2026-12-10T14:23:03.1248745Z   duration_ms: 4.427775
+2026-12-10T14:23:03.1249170Z   type: 'test'
+2026-12-10T14:23:03.1249538Z   ...
+2026-12-10T14:23:03.1250389Z # Subtest: existing save migration is the only migration and no access field is persisted
+2026-12-10T14:23:03.1251269Z ok 22 - existing save migration is the only migration and no access field is persisted
+2026-12-10T14:23:03.1251702Z   ---
+2026-12-10T14:23:03.1251908Z   duration_ms: 2.175631
+2026-12-10T14:23:03.1252127Z   type: 'test'
+2026-12-10T14:23:03.1252313Z   ...
+2026-12-10T14:23:03.5669250Z # Subtest: route normalization accepts the three real progression modes and only eligible fighters
+2026-12-10T14:23:03.5671077Z ok 23 - route normalization accepts the three real progression modes and only eligible fighters
+2026-12-10T14:23:03.5672120Z   ---
+2026-12-10T14:23:03.5672544Z   duration_ms: 2.024077
+2026-12-10T14:23:03.5672999Z   type: 'test'
+2026-12-10T14:23:03.5673597Z   ...
+2026-12-10T14:23:03.5674647Z # Subtest: route normalization rejects malformed, incompatible and misleading requests
+2026-12-10T14:23:03.5707841Z ok 24 - route normalization rejects malformed, incompatible and misleading requests
+2026-12-10T14:23:03.5708529Z   ---
+2026-12-10T14:23:03.5708767Z   duration_ms: 0.228717
+2026-12-10T14:23:03.5709039Z   type: 'test'
+2026-12-10T14:23:03.5709275Z   ...
+2026-12-10T14:23:03.5710477Z # Subtest: all 18 known distinctions derive inspectable guidance and exact existing routes without writes
+2026-12-10T14:23:03.5711924Z ok 25 - all 18 known distinctions derive inspectable guidance and exact existing routes without writes
+2026-12-10T14:23:03.5712819Z   ---
+2026-12-10T14:23:03.5713150Z   duration_ms: 6.193258
+2026-12-10T14:23:03.5713529Z   type: 'test'
+2026-12-10T14:23:03.5713845Z   ...
+2026-12-10T14:23:03.5714663Z # Subtest: an earned Arcade palette keeps its exact owner, progress and route after save/load
+2026-12-10T14:23:03.5715944Z ok 26 - an earned Arcade palette keeps its exact owner, progress and route after save/load
+2026-12-10T14:23:03.5716706Z   ---
+2026-12-10T14:23:03.5717389Z   duration_ms: 4.333378
+2026-12-10T14:23:03.5717667Z   type: 'test'
+2026-12-10T14:23:03.5717884Z   ...
+2026-12-10T14:23:03.5718406Z # Subtest: Circuit details respect chapter boundaries and never add different hunters' progress
+2026-12-10T14:23:03.5722944Z ok 27 - Circuit details respect chapter boundaries and never add different hunters' progress
+2026-12-10T14:23:03.5723759Z   ---
+2026-12-10T14:23:03.5724113Z   duration_ms: 14.057553
+2026-12-10T14:23:03.5724498Z   type: 'test'
+2026-12-10T14:23:03.5724819Z   ...
+2026-12-10T14:23:03.5725956Z # Subtest: Descente details retain independent deepest paths and the actual final threshold
+2026-12-10T14:23:03.5727644Z ok 28 - Descente details retain independent deepest paths and the actual final threshold
+2026-12-10T14:23:03.5728426Z   ---
+2026-12-10T14:23:03.5728762Z   duration_ms: 8.637822
+2026-12-10T14:23:03.5729147Z   type: 'test'
+2026-12-10T14:23:03.5729489Z   ...
+2026-12-10T14:23:03.5730410Z # Subtest: unknown or secret distinctions cannot disclose a named route through the gallery model
+2026-12-10T14:23:03.5731856Z ok 29 - unknown or secret distinctions cannot disclose a named route through the gallery model
+2026-12-10T14:23:03.5732718Z   ---
+2026-12-10T14:23:03.5733098Z   duration_ms: 0.96201
+2026-12-10T14:23:03.5733511Z   type: 'test'
+2026-12-10T14:23:03.5733880Z   ...
+2026-12-10T14:23:05.2752206Z # Subtest: real shell prepares the requested route with canonical acquisitions and no archive write
+2026-12-10T14:23:05.2754264Z ok 30 - real shell prepares the requested route with canonical acquisitions and no archive write
+2026-12-10T14:23:05.2755122Z   ---
+2026-12-10T14:23:05.2755785Z   duration_ms: 103.762619
+2026-12-10T14:23:05.2756317Z   type: 'test'
+2026-12-10T14:23:05.2756802Z   ...
+2026-12-10T14:23:05.2759390Z # Subtest: generic PIT entry clears an earlier distinction request instead of retaining its mode
+2026-12-10T14:23:05.2762004Z ok 31 - generic PIT entry clears an earlier distinction request instead of retaining its mode
+2026-12-10T14:23:05.2762710Z   ---
+2026-12-10T14:23:05.2763570Z   duration_ms: 50.431893
+2026-12-10T14:23:05.2764096Z   type: 'test'
+2026-12-10T14:23:05.2764570Z   ...
+2026-12-10T14:23:05.2767232Z # Subtest: pending trophy confirmation prevents route changes, storage reads and navigation
+2026-12-10T14:23:05.2769789Z ok 32 - pending trophy confirmation prevents route changes, storage reads and navigation
+2026-12-10T14:23:05.2776289Z   ---
+2026-12-10T14:23:05.2787075Z   duration_ms: 47.938768
+2026-12-10T14:23:05.2799467Z   type: 'test'
+2026-12-10T14:23:05.2799951Z   ...
+2026-12-10T14:23:05.2800629Z # Subtest: wrong owner and corrupt saves remain unchanged and expose no acquisitions
+2026-12-10T14:23:05.2801536Z ok 33 - wrong owner and corrupt saves remain unchanged and expose no acquisitions
+2026-12-10T14:23:05.2802129Z   ---
+2026-12-10T14:23:05.2802511Z   duration_ms: 82.105308
+2026-12-10T14:23:05.2802935Z   type: 'test'
+2026-12-10T14:23:05.2803316Z   ...
+2026-12-10T14:23:05.2803982Z # Subtest: unsupported mode, progression fighter or chapter cannot become a launch request
+2026-12-10T14:23:05.2804877Z ok 34 - unsupported mode, progression fighter or chapter cannot become a launch request
+2026-12-10T14:23:05.2805489Z   ---
+2026-12-10T14:23:05.2806115Z   duration_ms: 117.568232
+2026-12-10T14:23:05.2806534Z   type: 'test'
+2026-12-10T14:23:05.2806908Z   ...
+2026-12-10T14:23:05.2807427Z # Subtest: route entry keeps the actual hub return destination
+2026-12-10T14:23:05.2808073Z ok 35 - route entry keeps the actual hub return destination
+2026-12-10T14:23:05.2808562Z   ---
+2026-12-10T14:23:05.2808944Z   duration_ms: 117.222385
+2026-12-10T14:23:05.2809349Z   type: 'test'
+2026-12-10T14:23:05.2809719Z   ...
+2026-12-10T14:23:05.3997596Z # Subtest: the transfer mark precedes a successful independent training receipt
+2026-12-10T14:23:05.4023797Z ok 36 - the transfer mark precedes a successful independent training receipt
+2026-12-10T14:23:05.4024302Z   ---
+2026-12-10T14:23:05.4024518Z   duration_ms: 0.931773
+2026-12-10T14:23:05.4024761Z   type: 'test'
+2026-12-10T14:23:05.4025280Z   ...
+2026-12-10T14:23:05.4026278Z # Subtest: a local retry cannot lower the prior step or transfer a receipt to another campaign
+2026-12-10T14:23:05.4043470Z ok 37 - a local retry cannot lower the prior step or transfer a receipt to another campaign
+2026-12-10T14:23:05.4046186Z   ---
+2026-12-10T14:23:05.4046695Z   duration_ms: 0.4862
+2026-12-10T14:23:05.4047265Z   type: 'test'
+2026-12-10T14:23:05.4047777Z   ...
+2026-12-10T14:23:05.5002391Z # Subtest: all ten fighter illustrations and their registered PNGs match the art index
+2026-12-10T14:23:05.5004089Z ok 38 - all ten fighter illustrations and their registered PNGs match the art index
+2026-12-10T14:23:05.5004571Z   ---
+2026-12-10T14:23:05.5004808Z   duration_ms: 103.781634
+2026-12-10T14:23:05.5005073Z   type: 'test'
+2026-12-10T14:23:05.5005298Z   ...
+2026-12-10T14:23:05.5028505Z # Subtest: the native Pit only reports the first actual transition to a completed bonus trial
+2026-12-10T14:23:05.5030173Z ok 39 - the native Pit only reports the first actual transition to a completed bonus trial
+2026-12-10T14:23:05.5031510Z   ---
+2026-12-10T14:23:05.5032131Z   duration_ms: 2.791113
+2026-12-10T14:23:05.5032664Z   type: 'test'
+2026-12-10T14:23:05.5033137Z   ...
+2026-12-10T14:23:05.5426241Z # Subtest: registered workshop animations have six distinct frames at the stated size
+2026-12-10T14:23:05.5427516Z ok 40 - registered workshop animations have six distinct frames at the stated size
+2026-12-10T14:23:05.5427982Z   ---
+2026-12-10T14:23:05.5428221Z   duration_ms: 39.475514
+2026-12-10T14:23:05.5428512Z   type: 'test'
+2026-12-10T14:23:05.5428753Z   ...
+2026-12-10T14:23:05.5472281Z # Subtest: workshop signature moves match their fighter, sequence length and sprite dimensions
+2026-12-10T14:23:05.5473554Z ok 41 - workshop signature moves match their fighter, sequence length and sprite dimensions
+2026-12-10T14:23:05.5474099Z   ---
+2026-12-10T14:23:05.5474344Z   duration_ms: 4.952847
+2026-12-10T14:23:05.5474611Z   type: 'test'
+2026-12-10T14:23:05.5474859Z   ...
+2026-12-10T14:23:06.1811183Z # Subtest: preparation is non-destructive and frozen; unavailable equipment and modes do not acquire a projectile
+2026-12-10T14:23:06.1813658Z ok 42 - preparation is non-destructive and frozen; unavailable equipment and modes do not acquire a projectile
+2026-12-10T14:23:06.1814680Z   ---
+2026-12-10T14:23:06.1815066Z   duration_ms: 4.04037
+2026-12-10T14:23:06.1815486Z   type: 'test'
+2026-12-10T14:23:06.1816099Z   ...
+2026-12-10T14:23:06.1817045Z # Subtest: both supported kits earn four hits through travelling plasma in both directions
+2026-12-10T14:23:06.1818464Z ok 43 - both supported kits earn four hits through travelling plasma in both directions
+2026-12-10T14:23:06.1819267Z   ---
+2026-12-10T14:23:06.1819641Z   duration_ms: 29.531256
+2026-12-10T14:23:06.1820073Z   type: 'test'
+2026-12-10T14:23:06.1820430Z   ...
+2026-12-10T14:23:06.1822552Z # Subtest: no input, preemptive shots, melee and point-blank shots cannot counterfeit precision
+2026-12-10T14:23:06.1827150Z ok 44 - no input, preemptive shots, melee and point-blank shots cannot counterfeit precision
+2026-12-10T14:23:06.1828173Z   ---
+2026-12-10T14:23:06.1829251Z   duration_ms: 34.208658
+2026-12-10T14:23:06.1829994Z   type: 'test'
+2026-12-10T14:23:06.1830595Z   ...
+2026-12-10T14:23:06.1831875Z # Subtest: a high airborne shot can miss the hurtbox; pressing the correct button alone never awards progress
+2026-12-10T14:23:06.1833769Z ok 45 - a high airborne shot can miss the hurtbox; pressing the correct button alone never awards progress
+2026-12-10T14:23:06.1834968Z   ---
+2026-12-10T14:23:06.1835749Z   duration_ms: 9.160411
+2026-12-10T14:23:06.1836483Z   type: 'test'
+2026-12-10T14:23:06.1837073Z   ...
+2026-12-10T14:23:06.1838219Z # Subtest: stale state pairs are rejected and a recorded input stream replays deterministically
+2026-12-10T14:23:06.1839902Z ok 46 - stale state pairs are rejected and a recorded input stream replays deterministically
+2026-12-10T14:23:06.1841047Z   ---
+2026-12-10T14:23:06.1841637Z   duration_ms: 21.622748
+2026-12-10T14:23:06.1842682Z   type: 'test'
+2026-12-10T14:23:06.1843383Z   ...
+2026-12-10T14:23:06.1844563Z # Subtest: briefing and pause discard wall time; assistance changes the actual timing recipe and rank
+2026-12-10T14:23:06.1846559Z ok 47 - briefing and pause discard wall time; assistance changes the actual timing recipe and rank
+2026-12-10T14:23:06.1847708Z   ---
+2026-12-10T14:23:06.1848291Z   duration_ms: 16.555507
+2026-12-10T14:23:06.1848849Z   type: 'test'
+2026-12-10T14:23:06.1849338Z   ...
+2026-12-10T14:23:06.1850498Z # Subtest: precision records are explicit, idempotent and isolated from riposte, difficulty and another owner
+2026-12-10T14:23:06.1852495Z ok 48 - precision records are explicit, idempotent and isolated from riposte, difficulty and another owner
+2026-12-10T14:23:06.1853583Z   ---
+2026-12-10T14:23:06.1854103Z   duration_ms: 10.6838
+2026-12-10T14:23:06.1854640Z   type: 'test'
+2026-12-10T14:23:06.1855133Z   ...
+2026-12-10T14:23:06.1856422Z # Subtest: invalid, future, foreign and oversized archives are preserved; no failed trial is stored
+2026-12-10T14:23:06.1858072Z ok 49 - invalid, future, foreign and oversized archives are preserved; no failed trial is stored
+2026-12-10T14:23:06.1859099Z   ---
+2026-12-10T14:23:06.1859608Z   duration_ms: 19.387897
+2026-12-10T14:23:06.1860206Z   type: 'test'
+2026-12-10T14:23:06.1860823Z   ...
+2026-12-10T14:23:06.1862052Z # Subtest: the shared presentation adapter preserves the riposte V1 recipe and its archive contract
+2026-12-10T14:23:06.1863860Z ok 50 - the shared presentation adapter preserves the riposte V1 recipe and its archive contract
+2026-12-10T14:23:06.1865061Z   ---
+2026-12-10T14:23:06.1865861Z   duration_ms: 4.197143
+2026-12-10T14:23:06.1866579Z   type: 'test'
+2026-12-10T14:23:06.1867163Z   ...
+2026-12-10T14:23:06.1868470Z # Subtest: precision never claims a record during archive transfer, failed writes or an unreadable size expansion
+2026-12-10T14:23:06.1870485Z ok 51 - precision never claims a record during archive transfer, failed writes or an unreadable size expansion
+2026-12-10T14:23:06.1871737Z   ---
+2026-12-10T14:23:06.1872342Z   duration_ms: 4.667654
+2026-12-10T14:23:06.1872993Z   type: 'test'
+2026-12-10T14:23:06.1873591Z   ...
+2026-12-10T14:23:06.1874661Z # Subtest: the time boundary stops at the authored limit without an extra simulated frame
+2026-12-10T14:23:06.1876416Z ok 52 - the time boundary stops at the authored limit without an extra simulated frame
+2026-12-10T14:23:06.1877489Z   ---
+2026-12-10T14:23:06.1878158Z   duration_ms: 0.286346
+2026-12-10T14:23:06.1878801Z   type: 'test'
+2026-12-10T14:23:06.1879678Z   ...
+2026-12-10T14:23:06.6021738Z # Subtest: a PIT V5 save round-trips through its dedicated storage key
+2026-12-10T14:23:06.6023024Z ok 53 - a PIT V5 save round-trips through its dedicated storage key
+2026-12-10T14:23:06.6023706Z   ---
+2026-12-10T14:23:06.6024074Z   duration_ms: 5.992774
+2026-12-10T14:23:06.6024490Z   type: 'test'
+2026-12-10T14:23:06.6024845Z   ...
+2026-12-10T14:23:06.6025834Z # Subtest: normalization migrates the V0 draft and repairs derived counters
+2026-12-10T14:23:06.6036629Z ok 54 - normalization migrates the V0 draft and repairs derived counters
+2026-12-10T14:23:06.6119229Z   ---
+2026-12-10T14:23:06.6166405Z   duration_ms: 0.522898
+2026-12-10T14:23:06.6167356Z   type: 'test'
+2026-12-10T14:23:06.6168009Z   ...
+2026-12-10T14:23:06.6169039Z # Subtest: V1 saves migrate to the complete twelve-fighter and eight-arena schema
+2026-12-10T14:23:06.6170441Z ok 55 - V1 saves migrate to the complete twelve-fighter and eight-arena schema
+2026-12-10T14:23:06.6171492Z   ---
+2026-12-10T14:23:06.6172079Z   duration_ms: 0.398606
+2026-12-10T14:23:06.6172686Z   type: 'test'
+2026-12-10T14:23:06.6173234Z   ...
+2026-12-10T14:23:06.6174143Z # Subtest: V2 saves migrate their best run to the persistent Arcade cursor
+2026-12-10T14:23:06.6175502Z ok 56 - V2 saves migrate their best run to the persistent Arcade cursor
+2026-12-10T14:23:06.6176574Z   ---
+2026-12-10T14:23:06.6177123Z   duration_ms: 0.555158
+2026-12-10T14:23:06.6178168Z   type: 'test'
+2026-12-10T14:23:06.6178787Z   ...
+2026-12-10T14:23:06.6179775Z # Subtest: V3 migration preserves Arcade exactly and initializes Clan Circuit empty
+2026-12-10T14:23:06.6181147Z ok 57 - V3 migration preserves Arcade exactly and initializes Clan Circuit empty
+2026-12-10T14:23:06.6182131Z   ---
+2026-12-10T14:23:06.6182674Z   duration_ms: 2.528181
+2026-12-10T14:23:06.6183256Z   type: 'test'
+2026-12-10T14:23:06.6183810Z   ...
+2026-12-10T14:23:06.6184946Z # Subtest: V4 migration preserves Circuit summaries and initializes resumable runs plus Descente
+2026-12-10T14:23:06.6187164Z ok 58 - V4 migration preserves Circuit summaries and initializes resumable runs plus Descente
+2026-12-10T14:23:06.6188240Z   ---
+2026-12-10T14:23:06.6188865Z   duration_ms: 3.081816
+2026-12-10T14:23:06.6189539Z   type: 'test'
+2026-12-10T14:23:06.6190167Z   ...
+2026-12-10T14:23:06.6191312Z # Subtest: Clan Circuit persists all twelve fights, chapter rewards, completion and restart
+2026-12-10T14:23:06.6192957Z ok 59 - Clan Circuit persists all twelve fights, chapter rewards, completion and restart
+2026-12-10T14:23:06.6193737Z   ---
+2026-12-10T14:23:06.6194116Z   duration_ms: 3.015462
+2026-12-10T14:23:06.6194642Z   type: 'test'
+2026-12-10T14:23:06.6194998Z   ...
+2026-12-10T14:23:06.6195961Z # Subtest: Clan Circuit result contract rejects skips, forged rewards and mismatched metadata
+2026-12-10T14:23:06.6197509Z ok 60 - Clan Circuit result contract rejects skips, forged rewards and mismatched metadata
+2026-12-10T14:23:06.6198309Z   ---
+2026-12-10T14:23:06.6198607Z   duration_ms: 3.131189
+2026-12-10T14:23:06.6198904Z   type: 'test'
+2026-12-10T14:23:06.6199127Z   ...
+2026-12-10T14:23:06.6199638Z # Subtest: Clan Circuit results are idempotent and current saves reject forged progression
+2026-12-10T14:23:06.6200373Z ok 61 - Clan Circuit results are idempotent and current saves reject forged progression
+2026-12-10T14:23:06.6200851Z   ---
+2026-12-10T14:23:06.6201078Z   duration_ms: 3.482507
+2026-12-10T14:23:06.6201347Z   type: 'test'
+2026-12-10T14:23:06.6201592Z   ...
+2026-12-10T14:23:06.6202141Z # Subtest: V5 stores a canonical Circuit run for real reload/resume without duplicating match stats
+2026-12-10T14:23:06.6202955Z ok 62 - V5 stores a canonical Circuit run for real reload/resume without duplicating match stats
+2026-12-10T14:23:06.6203440Z   ---
+2026-12-10T14:23:06.6203673Z   duration_ms: 7.981854
+2026-12-10T14:23:06.6203937Z   type: 'test'
+2026-12-10T14:23:06.6204174Z   ...
+2026-12-10T14:23:06.6204633Z # Subtest: V5 resumes a full branched Descent and applies only real combat statistics
+2026-12-10T14:23:06.6205347Z ok 63 - V5 resumes a full branched Descent and applies only real combat statistics
+2026-12-10T14:23:06.6206096Z   ---
+2026-12-10T14:23:06.6206411Z   duration_ms: 15.378004
+2026-12-10T14:23:06.6206746Z   type: 'test'
+2026-12-10T14:23:06.6207023Z   ...
+2026-12-10T14:23:06.6207529Z # Subtest: V5 rejects skipped or forged Descent snapshots and persists a real defeat once
+2026-12-10T14:23:06.6208261Z ok 64 - V5 rejects skipped or forged Descent snapshots and persists a real defeat once
+2026-12-10T14:23:06.6208722Z   ---
+2026-12-10T14:23:06.6208956Z   duration_ms: 3.090863
+2026-12-10T14:23:06.6209221Z   type: 'test'
+2026-12-10T14:23:06.6209434Z   ...
+2026-12-10T14:23:06.6209954Z # Subtest: Arcade results persist per-fighter records and only the registered PIT cosmetic
+2026-12-10T14:23:06.6210708Z ok 65 - Arcade results persist per-fighter records and only the registered PIT cosmetic
+2026-12-10T14:23:06.6211158Z   ---
+2026-12-10T14:23:06.6211394Z   duration_ms: 2.671288
+2026-12-10T14:23:06.6211662Z   type: 'test'
+2026-12-10T14:23:06.6211892Z   ...
+2026-12-10T14:23:06.6212376Z # Subtest: current saves reject completion rewards unsupported by Arcade stats or sequence
+2026-12-10T14:23:06.6213128Z ok 66 - current saves reject completion rewards unsupported by Arcade stats or sequence
+2026-12-10T14:23:06.6213587Z   ---
+2026-12-10T14:23:06.6213825Z   duration_ms: 0.402533
+2026-12-10T14:23:06.6214082Z   type: 'test'
+2026-12-10T14:23:06.6214525Z   ...
+2026-12-10T14:23:06.6214968Z # Subtest: match outcomes must agree with first-to-two round totals
+2026-12-10T14:23:06.6215813Z ok 67 - match outcomes must agree with first-to-two round totals
+2026-12-10T14:23:06.6216304Z   ---
+2026-12-10T14:23:06.6216552Z   duration_ms: 2.473017
+2026-12-10T14:23:06.6216810Z   type: 'test'
+2026-12-10T14:23:06.6217106Z   ...
+2026-12-10T14:23:06.6217571Z # Subtest: corrupt and future sidecars have distinct load statuses
+2026-12-10T14:23:06.6218249Z ok 68 - corrupt and future sidecars have distinct load statuses
+2026-12-10T14:23:06.6219529Z   ---
+2026-12-10T14:23:06.6219912Z   duration_ms: 0.995532
+2026-12-10T14:23:06.6220311Z   type: 'test'
+2026-12-10T14:23:06.6220694Z   ...
+2026-12-10T14:23:06.6221222Z # Subtest: load and write enforce campaign ownership
+2026-12-10T14:23:06.6221903Z ok 69 - load and write enforce campaign ownership
+2026-12-10T14:23:06.6222380Z   ---
+2026-12-10T14:23:06.6222599Z   duration_ms: 1.230903
+2026-12-10T14:23:06.6222865Z   type: 'test'
+2026-12-10T14:23:06.6223109Z   ...
+2026-12-10T14:23:06.6223587Z # Subtest: storage rejects stale sequence and revision while accepting preference revisions
+2026-12-10T14:23:06.6224410Z ok 70 - storage rejects stale sequence and revision while accepting preference revisions
+2026-12-10T14:23:06.6224851Z   ---
+2026-12-10T14:23:06.6225058Z   duration_ms: 2.451948
+2026-12-10T14:23:06.6225295Z   type: 'test'
+2026-12-10T14:23:06.6225506Z   ...
+2026-12-10T14:23:06.6226177Z # Subtest: quota and denied writes are reported and never claimed as persisted
+2026-12-10T14:23:06.6226795Z ok 71 - quota and denied writes are reported and never claimed as persisted
+2026-12-10T14:23:06.6227179Z   ---
+2026-12-10T14:23:06.6227392Z   duration_ms: 1.666538
+2026-12-10T14:23:06.6227628Z   type: 'test'
+2026-12-10T14:23:06.6227838Z   ...
+2026-12-10T14:23:06.6228239Z # Subtest: applying a result is idempotent and isolates statistics by mode
+2026-12-10T14:23:06.6228816Z ok 72 - applying a result is idempotent and isolates statistics by mode
+2026-12-10T14:23:06.6229194Z   ---
+2026-12-10T14:23:06.6229407Z   duration_ms: 0.952102
+2026-12-10T14:23:06.6229653Z   type: 'test'
+2026-12-10T14:23:06.6229871Z   ...
+2026-12-10T14:23:06.6230225Z # Subtest: campaign owners use isolated PIT storage namespaces
+2026-12-10T14:23:06.6230716Z ok 73 - campaign owners use isolated PIT storage namespaces
+2026-12-10T14:23:06.6231060Z   ---
+2026-12-10T14:23:06.6231285Z   duration_ms: 0.822229
+2026-12-10T14:23:06.6231580Z   type: 'test'
+2026-12-10T14:23:06.6231896Z   ...
+2026-12-10T14:23:06.6232561Z # Subtest: namespace validation and confirmed reset protect campaign ownership
+2026-12-10T14:23:06.6233596Z ok 74 - namespace validation and confirmed reset protect campaign ownership
+2026-12-10T14:23:06.6234233Z   ---
+2026-12-10T14:23:06.6234553Z   duration_ms: 1.695232
+2026-12-10T14:23:06.6234902Z   type: 'test'
+2026-12-10T14:23:06.6235212Z   ...
+2026-12-10T14:23:06.7183463Z # Subtest: presentation of both confirmations leaves stage admission in the existing selection reducer
+2026-12-10T14:23:06.7190933Z ok 75 - presentation of both confirmations leaves stage admission in the existing selection reducer
+2026-12-10T14:23:06.7192212Z   ---
+2026-12-10T14:23:06.7193078Z   duration_ms: 1.705271
+2026-12-10T14:23:06.7193961Z   type: 'test'
+2026-12-10T14:23:06.7194586Z   ...
+2026-12-10T14:23:06.7195897Z # Subtest: a late completion cannot replace a newer costume or selected identity
+2026-12-10T14:23:06.7197392Z ok 76 - a late completion cannot replace a newer costume or selected identity
+2026-12-10T14:23:06.7198447Z   ---
+2026-12-10T14:23:06.7198923Z   duration_ms: 0.18127
+2026-12-10T14:23:06.7199363Z   type: 'test'
+2026-12-10T14:23:06.7200073Z   ...
+2026-12-10T14:23:06.7200917Z # Subtest: player and opponent gestures settle independently during rapid navigation
+2026-12-10T14:23:06.7202194Z ok 77 - player and opponent gestures settle independently during rapid navigation
+2026-12-10T14:23:06.7202982Z   ---
+2026-12-10T14:23:06.7203353Z   duration_ms: 0.232054
+2026-12-10T14:23:06.7204318Z   type: 'test'
+2026-12-10T14:23:06.7204736Z   ...
+2026-12-10T14:23:06.7205826Z # Subtest: pointer hover cannot reopen a choice or interrupt a costume/deselection cue
+2026-12-10T14:23:06.7207062Z ok 78 - pointer hover cannot reopen a choice or interrupt a costume/deselection cue
+2026-12-10T14:23:06.7207783Z   ---
+2026-12-10T14:23:06.7208130Z   duration_ms: 0.204563
+2026-12-10T14:23:06.7208508Z   type: 'test'
+2026-12-10T14:23:06.7208822Z   ...
+2026-12-10T14:23:06.7209628Z # Subtest: a mode-driven change and the campaign Yautja cannot borrow another appearance cue
+2026-12-10T14:23:06.7211146Z ok 79 - a mode-driven change and the campaign Yautja cannot borrow another appearance cue
+2026-12-10T14:23:06.7211878Z   ---
+2026-12-10T14:23:06.7212204Z   duration_ms: 0.227706
+2026-12-10T14:23:06.7212573Z   type: 'test'
+2026-12-10T14:23:06.7212895Z   ...
+2026-12-10T14:23:06.7213681Z # Subtest: reopening J1 still invalidates J2 in the authoritative selection flow
+2026-12-10T14:23:06.7219357Z ok 80 - reopening J1 still invalidates J2 in the authoritative selection flow
+2026-12-10T14:23:06.7220203Z   ---
+2026-12-10T14:23:06.7220633Z   duration_ms: 0.22991
+2026-12-10T14:23:06.7221137Z   type: 'test'
+2026-12-10T14:23:06.7221598Z   ...
+2026-12-10T14:23:07.3701574Z # Subtest: missing and empty PIT sidecars expose the exact 18-item locked catalogue, never rewards
+2026-12-10T14:23:07.3703721Z ok 81 - missing and empty PIT sidecars expose the exact 18-item locked catalogue, never rewards
+2026-12-10T14:23:07.3704974Z   ---
+2026-12-10T14:23:07.3705860Z   duration_ms: 4.623822
+2026-12-10T14:23:07.3706631Z   type: 'test'
+2026-12-10T14:23:07.3707290Z   ...
+2026-12-10T14:23:07.3708451Z # Subtest: owner identity is exact and never exposes the other profile's earned catalogue
+2026-12-10T14:23:07.3710112Z ok 82 - owner identity is exact and never exposes the other profile's earned catalogue
+2026-12-10T14:23:07.3711190Z   ---
+2026-12-10T14:23:07.3711913Z   duration_ms: 4.833695
+2026-12-10T14:23:07.3712603Z   type: 'test'
+2026-12-10T14:23:07.3713226Z   ...
+2026-12-10T14:23:07.3714594Z # Subtest: Arcade progress and palettes remain specific to each fighter and use published definitions
+2026-12-10T14:23:07.3716602Z ok 83 - Arcade progress and palettes remain specific to each fighter and use published definitions
+2026-12-10T14:23:07.3717768Z   ---
+2026-12-10T14:23:07.3718413Z   duration_ms: 3.09418
+2026-12-10T14:23:07.3719097Z   type: 'test'
+2026-12-10T14:23:07.3719717Z   ...
+2026-12-10T14:23:07.3720862Z # Subtest: Circuit chapter progress follows its real boundaries and never sums fighters
+2026-12-10T14:23:07.3722454Z ok 84 - Circuit chapter progress follows its real boundaries and never sums fighters
+2026-12-10T14:23:07.3723533Z   ---
+2026-12-10T14:23:07.3724138Z   duration_ms: 4.372101
+2026-12-10T14:23:07.3724835Z   type: 'test'
+2026-12-10T14:23:07.3725459Z   ...
+2026-12-10T14:23:07.3746531Z # Subtest: Descente shows the deepest individual path and awards its single existing banner only at completion
+2026-12-10T14:23:07.3748196Z ok 85 - Descente shows the deepest individual path and awards its single existing banner only at completion
+2026-12-10T14:23:07.3749051Z   ---
+2026-12-10T14:23:07.3749410Z   duration_ms: 32.609777
+2026-12-10T14:23:07.3749815Z   type: 'test'
+2026-12-10T14:23:07.3750146Z   ...
+2026-12-10T14:23:07.3750949Z # Subtest: unknown cosmetic ids are ignored without removing or awarding any known reward
+2026-12-10T14:23:07.3752161Z ok 86 - unknown cosmetic ids are ignored without removing or awarding any known reward
+2026-12-10T14:23:07.3752890Z   ---
+2026-12-10T14:23:07.3753222Z   duration_ms: 2.265399
+2026-12-10T14:23:07.3753622Z   type: 'test'
+2026-12-10T14:23:07.3753951Z   ...
+2026-12-10T14:23:07.3754874Z # Subtest: malformed, future and unsupported claimed rewards do not become a fresh or earned catalogue
+2026-12-10T14:23:07.3756266Z ok 87 - malformed, future and unsupported claimed rewards do not become a fresh or earned catalogue
+2026-12-10T14:23:07.3756719Z   ---
+2026-12-10T14:23:07.3756906Z   duration_ms: 1.051598
+2026-12-10T14:23:07.3757403Z   type: 'test'
+2026-12-10T14:23:07.3757606Z   ...
+2026-12-10T14:23:07.3758073Z # Subtest: projection never mutates saves, revisions, receipts or shared palette definitions
+2026-12-10T14:23:07.3758918Z ok 88 - projection never mutates saves, revisions, receipts or shared palette definitions
+2026-12-10T14:23:07.3759663Z   ---
+2026-12-10T14:23:07.3759999Z   duration_ms: 2.090624
+2026-12-10T14:23:07.3760369Z   type: 'test'
+2026-12-10T14:23:07.3760699Z   ...
+2026-12-10T14:23:07.9034263Z # Subtest: two separate confirmations are required before choosing a stage
+2026-12-10T14:23:07.9036336Z ok 89 - two separate confirmations are required before choosing a stage
+2026-12-10T14:23:07.9037030Z   ---
+2026-12-10T14:23:07.9037543Z   duration_ms: 1.511378
+2026-12-10T14:23:07.9038084Z   type: 'test'
+2026-12-10T14:23:07.9038580Z   ...
+2026-12-10T14:23:07.9040527Z # Subtest: duplicates are refused and a changed player cannot reuse an earlier confirmation
+2026-12-10T14:23:07.9043428Z ok 90 - duplicates are refused and a changed player cannot reuse an earlier confirmation
+2026-12-10T14:23:07.9044297Z   ---
+2026-12-10T14:23:07.9044797Z   duration_ms: 0.162194
+2026-12-10T14:23:07.9045319Z   type: 'test'
+2026-12-10T14:23:07.9045975Z   ...
+2026-12-10T14:23:07.9048384Z # Subtest: returning from stages preserves chosen identities; editing invalidates confirmations
+2026-12-10T14:23:07.9049967Z ok 91 - returning from stages preserves chosen identities; editing invalidates confirmations
+2026-12-10T14:23:07.9050763Z   ---
+2026-12-10T14:23:07.9051210Z   duration_ms: 0.191949
+2026-12-10T14:23:07.9051703Z   type: 'test'
+2026-12-10T14:23:07.9052144Z   ...
+2026-12-10T14:23:07.9053571Z # Subtest: a noncombat Descent event can be confirmed without inventing a rival
+2026-12-10T14:23:07.9055311Z ok 92 - a noncombat Descent event can be confirmed without inventing a rival
+2026-12-10T14:23:07.9057198Z   ---
+2026-12-10T14:23:07.9058327Z   duration_ms: 0.287799
+2026-12-10T14:23:07.9058707Z   type: 'test'
+2026-12-10T14:23:07.9059039Z   ...
+2026-12-10T14:23:07.9063507Z # Subtest: grid navigation wraps, moves by rows, and skips unavailable fighters
+2026-12-10T14:23:07.9064584Z ok 93 - grid navigation wraps, moves by rows, and skips unavailable fighters
+2026-12-10T14:23:07.9065240Z   ---
+2026-12-10T14:23:07.9065727Z   duration_ms: 0.242374
+2026-12-10T14:23:07.9066110Z   type: 'test'
+2026-12-10T14:23:07.9066433Z   ...
+2026-12-10T14:23:08.1708056Z # Subtest: holding Escape sends only one selection back command
+2026-12-10T14:23:08.1709040Z ok 94 - holding Escape sends only one selection back command
+2026-12-10T14:23:08.1709659Z   ---
+2026-12-10T14:23:08.1710010Z   duration_ms: 625.354214
+2026-12-10T14:23:08.1710433Z   type: 'test'
+2026-12-10T14:23:08.1710786Z   ...
+2026-12-10T14:23:08.1899042Z # Subtest: unavailable stage Canvas publishes a visible retryable failure
+2026-12-10T14:23:08.1900338Z ok 95 - unavailable stage Canvas publishes a visible retryable failure
+2026-12-10T14:23:08.1901157Z   ---
+2026-12-10T14:23:08.1901685Z   duration_ms: 19.942625
+2026-12-10T14:23:08.1902109Z   type: 'test'
+2026-12-10T14:23:08.1902435Z   ...
+2026-12-10T14:23:08.2140984Z 1..95
+2026-12-10T14:23:08.2141413Z # tests 95
+2026-12-10T14:23:08.2141799Z # suites 0
+2026-12-10T14:23:08.2142177Z # pass 95
+2026-12-10T14:23:08.2142556Z # fail 0
+2026-12-10T14:23:08.2142953Z # cancelled 0
+2026-12-10T14:23:08.2143367Z # skipped 0
+2026-12-10T14:23:08.2143836Z # todo 0
+2026-12-10T14:23:08.2144293Z # duration_ms 6124.225176
+2026-12-10T14:23:08.2239548Z ##[group]Run npm run typecheck
+2026-12-10T14:23:08.2239857Z [36;1mnpm run typecheck[0m
+2026-12-10T14:23:08.2273775Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:23:08.2274018Z env:
+2026-12-10T14:23:08.2274216Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:23:08.2274478Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:23:08.2274710Z ##[endgroup]
+2026-12-10T14:23:08.3248519Z 
+2026-12-10T14:23:08.3249127Z > yautja-la-longue-chasse@1.0.0 typecheck
+2026-12-10T14:23:08.3249579Z > tsc --noEmit
+2026-12-10T14:23:08.3249750Z 
+2026-12-10T14:25:26.0556624Z ##[error]tests/browser/isles-vision-render-v272.fixture.ts(36,21): error TS7053: Element implicitly has an 'any' type because expression of type 'VisionRenderMode' can't be used to index type 'Record<"normal" | "thermal" | "electro" | "predtech", [string, string]>'.
+2026-12-10T14:25:26.0567593Z   Property 'native-red' does not exist on type 'Record<"normal" | "thermal" | "electro" | "predtech", [string, string]>'.
+2026-12-10T14:25:26.4261861Z ##[error]Process completed with exit code 2.
+2026-12-10T14:25:26.4423113Z Post job cleanup.
+2026-12-10T14:25:26.5326534Z [command]/usr/bin/git version
+2026-12-10T14:25:26.5407255Z git version 2.56.1
+2026-12-10T14:25:26.5461963Z Temporarily overriding HOME='/home/runner/work/_temp/6dea21c6-ece1-4093-9188-66037c4120c8' before making global git config changes
+2026-12-10T14:25:26.5463928Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:25:26.5471123Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:25:26.5518471Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:25:26.5557607Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:25:26.5981262Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:25:26.6033008Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:25:26.6488423Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:25:26.6530260Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:25:26.7088505Z Cleaning up orphan processes
+2026-12-10T14:25:26.7487095Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

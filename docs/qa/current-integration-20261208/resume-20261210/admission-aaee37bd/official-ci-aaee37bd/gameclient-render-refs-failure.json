@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "head": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "runId": 48563588862,
+  "jobId": 149212181467,
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48563588862/job/149212181467",
+  "failedStep": "Lint changed game-facing code and tests",
+  "exitCode": 1,
+  "rule": "react-hooks/refs",
+  "errorCount": 3,
+  "warningCount": 0,
+  "path": "app/game/GameClient.tsx",
+  "locations": [
+    "3101:18",
+    "3101:59",
+    "3105:18"
+  ],
+  "cause": "JSX invokes biomaskWorkshopContextV2(true), whose callback reads saveRef.current, sessionAliveRef.current, activeHuntSessionRef.current and, on a missing or wrong-owner display observation, the live workshop observer ref.",
+  "proposedFix": "Compute render context exclusively from React state and the confirmed owner-bound display observation, falling back to remote. Keep current ref and physical observer reads in the existing open/commit event callbacks, preserving transactional guards.",
+  "log": "job-149212181467.log",
+  "logBytes": 44539,
+  "logSha256": "05a68c2d7cfc62a30eb9271a9e6700c5306efbaf22c5177810c7c5d8d01e466f",
+  "sourceMutationPerformedByObserver": false
+}

@@ -1,0 +1,123 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "sourceTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "sourceAppTree": "87a8161cff3625233e5db32df44cb63261c26e54",
+  "qualificationIdentity": "Published AAEE production sources plus exactly one locally corrected browser fixture; not a pass of the unmodified AAEE fixture.",
+  "command": [
+    "node",
+    "scripts/qa-isles-vision-render-v272.mjs"
+  ],
+  "cwd": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+  "node": "v24.22.3",
+  "chromium": "Chromium 158.0.8127.0",
+  "trackedStatusBefore": " M tests/browser/isles-vision-render-v272.fixture.ts\n",
+  "fixture": {
+    "path": "tests/browser/isles-vision-render-v272.fixture.ts",
+    "oldBytes": 13025,
+    "oldSha256": "7aecbece8fe57ced58ebf59aa6bb6bfc08b18e241a3130f7ab4edd350a385736",
+    "oldGitBlob": "f5985145c4818ed4967a38580ebf3ac20e260509",
+    "newBytes": 13097,
+    "newSha256": "36ad809957b7c5eca47b2537469d0a7747d2ccbe850381bac237b7edf5359b6b",
+    "newGitBlob": "489b91d6af7dfac6a33007c7a150ba7ca2d640db",
+    "exactDiff": "fixture-change.patch",
+    "diffBytes": 3073,
+    "diffSha256": "ee928b3cbfacc5e440d1c5d77aec804e048acea683d3decb15b0b1053a3fefd8"
+  },
+  "protectedBefore": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": {
+      "bytes": 630955,
+      "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+    },
+    "docs/qa/current-integration-20261208/runtime-inputs.json": {
+      "bytes": 1296281,
+      "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88"
+    },
+    "docs/qa/current-integration-20261208/admission.json": {
+      "bytes": 1500,
+      "sha256": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+    }
+  },
+  "scope": "Actual createIslesSceneV1 and WebGL shaders; deterministic 24x24 map and two known opaque fixture colours per mode through loadHunterRenderer. Not character artwork, full Isles gameplay, production deployment or GPU performance.",
+  "startedAt": "2026-12-10T14:29:13Z",
+  "exitCode": 0,
+  "seconds": 3.505,
+  "finishedAt": "2026-12-10T14:29:16Z",
+  "protectedAfter": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": {
+      "bytes": 630955,
+      "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+    },
+    "docs/qa/current-integration-20261208/runtime-inputs.json": {
+      "bytes": 1296281,
+      "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88"
+    },
+    "docs/qa/current-integration-20261208/admission.json": {
+      "bytes": 1500,
+      "sha256": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+    }
+  },
+  "trackedStatusAfter": " M tests/browser/isles-vision-render-v272.fixture.ts\n",
+  "fixtureUnchangedDuringExecution": true,
+  "diffUnchangedDuringExecution": true,
+  "protectedUnchanged": true,
+  "nativeReport": {
+    "status": "PASS",
+    "checks": 5,
+    "errors": [],
+    "warnings": [],
+    "changedDuringCheck": [],
+    "resourcesAfterDispose": {
+      "closed": true,
+      "scopes": 0,
+      "resources": 0,
+      "liveByKind": {},
+      "disposedByKind": {
+        "object": 56,
+        "geometry": 40,
+        "material": 27,
+        "texture": 3,
+        "target": 1,
+        "other": 1
+      }
+    }
+  },
+  "fourthCheck": {
+    "name": "already coloured native canvas crosses the actual attachment shader exactly once",
+    "status": "PASS",
+    "modes": [
+      "normal",
+      "thermal",
+      "electro",
+      "predtech",
+      "native-red"
+    ],
+    "allFiveModes": true
+  },
+  "artifacts": [
+    {
+      "file": "execution-start.json",
+      "bytes": 2040,
+      "sha256": "ec616d683f734e0d4bdcdd00421beb0f9e138437ea204ef6a8b0eb1c4e2240d8"
+    },
+    {
+      "file": "execution.log",
+      "bytes": 367,
+      "sha256": "4b2fe342815d890b84d1c41d039a8d1b2a1add29728f64a99e3215a7d3c8e755"
+    },
+    {
+      "file": "fixture-change.patch",
+      "bytes": 3073,
+      "sha256": "ee928b3cbfacc5e440d1c5d77aec804e048acea683d3decb15b0b1053a3fefd8"
+    },
+    {
+      "file": "scene-materials.png",
+      "bytes": 99552,
+      "sha256": "36634ef8c8476b6df32a2187c8dd544af90688340ba904f2da28c3d2ca0b1501"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 39264,
+      "sha256": "8d24412130d7f92e2f286fe119de24ee6ef9aae7e827de2061b65c47a0ced8ed"
+    }
+  ]
+}

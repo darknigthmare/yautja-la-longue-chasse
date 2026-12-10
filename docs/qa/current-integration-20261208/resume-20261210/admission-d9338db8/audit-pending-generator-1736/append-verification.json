@@ -1,0 +1,35 @@
+{
+  "status": "PASS_APPEND_AND_HISTORICAL_PRESERVATION",
+  "baseline": "/workspace/scratch/aedbd76ecc0e/audit_sources/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+  "baselineSha256": "6ac35cb220272aab4a5029dc0c53f2c356556c374277f3643a3ebc1093ff9bee",
+  "output": "/workspace/scratch/fc986ffe88ca/outputs/audit_reprise4_20261210/AUDIT_PRIORITES_YAUTJA_REPRISE4_20261210.xlsx",
+  "outputSha256": "54b1d4045fedeb019284080de2ef8d1fc91ea26218ab440aa59d8f57f1817f61",
+  "historicalWorksheetsPreservedByteExact": 6,
+  "historicalWorksheetParts": [
+    "xl/worksheets/sheet1.xml",
+    "xl/worksheets/sheet2.xml",
+    "xl/worksheets/sheet3.xml",
+    "xl/worksheets/sheet4.xml",
+    "xl/worksheets/sheet5.xml",
+    "xl/worksheets/sheet-audit-result-20261209.xml"
+  ],
+  "historicalFormulasAndCachesPreserved": 5,
+  "historicalNativeLinksPreserved": 112,
+  "newNativeLinks": 33,
+  "originalStyleDefinitionsAndIndicesPreserved": true,
+  "changedContainerParts": [
+    "xl/styles.xml",
+    "xl/workbook.xml",
+    "xl/_rels/workbook.xml.rels",
+    "[Content_Types].xml"
+  ],
+  "addedParts": [
+    "xl/worksheets/sheet-reprise4-20261210.xml",
+    "xl/worksheets/_rels/sheet-reprise4-20261210.xml.rels"
+  ],
+  "activeSheet": "Reprise 4 10-12",
+  "newPriorityCountFormula": "COUNT(B13:B22)",
+  "newPriorityCountCachedValue": 10,
+  "nativeExcelApplicationExecuted": false,
+  "zipPayloadIdentityNotCompressedArchiveIdentity": true
+}

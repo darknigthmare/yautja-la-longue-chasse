@@ -1,0 +1,2759 @@
+﻿2026-12-10T14:31:35.1856570Z Current runner version: '2.338.2'
+2026-12-10T14:31:35.1898337Z ##[group]Runner Image Provisioner
+2026-12-10T14:31:35.1899138Z Hosted Compute Agent
+2026-12-10T14:31:35.1899674Z Version: 20261111.635
+2026-12-10T14:31:35.1900224Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T14:31:35.1900833Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T14:31:35.1901448Z Worker ID: {ceed8456-74ad-465e-97fb-28c9beb34376}
+2026-12-10T14:31:35.1902069Z Region: westus3
+2026-12-10T14:31:35.1902518Z Cloud: Azure
+2026-12-10T14:31:35.1903036Z ##[endgroup]
+2026-12-10T14:31:35.1904161Z ##[group]Operating System
+2026-12-10T14:31:35.1904780Z Ubuntu
+2026-12-10T14:31:35.1905253Z 24.04.5
+2026-12-10T14:31:35.1905669Z LTS
+2026-12-10T14:31:35.1906473Z ##[endgroup]
+2026-12-10T14:31:35.1906945Z ##[group]Runner Image
+2026-12-10T14:31:35.1907483Z Image: ubuntu-24.04
+2026-12-10T14:31:35.1908005Z Version: 20261129.29.1
+2026-12-10T14:31:35.1909113Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T14:31:35.1910474Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T14:31:35.1911277Z ##[endgroup]
+2026-12-10T14:31:35.1912262Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:31:35.1914106Z Contents: read
+2026-12-10T14:31:35.1914627Z Metadata: read
+2026-12-10T14:31:35.1915105Z ##[endgroup]
+2026-12-10T14:31:35.1917583Z Secret source: Actions
+2026-12-10T14:31:35.1918343Z Cache mode: write
+2026-12-10T14:31:35.1919207Z Prepare workflow directory
+2026-12-10T14:31:35.2270208Z Prepare all required actions
+2026-12-10T14:31:35.2325731Z Getting action download info
+2026-12-10T14:31:35.6237801Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T14:31:35.7410896Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T14:31:35.9717759Z Complete job name: boarding
+2026-12-10T14:31:36.0436605Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T14:31:36.0437463Z with:
+2026-12-10T14:31:36.0437851Z   ref: aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:31:36.0438340Z   persist-credentials: false
+2026-12-10T14:31:36.0438739Z   filter: blob:none
+2026-12-10T14:31:36.0439148Z   sparse-checkout-cone-mode: false
+2026-12-10T14:31:36.0445498Z   sparse-checkout: /*
+!/*/
+/app/
+/tests/
+/types/
+/.openai/hosting.json
+/build/sites-vite-plugin.ts
+/scripts/game-build-identity.ts
+/scripts/native-asset-origin-v1.mjs
+/scripts/qa-ship-boarding-v15.mjs
+/scripts/qa-ship-boarding-v16.mjs
+/scripts/qa-ship-boarding-v17.mjs
+/scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+/scripts/qa-hunt-lifecycle-browser-v112.mjs
+/scripts/fixtures/ship-boarding-v12.tsx
+/scripts/fixtures/ship-boarding-v13.tsx
+/scripts/fixtures/ship-boarding-v14.tsx
+/scripts/fixtures/ship-boarding-v15.tsx
+/scripts/fixtures/ship-boarding-v16.tsx
+/scripts/fixtures/ship-boarding-v17.tsx
+/scripts/fixtures/ship-boarding-campaign-v15.ts
+/content/the-pit/les-masques-brises/
+/public/game/ship-interior/
+/public/game/ships/v12/
+/public/game/ships/v13/
+/public/game/ships/v14/
+/public/game/ships/boarding-v16/
+/public/game/ships/boarding-v17/
+/public/game/assets/v15/trophies/manifest.json
+/public/game/assets/v14/hunter-kit/manifest.json
+/public/game/assets/v16/franchise-trophies/manifest.json
+/public/game/assets/v17/enemy-trophies/manifest.json
+/public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+/public/game/assets/v28/sprite-review/manifest.json
+/public/game/clan-ship/props/manifest.json
+/public/game/companions/actors-v1/manifest.json
+/public/game/amengi-v1/runtime/manifest.json
+/public/game/amengi-v1/production-v2/manifest.json
+
+2026-12-10T14:31:36.0452400Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:31:36.0455464Z   token: ***
+2026-12-10T14:31:36.0455897Z   ssh-strict: true
+2026-12-10T14:31:36.0456261Z   ssh-user: git
+2026-12-10T14:31:36.0456599Z   clean: true
+2026-12-10T14:31:36.0457193Z   fetch-depth: 1
+2026-12-10T14:31:36.0457544Z   fetch-tags: false
+2026-12-10T14:31:36.0457901Z   show-progress: true
+2026-12-10T14:31:36.0458258Z   lfs: false
+2026-12-10T14:31:36.0458580Z   submodules: false
+2026-12-10T14:31:36.0458938Z   set-safe-directory: true
+2026-12-10T14:31:36.0459340Z   allow-unsafe-pr-checkout: false
+2026-12-10T14:31:36.0459967Z env:
+2026-12-10T14:31:36.0460305Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:31:36.0460733Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:31:36.0461167Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T14:31:36.0461601Z ##[endgroup]
+2026-12-10T14:31:36.7876944Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:31:36.7878575Z ##[group]Getting Git version info
+2026-12-10T14:31:36.7879283Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:31:36.7880219Z [command]/usr/bin/git version
+2026-12-10T14:31:36.7962515Z git version 2.56.1
+2026-12-10T14:31:36.7987337Z ##[endgroup]
+2026-12-10T14:31:36.7996071Z Temporarily overriding HOME='/home/runner/work/_temp/ea56c842-9fb2-4170-baab-e7cb11442e12' before making global git config changes
+2026-12-10T14:31:36.7998058Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:31:36.7999836Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:31:36.8051864Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:31:36.8056000Z ##[group]Initializing the repository
+2026-12-10T14:31:36.8060547Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:31:36.8185024Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T14:31:36.8187281Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T14:31:36.8189411Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T14:31:36.8190272Z hint: call:
+2026-12-10T14:31:36.8190738Z hint:
+2026-12-10T14:31:36.8191321Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T14:31:36.8192125Z hint:
+2026-12-10T14:31:36.8193071Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T14:31:36.8193996Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T14:31:36.8195116Z hint:
+2026-12-10T14:31:36.8196089Z hint: 	git branch -m <name>
+2026-12-10T14:31:36.8197051Z hint:
+2026-12-10T14:31:36.8198081Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T14:31:36.8200036Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T14:31:36.8205691Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:31:36.8265103Z ##[endgroup]
+2026-12-10T14:31:36.8266370Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:31:36.8268550Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T14:31:36.8306845Z ##[endgroup]
+2026-12-10T14:31:36.8307829Z ##[group]Setting up auth
+2026-12-10T14:31:36.8313920Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:31:36.8356083Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:31:36.8752811Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:31:36.8795641Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:31:36.9011390Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:31:36.9054110Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:31:36.9268622Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T14:31:36.9314277Z ##[endgroup]
+2026-12-10T14:31:36.9315002Z ##[group]Fetching the repository
+2026-12-10T14:31:36.9325340Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:31:37.8507671Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:31:37.8512559Z  * branch            aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb -> FETCH_HEAD
+2026-12-10T14:31:37.8515086Z ##[endgroup]
+2026-12-10T14:31:37.8516254Z ##[group]Determining the checkout info
+2026-12-10T14:31:37.8517531Z ##[endgroup]
+2026-12-10T14:31:37.8518806Z ##[group]Setting up sparse checkout
+2026-12-10T14:31:37.8520016Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T14:31:37.8558519Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T14:31:37.8586932Z .git/info/sparse-checkout
+2026-12-10T14:31:37.8594463Z ##[endgroup]
+2026-12-10T14:31:37.8596035Z ##[group]Checking out the ref
+2026-12-10T14:31:37.8598378Z [command]/usr/bin/git checkout --progress --force aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:31:46.9741990Z Updating files:   0% (1/5383)
+2026-12-10T14:31:46.9770163Z Updating files:   1% (54/5383)
+2026-12-10T14:31:46.9811070Z Updating files:   2% (108/5383)
+2026-12-10T14:31:46.9856088Z Updating files:   3% (162/5383)
+2026-12-10T14:31:46.9893600Z Updating files:   4% (216/5383)
+2026-12-10T14:31:46.9922644Z Updating files:   5% (270/5383)
+2026-12-10T14:31:46.9977647Z Updating files:   6% (323/5383)
+2026-12-10T14:31:47.0005666Z Updating files:   7% (377/5383)
+2026-12-10T14:31:47.0045357Z Updating files:   8% (431/5383)
+2026-12-10T14:31:47.0111868Z Updating files:   9% (485/5383)
+2026-12-10T14:31:47.0144490Z Updating files:  10% (539/5383)
+2026-12-10T14:31:47.0177319Z Updating files:  11% (593/5383)
+2026-12-10T14:31:47.0222232Z Updating files:  12% (646/5383)
+2026-12-10T14:31:47.0257912Z Updating files:  13% (700/5383)
+2026-12-10T14:31:47.0294332Z Updating files:  14% (754/5383)
+2026-12-10T14:31:47.0331611Z Updating files:  15% (808/5383)
+2026-12-10T14:31:47.0360029Z Updating files:  16% (862/5383)
+2026-12-10T14:31:47.0422916Z Updating files:  17% (916/5383)
+2026-12-10T14:31:47.0510350Z Updating files:  18% (969/5383)
+2026-12-10T14:31:47.0638805Z Updating files:  19% (1023/5383)
+2026-12-10T14:31:47.0706295Z Updating files:  20% (1077/5383)
+2026-12-10T14:31:47.0770473Z Updating files:  21% (1131/5383)
+2026-12-10T14:31:47.0825427Z Updating files:  22% (1185/5383)
+2026-12-10T14:31:47.1023925Z Updating files:  23% (1239/5383)
+2026-12-10T14:31:47.1205167Z Updating files:  24% (1292/5383)
+2026-12-10T14:31:47.1244940Z Updating files:  25% (1346/5383)
+2026-12-10T14:31:47.1276870Z Updating files:  26% (1400/5383)
+2026-12-10T14:31:47.1313681Z Updating files:  27% (1454/5383)
+2026-12-10T14:31:47.1355943Z Updating files:  28% (1508/5383)
+2026-12-10T14:31:47.1416636Z Updating files:  29% (1562/5383)
+2026-12-10T14:31:47.1460057Z Updating files:  30% (1615/5383)
+2026-12-10T14:31:47.1500800Z Updating files:  31% (1669/5383)
+2026-12-10T14:31:47.1540994Z Updating files:  32% (1723/5383)
+2026-12-10T14:31:47.1585530Z Updating files:  33% (1777/5383)
+2026-12-10T14:31:47.1624141Z Updating files:  34% (1831/5383)
+2026-12-10T14:31:47.1676952Z Updating files:  35% (1885/5383)
+2026-12-10T14:31:47.1720243Z Updating files:  36% (1938/5383)
+2026-12-10T14:31:47.1758798Z Updating files:  37% (1992/5383)
+2026-12-10T14:31:47.1793071Z Updating files:  38% (2046/5383)
+2026-12-10T14:31:47.1827824Z Updating files:  39% (2100/5383)
+2026-12-10T14:31:47.1862655Z Updating files:  40% (2154/5383)
+2026-12-10T14:31:47.1897607Z Updating files:  41% (2208/5383)
+2026-12-10T14:31:47.1928726Z Updating files:  42% (2261/5383)
+2026-12-10T14:31:47.1974083Z Updating files:  43% (2315/5383)
+2026-12-10T14:31:47.2010259Z Updating files:  44% (2369/5383)
+2026-12-10T14:31:47.2047961Z Updating files:  45% (2423/5383)
+2026-12-10T14:31:47.2098647Z Updating files:  46% (2477/5383)
+2026-12-10T14:31:47.2144220Z Updating files:  47% (2531/5383)
+2026-12-10T14:31:47.2183099Z Updating files:  48% (2584/5383)
+2026-12-10T14:31:47.2224909Z Updating files:  49% (2638/5383)
+2026-12-10T14:31:47.2262334Z Updating files:  50% (2692/5383)
+2026-12-10T14:31:47.2299411Z Updating files:  51% (2746/5383)
+2026-12-10T14:31:47.2337569Z Updating files:  52% (2800/5383)
+2026-12-10T14:31:47.2370414Z Updating files:  53% (2853/5383)
+2026-12-10T14:31:47.2781004Z Updating files:  54% (2907/5383)
+2026-12-10T14:31:47.3188133Z Updating files:  55% (2961/5383)
+2026-12-10T14:31:47.3329297Z Updating files:  56% (3015/5383)
+2026-12-10T14:31:47.3399948Z Updating files:  57% (3069/5383)
+2026-12-10T14:31:47.3431157Z Updating files:  58% (3123/5383)
+2026-12-10T14:31:47.3456572Z Updating files:  59% (3176/5383)
+2026-12-10T14:31:47.3486045Z Updating files:  60% (3230/5383)
+2026-12-10T14:31:47.3512009Z Updating files:  61% (3284/5383)
+2026-12-10T14:31:47.3544702Z Updating files:  62% (3338/5383)
+2026-12-10T14:31:47.3582427Z Updating files:  63% (3392/5383)
+2026-12-10T14:31:47.3617476Z Updating files:  64% (3446/5383)
+2026-12-10T14:31:47.3646673Z Updating files:  65% (3499/5383)
+2026-12-10T14:31:47.3680440Z Updating files:  66% (3553/5383)
+2026-12-10T14:31:47.3719287Z Updating files:  67% (3607/5383)
+2026-12-10T14:31:47.3747127Z Updating files:  68% (3661/5383)
+2026-12-10T14:31:47.3776287Z Updating files:  69% (3715/5383)
+2026-12-10T14:31:47.4445164Z Updating files:  70% (3769/5383)
+2026-12-10T14:31:47.4711665Z Updating files:  71% (3822/5383)
+2026-12-10T14:31:47.6134385Z Updating files:  71% (3824/5383)
+2026-12-10T14:31:47.6181131Z Updating files:  72% (3876/5383)
+2026-12-10T14:31:47.6210265Z Updating files:  73% (3930/5383)
+2026-12-10T14:31:47.6233800Z Updating files:  74% (3984/5383)
+2026-12-10T14:31:47.6267802Z Updating files:  75% (4038/5383)
+2026-12-10T14:31:47.6300604Z Updating files:  76% (4092/5383)
+2026-12-10T14:31:47.6336928Z Updating files:  77% (4145/5383)
+2026-12-10T14:31:47.6369226Z Updating files:  78% (4199/5383)
+2026-12-10T14:31:47.6401113Z Updating files:  79% (4253/5383)
+2026-12-10T14:31:47.6436346Z Updating files:  80% (4307/5383)
+2026-12-10T14:31:47.6476926Z Updating files:  81% (4361/5383)
+2026-12-10T14:31:47.6512005Z Updating files:  82% (4415/5383)
+2026-12-10T14:31:47.6541768Z Updating files:  83% (4468/5383)
+2026-12-10T14:31:47.6582492Z Updating files:  84% (4522/5383)
+2026-12-10T14:31:47.6616574Z Updating files:  85% (4576/5383)
+2026-12-10T14:31:47.6648685Z Updating files:  86% (4630/5383)
+2026-12-10T14:31:47.6678384Z Updating files:  87% (4684/5383)
+2026-12-10T14:31:47.6709461Z Updating files:  88% (4738/5383)
+2026-12-10T14:31:47.6742705Z Updating files:  89% (4791/5383)
+2026-12-10T14:31:47.6776433Z Updating files:  90% (4845/5383)
+2026-12-10T14:31:47.6810167Z Updating files:  91% (4899/5383)
+2026-12-10T14:31:47.6855686Z Updating files:  92% (4953/5383)
+2026-12-10T14:31:47.6891407Z Updating files:  93% (5007/5383)
+2026-12-10T14:31:47.6928763Z Updating files:  94% (5061/5383)
+2026-12-10T14:31:47.6964796Z Updating files:  95% (5114/5383)
+2026-12-10T14:31:47.6999338Z Updating files:  96% (5168/5383)
+2026-12-10T14:31:47.7031696Z Updating files:  97% (5222/5383)
+2026-12-10T14:31:47.7065121Z Updating files:  98% (5276/5383)
+2026-12-10T14:31:47.7082932Z Updating files:  99% (5330/5383)
+2026-12-10T14:31:47.7083239Z Updating files: 100% (5383/5383)
+2026-12-10T14:31:47.7083562Z Updating files: 100% (5383/5383), done.
+2026-12-10T14:31:47.7596258Z Note: switching to 'aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb'.
+2026-12-10T14:31:47.7596605Z 
+2026-12-10T14:31:47.7596831Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T14:31:47.7597386Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T14:31:47.7598193Z state without impacting any branches by switching back to a branch.
+2026-12-10T14:31:47.7598511Z 
+2026-12-10T14:31:47.7598742Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T14:31:47.7599254Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T14:31:47.7599539Z 
+2026-12-10T14:31:47.7599650Z   git switch -c <new-branch-name>
+2026-12-10T14:31:47.7599838Z 
+2026-12-10T14:31:47.7599947Z Or undo this operation with:
+2026-12-10T14:31:47.7600127Z 
+2026-12-10T14:31:47.7600220Z   git switch -
+2026-12-10T14:31:47.7600396Z 
+2026-12-10T14:31:47.7600633Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T14:31:47.7600915Z 
+2026-12-10T14:31:47.7601176Z HEAD is now at aaee37b Compose pinned continuations, preserve clinical state and repair runtime provenance
+2026-12-10T14:31:47.8116915Z ##[endgroup]
+2026-12-10T14:31:47.8167213Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T14:31:47.8198907Z aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb
+2026-12-10T14:31:47.8209491Z ##[group]Removing auth
+2026-12-10T14:31:47.8214606Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:31:47.8251292Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:31:47.8555725Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:31:47.8592902Z http.https://github.com/.extraheader
+2026-12-10T14:31:47.8601498Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:31:47.8642609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:31:47.8942715Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:31:47.8980931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:31:47.9274135Z ##[endgroup]
+2026-12-10T14:31:47.9509444Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T14:31:47.9509751Z with:
+2026-12-10T14:31:47.9509908Z   node-version: 22
+2026-12-10T14:31:47.9510072Z   cache: npm
+2026-12-10T14:31:47.9510224Z   always-auth: false
+2026-12-10T14:31:47.9510392Z   check-latest: false
+2026-12-10T14:31:47.9512257Z   token: ***
+2026-12-10T14:31:47.9512415Z env:
+2026-12-10T14:31:47.9512577Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:31:47.9512793Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:31:47.9513010Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T14:31:47.9513222Z ##[endgroup]
+2026-12-10T14:31:48.0804440Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T14:31:48.0805498Z (node:2221) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:31:48.0806351Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:31:48.0808981Z ##[group]Environment details
+2026-12-10T14:31:48.5266173Z node: v22.23.5
+2026-12-10T14:31:48.5266535Z npm: 10.9.9
+2026-12-10T14:31:48.5266761Z yarn: 1.22.22
+2026-12-10T14:31:48.5267782Z ##[endgroup]
+2026-12-10T14:31:48.5285616Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-10T14:31:48.6506743Z /home/runner/.npm
+2026-12-10T14:31:48.8815488Z Cache hit for: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:31:48.8901101Z (node:2221) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T14:31:50.0916048Z Received 50331648 of 213540764 (23.6%), 48.0 MBs/sec
+2026-12-10T14:31:51.0978762Z Received 205520896 of 213540764 (96.2%), 98.0 MBs/sec
+2026-12-10T14:31:51.1541715Z Received 213540764 of 213540764 (100.0%), 98.7 MBs/sec
+2026-12-10T14:31:51.1542575Z Cache Size: ~204 MB (213540764 B)
+2026-12-10T14:31:51.1568474Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a69d26c4-34ae-4688-8815-4ee4ac5e8843/cache.tzst -P -C /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse --use-compress-program unzstd
+2026-12-10T14:31:51.4648307Z Cache restored successfully
+2026-12-10T14:31:51.4741233Z Cache restored from key: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:31:51.5074641Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T14:31:51.5075102Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T14:31:51.5127094Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:31:51.5127348Z env:
+2026-12-10T14:31:51.5127543Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:31:51.5127785Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:31:51.5128006Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T14:31:51.5128243Z ##[endgroup]
+2026-12-10T14:31:52.2769747Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T14:31:52.2770639Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T14:31:52.2771223Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T14:31:52.2771816Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T14:31:52.2772283Z npm warn EBADENGINE }
+2026-12-10T14:31:55.5810608Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T14:31:55.7412735Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T14:32:01.5332790Z 
+2026-12-10T14:32:01.5333598Z added 557 packages in 10s
+2026-12-10T14:32:01.6600729Z ##[group]Run node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/ship-boarding-journal-v2.test.mjs tests/ship-boarding-resume-v4.test.mjs tests/ship-boarding-crew-v6.test.mjs tests/ship-boarding-crew-physics-v8.test.mjs tests/ship-boarding-captives-v10.test.mjs tests/ship-boarding-captives-v11.test.mjs tests/ship-boarding-captive-combat-v12.test.mjs tests/ship-boarding-rescue-physics-v12.test.mjs tests/ship-boarding-return-physics-v7.test.mjs tests/ship-boarding-native-systems-v13.test.mjs tests/ship-boarding-native-session-v13.test.mjs tests/ship-boarding-native-resume-v13.test.mjs tests/ship-boarding-native-lifecycle-v14.test.mjs tests/ship-boarding-native-resume-v14.test.mjs tests/ship-boarding-campaign-settlement-v15.test.mjs tests/ship-boarding-campaign-owner-v15.test.mjs tests/ship-boarding-deck-navigation-v16.test.mjs tests/ship-boarding-art-v16.test.mjs tests/ship-boarding-atmosphere-v17.test.mjs tests/ship-boarding-protection-v17.test.mjs tests/ship-boarding-hazard-resume-v17.test.mjs tests/hunt-physical-signatures-integration-v1.test.mjs tests/platform-collision.test.mjs tests/space-travel-boarding-v1.test.mjs
+2026-12-10T14:32:01.6607914Z [36;1mnode --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/ship-boarding-journal-v2.test.mjs tests/ship-boarding-resume-v4.test.mjs tests/ship-boarding-crew-v6.test.mjs tests/ship-boarding-crew-physics-v8.test.mjs tests/ship-boarding-captives-v10.test.mjs tests/ship-boarding-captives-v11.test.mjs tests/ship-boarding-captive-combat-v12.test.mjs tests/ship-boarding-rescue-physics-v12.test.mjs tests/ship-boarding-return-physics-v7.test.mjs tests/ship-boarding-native-systems-v13.test.mjs tests/ship-boarding-native-session-v13.test.mjs tests/ship-boarding-native-resume-v13.test.mjs tests/ship-boarding-native-lifecycle-v14.test.mjs tests/ship-boarding-native-resume-v14.test.mjs tests/ship-boarding-campaign-settlement-v15.test.mjs tests/ship-boarding-campaign-owner-v15.test.mjs tests/ship-boarding-deck-navigation-v16.test.mjs tests/ship-boarding-art-v16.test.mjs tests/ship-boarding-atmosphere-v17.test.mjs tests/ship-boarding-protection-v17.test.mjs tests/ship-boarding-hazard-resume-v17.test.mjs tests/hunt-physical-signatures-integration-v1.test.mjs tests/platform-collision.test.mjs tests/space-travel-boarding-v1.test.mjs[0m
+2026-12-10T14:32:01.6650976Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:32:01.6651194Z env:
+2026-12-10T14:32:01.6651367Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:32:01.6651587Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:32:01.6651808Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T14:32:01.6652039Z ##[endgroup]
+2026-12-10T14:32:01.7283108Z TAP version 13
+2026-12-10T14:32:04.2367312Z # Subtest: the actual native and modular Feral draws use device spectra and retain the enclosing cloak alpha
+2026-12-10T14:32:04.2372146Z ok 1 - the actual native and modular Feral draws use device spectra and retain the enclosing cloak alpha
+2026-12-10T14:32:04.2372775Z   ---
+2026-12-10T14:32:04.2380143Z   duration_ms: 217.987695
+2026-12-10T14:32:04.2380743Z   type: 'test'
+2026-12-10T14:32:04.2381087Z   ...
+2026-12-10T14:32:04.2381869Z # Subtest: the actual V17 protective pose stays alive in thermal and non-technological in predtech, independently of the scene
+2026-12-10T14:32:04.2383091Z ok 2 - the actual V17 protective pose stays alive in thermal and non-technological in predtech, independently of the scene
+2026-12-10T14:32:04.2383637Z   ---
+2026-12-10T14:32:04.2383812Z   duration_ms: 11.448412
+2026-12-10T14:32:04.2384016Z   type: 'test'
+2026-12-10T14:32:04.2384180Z   ...
+2026-12-10T14:32:04.2384589Z # Subtest: V17 still delegates missing protective images and dead bodies to the physical V16 signatures
+2026-12-10T14:32:04.2385445Z ok 3 - V17 still delegates missing protective images and dead bodies to the physical V16 signatures
+2026-12-10T14:32:04.2386113Z   ---
+2026-12-10T14:32:04.2386887Z   duration_ms: 8.680726
+2026-12-10T14:32:04.2387236Z   type: 'test'
+2026-12-10T14:32:04.2387533Z   ...
+2026-12-10T14:32:04.3586329Z # Subtest: a fast horizontal move stops at the first thin wall, independent of array order
+2026-12-10T14:32:04.3587449Z ok 4 - a fast horizontal move stops at the first thin wall, independent of array order
+2026-12-10T14:32:04.3588006Z   ---
+2026-12-10T14:32:04.3594516Z   duration_ms: 1.282073
+2026-12-10T14:32:04.3594845Z   type: 'test'
+2026-12-10T14:32:04.3595110Z   ...
+2026-12-10T14:32:04.3595764Z # Subtest: leftward motion stops at the nearest right face
+2026-12-10T14:32:04.3596812Z ok 5 - leftward motion stops at the nearest right face
+2026-12-10T14:32:04.3597232Z   ---
+2026-12-10T14:32:04.3604904Z   duration_ms: 0.240365
+2026-12-10T14:32:04.3605317Z   type: 'test'
+2026-12-10T14:32:04.3605589Z   ...
+2026-12-10T14:32:04.3606322Z # Subtest: upward motion hits a solid ceiling without crossing its thickness
+2026-12-10T14:32:04.3607138Z ok 6 - upward motion hits a solid ceiling without crossing its thickness
+2026-12-10T14:32:04.3607771Z   ---
+2026-12-10T14:32:04.3608032Z   duration_ms: 0.331179
+2026-12-10T14:32:04.3613545Z   type: 'test'
+2026-12-10T14:32:04.3613880Z   ...
+2026-12-10T14:32:04.3614384Z # Subtest: a large fall lands on the highest crossed surface before the floor
+2026-12-10T14:32:04.3615143Z ok 7 - a large fall lands on the highest crossed surface before the floor
+2026-12-10T14:32:04.3615655Z   ---
+2026-12-10T14:32:04.3616051Z   duration_ms: 0.280094
+2026-12-10T14:32:04.3616494Z   type: 'test'
+2026-12-10T14:32:04.3616753Z   ...
+2026-12-10T14:32:04.3617268Z # Subtest: one-way surfaces allow upward travel and side entry from below
+2026-12-10T14:32:04.3617995Z ok 8 - one-way surfaces allow upward travel and side entry from below
+2026-12-10T14:32:04.3620672Z   ---
+2026-12-10T14:32:04.3620928Z   duration_ms: 0.144073
+2026-12-10T14:32:04.3621225Z   type: 'test'
+2026-12-10T14:32:04.3621506Z   ...
+2026-12-10T14:32:04.3622030Z # Subtest: one-way landing uses horizontal position at impact, not only at the end
+2026-12-10T14:32:04.3622824Z ok 9 - one-way landing uses horizontal position at impact, not only at the end
+2026-12-10T14:32:04.3623857Z   ---
+2026-12-10T14:32:04.3624106Z   duration_ms: 0.136461
+2026-12-10T14:32:04.3624388Z   type: 'test'
+2026-12-10T14:32:04.3624640Z   ...
+2026-12-10T14:32:04.3625157Z # Subtest: one-way surfaces are ignored if the body is beside them at crossing time
+2026-12-10T14:32:04.3626087Z ok 10 - one-way surfaces are ignored if the body is beside them at crossing time
+2026-12-10T14:32:04.3626644Z   ---
+2026-12-10T14:32:04.3626893Z   duration_ms: 0.173937
+2026-12-10T14:32:04.3627176Z   type: 'test'
+2026-12-10T14:32:04.3627432Z   ...
+2026-12-10T14:32:04.3627887Z # Subtest: diagonal motion slides along a wall then lands on the floor
+2026-12-10T14:32:04.3628538Z ok 11 - diagonal motion slides along a wall then lands on the floor
+2026-12-10T14:32:04.3628972Z   ---
+2026-12-10T14:32:04.3629214Z   duration_ms: 0.138625
+2026-12-10T14:32:04.3629505Z   type: 'test'
+2026-12-10T14:32:04.3629747Z   ...
+2026-12-10T14:32:04.3630280Z # Subtest: simultaneous corner contacts block both axes independently of ordering
+2026-12-10T14:32:04.3631055Z ok 12 - simultaneous corner contacts block both axes independently of ordering
+2026-12-10T14:32:04.3631534Z   ---
+2026-12-10T14:32:04.3631785Z   duration_ms: 0.313853
+2026-12-10T14:32:04.3632061Z   type: 'test'
+2026-12-10T14:32:04.3632299Z   ...
+2026-12-10T14:32:04.3632822Z # Subtest: diagonal sweep catches a short wall crossed between two clear endpoints
+2026-12-10T14:32:04.3633589Z ok 13 - diagonal sweep catches a short wall crossed between two clear endpoints
+2026-12-10T14:32:04.3634050Z   ---
+2026-12-10T14:32:04.3634290Z   duration_ms: 0.342956
+2026-12-10T14:32:04.3634574Z   type: 'test'
+2026-12-10T14:32:04.3634821Z   ...
+2026-12-10T14:32:04.3635507Z # Subtest: standing contact allows horizontal movement and jumping away
+2026-12-10T14:32:04.3636714Z ok 14 - standing contact allows horizontal movement and jumping away
+2026-12-10T14:32:04.3637289Z   ---
+2026-12-10T14:32:04.3637561Z   duration_ms: 0.174588
+2026-12-10T14:32:04.3637924Z   type: 'test'
+2026-12-10T14:32:04.3638269Z   ...
+2026-12-10T14:32:04.3638906Z # Subtest: touching the side while moving away never catches on the wall
+2026-12-10T14:32:04.3639668Z ok 15 - touching the side while moving away never catches on the wall
+2026-12-10T14:32:04.3640179Z   ---
+2026-12-10T14:32:04.3640440Z   duration_ms: 0.104224
+2026-12-10T14:32:04.3640794Z   type: 'test'
+2026-12-10T14:32:04.3641068Z   ...
+2026-12-10T14:32:04.3641639Z # Subtest: climb attraction cannot carry a full-size hunter across a closed gate
+2026-12-10T14:32:04.3642469Z ok 16 - climb attraction cannot carry a full-size hunter across a closed gate
+2026-12-10T14:32:04.3642882Z   ---
+2026-12-10T14:32:04.3643076Z   duration_ms: 0.093678
+2026-12-10T14:32:04.3643271Z   type: 'test'
+2026-12-10T14:32:04.3643452Z   ...
+2026-12-10T14:32:04.3643825Z # Subtest: embedded legacy state has no automatic teleport and only exits the nearest face
+2026-12-10T14:32:04.3644401Z ok 17 - embedded legacy state has no automatic teleport and only exits the nearest face
+2026-12-10T14:32:04.3644782Z   ---
+2026-12-10T14:32:04.3644954Z   duration_ms: 0.206665
+2026-12-10T14:32:04.3645215Z   type: 'test'
+2026-12-10T14:32:04.3645401Z   ...
+2026-12-10T14:32:04.3645715Z # Subtest: global floor catches fast falls and a legacy position beneath it
+2026-12-10T14:32:04.3646737Z ok 18 - global floor catches fast falls and a legacy position beneath it
+2026-12-10T14:32:04.3647187Z   ---
+2026-12-10T14:32:04.3647424Z   duration_ms: 0.112566
+2026-12-10T14:32:04.3647678Z   type: 'test'
+2026-12-10T14:32:04.3647910Z   ...
+2026-12-10T14:32:04.3648371Z # Subtest: inputs are immutable and malformed numeric geometry fails explicitly
+2026-12-10T14:32:04.3649001Z ok 19 - inputs are immutable and malformed numeric geometry fails explicitly
+2026-12-10T14:32:04.3649417Z   ---
+2026-12-10T14:32:04.3649648Z   duration_ms: 0.490444
+2026-12-10T14:32:04.3649923Z   type: 'test'
+2026-12-10T14:32:04.3650172Z   ...
+2026-12-10T14:32:04.3650565Z # Subtest: extreme displacement still hits thin walls instead of treating their crossing as tangent
+2026-12-10T14:32:04.3651330Z ok 20 - extreme displacement still hits thin walls instead of treating their crossing as tangent
+2026-12-10T14:32:04.3651678Z   ---
+2026-12-10T14:32:04.3651836Z   duration_ms: 0.118155
+2026-12-10T14:32:04.3652019Z   type: 'test'
+2026-12-10T14:32:04.3652176Z   ...
+2026-12-10T14:32:04.3652511Z # Subtest: walking over adjoining solid floor tiles does not snag their shared corner
+2026-12-10T14:32:04.3652985Z ok 21 - walking over adjoining solid floor tiles does not snag their shared corner
+2026-12-10T14:32:04.3653328Z   ---
+2026-12-10T14:32:04.3653559Z   duration_ms: 0.842794
+2026-12-10T14:32:04.3653801Z   type: 'test'
+2026-12-10T14:32:04.3654027Z   ...
+2026-12-10T14:32:05.1759654Z # Subtest: V16 the delivered raster catalogue has real visible alpha, uncut edges and measured bounds
+2026-12-10T14:32:05.1760863Z ok 22 - V16 the delivered raster catalogue has real visible alpha, uncut edges and measured bounds
+2026-12-10T14:32:05.1761516Z   ---
+2026-12-10T14:32:05.1761898Z   duration_ms: 537.044894
+2026-12-10T14:32:05.1785662Z   type: 'test'
+2026-12-10T14:32:05.1786160Z   ...
+2026-12-10T14:32:05.1786836Z # Subtest: V16 actual status and motion select four walk phases without mutating a native actor
+2026-12-10T14:32:05.1787744Z ok 23 - V16 actual status and motion select four walk phases without mutating a native actor
+2026-12-10T14:32:05.1788275Z   ---
+2026-12-10T14:32:05.1788536Z   duration_ms: 0.660014
+2026-12-10T14:32:05.1788823Z   type: 'test'
+2026-12-10T14:32:05.1789067Z   ...
+2026-12-10T14:32:05.1789675Z # Subtest: V16 ladder poses follow the same native grip inference as navigation, not a nearby fall
+2026-12-10T14:32:05.1790561Z ok 24 - V16 ladder poses follow the same native grip inference as navigation, not a nearby fall
+2026-12-10T14:32:05.1791080Z   ---
+2026-12-10T14:32:05.1791331Z   duration_ms: 0.261907
+2026-12-10T14:32:05.1792062Z   type: 'test'
+2026-12-10T14:32:05.1792338Z   ...
+2026-12-10T14:32:05.1793025Z # Subtest: V16 downed and carried poses preserve original hitboxes; actual embarkation removes the passenger
+2026-12-10T14:32:05.1794036Z ok 25 - V16 downed and carried poses preserve original hitboxes; actual embarkation removes the passenger
+2026-12-10T14:32:05.1794610Z   ---
+2026-12-10T14:32:05.1794868Z   duration_ms: 0.186865
+2026-12-10T14:32:05.1795148Z   type: 'test'
+2026-12-10T14:32:05.1795392Z   ...
+2026-12-10T14:32:05.1796150Z # Subtest: V16 drawing crops measured alpha and preserves aspect, pivots, facing and Canvas state
+2026-12-10T14:32:05.1797065Z ok 26 - V16 drawing crops measured alpha and preserves aspect, pivots, facing and Canvas state
+2026-12-10T14:32:05.1797590Z   ---
+2026-12-10T14:32:05.1797835Z   duration_ms: 0.620516
+2026-12-10T14:32:05.1798141Z   type: 'test'
+2026-12-10T14:32:05.1798377Z   ...
+2026-12-10T14:32:05.1799017Z # Subtest: V16 failed or mismatched textures keep the actor visible, and carried art is drawn exactly once
+2026-12-10T14:32:05.1799991Z ok 27 - V16 failed or mismatched textures keep the actor visible, and carried art is drawn exactly once
+2026-12-10T14:32:05.1800572Z   ---
+2026-12-10T14:32:05.1800809Z   duration_ms: 0.587728
+2026-12-10T14:32:05.1801089Z   type: 'test'
+2026-12-10T14:32:05.1801330Z   ...
+2026-12-10T14:32:05.1801919Z # Subtest: V16 console and valve art align with actual reducer approach points and survive disarm
+2026-12-10T14:32:05.1802819Z ok 28 - V16 console and valve art align with actual reducer approach points and survive disarm
+2026-12-10T14:32:05.1803342Z   ---
+2026-12-10T14:32:05.1803591Z   duration_ms: 0.802434
+2026-12-10T14:32:05.1803876Z   type: 'test'
+2026-12-10T14:32:05.1804113Z   ...
+2026-12-10T14:32:05.1804577Z # Subtest: V16 a hull without the authored person loads no captive textures
+2026-12-10T14:32:05.1805265Z ok 29 - V16 a hull without the authored person loads no captive textures
+2026-12-10T14:32:05.1805705Z   ---
+2026-12-10T14:32:05.1806115Z   duration_ms: 0.172775
+2026-12-10T14:32:05.1806364Z   type: 'test'
+2026-12-10T14:32:05.1806582Z   ...
+2026-12-10T14:32:05.4687984Z # Subtest: V17 compartment warnings agree with native exposure before arm, after disarm and after valve isolation
+2026-12-10T14:32:05.4689862Z ok 30 - V17 compartment warnings agree with native exposure before arm, after disarm and after valve isolation
+2026-12-10T14:32:05.4690576Z   ---
+2026-12-10T14:32:05.4690845Z   duration_ms: 2.684842
+2026-12-10T14:32:05.4691128Z   type: 'test'
+2026-12-10T14:32:05.4691495Z   ...
+2026-12-10T14:32:05.4692183Z # Subtest: V17 valve directions convert reverse progress correctly and identify the existing interaction reach
+2026-12-10T14:32:05.4693324Z ok 31 - V17 valve directions convert reverse progress correctly and identify the existing interaction reach
+2026-12-10T14:32:05.4694015Z   ---
+2026-12-10T14:32:05.4694283Z   duration_ms: 0.201467
+2026-12-10T14:32:05.4694565Z   type: 'test'
+2026-12-10T14:32:05.4694818Z   ...
+2026-12-10T14:32:05.4695664Z # Subtest: V17 the three raster effects follow live compartment bounds without mutating simulation state
+2026-12-10T14:32:05.4696805Z ok 32 - V17 the three raster effects follow live compartment bounds without mutating simulation state
+2026-12-10T14:32:05.4697391Z   ---
+2026-12-10T14:32:05.4697637Z   duration_ms: 2.136253
+2026-12-10T14:32:05.4697917Z   type: 'test'
+2026-12-10T14:32:05.4698172Z   ...
+2026-12-10T14:32:05.4699093Z # Subtest: V17 protective artwork never replaces carried, wounded, moving or unknown actors and keeps V16 fallback
+2026-12-10T14:32:05.4701029Z ok 33 - V17 protective artwork never replaces carried, wounded, moving or unknown actors and keeps V16 fallback
+2026-12-10T14:32:05.4701605Z   ---
+2026-12-10T14:32:05.4701773Z   duration_ms: 1.128065
+2026-12-10T14:32:05.4701961Z   type: 'test'
+2026-12-10T14:32:05.4702135Z   ...
+2026-12-10T14:32:05.6580374Z # Subtest: V17 supplied PNGs have measured alpha, visible content, margins and preserved original status
+2026-12-10T14:32:05.6582139Z ok 34 - V17 supplied PNGs have measured alpha, visible content, margins and preserved original status
+2026-12-10T14:32:05.6582886Z   ---
+2026-12-10T14:32:05.6583186Z   duration_ms: 190.128997
+2026-12-10T14:32:05.6583509Z   type: 'test'
+2026-12-10T14:32:08.2958607Z   ...
+2026-12-10T14:32:08.2959440Z # Subtest: the actual GameClient owner writes the complete settlement once and refuses the same stale callback
+2026-12-10T14:32:08.2960903Z ok 35 - the actual GameClient owner writes the complete settlement once and refuses the same stale callback
+2026-12-10T14:32:08.2961789Z   ---
+2026-12-10T14:32:08.2962205Z   duration_ms: 59.819397
+2026-12-10T14:32:08.2962660Z   type: 'test'
+2026-12-10T14:32:08.2963051Z   ...
+2026-12-10T14:32:08.2963931Z # Subtest: a refused primary preserves all old campaign fields and the actual owner retries its exact receipt
+2026-12-10T14:32:08.2965174Z ok 36 - a refused primary preserves all old campaign fields and the actual owner retries its exact receipt
+2026-12-10T14:32:08.2966164Z   ---
+2026-12-10T14:32:08.2966572Z   duration_ms: 24.780529
+2026-12-10T14:32:08.2967012Z   type: 'test'
+2026-12-10T14:32:08.2967401Z   ...
+2026-12-10T14:32:08.2968180Z # Subtest: a committed primary with failed confirmation is acknowledged by the real GameClient retry without another write
+2026-12-10T14:32:08.2969388Z ok 37 - a committed primary with failed confirmation is acknowledged by the real GameClient retry without another write
+2026-12-10T14:32:08.2970012Z   ---
+2026-12-10T14:32:08.2970242Z   duration_ms: 14.110263
+2026-12-10T14:32:08.2970521Z   type: 'test'
+2026-12-10T14:32:08.2970748Z   ...
+2026-12-10T14:32:08.2973098Z # Subtest: recovering a written boarding refuses a different stale request before it can erase the recovered progress
+2026-12-10T14:32:08.2985519Z ok 38 - recovering a written boarding refuses a different stale request before it can erase the recovered progress
+2026-12-10T14:32:08.2986486Z   ---
+2026-12-10T14:32:08.2986806Z   duration_ms: 15.01657
+2026-12-10T14:32:08.2987093Z   type: 'test'
+2026-12-10T14:32:08.2987327Z   ...
+2026-12-10T14:32:08.2988061Z # Subtest: the actual GameClient callback preserves a separately confirmed owner write instead of paying a stale result
+2026-12-10T14:32:08.2989539Z ok 39 - the actual GameClient callback preserves a separately confirmed owner write instead of paying a stale result
+2026-12-10T14:32:08.2990147Z   ---
+2026-12-10T14:32:08.2990391Z   duration_ms: 15.432023
+2026-12-10T14:32:08.2990661Z   type: 'test'
+2026-12-10T14:32:08.2990889Z   ...
+2026-12-10T14:32:08.2991554Z # Subtest: the actual GameClient launch identity and every relevant session gate refuse settlement before storage
+2026-12-10T14:32:08.2992280Z ok 40 - the actual GameClient launch identity and every relevant session gate refuse settlement before storage
+2026-12-10T14:32:08.2992654Z   ---
+2026-12-10T14:32:08.2992829Z   duration_ms: 103.773081
+2026-12-10T14:32:08.2993020Z   type: 'test'
+2026-12-10T14:32:08.2993182Z   ...
+2026-12-10T14:32:08.2993611Z # Subtest: closing the actual already-recorded native report performs no second settlement or campaign write
+2026-12-10T14:32:08.2994259Z ok 41 - closing the actual already-recorded native report performs no second settlement or campaign write
+2026-12-10T14:32:08.2994632Z   ---
+2026-12-10T14:32:08.2994801Z   duration_ms: 9.849535
+2026-12-10T14:32:08.2994989Z   type: 'test'
+2026-12-10T14:32:08.2995155Z   ...
+2026-12-10T14:32:11.4331154Z # Subtest: V15 campaign setup requires actual ship ownership, paid installed berths and ready recruits
+2026-12-10T14:32:11.4332485Z ok 42 - V15 campaign setup requires actual ship ownership, paid installed berths and ready recruits
+2026-12-10T14:32:11.4333317Z   ---
+2026-12-10T14:32:11.4333715Z   duration_ms: 2.577153
+2026-12-10T14:32:11.4334174Z   type: 'test'
+2026-12-10T14:32:11.4334640Z   ...
+2026-12-10T14:32:11.4335477Z # Subtest: V15 prepares one route, payment, journal, crew and archive update without mutating its campaign
+2026-12-10T14:32:11.4337168Z ok 43 - V15 prepares one route, payment, journal, crew and archive update without mutating its campaign
+2026-12-10T14:32:11.4337941Z   ---
+2026-12-10T14:32:11.4338335Z   duration_ms: 43.29345
+2026-12-10T14:32:11.4338765Z   type: 'test'
+2026-12-10T14:32:11.4339165Z   ...
+2026-12-10T14:32:11.4339918Z # Subtest: V15 a failed durable write preserves every old field; retry commits all fields once
+2026-12-10T14:32:11.4340955Z ok 44 - V15 a failed durable write preserves every old field; retry commits all fields once
+2026-12-10T14:32:11.4341622Z   ---
+2026-12-10T14:32:11.4342022Z   duration_ms: 20.946952
+2026-12-10T14:32:11.4342432Z   type: 'test'
+2026-12-10T14:32:11.4342803Z   ...
+2026-12-10T14:32:11.4343540Z # Subtest: V15 binds every launch identity field and refuses a foreign or unreadable active archive
+2026-12-10T14:32:11.4344663Z ok 45 - V15 binds every launch identity field and refuses a foreign or unreadable active archive
+2026-12-10T14:32:11.4345345Z   ---
+2026-12-10T14:32:11.4345736Z   duration_ms: 65.364259
+2026-12-10T14:32:11.4346344Z   type: 'test'
+2026-12-10T14:32:11.4346729Z   ...
+2026-12-10T14:32:11.4347520Z # Subtest: V15 refuses settled or foreign journals and inconsistent existing crew receipts before payment
+2026-12-10T14:32:11.4348648Z ok 46 - V15 refuses settled or foreign journals and inconsistent existing crew receipts before payment
+2026-12-10T14:32:11.4349363Z   ---
+2026-12-10T14:32:11.4349749Z   duration_ms: 6.22744
+2026-12-10T14:32:11.4350168Z   type: 'test'
+2026-12-10T14:32:11.4350567Z   ...
+2026-12-10T14:32:11.4351306Z # Subtest: V15 rechecks actual installation, assignment, availability and relation at settlement
+2026-12-10T14:32:11.4352392Z ok 47 - V15 rechecks actual installation, assignment, availability and relation at settlement
+2026-12-10T14:32:11.4353075Z   ---
+2026-12-10T14:32:11.4353468Z   duration_ms: 8.817071
+2026-12-10T14:32:11.4353885Z   type: 'test'
+2026-12-10T14:32:11.4354255Z   ...
+2026-12-10T14:32:11.4355010Z # Subtest: V15 actual native final death commits crew loss and captive fate, never a living checkpoint
+2026-12-10T14:32:11.4356314Z ok 48 - V15 actual native final death commits crew loss and captive fate, never a living checkpoint
+2026-12-10T14:32:11.4357066Z   ---
+2026-12-10T14:32:11.4357707Z   duration_ms: 36.642274
+2026-12-10T14:32:11.4358143Z   type: 'test'
+2026-12-10T14:32:11.4358520Z   ...
+2026-12-10T14:32:11.4359325Z # Subtest: V15 native participants cannot be omitted, swapped, duplicated or invented in the terminal report
+2026-12-10T14:32:11.4360502Z ok 49 - V15 native participants cannot be omitted, swapped, duplicated or invented in the terminal report
+2026-12-10T14:32:11.4361245Z   ---
+2026-12-10T14:32:11.4361626Z   duration_ms: 68.933776
+2026-12-10T14:32:11.4362046Z   type: 'test'
+2026-12-10T14:32:11.4362428Z   ...
+2026-12-10T14:32:11.4363189Z # Subtest: V15 malformed captive bodies and receipts are refused without throwing or producing a patch
+2026-12-10T14:32:11.4364273Z ok 50 - V15 malformed captive bodies and receipts are refused without throwing or producing a patch
+2026-12-10T14:32:11.4372191Z   ---
+2026-12-10T14:32:11.4372592Z   duration_ms: 2.963833
+2026-12-10T14:32:11.4372980Z   type: 'test'
+2026-12-10T14:32:11.4373314Z   ...
+2026-12-10T14:32:11.4374113Z # Subtest: V15 direct outbound victory, passing an engaged hull and premature decision results stay blocked
+2026-12-10T14:32:11.4375214Z ok 51 - V15 direct outbound victory, passing an engaged hull and premature decision results stay blocked
+2026-12-10T14:32:11.4376084Z   ---
+2026-12-10T14:32:11.4376466Z   duration_ms: 36.248623
+2026-12-10T14:32:11.4376839Z   type: 'test'
+2026-12-10T14:32:11.4377172Z   ...
+2026-12-10T14:32:11.4377964Z # Subtest: V15 a real native return lease accepts later injuries and safe receipts while binding its disposition
+2026-12-10T14:32:11.4379068Z ok 52 - V15 a real native return lease accepts later injuries and safe receipts while binding its disposition
+2026-12-10T14:32:11.4379731Z   ---
+2026-12-10T14:32:11.4380050Z   duration_ms: 219.60055
+2026-12-10T14:32:11.4380415Z   type: 'test'
+2026-12-10T14:32:11.4380743Z   ...
+2026-12-10T14:32:11.4381672Z # Subtest: V15 recorded captive death and abandoned crew remain irreversible terminal facts
+2026-12-10T14:32:11.4382632Z ok 53 - V15 recorded captive death and abandoned crew remain irreversible terminal facts
+2026-12-10T14:32:11.4383246Z   ---
+2026-12-10T14:32:11.4383570Z   duration_ms: 104.461997
+2026-12-10T14:32:11.4383938Z   type: 'test'
+2026-12-10T14:32:11.4384273Z   ...
+2026-12-10T14:32:11.4385016Z # Subtest: V15 terminal carried bodies keep native dodge speed without discarding identity or finite bounds
+2026-12-10T14:32:11.4386217Z ok 54 - V15 terminal carried bodies keep native dodge speed without discarding identity or finite bounds
+2026-12-10T14:32:11.4386905Z   ---
+2026-12-10T14:32:11.4387237Z   duration_ms: 14.204852
+2026-12-10T14:32:11.4387614Z   type: 'test'
+2026-12-10T14:32:11.4387951Z   ...
+2026-12-10T14:32:11.4388579Z # Subtest: V15 a terminal result cannot erase dishonour already committed during combat
+2026-12-10T14:32:11.4389496Z ok 55 - V15 a terminal result cannot erase dishonour already committed during combat
+2026-12-10T14:32:11.4390082Z   ---
+2026-12-10T14:32:11.4390408Z   duration_ms: 21.659634
+2026-12-10T14:32:11.4390779Z   type: 'test'
+2026-12-10T14:32:11.4391103Z   ...
+2026-12-10T14:32:11.4391791Z # Subtest: V15 keeps legacy solo contacts and V2 return archives compatible without creating a roster
+2026-12-10T14:32:11.4392818Z ok 56 - V15 keeps legacy solo contacts and V2 return archives compatible without creating a roster
+2026-12-10T14:32:11.4393451Z   ---
+2026-12-10T14:32:11.4393824Z   duration_ms: 77.885397
+2026-12-10T14:32:11.4394197Z   type: 'test'
+2026-12-10T14:32:11.4394516Z   ...
+2026-12-10T14:32:13.8272786Z # Subtest: V12 real hostile sweeps wound restrained and freed captives once
+2026-12-10T14:32:13.8273951Z ok 57 - V12 real hostile sweeps wound restrained and freed captives once
+2026-12-10T14:32:13.8274444Z   ---
+2026-12-10T14:32:13.8274698Z   duration_ms: 6.762814
+2026-12-10T14:32:13.8275002Z   type: 'test'
+2026-12-10T14:32:13.8275253Z   ...
+2026-12-10T14:32:13.8286854Z # Subtest: V12 a captive on another deck is outside the actual projectile sweep
+2026-12-10T14:32:13.8291734Z ok 58 - V12 a captive on another deck is outside the actual projectile sweep
+2026-12-10T14:32:13.8292627Z   ---
+2026-12-10T14:32:13.8292901Z   duration_ms: 1.782376
+2026-12-10T14:32:13.8293185Z   type: 'test'
+2026-12-10T14:32:13.8293421Z   ...
+2026-12-10T14:32:13.8293851Z # Subtest: V12 thin cover and solid structure stop fire before the captive
+2026-12-10T14:32:13.8294462Z ok 59 - V12 thin cover and solid structure stop fire before the captive
+2026-12-10T14:32:13.8294835Z   ---
+2026-12-10T14:32:13.8295050Z   duration_ms: 2.17882
+2026-12-10T14:32:13.8295301Z   type: 'test'
+2026-12-10T14:32:13.8295524Z   ...
+2026-12-10T14:32:13.8296124Z # Subtest: V12 the nearest hunter, companion or captive takes the single impact
+2026-12-10T14:32:13.8296793Z ok 60 - V12 the nearest hunter, companion or captive takes the single impact
+2026-12-10T14:32:13.8297193Z   ---
+2026-12-10T14:32:13.8297405Z   duration_ms: 2.988333
+2026-12-10T14:32:13.8297656Z   type: 'test'
+2026-12-10T14:32:13.8297876Z   ...
+2026-12-10T14:32:13.8298316Z # Subtest: V12 a structure behind the captive cannot absorb the earlier impact
+2026-12-10T14:32:13.8298970Z ok 61 - V12 a structure behind the captive cannot absorb the earlier impact
+2026-12-10T14:32:13.8299381Z   ---
+2026-12-10T14:32:13.8299591Z   duration_ms: 1.747235
+2026-12-10T14:32:13.8299841Z   type: 'test'
+2026-12-10T14:32:13.8300065Z   ...
+2026-12-10T14:32:13.8300580Z # Subtest: V12 an airborne captive hit to zero becomes downed and falls onto the real floor
+2026-12-10T14:32:13.8301333Z ok 62 - V12 an airborne captive hit to zero becomes downed and falls onto the real floor
+2026-12-10T14:32:13.8301797Z   ---
+2026-12-10T14:32:13.8302021Z   duration_ms: 1.953578
+2026-12-10T14:32:13.8302274Z   type: 'test'
+2026-12-10T14:32:13.8302485Z   ...
+2026-12-10T14:32:13.8302959Z # Subtest: V12 inactive captives follow the native companion non-target contract
+2026-12-10T14:32:13.8303880Z ok 63 - V12 inactive captives follow the native companion non-target contract
+2026-12-10T14:32:13.8304322Z   ---
+2026-12-10T14:32:13.8304549Z   duration_ms: 1.197805
+2026-12-10T14:32:13.8304794Z   type: 'test'
+2026-12-10T14:32:13.8305019Z   ...
+2026-12-10T14:32:13.8305543Z # Subtest: V12 a last-frame airborne casualty keeps falling after the actual return handoff
+2026-12-10T14:32:13.8306444Z ok 64 - V12 a last-frame airborne casualty keeps falling after the actual return handoff
+2026-12-10T14:32:13.8306908Z   ---
+2026-12-10T14:32:13.8307136Z   duration_ms: 4.390578
+2026-12-10T14:32:13.8307386Z   type: 'test'
+2026-12-10T14:32:13.8307603Z   ...
+2026-12-10T14:32:13.8308092Z # Subtest: V12 ships without a captive preserve the existing hostile projectile path
+2026-12-10T14:32:13.8308854Z ok 65 - V12 ships without a captive preserve the existing hostile projectile path
+2026-12-10T14:32:13.8309358Z   ---
+2026-12-10T14:32:13.8309575Z   duration_ms: 0.880437
+2026-12-10T14:32:13.8309836Z   type: 'test'
+2026-12-10T14:32:13.8310069Z   ...
+2026-12-10T14:32:13.8310543Z # Subtest: V12 does not introduce friendly fire or new damage from invalid values
+2026-12-10T14:32:13.8311242Z ok 66 - V12 does not introduce friendly fire or new damage from invalid values
+2026-12-10T14:32:13.8311674Z   ---
+2026-12-10T14:32:13.8311874Z   duration_ms: 0.792237
+2026-12-10T14:32:13.8312112Z   type: 'test'
+2026-12-10T14:32:13.8312332Z   ...
+2026-12-10T14:32:13.8312855Z # Subtest: V12 actual save, reload, exit witness and return retain captive wounds and identity
+2026-12-10T14:32:13.8313631Z ok 67 - V12 actual save, reload, exit witness and return retain captive wounds and identity
+2026-12-10T14:32:13.8314107Z   ---
+2026-12-10T14:32:13.8314322Z   duration_ms: 20.70067
+2026-12-10T14:32:13.8314567Z   type: 'test'
+2026-12-10T14:32:13.8314789Z   ...
+2026-12-10T14:32:14.2456157Z # Subtest: V10 only an explicitly authored original barge captive exists, never invented on other ships
+2026-12-10T14:32:14.2457615Z ok 68 - V10 only an explicitly authored original barge captive exists, never invented on other ships
+2026-12-10T14:32:14.2458361Z   ---
+2026-12-10T14:32:14.2458714Z   duration_ms: 1.642029
+2026-12-10T14:32:14.2459728Z   type: 'test'
+2026-12-10T14:32:14.2460113Z   ...
+2026-12-10T14:32:14.2460756Z # Subtest: V10 physically freeing on the outward HuntCanvas requires X/Y proximity
+2026-12-10T14:32:14.2461643Z ok 69 - V10 physically freeing on the outward HuntCanvas requires X/Y proximity
+2026-12-10T14:32:14.2462350Z   ---
+2026-12-10T14:32:14.2462609Z   duration_ms: 1.367966
+2026-12-10T14:32:14.2462887Z   type: 'test'
+2026-12-10T14:32:14.2463136Z   ...
+2026-12-10T14:32:14.2463527Z # Subtest: V10 a withheld captive never magically boards at the start of the return
+2026-12-10T14:32:14.2464002Z ok 70 - V10 a withheld captive never magically boards at the start of the return
+2026-12-10T14:32:14.2464302Z   ---
+2026-12-10T14:32:14.2464462Z   duration_ms: 3.638871
+2026-12-10T14:32:14.2464652Z   type: 'test'
+2026-12-10T14:32:14.2464813Z   ...
+2026-12-10T14:32:14.2465221Z # Subtest: V10 a freed captive cannot run through a surviving guard and suffers a real armed reactor breach
+2026-12-10T14:32:14.2466027Z ok 71 - V10 a freed captive cannot run through a surviving guard and suffers a real armed reactor breach
+2026-12-10T14:32:14.2466394Z   ---
+2026-12-10T14:32:14.2466558Z   duration_ms: 1.766863
+2026-12-10T14:32:14.2466747Z   type: 'test'
+2026-12-10T14:32:14.2466906Z   ...
+2026-12-10T14:32:14.2472635Z # Subtest: V10 prisoner must be actually released and brought to the REAL airlock
+2026-12-10T14:32:14.2473352Z ok 72 - V10 prisoner must be actually released and brought to the REAL airlock
+2026-12-10T14:32:14.2473766Z   ---
+2026-12-10T14:32:14.2474017Z   duration_ms: 4.742157
+2026-12-10T14:32:14.2474366Z   type: 'test'
+2026-12-10T14:32:14.2474650Z   ...
+2026-12-10T14:32:14.2475149Z # Subtest: V10 captured prisoner is missing if left aboard, not falsely recorded dead
+2026-12-10T14:32:14.2476444Z ok 73 - V10 captured prisoner is missing if left aboard, not falsely recorded dead
+2026-12-10T14:32:14.2476916Z   ---
+2026-12-10T14:32:14.2477166Z   duration_ms: 0.293773
+2026-12-10T14:32:14.2477510Z   type: 'test'
+2026-12-10T14:32:14.2477789Z   ...
+2026-12-10T14:32:14.2478332Z # Subtest: V10 the owner-bound V4 checkpoint rejects fabricated rescues and altered captive bodies
+2026-12-10T14:32:14.2479094Z ok 74 - V10 the owner-bound V4 checkpoint rejects fabricated rescues and altered captive bodies
+2026-12-10T14:32:14.2479519Z   ---
+2026-12-10T14:32:14.2479755Z   duration_ms: 3.04049
+2026-12-10T14:32:14.2480082Z   type: 'test'
+2026-12-10T14:32:14.2480357Z   ...
+2026-12-10T14:32:14.3963012Z # Subtest: V11 freed civilian completes the witnessed ladder and stands on the upper deck
+2026-12-10T14:32:14.3964402Z ok 75 - V11 freed civilian completes the witnessed ladder and stands on the upper deck
+2026-12-10T14:32:14.3965419Z   ---
+2026-12-10T14:32:14.3966113Z   duration_ms: 10.79132
+2026-12-10T14:32:14.3966664Z   type: 'test'
+2026-12-10T14:32:14.3967105Z   ...
+2026-12-10T14:32:14.3967949Z # Subtest: V11 descending stops on the selected intermediate deck instead of falling through it
+2026-12-10T14:32:14.3969043Z ok 76 - V11 descending stops on the selected intermediate deck instead of falling through it
+2026-12-10T14:32:14.3969812Z   ---
+2026-12-10T14:32:14.3970240Z   duration_ms: 6.845987
+2026-12-10T14:32:14.3970696Z   type: 'test'
+2026-12-10T14:32:14.3971128Z   ...
+2026-12-10T14:32:14.3971787Z # Subtest: V11 leaving a ladder onto solid support does not launch a new jump
+2026-12-10T14:32:14.3972686Z ok 77 - V11 leaving a ladder onto solid support does not launch a new jump
+2026-12-10T14:32:14.3973357Z   ---
+2026-12-10T14:32:14.3973778Z   duration_ms: 1.129745
+2026-12-10T14:32:14.3974240Z   type: 'test'
+2026-12-10T14:32:14.3974652Z   ...
+2026-12-10T14:32:14.3975339Z # Subtest: V11 a nearby short ladder cannot hijack the observed full-height ladder
+2026-12-10T14:32:14.3976466Z ok 78 - V11 a nearby short ladder cannot hijack the observed full-height ladder
+2026-12-10T14:32:14.3977119Z   ---
+2026-12-10T14:32:14.3977548Z   duration_ms: 1.21487
+2026-12-10T14:32:14.3978004Z   type: 'test'
+2026-12-10T14:32:14.3978423Z   ...
+2026-12-10T14:32:14.3979059Z # Subtest: V11 the ladder never pulls a captive through a solid ceiling
+2026-12-10T14:32:14.3989343Z ok 79 - V11 the ladder never pulls a captive through a solid ceiling
+2026-12-10T14:32:14.3989992Z   ---
+2026-12-10T14:32:14.3990414Z   duration_ms: 0.877132
+2026-12-10T14:32:14.3990751Z   type: 'test'
+2026-12-10T14:32:14.3991046Z   ...
+2026-12-10T14:32:14.3991605Z # Subtest: V11 a serialized mid-ladder body resumes the same physical route without hidden navigation state
+2026-12-10T14:32:14.3992387Z ok 80 - V11 a serialized mid-ladder body resumes the same physical route without hidden navigation state
+2026-12-10T14:32:14.3992880Z   ---
+2026-12-10T14:32:14.3993164Z   duration_ms: 3.217511
+2026-12-10T14:32:14.3993478Z   type: 'test'
+2026-12-10T14:32:14.3993837Z   ...
+2026-12-10T14:32:14.3994577Z # Subtest: V11 a captive climbs up, returns down and physically reaches the lower hatch before boarding
+2026-12-10T14:32:14.3995286Z ok 81 - V11 a captive climbs up, returns down and physically reaches the lower hatch before boarding
+2026-12-10T14:32:14.3995987Z   ---
+2026-12-10T14:32:14.3996399Z   duration_ms: 3.56337
+2026-12-10T14:32:14.3996835Z   type: 'test'
+2026-12-10T14:32:14.3997215Z   ...
+2026-12-10T14:32:14.3997863Z # Subtest: V11 a higher deck WITHOUT an original ladder never causes a teleport
+2026-12-10T14:32:14.3998745Z ok 82 - V11 a higher deck WITHOUT an original ladder never causes a teleport
+2026-12-10T14:32:14.3999461Z   ---
+2026-12-10T14:32:14.3999870Z   duration_ms: 0.575628
+2026-12-10T14:32:14.4000303Z   type: 'test'
+2026-12-10T14:32:14.4000700Z   ...
+2026-12-10T14:32:14.4001387Z # Subtest: V11 a still-living hostile blocks the civilian in either travel direction
+2026-12-10T14:32:14.4002319Z ok 83 - V11 a still-living hostile blocks the civilian in either travel direction
+2026-12-10T14:32:14.4002954Z   ---
+2026-12-10T14:32:14.4003639Z   duration_ms: 0.578773
+2026-12-10T14:32:14.4004083Z   type: 'test'
+2026-12-10T14:32:14.4004477Z   ...
+2026-12-10T14:32:14.4005156Z # Subtest: V11 upper-deck enemy never becomes an invisible wall on lower passage
+2026-12-10T14:32:14.4006225Z ok 84 - V11 upper-deck enemy never becomes an invisible wall on lower passage
+2026-12-10T14:32:14.4006841Z   ---
+2026-12-10T14:32:14.4007250Z   duration_ms: 0.348924
+2026-12-10T14:32:14.4007682Z   type: 'test'
+2026-12-10T14:32:14.4008076Z   ...
+2026-12-10T14:32:14.4008765Z # Subtest: V11 rescue still requires the real LOWER-deck hatch after taking a ladder
+2026-12-10T14:32:14.4009707Z ok 85 - V11 rescue still requires the real LOWER-deck hatch after taking a ladder
+2026-12-10T14:32:14.4010341Z   ---
+2026-12-10T14:32:14.4010737Z   duration_ms: 0.230089
+2026-12-10T14:32:14.4011160Z   type: 'test'
+2026-12-10T14:32:14.4011519Z   ...
+2026-12-10T14:32:14.4012349Z # Subtest: V11 the HUD reports a direct observed ladder but never invents an escape route
+2026-12-10T14:32:14.4013313Z ok 86 - V11 the HUD reports a direct observed ladder but never invents an escape route
+2026-12-10T14:32:14.4013837Z   ---
+2026-12-10T14:32:14.4014074Z   duration_ms: 0.139475
+2026-12-10T14:32:14.4014344Z   type: 'test'
+2026-12-10T14:32:14.4014584Z   ...
+2026-12-10T14:32:14.8062076Z # Subtest: V8 two known HuntCanvas allies are spawned on their actual Y platforms, not floor-projected
+2026-12-10T14:32:14.8062939Z ok 87 - V8 two known HuntCanvas allies are spawned on their actual Y platforms, not floor-projected
+2026-12-10T14:32:14.8063317Z   ---
+2026-12-10T14:32:14.8063489Z   duration_ms: 1.834292
+2026-12-10T14:32:14.8063690Z   type: 'test'
+2026-12-10T14:32:14.8063849Z   ...
+2026-12-10T14:32:14.8064182Z # Subtest: V8 an active Yautja cannot pass a real bulkhead without a ballistic jump
+2026-12-10T14:32:14.8064648Z ok 88 - V8 an active Yautja cannot pass a real bulkhead without a ballistic jump
+2026-12-10T14:32:14.8064946Z   ---
+2026-12-10T14:32:14.8065107Z   duration_ms: 4.32995
+2026-12-10T14:32:14.8065288Z   type: 'test'
+2026-12-10T14:32:14.8065481Z   ...
+2026-12-10T14:32:14.8066042Z # Subtest: V8 an ally completes the actual ladder and stands beside the hunter on the upper catwalk
+2026-12-10T14:32:14.8067341Z ok 89 - V8 an ally completes the actual ladder and stands beside the hunter on the upper catwalk
+2026-12-10T14:32:14.8067881Z   ---
+2026-12-10T14:32:14.8068129Z   duration_ms: 14.644166
+2026-12-10T14:32:14.8068421Z   type: 'test'
+2026-12-10T14:32:14.8068665Z   ...
+2026-12-10T14:32:14.8069222Z # Subtest: V8 an injured ally descends onto an intermediate deck without falling through it
+2026-12-10T14:32:14.8070061Z ok 90 - V8 an injured ally descends onto an intermediate deck without falling through it
+2026-12-10T14:32:14.8070556Z   ---
+2026-12-10T14:32:14.8070810Z   duration_ms: 12.133127
+2026-12-10T14:32:14.8071093Z   type: 'test'
+2026-12-10T14:32:14.8071335Z   ...
+2026-12-10T14:32:14.8077536Z # Subtest: V8 an ally returns down the ladder and reaches the physical lower hatch before boarding
+2026-12-10T14:32:14.8078706Z ok 91 - V8 an ally returns down the ladder and reaches the physical lower hatch before boarding
+2026-12-10T14:32:14.8079598Z   ---
+2026-12-10T14:32:14.8080099Z   duration_ms: 4.497046
+2026-12-10T14:32:14.8080574Z   type: 'test'
+2026-12-10T14:32:14.8080999Z   ...
+2026-12-10T14:32:14.8081703Z # Subtest: V8 a live guard blocks either approach direction at the correct height
+2026-12-10T14:32:14.8082645Z ok 92 - V8 a live guard blocks either approach direction at the correct height
+2026-12-10T14:32:14.8087257Z   ---
+2026-12-10T14:32:14.8087738Z   duration_ms: 4.427263
+2026-12-10T14:32:14.8088211Z   type: 'test'
+2026-12-10T14:32:14.8088604Z   ...
+2026-12-10T14:32:14.8089360Z # Subtest: V8 an uncleared hatch barrier blocks both directions until physically cleared
+2026-12-10T14:32:14.8090394Z ok 93 - V8 an uncleared hatch barrier blocks both directions until physically cleared
+2026-12-10T14:32:14.8091143Z   ---
+2026-12-10T14:32:14.8091568Z   duration_ms: 1.943594
+2026-12-10T14:32:14.8092018Z   type: 'test'
+2026-12-10T14:32:14.8092659Z   ...
+2026-12-10T14:32:14.8093346Z # Subtest: V8 a downed climber releases the ladder and falls onto real support
+2026-12-10T14:32:14.8094255Z ok 94 - V8 a downed climber releases the ladder and falls onto real support
+2026-12-10T14:32:14.8094829Z   ---
+2026-12-10T14:32:14.8095217Z   duration_ms: 0.538884
+2026-12-10T14:32:14.8095655Z   type: 'test'
+2026-12-10T14:32:14.8096225Z   ...
+2026-12-10T14:32:14.8097009Z # Subtest: V8 altitude prevents an unconscious ally from being remotely carried or airlock-teleported
+2026-12-10T14:32:14.8098179Z ok 95 - V8 altitude prevents an unconscious ally from being remotely carried or airlock-teleported
+2026-12-10T14:32:14.8098909Z   ---
+2026-12-10T14:32:14.8099321Z   duration_ms: 0.603239
+2026-12-10T14:32:14.8099781Z   type: 'test'
+2026-12-10T14:32:14.8100198Z   ...
+2026-12-10T14:32:14.8100924Z # Subtest: V8 real 2D hazard hits only when companion's collision body enters its bounds
+2026-12-10T14:32:14.8101968Z ok 96 - V8 real 2D hazard hits only when companion's collision body enters its bounds
+2026-12-10T14:32:14.8102656Z   ---
+2026-12-10T14:32:14.8103075Z   duration_ms: 0.666422
+2026-12-10T14:32:14.8103544Z   type: 'test'
+2026-12-10T14:32:14.8103966Z   ...
+2026-12-10T14:32:14.8104671Z # Subtest: V8 an ally downed DURING the return remains a medical rescue if carried aboard
+2026-12-10T14:32:14.8105647Z ok 97 - V8 an ally downed DURING the return remains a medical rescue if carried aboard
+2026-12-10T14:32:14.8106629Z   ---
+2026-12-10T14:32:14.8107041Z   duration_ms: 1.955722
+2026-12-10T14:32:14.8107489Z   type: 'test'
+2026-12-10T14:32:14.8107885Z   ...
+2026-12-10T14:32:14.8108574Z # Subtest: V8 a following Yautja can physically close the final 90-unit gap and board
+2026-12-10T14:32:14.8109552Z ok 98 - V8 a following Yautja can physically close the final 90-unit gap and board
+2026-12-10T14:32:14.8110270Z   ---
+2026-12-10T14:32:14.8110684Z   duration_ms: 0.981085
+2026-12-10T14:32:14.8111144Z   type: 'test'
+2026-12-10T14:32:14.8111543Z   ...
+2026-12-10T14:32:14.8112279Z # Subtest: V8 source-bound companions roundtrip through checkpoint with exact 2D bodies
+2026-12-10T14:32:14.8113340Z ok 99 - V8 source-bound companions roundtrip through checkpoint with exact 2D bodies
+2026-12-10T14:32:14.8114293Z   ---
+2026-12-10T14:32:14.8114717Z   duration_ms: 4.41846
+2026-12-10T14:32:14.8115161Z   type: 'test'
+2026-12-10T14:32:14.8115568Z   ...
+2026-12-10T14:32:15.0400680Z # Subtest: V6 only the observed HuntCanvas squad may enter the reverse hull
+2026-12-10T14:32:15.0401454Z ok 100 - V6 only the observed HuntCanvas squad may enter the reverse hull
+2026-12-10T14:32:15.0401853Z   ---
+2026-12-10T14:32:15.0402036Z   duration_ms: 2.493183
+2026-12-10T14:32:15.0402232Z   type: 'test'
+2026-12-10T14:32:15.0402398Z   ...
+2026-12-10T14:32:15.0403340Z # Subtest: V6 triad walks physically; player waiting at hatch does not automatically receive crew
+2026-12-10T14:32:15.0405758Z ok 101 - V6 triad walks physically; player waiting at hatch does not automatically receive crew
+2026-12-10T14:32:15.0406427Z   ---
+2026-12-10T14:32:15.0406662Z   duration_ms: 2.940302
+2026-12-10T14:32:15.0406846Z   type: 'test'
+2026-12-10T14:32:15.0407008Z   ...
+2026-12-10T14:32:15.0408755Z # Subtest: V6 downed ally cannot auto-board: player must carry or explicitly leave them
+2026-12-10T14:32:15.0414904Z ok 102 - V6 downed ally cannot auto-board: player must carry or explicitly leave them
+2026-12-10T14:32:15.0415422Z   ---
+2026-12-10T14:32:15.0415677Z   duration_ms: 1.202552
+2026-12-10T14:32:15.0416119Z   type: 'test'
+2026-12-10T14:32:15.0416365Z   ...
+2026-12-10T14:32:15.0416879Z # Subtest: V6 abandonment is explicit and marks only real unembarked members missing
+2026-12-10T14:32:15.0417657Z ok 103 - V6 abandonment is explicit and marks only real unembarked members missing
+2026-12-10T14:32:15.0418152Z   ---
+2026-12-10T14:32:15.0418391Z   duration_ms: 0.687192
+2026-12-10T14:32:15.0418673Z   type: 'test'
+2026-12-10T14:32:15.0418910Z   ...
+2026-12-10T14:32:15.0419878Z # Subtest: V6 loss cannot save a teammate who was only near a sealed hatch
+2026-12-10T14:32:15.0420646Z ok 104 - V6 loss cannot save a teammate who was only near a sealed hatch
+2026-12-10T14:32:15.0421095Z   ---
+2026-12-10T14:32:15.0421342Z   duration_ms: 0.317548
+2026-12-10T14:32:15.0421626Z   type: 'test'
+2026-12-10T14:32:15.0421870Z   ...
+2026-12-10T14:32:15.0422544Z # Subtest: V6 physically carried unconscious hunter becomes recovering in the real campaign roster transaction
+2026-12-10T14:32:15.0423329Z ok 105 - V6 physically carried unconscious hunter becomes recovering in the real campaign roster transaction
+2026-12-10T14:32:15.0423698Z   ---
+2026-12-10T14:32:15.0423854Z   duration_ms: 0.84112
+2026-12-10T14:32:15.0424040Z   type: 'test'
+2026-12-10T14:32:15.0424200Z   ...
+2026-12-10T14:32:15.0424792Z # Subtest: V6 unchanged normal boardings never mint an expedition roster or invented companions
+2026-12-10T14:32:15.0425470Z ok 106 - V6 unchanged normal boardings never mint an expedition roster or invented companions
+2026-12-10T14:32:15.0425967Z   ---
+2026-12-10T14:32:15.0426145Z   duration_ms: 0.218913
+2026-12-10T14:32:15.0426323Z   type: 'test'
+2026-12-10T14:32:15.0426487Z   ...
+2026-12-10T14:32:18.5342262Z # Subtest: V16 native crew and authored captive traverse two generated catwalks in both directions
+2026-12-10T14:32:18.5343296Z ok 107 - V16 native crew and authored captive traverse two generated catwalks in both directions
+2026-12-10T14:32:18.5343834Z   ---
+2026-12-10T14:32:18.5344084Z   duration_ms: 471.506338
+2026-12-10T14:32:18.5344362Z   type: 'test'
+2026-12-10T14:32:18.5344598Z   ...
+2026-12-10T14:32:18.5345176Z # Subtest: V16 routes successive partial-height ladders across three decks, outward and home
+2026-12-10T14:32:18.5346163Z ok 108 - V16 routes successive partial-height ladders across three decks, outward and home
+2026-12-10T14:32:18.5346668Z   ---
+2026-12-10T14:32:18.5346912Z   duration_ms: 270.033968
+2026-12-10T14:32:18.5347157Z   type: 'test'
+2026-12-10T14:32:18.5347332Z   ...
+2026-12-10T14:32:18.5347691Z # Subtest: V16 routes above a tall solid bulkhead with the real bodies, in both directions
+2026-12-10T14:32:18.5348188Z ok 109 - V16 routes above a tall solid bulkhead with the real bodies, in both directions
+2026-12-10T14:32:18.5348898Z   ---
+2026-12-10T14:32:18.5349056Z   duration_ms: 97.975766
+2026-12-10T14:32:18.5349246Z   type: 'test'
+2026-12-10T14:32:18.5349400Z   ...
+2026-12-10T14:32:18.5349709Z # Subtest: V16 body height selects an accessible corridor or a real ladder detour
+2026-12-10T14:32:18.5350193Z ok 110 - V16 body height selects an accessible corridor or a real ladder detour
+2026-12-10T14:32:18.5350507Z   ---
+2026-12-10T14:32:18.5350670Z   duration_ms: 21.196621
+2026-12-10T14:32:18.5350865Z   type: 'test'
+2026-12-10T14:32:18.5351030Z   ...
+2026-12-10T14:32:18.5351454Z # Subtest: V16 changing the existing ladder invalidates the path; an impossible route stays physically blocked
+2026-12-10T14:32:18.5352094Z ok 111 - V16 changing the existing ladder invalidates the path; an impossible route stays physically blocked
+2026-12-10T14:32:18.5352476Z   ---
+2026-12-10T14:32:18.5352639Z   duration_ms: 99.376139
+2026-12-10T14:32:18.5352825Z   type: 'test'
+2026-12-10T14:32:18.5352998Z   ...
+2026-12-10T14:32:18.5353340Z # Subtest: V16 missing support under a nominal ladder endpoint cannot fabricate a deck
+2026-12-10T14:32:18.5353820Z ok 112 - V16 missing support under a nominal ladder endpoint cannot fabricate a deck
+2026-12-10T14:32:18.5354128Z   ---
+2026-12-10T14:32:18.5354282Z   duration_ms: 28.603203
+2026-12-10T14:32:18.5354459Z   type: 'test'
+2026-12-10T14:32:18.5354618Z   ...
+2026-12-10T14:32:18.5354995Z # Subtest: V16 an actual native mid-ladder checkpoint reloads and reaches the same deck frame for frame
+2026-12-10T14:32:18.5355573Z ok 113 - V16 an actual native mid-ladder checkpoint reloads and reaches the same deck frame for frame
+2026-12-10T14:32:18.5356126Z   ---
+2026-12-10T14:32:18.5356337Z   duration_ms: 178.640616
+2026-12-10T14:32:18.5356581Z   type: 'test'
+2026-12-10T14:32:18.5356791Z   ...
+2026-12-10T14:32:18.5357546Z # Subtest: V16 native passengers walk from the real upper catwalk to the original hatch before boarding
+2026-12-10T14:32:18.5358422Z ok 114 - V16 native passengers walk from the real upper catwalk to the original hatch before boarding
+2026-12-10T14:32:18.5358949Z   ---
+2026-12-10T14:32:18.5359171Z   duration_ms: 67.95261
+2026-12-10T14:32:18.5359416Z   type: 'test'
+2026-12-10T14:32:18.5359634Z   ...
+2026-12-10T14:32:18.5360219Z # Subtest: V16 a downed climber releases the ladder and settles physically without changing identity
+2026-12-10T14:32:18.5361038Z ok 115 - V16 a downed climber releases the ladder and settles physically without changing identity
+2026-12-10T14:32:18.5361491Z   ---
+2026-12-10T14:32:18.5361713Z   duration_ms: 7.586568
+2026-12-10T14:32:18.5361962Z   type: 'test'
+2026-12-10T14:32:18.5362168Z   ...
+2026-12-10T14:32:18.5362651Z # Subtest: V16 a target changed during a climb is followed from the current real body
+2026-12-10T14:32:18.5363443Z ok 116 - V16 a target changed during a climb is followed from the current real body
+2026-12-10T14:32:18.5363958Z   ---
+2026-12-10T14:32:18.5364165Z   duration_ms: 7.991775
+2026-12-10T14:32:18.5364427Z   type: 'test'
+2026-12-10T14:32:18.5364674Z   ...
+2026-12-10T14:32:18.5365254Z # Subtest: V16 a copied ladder array keeps the same mid-climb route on retained platforms
+2026-12-10T14:32:18.5366249Z ok 117 - V16 a copied ladder array keeps the same mid-climb route on retained platforms
+2026-12-10T14:32:18.5366753Z   ---
+2026-12-10T14:32:18.5366987Z   duration_ms: 19.456937
+2026-12-10T14:32:18.5367276Z   type: 'test'
+2026-12-10T14:32:18.5367519Z   ...
+2026-12-10T14:32:18.5368083Z # Subtest: V16 the existing local ground following remains exact for planetary expeditions
+2026-12-10T14:32:18.5368912Z ok 118 - V16 the existing local ground following remains exact for planetary expeditions
+2026-12-10T14:32:18.5369417Z   ---
+2026-12-10T14:32:18.5369648Z   duration_ms: 0.704398
+2026-12-10T14:32:18.5369921Z   type: 'test'
+2026-12-10T14:32:18.5370160Z   ...
+2026-12-10T14:32:21.3835250Z # Subtest: V17 vacuum keeps native exposure and fractional wounds identical across V14 save/restore after disarm
+2026-12-10T14:32:21.3836686Z ok 119 - V17 vacuum keeps native exposure and fractional wounds identical across V14 save/restore after disarm
+2026-12-10T14:32:21.3841428Z   ---
+2026-12-10T14:32:21.3841832Z   duration_ms: 204.174959
+2026-12-10T14:32:21.3842453Z   type: 'test'
+2026-12-10T14:32:21.3842838Z   ...
+2026-12-10T14:32:21.3843627Z # Subtest: V17 fire keeps native exposure and fractional wounds identical across V14 save/restore after disarm
+2026-12-10T14:32:21.3844892Z ok 120 - V17 fire keeps native exposure and fractional wounds identical across V14 save/restore after disarm
+2026-12-10T14:32:21.3845647Z   ---
+2026-12-10T14:32:21.3854762Z   duration_ms: 145.185803
+2026-12-10T14:32:21.3855105Z   type: 'test'
+2026-12-10T14:32:21.3855348Z   ...
+2026-12-10T14:32:21.3856179Z # Subtest: V17 coolant keeps native exposure and fractional wounds identical across V14 save/restore after disarm
+2026-12-10T14:32:21.3857238Z ok 121 - V17 coolant keeps native exposure and fractional wounds identical across V14 save/restore after disarm
+2026-12-10T14:32:21.3857759Z   ---
+2026-12-10T14:32:21.3857991Z   duration_ms: 140.588871
+2026-12-10T14:32:21.3858263Z   type: 'test'
+2026-12-10T14:32:21.3858476Z   ...
+2026-12-10T14:32:21.3859067Z # Subtest: V17 a physically sealed native valve stays sealed through archive/restore and cannot hurt its occupants
+2026-12-10T14:32:21.3859928Z ok 122 - V17 a physically sealed native valve stays sealed through archive/restore and cannot hurt its occupants
+2026-12-10T14:32:21.3860430Z   ---
+2026-12-10T14:32:21.3860645Z   duration_ms: 62.586025
+2026-12-10T14:32:21.3860912Z   type: 'test'
+2026-12-10T14:32:21.3861145Z   ...
+2026-12-10T14:32:21.5947280Z # Subtest: optional journal preserves legacy saves and is tied to exact campaign owner
+2026-12-10T14:32:21.5955284Z ok 123 - optional journal preserves legacy saves and is tied to exact campaign owner
+2026-12-10T14:32:21.5955671Z   ---
+2026-12-10T14:32:21.5956496Z   duration_ms: 2.089441
+2026-12-10T14:32:21.5956788Z   type: 'test'
+2026-12-10T14:32:21.5957024Z   ...
+2026-12-10T14:32:21.5957602Z # Subtest: journal stores real fate, honour and evacuation timing; retries cannot overwrite
+2026-12-10T14:32:21.5958444Z ok 124 - journal stores real fate, honour and evacuation timing; retries cannot overwrite
+2026-12-10T14:32:21.5958929Z   ---
+2026-12-10T14:32:21.5959178Z   duration_ms: 0.371846
+2026-12-10T14:32:21.5959433Z   type: 'test'
+2026-12-10T14:32:21.5959671Z   ...
+2026-12-10T14:32:21.5960181Z # Subtest: bounded history keeps latest results and refuses corrupted or duplicate imports
+2026-12-10T14:32:21.5960712Z ok 125 - bounded history keeps latest results and refuses corrupted or duplicate imports
+2026-12-10T14:32:21.5961028Z   ---
+2026-12-10T14:32:21.5961190Z   duration_ms: 3.908526
+2026-12-10T14:32:21.5961417Z   type: 'test'
+2026-12-10T14:32:21.5961643Z   ...
+2026-12-10T14:32:21.5962309Z # Subtest: the journal keeps a failed sabotage with unconfirmed destruction without falsely claiming a wreck
+2026-12-10T14:32:21.5963314Z ok 126 - the journal keeps a failed sabotage with unconfirmed destruction without falsely claiming a wreck
+2026-12-10T14:32:21.5966452Z   ---
+2026-12-10T14:32:21.5966883Z   duration_ms: 0.164248
+2026-12-10T14:32:21.5967426Z   type: 'test'
+2026-12-10T14:32:21.5967713Z   ...
+2026-12-10T14:32:21.5968294Z # Subtest: real hostile alerts are optional on old journals, bounded and never fabricated
+2026-12-10T14:32:21.5969146Z ok 127 - real hostile alerts are optional on old journals, bounded and never fabricated
+2026-12-10T14:32:21.5969660Z   ---
+2026-12-10T14:32:21.5969902Z   duration_ms: 0.241325
+2026-12-10T14:32:21.5970178Z   type: 'test'
+2026-12-10T14:32:21.5970425Z   ...
+2026-12-10T14:32:21.5971068Z # Subtest: V3 journal admits genuine hostile-contact outcomes while preserving previous save formats
+2026-12-10T14:32:21.5972027Z ok 128 - V3 journal admits genuine hostile-contact outcomes while preserving previous save formats
+2026-12-10T14:32:21.5972606Z   ---
+2026-12-10T14:32:21.5972864Z   duration_ms: 0.195742
+2026-12-10T14:32:21.5973148Z   type: 'test'
+2026-12-10T14:32:21.5973385Z   ...
+2026-12-10T14:32:21.5974363Z # Subtest: real space route and leg are stored for wreck history without minting salvage coordinates
+2026-12-10T14:32:21.5975280Z ok 129 - real space route and leg are stored for wreck history without minting salvage coordinates
+2026-12-10T14:32:21.5975998Z   ---
+2026-12-10T14:32:21.5976265Z   duration_ms: 0.31721
+2026-12-10T14:32:21.5976538Z   type: 'test'
+2026-12-10T14:32:21.5976777Z   ...
+2026-12-10T14:32:21.5977375Z # Subtest: V5 final chronicle records actual disarm without pretending to destroy or own a hull
+2026-12-10T14:32:21.5978248Z ok 130 - V5 final chronicle records actual disarm without pretending to destroy or own a hull
+2026-12-10T14:32:21.5978783Z   ---
+2026-12-10T14:32:21.5979026Z   duration_ms: 0.211824
+2026-12-10T14:32:21.5979306Z   type: 'test'
+2026-12-10T14:32:21.5979547Z   ...
+2026-12-10T14:32:21.5980149Z # Subtest: V6 journal records exact rescued and missing crew counts without implying fleet ownership
+2026-12-10T14:32:21.5981086Z ok 131 - V6 journal records exact rescued and missing crew counts without implying fleet ownership
+2026-12-10T14:32:21.5981645Z   ---
+2026-12-10T14:32:21.5981875Z   duration_ms: 0.419822
+2026-12-10T14:32:21.5982137Z   type: 'test'
+2026-12-10T14:32:21.5982339Z   ...
+2026-12-10T14:32:21.5982867Z # Subtest: V10 journal records only confirmed original captive rescue and remaining life signs
+2026-12-10T14:32:21.5983639Z ok 132 - V10 journal records only confirmed original captive rescue and remaining life signs
+2026-12-10T14:32:21.5984173Z   ---
+2026-12-10T14:32:21.5984393Z   duration_ms: 0.463504
+2026-12-10T14:32:21.5984638Z   type: 'test'
+2026-12-10T14:32:21.5984852Z   ...
+2026-12-10T14:32:24.3207398Z # Subtest: V14 the first owned checkpoint precedes the first movement and contains no invented result
+2026-12-10T14:32:24.3208762Z ok 133 - V14 the first owned checkpoint precedes the first movement and contains no invented result
+2026-12-10T14:32:24.3209264Z   ---
+2026-12-10T14:32:24.3209514Z   duration_ms: 25.802462
+2026-12-10T14:32:24.3209858Z   type: 'test'
+2026-12-10T14:32:24.3210115Z   ...
+2026-12-10T14:32:24.3215575Z # Subtest: V14 an initial refusal freezes insertion until an explicit retry and manual resume
+2026-12-10T14:32:24.3216550Z ok 134 - V14 an initial refusal freezes insertion until an explicit retry and manual resume
+2026-12-10T14:32:24.3216998Z   ---
+2026-12-10T14:32:24.3217299Z   duration_ms: 21.314761
+2026-12-10T14:32:24.3217658Z   type: 'test'
+2026-12-10T14:32:24.3217939Z   ...
+2026-12-10T14:32:24.3218502Z # Subtest: V14 a real projectile wound saves immediately and refusal keeps the wounded actors frozen
+2026-12-10T14:32:24.3219290Z ok 135 - V14 a real projectile wound saves immediately and refusal keeps the wounded actors frozen
+2026-12-10T14:32:24.3219724Z   ---
+2026-12-10T14:32:24.3219973Z   duration_ms: 11.23023
+2026-12-10T14:32:24.3220224Z   type: 'test'
+2026-12-10T14:32:24.3220398Z   ...
+2026-12-10T14:32:24.3220970Z # Subtest: V14 a thrown storage write has the same frozen retry contract as an explicit refusal
+2026-12-10T14:32:24.3221506Z ok 136 - V14 a thrown storage write has the same frozen retry contract as an explicit refusal
+2026-12-10T14:32:24.3221965Z   ---
+2026-12-10T14:32:24.3222208Z   duration_ms: 4.993117
+2026-12-10T14:32:24.3222538Z   type: 'test'
+2026-12-10T14:32:24.3222812Z   ...
+2026-12-10T14:32:24.3223349Z # Subtest: V14 native combat resumes the same wounded crew, projectiles, positions and AI state
+2026-12-10T14:32:24.3223896Z ok 137 - V14 native combat resumes the same wounded crew, projectiles, positions and AI state
+2026-12-10T14:32:24.3224327Z   ---
+2026-12-10T14:32:24.3224573Z   duration_ms: 31.510085
+2026-12-10T14:32:24.3224909Z   type: 'test'
+2026-12-10T14:32:24.3225183Z   ...
+2026-12-10T14:32:24.3225918Z # Subtest: V14 quiet movement receives a periodic checkpoint without a combat or decision event
+2026-12-10T14:32:24.3226711Z ok 138 - V14 quiet movement receives a periodic checkpoint without a combat or decision event
+2026-12-10T14:32:24.3227127Z   ---
+2026-12-10T14:32:24.3227370Z   duration_ms: 358.540144
+2026-12-10T14:32:24.3227893Z   type: 'test'
+2026-12-10T14:32:24.3228143Z   ...
+2026-12-10T14:32:24.3228687Z # Subtest: V14 native weapon use persists the projectile and its consumed resource on that fixed step
+2026-12-10T14:32:24.3229461Z ok 139 - V14 native weapon use persists the projectile and its consumed resource on that fixed step
+2026-12-10T14:32:24.3229937Z   ---
+2026-12-10T14:32:24.3230175Z   duration_ms: 6.665305
+2026-12-10T14:32:24.3230496Z   type: 'test'
+2026-12-10T14:32:24.3230793Z   ...
+2026-12-10T14:32:24.3233465Z # Subtest: V14 Second Wind remains real; only the subsequent final death reports once and stops checkpoints
+2026-12-10T14:32:24.3234502Z ok 140 - V14 Second Wind remains real; only the subsequent final death reports once and stops checkpoints
+2026-12-10T14:32:24.3235034Z   ---
+2026-12-10T14:32:24.3235358Z   duration_ms: 8.168093
+2026-12-10T14:32:24.3235695Z   type: 'test'
+2026-12-10T14:32:24.3236207Z   ...
+2026-12-10T14:32:24.3237047Z # Subtest: V14 entering the real native decision leaves the outbound callback and keeps the original bodies
+2026-12-10T14:32:24.3238037Z ok 141 - V14 entering the real native decision leaves the outbound callback and keeps the original bodies
+2026-12-10T14:32:24.3238605Z   ---
+2026-12-10T14:32:24.3238836Z   duration_ms: 3.256015
+2026-12-10T14:32:24.3239101Z   type: 'test'
+2026-12-10T14:32:24.3239341Z   ...
+2026-12-10T14:32:24.3239918Z # Subtest: V14 ownership is opt-in and does not change legacy native or planetary retry persistence
+2026-12-10T14:32:24.3240786Z ok 142 - V14 ownership is opt-in and does not change legacy native or planetary retry persistence
+2026-12-10T14:32:24.3241309Z   ---
+2026-12-10T14:32:24.3241541Z   duration_ms: 12.277987
+2026-12-10T14:32:24.3241814Z   type: 'test'
+2026-12-10T14:32:24.3242051Z   ...
+2026-12-10T14:32:26.9412572Z # Subtest: V13 the native decision saves projectiles and actors without choosing or paying a departure
+2026-12-10T14:32:26.9414160Z ok 143 - V13 the native decision saves projectiles and actors without choosing or paying a departure
+2026-12-10T14:32:26.9415062Z   ---
+2026-12-10T14:32:26.9415570Z   duration_ms: 66.296203
+2026-12-10T14:32:26.9416068Z   type: 'test'
+2026-12-10T14:32:26.9416320Z   ...
+2026-12-10T14:32:26.9416809Z # Subtest: V13 native return decodes the same shots, actors and brain state
+2026-12-10T14:32:26.9418371Z ok 144 - V13 native return decodes the same shots, actors and brain state
+2026-12-10T14:32:26.9419170Z   ---
+2026-12-10T14:32:26.9419441Z   duration_ms: 27.592774
+2026-12-10T14:32:26.9419816Z   type: 'test'
+2026-12-10T14:32:26.9420086Z   ...
+2026-12-10T14:32:26.9420659Z # Subtest: V13 historical alerts survive native resume and cannot disappear or name a foreign actor
+2026-12-10T14:32:26.9421645Z ok 145 - V13 historical alerts survive native resume and cannot disappear or name a foreign actor
+2026-12-10T14:32:26.9422223Z   ---
+2026-12-10T14:32:26.9424017Z   duration_ms: 46.670825
+2026-12-10T14:32:26.9424275Z   type: 'test'
+2026-12-10T14:32:26.9424503Z   ...
+2026-12-10T14:32:26.9431376Z # Subtest: V13 native bindings refuse wrong hull, invented carry and distant or upper-deck embarkation
+2026-12-10T14:32:26.9432497Z ok 146 - V13 native bindings refuse wrong hull, invented carry and distant or upper-deck embarkation
+2026-12-10T14:32:26.9433153Z   ---
+2026-12-10T14:32:26.9433424Z   duration_ms: 41.350374
+2026-12-10T14:32:26.9433714Z   type: 'test'
+2026-12-10T14:32:26.9433965Z   ...
+2026-12-10T14:32:26.9434588Z # Subtest: V13 native state rejects claim without actual completed objective evidence
+2026-12-10T14:32:26.9435538Z ok 147 - V13 native state rejects claim without actual completed objective evidence
+2026-12-10T14:32:26.9436232Z   ---
+2026-12-10T14:32:26.9440753Z   duration_ms: 14.369743
+2026-12-10T14:32:26.9441053Z   type: 'test'
+2026-12-10T14:32:26.9442582Z   ...
+2026-12-10T14:32:26.9443237Z # Subtest: V13 genuine native healing is allowed while phase, time and reactor history cannot roll back
+2026-12-10T14:32:26.9444051Z ok 148 - V13 genuine native healing is allowed while phase, time and reactor history cannot roll back
+2026-12-10T14:32:26.9444669Z   ---
+2026-12-10T14:32:26.9444840Z   duration_ms: 31.014744
+2026-12-10T14:32:26.9445033Z   type: 'test'
+2026-12-10T14:32:26.9445208Z   ...
+2026-12-10T14:32:26.9445587Z # Subtest: V13 real companion aid spends one native medicomp and cannot be forged as free healing
+2026-12-10T14:32:26.9446475Z ok 149 - V13 real companion aid spends one native medicomp and cannot be forged as free healing
+2026-12-10T14:32:26.9447002Z   ---
+2026-12-10T14:32:26.9447164Z   duration_ms: 18.891605
+2026-12-10T14:32:26.9447357Z   type: 'test'
+2026-12-10T14:32:26.9447528Z   ...
+2026-12-10T14:32:26.9447912Z # Subtest: V13 native one-slot pickup saves the attached body and rejects a second carried person
+2026-12-10T14:32:26.9448470Z ok 150 - V13 native one-slot pickup saves the attached body and rejects a second carried person
+2026-12-10T14:32:26.9448815Z   ---
+2026-12-10T14:32:26.9448976Z   duration_ms: 13.515343
+2026-12-10T14:32:26.9449158Z   type: 'test'
+2026-12-10T14:32:26.9449319Z   ...
+2026-12-10T14:32:26.9449687Z # Subtest: V13 real native embarkation and hatch closure resume at the original insertion centre
+2026-12-10T14:32:26.9450219Z ok 151 - V13 real native embarkation and hatch closure resume at the original insertion centre
+2026-12-10T14:32:26.9450541Z   ---
+2026-12-10T14:32:26.9450704Z   duration_ms: 19.370623
+2026-12-10T14:32:26.9450887Z   type: 'test'
+2026-12-10T14:32:26.9451040Z   ...
+2026-12-10T14:32:26.9451454Z # Subtest: V13 overload uses native obstacles only and completes an inspected hatch-to-docked departure
+2026-12-10T14:32:26.9452063Z ok 152 - V13 overload uses native obstacles only and completes an inspected hatch-to-docked departure
+2026-12-10T14:32:26.9452406Z   ---
+2026-12-10T14:32:26.9452576Z   duration_ms: 28.244967
+2026-12-10T14:32:26.9452768Z   type: 'test'
+2026-12-10T14:32:26.9453070Z   ...
+2026-12-10T14:32:29.8452781Z # Subtest: V14 outbound attack saves the real living hunt without any result or campaign payment
+2026-12-10T14:32:29.8453690Z ok 153 - V14 outbound attack saves the real living hunt without any result or campaign payment
+2026-12-10T14:32:29.8454232Z   ---
+2026-12-10T14:32:29.8454481Z   duration_ms: 80.465125
+2026-12-10T14:32:29.8454767Z   type: 'test'
+2026-12-10T14:32:29.8455004Z   ...
+2026-12-10T14:32:29.8455678Z # Subtest: V14 serialized outbound wounds, captive, crew, projectiles and AI survive the actual decoder and resume
+2026-12-10T14:32:29.8456918Z ok 154 - V14 serialized outbound wounds, captive, crew, projectiles and AI survive the actual decoder and resume
+2026-12-10T14:32:29.8457536Z   ---
+2026-12-10T14:32:29.8457778Z   duration_ms: 19.845989
+2026-12-10T14:32:29.8458051Z   type: 'test'
+2026-12-10T14:32:29.8458282Z   ...
+2026-12-10T14:32:29.8458785Z # Subtest: V14 keeps the real frozen equipment after the campaign loadout changes
+2026-12-10T14:32:29.8459509Z ok 155 - V14 keeps the real frozen equipment after the campaign loadout changes
+2026-12-10T14:32:29.8459959Z   ---
+2026-12-10T14:32:29.8460187Z   duration_ms: 19.521613
+2026-12-10T14:32:29.8460456Z   type: 'test'
+2026-12-10T14:32:29.8460684Z   ...
+2026-12-10T14:32:29.8461286Z # Subtest: V14 rejects foreign, invalid, retry and future archives before replacing a stored campaign
+2026-12-10T14:32:29.8462183Z ok 156 - V14 rejects foreign, invalid, retry and future archives before replacing a stored campaign
+2026-12-10T14:32:29.8462724Z   ---
+2026-12-10T14:32:29.8462968Z   duration_ms: 46.80097
+2026-12-10T14:32:29.8463244Z   type: 'test'
+2026-12-10T14:32:29.8463476Z   ...
+2026-12-10T14:32:29.8464427Z # Subtest: V14 refuses relay rewinds and immutable actor, objective or honor history loss
+2026-12-10T14:32:29.8465317Z ok 157 - V14 refuses relay rewinds and immutable actor, objective or honor history loss
+2026-12-10T14:32:29.8465928Z   ---
+2026-12-10T14:32:29.8466167Z   duration_ms: 21.308046
+2026-12-10T14:32:29.8466454Z   type: 'test'
+2026-12-10T14:32:29.8466692Z   ...
+2026-12-10T14:32:29.8467705Z # Subtest: V14 genuine Medicomp treatment and already-debited interrupted treatment remain resumable
+2026-12-10T14:32:29.8469076Z ok 158 - V14 genuine Medicomp treatment and already-debited interrupted treatment remain resumable
+2026-12-10T14:32:29.8469614Z   ---
+2026-12-10T14:32:29.8469853Z   duration_ms: 17.813564
+2026-12-10T14:32:29.8470123Z   type: 'test'
+2026-12-10T14:32:29.8470351Z   ...
+2026-12-10T14:32:29.8470874Z # Subtest: V14 real companion aid is paid once and captive wounds do not heal on reload
+2026-12-10T14:32:29.8471761Z ok 159 - V14 real companion aid is paid once and captive wounds do not heal on reload
+2026-12-10T14:32:29.8472230Z   ---
+2026-12-10T14:32:29.8472467Z   duration_ms: 11.058933
+2026-12-10T14:32:29.8472729Z   type: 'test'
+2026-12-10T14:32:29.8472951Z   ...
+2026-12-10T14:32:29.8473881Z # Subtest: V14 Second Wind consumes its actual charge and cannot be reset; final death is not a living archive
+2026-12-10T14:32:29.8474922Z ok 160 - V14 Second Wind consumes its actual charge and cannot be reset; final death is not a living archive
+2026-12-10T14:32:29.8475407Z   ---
+2026-12-10T14:32:29.8475735Z   duration_ms: 10.612808
+2026-12-10T14:32:29.8476142Z   type: 'test'
+2026-12-10T14:32:29.8476373Z   ...
+2026-12-10T14:32:29.8477118Z # Subtest: V14 a real deployed decoy and remaining gear survive; used charges and expired traps cannot return
+2026-12-10T14:32:29.8478133Z ok 161 - V14 a real deployed decoy and remaining gear survive; used charges and expired traps cannot return
+2026-12-10T14:32:29.8478602Z   ---
+2026-12-10T14:32:29.8478907Z   duration_ms: 22.73375
+2026-12-10T14:32:29.8479186Z   type: 'test'
+2026-12-10T14:32:29.8479413Z   ...
+2026-12-10T14:32:29.8487571Z # Subtest: V14 native recovery ledger preserves a paid device refund through checkpoint admission
+2026-12-10T14:32:29.8488775Z ok 162 - V14 native recovery ledger preserves a paid device refund through checkpoint admission
+2026-12-10T14:32:29.8489550Z   ---
+2026-12-10T14:32:29.8490259Z   duration_ms: 17.220463
+2026-12-10T14:32:29.8490587Z   type: 'test'
+2026-12-10T14:32:29.8490819Z   ...
+2026-12-10T14:32:29.8491441Z # Subtest: V14 several paid poses, refunds and a fresh pose preserve the other live devices through reload
+2026-12-10T14:32:29.8492365Z ok 163 - V14 several paid poses, refunds and a fresh pose preserve the other live devices through reload
+2026-12-10T14:32:29.8492917Z   ---
+2026-12-10T14:32:29.8493139Z   duration_ms: 26.778491
+2026-12-10T14:32:29.8493416Z   type: 'test'
+2026-12-10T14:32:29.8493617Z   ...
+2026-12-10T14:32:29.8494158Z # Subtest: V14 recovery receipts reject free charges, duplicate refunds, foreign devices and future clocks
+2026-12-10T14:32:29.8495064Z ok 164 - V14 recovery receipts reject free charges, duplicate refunds, foreign devices and future clocks
+2026-12-10T14:32:29.8495611Z   ---
+2026-12-10T14:32:29.8495991Z   duration_ms: 47.339601
+2026-12-10T14:32:29.8496285Z   type: 'test'
+2026-12-10T14:32:29.8496530Z   ...
+2026-12-10T14:32:29.8501317Z # Subtest: V14 an unused native sensor refunds its own slot and survives reload without observations
+2026-12-10T14:32:29.8507058Z ok 165 - V14 an unused native sensor refunds its own slot and survives reload without observations
+2026-12-10T14:32:29.8507826Z   ---
+2026-12-10T14:32:29.8508352Z   duration_ms: 15.343677
+2026-12-10T14:32:29.8508766Z   type: 'test'
+2026-12-10T14:32:29.8509021Z   ...
+2026-12-10T14:32:29.8509667Z # Subtest: V14 history refuses refunding a played or expired device using an earlier unused physical state
+2026-12-10T14:32:29.8510636Z ok 166 - V14 history refuses refunding a played or expired device using an earlier unused physical state
+2026-12-10T14:32:29.8511199Z   ---
+2026-12-10T14:32:29.8511432Z   duration_ms: 13.745459
+2026-12-10T14:32:29.8511709Z   type: 'test'
+2026-12-10T14:32:29.8511952Z   ...
+2026-12-10T14:32:29.8512433Z # Subtest: V14 programmable traps use paid gear IDs without inventing legacy effects
+2026-12-10T14:32:29.8512931Z ok 167 - V14 programmable traps use paid gear IDs without inventing legacy effects
+2026-12-10T14:32:29.8513266Z   ---
+2026-12-10T14:32:29.8513433Z   duration_ms: 21.231284
+2026-12-10T14:32:29.8513851Z   type: 'test'
+2026-12-10T14:32:29.8514014Z   ...
+2026-12-10T14:32:29.8514413Z # Subtest: V14 a played repeat call survives native resume without replay or changing its deployed program
+2026-12-10T14:32:29.8515030Z ok 168 - V14 a played repeat call survives native resume without replay or changing its deployed program
+2026-12-10T14:32:29.8515389Z   ---
+2026-12-10T14:32:29.8515549Z   duration_ms: 16.458033
+2026-12-10T14:32:29.8515734Z   type: 'test'
+2026-12-10T14:32:29.8516086Z   ...
+2026-12-10T14:32:29.8516507Z # Subtest: V14 native motion detectors retain paid charges, pulses and expiration through boarding resume
+2026-12-10T14:32:29.8517112Z ok 169 - V14 native motion detectors retain paid charges, pulses and expiration through boarding resume
+2026-12-10T14:32:29.8517464Z   ---
+2026-12-10T14:32:29.8517630Z   duration_ms: 32.736643
+2026-12-10T14:32:29.8517824Z   type: 'test'
+2026-12-10T14:32:29.8517980Z   ...
+2026-12-10T14:32:29.8518379Z # Subtest: V14 recovering a genuinely thrown weapon is allowed without accepting a free ammunition refill
+2026-12-10T14:32:29.8518963Z ok 170 - V14 recovering a genuinely thrown weapon is allowed without accepting a free ammunition refill
+2026-12-10T14:32:29.8519306Z   ---
+2026-12-10T14:32:29.8519466Z   duration_ms: 11.73757
+2026-12-10T14:32:29.8519642Z   type: 'test'
+2026-12-10T14:32:29.8519796Z   ...
+2026-12-10T14:32:29.8520202Z # Subtest: V14 the actual trophy vignette persists as hunt, then decision and return keep one snapshot history
+2026-12-10T14:32:29.8521017Z ok 171 - V14 the actual trophy vignette persists as hunt, then decision and return keep one snapshot history
+2026-12-10T14:32:29.8521494Z   ---
+2026-12-10T14:32:29.8521703Z   duration_ms: 91.950454
+2026-12-10T14:32:29.8521933Z   type: 'test'
+2026-12-10T14:32:29.8522127Z   ...
+2026-12-10T14:32:29.8522849Z # Subtest: V14 real withdrawal enters a native decision without inventing success or a rescued captive
+2026-12-10T14:32:29.8523806Z ok 172 - V14 real withdrawal enters a native decision without inventing success or a rescued captive
+2026-12-10T14:32:29.8524384Z   ---
+2026-12-10T14:32:29.8524616Z   duration_ms: 12.337041
+2026-12-10T14:32:29.8524888Z   type: 'test'
+2026-12-10T14:32:29.8525113Z   ...
+2026-12-10T14:32:32.3545116Z # Subtest: V13 decision and return keep the same native actors, brain map and projectile in flight
+2026-12-10T14:32:32.3546732Z ok 173 - V13 decision and return keep the same native actors, brain map and projectile in flight
+2026-12-10T14:32:32.3547330Z   ---
+2026-12-10T14:32:32.3547595Z   duration_ms: 38.818806
+2026-12-10T14:32:32.3547900Z   type: 'test'
+2026-12-10T14:32:32.3548145Z   ...
+2026-12-10T14:32:32.3548616Z # Subtest: V13 the decision preview never settles honor or extraction
+2026-12-10T14:32:32.3549281Z ok 174 - V13 the decision preview never settles honor or extraction
+2026-12-10T14:32:32.3549715Z   ---
+2026-12-10T14:32:32.3549991Z   duration_ms: 1.851519
+2026-12-10T14:32:32.3550263Z   type: 'test'
+2026-12-10T14:32:32.3550478Z   ...
+2026-12-10T14:32:32.3551055Z # Subtest: V13 the original weapon control still fires the native plasma caster during return
+2026-12-10T14:32:32.3551946Z ok 175 - V13 the original weapon control still fires the native plasma caster during return
+2026-12-10T14:32:32.3552476Z   ---
+2026-12-10T14:32:32.3552737Z   duration_ms: 4.260949
+2026-12-10T14:32:32.3553038Z   type: 'test'
+2026-12-10T14:32:32.3553283Z   ...
+2026-12-10T14:32:32.3553774Z # Subtest: V13 a refused start leaves the decision and original bodies intact
+2026-12-10T14:32:32.3554493Z ok 176 - V13 a refused start leaves the decision and original bodies intact
+2026-12-10T14:32:32.3554952Z   ---
+2026-12-10T14:32:32.3555194Z   duration_ms: 10.637123
+2026-12-10T14:32:32.3555471Z   type: 'test'
+2026-12-10T14:32:32.3555721Z   ...
+2026-12-10T14:32:32.3556387Z # Subtest: V13 the real update retains movement, enemy AI and native pause/resume
+2026-12-10T14:32:32.3557157Z ok 177 - V13 the real update retains movement, enemy AI and native pause/resume
+2026-12-10T14:32:32.3557635Z   ---
+2026-12-10T14:32:32.3557885Z   duration_ms: 16.616496
+2026-12-10T14:32:32.3558678Z   type: 'test'
+2026-12-10T14:32:32.3558937Z   ...
+2026-12-10T14:32:32.3559498Z # Subtest: V13 resume preserves native projectiles, positions, wounds and return metadata
+2026-12-10T14:32:32.3560349Z ok 178 - V13 resume preserves native projectiles, positions, wounds and return metadata
+2026-12-10T14:32:32.3560874Z   ---
+2026-12-10T14:32:32.3561117Z   duration_ms: 15.033941
+2026-12-10T14:32:32.3561400Z   type: 'test'
+2026-12-10T14:32:32.3561639Z   ...
+2026-12-10T14:32:32.3562171Z # Subtest: V13 native crew and captive share one physical carry slot without healing
+2026-12-10T14:32:32.3562935Z ok 179 - V13 native crew and captive share one physical carry slot without healing
+2026-12-10T14:32:32.3563409Z   ---
+2026-12-10T14:32:32.3563655Z   duration_ms: 11.607439
+2026-12-10T14:32:32.3563945Z   type: 'test'
+2026-12-10T14:32:32.3564180Z   ...
+2026-12-10T14:32:32.3564648Z # Subtest: V13 an airborne casualty falls natively before grounded pickup
+2026-12-10T14:32:32.3565327Z ok 180 - V13 an airborne casualty falls natively before grounded pickup
+2026-12-10T14:32:32.3565754Z   ---
+2026-12-10T14:32:32.3566166Z   duration_ms: 21.171957
+2026-12-10T14:32:32.3566440Z   type: 'test'
+2026-12-10T14:32:32.3566673Z   ...
+2026-12-10T14:32:32.3567225Z # Subtest: V13 real medicomp treatment releases a carried ally and consumes its charge
+2026-12-10T14:32:32.3568010Z ok 181 - V13 real medicomp treatment releases a carried ally and consumes its charge
+2026-12-10T14:32:32.3568496Z   ---
+2026-12-10T14:32:32.3568737Z   duration_ms: 3.115846
+2026-12-10T14:32:32.3569021Z   type: 'test'
+2026-12-10T14:32:32.3569257Z   ...
+2026-12-10T14:32:32.3569809Z # Subtest: V13 refused abandonment rolls back only abandonment and blocks further simulation
+2026-12-10T14:32:32.3570827Z ok 182 - V13 refused abandonment rolls back only abandonment and blocks further simulation
+2026-12-10T14:32:32.3571373Z   ---
+2026-12-10T14:32:32.3571609Z   duration_ms: 3.000877
+2026-12-10T14:32:32.3571897Z   type: 'test'
+2026-12-10T14:32:32.3572147Z   ...
+2026-12-10T14:32:32.3572742Z # Subtest: V13 the original native hatch requires floor footing, boarded people and actual thrust
+2026-12-10T14:32:32.3573603Z ok 183 - V13 the original native hatch requires floor footing, boarded people and actual thrust
+2026-12-10T14:32:32.3574097Z   ---
+2026-12-10T14:32:32.3574338Z   duration_ms: 54.730116
+2026-12-10T14:32:32.3574625Z   type: 'test'
+2026-12-10T14:32:32.3574871Z   ...
+2026-12-10T14:32:32.3575322Z # Subtest: V13 native hull altitude prevents an airborne hatch hold
+2026-12-10T14:32:32.3576277Z ok 184 - V13 native hull altitude prevents an airborne hatch hold
+2026-12-10T14:32:32.3576662Z   ---
+2026-12-10T14:32:32.3576873Z   duration_ms: 5.920586
+2026-12-10T14:32:32.3577128Z   type: 'test'
+2026-12-10T14:32:32.3577375Z   ...
+2026-12-10T14:32:32.3577914Z # Subtest: V13 reactor pressure wounds the real body once and preserves native Second Wind
+2026-12-10T14:32:32.3578686Z ok 185 - V13 reactor pressure wounds the real body once and preserves native Second Wind
+2026-12-10T14:32:32.3579192Z   ---
+2026-12-10T14:32:32.3579427Z   duration_ms: 2.813943
+2026-12-10T14:32:32.3579710Z   type: 'test'
+2026-12-10T14:32:32.3579960Z   ...
+2026-12-10T14:32:32.6018124Z # Subtest: V13 ship systems never move the hunter, tick native hazards or synthesize combat
+2026-12-10T14:32:32.6022502Z ok 186 - V13 ship systems never move the hunter, tick native hazards or synthesize combat
+2026-12-10T14:32:32.6023030Z   ---
+2026-12-10T14:32:32.6025985Z   duration_ms: 1.734858
+2026-12-10T14:32:32.6026634Z   type: 'test'
+2026-12-10T14:32:32.6026896Z   ...
+2026-12-10T14:32:32.6027572Z # Subtest: V13 native wounds and genuine medical recovery are observed without a second health simulation
+2026-12-10T14:32:32.6028594Z ok 187 - V13 native wounds and genuine medical recovery are observed without a second health simulation
+2026-12-10T14:32:32.6029185Z   ---
+2026-12-10T14:32:32.6029432Z   duration_ms: 0.220444
+2026-12-10T14:32:32.6029726Z   type: 'test'
+2026-12-10T14:32:32.6030472Z   ...
+2026-12-10T14:32:32.6031117Z # Subtest: V13 arming needs the actual console, a stationary supported body and an uninterrupted hold
+2026-12-10T14:32:32.6032051Z ok 188 - V13 arming needs the actual console, a stationary supported body and an uninterrupted hold
+2026-12-10T14:32:32.6032604Z   ---
+2026-12-10T14:32:32.6032861Z   duration_ms: 0.848036
+2026-12-10T14:32:32.6033147Z   type: 'test'
+2026-12-10T14:32:32.6033390Z   ...
+2026-12-10T14:32:32.6034052Z # Subtest: V13 an armed reactor cannot be cancelled remotely and keeps counting during disarm attempts
+2026-12-10T14:32:32.6034941Z ok 189 - V13 an armed reactor cannot be cancelled remotely and keeps counting during disarm attempts
+2026-12-10T14:32:32.6035479Z   ---
+2026-12-10T14:32:32.6035734Z   duration_ms: 0.230128
+2026-12-10T14:32:32.6036197Z   type: 'test'
+2026-12-10T14:32:32.6036447Z   ...
+2026-12-10T14:32:32.6036993Z # Subtest: V13 physical disarm still applies atmosphere damage on its completion frame
+2026-12-10T14:32:32.6037833Z ok 190 - V13 physical disarm still applies atmosphere damage on its completion frame
+2026-12-10T14:32:32.6038345Z   ---
+2026-12-10T14:32:32.6038596Z   duration_ms: 0.247463
+2026-12-10T14:32:32.6038891Z   type: 'test'
+2026-12-10T14:32:32.6039135Z   ...
+2026-12-10T14:32:32.6039694Z # Subtest: V13 a valve hold resets on movement and seals only from its physical floor
+2026-12-10T14:32:32.6040517Z ok 191 - V13 a valve hold resets on movement and seals only from its physical floor
+2026-12-10T14:32:32.6041010Z   ---
+2026-12-10T14:32:32.6041251Z   duration_ms: 1.26603
+2026-12-10T14:32:32.6041538Z   type: 'test'
+2026-12-10T14:32:32.6041783Z   ...
+2026-12-10T14:32:32.6042397Z # Subtest: V13 compartment exposure follows real movement in either direction and returns damage once
+2026-12-10T14:32:32.6043596Z ok 192 - V13 compartment exposure follows real movement in either direction and returns damage once
+2026-12-10T14:32:32.6044198Z   ---
+2026-12-10T14:32:32.6044445Z   duration_ms: 0.231821
+2026-12-10T14:32:32.6044719Z   type: 'test'
+2026-12-10T14:32:32.6045013Z   ...
+2026-12-10T14:32:32.6045538Z # Subtest: V13 native hatch is the original insertion, not the legacy route endpoint
+2026-12-10T14:32:32.6046479Z ok 193 - V13 native hatch is the original insertion, not the legacy route endpoint
+2026-12-10T14:32:32.6046955Z   ---
+2026-12-10T14:32:32.6047197Z   duration_ms: 0.438234
+2026-12-10T14:32:32.6047473Z   type: 'test'
+2026-12-10T14:32:32.6047723Z   ...
+2026-12-10T14:32:32.6048305Z # Subtest: V13 hatch refuses an upper deck, motion, a distant position or an unaccounted passenger
+2026-12-10T14:32:32.6049197Z ok 194 - V13 hatch refuses an upper deck, motion, a distant position or an unaccounted passenger
+2026-12-10T14:32:32.6049736Z   ---
+2026-12-10T14:32:32.6049978Z   duration_ms: 0.833474
+2026-12-10T14:32:32.6050159Z   type: 'test'
+2026-12-10T14:32:32.6050322Z   ...
+2026-12-10T14:32:32.6050633Z # Subtest: V13 unarmed sabotage cannot bypass the console by sealing the hatch
+2026-12-10T14:32:32.6051079Z ok 195 - V13 unarmed sabotage cannot bypass the console by sealing the hatch
+2026-12-10T14:32:32.6051390Z   ---
+2026-12-10T14:32:32.6051554Z   duration_ms: 0.505062
+2026-12-10T14:32:32.6051736Z   type: 'test'
+2026-12-10T14:32:32.6051897Z   ...
+2026-12-10T14:32:32.6052275Z # Subtest: V13 closing the hatch is not safety while the armed reactor still has a countdown
+2026-12-10T14:32:32.6052797Z ok 196 - V13 closing the hatch is not safety while the armed reactor still has a countdown
+2026-12-10T14:32:32.6053109Z   ---
+2026-12-10T14:32:32.6053273Z   duration_ms: 0.272711
+2026-12-10T14:32:32.6053452Z   type: 'test'
+2026-12-10T14:32:32.6053608Z   ...
+2026-12-10T14:32:32.6053957Z # Subtest: V13 surviving native guards become evaded only after a real safe separation
+2026-12-10T14:32:32.6054447Z ok 197 - V13 surviving native guards become evaded only after a real safe separation
+2026-12-10T14:32:32.6054756Z   ---
+2026-12-10T14:32:32.6054931Z   duration_ms: 0.222617
+2026-12-10T14:32:32.6055122Z   type: 'test'
+2026-12-10T14:32:32.6055393Z   ...
+2026-12-10T14:32:32.7457873Z # Subtest: V17 incoming hostile fire selects reachable cover and the same body walks there
+2026-12-10T14:32:32.7458818Z ok 198 - V17 incoming hostile fire selects reachable cover and the same body walks there
+2026-12-10T14:32:32.7459332Z   ---
+2026-12-10T14:32:32.7459585Z   duration_ms: 8.001122
+2026-12-10T14:32:32.7459855Z   type: 'test'
+2026-12-10T14:32:32.7460075Z   ...
+2026-12-10T14:32:32.7461897Z # Subtest: V17 shelter is geometric and never grants immunity or a smaller collider
+2026-12-10T14:32:32.7469404Z ok 199 - V17 shelter is geometric and never grants immunity or a smaller collider
+2026-12-10T14:32:32.7474322Z   ---
+2026-12-10T14:32:32.7474795Z   duration_ms: 0.259832
+2026-12-10T14:32:32.7475241Z   type: 'test'
+2026-12-10T14:32:32.7475639Z   ...
+2026-12-10T14:32:32.7496806Z # Subtest: V17 actual authored crate shields chest fire while the unchanged exposed head remains vulnerable
+2026-12-10T14:32:32.7498420Z ok 200 - V17 actual authored crate shields chest fire while the unchanged exposed head remains vulnerable
+2026-12-10T14:32:32.7499040Z   ---
+2026-12-10T14:32:32.7499303Z   duration_ms: 0.424704
+2026-12-10T14:32:32.7499589Z   type: 'test'
+2026-12-10T14:32:32.7499855Z   ...
+2026-12-10T14:32:32.7500416Z # Subtest: V17 destroyed, low, unreachable and wrong-deck cover cannot claim protection
+2026-12-10T14:32:32.7501248Z ok 201 - V17 destroyed, low, unreachable and wrong-deck cover cannot claim protection
+2026-12-10T14:32:32.7501744Z   ---
+2026-12-10T14:32:32.7501992Z   duration_ms: 0.906421
+2026-12-10T14:32:32.7502270Z   type: 'test'
+2026-12-10T14:32:32.7502514Z   ...
+2026-12-10T14:32:32.7503058Z # Subtest: V17 cover must remain on the same supported deck across the entire route
+2026-12-10T14:32:32.7503856Z ok 202 - V17 cover must remain on the same supported deck across the entire route
+2026-12-10T14:32:32.7504341Z   ---
+2026-12-10T14:32:32.7504983Z   duration_ms: 0.204621
+2026-12-10T14:32:32.7505274Z   type: 'test'
+2026-12-10T14:32:32.7505516Z   ...
+2026-12-10T14:32:32.7506224Z # Subtest: V17 visible live hostile threats qualify, occluded or inactive enemies do not
+2026-12-10T14:32:32.7507086Z ok 203 - V17 visible live hostile threats qualify, occluded or inactive enemies do not
+2026-12-10T14:32:32.7507600Z   ---
+2026-12-10T14:32:32.7507851Z   duration_ms: 0.364706
+2026-12-10T14:32:32.7508144Z   type: 'test'
+2026-12-10T14:32:32.7508390Z   ...
+2026-12-10T14:32:32.7508983Z # Subtest: V17 friendly, spent, receding and unrelated shots do not trigger a protective intent
+2026-12-10T14:32:32.7509852Z ok 204 - V17 friendly, spent, receding and unrelated shots do not trigger a protective intent
+2026-12-10T14:32:32.7510368Z   ---
+2026-12-10T14:32:32.7510597Z   duration_ms: 0.257318
+2026-12-10T14:32:32.7510858Z   type: 'test'
+2026-12-10T14:32:32.7511101Z   ...
+2026-12-10T14:32:32.7511633Z # Subtest: V17 nearby hunter sight keeps shelter stable without hidden remembered state
+2026-12-10T14:32:32.7512417Z ok 205 - V17 nearby hunter sight keeps shelter stable without hidden remembered state
+2026-12-10T14:32:32.7512913Z   ---
+2026-12-10T14:32:32.7513148Z   duration_ms: 3.41123
+2026-12-10T14:32:32.7513414Z   type: 'test'
+2026-12-10T14:32:32.7513657Z   ...
+2026-12-10T14:32:32.7514229Z # Subtest: V17 a hunter beyond a solid opaque wall cannot reveal its hidden enemy to the captive
+2026-12-10T14:32:32.7515092Z ok 206 - V17 a hunter beyond a solid opaque wall cannot reveal its hidden enemy to the captive
+2026-12-10T14:32:32.7515638Z   ---
+2026-12-10T14:32:32.7516043Z   duration_ms: 0.40809
+2026-12-10T14:32:32.7516310Z   type: 'test'
+2026-12-10T14:32:32.7516547Z   ...
+2026-12-10T14:32:32.7517124Z # Subtest: V17 brace retains ordinary escort movement and clearing threats resumes following
+2026-12-10T14:32:32.7517988Z ok 207 - V17 brace retains ordinary escort movement and clearing threats resumes following
+2026-12-10T14:32:32.7518519Z   ---
+2026-12-10T14:32:32.7518822Z   duration_ms: 0.47022
+2026-12-10T14:32:32.7519107Z   type: 'test'
+2026-12-10T14:32:32.7519343Z   ...
+2026-12-10T14:32:32.7519833Z # Subtest: V17 reload continues a cover approach from unchanged actor fields
+2026-12-10T14:32:32.7520921Z ok 208 - V17 reload continues a cover approach from unchanged actor fields
+2026-12-10T14:32:32.7521386Z   ---
+2026-12-10T14:32:32.7521634Z   duration_ms: 5.234288
+2026-12-10T14:32:32.7521912Z   type: 'test'
+2026-12-10T14:32:32.7522161Z   ...
+2026-12-10T14:32:32.7522790Z # Subtest: V17 restrained, downed, dead and airborne captives never gain a cover movement order
+2026-12-10T14:32:32.7523472Z ok 209 - V17 restrained, downed, dead and airborne captives never gain a cover movement order
+2026-12-10T14:32:32.7523824Z   ---
+2026-12-10T14:32:32.7523999Z   duration_ms: 0.136971
+2026-12-10T14:32:32.7524186Z   type: 'test'
+2026-12-10T14:32:32.7524347Z   ...
+2026-12-10T14:32:32.7524772Z # Subtest: V17 changing cover geometry, active hazards and array order changes only real decisions
+2026-12-10T14:32:32.7525359Z ok 210 - V17 changing cover geometry, active hazards and array order changes only real decisions
+2026-12-10T14:32:32.7525726Z   ---
+2026-12-10T14:32:32.7526370Z   duration_ms: 0.318127
+2026-12-10T14:32:32.7526645Z   type: 'test'
+2026-12-10T14:32:32.7526891Z   ...
+2026-12-10T14:32:33.1251785Z # Subtest: V12 simultaneous rescue controls lift only one real injured body
+2026-12-10T14:32:33.1252631Z ok 211 - V12 simultaneous rescue controls lift only one real injured body
+2026-12-10T14:32:33.1253055Z   ---
+2026-12-10T14:32:33.1253277Z   duration_ms: 4.17388
+2026-12-10T14:32:33.1253520Z   type: 'test'
+2026-12-10T14:32:33.1253729Z   ...
+2026-12-10T14:32:33.1254191Z # Subtest: V12 an already carried captive prevents picking up an acolyte
+2026-12-10T14:32:33.1256030Z ok 212 - V12 an already carried captive prevents picking up an acolyte
+2026-12-10T14:32:33.1256493Z   ---
+2026-12-10T14:32:33.1256756Z   duration_ms: 0.544102
+2026-12-10T14:32:33.1257043Z   type: 'test'
+2026-12-10T14:32:33.1257789Z   ...
+2026-12-10T14:32:33.1258386Z # Subtest: V12 carrying either passenger has the same physical walking and sprint cost
+2026-12-10T14:32:33.1259255Z ok 213 - V12 carrying either passenger has the same physical walking and sprint cost
+2026-12-10T14:32:33.1259761Z   ---
+2026-12-10T14:32:33.1260020Z   duration_ms: 1.422847
+2026-12-10T14:32:33.1260308Z   type: 'test'
+2026-12-10T14:32:33.1260549Z   ...
+2026-12-10T14:32:33.1261066Z # Subtest: V12 a passenger must actually embark before freeing the carrying slot
+2026-12-10T14:32:33.1261823Z ok 214 - V12 a passenger must actually embark before freeing the carrying slot
+2026-12-10T14:32:33.1262298Z   ---
+2026-12-10T14:32:33.1262606Z   duration_ms: 0.578843
+2026-12-10T14:32:33.1262874Z   type: 'test'
+2026-12-10T14:32:33.1263109Z   ...
+2026-12-10T14:32:33.1263647Z # Subtest: V12 the sabotage console keeps physical X and checkpoint progress aligned
+2026-12-10T14:32:33.1264753Z ok 215 - V12 the sabotage console keeps physical X and checkpoint progress aligned
+2026-12-10T14:32:33.1265262Z   ---
+2026-12-10T14:32:33.1265514Z   duration_ms: 1.512068
+2026-12-10T14:32:33.1265936Z   type: 'test'
+2026-12-10T14:32:33.1266195Z   ...
+2026-12-10T14:32:33.1266814Z # Subtest: V12 a real handoff beyond the console walks back without a position reset or remote arming
+2026-12-10T14:32:33.1268290Z ok 216 - V12 a real handoff beyond the console walks back without a position reset or remote arming
+2026-12-10T14:32:33.1268850Z   ---
+2026-12-10T14:32:33.1269103Z   duration_ms: 1.941982
+2026-12-10T14:32:33.1269386Z   type: 'test'
+2026-12-10T14:32:33.1269627Z   ...
+2026-12-10T14:32:33.1270245Z # Subtest: V12 closing a real breach valve keeps the body at the control until the hold completes
+2026-12-10T14:32:33.1273310Z ok 217 - V12 closing a real breach valve keeps the body at the control until the hold completes
+2026-12-10T14:32:33.1273942Z   ---
+2026-12-10T14:32:33.1274188Z   duration_ms: 2.020957
+2026-12-10T14:32:33.1274655Z   type: 'test'
+2026-12-10T14:32:33.1274966Z   ...
+2026-12-10T14:32:33.1290950Z # Subtest: V12 a valve resolves footing after a surviving guard constrains the requested motion
+2026-12-10T14:32:33.1291780Z ok 218 - V12 a valve resolves footing after a surviving guard constrains the requested motion
+2026-12-10T14:32:33.1292604Z   ---
+2026-12-10T14:32:33.1292841Z   duration_ms: 1.581571
+2026-12-10T14:32:33.1293112Z   type: 'test'
+2026-12-10T14:32:33.1293339Z   ...
+2026-12-10T14:32:33.1293842Z # Subtest: V12 returning through an open breach to disarm hurts in both directions
+2026-12-10T14:32:33.1294647Z ok 219 - V12 returning through an open breach to disarm hurts in both directions
+2026-12-10T14:32:33.1295132Z   ---
+2026-12-10T14:32:33.1306233Z   duration_ms: 1.50017
+2026-12-10T14:32:33.1306588Z   type: 'test'
+2026-12-10T14:32:33.1306841Z   ...
+2026-12-10T14:32:33.1307397Z # Subtest: V12 the disarming frame advances the same hazard clock and physical injury
+2026-12-10T14:32:33.1308223Z ok 220 - V12 the disarming frame advances the same hazard clock and physical injury
+2026-12-10T14:32:33.1308720Z   ---
+2026-12-10T14:32:33.1308981Z   duration_ms: 4.731211
+2026-12-10T14:32:33.1309266Z   type: 'test'
+2026-12-10T14:32:33.1309521Z   ...
+2026-12-10T14:32:33.5232578Z # Subtest: reactor escape uses real authored decks in reverse without gaps
+2026-12-10T14:32:33.5233397Z ok 221 - reactor escape uses real authored decks in reverse without gaps
+2026-12-10T14:32:33.5233876Z   ---
+2026-12-10T14:32:33.5234131Z   duration_ms: 2.576407
+2026-12-10T14:32:33.5234412Z   type: 'test'
+2026-12-10T14:32:33.5234659Z   ...
+2026-12-10T14:32:33.5235239Z # Subtest: unopened blast doors physically block the player; interact cuts them
+2026-12-10T14:32:33.5237027Z ok 222 - unopened blast doors physically block the player; interact cuts them
+2026-12-10T14:32:33.5237567Z   ---
+2026-12-10T14:32:33.5237829Z   duration_ms: 1.532498
+2026-12-10T14:32:33.5238118Z   type: 'test'
+2026-12-10T14:32:33.5238376Z   ...
+2026-12-10T14:32:33.5239313Z # Subtest: a fully played escape reaches the dock before the explosion
+2026-12-10T14:32:33.5240045Z ok 223 - a fully played escape reaches the dock before the explosion
+2026-12-10T14:32:33.5240490Z   ---
+2026-12-10T14:32:33.5240757Z   duration_ms: 1.141172
+2026-12-10T14:32:33.5241044Z   type: 'test'
+2026-12-10T14:32:33.5241290Z   ...
+2026-12-10T14:32:33.5241712Z # Subtest: a real countdown failure is not reported as victory
+2026-12-10T14:32:33.5242258Z ok 224 - a real countdown failure is not reported as victory
+2026-12-10T14:32:33.5242642Z   ---
+2026-12-10T14:32:33.5242889Z   duration_ms: 3.422983
+2026-12-10T14:32:33.5243174Z   type: 'test'
+2026-12-10T14:32:33.5243420Z   ...
+2026-12-10T14:32:33.5243952Z # Subtest: capturing, leaving and failing respect the existing V1 honour contract
+2026-12-10T14:32:33.5244872Z ok 225 - capturing, leaving and failing respect the existing V1 honour contract
+2026-12-10T14:32:33.5245442Z   ---
+2026-12-10T14:32:33.5245718Z   duration_ms: 0.717598
+2026-12-10T14:32:33.5246237Z   type: 'test'
+2026-12-10T14:32:33.5246502Z   ...
+2026-12-10T14:32:33.5247128Z # Subtest: injury before detonation is not falsely recorded as a confirmed explosion
+2026-12-10T14:32:33.5248011Z ok 226 - injury before detonation is not falsely recorded as a confirmed explosion
+2026-12-10T14:32:33.5248512Z   ---
+2026-12-10T14:32:33.5248760Z   duration_ms: 0.143541
+2026-12-10T14:32:33.5249038Z   type: 'test'
+2026-12-10T14:32:33.5249277Z   ...
+2026-12-10T14:32:33.5249902Z # Subtest: normal extraction and claiming require walking back but never invent an exploding reactor
+2026-12-10T14:32:33.5250850Z ok 227 - normal extraction and claiming require walking back but never invent an exploding reactor
+2026-12-10T14:32:33.5251408Z   ---
+2026-12-10T14:32:33.5251664Z   duration_ms: 0.944011
+2026-12-10T14:32:33.5251939Z   type: 'test'
+2026-12-10T14:32:33.5252180Z   ...
+2026-12-10T14:32:33.5252762Z # Subtest: real end-of-hunt health and energy are never magically restored on boarding return
+2026-12-10T14:32:33.5253678Z ok 228 - real end-of-hunt health and energy are never magically restored on boarding return
+2026-12-10T14:32:33.5257372Z   ---
+2026-12-10T14:32:33.5257632Z   duration_ms: 0.183791
+2026-12-10T14:32:33.5257933Z   type: 'test'
+2026-12-10T14:32:33.5258449Z   ...
+2026-12-10T14:32:33.5258996Z # Subtest: security sentry respects cloak and still damages an uncloaked hunter
+2026-12-10T14:32:33.5273324Z ok 229 - security sentry respects cloak and still damages an uncloaked hunter
+2026-12-10T14:32:33.5274631Z   ---
+2026-12-10T14:32:33.5275120Z   duration_ms: 0.334774
+2026-12-10T14:32:33.5275435Z   type: 'test'
+2026-12-10T14:32:33.5275682Z   ...
+2026-12-10T14:32:33.5276481Z # Subtest: a forged docked flag cannot skip the return route or mint a captured ship
+2026-12-10T14:32:33.5277248Z ok 230 - a forged docked flag cannot skip the return route or mint a captured ship
+2026-12-10T14:32:33.5277703Z   ---
+2026-12-10T14:32:33.5277926Z   duration_ms: 0.521138
+2026-12-10T14:32:33.5278186Z   type: 'test'
+2026-12-10T14:32:33.5278421Z   ...
+2026-12-10T14:32:33.5279007Z # Subtest: three sabotage methods use distinct clocks and hazards on the same original hull
+2026-12-10T14:32:33.5279877Z ok 231 - three sabotage methods use distinct clocks and hazards on the same original hull
+2026-12-10T14:32:33.5280410Z   ---
+2026-12-10T14:32:33.5280662Z   duration_ms: 0.280924
+2026-12-10T14:32:33.5280934Z   type: 'test'
+2026-12-10T14:32:33.5281171Z   ...
+2026-12-10T14:32:33.5281790Z # Subtest: only real surviving enemies generate physical return contacts on their original decks
+2026-12-10T14:32:33.5282684Z ok 232 - only real surviving enemies generate physical return contacts on their original decks
+2026-12-10T14:32:33.5283221Z   ---
+2026-12-10T14:32:33.5283467Z   duration_ms: 0.230229
+2026-12-10T14:32:33.5283751Z   type: 'test'
+2026-12-10T14:32:33.5283990Z   ...
+2026-12-10T14:32:33.5284672Z # Subtest: human survivors can be passed under cloak; Yautja survivors are not fooled by optical cloaking alone
+2026-12-10T14:32:33.5286095Z ok 233 - human survivors can be passed under cloak; Yautja survivors are not fooled by optical cloaking alone
+2026-12-10T14:32:33.5286737Z   ---
+2026-12-10T14:32:33.5286977Z   duration_ms: 0.23027
+2026-12-10T14:32:33.5287266Z   type: 'test'
+2026-12-10T14:32:33.5287525Z   ...
+2026-12-10T14:32:33.5288168Z # Subtest: a surviving enemy can be repelled during the retreat without extra trophies or invented kills
+2026-12-10T14:32:33.5289157Z ok 234 - a surviving enemy can be repelled during the retreat without extra trophies or invented kills
+2026-12-10T14:32:33.5289730Z   ---
+2026-12-10T14:32:33.5289975Z   duration_ms: 0.732799
+2026-12-10T14:32:33.5290267Z   type: 'test'
+2026-12-10T14:32:33.5290509Z   ...
+2026-12-10T14:32:33.5291078Z # Subtest: sabotage cannot start its countdown without actual arming at the authored machines
+2026-12-10T14:32:33.5291957Z ok 235 - sabotage cannot start its countdown without actual arming at the authored machines
+2026-12-10T14:32:33.5292483Z   ---
+2026-12-10T14:32:33.5292727Z   duration_ms: 2.373718
+2026-12-10T14:32:33.5293011Z   type: 'test'
+2026-12-10T14:32:33.5293270Z   ...
+2026-12-10T14:32:33.5293845Z # Subtest: normal extraction never arms a reactor even while interacting with ship machinery
+2026-12-10T14:32:33.5294707Z ok 236 - normal extraction never arms a reactor even while interacting with ship machinery
+2026-12-10T14:32:33.5295234Z   ---
+2026-12-10T14:32:33.5295469Z   duration_ms: 0.409012
+2026-12-10T14:32:33.5295747Z   type: 'test'
+2026-12-10T14:32:33.5316464Z   ...
+2026-12-10T14:32:33.5316860Z # Subtest: mid-hull abandonment returns from the real position and grants no capture
+2026-12-10T14:32:33.5317410Z ok 237 - mid-hull abandonment returns from the real position and grants no capture
+2026-12-10T14:32:33.5317743Z   ---
+2026-12-10T14:32:33.5317916Z   duration_ms: 0.416804
+2026-12-10T14:32:33.5318108Z   type: 'test'
+2026-12-10T14:32:33.5318269Z   ...
+2026-12-10T14:32:33.5318664Z # Subtest: withdrawal killed during the retreat is a real defeat and has no captured ship
+2026-12-10T14:32:33.5319195Z ok 238 - withdrawal killed during the retreat is a real defeat and has no captured ship
+2026-12-10T14:32:33.5319572Z   ---
+2026-12-10T14:32:33.5319796Z   duration_ms: 0.218492
+2026-12-10T14:32:33.5320054Z   type: 'test'
+2026-12-10T14:32:33.5320593Z   ...
+2026-12-10T14:32:33.5321172Z # Subtest: a physical live spawn never clears future hazards and rejects a mismatched hull width
+2026-12-10T14:32:33.5322042Z ok 239 - a physical live spawn never clears future hazards and rejects a mismatched hull width
+2026-12-10T14:32:33.5322561Z   ---
+2026-12-10T14:32:33.5322794Z   duration_ms: 0.171593
+2026-12-10T14:32:33.5323056Z   type: 'test'
+2026-12-10T14:32:33.5323279Z   ...
+2026-12-10T14:32:33.5323853Z # Subtest: reaching the original airlock is not boarding: hatch and pressure cycle require input
+2026-12-10T14:32:33.5324449Z ok 240 - reaching the original airlock is not boarding: hatch and pressure cycle require input
+2026-12-10T14:32:33.5324784Z   ---
+2026-12-10T14:32:33.5324948Z   duration_ms: 0.52942
+2026-12-10T14:32:33.5325133Z   type: 'test'
+2026-12-10T14:32:33.5325295Z   ...
+2026-12-10T14:32:33.5325907Z # Subtest: letting go during hatch cycle resets interlock and prevents a fake escape
+2026-12-10T14:32:33.5326668Z ok 241 - letting go during hatch cycle resets interlock and prevents a fake escape
+2026-12-10T14:32:33.5327142Z   ---
+2026-12-10T14:32:33.5327375Z   duration_ms: 0.143421
+2026-12-10T14:32:33.5327656Z   type: 'test'
+2026-12-10T14:32:33.5327883Z   ...
+2026-12-10T14:32:33.5328413Z # Subtest: reactor blast can catch player at the hatch during the last pressure seconds
+2026-12-10T14:32:33.5329195Z ok 242 - reactor blast can catch player at the hatch during the last pressure seconds
+2026-12-10T14:32:33.5329671Z   ---
+2026-12-10T14:32:33.5329906Z   duration_ms: 0.148058
+2026-12-10T14:32:33.5330186Z   type: 'test'
+2026-12-10T14:32:33.5330423Z   ...
+2026-12-10T14:32:33.5331121Z # Subtest: sabotage creates three differentiated compartment incidents, never fake leaks on an intact withdrawal
+2026-12-10T14:32:33.5332190Z ok 243 - sabotage creates three differentiated compartment incidents, never fake leaks on an intact withdrawal
+2026-12-10T14:32:33.5332786Z   ---
+2026-12-10T14:32:33.5333001Z   duration_ms: 0.184492
+2026-12-10T14:32:33.5333266Z   type: 'test'
+2026-12-10T14:32:33.5333441Z   ...
+2026-12-10T14:32:33.5333839Z # Subtest: dangerous compartment can be crossed without a hard lock, or isolated at a manual valve
+2026-12-10T14:32:33.5334401Z ok 244 - dangerous compartment can be crossed without a hard lock, or isolated at a manual valve
+2026-12-10T14:32:33.5334729Z   ---
+2026-12-10T14:32:33.5334885Z   duration_ms: 0.398317
+2026-12-10T14:32:33.5335070Z   type: 'test'
+2026-12-10T14:32:33.5335226Z   ...
+2026-12-10T14:32:33.5335551Z # Subtest: pressure damage and oxygen reserve only start after sabotage is truly armed
+2026-12-10T14:32:33.5336235Z ok 245 - pressure damage and oxygen reserve only start after sabotage is truly armed
+2026-12-10T14:32:33.5336543Z   ---
+2026-12-10T14:32:33.5336699Z   duration_ms: 0.290267
+2026-12-10T14:32:33.5336874Z   type: 'test'
+2026-12-10T14:32:33.5337041Z   ...
+2026-12-10T14:32:33.5337441Z # Subtest: an unarmed sabotage can be abandoned without restarting the actual escape or awarding damage
+2026-12-10T14:32:33.5338051Z ok 246 - an unarmed sabotage can be abandoned without restarting the actual escape or awarding damage
+2026-12-10T14:32:33.5338416Z   ---
+2026-12-10T14:32:33.5338579Z   duration_ms: 1.407134
+2026-12-10T14:32:33.5338759Z   type: 'test'
+2026-12-10T14:32:33.5338926Z   ...
+2026-12-10T14:32:33.5339336Z # Subtest: cancelled sabotage cannot be misreported as a fired reactor; armed reactor cannot be cancelled
+2026-12-10T14:32:33.5339938Z ok 247 - cancelled sabotage cannot be misreported as a fired reactor; armed reactor cannot be cancelled
+2026-12-10T14:32:33.5340303Z   ---
+2026-12-10T14:32:33.5340465Z   duration_ms: 0.175689
+2026-12-10T14:32:33.5340652Z   type: 'test'
+2026-12-10T14:32:33.5340818Z   ...
+2026-12-10T14:32:33.5341166Z # Subtest: V5.2 return uses real HuntCanvas floor hazards, not fabricated security gates
+2026-12-10T14:32:33.5341666Z ok 248 - V5.2 return uses real HuntCanvas floor hazards, not fabricated security gates
+2026-12-10T14:32:33.5341973Z   ---
+2026-12-10T14:32:33.5342139Z   duration_ms: 0.406028
+2026-12-10T14:32:33.5342470Z   type: 'test'
+2026-12-10T14:32:33.5342627Z   ...
+2026-12-10T14:32:33.5342946Z # Subtest: V5.2 original periodic hazard cycle remains aligned after departure
+2026-12-10T14:32:33.5343398Z ok 249 - V5.2 original periodic hazard cycle remains aligned after departure
+2026-12-10T14:32:33.5343690Z   ---
+2026-12-10T14:32:33.5343854Z   duration_ms: 0.171192
+2026-12-10T14:32:33.5344030Z   type: 'test'
+2026-12-10T14:32:33.5344187Z   ...
+2026-12-10T14:32:33.5344566Z # Subtest: armed reactor can be manually disarmed ONLY at its console with uninterrupted R/Y hold
+2026-12-10T14:32:33.5345115Z ok 250 - armed reactor can be manually disarmed ONLY at its console with uninterrupted R/Y hold
+2026-12-10T14:32:33.5345442Z   ---
+2026-12-10T14:32:33.5345597Z   duration_ms: 1.270602
+2026-12-10T14:32:33.5345925Z   type: 'test'
+2026-12-10T14:32:33.5346118Z   ...
+2026-12-10T14:32:33.5346476Z # Subtest: remote controls cannot disarm, and the original detonation countdown can still kill
+2026-12-10T14:32:33.5347021Z ok 251 - remote controls cannot disarm, and the original detonation countdown can still kill
+2026-12-10T14:32:33.5347346Z   ---
+2026-12-10T14:32:33.5347514Z   duration_ms: 0.508409
+2026-12-10T14:32:33.5347698Z   type: 'test'
+2026-12-10T14:32:33.5347847Z   ...
+2026-12-10T14:32:33.5348152Z # Subtest: safely undocking requires actual pilot thrust beyond the enemy hull
+2026-12-10T14:32:33.5348603Z ok 252 - safely undocking requires actual pilot thrust beyond the enemy hull
+2026-12-10T14:32:33.5348890Z   ---
+2026-12-10T14:32:33.5349042Z   duration_ms: 0.257239
+2026-12-10T14:32:33.5349215Z   type: 'test'
+2026-12-10T14:32:33.5349384Z   ...
+2026-12-10T14:32:33.5349770Z # Subtest: sabotage may detonate alongside an already sealed hunter ship before its safe escape burn
+2026-12-10T14:32:33.5350455Z ok 253 - sabotage may detonate alongside an already sealed hunter ship before its safe escape burn
+2026-12-10T14:32:33.5350813Z   ---
+2026-12-10T14:32:33.5350978Z   duration_ms: 0.120287
+2026-12-10T14:32:33.5351166Z   type: 'test'
+2026-12-10T14:32:33.5351336Z   ...
+2026-12-10T14:32:33.5351687Z # Subtest: damaged player hull from real space battle slows but never hard-locks safe escape
+2026-12-10T14:32:33.5352210Z ok 254 - damaged player hull from real space battle slows but never hard-locks safe escape
+2026-12-10T14:32:33.5352535Z   ---
+2026-12-10T14:32:33.5352689Z   duration_ms: 0.163171
+2026-12-10T14:32:33.5352870Z   type: 'test'
+2026-12-10T14:32:33.5353028Z   ...
+2026-12-10T14:32:33.5353470Z # Subtest: 300 complete sabotage escape paths remain solvable across hull damage, approach, method and layout seeds
+2026-12-10T14:32:33.5354136Z ok 255 - 300 complete sabotage escape paths remain solvable across hull damage, approach, method and layout seeds
+2026-12-10T14:32:33.5354506Z   ---
+2026-12-10T14:32:33.5354677Z   duration_ms: 149.565289
+2026-12-10T14:32:33.5354865Z   type: 'test'
+2026-12-10T14:32:33.5355019Z   ...
+2026-12-10T14:32:33.9266719Z # Subtest: recovery checkpoint is an actual running evacuation, not a victory receipt
+2026-12-10T14:32:33.9273178Z ok 256 - recovery checkpoint is an actual running evacuation, not a victory receipt
+2026-12-10T14:32:33.9273740Z   ---
+2026-12-10T14:32:33.9274203Z   duration_ms: 4.736199
+2026-12-10T14:32:33.9274495Z   type: 'test'
+2026-12-10T14:32:33.9274938Z   ...
+2026-12-10T14:32:33.9275726Z # Subtest: missing checkpoint is legacy-compatible; foreign owner and future version cannot load
+2026-12-10T14:32:33.9276981Z ok 257 - missing checkpoint is legacy-compatible; foreign owner and future version cannot load
+2026-12-10T14:32:33.9277727Z   ---
+2026-12-10T14:32:33.9278090Z   duration_ms: 0.343967
+2026-12-10T14:32:33.9278382Z   type: 'test'
+2026-12-10T14:32:33.9278629Z   ...
+2026-12-10T14:32:33.9279187Z # Subtest: the route owner's full live contact is projected onto the checkpoint identity
+2026-12-10T14:32:33.9280019Z ok 258 - the route owner's full live contact is projected onto the checkpoint identity
+2026-12-10T14:32:33.9280513Z   ---
+2026-12-10T14:32:33.9280767Z   duration_ms: 2.085994
+2026-12-10T14:32:33.9281509Z   type: 'test'
+2026-12-10T14:32:33.9281748Z   ...
+2026-12-10T14:32:33.9282391Z # Subtest: closed hatch without separation or invented docked flag is not a recoverable running victory
+2026-12-10T14:32:33.9283302Z ok 259 - closed hatch without separation or invented docked flag is not a recoverable running victory
+2026-12-10T14:32:33.9283845Z   ---
+2026-12-10T14:32:33.9284083Z   duration_ms: 0.55659
+2026-12-10T14:32:33.9284359Z   type: 'test'
+2026-12-10T14:32:33.9284607Z   ...
+2026-12-10T14:32:33.9285191Z # Subtest: real clock, valves, hostile statuses and door progress survive serialized checkpoint
+2026-12-10T14:32:33.9286268Z ok 260 - real clock, valves, hostile statuses and door progress survive serialized checkpoint
+2026-12-10T14:32:33.9286806Z   ---
+2026-12-10T14:32:33.9287059Z   duration_ms: 1.841283
+2026-12-10T14:32:33.9287354Z   type: 'test'
+2026-12-10T14:32:33.9287596Z   ...
+2026-12-10T14:32:33.9288120Z # Subtest: physical route topology cannot be shortened or shifted by a foreign save
+2026-12-10T14:32:33.9288874Z ok 261 - physical route topology cannot be shortened or shifted by a foreign save
+2026-12-10T14:32:33.9289381Z   ---
+2026-12-10T14:32:33.9289631Z   duration_ms: 0.511053
+2026-12-10T14:32:33.9289928Z   type: 'test'
+2026-12-10T14:32:33.9290168Z   ...
+2026-12-10T14:32:33.9290635Z # Subtest: cancelling sabotage saves a real normal extraction; a withdrawal stays unclaimed
+2026-12-10T14:32:33.9291179Z ok 262 - cancelling sabotage saves a real normal extraction; a withdrawal stays unclaimed
+2026-12-10T14:32:33.9291503Z   ---
+2026-12-10T14:32:33.9291666Z   duration_ms: 0.675135
+2026-12-10T14:32:33.9291845Z   type: 'test'
+2026-12-10T14:32:33.9292013Z   ...
+2026-12-10T14:32:33.9293611Z # Subtest: checkpoint cannot rewrite evidence of dead hostiles, invent a future timer or alter owner
+2026-12-10T14:32:33.9294635Z ok 263 - checkpoint cannot rewrite evidence of dead hostiles, invent a future timer or alter owner
+2026-12-10T14:32:33.9294996Z   ---
+2026-12-10T14:32:33.9295177Z   duration_ms: 0.371698
+2026-12-10T14:32:33.9295359Z   type: 'test'
+2026-12-10T14:32:33.9295531Z   ...
+2026-12-10T14:32:33.9296063Z # Subtest: V5 disarm checkpoint survives legacy V4 schema without forging an explosion
+2026-12-10T14:32:33.9296592Z ok 264 - V5 disarm checkpoint survives legacy V4 schema without forging an explosion
+2026-12-10T14:32:33.9296909Z   ---
+2026-12-10T14:32:33.9297067Z   duration_ms: 1.782236
+2026-12-10T14:32:33.9297246Z   type: 'test'
+2026-12-10T14:32:33.9297412Z   ...
+2026-12-10T14:32:33.9297815Z # Subtest: V5.2 sourced physical hazards survive checkpoint and reject mutated geometry or missing timer
+2026-12-10T14:32:33.9298406Z ok 265 - V5.2 sourced physical hazards survive checkpoint and reject mutated geometry or missing timer
+2026-12-10T14:32:33.9298756Z   ---
+2026-12-10T14:32:33.9298921Z   duration_ms: 0.964391
+2026-12-10T14:32:33.9299101Z   type: 'test'
+2026-12-10T14:32:33.9299262Z   ...
+2026-12-10T14:32:33.9299680Z # Subtest: V6 a physically observed crew survives V4 checkpoint and cannot be replaced by invented passengers
+2026-12-10T14:32:33.9300297Z ok 266 - V6 a physically observed crew survives V4 checkpoint and cannot be replaced by invented passengers
+2026-12-10T14:32:33.9300650Z   ---
+2026-12-10T14:32:33.9300812Z   duration_ms: 1.451209
+2026-12-10T14:32:33.9300990Z   type: 'test'
+2026-12-10T14:32:33.9301145Z   ...
+2026-12-10T14:32:35.5453628Z # Subtest: an ongoing escape survives the actual native SaveGame export/import pipeline
+2026-12-10T14:32:35.5475691Z ok 267 - an ongoing escape survives the actual native SaveGame export/import pipeline
+2026-12-10T14:32:35.5476619Z   ---
+2026-12-10T14:32:35.5477027Z   duration_ms: 1611.29882
+2026-12-10T14:32:35.5477338Z   type: 'test'
+2026-12-10T14:32:35.5477713Z   ...
+2026-12-10T14:32:35.5478282Z # Subtest: V12 captive checkpoint bodies obey their actual floor and lower world bound
+2026-12-10T14:32:35.5479322Z ok 268 - V12 captive checkpoint bodies obey their actual floor and lower world bound
+2026-12-10T14:32:35.5479813Z   ---
+2026-12-10T14:32:35.5480546Z   duration_ms: 1.266086
+2026-12-10T14:32:35.5480741Z   type: 'test'
+2026-12-10T14:32:35.5480946Z   ...
+2026-12-10T14:32:35.5481404Z # Subtest: V12 captive status and health remain consistent without inventing a death or resurrection
+2026-12-10T14:32:35.5482086Z ok 269 - V12 captive status and health remain consistent without inventing a death or resurrection
+2026-12-10T14:32:35.5482455Z   ---
+2026-12-10T14:32:35.5482690Z   duration_ms: 0.70599
+2026-12-10T14:32:35.5482874Z   type: 'test'
+2026-12-10T14:32:35.5483040Z   ...
+2026-12-10T14:32:35.5483481Z # Subtest: V12 one carrying slot is shared across crew and captives, including legacy crew saves
+2026-12-10T14:32:35.5484026Z ok 270 - V12 one carrying slot is shared across crew and captives, including legacy crew saves
+2026-12-10T14:32:35.5484450Z   ---
+2026-12-10T14:32:35.5484614Z   duration_ms: 2.838332
+2026-12-10T14:32:35.5484802Z   type: 'test'
+2026-12-10T14:32:35.5485035Z   ...
+2026-12-10T14:32:35.5485456Z # Subtest: V12 carried passengers preserve the actual attachment, not merely a broad proximity radius
+2026-12-10T14:32:35.5486242Z ok 271 - V12 carried passengers preserve the actual attachment, not merely a broad proximity radius
+2026-12-10T14:32:35.5486653Z   ---
+2026-12-10T14:32:35.5486868Z   duration_ms: 0.732189
+2026-12-10T14:32:35.5487054Z   type: 'test'
+2026-12-10T14:32:35.5487220Z   ...
+2026-12-10T14:32:35.5487728Z # Subtest: V12 autosave movement uses elapsed simulation time, preserving historical sprint and delayed writes
+2026-12-10T14:32:35.5488443Z ok 272 - V12 autosave movement uses elapsed simulation time, preserving historical sprint and delayed writes
+2026-12-10T14:32:35.5488818Z   ---
+2026-12-10T14:32:35.5489004Z   duration_ms: 2.188485
+2026-12-10T14:32:35.5489232Z   type: 'test'
+2026-12-10T14:32:35.5489391Z   ...
+2026-12-10T14:32:35.5489985Z # Subtest: V12 genuine fast falls and legacy clocks do not lose an otherwise valid checkpoint
+2026-12-10T14:32:35.5490519Z ok 273 - V12 genuine fast falls and legacy clocks do not lose an otherwise valid checkpoint
+2026-12-10T14:32:35.5490926Z   ---
+2026-12-10T14:32:35.5491091Z   duration_ms: 1.517225
+2026-12-10T14:32:35.5491274Z   type: 'test'
+2026-12-10T14:32:35.5491509Z   ...
+2026-12-10T14:32:35.5491909Z # Subtest: V12 import repairs the old producer's mixed carry without moving, healing or losing an actor
+2026-12-10T14:32:35.5492563Z ok 274 - V12 import repairs the old producer's mixed carry without moving, healing or losing an actor
+2026-12-10T14:32:35.5492915Z   ---
+2026-12-10T14:32:35.5493158Z   duration_ms: 1.181311
+2026-12-10T14:32:35.5493355Z   type: 'test'
+2026-12-10T14:32:35.5493522Z   ...
+2026-12-10T14:32:35.9615929Z # Subtest: V12 a campaign with the old mixed-carry checkpoint survives native normalize and import
+2026-12-10T14:32:35.9616946Z ok 275 - V12 a campaign with the old mixed-carry checkpoint survives native normalize and import
+2026-12-10T14:32:35.9617321Z   ---
+2026-12-10T14:32:35.9617499Z   duration_ms: 416.790793
+2026-12-10T14:32:35.9617704Z   type: 'test'
+2026-12-10T14:32:35.9617884Z   ...
+2026-12-10T14:32:36.3627813Z # Subtest: V7 reuses exactly the original platforms and ladder in the reversed hull
+2026-12-10T14:32:36.3629040Z ok 276 - V7 reuses exactly the original platforms and ladder in the reversed hull
+2026-12-10T14:32:36.3629571Z   ---
+2026-12-10T14:32:36.3629829Z   duration_ms: 1.306626
+2026-12-10T14:32:36.3630102Z   type: 'test'
+2026-12-10T14:32:36.3630361Z   ...
+2026-12-10T14:32:36.3630938Z # Subtest: V7 the real swept 2D collider blocks solid bulkhead but permits a deliberate jump
+2026-12-10T14:32:36.3631799Z ok 277 - V7 the real swept 2D collider blocks solid bulkhead but permits a deliberate jump
+2026-12-10T14:32:36.3632328Z   ---
+2026-12-10T14:32:36.3632575Z   duration_ms: 1.174951
+2026-12-10T14:32:36.3632858Z   type: 'test'
+2026-12-10T14:32:36.3633106Z   ...
+2026-12-10T14:32:36.3633685Z # Subtest: V7 original ladder produces vertical movement without a fictional teleport
+2026-12-10T14:32:36.3634483Z ok 278 - V7 original ladder produces vertical movement without a fictional teleport
+2026-12-10T14:32:36.3635616Z   ---
+2026-12-10T14:32:36.3636024Z   duration_ms: 0.457344
+2026-12-10T14:32:36.3636318Z   type: 'test'
+2026-12-10T14:32:36.3636559Z   ...
+2026-12-10T14:32:36.3637141Z # Subtest: V7 height-aware hazards damage floor traversal, not a hunter on an upper catwalk
+2026-12-10T14:32:36.3638014Z ok 279 - V7 height-aware hazards damage floor traversal, not a hunter on an upper catwalk
+2026-12-10T14:32:36.3638539Z   ---
+2026-12-10T14:32:36.3638785Z   duration_ms: 0.440469
+2026-12-10T14:32:36.3639063Z   type: 'test'
+2026-12-10T14:32:36.3639303Z   ...
+2026-12-10T14:32:36.3639904Z # Subtest: V7 an actual foot or shoulder overlap is harmful even when the body centre is outside
+2026-12-10T14:32:36.3640833Z ok 280 - V7 an actual foot or shoulder overlap is harmful even when the body centre is outside
+2026-12-10T14:32:36.3641285Z   ---
+2026-12-10T14:32:36.3641538Z   duration_ms: 0.221076
+2026-12-10T14:32:36.3641843Z   type: 'test'
+2026-12-10T14:32:36.3642096Z   ...
+2026-12-10T14:32:36.3642450Z # Subtest: V7 a diagonal near miss is not an invented hazard hit
+2026-12-10T14:32:36.3643004Z ok 281 - V7 a diagonal near miss is not an invented hazard hit
+2026-12-10T14:32:36.3643391Z   ---
+2026-12-10T14:32:36.3643646Z   duration_ms: 0.13564
+2026-12-10T14:32:36.3643923Z   type: 'test'
+2026-12-10T14:32:36.3644165Z   ...
+2026-12-10T14:32:36.3644755Z # Subtest: V7 crossing a narrow hazard accounts for exposure time independently of frame subdivision
+2026-12-10T14:32:36.3645625Z ok 282 - V7 crossing a narrow hazard accounts for exposure time independently of frame subdivision
+2026-12-10T14:32:36.3646324Z   ---
+2026-12-10T14:32:36.3646575Z   duration_ms: 0.284529
+2026-12-10T14:32:36.3646864Z   type: 'test'
+2026-12-10T14:32:36.3647105Z   ...
+2026-12-10T14:32:36.3647859Z # Subtest: V7 cyclic damage integrates switch-off and wraparound within a frame
+2026-12-10T14:32:36.3648660Z ok 283 - V7 cyclic damage integrates switch-off and wraparound within a frame
+2026-12-10T14:32:36.3649146Z   ---
+2026-12-10T14:32:36.3649392Z   duration_ms: 0.155579
+2026-12-10T14:32:36.3649695Z   type: 'test'
+2026-12-10T14:32:36.3649945Z   ...
+2026-12-10T14:32:36.3650527Z # Subtest: V13 native trace preserves the old solve and records wall, floor and stationary time
+2026-12-10T14:32:36.3651393Z ok 284 - V13 native trace preserves the old solve and records wall, floor and stationary time
+2026-12-10T14:32:36.3651925Z   ---
+2026-12-10T14:32:36.3652172Z   duration_ms: 1.566809
+2026-12-10T14:32:36.3652455Z   type: 'test'
+2026-12-10T14:32:36.3652712Z   ...
+2026-12-10T14:32:36.3653226Z # Subtest: V13 wall sliding follows the real path instead of the endpoint diagonal
+2026-12-10T14:32:36.3653985Z ok 285 - V13 wall sliding follows the real path instead of the endpoint diagonal
+2026-12-10T14:32:36.3654495Z   ---
+2026-12-10T14:32:36.3654747Z   duration_ms: 0.559404
+2026-12-10T14:32:36.3655030Z   type: 'test'
+2026-12-10T14:32:36.3655277Z   ...
+2026-12-10T14:32:36.3655969Z # Subtest: V13 the actual return lifecycle applies traced slide damage to the hunter
+2026-12-10T14:32:36.3656773Z ok 286 - V13 the actual return lifecycle applies traced slide damage to the hunter
+2026-12-10T14:32:36.3657266Z   ---
+2026-12-10T14:32:36.3657503Z   duration_ms: 1.458149
+2026-12-10T14:32:36.3657780Z   type: 'test'
+2026-12-10T14:32:36.3658027Z   ...
+2026-12-10T14:32:36.3658632Z # Subtest: V13 stopped time in a hazard still counts, including a cycle active only after landing
+2026-12-10T14:32:36.3659525Z ok 287 - V13 stopped time in a hazard still counts, including a cycle active only after landing
+2026-12-10T14:32:36.3660051Z   ---
+2026-12-10T14:32:36.3660307Z   duration_ms: 0.200626
+2026-12-10T14:32:36.3660572Z   type: 'test'
+2026-12-10T14:32:36.3660804Z   ...
+2026-12-10T14:32:36.3661369Z # Subtest: V13 subdividing the same native collision trajectory preserves cyclic exposure
+2026-12-10T14:32:36.3662208Z ok 288 - V13 subdividing the same native collision trajectory preserves cyclic exposure
+2026-12-10T14:32:36.3662727Z   ---
+2026-12-10T14:32:36.3663199Z   duration_ms: 0.69962
+2026-12-10T14:32:36.3663484Z   type: 'test'
+2026-12-10T14:32:36.3663721Z   ...
+2026-12-10T14:32:36.3664358Z # Subtest: V13 a follower's final ladder sub-step preserves elapsed time and is not saved with its body
+2026-12-10T14:32:36.3665323Z ok 289 - V13 a follower's final ladder sub-step preserves elapsed time and is not saved with its body
+2026-12-10T14:32:36.3666011Z   ---
+2026-12-10T14:32:36.3666245Z   duration_ms: 1.571055
+2026-12-10T14:32:36.3666515Z   type: 'test'
+2026-12-10T14:32:36.3666693Z   ...
+2026-12-10T14:32:36.3667067Z # Subtest: V13 followers do not receive damage from paths cut off by a live guard or sealed gate
+2026-12-10T14:32:36.3667613Z ok 290 - V13 followers do not receive damage from paths cut off by a live guard or sealed gate
+2026-12-10T14:32:36.3667955Z   ---
+2026-12-10T14:32:36.3668133Z   duration_ms: 0.809542
+2026-12-10T14:32:36.3668321Z   type: 'test'
+2026-12-10T14:32:36.3668480Z   ...
+2026-12-10T14:32:36.3668847Z # Subtest: V7 real return state and V4 checkpoint preserve body, altitude, collision and geometry
+2026-12-10T14:32:36.3669399Z ok 291 - V7 real return state and V4 checkpoint preserve body, altitude, collision and geometry
+2026-12-10T14:32:36.3669734Z   ---
+2026-12-10T14:32:36.3669885Z   duration_ms: 2.673319
+2026-12-10T14:32:36.3670071Z   type: 'test'
+2026-12-10T14:32:36.3670230Z   ...
+2026-12-10T14:32:36.3670652Z # Subtest: V9 a real survivor on an upper catwalk is physically evaded, not a phantom ground-level roadblock
+2026-12-10T14:32:36.3671252Z ok 292 - V9 a real survivor on an upper catwalk is physically evaded, not a phantom ground-level roadblock
+2026-12-10T14:32:36.3671596Z   ---
+2026-12-10T14:32:36.3671752Z   duration_ms: 0.584291
+2026-12-10T14:32:36.3671933Z   type: 'test'
+2026-12-10T14:32:36.3672087Z   ...
+2026-12-10T14:32:36.3672626Z # Subtest: V9 a lower-corridor wall prevents claiming an upper-deck evade before actually crossing X
+2026-12-10T14:32:36.3673228Z ok 293 - V9 a lower-corridor wall prevents claiming an upper-deck evade before actually crossing X
+2026-12-10T14:32:36.3673587Z   ---
+2026-12-10T14:32:36.3673742Z   duration_ms: 0.400811
+2026-12-10T14:32:36.3673927Z   type: 'test'
+2026-12-10T14:32:36.3674101Z   ...
+2026-12-10T14:32:36.3674465Z # Subtest: V9 a saved survivor cannot be moved to a different floor to bypass a confrontation
+2026-12-10T14:32:36.3674999Z ok 294 - V9 a saved survivor cannot be moved to a different floor to bypass a confrontation
+2026-12-10T14:32:36.3675328Z   ---
+2026-12-10T14:32:36.3675487Z   duration_ms: 0.894108
+2026-12-10T14:32:36.3675662Z   type: 'test'
+2026-12-10T14:32:36.3675995Z   ...
+2026-12-10T14:32:36.3676344Z # Subtest: V7 a high platform cannot close the physical floor-level docking airlock
+2026-12-10T14:32:36.3676820Z ok 295 - V7 a high platform cannot close the physical floor-level docking airlock
+2026-12-10T14:32:36.3677139Z   ---
+2026-12-10T14:32:36.3677301Z   duration_ms: 0.619052
+2026-12-10T14:32:36.3677478Z   type: 'test'
+2026-12-10T14:32:36.3677644Z   ...
+2026-12-10T14:32:36.7786578Z # Subtest: the tuning file is valid and rejects broken copies
+2026-12-10T14:32:36.7787686Z ok 296 - the tuning file is valid and rejects broken copies
+2026-12-10T14:32:36.7788299Z   ---
+2026-12-10T14:32:36.7788723Z   duration_ms: 3.090364
+2026-12-10T14:32:36.7789184Z   type: 'test'
+2026-12-10T14:32:36.7789575Z   ...
+2026-12-10T14:32:36.7790370Z # Subtest: at least three classes exist and every space-battle enemy class is known without fallback
+2026-12-10T14:32:36.7791578Z ok 297 - at least three classes exist and every space-battle enemy class is known without fallback
+2026-12-10T14:32:36.7792336Z   ---
+2026-12-10T14:32:36.7792742Z   duration_ms: 0.312651
+2026-12-10T14:32:36.7793203Z   type: 'test'
+2026-12-10T14:32:36.7793601Z   ...
+2026-12-10T14:32:36.7794246Z # Subtest: an unknown or malformed class id falls back to the default class
+2026-12-10T14:32:36.7795175Z ok 298 - an unknown or malformed class id falls back to the default class
+2026-12-10T14:32:36.7795991Z   ---
+2026-12-10T14:32:36.7796408Z   duration_ms: 3.618271
+2026-12-10T14:32:36.7797397Z   type: 'test'
+2026-12-10T14:32:36.7797787Z   ...
+2026-12-10T14:32:36.7798478Z # Subtest: every direction, class and seed yields a level the hunt runtime accepts
+2026-12-10T14:32:36.7799448Z ok 299 - every direction, class and seed yields a level the hunt runtime accepts
+2026-12-10T14:32:36.7800092Z   ---
+2026-12-10T14:32:36.7800502Z   duration_ms: 32.994206
+2026-12-10T14:32:36.7800933Z   type: 'test'
+2026-12-10T14:32:36.7801316Z   ...
+2026-12-10T14:32:36.7801826Z # Subtest: levels respect the authored hull rules
+2026-12-10T14:32:36.7802472Z ok 300 - levels respect the authored hull rules
+2026-12-10T14:32:36.7802997Z   ---
+2026-12-10T14:32:36.7803397Z   duration_ms: 17.663466
+2026-12-10T14:32:36.7803822Z   type: 'test'
+2026-12-10T14:32:36.7804212Z   ...
+2026-12-10T14:32:36.7804880Z # Subtest: the same request is deterministic and returns the same level identity
+2026-12-10T14:32:36.7805750Z ok 301 - the same request is deterministic and returns the same level identity
+2026-12-10T14:32:36.7806529Z   ---
+2026-12-10T14:32:36.7806772Z   duration_ms: 8.72822
+2026-12-10T14:32:36.7807053Z   type: 'test'
+2026-12-10T14:32:36.7807289Z   ...
+2026-12-10T14:32:36.7807658Z # Subtest: different seeds give visibly different hulls
+2026-12-10T14:32:36.7808197Z ok 302 - different seeds give visibly different hulls
+2026-12-10T14:32:36.7808502Z   ---
+2026-12-10T14:32:36.7808662Z   duration_ms: 51.647837
+2026-12-10T14:32:36.7808842Z   type: 'test'
+2026-12-10T14:32:36.7809006Z   ...
+2026-12-10T14:32:36.7809394Z # Subtest: the host mission keeps its identity and only fields existing enemy definitions
+2026-12-10T14:32:36.7810191Z ok 303 - the host mission keeps its identity and only fields existing enemy definitions
+2026-12-10T14:32:36.7810618Z   ---
+2026-12-10T14:32:36.7810781Z   duration_ms: 16.64827
+2026-12-10T14:32:36.7811190Z   type: 'test'
+2026-12-10T14:32:36.7811356Z   ...
+2026-12-10T14:32:36.7811647Z # Subtest: the text names the ship and the right leader for each direction
+2026-12-10T14:32:36.7812136Z ok 304 - the text names the ship and the right leader for each direction
+2026-12-10T14:32:36.7812570Z   ---
+2026-12-10T14:32:36.7812800Z   duration_ms: 1.183154
+2026-12-10T14:32:36.7813065Z   type: 'test'
+2026-12-10T14:32:36.7813297Z   ...
+2026-12-10T14:32:36.7813694Z # Subtest: attack outcomes map success, withdrawal and death
+2026-12-10T14:32:36.7814247Z ok 305 - attack outcomes map success, withdrawal and death
+2026-12-10T14:32:36.7814495Z   ---
+2026-12-10T14:32:36.7814658Z   duration_ms: 0.750706
+2026-12-10T14:32:36.7814836Z   type: 'test'
+2026-12-10T14:32:36.7815082Z   ...
+2026-12-10T14:32:36.7815509Z # Subtest: defence outcomes are repelled or lost, never withdrawn
+2026-12-10T14:32:36.7816168Z ok 306 - defence outcomes are repelled or lost, never withdrawn
+2026-12-10T14:32:36.7816572Z   ---
+2026-12-10T14:32:36.7816810Z   duration_ms: 0.210881
+2026-12-10T14:32:36.7817067Z   type: 'test'
+2026-12-10T14:32:36.7817297Z   ...
+2026-12-10T14:32:36.7817643Z # Subtest: dishonour counts each distinct violation once and ignores other honour events
+2026-12-10T14:32:36.7818165Z ok 307 - dishonour counts each distinct violation once and ignores other honour events
+2026-12-10T14:32:36.7818533Z   ---
+2026-12-10T14:32:36.7818758Z   duration_ms: 0.133307
+2026-12-10T14:32:36.7819017Z   type: 'test'
+2026-12-10T14:32:36.7819249Z   ...
+2026-12-10T14:32:36.7819674Z # Subtest: the space-battle adapter builds the ship props for both boarding results
+2026-12-10T14:32:36.7820160Z ok 308 - the space-battle adapter builds the ship props for both boarding results
+2026-12-10T14:32:36.7820457Z   ---
+2026-12-10T14:32:36.7820642Z   duration_ms: 0.197811
+2026-12-10T14:32:36.7820908Z   type: 'test'
+2026-12-10T14:32:36.7821131Z   ...
+2026-12-10T14:32:36.7821510Z # Subtest: boarding outcomes map onto the encounter outcome
+2026-12-10T14:32:36.7822032Z ok 309 - boarding outcomes map onto the encounter outcome
+2026-12-10T14:32:36.7822413Z   ---
+2026-12-10T14:32:36.7822627Z   duration_ms: 0.102481
+2026-12-10T14:32:36.7822801Z   type: 'test'
+2026-12-10T14:32:36.7823104Z   ...
+2026-12-10T14:32:36.7823465Z # Subtest: V2 stealth entry changes the live hunt's initial roster without altering legacy assaults
+2026-12-10T14:32:36.7824007Z ok 310 - V2 stealth entry changes the live hunt's initial roster without altering legacy assaults
+2026-12-10T14:32:36.7824337Z   ---
+2026-12-10T14:32:36.7824485Z   duration_ms: 0.45486
+2026-12-10T14:32:36.7824660Z   type: 'test'
+2026-12-10T14:32:36.7824807Z   ...
+2026-12-10T14:32:36.7825164Z # Subtest: real boarding alerts and airlock vitals are carried without changing legacy outcomes
+2026-12-10T14:32:36.7825701Z ok 311 - real boarding alerts and airlock vitals are carried without changing legacy outcomes
+2026-12-10T14:32:36.7826199Z   ---
+2026-12-10T14:32:36.7826356Z   duration_ms: 0.202989
+2026-12-10T14:32:36.7826535Z   type: 'test'
+2026-12-10T14:32:36.7826690Z   ...
+2026-12-10T14:32:36.7827044Z # Subtest: each authored ship class has a traversable normal return to its actual first airlock
+2026-12-10T14:32:36.7827589Z ok 312 - each authored ship class has a traversable normal return to its actual first airlock
+2026-12-10T14:32:36.7827910Z   ---
+2026-12-10T14:32:36.7828069Z   duration_ms: 44.826897
+2026-12-10T14:32:36.7828250Z   type: 'test'
+2026-12-10T14:32:36.7828404Z   ...
+2026-12-10T14:32:36.7828743Z # Subtest: stealth does not create artificial patrol damage before an actual raised alarm
+2026-12-10T14:32:36.7838796Z ok 313 - stealth does not create artificial patrol damage before an actual raised alarm
+2026-12-10T14:32:36.7839296Z   ---
+2026-12-10T14:32:36.7839526Z   duration_ms: 0.370775
+2026-12-10T14:32:36.7839718Z   type: 'test'
+2026-12-10T14:32:36.7839891Z   ...
+2026-12-10T14:32:36.7841389Z # Subtest: real end-of-hunt survivors pass through without resurrecting invalid or defeated enemies
+2026-12-10T14:32:36.7842539Z ok 314 - real end-of-hunt survivors pass through without resurrecting invalid or defeated enemies
+2026-12-10T14:32:36.7843002Z   ---
+2026-12-10T14:32:36.7843172Z   duration_ms: 0.236417
+2026-12-10T14:32:36.7843357Z   type: 'test'
+2026-12-10T14:32:36.7843515Z   ...
+2026-12-10T14:32:36.7843895Z # Subtest: real early-abort coordinates are preserved; unknown coordinates never spoof a location
+2026-12-10T14:32:36.7844462Z ok 315 - real early-abort coordinates are preserved; unknown coordinates never spoof a location
+2026-12-10T14:32:36.7844798Z   ---
+2026-12-10T14:32:36.7844960Z   duration_ms: 0.121047
+2026-12-10T14:32:36.7845155Z   type: 'test'
+2026-12-10T14:32:36.7845311Z   ...
+2026-12-10T14:32:36.7845662Z # Subtest: piloted boarding carries real player hull condition, not a fictional enemy hull
+2026-12-10T14:32:36.7846355Z ok 316 - piloted boarding carries real player hull condition, not a fictional enemy hull
+2026-12-10T14:32:36.7846681Z   ---
+2026-12-10T14:32:36.7846837Z   duration_ms: 0.097633
+2026-12-10T14:32:36.7847022Z   type: 'test'
+2026-12-10T14:32:36.7847177Z   ...
+2026-12-10T14:32:37.0942002Z # Subtest: the tuning file is valid and rejects broken copies
+2026-12-10T14:32:37.0942540Z ok 317 - the tuning file is valid and rejects broken copies
+2026-12-10T14:32:37.0942869Z   ---
+2026-12-10T14:32:37.0943130Z   duration_ms: 2.284126
+2026-12-10T14:32:37.0943418Z   type: 'test'
+2026-12-10T14:32:37.0943663Z   ...
+2026-12-10T14:32:37.0944802Z # Subtest: every contact names a real boarding class and every route type can meet both stances or none by design
+2026-12-10T14:32:37.0946028Z ok 318 - every contact names a real boarding class and every route type can meet both stances or none by design
+2026-12-10T14:32:37.0947418Z   ---
+2026-12-10T14:32:37.0959566Z   duration_ms: 0.198292
+2026-12-10T14:32:37.0959891Z   type: 'test'
+2026-12-10T14:32:37.0960155Z   ...
+2026-12-10T14:32:37.0960727Z # Subtest: the draw is deterministic, stays inside the route and follows the tuned chance
+2026-12-10T14:32:37.0961616Z ok 319 - the draw is deterministic, stays inside the route and follows the tuned chance
+2026-12-10T14:32:37.0962137Z   ---
+2026-12-10T14:32:37.0962397Z   duration_ms: 33.660819
+2026-12-10T14:32:37.0963332Z   type: 'test'
+2026-12-10T14:32:37.0963587Z   ...
+2026-12-10T14:32:37.0964152Z # Subtest: the contact is pending only on its leg, after the incident, with a free ship
+2026-12-10T14:32:37.0964968Z ok 320 - the contact is pending only on its leg, after the incident, with a free ship
+2026-12-10T14:32:37.0965466Z   ---
+2026-12-10T14:32:37.0965729Z   duration_ms: 4.052946
+2026-12-10T14:32:37.0966378Z   type: 'test'
+2026-12-10T14:32:37.0966621Z   ...
+2026-12-10T14:32:37.0967087Z # Subtest: a hostile contact locks the route; a passing one never does
+2026-12-10T14:32:37.0967741Z ok 321 - a hostile contact locks the route; a passing one never does
+2026-12-10T14:32:37.0968172Z   ---
+2026-12-10T14:32:37.0968426Z   duration_ms: 0.920022
+2026-12-10T14:32:37.0968707Z   type: 'test'
+2026-12-10T14:32:37.0968952Z   ...
+2026-12-10T14:32:37.0969405Z # Subtest: letting a ship pass advances one leg and changes no mark
+2026-12-10T14:32:37.0970124Z ok 322 - letting a ship pass advances one leg and changes no mark
+2026-12-10T14:32:37.0970552Z   ---
+2026-12-10T14:32:37.0970803Z   duration_ms: 0.712607
+2026-12-10T14:32:37.0971090Z   type: 'test'
+2026-12-10T14:32:37.0971331Z   ...
+2026-12-10T14:32:37.0971867Z # Subtest: an attack boarding settles marks by outcome and always resumes the route
+2026-12-10T14:32:37.0972654Z ok 323 - an attack boarding settles marks by outcome and always resumes the route
+2026-12-10T14:32:37.0973133Z   ---
+2026-12-10T14:32:37.0973377Z   duration_ms: 1.049072
+2026-12-10T14:32:37.0973664Z   type: 'test'
+2026-12-10T14:32:37.0973904Z   ...
+2026-12-10T14:32:37.0974531Z # Subtest: a defence boarding rewards a held ship, costs a plundered one, and frees the route either way
+2026-12-10T14:32:37.0975483Z ok 324 - a defence boarding rewards a held ship, costs a plundered one, and frees the route either way
+2026-12-10T14:32:37.0976202Z   ---
+2026-12-10T14:32:37.0976734Z   duration_ms: 0.618379
+2026-12-10T14:32:37.0977036Z   type: 'test'
+2026-12-10T14:32:37.0977292Z   ...
+2026-12-10T14:32:37.0977830Z # Subtest: resolved routes stay inside the V159 save contract and the trip still arrives
+2026-12-10T14:32:37.0978637Z ok 325 - resolved routes stay inside the V159 save contract and the trip still arrives
+2026-12-10T14:32:37.0979144Z   ---
+2026-12-10T14:32:37.0979388Z   duration_ms: 0.836389
+2026-12-10T14:32:37.0979664Z   type: 'test'
+2026-12-10T14:32:37.0979915Z   ...
+2026-12-10T14:32:37.0980471Z # Subtest: the launch props build a mountable boarding of the right kind for every contact
+2026-12-10T14:32:37.0981317Z ok 326 - the launch props build a mountable boarding of the right kind for every contact
+2026-12-10T14:32:37.0981839Z   ---
+2026-12-10T14:32:37.0982078Z   duration_ms: 53.06865
+2026-12-10T14:32:37.0982348Z   type: 'test'
+2026-12-10T14:32:37.0982517Z   ...
+2026-12-10T14:32:37.0982824Z # Subtest: the system holds no hidden randomness, clock or franchise name
+2026-12-10T14:32:37.0983247Z ok 327 - the system holds no hidden randomness, clock or franchise name
+2026-12-10T14:32:37.0983519Z   ---
+2026-12-10T14:32:37.0983692Z   duration_ms: 0.566302
+2026-12-10T14:32:37.0983872Z   type: 'test'
+2026-12-10T14:32:37.0984032Z   ...
+2026-12-10T14:32:37.0984468Z # Subtest: V9 sabotage evacuation is saved in the V159 route journal, never rewarded as capturing a destroyed hull
+2026-12-10T14:32:37.0985116Z ok 328 - V9 sabotage evacuation is saved in the V159 route journal, never rewarded as capturing a destroyed hull
+2026-12-10T14:32:37.0985484Z   ---
+2026-12-10T14:32:37.0985647Z   duration_ms: 0.731805
+2026-12-10T14:32:37.0986033Z   type: 'test'
+2026-12-10T14:32:37.0986258Z   ...
+2026-12-10T14:32:37.0986822Z # Subtest: V9 intact and failed escape create distinct valid closures and accurate route stakes
+2026-12-10T14:32:37.0987632Z ok 329 - V9 intact and failed escape create distinct valid closures and accurate route stakes
+2026-12-10T14:32:37.0988150Z   ---
+2026-12-10T14:32:37.0988407Z   duration_ms: 0.425175
+2026-12-10T14:32:37.0988619Z   type: 'test'
+2026-12-10T14:32:37.0988780Z   ...
+2026-12-10T14:32:37.0989132Z # Subtest: route settlement refuses forged V9 fate, invalid counters and defence sabotage
+2026-12-10T14:32:37.0989867Z ok 330 - route settlement refuses forged V9 fate, invalid counters and defence sabotage
+2026-12-10T14:32:37.0990198Z   ---
+2026-12-10T14:32:37.0990359Z   duration_ms: 0.485884
+2026-12-10T14:32:37.0990544Z   type: 'test'
+2026-12-10T14:32:37.0990701Z   ...
+2026-12-10T14:32:37.0991113Z # Subtest: V159 refuses forged saved boarding closure entries while remaining compatible with legacy saves
+2026-12-10T14:32:37.0991732Z ok 331 - V159 refuses forged saved boarding closure entries while remaining compatible with legacy saves
+2026-12-10T14:32:37.0992083Z   ---
+2026-12-10T14:32:37.0992233Z   duration_ms: 0.382121
+2026-12-10T14:32:37.0992413Z   type: 'test'
+2026-12-10T14:32:37.0992571Z   ...
+2026-12-10T14:32:37.0992986Z # Subtest: V10 return-to-own-ship fate is archived as an intact hull after a real non-destructive withdrawal
+2026-12-10T14:32:37.0993810Z ok 332 - V10 return-to-own-ship fate is archived as an intact hull after a real non-destructive withdrawal
+2026-12-10T14:32:37.0994374Z   ---
+2026-12-10T14:32:37.0994615Z   duration_ms: 0.613812
+2026-12-10T14:32:37.0994887Z   type: 'test'
+2026-12-10T14:32:37.0995146Z   ...
+2026-12-10T14:32:37.0995702Z # Subtest: V10 failed non-destructive return is a real lost encounter, never an explosion nor capture bounty
+2026-12-10T14:32:37.0996552Z ok 333 - V10 failed non-destructive return is a real lost encounter, never an explosion nor capture bounty
+2026-12-10T14:32:37.0996911Z   ---
+2026-12-10T14:32:37.0997067Z   duration_ms: 0.502518
+2026-12-10T14:32:37.0997245Z   type: 'test'
+2026-12-10T14:32:37.0997408Z   ...
+2026-12-10T14:32:37.0997813Z # Subtest: V2 departure outcomes are distinct from capturing the hull and persist through route settlement
+2026-12-10T14:32:37.0998586Z ok 334 - V2 departure outcomes are distinct from capturing the hull and persist through route settlement
+2026-12-10T14:32:37.0998959Z   ---
+2026-12-10T14:32:37.0999123Z   duration_ms: 0.541917
+2026-12-10T14:32:37.0999314Z   type: 'test'
+2026-12-10T14:32:37.0999472Z   ...
+2026-12-10T14:32:37.0999859Z # Subtest: a genuine withdrawn boarding advances only one travel leg with zero capture marks
+2026-12-10T14:32:37.1000404Z ok 335 - a genuine withdrawn boarding advances only one travel leg with zero capture marks
+2026-12-10T14:32:37.1000728Z   ---
+2026-12-10T14:32:37.1000893Z   duration_ms: 0.215857
+2026-12-10T14:32:37.1001074Z   type: 'test'
+2026-12-10T14:32:37.1001228Z   ...
+2026-12-10T14:32:37.1108208Z 1..335
+2026-12-10T14:32:37.1108505Z # tests 335
+2026-12-10T14:32:37.1108740Z # suites 0
+2026-12-10T14:32:37.1108976Z # pass 335
+2026-12-10T14:32:37.1109197Z # fail 0
+2026-12-10T14:32:37.1109420Z # cancelled 0
+2026-12-10T14:32:37.1109676Z # skipped 0
+2026-12-10T14:32:37.1109922Z # todo 0
+2026-12-10T14:32:37.1110195Z # duration_ms 35399.002665
+2026-12-10T14:32:37.1199444Z ##[group]Run node --experimental-strip-types --test --test-concurrency=1 tests/hunt-physical-retreat-v1.test.mjs
+2026-12-10T14:32:37.1200110Z [36;1mnode --experimental-strip-types --test --test-concurrency=1 tests/hunt-physical-retreat-v1.test.mjs[0m
+2026-12-10T14:32:37.1238625Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:32:37.1238842Z env:
+2026-12-10T14:32:37.1239031Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:32:37.1239254Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:32:37.1239474Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T14:32:37.1239700Z ##[endgroup]
+2026-12-10T14:32:37.1797999Z TAP version 13
+2026-12-10T14:32:37.2588082Z # Subtest: SYS-01 retreat cannot launch during rituals, death, extraction or victory
+2026-12-10T14:32:37.2595178Z ok 1 - SYS-01 retreat cannot launch during rituals, death, extraction or victory
+2026-12-10T14:32:37.2595981Z   ---
+2026-12-10T14:32:37.2596257Z   duration_ms: 0.727639
+2026-12-10T14:32:37.2596605Z   type: 'test'
+2026-12-10T14:32:37.2596977Z   ...
+2026-12-10T14:32:37.2597560Z # Subtest: SYS-01 physical return, not a menu command, authorizes partial cargo
+2026-12-10T14:32:37.2598379Z ok 2 - SYS-01 physical return, not a menu command, authorizes partial cargo
+2026-12-10T14:32:37.2599297Z   ---
+2026-12-10T14:32:37.2599589Z   duration_ms: 0.178563
+2026-12-10T14:32:37.2599922Z   type: 'test'
+2026-12-10T14:32:37.2600200Z   ...
+2026-12-10T14:32:37.2600809Z # Subtest: SYS-01 legacy checkpoints remain admissible, forged retreat checkpoints do not
+2026-12-10T14:32:37.2601702Z ok 3 - SYS-01 legacy checkpoints remain admissible, forged retreat checkpoints do not
+2026-12-10T14:32:37.2602251Z   ---
+2026-12-10T14:32:37.2602528Z   duration_ms: 0.277527
+2026-12-10T14:32:37.2602858Z   type: 'test'
+2026-12-10T14:32:37.2603252Z   ...
+2026-12-10T14:32:39.5096842Z # Subtest: SYS-01 actual Canvas generates an abandoned result only after physical extraction
+2026-12-10T14:32:39.5099860Z ok 4 - SYS-01 actual Canvas generates an abandoned result only after physical extraction
+2026-12-10T14:32:39.5100309Z   ---
+2026-12-10T14:32:39.5100496Z   duration_ms: 2253.275925
+2026-12-10T14:32:39.5100693Z   type: 'test'
+2026-12-10T14:32:39.5100954Z   ...
+2026-12-10T14:32:41.5451519Z # Subtest: SYS-01 a physical return delivers a recovered secondary claim without completing the Apex mission
+2026-12-10T14:32:41.5452627Z ok 5 - SYS-01 a physical return delivers a recovered secondary claim without completing the Apex mission
+2026-12-10T14:32:41.5453221Z   ---
+2026-12-10T14:32:41.5453499Z   duration_ms: 2035.229808
+2026-12-10T14:32:41.5453797Z   type: 'test'
+2026-12-10T14:32:41.5454037Z   ...
+2026-12-10T14:32:41.5454699Z # Subtest: SYS-01 completed retreat memory validates the exact previous encounter, never invents history
+2026-12-10T14:32:41.5456030Z ok 6 - SYS-01 completed retreat memory validates the exact previous encounter, never invents history
+2026-12-10T14:32:41.5456629Z   ---
+2026-12-10T14:32:41.5456885Z   duration_ms: 0.395863
+2026-12-10T14:32:41.5457202Z   type: 'test'
+2026-12-10T14:32:41.5457454Z   ...
+2026-12-10T14:32:41.5898691Z 1..6
+2026-12-10T14:32:41.5899008Z # tests 6
+2026-12-10T14:32:41.5899263Z # suites 0
+2026-12-10T14:32:41.5899535Z # pass 6
+2026-12-10T14:32:41.5899767Z # fail 0
+2026-12-10T14:32:41.5900009Z # cancelled 0
+2026-12-10T14:32:41.5900274Z # skipped 0
+2026-12-10T14:32:41.5900516Z # todo 0
+2026-12-10T14:32:41.5900802Z # duration_ms 4420.652238
+2026-12-10T14:32:41.6063035Z ##[group]Run node --experimental-strip-types --test --test-concurrency=1 tests/gauntlet-mission-v141.test.mjs tests/hunt-exploration-save-runtime.test.mjs tests/hunt-jump-assist-runtime.test.mjs
+2026-12-10T14:32:41.6064139Z [36;1mnode --experimental-strip-types --test --test-concurrency=1 tests/gauntlet-mission-v141.test.mjs tests/hunt-exploration-save-runtime.test.mjs tests/hunt-jump-assist-runtime.test.mjs[0m
+2026-12-10T14:32:41.6105290Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:32:41.6105506Z env:
+2026-12-10T14:32:41.6105687Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:32:41.6106059Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:32:41.6106289Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T14:32:41.6106518Z ##[endgroup]
+2026-12-10T14:32:41.6685368Z TAP version 13
+2026-12-10T14:32:42.6219302Z # Subtest: the live mission chooses each real V139 source over the V3 fallback
+2026-12-10T14:32:42.6227918Z ok 1 - the live mission chooses each real V139 source over the V3 fallback
+2026-12-10T14:32:42.6239180Z   ---
+2026-12-10T14:32:42.6239791Z   duration_ms: 6.085534
+2026-12-10T14:32:42.6240120Z   type: 'test'
+2026-12-10T14:32:42.6240375Z   ...
+2026-12-10T14:32:42.6241018Z # Subtest: missing or rejected V139 art uses old V3 only then, without throwing or awarding a game stat
+2026-12-10T14:32:42.6242031Z ok 2 - missing or rejected V139 art uses old V3 only then, without throwing or awarding a game stat
+2026-12-10T14:32:42.6242577Z   ---
+2026-12-10T14:32:42.6242821Z   duration_ms: 0.406028
+2026-12-10T14:32:42.6243104Z   type: 'test'
+2026-12-10T14:32:42.6243353Z   ...
+2026-12-10T14:32:42.6243888Z # Subtest: unknown identity cannot inject an arbitrary asset path into active hunt
+2026-12-10T14:32:42.6244657Z ok 3 - unknown identity cannot inject an arbitrary asset path into active hunt
+2026-12-10T14:32:42.6245600Z   ---
+2026-12-10T14:32:42.6246000Z   duration_ms: 0.163821
+2026-12-10T14:32:42.6246252Z   type: 'test'
+2026-12-10T14:32:42.6246489Z   ...
+2026-12-10T14:32:42.6247064Z # Subtest: the real HuntCanvas preloads per-hunter assets once and preserves battle rigs
+2026-12-10T14:32:42.6247950Z ok 4 - the real HuntCanvas preloads per-hunter assets once and preserves battle rigs
+2026-12-10T14:32:42.6248511Z   ---
+2026-12-10T14:32:42.6248778Z   duration_ms: 525.458282
+2026-12-10T14:32:42.6249087Z   type: 'test'
+2026-12-10T14:32:42.6249339Z   ...
+2026-12-10T14:32:45.7751982Z # Subtest: checkpoint captures detached discovery and saves/restores it through the real checksum schema
+2026-12-10T14:32:45.7754029Z not ok 5 - checkpoint captures detached discovery and saves/restores it through the real checksum schema
+2026-12-10T14:32:45.7754620Z   ---
+2026-12-10T14:32:45.7754871Z   duration_ms: 8.931359
+2026-12-10T14:32:45.7755155Z   type: 'test'
+2026-12-10T14:32:45.7756085Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:99:1'
+2026-12-10T14:32:45.7756868Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7757166Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7757431Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7757647Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7757870Z   stack: |-
+2026-12-10T14:32:45.7758126Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7758797Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:108:24)
+2026-12-10T14:32:45.7759382Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7759678Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7759986Z     Test.start (node:internal/test_runner/test:944:17)
+2026-12-10T14:32:45.7760353Z     startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+2026-12-10T14:32:45.7760803Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7761131Z   ...
+2026-12-10T14:32:45.7765615Z # Subtest: vertical camera position is derived from the hunter and never serialized
+2026-12-10T14:32:45.7767555Z not ok 6 - vertical camera position is derived from the hunter and never serialized
+2026-12-10T14:32:45.7768064Z   ---
+2026-12-10T14:32:45.7768302Z   duration_ms: 1.551336
+2026-12-10T14:32:45.7768571Z   type: 'test'
+2026-12-10T14:32:45.7769098Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:114:1'
+2026-12-10T14:32:45.7769580Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7769864Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7770128Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7770323Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7770510Z   stack: |-
+2026-12-10T14:32:45.7770757Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7771691Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:123:24)
+2026-12-10T14:32:45.7772587Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7772887Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7773241Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:45.7773707Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:45.7774082Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:45.7774465Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7774929Z     async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+2026-12-10T14:32:45.7775268Z   ...
+2026-12-10T14:32:45.7775969Z # Subtest: legacy checkpoints reveal only their actual room and foreign ids never enter the map
+2026-12-10T14:32:45.7776862Z not ok 7 - legacy checkpoints reveal only their actual room and foreign ids never enter the map
+2026-12-10T14:32:45.7777189Z   ---
+2026-12-10T14:32:45.7777352Z   duration_ms: 3.078475
+2026-12-10T14:32:45.7777542Z   type: 'test'
+2026-12-10T14:32:45.7778007Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:132:1'
+2026-12-10T14:32:45.7778495Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7778776Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7779038Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7779229Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7779485Z   stack: |-
+2026-12-10T14:32:45.7779859Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7780882Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:137:22)
+2026-12-10T14:32:45.7781561Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7782011Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7782573Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:45.7782957Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:45.7783282Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:45.7783651Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7784120Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:32:45.7784417Z   ...
+2026-12-10T14:32:45.7784788Z # Subtest: retry preserves knowledge found after the checkpoint without revealing skipped rooms
+2026-12-10T14:32:45.7785540Z not ok 8 - retry preserves knowledge found after the checkpoint without revealing skipped rooms
+2026-12-10T14:32:45.7786138Z   ---
+2026-12-10T14:32:45.7786375Z   duration_ms: 1.26284
+2026-12-10T14:32:45.7786639Z   type: 'test'
+2026-12-10T14:32:45.7787345Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:143:1'
+2026-12-10T14:32:45.7788334Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7788805Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7789178Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7789457Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7789712Z   stack: |-
+2026-12-10T14:32:45.7790040Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7791018Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:147:24)
+2026-12-10T14:32:45.7791897Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7792361Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7792913Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:45.7793485Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:45.7794011Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:45.7794624Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7795306Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:32:45.7795609Z   ...
+2026-12-10T14:32:45.7796192Z # Subtest: a newly entered sector is discovered before the checkpoint on the same simulation frame
+2026-12-10T14:32:45.7797059Z ok 9 - a newly entered sector is discovered before the checkpoint on the same simulation frame
+2026-12-10T14:32:45.7797572Z   ---
+2026-12-10T14:32:45.7797808Z   duration_ms: 19.848255
+2026-12-10T14:32:45.7798075Z   type: 'test'
+2026-12-10T14:32:45.7798245Z   ...
+2026-12-10T14:32:45.7798592Z # Subtest: checksum-valid but malformed combat snapshots are rejected before restoration
+2026-12-10T14:32:45.7799365Z ok 10 - checksum-valid but malformed combat snapshots are rejected before restoration
+2026-12-10T14:32:45.7799926Z   ---
+2026-12-10T14:32:45.7800084Z   duration_ms: 14.149197
+2026-12-10T14:32:45.7800392Z   type: 'test'
+2026-12-10T14:32:45.7800624Z   ...
+2026-12-10T14:32:45.7801214Z # Subtest: pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+2026-12-10T14:32:45.7801801Z not ok 11 - pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+2026-12-10T14:32:45.7802156Z   ---
+2026-12-10T14:32:45.7802322Z   duration_ms: 2.251748
+2026-12-10T14:32:45.7802515Z   type: 'test'
+2026-12-10T14:32:45.7802983Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:196:1'
+2026-12-10T14:32:45.7803460Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7803741Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7804000Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7804189Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7804390Z   stack: |-
+2026-12-10T14:32:45.7804644Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7805265Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:215:23)
+2026-12-10T14:32:45.7806036Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7806342Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7806692Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:45.7807061Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:45.7807356Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:45.7807727Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7808169Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:32:45.7808465Z   ...
+2026-12-10T14:32:45.7808841Z # Subtest: legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+2026-12-10T14:32:45.7809534Z not ok 12 - legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+2026-12-10T14:32:45.7816542Z   ---
+2026-12-10T14:32:45.7816795Z   duration_ms: 0.914007
+2026-12-10T14:32:45.7816998Z   type: 'test'
+2026-12-10T14:32:45.7817494Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:228:1'
+2026-12-10T14:32:45.7818005Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7818288Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7818548Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7818750Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7818935Z   stack: |-
+2026-12-10T14:32:45.7819182Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7819823Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:235:22)
+2026-12-10T14:32:45.7820391Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7820687Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7821051Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:45.7821407Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:45.7821701Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:45.7822075Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7822525Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:32:45.7822827Z   ...
+2026-12-10T14:32:45.7823196Z # Subtest: real jump handler grants one aerial pulse only and requires neutral after action locks
+2026-12-10T14:32:45.7823735Z ok 13 - real jump handler grants one aerial pulse only and requires neutral after action locks
+2026-12-10T14:32:45.7824812Z   ---
+2026-12-10T14:32:45.7825050Z   duration_ms: 28.248511
+2026-12-10T14:32:45.7825313Z   type: 'test'
+2026-12-10T14:32:45.7825538Z   ...
+2026-12-10T14:32:45.7826047Z # Subtest: ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+2026-12-10T14:32:45.7826579Z not ok 14 - ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+2026-12-10T14:32:45.7826901Z   ---
+2026-12-10T14:32:45.7827059Z   duration_ms: 1.741296
+2026-12-10T14:32:45.7827253Z   type: 'test'
+2026-12-10T14:32:45.7827718Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:274:1'
+2026-12-10T14:32:45.7828193Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7828473Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7828730Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7829014Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7829264Z   stack: |-
+2026-12-10T14:32:45.7829618Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7830281Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:279:24)
+2026-12-10T14:32:45.7830844Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7831135Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7831479Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:45.7831838Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:45.7832145Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:45.7832513Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7832961Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:32:45.7833249Z   ...
+2026-12-10T14:32:45.7833544Z # Subtest: jump buffers and coyote timers never survive checkpoint roundtrip
+2026-12-10T14:32:45.7833981Z not ok 15 - jump buffers and coyote timers never survive checkpoint roundtrip
+2026-12-10T14:32:45.7834262Z   ---
+2026-12-10T14:32:45.7834415Z   duration_ms: 2.529597
+2026-12-10T14:32:45.7834743Z   type: 'test'
+2026-12-10T14:32:45.7835200Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:293:1'
+2026-12-10T14:32:45.7835666Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:45.7836186Z   error: 'reconcileHuntMimicryNoiseV281 is not defined'
+2026-12-10T14:32:45.7836574Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:45.7836851Z   name: 'ReferenceError'
+2026-12-10T14:32:45.7837100Z   stack: |-
+2026-12-10T14:32:45.7837342Z     Object.restoreCheckpoint (evalmachine.<anonymous>:1023:5)
+2026-12-10T14:32:45.7837957Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:300:24)
+2026-12-10T14:32:45.7838566Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:45.7838859Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:45.7839196Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:45.7839555Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:45.7839844Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:45.7840203Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:45.7840639Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:32:45.7840926Z   ...
+2026-12-10T14:32:55.3868075Z # Subtest: real keyboard handlers keep jump held, create only fresh edges and release the upward jump
+2026-12-10T14:32:55.3869566Z ok 16 - real keyboard handlers keep jump held, create only fresh edges and release the upward jump
+2026-12-10T14:32:55.3870132Z   ---
+2026-12-10T14:32:55.3870399Z   duration_ms: 309.783795
+2026-12-10T14:32:55.3870697Z   type: 'test'
+2026-12-10T14:32:55.3871479Z   ...
+2026-12-10T14:32:55.3872334Z # Subtest: real movement and swept floor collision produce a higher held jump and no repeated jump on landing
+2026-12-10T14:32:55.3873491Z ok 17 - real movement and swept floor collision produce a higher held jump and no repeated jump on landing
+2026-12-10T14:32:55.3874170Z   ---
+2026-12-10T14:32:55.3874448Z   duration_ms: 588.272826
+2026-12-10T14:32:55.3874813Z   type: 'test'
+2026-12-10T14:32:55.3875063Z   ...
+2026-12-10T14:32:55.3875673Z # Subtest: real gamepad A supplies held jump separately from the edge and release cuts ascent
+2026-12-10T14:32:55.3876807Z ok 18 - real gamepad A supplies held jump separately from the edge and release cuts ascent
+2026-12-10T14:32:55.3877609Z   ---
+2026-12-10T14:32:55.3878165Z   duration_ms: 250.616828
+2026-12-10T14:32:55.3878485Z   type: 'test'
+2026-12-10T14:32:55.3878740Z   ...
+2026-12-10T14:32:55.3879329Z # Subtest: walking off a real ledge grants coyote time without spending boost, then expires
+2026-12-10T14:32:55.3880268Z ok 19 - walking off a real ledge grants coyote time without spending boost, then expires
+2026-12-10T14:32:55.3880781Z   ---
+2026-12-10T14:32:55.3881044Z   duration_ms: 484.065272
+2026-12-10T14:32:55.3881341Z   type: 'test'
+2026-12-10T14:32:55.3881573Z   ...
+2026-12-10T14:32:55.3882166Z # Subtest: buffered landing launches on the collision frame without consuming the optional boost
+2026-12-10T14:32:55.3883065Z ok 20 - buffered landing launches on the collision frame without consuming the optional boost
+2026-12-10T14:32:55.3883601Z   ---
+2026-12-10T14:32:55.3883836Z   duration_ms: 481.850308
+2026-12-10T14:32:55.3884124Z   type: 'test'
+2026-12-10T14:32:55.3884354Z   ...
+2026-12-10T14:32:55.3885054Z # Subtest: ground and coyote assistance cannot invent the persistent ability or allow repeated airborne boosts
+2026-12-10T14:32:55.3886225Z ok 21 - ground and coyote assistance cannot invent the persistent ability or allow repeated airborne boosts
+2026-12-10T14:32:55.3886832Z   ---
+2026-12-10T14:32:55.3887088Z   duration_ms: 482.645285
+2026-12-10T14:32:55.3887372Z   type: 'test'
+2026-12-10T14:32:55.3887623Z   ...
+2026-12-10T14:32:55.3888542Z # Subtest: stepGame clears pending jump on pause and requires release before accepting another press
+2026-12-10T14:32:55.3889515Z ok 22 - stepGame clears pending jump on pause and requires release before accepting another press
+2026-12-10T14:32:55.3894124Z   ---
+2026-12-10T14:32:55.3894391Z   duration_ms: 246.32193
+2026-12-10T14:32:55.3894674Z   type: 'test'
+2026-12-10T14:32:55.3895115Z   ...
+2026-12-10T14:32:55.3907389Z # Subtest: focus loss clears all input devices and ignores held A until neutral on return
+2026-12-10T14:32:55.3908248Z ok 23 - focus loss clears all input devices and ignores held A until neutral on return
+2026-12-10T14:32:55.3908754Z   ---
+2026-12-10T14:32:55.3909009Z   duration_ms: 490.425002
+2026-12-10T14:32:55.3909325Z   type: 'test'
+2026-12-10T14:32:55.3909570Z   ...
+2026-12-10T14:32:55.3910194Z # Subtest: real retry handler clears buffered and held inputs while preserving acquired traversal
+2026-12-10T14:32:55.3911147Z ok 24 - real retry handler clears buffered and held inputs while preserving acquired traversal
+2026-12-10T14:32:55.3911677Z   ---
+2026-12-10T14:32:55.3911927Z   duration_ms: 275.282536
+2026-12-10T14:32:55.3912203Z   type: 'test'
+2026-12-10T14:32:55.3912451Z   ...
+2026-12-10T14:32:55.3913119Z # Subtest: real retry without checkpoint resets the guide from the new hunt and keeps it disabled outside Vey
+2026-12-10T14:32:55.3923758Z not ok 25 - real retry without checkpoint resets the guide from the new hunt and keeps it disabled outside Vey
+2026-12-10T14:32:55.3924384Z   ---
+2026-12-10T14:32:55.3924635Z   duration_ms: 227.189292
+2026-12-10T14:32:55.3924929Z   type: 'test'
+2026-12-10T14:32:55.3925657Z   location: '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-jump-assist-runtime.test.mjs:335:1'
+2026-12-10T14:32:55.3926536Z   failureType: 'testCodeFailure'
+2026-12-10T14:32:55.3926930Z   error: 'frozenBiomaskFlightV2 is not defined'
+2026-12-10T14:32:55.3927555Z   code: 'ERR_TEST_FAILURE'
+2026-12-10T14:32:55.3927821Z   name: 'ReferenceError'
+2026-12-10T14:32:55.3928097Z   stack: |-
+2026-12-10T14:32:55.3928475Z     Object.handler [as restart] (evalmachine.<anonymous>:28:435)
+2026-12-10T14:32:55.3929449Z     TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-jump-assist-runtime.test.mjs:342:7)
+2026-12-10T14:32:55.3930317Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:32:55.3930779Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:32:55.3931360Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:32:55.3931942Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:32:55.3932407Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:32:55.3933017Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:32:55.3933764Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:32:55.3934260Z   ...
+2026-12-10T14:32:55.3934816Z # Subtest: direction plus jump launches from each support without spending an aerial boost
+2026-12-10T14:32:55.3935680Z ok 26 - direction plus jump launches from each support without spending an aerial boost
+2026-12-10T14:32:55.3936337Z   ---
+2026-12-10T14:32:55.3936582Z   duration_ms: 1866.459704
+2026-12-10T14:32:55.3936859Z   type: 'test'
+2026-12-10T14:32:55.3937115Z   ...
+2026-12-10T14:32:55.3937722Z # Subtest: a real support leap preserves momentum and catches the next vine with up and direction held
+2026-12-10T14:32:55.3938679Z ok 27 - a real support leap preserves momentum and catches the next vine with up and direction held
+2026-12-10T14:32:55.3939244Z   ---
+2026-12-10T14:32:55.3939482Z   duration_ms: 249.295605
+2026-12-10T14:32:55.3939756Z   type: 'test'
+2026-12-10T14:32:55.3939996Z   ...
+2026-12-10T14:32:55.3940452Z # Subtest: an active support wins over an earlier overlapping climbable
+2026-12-10T14:32:55.3941094Z ok 28 - an active support wins over an earlier overlapping climbable
+2026-12-10T14:32:55.3941509Z   ---
+2026-12-10T14:32:55.3941752Z   duration_ms: 230.618572
+2026-12-10T14:32:55.3942203Z   type: 'test'
+2026-12-10T14:32:55.3942439Z   ...
+2026-12-10T14:32:55.3942971Z # Subtest: exhaustion cannot be bypassed by airborne regeneration or checkpoint resume
+2026-12-10T14:32:55.3943778Z ok 29 - exhaustion cannot be bypassed by airborne regeneration or checkpoint resume
+2026-12-10T14:32:55.3944287Z   ---
+2026-12-10T14:32:55.3944536Z   duration_ms: 212.307772
+2026-12-10T14:32:55.3944819Z   type: 'test'
+2026-12-10T14:32:55.3945049Z   ...
+2026-12-10T14:32:55.3945611Z # Subtest: climb snapshot fields accept legacy checkpoints and reject malformed optional values
+2026-12-10T14:32:55.3967403Z ok 30 - climb snapshot fields accept legacy checkpoints and reject malformed optional values
+2026-12-10T14:32:55.3967941Z   ---
+2026-12-10T14:32:55.3968179Z   duration_ms: 280.193087
+2026-12-10T14:32:55.3968473Z   type: 'test'
+2026-12-10T14:32:55.3968704Z   ...
+2026-12-10T14:32:55.4504090Z 1..30
+2026-12-10T14:32:55.4504420Z # tests 30
+2026-12-10T14:32:55.4504692Z # suites 0
+2026-12-10T14:32:55.4504893Z # pass 21
+2026-12-10T14:32:55.4505138Z # fail 9
+2026-12-10T14:32:55.4505428Z # cancelled 0
+2026-12-10T14:32:55.4505673Z # skipped 0
+2026-12-10T14:32:55.4505996Z # todo 0
+2026-12-10T14:32:55.4506276Z # duration_ms 13793.667127
+2026-12-10T14:32:55.4571336Z ##[error]Process completed with exit code 1.
+2026-12-10T14:32:55.4698078Z Post job cleanup.
+2026-12-10T14:32:55.5445356Z [command]/usr/bin/git version
+2026-12-10T14:32:55.5487527Z git version 2.56.1
+2026-12-10T14:32:55.5523286Z Temporarily overriding HOME='/home/runner/work/_temp/b9fdc875-3eb8-4af3-b1da-7d2b89158027' before making global git config changes
+2026-12-10T14:32:55.5524536Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:32:55.5528840Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:32:55.5572352Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:32:55.5614502Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:32:55.6014521Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:32:55.6059167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:32:55.6427827Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:32:55.6470575Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:32:55.6930958Z Cleaning up orphan processes
+2026-12-10T14:32:55.7238794Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

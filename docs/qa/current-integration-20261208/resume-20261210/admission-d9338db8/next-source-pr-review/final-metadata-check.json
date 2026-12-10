@@ -1,0 +1,83 @@
+{
+  "freshnessCheck": {
+    "observedAtUtc": "2026-12-10T16:27:16.859Z",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "number": 312,
+          "head": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+          "unchanged": true,
+          "state": "open",
+          "draft": true,
+          "updatedAt": "2026-12-10T15:56:10Z"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "number": 314,
+          "head": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+          "unchanged": true,
+          "state": "open",
+          "draft": false,
+          "updatedAt": "2026-12-10T16:06:10Z"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "number": 315,
+          "head": "768d181085e2994785bda3c1940d8f994da8e996",
+          "unchanged": true,
+          "state": "open",
+          "draft": true,
+          "updatedAt": "2026-12-10T15:36:16Z"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "number": 318,
+          "head": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+          "unchanged": true,
+          "state": "open",
+          "draft": true,
+          "updatedAt": "2026-12-10T16:09:53Z"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "number": 319,
+          "head": "8a535b4829800832c3a04e0e927c7f541200b87d",
+          "unchanged": true,
+          "state": "open",
+          "draft": false,
+          "updatedAt": "2026-12-10T14:59:54Z"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "number": 320,
+          "head": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+          "unchanged": true,
+          "state": "open",
+          "draft": true,
+          "updatedAt": "2026-12-10T15:16:41Z"
+        }
+      }
+    ]
+  },
+  "outOfScopePull": {
+    "number": 322,
+    "title": "Planètes : 92 astres, orbites persistantes et 40 reconnaissances natives",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322",
+    "head": "feature/planetes-vivantes-suite-20261210",
+    "headSha": "b07e94055244da175d0cc0c535fdc4709c3bdb55",
+    "state": "open",
+    "draft": true,
+    "scope": "Not audited; excluded from the six-PR lot at parent request."
+  }
+}

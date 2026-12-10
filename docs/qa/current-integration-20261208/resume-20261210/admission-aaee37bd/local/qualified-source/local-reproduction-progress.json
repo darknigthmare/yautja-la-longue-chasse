@@ -1,0 +1,74 @@
+{
+  "sourceCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "sourceTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "node": "v24.22.3",
+  "officialWorkflowNodeMajor": 22,
+  "officialArtifactReceived": false,
+  "scope": "Local reproduction on the published source; not a GitHub-produced artifact or admission.",
+  "protectedInitial": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+    "docs/qa/current-integration-20261208/runtime-inputs.json": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "docs/qa/current-integration-20261208/admission.json": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+  },
+  "stages": [
+    {
+      "name": "01-bible-materialization",
+      "command": [
+        "node",
+        "scripts/materialize-bible-runtime-20261203.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 18.58,
+      "log": "01-bible-materialization.log",
+      "bytes": 188,
+      "sha256": "a570cbdf563d42f2fd42c7d30e16113bfb58daafdb6576dd35e9c1651feb8f44"
+    },
+    {
+      "name": "02-receipt-and-bounds-tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/runtime-candidate-receipt-20261208.test.mjs",
+        "tests/runtime-fingerprint-bounds-v113.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.39,
+      "log": "02-receipt-and-bounds-tests.log",
+      "bytes": 1838,
+      "sha256": "deb963de80031d844174e6d612cd0479320f74785209b623ca9691ee808b6b61"
+    },
+    {
+      "name": "03-consolidation-tests",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=spec",
+        "--test-concurrency=1",
+        "tests/runtime-audio-mimicry-20261209.test.mjs",
+        "tests/isles-optics-clock-v272.test.mjs",
+        "tests/isles-vocal-onset-v272.test.mjs",
+        "tests/isles-remote-audio-dispatch-v272.test.mjs",
+        "tests/isles-vision-render-v272.test.mjs",
+        "tests/isles-presentation-v269.test.mjs",
+        "tests/isles-remote-hunter-v269.test.mjs",
+        "tests/isles-shadow-reuse-v274.test.mjs",
+        "tests/hunt-carcass-transport-v277.test.mjs",
+        "tests/hunt-ritual-visibility-v277.test.mjs",
+        "tests/hunt-blood-motion-preference-v277.test.mjs",
+        "tests/hunt-physical-signatures-integration-v1.test.mjs"
+      ],
+      "exitCode": 1,
+      "seconds": 24.772,
+      "log": "03-consolidation-tests.log",
+      "bytes": 14674,
+      "sha256": "d9730c114ae8a8209bf995ff1c36980df29f33196c966c167c4f06326b1fe6b5"
+    }
+  ],
+  "protectedCurrent": {
+    "docs/qa/current-integration-20261103/runtime-inputs.json": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372",
+    "docs/qa/current-integration-20261208/runtime-inputs.json": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "docs/qa/current-integration-20261208/admission.json": "c8f21557a11c7f09c2c8b4dff00ae93a171cb1863edbba423e64a4d4db17e799"
+  },
+  "protectedUnchanged": true
+}

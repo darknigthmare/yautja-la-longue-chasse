@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "head": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "jobs": [
+    {
+      "jobId": 149212181888,
+      "log": "job-149212181888.log",
+      "bytes": 30404,
+      "sha256": "ab42552af64ce243d5352b8c84534c896d16757af3676d584b97e63af3ff1ab6",
+      "diagnosticCount": 1,
+      "diagnostics": [
+        "2026-12-10T14:25:53.2196248Z ##[error]tests/browser/isles-vision-render-v272.fixture.ts(36,21): error TS7053: Element implicitly has an 'any' type because expression of type 'VisionRenderMode' can't be used to index type 'Record<\"normal\" | \"thermal\" | \"electro\" | \"predtech\", [string, string]>'."
+      ]
+    },
+    {
+      "jobId": 149212181158,
+      "log": "job-149212181158.log",
+      "bytes": 28971,
+      "sha256": "7fce69f27d583805d1d2ec04a16ea92800796863d020cb044a0f3997ee309d1c",
+      "diagnosticCount": 1,
+      "diagnostics": [
+        "2026-12-10T14:26:11.9266152Z ##[error]tests/browser/isles-vision-render-v272.fixture.ts(36,21): error TS7053: Element implicitly has an 'any' type because expression of type 'VisionRenderMode' can't be used to index type 'Record<\"normal\" | \"thermal\" | \"electro\" | \"predtech\", [string, string]>'."
+      ]
+    }
+  ]
+}

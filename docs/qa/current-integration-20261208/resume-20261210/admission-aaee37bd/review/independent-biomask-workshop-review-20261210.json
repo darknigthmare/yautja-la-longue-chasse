@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-12-10T14:45:52.875479+00:00",
+  "reviewer": "independent /root/revue_clinique",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_BIOMASK_DISPLAY_TRANSACTION_DIFF",
+  "scope": "Read-only independent review of the workshop render-ref correction and actual extracted host regressions. Local working-source evidence only; no official CI or inventory admission.",
+  "baseCommit": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "baseTree": "71a77011d50604bff4c40c71f67cd71ed1a58e1e",
+  "observedHead": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+  "reviewedChanges": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "before": {
+        "bytes": 748060,
+        "sha256": "1f90d1253eb2fe73669da7adcc71edcd64ffadb98ce248bd00ae44a255638d25",
+        "gitBlob": "27f2c2516c41e864fbd89a5b34ac3549c6c3efd8"
+      },
+      "after": {
+        "bytes": 749193,
+        "sha256": "88f908d04b14ec9d68459640c4a2a9a380dc9f1d49efba874b16506505bf880e",
+        "gitBlob": "b381bc8fb4fa67efcf2037e2f4b206305050e0c4"
+      }
+    },
+    {
+      "path": "tests/biomask-campaign-host-v2.test.mjs",
+      "before": {
+        "bytes": 19076,
+        "sha256": "0dcc75e730d2dd07252e122c8a59044de4c424d42eba0fc88205b52c709f6d9d",
+        "gitBlob": "db1d787bb886581e91aecde415896c7116219686"
+      },
+      "after": {
+        "bytes": 31188,
+        "sha256": "e1a03be9dc1188d86828228b9c629f46aa38d7a043a2a07b2ce81fdf746444e7",
+        "gitBlob": "f330b699b0b0cd29f0493fd50574e801ae4410f6"
+      }
+    }
+  ],
+  "reviewedDiffSha256": "9a3036bb89da2a76ab8ccd1ff1ba424cdb240e8b48a01e1045260f7f22a36047",
+  "findings": [
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "claim": "Rendered context uses only React save/state, hydrated and the owner-bound confirmed observation; absent or foreign observations yield remote presence. No saveRef, sessionAliveRef, activeHuntSessionRef or live observer is evaluated by the display expressions."
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "claim": "The transaction callback has no display argument and always reads saveRef.current and the live physical observer. Owner, session lifetime, screen, focus/settings, transfer/recovery, campaign checkpoint, current/suspended hunt and durable activity guards remain intact. open/commit logic is otherwise unchanged."
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "claim": "The command is applied to the live ledger and balance through production applyBiomaskWorkshopV2, then production persistSocialProgress/writeSaveWithStatus. Displayed price or presence never grants transaction authority."
+    },
+    {
+      "status": "PASS_SOURCE_REVIEW",
+      "claim": "The display uses durable activeSortie in addition to existing pending/resumable and activity fields, and does not infer a live hunt from potentially retained huntRuntimeSave or huntResumePayload."
+    },
+    {
+      "status": "PASS_TEST_REVIEW",
+      "claim": "Tests execute source-extracted display expressions and callbacks, poison ref reads during render, revoke 15 permissions after a favourable quote, and cover unchanged callback/old display with fresh physical observation or insufficient live balance."
+    },
+    {
+      "status": "PASS_TEST_REVIEW",
+      "claim": "Real writer/reload/replay and blocked-write/uncertain-readback paths preserve one debit. Corrected write assertions compare exact primary/backup key sequences; they do not discard backup writes or relax payment assertions."
+    },
+    {
+      "status": "PASS_SCOPE_REVIEW",
+      "claim": "The reviewed change does not alter clinical, Enforcer, physical biomask reducers, inspection code or selectable electronic vision modes. The separate native-red fixture correction remains a rendering-union test correction."
+    }
+  ],
+  "validationEvidenceReviewed": {
+    "host": {
+      "file": "tests/biomask-campaign-host-v2.test.mjs",
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "exitCode": 0,
+      "recipe": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-host-03.json",
+      "sourceHashesMatchReviewedFiles": true
+    },
+    "reducer": {
+      "file": "tests/biomask-campaign-v2.test.mjs",
+      "pass": 25,
+      "recipe": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-tests-01.json",
+      "scope": "25 passing reducer tests within an overall failing command whose other two test processes ended before subtests; not a whole-command success."
+    },
+    "saveSuite": {
+      "file": "tests/biomask-campaign-save-v2.test.mjs",
+      "status": "UNQUALIFIED_SIGKILL",
+      "recipe": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-tests-02-heap384.json"
+    },
+    "fullGameClientHooks": {
+      "status": "UNQUALIFIED_SIGKILL",
+      "exitCode": -9,
+      "seconds": 6.971,
+      "rules": [
+        "react-hooks/rules-of-hooks",
+        "react-hooks/exhaustive-deps",
+        "react-hooks/refs"
+      ],
+      "recipe": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/hooks-lint-01.json",
+      "diagnosticLogBytes": 0
+    },
+    "executedByReviewer": false,
+    "recomputedLogHashesByReviewer": true
+  },
+  "inventoryImpact": {
+    "reviewedChangedPathsInPriorCandidate": [
+      "app/game/GameClient.tsx",
+      "tests/biomask-campaign-host-v2.test.mjs"
+    ],
+    "requiresNewRuntimeCandidate": true,
+    "requiresNewCurrentSourceFingerprint": true,
+    "aaeeReceiptMustRemainHistorical": true
+  },
+  "protocolReview": {
+    "workflow": ".github/workflows/assets-raccords-20261120.yml",
+    "candidateOnlyBranch": "qualification/runtime-candidate-20261209-consolidation-25",
+    "existingCandidateOnlyRouteUnchanged": true,
+    "requiredEvidence": "New exact github.sha, official run/job/artifact identity, generator receipt, required test logs, exact candidate reproduction, current-source fingerprint, independent review, then separate QA-only admission commit.",
+    "boundary": "Candidate-only generation does not qualify the complete PR, browser gameplay, build or art. PR CI remains a separate later result."
+  },
+  "consultedFiles": [
+    {
+      "path": "app/game/systems/biomaskWorkshopAccessV2.ts",
+      "bytes": 2155,
+      "sha256": "52fe39dd85557bb28e3113b3dbb42d1c8a3d6e7d95cd4bd6b2c22b4170506c8a",
+      "gitBlob": "f8b489646fc0626d780195a527cfc8b8d51c2cd1",
+      "unchangedFromAaee": true
+    },
+    {
+      "path": "app/game/systems/biomaskCampaignV2.ts",
+      "bytes": 36998,
+      "sha256": "328370a77a9e63aac71bfe9073e7d4e48a303a3230a0343fc11c056566f4ac0f",
+      "gitBlob": "822d786c653e4765ebeee8f736194a1370af9186",
+      "unchangedFromAaee": true
+    },
+    {
+      "path": "app/game/BiomaskWorkshopPanelV2.tsx",
+      "bytes": 12489,
+      "sha256": "e770d3651e0ca46e8bf7dc0a4b1177e5f26a2427cadf0422df2f9b49ce48dfa3",
+      "gitBlob": "3a38966c59b1c0a9e9b61ae587e30a3655d3fcfb",
+      "unchangedFromAaee": true
+    },
+    {
+      "path": "app/game/biomaskCampaignBridgeV2.ts",
+      "bytes": 11831,
+      "sha256": "9f74b835f90ff6274c4effd5ba3d7f1b94d57cb329822a2a8ec2f254177fe426",
+      "gitBlob": "d26b123c1cd9cb5877aefabd10ef93e144014e95",
+      "unchangedFromAaee": true
+    },
+    {
+      "path": "app/game/visionMaterials.ts",
+      "bytes": 8387,
+      "sha256": "fafa484f368782d617fd31435e9d790ab5b443e97eb36cdc61a44f5a26411777",
+      "gitBlob": "150db2b3387edc0e615b4216778d6561d60a5ad1",
+      "unchangedFromAaee": true
+    },
+    {
+      "path": "tests/biomask-campaign-v2.test.mjs",
+      "bytes": 22109,
+      "sha256": "39dc09bd4308be311138e51948dbd604ca05582ba54b54b93d7ae93473ae03a8",
+      "gitBlob": "91ed396a369705b6300146dacefb34da2d51d8c1",
+      "unchangedFromAaee": true
+    },
+    {
+      "path": "tests/biomask-campaign-save-v2.test.mjs",
+      "bytes": 9419,
+      "sha256": "7e6eda48b7136af8dae4de78215406aeb83a01c340c0aceac92eaa42ee70e563",
+      "gitBlob": "9dd8662fa8a61a3eba1e4506ecdb65839fabddf5",
+      "unchangedFromAaee": true
+    },
+    {
+      "path": "tests/browser/isles-vision-render-v272.fixture.ts",
+      "bytes": 13097,
+      "sha256": "36ad809957b7c5eca47b2537469d0a7747d2ccbe850381bac237b7edf5359b6b",
+      "gitBlob": "489b91d6af7dfac6a33007c7a150ba7ca2d640db",
+      "unchangedFromAaee": false
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17829,
+      "sha256": "91603e55b72e0de18dddd428539ac87d4ae5c359cfc103af67935d88137b5cb9",
+      "gitBlob": "510b0785d528358a6d877c73f75deb154194b88d",
+      "unchangedFromAaee": true
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/hooks-lint-01.json",
+      "bytes": 1046,
+      "sha256": "f5f5309f903e1e59030b22e7856b1b517a9ea8196c9cdb3caab5896bf24870da",
+      "gitBlob": "5210b545f5212908e0b842485391686b07f104bf"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/hooks-lint-01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/lint-gameclient-hooks.mjs",
+      "bytes": 2499,
+      "sha256": "328bcc7700276f19db0de6d4df7c53c969d6713433967bfa955024a17e5d6edc",
+      "gitBlob": "5618179fae18c31aa7423af7384f067e8b1b1524"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/source.patch",
+      "bytes": 19848,
+      "sha256": "9a3036bb89da2a76ab8ccd1ff1ba424cdb240e8b48a01e1045260f7f22a36047",
+      "gitBlob": "323679775d503caf7ec54c6ae99593520c2161af"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/summary.json",
+      "bytes": 5904,
+      "sha256": "c3b975789b88233cd6f2626135e0ca5df52a777749405bcf97a975671ec3a250",
+      "gitBlob": "5e3287b60a1ebd64483d9ad18bd266d56086581a"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-host-03.json",
+      "bytes": 1085,
+      "sha256": "668ffc90a85e04b828e58bedb2eaab001d0b1bc0e04fbd8007ceb3d783a4e3b4",
+      "gitBlob": "f004ae558e7f5d1d2e5b4a2f25f5d4462372f9e1"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-host-03.log",
+      "bytes": 8280,
+      "sha256": "dd08542555e0fc00d6e677c639d04c73fca9a630ddf3e7c93ab465953b795c9f",
+      "gitBlob": "b4a809aaaa067ec4ee4337040b09ce44ee7d7bcb"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-tests-01.json",
+      "bytes": 1144,
+      "sha256": "ebe68958c2d0acc49df87d4cde3d5326e34f760b1d5159567244898548569f88",
+      "gitBlob": "819b8fbbcaff424f975eb378dcaa4b6adbf81b77"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-tests-01.log",
+      "bytes": 3250,
+      "sha256": "05d21db734a78e5f4dd587cb38032e5caa953d1afd0a52b820efee9142cf4c9f",
+      "gitBlob": "ce642fa531a6e6def5bebb0fcb15a33f7550f497"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-tests-02-heap384.json",
+      "bytes": 1164,
+      "sha256": "4e87770ea668628479a0c1838ed9f266ae2701a0443966639d7c3795e53d0990",
+      "gitBlob": "5cb36add3c225e1b97b410cb667e695121943527"
+    },
+    {
+      "path": "/workspace/scratch/fc986ffe88ca/reprise4-evidence/biomask-render-ref-guard/targeted-tests-02-heap384.log",
+      "bytes": 10308,
+      "sha256": "501571a4b09c16f9dade1f01161317514d59b95a9b7ee406a755e8d36a62a490",
+      "gitBlob": "2de72febd2793eddb3274c637901971ecd36467d"
+    }
+  ],
+  "limitations": [
+    "No browser journey, full build, full test suite or official artifact reviewed in this receipt.",
+    "The installed full-file hook lint was killed before diagnosis; source review and host tests do not turn it into a pass.",
+    "The sources are a working change over aaee, identified by exact file hashes. They are not a successful official aaee run."
+  ],
+  "mutations": {
+    "repositoryFilesChangedByReviewer": [],
+    "admissionChangedByReviewer": false,
+    "gitChangedByReviewer": false,
+    "reportOnlyOutsideRepository": true
+  }
+}
