@@ -100,7 +100,7 @@ test("a local deletion is not treated as an absent sparse source", async t => {
 
 test("refuses unsafe and duplicate HEAD declarations without changing sparse patterns or admissions", async t => {
   const unsafe = ["../outside", "/absolute", "a//b", "a/./b", "a/../b", ".git/config",
-    "a\\b", "a*glob", "a?glob", "a[glob]", "a\nb", "a\0b", "C:/absolute"];
+    "a\\b", "a*glob", "a?glob", "a[glob]", "a\nb", "a\0b", "C:/absolute", "a ", " a", " "];
   for (const name of unsafe) {
     const root = await fixture(t, [name]), patterns = await sparsePatterns(root), before = await history(root);
     await assert.rejects(materializeDeclaredRuntimeInputsV113({ root }), /Unsafe declared source path/);

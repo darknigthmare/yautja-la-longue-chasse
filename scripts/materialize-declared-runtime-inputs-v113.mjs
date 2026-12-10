@@ -15,7 +15,7 @@ const chunks = values => Array.from({ length: Math.ceil(values.length / 100) }, 
 
 function sourcePath(value) {
   assert.equal(typeof value, "string", "Declared source path must be a string");
-  assert.ok(value.length > 0 && value.length <= 4096 && !/^[a-z]:/i.test(value) &&
+  assert.ok(value.length > 0 && value.length <= 4096 && value === value.trim() && !/^[a-z]:/i.test(value) &&
     !/[\\\x00-\x1f\x7f*?\[\]]/.test(value) &&
     value.split("/").every(part => part && part !== "." && part !== ".." && part.toLowerCase() !== ".git"),
   "Unsafe declared source path: " + JSON.stringify(value));
