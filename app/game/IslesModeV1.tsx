@@ -20,11 +20,13 @@ import { biomaskVisionLabelV1 } from "./biomaskVisionV1";
 import { createIslesBiomaskV1, commandIslesBiomaskV1, stepIslesBiomaskV1, damageIslesBiomaskV1,
   exportIslesBiomasksV1, islesGroundBiomaskV1, islesBiomaskCanvasStateV1, islesBiomaskVisionV1,
   type IslesBiomaskInputV1, type IslesBiomaskResultV1 } from "./isles/islesBiomaskV1";
+import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
+import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267";
 import { islesHunterLoadoutV268, type IslesHunterLoadoutV268 } from "./isles/islesHunterLoadoutV268";
-import { createIslesEquipmentV268, stepIslesEquipmentV268, suspendIslesEquipmentV268, mitigateIslesHitV268, type IslesArsenalTargetV268 } from "./isles/islesEquipmentV268";
+import { createIslesEquipmentV268, stepIslesEquipmentV268, suspendIslesEquipmentV268, type IslesArsenalTargetV268 } from "./isles/islesEquipmentV268";
 import { islesGamepadCodesV268, islesKeyboardCodesV268 } from "./isles/islesInputV268";
 import {collectIslesSubjectsV268} from "./isles/islesSessionSubjectsV268";
 import {createIslesFieldcraftV268,stepIslesFieldcraftV268,commandIslesFieldcraftV268,islesFieldcraftViewV268,exportIslesFieldcraftV268,recordIslesFieldcraftDamageV268,
@@ -310,6 +312,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const supportCommandRef=useRef<(command:IslesSupportCommandV268)=>void>(()=>{});
   const biomaskCommandRef=useRef<(command:BiomaskCommandV1)=>void>(()=>{});
   const biomaskSessionRef=useRef<unknown>(undefined);
+  const saveBeforeExitRef=useRef<()=>boolean>(()=>true);
+  const discardExitSaveRef=useRef(false);
+  const [blockedExitV3,setBlockedExitV3]=useState<"quit"|"restart"|null>(null);
   const [fieldOpen,setFieldOpen]=useState(false),[supportOpen,setSupportOpen]=useState(false);
   const resumeRef=useRef<HTMLButtonElement>(null);
   const photoWasPaused=useRef(false);
@@ -321,6 +326,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const [hud, setHud] = useState<HudV1 | null>(null);
   const [failure, setFailure] = useState("");
   const [restart, setRestart] = useState(0);
+  const leaveIslesV3=(action:"quit"|"restart")=>{
+    if(!saveBeforeExitRef.current()){
+      setBlockedExitV3(action);pauseRef.current(true);return;
+    }
+    setBlockedExitV3(null);
+    if(action==="restart")setRestart(value=>value+1);else onQuit();
+  };
+  const discardIslesExitV3=(action:"quit"|"restart"|null)=>{
+    if(!action)return;
+    discardExitSaveRef.current=true;setBlockedExitV3(null);
+    if(action==="restart")setRestart(value=>value+1);else onQuit();
+  };
   const [mapOpen, setMapOpen] = useState(false);
   const [photo, setPhoto] = useState(false);
   const [photoNotice, setPhotoNotice] = useState("");
@@ -546,6 +563,20 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if (!realtime || !phrase || !realtime.send({type: "say", phrase: phrase.id})) return;
       roomChat = islesRoomChatV1(roomChat, [{type: "say", from: hunterId, phrase: phrase.id}], performance.now(), realtime.hunters());
     };
+    /** Publish the confirmed visual state even during a local pause. Other
+     * hunters keep receiving the frozen gesture; no local simulation advances. */
+    const syncHunterVisualsV3 = () => {
+      const networkNow=performance.now()/1000;
+      const visualClient=realtime??localNet;
+      if(visualClient?.status==="open"){
+        if(!appearanceSent&&nativeAppearance)appearanceSent=visualClient.sendAppearance(nativeAppearance);
+        if(networkNow-netStateAt>=ISLES_REALTIME_TIMING_V1.stateSeconds){
+          netStateAt=networkNow;visualClient.sendPresentation(presentationFrame());
+          visualClient.sendBiomask({world:biomask.world,paused:pausedNow,item:biomask.item});
+          localNet?.sendInput(actor);
+        }
+      }
+    };
     /** Sends this hunter's state, takes the messages of the others: kills, clock of the eldest, forced events. */
     const syncRoom = () => {
       if(networkVocal&&networkVocal.time()===null)stopNetworkVocal();
@@ -554,11 +585,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if(!localNetSpawned&&localNet.spawn){actor=createIslesActorV1(map,localNet.spawn.x,localNet.spawn.z,cloak);localNetSpawned=true;}
         const correction=localNet.takeCorrection();if(correction)actor={...actor,...correction,vx:0,vy:0,vz:0};
       }
-      const visualClient=realtime??localNet;
-      if(visualClient?.status==="open"){
-        if(!appearanceSent&&nativeAppearance)appearanceSent=visualClient.sendAppearance(nativeAppearance);
-        if(networkNow-netStateAt>=ISLES_REALTIME_TIMING_V1.stateSeconds){netStateAt=networkNow;visualClient.sendPresentation(presentationFrame());localNet?.sendInput(actor);}
-      }
+      syncHunterVisualsV3();
       if (!realtime || !living || realtime.status !== "open") return;
       if (networkNow - roomStateAt >= ISLES_REALTIME_TIMING_V1.stateSeconds) {
         roomStateAt = networkNow;
@@ -609,13 +636,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
     };
     const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak, people: reversePeople}, seed) : null;
-    if (match) {actor = match.yautja.actor;match.mitigateDamageV268=(amount,id)=>mitigateIslesHitV268(equipment,amount,id);}
+    if (match) actor = match.yautja.actor;
     const loaded = kind === "free" || kind === "world" ? loadIslesProfileV1(readProfileStorage()) : null;
     const biomask=createIslesBiomaskV1(hunter.appearance,`${kind}:${map.id}`,biomaskSessionRef.current!==undefined?biomaskSessionRef.current:loaded?.profile.biomasksV1);
     maskWorn=biomaskOnlineV1(biomask.item?.mask);
     vision=islesBiomaskVisionV1(biomask,selectedVision,hunter.appearance);
     const free: FreeHuntStateV1 | null = world && loaded ? createFreeHuntV1(world, freeRules, {movement, cloak}, loaded.profile, seed) : null;
-    if (free) {actor = free.player.actor;free.mitigateDamageV268=(amount,id)=>mitigateIslesHitV268(equipment,amount,id);}
+    if (free) actor = free.player.actor;
     let saveNote = loaded?.warning ?? "";
     let lastSave = performance.now();
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
@@ -695,12 +722,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const persist = () => {
       biomaskSessionRef.current=exportIslesBiomasksV1(biomask,biomaskInput());
       const profile=worldProfile??free?.profile;if(profile){profile.fieldcraftV268=exportIslesFieldcraftV268(fieldcraft);profile.biomasksV1=biomaskSessionRef.current;}
-      if (worldProfile) { const kept = saveIslesProfileV1(readProfileStorage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = false; lastSave = performance.now(); return; }
-      if (!free) return;
+      if (worldProfile) { const kept = saveIslesProfileV1(readProfileStorage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = !kept; lastSave = performance.now(); return kept; }
+      if (!free) return true;
       const ok = saveIslesProfileV1(readProfileStorage(), free.profile);
       saveNote = ok ? "" : "Progression non enregistrée (stockage local indisponible).";
-      free.dirty = false; lastSave = performance.now();
+      free.dirty = !ok; lastSave = performance.now();return ok;
     };
+    saveBeforeExitRef.current=persist;
     const rackSlot=(weapon:IslesReadyWeapon)=>hunter.loadout.weaponIds.findIndex(id=>weapon==="plasma"?id==="plasma-caster":hunterMeleeWeaponFor(id,equipment.ammo[id]??Infinity)===id);
     if(free){const slot=rackSlot(free.profile.readyWeapon);if(slot>=0)equipment.selected=slot as 0|1;}
     prepareAtRack.current = weapon => {
@@ -882,8 +910,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const eyeClear=(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number})=>lineClear({...a,y:a.y+.7},{...b,y:b.y+.7});
     const groundHeight=(x:number,z:number)=>match?(map.bases?groundAtV1(map,...tileAtV1(map,x,z)):0):heightAtV1(map,...tileAtV1(map,x,z));
     const supportGround=(x:number,z:number)=>{const [tx,tz]=tileAtV1(map,x,z);return tx>=0&&tz>=0&&tx<map.width&&tz<map.depth&&isWalkableV1(map,tx,tz)&&kindAtV1(map,tx,tz)!=="water"?groundHeight(x,z):null;};
-    const biomaskInput=():IslesBiomaskInputV1=>({actor:{...actor,health:health()},paused:pausedNow,groundAt:supportGround,clear:lineClear,
-      busy:actor.swimming||actor.wading||!!living?.riding||equipment.healRemaining>0||equipment.melee.phase!=="idle"||
+    const biomaskInput=(currentActor=actor):IslesBiomaskInputV1=>({actor:{...currentActor,health:health()},paused:pausedNow,groundAt:supportGround,clear:lineClear,
+      busy:currentActor.swimming||currentActor.wading||!!living?.riding||equipment.healRemaining>0||equipment.melee.phase!=="idle"||
         equipment.melee.defensePhase!=="neutral"||equipment.chargeSeconds>0||!!fieldcraft.rites.operation||!!fieldcraft.rites.carryingCorpseId||
         !!match?.yautja.trophy||!!free?.player.trophy||!!living?.trophies.taking});
     const biomaskResult=(result:IslesBiomaskResultV1)=>{
@@ -898,6 +926,19 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(biomask.message&&(result.changed||!result.accepted))equipment.message=biomask.message;
       return result.accepted;
     };
+    let biomaskFailureInStepV3=false;
+    const receiveHunterHitV3=(amount:number,id:string|undefined,contact?:IslesShotContactV3,currentActor=actor)=>{
+      if(health()<=0||match?.outcome||free?.player.dead)return 0;
+      const result=mitigateIslesBiomaskHitV3(equipment,biomask,amount,id,contact,biomaskInput(currentActor));
+      if(result.healthDamage>0)biomaskFailureInStepV3=false;
+      if(result.biomask){
+        if(result.biomask.events.some(event=>event.type==="failure"))biomaskFailureInStepV3=true;
+        biomaskResult(result.biomask);
+      }
+      return result.healthDamage;
+    };
+    if(match)match.mitigateDamageV268=(amount,id,contact)=>receiveHunterHitV3(amount,id,contact,match.yautja.actor);
+    if(free)free.mitigateDamageV268=(amount,id,contact)=>receiveHunterHitV3(amount,id,contact,free.player.actor);
     const runBiomaskCommand=(command:BiomaskCommandV1)=>{
       const ground=islesGroundBiomaskV1(biomask);
       const accepted=biomaskResult(commandIslesBiomaskV1(biomask,command,biomaskInput()));
@@ -947,6 +988,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const spent = (part: string, since: number) => { timing[part] = (timing[part] ?? 0) + nowMs() - since; };
     const simulate = (dt: number, first: boolean) => {
       if(pausedNow)return;
+      biomaskFailureInStepV3=false;
       const simulateFrom = nowMs();
       const input = moveInput();
       const fieldLoad=islesFieldcraftViewV268(fieldcraft,fieldInput()).load;
@@ -964,7 +1006,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if(once("KeyO"))runBiomaskCommand({type:"toggle"});
         const groundMask=islesGroundBiomaskV1(biomask);
         if(once("KeyG")&&groundMask&&Math.hypot(groundMask.x-actor.x,groundMask.z-actor.z)<1.6){
-          runBiomaskCommand({type:"recover"});pressed.delete("KeyG");
+          if(runBiomaskCommand({type:"recover"}))pressed.delete("KeyG");
         }
       }
       // The duel requires the physical removal, not a second Boolean toggle.
@@ -1173,19 +1215,19 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
-          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageIslesHunterSupportV268(support,event.targetId,event.damage);else if(!living.riding){living.health -= mitigateIslesHitV268(equipment,event.damage,"animal:"+event.animalId); living.hurtAt = seconds;} }
+          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageIslesHunterSupportV268(support,event.targetId,event.damage);else if(!living.riding){living.health -= receiveHunterHitV3(event.damage,"animal:"+event.animalId); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + (livingJson.species[event.species as keyof typeof livingJson.species]?.label ?? event.species));
           if (event.type === "preyKilled") note("Un " + (livingJson.species[event.predator as keyof typeof livingJson.species]?.label ?? event.predator) + " abat un "
             + (livingJson.species[event.prey as keyof typeof livingJson.species]?.label ?? event.prey) + ".");
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
-        const lived = stepIslesPeopleV1(living.people, living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
+        const lived = stepIslesPeopleV1(living.people, living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
         for (const event of lived.events) {
-          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageIslesHunterSupportV268(support,event.targetId,event.damage);else{living.health -= mitigateIslesHitV268(equipment,event.damage,"person:"+event.by); living.hurtAt = seconds;} }
+          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageIslesHunterSupportV268(support,event.targetId,event.damage);else{living.health -= receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3); living.hurtAt = seconds;} }
           if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; }
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
@@ -1341,7 +1383,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
                 canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt);
               living.boss = out.state;
-              if (out.hunterDamage > 0) { living.health -= mitigateIslesHitV268(equipment,out.hunterDamage,"boss"); living.hurtAt = seconds; }
+              if (out.hunterDamage > 0) { living.health -= receiveHunterHitV3(out.hunterDamage,"boss"); living.hurtAt = seconds; }
               for (const event of out.events) {
                 if (event.type === "phase") note(bossRules.bosses[event.boss]?.label + " · " + event.label + (event.text ? " : " + event.text : ""));
                 else if (event.type === "line") note(event.speaker + " : « " + event.text + " »");
@@ -1506,9 +1548,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(beforeActor.grounded&&!actor.grounded&&actor.vy>0)audio.playSfx("jump");
       if(!beforeActor.grounded&&actor.grounded)audio.playSfx("footstep");
       if(health()<beforeHealth){
-        // These engines report a health delta, not a head contact. Interrupt the
-        // hands without inventing localisation or automatic mask damage.
-        biomaskResult(stepIslesBiomaskV1(biomask,0,{...biomaskInput(),interrupt:true}));
+        // Localised gunshots were resolved at contact above. Other health deltas
+        // only interrupt the hands. Let a failure created by this very hit play
+        // its forced removal; a later hit/death can still settle the object.
+        if(!biomaskFailureInStepV3||health()<=0)
+          biomaskResult(stepIslesBiomaskV1(biomask,0,{...biomaskInput(),interrupt:true}));
         audio.playSfx("hit");speak("pain");
       }
       if(maskWorn&&arsenal.events.includes("plasma"))flashMask("weapon");
@@ -1607,8 +1651,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // Same native compositor and observer vision for both transports; absent
       // cosmetic packets retain the older peer's established simple-volume body.
       const {peerNow,audioPeers}=refreshRemoteAudio(),peerIds:string[]=[];
-      for(const peer of audioPeers){peerIds.push(peer.id);list.push(remoteHunters.entity({id:peer.id,state:peer.state,presentation:peer.presentation,
-        nowMs:peerNow,seconds,yaw,paused:pausedNow,vocalReceipt:remoteAudio.receipt(peer.id),vocalManaged:(peer.vocal?.seq??0)>0}));}
+      for(const peer of audioPeers){peerIds.push(peer.id);list.push(...remoteHunters.entities({id:peer.id,state:peer.state,presentation:peer.presentation,
+        nowMs:peerNow,seconds,yaw,world:biomask.world,paused:pausedNow,vocalReceipt:remoteAudio.receipt(peer.id),vocalManaged:(peer.vocal?.seq??0)>0}));}
       remoteHunters.retain(peerIds);
       if (match) {
         const look = reverseDef.view;
@@ -1888,6 +1932,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       last = now; acc += dt;
       let first = true;
       while (acc >= SIM_DT) { simulate(SIM_DT, first); first = false; acc -= SIM_DT; }
+      if(pausedNow)syncHunterVisualsV3();
       if (!first) pressed.clear();
       if (free && (free.dirty ? now - lastSave > 2000 : now - lastSave > 15000)) persist();
       if (worldProfile && worldDirty && now - lastSave > 2000) persist();
@@ -2043,7 +2088,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       canvas.removeEventListener("wheel", wheel);
       canvas.removeEventListener("pointerdown", gesture);
       sound.dispose();
-      persist();
+      if(!discardExitSaveRef.current)persist();
+      discardExitSaveRef.current=false;
+      saveBeforeExitRef.current=()=>true;
       realtime?.close();localNet?.close();remoteHunters.clear();
       scene.dispose();
       delete window.__islesV1;
@@ -2062,7 +2109,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const buttons=event.currentTarget.querySelectorAll<HTMLButtonElement>("button"),first=buttons[0],last=buttons[buttons.length-1];
       if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
       if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
-    }}><h2>Chasse en pause</h2><p>{room?"Pause locale. Les autres chasseurs poursuivent la salle.":"La chasse et le son sont suspendus."}</p><button type="button" ref={resumeRef} onClick={()=>pauseRef.current(false)}>Reprendre la chasse</button><button type="button" onClick={onQuit}>Retour aux Îles</button></div>}
+    }}><h2>Chasse en pause</h2><p>{room?"Pause locale. Les autres chasseurs poursuivent la salle.":"La chasse et le son sont suspendus."}</p><button type="button" ref={resumeRef} onClick={()=>{setBlockedExitV3(null);pauseRef.current(false);}}>Reprendre la chasse</button><button type="button" onClick={()=>leaveIslesV3("quit")}>Retour aux Îles</button>
+      {blockedExitV3&&<div role="alert" data-isles-save-blocked><p>L’enregistrement n’a pas été confirmé. L’état actuel de la chasse et du biomask est conservé ici.</p>
+        <button type="button" onClick={()=>leaveIslesV3(blockedExitV3)}>Réessayer et {blockedExitV3==="restart"?"rejouer":"quitter"}</button>
+        <button type="button" onClick={()=>discardIslesExitV3(blockedExitV3)}>{blockedExitV3==="restart"?"Rejouer":"Quitter"} sans enregistrer</button>
+      </div>}
+    </div>}
     {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
@@ -2079,7 +2131,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       <span role="status">{photoNotice}</span>
     </div>}
     <header className={styles.topbar}>
-      <button type="button" className={styles.quit} onClick={onQuit}>Quitter</button>
+      <button type="button" className={styles.quit} onClick={()=>leaveIslesV3("quit")}>Quitter</button>
       <button type="button" className={styles.quit} data-isles-pause onClick={()=>pauseRef.current(!paused)}>{paused?"Reprendre":"Pause"}</button>
       {hud && !r?.outcome && <button type="button" className={styles.quit} aria-label="Mode photo" onClick={() => {setPhotoNotice("");photoWasPaused.current=paused;pauseRef.current(true);setPhoto(true);}}><IslesHudGlyph icon="photo-frame"/></button>}
       {r ? <>
@@ -2235,7 +2287,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       <h2 id="isles-outcome-title"><IslesHudGlyph icon={r.outcome.winner === "humans" ? "hunt-humanWin" : "hunt-hunterWin"}/> {r.outcome.winner === "humans" ? "Victoire des humains" : "Victoire du Yautja"}</h2>
       <p>{OUTCOME_LABELS[r.outcome.kind]}</p>
       <p>Honneur {r.outcome.honor} · humains partis {r.outcome.escaped} · en vie {r.outcome.alive} · score humain {r.outcome.humanScore}</p>
-      <div><button type="button" onClick={() => setRestart(value => value + 1)}>Rejouer</button><button type="button" onClick={onQuit}>Retour aux Îles</button></div>
+      <div><button type="button" onClick={() => leaveIslesV3("restart")}>Rejouer</button><button type="button" onClick={()=>leaveIslesV3("quit")}>Retour aux Îles</button></div>
     </div> : null}
   </div>;
 }

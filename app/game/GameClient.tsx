@@ -214,6 +214,8 @@ import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4, boardingResu
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { captureShipBoardingNativeResumeV13, boardingNativeResumeCanAdvanceV13 } from './systems/shipBoardingNativeResumeV13';
 import { prepareShipBoardingNativeCheckpointV14 } from './systems/shipBoardingCampaignCheckpointV14';
+import { prepareBoardingBiomaskDepartureV3, commitBoardingBiomaskCheckpointV3, settleBoardingBiomaskV3, abandonLegacyBoardingBiomaskV3,
+  type BoardingBiomaskPatchV3 } from './systems/biomaskBoardingV3';
 import { prepareSpaceTravelContactSettlementV15 } from './systems/shipBoardingCampaignSettlementV15';
 import type { BoardingNativeConfigurationV14 } from './systems/shipBoardingNativeResumeV14';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingApproachV2, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
@@ -4094,14 +4096,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const prepared = prepareSpaceTravelContactSettlementV15(current, resolution, expectedContact);
     if (!prepared.accepted) { setToast(prepared.message); return false; }
     let boardingSupportPatch: BoardingSupportPatchV14 = {};
+    let boardingBiomaskPatch: BoardingBiomaskPatchV3 = {};
     if (resolution.kind === "boarding" && current.spaceBoardingResumeV4?.version === 3) {
       const support = settleBoardingSupportV14(current, expectedContact,
         current.spaceBoardingResumeV4.configuration, resolution.result, supportReports);
       if (!support.ok) { setToast(support.message); return false; }
       boardingSupportPatch = support.patch;
     }
+    if (resolution.kind === "boarding" && current.spaceBoardingResumeV4) {
+      const biomask = settleBoardingBiomaskV3(current, expectedContact, resolution.result, supportReports);
+      if (!biomask.ok) { setToast(biomask.message); return false; }
+      boardingBiomaskPatch = biomask.patch;
+    }
     // Route, passengers, journal and real support stock share one durable write.
-    if (!persistSocialProgress({ ...prepared.patch, ...boardingSupportPatch })) {
+    if (!persistSocialProgress({ ...prepared.patch, ...boardingSupportPatch, ...boardingBiomaskPatch })) {
       setToast('Contact non confirmé dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
       return false;
     }
@@ -4270,7 +4278,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     const support = commitBoardingSupportCheckpointV14(current, contact, configuration, checkpoint);
     if (!support.ok) { setToast(support.message); return false; }
-    if (!persistSocialProgress({ ...support.patch, spaceBoardingResumeV4: checkpoint })) {
+    const biomask = commitBoardingBiomaskCheckpointV3(current, contact, configuration, checkpoint);
+    if (!biomask.ok) { setToast(biomask.message); return false; }
+    if (!persistSocialProgress({ ...support.patch, ...biomask.patch, spaceBoardingResumeV4: checkpoint })) {
       setToast("L’abordage attend la confirmation de sa sauvegarde. Réessaie depuis le dialogue de pause.");
       return false;
     }
@@ -4284,6 +4294,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (contact.direction === "attack") {
       const support = prepareBoardingSupportDepartureV14(saveRef.current, contact);
       if (!support.ok) { setToast(support.message); return; }
+      const biomask = prepareBoardingBiomaskDepartureV3(saveRef.current, contact);
+      if (!biomask.ok) { setToast(biomask.message); return; }
     }
     setSpaceTravelBoardingV1({ contact, fighting: true, result: null });
   };
@@ -4307,6 +4319,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // departure transaction; merely opening or cancelling the briefing spends nothing.
   const spaceBoardingSupportDepartureV14 = spaceTravelBoardingV1?.fighting && spaceTravelBoardingV1.contact.direction === "attack"
     ? prepareBoardingSupportDepartureV14(save, spaceTravelBoardingV1.contact) : null;
+  const spaceBoardingBiomaskDepartureV3 = spaceTravelBoardingV1?.fighting && spaceTravelBoardingV1.contact.direction === "attack"
+    ? prepareBoardingBiomaskDepartureV3(save, spaceTravelBoardingV1.contact) : null;
   const spaceTravelContactPromptV1 = spaceTravelContactV1 ? <SpaceTravelContactV1 contact={spaceTravelContactV1}
     disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
     unsettled={!!spaceTravelUnsettledV1} resumeAvailable={!!resumeSpaceBoardingV4}
@@ -4328,7 +4342,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Cet abordage est engagé. Reprends la rencontre puis regagne physiquement le sas pour te replier.");
         return;
       }
-      if (persistSocialProgress({ spaceBoardingResumeV4: null })) {
+      const biomask = abandonLegacyBoardingBiomaskV3(current, stillPending);
+      if (!biomask.ok) { setToast(biomask.message); return; }
+      if (persistSocialProgress({ ...biomask.patch, spaceBoardingResumeV4: null })) {
         setToast("Point de reprise abandonné. Aucun trophée, navire ou crédit n'a été attribué.");
       }
     }}
@@ -7533,6 +7549,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (session.snapshot?.checksum === payload.snapshot.checksum && session.elapsed === payload.elapsed) return true;
     return commitCaptureExpeditionV2(reserveCaptureCheckpointCommandV2(session, payload));
   }, [commitCaptureExpeditionV2]);
+  const returnFromUnavailableCaptureV3 = useCallback((runId: string) => {
+    const current = saveRef.current, session = current.reserveCaptureExpeditionV2;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !session || session.status !== 'active' ||
+        session.config.sourceRunId !== runId || session.biomaskV3 !== undefined || captureExpeditionCandidateRefV2.current ||
+        reserveCapturePendingUpdateRefV1.current !== null || pendingSocialWriteRef.current || pendingTrophyCommitRef.current ||
+        pendingTerminalRunRef.current || campaignOperationRef.current || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy) return;
+    // The wrapper has mounted no simulation and changed no archive. Returning
+    // to the menu must preserve this conflicting historical save byte for byte.
+    sessionAliveRef.current = false; activeHuntSessionRef.current = null; ++archiveSelectionRef.current;
+    onMainMenu();
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, onMainMenu]);
   const finishCaptureExpeditionV2 = useCallback((result: HuntCaptureResultV2) => {
     const session = saveRef.current.reserveCaptureExpeditionV2;
     if (!session || session.status !== "active") { captureExpeditionFinishRefV2.current = null; return; }
@@ -8071,6 +8098,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             save={save} appearance={campaignAppearanceV146(save)} session={captureExpeditionSessionV2}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89 || captureExpeditionWritePendingV2 || !!captureExpeditionFailureV2}
             onCheckpoint={checkpointCaptureExpeditionV2} onSuspend={suspendCaptureExpeditionV2} onFinish={finishCaptureExpeditionV2}
+            onUnavailableReturn={returnFromUnavailableCaptureV3}
             onPersistMimicryProgramV276={commitCaptureMimicryProgramV2}
             onResumeFailure={() => setCaptureExpeditionFailureV2("Le point de reprise de cette capture n’a pas pu être rétabli. Il reste conservé ; aucune nouvelle rencontre n’a remplacé cette expédition.")}
             createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} onMusicContext={setHuntMusicContext} /> : undefined} /> :
@@ -11050,7 +11078,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               personalShipId: spacePersonalShipV159(save).owned ? spacePersonalShipV159(save).shipId : null,
               playerShipId: spacePersonalShipV159(save).shipId ?? undefined,
               boardingCrewCandidatesV6: eligibleShipBoardingCrewV6(save, spacePersonalShipV159(save).shipId),
-              ...(spaceBoardingSupportDepartureV14?.ok ? spaceBoardingSupportDepartureV14.configuration : {}) }}
+              ...(spaceBoardingSupportDepartureV14?.ok ? spaceBoardingSupportDepartureV14.configuration : {}),
+              ...(spaceBoardingBiomaskDepartureV3?.ok ? spaceBoardingBiomaskDepartureV3.configuration : {}) }}
             onComplete={result => concludeSpaceTravelBoardingV1(spaceTravelBoardingV1.contact, result)}
             onExit={() => setSpaceTravelBoardingV1(null)} />
         </Suspense>

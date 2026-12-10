@@ -17413,6 +17413,7 @@ function attachBoardingNativeHuntLifecycleV14(state: GameState,
 
 /** Discrete combat changes are saved immediately; motion and cooling clocks use the periodic save. */
 function boardingNativeHuntPersistenceKeyV14(state: GameState): string {
+  const mask = state.player.biomaskV1;
   return JSON.stringify([
     state.phase, state.damageTaken, state.kills, state.scans, state.supportKills, state.secondWindUsed,
     state.player.health, state.player.medicomps, state.player.weaponAmmo,
@@ -17425,6 +17426,10 @@ function boardingNativeHuntPersistenceKeyV14(state: GameState): string {
     state.boardingCaptivesV10?.map(actor => [actor.id, actor.health, actor.status]),
     state.trophyCarried, state.trophyClaim?.id,
     state.regularTrophyDrops.map(drop => [drop.id, drop.collected]),
+    // Persist reached ownership/connection stages, not every animation tick.
+    mask ? [mask.maskId, mask.condition, mask.location, mask.ground, biomaskOnlineV1(mask),
+      mask.operation && [mask.operation.kind, mask.operation.destination, mask.operation.forced,
+        mask.operation.fromStowed ?? false, mask.operation.ground, sampleBiomaskPresentationV1(mask)?.stage]] : null,
   ]);
 }
 
@@ -18162,6 +18167,25 @@ export async function createModularHunterCanvasRenderer(options: {
     /** Ground anchor in top-left texture coordinates, independent of the current pose. */
     footAnchor: { x: .5, y: 436 / 512 },
     missingAssets,
+    /** Render the owner's detached piece into an independently owned texture.
+     * This path does not bind optics, advance a pose, or touch a vocal receipt. */
+    renderBiomaskObjectV3(frame: ModularHunterCanvasFrame, target: HTMLCanvasElement): boolean {
+      if (disposed || target === canvas || target === maskOpticsCanvas) return false;
+      const maskId = hunterBiomaskIdV1(visualAppearance);
+      const mask = maskId ? normalizeBiomaskLifecycleV1(frame.biomaskV1, maskId) : null;
+      if (target.width !== canvas.width) target.width = canvas.width;
+      if (target.height !== canvas.height) target.height = canvas.height;
+      const objectContext = target.getContext("2d");
+      if (!objectContext) return false;
+      objectContext.setTransform(1, 0, 0, 1, 0, 0);
+      objectContext.clearRect(0, 0, target.width, target.height);
+      if (!mask || mask.location !== "ground" || !mask.ground) return false;
+      const vision: VisionRenderMode = frame.visionMode === "native-red" ? "native-red" : normalizeVisionMode(frame.visionMode);
+      const spectral = createVisionCanvasContext(objectContext, vision);
+      drawHuntGroundBiomaskV1(spectral, { ...game, player: { ...player, biomaskV1: mask } }, visualAppearance, bank, false);
+      markVisionProcessed(target, vision);
+      return true;
+    },
     render(frame: ModularHunterCanvasFrame) {
       if (disposed) return;
       const seconds = !frame.paused && Number.isFinite(frame.seconds) ? Math.max(0, frame.seconds) : lastTime;

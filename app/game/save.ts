@@ -117,6 +117,8 @@ import { isHuntSupportFacilitiesV2, restoreHuntSupportFacilitiesV2 } from "./sys
 import { isFieldSupplyV3, restoreFieldSupplyV3 } from "./systems/fieldSupplyV3";
 import { isBiomaskCampaignV2, restoreBiomaskCampaignV2, isBiomaskCampaignSuccessorV2,
   biomaskNewWorkshopCostV2 } from "./systems/biomaskCampaignV2";
+import { reserveCaptureBiomaskSaveIssueV3 } from './systems/biomaskReserveCaptureV3';
+import { boardingBiomaskSaveIssueV3, boardingBiomaskSuccessorV3 } from './systems/biomaskBoardingV3';
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
@@ -1899,7 +1901,10 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (result.save) return result;
   return { ...result,
     ...(reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value) ? { protectedReserveCaptureIntakeV1: true as const } : {}),
-    ...(isRecord(value) && value.biomaskCampaignV2 !== undefined ? { protectedBiomaskCampaignV2: true as const } : {}) };
+    ...(isRecord(value) && (value.biomaskCampaignV2 !== undefined ||
+      isRecord(value.reserveCaptureExpeditionV2) && value.reserveCaptureExpeditionV2.biomaskV3 !== undefined ||
+      isRecord(value.spaceBoardingResumeV4) && isRecord(value.spaceBoardingResumeV4.configuration) &&
+        value.spaceBoardingResumeV4.configuration.biomaskFlightV2 !== undefined) ? { protectedBiomaskCampaignV2: true as const } : {}) };
 }
 
 function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
@@ -1943,6 +1948,8 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
         !isBiomaskCampaignV2(raw, value.createdAt))
       return { save: null, failure: "invalid-save", protectedBiomaskCampaignV2: true };
   }
+  const hostedBiomaskIssueV3 = reserveCaptureBiomaskSaveIssueV3(value) ?? boardingBiomaskSaveIssueV3(value);
+  if (hostedBiomaskIssueV3) return { save: null, failure: hostedBiomaskIssueV3, protectedBiomaskCampaignV2: true };
   const medical = inspectPlayerProstheticsV1(value.prostheticsV1, typeof value.createdAt === "string" ? value.createdAt : "");
   if (medical.status === "future") return { save: null, failure: "future-version" };
   if (medical.status === "invalid" || medical.status === "foreign") return { save: null, failure: "invalid-save" };
@@ -2733,6 +2740,7 @@ function persistCampaign(
       }
       if (!isBiomaskCampaignSuccessorV2(previous.biomaskCampaignV2, requested.biomaskCampaignV2, previous.createdAt))
         return failed("save-conflict", previous);
+      if (!boardingBiomaskSuccessorV3(previous, requested)) return failed('save-conflict', previous);
       const biomaskCostV2 = biomaskNewWorkshopCostV2(previous.biomaskCampaignV2, requested.biomaskCampaignV2, previous.createdAt);
       if (biomaskCostV2 !== null && requested.profile.clanMarks !== previous.profile.clanMarks - biomaskCostV2)
         return failed("save-conflict", previous);

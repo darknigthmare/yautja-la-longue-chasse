@@ -59,9 +59,10 @@ consommé par `GameClient` et `HuntCanvas`.
 
 Le registre campagne V2 est relié au départ principal depuis le briefing, à
 l’arrivée sur la planète, au checkpoint de la chasse, à sa suspension/reprise
-et au rapport de fin ou d’abandon. Les autres hôtes spécialisés de `HuntCanvas`
-conservent le cycle physique V1 ; ce document ne leur attribue pas une
-transaction campagne V2 tant qu’ils ne transportent pas ce contrat de départ.
+et au rapport de fin ou d’abandon. À la livraison V2, les autres hôtes spécialisés
+de `HuntCanvas` conservaient le cycle physique V1. La [suite V3](biomask-specialized-hosts-v3.md)
+raccorde désormais l’expédition de capture V2 et l’abordage natif d’un contact
+de route à ce contrat ; elle ne l’attribue pas aux autres hôtes spécialisés.
 [The Isles](isles-biomask-lifecycle-v1.md) dispose de son propre registre, qui
 ne débite pas les marques et ne modifie pas les pièces de la campagne.
 

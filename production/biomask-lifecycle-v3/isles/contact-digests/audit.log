@@ -1,0 +1,13 @@
+verdant 3 unchanged 
+verdant 77 unchanged 
+verdant 2026 unchanged 
+tallgrass 3 combat changed yautja.health
+tallgrass 77 combat changed yautja.health
+tallgrass 2026 combat changed yautja.health
+saltmarsh 3 combat changed yautja.health
+saltmarsh 77 combat changed yautja.health
+saltmarsh 2026 combat changed yautja.health
+hollowpine 3 unchanged 
+hollowpine 77 unchanged 
+hollowpine 2026 unchanged 
+{"status":"DETERMINISTIC_GEOMETRIC_COMBAT_CHANGE","currentFrozen":{"verdant":["fa026a0a213d7d8f","d93f63809427585c","6c21ca6ae60e4f1d"],"tallgrass":["fa874a032e47446e","c3808de2cc5ffa5f","7a5c04963c741756"],"saltmarsh":["c42f8d49b94794cf","4b30560bedd770a8","685f721a887cb22e"],"hollowpine":["a3e50c73619d66aa","9337a937c9c5fd81","1abdd59009e71b68"]},"output":"/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/production/biomask-lifecycle-v3/isles/contact-digests"}

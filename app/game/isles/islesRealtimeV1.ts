@@ -4,6 +4,9 @@ import {buildIslesHunterAppearanceV269, createIslesPresentationStoreV269, islesP
   type IslesAppearancePacketV269, type IslesPresentationPacketV269} from "./islesHunterPresentationV269";
 import {createIslesVocalSenderV270, createIslesVocalStoreV270, parseIslesVocalPacketV270,
   type IslesVocalEventV270, type IslesVocalPacketV270, type IslesVocalViewV270} from "./islesVocalProtocolV270";
+import {ISLES_BIOMASK_NETWORK_LIMITS_V3, parseIslesBiomaskPacketV3, parseIslesBiomaskSnapshotV3,
+  type IslesBiomaskPacketV3, type IslesBiomaskSnapshotV3} from "./islesBiomaskNetworkV3";
+import {hunterBiomaskIdentityV2} from "../systems/biomaskIdentityV2";
 /**
  * The Isles V1 · hunting together in the whole archipelago, over Supabase Realtime (docs/campagne/ISLES_MULTIJOUEUR_20261129.md).
  * The room code gives the channel and the seed of the world, so every hunter of a room has the same archipelago; the
@@ -59,6 +62,7 @@ export interface IslesHunterStateV1 { x: number; y: number; z: number; facing: n
 export type IslesRealtimeMessageV1 =
   | {type: "appearance"; from: string; packet: IslesAppearancePacketV269}
   | {type: "presentation"; from: string; packet: IslesPresentationPacketV269}
+  | {type: "biomask"; from: string; packet: IslesBiomaskPacketV3}
   | {type: "vocal"; from: string; packet: IslesVocalPacketV270}
   | {type: "state"; from: string; t: number; state: IslesHunterStateV1; session?: string}
   | {type: "kill"; from: string; target: string; kind: "person" | "animal"}
@@ -103,8 +107,9 @@ function nearOf(value: unknown, from: string): IslesTrophyNearV1[] | null {
 export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: IslesRoomRulesV1 = ISLES_ROOM_RULES_V1): IslesRealtimeMessageV1 | null {
   if (!object(payload) || !text(payload.from, 64)) return null;
   const from = payload.from;
-  if (event === "appearance" || event === "presentation" || event === "vocal") {
+  if (event === "appearance" || event === "presentation" || event === "vocal" || event === "biomask") {
     if (Object.keys(payload).some(key => key !== "from" && key !== "packet")) return null;
+    if (event === "biomask") { const packet = parseIslesBiomaskPacketV3(payload.packet); return packet ? {type: "biomask", from, packet} : null; }
     if (event === "vocal") { const packet = parseIslesVocalPacketV270(payload.packet); return packet ? {type: "vocal", from, packet} : null; }
     if (event === "appearance") { const packet = parseIslesAppearancePacketV269(payload.packet); return packet ? {type: "appearance", from, packet} : null; }
     const packet = parseIslesPresentationPacketV269(payload.packet); return packet ? {type: "presentation", from, packet} : null;
@@ -322,6 +327,7 @@ export interface IslesRealtimeClientV1 {
   send(message: IslesRealtimeOutgoingV1): boolean;
   sendAppearance(profile: IslesHunterAppearanceV269): boolean;
   sendPresentation(frame: IslesHunterPresentationFrameV269): boolean;
+  sendBiomask(snapshot: IslesBiomaskSnapshotV3): boolean;
   presentation(id: string, now?: number): IslesHunterPresentationViewV269 | null;
   sendVocal(event: IslesVocalEventV270): boolean;
   vocal(id: string, now?: number): IslesVocalViewV270 | null;
@@ -350,6 +356,7 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
   const session = islesPresentationSessionV269(), cosmetics = createIslesPresentationStoreV269(ISLES_ROOM_MAX_HUNTERS_V1);
   const vocals = createIslesVocalStoreV270(cosmetics.clock, ISLES_ROOM_MAX_HUNTERS_V1);
   let localAppearance: IslesAppearancePacketV269 | null = null, localPresentation: IslesPresentationPacketV269 | null = null;
+  let localBiomask: IslesBiomaskPacketV3 | null = null, biomaskAt = -Infinity, biomaskSeq = 0;
   let appearanceKey = "", appearanceSent = 0, appearanceAt = -Infinity, presentationAt = -Infinity, presentationSeq = 0;
   const stateTimes = new Map<string, number>(), memberVersions = new Map<string, string>();
   const topic = "realtime:isles:" + options.code, joinRef = "1";
@@ -372,6 +379,8 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
     if (localAppearance) { push("broadcast", {type: "broadcast", event: "appearance", payload: {from: options.id, packet: localAppearance}}); appearanceSent = localAppearance.revision; }
     if (localPresentation && localAppearance?.revision === localPresentation.revision)
       push("broadcast", {type: "broadcast", event: "presentation", payload: {from: options.id, packet: {...localPresentation, baseline: true, ageMs: Math.min(60000, Math.max(0, options.clock() - localPresentation.t * 1000))}}});
+    if (localBiomask && localAppearance?.revision === localBiomask.revision)
+      push("broadcast", {type: "broadcast", event: "biomask", payload: {from: options.id, packet: {...localBiomask, baseline: true, ageMs: Math.min(60000, Math.max(0, options.clock() - localBiomask.t * 1000))}}});
   };
   const syncMembers = () => {
     const list = hunters().slice(0, ISLES_ROOM_MAX_HUNTERS_V1), present = new Set(list.map(v => v.id));
@@ -414,6 +423,7 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
       if (!message || message.from === options.id || status !== "open" || !hunters().slice(0, ISLES_ROOM_MAX_HUNTERS_V1).some(v => v.id === message.from)) return;
       if (message.type === "appearance") { if (cosmetics.appearance(message.from, message.packet, options.clock())) changed(); return; }
       if (message.type === "presentation") { if (cosmetics.receivePresentation(message.from, message.packet, options.clock()).accepted) changed(); return; }
+      if (message.type === "biomask") { if (cosmetics.biomask(message.from, message.packet, options.clock())) changed(); return; }
       if (message.type === "vocal") {
         vocals.receive(message.from, message.packet, options.clock());
         // A refused newer sequence can still clear the old voice. Notify after
@@ -469,6 +479,13 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
       if (!clean || !localAppearance || appearanceSent !== localAppearance.revision || status !== "open" || socket.readyState !== 1 || now - presentationAt < ISLES_PRESENTATION_LIMITS_V269.presentationIntervalMs) return false;
       presentationAt = now; localPresentation = {v: 1, session, revision: localAppearance.revision, seq: ++presentationSeq, t: Math.max(0, now / 1000), frame: clean};
       push("broadcast", {type: "broadcast", event: "presentation", payload: {from: options.id, packet: localPresentation}}); return true;
+    },
+    sendBiomask(snapshot) {
+      if (!localAppearance || appearanceSent !== localAppearance.revision || status !== "open" || socket.readyState !== 1) return false;
+      const now = options.clock(), clean = parseIslesBiomaskSnapshotV3(snapshot, hunterBiomaskIdentityV2(localAppearance.profile.appearance));
+      if (!clean || now - biomaskAt < ISLES_BIOMASK_NETWORK_LIMITS_V3.intervalMs) return false;
+      biomaskAt = now; localBiomask = {v: 1, session, revision: localAppearance.revision, seq: ++biomaskSeq, t: Math.max(0, now / 1000), snapshot: clean};
+      push("broadcast", {type: "broadcast", event: "biomask", payload: {from: options.id, packet: localBiomask}}); return true;
     },
     presentation: (id, now = options.clock()) => cosmetics.view(id, now),
     sendVocal(event) {

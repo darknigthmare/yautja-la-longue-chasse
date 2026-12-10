@@ -2,6 +2,7 @@ import {createIslesPresentationStoreV269, parseIslesAppearancePacketV269, parseI
   islesPresentationSessionValidV269, islesRecordV269, ISLES_PRESENTATION_LIMITS_V269,
   type IslesAppearancePacketV269, type IslesPresentationPacketV269} from "./islesHunterPresentationV269";
 import {createIslesVocalStoreV270, parseIslesVocalPacketV270, ISLES_VOCAL_LIMITS_V270, type IslesVocalPacketV270} from "./islesVocalProtocolV270";
+import {parseIslesBiomaskPacketV3, type IslesBiomaskPacketV3} from "./islesBiomaskNetworkV3";
 /** The Isles V1 · minimal network room for the test island (production step 2: 2 then 6 players).
  * Server-side and transport-free: the WebSocket service (scripts/serve-isles-room-v1.mjs) feeds it
  * messages and broadcasts its snapshots. Movement is predicted by each client and checked here
@@ -25,6 +26,7 @@ export type IslesClientMessageV1 =
   | {t: "strike"; seq: number; target: string}
   | {t: "appearance"; packet: IslesAppearancePacketV269}
   | {t: "presentation"; packet: IslesPresentationPacketV269}
+  | {t: "biomask"; packet: IslesBiomaskPacketV3}
   | {t: "vocal"; packet: IslesVocalPacketV270};
 
 export type IslesServerMessageV1 =
@@ -38,13 +40,14 @@ export type IslesServerMessageV1 =
   | {t: "left"; id: string}
   | {t: "appearance"; id: string; packet: IslesAppearancePacketV269}
   | {t: "presentation"; id: string; packet: IslesPresentationPacketV269}
+  | {t: "biomask"; id: string; packet: IslesBiomaskPacketV3}
   | {t: "vocal"; id: string; packet: IslesVocalPacketV270};
 
 interface Seat extends IslesNetPlayerV1 { lastInputAt: number; lastSeq: number; lastStrikeAt: number; spawnIndex: number }
 
 /** Local delivery metadata only; the enclosed message keeps the existing wire format. */
 export interface IslesRoomDeliveryV271 {
-  message: Extract<IslesServerMessageV1, {t: "presentation" | "vocal"}>;
+  message: Extract<IslesServerMessageV1, {t: "presentation" | "vocal" | "biomask"}>;
   /** A delayed live start is heard only by seats present when that event arrived. */
   audience?: readonly string[];
 }
@@ -74,8 +77,9 @@ export function parseIslesClientMessageV1(text: string): IslesClientMessageV1 | 
     return name ? {t: "hello", name, protocol: ISLES_PROTOCOL_V1,
       ...(islesPresentationSessionValidV269(m.presentationSession) ? {presentationSession: m.presentationSession} : {})} : null;
   }
-  if (m.t === "appearance" || m.t === "presentation" || m.t === "vocal") {
+  if (m.t === "appearance" || m.t === "presentation" || m.t === "vocal" || m.t === "biomask") {
     if (Object.keys(m).some(key => key !== "t" && key !== "packet")) return null;
+    if (m.t === "biomask") { const packet = parseIslesBiomaskPacketV3(m.packet); return packet ? {t: "biomask", packet} : null; }
     if (m.t === "vocal") { const packet = parseIslesVocalPacketV270(m.packet); return packet ? {t: "vocal", packet} : null; }
     if (m.t === "appearance") { const packet = parseIslesAppearancePacketV269(m.packet); return packet ? {t: "appearance", packet} : null; }
     const packet = parseIslesPresentationPacketV269(m.packet); return packet ? {t: "presentation", packet} : null;
@@ -96,6 +100,7 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
   const cosmetics = createIslesPresentationStoreV269();
   const vocals = createIslesVocalStoreV270(cosmetics.clock);
   const appearances = new Map<string, IslesAppearancePacketV269>(), presentations = new Map<string, IslesPresentationPacketV269>();
+  const biomasks = new Map<string, IslesBiomaskPacketV3>(), biomaskAt = new Map<string, number>(), pendingBiomasks = new Set<string>();
   const presentationAt = new Map<string, number>(), appearanceAt = new Map<string, number>();
   const publishedPresentations = new Map<string, Pick<IslesPresentationPacketV269, "session" | "revision" | "seq" | "t">>();
   const pendingPresentations = new Set<string>();
@@ -125,6 +130,9 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
     presentationAt.set(id, now); publishedPresentations.set(id, {session: packet.session, revision: packet.revision, seq: packet.seq, t: packet.t});
     pendingPresentations.delete(id); return {t: "presentation", id, packet};
   };
+  const publishBiomask = (id: string, packet: IslesBiomaskPacketV3, now: number): Extract<IslesServerMessageV1, {t: "biomask"}> => {
+    biomaskAt.set(id, now); pendingBiomasks.delete(id); return {t: "biomask", id, packet};
+  };
   const publishedPoseFresh = (id: string, requiredSequence: number, nowMs: number): boolean => {
     const sent = publishedPresentations.get(id), clock = cosmetics.clock(id);
     if (!sent || !clock || sent.session !== clock.session || sent.revision !== clock.revision || sent.seq < requiredSequence) return false;
@@ -139,6 +147,11 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
       const packet = presentations.get(id);
       if (!seats.has(id) || !packet) { pendingPresentations.delete(id); continue; }
       if (now - (presentationAt.get(id) ?? -Infinity) >= .04) out.push({message: publishPresentation(id, packet, now)});
+    }
+    for (const id of pendingBiomasks) {
+      const packet = biomasks.get(id);
+      if (!seats.has(id) || !packet) { pendingBiomasks.delete(id); continue; }
+      if (now - (biomaskAt.get(id) ?? -Infinity) >= .04) out.push({message: publishBiomask(id, packet, now)});
     }
     // Poses precede voices in this same delivery batch, including a tick caused by a join.
     for (const [id, pending] of pendingVocals) {
@@ -174,6 +187,7 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
     leave(id: string): IslesServerMessageV1 | null {
       if (!seats.delete(id)) return null;
       appearances.delete(id); presentations.delete(id); presentationAt.delete(id); appearanceAt.delete(id);
+      biomasks.delete(id); biomaskAt.delete(id); pendingBiomasks.delete(id);
       publishedPresentations.delete(id); pendingPresentations.delete(id); pendingVocals.delete(id); syncCosmetics();
       return {t: "left", id};
     },
@@ -182,6 +196,7 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
       const packet = parseIslesAppearancePacketV269(raw);
       if (!seats.has(id) || !packet || now - (appearanceAt.get(id) ?? -Infinity) < .25 || !cosmetics.appearance(id, packet, now * 1000)) return null;
       appearances.set(id, packet); presentations.delete(id); appearanceAt.set(id, now);
+      biomasks.delete(id); biomaskAt.delete(id); pendingBiomasks.delete(id);
       publishedPresentations.delete(id); pendingPresentations.delete(id); pendingVocals.delete(id);
       return {t: "appearance", id, packet};
     },
@@ -191,6 +206,14 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
       presentations.set(id, packet); pendingPresentations.add(id);
       // Publication cadence never discards the newest validated snapshot or its source clock.
       return now - (presentationAt.get(id) ?? -Infinity) >= .04 ? publishPresentation(id, packet, now) : null;
+    },
+    /** A socket can describe only its own current piece. No mutation commands
+     * or caller-selected remote owner IDs exist on this stream. */
+    biomask(id: string, raw: unknown, now: number): IslesServerMessageV1 | null {
+      const packet = parseIslesBiomaskPacketV3(raw);
+      if (!seats.has(id) || !packet || !cosmetics.biomask(id, packet, now * 1000)) return null;
+      biomasks.set(id, packet); pendingBiomasks.add(id);
+      return now - (biomaskAt.get(id) ?? -Infinity) >= .04 ? publishBiomask(id, packet, now) : null;
     },
     /** A live transient only. Identity comes from the socket seat; no join/snapshot replay exists. */
     vocal(id: string, raw: unknown, now: number): IslesServerMessageV1 | null {
@@ -213,6 +236,8 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
         out.push({t: "appearance", id, packet});
         const frame = presentations.get(id), clock = cosmetics.clock(id);
         if (frame && clock) out.push({t: "presentation", id, packet: {...frame, baseline: true, ageMs: Math.min(60000, Math.max(0, now * 1000 - clock.receivedAt))}});
+        const mask = biomasks.get(id), maskAt = cosmetics.biomaskReceivedAt(id);
+        if (mask && maskAt !== null) out.push({t: "biomask", id, packet: {...mask, baseline: true, ageMs: Math.min(60000, Math.max(0, now * 1000 - maskAt))}});
       }
       return out;
     },
@@ -302,8 +327,9 @@ export function parseIslesServerMessageV1(text: string): IslesServerMessageV1 | 
   const n = (v: unknown, min: number, max: number): v is number => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
   const integer = (v: unknown, min: number, max = 2147483647): v is number => Number.isInteger(v) && n(v, min, max);
   const point = (v: unknown): v is Record<string, unknown> & {x: number; z: number} => islesRecordV269(v) && n(v.x, -1e6, 1e6) && n(v.z, -1e6, 1e6);
-  if (m.t === "appearance" || m.t === "presentation" || m.t === "vocal") {
+  if (m.t === "appearance" || m.t === "presentation" || m.t === "vocal" || m.t === "biomask") {
     if (!id(m.id) || Object.keys(m).some(key => !["t", "id", "packet"].includes(key))) return null;
+    if (m.t === "biomask") { const packet = parseIslesBiomaskPacketV3(m.packet); return packet ? {t: "biomask", id: m.id, packet} : null; }
     if (m.t === "vocal") { const packet = parseIslesVocalPacketV270(m.packet); return packet ? {t: "vocal", id: m.id, packet} : null; }
     if (m.t === "appearance") { const packet = parseIslesAppearancePacketV269(m.packet); return packet ? {t: "appearance", id: m.id, packet} : null; }
     const packet = parseIslesPresentationPacketV269(m.packet); return packet ? {t: "presentation", id: m.id, packet} : null;

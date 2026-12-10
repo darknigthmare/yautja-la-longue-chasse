@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T14:36:42.872600+00:00",
+  "status": "PASS",
+  "baselineCommit": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+  "scope": "Localized enemy shot producers, geometric contact resolver, six existing-mode regression suites and pinned V2 replay comparison. Node execution only; no browser pass claimed.",
+  "environment": {
+    "NODE_OPTIONS": "--max-old-space-size=512",
+    "GOMEMLIMIT": "128MiB"
+  },
+  "checks": [
+    {
+      "name": "sequential-production-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/isles-shot-contact-v3.test.mjs",
+        "tests/isles-people-v1.test.mjs",
+        "tests/isles-free-hunt-v1.test.mjs",
+        "tests/isles-reverse-hunt-v1.test.mjs",
+        "tests/isles-reverse-hunt-cities-v1.test.mjs",
+        "tests/isles-reverse-hunt-maps-v1.test.mjs"
+      ],
+      "exitCode": 0,
+      "counts": {
+        "tests": 111,
+        "pass": 111,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "newContactTests": 17,
+      "durationMs": 12027.030676,
+      "log": "regression.log"
+    },
+    {
+      "name": "pinned-v2-v3-comparison",
+      "command": [
+        "node",
+        "scripts/qa-isles-contact-digests-v3.mjs"
+      ],
+      "exitCode": 0,
+      "status": "DETERMINISTIC_GEOMETRIC_COMBAT_CHANGE",
+      "scenarios": 12,
+      "unchangedDigests": 6,
+      "changedDigests": 6,
+      "firstChangedField": "yautja.health only",
+      "sameRngAndHumanCadencesAtFirstDifference": true,
+      "replayDeterminism": true,
+      "changedDuringRun": [],
+      "report": "comparison.json",
+      "log": "audit.log"
+    }
+  ],
+  "fileHashes": {
+    "app/game/isles/islesShotContactV3.ts": "52e00203e866a6b6e828e21c514874449c79c32f532483ef4ef9032359a90c9e",
+    "app/game/isles/islesPeopleV1.ts": "99ebc41dea7c1da9e8f23343f8fa2b9e27c8dd862f374d530ac36c74f24761c4",
+    "app/game/isles/islesFreeHuntV1.ts": "e87aa6dec14ac7d6a50604154b7d0355222454b7350d0fe8442d1ecc47499ea8",
+    "app/game/isles/islesReverseHuntV1.ts": "2789c27196b4d33c82ce1bffad622649e7e42701fd3fd7ff95e630fca58578d4",
+    "tests/isles-shot-contact-v3.test.mjs": "fb480e0293d12f86f2a66019ceb669187a30ea1615a008b070cf6eb0525919c5",
+    "tests/isles-people-v1.test.mjs": "8bfb592011b65dcf5b82d13765f768c21af98e281b21167247f2e455d09e6f65",
+    "tests/isles-free-hunt-v1.test.mjs": "408193a1229e05eaa3600e5b9056144496bc27858c68c92dc674a96e992b5814",
+    "tests/isles-reverse-hunt-v1.test.mjs": "49161554022413f7c6eea530461166795b082284d658312c0c7aa45476400358",
+    "tests/isles-reverse-hunt-cities-v1.test.mjs": "f9cfc81a26cb2905fdc173a1d43e892d21540e7af240ac502de23ef4927d08d7",
+    "tests/isles-reverse-hunt-maps-v1.test.mjs": "4dc752de52cf774a0c4abdb4d3969f943266c8fa752924f4aa5f7f8511f27a0e",
+    "tests/helpers/isles-shot-runtime-v3.mjs": "24ed579e4fa19261a7cd8b07275c152a7f8a080da0b479841ee5beed432c5f5e",
+    "scripts/qa-isles-contact-digests-v3.mjs": "fd814cfa95075cfe3e3bb4724a9dbf4bf8a95a21a24f3429af779ece07d1eca1",
+    "docs/gameplay/isles-biomask-contacts-v3.md": "ba75bc8fd4d745055ef7066ec241a0088578fc597151a254a053cc70faef8854",
+    "app/game/data/islesFreeHuntV1.json": "370969d5a7c351dc50419d2049ee51d5181eb063243f259f1d30c549fa9590ea",
+    "app/game/data/islesVerdantWorldV1.json": "33e7b78186f893baad2d0cfa204b32fcc67ecd5257248461ca5fe2b23ab9dab2",
+    "app/game/data/islesLivingWorldV1.json": "56b886843b5e953990b09293a9815739cb0759f1a69b71cc610a782d1484495c"
+  },
+  "evidenceHashes": {
+    "regression.log": "52e8ae06ac618af982bd56d3e8d8c73f3b209c2ecda2f7e4f0286cc1d469c0e6",
+    "audit.log": "0dec06db55dd58f99761c0450a9a0a2f50c2f7ff1f8708bac4af0de856a32165",
+    "comparison.json": "a1e484bc9cea056fa1863c4c903d95f434c94f7c34d9f30a14cf0b6eec392a82"
+  },
+  "limits": [
+    "The native Chromium Free proof remains unvalidated after renderer crash; see ../combat/verification.json.",
+    "The target is a gameplay ellipsoid envelope registered to the upright native rig, not a per-mask collision mesh.",
+    "Airborne, climbing, swimming and missing-pose targets remain unresolved body contacts; companions and non-localized attacks cannot wear the local player mask.",
+    "Hit outcomes can change with spatial dispersion; raw damage, cadences and the single seeded random draw remain in their original producer paths."
+  ],
+  "editorialCorrectionsAfterExecution": [
+    {
+      "at": "2026-12-10T14:45:34.180028+00:00",
+      "file": "docs/gameplay/isles-biomask-contacts-v3.md",
+      "change": "Clarified the Reverse table from “Même santé” to “Mêmes règles de santé”; geometric dispersion can change hit outcomes and final HP.",
+      "previousSha256": "7d74d5a6db7cab906ba3661f2bdaa3fbfe0b834d7784fdc915f3f6053f01df02",
+      "sha256": "ba75bc8fd4d745055ef7066ec241a0088578fc597151a254a053cc70faef8854",
+      "runtimeAndEvidenceHashesUnchanged": true
+    }
+  ]
+}

@@ -60,6 +60,8 @@ export interface IslesViewEntityV1 {
   hunterKit?:IslesNativeHunterKitV269;
   /** Stable transport session/revision, never a URL or an asset chosen by the observer. */
   hunterKitKey?:string;
+  /** Physical mask canvas is copied from this admitted owner's native painter. */
+  biomaskOwnerId?:string;
   houndKit?:{catalogueId:string|null;appearance?:AnimalAppearance};
   cloakProfile?: YautjaCloakStyleV267;
   cloakChangedAt?: number;
@@ -812,7 +814,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const attachNative = (slot:Slot,painter:ModularPainter,texture:CanvasTexture,opticsTexture?:CanvasTexture|null) => {
     const cloakUniforms=slot.cloak=createCloakUniforms();
     cloakUniforms.uIslesOptics.value=opticsTexture??null;slot.opticsTexture=opticsTexture??undefined;
-    const material=withCutaway(new MeshBasicMaterial({map:texture,transparent:true,alphaTest:.02,side:DoubleSide}),uniforms,true,false,false,false,{material:"yautja"},true);
+    const material=withCutaway(new MeshBasicMaterial({map:texture,transparent:true,alphaTest:.02,side:DoubleSide}),uniforms,
+      slot.kind!=="biomask",slot.kind==="biomask",false,false,slot.kind==="biomask"?{material:"metal",heat:.08,electrical:0,predtech:0}:{material:"yautja"},true);
     const compile=material.onBeforeCompile;
     material.onBeforeCompile=(shader,renderer)=>{
       compile.call(material,shader,renderer);Object.assign(shader.uniforms,cloakUniforms);
@@ -846,7 +849,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   };
 
   // Entity pool; the dropped mask uses the same native asset in its own fixed billboard.
-  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
+  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -877,13 +880,16 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   }
 
   for (const material of [cloakMaterial, pieceMaterial, beaconMaterial, headMaterial, tailMaterial, throwMaterial, searchMaterial]) sharedResources.material(material);
-  // At most two admitted partners, seven other local-room members and the one local dropped mask. Retired
-  // decoders count against this same bound until their promises settle.
-  const nativePool=createIslesNativePoolV269<ModularPainter>(10);
+  // Two admitted partners and seven peers own the asset banks. Up to eight
+  // ground masks have small private canvases copied from those banks (or the
+  // local painter); a dropped piece never requests another native decoder.
+  const nativePool=createIslesNativePoolV269<ModularPainter>(9);
   const detachNative=(slot:Slot)=>{
     if(slot.modular)slot.object.remove(slot.modular);
     slot.attachmentResources?.dispose();slot.attachmentResources=undefined;
     slot.texture=undefined;slot.opticsTexture=undefined;slot.modular=undefined;slot.painter=undefined;slot.cloak=undefined;
+    if(slot.maskCanvas){slot.maskCanvas.width=1;slot.maskCanvas.height=1;}
+    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;
     for(const child of slot.object.children)child.visible=child!==slot.hunter?.outline;
   };
   const attachPartner=(slot:Slot,entity:IslesViewEntityV1)=>{
@@ -895,6 +901,26 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     if(!painter||slot.painter===painter)return;
     slot.painter=painter;slot.texture=nativeTexture(painter.canvas);
     attachNative(slot,painter,slot.texture,painter.maskOpticsCanvas?nativeTexture(painter.maskOpticsCanvas):null);
+  };
+  const renderGroundMask=(slot:Slot,entity:IslesViewEntityV1,owners:ReadonlyMap<string,IslesViewEntityV1>,vision:VisionRenderMode,yaw:number)=>{
+    const ownerId=entity.biomaskOwnerId??(entity.id==="local-biomask"?"me":null),owner=ownerId?owners.get(ownerId):null;
+    const painter=ownerId==="me"?modularPainter:ownerId?pool.get(ownerId)?.painter:null;
+    if(!owner||!painter||!entity.hunterFrame||entity.hunterKitKey!==owner.hunterKitKey){if(slot.modular)detachNative(slot);return;}
+    if(slot.maskPainter!==painter){
+      if(slot.modular)detachNative(slot);
+      const target=document.createElement("canvas");target.width=painter.canvas.width;target.height=painter.canvas.height;
+      slot.maskCanvas=target;slot.maskPainter=painter;slot.texture=nativeTexture(target);slot.kitKey=entity.hunterKitKey;
+      attachNative(slot,painter,slot.texture,null);
+    }
+    const frame={...entity.hunterFrame,visionMode:vision};
+    // The object is still when its owner turns or walks. Only its actual state,
+    // exact appearance or observer palette can require repainting this copy.
+    const key=JSON.stringify([frame.biomaskV1,vision]);
+    if(slot.maskRenderKey!==key&&painter.renderBiomaskObjectV3(frame,slot.maskCanvas!)){
+      slot.maskRenderKey=key;slot.texture!.needsUpdate=true;
+    }
+    slot.frame=entity.hunterFrame;slot.object.rotation.set(0,yaw,0);
+    if(slot.modular)setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
   };
   const attachHound=(slot:Slot,entity:IslesViewEntityV1)=>{
     if(!entity.houndKit)return;
@@ -970,6 +996,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     if(slot.id)nativePool.remove(slot.id);
     if(slot.mixer){slot.mixer.stopAllAction();slot.mixer.uncacheRoot(slot.mixer.getRoot());}
     slot.attachmentResources?.dispose();slot.resources.dispose();slot.object.clear();
+    if(slot.maskCanvas){slot.maskCanvas.width=1;slot.maskCanvas.height=1;}
+    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;
     slot.attachmentResources=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
   };
@@ -1096,6 +1124,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     sea.position.x = state.target.x; sea.position.z = state.target.z;
 
     const seen = new Set<string>();
+    const nativeOwners=new Map(state.entities.filter(entity=>entity.kind==="yautja").map(entity=>[entity.id,entity]));
+    const admittedMasks=new Set(state.entities.filter(entity=>entity.kind==="biomask")
+      .sort((a,b)=>Number(b.id==="local-biomask")-Number(a.id==="local-biomask")||a.id.localeCompare(b.id)).slice(0,8).map(entity=>entity.id));
     let remoteNatives=0;
     for (const entity of state.entities) {
       seen.add(entity.id);
@@ -1132,7 +1163,11 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         if (gun) gun.visible = !entity.surrendered;
       }
       if(entity.id==="me"&&slot.hunter&&modularPainter&&hunterTexture&&!slot.modular)attachNative(slot,modularPainter,hunterTexture,hunterOpticsTexture);
-      if(entity.id!=="me"&&entity.hunterKit&&(!entity.id.startsWith("remote:")||remoteNatives++<7))attachPartner(slot,entity);
+      if(entity.kind==="biomask"){
+        if(admittedMasks.has(entity.id))renderGroundMask(slot,entity,nativeOwners,vision,state.yaw);
+        else if(slot.modular)detachNative(slot);
+      }
+      else if(entity.id!=="me"&&entity.hunterKit&&(!entity.id.startsWith("remote:")||remoteNatives++<7))attachPartner(slot,entity);
       else if(entity.id!=="me"){nativePool.remove(entity.id);if(slot.painter)detachNative(slot);}
       const painter=entity.id==="me"?modularPainter:slot.painter;
       if(painter&&slot.modular&&entity.hunterFrame){
@@ -1231,7 +1266,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         nativeRemoteMissing:[...pool.entries()].reduce((sum,[id,slot])=>sum+(id.startsWith("remote:")?(slot.painter?.missingAssets.length??0):0),0),nativePool:nativePool.stats(),resources:renderResources.stats()};
     },
     hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,optics:(id==="me"?modularPainter:slot.painter)?.maskOpticsIntensity??0,opticsTexture:!!slot.opticsTexture,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0),vocalCue:slot.frame?.vocalReceipt?.cue??null,vocalAge:slot.frame?.vocalReceipt?.time()??null}));},
-    nativeHunterCapture(id){const painter=id==="me"?modularPainter:pool.get(id)?.painter;return painter?.canvas.toDataURL("image/png")??null;},
+    nativeHunterCapture(id){const slot=pool.get(id),canvas=slot?.maskCanvas??(id==="me"?modularPainter:slot?.painter)?.canvas;return canvas?.toDataURL("image/png")??null;},
     dispose() {
       if(disposed)return;
       disposed = true;

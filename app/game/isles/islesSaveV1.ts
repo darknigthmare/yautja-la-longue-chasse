@@ -205,8 +205,11 @@ export function loadIslesProfileV1(storage: IslesStorageV1 | null): {profile: Is
 export function saveIslesProfileV1(storage: IslesStorageV1 | null, profile: IslesProfileV1): boolean {
   if (!storage) return false;
   try {
-    storage.setItem(ISLES_PROFILE_KEY_V1, JSON.stringify(migrateIslesProfileV1(profile)));
-    return true;
+    const text = JSON.stringify(migrateIslesProfileV1(profile));
+    storage.setItem(ISLES_PROFILE_KEY_V1, text);
+    // A storage shim may silently drop a write or fail during confirmation.
+    // Only the exact durable document permits the host to clear its dirty flag.
+    return storage.getItem(ISLES_PROFILE_KEY_V1) === text;
   } catch {
     return false;
   }

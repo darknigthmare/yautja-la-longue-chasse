@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.biomask-runtime-v2.json",
+  "include": [
+    "types/**/*.d.ts",
+    "node_modules/next/types/global.d.ts",
+    "app/game/HuntCanvas.tsx",
+    "app/game/IslesModeV1.tsx",
+    "app/game/ReserveCaptureExpeditionRunV2.tsx",
+    "app/game/SpaceTravelBoardingHandoffV1.tsx",
+    "app/game/ShipBoardingV1.tsx",
+    "app/game/systems/biomaskReserveCaptureV3.ts",
+    "app/game/systems/biomaskBoardingV3.ts",
+    "app/game/isles/islesBiomaskCombatV3.ts",
+    "app/game/isles/islesBiomaskNetworkV3.ts",
+    "app/game/isles/islesShotContactV3.ts",
+    "tests/browser/isles-biomask-combat-v3.fixture.tsx",
+    "tests/browser/isles-biomask-peer-v3.fixture.tsx"
+  ]
+}

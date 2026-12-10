@@ -3,6 +3,8 @@ import {buildIslesHunterAppearanceV269, createIslesPresentationStoreV269, islesP
   type IslesHunterPresentationFrameV269, type IslesHunterPresentationViewV269} from "./islesHunterPresentationV269";
 import {createIslesVocalSenderV270, createIslesVocalStoreV270,
   type IslesVocalEventV270, type IslesVocalViewV270} from "./islesVocalProtocolV270";
+import {ISLES_BIOMASK_NETWORK_LIMITS_V3, parseIslesBiomaskSnapshotV3, type IslesBiomaskSnapshotV3} from "./islesBiomaskNetworkV3";
+import {hunterBiomaskIdentityV2} from "../systems/biomaskIdentityV2";
 /** The Isles V1 · browser side of the test-island room (scripts/serve-isles-room-v1.mjs). */
 import {ISLES_PROTOCOL_V1, interpolatePlayerV1, parseIslesServerMessageV1, type IslesNetPlayerV1, type IslesNetPreyV1} from "./islesRoomV1";
 
@@ -31,6 +33,7 @@ export interface IslesNetClientV1 {
   strike(target: string): void;
   sendAppearance(profile: IslesHunterAppearanceV269): boolean;
   sendPresentation(frame: IslesHunterPresentationFrameV269): boolean;
+  sendBiomask(snapshot: IslesBiomaskSnapshotV3): boolean;
   presentation(id: string, now?: number): IslesHunterPresentationViewV269 | null;
   sendVocal(event: IslesVocalEventV270): boolean;
   vocal(id: string, now?: number): IslesVocalViewV270 | null;
@@ -47,6 +50,7 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
   const vocals = createIslesVocalStoreV270(cosmetics.clock);
   let localAppearance: IslesAppearancePacketV269 | null = null, appearanceKey = "", appearanceSent = 0;
   let appearanceAt = -Infinity, presentationAt = -Infinity, presentationSeq = 0, presentationRevision = 0, snapshotTick = -1;
+  let biomaskAt = -Infinity, biomaskSeq = 0;
   const buffer: {time: number; receivedAt: number; players: IslesNetPlayerV1[]; prey: IslesNetPreyV1}[] = [];
   const path = islesRoomUrlV1(url);
   if (!path) throw new TypeError("Adresse locale de la salle The Isles requise.");
@@ -78,6 +82,7 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
       onChange();
     } else if (message.t === "appearance") { if (message.id !== id && cosmetics.appearance(message.id, message.packet, performance.now())) onChange(); }
     else if (message.t === "presentation") { if (message.id !== id && cosmetics.receivePresentation(message.id, message.packet, performance.now()).accepted) onChange(); }
+    else if (message.t === "biomask") { if (message.id !== id && cosmetics.biomask(message.id, message.packet, performance.now())) onChange(); }
     else if (message.t === "vocal") {
       if (message.id !== id) {
         vocals.receive(message.id, message.packet, performance.now());
@@ -120,6 +125,14 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
       presentationAt = now; presentationRevision = localAppearance.revision;
       socket.send(JSON.stringify({t: "presentation", packet: {v: 1, session, revision: localAppearance.revision,
         seq: ++presentationSeq, t: now / 1000, frame: clean}})); return true;
+    },
+    sendBiomask(snapshot) {
+      if (!localAppearance || !flushAppearance() || status !== "open" || socket.readyState !== WebSocket.OPEN) return false;
+      const now = performance.now(), clean = parseIslesBiomaskSnapshotV3(snapshot, hunterBiomaskIdentityV2(localAppearance.profile.appearance));
+      if (!clean || now - biomaskAt < ISLES_BIOMASK_NETWORK_LIMITS_V3.intervalMs) return false;
+      biomaskAt = now;
+      socket.send(JSON.stringify({t: "biomask", packet: {v: 1, session, revision: localAppearance.revision,
+        seq: ++biomaskSeq, t: now / 1000, snapshot: clean}})); return true;
     },
     presentation: (id, now = performance.now()) => cosmetics.view(id, now),
     sendVocal(event) {

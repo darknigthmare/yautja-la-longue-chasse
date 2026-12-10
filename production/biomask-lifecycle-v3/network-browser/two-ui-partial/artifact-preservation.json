@@ -1,0 +1,9 @@
+{
+  "retained": [
+    "02-native-disconnected.png"
+  ],
+  "unavailable": [
+    "01-observer-two-native-hunters.png"
+  ],
+  "note": "The raw partial report is unchanged. An earlier ENOSPC attempt overwrote one uncopied world screenshot; it is not presented as retained visual evidence."
+}

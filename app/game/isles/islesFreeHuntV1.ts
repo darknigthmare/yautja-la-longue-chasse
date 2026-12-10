@@ -9,6 +9,7 @@ import {recordAltarFragment} from "./islesAltarFragmentsV211";
 import {islesReputationV1, type IslesProfileV1, type IslesReadyWeapon, type IslesTrophyV1} from "./islesSaveV1";
 import type {IslesWorldSiteV1} from "./islesWorldGenV1";
 import {visibleIslesCompanionTargetV268, type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
+import { fireIslesEnemyShotV3, islesShotTargetV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3, type IslesShotContactV3 } from "./islesShotContactV3";
 
 interface HumanRules { label: string; model: string; armed: boolean; specialist?: boolean; health: number; damage?: number; range?: number; fireSeconds?: number; accuracy?: number; speed: number; thermal?: boolean; color: string }
 interface AnimalRules { label: string; model: string; health: number; damage: number; speed: number; temper: "charge-when-hurt" | "hunter" | "ambush" | "tracker"; aggroRange: number }
@@ -82,7 +83,8 @@ export interface FreeNpcV1 {
 export interface FreeHuntInputV1 extends IslesMoveInputV1 { useReadyWeapon?: boolean; strike: boolean; plasma: boolean; trophyHeld: boolean; interact: boolean }
 
 export interface FreeHuntStateV1 {
-  mitigateDamageV268?: (amount:number,attackerId?:string)=>number;
+  /** Raw incoming damage; only real local-player shot rays supply a contact. */
+  mitigateDamageV268?: (amount:number,attackerId?:string,contactV3?:IslesShotContactV3)=>number;
   supportTargetsV268?: readonly IslesCompanionTargetV268[];
   damageSupportV268?: (id:string,amount:number)=>void;
   thermalVisibilityV268?:number;
@@ -418,10 +420,10 @@ function hurtNpc(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHunt
   else if (npc.role === "human") { npc.state = "flee"; npc.pathKey = ""; }
 }
 
-function hurtPlayer(state: FreeHuntStateV1, amount: number, source: string, attackerId?:string) {
+function hurtPlayer(state: FreeHuntStateV1, amount: number, source: string, attackerId?:string, contactV3?:IslesShotContactV3) {
   const p = state.player;
   if (p.dead) return;
-  amount=state.mitigateDamageV268?.(amount,attackerId)??amount;
+  amount=state.mitigateDamageV268?.(amount,attackerId,contactV3)??amount;
   if (!(amount>0)) return;
   p.health -= amount; p.lastHurt = state.time;
   if (p.health <= 0) {
@@ -530,9 +532,13 @@ function stepNpcs(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
           if (d <= range && npc.fireTimer <= 0 && sees) {
             npc.fireTimer = human.fireSeconds ?? 1.2;
             const chance = (human.accuracy ?? 0.4) * (target.cloaked ? 0.35 : 1) * (1 - 0.5 * d / range);
-            if (random(state) < chance) {
-              if(companion)state.damageSupportV268!(companion.id,damage);
-              else hurtPlayer(state, damage, (npc.name ?? human.label) + " tire",npc.id);
+            const roll = random(state);
+            if (companion) { if (roll < chance) state.damageSupportV268!(companion.id,damage); }
+            else {
+              const shot = fireIslesEnemyShotV3({ map, sourceId: npc.id,
+                origin: { x: npc.x, y: heightAtV1(map, ...tileAtV1(map, npc.x, npc.z)) + ISLES_HUMAN_MUZZLE_HEIGHT_V3, z: npc.z },
+                target: islesShotTargetV3(a), range, accuracy: chance, roll, cover: { shrubHeight: rules.perception.bushCover } });
+              if (shot.contact) hurtPlayer(state, damage, (npc.name ?? human.label) + " tire",npc.id,shot.contact);
             }
           } else if (d > range * 0.8) { plan(map, npc, target, "chase:" + Math.round(target.x / 6) + ":" + Math.round(target.z / 6)); npc.running = true; walk(map, npc, human.speed * 1.2, dt, target); }
           else npc.moving = false;

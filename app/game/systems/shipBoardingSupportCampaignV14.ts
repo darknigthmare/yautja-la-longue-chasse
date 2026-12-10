@@ -21,7 +21,7 @@ export type BoardingSupportPatchV14 = Partial<Pick<SaveGame, "supportFacilitiesV
 export type BoardingSupportConfigurationV14 = Pick<BoardingNativeConfigurationV14, "supportSortieV2" | "fieldSupplyFlightV3">;
 /** Sidecar from the live terminal MissionResult. It is not a second result or
  * a reward-bearing field in the historical spatial journal. */
-export type BoardingNativeTerminalSupportsV14 = Pick<MissionResult, "supportSortieV2" | "fieldSupplyV3">;
+export type BoardingNativeTerminalSupportsV14 = Pick<MissionResult, "supportSortieV2" | "fieldSupplyV3" | "biomaskCampaignV2" | "biomaskRuntimeV1">;
 export interface BoardingSupportMutationV14 {
   ok: boolean; patch: BoardingSupportPatchV14; message: string;
 }
