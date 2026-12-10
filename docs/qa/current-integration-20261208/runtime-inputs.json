@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6691,
-  "bytes": 2760878091,
+  "files": 7103,
+  "bytes": 2861187078,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -225,8 +225,8 @@
     },
     {
       "path": ".github/workflows/reserve-hunt-tactics.yml",
-      "bytes": 43525,
-      "sha256": "038504806c4512c5ba0046d70ccc6eb5fda67039766a31540ccf3d09a5ed9d5b"
+      "bytes": 58265,
+      "sha256": "5c27423d0be45886ff71dce4f0908c96b3fd0515f72fffd0e8c3289ae519adfc"
     },
     {
       "path": ".github/workflows/ship-boarding-v2.yml",
@@ -1644,14 +1644,29 @@
       "sha256": "9d1e9ba69b1d9b32cc0f9ce9c207b74e1aa02dd6d58402330a190ce8d28ac164"
     },
     {
+      "path": "app/game/EarthDuelCaptureNetV7.tsx",
+      "bytes": 4013,
+      "sha256": "502257c9ac57835917fb4caf6351d6d225d281c26544be663c3e6b8180623032"
+    },
+    {
+      "path": "app/game/EarthDuelFaunaV7.tsx",
+      "bytes": 1693,
+      "sha256": "01ae5aa86f237fcd333095d96eed1adf76fe143978c23e0d5aac86726b3bb5e9"
+    },
+    {
+      "path": "app/game/EarthDuelHunterV6.tsx",
+      "bytes": 5805,
+      "sha256": "20527df195de73587b05bd1e5c47eb5c208bed3479b8e0b3a0ac532091fc938c"
+    },
+    {
       "path": "app/game/EarthDuelSceneV208.module.css",
-      "bytes": 1423,
-      "sha256": "678d08564b68c7e99ae233600fdeca7bce8fefcc5f298e5530d34c8faec47e2b"
+      "bytes": 2167,
+      "sha256": "2418990d0f13086079100d50fee40d1af75f6a5e0e0429eca54d885870589b27"
     },
     {
       "path": "app/game/EarthDuelSceneV208.tsx",
-      "bytes": 7600,
-      "sha256": "15bfec0b54b04d14e885d0a1ff7762eb07c52340de1e9b18975ac08179d220b4"
+      "bytes": 13106,
+      "sha256": "3ceeb99a6ebf7cb2bece0dcf879305908f62c81090e9055add421970f12fde69"
     },
     {
       "path": "app/game/EarthExtractionClock.module.css",
@@ -1845,8 +1860,8 @@
     },
     {
       "path": "app/game/EndgamePanelV213.tsx",
-      "bytes": 15706,
-      "sha256": "61d29b91326d207bda5e49b75d4be45a62a446b57e818fa6fbbc3234c0a75c25"
+      "bytes": 16775,
+      "sha256": "570a0a29a02352fa3bf33b578c41a99396e6cf7f62280f686b3a1afd4ca8e16c"
     },
     {
       "path": "app/game/EnemyBestiaryV7.tsx",
@@ -2020,8 +2035,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 714375,
-      "sha256": "f928ff06e4cb15e2d42e2b86c06c839f8f5af6988da8f2d6edbc910af013f8ea"
+      "bytes": 714658,
+      "sha256": "2c811d1c098f011905d46ed4c1bc4b41f3704e398ed2f1f67e9e1b8488e3bf04"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -2895,8 +2910,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1029972,
-      "sha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa"
+      "bytes": 1031609,
+      "sha256": "fe6c571d95473c1049f84e8311d42fad62aa814521449605f980b76e15c35609"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -3105,8 +3120,8 @@
     },
     {
       "path": "app/game/HunterRigPreview.tsx",
-      "bytes": 65551,
-      "sha256": "32fa51c82c068062d933063fa044f1afc5208bdba3c9c2d74d1922f4ea4dcccf"
+      "bytes": 65885,
+      "sha256": "6bdb35107cc3afa5a28148b2376421fbe9e70a4185e2941d0aa8dda8c1ab2ed9"
     },
     {
       "path": "app/game/HuntingHoundsPanelV147.module.css",
@@ -4090,18 +4105,23 @@
     },
     {
       "path": "app/game/ReserveCaptureExpeditionPanelV2.module.css",
-      "bytes": 6142,
-      "sha256": "37ad89c21d07dcd6f0f9aec2d33e896117c93f4a47f7fe310c4d3510353d2ce5"
+      "bytes": 7274,
+      "sha256": "8160defa1fd01728065b81c49652763e4cf24709debda9a287cb2e95f275e7e3"
     },
     {
       "path": "app/game/ReserveCaptureExpeditionPanelV2.tsx",
-      "bytes": 13035,
-      "sha256": "8e9f70c58c9ac1fd40b2b6253471302cd3f615b9472724614c0d69492a782d5a"
+      "bytes": 15036,
+      "sha256": "516c0aeeb17dec7d48b665881b5b3bbc642cc8890e717e6df5791a0748d8c9ec"
     },
     {
       "path": "app/game/ReserveCaptureExpeditionRunV2.tsx",
       "bytes": 3643,
       "sha256": "cef169d879eca629a39b01c03ca8df67c99102fa83465ef3355407c260dfaaad"
+    },
+    {
+      "path": "app/game/ReserveHuntActorArtV5.tsx",
+      "bytes": 7442,
+      "sha256": "26cdf8493a677568ce9c79b6013f5249621e9d0c83ffcf2298436793e8c37003"
     },
     {
       "path": "app/game/ReserveHuntCanopyOverlayV1.module.css",
@@ -4115,23 +4135,33 @@
     },
     {
       "path": "app/game/ReserveHuntCommandV1.module.css",
-      "bytes": 39518,
-      "sha256": "f2b4949db639ee5fbe549ecaaefc58dc53a79e7e1af6db43609c2cd5f088afda"
+      "bytes": 41508,
+      "sha256": "8d565833c518d5ec0ad7ea2230774104cd8ee6c2b276618e5a9bdc234e60e94a"
     },
     {
       "path": "app/game/ReserveHuntCommandV1.tsx",
-      "bytes": 49307,
-      "sha256": "31fb245140ce053c35b574845e6bcfd3fd5fd9fb6df162951c326d2986b35a5a"
+      "bytes": 53980,
+      "sha256": "6b21e323754f0896ce50131f8c322b92d832312e7f8e0e3303beaba44802a886"
     },
     {
       "path": "app/game/ReserveHuntDeploymentSceneV1.module.css",
-      "bytes": 5591,
-      "sha256": "95a8972bf8d82bf5a14966c527e6c1ce2358940542c8a14c3d1de147ab1dc147"
+      "bytes": 6441,
+      "sha256": "7b0d0dadb390255c91cd8cde9f0642c8faff8531ca48003b879472c538e58ff2"
     },
     {
       "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
-      "bytes": 21729,
-      "sha256": "8812dd02ff1cddac60082f275b74f60bf0e90b7391fe0b50b487d723dff3a029"
+      "bytes": 29089,
+      "sha256": "c8f8829d94b1c82ed31ab076f701fbd8c8434fc6a6f26f2c468b11ca7f43cb2a"
+    },
+    {
+      "path": "app/game/ReserveHuntEquipmentManifestV1.module.css",
+      "bytes": 1107,
+      "sha256": "1a55f56968f9ebfd77b149833dc168b825842ffbd6e0daf6ff29ea1765931aed"
+    },
+    {
+      "path": "app/game/ReserveHuntEquipmentManifestV1.tsx",
+      "bytes": 1472,
+      "sha256": "d731d8fded751269a62506765b5ef4c5c307464268b550fdfc0cb84504796d14"
     },
     {
       "path": "app/game/ReserveHuntFieldV1.module.css",
@@ -4145,13 +4175,13 @@
     },
     {
       "path": "app/game/ReserveHuntFieldV2.module.css",
-      "bytes": 38062,
-      "sha256": "32e90ebbf0bf94c37148dd0b69b87a5b4bc2fd2da7ed57ad0da4f455f300f3dc"
+      "bytes": 40828,
+      "sha256": "6409a5751e25e463201a497d2fb334cd3fd6cfde8c199b9e6dcd0884cc4b0bb0"
     },
     {
       "path": "app/game/ReserveHuntFieldV2.tsx",
-      "bytes": 104197,
-      "sha256": "441d1fa00ad773c8e46c0efc2128e5a50dd846d492df9d1338eace46396fe9df"
+      "bytes": 111390,
+      "sha256": "18162f29087698657b18a81a5876bbeec9e805651e5c6a6b1d7a1dd9aa516369"
     },
     {
       "path": "app/game/ReserveHuntHabitatLayerV1.module.css",
@@ -4165,13 +4195,13 @@
     },
     {
       "path": "app/game/ReserveHuntIntakePanelV1.module.css",
-      "bytes": 1255,
-      "sha256": "2c9617e1e3de551b934bf4bf81b1f08797db1882c08937633b3af94655a2d3f6"
+      "bytes": 1258,
+      "sha256": "e05dbe8565017674b3ea782fe45a0a4a2f5394fa111db0e380b06e5c2b6ff4f4"
     },
     {
       "path": "app/game/ReserveHuntIntakePanelV1.tsx",
-      "bytes": 3079,
-      "sha256": "df4e5fe52076ef80ada7ac6b3fcc77b3a6187a12d9a7dda193dfe2af64561eb2"
+      "bytes": 2399,
+      "sha256": "5e1c6badbf8273d17fef4e7476eab6fae724658eb29ad5e06a35b92d01c33496"
     },
     {
       "path": "app/game/ReserveHuntTacticalMapV2.module.css",
@@ -6624,6 +6654,26 @@
       "sha256": "27815ceda24e8698f43c2f8d6b6a52d7a02ce6c632527bdeab612c2e78cf6b6e"
     },
     {
+      "path": "app/game/data/reserveEndgameArtV5.json",
+      "bytes": 2928,
+      "sha256": "a2da5613f7f7c4ddd7ed39fc34217b708465c2cb08a230327209d764d3390c79"
+    },
+    {
+      "path": "app/game/data/reserveLiveCapturePosesV5.json",
+      "bytes": 7341,
+      "sha256": "23f219a2b8a3ec43ed88fdc79146180e736782795efd8374dba71c99aa7fd564"
+    },
+    {
+      "path": "app/game/data/reserveOriginalFaunaActionsV7.json",
+      "bytes": 29071,
+      "sha256": "7125f130010d9161df0e9205e4a8a582b92acc54e2ca2ed684eac5f581a897ac"
+    },
+    {
+      "path": "app/game/data/reserveOriginalFaunaMotionV6.json",
+      "bytes": 12136,
+      "sha256": "36c7d547ede3f550a942bafe4d2dc7fc27e21a0039599f94a62822fe7e083425"
+    },
+    {
       "path": "app/game/data/residencesV149.json",
       "bytes": 97808,
       "sha256": "e78693c158f3da37ff6b55bae32f1b6d1e513739df9eb10e79618152acd75964"
@@ -6797,6 +6847,16 @@
       "path": "app/game/earthArchiveSitesV211.json",
       "bytes": 7303,
       "sha256": "fb9cc97f485d82de9e7088f960c3a665b12f0f40d1ee80a84a0aeaf38e308861"
+    },
+    {
+      "path": "app/game/earthDuelFaunaPresentationV7.ts",
+      "bytes": 5108,
+      "sha256": "6d640d4d6ea51fdb7e0d74d6cffaa2541c2cdebd100bab376368fb97c0a04e70"
+    },
+    {
+      "path": "app/game/earthDuelNetGestureV7.ts",
+      "bytes": 7421,
+      "sha256": "f86ef72522b44b1f56d5998a940bbde55ab002c9e92725f9f562188849b342d8"
     },
     {
       "path": "app/game/earthGeoReferenceV147.ts",
@@ -7407,6 +7467,11 @@
       "path": "app/game/hunterNativeOutfits.ts",
       "bytes": 948,
       "sha256": "4f0adcd39903f2739cb8d46382167f268c72fca3107e6c2ac1d8f357a22f0656"
+    },
+    {
+      "path": "app/game/hunterNetThrowV7.ts",
+      "bytes": 7055,
+      "sha256": "71c1a6de3c2c1aaab80d26c0f770a0b9199cb7191e96a644555894d344e3e5f2"
     },
     {
       "path": "app/game/hunterOfficialAdditionsV182.ts",
@@ -10065,8 +10130,8 @@
     },
     {
       "path": "app/game/systems/endgameCaptureArtV2.ts",
-      "bytes": 1007,
-      "sha256": "6642ab308704510eaa7515af18f6adeee97885016c0af348a7eb049e34febf5f"
+      "bytes": 1789,
+      "sha256": "aa3226265ea6c25204407edf9b946bbf2587bc84909258d0dd2b1637f6243382"
     },
     {
       "path": "app/game/systems/endgameCaptureIntakeV1.ts",
@@ -11625,8 +11690,8 @@
     },
     {
       "path": "app/game/systems/huntCaptureV2.ts",
-      "bytes": 13562,
-      "sha256": "12671d2ef86549f596f4eefe0ad3ec5d9bffbf82a04613bf30a4892752d6117e"
+      "bytes": 14703,
+      "sha256": "68b67c4063bc33b502db2df5977251fd9d655fe864a5d83913e9cbf4328c57ed"
     },
     {
       "path": "app/game/systems/huntCarcassCarryPresentationV278.ts",
@@ -13074,19 +13139,29 @@
       "sha256": "3b6430115739a4be34855ff66dc6766463cbf32c12a8675c798ec1e3ad24d483"
     },
     {
+      "path": "app/game/systems/reserveCaptivityCueV6.ts",
+      "bytes": 719,
+      "sha256": "01ff99c95eb3d6278b5131f150ebff06dc4da6cedcdcadaa1bb604504e2989b4"
+    },
+    {
       "path": "app/game/systems/reserveCaptureAmengiSourcesV2.ts",
       "bytes": 6672,
       "sha256": "ac114767080b0105ff58ceb4f28fd931e4165071e15dd6f4750d1ec4d13f9061"
     },
     {
+      "path": "app/game/systems/reserveCaptureAvailabilityV3.ts",
+      "bytes": 4377,
+      "sha256": "4c98fc6267cc1931904574fd3399bad5be3d996243867d44c8be2f42ac49dc71"
+    },
+    {
       "path": "app/game/systems/reserveCaptureCatalogueV2.ts",
-      "bytes": 41507,
-      "sha256": "20fabe3e248d0053a8f2e4378f68c306f9161c4b8f77b0c9ad907e7533208689"
+      "bytes": 42739,
+      "sha256": "d9ee4fa0605fc5e05b8f80ad6362f866d43219a328dfe21815a48a1ce0cf8f82"
     },
     {
       "path": "app/game/systems/reserveCaptureExpeditionV2.ts",
-      "bytes": 51257,
-      "sha256": "e039a4110e7b93e849f16f48d6acd56ad4490b7967b12f9c79d4545eefa66bc6"
+      "bytes": 51451,
+      "sha256": "c128de11dafd5f6f33fa3ced9b0a1626003304db48725dd998c21e3ce756fdf6"
     },
     {
       "path": "app/game/systems/reserveCaptureExtendedSourcesV2.ts",
@@ -13099,19 +13174,39 @@
       "sha256": "6d04d74c9110da656433413379106dfd9183e7360102dc01576d14f2e19b33c0"
     },
     {
+      "path": "app/game/systems/reserveHuntArtCanvasV5.ts",
+      "bytes": 4934,
+      "sha256": "76be3515a0e8fbf2c322306d36e9ef49d42054d5eb5f8342c86c362100eaa56d"
+    },
+    {
+      "path": "app/game/systems/reserveHuntArtPresentationV5.ts",
+      "bytes": 16612,
+      "sha256": "30f50673231a011658c3cf80788e922e7e7c24d8b14f4bb33ba122778c9f29c3"
+    },
+    {
       "path": "app/game/systems/reserveHuntCanopyV1.ts",
       "bytes": 24372,
       "sha256": "91492c3f4002273f62ba5a3f6948f742ac85239547d5c9d65523a4902a89174a"
     },
     {
       "path": "app/game/systems/reserveHuntCatalogueV1.ts",
-      "bytes": 10686,
-      "sha256": "eaa15de03d20c4b36086c175a2e769266a5cd28753f9f97322b4a7557d26a432"
+      "bytes": 11057,
+      "sha256": "f7c6d4a97a77be6b7a6df77807adb2b81d536f304925f966a939a0f49749067f"
     },
     {
       "path": "app/game/systems/reserveHuntControlsV3.ts",
       "bytes": 5269,
       "sha256": "8ff7b7b7a483f82c66e1e5faa9d856a62450d7fc893101f9ce4776604fd0cc66"
+    },
+    {
+      "path": "app/game/systems/reserveHuntDeploymentAudioV1.ts",
+      "bytes": 9897,
+      "sha256": "8faeec8870b7101aa7079f02406c1f01cfa844acc3470e798655e1116001b73d"
+    },
+    {
+      "path": "app/game/systems/reserveHuntDeploymentCompositionV2.ts",
+      "bytes": 8561,
+      "sha256": "abc6c406ed6956b4b55d5172e2e6af36f20261b85614cea6424a0dd9ea90a713"
     },
     {
       "path": "app/game/systems/reserveHuntDeploymentV1.ts",
@@ -13144,9 +13239,24 @@
       "sha256": "27d9445ffbf6c38e85522059dadd02488bd0b74b28117155d019e526eba6a314"
     },
     {
+      "path": "app/game/systems/reserveHuntLiveCapturePosesV5.ts",
+      "bytes": 1067,
+      "sha256": "d61422b1bde66c639ea0e3eb7c96570ddc9ae6face433764606f1984b3b6471a"
+    },
+    {
       "path": "app/game/systems/reserveHuntMedicalV1.ts",
       "bytes": 4875,
       "sha256": "9861d30f4544299de86e765fabf147cc822a1ac8cd1e7b38dfbfa8d6140dac49"
+    },
+    {
+      "path": "app/game/systems/reserveHuntNativeMobilityV1.ts",
+      "bytes": 5961,
+      "sha256": "ccfab96576f2af626c275f86c1769cd60728b432dbc41aa6f7185303c2d27bec"
+    },
+    {
+      "path": "app/game/systems/reserveHuntPresentationV1.ts",
+      "bytes": 10351,
+      "sha256": "a59df0df4737806217d82cd4981158cde673cd297bf4e30626e072a48756fb24"
     },
     {
       "path": "app/game/systems/reserveHuntRescueV1.ts",
@@ -13154,14 +13264,24 @@
       "sha256": "e84f5ff1d66c66cc7e25f56ad18447079d320f837543baa03d474632219d4bd7"
     },
     {
+      "path": "app/game/systems/reserveHuntReturnReadoutV1.ts",
+      "bytes": 4011,
+      "sha256": "ef51f8a4c28c319aafc7817f39abc6efd72f2b1d24ba834919d6529d85739882"
+    },
+    {
       "path": "app/game/systems/reserveHuntSimulationV1.ts",
-      "bytes": 19637,
-      "sha256": "97a269ec4496d43ccea079dcef825ee6a395ed62eabec80acec1add76189d027"
+      "bytes": 20076,
+      "sha256": "8aa71a36ace8c8d0ad8274a64e7ded64948d6e4922d691de5551d6931ac0cb94"
     },
     {
       "path": "app/game/systems/reserveHuntSimulationV2.ts",
-      "bytes": 58992,
-      "sha256": "05b224ed25cffa4202f4f22ee593cf0789ea931683fd804f9e539d6b08b70bf7"
+      "bytes": 59872,
+      "sha256": "e5ae4dc072e6dd2f31fe776ed5ca4ec80bc94e193fe2993f53f6f11095871630"
+    },
+    {
+      "path": "app/game/systems/reserveHuntSupportArtV7.ts",
+      "bytes": 1219,
+      "sha256": "362adee300703fd5ea28b4aecc95f40025b7c2070fcb8a8fc5ca8657f930c864"
     },
     {
       "path": "app/game/systems/reserveHuntTacticsV1.ts",
@@ -13170,13 +13290,28 @@
     },
     {
       "path": "app/game/systems/reserveHuntV1.ts",
-      "bytes": 47325,
-      "sha256": "a9fdfc057bfcbf31134034893aff3d50c0d7025f8b83d1169f089e007548af27"
+      "bytes": 49085,
+      "sha256": "64b90dda0ed5129b26f8e8466b0de3198e463446b1410637dac16d976c0b3ac1"
     },
     {
       "path": "app/game/systems/reserveHuntWorldsV2.ts",
       "bytes": 52283,
       "sha256": "eb94a6cd07e83bc16128d488be33c9958b8183bcf8cba1344bd687ae7ec72a78"
+    },
+    {
+      "path": "app/game/systems/reserveOriginalFaunaActionTimelineV7.ts",
+      "bytes": 6816,
+      "sha256": "9b9a45ed46268a8ac027e4847bb46eef6d260c79c049cc5fa1700e5ad1be7edf"
+    },
+    {
+      "path": "app/game/systems/reserveOriginalFaunaActionsV7.ts",
+      "bytes": 8726,
+      "sha256": "9277b8ab53ee2d4ae19814b502e46ea8e9d5eca66175cd7ef70141eaf6850681"
+    },
+    {
+      "path": "app/game/systems/reserveOriginalFaunaMotionV6.ts",
+      "bytes": 3201,
+      "sha256": "1e64343bdf4ad076bb9466f5c030c39aab2c5d9cc3fa0bc805911db8da9a54e4"
     },
     {
       "path": "app/game/systems/reserveSurvey.ts",
@@ -14024,6 +14159,11 @@
       "sha256": "640ed2aa05925902c3cb94aa4cec74772c4fe8c0da46fd1214e3f4baa54122b6"
     },
     {
+      "path": "app/game/useEarthDuelNetGestureV7.ts",
+      "bytes": 1936,
+      "sha256": "94414278861910a1d8a5fdf2a7f9047d820434d8cbea1e73320d3c1b75b45290"
+    },
+    {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
       "bytes": 2260,
       "sha256": "c99fe86a970330bdc66c5c29c2e75faf21f7be9e30f7f9fb8e66973cfb69658a"
@@ -14072,6 +14212,11 @@
       "path": "app/game/usePitDlcProgress.ts",
       "bytes": 5261,
       "sha256": "a95753707158f681d68ee22707974f1bd159b2178e1fc1968841b45b3541b7da"
+    },
+    {
+      "path": "app/game/useReserveHuntDeploymentAudioV1.ts",
+      "bytes": 3177,
+      "sha256": "7708484b517b5bb6fe3b5da6885df6e36eccd81e90f42df35c7ee1a162d78e5d"
     },
     {
       "path": "app/game/useShipServiceCommitV94.ts",
@@ -20349,6 +20494,26 @@
       "sha256": "68e1698a16ea550ff23ad52ab3efc7a9d551e70d7a2f2e1bb1d51e816744640c"
     },
     {
+      "path": "docs/art/reserve-endgame-v5-provenance.json",
+      "bytes": 23188,
+      "sha256": "0a8ef3334cd0b164603fe7fa3a59d3240100bc9086ade20929cf5e318a7355d9"
+    },
+    {
+      "path": "docs/art/reserve-live-capture-v5-provenance.json",
+      "bytes": 31926,
+      "sha256": "719a9a4e10139c4d95d9ea41f25c93fd5a13afdd4f1d2dcb972833a85b6b1d72"
+    },
+    {
+      "path": "docs/art/reserve-original-fauna-v6-provenance.json",
+      "bytes": 60365,
+      "sha256": "5a0707eb1c7ce94389e3ca5b821a76796463ee228c88076dae7c6d9bb89e472d"
+    },
+    {
+      "path": "docs/art/reserve-original-fauna-v7-provenance.json",
+      "bytes": 161132,
+      "sha256": "ecdb7d4a39145e7e45a2197031b815a3f7d719d35325b4e01604a4028f64c40c"
+    },
+    {
       "path": "docs/campagne/amengi/AMENGI_20_SPRITES.zip",
       "bytes": 76815654,
       "sha256": "b8fa49201586d72632f19eb30a66f1983b948a7b645ea487a75ebb010c8d0894"
@@ -20387,6 +20552,31 @@
       "path": "docs/campagne/culture-yautja/README.md",
       "bytes": 24279,
       "sha256": "d2cbed2eb257391f61c3759dfa9582a3c9bf34770b2d2b53d096dbc802c9b70b"
+    },
+    {
+      "path": "docs/gameplay/RESERVE_CONTINUATION_V3_2026-12-10.md",
+      "bytes": 17807,
+      "sha256": "3aec69c6ac150b6d857973c607e74c4c5abd1b3d0c0cbf89c393a8871546eb63"
+    },
+    {
+      "path": "docs/gameplay/RESERVE_CONTINUATION_V4_2026-12-10.md",
+      "bytes": 6628,
+      "sha256": "f40b3c0dcb05beee3559ef8e249a5079927707ecabe4335158f5ef1059f98d63"
+    },
+    {
+      "path": "docs/gameplay/RESERVE_CONTINUATION_V5_2026-12-10.md",
+      "bytes": 22633,
+      "sha256": "24f997ef86c78df0fb0d2dd31b9965d2999c453dddcfed6e2f1e84deebe063f5"
+    },
+    {
+      "path": "docs/gameplay/RESERVE_CONTINUATION_V6_2026-12-10.md",
+      "bytes": 9546,
+      "sha256": "ee461a180e980b477a21b83709066e82aaae758b6c7cc42757ff0b501bb7aade"
+    },
+    {
+      "path": "docs/gameplay/RESERVE_CONTINUATION_V7_2026-12-10.md",
+      "bytes": 10941,
+      "sha256": "ed7270622dae9bc23802bbb93b4cef2f3a8e5b933104c3be0c010dc5bec5ecd8"
     },
     {
       "path": "docs/gameplay/amengi-medical-return-v1.md",
@@ -21149,6 +21339,76 @@
       "sha256": "e3ac1934b6b347d8375de8ef872b53c4dc64bec09df1a22176fbf719fe7133a5"
     },
     {
+      "path": "public/assets/mounted-grip-hands/classic/hand-back.png",
+      "bytes": 177447,
+      "sha256": "9e4d9fd560a95a4e38d0844aed73e1de135b89277871d39b319b27426cdaf9ff"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/classic/hand-front.png",
+      "bytes": 168896,
+      "sha256": "cbd33d4b5360462d4c78b2bda78e5a8fe9727c3a04a98c0e83feee538335894b"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/elder/hand-back.png",
+      "bytes": 164064,
+      "sha256": "8918b542f2186b05502d471bc08207219c6b58466d6a00cffc142b79e571eaf4"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/elder/hand-front.png",
+      "bytes": 156404,
+      "sha256": "f05dcee49c9dcb67d7bea9d2979ac90f5377afb7ffc834b6c4152515fd7e33ad"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/feral/hand-back.png",
+      "bytes": 162831,
+      "sha256": "daa67cddcee2d319f4269f6c76d892ab03b6b248d7dae8ab378ac2516ccb6370"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/feral/hand-front.png",
+      "bytes": 162474,
+      "sha256": "02f1b4972ae7f43aac23dd851c2cb11d91b041051726f415d120295eed0fb8e0"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/huntress/hand-back.png",
+      "bytes": 152150,
+      "sha256": "465235f2d3988e2110d2e159da0b825d2ce43b828162c6c020f6e519bde03c64"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/huntress/hand-front.png",
+      "bytes": 148405,
+      "sha256": "663b474f1856fce619da7236dbb01b668de5d5373d3fb29ae0859845dea63867"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/series02-rhino-rider/glove-back.png",
+      "bytes": 400368,
+      "sha256": "efdd62f86350f7a6be2fe268db1b323a0bbd5bf818400166f2004ecfdcf2f13b"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/series02-rhino-rider/glove-front.png",
+      "bytes": 375026,
+      "sha256": "96775f99d9997ad1fe90006526248941d21854f71012f3811b4dea9eab360d76"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/super/hand-back.png",
+      "bytes": 214496,
+      "sha256": "b4152ae599ba4aeed89d74db38b530bcbe96fcb61134f4c84a90454b2be3521b"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/super/hand-front.png",
+      "bytes": 212040,
+      "sha256": "548ca972a5d8b4238307f61c3b21a3c068231b4985fc54f2510e63a80fad440e"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/young/hand-back.png",
+      "bytes": 146874,
+      "sha256": "ed2d737e7fa2c72bd23fe9410e2dedc7835523b64fac544a55360dcf5545dc38"
+    },
+    {
+      "path": "public/assets/mounted-grip-hands/young/hand-front.png",
+      "bytes": 143602,
+      "sha256": "a583fc2ffd739f8e518b56c205d8bf120d24ad0935aa9530e023dc55104a286d"
+    },
+    {
       "path": "public/assets/produced-arsenal/alpha-sickle-phg.png",
       "bytes": 1092594,
       "sha256": "4212f0844acf0fd3c3d36eb62503f03ed8c67df745ad8c3bf65aebd2d4f9168c"
@@ -21202,6 +21462,191 @@
       "path": "public/assets/produced-arsenal/previews/oni-chain-whip-phg.webp",
       "bytes": 23272,
       "sha256": "0525e574afbfe16549fb58cab18ad6013f1157401efbd5bceacffb4ae15ac116"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/belt.png",
+      "bytes": 21144,
+      "sha256": "dd0e5e6cc13758a487cef148f9ad36fed03734d2ad516af6a279df170b1dba4e"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/chest.png",
+      "bytes": 77137,
+      "sha256": "4b34aaee7281927a046fd9eb097473969a5c892099e610c8c9293a91179714d1"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/dreads.png",
+      "bytes": 62419,
+      "sha256": "f5efee2986c7f1ce6847f74d8a5fcab0339ee7bf4018c5dd4618c26cf7a8c634"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/foot-armor-back.png",
+      "bytes": 27253,
+      "sha256": "156afd81b50d86f77f2d1cc2ca5317d6b962c9aaadcb9c5d4ab3d2e1dab0c034"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/foot-armor-front.png",
+      "bytes": 27634,
+      "sha256": "a70d466ed4ec42e996cb93eade78aafa9aaa1510841d4af8652d531ec1dafe7b"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/foot-back.png",
+      "bytes": 16554,
+      "sha256": "34891eeebe496252b98ea8cf5725b9b5f2bc1162ca8fe92be685c54b7bf4f21d"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/foot-front.png",
+      "bytes": 16876,
+      "sha256": "1fa0b9f1005c8b098a90316950cd184efb977a53ab5ae6b0aef93ee1190bda00"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/forearm-back.png",
+      "bytes": 24117,
+      "sha256": "8315d064ea22c60ae649d3cc4be8c9c5501ea354f9b1f6239d8334eff9def48a"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/forearm-front.png",
+      "bytes": 24501,
+      "sha256": "643e45891fa9b8ef307e8e5ab72be1ad98cbea9db0dae4994acc2efbc3ae3e5c"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/gauntlet-back.png",
+      "bytes": 27247,
+      "sha256": "677c1618ed3ed1a0ff44b3b565d366770fd3edb99fe8113e49f467ec1ea1d799"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/gauntlet-front.png",
+      "bytes": 28251,
+      "sha256": "58efd97b945fd5fe447201c14ebf77cca61045cbcc3714bafa6f202b2efe99ba"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/glove-back.png",
+      "bytes": 15208,
+      "sha256": "e25dd5d223a9a43ad4ba6cd49da7d60e61f7352ec2c604bbc4cb088ed5abe588"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/glove-front.png",
+      "bytes": 15586,
+      "sha256": "d105d463835c33f4ba10c2d9c23f64b0817bbb71de093579e052e6aed0d039b3"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/greave-back.png",
+      "bytes": 30740,
+      "sha256": "b7462b17d98ca85ac3cafe712258dea4decfc51bfdf69b9e83da3a19ca1c1a01"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/greave-front.png",
+      "bytes": 30747,
+      "sha256": "475f4cf56c9f61de6873f84ee9a878623f84f040e57000317ca8536d8987a534"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/hand-back.png",
+      "bytes": 11362,
+      "sha256": "b0c2769ee8a348c44e6bd46cd6aee0bfac4a3073e8f8f3ea508b61197f6feb2e"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/hand-front.png",
+      "bytes": 11879,
+      "sha256": "d89cbddc933cd534104805c4d0eaf22dfa5cab29ca5be1fc5b5de2dc4db94888"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/head.png",
+      "bytes": 66773,
+      "sha256": "dc6e4d1c5f91b3d1cc651b5ac21e3f2347123488be778c53395d24dff436c653"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/knee-back.png",
+      "bytes": 13021,
+      "sha256": "ba617cba8ea00543de10784af0be23ca264b10c37d2f94276e12454c702a9016"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/knee-front.png",
+      "bytes": 13084,
+      "sha256": "16b40386c20fd383feb6654338e1e86887ec909c061203ad5fdc0abb218e6924"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/loincloth.png",
+      "bytes": 109433,
+      "sha256": "068c3c71fb67fa4dbe79159c2c0e1847bd816ab09206b83975597323cf0d307f"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/mask.png",
+      "bytes": 47670,
+      "sha256": "f4ebe55266112ba8bd1cfc87635822aeb804b1b12b90c70dc5f484b537d963d3"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/neck-wrap.png",
+      "bytes": 6640,
+      "sha256": "1ce55ecdbef248e955ee24a4105b5e38356a2c36b18d075471707a18099ff0e7"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/pelvis.png",
+      "bytes": 69297,
+      "sha256": "757c4eb9a869c1e6a493367e78ee4bc31ea2bf6f1fbbf5dec6548055a16f608f"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/shin-back.png",
+      "bytes": 43424,
+      "sha256": "4e311ca958973a4d55242f8c6dd93369d9259912f9b081a075f3ce9e61043f4b"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/shin-front.png",
+      "bytes": 43505,
+      "sha256": "0ed77a9063a33dbe5fab94cfeb9a2eb72c1e9077aee9da20b062a172e6fbed7d"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/shoulder-back.png",
+      "bytes": 28201,
+      "sha256": "03e70e4fd0db06f5e0319bb5d5cb0a5031612510b04217e0a1e9167d112e06fc"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/shoulder-front.png",
+      "bytes": 24981,
+      "sha256": "844978ccbffb0ba0f28bd81368df1a7cbbba85ba650abbd0bff95ceeb4e6bea7"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/thigh-armor-back.png",
+      "bytes": 20952,
+      "sha256": "87e9e8237576c6dda913fa2f5821537a11e3cefc3924cac8361fef8503ce527c"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/thigh-armor-front.png",
+      "bytes": 21354,
+      "sha256": "bb46d9f4dffc017ef2d8ad33972abadcfe0e7bafb73312d5898068538783c61b"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/thigh-back.png",
+      "bytes": 46260,
+      "sha256": "de1e4947e4aa9a64ad4fad232dfb025f84cf6ae110c23ad993580b08218d42e0"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/thigh-front.png",
+      "bytes": 45232,
+      "sha256": "d0e00d96a705e721db1b8670275e49abb00cb788dca6fe7b585fd5950ee68b1f"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/torso.png",
+      "bytes": 129481,
+      "sha256": "523a00eb0bc238e1d3b5de9fdf7e4440a850bca0b0fdf620a1655a67d77ec88f"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/upper-arm-armor-back.png",
+      "bytes": 15427,
+      "sha256": "1d79aa5dab28f5ddc52c351081ef441fd0bfcd3bf9d72037399a5e5053ffc151"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/upper-arm-armor-front.png",
+      "bytes": 14141,
+      "sha256": "807d549fa5bbe5072b4cc0d96b32d0425a0c0c9c72c38e6c62ba3524255bebbd"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/upper-arm-back.png",
+      "bytes": 29552,
+      "sha256": "34c3f25d3b0388006f00411c04828851440f715befef53e53526da1a50245119"
+    },
+    {
+      "path": "public/assets/user-variants/series02-rhino-rider/upper-arm-front.png",
+      "bytes": 29863,
+      "sha256": "0d31502f494f40a619efe10ce8b6be207548e0c196d7e66580f4426c1d5c4155"
     },
     {
       "path": "public/audio/CREDITS.md",
@@ -21874,6 +22319,16 @@
       "sha256": "d353ac7192ef5b2253f930589690c15123bea99d6dbac0a6ff51c9fd4a9ffe43"
     },
     {
+      "path": "public/game/assets/v139/rig-gauntlets/city-hunter/base.svg",
+      "bytes": 2400,
+      "sha256": "5fa423b1492a33ae99a753a006e664c196c380de924f4c992a9152de36d4625d"
+    },
+    {
+      "path": "public/game/assets/v139/rig-gauntlets/city-hunter/lid.svg",
+      "bytes": 1118,
+      "sha256": "689f0efb4ed04399680c5ea02c2ad7256f404539574921daccb0ccf60d135213"
+    },
+    {
       "path": "public/game/assets/v15/trophies/manifest.json",
       "bytes": 13990,
       "sha256": "45270df58a616cf97b9e078e6ce0222c9ba864493083d88f36d7b2c1068b54b7"
@@ -21947,6 +22402,11 @@
       "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp",
       "bytes": 74064,
       "sha256": "c9c36756a05c4da7c46c16ff9bb749aac1f1834cdfa9652dce1a24a2313970a9"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/manifest.json",
+      "bytes": 479128,
+      "sha256": "d00682b031b5920180f359b17bf1ff6ee30635c096688341003f34bcc4274c90"
     },
     {
       "path": "public/game/assets/v19/biome-decor/desert/clm/clm-anchor-rope-01-straight.webp",
@@ -25954,6 +26414,16 @@
       "sha256": "58e386b94ae0f62e3e8a927731ca60dc006f96728e28532268f6e93630264f85"
     },
     {
+      "path": "public/game/assets/v2/environments/jungle/foreground/ferns.webp",
+      "bytes": 152686,
+      "sha256": "51ae5493f2f6a9bbefaa98e17071c850343cd37515e6ed5a00c463801c04a524"
+    },
+    {
+      "path": "public/game/assets/v2/environments/jungle/foreground/hanging-vines.webp",
+      "bytes": 98838,
+      "sha256": "7f2a3f0599666c8f307f491cefd2ee2f7ba95d1434673cc0363613b4ea1a1c37"
+    },
+    {
       "path": "public/game/assets/v2/environments/jungle/layers/far-lake.webp",
       "bytes": 275164,
       "sha256": "f49837b76f10080e669c080ab97b3fb8a75f04d5f05ad78077ae980ccc2b76c4"
@@ -26022,6 +26492,56 @@
       "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-lid.png",
       "bytes": 1709,
       "sha256": "e7778d07c89129496451c267b9c0847a3b8551778474a551ca570b057c4b4bb1"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/blade-housing.png",
+      "bytes": 3345,
+      "sha256": "e157d83b22c8e39d28d8aa26021cf5f136eff18f39339c80666d30c0acd4489e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/blades.png",
+      "bytes": 3312,
+      "sha256": "a2152e87ac4590bb00554e265ea07eedd2b7fdf068c1dbbb575dcdec3c58274d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/feral/blade-housing.png",
+      "bytes": 3344,
+      "sha256": "b7eb359dde05bc1e7a1b8ca8a5a3ca85f13a22698949d01886df9b78aa91a055"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/feral/blades.png",
+      "bytes": 3314,
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/huntress/blade-housing.png",
+      "bytes": 3344,
+      "sha256": "f0ad87be99e5e89b5b3db3e037f95b0617e01fc2b5b30133c3d0094334502199"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/huntress/blades.png",
+      "bytes": 3314,
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/blade-housing.png",
+      "bytes": 3345,
+      "sha256": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/blades.png",
+      "bytes": 3314,
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/young/blade-housing.png",
+      "bytes": 3345,
+      "sha256": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/young/blades.png",
+      "bytes": 3314,
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b"
     },
     {
       "path": "public/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp",
@@ -26204,9 +26724,569 @@
       "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7"
     },
     {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/lower-arm-back.webp",
+      "bytes": 1264,
+      "sha256": "e0cfbae7a3bae9d1176bd9c2f08ed741e97075a518ab4986104748a72f6c6ee0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/lower-arm-front.webp",
+      "bytes": 1960,
+      "sha256": "12e20609b03b2e6dea6833e15fea0f6d67e9dfd20274f0c3a0cfef14b31350b2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/pelvis.webp",
+      "bytes": 5128,
+      "sha256": "7ebc1666d6549d8f74845b8ced85f75dcd67697143743275887ec818d0401105"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/shin-back.webp",
+      "bytes": 832,
+      "sha256": "3db09f4f76671bdbb1f0900aed6e543247a80e01b3d07727ba569bced1ffd866"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/shin-front.webp",
+      "bytes": 906,
+      "sha256": "5719a212ea4da676a9f6ad469b49ce5f39d3739f21b31d59bd2355d162b5cf98"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/thigh-back.webp",
+      "bytes": 1018,
+      "sha256": "2beb2903e3c8e0926b5d3d13ce6acfaa7d96e4152c0dd802a8fbe4703f5bb240"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/thigh-front.webp",
+      "bytes": 2086,
+      "sha256": "230c99e4bec554d7b42a277a65ec8aac820d8b32105bc3d1f442d49fa06c8187"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/torso.webp",
+      "bytes": 5442,
+      "sha256": "8e5a0d88bd7b40427c3b87343348afa14b31140cf835346b4bfeff3bf454a725"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/upper-arm-back.webp",
+      "bytes": 1814,
+      "sha256": "f97bf2b1c35dbcc9f1ab9a3aa804b79e3d8c7e9d5e09da46d62f119adc2ea3ae"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/upper-arm-front.webp",
+      "bytes": 1494,
+      "sha256": "7851193d7ef5f69f2bdc89c33b433635527a236edf6a7fec7db4941ca00c6dfa"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-back.webp",
+      "bytes": 2964,
+      "sha256": "3fed8ffb627f3b82db450e65a3630a1e521bd9b1e95df108a6445ef5dab27e7f"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-front.webp",
+      "bytes": 2392,
+      "sha256": "67619a739e949378c70aff7e3b1c78a9c37f25fb35add9c3e52569235314255a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-back.webp",
+      "bytes": 6984,
+      "sha256": "ebc1dd5ccd67edc945c0b0a71828c05bc095d8d80ceb5f4a69f2423a227a60e4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-front.webp",
+      "bytes": 5370,
+      "sha256": "3579c5b6df057707085ed67767b96d0c2b16ee0e10703455fc42048674c63836"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/pelvis.webp",
+      "bytes": 9060,
+      "sha256": "9ed00a1d27fb0b529c7ab9148a9d8c62675c572b3772176473c656d0043ff557"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-back.webp",
+      "bytes": 5670,
+      "sha256": "831e7352b2f1445795d0885d72622535e6500888a2620ce591b1f9d7ca1f92fc"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-front.webp",
+      "bytes": 6512,
+      "sha256": "bc5be303a37d9fc022bfdc34e3395caf2cbfef65aa46129f33934512afe34d59"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-back.webp",
+      "bytes": 6606,
+      "sha256": "d4dc9e5cafe7e206f977cf414ec9af1af4569b06b3c88245cb24ed7ea3bdae0e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-front.webp",
+      "bytes": 6678,
+      "sha256": "db8e4723d1fcab57a1f830a143123bba09406a151d8ca76e23572dc134057e4e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/torso.webp",
+      "bytes": 14356,
+      "sha256": "15c7303dbd9ad9b9b0b34e264b984f47b77a55078be670f126533cb7372fcd28"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-back.webp",
+      "bytes": 10186,
+      "sha256": "7968d9427ab8d533256dc680e0fc722ede1751bbc18673091d602962c244c790"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp",
+      "bytes": 5350,
+      "sha256": "9b4cc3715f8d1aab0e848092a58090699457e55b772e1859657ee807addcd0e5"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/lower-arm-back.webp",
+      "bytes": 1256,
+      "sha256": "d35df64fabb34a535774904efb46ece29264b41b740775cdb5ac7a27d9a90ac0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/lower-arm-front.webp",
+      "bytes": 1172,
+      "sha256": "7cf63bdf0b4483a22f90d8992294325edc7d2dc55015916cbd681b51f2e194a5"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/pelvis.webp",
+      "bytes": 5132,
+      "sha256": "ce8b9f6edf847400be1947d42164f7d6f9a07487d69fb9ae37eed1976626a4d2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/shin-back.webp",
+      "bytes": 870,
+      "sha256": "9d0ff8fa11dd59343ed12d52328b82dc63583308dd38689653cebd683bea1968"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/shin-front.webp",
+      "bytes": 734,
+      "sha256": "03191b876ec1c8d7508bf91243eebc5cef1fcbf0733dece00d65369b0047aa73"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/thigh-back.webp",
+      "bytes": 1102,
+      "sha256": "893153ea9a704304c69f04bb0f3f2001e929f0069701d15714d305c29a8b2193"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/thigh-front.webp",
+      "bytes": 974,
+      "sha256": "5cff49c973e8b54064029186b4eb942e100e95eb048ba85a7e2a1db57a5aeeea"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/torso.webp",
+      "bytes": 7468,
+      "sha256": "8d855313a90c3128c120d63969874be26fbab4dc340f035b2774385c32e02ced"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/upper-arm-back.webp",
+      "bytes": 2522,
+      "sha256": "7a4e996b9a6b55a2a40827d1fdf74ff13abe02877667d345a7ebc1db4098df26"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/upper-arm-front.webp",
+      "bytes": 1440,
+      "sha256": "7e715d2268df01f926e9e1c491692a8a4e7504baac06d66ca089909c2ef0a6f4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-back.webp",
+      "bytes": 3382,
+      "sha256": "5d2004bf26a86bbd44d2fe84b1e2d9f04cfff7a65f1e3008e24dfcf5c3998908"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-front.webp",
+      "bytes": 2454,
+      "sha256": "68de5e15de74e7c11d956bac8a003b0b3500c11ae9e9b3761afb39682621d2ae"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-back.webp",
+      "bytes": 6588,
+      "sha256": "6ec082122fa4f0290ae970ceb9001f9d058224e6cdb016d8e71c88f30e5a97e9"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-front.webp",
+      "bytes": 5640,
+      "sha256": "5505f73ec097ca8f8be3a727d915b6689eb2a2ad9536361d55e5a2c998b62473"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/pelvis.webp",
+      "bytes": 8730,
+      "sha256": "45e94dc3b79b92cf17248325be5b4fa3b3b7b253b19ec183564552a0cea09ef2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-back.webp",
+      "bytes": 5268,
+      "sha256": "a6077a2460b8c503a95446d304d8aab9722e377c49555b25a6123dc8f300bf08"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-front.webp",
+      "bytes": 6428,
+      "sha256": "6c96d058ee5665bf3d03513586b4cb1b30a06f1799ad292a79c780a56fe61d52"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-back.webp",
+      "bytes": 6438,
+      "sha256": "dcd07f8e01150d271b0ae0148ddda5971b5a9015c96ae4fa796d9a24ceeb71a8"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-front.webp",
+      "bytes": 6648,
+      "sha256": "fe800ef6432c00494d767a60323b6c716980979b43cb4f53add2e1f0a9ec1ef0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/torso.webp",
+      "bytes": 16012,
+      "sha256": "2c08496ebd901bc89ceff6fca8dafcecae992891d1131973d281dd8af2e22636"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-back.webp",
+      "bytes": 10188,
+      "sha256": "67fefabfb7e494f5ad1bed1e9be1d371daa716b2f0f4d329b71d4c1be1d2c696"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp",
+      "bytes": 5578,
+      "sha256": "0d34cfa1a55d912830d3079037996b61e14096894b2e265d2c426ba5b44d5f75"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/lower-arm-back.webp",
+      "bytes": 1174,
+      "sha256": "a13c6197f196b9d5c691fb1d6dcccd13f2a51a2c5aefe5a4e173bcef83573780"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/lower-arm-front.webp",
+      "bytes": 3032,
+      "sha256": "1ec4dccddd8e183925b888dc564f4e07aa486befc95bcfdcc614186235c825d2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/pelvis.webp",
+      "bytes": 5254,
+      "sha256": "67992054fc3060564667ba81428bd0d5cbb8f2a41e217ca33b997109efe774b3"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/shin-back.webp",
+      "bytes": 1112,
+      "sha256": "6b00ff5a0a418ae12e62b5427b07d81a643eac1c124bb1313f97b2fe0d8f65b9"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/shin-front.webp",
+      "bytes": 1194,
+      "sha256": "e27db56d3c47faaecc2c3b3caada784fc64a0890ad2a4a949670d77870ed733b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/thigh-back.webp",
+      "bytes": 1692,
+      "sha256": "df3d94d885bbaac918bf10e4a76913e32baed1e11e0f787f5219d48af09165a2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/thigh-front.webp",
+      "bytes": 1460,
+      "sha256": "8ed1a8a748f1299055efb47c591dec68071b58b4ebd2a51c4c2eaa8369c0dc02"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/torso.webp",
+      "bytes": 7352,
+      "sha256": "5b2137c74d822c25cf3d2d5d20345c79275712f449517d0e7455627b56a063d0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/upper-arm-back.webp",
+      "bytes": 2458,
+      "sha256": "65172ef66ff82d1a756701470db79d520b283ea099dc66e0dc2a7aca7b074a8a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/upper-arm-front.webp",
+      "bytes": 2918,
+      "sha256": "9e659b06faebc0949f8138ab3ff88c46991aac2e484d88791c30aa93e3afc8d4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-back.webp",
+      "bytes": 3114,
+      "sha256": "970718cb2f9eaf9ae488b3032307c48b3df9da375631e67fa2da15c7373303a3"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-front.webp",
+      "bytes": 2612,
+      "sha256": "7fb3c5e10c867676b20aa168a3d26ab9be827c61b48170a269b9f88812478ed0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-back.webp",
+      "bytes": 6630,
+      "sha256": "2a1b75d28ed92e6f4c3f87eb638510bccf656ef22cd1bc22d1cd71bb173056bc"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-front.webp",
+      "bytes": 5474,
+      "sha256": "9d57c6088f0c2304c29425ac53bbf2f297fd6d429e6ee30d1f5cca536b17da4e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/pelvis.webp",
+      "bytes": 8712,
+      "sha256": "6a4f75e2cf71941525b2c1173570e16947c639732bd9ca5390abebc5c8def23a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-back.webp",
+      "bytes": 5404,
+      "sha256": "3fe9d6fb853fb0579b4f46b038f16c4c5b2300fc47fee3aa4ee37e9b1defb354"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-front.webp",
+      "bytes": 6596,
+      "sha256": "6efe87a054af9059caeeebfff83876b0210289948333885d2588b28b8f263172"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-back.webp",
+      "bytes": 6392,
+      "sha256": "97151a5649b9160542ca3d5df1432f2a7ef0a660c2e334ba5f92df8e418186e8"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-front.webp",
+      "bytes": 6512,
+      "sha256": "bf37b8256ef0d2b2d8a7944b98b231d2fc0f69cabfa1eb5662abfb92c1ddb028"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/torso.webp",
+      "bytes": 13416,
+      "sha256": "d12326939b52003df4914ea43c15de21681aa1133c048f5fa5ad02a36fcd135e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-back.webp",
+      "bytes": 9964,
+      "sha256": "09658f7459d15b044710373c581bba6be475b8de88620bcfec5625bbc367f864"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-front.webp",
+      "bytes": 5156,
+      "sha256": "0a094863d96cbb8b73ae8345fe830fd355612bf8639a8982fe1698dac76cd61c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-back.webp",
+      "bytes": 1608,
+      "sha256": "5a9726a8d2511932cd732f8401690e4af21325305d10719a9dcbff33d9dc77cc"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-front.webp",
+      "bytes": 3830,
+      "sha256": "db585a4ccf4c7fb508f351e7b0489f680ee3097fe9fcd5c298dc11f663516ad5"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/pelvis.webp",
+      "bytes": 5526,
+      "sha256": "a5943324c0f0e03219037f1dc8088452c015f9f131ae697fb6edf8eed396b446"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-back.webp",
+      "bytes": 1374,
+      "sha256": "6f84c24a602ba8520780c040cb7e81776957bb1143dcabc6bbc3782ed4f6b3d4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-front.webp",
+      "bytes": 1246,
+      "sha256": "76bba290f7322e23c19f9d67d888116058ca412e90a7abd82317e8431426b26b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-back.webp",
+      "bytes": 1712,
+      "sha256": "519dc201a2f1d2884e699d674386ca2ba91086ad4e9dbfc3a5ae2ab6a44cbe9c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-front.webp",
+      "bytes": 2846,
+      "sha256": "346ca6d4a77c17d3123f315721c2c28442d94de3c64b387962495deb456857af"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/torso.webp",
+      "bytes": 6838,
+      "sha256": "bedcdbac851d463b6c3f080ced53af06cf828e9d41df9c654d65405ea2cc344b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-back.webp",
+      "bytes": 2336,
+      "sha256": "f934e647854c00bb4b4c0009d6ebd95dad3a2c016dd10ee8ed1f04d8b502dc94"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-front.webp",
+      "bytes": 3194,
+      "sha256": "adc08623f528852f0378d87f20915f048b82f330e817c4f161af90f4f051146d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+      "bytes": 2888,
+      "sha256": "fd354e5af0c2f387e33da69b43c74f6783710f81e013062279cb0aee643cd3b4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+      "bytes": 2326,
+      "sha256": "468bdb32873f0fb7b398d6827ab26f9ef9be87729c982ef50711e4116385ea56"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+      "bytes": 6972,
+      "sha256": "062138a3a779a98d2c008e23419b93d8661ec1216c4874941fbf1412efa4cb8a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+      "bytes": 5392,
+      "sha256": "1656861f1ea89ca8d0649112364535f36f01c8bfc30fd62e7a45a181494c9b49"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+      "bytes": 9304,
+      "sha256": "33ceaf45be04aec72cf9dffa10bcc7bc926d5c8cc78b70cbb35db87a9abafa1b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+      "bytes": 5710,
+      "sha256": "ba66532112beb58663dc860b80e8241887d720de2068ed35216d33a6f71a82a2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+      "bytes": 6756,
+      "sha256": "f7399c729ae833497af231eda02e658d98c8bce0eff9069baeeac9b92aa21e42"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+      "bytes": 6664,
+      "sha256": "35f9cd0404c217046b0e3f9f71b089d9b1c4b229947cb738c2620a52c10099cd"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+      "bytes": 7558,
+      "sha256": "e896561eb3d3f90850eeb8abb344b428262cdbc8b2c6710b0f5597805a860f04"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "bytes": 14662,
+      "sha256": "0613a4b390845add9c1c555e9a748b5e4ded352598bd871d1a7ac0be79b8ce3e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+      "bytes": 10750,
+      "sha256": "524b2d6730f7075ccb05ee0364bc3844da5803d0887e78c88764e9621f389d25"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "bytes": 5642,
+      "sha256": "a3ebfff4bac56eb182e9e3eb48d307633b5e09a13259e5b9ba15101aac4dfca2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-back.webp",
+      "bytes": 1998,
+      "sha256": "9d3703884e04f6209c1d7c830e74bcbe4eef195f5dd966da8e83c374f3335f7c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-front.webp",
+      "bytes": 5296,
+      "sha256": "61ecb451c9864cfaeaf02dd179cc1d090558e9eb0a037b2c0ee64709fdcc5740"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/pelvis.webp",
+      "bytes": 5272,
+      "sha256": "d71a9de15c3df6372b072512cbdf017f90ea5d29fdc71e4eb29bf5e79dac936e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/shin-back.webp",
+      "bytes": 1504,
+      "sha256": "0de15eb1b827f7557bd13b1e250833c9879133a9ceaa8545dc9eff1b469f3a2a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/shin-front.webp",
+      "bytes": 1170,
+      "sha256": "9ec732894b8616bb33a3a5be3ce631a93b1c69038142b3634bda27489d234174"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/thigh-back.webp",
+      "bytes": 1982,
+      "sha256": "1502e82dacc2c6724f6ba7b4400578217982dd1517eff3afa8fd420249c1a333"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/thigh-front.webp",
+      "bytes": 2234,
+      "sha256": "3dbaf05a2150be48227031117caa1e41ad41998ac521927585f68c220c7ace50"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/torso.webp",
+      "bytes": 7658,
+      "sha256": "6568da2f3f4316c275df5e9b03650a06715ef06fd1aca8c76d98c0d55ac1882a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/upper-arm-back.webp",
+      "bytes": 3108,
+      "sha256": "e92bc9f133f2d5ae894052824bfe55bc03f32798df42be11cbd0c14a025da9e3"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/upper-arm-front.webp",
+      "bytes": 4672,
+      "sha256": "919cf5f5b648c76a12e2b25652a31c316b088fc627dc8f010739038f5116557c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-back.webp",
+      "bytes": 3192,
+      "sha256": "f6011083e86567bb3701095ce58ff88f2d959383584c505b26b0d75bcdff05a6"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-front.webp",
+      "bytes": 2752,
+      "sha256": "57840a16ccee00250978f85c85871730a5a1d044c6fe92a39bc3ad542e370ed0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-back.webp",
+      "bytes": 6558,
+      "sha256": "84a228261db557b501aa306dbae301d85a0f0e563429bf6e91e480ac79700e7e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-front.webp",
+      "bytes": 5284,
+      "sha256": "88ac6bb26a83e8ffd517ff2409c2acdf2fa163c5443e45b7280ad8c3082fe43b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/pelvis.webp",
+      "bytes": 8976,
+      "sha256": "397ac1a0dc6daed4bd9c7d39391108ff141de453689973c2378a3552b6cac307"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-back.webp",
+      "bytes": 5610,
+      "sha256": "121ff1f8eed41b43c448da0cfc7124b1363eee9fa420c833b09a74035342b450"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-front.webp",
+      "bytes": 6498,
+      "sha256": "5ae5fc54bc824d5264b3328a30274f480b47405c9ee246d7f7941b658d6d0f10"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-back.webp",
+      "bytes": 6532,
+      "sha256": "dc2ae8eb254985ac4ff31e5eea455356366bb55da541b3863765db0a71a6334e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-front.webp",
+      "bytes": 6588,
+      "sha256": "cd5b4a79f5150c5e3ac6435a45943e17c48d85755a7e5f9028d70da5401b8f3f"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/torso.webp",
+      "bytes": 13144,
+      "sha256": "b966fa4d49dd182b2ea9603857ea022fd2397fa74bfb03a0cce08cbfd12e346b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-back.webp",
+      "bytes": 9802,
+      "sha256": "c4343ce28a7cdc807ee47801a966bf177aadccc46d0cc2398ed0d45634345c62"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-front.webp",
+      "bytes": 5298,
+      "sha256": "615c250552f31496762fe86154ebc2fc767c5d5992ed65e9248d160c1b2c4200"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/dreads/registered/braided.webp",
+      "bytes": 6982,
+      "sha256": "4f3d64b394416b061d36e176848b12d44744cbd70332884dad9b36bd38482182"
+    },
+    {
       "path": "public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
       "bytes": 6490,
       "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/dreads/registered/ringed.webp",
+      "bytes": 7018,
+      "sha256": "337501f0471e6a2f5c1db54a69846c900072a5548ffa280420c37cd9985e558a"
     },
     {
       "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
@@ -26274,6 +27354,11 @@
       "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d"
     },
     {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp",
+      "bytes": 6826,
+      "sha256": "bfa774c3256b06a24def682a4bf9a85334288e7b06595960b0eec1a1e28b0bac"
+    },
+    {
       "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
       "bytes": 7760,
       "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452"
@@ -26329,6 +27414,256 @@
       "sha256": "81c16340186e56ded7499a9a69ac32a0d1ff1c726a940aba99d2b68aac8e65b1"
     },
     {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/belt.png",
+      "bytes": 11626,
+      "sha256": "e3060657bf25c2b9c4e38b3d48dd5bd4c576779d9b40ca93df2dc38ce35a5b1c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/bracer.png",
+      "bytes": 6927,
+      "sha256": "f5992505bb501c6bae0c0762315722a8dd4f7e839133eb23b223298b480a4a4d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/chest-classic.png",
+      "bytes": 21312,
+      "sha256": "1641d5bdcb44bffb573edc15896ec4b89bea0294c64911004558cc036a148f0f"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/knee.png",
+      "bytes": 4652,
+      "sha256": "869681892908248c6fbafefd62d3bb681d954d9ce247846e7308574924096177"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/shin-back.png",
+      "bytes": 4999,
+      "sha256": "d915cf2c685fda33a92be7d04f8ade5de6c87ba203c3c381380256abbff1d187"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/shin-front.png",
+      "bytes": 4994,
+      "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/shoulder-classic.png",
+      "bytes": 8156,
+      "sha256": "823254a3a118cd1bc8a203728b004b88a733135ad9f9e7bcb7d0f324ee38f8a0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/thigh-lower-back.png",
+      "bytes": 3483,
+      "sha256": "0b1206273131b5aaaa97556818ad915993c4805ea5c57bd3eed02b91e7265d27"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/thigh-lower-front.png",
+      "bytes": 3428,
+      "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/thigh.png",
+      "bytes": 5370,
+      "sha256": "33334774f4c162eda22909d3acb8fd5b8e5145b5c0627e0721c9bbca08f96b43"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/belt.png",
+      "bytes": 12306,
+      "sha256": "73ff954c5fd3db9a5a31fbcb303c6da5976dcde168f58ad8b1aec66a04e67621"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/bracer.png",
+      "bytes": 6245,
+      "sha256": "e7da386eef75087d4cc70cc00c3c7b2c7a7ee53ac4b20bd8d9fe060709e9f177"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/chest-classic.png",
+      "bytes": 21013,
+      "sha256": "7790533dac6536ebfd5334d16e1fd35890d9e7820c997614e360b3f7d12bc8d9"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/knee.png",
+      "bytes": 4622,
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/shin-back.png",
+      "bytes": 5052,
+      "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/shin-front.png",
+      "bytes": 5052,
+      "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/shoulder-classic.png",
+      "bytes": 8156,
+      "sha256": "823254a3a118cd1bc8a203728b004b88a733135ad9f9e7bcb7d0f324ee38f8a0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/thigh-lower-back.png",
+      "bytes": 3445,
+      "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/thigh-lower-front.png",
+      "bytes": 3445,
+      "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/feral/thigh.png",
+      "bytes": 4760,
+      "sha256": "f6840a455d102541fdb76fb17da2b80c18e0e580308aa9082038085b131111f4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/belt.png",
+      "bytes": 11626,
+      "sha256": "e3060657bf25c2b9c4e38b3d48dd5bd4c576779d9b40ca93df2dc38ce35a5b1c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/bracer.png",
+      "bytes": 6564,
+      "sha256": "55919e08e1aa7c3e3254218f31898ca4b3cf91ab39f873143f9080cf417c96db"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/chest-classic.png",
+      "bytes": 20126,
+      "sha256": "46353ae3300937a57d651fa5ad1c94e8b6cdfb42e0880328605acf65c9f8f8fb"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/knee.png",
+      "bytes": 4652,
+      "sha256": "869681892908248c6fbafefd62d3bb681d954d9ce247846e7308574924096177"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/shin-back.png",
+      "bytes": 4994,
+      "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/shin-front.png",
+      "bytes": 4999,
+      "sha256": "d915cf2c685fda33a92be7d04f8ade5de6c87ba203c3c381380256abbff1d187"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/shoulder-classic.png",
+      "bytes": 6999,
+      "sha256": "e90e2bae39819ebcc4a16de2292fa6c053b1b04dfae14f87e14a75064df6c725"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/thigh-lower-back.png",
+      "bytes": 3428,
+      "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/thigh-lower-front.png",
+      "bytes": 3483,
+      "sha256": "0b1206273131b5aaaa97556818ad915993c4805ea5c57bd3eed02b91e7265d27"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/huntress/thigh.png",
+      "bytes": 4803,
+      "sha256": "db5de15cfbc6927297dcae1cbace174761b7c2713378e643fdf7f33a07692c2f"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/belt.png",
+      "bytes": 12467,
+      "sha256": "8a900550cefb5c88826db64f0f879a747e9a4854a9576284a749a36954fb6b3e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/bracer.png",
+      "bytes": 8343,
+      "sha256": "8892554299988a807513e3746b0b1155963841192154b05cc05cad444e8ade9c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/chest-classic.png",
+      "bytes": 23627,
+      "sha256": "65a1c99ce1bdfd0d3ebb9320a1a1eeb92ff457cd8c2bd9992af348d61e67a169"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/knee.png",
+      "bytes": 4622,
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-back.png",
+      "bytes": 4997,
+      "sha256": "a81f32e7e14c10b0aa3bd0c1ace389a9543ebe89319feb3c3845807fe7e0163a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-front.png",
+      "bytes": 4994,
+      "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shoulder-classic.png",
+      "bytes": 8871,
+      "sha256": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-back.png",
+      "bytes": 3503,
+      "sha256": "850fc06ebed7d158268b86f0eaf743ca194016afc31cc2dc36e31b52f733b17c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-front.png",
+      "bytes": 3428,
+      "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh.png",
+      "bytes": 6059,
+      "sha256": "ef8a81a7b7e96f5b21c83dd0462b0fcd63eedc6a8c9b36927effa575b9bb1e40"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/belt.png",
+      "bytes": 11796,
+      "sha256": "9ee553036de67fd5784968d2ad6885e739363f4ce7ac547897ab2636d71f02dd"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/bracer.png",
+      "bytes": 6163,
+      "sha256": "96679324532ee19fc355600aef509ce3f863b30fe07d91e01b033d08e817bc01"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/chest-classic.png",
+      "bytes": 20389,
+      "sha256": "2728cc4f7157f49ed2c66f41281a3a8a4a0801fde07df514fabb9203d8faa227"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/knee.png",
+      "bytes": 4622,
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/shin-back.png",
+      "bytes": 4999,
+      "sha256": "d915cf2c685fda33a92be7d04f8ade5de6c87ba203c3c381380256abbff1d187"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/shin-front.png",
+      "bytes": 4997,
+      "sha256": "a81f32e7e14c10b0aa3bd0c1ace389a9543ebe89319feb3c3845807fe7e0163a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/shoulder-classic.png",
+      "bytes": 6794,
+      "sha256": "7a0edb227a86e718bfbb5f79b8d28391d77f32f3596f8448b06628b588fce0c4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/thigh-lower-back.png",
+      "bytes": 3483,
+      "sha256": "0b1206273131b5aaaa97556818ad915993c4805ea5c57bd3eed02b91e7265d27"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/thigh-lower-front.png",
+      "bytes": 3503,
+      "sha256": "850fc06ebed7d158268b86f0eaf743ca194016afc31cc2dc36e31b52f733b17c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/young/thigh.png",
+      "bytes": 4762,
+      "sha256": "85cb365a52acaa8dd7bcf8dd0ccd5b5359f98f22e9707b89addf06b81862ec4a"
+    },
+    {
       "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
       "bytes": 10728,
       "sha256": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7"
@@ -26352,6 +27687,11 @@
       "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
       "bytes": 5364,
       "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/smart-disc.webp",
+      "bytes": 6022,
+      "sha256": "0eb9855f821e24bb589fa6d54d30caffbeb02605779442afd867a25f90359b4d"
     },
     {
       "path": "public/game/assets/v37/tribes/thumbnails/v2/decor-mycora-nox-v2--3e6eac0a53939544.webp",
@@ -26614,6 +27954,91 @@
       "sha256": "b3d0241516aa530ebd60a9c74e7aca05115ac1bc97535cbb6274f6b3e9e63aed"
     },
     {
+      "path": "public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png",
+      "bytes": 1124296,
+      "sha256": "3218c7940d5bfe10fde42e3c2faf457430c1c37619f918c185b204c70c609bf8"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/attack-00.png",
+      "bytes": 317834,
+      "sha256": "c27860da727928db6ecc3308eae2a4e1fc2f5b9851822317de817c637ce18b60"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/attack-01.png",
+      "bytes": 341409,
+      "sha256": "be040feb7b56d503ce678fcb2f19851e3ace92a7ac7302c77233a6a376cb1951"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/attack-02.png",
+      "bytes": 356554,
+      "sha256": "8f3bcf320a23af705a4e96761861b004f028f066be6e84375bc291bdbc32eb29"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/attack-03.png",
+      "bytes": 337154,
+      "sha256": "81341bc087677d683326fff0836738e32472adf004abe8b2bc981d8fbc94a0af"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/walk-00.png",
+      "bytes": 342698,
+      "sha256": "8a603c167fd586826662d4ecf80375048b7020eb6358991ce88ad8168896fc3d"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/walk-01.png",
+      "bytes": 306290,
+      "sha256": "6c6d51d4bbcf2e6d5103ef46d8c770e2353a879b109a1fd1fda2a3029f316e65"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/walk-02.png",
+      "bytes": 336194,
+      "sha256": "b3acb7bb30a9e070bcf7e11607a9c7298b07f9d0a7c40040b37b2933656ec915"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/left/walk-03.png",
+      "bytes": 293900,
+      "sha256": "a358f7ee9d9c74fe991dec2da7da402dc278262cfe5464a924af15cf5d51efe2"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/attack-00.png",
+      "bytes": 318148,
+      "sha256": "4b8ea95c483d866502ca3c2cdc4a6ca10293c2d1612fcf65b282cfd96570c418"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/attack-01.png",
+      "bytes": 325176,
+      "sha256": "a3711657cb5b3b66bf047679a2fb23ebb4ee91643069845b29f98bbaf83884c7"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/attack-02.png",
+      "bytes": 351862,
+      "sha256": "4b300cdd6ec9e48adc3fb97c8394e375e2337b4172305060c7b9dc59a29647cd"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/attack-03.png",
+      "bytes": 321373,
+      "sha256": "7b9046e78dc693c23aaf663d66052de2b1a1f7cfa0f076ac1af8575c2145ad4d"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/walk-00.png",
+      "bytes": 312120,
+      "sha256": "80994db164038c5a9672ce033b7772ea16e5cfc0d17cd878d6c7cb53a492b968"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/walk-01.png",
+      "bytes": 277142,
+      "sha256": "955ffebd188a884c187cbfab13781a60cf5fe7d990170559e1fa40af8b00cdd6"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/walk-02.png",
+      "bytes": 301703,
+      "sha256": "500a4ac70db641397de48a53298efaaa15da7fb2e70479124e75124b5aa1c064"
+    },
+    {
+      "path": "public/game/clan-war/v240/units/u01/right/walk-03.png",
+      "bytes": 253919,
+      "sha256": "1bf4638209ea87b1902db1ed2c1d56e00ce553607a109693d9fea4804e9c3f07"
+    },
+    {
       "path": "public/game/companions/actors-v1/breche.png",
       "bytes": 2367954,
       "sha256": "e83c7ae133a4fa7a1318ee4a11f12bf1c1d9f49b5a6c46321d970b0e4470a4fc"
@@ -26639,9 +28064,29 @@
       "sha256": "394df35db0eee8d07c70c604c3aa884238665b86e4d95f993b0b06df078343d6"
     },
     {
+      "path": "public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp",
+      "bytes": 12708,
+      "sha256": "bc0a41b70ae3334c2a387ea3d039f2e257b7563ac7b1355a6589f27a9461779c"
+    },
+    {
       "path": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
       "bytes": 905282,
       "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/elder-reference.webp",
+      "bytes": 941830,
+      "sha256": "10d157b53786b42ca0a1823a5ea81fed03a726b05e1623a5a09394af5f5c0ab4"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/feral-reference.webp",
+      "bytes": 674026,
+      "sha256": "0526c823f8636ff8b7c668125d03c7aeb7236e38c792b0b9e657332609ad0ca2"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "bytes": 942392,
+      "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15"
     },
     {
       "path": "public/game/dialogues/v85/bible-dialogues.json",
@@ -26822,6 +28267,86 @@
       "path": "public/game/homeworld/v74/05-dock-forge-walk-spaced.png",
       "bytes": 1139936,
       "sha256": "ee5f00ffb8b0806f6c22ba5c0226cbdf2ddc16e9375107a71d7bb530c0c5175f"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-e-opposite.png",
+      "bytes": 1847678,
+      "sha256": "13f133fbe02f3e9cf62504522f82a65b266a0ca8cd2b07c74fea50cf0aba7c4c"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-e.png",
+      "bytes": 1817887,
+      "sha256": "58050ea7f524cd5535ae823ea1342e06430545d856c9a5d5f5c370cf874c050d"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-n-opposite.png",
+      "bytes": 1702804,
+      "sha256": "b91c9e90f939ffb1b467edc7ee818cb37ddf77669a2fa3b4e9dd22416ae28252"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-n.png",
+      "bytes": 1681347,
+      "sha256": "60c7e7e204cbafa2c95cfb1a5e888cc348464378e81f92a7782a35b845344827"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-ne-opposite.png",
+      "bytes": 1763637,
+      "sha256": "2c72703b5cbb6418fdd21449800fd97314e5c205a7d3f5714ef4755b01fe0acf"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-ne.png",
+      "bytes": 1722515,
+      "sha256": "6d3e51af9566f0727ec49d7f98e8b283248d9f521a2fec3d6e47b2cf706c280d"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-nw-opposite.png",
+      "bytes": 1754524,
+      "sha256": "4dfc42110464783515757c9befe645e3b069f2a9998ea6184f764df92cc14954"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-nw.png",
+      "bytes": 1761960,
+      "sha256": "207ffe14f23b5460483e93a604c5d3cd904aa8eee979cf166006919de6425ae1"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-s-opposite.png",
+      "bytes": 1825187,
+      "sha256": "ba56b4ed48b25ec94a298fdd6da61a38647236b695afa09d87bffb08398f2615"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-s.png",
+      "bytes": 1805121,
+      "sha256": "503eafd381df53c2f06b0a17b6c943f80afd86b7ca7dc2d50ea45c421dcd2b0a"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-se-opposite.png",
+      "bytes": 1923308,
+      "sha256": "f27af84e5c11d4ac283e9a070f55b784be2f8fb2b4983915e4db2eff1bd666f4"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-se.png",
+      "bytes": 1931979,
+      "sha256": "fdf9142912b36ff7f9f25934017ed63b57102a19b74d07b47e51d54386ccbfea"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-sw-opposite.png",
+      "bytes": 1921568,
+      "sha256": "55aa80c67a7ffe76d244c47ed91209dfef427a1bc4cda317f1da5424eec3453f"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-sw.png",
+      "bytes": 1916342,
+      "sha256": "f12e7b4f346ce1a3571d9c056cc54963d545cb29967f13743a9b0b6094d35bf6"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-w-opposite.png",
+      "bytes": 1767830,
+      "sha256": "95e44819676b13e84544c304cff55d8b3bf60365887a170ee09a840d5b04f0a3"
+    },
+    {
+      "path": "public/game/homeworld/v74/youth/unblooded-w.png",
+      "bytes": 1749987,
+      "sha256": "b69df615261fd488a937871bc7d11357ed754c89ca7955925709bee02e7367a5"
     },
     {
       "path": "public/game/homeworld/v75/architecture/market-canopy.png",
@@ -28374,6 +29899,146 @@
       "sha256": "965dc1980d2213af7c5b7df2562bb1db2c3447b3ccd51b1ed272362f3c94dffd"
     },
     {
+      "path": "public/game/reserve-v5/endgame/ash-salamander.png",
+      "bytes": 1491997,
+      "sha256": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/canopy-prowler.png",
+      "bytes": 1880257,
+      "sha256": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/dune-burrower.png",
+      "bytes": 2026415,
+      "sha256": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/mire-hydra-young.png",
+      "bytes": 1700786,
+      "sha256": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/obsidian-sentry.png",
+      "bytes": 1662769,
+      "sha256": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/spore-bearer.png",
+      "bytes": 2456329,
+      "sha256": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+      "bytes": 1483156,
+      "sha256": "5ab57078404b22bf6388c2c8ac4251af9b43fdc21870a8b6561e7b9296df7d59"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+      "bytes": 1442401,
+      "sha256": "8edde9801ddf2d0007951234261511ea8fc19038715a8aa939929595859abda2"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+      "bytes": 1147003,
+      "sha256": "b688dde0f411d1b278560919bc40adb5f737d67ae9e263bd08e441f1ef2c0f82"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+      "bytes": 1542288,
+      "sha256": "4f9b66a740d9686c8c7d7c671be6403d21d9e1fbc3b9fde7cc428472afaf78d8"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/xeno-drone-live-capture.png",
+      "bytes": 1221724,
+      "sha256": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49"
+    },
+    {
+      "path": "public/game/reserve-v6/endgame/ash-salamander-motion-capture.png",
+      "bytes": 1707052,
+      "sha256": "8cb3010d9be9ff15bbd81b65012732dd780fbc44b9da40ce3806bbae589d5c04"
+    },
+    {
+      "path": "public/game/reserve-v6/endgame/canopy-prowler-motion-capture.png",
+      "bytes": 2091428,
+      "sha256": "ee34433f9b6a57da9d3a66986201c925e1aa9297677ed3e28f57c4be7f16c2fc"
+    },
+    {
+      "path": "public/game/reserve-v6/endgame/dune-burrower-motion-capture.png",
+      "bytes": 2034764,
+      "sha256": "61a387137fc14a333f1edaca28163af25568580d92dff27d57084f8fe920fa92"
+    },
+    {
+      "path": "public/game/reserve-v6/endgame/mire-hydra-young-motion-capture.png",
+      "bytes": 2017687,
+      "sha256": "c85edb0a25d6446c9079893d23dbbef5077ed8e0edcced2446a4ba18b1afee87"
+    },
+    {
+      "path": "public/game/reserve-v6/endgame/obsidian-sentry-motion-capture.png",
+      "bytes": 1839551,
+      "sha256": "3b00f750f117ed1430596b02dff7a728adcfc761e23255ce9cacdedd0336ae6c"
+    },
+    {
+      "path": "public/game/reserve-v6/endgame/spore-bearer-motion-capture.png",
+      "bytes": 2070771,
+      "sha256": "31c420691bcdebdb90799c937c3a6e5d00a97af40a7c7a20e0738794981e0ed9"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/ash-salamander-actions.png",
+      "bytes": 2063253,
+      "sha256": "77794964af0fb792c2c80c8b6f58723a834bb860510b992db67689897119a56a"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+      "bytes": 1592914,
+      "sha256": "3967a7b3a207a85a6e6bd9a017996da7b692826a24e697828975ee201f2ae481"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/canopy-prowler-actions.png",
+      "bytes": 1920083,
+      "sha256": "57d4b5f731164dda1eaf54abf3d410c56c22d35c3a0a394235a10859b93419a3"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+      "bytes": 1846115,
+      "sha256": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/dune-burrower-actions.png",
+      "bytes": 2106787,
+      "sha256": "a4f3685dd1da28dbf743a61ec19b21ad9ce9ef319fb8106c745e5142664ecf52"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+      "bytes": 2047927,
+      "sha256": "0790970066cff5474a72ff161604ae3ed3a361e01f7827f5d292b1751cf70d96"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+      "bytes": 1934401,
+      "sha256": "c59cf803eaad84ef72685bc6af7ee1cc6cefabd1395cd539063b295cdcce2acb"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+      "bytes": 2079228,
+      "sha256": "d61e1d4bbfba75c1d3cc01013c72c5044c38d599e0b827ea5b58ef4fa8ed0bf2"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+      "bytes": 1800342,
+      "sha256": "611ece2b0b582fe9543dcea03a4a7a4c505cd4e7723c193c492e99abc63af699"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/spore-bearer-actions.png",
+      "bytes": 2258779,
+      "sha256": "beeff14d58e39357d56fd7666fac8081212f25738225440e3bff940e757070f5"
+    },
+    {
+      "path": "public/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+      "bytes": 2173976,
+      "sha256": "c9949889c96708993c09dde64eecf30c3ce96f9a7c7a1014dd2c74c8e64e1195"
+    },
+    {
       "path": "public/game/review/the-pit/greyback-unmasked-20261127/deselection-rest-01-right.png",
       "bytes": 2417590,
       "sha256": "20764f752990bea795e4e89ae7061d4b976d194afd38211c2dc9ed177efb9c13"
@@ -28572,6 +30237,11 @@
       "path": "public/game/ships/v12/classic-predator-spaceship.webp",
       "bytes": 154650,
       "sha256": "bb374f95f28dad53ce8ed745dde6f6a18c4f9038e0181b1714eec2f6c5991f7a"
+    },
+    {
+      "path": "public/game/ships/v12/game-preserve-ship.webp",
+      "bytes": 157246,
+      "sha256": "1e0b54c5ca88b193a4a7ef6cdbc32134ea9d3021868b2b1a673ca2493b37a115"
     },
     {
       "path": "public/game/ships/v13/classic-predator-spaceship-top.webp",
@@ -29714,14 +31384,34 @@
       "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd"
     },
     {
+      "path": "public/game/sprites/v62/heads/super-head.png",
+      "bytes": 1802252,
+      "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9"
+    },
+    {
       "path": "public/game/sprites/v62/masks/jungle.png",
       "bytes": 2624929,
       "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
     },
     {
+      "path": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+      "bytes": 204337,
+      "sha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png",
+      "bytes": 235317,
+      "sha256": "0e73ab40e6d1bc57e22c61c6e4054c8e30211a2632ab889a815ce82bf038320e"
+    },
+    {
       "path": "public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
       "bytes": 217751,
       "sha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png",
+      "bytes": 273551,
+      "sha256": "3adcabb21e249da325e47409072e9b666ee00ca48d0eba48b87f8c1e0044fc6d"
     },
     {
       "path": "public/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
@@ -29769,6 +31459,21 @@
       "sha256": "6e2998625c3065eda68f18deb0335a502017cfe2461efa15118a51cf71d90861"
     },
     {
+      "path": "public/game/sprites/v8/ecology/naraka-delta/delta-surveyor-sheet.png",
+      "bytes": 180730,
+      "sha256": "024770c2764dc1468d57e0f97c54d2599904cbbb310d82a68aac33675e2dd986"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+      "bytes": 190698,
+      "sha256": "00cf74a8f400635a6a0d845746f41b298033e23fc2476c7546a5a790885875a9"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/canopy-razorwing-sheet.png",
+      "bytes": 236139,
+      "sha256": "997ccb1ed801541ac0096aca4cb67ef41808e412b03242d4f0971eeeac7d4647"
+    },
+    {
       "path": "public/game/sprites/v8/ecology/oseris-iv/corporate-juggernaut-sheet.png",
       "bytes": 235153,
       "sha256": "544ea626c77f18fea3d02a1ab1be47f7b39890ad75a16049b957d1bec48d43b9"
@@ -29802,6 +31507,11 @@
       "path": "public/game/sprites/v8/ecology/oseris-iv/vey-jungle-marine-sheet.png",
       "bytes": 223147,
       "sha256": "1c0424cf2e624414c76aac15aa82a8d97436e0c12b8164fe8d31f0ceea508a44"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/pelagos-m/reef-stalker-sheet.png",
+      "bytes": 226573,
+      "sha256": "0bab07d47de23faba6a271fc9872d52b8fbb1fe7d7749937a3e0fe7a0bd11c23"
     },
     {
       "path": "public/game/sprites/v93/pit/scar/003-scar-masked-dizzy-r2-v93.png",
@@ -30254,6 +31964,21 @@
       "sha256": "e9fb2ebffc06818328931f27e6cc32a3d9fc18bb0bbd6693cd08614f8f0be08a"
     },
     {
+      "path": "scripts/check-reserve-continuation-v5-types.mjs",
+      "bytes": 7150,
+      "sha256": "4a107b6368e409d5931d16847198beb4a884aa887650146890e3513c5da3d92d"
+    },
+    {
+      "path": "scripts/check-reserve-continuation-v6-types.mjs",
+      "bytes": 6770,
+      "sha256": "701155495cd3d34245ab39f9df47c5ba45ba4fb2ade75a7f30db6cebcc3aeaf9"
+    },
+    {
+      "path": "scripts/check-reserve-continuation-v7-types.mjs",
+      "bytes": 7391,
+      "sha256": "a63858e0417600cb1daf4361db2e034d78012e3e513fa2c0ea38aaff4742a1d3"
+    },
+    {
       "path": "scripts/collect-pit-variant-inputs-v107.mjs",
       "bytes": 3495,
       "sha256": "87721a070cf922cbd6302575a553a87aaca33a4b35d7d109f18e3d39fa3f23c9"
@@ -30270,8 +31995,8 @@
     },
     {
       "path": "scripts/compact-vercel-static-v87.mjs",
-      "bytes": 15693,
-      "sha256": "b3d57049f9b63d19d5b7abdf07ff65e65e1fcdd9c8608b79a63aeacded4fe659"
+      "bytes": 16120,
+      "sha256": "d08cf680ff119efe516da2826dbc0e15742a9c3aa5c9d5e0a49889b02fd26237"
     },
     {
       "path": "scripts/export-biomask-revisions-20261209.mjs",
@@ -30542,6 +32267,11 @@
       "path": "scripts/materialize-homeworld-npc-browser-v115.mjs",
       "bytes": 4951,
       "sha256": "453c409ce528c7a173e13aaf9bb069850b2d4fe7b03a160023cd636315ccbe6c"
+    },
+    {
+      "path": "scripts/measure-reserve-original-fauna-v7.py",
+      "bytes": 4941,
+      "sha256": "ddbfc02c7b0ae9bb7b3be3a441fcc100541b9f95b007a713b26e338950b936b5"
     },
     {
       "path": "scripts/mobility-qa-driver.mjs",
@@ -31174,9 +32904,29 @@
       "sha256": "2d093596fbaf2095b091bb9977969286035df96aa3da4afacd85a40e31e10801"
     },
     {
+      "path": "scripts/qa-reserve-art-browser-v5.mjs",
+      "bytes": 47552,
+      "sha256": "304a7437a8ad163481aa67b2f7b9d64c94dfa7a87be7ec724629eea7c4ba8a56"
+    },
+    {
+      "path": "scripts/qa-reserve-art-worker-v5.mjs",
+      "bytes": 3233,
+      "sha256": "c3d4567f6610cddba2f38c5b470ea2afc51734f7f179a0e621da7beaef995d40"
+    },
+    {
+      "path": "scripts/qa-reserve-canopy-legacy.mjs",
+      "bytes": 14584,
+      "sha256": "dac6c28a4d26c6c3e1a50bee8bd7aa395b264d8c32767fbb86cb6d9c14e20f5d"
+    },
+    {
+      "path": "scripts/qa-reserve-captive-readability-v6.mjs",
+      "bytes": 14972,
+      "sha256": "1f165c3e1e8009eb21bb417dd1af4ba91dfcef6c8503567b55a4c69041c6bf43"
+    },
+    {
       "path": "scripts/qa-reserve-capture-browser-v2.mjs",
-      "bytes": 40031,
-      "sha256": "0780293b6ccb9036d109fa37dc5e0f8c32fe1d9a7003a1755da5872b1863c470"
+      "bytes": 40032,
+      "sha256": "5780f25acdd8accdd3606faf4e2e7737afb754b43df8c2be9f6834a6e31d946a"
     },
     {
       "path": "scripts/qa-reserve-capture-worker-v2.mjs",
@@ -31189,14 +32939,59 @@
       "sha256": "74623ea1036bd456b1a7cb34599cebedeeb163368edb75c83fb90c12e817fe6b"
     },
     {
+      "path": "scripts/qa-reserve-endgame-hunter-browser-v6.mjs",
+      "bytes": 28150,
+      "sha256": "9059c712b494b7add11737a6bb240811a0449e6a217e6a11a32e421b57d6c620"
+    },
+    {
+      "path": "scripts/qa-reserve-endgame-hunter-browser-v7.mjs",
+      "bytes": 48702,
+      "sha256": "535d30369665e0ff30ac9a137e98c29f20559521bc6ae9660e2ed62808635852"
+    },
+    {
+      "path": "scripts/qa-reserve-habitat-browser.mjs",
+      "bytes": 19486,
+      "sha256": "677b944f0251800df74b53798cd1d78872ec291ecbe5ef7258f622018c7bfd3a"
+    },
+    {
       "path": "scripts/qa-reserve-hybrid-browser.mjs",
       "bytes": 58064,
       "sha256": "fafa66a0fc84cfa45fda9e9b234781b244867745cc639acfb0ad98ab8134d907"
     },
     {
       "path": "scripts/qa-reserve-intake-browser.mjs",
-      "bytes": 24193,
-      "sha256": "a4c7f8c28bd515d3aad4f21cd81c9db72f5ec6c056f10beecd748af934ed300d"
+      "bytes": 24551,
+      "sha256": "b77ff2d17e5ffcdfe3c3b23541d525b30b9b1ebf974bbaee0ef235ab3012f70d"
+    },
+    {
+      "path": "scripts/qa-reserve-original-fauna-browser-v6.mjs",
+      "bytes": 31588,
+      "sha256": "a7319b543cb8af3e1852d9e69aa39eff7e8f789f9f9e8c47e78578f1d61f9b55"
+    },
+    {
+      "path": "scripts/qa-reserve-original-fauna-browser-v7.mjs",
+      "bytes": 43794,
+      "sha256": "a0f60542b1acd24066c5f55538e59269a19d8b65d0433d900b140f11c53a8f62"
+    },
+    {
+      "path": "scripts/qa-reserve-presentation-browser-v3.mjs",
+      "bytes": 20576,
+      "sha256": "298e5287f6a920f7ee58d0ddd8f1ef7e92d1374c00e0eaf6ec36633f663bd51c"
+    },
+    {
+      "path": "scripts/qa-reserve-presentation-worker-v3.mjs",
+      "bytes": 2457,
+      "sha256": "68df4ce62736dd961764b1fa2fe711d90155fd7c7fc02270d1db8852726e6a96"
+    },
+    {
+      "path": "scripts/qa-reserve-return-browser-v4.mjs",
+      "bytes": 23070,
+      "sha256": "d57a48d77400bd090177e9e1b99084aa599748cebb24a1291c99d80d87de975e"
+    },
+    {
+      "path": "scripts/qa-reserve-return-worker-v4.mjs",
+      "bytes": 4185,
+      "sha256": "cd4a866238d759a5fd795bd62fc9caf51f8862092ede2d01086eca0a3afe4ce1"
     },
     {
       "path": "scripts/qa-ship-interior-25d.mjs",
@@ -31310,8 +33105,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 249086,
-      "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab"
+      "bytes": 277323,
+      "sha256": "81ee20b221905085fbf9d2d40621bdc569e3cd9ab239d22c4c47b4e72171eafb"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -31594,9 +33389,29 @@
       "sha256": "0a30edd4b90961089067d3957285fa8a9f6049685f14d1d0bb860a997df10b62"
     },
     {
+      "path": "tests/browser/reserve-art-v5.fixture.tsx",
+      "bytes": 18274,
+      "sha256": "c0d14a49be8c015bf6732ab55578f9e2f85a5b93f1438257ceffc6b40c038d47"
+    },
+    {
+      "path": "tests/browser/reserve-captive-readability-v6.fixture.tsx",
+      "bytes": 13596,
+      "sha256": "42e8b8ce1e8a64678b49aa243cfbc3c04a114a1f67fd3f675eb778c1829148d8"
+    },
+    {
       "path": "tests/browser/reserve-capture-v2.fixture.tsx",
       "bytes": 12245,
       "sha256": "c74a2f0f709ff858094be17a51f4ea7b888c5e1edd8354ccdf6e36d876e65236"
+    },
+    {
+      "path": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+      "bytes": 9979,
+      "sha256": "ff13bbce1ed40926cbc8daf27cf964801816fe5921facd82d4b86d2fd5b9ede5"
+    },
+    {
+      "path": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+      "bytes": 12631,
+      "sha256": "8a1b03b52e94d2edaaceaf0827fe20258eec02ff5604ea94bac33bcba50a61d0"
     },
     {
       "path": "tests/browser/reserve-hunt-v2.fixture.tsx",
@@ -31607,6 +33422,31 @@
       "path": "tests/browser/reserve-intake-v1.fixture.tsx",
       "bytes": 9369,
       "sha256": "7bcc369211c8808c306e6f14f21a10fbd3f59d70891f0b8faedca50d5226b969"
+    },
+    {
+      "path": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+      "bytes": 13783,
+      "sha256": "d2208eb30ed5ab0af34117cf52081a279b7f64e1c0e91998c8e7277135878761"
+    },
+    {
+      "path": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+      "bytes": 16615,
+      "sha256": "9020b06d8df55d62c32ac8b65ab467f8fe7495a18a5de8031d50bc28b49ecff4"
+    },
+    {
+      "path": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+      "bytes": 7504,
+      "sha256": "31557f0f17bc424ae9243107a3cb0a57c43ed08564647fc77440844d1282ec3a"
+    },
+    {
+      "path": "tests/browser/reserve-presentation-v3.fixture.tsx",
+      "bytes": 7243,
+      "sha256": "18d9a38df1d10c4358def213e9533e1c69acd2d77cc6ce74e1169d3067d6873f"
+    },
+    {
+      "path": "tests/browser/reserve-return-v4.fixture.tsx",
+      "bytes": 4840,
+      "sha256": "6dc39554ff6e598d421e10321cae81072b99bea32c18c47cd5863a8d0bf4dd99"
     },
     {
       "path": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
@@ -31994,6 +33834,16 @@
       "sha256": "1b2bf3b68bb722e5384e77ac49a48e36e8e4562e15b18f41e7cfbc545195191d"
     },
     {
+      "path": "tests/fixtures/reserve-native-mobility-before-v5.json",
+      "bytes": 31428,
+      "sha256": "180674806e370f2d01c56884abbbee72f0030765d3e9c12c8721fcc36b2ca76c"
+    },
+    {
+      "path": "tests/fixtures/reserve-v242-capture-before-protection-v5.json",
+      "bytes": 56008,
+      "sha256": "ffa4419b2e0e7be024dd0176e4c5e53de986b08e9c761e67118f65735c9cf53a"
+    },
+    {
       "path": "tests/game-client-active-hunt.test.mjs",
       "bytes": 13345,
       "sha256": "206a263c61471f3fc6398fec54d0966d2a3cec7056689c6d47372ea54941ba3a"
@@ -32062,6 +33912,11 @@
       "path": "tests/game-reserve-native-cover-scale-v6.test.mjs",
       "bytes": 3305,
       "sha256": "cb640cff66b92c60657944c9a1021f5bebd948d2c58e0d13cfdd6f9a292406c9"
+    },
+    {
+      "path": "tests/game-reserve-v66.test.mjs",
+      "bytes": 10197,
+      "sha256": "6cb2ceaa667e4cf4149c394baf87948e0aacaa99c5856930e1c027980579eacf"
     },
     {
       "path": "tests/harvest-inventory-v112.test.mjs",
@@ -32289,6 +34144,11 @@
       "sha256": "63200df83af8c780481195c9cb52f9bb1f84f2d0ad100aebc7f47f429d6c653f"
     },
     {
+      "path": "tests/helpers/reserve-habitat-campaign-v4.mjs",
+      "bytes": 4797,
+      "sha256": "9ffe529f46b49eda81e149708c8a2adf5a6b0da2052bc91fe0cb82395842786a"
+    },
+    {
       "path": "tests/helpers/reserve-hunt-driver-v2.mjs",
       "bytes": 6601,
       "sha256": "6ada27e4dca07b5a9477e592e9494021c14adadc869c3c823e65efdb1a1657c8"
@@ -32300,8 +34160,8 @@
     },
     {
       "path": "tests/helpers/reserve-rescue-campaign-v1.mjs",
-      "bytes": 6888,
-      "sha256": "05a94e111e4af748ff0d96032ab0c2ce46b9fd1aaaaee584d63239e3906f3108"
+      "bytes": 6964,
+      "sha256": "b956af7e2032ef70f33bc560158b46df414456923bf71368e63773436f0fa2ed"
     },
     {
       "path": "tests/helpers/senior-rite-campaign.mjs",
@@ -33259,14 +35119,24 @@
       "sha256": "e07a3589f043ce0f71eaa42a38294cbaf09d5bf9ec5a98dac276820e5edce4f0"
     },
     {
+      "path": "tests/reserve-captive-readability-v6.test.mjs",
+      "bytes": 5240,
+      "sha256": "dd4bd747371588144651a2359880b836e4bbcf955db1af9fbaf9bcd7ecc7ffbe"
+    },
+    {
+      "path": "tests/reserve-capture-availability-v3.test.mjs",
+      "bytes": 8088,
+      "sha256": "824c5efaec2cea25b06c5e6e33db8b1bcf4bedda1ed44fafb3fe7f2dfa6a153e"
+    },
+    {
       "path": "tests/reserve-capture-catalogue-v2.test.mjs",
-      "bytes": 33405,
-      "sha256": "defdbee389c0076fc86708b09dbc71d76259d0cd92e907566531477bfd420512"
+      "bytes": 33453,
+      "sha256": "dabc26bb91f29d9e401a93d445bf9464e17acadde15506484b446f702608cbbc"
     },
     {
       "path": "tests/reserve-capture-expedition-v2.test.mjs",
       "bytes": 24544,
-      "sha256": "2fd80be8fc83917141e49efa1a1da5aa48b6e9374d12cfabfa9d7510e6d8c30c"
+      "sha256": "509c2c794df3ec0b05fb12d714db44a363361e10c0bd2a7bec510b04689cc900"
     },
     {
       "path": "tests/reserve-capture-intake-v2.test.mjs",
@@ -33284,14 +35154,124 @@
       "sha256": "aca254a5b176fe9b041ed2781496e18d52683bd0b907e208fc5278cd2b702007"
     },
     {
+      "path": "tests/reserve-capture-v242-protection-v5.test.mjs",
+      "bytes": 11603,
+      "sha256": "650b3742d918045a7af1e64572fd1c33ebadbaa730e0d6f7d4d62b0ab5916e69"
+    },
+    {
+      "path": "tests/reserve-earth-duel-fauna-v7.test.mjs",
+      "bytes": 10778,
+      "sha256": "cc1ccc757f2b8f1433717e672c7cadb712624c75940ba253b2e39c5542c00c9f"
+    },
+    {
+      "path": "tests/reserve-endgame-net-gesture-v7.test.mjs",
+      "bytes": 15816,
+      "sha256": "e15e78e5c823529646e5458d0d291429b92bde04817f808042a94be4f1c6294d"
+    },
+    {
+      "path": "tests/reserve-hunt-art-canvas-v5.test.mjs",
+      "bytes": 7625,
+      "sha256": "55a38f19ee5e7d5a8ec4731acc8a976901cad066f78f2e6be7d6d1ec1de48eab"
+    },
+    {
+      "path": "tests/reserve-hunt-art-presentation-v5.test.mjs",
+      "bytes": 11473,
+      "sha256": "1b1cbb60b0fa8d29150e989f74ea4f03ef700d9a4f41630a70c918bdcf30c1d0"
+    },
+    {
+      "path": "tests/reserve-hunt-campaign-v1.test.mjs",
+      "bytes": 12682,
+      "sha256": "7523f44d4482b431670a63a920aef80f3cd56a2a21a2ca31f8ab1ffd3b0a45b8"
+    },
+    {
+      "path": "tests/reserve-hunt-campaign-v2.test.mjs",
+      "bytes": 9160,
+      "sha256": "6eba045a1c6aa498b015941c989933de529d205b961da65a6d5a89b37e352be1"
+    },
+    {
+      "path": "tests/reserve-hunt-canopy-campaign-v1.test.mjs",
+      "bytes": 12390,
+      "sha256": "459be48510c409ed4eb40bcf4a43257582d344b1b06c4de0d0f7253d8d73f118"
+    },
+    {
+      "path": "tests/reserve-hunt-canopy-v1.test.mjs",
+      "bytes": 19491,
+      "sha256": "41c85b9882bc8172d20c63e2ad061620d5ac71becdccfa546453bcb7295c6ad5"
+    },
+    {
+      "path": "tests/reserve-hunt-controls-v3.test.mjs",
+      "bytes": 7278,
+      "sha256": "031a6d4dc2ff9d1f1196526f32a472e22da0e0fff6721fb87d41f8041d05e894"
+    },
+    {
+      "path": "tests/reserve-hunt-deployment-audio-v1.test.mjs",
+      "bytes": 13800,
+      "sha256": "32cf0351184b26f2ae30c3ae349b315cbbf44b5fb587b505d29f4a8d94d83200"
+    },
+    {
+      "path": "tests/reserve-hunt-deployment-composition-v2.test.mjs",
+      "bytes": 11711,
+      "sha256": "1c7d32dcdf10a3e528bdf48a673299b80daa1736d9e3224fe75d5223ef706227"
+    },
+    {
       "path": "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
-      "bytes": 13799,
-      "sha256": "b108ca45b5ad03eb9246ff6c8b0c4008ef55e6905b4a89a212daad8a47dc9fe4"
+      "bytes": 13981,
+      "sha256": "c6ddcd9d2f8dff80389ac37ad34de281732b8f7bb63203c36f0568bf53aaeacc"
     },
     {
       "path": "tests/reserve-hunt-deployment-v1.test.mjs",
       "bytes": 9602,
       "sha256": "5128f4065bf3bb236806f718b8bc034bd849d5d607c5962ce7457cc1b185d7bd"
+    },
+    {
+      "path": "tests/reserve-hunt-endgame-art-v5.test.mjs",
+      "bytes": 9202,
+      "sha256": "a043e899160c32914ee01e537a42a948161322676cd4cd33189e5ebc529ee375"
+    },
+    {
+      "path": "tests/reserve-hunt-endgame-hunter-v6.test.mjs",
+      "bytes": 13210,
+      "sha256": "3d65cc9213d41a8d3500586984f0a72f2850cefd38b7903bf2f312962e62899a"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-all-sectors-v3.test.mjs",
+      "bytes": 16717,
+      "sha256": "cbf8161927c078aa4d3c7778df4cc9873425440c12d3fe635f4d8202592cf685"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-campaign-v1.test.mjs",
+      "bytes": 10884,
+      "sha256": "c24044966641e7339f4b8770a74771d58a9b083d8fa89596e29c3b20382bb547"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-campaign-v4.test.mjs",
+      "bytes": 9190,
+      "sha256": "4ae315f2520fac239b6425a063d645680fbb0588978d8e79168fd35f9af7acd1"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-motion-v2.test.mjs",
+      "bytes": 8063,
+      "sha256": "cac9f583aa13b4c4f2af6b529963f58b3afb6f2267bb24b6eeb524dacb28dcb9"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-renderer-v2.test.mjs",
+      "bytes": 17126,
+      "sha256": "a998cf93badc9a020205636b325e75cbac3eec3da3d6ecb8bdc4d6cba2d90370"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-v1.test.mjs",
+      "bytes": 19528,
+      "sha256": "673e6110b7de8f18218f2996e11a68c479c1c560846818506db1450ce3fbd5a8"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-worlds-v1.test.mjs",
+      "bytes": 5586,
+      "sha256": "2a084909cfd4ba93949cfcbb4c97d4e149837198300aaf74658b7d837089d334"
+    },
+    {
+      "path": "tests/reserve-hunt-habitat-worlds-v2.test.mjs",
+      "bytes": 5370,
+      "sha256": "0c26b883f5bfe81af2baa07e0cb6630478d7380ed23e2dd17b485d8ebdd0b84d"
     },
     {
       "path": "tests/reserve-hunt-intake-campaign-v1.test.mjs",
@@ -33305,13 +35285,88 @@
     },
     {
       "path": "tests/reserve-hunt-intake-v2.test.mjs",
-      "bytes": 5670,
-      "sha256": "dff03d96ffa9a0e62c3656edd308dd97f0b94014d743f8e831b0a68256eda1d2"
+      "bytes": 5804,
+      "sha256": "d467bad3553763b80545ef3c334740d8964ac69894c726547efbf064e127e86f"
+    },
+    {
+      "path": "tests/reserve-hunt-medical-v1.test.mjs",
+      "bytes": 14937,
+      "sha256": "2e19ab7cb7e60331771ad3a6635d313887279c676fa668f3a02be825c6f91284"
+    },
+    {
+      "path": "tests/reserve-hunt-native-mobility-v1.test.mjs",
+      "bytes": 12253,
+      "sha256": "f5acb3c6c4e6b8b130c4a39ccb8c807e9665f443a3c0258b8178f089747b09f0"
+    },
+    {
+      "path": "tests/reserve-hunt-presentation-v1.test.mjs",
+      "bytes": 15077,
+      "sha256": "7799b4717ecaee938fd2485fa57f1bff28f8029781010d0f02e880a85f95a5ac"
+    },
+    {
+      "path": "tests/reserve-hunt-renderer-v1.test.mjs",
+      "bytes": 9842,
+      "sha256": "94a26859d8287a02852c0a41b6783bb10a6ada15bb5953094dcc31867440b09b"
+    },
+    {
+      "path": "tests/reserve-hunt-renderer-v2.test.mjs",
+      "bytes": 40346,
+      "sha256": "0d57247f653ca8c2dee1316db4537d0bab022f3f6e043dbda1e9bb97b45c489c"
+    },
+    {
+      "path": "tests/reserve-hunt-rescue-campaign-v1.test.mjs",
+      "bytes": 7680,
+      "sha256": "300ef56d923918383e5d5c74b0e4a0316b5423f9b3b41873c2bb0cf4a930d640"
+    },
+    {
+      "path": "tests/reserve-hunt-rescue-v1.test.mjs",
+      "bytes": 13370,
+      "sha256": "2ef735560986a2c9aeee16d187239288d5d54be246c306c96c1e50e2ad587bca"
+    },
+    {
+      "path": "tests/reserve-hunt-return-readout-v1.test.mjs",
+      "bytes": 11460,
+      "sha256": "41d25637b50360b6184e28bc71b7a56357745e108242c5fa3b5a1c6d4a63bc1d"
     },
     {
       "path": "tests/reserve-hunt-routing-v1.test.mjs",
       "bytes": 11752,
       "sha256": "4437e3b1b3a311c5b11b0d60fd77c504785fa5a47a04dd6fe8cfc0783a5668d6"
+    },
+    {
+      "path": "tests/reserve-hunt-simulation-v2.test.mjs",
+      "bytes": 32743,
+      "sha256": "5d2a320a029c6e38ff093ad4e5fbc88167441a6ec69665e9cfc07943f5acf23b"
+    },
+    {
+      "path": "tests/reserve-hunt-tactics-campaign-v1.test.mjs",
+      "bytes": 9262,
+      "sha256": "e8162a92ee3238f191a99554f854edb217f198ba03b95f8006a84bb2b183d331"
+    },
+    {
+      "path": "tests/reserve-hunt-tactics-v1.test.mjs",
+      "bytes": 19825,
+      "sha256": "2b1e5aad58c9716689439ffa1ca1da4463dad84156aab52276bb6e8be21550ff"
+    },
+    {
+      "path": "tests/reserve-hunt-v1.test.mjs",
+      "bytes": 23249,
+      "sha256": "4e20274d075981f22d3bc6ff97272cb0598f15d90595b2d1a2cb8d72a5964f02"
+    },
+    {
+      "path": "tests/reserve-hunt-worlds-v2.test.mjs",
+      "bytes": 15865,
+      "sha256": "76550b0842dd1419b33e17139c4e876df66c7f1f196089e8860a5d7889986f78"
+    },
+    {
+      "path": "tests/reserve-original-fauna-actions-v7.test.mjs",
+      "bytes": 15331,
+      "sha256": "dab44db4b367fd1115cb84ebc482c3da38515c46d0e5f6000a4999298de6d277"
+    },
+    {
+      "path": "tests/reserve-original-fauna-motion-v6.test.mjs",
+      "bytes": 9753,
+      "sha256": "c7ca30855476d35d6074518e613c3fde4355c874f431ec8903f485ab63b2d90c"
     },
     {
       "path": "tests/residence-scenes-v154.test.mjs",
@@ -33397,6 +35452,11 @@
       "path": "tests/user-hunter-variants.test.mjs",
       "bytes": 52705,
       "sha256": "7a370a63d5bb3ef8011c50b7897dff905cb9a8870d932a1cbca1931b53bfca40"
+    },
+    {
+      "path": "tests/vercel-static-compaction-v87.test.mjs",
+      "bytes": 17419,
+      "sha256": "654079a7bcafa8b729b6a7b08e878fa6c90e88bac01aa8cc5f9f87aa968a8dc6"
     },
     {
       "path": "tests/warp-epochs-v165.test.mjs",
