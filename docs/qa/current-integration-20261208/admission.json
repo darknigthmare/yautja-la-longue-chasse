@@ -2,11 +2,11 @@
   "status": "PENDING_COMBINED_RUNTIME_REVIEW",
   "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
   "sourceAdmissions": "composition-archive-20261210.json",
-  "note": "The branch composes multiple source PRs. Their exact admissions are archived separately. No source-specific admission certifies this combined runtime.",
+  "note": "The seven published PR tips are composed with recovered clinical work. Old admissions and pending records remain archived. The current runtime still requires its own official candidate, independent review and exact-head CI qualification.",
   "sourcePullRequests": [
     {
       "number": 312,
-      "head": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      "head": "1b909364ba462a39eeb57b0a055b7cfd1f632f11"
     },
     {
       "number": 314,
@@ -14,11 +14,11 @@
     },
     {
       "number": 315,
-      "head": "111ff1fa10a9f3375af474022d07180cfe12aaef"
+      "head": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2"
     },
     {
       "number": 316,
-      "head": "5196cffc3432e436d65390d0781ba91be5de38f3"
+      "head": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd"
     },
     {
       "number": 317,
@@ -27,10 +27,21 @@
     {
       "number": 318,
       "head": "0b0501ab772a92987fabbbb04f6afc0e0683654c"
+    },
+    {
+      "number": 319,
+      "head": "7871035149e067f958bbaf3872e222ba8e450644"
     }
   ],
   "alreadyMergedPullRequest": {
     "number": 313,
     "head": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
-  }
+  },
+  "previousPendingAdmission": {
+    "path": "resume-20261210/pending-admission-before-seven-pr-composition.json",
+    "sha256": "e677e186f3302ccbbafe77d69c2bb052861af823e6200b7857b575a79983e340"
+  },
+  "additionalSourceAdmissionArchives": [
+    "resume-20261210/pr312-v280-admission-archive.json"
+  ]
 }

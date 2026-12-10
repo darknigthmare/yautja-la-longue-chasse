@@ -18892,7 +18892,8 @@ export async function createModularHunterCanvasRenderer(options: {
   showEquipment?: boolean;
 }) {
   const appearance = structuredClone(options.appearance), loadout = structuredClone(options.loadout);
-  if (options.showEquipment === false) { loadout.weaponIds = []; loadout.gearIds = []; }
+  // Keep the valid gameplay slots intact. Inspection hides equipment through
+  // the asset bank and anatomical slot filter, without inventing an empty kit.
   const bank = createEmptyHunterAssetBank();
   bank.bareBiomaskInspectionV1 = options.showEquipment === false;
   bank.hunterProstheticsVisualV1 = options.prostheticsVisualV1 ? structuredClone(options.prostheticsVisualV1) : null;
@@ -18916,7 +18917,7 @@ export async function createModularHunterCanvasRenderer(options: {
     queue(hunterBodyPartPath(appearance.bodyMorphId, id, appearance.headStyleId), image => { bank.hunterBodyParts[id] = image; });
     if (options.showEquipment !== false && hunterBodyPartHasNet(appearance.bodyMorphId, id)) queue(hunterNetPartPath(appearance.bodyMorphId, id), image => { bank.hunterNetParts[id] = image; });
   }
-  queue(hunterDreadPath(appearance.dreadStyleId), image => { bank.hunterDreads = image; });
+  if (options.showEquipment !== false) queue(hunterDreadPath(appearance.dreadStyleId), image => { bank.hunterDreads = image; });
   if (appearance.biomaskId) {
     queue(hunterMaskRigPath(appearance.biomaskId), image => { bank.hunterMask = image; });
     const open = hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId);
@@ -18956,7 +18957,7 @@ export async function createModularHunterCanvasRenderer(options: {
   }
   // The horizontal Crossbolt needs room outside the standing body's old
   // bounds. Add transparent margin without scaling its artwork or hand rig.
-  const wideCrossbolt = loadout.weaponIds.includes("spear-gun") &&
+  const wideCrossbolt = options.showEquipment !== false && loadout.weaponIds.includes("spear-gun") &&
     selectedProducedArsenal(appearance, "spear-gun")?.id === "feral-crossbolt-gun-phg";
   const canvas = document.createElement("canvas"); canvas.width = wideCrossbolt ? 512 : 384; canvas.height = 512;
   const context = canvas.getContext("2d", { willReadFrequently: true });

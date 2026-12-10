@@ -225,8 +225,8 @@ function LandingDust({ age, reducedMotion, heavy }: { age: number; reducedMotion
 }
 
 export default function ReserveHuntDeploymentSceneV1({ field, save, readout, viewport, paused, reducedMotion, handoff, ground, actorSpeeds = {}, onSkip }: ReserveHuntDeploymentScenePropsV1) {
-  const clinical = useMemo(() => playerProstheticsVisualV1(save.playerProstheticsV1, save.createdAt),
-    [save.playerProstheticsV1, save.createdAt]);
+  const clinical = useMemo(() => playerProstheticsVisualV1(save.prostheticsV1, save.createdAt),
+    [save.prostheticsV1, save.createdAt]);
   const { sequenceRef, headingRef, manifestRef, readoutRef, rects: hudRects } =
     useDeploymentHudBounds(readout.enabled && readout.active, viewport.width, viewport.height);
   const scene = reserveHuntSceneV2(field.worldId, readout.focusSceneId);

@@ -321,8 +321,8 @@ function RouteMap({ world, scene, visited }: { world: ReserveHuntWorldV2; scene:
 /** One canonical input stream drives every camera. Prediction and campaign replay
  * call the same pure controller; retries retain their exact batch and command ID. */
 export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
-  const clinical = useMemo(() => playerProstheticsVisualV1(props.save.playerProstheticsV1, props.save.createdAt),
-    [props.save.playerProstheticsV1, props.save.createdAt]);
+  const clinical = useMemo(() => playerProstheticsVisualV1(props.save.prostheticsV1, props.save.createdAt),
+    [props.save.prostheticsV1, props.save.createdAt]);
   const [initial] = useState(() => props.save.reserveHuntV1!.active!);
   const createSceneAudio = props.createSceneAudio;
   const latest = useRef(props), field = useRef(initial), durable = useRef(initial);

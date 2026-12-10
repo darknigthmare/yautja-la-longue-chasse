@@ -13,6 +13,8 @@ on:
       - 'public/game/sprites/v62/heads/*'
       - 'public/game/customisation/biomasks/rig-heads/*'
       - 'scripts/qa-biomask-workbench-v1.mjs'
+      - 'scripts/qa-biomask-factory-native-v1.mjs'
+      - 'tests/browser/biomask-factory-native-v1.fixture.mjs'
       - 'scripts/audit-hunter-head-readiness-v1.mjs'
       - 'tests/biomask-motion-fit-v1.test.mjs'
       - 'tests/biomask-head-registration-v2.test.mjs'
@@ -88,6 +90,8 @@ jobs:
             !/*/
             /app/
             /scripts/qa-biomask-workbench-v1.mjs
+            /scripts/qa-biomask-factory-native-v1.mjs
+            /tests/browser/biomask-factory-native-v1.fixture.mjs
             /scripts/qa-yautja-face-mixer-v269.mjs
             /scripts/audit-hunter-head-readiness-v1.mjs
             /scripts/qa-biomask-facial-heads-v2.mjs
@@ -163,6 +167,8 @@ jobs:
           node --check scripts/qa-biomask-fit-editor-v1.mjs
           node --check scripts/audit-biomask-fit-coverage-v1.mjs
           node --check scripts/qa-biomask-workbench-v1.mjs
+          node --check scripts/qa-biomask-factory-native-v1.mjs
+          node --check tests/browser/biomask-factory-native-v1.fixture.mjs
           node --check scripts/audit-hunter-head-readiness-v1.mjs
           node --check scripts/qa-yautja-face-mixer-v269.mjs
           node --check scripts/qa-biomask-facial-heads-v2.mjs

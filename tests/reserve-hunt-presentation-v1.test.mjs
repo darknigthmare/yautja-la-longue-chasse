@@ -181,43 +181,57 @@ function renderedRigs(html) {
   return rigs;
 }
 
-function clinicalArmStates(owner, slot) {
+function clinicalArmSaves(base, slot) {
   const medical = source.load('app/game/systems/playerProstheticsV1.ts');
-  const now = '2026-12-10T11:00:00.000Z';
-  const context = { ownerCreatedAt: owner, now, clanMarks: 0, isBadBlood: false,
+  const owner = base.createdAt, now = '2026-12-10T11:00:00.000Z';
+  const context = { ownerCreatedAt: owner, now, clanMarks: base.profile.clanMarks,
+    isBadBlood: base.justice.declaration === 'bad-blood',
     presence: { kind: 'homeworld-interior', buildingId: 'clan-lodge', pointId: 'medbay-service', inInteractionRange: true } };
-  const severe = medical.transactPlayerProstheticsV1(null, context,
-    { id: 'reserve-clinical-mode', expectedRevision: 0, action: 'set-mode', mode: 'severe' });
+  const severe = medical.transactPlayerProstheticsV1(base.prostheticsV1, context,
+    { id: `reserve-clinical-mode-${slot}`, expectedRevision: base.prostheticsV1?.revision ?? 0, action: 'set-mode', mode: 'severe' });
   assert(severe.ok, severe.reason);
+  const enabled = { ...base, ...medical.playerProstheticsSavePatchV1(severe, base.profile) };
   const injury = medical.recordPlayerSevereInjuryV1(severe.state, owner, {
     id: `reserve-render-${slot}`, sessionId: 'declared-prior-hunt', missionId: 'ruins-ancient-guardian',
     slot, source: 'boss-finisher', severity: 'severed', at: now,
   }, { confirmedSevere: true, protectedEncounter: false });
   assert(injury.ok, injury.reason);
-  const restored = medical.transactPlayerProstheticsV1(injury.state, context,
+  const absent = { ...enabled, prostheticsV1: injury.state };
+  const restored = medical.transactPlayerProstheticsV1(absent.prostheticsV1,
+    { ...context, clanMarks: absent.profile.clanMarks },
     { id: `reserve-clinical-care-${slot}`, expectedRevision: injury.state.revision, action: 'restore', slot });
   assert(restored.ok, restored.reason);
-  return { absent: injury.state, reconstructed: restored.state };
+  return { absent, reconstructed: { ...absent, ...medical.playerProstheticsSavePatchV1(restored, absent.profile) } };
 }
 
-test('Reserve deployment, field and debrief keep only the player’s real absent or reconstructed arm, outside the frozen outfit', () => {
-  const item = fixture(), playerDrop = item.field.deploymentV1.events.find(event => event.kind === 'player');
-  while (item.field.tick < playerDrop.openTick + 8) item.field = sim.stepReserveHuntField(item.field, {});
-  item.save.reserveHuntV1.active = item.field;
-  const droppedSave = structuredClone(item.save);
-  while (item.field.phase !== 'hunt' || deployment.reserveHuntDeploymentActiveV1(item.field)) {
-    assert(item.field.tick < 2000, 'The real drop must complete.');
-    item.field = sim.stepReserveHuntField(item.field, {});
-  }
-  item.save.reserveHuntV1.active = item.field;
+test('Reserve deployment, field and debrief retain the owner’s absent or reconstructed arm through real save normalization', () => {
+  // Every host receives a complete campaign save admitted by the actual writer.
+  // The earlier Reserve sortie supplies the debrief; the following departure
+  // supplies the physical drop and the playable field, never an injected field.
   const campaign = reserveRescueCampaignV1(source, { presentationRules: 'loadout-v1' });
   campaign.advance(() => ({}), field => field.phase === 'hunt', 200);
   const extraction = campaign.worlds.reserveHuntWorldV2('vharuun').extraction;
   campaign.advance(field => ({ ...campaign.pilot.toward(field, extraction), extract: true }), field => field.phase === 'returned', 300);
+  const debriefSave = structuredClone(campaign.game.save);
+  campaign.act({ type: 'archive' });
+  const offer = reserve.getReserveHuntView(campaign.game.save, campaign.game.context).offers.find(offer => offer.available);
+  assert(offer);
+  campaign.act({ type: 'buy', offerId: offer.id });
+  const prey = campaign.game.save.reserveHuntV1.captives.find(prey => prey.status === 'stasis');
+  assert(prey);
+  campaign.act({ type: 'configure', draft: { ...campaign.game.save.reserveHuntV1.draft, preyIds: [prey.id],
+    allyIds: ['karhek'], headStartSeconds: 0 } });
+  campaign.act({ type: 'launch', ...RULES });
+  const playerDrop = campaign.game.save.reserveHuntV1.active.deploymentV1.events.find(event => event.kind === 'player');
+  assert(playerDrop);
+  campaign.advance(() => ({}), field => field.tick >= playerDrop.openTick + 8, 2000);
+  const droppedSave = structuredClone(campaign.game.save);
+  campaign.advance(() => ({}), field => field.phase === 'hunt' && !deployment.reserveHuntDeploymentActiveV1(field), 2000);
+  const fieldSave = structuredClone(campaign.game.save);
   const hosts = [
     { name: 'deployment', save: droppedSave, render: save => scene({ save, field: save.reserveHuntV1.active }) },
-    { name: 'field', save: item.save, render: save => source.render('app/game/ReserveHuntFieldV2.tsx', { save, onCommand: never, onExit: never }) },
-    { name: 'debrief', save: campaign.game.save, render: save => source.render('app/game/ReserveHuntCommandV1.tsx',
+    { name: 'field', save: fieldSave, render: save => source.render('app/game/ReserveHuntFieldV2.tsx', { save, onCommand: never, onExit: never }) },
+    { name: 'debrief', save: debriefSave, render: save => source.render('app/game/ReserveHuntCommandV1.tsx',
       { save, context: campaign.game.context, onCommand: never, onClose: never }) },
   ];
   for (const host of hosts) {
@@ -225,9 +239,16 @@ test('Reserve deployment, field and debrief keep only the player’s real absent
     assert(healthy.length >= 2, `${host.name}: the actual player and an acolyte must both render.`);
     for (const slot of ['left-arm', 'right-arm']) {
       const side = slot === 'left-arm' ? 'front' : 'back', opposite = side === 'front' ? 'back' : 'front';
-      for (const [status, medical] of Object.entries(clinicalArmStates(host.save.createdAt, slot))) {
-        const save = { ...host.save, playerProstheticsV1: medical }, before = JSON.stringify(save);
-        const rigs = renderedRigs(host.render(save));
+      for (const [status, save] of Object.entries(clinicalArmSaves(host.save, slot))) {
+        const before = JSON.stringify(save), parsed = saves.parseSaveImport(before);
+        assert(parsed.save, `${host.name}/${slot}/${status}: the actual save parser must admit the complete campaign (${parsed.failure}).`);
+        const reloaded = saves.normalizeSave(JSON.parse(before));
+        assert.deepEqual(reloaded.prostheticsV1, save.prostheticsV1, 'Normalization preserves the complete medical record.');
+        assert.deepEqual(parsed.save.prostheticsV1, save.prostheticsV1, 'The durable parser retains the same owner-bound dossier.');
+        assert.deepEqual(reloaded.reserveHuntV1, save.reserveHuntV1, 'Reload preserves the actual sortie and frozen outfit.');
+        const rigs = renderedRigs(host.render(reloaded));
+        assert.deepEqual(rigs, renderedRigs(host.render(save)), 'The clinical rendering survives normalization without changing native sources.');
+        assert.deepEqual(rigs, renderedRigs(host.render(parsed.save)), 'The native import path yields the same clinical rendering.');
         const ownerTag = `data-prosthesis-owner="${save.createdAt}"`, ownerIndex = rigs.findIndex(rig => rig.includes(ownerTag));
         assert(ownerIndex >= 0, `${host.name}/${slot}/${status}: the player owns the clinical projection.`);
         assert.equal(rigs.filter(rig => rig.includes(ownerTag)).length, 1, 'No acolyte receives the player’s clinical record.');
@@ -245,7 +266,9 @@ test('Reserve deployment, field and debrief keep only the player’s real absent
         }
         assert.equal(JSON.stringify(save), before, 'Rendering changes neither the clinical record nor the departure manifest.');
       }
-      const foreign = { ...host.save, playerProstheticsV1: clinicalArmStates('2026-12-08T10:00:00.000Z', slot).reconstructed };
+      const anotherOwner = clinicalArmSaves(saves.defaultSave('2026-12-08T10:00:00.000Z'), slot).reconstructed;
+      const foreign = { ...host.save, prostheticsV1: anotherOwner.prostheticsV1 };
+      assert.equal(saves.parseSaveImport(JSON.stringify(foreign)).failure, 'invalid-save');
       assert.deepEqual(renderedRigs(host.render(foreign)), healthy, 'Another owner’s medical dossier cannot replace this hunter’s arm.');
     }
   }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -114,7 +114,9 @@ test("V280 keeps each previous PNG in its existing model palette after the activ
 });
 
 test("the production sampler rejects an unrelated orphan and a cyclic revision before writing", () => {
-  execFileSync("python3", [fileURLToPath(new URL("./test_yautja_arsenal_colors.py", import.meta.url))],
+  const workflowPython = process.env.RUNNER_TEMP && `${process.env.RUNNER_TEMP}/yautja-color-sampler/bin/python`;
+  const python = workflowPython && existsSync(workflowPython) ? workflowPython : "python3";
+  execFileSync(python, [fileURLToPath(new URL("./test_yautja_arsenal_colors.py", import.meta.url))],
     { cwd: root, encoding: "utf8", stdio: "pipe" });
 });
 

@@ -112,7 +112,7 @@ function HuntDebrief({ save, view, onArchive, temporary }: { save: SaveGame; vie
   }, [field?.runId]);
   if (!field || !report) return <p className={styles.warning} role="alert">Le bilan de cette chasse est indisponible. Le manifeste engagé reste conservé.</p>;
   const worn = reserveHuntPlayerPresentationV1(field, save), kit = reserveHuntEquipmentReadoutV1(field, worn.appearance);
-  const clinical = playerProstheticsVisualV1(save.playerProstheticsV1, save.createdAt);
+  const clinical = playerProstheticsVisualV1(save.prostheticsV1, save.createdAt);
   return <section className={styles.debrief} aria-label="Bilan individuel de la chasse" data-reserve-hunt-debrief={field.runId}
     data-reserve-debrief-presentation={field.presentationV1 ? "loadout-v1" : "legacy"}>
     <div className={styles.debriefHeading}><div><p className={styles.eyebrow}>TRANSMISSION DE RETOUR · BILAN CONFIRMÉ</p><h2 ref={heading} tabIndex={-1}>{report.outcome === 'returned' ? 'Le sort de chaque individu.' : 'La chasse s’est interrompue.'}</h2><p>{temporary ? 'Le registre temporaire conserve ces résultats jusqu’à la fin de cet essai.' : 'Le registre de campagne conserve les résultats ci-dessous.'} L’archivage ouvre la préparation suivante.</p></div><span className={styles.badge} data-tone={report.outcome === 'returned' ? undefined : 'red'}>{report.outcome === 'returned' ? 'Retour au vaisseau' : 'Chasseur neutralisé'}</span></div>

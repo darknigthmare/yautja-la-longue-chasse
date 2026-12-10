@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "c6c12bd62e62c8bbcb0ce9a9ed99470f7488c3b9",
+  "previousCheckpoint": "f537a932d57297d2440754a78726389d5820c0e0",
+  "publishedCheckpoint": "bf1a733c20bacfb313c5453b16ddca7f141afa87",
+  "purpose": "Recover exact local commit identities behind the raw source-bound reports. Import the original local-checkpoints bundle and the published checkpoint ancestry before this additive bundle. No unpublished f583a45 prerequisite is assumed.",
+  "bytes": 20956238,
+  "sha256": "50baec50c8bb72d1384f9fd0f4632964510bea36e660c54d0984cb99b2a3f9bd",
+  "parts": [
+    {
+      "path": "additions.bundle.part-000",
+      "bytes": 2097152,
+      "sha256": "7d912e21f01ec1b359f36e9ab3f82c40780d40eb75bedc493ebf81021cbe2f84"
+    },
+    {
+      "path": "additions.bundle.part-001",
+      "bytes": 2097152,
+      "sha256": "630fb59be0ac039b3edb38f8c5953c2a521684e6abf0dee08b1877925cfa2bb9"
+    },
+    {
+      "path": "additions.bundle.part-002",
+      "bytes": 2097152,
+      "sha256": "b65790324d4365729ad448a3126f3a3b1cde92cec24c5f0e7c190a43b3a89363"
+    },
+    {
+      "path": "additions.bundle.part-003",
+      "bytes": 2097152,
+      "sha256": "a17058e0cba83c8308694bf8dd5390e2b558ee53fa1715acd2d9c9b63b5debcf"
+    },
+    {
+      "path": "additions.bundle.part-004",
+      "bytes": 2097152,
+      "sha256": "a8369bdc695730b8a30ccbdeb3b104be1a08ed8a546fcd57ec1250625ed9fb17"
+    },
+    {
+      "path": "additions.bundle.part-005",
+      "bytes": 2097152,
+      "sha256": "aa3bbd05370d2feb94b70e32b4eb1d4379645d20d62eff796064afab8e6cf0cf"
+    },
+    {
+      "path": "additions.bundle.part-006",
+      "bytes": 2097152,
+      "sha256": "b84dff12c336ae46dbc50011c9ad7d19b386b092694f21dc1a391ef36957bd6b"
+    },
+    {
+      "path": "additions.bundle.part-007",
+      "bytes": 2097152,
+      "sha256": "adbb833c9e7497490f4f6a7fd91e7ab0edcdcab489beb18364de4730e3f3ab47"
+    },
+    {
+      "path": "additions.bundle.part-008",
+      "bytes": 2097152,
+      "sha256": "0562c3e1a233f2172c0964c51c67257baea6ae9f9d9ef76902cc050ff43a5f4c"
+    },
+    {
+      "path": "additions.bundle.part-009",
+      "bytes": 2081870,
+      "sha256": "570e07c6e4fb7fcf463d9b29bbcd50ddde68c1d15f591edd87d33f88bf7751b7"
+    }
+  ],
+  "verification": "/workspace/scratch/68ef6740ce40/checkpoint-additions-current.bundle is okay\nThe bundle contains this ref:\nc6c12bd62e62c8bbcb0ce9a9ed99470f7488c3b9 HEAD\nThe bundle requires these 5 refs:\nf537a932d57297d2440754a78726389d5820c0e0 \n1b909364ba462a39eeb57b0a055b7cfd1f632f11 \nc44faab3ee3f71a1cf2cbdb71aad38fe7d730de2 \n9d8b524bc7e74682ea45710a1e81bbe2c05de7cd \n7871035149e067f958bbaf3872e222ba8e450644 \nThe bundle uses this hash algorithm: sha1\n"
+}
