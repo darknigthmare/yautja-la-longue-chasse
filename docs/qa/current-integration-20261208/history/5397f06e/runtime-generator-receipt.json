@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "5397f06e086169b02e9b349dd8a7f0ddd514940f",
+  "startedAt": "2026-12-10T00:50:50.645Z",
+  "finishedAt": "2026-12-10T00:51:01.342Z",
+  "command": [
+    "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+    "scripts/snapshot-runtime-v113.mjs",
+    "--write",
+    "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json"
+  ],
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "exitCode": 0,
+  "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+  "protectedInventories": [
+    {
+      "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+      "bytes": 630955,
+      "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "bytes": 1295009,
+      "sha256": "86b4e6c913ca98b4c50b0591247ea27edddf899a84b47b998d2508f9d27040d3"
+    }
+  ],
+  "committedInventoryUnchanged": true,
+  "workflowRunId": "48442871641",
+  "workflowRunAttempt": "1",
+  "schemaVersion": 1,
+  "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+  "admission": "pending-independent-review",
+  "runtimeFiles": 6685,
+  "runtimeBytes": 2760811297,
+  "bytes": 1296109,
+  "sha256": "ac62ccf8d7788443cd7a7153361ea5d53af66b971bc831478bd72efa40ca323f",
+  "gitBlob": "b8a1081e936c4378377a169bd22c2112a2a66a7d",
+  "completeInventoryInArtifact": true,
+  "admittedInventorySelfReference": false
+}
