@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "result": "INCOMPLETE",
+  "exitCode": 137,
+  "scope": "Second local attempt to run getPreEmitDiagnostics over the entire dependency graph of three audio/Isles roots and the real Next global declarations",
+  "roots": [
+    "app/game/isles/islesVocalOcclusionV281.ts",
+    "app/game/isles/islesRemoteAudioV270.ts",
+    "app/game/IslesModeV1.tsx",
+    "node_modules/next/types/global.d.ts"
+  ],
+  "command": "ts.createProgram(roots, {...projectOptions, noEmit:true, incremental:false}); ts.getPreEmitDiagnostics(program)",
+  "observation": "The exec process was killed with exit code 137 before it wrote its JSON/log result. No complete source-graph typecheck is claimed from this attempt.",
+  "subsequentCheck": "qualification/audio-typescript-targeted.json uses the existing targeted strict checker with real Next ambient types; it reports 1734 source files and zero target diagnostics."
+}

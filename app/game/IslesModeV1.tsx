@@ -32,6 +32,7 @@ import type {ModularHunterCanvasFrame} from "./HuntCanvas";
 import {buildIslesHunterAppearanceV269,type IslesHunterPresentationFrameV269} from "./isles/islesHunterPresentationV269";
 import {createIslesRemoteHuntersV269,type IslesRemoteHunterInputV269} from "./isles/islesRemoteHunterV269";
 import {createIslesRemoteAudioV270,type IslesRemoteAudioPeerV270} from "./isles/islesRemoteAudioV270";
+import {sampleIslesVocalOcclusionV281} from "./isles/islesVocalOcclusionV281";
 import {publishIslesVocalOnsetV272} from "./isles/islesVocalOnsetV272";
 import {createIslesFrameSchedulerV277, createIslesLocalHandshakeV277} from "./isles/islesFrameSchedulerV277";
 import {createYautjaMaskOpticsV270,type YautjaMaskFlashCauseV270} from "./biomaskOpticsV270";
@@ -351,7 +352,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const audioMix:IslesAudioMixV1=audioSettings??hunter.settings??DEFAULT_AUDIO_MIX;
     audio.setMix({master:audioMix.masterVolume,music:audioMix.musicVolume,effects:audioMix.effectsVolume,muted:audioMix.muted});
     const vocals=audio.createYautjaVocalChannel();
-    const remoteAudio=createIslesRemoteAudioV270({createChannel:()=>audio.createYautjaVocalChannel(),nowMs:()=>performance.now()});
+    const remoteAudio=createIslesRemoteAudioV270({createChannel:()=>audio.createYautjaVocalChannel(),nowMs:()=>performance.now(),
+      occlusion:(listener,source)=>sampleIslesVocalOcclusionV281(map,listener,source)});
     const equipment=createIslesEquipmentV268(hunter.loadout,{upgrades:hunter.upgrades,difficultyId:hunter.settings.difficultyId});
     const effects=normalizeYautjaEffectsPreferences(hunter.appearance.effectsV267);
     const cloakProfile=effects.cloakProfile==="auto"?yautjaCloakStyleForMaskV267(hunter.appearance.biomaskId):effects.cloakProfile;

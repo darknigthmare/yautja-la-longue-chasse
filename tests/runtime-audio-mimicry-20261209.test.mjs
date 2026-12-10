@@ -15,6 +15,7 @@ import {
   RUNTIME_AUDIO_ATOMIC_20261210 as atomic,
   verifyRuntimeAudioAtomic20261210,
 } from "../scripts/lib/runtime-audio-mimicry-20261209.mjs";
+import {RUNTIME_AUDIO_SOUND_V281 as currentSound, verifyRuntimeAudioSoundV281} from "../scripts/lib/runtime-audio-sound-v281.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const gitBytes = args => execFileSync("git", args, { cwd: root, maxBuffer: 64 * 1024 * 1024 });
@@ -32,7 +33,7 @@ const previousInput = {
 const input = {
   previousInput, currentBytes, headGitBlob: git(["rev-parse", "HEAD:" + admission.path]),
   scriptBytes: bytesFor(admission.script),
-  soundBytes: await fs.readFile(path.join(root, admission.sound.path)),
+  soundBytes: bytesFor(admission.sound),
 };
 const atomicInput = {
   scriptBytes: await fs.readFile(path.join(root, atomic.script.path)),
@@ -60,7 +61,7 @@ test("the 81-slot publication is tied to its exact PR parent, producer and three
   assert.equal(git(["rev-parse", admission.sourceParent + ":" + admission.path]), previousGeneration.current.gitBlob);
   for (const pin of [{ path: admission.path, ...admission.current }, admission.script, admission.sound]) {
     assert.equal(git(["rev-parse", admission.sourceCommit + ":" + pin.path]), pin.gitBlob);
-    const currentPin = pin.path === admission.script.path ? atomic.script : pin;
+    const currentPin = pin.path === admission.script.path ? atomic.script : pin.path === admission.sound.path ? currentSound.sound : pin;
     assert.equal(git(["rev-parse", "HEAD:" + currentPin.path]), currentPin.gitBlob);
   }
   assert.equal(pins.length, 41);
@@ -148,7 +149,8 @@ test("the atomic producer transition binds its exact source tree, parent and cur
   for (const pin of [{ path: admission.path, ...admission.current }, admission.sound]) {
     assert.equal(git(["rev-parse", atomic.sourceParent + ":" + pin.path]), pin.gitBlob);
     assert.equal(git(["rev-parse", atomic.sourceCommit + ":" + pin.path]), pin.gitBlob);
-    assert.equal(git(["rev-parse", "HEAD:" + pin.path]), pin.gitBlob);
+    const headPin = pin.path === admission.sound.path ? currentSound.sound : pin;
+    assert.equal(git(["rev-parse", "HEAD:" + headPin.path]), headPin.gitBlob);
   }
 });
 
@@ -204,4 +206,60 @@ test("the current atomic receipt still requires the historical producer and all 
     /Reproduced mimicry audio manifest SHA256 changed/);
   await fs.writeFile(target, original);
   assert.equal((await verifyRuntimeAudioAtomic20261210({ ...atomicInput, mimicryInput })).producerTransition.reproducedExactBytes, true);
+});
+
+const currentSoundInput = {
+  soundBytes: await fs.readFile(path.join(root, currentSound.sound.path)),
+  headSoundGitBlob: git(["rev-parse", "HEAD:" + currentSound.sound.path]),
+  sourceCommitBytes: gitBytes(["cat-file", "commit", currentSound.sourceCommit]),
+};
+
+test("the exact V280 scene-bus sound source reproduces all 81 slots and returns every historical receipt unchanged", async t => {
+  assert.equal(git(["rev-parse", currentSound.sourceCommit + "^{tree}"]), currentSound.sourceTree);
+  assert.equal(git(["rev-parse", currentSound.sourceParent + ":" + admission.sound.path]), admission.sound.gitBlob);
+  assert.equal(git(["rev-parse", currentSound.sourceCommit + ":" + currentSound.sound.path]), currentSound.sound.gitBlob);
+  for (const ref of [currentSound.sourceParent, currentSound.sourceCommit]) {
+    assert.equal(git(["rev-parse", ref + ":" + admission.path]), admission.current.gitBlob);
+    assert.equal(git(["rev-parse", ref + ":" + atomic.script.path]), atomic.script.gitBlob);
+  }
+  const prior = {...atomicInput, mimicryInput: await mounted(t)};
+  const old = await verifyRuntimeAudioAtomic20261210(prior);
+  const verified = await verifyRuntimeAudioSoundV281({...currentSoundInput, atomicInput: prior});
+  assert.equal(JSON.stringify(verified.historicalReceipt), JSON.stringify(old.historicalReceipt));
+  assert.equal(JSON.stringify(verified.producerTransition), JSON.stringify(old.producerTransition));
+  assert.equal(verified.soundTransition.status, "PASS");
+  assert.equal(verified.soundTransition.sourceCommit, currentSound.sourceCommit);
+  assert.equal(verified.soundTransition.slots, 81);
+  assert.equal(verified.soundTransition.recordings, 41);
+  assert.equal(verified.soundTransition.reproducedExactBytes, true);
+  assert.equal(verified.soundTransition.reproductionWriteMode, false);
+  assert.deepEqual(verified.soundTransition.recordingPins, pins);
+  assert.deepEqual(verified.soundTransition.unchangedManifest, {path: admission.path, ...admission.current});
+});
+
+test("the V280 continuation rejects altered sound, stale HEAD and fabricated commit provenance before reproduction", async () => {
+  const intact = {...currentSoundInput, atomicInput: {...atomicInput, mimicryInput: input}};
+  await assert.rejects(verifyRuntimeAudioSoundV281({...intact, soundBytes: input.soundBytes}), /V280 audio slot source size changed/);
+  const altered = Buffer.from(currentSoundInput.soundBytes); altered[0] ^= 1;
+  await assert.rejects(verifyRuntimeAudioSoundV281({...intact, soundBytes: altered}), /V280 audio slot source SHA256 changed/);
+  await assert.rejects(verifyRuntimeAudioSoundV281({...intact, headSoundGitBlob: admission.sound.gitBlob}), /HEAD must preserve the exact V280/);
+  const source = Buffer.from(currentSoundInput.sourceCommitBytes); source[source.indexOf(currentSound.sourceParent)] ^= 1;
+  await assert.rejects(verifyRuntimeAudioSoundV281({...intact, sourceCommitBytes: source}), /V280 audio source commit SHA256 changed/);
+});
+
+test("the V280 source continuation still requires the historical pins and every original or copied recording", async t => {
+  const mimicryInput = await mounted(t), prior = {...atomicInput, mimicryInput};
+  const intact = {...currentSoundInput, atomicInput: prior};
+  await assert.rejects(verifyRuntimeAudioSoundV281({...intact, atomicInput: {...prior, mimicryInput: {
+    ...mimicryInput, soundBytes: currentSoundInput.soundBytes,
+  }}}), /Mimicry audio slot source size changed/);
+  const additions = new Set(admission.recordings.map(row => row.path));
+  for (const recording of [pins.find(row => !additions.has(row.path)), admission.recordings[0]]) {
+    const target = path.join(mimicryInput.audioRoot, recording.path.slice("public/audio/".length));
+    const original = await fs.readFile(target), altered = Buffer.from(original); altered[altered.length - 1] ^= 1;
+    await fs.writeFile(target, altered);
+    await assert.rejects(verifyRuntimeAudioSoundV281(intact), /Reproduced (current|mimicry) audio manifest SHA256 changed/);
+    await fs.writeFile(target, original);
+  }
+  assert.equal((await verifyRuntimeAudioSoundV281(intact)).soundTransition.reproducedExactBytes, true);
 });

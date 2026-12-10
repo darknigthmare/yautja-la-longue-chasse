@@ -4418,6 +4418,7 @@ function restoreCheckpoint(
       message: "La piste du molosse ne correspond pas aux traces de cette chasse ; reprise refusée.", messageTimer: 5 };
     restoredGame.houndTrackingV4 = tracking;
   }
+  reconcileHuntMimicryNoiseV281(restoredGame);
   return restoredGame;
 }
 
@@ -10193,6 +10194,21 @@ function huntDeviceStateV276(state: GameState) {
     audioEvents: state.mimicryAudioEventsV275 };
 }
 
+/** A programmable call lasts only while that physical speaker is emitting its
+ * current pulse. Keep previously acquired AI knowledge and historical legacy
+ * pulses; only the continuing acoustic source follows or stops with its device. */
+function reconcileHuntMimicryNoiseV281(state: GameState): void {
+  const speakers = new Map(state.traps.filter(isMimicryTrapV275)
+    .filter(trap => mimicryTrapActiveV275(trap) && trap.mimicryV275.playbackRemainingSeconds > 0)
+    .map(trap => [trap.id, trap]));
+  state.noiseEvents = state.noiseEvents.flatMap(noise => {
+    if (!noise.decoyDeviceId || !noise.id.startsWith(`${noise.decoyDeviceId}:mimicry:`)) return [noise];
+    const speaker = speakers.get(noise.decoyDeviceId);
+    if (!speaker || noise.id !== `${speaker.id}:mimicry:${speaker.mimicryV275.pulseSerial}`) return [];
+    return noise.x === speaker.x && noise.y === speaker.y ? [noise] : [{ ...noise, x: speaker.x, y: speaker.y }];
+  });
+}
+
 function huntDeviceContextV276(state: GameState) {
   const player = state.player;
   return { ownerId: "hunter", origin: { x: player.x + player.width / 2, y: player.y + player.height * .65 },
@@ -10214,6 +10230,7 @@ function manageNativeHuntDeviceV276(state: GameState, deviceId: string, action: 
   if (!result.ok) { announce(state, huntDeviceBlockerLabelV276(result.failure), 2.4); return false; }
   state.traps = result.state.traps; state.motionSensorsV275 = result.state.motionSensors;
   state.arsenal = result.state.arsenal; state.mimicryAudioEventsV275 = result.state.audioEvents;
+  reconcileHuntMimicryNoiseV281(state);
   state.mimicryCaptionV275 = { label: action === "recover" ? "Dispositif récupéré · une charge restituée" : "Dispositif neutralisé", until: state.elapsed + 2.4 };
   return true;
 }
@@ -10411,6 +10428,7 @@ function neutralizeHuntDeviceV279(state: GameState, deviceId: string): void {
     ? [] : [trap]);
   state.motionSensorsV275 = state.motionSensorsV275.filter(device=>device.id !== deviceId);
   state.mimicryAudioEventsV275 = state.mimicryAudioEventsV275.filter(event=>event.deviceId !== deviceId);
+  reconcileHuntMimicryNoiseV281(state);
   state.arsenal = removeGearEffect(state.arsenal,deviceId);
   state.mimicryCaptionV275={label:"Dispositif neutralisé",until:state.elapsed+1.6};
 }
@@ -10531,6 +10549,7 @@ function updateHuntTraps(state: GameState, delta: number): void {
     else state.arsenal = removeGearEffect(state.arsenal,trap.id);
   }
   state.traps = next;
+  reconcileHuntMimicryNoiseV281(state);
 }
 
 function updateHuntSignals(

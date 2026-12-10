@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "clear": {
+    "maskClosed": true,
+    "variant": 0,
+    "gain": 0.5964497041420119,
+    "pan": 1,
+    "offsetSeconds": 0
+  },
+  "wall": {
+    "gain": 0.5964497041420119,
+    "pan": 1
+  },
+  "observed": "Existing dispatcher ignores world obstruction; gain is unchanged and no lowpass reaches the channel."
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: a wall should attenuate the existing voice
+    at file:///workspace/scratch/5909d0da3cca/v281-audio/probe-baseline.mjs:24:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

@@ -1,0 +1,23 @@
+✔ a sparse checkout hydrates newly declared HEAD inputs without expanding to unrelated assets or admission (316.287714ms)
+✔ a modified working declaration cannot authorize extra materialization and fails exact-byte validation (196.524272ms)
+✔ declared scope rejects duplicates, escapes and admission before any hydration (435.099588ms)
+✔ missing HEAD inputs and tracked symlinks are rejected before materializing any path (252.683722ms)
+✔ materialization still rejects changed working bytes and published public pins (248.220043ms)
+✔ a complete inventory above the old log cap stays byte-exact while its log is bounded metadata (235.255545ms)
+✔ malformed, duplicated, reordered and incorrectly totaled candidates cannot get a receipt (7.53969ms)
+✔ neither an admitted inventory nor its receipt can be a source of its own snapshot (0.335322ms)
+✔ the receipt log enforces its byte cap even for oversized or multibyte metadata (0.316484ms)
+✔ the actual producer wrapper dependencies are declared while admission output remains outside them (180.139256ms)
+✔ only the two exact qualification branches or explicit dispatch disable admission and browser jobs (24.000549ms)
+✔ the CI command hydrates newly declared files and native bytes while preserving both admitted inventories (317.015326ms)
+✔ a tampered working declaration cannot extend checkout scope or receive a successful receipt (320.794445ms)
+✔ changed native bytes and attempts to write an admission path are rejected (639.072422ms)
+✔ every affected snapshot workflow hydrates current declarations and keeps the required inventory comparison (12.198932ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2605.737941
