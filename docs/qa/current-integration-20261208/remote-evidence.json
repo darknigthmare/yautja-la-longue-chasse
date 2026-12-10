@@ -1,24 +1,44 @@
 {
+  "artifact": {
+    "id": 16361577788,
+    "node_id": "MDg6QXJ0aWZhY3QxNjM2MTU3Nzc4OA==",
+    "name": "asset-raccords-runtime-b03ae7f07c028d9daf3003eae094c79560a99623",
+    "size_in_bytes": 1309564,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16361577788",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16361577788/zip",
+    "expired": false,
+    "digest": "sha256:81a5eab4322e4313ebff494807a81a20f66bebc01ab4eb06a79d2a9caa7c6df2",
+    "created_at": "2026-12-10T03:03:12Z",
+    "updated_at": "2026-12-10T03:03:12Z",
+    "expires_at": "2027-01-09T03:03:10Z",
+    "workflow_run": {
+      "id": 48460882066,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "head_sha": "b03ae7f07c028d9daf3003eae094c79560a99623"
+    }
+  },
   "run": {
-    "id": 48451057365,
+    "id": 48460882066,
     "name": "Current asset raccords - equipment and physical supports",
-    "node_id": "WFR_kwLOTcpPaM8AAAALR-h21Q",
+    "node_id": "WFR_kwLOTcpPaM8AAAALSH5gkg",
     "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-    "head_sha": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
+    "head_sha": "b03ae7f07c028d9daf3003eae094c79560a99623",
     "path": ".github/workflows/assets-raccords-20261120.yml",
-    "display_title": "test(isles): separate isolated roar from simultaneous public voices",
-    "run_number": 1323,
+    "display_title": "fix(qa): await complete Next HTML within the readiness deadline",
+    "run_number": 1325,
     "event": "push",
     "status": "completed",
     "conclusion": "success",
     "workflow_id": 424912462,
-    "check_suite_id": 130978580284,
-    "check_suite_node_id": "CS_kwDOTcpPaM8AAAAefu6HPA",
-    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48451057365",
-    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48451057365",
+    "check_suite_id": 131004567095,
+    "check_suite_node_id": "CS_kwDOTcpPaM8AAAAegHsONw",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066",
     "pull_requests": [],
-    "created_at": "2026-12-10T01:45:53Z",
-    "updated_at": "2026-12-10T01:49:03Z",
+    "created_at": "2026-12-10T02:59:37Z",
+    "updated_at": "2026-12-10T03:03:16Z",
     "actor": {
       "login": "darknigthmare",
       "id": 7942594,
@@ -42,7 +62,7 @@
     },
     "run_attempt": 1,
     "referenced_workflows": [],
-    "run_started_at": "2026-12-10T01:45:53Z",
+    "run_started_at": "2026-12-10T02:59:37Z",
     "triggering_actor": {
       "login": "darknigthmare",
       "id": 7942594,
@@ -64,19 +84,19 @@
       "user_view_type": "public",
       "site_admin": false
     },
-    "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48451057365/jobs",
-    "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48451057365/logs",
-    "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/130978580284",
-    "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48451057365/artifacts",
-    "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48451057365/cancel",
-    "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48451057365/rerun",
+    "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/jobs",
+    "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/logs",
+    "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/131004567095",
+    "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/artifacts",
+    "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/cancel",
+    "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/rerun",
     "previous_attempt_url": null,
     "workflow_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/workflows/424912462",
     "head_commit": {
-      "id": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
-      "tree_id": "809f98079d904b01c96e2d32f57757434eb156ed",
-      "message": "test(isles): separate isolated roar from simultaneous public voices\n\nPreserve the remote-only assertion, wait for its natural stop, then arm an independent overlap scenario before parallel public input. Keep all 21 checks, playback receipts, native render requirements and timing budgets unchanged.",
-      "timestamp": "2026-12-10T01:44:50Z",
+      "id": "b03ae7f07c028d9daf3003eae094c79560a99623",
+      "tree_id": "46a9ba16c5f3ff24ee86ae7dad560eb40b0abcab",
+      "message": "fix(qa): await complete Next HTML within the readiness deadline\n\nThe two-second readiness signal remained active after response headers, while the HTML body was read outside the readiness loop. A delayed first body therefore aborted an otherwise successful production build smoke.\n\nAdmit a response only after its complete HTML body is available. Preserve immediate rejection of invalid HTTP status or content type, all nineteen assertions, and the existing time budgets. Explicitly declare this smoke as runtime input 3037.\n\nLocal real-HTTP evidence reproduces the old timeout, verifies the complete-body retry, and rejects 500 and non-HTML responses without retry. No application, dependency, asset, workflow or deployment setting changes.",
+      "timestamp": "2026-12-10T02:59:11Z",
       "author": {
         "name": "darknigthmare",
         "email": "chuckykill@hotmail.fr"
@@ -221,25 +241,6 @@
       "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
       "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
       "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
-    }
-  },
-  "artifact": {
-    "id": 16357146263,
-    "name": "asset-raccords-runtime-bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
-    "size_in_bytes": 1309425,
-    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16357146263",
-    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16357146263/zip",
-    "expired": false,
-    "created_at": "2026-12-10T01:49:00Z",
-    "expires_at": "2027-01-09T01:48:59Z",
-    "updated_at": "2026-12-10T01:49:00Z",
-    "digest": "sha256:300388bc1f4d4c0b2901e8c603ba744b55478bf9a8837c2fc904e80985d918e9",
-    "workflow_run": {
-      "id": 48451057365,
-      "repository_id": 1305104232,
-      "head_repository_id": 1305104232,
-      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-      "head_sha": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180"
     }
   }
 }
