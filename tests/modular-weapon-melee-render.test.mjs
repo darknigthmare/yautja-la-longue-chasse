@@ -18,6 +18,7 @@ const bundle = await build({
     export { WEAPON_BY_ID } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/systems/huntMeleeCombat.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
