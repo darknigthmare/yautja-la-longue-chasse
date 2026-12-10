@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T17:55:11.544Z",
+  "scope": "Exact final raw reports, 36 raw PNGs and 9 byte-identical selected copies. This manifest excludes its own bytes to avoid a cyclic hash.",
+  "rawReportCount": 3,
+  "rawPngCount": 36,
+  "selectedPngCount": 9,
+  "files": [
+    {
+      "file": "production/fps-20261210/qualification.json",
+      "bytes": 17318,
+      "sha256": "bbd5622d5e8ebc97b45d441a8c7f2bf3bb6daf73d6cc712d0230ac9922ecbecc"
+    },
+    {
+      "file": "production/fps-20261210/visual-review.json",
+      "bytes": 8310,
+      "sha256": "2003d7af66713418aef97d7392b2ed6f15722fabb848839c55700bdcf4e366ae"
+    },
+    {
+      "file": "production/fps-20261210/source-attestation.json",
+      "bytes": 2186,
+      "sha256": "d6e885ce68a360a7bbea6499d456070a6aee4cfcabc80ea1a7c71234cc95af83"
+    },
+    {
+      "file": "production/fps-20261210/dependency-setup.json",
+      "bytes": 998,
+      "sha256": "72aa7182f309b829efea1e6649f44e322bfecb1b8cb6a85876e2a87360438662"
+    },
+    {
+      "file": "production/fps-20261210/native-materialization.json",
+      "bytes": 72832,
+      "sha256": "c5012663c3462decbd8be0b420b6a15a5e532a276a89f1768a805c05de080e7b"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/isles-fps.json",
+      "bytes": 414727,
+      "sha256": "fb3785f56713d5d608f2c8a039ce4b0171aeef8c18fb7938b4438ef22cd4e86c"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/desktop-fixed-actual-shot.png",
+      "bytes": 387591,
+      "sha256": "e7cdc8f12d39c3aa5067341d844ec020bdd459e5eee50c868d01f2f785f7365d"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/desktop-fixed-reticle.png",
+      "bytes": 387283,
+      "sha256": "f917ac972414bb5a82974b41f331a72a3e5f1f40eeccc79815e096beaf92eacd"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/desktop-isometric.png",
+      "bytes": 174356,
+      "sha256": "5f5693962b73cd4a1a996ddf64975ac86728ba7f7352b264518423d01760c4f9"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/desktop-mask-off.png",
+      "bytes": 354479,
+      "sha256": "4c9af6ea61534e1d622ed2275cf39e4f3cdd4cca97dbc607b4f9125f946b2188"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/desktop-mobile-actual-shot.png",
+      "bytes": 371622,
+      "sha256": "d11dfa90c03e91d3e187f6463fd064ea84e0858982c864ce21fa6eff3f8f19c2"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/desktop-mobile.png",
+      "bytes": 287713,
+      "sha256": "c9487821c7654f3841fc724d70565f135a46808ff39998edca22d14b099ac6a3"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/desktop-vision.png",
+      "bytes": 328267,
+      "sha256": "570d4a13c5208e1d39ecb3101a8bc9627e1ea331abdc0f1e2b25cc394030bbff"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/portrait-fixed-actual-shot.png",
+      "bytes": 144207,
+      "sha256": "43135f3eb4b8bb92b3eb6ba857a0cd9692453259cc9cd7c95dc570993174b1a7"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/portrait-fixed-reticle.png",
+      "bytes": 143945,
+      "sha256": "33d57cff2aaefb9b8e2ade7b4cd80c088495f8bd050adbcda3a3dc31eefb60f0"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/portrait-isometric.png",
+      "bytes": 63410,
+      "sha256": "cf2b0d1a1a1f2ad1afd2da1d052988b76df2f150a7c7657c5fd03a47c70a0eca"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/portrait-mask-off.png",
+      "bytes": 125625,
+      "sha256": "a9141a900b661e388baa37c043281ba9b92531ca667d226375c94eed65571e26"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/portrait-mobile-actual-shot.png",
+      "bytes": 131907,
+      "sha256": "a2aa8e6ae8ee4d3c31375bf02d944adfb6d3a32382fa89c414fe410959e84062"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/portrait-mobile.png",
+      "bytes": 136324,
+      "sha256": "7a26bc02bdcae675f701fd56bfe58237e1022eb81f9e9e2eff049d2b840a9080"
+    },
+    {
+      "file": "production/fps-20261210/isles-final/portrait-vision.png",
+      "bytes": 120978,
+      "sha256": "76a6425ef5f86ee5029c292568269a46a60ebb25b9af249f1a6a8436c5ee0cb5"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/native-fps.json",
+      "bytes": 169933,
+      "sha256": "e92a0142c888bebb185687d4c5e3620c3d4cc10a1140b5ba3700302dfd4fb356"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/actual-shot-component.png",
+      "bytes": 329154,
+      "sha256": "5378440f301ecb917a1785f7603634211e5fbb52d063d0962e6198625a373bff"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/actual-shot-viewport.png",
+      "bytes": 321370,
+      "sha256": "0a285097ca03113937e90177a8df6a2c16e53edb734aa063454c1695c4c1e05f"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/blades-active-canvas.png",
+      "bytes": 425017,
+      "sha256": "6a0eaf3c8f8a4ff808f4b84a9620f0afc922cf561714e915d6bc7b5b84612200"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/blades-later-component.png",
+      "bytes": 328986,
+      "sha256": "de4280b4afdfb71d7cc83067d65611c6635173621fc70bd0584b7e50cd30b24a"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/blades-later-viewport.png",
+      "bytes": 341606,
+      "sha256": "1d5cde91e571be49d04e6fff7850cc880f77d75089b9fdd4a6541e5033faee50"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/classic-return-component.png",
+      "bytes": 230095,
+      "sha256": "21a722318255ab21a76929a6e4559d5a44a6ba1328cbaaa9f4308a4bc9a27054"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/classic-return-viewport.png",
+      "bytes": 227344,
+      "sha256": "2ed6de12f87b7929836f15a6f47df48d7c77462122ab7b525171fd7095e294dc"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/fixed-component.png",
+      "bytes": 327755,
+      "sha256": "44f4a6d966339647a652ebf61d96c70d626ed44ba56b42af883ed7fbc2208937"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/fixed-viewport.png",
+      "bytes": 320376,
+      "sha256": "6d36fd0416adb29e4d133a49ba98e6c5c4359e61bd0f76f330327004c67ea45d"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/mobile-component.png",
+      "bytes": 328885,
+      "sha256": "e0f5f02e3d250456aaf0b8ca016e2dc24e504e7f52c10ba979aa6297d036046b"
+    },
+    {
+      "file": "production/fps-20261210/native-campaign-final/mobile-viewport.png",
+      "bytes": 321414,
+      "sha256": "881ef90ee724e4a8f0671d3e9dddcbdda01153bf2c953fc18e1d5561b935c3fe"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/native-fps.json",
+      "bytes": 181961,
+      "sha256": "49f9283de53df132338d2e1c6f77d637a624b5b7fc46e12bb12bc7ac6fe3afe4"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/actual-shot-component.png",
+      "bytes": 1034835,
+      "sha256": "1f8552d5d264ef575cc423106ac4a38af4438764d7c100afbf5deb0655ec41a2"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/actual-shot-viewport.png",
+      "bytes": 1073589,
+      "sha256": "20efa5c112219018e6b62f2f5c6741eb694f13aaac7d585b9c5f6299c111c29f"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/blades-active-canvas.png",
+      "bytes": 1186852,
+      "sha256": "34acfb2e6af5877f4d4e19d3ae0c994db1514f90e7d7b77da559eea603d85367"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/blades-later-component.png",
+      "bytes": 1034607,
+      "sha256": "70356771611538f87bfefa4176f77bf2d14005d3c84b99a75f9cbbbb3cc9b05e"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/blades-later-viewport.png",
+      "bytes": 1014294,
+      "sha256": "22f329ebfbeab5f06e6345a631be0b0938033f4c8d93b932b51077c0b1add500"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/classic-return-component.png",
+      "bytes": 1001853,
+      "sha256": "7a950d2dcff69522d42b0089798ed3159af43c8c92200e45c900a6fe5ad0093d"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/classic-return-viewport.png",
+      "bytes": 714176,
+      "sha256": "ebd8e0ccb3620969733318bf9ae0ff01d68c2d9af476e874484a5d71a010fbe5"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/fixed-component.png",
+      "bytes": 997456,
+      "sha256": "58ea2e11a005872745d2e382ebd8426019f4c7b820337f70f40297e5ee5ecb21"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/fixed-viewport.png",
+      "bytes": 1033932,
+      "sha256": "0cba1577fb72fdbff42b586464ee55adf28edf75b802deb347142ca5cbfcef47"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/mobile-component.png",
+      "bytes": 1034573,
+      "sha256": "26ac6034fd27f8f8e771c20cc8a008aef2df8c7c61d55925ab4ff506850010c2"
+    },
+    {
+      "file": "production/fps-20261210/native-clan-final/mobile-viewport.png",
+      "bytes": 1071082,
+      "sha256": "617d807580a1bd01b9edd33ee254ee7a9ecce4899cb5b71a028f14d816e0c248"
+    },
+    {
+      "file": "production/fps-20261210/selected/isles-desktop-shot.png",
+      "bytes": 371622,
+      "sha256": "d11dfa90c03e91d3e187f6463fd064ea84e0858982c864ce21fa6eff3f8f19c2"
+    },
+    {
+      "file": "production/fps-20261210/selected/isles-portrait-fixed.png",
+      "bytes": 143945,
+      "sha256": "33d57cff2aaefb9b8e2ade7b4cd80c088495f8bd050adbcda3a3dc31eefb60f0"
+    },
+    {
+      "file": "production/fps-20261210/selected/isles-desktop-mask-off.png",
+      "bytes": 354479,
+      "sha256": "4c9af6ea61534e1d622ed2275cf39e4f3cdd4cca97dbc607b4f9125f946b2188"
+    },
+    {
+      "file": "production/fps-20261210/selected/campaign-portrait-mobile.png",
+      "bytes": 321414,
+      "sha256": "881ef90ee724e4a8f0671d3e9dddcbdda01153bf2c953fc18e1d5561b935c3fe"
+    },
+    {
+      "file": "production/fps-20261210/selected/campaign-portrait-blades-active.png",
+      "bytes": 425017,
+      "sha256": "6a0eaf3c8f8a4ff808f4b84a9620f0afc922cf561714e915d6bc7b5b84612200"
+    },
+    {
+      "file": "production/fps-20261210/selected/campaign-portrait-fixed.png",
+      "bytes": 320376,
+      "sha256": "6d36fd0416adb29e4d133a49ba98e6c5c4359e61bd0f76f330327004c67ea45d"
+    },
+    {
+      "file": "production/fps-20261210/selected/clan-desktop-mobile.png",
+      "bytes": 1071082,
+      "sha256": "617d807580a1bd01b9edd33ee254ee7a9ecce4899cb5b71a028f14d816e0c248"
+    },
+    {
+      "file": "production/fps-20261210/selected/clan-desktop-blades-active.png",
+      "bytes": 1186852,
+      "sha256": "34acfb2e6af5877f4d4e19d3ae0c994db1514f90e7d7b77da559eea603d85367"
+    },
+    {
+      "file": "production/fps-20261210/selected/clan-desktop-fixed.png",
+      "bytes": 1033932,
+      "sha256": "0cba1577fb72fdbff42b586464ee55adf28edf75b802deb347142ca5cbfcef47"
+    }
+  ]
+}

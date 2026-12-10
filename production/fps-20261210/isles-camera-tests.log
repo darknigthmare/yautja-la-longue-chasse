@@ -1,0 +1,19 @@
+✔ production scene switches to eye-level perspective and back while hiding only the local avatar (146.805468ms)
+✔ FPS keeps native canopy and underground geometry uncut while preserving underground lighting and material effects (13.198013ms)
+✔ refraction and texture admission use the active FPS camera without restoring its hidden self avatar (96.283034ms)
+✔ FPS basis and ground movement agree with a right-handed camera, without diagonal speed or pitch flight (7.215688ms)
+✔ the shared reticle ray matches actual Three PerspectiveCamera rays at zoomed landscape and portrait corners (64.072621ms)
+✔ non-finite view inputs are bounded without changing the owner actor or view object (0.402444ms)
+✔ production marker stays technological through repeated material traversal and returns its authored colour (51.251915ms)
+✔ production marker respects an explicit material override on its next frame (27.932312ms)
+✔ production vehicle updates stopped to moving to stopped on the same materials without losing its custom paint (39.619558ms)
+✔ production scene leaves terrain and vegetation cold while updating nearby technological markers (26.679411ms)
+✔ production native attachment receives each observer vision and keeps the spectral canvas outside the second material conversion (15.896981ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4188.789331

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "historicalCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "historicalGitPath": "app/game/isles/islesEquipmentV268.ts",
+  "historicalGitBlobSha1": "dd168182b2a1805d657ec9bfaee792284972c5b7",
+  "sourceFile": "SOURCE.txt",
+  "sourceBytes": 18072,
+  "sourceSha256": "dbd478b4c1c4f5cd35edc223ebcaedaa5ef4a304fec6124b93c68b753df8d9c1",
+  "originalComparatorFile": "ORIGINAL-COMPARATOR.txt",
+  "originalComparatorSha256": "541ce1ae2e911976a32b6dd31cffc4643a03429a8fef1d895f9fb81791e8875a",
+  "framesPerFamily": 240,
+  "families": [
+    "wristblades", "combistick", "plasma-caster", "yautja-bow", "smart-disc",
+    "polearm", "sword", "heavy-melee", "rifle", "energy-rifle", "spear-gun",
+    "shuriken", "hook", "grappling-hook", "whip", "wrist-cannon", "wrist-gauntlet",
+    "wrist-shield", "articulated-arm", "recon-drone"
+  ],
+  "scope": "Exact historical equipment adapter source against the current adapter with modelSelections omitted. Both builds use the same current shared runtime dependencies, whose actual loaded bytes are hashed and checked. No duplicate balance table, campaign writes, browser interaction, visual qualification or performance claim."
+}

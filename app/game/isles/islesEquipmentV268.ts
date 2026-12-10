@@ -8,6 +8,11 @@ import { createHuntMeleeState, requestHuntMeleeAttack, requestHuntMeleeParry, re
   stepHuntMeleeCombat, currentHuntMeleeAttack, canHuntMeleeHitTarget, registerHuntMeleeTargetHit,
   canHuntMeleeParry, consumeHuntMeleeParry, isHuntMeleeDodgeInvulnerable, cancelHuntMeleeAttack, requestHuntMeleeRiposte, huntMeleeStaminaMultiplier,
   type HuntMeleeState } from "../systems/huntMeleeCombat";
+import { createWeaponMechanicsState, selectWeaponMechanism, tickWeaponMechanics, interruptWeaponMechanics,
+  requestWeaponMechanismFire, weaponMechanismMessage, weaponMeleeDeploymentSeconds, isWeaponMechanicsSnapshot,
+  resolveWeaponModelGameplay, resolveWeaponModelAttack, weaponModelChargeRatio, weaponModelImpactControl,
+  weaponModelAmmunitionCapacity, weaponModelMeleeWeaponFor, weaponSonicConeContains,
+  type WeaponModelGameplay, type WeaponMechanicsState } from "../systems/weaponModelGameplay";
 
 /** Authored conversion, not a canonical measurement. 40 side-view pixels are one metre. */
 export const ISLES_HUNT_PIXELS_PER_METRE_V268 = 40;
@@ -17,6 +22,7 @@ export interface IslesWeaponHitV268 { targetId: string; amount: number; weapon: 
 export interface IslesProjectileV268 extends IslesPointV268 {
   id: number; weapon: WeaponId; vx: number; vy: number; vz: number; travelled: number; remaining: number;
   attack: ResolvedHunterWeaponAttack; hit: string[]; returning: boolean; dropped: boolean;
+  modelId?: string;
 }
 export interface IslesGadgetV268 extends IslesPointV268 { id: number; gear: GearId; remaining: number; triggered: boolean }
 export interface IslesEquipmentV268 {
@@ -28,6 +34,9 @@ export interface IslesEquipmentV268 {
   heat: number; overheated: boolean;
   armor:EffectiveArmorStats; weapons:Record<WeaponId,EffectiveWeaponStats>; gearStats:Record<GearId,EffectiveGearStats>;
   gearCooldowns:Partial<Record<GearId,number>>;
+  /** Present only for an explicitly model-aware live session; never a campaign sidecar. */
+  modelProfiles?:Readonly<Record<WeaponId,WeaponModelGameplay>>;
+  weaponMechanics?:WeaponMechanicsState;
 }
 export interface IslesEquipmentInputV268 {
   dt: number; actor: IslesPointV268 & {facing: number; grounded: boolean; running?: boolean}; loadout: Loadout;
@@ -44,27 +53,79 @@ export interface IslesEquipmentStepV268 {
 const PX = ISLES_HUNT_PIXELS_PER_METRE_V268;
 const distance = (a: IslesPointV268, b: IslesPointV268) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const unit = (value: number) => Math.max(0, Math.min(1, value));
-export function createIslesEquipmentV268(loadout: Loadout,options:{upgrades?:Pick<PlayerInventory,"weaponUpgrades"|"armorUpgrades"|"gearUpgrades">;difficultyId?:DifficultyId}={}): IslesEquipmentV268 {
+export interface IslesEquipmentOptionsV268 {
+  upgrades?:Pick<PlayerInventory,"weaponUpgrades"|"armorUpgrades"|"gearUpgrades">;
+  difficultyId?:DifficultyId;
+  modelSelections?:Readonly<Partial<Record<WeaponId,string>>>;
+}
+export function createIslesEquipmentV268(loadout: Loadout,options:IslesEquipmentOptionsV268={}): IslesEquipmentV268 {
   const armor = effectiveArmorStats(loadout.armorId,options.upgrades?.armorUpgrades[loadout.armorId]??0);
   const weapons=Object.fromEntries(WEAPONS.map(w=>[w.id,effectiveWeaponStats(w.id,options.upgrades?.weaponUpgrades[w.id]??0)])) as Record<WeaponId,EffectiveWeaponStats>;
   const gearStats=Object.fromEntries((["netgun","snare","motion-sensor","audio-decoy"] as const).map(id=>[id,effectiveGearStats(id,options.upgrades?.gearUpgrades[id]??0,options.difficultyId??"hunter")])) as Record<GearId,EffectiveGearStats>;
-  return {time:0,sequence:0,selected:0,stamina:armor.maxStamina,maxStamina:armor.maxStamina,energy:armor.maxEnergy,maxEnergy:armor.maxEnergy,
+  const state:IslesEquipmentV268={time:0,sequence:0,selected:0,stamina:armor.maxStamina,maxStamina:armor.maxStamina,energy:armor.maxEnergy,maxEnergy:armor.maxEnergy,
     cooldowns:{},ammo:Object.fromEntries(Object.values(weapons).filter(w=>w.ammo!==null).map(w=>[w.id,w.ammo!])),
     charges:Object.fromEntries(loadout.gearIds.map(id=>[id,gearStats[id].maxCharges])),medicomps:armor.medicompCharges,healRemaining:0,
     chargeSeconds:0,chargeWeapon:null,melee:createHuntMeleeState(),projectiles:[],gadgets:[],marks:{},restraints:{},message:"",heat:0,overheated:false,
     armor,weapons,gearStats,gearCooldowns:{}};
+  if(options.modelSelections!==undefined){
+    const seen=new Set<string>();
+    state.modelProfiles=Object.freeze(Object.fromEntries(WEAPONS.map(w=>{
+      let profile=resolveWeaponModelGameplay(w.id,options.modelSelections?.[w.id]);
+      // Wrong-family identities must not make the common mechanics decoder reset
+      // heat/magazines every tick. Unknown shapes otherwise keep family balance.
+      if(seen.has(profile.modelId)||!isWeaponMechanicsSnapshot(selectWeaponMechanism(createWeaponMechanicsState(),profile,state.ammo[w.id]??-1)))profile=resolveWeaponModelGameplay(w.id);
+      seen.add(profile.modelId);
+      const ammo=weaponModelAmmunitionCapacity(w.id,profile.modelId,weapons[w.id].ammo);
+      if(ammo!==null)state.ammo[w.id]=ammo;
+      return [w.id,profile];
+    })) as Record<WeaponId,WeaponModelGameplay>);
+    const weapon=loadout.weaponIds[0];
+    state.weaponMechanics=selectWeaponMechanism(createWeaponMechanicsState(),state.modelProfiles[weapon],state.ammo[weapon]??-1);
+  }
+  return state;
 }
 function attackFor(state:IslesEquipmentV268,weapon: WeaponId, seconds=0): ResolvedHunterWeaponAttack {
+  if(state.modelProfiles)return resolveWeaponModelAttack(weapon,state.weapons[weapon],seconds,state.modelProfiles[weapon].modelId);
   return resolveHunterWeaponAttack(weapon,state.weapons[weapon],seconds);
+}
+function impactFor(state:IslesEquipmentV268,weapon:WeaponId,modelId=state.modelProfiles?.[weapon].modelId){
+  return state.modelProfiles?weaponModelImpactControl(weapon,modelId):{...hunterWeaponImpactControl(weapon),pushSpeedPx:0};
+}
+function requestModel(state:IslesEquipmentV268,weapon:WeaponId,grounded:boolean,ratio=0,melee=false):boolean{
+  if(!state.modelProfiles)return true;
+  const result=requestWeaponMechanismFire(state.weaponMechanics,state.modelProfiles[weapon],state.ammo[weapon]??-1,ratio,melee,{grounded});
+  state.weaponMechanics=result.state;
+  if(!result.accepted)state.message=weaponMechanismMessage(result.reason);
+  return result.accepted;
+}
+/** Rotate in the real 3D flight plane; rates/gravity are owned by the shared profile. */
+function steerModelProjectile(p:IslesProjectileV268,profile:WeaponModelGameplay,dt:number,point?:IslesPointV268):void{
+  const speed=Math.hypot(p.vx,p.vy,p.vz),to=point&&{x:point.x-p.x,y:point.y-p.y,z:point.z-p.z};
+  if(to&&profile.projectileGuidanceTurnRate>0&&speed>0&&Math.hypot(to.x,to.y,to.z)>.05){
+    const d=Math.hypot(to.x,to.y,to.z),u={x:p.vx/speed,y:p.vy/speed,z:p.vz/speed},v={x:to.x/d,y:to.y/d,z:to.z/d};
+    const cosine=Math.max(-1,Math.min(1,u.x*v.x+u.y*v.y+u.z*v.z)),angle=Math.acos(cosine),turn=Math.min(angle,profile.projectileGuidanceTurnRate*dt);
+    let axis={x:u.y*v.z-u.z*v.y,y:u.z*v.x-u.x*v.z,z:u.x*v.y-u.y*v.x},length=Math.hypot(axis.x,axis.y,axis.z);
+    if(length<1e-8&&cosine<0){const up=Math.abs(u.y)<.9?{x:0,y:1,z:0}:{x:1,y:0,z:0};axis={x:u.y*up.z-u.z*up.y,y:u.z*up.x-u.x*up.z,z:u.x*up.y-u.y*up.x};length=Math.hypot(axis.x,axis.y,axis.z);}
+    if(length>1e-8){const n={x:axis.x/length,y:axis.y/length,z:axis.z/length},cross={x:n.y*u.z-n.z*u.y,y:n.z*u.x-n.x*u.z,z:n.x*u.y-n.y*u.x};
+      p.vx=(u.x*Math.cos(turn)+cross.x*Math.sin(turn))*speed;p.vy=(u.y*Math.cos(turn)+cross.y*Math.sin(turn))*speed;p.vz=(u.z*Math.cos(turn)+cross.z*Math.sin(turn))*speed;}
+  }
+  p.vy-=profile.projectileGravityPx/PX*dt;
 }
 function segmentDistance(p: IslesPointV268,a: IslesPointV268,b: IslesPointV268): number {
   const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,den=dx*dx+dy*dy+dz*dz;
   const t=den>0?unit(((p.x-a.x)*dx+(p.y-a.y)*dy+(p.z-a.z)*dz)/den):0;
   return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t,p.z-a.z-dz*t);
 }
+function modelConeContains(origin:IslesPointV268,target:IslesPointV268,direction:IslesPointV268,range:number,halfAngle:number):boolean{
+  const dx=target.x-origin.x,dy=target.y-origin.y,dz=target.z-origin.z,along=dx*direction.x+dy*direction.y+dz*direction.z;
+  // Express the real 3D angle in the common cone's forward/perpendicular plane.
+  const perpendicular=Math.sqrt(Math.max(0,dx*dx+dy*dy+dz*dz-along*along));
+  return weaponSonicConeContains({x:0,y:0},{x:along,y:perpendicular},0,range,halfAngle);
+}
 export function suspendIslesEquipmentV268(state: IslesEquipmentV268): void {
   state.chargeSeconds=0;state.chargeWeapon=null;state.healRemaining=0;
   state.melee=cancelHuntMeleeAttack(state.melee);
+  if(state.weaponMechanics)state.weaponMechanics=interruptWeaponMechanics(state.weaponMechanics);
 }
 /** An incoming real hit asks the common defense windows; no healing after a fatal hit. */
 export function mitigateIslesHitV268(state: IslesEquipmentV268,amount:number,attackerId?:string): number {
@@ -81,8 +142,10 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   const dt=Number.isFinite(input.dt)?Math.max(0,Math.min(.05,input.dt)):0;
   state.time+=dt;
   const plasma=input.plasma??{plasmaHeat:34,plasmaCoolPerSecond:12,plasmaOverheat:100};
-  state.heat=Math.max(0,state.heat-plasma.plasmaCoolPerSecond*dt);
-  if(state.heat===0)state.overheated=false;
+  if(state.modelProfiles){
+    const totals=Object.fromEntries(Object.values(state.modelProfiles).map(p=>[p.modelId,state.ammo[p.weaponId]??-1]));
+    state.weaponMechanics=tickWeaponMechanics(state.weaponMechanics,dt,totals);
+  }else{state.heat=Math.max(0,state.heat-plasma.plasmaCoolPerSecond*dt);if(state.heat===0)state.overheated=false;}
   for(const id of Object.keys(state.cooldowns) as WeaponId[])state.cooldowns[id]=Math.max(0,(state.cooldowns[id]??0)-dt);
   for(const id of Object.keys(state.gearCooldowns) as GearId[])state.gearCooldowns[id]=Math.max(0,(state.gearCooldowns[id]??0)-dt);
   for(const id of Object.keys(state.marks))if((state.marks[id]-=dt)<=0)delete state.marks[id];
@@ -92,6 +155,8 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   state.stamina=Math.min(state.maxStamina,Math.max(0,state.stamina+(input.actor.running&&!locked?-12:16)*dt));
   if(input.switchWeapon&&!locked){state.selected=state.selected===0?1:0;state.chargeWeapon=null;state.chargeSeconds=0;out.events.push("weapon-switch");}
   const weapon=input.loadout.weaponIds[state.selected],origin={x:input.actor.x,y:input.actor.y+1.35,z:input.actor.z};
+  const model=state.modelProfiles?.[weapon];
+  if(model&&input.switchWeapon&&!locked)state.weaponMechanics=selectWeaponMechanism(state.weaponMechanics,model,state.ammo[weapon]??-1);
   const fx=Math.sin(input.actor.facing),fz=Math.cos(input.actor.facing);
   if(input.heal&&!locked&&input.health<input.maxHealth&&state.medicomps>0&&state.healRemaining<=0){
     state.healRemaining=2;state.message="Médicomp en cours…";out.events.push("medicomp");
@@ -105,13 +170,14 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   if(input.dodge&&!busy&&input.actor.grounded&&state.stamina>=10){const r=requestHuntMeleeDodge(state.melee,1);state.melee=r.state;if(r.accepted)state.stamina-=10;}
   if(state.melee.defensePhase==="dodge")out.dodgeSpeed=10;
   if(input.melee&&!busy){
-    const id=hunterMeleeWeaponFor(weapon,state.ammo[weapon]??Infinity),attack=attackFor(state,id);
+    const id=model?weaponModelMeleeWeaponFor(weapon,state.ammo[weapon]??Infinity,model.modelId):hunterMeleeWeaponFor(weapon,state.ammo[weapon]??Infinity),attack=attackFor(state,id);
     const riposte=id==="wristblades"&&state.melee.riposte&&input.targets.some(t=>t.id===state.melee.riposte!.targetId&&!t.dead)?state.melee.riposte:null;
     const cost=state.weapons[id].staminaCost*(riposte?huntMeleeStaminaMultiplier("riposte"):1);
     const profile={weaponId:id,damage:attack.damage*state.armor.meleeDamageMultiplier,
-      cooldownSeconds:attack.cooldownSeconds,reachPx:attack.meleeReachPx,maxTargetHits:attack.maxTargetHits,noiseLoudness:attack.noiseLoudness,noiseRadius:attack.noiseRadius};
+      cooldownSeconds:attack.cooldownSeconds,reachPx:attack.meleeReachPx,maxTargetHits:attack.maxTargetHits,noiseLoudness:attack.noiseLoudness,noiseRadius:attack.noiseRadius,
+      ...(state.modelProfiles?{modelId:state.modelProfiles[id].modelId,deploymentSeconds:weaponMeleeDeploymentSeconds(state.weaponMechanics,state.modelProfiles[id])}:{})};
     if(state.stamina>=cost){const r=riposte?requestHuntMeleeRiposte(state.melee,profile,1,riposte.targetId):requestHuntMeleeAttack(state.melee,profile,1);
-      state.melee=r.state;if(r.accepted){state.stamina-=cost;out.events.push("slash");out.noise=Math.max(out.noise,attack.noiseRadius/PX);}}
+      if(!r.accepted||requestModel(state,id,input.actor.grounded,0,true)){state.melee=r.state;if(r.accepted){state.stamina-=cost;out.events.push("slash");out.noise=Math.max(out.noise,attack.noiseRadius/PX);}}}
     else state.message="Endurance insuffisante.";
   }
   state.melee=stepHuntMeleeCombat(state.melee,dt).state;
@@ -123,11 +189,11 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     for(const target of targets){const dx=target.x-origin.x,dz=target.z-origin.z,d=Math.hypot(dx,dz);
       if(d>.5&&(dx*fx+dz*fz)/d<.3||!input.clear(origin,{...target,y:target.y+1})||!canHuntMeleeHitTarget(state.melee,target.id))continue;
       if(swing.kind==="aerial")out.bounce=285/PX;
-      state.melee=registerHuntMeleeTargetHit(state.melee,target.id);const c=hunterWeaponImpactControl(id);
-      out.hits.push({targetId:target.id,amount:swing.isExecution?Math.max(swing.damage,target.health??0):swing.damage,weapon:id,melee:true,restrain:Math.max(c.restrainSeconds,swing.hitStunSeconds),pull:c.pullSpeedPx/PX,knockback:swing.knockbackSpeed/PX,verticalKnockback:-swing.verticalKnockbackSpeed/PX,hitStun:swing.hitStunSeconds,breaksGuard:swing.breaksGuard});
+      state.melee=registerHuntMeleeTargetHit(state.melee,target.id);const c=impactFor(state,id,state.melee.profile?.modelId);
+      out.hits.push({targetId:target.id,amount:swing.isExecution?Math.max(swing.damage,target.health??0):swing.damage,weapon:id,melee:true,restrain:Math.max(c.restrainSeconds,swing.hitStunSeconds),pull:c.pullSpeedPx/PX,knockback:Math.max(swing.knockbackSpeed,c.pushSpeedPx)/PX,verticalKnockback:-swing.verticalKnockbackSpeed/PX,hitStun:swing.hitStunSeconds,breaksGuard:swing.breaksGuard});
     }
   }
-  const chargeable=hunterWeaponChargeRatio(weapon,1)>0;
+  const chargeable=model?weaponModelChargeRatio(weapon,1,model.modelId)>0:hunterWeaponChargeRatio(weapon,1)>0;
   const rangedBusy=busy||input.rangedLocked||state.melee.defensePhase!=="neutral";
   if(rangedBusy){state.chargeSeconds=0;state.chargeWeapon=null;}
   let fire=!rangedBusy&&input.firePressed&&!chargeable;
@@ -140,18 +206,26 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     if(existing){existing.returning=true;state.message="Rappel de l’arme.";}
     else if((state.cooldowns[weapon]??0)<=0){
       const a=attackFor(state,weapon,state.chargeSeconds);
-      if(a.projectileSpeedPx<=0){state.message="Cette arme se manie au corps à corps.";}
-      else if(a.family==="energy"&&state.overheated){state.message="Le canon doit refroidir.";}
+      const cone=model&&(model.mechanism==="sonic"||model.mechanism==="targeting");
+      if(a.projectileSpeedPx<=0&&!cone){state.message="Cette arme se manie au corps à corps.";}
+      else if(!model&&a.family==="energy"&&state.overheated){state.message="Le canon doit refroidir.";}
       else if(state.energy<a.energyCost||state.stamina<a.staminaCost||(state.ammo[weapon]??Infinity)<a.ammoCost){state.message="Énergie, endurance ou munitions insuffisantes.";}
+      else if(!requestModel(state,weapon,input.actor.grounded,a.chargeRatio)){/* The common mechanism supplies the refusal message without spending resources. */}
       else{
         state.energy-=a.energyCost;state.stamina-=a.staminaCost;if(a.ammoCost)state.ammo[weapon]=(state.ammo[weapon]??0)-a.ammoCost;
         state.cooldowns[weapon]=a.cooldownSeconds;const speed=a.projectileSpeedPx/PX;
-        const aim=input.aimPoint,aimDistance=aim?distance(origin,aim):0;
+        const rawAim=input.aimPoint,aim=model&&rawAim&&![rawAim.x,rawAim.y,rawAim.z].every(Number.isFinite)?undefined:rawAim,aimDistance=aim?distance(origin,aim):0;
         const direction=aim&&aimDistance>.01?{x:(aim.x-origin.x)/aimDistance,y:(aim.y-origin.y)/aimDistance,z:(aim.z-origin.z)/aimDistance}:{x:fx,y:0,z:fz};
-        state.projectiles.push({...origin,id:++state.sequence,weapon,vx:direction.x*speed,vy:direction.y*speed,vz:direction.z*speed,travelled:0,remaining:a.rangePx/a.projectileSpeedPx+2,
-          attack:a,hit:[],returning:false,dropped:false});
-        out.fired.push(weapon);out.events.push(a.family==="energy"?"plasma":"slash");
-        if(a.family==="energy"){state.heat+=plasma.plasmaHeat*(1+a.chargeRatio*.5);state.overheated=state.heat>=plasma.plasmaOverheat;}
+        if(cone){
+          const targets=input.targets.filter(t=>!t.dead&&distance(origin,{...t,y:t.y+1})<=a.rangePx/PX&&input.clear(origin,{...t,y:t.y+1})&&
+            modelConeContains(origin,{...t,y:t.y+1},direction,a.rangePx/PX,model.mechanism==="targeting"?Math.PI/3:Math.PI/5))
+            .sort((left,right)=>distance(origin,left)-distance(origin,right)).slice(0,a.maxTargetHits);
+          for(const target of targets){if(model.mechanism==="targeting")state.marks[target.id]=Math.max(state.marks[target.id]??0,3);
+            else{const c=impactFor(state,weapon,model.modelId);out.hits.push({targetId:target.id,amount:a.damage,weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX,knockback:c.pushSpeedPx/PX,hitStun:c.restrainSeconds});}}
+        }else state.projectiles.push({...origin,id:++state.sequence,weapon,vx:direction.x*speed,vy:direction.y*speed,vz:direction.z*speed,travelled:0,remaining:a.rangePx/a.projectileSpeedPx+2,
+          attack:a,hit:[],returning:false,dropped:false,...(model?{modelId:model.modelId}:{})});
+        out.fired.push(weapon);out.events.push(cone?model.mechanism==="sonic"?"plasma":"scan":a.family==="energy"?"plasma":"slash");
+        if(!model&&a.family==="energy"){state.heat+=plasma.plasmaHeat*(1+a.chargeRatio*.5);state.overheated=state.heat>=plasma.plasmaOverheat;}
         out.noise=Math.max(out.noise,a.noiseRadius/PX);state.message=state.overheated?"Le canon plasma surchauffe.":"";
       }
     }
@@ -195,13 +269,16 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
           steeringAngle:Math.atan2(fz,fx)});
       p.vx=guidance.state.velocityX;p.vz=guidance.state.velocityY;
     }
+    if(p.modelId&&state.modelProfiles&&!p.returning){const profile=state.modelProfiles[p.weapon],aim=input.aimPoint;
+      const observable=aim&&[aim.x,aim.y,aim.z].every(Number.isFinite)&&input.clear(origin,aim)&&input.clear(p,aim);
+      steerModelProjectile(p,profile,dt,observable?aim:undefined);}
     const previous={x:p.x,y:p.y,z:p.z},next={x:p.x+p.vx*dt,y:p.y+p.vy*dt,z:p.z+p.vz*dt};
     const blocked=!p.returning&&!input.clear(previous,next);
     p.travelled+=distance(previous,next);if(!blocked)Object.assign(p,next);
     if(!blocked&&!p.returning)for(const t of input.targets){
       if(t.dead||p.hit.includes(t.id)||segmentDistance({...t,y:t.y+1},previous,next)>(t.radius??.55)+p.attack.projectileRadius/PX)continue;
-      p.hit.push(t.id);const c=hunterWeaponImpactControl(p.weapon);
-      out.hits.push({targetId:t.id,amount:p.attack.damage,weapon:p.weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX});
+      p.hit.push(t.id);const c=impactFor(state,p.weapon,p.modelId);
+      out.hits.push({targetId:t.id,amount:p.attack.damage,weapon:p.weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX,...(p.modelId&&c.pushSpeedPx>0?{knockback:c.pushSpeedPx/PX}:{})});
       if(p.attack.splashRadius>0)for(const other of input.targets){const d=distance({...other,y:other.y+1},p),radius=p.attack.splashRadius/PX;
         if(other.id===t.id||other.dead||p.hit.includes(other.id)||d>radius||!input.clear(p,{...other,y:other.y+1}))continue;
         p.hit.push(other.id);out.hits.push({targetId:other.id,amount:p.attack.damage*.45*(1-d/radius),weapon:p.weapon,melee:false,restrain:0,pull:0});}
@@ -216,6 +293,7 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     if(p.remaining>0)keep.push(p);
   }
   state.projectiles=keep;
+  if(model){const mechanism=state.weaponMechanics?.models[model.modelId];state.heat=mechanism?.heat??0;state.overheated=mechanism?.overheated??false;}
   for(const hit of out.hits)if(hit.restrain>0)state.restraints[hit.targetId]=Math.max(state.restraints[hit.targetId]??0,hit.restrain);
   if(out.hits.some(hit=>hit.amount>0))out.events.push("hit");
   return out;

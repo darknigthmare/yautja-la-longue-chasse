@@ -1,0 +1,260 @@
+# Bible de la présentation FPS yautja
+
+Édition du 10 décembre 2026. Base de lecture : `47e43fe3`, branche `feature/fps-continuation-20261210`. Cette bible décrit le développement présent dans ce checkout et sépare ses règles de conception de sa qualification. La [note de livraison datée](gameplay/fps-native-20261210.md) porte l'état des preuves.
+
+## 1. Intention et périmètre
+
+Ajouter la chasse subjective aux façons de jouer déjà présentes : se déplacer, observer ou combattre depuis le biomask et voir ses propres mains, ses armes et leurs gestes. Le poste fixe permet de tenir une position pendant que les adversaires agissent dans le même monde. Le joueur conserve ses campagnes, ses actions de clan et ses vues habituelles.
+
+La demande prend pour inspiration le gameplay d'Alien Hive Wars. Aucun code de son éventuel mode Contact n'est établi comme dépendance de cette livraison. Les règles ci-dessous appartiennent à La Longue Chasse ; elles ne certifient pas une reproduction de cet autre jeu.
+
+Deux hôtes ont des géométries différentes. Les réunir sous le mot FPS ne transforme pas leurs niveaux ni leurs contrats de sauvegarde :
+
+| Hôte | Vue conservée | Présentation subjective ajoutée | Simulation propriétaire |
+| --- | --- | --- | --- |
+| Chasse native de campagne | Vue classique de la chasse | Passage en perspective 2,5D, mobile ou poste fixe | Le même `HuntCanvas`, son `stepGame`, ses objectifs, son arsenal et ses checkpoints |
+| Action héroïque native des clans | Vue classique du même moteur | Les mêmes deux options de présentation | Le wrapper de clan et son checkpoint natif |
+| Les Îles | Vues isométriques existantes | Véritable caméra perspective dans le terrain 3D, mobile ou poste fixe | Le même acteur, la physique, les missions et les ressources des Îles |
+
+Le passage natif utilise sa longueur X et sa hauteur Y réelles. Il n'ajoute pas un déplacement latéral dans un troisième axe. Les Îles disposent déjà d'un monde X/Y/Z : leur vue subjective permet de se déplacer sur son plan horizontal et de regarder en yaw/pitch. Aucun de ces choix ne remplace la vue précédente.
+
+## 2. Contrat additif
+
+Le changement de vue modifie la présentation et la façon de fournir une visée. Il ne crée ni une seconde mission ni un second personnage. Un ennemi blessé reste blessé ; une munition tirée reste consommée ; les délais, collisions, conditions de sortie et restrictions continuent d'appartenir à la simulation native.
+
+Les règles impératives sont les suivantes :
+
+- Ne pas téléporter, recentrer ou soigner l'acteur lors d'un changement de vue.
+- Ne pas réinitialiser une vague, un projectile, une charge, une surchauffe ou un objectif en changeant de caméra.
+- Ne pas donner un équipement parce qu'un dessin de gantelet ou un profil de masque le suggère.
+- Ne pas attribuer automatiquement rang, honneur, trophée, conquête ou récompense pour avoir choisi le FPS.
+- Conserver les portes, exclusions de réseau, transitions et règles de reprise de chaque hôte.
+- Permettre le retour à la vue habituelle sans convertir la sauvegarde.
+
+Les choix de caméra et le zoom sont transitoires. Une reprise ne doit pas nécessiter un nouveau format de sauvegarde FPS. Les profils et ressources des Îles restent ceux de ce mode ; leur présence ne constitue pas un transfert vers l'inventaire de campagne.
+
+## 3. Accès dans le jeu
+
+### Chasses de campagne et actions héroïques de clan
+
+`GameClient` monte `HuntCanvas` pour la campagne. `ClanWarHeroActionV116` monte le même composant sous le nom local `NativeHunt`. Le choix de présentation se fait dans la pause : classique, FPS mobile ou poste d'affût. La reprise conserve les validations du checkpoint de l'hôte ; l'initialisation de la chasse remet la présentation classique.
+
+Ce raccord concerne les hôtes qui utilisent réellement `HuntCanvas`, dans un **couloir authored compatible**. L'admission refuse les géométries non cartographiées : eau, primitives et portes spéciales, compartiments de vaisseau, sections montées, boss aériens ou nageurs et certains volumes d'exploration ou de rencontre. Un motif est affiché et la vue classique reste disponible. Cinder (`volcano-bad-blood`) reçoit une exception ciblée après portage de ses dispositifs et retours du boss ; elle ne débloque pas les autres expansions. Le choix de vue n'ajoute pas, à lui seul, de nouveaux ordres de clan ni de nouvelles rencontres écrites dans les campagnes.
+
+### Les Îles
+
+Le sélecteur de point de vue conserve l'isométrique et propose FPS mobile et poste d'affût. Le mode en réseau refuse le poste fixe. Les boutons de regard et de déplacement restent des moyens d'entrée accessibles ; la présentation ne doit pas imposer une capture de souris pour accéder à la mission.
+
+Le zoom du biomask propose ×1, ×2 et ×4. Il resserre la projection sans déplacer l'acteur ni faire pivoter le tir vers une cible voisine. Retirer le masque ramène le zoom à ×1. Le HUD et le réticule doivent suivre la même optique que le rayon de visée.
+
+## 4. FPS mobile
+
+Dans la chasse native, le déplacement reste celui du passage : avancer, reculer, sauter ou utiliser les capacités permises par la mission. La profondeur projetée correspond à l'axe du passage. Les ennemis conservent leurs positions et leurs peintres natifs ; ce ne sont pas de nouveaux adversaires générés pour un mini-jeu.
+
+Dans les Îles, les intentions de marche sont calculées par rapport à la direction du regard sur le plan du sol. Lever la tête ne fait pas voler le personnage. Le rayon de la caméra vise une cible ou le premier obstacle opaque ; aucun voisin du réticule ne doit être sélectionné par attraction automatique. Les impacts restent vérifiés par le système d'équipement et le terrain.
+
+Le recul visuel, le balancement et les gestes d'arme doivent provenir des événements ou états réels. Ils reviennent au repos et ne déplacent pas le corps physique. Les retours visuels ne remplacent jamais une collision, une consommation ou une réussite d'objectif.
+
+## 5. Poste d'affût fixe
+
+Le poste est une position tenue par le chasseur, pas un verrou qui annule la physique. Les ennemis continuent leur simulation ; ils n'avancent vers le joueur que si leur comportement et leur mission le prévoient. Choisir le poste ne déclenche pas automatiquement un assaut.
+
+| Règle | Chasse native | Les Îles |
+| --- | --- | --- |
+| Admission | Vivant, au sol, immobile, hors escalade, balancement et transition | Au sol, immobile, hors eau, escalade, transport, indisponibilité et salle en réseau |
+| Caméra | Position et orientation du passage tenues ; demi-tour interdit au poste | Position, yaw et pitch de caméra ancrés à l'entrée |
+| Visée | Réticule dans le passage ; retour aux coordonnées natives | Visée indépendante bornée dans l'optique du poste ; caméra immobile |
+| Mouvement volontaire | Intentions de translation/saut/bond supprimées | Intentions de marche et de saut/bond supprimées |
+| Mouvement subi ou transition | Déplacement ou réorientation native imposée libèrent le poste vers mobile | Libère le poste vers mobile, y compris déplacement réel, esquive, eau, escalade, transport, changement de lieu ou réseau |
+| Correction de position | Aucune restauration de coordonnées | Aucune restauration de coordonnées |
+
+Les seuils d'admission et de libération sont des paramètres du jeu, pas des mesures de la franchise. Le poste ne donne ni invulnérabilité ni tir automatique. Les fins de mission restent natives : extraction, interaction, objectif ou défaite selon le scénario.
+
+## 6. Armes, outils et états
+
+L'inventaire doit être lu à trois niveaux distincts : une famille jouable, une identité de modèle produite et un comportement effectivement raccordé à l'hôte. Un nouveau dessin ou nom de film n'établit pas une nouvelle mécanique.
+
+Le contrat actuel comporte **21 familles `WeaponId`** : lames de poignet, combistick, canon plasma, disque, arc, arme d'hast, épée, arme lourde de mêlée, fusil, fusil énergétique, canon de poignet, lance-harpon, shuriken, crochet, grappin, fouet, gantelet, drone de reconnaissance, mine laser, bouclier de poignet et bras articulé. Les **six `GearId`** sont filet, détecteur de mouvement, leurre audio, piège, seringue de traces de Wolf et nettoyeur de Wolf. L'outil de dépeçage permanent est un `FieldToolId`, distinct des deux emplacements d'accessoires chargés.
+
+Le registre produit contient **235 modèles d'arsenal** et le patrimoine visuel comprend **63 kits**. Ces quantités décrivent un inventaire de modèles et de présentations ; elles ne signifient ni 235 mécaniques différentes ni 63 incarnations filmiques certifiées. L'API du premier plan reçoit un **`WeaponId`** et son éventuel modèle d'arme : elle ne promet pas un viewmodel pour chaque `GearId` du catalogue. Les accessoires gardent leurs dispositifs et effets dans le monde, dans la mesure du portage de l'hôte. Les champs de provenance, d'attache, d'état et de source de chaque entrée font foi.
+
+| Domaine | Chasse native en FPS | Îles en FPS | Limite à conserver |
+| --- | --- | --- | --- |
+| Acquisition et sélection | Inventaire et sélection natifs conservés | Paquetage et état propres aux Îles | Aucune attribution depuis le profil cosmétique |
+| Statistiques | Résolution native, améliorations et règles de mission | Résolution native partagée pour les modèles raccordés | L'équilibrage reste une adaptation de jeu |
+| Mêlée et projectiles | Les mêmes requêtes et impacts que dans la chasse classique | Requêtes de mêlée et projectiles dans le terrain 3D | Un sprite visible n'est pas une collision réussie |
+| Modèles produits | Source visuelle et attache du modèle sélectionné | Profil mécanique résolu et art du modèle sélectionné | Pas de promesse de tous les pouvoirs d'une œuvre |
+| Déploiement, charge, magasin, chaleur | États natifs conservés | Mécanismes partagés raccordés sur les sessions explicitement compatibles | Les sessions sans option conservent le chemin antérieur |
+| Guidage et sonique | Règles natives de l'arme | Guidage raccordé aux coordonnées 3D ; cône sonique spatial | Aucun verrouillage traversant un obstacle |
+| Saignement/poison, drones, boucliers, réseaux | Les systèmes natifs gardent leur portée propre | Portage complet non établi par cette livraison | Ne pas déduire leur présence du catalogue |
+
+L'option de profils de modèles des Îles est explicite. Son absence doit conserver le comportement antérieur, y compris la forme d'état et les attaques. Les magasins, réserves, déploiements, surchauffes et consommations ne doivent pas être remis à zéro par le changement de vue. Les lancers et retours doivent rester rattachés à leurs véritables projectiles et stocks.
+
+Le rendu d'arme et sa source artistique utilisent la même projection. Les attaches sont distinguées : prise en main, poignet, épaule, bouclier ou bras articulé. Un canon d'épaule n'est pas dessiné comme un pistolet tenu ; un fourreau n'est pas une lame déployée. Le point de sortie inscrit dans le registre est une mesure du bitmap source, pas une dimension canonique.
+
+Dans la chasse native, le clic principal FPS est routé selon le véritable type d'attaque projectile ou hybride, et non le seul indicateur de tir principal. Les mains suivent le swing natif effectivement engagé ; les images d'armes de secours sont aussi préchargées. Ce raccord ne modifie ni les statistiques ni les conditions d'impact.
+
+## 7. Mains, avant-bras et poignets
+
+Le premier plan expose les mains et les avant-bras du joueur. Les trois familles d'étude sont classique, AVP et Feral. La résolution actuelle utilise la morphologie Feral, puis le style d'armure AVP, sinon l'étude classique. Ce choix décrit l'apparence ; il ne donne pas les équipements associés aux personnages des films.
+
+Trois atlas originaux de 1 024 × 1 536 pixels fournissent quatre poses par côté et par famille, soit **24 poses statiques** : prise, ouverte, poing et pince. Il ne s'agit pas de 24 animations. Les métadonnées conservent les crops, poignets, sorties de bras, prises et recouvrements de doigts. Les bras de base ne contiennent pas de boîtier de lames à deux rails mesurés : il ne faut pas leur attribuer les anciennes métadonnées d'un autre lot.
+
+Leur statut demeure `generated-unvalidated` et leur représentation `original-study-not-certified-1to1`. Une livraison technique, un test d'alpha ou un recadrage correct ne constituent pas une validation anatomique et artistique humaine de toutes les prises.
+
+Les exigences de direction artistique sont concrètes :
+
+- Avant-bras entrant hors champ, jonction peau/manchette continue et mains proportionnées à la poignée.
+- Pouce opposé aux doigts, poing fermé pour la frappe, pince compatible avec la corde ; aucune poignée traversant la paume.
+- Gantelets asymétriques et appareils attachés au côté prévu par le modèle, sans universaliser Wolf, Scar ou Feral.
+- Lames dans l'axe de leur boîtier et sorties propres à la référence retenue ; nombre, longueur et matière ne sont pas universels.
+- Arme de lancer absente de la main lorsque son état natif indique qu'elle est en vol ou perdue ; aucune réapparition cosmétique qui contredise le stock.
+- Revue au repos et pendant les gestes, au bureau et en portrait. Un cadrage correct au repos ne qualifie pas la garde, le soin ou la traction d'arc.
+
+Ces exigences forment la recette artistique à réaliser. Elles ne sont pas une attestation que chaque association parmi les modèles produits a déjà été inspectée.
+
+## 8. Biomask, visions, tri-laser et HUD
+
+La vue doit rester lisible comme une vision subjective. Un cadre noir universel en forme de lunettes n'est pas une preuve de fidélité au cinéma. Les masques, couleurs et tracés doivent être attribués à une référence identifiable, puis comparés à ses plans ; les informations de confort du jeu doivent être signalées comme telles.
+
+Le HUD contextuel partagé est raccordé à la chasse native et aux Îles. Il propose trois styles d'adaptation originale, classique, AVP et Feral, résolus à partir des identités natives de biomask. Les données fournies par l'hôte sont réelles : vitalité, énergie, endurance, arme et stock, charge, chaleur, camouflage, vision, zoom et distance seulement si la source confirme une acquisition. Masque retiré : aucun HUD de biomask. Brouillage : alerte seule.
+
+Les glyphes sont abstraits, sans traduction canonique. Aucun scanner physiologique n'est ajouté. La partie haute reçoit les informations, la partie basse reste libre hors petit réticule ; les Îles réservent en plus un retrait supérieur de 120 pixels CSS pour leur interface. Cette mise en page est un choix de jeu, pas une mesure de film. Les profils filmiques complets restent un chantier : ces trois styles ne sont ni neuf répliques ni une interface reproduite à l'identique.
+
+Les règles de conception à conserver sont les suivantes :
+
+| Fonction | Donnée autorisée | Interdiction ou condition |
+| --- | --- | --- |
+| Réticule | Visée fournie au véritable tir ou à la véritable interaction | Ne pas donner un impact à partir du seul dessin du viseur |
+| Tri-laser activable | État du laser et point d'impact accessibles dans l'hôte | Ne pas le confondre avec un droit de verrouillage ; rendu complet à prouver par hôte |
+| Vision | Vision équipée et autorisée par la mission | Aucun capteur gagné par simple changement de profil HUD |
+| Zoom | Projection du biomask et rayon cohérent | Pas de déplacement, de dégâts accrus ou d'acquisition automatique induits |
+| Cible/analyse | Contact visible, ligne de vue, identifiant et état réellement disponibles | Pas de pouls, température, diagnostic ou intention inventés |
+| Camouflage | État, énergie et restrictions de la simulation | Pas d'invisibilité absolue ajoutée par un effet d'écran |
+| Ressources | Santé, énergie, réserves et délais de l'hôte | Pas de faux affichage médical présenté comme canonique |
+| Mémoire | Trace datée ou contexte historique explicitement reconstitué | Une ancienne image n'indique pas la position actuelle d'un être vivant |
+
+Les modes de vision spécialisés doivent traiter les espèces par leurs traits et les règles réelles de visibilité, pas par une couleur universelle appliquée à tous les organismes. Toute future lecture xénomorphe doit être justifiée par sa référence AVP, ses conditions de visibilité et sa recette de contraste ; elle ne confère pas un diagnostic complet.
+
+## 9. Ennemis et rencontres
+
+Les adversaires proviennent des catalogues et scènes de l'hôte : humains armés, Yautja hostiles, créatures et xénomorphes seulement là où leur présence est établie. Une identité de collection, un trophée, une image de masque ou un compagnon allié ne devient pas automatiquement un ennemi.
+
+Les attaques, délais, alertes, morts et résistances restent natifs. La caméra ne doit ni remettre un boss à zéro ni convertir toute créature en assaillant de contact. Un tireur doit conserver ses lignes de tir ; une bête doit conserver son déplacement ; un neutre doit rester identifiable comme neutre. Un masque ne produit pas un jugement moral automatique.
+
+Dans le passage 2,5D, les acteurs projetés gardent leurs peintres natifs. Cela conserve leur art et leurs états ; cela ne fabrique pas une face arrière ou un modèle volumétrique absent de la source. Dans les Îles, les ennemis restent ceux de la scène et de sa simulation 3D. Aucune nouvelle population de 235 ennemis ne découle des 235 modèles d'arsenal.
+
+Les indices lisibles doivent précéder la conséquence : préparation d'une frappe, attaque à distance, trajet d'un projectile, charge ou repli. La lisibilité ne doit pas révéler derrière un mur une cible que la simulation ne permet pas de détecter.
+
+## 10. Décor, niveaux et couverture
+
+Le décor doit expliquer le terrain jouable : appuis, obstacles, profondeur, chemins de retour et interactions. Les plans lointains et effets d'atmosphère peuvent enrichir l'image ; ils n'ajoutent pas de collisions. Un élément opaque qui bloque un tir doit être représenté ou son absence doit être reconnue comme une limite de la présentation.
+
+Les Îles gardent leur véritable terrain et leurs obstacles dans la caméra perspective. La chasse native projette les plateformes, acteurs, projectiles et marqueurs du passage, ainsi que les props/sites authored et PNJ neutres compatibles depuis leurs vrais peintres et états : site achevé, temps tenu et activation conditionnelle. Convois et points de tenue utilisent l'état réel d'escorte. Couverts, dangers, prises d'escalade et consoles de purge partagent leurs sources natives.
+
+Les dispositifs inspectés sont également représentés : pièges, leurres, capteurs, mines et liens réels, scouts et observations temporaires datées, traces/odeurs sous scan, sacs déposés et transport d'extraction. Leur présence graphique ne change pas leur fonction ni leur propriétaire dans la simulation.
+
+Cette couverture reste celle du couloir authored compatible. Les volumes complexes non cartographiés sont refusés à l'entrée et gardent leur représentation classique : eau, primitives spéciales, compartiments, montures, boss aériens ou nageurs et volumes propres à certaines rencontres. Par exemple, `AME-P-M01` sans géométrie spéciale reste admissible ; `AME-P-M03` avec eau et `AME-P-M05` avec mécanismes de portes sont refusées. Une recette finale doit vérifier le motif et la disponibilité de la vue classique ; aucun parcours FPS universel n'est annoncé.
+
+Le portage Cinder représente séparément ses quatre dispositifs par leurs peintres, positions et états natifs, avec ligne de vue : module thermique, verrou thermique, retour conditionné par la protection acide et cache/trophée. Le trophée reste absent avant la découverte réelle de son caveau. Portes, trappe, pont, dangers et chaîne utilisent les plateformes et prises natives. Impulsion du sanctuaire, verrou énergétique, phase de duel et compte à rebours de purge restent lisibles ; les annonces natives de rupture du duel ne sont pas cachées dans le volet de commandes. Les conditions d'interaction et les conséquences restent celles de la mission.
+
+Chaque future rencontre écrite doit choisir un lieu justifié dans la mission, une silhouette de terrain propre, une entrée et un retour. Éviter la répétition d'un même couloir ou d'une balise placée à distance fixe de chaque insertion. Les vues restent disponibles dans les hôtes compatibles ; cela ne dispense pas de concevoir les lieux des objectifs.
+
+## 11. Portfolio de scénarios : existant et suite de conception
+
+Le tableau distingue des systèmes déjà présents dans le jeu et les rencontres FPS qu'il reste à écrire ou à qualifier. Les propositions ne sont pas des missions livrées.
+
+| Famille | Appui existant dans ce checkout | Rencontre à concevoir et vue adaptée | État FPS établi |
+| --- | --- | --- | --- |
+| Escorte de convoi | `AME-P-M04` et `AME-P-M06`, progression, menaces et intégrité natives | Accompagner un transport dans un secteur à couverts successifs ; mobile. Poste possible à un point de défense explicite | Convoi et tenue projetés depuis leurs peintres/états ; accès soumis à la géométrie de la mission, parcours final à qualifier |
+| Observation | Objectifs authored `scan`, `reach`, `hold`, `interact` avec conditions réelles | Relever une patrouille depuis un affût sans déclencher le combat ; poste ou mobile | Sites/props/neutres compatibles projetés ; parcours à qualifier |
+| Survie à une horde | Vagues et groupes hostiles natifs | Défendre une sortie pendant une durée ou un budget fini, puis rejoindre une véritable issue ; poste pour la défense, mobile pour le repli | Aucun nouveau scénario authored « horde FPS » établi |
+| Duel | Champion de `AME-A-M08`, activation après observation du cercle ; boss natif de `AME-P-M05` | Défi accepté par deux individus, terrain et armes annoncés ; mobile ou poste seulement si le scénario le justifie | Adversaire et règles natifs conservés ; props compatibles projetés, `AME-P-M05` refusée pour sa géométrie spéciale ; parcours à qualifier |
+| Chasse et pistage | Ennemis, traces, objectifs et restrictions des missions natives | Lire des indices, identifier la bonne proie puis choisir l'approche ; mobile | Pas de nouveau contrat FPS de pistage déclaré livré |
+| Passage et choix d'approche | Plateformes, hauteurs, portes et mécanismes authored, dont trois niveaux dans `AME-P-M05` | Traverser par une route couverte ou exposée avec obstacles physiques distincts ; mobile | Passage et couverts compatibles projetés ; portes/primitives complexes refusées, route complète à qualifier |
+| Mémoire sensorielle | Dix missions ancestrales Amengi avec `extractionMode:"memory"` et restrictions natives | Distinguer une mission historique jouée d'une lecture enregistrée immuable ; lecture fixe seulement si un vrai format de trace est ajouté | Missions mémoire existantes ; ni nouveau replay de biomask ni rendu historique FPS complet attestés |
+| Rituel et préparation | Rituel natif ; libellé, jauge et erreurs transmis au FPS | Accomplir le geste natif au lieu prévu. Une chauffe des lames nécessiterait une règle séparée et une source explicite | Affichage du rituel raccordé ; accomplissement navigateur à qualifier ; aucune chauffe nouvelle annoncée |
+
+Le convoi ne livre pas sa cargaison à cause du seul changement de vue. Une observation ne donne du renseignement que selon l'objectif et son propriétaire natifs. Une survie n'exige pas nécessairement d'éliminer toute vie présente. Un duel n'accorde pas automatiquement un rang. Une mémoire ne consomme ni ne rapporte des objets contemporains si le contrat historique l'interdit.
+
+## 12. Fiche narrative obligatoire des futures rencontres
+
+Toute nouvelle rencontre doit remplir la [fiche culturelle](campagne/culture-yautja/RELECTURE_DES_CREATIONS.md). L'univers cinématographique, les jeux ou BD sous licence et les créations de campagne doivent rester identifiables. Un personnage peut appliquer, contester ou instrumentaliser un code ; il ne représente pas nécessairement tous les Yautja.
+
+Exemple de fiche de conception pour une observation, **non ajoutée comme mission par ce document** :
+
+| Champ | Décision de conception |
+| --- | --- |
+| Référence | Perception par biomask comme référence de franchise ; lieu, individu et objectif originaux de campagne |
+| Point de vue | Un chasseur voit un passage depuis son propre affût ; il ignore ce qui se trouve hors de ses capteurs |
+| Pratique et individu | Son clan demande un relevé avant une interception ; ce chasseur peut privilégier la discrétion |
+| Geste lisible | Examiner l'itinéraire, tenir le relevé, interrompre en cas d'obstacle ou d'alerte ; l'information provient d'une action réelle |
+| Conséquence | Rapport borné à l'observation réussie, selon la mission native ; aucune récompense de rang créée par le FPS |
+
+Les scènes de convoi, duel, mémoire et rituel doivent préciser de la même façon les personnes concernées, ce qui est connu, le geste requis, les restrictions et le résultat. Les chants, clics et communications doivent avoir un émetteur, un canal et un destinataire ; une voix enregistrée n'est pas un ordre actuel.
+
+## 13. Fidélité et provenance
+
+Le périmètre documentaire conserve les films et les sources de jeux/BD sous licence identifiables dans les registres. Le [chapitre culturel](campagne/culture-yautja/README.md) fournit la hiérarchie des références. Les entrées de `producedArsenal` portent leurs liens et leurs références ; elles ne rendent pas automatiquement officiel le dessin produit pour le jeu.
+
+| Niveau | Ce qui peut être affirmé | Preuve nécessaire |
+| --- | --- | --- |
+| Référence attestée | Un appareil, un geste ou un aspect est visible dans une œuvre ou une source de production identifiée | Œuvre/version et plan, image ou texte consultable |
+| Adaptation documentée | Le jeu reprend cette famille avec ses propres valeurs, poses ou contraintes | Source du modèle, contrat mécanique et écarts déclarés |
+| Réalisation technique | Le code, l'asset et les raccords existent dans la branche | Chemins et lecture source, puis contrôles adaptés |
+| Comportement vérifié | Une entrée produit le bon changement d'état et le bon résultat | Test de comportement ou parcours réel identifié |
+| Revue artistique | Les formes, attaches et gestes observés sont acceptés sur des vues précises | Comparaison visuelle conservée et périmètre annoncé |
+| Fidélité 1:1 | Correspondance démontrée pour une référence et une vue définies | Comparaisons directes suffisantes ; statut non établi pour cette livraison |
+
+La provenance doit distinguer film final, concept de production, jeu sous licence, BD, produit dérivé, reconstruction originale et source secondaire. Une silhouette d'accessoire de collection ne doit pas imposer à tous les personnages un nombre de lames ou une anatomie. Les familles Feral, AVP, classiques et les modèles issus des jeux gardent leurs propres sources.
+
+## 14. Sauvegardes, temps et propriété des résultats
+
+La simulation continue d'appartenir à l'hôte. La pause suspend ce qu'elle suspend déjà ; la caméra n'ajoute pas une deuxième horloge de combat. Changer de vue ne doit pas rejouer une consommation, un son d'attaque, un trophée ou une récompense.
+
+La campagne conserve son inventaire et ses checkpoints. L'action héroïque de clan conserve son enveloppe et ses contrôles de reprise. Les Îles conservent leurs états et profils séparés. Le poste doit être abandonné lorsqu'une transition native l'exige, sans modifier la destination ni reconstituer artificiellement l'ancienne position.
+
+Le contrat de compatibilité doit inclure les sessions anciennes sans option de modèles : forme d'état, attaques, réserves et événements conservés. Une vérification déterministe sur une longue séquence peut contrôler cette propriété ; elle ne remplace pas un parcours utilisateur de reprise.
+
+## 15. Matrice de livraison du 10 décembre
+
+| Élément | État de réalisation | État de preuve à cette édition |
+| --- | --- | --- |
+| Sélection classique / FPS natif mobile / poste | Implémentée dans `HuntCanvas` et ses hôtes natifs compatibles | Campagne : huit contrôles / onze PNG ; clan : huit contrôles / onze PNG avec vraie reprise de checkpoint ; essai refusé antérieur conservé |
+| FPS natif sans simulation séparée | Implémenté, passage X/Y en perspective | Recettes des hôtes réels sous fixtures explicites ; ne constitue pas de la 3D libre |
+| FPS 3D mobile / poste des Îles | Implémenté dans la caméra et les contrôles des Îles | Gel courant : 25 contrôles techniques et 14 captures, revue visuelle distincte |
+| Poste sans restauration physique | Implémenté dans les deux hôtes | Blocage des intentions/retour de vue observés ; libération native sous impulsion vérifiée par moteur, libération Îles par esquive observée au navigateur |
+| Optique ×1/×2/×4 des Îles | Implémentée, masque requis | Source et sélection de régressions ; ne pas déduire une recette exhaustive de l'optique du seul bilan des Îles |
+| Profils mécaniques de modèles dans les Îles | Implémentation optionnelle | Sélection élargie courante : 274 cas, 273 réussites, un échec textuel ; périmètre et écarts dans la note datée |
+| Mains et armes au premier plan | Raccord présent, 3 atlas / 24 poses | Art `generated-unvalidated` ; pas de certification 1:1 |
+| HUD contextuel commun | Implémenté, trois styles d'adaptation originale | Tests purs et raccords exercés dans les recettes ; pas de répliques filmiques ni d'analyse physiologique |
+| HUD filmiques complets | Prévu | Comparaisons et profils dédiés à produire |
+| Couloir authored compatible en FPS natif | Props/sites/neutres, convoi, dispositifs et sources opérationnelles raccordés | Contrôles source/moteur et recettes d'accès/actions/reprise ; pas de mission complète de chaque scénario qualifiée |
+| Exception Cinder | Quatre dispositifs et retours du boss natifs raccordés, ligne de vue et découverte conservées | Seize tests natifs ciblés et parcours UI clan réussis ; pas de victoire de boss ni de mission complète revendiquée |
+| Géométries natives complexes | Refus explicite avec motif ; classique conservée | Cas d'admission à vérifier ; représentation FPS complète hors périmètre |
+| Nouvelles rencontres des huit familles | Portfolio de conception | Ne pas les compter comme missions écrites ou jouées |
+
+## 16. Recette et suite prioritaire
+
+La [note de livraison](gameplay/fps-native-20261210.md) porte le bilan final et les preuves. Cinder et l'ajustement d'échelle du premier plan sont réalisés. La sélection élargie de 23 fichiers compte **274 cas, 273 réussites et un échec historique d'attente textuelle** ; elle n'est pas entièrement verte. Build, types et lint passent sur le gel. Les recettes des Îles (25 contrôles, 14 PNG), de campagne native (huit contrôles, onze PNG) et de clan natif (huit contrôles, onze PNG) passent techniquement : **41 contrôles et 36 PNG**, avec revue visuelle distincte et sans GameClient entier. L'attestation agrégée retrouve leurs sources et assets, et les preuves antérieures restent à leurs versions. La plateforme en bande pleine et les labels « RELEVÉ » lointains se chevauchant à Cinder restent des limites visuelles déclarées. Un build ne prouve pas une mission terminée, un test de projection ne qualifie pas l'anatomie. Le premier préflight des Îles reste bloqué dans l'historique. La préparation DLC/audio/données de biomes du checkout sparse n'a pas été exécutée : ce lot n'est pas une release complète.
+
+Les critères d'acceptation sont :
+
+1. Entrer dans chaque vue par l'interface, revenir à la vue habituelle, mettre en pause et reprendre sans perte de ressources ni nouvelle sauvegarde obligatoire.
+2. Refuser un poste interdit, conserver sa caméra lorsqu'il est admis et le quitter sur déplacement réel sans recentrage.
+3. Vérifier visée, obstacle, tir, stock, retour de projectile, chaleur et déploiement sur les familles réellement raccordées ; préserver le chemin ancien sans option.
+4. Montrer les acteurs, convois, sites, neutres et dispositifs natifs compatibles ; vérifier leurs états. Refuser les volumes non cartographiés avec un motif et conserver la vue classique.
+5. Inspecter mains, prises, boîtiers et armes au repos et pendant les gestes, sur grand écran et portrait. Conserver les échecs de revue comme tels.
+6. Vérifier masque retiré, vision, optique et HUD avec les états réels ; ne pas révéler d'information ou d'équipement supplémentaire.
+7. Jouer un parcours par famille de scénario effectivement écrite, avec réussite ou échec natifs, reprise et conséquences vérifiées. Ne pas remplacer cette recette par un résultat injecté.
+
+Ordre de travail recommandé : finir la recette des deux hôtes et de leur admission ; inspecter les montages d'armes et les gestes ; compléter les mécanismes 3D encore absents ; cartographier ensuite les géométries complexes et écrire des rencontres situées et variées. Les profils filmiques doivent avancer par références comparées, sans bloquer l'accès aux systèmes natifs déjà jouables.
+
+## 17. Sources de l'implémentation actuelle
+
+- Hôtes : [HuntCanvas](../app/game/HuntCanvas.tsx), [GameClient](../app/game/GameClient.tsx), [action héroïque de clan](../app/game/ClanWarHeroActionV116.tsx), [Les Îles](../app/game/IslesModeV1.tsx).
+- Présentation : [passage natif](../app/game/fps/huntFirstPersonV1.ts), [HUD contextuel](../app/game/fps/fpsBiomaskHudV1.ts), [caméra des Îles](../app/game/isles/islesFirstPersonV1.ts), [contrôles et poste](../app/game/isles/islesFpsControlsV1.ts), [scène des Îles](../app/game/isles/islesSceneV1.ts).
+- Arsenal et mains : [équipement des Îles](../app/game/isles/islesEquipmentV268.ts), [profils de modèles](../app/game/systems/weaponModelGameplay.ts), [registre produit](../app/game/producedArsenal.ts), [rendu des mains](../app/game/fps/fpsHandsV1.ts), [sources des mains](../app/game/fps/fpsHandAssetsV1.ts).
+- Créations et méthode : [guide gamedev](GAMEDEV_AGENT_GUIDE.md), [culture yautja](campagne/culture-yautja/README.md), [fiche de relecture](campagne/culture-yautja/RELECTURE_DES_CREATIONS.md).
+
+Les anciennes branches et PR consultées sont des références historiques. Elles ne sont pas des fonctionnalités fusionnées dans cette base. Leur code ou leurs anciennes attestations ne doivent pas servir de preuve de la livraison présente sans être retrouvés, intégrés et vérifiés à nouveau.

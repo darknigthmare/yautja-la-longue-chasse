@@ -1,0 +1,28 @@
+{
+  "command": "npm --ignore-scripts run build",
+  "startedAt": "2026-12-10T17:35:37.049Z",
+  "finishedAt": "2026-12-10T17:36:51.329Z",
+  "exitCode": 0,
+  "signal": null,
+  "sourceSha256": {
+    "package.json": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+    "next.config.ts": "be5bc895f6c2a839dbf502cdcc8741fbf23236ab65b06dfba9183105791b7b88",
+    "vite.config.ts": "efa1e0279d76b88f8609c63aaf39558bd043d1897c8b856a897d4de0a8b956ff",
+    "app/game/HuntCanvas.tsx": "314b8c4369440233f80eaff6ab050205f1408ff816ccbf6bb4e8a6c42aac744d",
+    "app/game/HuntCanvas.module.css": "14c3cdee93b9b63a4961805f78e2ebd15f6213d88511e86e24a9bb0885a0c7af",
+    "app/game/IslesModeV1.tsx": "e697b8f6ec4c0bddf655e1f5f73b368fbf1b838ee57366e47fcab87d5c7d8d18",
+    "app/game/IslesModeV1.module.css": "c6fa07e8c08f094d5c05b1468dffe7bbb50476b941c278c925878ca2656b1dac",
+    "app/game/isles/islesSceneV1.ts": "f5015c6a72e0c501fee38ae1c06120df734596ae2bd0c7f7cb7043bf1cbf50f7",
+    "app/game/isles/islesFirstPersonV1.ts": "ceaba9b26060d35517cfd50871c9e32f805aac4a8acacfb942e229747fcc8578",
+    "app/game/isles/islesFpsControlsV1.ts": "a60ad4b6dcc70999ca8727e06050c1f5e0b78bf438b08898f5d0f79e828bb3e3",
+    "app/game/isles/islesEquipmentV268.ts": "ef58fae6f4e02db8b58fbdd99b16a72aa660c76e323220d45b6259cc8be025c0",
+    "app/game/isles/islesFreeHuntV1.ts": "9850b3e1a9c1cfc3285621da05d4f3d9ab46d273b2615c5c1e593fb21217a947",
+    "app/game/fps/fpsBiomaskHudV1.ts": "2edd198966eff7a898f957463e5c5f35eb5f6f31ea8f713aeef408899f622118",
+    "app/game/fps/fpsHandAssetsV1.ts": "d9ac60f5f5b86326445a584baf11ccc67c745ce15f7c8c48ec0fbcad78240b13",
+    "app/game/fps/fpsHandsV1.ts": "15078ec51c54c085c3ac54494e38aed61fe5024d8e0eccf3da3ff49cceb70253",
+    "app/game/fps/huntFirstPersonV1.ts": "c28de059b0c2d79958886f5a912e0223ceb1d05aaef6ca23f85af34db795f3bd"
+  },
+  "changedInputs": [],
+  "scope": "vinext source compiler; prebuild DLC/audio/biome generation omitted in partial checkout"
+}

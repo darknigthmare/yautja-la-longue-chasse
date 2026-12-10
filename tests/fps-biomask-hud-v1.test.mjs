@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  drawFpsBiomaskHudV1, fpsBiomaskHudFamilyV1, FPS_BIOMASK_HUD_PROVENANCE_V1,
+} from "../app/game/fps/fpsBiomaskHudV1.ts";
+
+const base = (patch = {}) => ({
+  width: 1278, height: 640, maskId: "jungle", worn: true, jammed: false,
+  vision: "Thermique", zoom: 2, fixed: false, reticle: { x: 639, y: 326 },
+  health: 81, maxHealth: 160, energy: 49, maxEnergy: 100,
+  stamina: 62, maxStamina: 90, weaponName: "Combistick", ammo: 3,
+  charge: .6, heat: .88, cloaked: true, targetDistance: 8.25, ...patch,
+});
+
+/** Record the actual painter without a browser, including Canvas state isolation. */
+function recorder() {
+  const calls = [], stack = [];
+  let path = [];
+  const keys = ["globalAlpha", "globalCompositeOperation", "lineWidth", "lineCap", "textAlign", "textBaseline", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY", "font", "fillStyle", "strokeStyle"];
+  const ctx = {
+    globalAlpha: .73, globalCompositeOperation: "multiply", lineWidth: 3, lineCap: "round",
+    textAlign: "center", textBaseline: "alphabetic", shadowColor: "pink", shadowBlur: 0,
+    shadowOffsetX: 2, shadowOffsetY: 3, font: "14px serif", fillStyle: "purple", strokeStyle: "teal",
+    save() { stack.push(Object.fromEntries(keys.map(key => [key, this[key]]))); },
+    restore() { Object.assign(this, stack.pop()); },
+    beginPath() { path = []; },
+    rect(...values) { path.push(["rect", ...values]); },
+    clip() { calls.push({ kind: "clip", path: structuredClone(path) }); },
+    moveTo(...values) { path.push(["move", ...values]); },
+    lineTo(...values) { path.push(["line", ...values]); },
+    stroke() { calls.push({ kind: "stroke", path: structuredClone(path), ink: this.strokeStyle, width: this.lineWidth, blur: this.shadowBlur, shadowY: this.shadowOffsetY }); },
+    fillRect(x, y, width, height) { calls.push({ kind: "rect", x, y, width, height, alpha: this.globalAlpha }); },
+    measureText(text) { return { width: text.length * Number(this.font.match(/([\d.]+)px/)?.[1] ?? 10) * .6 }; },
+    fillText(text, x, y, maxWidth) { calls.push({ kind: "text", text, x, y, maxWidth, font: this.font, ink: this.fillStyle, measured: this.measureText(text).width, blur: this.shadowBlur, shadowY: this.shadowOffsetY }); },
+  };
+  const initial = Object.fromEntries(keys.map(key => [key, ctx[key]]));
+  return { ctx, calls, state: () => Object.fromEntries(keys.map(key => [key, ctx[key]])), initial, stack };
+}
+const paint = frame => { const r = recorder(); drawFpsBiomaskHudV1(r.ctx, frame); return r; };
+const labels = r => r.calls.filter(call => call.kind === "text").map(call => call.text);
+
+test("Le HUD est déterministe, ne modifie pas le frame gelé et restaure le Canvas", () => {
+  const frame = Object.freeze({ ...base(), reticle: Object.freeze(base().reticle) });
+  const before = structuredClone(frame), a = paint(frame), b = paint(frame);
+  assert.deepEqual(frame, before);
+  assert.deepEqual(a.calls, b.calls);
+  assert.deepEqual(a.state(), a.initial);
+  assert.equal(a.stack.length, 0);
+  assert.match(FPS_BIOMASK_HUD_PROVENANCE_V1.note, /glyphes abstraits originaux/);
+  assert.equal(FPS_BIOMASK_HUD_PROVENANCE_V1.depiction, "original-adaptation");
+});
+
+test("Masque retiré : aucun dessin ; brouillage : alerte seule et aucune télémétrie", () => {
+  assert.deepEqual(paint(base({ worn: false })).calls, []);
+  assert.deepEqual(paint(base({ worn: false, jammed: true })).calls, []);
+  const jammed = paint(base({ jammed: true }));
+  assert.deepEqual(labels(jammed), ["BIOMASK · SIGNAL BROUILLÉ"]);
+  assert.equal(jammed.calls.filter(c => c.kind === "rect" || c.kind === "stroke").length, 0);
+  assert.deepEqual(jammed.state(), jammed.initial);
+});
+
+test("Les valeurs lisibles proviennent du frame ; aucune analyse de cible n'est fabriquée", () => {
+  const rows = labels(paint(base()));
+  for (const value of ["Thermique", "OPT. ×2 · MOBILE", "VITAL 81/160", "ÉNERGIE 49/100", "ENDURANCE 62/90", "Combistick", "STOCK 3", "CHALEUR 88 %", "CHARGE 60 %", "CAMOUFLAGE ACTIF", "PORTÉE 8.3 m"]) assert.ok(rows.includes(value), value);
+  assert.equal(rows.some(t => /espèce|cardiaque|température|oxygène|verrouill|PV CIBLE/i.test(t)), false);
+  const emptyRange = labels(paint(base({ targetDistance: null, charge: 0, ammo: null, fixed: true })));
+  assert.ok(emptyRange.includes("STOCK —"));
+  assert.ok(emptyRange.includes("OPT. ×2 · AFFÛT"));
+  assert.equal(emptyRange.some(t => t.startsWith("PORTÉE") || t.startsWith("CHARGE")), false);
+  assert.ok(labels(paint(base({ targetDistance: 0 }))).includes("PORTÉE 0.0 m"));
+});
+
+test("Les limites et entrées invalides ne produisent ni NaN ni jauge négative ou débordante", () => {
+  const r = paint(base({ health: -20, energy: 800, stamina: NaN, maxStamina: Infinity, ammo: -8, charge: 9, heat: 4, zoom: NaN, targetDistance: Infinity, reticle: { x: NaN, y: 30 } }));
+  const rows = labels(r);
+  for (const value of ["VITAL 0/160", "ÉNERGIE 100/100", "ENDURANCE —", "STOCK 0", "CHALEUR 100 %", "CHARGE 100 %"]) assert.ok(rows.includes(value), value);
+  assert.equal(rows.some(t => /NaN|Infinity|PORTÉE/.test(t)), false);
+  for (const c of r.calls) {
+    for (const [key, value] of Object.entries(c)) if (typeof value === "number") assert.ok(Number.isFinite(value), key);
+    if (c.kind === "rect") { assert.ok(c.width >= 0); assert.ok(c.height >= 0); assert.ok(c.x + c.width <= 1278); }
+    if (c.path) for (const point of c.path) assert.ok(point.slice(1).every(Number.isFinite));
+  }
+  for (const patch of [{ width: 0 }, { height: -1 }, { width: Infinity }, { height: NaN }]) assert.deepEqual(paint(base(patch)).calls, []);
+});
+
+test("Les familles suivent les identités attestées et ne reconnaissent pas un faux nom ressemblant", () => {
+  for (const id of ["scar", "celtic", "chopper"]) assert.equal(fpsBiomaskHudFamilyV1(id), "avp");
+  assert.equal(fpsBiomaskHudFamilyV1("feral"), "feral");
+  assert.equal(fpsBiomaskHudFamilyV1("mask-edition-film-film-prey-2022-biomask-feral-masque-en-materiaux-organiques-jeu"), "feral");
+  for (const id of [null, undefined, "jungle", "wolf", "dek", "scarface", "custom-scar", "avp", "clan-os-grave", "mask-edition-feral-invente-jeu"]) assert.equal(fpsBiomaskHudFamilyV1(id), "classic", String(id));
+  assert.notDeepEqual(paint(base({ maskId: "feral" })).calls, paint(base({ maskId: "jungle" })).calls);
+  assert.notDeepEqual(paint(base({ maskId: "scar" })).calls, paint(base({ maskId: "jungle" })).calls);
+});
+
+test("Bureau, portrait 390 et densité double : aucune surface de panneau ni texte sur les mains", () => {
+  for (const [width, height] of [[1278, 640], [390, 844], [780, 1688], [320, 320]]) {
+    for (const maskId of ["jungle", "scar", "feral"]) {
+      const frame = base({ width, height, maskId, weaponName: "Une arme dont le nom est extrêmement long et doit rester dans sa colonne", reticle: { x: width * .6, y: height * .74 } });
+      const r = paint(frame), scale = Math.min(width / 390, height / 520);
+      for (const c of r.calls) {
+        if (c.kind === "text") {
+          const font = Number(c.font.match(/([\d.]+)px/)?.[1]);
+          assert.ok(c.x >= 0 && c.x + c.maxWidth <= width + .001);
+          assert.ok(c.y >= 0 && c.y + font < height * .5, `${width}: ${c.text}`);
+          assert.ok(c.measured <= c.maxWidth + .001, `${width}: text fits`);
+        }
+        if (c.kind === "rect") { assert.ok(c.height <= 2 * scale + .001); assert.ok(c.y + c.height < height * .5); }
+      }
+    }
+  }
+});
+
+test("Le réticule suit le point réel fourni dans les deux modes, sans recentrage ni acquisition fictive", () => {
+  const point = { x: 800, y: 470 }, delta = { x: 17, y: -11 };
+  for (const fixed of [true, false]) {
+    const a = paint(base({ fixed, reticle: point }));
+    const b = paint(base({ fixed, reticle: { x: point.x + delta.x, y: point.y + delta.y } }));
+    const aimPaths = r => r.calls.filter(c => c.kind === "stroke" && c.path.every(p => p[2] > 320)).map(c => c.path);
+    const paths = aimPaths(a);
+    assert.ok(paths.length > 0);
+    assert.deepEqual(aimPaths(b), paths.map(path => path.map(([command, x, y]) => [command, x + delta.x, y + delta.y])));
+    assert.deepEqual(a.calls.filter(c => c.kind === "text" || c.kind === "rect"), b.calls.filter(c => c.kind === "text" || c.kind === "rect"));
+    const offscreen = paint(base({ fixed, reticle: { x: -30, y: 470 } }));
+    assert.equal(aimPaths(offscreen).length, 0);
+  }
+});
+
+test("Le Canvas est restauré même si le contexte refuse une mesure de texte", () => {
+  const r = recorder();
+  r.ctx.measureText = () => { throw new Error("context unavailable"); };
+  assert.throws(() => drawFpsBiomaskHudV1(r.ctx, base()), /context unavailable/);
+  assert.deepEqual(r.state(), r.initial);
+  assert.equal(r.stack.length, 0);
+});
+
+test("La réserve haute laisse commandes et mains libres sans déplacer le réticule ni les ancres X", () => {
+  for (const [width, height, insetTop] of [[1278, 640, 120], [390, 844, 120], [780, 1688, 240], [390, 320, 120], [390, 270, 120]]) {
+    for (const maskId of ["jungle", "scar", "feral"]) {
+      const reticle = Object.freeze({ x: width * .62, y: height * .74 });
+      const frame = Object.freeze(base({ width, height, insetTop, maskId, reticle }));
+      const a = paint(base({ width, height, maskId, reticle })), b = paint(frame);
+      const aim = r => r.calls.filter(c => c.kind === "stroke" && c.path.every(p => p[2] > height * .5));
+      assert.deepEqual(aim(a), aim(b), `${width}×${height}: reticle unchanged`);
+      for (const c of b.calls) {
+        if (c.kind === "text") {
+          const font = Number(c.font.match(/([\d.]+)px/)?.[1]);
+          assert.ok(c.y >= insetTop, `${width}: ${c.text} below controls`);
+          assert.ok(c.y + font + c.blur + c.shadowY < height * .5, `${width}: ${c.text} above hands`);
+          const original = a.calls.find(other => other.kind === "text" && other.text === c.text);
+          if (original) assert.equal(c.x, original.x, `${width}: ${c.text} stable horizontal anchor`);
+        }
+        if (c.kind === "rect") assert.ok(c.y >= insetTop && c.y + c.height < height * .5);
+        if (c.kind === "stroke" && !aim(b).includes(c)) {
+          for (const [, , y] of c.path) assert.ok(y >= insetTop && y + c.width / 2 + c.blur + c.shadowY < height * .5);
+        }
+      }
+      assert.ok(labels(b).includes("ÉTAT DU CHASSEUR"));
+      assert.ok(labels(b).includes("ARSENAL"));
+      assert.equal(labels(b).some(t => /TÉLÉMÉTRIE DE JEU|ÉTUDE ORIGINALE/.test(t)), false);
+      assert.deepEqual(reticle, { x: width * .62, y: height * .74 });
+    }
+  }
+});
+
+test("Réserve saturée ou invalide : pas de débordement ; masque, brouillage et exceptions restent sûrs", () => {
+  const frame = base({ insetTop: 400, reticle: { x: 800, y: 470 } });
+  const saturated = paint(frame);
+  assert.deepEqual(labels(saturated), []);
+  assert.equal(saturated.calls.some(c => c.kind === "rect"), false);
+  assert.equal(saturated.calls.filter(c => c.kind === "stroke").length, 3, "only the real reticle remains");
+  for (const insetTop of [NaN, Infinity, -120]) assert.deepEqual(paint(base({ insetTop })).calls, paint(base()).calls);
+  assert.deepEqual(paint(base({ worn: false, insetTop: 120 })).calls, []);
+  const jammed = paint(base({ jammed: true, insetTop: 120 }));
+  assert.deepEqual(labels(jammed), ["BIOMASK · SIGNAL BROUILLÉ"]);
+  assert.ok(jammed.calls.find(c => c.kind === "text").y > 120);
+  const r = recorder(), reticle = Object.freeze({ x: 800, y: 470 });
+  const frozen = Object.freeze(base({ insetTop: 120, reticle }));
+  r.ctx.measureText = () => { throw new Error("context unavailable"); };
+  assert.throws(() => drawFpsBiomaskHudV1(r.ctx, frozen), /context unavailable/);
+  assert.deepEqual(r.state(), r.initial);
+  assert.deepEqual(reticle, { x: 800, y: 470 });
+});

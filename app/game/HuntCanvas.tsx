@@ -172,6 +172,10 @@ import {normalizeHuntAccessibilityV112,DEFAULT_HUNT_GAMEPAD_V112,stepHoldToggles
   type HuntAccessibilityV112,type HoldToggleStateV112,type RitualAssistStateV112,type RitualAssistEventV112} from "./systems/huntAccessibilityV112";
 import { missionOpeningV78, missionActionTextV78 } from "./missionOpeningV78";
 import presentationStyles from "./HuntCanvas.module.css";
+import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
+  huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
+  type HuntFpsFrameV1, type HuntFpsPointV1 } from "./fps/huntFirstPersonV1";
+import { drawFpsHandsV1, fpsHandsAssetPathsV1 } from "./fps/fpsHandsV1";
 import { createHuntAnnouncementQueueV78, enqueueHuntAnnouncementV78, advanceHuntAnnouncementQueueV78,
   type HuntAnnouncementQueueV78, type HuntAnnouncementPriorityV78 } from "./huntAnnouncementQueueV78";
 import HuntRitesMenuV77 from './HuntRitesMenuV77';
@@ -184,7 +188,7 @@ import { drawPilotBackdrop, drawPilotPlatform, drawPilotDevices } from "./pilotR
 import { PilotExplorationMap } from "./PilotExplorationMap";
 import { IceExplorationMap } from "./IceExplorationMap";
 import { ExpansionExplorationMap } from "./ExpansionExplorationMap";
-import { drawExpansionRegionDevices, EXPANSION_DEVICE_TEXTURE_PATHS, type ExpansionDeviceTextures } from "./expansionExplorationRendering";
+import { drawExpansionRegionDevices, expansionDeviceVisuals, EXPANSION_DEVICE_TEXTURE_PATHS, type ExpansionDeviceTextures } from "./expansionExplorationRendering";
 import { drawIceRegionBackdrop, drawIceRegionPlatform, drawIceRegionDevices, ICE_REGION_TEXTURE_PATHS, type IceRegionTextures } from "./iceExplorationRendering";
 import { ICE_MISSION_ID, iceExplorationHint } from "./systems/iceExplorationRegion";
 import { isExpansionExplorationMission } from "./systems/expansionExplorationRegions";
@@ -1215,6 +1219,7 @@ interface AssetBank {
     core: HTMLImageElement | null; pressure: HTMLImageElement | null; scorch: HTMLImageElement | null;
     fragment: HTMLImageElement | null; vapor: HTMLImageElement | null };
   insertionCompanions?: Partial<Record<ExpeditionMemberId, { appearance: HunterAppearance; loadout: Loadout; assets: AssetBank }>>;
+  fpsHandsV1?: Record<string, HTMLImageElement | null>;
   background: HTMLImageElement | null;
   farLake: HTMLImageElement | null;
   hunterBodyFull: HTMLImageElement | null;
@@ -1298,6 +1303,10 @@ interface InputHub {
   gamepadGripToggleV112?: boolean;
   gamepadAimToggleV112?: boolean;
   pointerScreen: Vec2 | null;
+  /** Local presentation intent only: never a checkpoint permission or field. */
+  firstPersonFixedV1?: boolean;
+  firstPersonTurnV1?: boolean;
+  firstPersonAimV1?: Vec2;
 }
 
 interface GameState {
@@ -2086,6 +2095,7 @@ function overlaps(
 }
 
 function isHeld(input: InputHub, action: Action): boolean {
+  if (input.firstPersonFixedV1 && HUNT_FIXED_POST_ACTIONS_V1.includes(action)) return false;
   if(action === "aim" && input.accessibility?.aimInput === "toggle") return input.holdTogglesV112?.aimLatched ?? false;
   return (
     input.keyboardHeld.has(action) ||
@@ -2095,6 +2105,7 @@ function isHeld(input: InputHub, action: Action): boolean {
 }
 
 function consume(input: InputHub, action: Action): boolean {
+  if (input.firstPersonFixedV1 && HUNT_FIXED_POST_ACTIONS_V1.includes(action)) { input.pressed.delete(action); return false; }
   if (!input.pressed.has(action)) return false;
   input.pressed.delete(action);
   return true;
@@ -8184,6 +8195,733 @@ function drawHuntPods(context: CanvasRenderingContext2D, state: GameState, asset
   }
 }
 
+function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemyState,
+  state: GameState, mission: MissionDefinition, assets: AssetBank, reducedMotion: boolean): void {
+  const palette = mission.palette;
+    const authoredActor = authoredActorForV1(state, enemy);
+    const v8Enemy = ecologyV8EnemyForId(enemy.archetype);
+    const v7Enemy = enemyV7ForId(enemy.archetype);
+    const sheetImage = v8Enemy
+      ? (assets.enemyV8[v8Enemy.id] ?? null)
+      : v7Enemy
+        ? (assets.enemyV7[v7Enemy.id] ?? null)
+        : null;
+    const image = sheetImage ?? enemySprite(enemy, mission, assets);
+    const telegraphAlpha =
+      enemy.telegraph > 0 ? 0.72 + Math.sin(state.elapsed * 22) * 0.2 : 1;
+    const alpha =
+      telegraphAlpha *
+      (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
+    const signature = enemyVisionSignature(enemy, state.elapsed);
+    if (enemy.boss) signature.mud = 1 - state.bossThermalVisibility;
+    let renderedAsAdultHydraV276 = false;
+    withVisionSignature(context, signature, () => {
+    const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
+      ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
+    const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
+    if (state.badBloodNativeV3 && enemy.boss) {
+      drawNativePredationTargetV3(context, state, assets.nativePredationV3, alpha, reducedMotion);
+    } else if (authoredActor) {
+      const sprite = authoredActorSpriteV1(authoredActor, enemy, state.elapsed);
+      drawHuntAuthoredSpriteV1(context, sprite, assets.authoredSpritesV1?.[sprite.src], enemy.x + enemy.width / 2,
+        enemy.y + enemy.height, enemy.height, enemy.facing, alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1)));
+    } else if (captureProfile && !['hunt-ecology-v8', 'hunt-legacy-v7', 'hunt-base'].includes(captureProfile.source) && assets.reserveCaptureArtV2) {
+      drawReserveCaptureProfileV2(context, assets.reserveCaptureArtV2, captureProfile, enemy, state.elapsed, alpha);
+    } else if (skullStudy && drawTrophyWallCreatureV6(context, skullStudy,
+      enemy.x, enemy.y, enemy.width, enemy.height,
+      enemy.facing < 0 ? -1 : 1, state.elapsed,
+      !enemy.alive ? "dead" : enemy.telegraph > 0 ? "attack" :
+      enemy.hitFlash > 0 ? "injured" : enemyAnimationFrame(enemy, state.elapsed) % 3 === 0 ? "idle" : "stride",
+      alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / 0.85, 0, 1)))) {
+      // Study creatures use original modular anatomy rather than a false
+      // photographically faithful film-prop body.
+    } else if (enemy.boss && mission.id === "swamp-hydra" && assets.adultHydra) {
+      renderedAsAdultHydraV276 = true;
+      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
+      const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
+      drawAdultHydra(context, assets.adultHydra, enemy, state.elapsed, cue,
+        Math.max(0.18, state.bossThermalVisibility), reducedMotion);
+    } else if (image && v8Enemy?.singleSpriteV1) {
+      const aliveAlpha = alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1));
+      const breath = reducedMotion || !enemy.alive ? 0 : Math.sin(state.elapsed * (enemy.telegraph > 0 ? 14 : 5)) * 1.5;
+      drawSprite(context, image, enemy.x, enemy.y - breath, enemy.width, enemy.height + breath,
+        (enemy.facing * v8Enemy.singleSpriteV1.facing) as -1 | 1, aliveAlpha);
+    } else if (image && sheetImage) {
+      drawEnemySheetFrame(
+        context,
+        image,
+        enemyAnimationFrame(enemy, state.elapsed),
+        enemy.x,
+        enemy.y,
+        enemy.width,
+        enemy.height,
+        enemy.facing,
+        alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / 0.85, 0, 1)),
+      );
+    } else if (image) {
+      drawSprite(
+        context,
+        image,
+        enemy.x,
+        enemy.y,
+        enemy.width,
+        enemy.height,
+        enemy.facing,
+        alpha,
+      );
+    } else {
+      drawFallbackCharacter(
+        context,
+        enemy.x,
+        enemy.y,
+        enemy.width,
+        enemy.height,
+        enemy.boss ? mission.boss.color : palette.danger,
+        enemy.facing,
+      );
+    }
+    });
+    if (state.reserveCaptureV2?.secure && enemy.id === state.reserveCaptureV2.config.actorId) {
+      const captureProfile = reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId)!;
+      context.save(); context.strokeStyle = '#b7d7b4'; context.lineWidth = 2;
+      if (captureProfile.sourcePhysical.waterOnly) {
+        context.fillStyle = 'rgba(42,160,197,0.28)';
+        context.fillRect(enemy.x - 4, enemy.y - 5, enemy.width + 8, enemy.height + 10);
+      }
+      context.strokeRect(enemy.x - 4, enemy.y - 5, enemy.width + 8, enemy.height + 10);
+      for (let column = 0; column <= 4; column++) {
+        const x = enemy.x + enemy.width * column / 4;
+        context.beginPath(); context.moveTo(x, enemy.y); context.lineTo(enemy.x + enemy.width - (x - enemy.x), enemy.y + enemy.height); context.stroke();
+      }
+      context.beginPath(); context.moveTo(state.player.x + state.player.width / 2, state.player.y + state.player.height * .6);
+      context.lineTo(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2); context.stroke();
+      context.font = '12px monospace'; context.textAlign = 'center'; context.fillStyle = '#e0ecd0';
+      context.fillText(captureProfile.sourcePhysical.waterOnly ? 'CAPSULE AQUATIQUE · 1/1' : captureProfile.bodyKind === 'synthetic' || captureProfile.bodyKind === 'flora' ? 'CONFINEMENT INTACT · 1/1' : 'PRISE VIVANTE · 1/1',
+        enemy.x + enemy.width / 2, enemy.y - 14); context.restore();
+    }
+    if (enemy.boss && enemy.alive) {
+      const centerX = enemy.x + enemy.width / 2;
+      const centerY = enemy.y + enemy.height / 2;
+      const size = Math.max(95, enemy.height * 1.4);
+      if (enemy.telegraph > 0) {
+        const attack = mission.boss.attacks.find(entry => entry.id === enemy.pendingAttackId);
+        const medicalWarningV1 = state.playerTraumaEnabledV1 && !state.customLevel &&
+          mission.id === PLAYER_ANATOMICAL_ATTACK_V1.missionId && attack?.id === PLAYER_ANATOMICAL_ATTACK_V1.attackId;
+        const duration = Math.max(medicalWarningV1 ? PLAYER_ANATOMICAL_ATTACK_V1.telegraphSeconds : 0.12,
+          (attack?.telegraphMs ?? 750) / 1000);
+        drawHuntEffectV209(context, assets.huntEffectsV209["annonce-attaque"],
+          reducedMotion ? 0.65 : 1 - enemy.telegraph / duration, centerX, centerY, size, 0.6 * alpha);
+      }
+      if (!reducedMotion && state.lastBossHitAtV209 !== undefined) {
+        const age = state.elapsed - state.lastBossHitAtV209;
+        if (age >= 0 && age < 0.32) {
+          drawHuntEffectV209(context, assets.huntEffectsV209.impact, age / 0.32,
+            centerX, centerY, size * 0.8, 0.78 * alpha);
+        }
+      }
+    }
+
+    if (enemy.weaponBurnV275) {
+      const targetPart = enemy.weaponBurnV275.targetPart;
+      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
+      const attachment = targetPart && renderedAsAdultHydraV276
+        ? adultHydraBurnAttachmentV276(enemy, targetPart, state.elapsed,
+            adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt), reducedMotion) : null;
+      drawHuntWeaponBurnV276(context, enemy, { reducedMotion, alpha, attachment });
+    }
+    if (enemy.alive && (enemy.nettedUntilV275 ?? 0) > state.elapsed) drawHuntNetMeshV275(context,
+      { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }, enemy.width * 1.08, enemy.height * 0.95);
+    const decoy = enemy.boss ? state.bossMechanics.audioDecoy : undefined;
+    if (enemy.alive && decoy?.target && decoy.untilSeconds > state.elapsed) {
+      context.save();
+      context.fillStyle = palette.accent;
+      context.font = "bold 12px monospace";
+      context.textAlign = "center";
+      context.fillText(
+        `LEURRE · ${Math.ceil(decoy.untilSeconds - state.elapsed)} s`,
+        enemy.x + enemy.width / 2,
+        enemy.y - 15,
+      );
+      context.restore();
+    }
+    const discoverySignal=corpseDiscoveryReactionV112(state.ecosystem,enemy.id,state.elapsed);
+    if(enemy.alive&&discoverySignal)drawDiscoverySignalV112(context,discoverySignal,
+      enemy.x+enemy.width/2,enemy.y-23);
+    if (enemy.alive && (enemy.hitFlash > 0 || enemy.scanned)) {
+      context.strokeStyle =
+        enemy.hitFlash > 0 ? "#ffffff" : `${palette.accent}cc`;
+      context.lineWidth = enemy.boss ? 4 : 2;
+      context.strokeRect(
+        enemy.x - 4,
+        enemy.y - 4,
+        enemy.width + 8,
+        enemy.height + 8,
+      );
+    }
+    if (
+      enemy.alive &&
+      !enemy.boss &&
+      (enemy.scanned || enemy.health < enemy.maxHealth)
+    ) {
+      context.fillStyle = "#090d0ccc";
+      context.fillRect(enemy.x, enemy.y - 12, enemy.width, 5);
+      context.fillStyle = palette.danger;
+      context.fillRect(
+        enemy.x,
+        enemy.y - 12,
+        enemy.width * clamp(enemy.health / enemy.maxHealth, 0, 1),
+        5,
+      );
+    }
+
+}
+
+function drawNativeHuntCoverV1(context: CanvasRenderingContext2D, cover: GameState["world"]["covers"][number],
+  state: GameState, mission: MissionDefinition, assets: AssetBank, encounterRun: number): void {
+  const palette = mission.palette;
+    const broken = state.brokenPillarIds.has(cover.id);
+    const assignment = environmentGameplayPropForGeometryId(
+      mission.id,
+      cover.id,
+      encounterRun,
+    );
+    const image = assignment
+      ? environmentPropImage(assets, assignment.asset)
+      : null;
+    if (image && assignment) {
+      drawEnvironmentGameplayProp(
+        context,
+        image,
+        assignment.asset.role,
+        broken
+          ? {
+              ...cover,
+              y: cover.y + cover.height * 0.62,
+              height: cover.height * 0.38,
+            }
+          : cover,
+        broken ? 0.28 : 0.9,
+      );
+    } else if (state.customLevel && mission.id === ICE_MISSION_ID && isArmorBreakPillarV1(cover, true)) {
+      // Hosted region trail: breakable arena pillar in the level's own material (« Force contre instinct »).
+      drawHuntCustomPillarV1(context, cover,
+        state.customLevel.materials?.cover ?? state.customLevel.materials?.ledge ?? "carved-stone", broken, state.elapsed);
+    } else if (state.customLevel?.materials) {
+      drawHuntCustomCoverV1(context, cover, state.customLevel.materials.cover ?? state.customLevel.materials.ledge,
+        Boolean(cover.solid), broken, state.elapsed);
+    } else if (state.customLevel && cover.solid) {
+      // Hosted solid cover: stacked masonry with a dark outline and a lit cap; it blocks and can be climbed onto.
+      const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
+      const coverHeight = cover.y + cover.height - coverTop;
+      context.save();
+      context.fillStyle = "#00000055";
+      context.fillRect(cover.x - 6, cover.y + cover.height - 4, cover.width + 12, 6);
+      context.fillStyle = palette.platform;
+      context.fillRect(cover.x, coverTop, cover.width, coverHeight);
+      context.fillStyle = palette.ground;
+      context.globalAlpha = 0.55;
+      context.fillRect(cover.x, coverTop + coverHeight * 0.5, cover.width, coverHeight * 0.5);
+      context.globalAlpha = 1;
+      context.fillStyle = palette.sky;
+      const course = Math.max(14, Math.round(coverHeight / 3));
+      for (let row = 0, y = coverTop + course; y < cover.y + cover.height - 4; row += 1, y += course) {
+        context.fillRect(cover.x, y - 1, cover.width, 2);
+        for (let x = cover.x + (row % 2 === 0 ? cover.width / 2 : cover.width / 4); x < cover.x + cover.width - 4; x += cover.width / 2) {
+          context.fillRect(x - 1, y, 2, Math.min(course, cover.y + cover.height - y));
+        }
+      }
+      context.fillRect(cover.x + cover.width / 3, coverTop, 2, Math.min(course, coverHeight));
+      context.strokeStyle = "#05080b";
+      context.lineWidth = 3;
+      context.strokeRect(cover.x + 1.5, coverTop + 1.5, cover.width - 3, coverHeight - 3);
+      if (!broken) {
+        context.fillStyle = palette.accent;
+        context.fillRect(cover.x - 3, coverTop - 2, cover.width + 6, 5);
+      }
+      context.restore();
+    } else if (state.customLevel) {
+      // Hosted soft cover (passable): a low drift you crouch behind, dashed edge to read as non-solid.
+      const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
+      const coverHeight = cover.y + cover.height - coverTop;
+      context.save();
+      context.fillStyle = palette.platform;
+      context.globalAlpha = 0.82;
+      context.beginPath();
+      context.moveTo(cover.x - 10, cover.y + cover.height);
+      context.quadraticCurveTo(cover.x + cover.width * 0.15, coverTop - 6, cover.x + cover.width * 0.55, coverTop + 4);
+      context.quadraticCurveTo(cover.x + cover.width * 0.95, coverTop + coverHeight * 0.2, cover.x + cover.width + 10, cover.y + cover.height);
+      context.closePath();
+      context.fill();
+      context.globalAlpha = 1;
+      context.strokeStyle = palette.accent;
+      context.lineWidth = 2;
+      context.setLineDash([8, 6]);
+      context.stroke();
+      context.restore();
+    } else {
+      context.save();
+      context.globalAlpha = broken ? 0.28 : 0.78;
+      roundedPanel(
+        context,
+        cover.x,
+        broken ? cover.y + cover.height * 0.62 : cover.y,
+        cover.width,
+        broken ? cover.height * 0.38 : cover.height,
+        5,
+        `${palette.platform}dd`,
+        `${palette.accent}77`,
+      );
+      context.restore();
+    }
+
+}
+
+function drawNativeHuntHazardV1(context: CanvasRenderingContext2D, hazard: GameState["world"]["hazards"][number],
+  state: GameState, mission: MissionDefinition, assets: AssetBank, encounterRun: number, reducedMotion: boolean,
+  cameraX?: number, cameraY?: number): void {
+  const palette = mission.palette;
+    const assignment = environmentGameplayPropForGeometryId(
+      mission.id,
+      hazard.id,
+      encounterRun,
+    );
+    const image = assignment
+      ? environmentPropImage(assets, assignment.asset)
+      : null;
+    if (image && assignment) {
+      drawEnvironmentGameplayProp(
+        context,
+        image,
+        assignment.asset.role,
+        hazard,
+        0.88,
+      );
+    }
+    if (
+      cameraX !== undefined && cameraY !== undefined && (hazard.x >= cameraX + VIEW_WIDTH || hazard.x + hazard.width <= cameraX ||
+      hazard.y >= cameraY + VIEW_HEIGHT || hazard.y + hazard.height <= cameraY)
+    ) return;
+    const hazardPhase = hazardPhaseAt(hazard, state.elapsed);
+    if (state.customLevel?.materials) {
+      drawHuntCustomHazardBedV1(context, hazard, state.customLevel.materials.hazard ?? state.customLevel.materials.ledge,
+        state.world.floorY, state.elapsed, hazardPhase);
+    }
+    if (hazardPhase === "inactive") return;
+    const hazardSignature: VisionSignature = /lava|heat-burst|steam-vent|abyssal-vent/.test(hazard.kind)
+      ? { material: "fire", heat: hazard.kind === "lava" ? 1 : .86 }
+      : /electrical|laser|nanite/.test(hazard.kind) ? { material: "technology", electrical: 1 }
+      : /water|flood|wave|tidal|ice|whiteout/.test(hazard.kind) ? { material: "water" }
+      : /flora|spore|mycelial|bloom/.test(hazard.kind) ? { material: "vegetation" } : { material: "terrain" };
+    withVisionSignature(context, hazardSignature, () => drawWorldHazard(
+      context,
+      hazard,
+      hazardPhase,
+      state.elapsed,
+      reducedMotion,
+      hazard.kind === "whiteout" || hazard.kind === "ash-squall" || hazard.kind === "glass-storm"
+        ? sampleWind(state.world.wind, state.elapsed, hazard.x).x
+        : 0,
+    ));
+    if (state.customLevel && hazard.kind === "thin-ice") {
+      // Hosted thin ice: a pale slab over dark water with bold fractures and a hazard edge.
+      const slabTop = state.world.floorY - 12;
+      context.save();
+      context.fillStyle = "#06121c";
+      context.fillRect(hazard.x, slabTop + 6, hazard.width, 14);
+      context.globalAlpha = 0.78;
+      context.fillStyle = "#cdeefa";
+      context.fillRect(hazard.x, slabTop, hazard.width, 8);
+      context.globalAlpha = 1;
+      context.strokeStyle = "#0a2233";
+      context.lineWidth = 2.5;
+      context.beginPath();
+      for (let crack = hazard.x + 18; crack < hazard.x + hazard.width - 10; crack += 46) {
+        context.moveTo(crack, slabTop);
+        context.lineTo(crack + 9, slabTop + 9);
+        context.lineTo(crack + 4, slabTop + 20);
+        context.moveTo(crack + 9, slabTop + 9);
+        context.lineTo(crack + 24, slabTop + 6);
+      }
+      context.stroke();
+      context.strokeStyle = palette.danger;
+      context.lineWidth = 2;
+      context.setLineDash([6, 6]);
+      context.strokeRect(hazard.x + 1, slabTop - 3, hazard.width - 2, 24);
+      context.setLineDash([]);
+      context.font = "700 12px system-ui, sans-serif";
+      context.textAlign = "center";
+      context.fillStyle = "#e8f7ff";
+      context.fillText("GLACE MINCE", hazard.x + hazard.width / 2, slabTop - 10);
+      context.restore();
+    }
+
+}
+
+function drawNativeHuntPurgeConsoleV1(context: CanvasRenderingContext2D, consoleNode: RecoveryNode,
+  purgeSeconds: number, assets: AssetBank): void {
+      context.save();
+      context.translate(consoleNode.x, consoleNode.y);
+      context.globalAlpha = consoleNode.recovered ? 0.3 : 1;
+      roundedPanel(
+        context,
+        -20,
+        -30,
+        40,
+        48,
+        5,
+        consoleNode.recovered ? "#314239" : "#4d1614",
+        consoleNode.recovered ? "#79c99b" : "#ff594a",
+      );
+      context.fillStyle = consoleNode.recovered ? "#79c99b" : "#ff594a";
+      context.fillRect(-12, -22, 24, 6);
+      if (!consoleNode.recovered) {
+        const seconds = String(Math.max(0, Math.ceil(purgeSeconds))).padStart(2, "0");
+        if (assets.purgeGlyphAtlas) {
+          for (let index = 0; index < seconds.length; index++) {
+            context.drawImage(assets.purgeGlyphAtlas, Number(seconds[index]) * 52, 0, 52, 88,
+              index * 11 - seconds.length * 5.5, -13, 11, 20);
+          }
+        } else {
+          context.font = "700 13px monospace";
+          context.textAlign = "center";
+          context.fillText(seconds, 0, 2);
+        }
+      }
+      context.font = "700 11px system-ui, sans-serif";
+      context.textAlign = "center";
+      context.fillText(
+        consoleNode.recovered ? "COUPÉE" : "[E] PURGE",
+        0,
+        -38,
+      );
+      context.restore();
+}
+
+function nativeHuntFpsUnavailableV1(mission: MissionDefinition, level?: HuntCustomLevelV1 | null,
+  boarding = false, predation = false): string | null {
+  return huntFirstPersonUnavailableV1({ primitives: !!level?.terrain?.primitives?.length,
+    waters: !!level?.terrain?.waters?.length, shipInterior: !!level?.shipInterior || boarding,
+    mounts: !!level?.mounts, bossMotion: !!level?.bossMotion,
+    // Cinder's optional forge branch is explicitly mapped by native device callbacks below.
+    exploration: !level && isExplorationMission(mission.id) && mission.id !== "volcano-bad-blood",
+    specialEncounter: !level && mission.id === "ruins-ancient-guardian" || predation });
+}
+
+function drawNativeHuntTrapV1(context: CanvasRenderingContext2D, trap: GameState["traps"][number],
+  state: GameState, assets: AssetBank, palette: MissionDefinition["palette"], reducedMotion: boolean): void {
+    context.save();context.translate(trap.x,trap.y);
+    const device = trap.mimicryV275, flying=device?.phase === "flying";
+    if(flying&&!reducedMotion)context.rotate(device.flightElapsedSeconds*11*trap.facing);
+    withVisionSignature(context,{material:"technology",heat:.12,electrical:trap.armed ? .7 : .15,predtech:1},()=>{
+      if(!drawDeviceSpriteV275(context,assets.hunterGear[trap.kind],trap.kind === "snare"?38:30)){
+        context.fillStyle="#263e3a";context.strokeStyle=palette.accent;context.lineWidth=2;
+        context.beginPath();context.ellipse(0,0,12,6,0,0,Math.PI*2);context.fill();context.stroke();
+      }
+    });
+    if(!flying){
+      context.fillStyle=device?.phase === "arming"?"#ffd27f":trap.armed?"#91f8c4":"#435e55";
+      context.fillRect(-2,-8,4,3);
+      if((device?.playbackRemainingSeconds??0)>0){
+        context.strokeStyle="#a0f1cf";context.lineWidth=1.5;context.globalAlpha=.6;
+        const radius=reducedMotion?22:14+(state.elapsed*22)%20;
+        context.beginPath();context.arc(0,-7,radius,Math.PI*1.1,Math.PI*1.9);context.stroke();
+      }
+    }
+    context.restore();
+
+}
+
+function drawNativeHuntSensorV1(context: CanvasRenderingContext2D, sensor: GameState["motionSensorsV275"][number],
+  state: GameState, assets: AssetBank, palette: MissionDefinition["palette"], reducedMotion: boolean): void {
+    context.save();context.translate(sensor.x,sensor.y);
+    if(sensor.phase === "flying"&&!reducedMotion)context.rotate(sensor.flightElapsedSeconds*9);
+    withVisionSignature(context,{material:"technology",heat:.1,electrical:sensor.phase === "active" ? .8 : .2,predtech:1},()=>{
+      if(!drawDeviceSpriteV275(context,assets.hunterGear["motion-sensor"],32)){
+        context.fillStyle="#25493e";context.fillRect(-10,-12,20,14);
+      }
+    });
+    if(sensor.phase === "active"&&sensor.pulseInSeconds>.75){
+      context.strokeStyle="#95e9db";context.globalAlpha=.45;context.beginPath();context.arc(0,-7,22,0,Math.PI*2);context.stroke();
+    }
+    context.restore();
+
+}
+
+interface NativeHuntFpsPresentationV1 { mode: HuntFirstPersonModeV1; pointer: Vec2 | null }
+function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameState, mission: MissionDefinition,
+  loadout: Loadout, appearance: HunterAppearance, assets: AssetBank, presentation: NativeHuntFpsPresentationV1,
+  reducedMotion: boolean, encounterRun = 0): HuntFpsFrameV1 {
+  const p = state.player, camera = huntFirstPersonCameraV1(p, context.canvas.width, context.canvas.height);
+  const eye = { x: camera.x, y: camera.eyeY };
+  const hidden = (point: HuntFpsPointV1) => huntStructuralBarrierV94(eye, point, state.world.platforms) ||
+    state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) && sweptProjectileImpactTime(eye, point, 0, cover) !== null);
+  const actors: HuntFpsActorV1[] = [...state.enemies, state.boss].filter(enemy => enemy.active &&
+    (enemy.alive || enemy.deathAnimation > 0) && !state.huntRites.corpses.some(c => c.id === enemy.id && !c.erased))
+    .map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
+      hostile: true, alive: enemy.alive, occluded: hidden({ x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }),
+      paint: ctx => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion) }));
+  for (const member of state.insertion.companions) {
+    if (member.status === 'extracted') continue;
+    const facade = { ...state, cameraX: member.x - VIEW_WIDTH / 2, insertion: { ...state.insertion, companions: [member] } };
+    actors.push({ id: member.id, x: member.x, y: member.y - 36, width: member.width, height: member.height + 36,
+      alive: member.health > 0, hostile: false, occluded: hidden({ x: member.x + member.width / 2, y: member.y + member.height / 2 }),
+      paint: ctx => drawHuntCompanions(ctx, facade, assets) });
+  }
+  for (const corpse of state.huntRites.corpses) {
+    if (corpse.erased) continue;
+    const enemy = state.enemies.find(e => e.id === corpse.id); if (!enemy) continue;
+    const facade = { ...state, huntRites: { ...state.huntRites, corpses: [corpse] } };
+    actors.push({ id: 'corpse:' + corpse.id, x: corpse.x - enemy.width / 2, y: corpse.y - enemy.height,
+      width: enemy.width, height: enemy.height, alive: false, hostile: false,
+      paint: ctx => drawHuntRiteCorpsesV77(ctx, facade, assets) });
+  }
+  if (state.houndFieldV147) {
+    const hound = state.houndFieldV147;
+    actors.push({ id: 'hound', x: hound.x - 55, y: hound.y - 78, width: 110, height: 88,
+      alive: true, hostile: false, occluded: hidden({ x: hound.x, y: hound.y - 35 }), paint: ctx => {
+        ctx.save(); ctx.beginPath(); ctx.rect(hound.x - 62, hound.y - 88, 124, 110); ctx.clip();
+        drawHoundV147(ctx, state, assets.houndPortraitV147, assets.houndPortraitEntryV147, assets.huntSupportV1 ?? {}); ctx.restore();
+      } });
+  }
+  const markers: HuntFpsFrameV1["markers"][number][] = [];
+  if (!state.customLevel && mission.id === "volcano-bad-blood") {
+    for (const device of expansionDeviceVisuals(mission.id, state.exploration)) {
+      const bounds = device.bounds;
+      actors.push({ id: 'forge-device:' + device.id, x: bounds.x - 70, y: bounds.y - 28,
+        width: bounds.width + 140, height: bounds.height + 30, hostile: false, alive: false,
+        // A known device is still hidden by the actual floor/wall. The native
+        // catalogue itself withholds the vault trophy until discovery/recovery.
+        occluded: hidden({ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }),
+        paint: ctx => drawExpansionRegionDevices(ctx, mission.id, state.exploration,
+          assets.expansionDeviceTextures ?? { module: null, bindings: null }, state.player, device.id),
+      });
+    }
+  }
+  if (state.sanctumPulse && state.elapsed >= state.sanctumPulse.startedAt && state.elapsed - state.sanctumPulse.startedAt < 1.2) {
+    const pulse = state.sanctumPulse, age = (state.elapsed - pulse.startedAt) / 1.2;
+    const radius = reducedMotion ? 130 : 26 + age * 610;
+    actors.push({ id: 'sanctum-pulse', x: pulse.x - radius - 8, y: pulse.y - radius * .7 - 8,
+      width: radius * 2 + 16, height: radius * 1.4 + 16, hostile: false, alive: false,
+      paint: ctx => drawSanctumPulse(ctx, pulse, state.elapsed, reducedMotion) });
+  }
+  const scene = state.customLevel?.authoredScene, runtime = state.authoredRuntimeV1;
+  if (scene && runtime) {
+    const completedSites = new Set(runtime.completedSiteIds);
+    // The existing authored painter owns source pixels, enabledAfter, site progress and labels.
+    const authored = (id: string, x: number, feetY: number, width: number, height: number,
+      subset: Pick<typeof scene, "props" | "actors" | "objectives">) => actors.push({
+      id, x: x - width / 2, y: feetY - height, width, height, hostile: false, alive: false,
+      paint: ctx => drawHuntAuthoredSceneV1(ctx, { ...scene, ...subset }, runtime, state.completedObjectives,
+        assets.authoredSpritesV1 ?? {}, x - width, width * 2, state.elapsed, reducedMotion),
+    });
+    for (const prop of scene.props) authored('prop:' + prop.id, prop.x, prop.y, prop.width, prop.height,
+      { props: [prop], actors: [], objectives: [] });
+    for (const neutral of scene.actors) {
+      if (neutral.disposition !== 'neutral' || neutral.enabledAfter && !state.completedObjectives.has(neutral.enabledAfter)) continue;
+      authored('neutral:' + neutral.id, neutral.x, neutral.y, neutral.width, neutral.height + 30,
+        { props: [], actors: [neutral], objectives: [] });
+      markers.push({ x: neutral.x, y: neutral.y - neutral.height, label: neutral.label + ' · INTERLOCUTEUR [E]', color: '#bce6cf' });
+    }
+    for (const objective of scene.objectives) {
+      if (!huntAuthoredObjectiveAvailableV1(objective, state.completedObjectives)) continue;
+      for (const site of objective.sites) {
+        if (completedSites.has(site.id)) continue;
+        authored('site:' + site.id, site.x, site.y + 12, Math.max(70, Math.min(110, site.radius * 1.2)), 92,
+          { props: [], actors: [], objectives: [{ ...objective, sites: [site] }] });
+        markers.push({ x: site.x, y: site.y - 65, label: site.label + (objective.action === 'scan' ? ' · [V]' : objective.action === 'interact' ? ' · [E]' : '') });
+      }
+    }
+  }
+  for (const cover of state.world.covers) actors.push({ ...cover, id: 'cover:' + cover.id, hostile: false, alive: false,
+    paint: ctx => drawNativeHuntCoverV1(ctx, cover, state, mission, assets, encounterRun) });
+  for (const hazard of state.world.hazards) actors.push({ ...hazard, id: 'hazard:' + hazard.id, hostile: false, alive: false,
+    paint: ctx => drawNativeHuntHazardV1(ctx, hazard, state, mission, assets, encounterRun, reducedMotion) });
+  for (const zone of state.world.climbables) actors.push({ ...zone, id: 'climb:' + zone.id, hostile: false, alive: false,
+    paint: ctx => drawWorldClimbable(ctx, zone, assets, mission, mission.palette, encounterRun, state.player.canopySwing) });
+  const escortConfig = state.customLevel?.escort, escort = state.customRuntimeV1?.escort;
+  if (escortConfig && escort) {
+    const holds = escortConfig.holds;
+    if (holds) holds.points.forEach((pointX, index) => {
+      const held = index < escort.holdIndex || escort.phase === 'complete', open = escort.phase === 'holds' && index === escort.holdIndex;
+      const label = `${holds.label} ${index + 1}`;
+      actors.push({ id: 'hold:' + index, x: pointX - holds.radius, y: state.world.floorY - 215,
+        width: holds.radius * 2, height: 235, hostile: false, alive: false,
+        paint: ctx => drawHuntCustomHoldZoneV1(ctx, pointX, holds.radius, state.world.floorY,
+          held ? 1 : open ? huntEscortHoldProgressV1(escort, escortConfig) : null,
+          held ? 'held' : open ? 'open' : 'closed', open && escort.underFire, label, state.elapsed) });
+      if (open) markers.push({ x: pointX, y: state.world.floorY - 215, label });
+    });
+    const convoy = escortConfig.convoy;
+    if (convoy) {
+      actors.push({ id: 'convoy', x: escort.convoyX - 115, y: state.world.floorY - 130, width: 230, height: 145,
+        hostile: false, alive: false, paint: ctx => drawHuntCustomConvoyV1(ctx, escort.convoyX,
+          state.world.floorY, escort, convoy.integrity, convoy.label, reducedMotion ? 0 : state.elapsed) });
+      markers.push({ x: escort.convoyX, y: state.world.floorY - 125, label: convoy.label + ' · ' + Math.ceil(escort.integrity) + '/' + convoy.integrity });
+    }
+  }
+  const purgeSeconds = state.bossMechanics.missionId === 'volcano-bad-blood' && !state.bossMechanics.purgeResolved
+    ? state.bossMechanics.purgeSeconds : null;
+  if (purgeSeconds !== null) for (const node of state.purgeConsoleNodes) {
+    actors.push({ id: 'purge:' + node.id, x: node.x - 26, y: node.y - 55, width: 52, height: 80,
+      hostile: false, alive: false, paint: ctx => drawNativeHuntPurgeConsoleV1(ctx, node, purgeSeconds, assets) });
+    if (!node.recovered) markers.push({ ...node, label: 'PURGE [E] · ' + Math.max(0, Math.ceil(purgeSeconds)) + ' s', color: '#ff594a' });
+  }
+  for (const trap of state.traps) actors.push({ id: 'trap:' + trap.id, x: trap.x - 26, y: trap.y - 30,
+    width: 52, height: 54, hostile: false, alive: false,
+    paint: ctx => drawNativeHuntTrapV1(ctx, trap, state, assets, mission.palette, reducedMotion) });
+  for (const sensor of state.motionSensorsV275) actors.push({ id: 'sensor:' + sensor.id, x: sensor.x - 26, y: sensor.y - 30,
+    width: 52, height: 54, hostile: false, alive: false,
+    paint: ctx => drawNativeHuntSensorV1(ctx, sensor, state, assets, mission.palette, reducedMotion) });
+  if (p.maskOn) for (const mark of Object.values(state.motionRevealsV275)) {
+    if (mark.until <= state.elapsed) continue;
+    actors.push({ id: 'motion:' + mark.x + ':' + mark.y, x: mark.x - 24, y: mark.y - 48, width: 48, height: 78,
+      hostile: false, alive: false, paint: ctx => {
+        ctx.save(); ctx.translate(mark.x, mark.y); ctx.strokeStyle = '#9bffe3';
+        ctx.globalAlpha = Math.min(.85, (mark.until - state.elapsed) * .6); ctx.lineWidth = 1.5;
+        ctx.strokeRect(-18, -24, 36, 48); ctx.font = '10px monospace'; ctx.fillStyle = '#c3ffed';
+        ctx.textAlign = 'center'; ctx.fillText('MOUVEMENT', 0, -30); ctx.restore();
+      } });
+  }
+  const segments: NonNullable<HuntFpsFrameV1['segments']>[number][] = [];
+  if (state.laserMineNetwork?.mines.length) {
+    const network = state.laserMineNetwork, world = laserMineWorldFor(state.world, state.brokenPillarIds, p.height);
+    const visible = new Set<number>();
+    const online = !state.energyWeaponsLocked && state.phase !== 'dead' && state.phase !== 'finished';
+    for (const mine of network.mines) {
+      const native = nativeLaserMineAsset(mine.modelId);
+      if (!native || !assets.hunterProducedArsenal || !(native.kit.parts.every(part => assets.hunterProducedArsenal[part.src]) ||
+        assets.hunterProducedArsenal[native.visual.id])) continue;
+      visible.add(mine.id);
+      actors.push({ id: 'mine:' + mine.id, x: mine.x - 28, y: mine.y - 28, width: 56, height: 56,
+        hostile: false, alive: false, paint: ctx => drawWorldLaserMines(ctx, { ...network, mines: [mine] }, world,
+          p.height, assets.hunterProducedArsenal, online, state.elapsed) });
+    }
+    if (online && network.online) for (const link of laserMineLinks(network, world)) {
+      if (visible.has(link.aMineId) && visible.has(link.bMineId)) segments.push({ from: link.a, to: link.b,
+        color: '#ff7165', width: 1.5 });
+    }
+  }
+  for (const scout of Object.values(p.weaponMechanics?.scoutsV1 ?? {})) {
+    if (!scout) continue;
+    actors.push({ id: 'scout:' + scout.kind, x: scout.x - 70, y: scout.y - 55, width: 140, height: 110,
+      hostile: false, alive: false, paint: ctx => withVisionSignature(ctx,
+        { material: HUNT_SCOUT_PROFILES_V1[scout.kind].technology ? 'technology' : 'fauna' },
+        () => drawHuntScoutV1(ctx, assets.huntSupportV1 ?? {}, { ...scout, observations: [] })) });
+    for (const observation of scout.observations) {
+      if (observation.expiresAt <= scout.elapsedSeconds) continue;
+      actors.push({ id: 'scout-observation:' + scout.kind + ':' + observation.observedAt + ':' + observation.x,
+        x: observation.x - 65, y: observation.y - 36, width: 130, height: 56, hostile: false, alive: false,
+        paint: ctx => {
+          ctx.save(); ctx.beginPath(); ctx.rect(observation.x - 65, observation.y - 36, 130, 56); ctx.clip();
+          drawHuntScoutV1(ctx, assets.huntSupportV1 ?? {}, { ...scout, observations: [observation] }); ctx.restore();
+        } });
+    }
+  }
+  const showTracks = p.maskOn || state.scanPulse > 0;
+  if (showTracks || !reducedMotion) for (const [index, track] of state.tracks.entries()) {
+    actors.push({ id: 'track:' + index, x: track.x - 22, y: track.y - 30, width: 44, height: 46,
+      hostile: false, alive: false, paint: ctx => {
+        if (showTracks) drawObservedTrack(ctx, state, track, mission.palette.accent);
+        if (!reducedMotion && track.ownerId === 'hunter' && track.material === 'mud')
+          drawMudFootstep(ctx, track.x, track.y, track.directionX, state.elapsed - track.createdAtSeconds);
+      } });
+  }
+  if (state.scanPulse > 0) for (const [index, scent] of state.scentNodes.entries()) actors.push({ id: 'scent:' + index,
+    x: scent.x - scent.radius, y: scent.y - scent.radius, width: scent.radius * 2, height: scent.radius * 2,
+    hostile: false, alive: false, paint: ctx => {
+      ctx.save(); ctx.globalAlpha = scent.strength * .18; ctx.strokeStyle = mission.palette.accent; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(scent.x, scent.y, scent.radius, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    } });
+  for (const entry of state.huntRites.stashedSpecimensV112 ?? []) actors.push({ id: 'stash:' + entry.specimenId,
+    x: entry.x - 20, y: entry.y - 40, width: 40, height: 48, hostile: false, alive: false,
+    paint: ctx => drawFieldStashesV112(ctx, { ...state.huntRites, stashedSpecimensV112: [entry] }) });
+  if (!state.customLevel && state.phase === 'target' && !state.boss.scanned && state.preyPreviousV1?.lastSeenR4 &&
+    !state.wristcomp?.journal.some(entry => entry.id === OLD_PREY_EVIDENCE_ID_R4)) {
+    const known = state.preyPreviousV1.lastSeenR4;
+    markers.push({ x: known.worldX + state.boss.width / 2, y: state.world.floorY - 40, label: 'DERNIER CONTACT' });
+  }
+  if (state.dropShip) {
+    const visual = dropShipVisual(state.dropShip, state.world.extraction.x);
+    if (visual.visible) {
+      const ship = { x: visual.x - 170, y: visual.y - 110, width: 340, height: 220 };
+      actors.push({ ...ship, id: 'extraction-ship', hostile: false, alive: false, paint: ctx => {
+        ctx.save(); ctx.beginPath(); ctx.rect(ship.x, ship.y, ship.width, ship.height); ctx.clip();
+        drawDropShipExtraction(ctx, state, mission, mission.palette, assets); ctx.restore();
+      } });
+      if (visual.beamStrength > 0) {
+        const beam = { x: state.world.extraction.x - 96, y: visual.y + 28, width: 192,
+          height: Math.max(1, state.world.floorY - visual.y - 14) };
+        actors.push({ ...beam, id: 'extraction-beam', hostile: false, alive: false, paint: ctx => {
+          ctx.save(); ctx.beginPath(); ctx.rect(beam.x, beam.y, beam.width, beam.height); ctx.clip();
+          drawDropShipExtraction(ctx, state, mission, mission.palette, assets); ctx.restore();
+        } });
+      }
+    }
+  }
+  if (!state.customLevel && mission.id === 'volcano-bad-blood' && CINDER_FALLEN_HUNTER_MARKER_V19) {
+    const memorial = environmentPropImage(assets, CINDER_FALLEN_HUNTER_MARKER_V19);
+    if (memorial) for (const node of state.scanNodes) {
+      let floor: number = state.world.floorY;
+      for (const platform of state.world.platforms) if (platform.x + 53 <= node.x &&
+        platform.x + platform.width - 53 >= node.x && platform.y >= node.y && platform.y < floor) floor = platform.y;
+      const facade = { ...state, scanNodes: [node] };
+      actors.push({ id: 'fallen-mark:' + node.id, x: node.x - 60, y: floor - 120, width: 120, height: 125,
+        hostile: false, alive: false, paint: ctx => drawCinderFallenMarks(ctx, facade, memorial, node.x - VIEW_WIDTH / 2) });
+    }
+  }
+  const weapon = equippedWeapon(loadout, p.activeWeaponSlot), modelId = selectedProducedArsenal(appearance, weapon.id)?.id;
+  const aim = p.aiming && presentation.pointer
+    ? { x: presentation.pointer.x / VIEW_WIDTH * camera.width, y: presentation.pointer.y / VIEW_HEIGHT * camera.height }
+    : { x: camera.width / 2, y: camera.horizon };
+  const swing = currentHuntMeleeAttack(p.melee);
+  const swingDuration = swing ? swing.startupSeconds + swing.activeSeconds + swing.recoverySeconds : 0;
+  const elapsedSwing = !swing ? 0 : p.melee.phase === 'startup' ? swing.startupSeconds - p.melee.phaseRemainingSeconds
+    : p.melee.phase === 'active' ? swing.startupSeconds + swing.activeSeconds - p.melee.phaseRemainingSeconds
+      : swingDuration - p.melee.phaseRemainingSeconds;
+  const meleeWeapon = swing ? Object.values(WEAPON_BY_ID).find(entry => entry.id === p.melee.profile?.weaponId) : undefined;
+  const handsWeapon = meleeWeapon ?? weapon;
+  const handsModelId = meleeWeapon ? p.melee.profile?.modelId ?? selectedProducedArsenal(appearance, handsWeapon.id)?.id : modelId;
+  const equippedCharge = weaponModelChargeRatio(weapon.id,
+    weapon.id === "plasma-caster" && state.energyWeaponsLocked ? 0 : p.weaponChargeSeconds, modelId);
+  const hands = { appearance, weaponId: handsWeapon.id, modelId: handsModelId, seconds: state.elapsed,
+    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : p.attackFlash > 0 ? .4 : 0,
+    charge: meleeWeapon ? 0 : equippedCharge,
+    bladeExtension: p.bladeExtension, cloaked: p.cloaked,
+    held: !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) &&
+      p.weaponAmmo[p.activeWeaponSlot] === 0) };
+  const profile = resolveWeaponModelGameplay(weapon.id, modelId);
+  const mechanism = p.weaponMechanics?.models[profile.modelId];
+  return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
+    backdrop: assets.customBackdropV1 ?? assets.background, platforms: state.world.platforms, actors, segments, hands,
+    projectiles: state.projectiles.filter(projectile => projectile.life > 0).map(projectile => ({ x: projectile.x, y: projectile.y,
+      radius: projectile.radius, color: projectile.color, hostile: projectile.hostile })),
+    markers: [...markers, { x: state.world.extraction.x, y: state.world.floorY - 38, label: state.phase === 'extraction' ? 'EXTRACTION' : 'ISSUE' },
+      ...state.scanNodes.filter(node => !node.scanned).map(node => ({ ...node, label: 'RELEVÉ' })),
+      ...state.recoveryNodes.filter(node => !node.recovered).map(node => ({ ...node, label: 'RÉCUPÉRATION' })),
+      ...state.regularTrophyDrops.filter(drop => !drop.collected).map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))],
+    aim, mode: presentation.mode, maskOn: p.maskOn && !!appearance.biomaskId,
+    vision: effectiveVisionMode(getSessionVisionMode(state), p.maskOn), health: p.health, maxHealth: p.maxHealth,
+    energy: p.energy, maxEnergy: p.maxEnergy, ammo: p.weaponAmmo[p.activeWeaponSlot] < 0 ? null : p.weaponAmmo[p.activeWeaponSlot], weapon: weapon.name,
+    objective: currentObjective(state, mission).title,
+    alerts: mission.id === "volcano-bad-blood" ? [
+      ...(state.energyWeaponsLocked ? ["ARMES ÉNERGÉTIQUES VERROUILLÉES"] : []),
+      ...(purgeSeconds !== null ? ["PURGE · " + Math.max(0, Math.ceil(purgeSeconds)) + " s · " +
+        state.purgeConsoleNodes.filter(node => node.recovered).length + "/3 CONSOLES COUPÉES"]
+        : state.boss.active && state.boss.alive ? [activeBossPhase(mission, state.boss)?.label ?? ""] : []),
+    ].filter(Boolean) : undefined,
+    hud: { width: camera.width, height: camera.height, maskId: appearance.biomaskId,
+      worn: p.maskOn && !!appearance.biomaskId, vision: effectiveVisionMode(getSessionVisionMode(state), p.maskOn),
+      zoom: 1, fixed: presentation.mode === "fixed", reticle: aim, health: p.health, maxHealth: p.maxHealth,
+      energy: p.energy, maxEnergy: p.maxEnergy, stamina: p.stamina, maxStamina: p.maxStamina,
+      weaponName: weapon.name, ammo: p.weaponAmmo[p.activeWeaponSlot] < 0 ? null : p.weaponAmmo[p.activeWeaponSlot],
+      charge: equippedCharge, heat: clamp((mechanism?.heat ?? 0) / 100, 0, 1), cloaked: p.cloaked },
+    ritual: state.trophyRitual && state.trophyRitual.status !== "complete" ? {
+      label: state.trophyRitual.phase === 'ready' ? 'RITE · OBSERVEZ LE GESTE' : 'RITE · CONFIRMEZ AU BON INSTANT',
+      meter: trophyRitualMeterV112(state.trophyRitual, state.huntAccessibility?.ritualTiming), errors: state.trophyRitual.mistakes,
+    } : undefined,
+    drawHands: ctx => drawFpsHandsV1(ctx, hands, path => assets.fpsHandsV1?.[path] ?? null) };
+}
+
 function renderGame(
   context: CanvasRenderingContext2D,
   state: GameState,
@@ -8196,7 +8934,13 @@ function renderGame(
   reducedMotion = false,
   heavyWearV146?: CustomizationV146["heavyWear"],
   boardingDecksV16: readonly ShipBoardingDeckV1[] = [],
+  firstPersonV1?: NativeHuntFpsPresentationV1,
 ): void {
+  if (firstPersonV1 && firstPersonV1.mode !== "classic") {
+    const spectral = createVisionCanvasContext(context, effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn));
+    drawHuntFirstPersonV1(spectral, nativeHuntFpsFrameV1(spectral, state, mission, loadout, appearance, assets, firstPersonV1, reducedMotion, encounterRun));
+    return;
+  }
   context = createVisionCanvasContext(context, effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn));
   context.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
   context.clearRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
@@ -8616,179 +9360,9 @@ function renderGame(
   if (!state.customLevel && isExpansionExplorationMission(mission.id)) {
     drawExpansionRegionDevices(context, mission.id, state.exploration, assets.expansionDeviceTextures, state.player);
   }
-  for (const cover of state.world.covers) {
-    const broken = state.brokenPillarIds.has(cover.id);
-    const assignment = environmentGameplayPropForGeometryId(
-      mission.id,
-      cover.id,
-      encounterRun,
-    );
-    const image = assignment
-      ? environmentPropImage(assets, assignment.asset)
-      : null;
-    if (image && assignment) {
-      drawEnvironmentGameplayProp(
-        context,
-        image,
-        assignment.asset.role,
-        broken
-          ? {
-              ...cover,
-              y: cover.y + cover.height * 0.62,
-              height: cover.height * 0.38,
-            }
-          : cover,
-        broken ? 0.28 : 0.9,
-      );
-    } else if (state.customLevel && mission.id === ICE_MISSION_ID && isArmorBreakPillarV1(cover, true)) {
-      // Hosted region trail: breakable arena pillar in the level's own material (« Force contre instinct »).
-      drawHuntCustomPillarV1(context, cover,
-        state.customLevel.materials?.cover ?? state.customLevel.materials?.ledge ?? "carved-stone", broken, state.elapsed);
-    } else if (state.customLevel?.materials) {
-      drawHuntCustomCoverV1(context, cover, state.customLevel.materials.cover ?? state.customLevel.materials.ledge,
-        Boolean(cover.solid), broken, state.elapsed);
-    } else if (state.customLevel && cover.solid) {
-      // Hosted solid cover: stacked masonry with a dark outline and a lit cap; it blocks and can be climbed onto.
-      const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
-      const coverHeight = cover.y + cover.height - coverTop;
-      context.save();
-      context.fillStyle = "#00000055";
-      context.fillRect(cover.x - 6, cover.y + cover.height - 4, cover.width + 12, 6);
-      context.fillStyle = palette.platform;
-      context.fillRect(cover.x, coverTop, cover.width, coverHeight);
-      context.fillStyle = palette.ground;
-      context.globalAlpha = 0.55;
-      context.fillRect(cover.x, coverTop + coverHeight * 0.5, cover.width, coverHeight * 0.5);
-      context.globalAlpha = 1;
-      context.fillStyle = palette.sky;
-      const course = Math.max(14, Math.round(coverHeight / 3));
-      for (let row = 0, y = coverTop + course; y < cover.y + cover.height - 4; row += 1, y += course) {
-        context.fillRect(cover.x, y - 1, cover.width, 2);
-        for (let x = cover.x + (row % 2 === 0 ? cover.width / 2 : cover.width / 4); x < cover.x + cover.width - 4; x += cover.width / 2) {
-          context.fillRect(x - 1, y, 2, Math.min(course, cover.y + cover.height - y));
-        }
-      }
-      context.fillRect(cover.x + cover.width / 3, coverTop, 2, Math.min(course, coverHeight));
-      context.strokeStyle = "#05080b";
-      context.lineWidth = 3;
-      context.strokeRect(cover.x + 1.5, coverTop + 1.5, cover.width - 3, coverHeight - 3);
-      if (!broken) {
-        context.fillStyle = palette.accent;
-        context.fillRect(cover.x - 3, coverTop - 2, cover.width + 6, 5);
-      }
-      context.restore();
-    } else if (state.customLevel) {
-      // Hosted soft cover (passable): a low drift you crouch behind, dashed edge to read as non-solid.
-      const coverTop = broken ? cover.y + cover.height * 0.62 : cover.y;
-      const coverHeight = cover.y + cover.height - coverTop;
-      context.save();
-      context.fillStyle = palette.platform;
-      context.globalAlpha = 0.82;
-      context.beginPath();
-      context.moveTo(cover.x - 10, cover.y + cover.height);
-      context.quadraticCurveTo(cover.x + cover.width * 0.15, coverTop - 6, cover.x + cover.width * 0.55, coverTop + 4);
-      context.quadraticCurveTo(cover.x + cover.width * 0.95, coverTop + coverHeight * 0.2, cover.x + cover.width + 10, cover.y + cover.height);
-      context.closePath();
-      context.fill();
-      context.globalAlpha = 1;
-      context.strokeStyle = palette.accent;
-      context.lineWidth = 2;
-      context.setLineDash([8, 6]);
-      context.stroke();
-      context.restore();
-    } else {
-      context.save();
-      context.globalAlpha = broken ? 0.28 : 0.78;
-      roundedPanel(
-        context,
-        cover.x,
-        broken ? cover.y + cover.height * 0.62 : cover.y,
-        cover.width,
-        broken ? cover.height * 0.38 : cover.height,
-        5,
-        `${palette.platform}dd`,
-        `${palette.accent}77`,
-      );
-      context.restore();
-    }
-  }
+  for (const cover of state.world.covers) drawNativeHuntCoverV1(context, cover, state, mission, assets, encounterRun);
 
-  for (const hazard of state.world.hazards) {
-    const assignment = environmentGameplayPropForGeometryId(
-      mission.id,
-      hazard.id,
-      encounterRun,
-    );
-    const image = assignment
-      ? environmentPropImage(assets, assignment.asset)
-      : null;
-    if (image && assignment) {
-      drawEnvironmentGameplayProp(
-        context,
-        image,
-        assignment.asset.role,
-        hazard,
-        0.88,
-      );
-    }
-    if (
-      hazard.x >= cameraX + VIEW_WIDTH || hazard.x + hazard.width <= cameraX ||
-      hazard.y >= cameraY + VIEW_HEIGHT || hazard.y + hazard.height <= cameraY
-    ) continue;
-    const hazardPhase = hazardPhaseAt(hazard, state.elapsed);
-    if (state.customLevel?.materials) {
-      drawHuntCustomHazardBedV1(context, hazard, state.customLevel.materials.hazard ?? state.customLevel.materials.ledge,
-        state.world.floorY, state.elapsed, hazardPhase);
-    }
-    if (hazardPhase === "inactive") continue;
-    const hazardSignature: VisionSignature = /lava|heat-burst|steam-vent|abyssal-vent/.test(hazard.kind)
-      ? { material: "fire", heat: hazard.kind === "lava" ? 1 : .86 }
-      : /electrical|laser|nanite/.test(hazard.kind) ? { material: "technology", electrical: 1 }
-      : /water|flood|wave|tidal|ice|whiteout/.test(hazard.kind) ? { material: "water" }
-      : /flora|spore|mycelial|bloom/.test(hazard.kind) ? { material: "vegetation" } : { material: "terrain" };
-    withVisionSignature(context, hazardSignature, () => drawWorldHazard(
-      context,
-      hazard,
-      hazardPhase,
-      state.elapsed,
-      reducedMotion,
-      hazard.kind === "whiteout" || hazard.kind === "ash-squall" || hazard.kind === "glass-storm"
-        ? sampleWind(state.world.wind, state.elapsed, hazard.x).x
-        : 0,
-    ));
-    if (state.customLevel && hazard.kind === "thin-ice") {
-      // Hosted thin ice: a pale slab over dark water with bold fractures and a hazard edge.
-      const slabTop = state.world.floorY - 12;
-      context.save();
-      context.fillStyle = "#06121c";
-      context.fillRect(hazard.x, slabTop + 6, hazard.width, 14);
-      context.globalAlpha = 0.78;
-      context.fillStyle = "#cdeefa";
-      context.fillRect(hazard.x, slabTop, hazard.width, 8);
-      context.globalAlpha = 1;
-      context.strokeStyle = "#0a2233";
-      context.lineWidth = 2.5;
-      context.beginPath();
-      for (let crack = hazard.x + 18; crack < hazard.x + hazard.width - 10; crack += 46) {
-        context.moveTo(crack, slabTop);
-        context.lineTo(crack + 9, slabTop + 9);
-        context.lineTo(crack + 4, slabTop + 20);
-        context.moveTo(crack + 9, slabTop + 9);
-        context.lineTo(crack + 24, slabTop + 6);
-      }
-      context.stroke();
-      context.strokeStyle = palette.danger;
-      context.lineWidth = 2;
-      context.setLineDash([6, 6]);
-      context.strokeRect(hazard.x + 1, slabTop - 3, hazard.width - 2, 24);
-      context.setLineDash([]);
-      context.font = "700 12px system-ui, sans-serif";
-      context.textAlign = "center";
-      context.fillStyle = "#e8f7ff";
-      context.fillText("GLACE MINCE", hazard.x + hazard.width / 2, slabTop - 10);
-      context.restore();
-    }
-  }
+  for (const hazard of state.world.hazards) drawNativeHuntHazardV1(context, hazard, state, mission, assets, encounterRun, reducedMotion, cameraX, cameraY);
 
   for (const effect of state.arsenal.activeEffects) {
     if (effect.kind !== "reveal") continue;
@@ -8811,40 +9385,8 @@ function renderGame(
     context.setLineDash([]);
     context.restore();
   }
-  for (const trap of state.traps) {
-    context.save();context.translate(trap.x,trap.y);
-    const device = trap.mimicryV275, flying=device?.phase === "flying";
-    if(flying&&!reducedMotion)context.rotate(device.flightElapsedSeconds*11*trap.facing);
-    withVisionSignature(context,{material:"technology",heat:.12,electrical:trap.armed ? .7 : .15,predtech:1},()=>{
-      if(!drawDeviceSpriteV275(context,assets.hunterGear[trap.kind],trap.kind === "snare"?38:30)){
-        context.fillStyle="#263e3a";context.strokeStyle=palette.accent;context.lineWidth=2;
-        context.beginPath();context.ellipse(0,0,12,6,0,0,Math.PI*2);context.fill();context.stroke();
-      }
-    });
-    if(!flying){
-      context.fillStyle=device?.phase === "arming"?"#ffd27f":trap.armed?"#91f8c4":"#435e55";
-      context.fillRect(-2,-8,4,3);
-      if((device?.playbackRemainingSeconds??0)>0){
-        context.strokeStyle="#a0f1cf";context.lineWidth=1.5;context.globalAlpha=.6;
-        const radius=reducedMotion?22:14+(state.elapsed*22)%20;
-        context.beginPath();context.arc(0,-7,radius,Math.PI*1.1,Math.PI*1.9);context.stroke();
-      }
-    }
-    context.restore();
-  }
-  for(const sensor of state.motionSensorsV275){
-    context.save();context.translate(sensor.x,sensor.y);
-    if(sensor.phase === "flying"&&!reducedMotion)context.rotate(sensor.flightElapsedSeconds*9);
-    withVisionSignature(context,{material:"technology",heat:.1,electrical:sensor.phase === "active" ? .8 : .2,predtech:1},()=>{
-      if(!drawDeviceSpriteV275(context,assets.hunterGear["motion-sensor"],32)){
-        context.fillStyle="#25493e";context.fillRect(-10,-12,20,14);
-      }
-    });
-    if(sensor.phase === "active"&&sensor.pulseInSeconds>.75){
-      context.strokeStyle="#95e9db";context.globalAlpha=.45;context.beginPath();context.arc(0,-7,22,0,Math.PI*2);context.stroke();
-    }
-    context.restore();
-  }
+  for (const trap of state.traps) drawNativeHuntTrapV1(context, trap, state, assets, palette, reducedMotion);
+  for (const sensor of state.motionSensorsV275) drawNativeHuntSensorV1(context, sensor, state, assets, palette, reducedMotion);
   if(state.player.maskOn)for(const mark of Object.values(state.motionRevealsV275)){
     if(mark.until<=state.elapsed)continue;
     context.save();context.translate(mark.x,mark.y);context.strokeStyle="#9bffe3";
@@ -8962,42 +9504,7 @@ function renderGame(
     : null;
   if (purgeSeconds !== null) {
     for (const consoleNode of state.purgeConsoleNodes) {
-      context.save();
-      context.translate(consoleNode.x, consoleNode.y);
-      context.globalAlpha = consoleNode.recovered ? 0.3 : 1;
-      roundedPanel(
-        context,
-        -20,
-        -30,
-        40,
-        48,
-        5,
-        consoleNode.recovered ? "#314239" : "#4d1614",
-        consoleNode.recovered ? "#79c99b" : "#ff594a",
-      );
-      context.fillStyle = consoleNode.recovered ? "#79c99b" : "#ff594a";
-      context.fillRect(-12, -22, 24, 6);
-      if (!consoleNode.recovered) {
-        const seconds = String(Math.max(0, Math.ceil(purgeSeconds))).padStart(2, "0");
-        if (assets.purgeGlyphAtlas) {
-          for (let index = 0; index < seconds.length; index++) {
-            context.drawImage(assets.purgeGlyphAtlas, Number(seconds[index]) * 52, 0, 52, 88,
-              index * 11 - seconds.length * 5.5, -13, 11, 20);
-          }
-        } else {
-          context.font = "700 13px monospace";
-          context.textAlign = "center";
-          context.fillText(seconds, 0, 2);
-        }
-      }
-      context.font = "700 11px system-ui, sans-serif";
-      context.textAlign = "center";
-      context.fillText(
-        consoleNode.recovered ? "COUPÉE" : "[E] PURGE",
-        0,
-        -38,
-      );
-      context.restore();
+      drawNativeHuntPurgeConsoleV1(context, consoleNode, purgeSeconds, assets);
     }
   }
 
@@ -9281,183 +9788,7 @@ function renderGame(
     ...(state.boss.active && (state.boss.alive || state.badBloodNativeV3 || state.boss.authoredActorIdV1 && state.boss.deathAnimation > 0) ? [state.boss] : []),
     ...(state.reserveCaptureV2?.secure ? state.enemies.filter(enemy => !enemy.active && enemy.id === state.reserveCaptureV2!.config.actorId) : []),
   ];
-  for (const enemy of visibleEnemies) {
-    const authoredActor = authoredActorForV1(state, enemy);
-    const v8Enemy = ecologyV8EnemyForId(enemy.archetype);
-    const v7Enemy = enemyV7ForId(enemy.archetype);
-    const sheetImage = v8Enemy
-      ? (assets.enemyV8[v8Enemy.id] ?? null)
-      : v7Enemy
-        ? (assets.enemyV7[v7Enemy.id] ?? null)
-        : null;
-    const image = sheetImage ?? enemySprite(enemy, mission, assets);
-    const telegraphAlpha =
-      enemy.telegraph > 0 ? 0.72 + Math.sin(state.elapsed * 22) * 0.2 : 1;
-    const alpha =
-      telegraphAlpha *
-      (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
-    const signature = enemyVisionSignature(enemy, state.elapsed);
-    if (enemy.boss) signature.mud = 1 - state.bossThermalVisibility;
-    let renderedAsAdultHydraV276 = false;
-    withVisionSignature(context, signature, () => {
-    const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
-      ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
-    const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
-    if (state.badBloodNativeV3 && enemy.boss) {
-      drawNativePredationTargetV3(context, state, assets.nativePredationV3, alpha, reducedMotion);
-    } else if (authoredActor) {
-      const sprite = authoredActorSpriteV1(authoredActor, enemy, state.elapsed);
-      drawHuntAuthoredSpriteV1(context, sprite, assets.authoredSpritesV1?.[sprite.src], enemy.x + enemy.width / 2,
-        enemy.y + enemy.height, enemy.height, enemy.facing, alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1)));
-    } else if (captureProfile && !['hunt-ecology-v8', 'hunt-legacy-v7', 'hunt-base'].includes(captureProfile.source) && assets.reserveCaptureArtV2) {
-      drawReserveCaptureProfileV2(context, assets.reserveCaptureArtV2, captureProfile, enemy, state.elapsed, alpha);
-    } else if (skullStudy && drawTrophyWallCreatureV6(context, skullStudy,
-      enemy.x, enemy.y, enemy.width, enemy.height,
-      enemy.facing < 0 ? -1 : 1, state.elapsed,
-      !enemy.alive ? "dead" : enemy.telegraph > 0 ? "attack" :
-      enemy.hitFlash > 0 ? "injured" : enemyAnimationFrame(enemy, state.elapsed) % 3 === 0 ? "idle" : "stride",
-      alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / 0.85, 0, 1)))) {
-      // Study creatures use original modular anatomy rather than a false
-      // photographically faithful film-prop body.
-    } else if (enemy.boss && mission.id === "swamp-hydra" && assets.adultHydra) {
-      renderedAsAdultHydraV276 = true;
-      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
-      const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
-      drawAdultHydra(context, assets.adultHydra, enemy, state.elapsed, cue,
-        Math.max(0.18, state.bossThermalVisibility), reducedMotion);
-    } else if (image && v8Enemy?.singleSpriteV1) {
-      const aliveAlpha = alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1));
-      const breath = reducedMotion || !enemy.alive ? 0 : Math.sin(state.elapsed * (enemy.telegraph > 0 ? 14 : 5)) * 1.5;
-      drawSprite(context, image, enemy.x, enemy.y - breath, enemy.width, enemy.height + breath,
-        (enemy.facing * v8Enemy.singleSpriteV1.facing) as -1 | 1, aliveAlpha);
-    } else if (image && sheetImage) {
-      drawEnemySheetFrame(
-        context,
-        image,
-        enemyAnimationFrame(enemy, state.elapsed),
-        enemy.x,
-        enemy.y,
-        enemy.width,
-        enemy.height,
-        enemy.facing,
-        alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / 0.85, 0, 1)),
-      );
-    } else if (image) {
-      drawSprite(
-        context,
-        image,
-        enemy.x,
-        enemy.y,
-        enemy.width,
-        enemy.height,
-        enemy.facing,
-        alpha,
-      );
-    } else {
-      drawFallbackCharacter(
-        context,
-        enemy.x,
-        enemy.y,
-        enemy.width,
-        enemy.height,
-        enemy.boss ? mission.boss.color : palette.danger,
-        enemy.facing,
-      );
-    }
-    });
-    if (state.reserveCaptureV2?.secure && enemy.id === state.reserveCaptureV2.config.actorId) {
-      const captureProfile = reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId)!;
-      context.save(); context.strokeStyle = '#b7d7b4'; context.lineWidth = 2;
-      if (captureProfile.sourcePhysical.waterOnly) {
-        context.fillStyle = 'rgba(42,160,197,0.28)';
-        context.fillRect(enemy.x - 4, enemy.y - 5, enemy.width + 8, enemy.height + 10);
-      }
-      context.strokeRect(enemy.x - 4, enemy.y - 5, enemy.width + 8, enemy.height + 10);
-      for (let column = 0; column <= 4; column++) {
-        const x = enemy.x + enemy.width * column / 4;
-        context.beginPath(); context.moveTo(x, enemy.y); context.lineTo(enemy.x + enemy.width - (x - enemy.x), enemy.y + enemy.height); context.stroke();
-      }
-      context.beginPath(); context.moveTo(state.player.x + state.player.width / 2, state.player.y + state.player.height * .6);
-      context.lineTo(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2); context.stroke();
-      context.font = '12px monospace'; context.textAlign = 'center'; context.fillStyle = '#e0ecd0';
-      context.fillText(captureProfile.sourcePhysical.waterOnly ? 'CAPSULE AQUATIQUE · 1/1' : captureProfile.bodyKind === 'synthetic' || captureProfile.bodyKind === 'flora' ? 'CONFINEMENT INTACT · 1/1' : 'PRISE VIVANTE · 1/1',
-        enemy.x + enemy.width / 2, enemy.y - 14); context.restore();
-    }
-    if (enemy.boss && enemy.alive) {
-      const centerX = enemy.x + enemy.width / 2;
-      const centerY = enemy.y + enemy.height / 2;
-      const size = Math.max(95, enemy.height * 1.4);
-      if (enemy.telegraph > 0) {
-        const attack = mission.boss.attacks.find(entry => entry.id === enemy.pendingAttackId);
-        const medicalWarningV1 = state.playerTraumaEnabledV1 && !state.customLevel &&
-          mission.id === PLAYER_ANATOMICAL_ATTACK_V1.missionId && attack?.id === PLAYER_ANATOMICAL_ATTACK_V1.attackId;
-        const duration = Math.max(medicalWarningV1 ? PLAYER_ANATOMICAL_ATTACK_V1.telegraphSeconds : 0.12,
-          (attack?.telegraphMs ?? 750) / 1000);
-        drawHuntEffectV209(context, assets.huntEffectsV209["annonce-attaque"],
-          reducedMotion ? 0.65 : 1 - enemy.telegraph / duration, centerX, centerY, size, 0.6 * alpha);
-      }
-      if (!reducedMotion && state.lastBossHitAtV209 !== undefined) {
-        const age = state.elapsed - state.lastBossHitAtV209;
-        if (age >= 0 && age < 0.32) {
-          drawHuntEffectV209(context, assets.huntEffectsV209.impact, age / 0.32,
-            centerX, centerY, size * 0.8, 0.78 * alpha);
-        }
-      }
-    }
-
-    if (enemy.weaponBurnV275) {
-      const targetPart = enemy.weaponBurnV275.targetPart;
-      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
-      const attachment = targetPart && renderedAsAdultHydraV276
-        ? adultHydraBurnAttachmentV276(enemy, targetPart, state.elapsed,
-            adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt), reducedMotion) : null;
-      drawHuntWeaponBurnV276(context, enemy, { reducedMotion, alpha, attachment });
-    }
-    if (enemy.alive && (enemy.nettedUntilV275 ?? 0) > state.elapsed) drawHuntNetMeshV275(context,
-      { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }, enemy.width * 1.08, enemy.height * 0.95);
-    const decoy = enemy.boss ? state.bossMechanics.audioDecoy : undefined;
-    if (enemy.alive && decoy?.target && decoy.untilSeconds > state.elapsed) {
-      context.save();
-      context.fillStyle = palette.accent;
-      context.font = "bold 12px monospace";
-      context.textAlign = "center";
-      context.fillText(
-        `LEURRE · ${Math.ceil(decoy.untilSeconds - state.elapsed)} s`,
-        enemy.x + enemy.width / 2,
-        enemy.y - 15,
-      );
-      context.restore();
-    }
-    const discoverySignal=corpseDiscoveryReactionV112(state.ecosystem,enemy.id,state.elapsed);
-    if(enemy.alive&&discoverySignal)drawDiscoverySignalV112(context,discoverySignal,
-      enemy.x+enemy.width/2,enemy.y-23);
-    if (enemy.alive && (enemy.hitFlash > 0 || enemy.scanned)) {
-      context.strokeStyle =
-        enemy.hitFlash > 0 ? "#ffffff" : `${palette.accent}cc`;
-      context.lineWidth = enemy.boss ? 4 : 2;
-      context.strokeRect(
-        enemy.x - 4,
-        enemy.y - 4,
-        enemy.width + 8,
-        enemy.height + 8,
-      );
-    }
-    if (
-      enemy.alive &&
-      !enemy.boss &&
-      (enemy.scanned || enemy.health < enemy.maxHealth)
-    ) {
-      context.fillStyle = "#090d0ccc";
-      context.fillRect(enemy.x, enemy.y - 12, enemy.width, 5);
-      context.fillStyle = palette.danger;
-      context.fillRect(
-        enemy.x,
-        enemy.y - 12,
-        enemy.width * clamp(enemy.health / enemy.maxHealth, 0, 1),
-        5,
-      );
-    }
-  }
+  for (const enemy of visibleEnemies) drawNativeHuntEnemyV1(context, enemy, state, mission, assets, reducedMotion);
 
   // Secondary claims remain physical objects in the world until their short
   // field rite succeeds. V18 uses compact transparent exports so this does not
@@ -13030,8 +13361,8 @@ function updateAimState(
   const usingGamepadAim = input.gamepadHeld.has("aim") ||
     (input.accessibility?.aimInput === "toggle" && input.gamepadAimToggleV112 === true);
   const pointer = player.aiming && !usingGamepadAim ? input.pointerScreen : null;
-  let aimPoint: Vec2 | null = null;
-  if (pointer) {
+  let aimPoint: Vec2 | null = player.aiming && input.firstPersonAimV1 ? { ...input.firstPersonAimV1 } : null;
+  if (pointer && !aimPoint) {
     const minimumAimY = !state.customLevel && state.world.missionId === PILOT_MISSION_ID
       ? OSERIS_VERTICAL_BOUNDS.minY
       : state.customLevel ? (state.world.minY ?? 0) + 18 : 18;
@@ -13412,6 +13743,7 @@ function updatePlayer(
   finish: (result: MissionResult) => void,
 ): void {
   const player = state.player;
+  if (input.firstPersonTurnV1 && !input.firstPersonFixedV1) { player.facing = player.facing === 1 ? -1 : 1; input.firstPersonTurnV1 = false; input.firstPersonAimV1 = undefined; }
   updatePlayerWeaponMechanics(state, loadout, appearance, delta);
   const armor = effectiveArmorStats(
     loadout.armorId,
@@ -17489,6 +17821,7 @@ function stepHuntSimulation(
   if (state.supportExitPromptV2) state.paused = true;
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
+  if (input.firstPersonFixedV1) for (const action of HUNT_FIXED_POST_ACTIONS_V1) input.pressed.delete(action as Action);
   if (wasPaused || interruption || input.pressed.has("pause")) {
     clearHuntScoutTargetV4(state);
     input.gamepadHoundOrderV147 = null;
@@ -18262,6 +18595,11 @@ export default function HuntCanvas({
     gamepadDialogActions: [],
     pointerScreen: null,
   });
+  const [firstPersonModeV1, setFirstPersonModeV1] = useState<HuntFirstPersonModeV1>("classic");
+  const [firstPersonNoticeV1, setFirstPersonNoticeV1] = useState("");
+  const firstPersonUnavailableV1 = nativeHuntFpsUnavailableV1(mission, frozenCustomLevel, isShipBoardingHost, !!frozenNativePredationV3);
+  const firstPersonPresentationRefV1 = useRef<NativeHuntFpsPresentationV1>({ mode: "classic", pointer: null });
+  const firstPersonChoiceRefV1 = useRef<(mode: HuntFirstPersonModeV1) => void>(() => undefined);
   const [ui, setUi] = useState<UiSnapshot>(EMPTY_UI);
   const [assetsReady, setAssetsReady] = useState(false);
   const [authoredAssetErrorsV1, setAuthoredAssetErrorsV1] = useState<readonly string[]>([]);
@@ -18631,6 +18969,30 @@ export default function HuntCanvas({
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets = createEmptyHunterAssetBank();
     const input = inputRef.current;
+    firstPersonPresentationRefV1.current = { mode: "classic", pointer: null };
+    setFirstPersonModeV1("classic");
+    let fixedPostAnchorV1: (Vec2 & { facing: -1 | 1 }) | null = null;
+    const postTransitionV1 = () => game.phase === "dead" || game.phase === "finished" || game.phase === "extraction" ||
+      !!game.player.canopySwing || !!game.dropShip ||
+      !!game.mountV1 && game.mountV1.state.phase !== "on-foot" || !!game.boardingReturnV13;
+    firstPersonChoiceRefV1.current = mode => {
+      if (!game.paused) return;
+      const unavailable = nativeHuntFpsUnavailableV1(mission, game.customLevel, !!game.nativeBoardingV13, !!game.badBloodNativeV3);
+      if (mode !== "classic" && (unavailable || game.scoutTargetV4?.selecting)) {
+        setFirstPersonNoticeV1(unavailable ?? "Le repérage tactique se lit dans la vue classique. Fermez-le avant de choisir la vue subjective."); return;
+      }
+      if (mode === "fixed" && !canUseHuntFixedPostV1(game.player, postTransitionV1())) {
+        setFirstPersonNoticeV1("Le poste demande un appui immobile, hors corde, monture et transition. Immobilisez-vous puis ouvrez de nouveau la pause."); return;
+      }
+      setFirstPersonNoticeV1("");
+      firstPersonPresentationRefV1.current = { mode, pointer: null };
+      fixedPostAnchorV1 = mode === "fixed" ? { x: game.player.x, y: game.player.y, facing: game.player.facing } : null;
+      input.firstPersonFixedV1 = mode === "fixed"; input.firstPersonAimV1 = undefined; input.firstPersonTurnV1 = false;
+      input.keyboardHeld.clear(); input.gamepadHeld.clear(); input.touchHeld.clear(); input.pressed.clear(); input.pointerScreen = null;
+      setFirstPersonModeV1(mode);
+      // Resize is observed by the same native canvas after React applies the new class.
+    };
+    input.firstPersonFixedV1 = false; input.firstPersonAimV1 = undefined; input.firstPersonTurnV1 = false;
     input.accessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     input.holdTogglesV112=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
     input.ritualAssistEventV112=null;
@@ -18655,8 +19017,10 @@ export default function HuntCanvas({
 
     const resize = () => {
       deviceScale = clamp(window.devicePixelRatio || 1, 1, 2);
-      const width = Math.round(VIEW_WIDTH * deviceScale);
-      const height = Math.round(VIEW_HEIGHT * deviceScale);
+      const subjective = firstPersonPresentationRefV1.current.mode !== "classic";
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.round((subjective ? Math.max(240, rect.width) : VIEW_WIDTH) * deviceScale);
+      const height = Math.round((subjective ? Math.max(240, rect.height) : VIEW_HEIGHT) * deviceScale);
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
     };
@@ -18683,6 +19047,24 @@ export default function HuntCanvas({
         if (alive) assign(image);
       }));
     };
+    assets.fpsHandsV1 = {};
+    // Every native ranged/support weapon can invoke the real wristblade backup.
+    const firstPersonHandWeaponsV1 = new Set<WeaponId>([...loadout.weaponIds, "wristblades"]);
+    for (const weaponId of firstPersonHandWeaponsV1) for (const path of fpsHandsAssetPathsV1({ appearance, weaponId,
+      modelId: selectedProducedArsenal(appearance, weaponId)?.id, seconds: 0, attack: 0, charge: 0 })) {
+      if (Object.prototype.hasOwnProperty.call(assets.fpsHandsV1, path)) continue;
+      assets.fpsHandsV1[path] = null;
+      queueImage(path, image => { assets.fpsHandsV1![path] = image; });
+    }
+    const resumedMeleeWeaponV1 = Object.values(WEAPON_BY_ID).find(entry => entry.id === game.player.melee.profile?.weaponId);
+    if (game.player.melee.phase !== "idle" && resumedMeleeWeaponV1) {
+      for (const path of fpsHandsAssetPathsV1({ appearance, weaponId: resumedMeleeWeaponV1.id,
+        modelId: game.player.melee.profile?.modelId, seconds: 0, attack: 0, charge: 0 })) {
+        if (Object.prototype.hasOwnProperty.call(assets.fpsHandsV1, path)) continue;
+        assets.fpsHandsV1[path] = null;
+        queueImage(path, image => { assets.fpsHandsV1![path] = image; });
+      }
+    }
     queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     if (!reducedGore) queueImage("/game/rituals/v270/flayed-human.png", image => { assets.flayedHumanV270 = image; });
     if (!reducedGore) queueImage("/game/rituals/v270/human-skull.png", image => { assets.humanSkullV270 = image; });
@@ -19780,7 +20162,7 @@ export default function HuntCanvas({
         stopMimicryPreviewV277();
         lastTime=time;accumulator=0;
         input.pressed.clear();input.gamepadDialogActions.length=0;
-        renderGame(context,game,mission,loadout,runtimeAppearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear, frozenBoardingDecksV16);
+        renderGame(context,game,mission,loadout,runtimeAppearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear, frozenBoardingDecksV16, firstPersonPresentationRefV1.current);
         frameId=requestAnimationFrame(frame);return;
       }
       if (openingActive) {
@@ -19798,7 +20180,7 @@ export default function HuntCanvas({
         navigateHuntDialogWithGamepad(huntDialogRef.current, input.gamepadDialogActions.splice(0));
         input.pressed.clear();
         input.gamepadHoundOrderV147 = null;
-        renderGame(context, game, mission, loadout, runtimeAppearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear, frozenBoardingDecksV16);
+        renderGame(context, game, mission, loadout, runtimeAppearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear, frozenBoardingDecksV16, firstPersonPresentationRefV1.current);
         if (time - lastUiPush >= 100) {
           lastUiPush = time;
           setUi(snapshot(game, mission));
@@ -19810,6 +20192,19 @@ export default function HuntCanvas({
       lastTime = time;
       accumulator = Math.min(0.12, accumulator + frameDelta);
       while (accumulator >= fixedStep) {
+        const presentationV1 = firstPersonPresentationRefV1.current;
+        if (presentationV1.mode !== "classic" && game.scoutTargetV4?.selecting) {
+          presentationV1.mode = "classic"; fixedPostAnchorV1 = null;
+          input.firstPersonFixedV1 = false; input.firstPersonTurnV1 = false;
+          setFirstPersonModeV1("classic"); setFirstPersonNoticeV1("Le repérage tactique retrouve sa carte native en vue classique.");
+        }
+        presentationV1.pointer = input.pointerScreen;
+        if (presentationV1.mode !== "classic") {
+          const fp = nativeHuntFpsFrameV1(context, game, mission, loadout, runtimeAppearance, assets, presentationV1, fieldMotionPreference.matches, encounterRun);
+          const pointer = input.pointerScreen ? { x: input.pointerScreen.x / VIEW_WIDTH * fp.camera.width, y: input.pointerScreen.y / VIEW_HEIGHT * fp.camera.height }
+            : { x: fp.camera.width / 2, y: fp.camera.horizon };
+          input.firstPersonAimV1 = huntFirstPersonAimV1(fp.camera, pointer, fp.actors.filter(actor => actor.hostile));
+        } else input.firstPersonAimV1 = undefined;
         stepGame(
           game,
           mission,
@@ -19849,6 +20244,11 @@ export default function HuntCanvas({
           frozenCadetDoctrineV23,
           frozenLoyaltyMasteryV26,
         );
+        if (fixedPostAnchorV1 && huntFixedPostDisplacedV1(fixedPostAnchorV1, game.player, postTransitionV1())) {
+          fixedPostAnchorV1 = null; input.firstPersonFixedV1 = false;
+          firstPersonPresentationRefV1.current.mode = "mobile"; setFirstPersonModeV1("mobile");
+          announce(game, "Poste quitté par le mouvement ou la réorientation réelle du chasseur : chasse subjective mobile.", 2.4);
+        }
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         const deviceAudioFrame = mimicryAudioFrameV275();
         mimicryAudioV275.update(deviceAudioFrame);
@@ -19929,6 +20329,7 @@ export default function HuntCanvas({
         fieldMotionPreference.matches,
         frozenHeavyWear,
         frozenBoardingDecksV16,
+        firstPersonPresentationRefV1.current,
       );
       if (time - lastUiPush >= 100) {
         lastUiPush = time;
@@ -19951,6 +20352,8 @@ export default function HuntCanvas({
 
     return () => {
       alive = false;
+      firstPersonChoiceRefV1.current = () => undefined;
+      input.firstPersonFixedV1 = false; input.firstPersonAimV1 = undefined; input.firstPersonTurnV1 = false;
       vocalAudio?.dispose();mimicryAudioV275.dispose();clearHuntFacePerformance(game);
       mimicryPreviewV277.dispose();
       mimicryPreviewActionRefV277.current = () => undefined;
@@ -20297,6 +20700,7 @@ export default function HuntCanvas({
       data-hunt-pod-remaining={ui.podRecovery?.remainingSeconds ?? 0}
       data-hunt-pod-count={ui.podRecovery?.count ?? 0}
       data-hunt-pod-assets-ready={podAssetsReady}
+      data-hunt-first-person-v1={firstPersonModeV1}
       data-hunt-user-variant={normalizeUserHunterVariant(appearance.userVariant)?.variantId}
       data-hunt-user-variant-status={userVariantStatus}
       style={{
@@ -20311,6 +20715,7 @@ export default function HuntCanvas({
           background: "#16241ee8", color: "#ffe2ac", padding: ".6rem", fontSize: ".85rem" }}>
         Une pièce de la variante n’a pas pu être chargée. Apparence habituelle affichée ; sélection conservée.
       </p>}
+      <HuntSubjectivePanelsV1 subjective={firstPersonModeV1 !== "classic"} objective={ui.objective}>
       {/* Bloc : statut de mission et ressources du biomask. */}
       <header className={`hunt-top-bar ${presentationStyles.fieldHeader}`} style={styles.topBar}>
         <div style={styles.identity}>
@@ -20512,15 +20917,25 @@ export default function HuntCanvas({
         </div>
       ) : null}
 
+      </HuntSubjectivePanelsV1>
       {/* Bloc : scène Canvas. Toute action reste doublée par un bouton DOM. */}
+      {firstPersonModeV1 !== 'classic' && <div className={presentationStyles.firstPersonPassageToolsV1}>
+        <button type="button" className="hunt-pause-button" onClick={() => togglePauseRef.current()}
+          aria-label={ui.paused ? "Reprendre la chasse" : "Mettre en pause, consulter la carte et le sac"}>
+          {ui.paused ? "Reprendre" : "Pause · carte et sac"}
+        </button>
+        <span>Passage · hauteur réelle</span>
+        <button type="button" disabled={firstPersonModeV1 === 'fixed' || ui.paused || ui.phase === 'dead' || ui.phase === 'finished'}
+          onClick={() => { if (!inputRef.current.firstPersonFixedV1) inputRef.current.firstPersonTurnV1 = true; canvasRef.current?.focus(); }}>Demi-tour</button>
+      </div>}
       <div style={styles.canvasFrame}>
         {firstHuntGuideEnabled && assetsReady && !missionOpeningOpen && !ui.paused && openingHint && <FirstHuntGuide hint={openingHint} bindings={activeBindings} collapsed={openingGuideCollapsed} onToggle={() => setOpeningGuideCollapsed(value => !value)} onReturnToPlay={() => canvasRef.current?.focus()} />}
         <div style={{ position: "relative", width: styles.canvas.width, margin: "0 auto" }}>
         <canvas
           ref={canvasRef}
-          className="hunt-canvas"
+          className={`hunt-canvas ${firstPersonModeV1 !== "classic" ? presentationStyles.firstPersonCanvasV1 : ""}`}
           role="img"
-          aria-label={`Vue latérale de la chasse sur ${mission.planetName}. ${ui.objective}`}
+          aria-label={`${firstPersonModeV1 === "classic" ? "Vue latérale" : "Vue subjective du passage"} de la chasse sur ${mission.planetName}. ${ui.objective}`}
           tabIndex={0}
           onPointerMove={updatePointerScreen}
           onPointerDown={(event) => {
@@ -20530,7 +20945,7 @@ export default function HuntCanvas({
               scoutTargetActionRefV4.current({ type: "pointer", point: inputRef.current.pointerScreen })) {
               event.preventDefault(); return;
             }
-            if (event.button === 0) pressAction("melee");
+            if (event.button === 0) pressAction(huntFirstPersonPrimaryActionV1(firstPersonModeV1, weapon.attackType, weaponGameplay.rangedPrimary));
             if (event.button === 2) {
               event.preventDefault();
               event.currentTarget.setPointerCapture(event.pointerId);
@@ -20675,6 +21090,19 @@ export default function HuntCanvas({
               {ui.boardingCheckpointBlockedV13 && <p role="alert" style={styles.modalCopy}>
                 Le point de reprise n’a pas été enregistré. Réessaie la sauvegarde avant de reprendre l’abordage.
               </p>}
+              <fieldset className={presentationStyles.firstPersonChoiceV1}>
+                <legend>Vue du passage</legend>
+                {([['classic', 'Classique'], ['mobile', 'Chasse subjective'], ['fixed', 'Poste d’affût']] as const).map(([mode, label]) =>
+                  <label key={mode}><input type="radio" name="hunt-first-person-view-v1" value={mode}
+                    checked={firstPersonModeV1 === mode} disabled={mode !== 'classic' && !!firstPersonUnavailableV1 || mode === 'fixed' && (!ui.grounded || ui.climbing || ui.phase === 'extraction' || ui.phase === 'dead' || ui.phase === 'finished')}
+                    onChange={() => firstPersonChoiceRefV1.current(mode)} />{label}</label>)}
+                {firstPersonUnavailableV1 && <p role="status">Vue classique requise : {firstPersonUnavailableV1}</p>}
+                {firstPersonNoticeV1 && <p role="status">{firstPersonNoticeV1}</p>}
+                <p>La vue subjective suit le passage en profondeur : déplacements, hauteur et actions restent ceux de la chasse.
+                  Le poste d’affût garde son axe et retient les commandes de déplacement ; quittez le poste pour faire demi-tour.
+                  Un déplacement physique ou un changement d’orientation imposé libère le poste.
+                  Une reprise de sauvegarde retrouve la vue classique.</p>
+              </fieldset>
               <FieldPackV112 {...ui.fieldPackV112} onAction={(action,id)=>fieldPackActionRefV112.current(action,id)}/>
               {(ui.mimicryDeviceCountV275 > 0 || ui.gearSlots.some(slot=>slot.gearId === "audio-decoy" || slot.gearId === "snare" || slot.gearId === "motion-sensor")) &&
                 <HuntMimicryControlsV275 value={ui.mimicryProgramV275} availableClipIds={frozenMimicryClipIdsV275}
@@ -21162,6 +21590,18 @@ export default function HuntCanvas({
       ) : null}
     </section>
   );
+}
+
+/** FPS keeps the complete native panels reachable in a keyboard-operated
+ * disclosure. Classic returns the original children without adding a DOM box. */
+function HuntSubjectivePanelsV1({ subjective, objective, children }: {
+  subjective: boolean; objective: string; children: ReactNode;
+}) {
+  if (!subjective) return <>{children}</>;
+  return <details className={presentationStyles.firstPersonNativePanelsV1} data-hunt-first-person-panels-v1>
+    <summary><span>Objectif · mission et état</span><strong aria-live="polite" aria-atomic="true">{objective}</strong></summary>
+    {children}
+  </details>;
 }
 
 /** Screen transitions keep a transform even after their animation ends. Mount

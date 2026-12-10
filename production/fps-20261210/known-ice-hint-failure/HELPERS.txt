@@ -1,0 +1,35 @@
+const plain = (value) => JSON.parse(JSON.stringify(value));
+const specs = Object.values(api.EXPANSION_EXPLORATION_SPECS);
+
+const bodyOnFloor = (target, floorY, side = "left") => ({
+  x: side === "left" ? target.x - 72 : target.x + target.width,
+  y: floorY - 116,
+  width: 72,
+  height: 116,
+});
+
+function overlaps(left, right) {
+  return left.x < right.x + right.width
+    && left.x + left.width > right.x
+    && left.y < right.y + right.height
+    && left.y + left.height > right.y;
+}
+
+function initialProgress() {
+  return api.mergeExplorationProgress(api.defaultExplorationProgress(), {
+    abilityIds: ["aerial-boost"],
+  });
+}
+
+function acquireAndOpen(spec) {
+  const moduleBody = bodyOnFloor(spec.layout.module, spec.layout.moduleFloorY);
+  const acquired = api.interactWithExpansionRegion(spec.missionId, initialProgress(), moduleBody);
+  assert.equal(acquired?.event, "ability", `${spec.missionId}: ability event`);
+  assert.ok(acquired.progress.abilityIds.includes(spec.abilityId));
+  const gateBody = bodyOnFloor(spec.layout.gate, spec.layout.moduleFloorY);
+  const opened = api.interactWithExpansionRegion(spec.missionId, acquired.progress, gateBody);
+  assert.equal(opened?.event, "gate", `${spec.missionId}: gate event`);
+  assert.ok(opened.progress.openedGateIds.includes(spec.gateId));
+  return opened.progress;
+}
+

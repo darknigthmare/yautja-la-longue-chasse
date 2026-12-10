@@ -1,0 +1,179 @@
+
+> yautja-la-longue-chasse@1.0.0 build
+> vinext build
+
+
+  vinext build  (Vite 8.1.5)
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+[1/5] analyze client references...
+[2Ktransforming...
+/game/backgrounds/ship.webp referenced in /game/backgrounds/ship.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/ship-hub-v4.webp referenced in /game/backgrounds/ship-hub-v4.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/armory-war-room-v6.png referenced in /game/backgrounds/armory-war-room-v6.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/v9/galaxy-sector-v9.webp referenced in /game/backgrounds/v9/galaxy-sector-v9.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 1182 modules transformed.
+rendering chunks...
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vinext:og-inline-fetch-assets (17%)
+  - rsc:virtual-client-package (16%)
+  - vinext:require-condition-resolution (11%)
+  - vinext:validate-middleware-exports (8%)
+  - vinext:middleware-server-only (7%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 19.17s
+[2/5] analyze server references...
+[2Ktransforming...
+/game/interface/v208/pit-team/plaque-assistance.webp referenced in /game/interface/v208/pit-team/plaque-assistance.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v208/pit-team/jauge-equipe.webp referenced in /game/interface/v208/pit-team/jauge-equipe.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v208/pit-team/cellule-neutre.webp referenced in /game/interface/v208/pit-team/cellule-neutre.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v208/pit-team/cellule-active.webp referenced in /game/interface/v208/pit-team/cellule-active.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v200/drawer.webp referenced in /game/interface/v200/drawer.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/ruins-depth-v8.png referenced in /game/backgrounds/ruins-depth-v8.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/homeworld/v54/basalt-pavement.png referenced in /game/homeworld/v54/basalt-pavement.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/ship-interior/v21/foreground-rib.webp referenced in /game/ship-interior/v21/foreground-rib.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/ship-interior/v21/wall-machinery.webp referenced in /game/ship-interior/v21/wall-machinery.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/ship-interior/v22/floor-edge.webp referenced in /game/ship-interior/v22/floor-edge.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v210/earth-interface/jauge-cadre.webp referenced in /game/interface/v210/earth-interface/jauge-cadre.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v210/earth-interface/jauge-remplissage.webp referenced in /game/interface/v210/earth-interface/jauge-remplissage.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/volcanic.webp referenced in /game/backgrounds/volcanic.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp referenced in /game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/assets/v19/biome-decor/desert/plt/plt-vitrified-glass-slab-01-low-wide.webp referenced in /game/assets/v19/biome-decor/desert/plt/plt-vitrified-glass-slab-01-low-wide.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v208/campaign-signals/arene-interference.webp referenced in /game/interface/v208/campaign-signals/arene-interference.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/clan-ship/interiors/trophees-v1.webp referenced in /game/clan-ship/interiors/trophees-v1.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/ice-depth-v4.webp referenced in /game/backgrounds/ice-depth-v4.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/swamp-depth-v8.png referenced in /game/backgrounds/swamp-depth-v8.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/korthas/passe-des-cendres.webp referenced in /game/interface/korthas/passe-des-cendres.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/korthas/grain.png referenced in /game/interface/korthas/grain.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v209/climat/givre-peripherique.webp referenced in /game/interface/v209/climat/givre-peripherique.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v209/hydre/remplissage.webp referenced in /game/interface/v209/hydre/remplissage.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/warp-universe/20261109-p1/185_1942_hangar_fond.png referenced in /game/warp-universe/20261109-p1/185_1942_hangar_fond.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/warp-universe/20261109-p1/197_1942_generatrice.png referenced in /game/warp-universe/20261109-p1/197_1942_generatrice.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v200/frame.webp referenced in /game/interface/v200/frame.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v200/wheel.webp referenced in /game/interface/v200/wheel.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/interface/v208/clan-charter/fill.webp referenced in /game/interface/v208/clan-charter/fill.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/game/backgrounds/jungle-depth-v4.webp referenced in /game/backgrounds/jungle-depth-v4.webp didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 2902 modules transformed.
+rendering chunks...
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vinext:og-inline-fetch-assets (19%)
+  - rsc:virtual-client-package (19%)
+  - vinext:require-condition-resolution (12%)
+  - vinext:middleware-server-only (10%)
+  - vinext:validate-middleware-exports (6%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 38.50s
+[3/5] build rsc environment...
+[2Ktransforming...✓ 1173 modules transformed.
+rendering chunks...
+computing gzip size...
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - rsc:virtual-client-package (16%)
+  - vinext:og-inline-fetch-assets (10%)
+  - vinext:require-condition-resolution (10%)
+  - alias (8%)
+  - vinext:validate-page-exports (7%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 10.09s
+[4/5] build client environment...
+[2Ktransforming...✓ 2909 modules transformed.
+rendering chunks...
+computing gzip size...
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - rsc:virtual-client-package (24%)
+  - vinext:og-inline-fetch-assets (11%)
+  - vinext:middleware-server-only (10%)
+  - vite-plugin-commonjs (9%)
+  - vinext:require-condition-resolution (8%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 25.92s
+[5/5] build ssr environment...
+[2Ktransforming...✓ 2900 modules transformed.
+rendering chunks...
+computing gzip size...
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - rsc:virtual-client-package (24%)
+  - vinext:og-inline-fetch-assets (14%)
+  - vinext:middleware-server-only (13%)
+  - alias (6%)
+  - vinext:action-owner-manifest (5%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 23.67s
+[0m
+  Route (app)
+  ┌ ? /                     
+  ├ ƒ /clan-war-qa-v92      
+  ├ ? /clan-war/atelier     
+  ├ ? /clan-war/rts         
+  ├ ? /dev                  
+  ├ ? /dev/face-fx          
+  ├ ? /dev/vision           
+  ├ ? /dialogues            
+  ├ ƒ /gauntlet-qa-v135     
+  ├ ƒ /gauntlet-qa-v136     
+  ├ ? /pit-lab              
+  ├ ? /pit-lab/expansion    
+  ├ ? /pit-lab/selection    
+  ├ ? /planet-generator-v102
+  ├ ? /planet-generator-v103
+  ├ ? /planet-materials-v101
+  ├ ? /rig-lab              
+  ├ ƒ /solo-qa-v92          
+  └ ƒ /visual-qa-v90        
+
+  ƒ Dynamic  ? Unknown
+
+  ? Some routes could not be classified. vinext currently uses static analysis
+    and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+    Automatic classification will be improved in a future release.
+
+  Build complete. Run `vinext start` to start the production server.
+
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
