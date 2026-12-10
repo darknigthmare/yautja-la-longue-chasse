@@ -1,4 +1,5 @@
 import type { MissionId } from '../types';
+import { MISSION_BY_ID } from '../data';
 import type { ExpeditionMemberId } from './planetInsertion';
 import { isHazardActive, type WorldBlueprint, type WorldRect } from './worldBlueprints';
 
@@ -42,7 +43,7 @@ export function validCompanionDeathReceiptV4(raw: unknown, expected?: {
   memberId?: string; runId?: string; missionId?: string; encounterRun?: number;
 }): raw is CompanionDeathReceiptV4 {
   return object(raw) && exact(raw, ['version', 'memberId', 'runId', 'missionId', 'encounterRun', 'cause', 'hazardId', 'exposureSeconds', 'atSeconds', 'x', 'y']) &&
-    raw.version === 1 && Number.isSafeInteger(raw.encounterRun) && (raw.encounterRun as number) >= 0 && text(raw.memberId) && text(raw.runId) && text(raw.missionId) && raw.cause === 'lava-exposure' &&
+    raw.version === 1 && Number.isSafeInteger(raw.encounterRun) && (raw.encounterRun as number) >= 0 && text(raw.memberId) && text(raw.runId) && text(raw.missionId) && Object.hasOwn(MISSION_BY_ID, raw.missionId) && raw.cause === 'lava-exposure' &&
     text(raw.hazardId) && raw.exposureSeconds === COMPANION_LAVA_RESCUE_SECONDS_V4 &&
     finite(raw.atSeconds) && raw.atSeconds + 1e-8 >= COMPANION_LAVA_RESCUE_SECONDS_V4 && raw.atSeconds <= 10_000_000 &&
     finite(raw.x) && raw.x >= 0 && raw.x <= 10_000_000 && finite(raw.y) && Math.abs(raw.y) <= 10_000_000 &&

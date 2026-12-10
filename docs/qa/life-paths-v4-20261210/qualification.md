@@ -57,3 +57,11 @@ Les revues croisées ont conduit à conserver les reçus de décès lors d’une
 Le débrief, le briefing et les offres de départ distinguent maintenant explicitement le mort, y compris après libération de son alcôve. L’union de statut des corps utilisée par les corridors de mêlée a été mise à jour. La fixture de réessai des chiens fournit les variables de fermeture requises par le runtime courant, tout en conservant ses assertions de blessure et de décès.
 
 Les récits des apprentis ont été relus pour exprimer leurs motivations et leurs relations avec le mentor. Les limites des preuves de mission restent dans le contrat de progression ; elles ne remplacent pas les conversations personnelles des personnages.
+
+## Dernier correctif : mission inconnue dans un import
+
+Après la publication candidate `57ee878f105264bcb456daa44944e833eb60f86b`, un contrôle supplémentaire a reproduit une erreur d’import : une campagne déjà revenue, sans arrivée active, pouvait accepter un reçu de décès dont la mission n’existait pas. L’ouverture du dossier aurait ensuite tenté de lire le titre d’une mission absente.
+
+Le validateur du reçu exige désormais une clé propre du registre `MISSION_BY_ID`. Le test reproduit d’abord l’erreur, puis vérifie le refus d’une mission inconnue et des noms `__proto__` et `constructor`, à l’import comme à l’export. Les **12 groupes de décès et les 6 groupes de campagne passent à nouveau, soit 18/18**, après cette correction. ESLint passe sur les deux fichiers modifiés.
+
+Le [supplément d’exécution](integration/import-mission-execution.json), le [test rouge](integration/import-mission-red.log.gz) et le [test vert](integration/import-mission-green.log) conservent les résultats exacts et les nouvelles empreintes. Les rapports et empreintes de la première qualification restent conservés tels qu’exécutés ; ce supplément identifie précisément les deux sources corrigées. Le contrôle TypeScript GitHub de la première tête était toujours en file d’attente au moment de ce correctif, sans étape commencée ni diagnostic distant.

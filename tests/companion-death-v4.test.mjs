@@ -341,6 +341,15 @@ test('permanent roster survives export/import, rejects care and new boarding, an
   const finalSave = { ...progressed, companionResidence: settled.state };
   const imported = saves.parseSaveImport(saves.exportSave(finalSave));
   assert.ok(imported.save, imported.failure);
+  assert.equal(imported.save.planetArrival, null, 'the completed hunt no longer provides an arrival mission guard');
+  for (const missionId of ['unknown-companion-death-mission', '__proto__', 'constructor']) {
+    const archive = JSON.parse(saves.exportSave(finalSave));
+    archive.save.expeditionRoster.members.find(row => row.id === f.id).deathV4.missionId = missionId;
+    const rejected = saves.parseSaveImport(JSON.stringify(archive));
+    assert.equal(rejected.failure, 'invalid-save', `closed campaign must refuse unknown receipt mission ${missionId}`);
+    assert.equal(rejected.save, null);
+    assert.throws(() => saves.exportSave(archive.save), /invalid campaign save/);
+  }
   const view = dossier.apprenticeFieldDossierV3(imported.save, f.id);
   assert.equal(view.availability, 'dead'); assert.equal(view.mastery.xp, 0); assert.equal(view.receipts.length, 0);
   assert.deepEqual(triad.getExpeditionDeathsV4(imported.save.expeditionRoster, f.owner), receipts);
