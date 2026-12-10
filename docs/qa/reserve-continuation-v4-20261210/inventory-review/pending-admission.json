@@ -1,0 +1,14 @@
+{
+  "status": "WAITING_FOR_OFFICIAL_CANDIDATE_NOT_ADMITTED",
+  "sourceCommit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+  "sourceTree": "4f51333bcf76fe66bb507e2951f3b046846d4a7e",
+  "mainIntegrated": "47e43fe35612d761af98f25980b3b424db43290c",
+  "priorAdmittedSource": "74a2032654278ad877e38f68ececc9d2a208ab14",
+  "officialRuntimeRun": 48518920797,
+  "reserveRun": 48518921054,
+  "vercelDeployment": "dpl_8NDevfrDD4TuAP3JF3PGBj4mh8Bk",
+  "pr": 314,
+  "inventoryReplaced": false,
+  "historicalProofsChanged": false,
+  "note": "Read current remote job states before resuming. Queued jobs had no runner and no executed step at the observation. No official candidate, independent final admission or deployed success is represented by these prechecks."
+}

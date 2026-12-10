@@ -1,0 +1,112 @@
+{
+  "sourceCommit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+  "sourceTree": "4f51333bcf76fe66bb507e2951f3b046846d4a7e",
+  "unitTests": {
+    "passed": 162,
+    "failed": 0,
+    "skipped": 0,
+    "files": 15,
+    "node": "22.24.0"
+  },
+  "browser": {
+    "passed": 38,
+    "failed": 0,
+    "version": "158.0.8127.0",
+    "sourceFiles": 808,
+    "nativeAssets": 93,
+    "screenshots": 7,
+    "pageErrors": 0,
+    "missing": 0,
+    "sourceDrift": 0
+  },
+  "eslint": {
+    "files": 13,
+    "exitCode": 0
+  },
+  "evidence": {
+    "README.md": {
+      "bytes": 8677,
+      "sha256": "88a9178ba9bf51deedafd106df429a9a0f4dca42b7a7a9ddea6cbd415054a372"
+    },
+    "browser/group-desktop-group-parachutes.jpg": {
+      "bytes": 227781,
+      "sha256": "890a768295dc6df537a767f8f9eb58095a940637613f6ca1e6746c0af8138eb4"
+    },
+    "browser/group-mobile-group-parachutes.jpg": {
+      "bytes": 70634,
+      "sha256": "1517b5e6f07e2e96a5eafd4005e5db7c550e261eb8893ca269b1b438d33c2fd7"
+    },
+    "browser/played-traces.json": {
+      "bytes": 810526,
+      "sha256": "9091b9485a7c4a741b7a73050547d488834cbbcf519e7a84e12dbae8dc9b02d7"
+    },
+    "browser/report.json": {
+      "bytes": 126563,
+      "sha256": "a3508c3627f70a0a48b411df8ee2968567f01a3f5546c7f8fc5c2c26a2dff8c7"
+    },
+    "browser/return-missing-desktop-individual-debrief.jpg": {
+      "bytes": 95882,
+      "sha256": "91a880aad58c6103e0bcb291d75f16ef08f2b2cfa399f7d35819faf462a85363"
+    },
+    "browser/return-missing-desktop-shuttle-warning.jpg": {
+      "bytes": 217890,
+      "sha256": "019d5c0a58a3b8971c3ec75eed23fb99bde6e9a68756bbe414e28a09a89abbe7"
+    },
+    "browser/return-rescued-mobile-rescued-before-return.jpg": {
+      "bytes": 51829,
+      "sha256": "13472abebc1b3d700003e4eb1dc246535356c5a00c13d8885a26bbac2636a262"
+    },
+    "browser/return-rescued-mobile-rescued-debrief.jpg": {
+      "bytes": 50050,
+      "sha256": "f8c55e96c62853fc9536599e3cd287c5cacf4fbdeae2c0cff0b67e57c9a8a315"
+    },
+    "browser/return-rescued-mobile-shuttle-after-rescue.jpg": {
+      "bytes": 67454,
+      "sha256": "599b2e38dbaee1317f858cf6ec9d80631cf1e461dabcef057a884b1a99467997"
+    },
+    "browser.log": {
+      "bytes": 3136,
+      "sha256": "a2d4291b774086ba6898eb97807f8f4d351ed0d915e820fa02fd1455219b16f3"
+    },
+    "eslint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inventory-review/README.md": {
+      "bytes": 4026,
+      "sha256": "2c03e7798ee2f934d37c0d15dbe6665e204d0165fbdf59ed6bd4fbaa62623bba"
+    },
+    "inventory-review/pending-admission.json": {
+      "bytes": 754,
+      "sha256": "59dcc39728a23a2a50bcdbef3afb3bc8b3a4c3b9e6e10102538fa75457ca0d51"
+    },
+    "inventory-review/remote-queue-observation.json": {
+      "bytes": 15302,
+      "sha256": "198b22433933ec5e53a3f407f7fb7b14503d1092aa4bd343639f7cef8598d6ef"
+    },
+    "inventory-review/reserve-v4-inventory-review.py": {
+      "bytes": 35430,
+      "sha256": "d9e603be9f510ac41f34b11ff0d637b4f2ecbd870512890d97fbbc44cd565165"
+    },
+    "inventory-review/reserve-v4-prepare-admission.py": {
+      "bytes": 18630,
+      "sha256": "18fbd66355aa9592ab031d8a4973729ca596c5e1d3e564ebc5037db6c6bc5003"
+    },
+    "inventory-review/root-source-inputs.json.gz": {
+      "bytes": 346171,
+      "sha256": "40c19c67cdb992bf0ce8ab0664d68d1e0803ebf976d3be309313f9019a3391ef"
+    },
+    "inventory-review/runtime-delta-precheck.json": {
+      "bytes": 9918,
+      "sha256": "8665d2192adf05f44cb87d75951a9421afd636354601855a01f8dd693ab07d33"
+    },
+    "inventory-review/source-precheck.json": {
+      "bytes": 460,
+      "sha256": "c510281a9e7901ee99fab5546c26933f020c41566908bb49ca517b7ca0d467ec"
+    },
+    "node22.log": {
+      "bytes": 20389,
+      "sha256": "05e16c0aed83ad36507c9de07ba7491dcba74050c9b301fe9d4eb7896171f9d3"
+    }
+  }
+}

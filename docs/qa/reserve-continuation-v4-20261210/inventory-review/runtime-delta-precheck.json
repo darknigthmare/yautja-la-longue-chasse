@@ -1,0 +1,256 @@
+{
+  "status": "ROOT_RUNTIME_DELTA_PRECHECK_NOT_ADMITTED",
+  "baseline": "47e43fe35612d761af98f25980b3b424db43290c",
+  "source": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+  "unchangedIdenticalRowsAndGitObjects": 6678,
+  "changed": [
+    {
+      "path": ".github/workflows/reserve-hunt-tactics.yml",
+      "before": {
+        "path": ".github/workflows/reserve-hunt-tactics.yml",
+        "bytes": 43525,
+        "sha256": "038504806c4512c5ba0046d70ccc6eb5fda67039766a31540ccf3d09a5ed9d5b"
+      },
+      "after": {
+        "path": ".github/workflows/reserve-hunt-tactics.yml",
+        "bytes": 46879,
+        "sha256": "226c871230911fe9aad4ddb9c9555bdaf8c9a4856e8afbaeb714c08519a46cfe"
+      },
+      "beforeGit": "af1d180281f9df6ae8d9cf989aa578043ef7dba1",
+      "afterGit": "423bd06c2e41c03bfadc4c1d48fac8653f72a9ba"
+    },
+    {
+      "path": "app/game/ReserveCaptureExpeditionPanelV2.module.css",
+      "before": {
+        "path": "app/game/ReserveCaptureExpeditionPanelV2.module.css",
+        "bytes": 6142,
+        "sha256": "37ad89c21d07dcd6f0f9aec2d33e896117c93f4a47f7fe310c4d3510353d2ce5"
+      },
+      "after": {
+        "path": "app/game/ReserveCaptureExpeditionPanelV2.module.css",
+        "bytes": 7274,
+        "sha256": "8160defa1fd01728065b81c49652763e4cf24709debda9a287cb2e95f275e7e3"
+      },
+      "beforeGit": "c50fd546e7ab2e4c68a307df4fbb910c8c2c113e",
+      "afterGit": "b223b52af265d493a4c12c3b18b9de408dc99d29"
+    },
+    {
+      "path": "app/game/ReserveCaptureExpeditionPanelV2.tsx",
+      "before": {
+        "path": "app/game/ReserveCaptureExpeditionPanelV2.tsx",
+        "bytes": 13035,
+        "sha256": "8e9f70c58c9ac1fd40b2b6253471302cd3f615b9472724614c0d69492a782d5a"
+      },
+      "after": {
+        "path": "app/game/ReserveCaptureExpeditionPanelV2.tsx",
+        "bytes": 15453,
+        "sha256": "0cf25e888fd49e539803a45bddfca044454c8e39f5ce185b8c8b2a98fdef0521"
+      },
+      "beforeGit": "4de75b8f58ca5663c3c416cc8ca6f68f1a4f8b32",
+      "afterGit": "fcb60566a9581a2ad84940255f4fecee02432635"
+    },
+    {
+      "path": "app/game/ReserveHuntCommandV1.module.css",
+      "before": {
+        "path": "app/game/ReserveHuntCommandV1.module.css",
+        "bytes": 39518,
+        "sha256": "f2b4949db639ee5fbe549ecaaefc58dc53a79e7e1af6db43609c2cd5f088afda"
+      },
+      "after": {
+        "path": "app/game/ReserveHuntCommandV1.module.css",
+        "bytes": 41508,
+        "sha256": "8d565833c518d5ec0ad7ea2230774104cd8ee6c2b276618e5a9bdc234e60e94a"
+      },
+      "beforeGit": "7c5f891fe2980732aad8f42c99c85a9063f0ae66",
+      "afterGit": "f2decab3b42eee54d91334a7c0fe22daaf775cb9"
+    },
+    {
+      "path": "app/game/ReserveHuntCommandV1.tsx",
+      "before": {
+        "path": "app/game/ReserveHuntCommandV1.tsx",
+        "bytes": 49307,
+        "sha256": "31fb245140ce053c35b574845e6bcfd3fd5fd9fb6df162951c326d2986b35a5a"
+      },
+      "after": {
+        "path": "app/game/ReserveHuntCommandV1.tsx",
+        "bytes": 52239,
+        "sha256": "f6da3ab63a5bdb97eb55df4370b1c0bfca9fc135da9997403d4e618c79ddf306"
+      },
+      "beforeGit": "f83ad344be91d64c786d507d2415e58e85a0fdca",
+      "afterGit": "46c9a89647845bce5e5e899e9ff32aa14097d260"
+    },
+    {
+      "path": "app/game/ReserveHuntDeploymentSceneV1.module.css",
+      "before": {
+        "path": "app/game/ReserveHuntDeploymentSceneV1.module.css",
+        "bytes": 5591,
+        "sha256": "95a8972bf8d82bf5a14966c527e6c1ce2358940542c8a14c3d1de147ab1dc147"
+      },
+      "after": {
+        "path": "app/game/ReserveHuntDeploymentSceneV1.module.css",
+        "bytes": 6441,
+        "sha256": "7b0d0dadb390255c91cd8cde9f0642c8faff8531ca48003b879472c538e58ff2"
+      },
+      "beforeGit": "299947a3ba69bbc45df2cc4e0867d687cfd88e7e",
+      "afterGit": "7beb0e56f26a5093c85e7c246df7775e9d1690a6"
+    },
+    {
+      "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "before": {
+        "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+        "bytes": 21729,
+        "sha256": "8812dd02ff1cddac60082f275b74f60bf0e90b7391fe0b50b487d723dff3a029"
+      },
+      "after": {
+        "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+        "bytes": 29296,
+        "sha256": "e42452be49579d6e8cf60dcf6793dcb940a8f21d8c067bfb4b65c1a629cb10d6"
+      },
+      "beforeGit": "f5dae1cbc42a5a8282fb9108807c72f3420d0b3d",
+      "afterGit": "ade14ec69c7f641af6d00c80c9acf108f777f2d0"
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV2.module.css",
+      "before": {
+        "path": "app/game/ReserveHuntFieldV2.module.css",
+        "bytes": 38062,
+        "sha256": "32e90ebbf0bf94c37148dd0b69b87a5b4bc2fd2da7ed57ad0da4f455f300f3dc"
+      },
+      "after": {
+        "path": "app/game/ReserveHuntFieldV2.module.css",
+        "bytes": 40828,
+        "sha256": "6409a5751e25e463201a497d2fb334cd3fd6cfde8c199b9e6dcd0884cc4b0bb0"
+      },
+      "beforeGit": "d3eb0364a07305ab1582882a904a5b3e42402043",
+      "afterGit": "810e44e9c08b3fee8e03c21d47a8cb398d20d261"
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV2.tsx",
+      "before": {
+        "path": "app/game/ReserveHuntFieldV2.tsx",
+        "bytes": 104197,
+        "sha256": "441d1fa00ad773c8e46c0efc2128e5a50dd846d492df9d1338eace46396fe9df"
+      },
+      "after": {
+        "path": "app/game/ReserveHuntFieldV2.tsx",
+        "bytes": 110677,
+        "sha256": "04e396cfdb47bb0934c4a2567f4e46a5c882f01cc2f5007975911d77553a1935"
+      },
+      "beforeGit": "b1ae80656bd51548d4923b05b03a8ef487ba5e1d",
+      "afterGit": "fc209d3fef814b70ff7b22f9cbd0ad88266fd2f0"
+    },
+    {
+      "path": "app/game/systems/reserveHuntSimulationV1.ts",
+      "before": {
+        "path": "app/game/systems/reserveHuntSimulationV1.ts",
+        "bytes": 19637,
+        "sha256": "97a269ec4496d43ccea079dcef825ee6a395ed62eabec80acec1add76189d027"
+      },
+      "after": {
+        "path": "app/game/systems/reserveHuntSimulationV1.ts",
+        "bytes": 20076,
+        "sha256": "8aa71a36ace8c8d0ad8274a64e7ded64948d6e4922d691de5551d6931ac0cb94"
+      },
+      "beforeGit": "acc2111e1177254e55813427cff8f2b946c6ef34",
+      "afterGit": "1381d0096726dea63499c42b8ca03c7296e95b95"
+    },
+    {
+      "path": "app/game/systems/reserveHuntV1.ts",
+      "before": {
+        "path": "app/game/systems/reserveHuntV1.ts",
+        "bytes": 47325,
+        "sha256": "a9fdfc057bfcbf31134034893aff3d50c0d7025f8b83d1169f089e007548af27"
+      },
+      "after": {
+        "path": "app/game/systems/reserveHuntV1.ts",
+        "bytes": 48159,
+        "sha256": "254052f97b190926be4436a60dfa3f428c267ebfdb0a796c54f2ccc1230bd0c7"
+      },
+      "beforeGit": "3e30c1ec0e9d389f36a7b70e58ae4d642fcbcf85",
+      "afterGit": "2c5f4fcac6cd2c042305f0e9e026442dcc41df52"
+    },
+    {
+      "path": "scripts/compact-vercel-static-v87.mjs",
+      "before": {
+        "path": "scripts/compact-vercel-static-v87.mjs",
+        "bytes": 15693,
+        "sha256": "b3d57049f9b63d19d5b7abdf07ff65e65e1fcdd9c8608b79a63aeacded4fe659"
+      },
+      "after": {
+        "path": "scripts/compact-vercel-static-v87.mjs",
+        "bytes": 16120,
+        "sha256": "d08cf680ff119efe516da2826dbc0e15742a9c3aa5c9d5e0a49889b02fd26237"
+      },
+      "beforeGit": "328a411e112358b9df25b4fe906b4e3c3f61fe94",
+      "afterGit": "b9a30cae40276fa638af83dff63de03fa8ac6b16"
+    },
+    {
+      "path": "tests/helpers/reserve-rescue-campaign-v1.mjs",
+      "before": {
+        "path": "tests/helpers/reserve-rescue-campaign-v1.mjs",
+        "bytes": 6888,
+        "sha256": "05a94e111e4af748ff0d96032ab0c2ce46b9fd1aaaaee584d63239e3906f3108"
+      },
+      "after": {
+        "path": "tests/helpers/reserve-rescue-campaign-v1.mjs",
+        "bytes": 6964,
+        "sha256": "b956af7e2032ef70f33bc560158b46df414456923bf71368e63773436f0fa2ed"
+      },
+      "beforeGit": "7bc34283910a76bc912014e52ea66b4cd7254890",
+      "afterGit": "9a9fe101c0f9082dd4df190eacdbf3a84b9fec82"
+    }
+  ],
+  "addedAppInputs": [
+    {
+      "path": "app/game/ReserveHuntEquipmentManifestV1.module.css",
+      "bytes": 1107,
+      "sha256": "1a55f56968f9ebfd77b149833dc168b825842ffbd6e0daf6ff29ea1765931aed",
+      "gitBlob": "adb474102e8f6eeb3a81e77c21f4a79fafe4401b"
+    },
+    {
+      "path": "app/game/ReserveHuntEquipmentManifestV1.tsx",
+      "bytes": 1472,
+      "sha256": "d731d8fded751269a62506765b5ef4c5c307464268b550fdfc0cb84504796d14",
+      "gitBlob": "d3f0924b30f525d65d378123b18cfdba9fa41fde"
+    },
+    {
+      "path": "app/game/systems/reserveCaptureAvailabilityV3.ts",
+      "bytes": 4377,
+      "sha256": "4c98fc6267cc1931904574fd3399bad5be3d996243867d44c8be2f42ac49dc71",
+      "gitBlob": "2e993d29d236fffa26cbc699389ef727fb7d8207"
+    },
+    {
+      "path": "app/game/systems/reserveHuntDeploymentAudioV1.ts",
+      "bytes": 9897,
+      "sha256": "8faeec8870b7101aa7079f02406c1f01cfa844acc3470e798655e1116001b73d",
+      "gitBlob": "308b90e14b106184d02e75468de9b112e6fcf438"
+    },
+    {
+      "path": "app/game/systems/reserveHuntDeploymentCompositionV2.ts",
+      "bytes": 8561,
+      "sha256": "abc6c406ed6956b4b55d5172e2e6af36f20261b85614cea6424a0dd9ea90a713",
+      "gitBlob": "d542f02c643c0697610a1dd55837b07f0a49b38a"
+    },
+    {
+      "path": "app/game/systems/reserveHuntPresentationV1.ts",
+      "bytes": 10082,
+      "sha256": "6692f681acf5462486b1e4a85e6bda46fa5bc70b39b6ab7d6217c0857b106ccb",
+      "gitBlob": "7eab65e14db614f54da1f86fa81ac80d58f1728d"
+    },
+    {
+      "path": "app/game/systems/reserveHuntReturnReadoutV1.ts",
+      "bytes": 4011,
+      "sha256": "ef51f8a4c28c319aafc7817f39abc6efd72f2b1d24ba834919d6529d85739882",
+      "gitBlob": "562a78a1171801aa42e00f9676038424c28c72ec"
+    },
+    {
+      "path": "app/game/useReserveHuntDeploymentAudioV1.ts",
+      "bytes": 3177,
+      "sha256": "7708484b517b5bb6fe3b5da6885df6e36eccd81e90f42df35c7ee1a162d78e5d",
+      "gitBlob": "942236b32d189a69d09bd7734176454c2418287a"
+    }
+  ],
+  "removed": [],
+  "nativeDelta": [],
+  "protectedHistoricalGitObjects": 716
+}

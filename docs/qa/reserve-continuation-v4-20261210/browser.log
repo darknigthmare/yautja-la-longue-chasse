@@ -1,0 +1,39 @@
+PASS group-desktop: Group launch commits three prey, two acolytes, one hound and the player package
+PASS group-desktop: Player remains the cinematic focus
+PASS group-desktop: Screen labels keep a readable size
+PASS group-desktop: Every displayed label stays inside the scene
+PASS group-desktop: Displayed labels do not overlap one another
+PASS group-desktop: Labels leave the heading, package and controls readable
+PASS group-desktop: Player label is preserved when the scene is crowded
+PASS group-desktop: Overlapping transports protect only the focused silhouette
+PASS group-desktop: Crowded deployment still pauses on its canonical tick
+PASS group-desktop: Reload preserves the committed group appearance without relaunching
+PASS group-desktop: Group handoff retains the same run and three support identities
+PASS group-mobile: Group launch commits three prey, two acolytes, one hound and the player package
+PASS group-mobile: Player remains the cinematic focus
+PASS group-mobile: Screen labels keep a readable size
+PASS group-mobile: Every displayed label stays inside the scene
+PASS group-mobile: Displayed labels do not overlap one another
+PASS group-mobile: Labels leave the heading, package and controls readable
+PASS group-mobile: Player label is preserved when the scene is crowded
+PASS group-mobile: Overlapping transports protect only the focused silhouette
+PASS group-mobile: Crowded deployment still pauses on its canonical tick
+PASS group-mobile: Reload preserves the committed group appearance without relaunching
+PASS group-mobile: Group handoff retains the same run and three support identities
+PASS return-missing-desktop: Pause names the downed ally before any extraction input
+PASS return-missing-desktop: Shuttle warning states the actual missing-ally consequence
+PASS return-missing-desktop: Releasing the embark hold keeps the hunt and injured ally available
+PASS return-missing-desktop: Missing outcome matches the durable roster and report
+PASS return-missing-desktop: Return shows the same frozen hunter and committed equipment
+PASS return-missing-desktop: Confirmed debrief reload does not settle the hunt a second time
+PASS return-missing-desktop: Refused archive preserves the confirmed debrief and durable bytes
+PASS return-missing-desktop: Archive retry persists the same command exactly once without a duplicate report
+PASS return-rescued-mobile: Touch rescue stabilizes the actual acolyte through recorded frames
+PASS return-rescued-mobile: Mobile return dossier leaves the embark control inside the viewport
+PASS return-rescued-mobile: Successful rescue is visibly distinguished from an abandonment
+PASS return-rescued-mobile: Rescued debrief corresponds to extracted support, recovering roster and no missing ally
+PASS return-rescued-mobile: Acolyte debrief renders its frozen rig
+PASS return-rescued-mobile: Mobile debrief has no horizontal page overflow
+PASS return-rescued-mobile: No browser page errors
+PASS return-rescued-mobile: Every requested native resource was served
+{"status":"passed","checks":38,"out":"/workspace/scratch/7ed369999505/yautja-reserve/outputs/reserve-return-v4-c1895947"}

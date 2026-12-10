@@ -1,0 +1,15 @@
+{
+  "status": "ROOT_SOURCE_BYTES_PRECHECK_NOT_ADMITTED",
+  "sourceCommit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+  "sourceTree": "4f51333bcf76fe66bb507e2951f3b046846d4a7e",
+  "sourceFingerprint": {
+    "files": 6342,
+    "bytes": 202593721,
+    "sha256": "53dfcf6c8ce9eff1b11b7a70771791309c63329217e2f99268a0dd23b6a50401",
+    "allCurrentSourceFilesDirectlyHashed": true
+  },
+  "access": {
+    "checkout": 6342,
+    "gitObjectForSparseOmission": 0
+  }
+}
