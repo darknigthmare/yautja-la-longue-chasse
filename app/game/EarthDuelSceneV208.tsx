@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useId, useMemo, useRef } from "react";
 import { EARTH_TARGET_SPRITES } from "./earthTargetSpritesV209";
 import EarthDuelHunterV6, { earthDuelHunterGeometryV6, type EarthDuelHunterPresentationV6 } from "./EarthDuelHunterV6";
 import EarthDuelCaptureNetV7 from "./EarthDuelCaptureNetV7";
@@ -33,6 +33,7 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
   /** Read-only proof of the already accepted source action; never a command. */
   captureWitness?: EarthDuelNetWitnessV7 | null;
 }) {
+  const targetClipId = `earth-duel-target-clip-${useId().replace(/:/g, '')}`;
   const onGround = phase === "down" || phase === "identified" || phase === "secured";
   const carverSurrenders = sourceId === "T-CT-04A" && phase === "decision";
   const recordedSurrender = (defenselessAtDecision || unarmedAtDecision) && phase === "decision";
@@ -110,9 +111,18 @@ export default function EarthDuelSceneV208({ sourceId, phase, target, cue, cueSp
             data-earth-duel-art-origin={targetArt.origin ?? 'native'} data-earth-duel-art-review={targetArt.artisticStatus}
             x={-targetArt.width / 2} y={-targetArt.groundY} width={targetArt.width} height={targetArt.height}
             viewBox={targetFrame.rect.join(' ')} overflow="hidden" preserveAspectRatio="xMidYMax meet">
+              {/* A fitted SVG viewport can include side margins outside its
+                  viewBox. Clip the source cell itself so a neighbouring sheet
+                  frame cannot appear in those margins. Pixels and scale stay
+                  native; the same clip encloses the mirrored drawing. */}
+              <defs><clipPath id={targetClipId} clipPathUnits="userSpaceOnUse">
+                <rect x={targetFrame.rect[0]} y={targetFrame.rect[1]} width={targetFrame.rect[2]} height={targetFrame.rect[3]} />
+              </clipPath></defs>
+              <g clipPath={`url(#${targetClipId})`}>
               <g data-earth-duel-art-flip={targetArt.nativeFacing === 1 ? -1 : 1}
                 transform={targetArt.nativeFacing === 1 ? `translate(${2 * targetFrame.rect[0] + targetFrame.rect[2]} 0) scale(-1 1)` : undefined}>
                 <image href={targetArt.src} width={targetFrame.sourceWidth} height={targetFrame.sourceHeight} preserveAspectRatio="xMidYMid meet" />
+              </g>
               </g>
             </svg> : <image className={styles.body} data-earth-duel-native-target={targetArt.src} href={targetArt.src} x={-targetArt.width / 2} y={-targetArt.groundY}
               data-earth-duel-art-origin={targetArt.origin ?? 'native'} data-earth-duel-art-review={targetArt.artisticStatus}

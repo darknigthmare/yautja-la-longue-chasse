@@ -131,8 +131,9 @@ function Fixture() {
       .qa-v7-main{max-width:980px;margin:auto;padding:16px;color:#e8efe7;font:14px/1.5 system-ui,sans-serif}
       .qa-v7-main h1{font-size:24px;margin:0 0 8px}.qa-v7-main>p{max-width:850px;color:#b9c9bd}
       .qa-v7-controls{display:flex;flex-wrap:wrap;gap:12px;padding:12px;background:#15241e;border:1px solid #3c5746;border-radius:8px}
-      .qa-v7-controls label{display:flex;align-items:center;gap:6px}.qa-v7-controls input[type=text]{max-width:140px}
+      .qa-v7-controls label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%}.qa-v7-controls input[type=text]{max-width:140px}
       .qa-v7-controls select,.qa-v7-controls input[type=text],.qa-v7-controls button{font:inherit;padding:5px;border:1px solid #5b775b;background:#0d1914;color:#edf2e8;border-radius:3px}
+      .qa-v7-controls select{min-width:0;max-width:100%}
       .qa-v7-host{max-width:632px}.qa-v7-caption{font-size:12px;color:#aab8a7}.qa-v7-main button:disabled{opacity:.5}
       @media(max-width:600px){.qa-v7-main{padding:10px}.qa-v7-main h1{font-size:20px}.qa-v7-controls{gap:8px}}
     `}</style>

@@ -155,6 +155,10 @@ async function dom() {
         transform: getComputedStyle(node).transform,
       })),
       horizontalOverflow: document.documentElement.scrollWidth > innerWidth,
+      viewport: { width: innerWidth, scrollWidth: document.documentElement.scrollWidth },
+      overflowingControls: [...document.querySelectorAll('.qa-v7-controls, .qa-v7-controls label, .qa-v7-controls select, .qa-v7-controls input, .qa-v7-controls button')]
+        .map(node => ({ tag: node.tagName, text: node.textContent?.trim().slice(0, 100), rect: rect(node) }))
+        .filter(node => node.rect.width > 0 && (node.rect.x < 0 || node.rect.right > innerWidth)),
       dialogue: document.querySelector('[data-endgame-encounter] > [role="status"]')?.textContent,
       sceneLabel: scene.getAttribute('aria-label'), net: !!scene.querySelector('[data-earth-duel-net]'),
       netPresentation: netPresentation && { ...netPresentation.dataset },
@@ -175,8 +179,10 @@ async function verifyRig(label) {
     && closeTo(data.scene.height, data.scene.width * 180 / 600, .02)
     && f.x >= 0 && f.y >= 0 && f.x + f.width <= 600 && f.y + f.height <= 180
     && closeTo(data.rigRect.width, f.rect.width) && closeTo(data.rigRect.height, f.rect.height));
-  check(`${label}: body and equipment retain one ground registration and no horizontal page overflow`, data.hunter.earthDuelHunterFoot === '170:150'
-    && closeTo(f.x + f.width / 2, 170) && !data.horizontalOverflow && data.rig.rigFraming === 'none');
+  check(`${label}: body and equipment retain one ground registration`, data.hunter.earthDuelHunterFoot === '170:150'
+    && closeTo(f.x + f.width / 2, 170) && data.rig.rigFraming === 'none');
+  check(`${label}: production panel and fixture controls fit without horizontal page overflow`,
+    !data.horizontalOverflow && data.overflowingControls.length === 0);
   check(`${label}: capture keeps the equipped weapons stowed and never aims a laser`, data.hunter.earthDuelHunterStowed === 'true'
     && ['prepare', 'arming', 'armed', 'throw', 'recover', 'secured'].includes(data.netPresentation?.earthDuelNetPhase)
     && data.rig.aiming === 'false' && !data.laser
@@ -537,6 +543,18 @@ try {
   check('largest supported body preserves the 600x180 frame on a narrow viewport', result.data.scene.width < 390
     && result.data.foreign.rect.x >= result.data.scene.x && result.data.foreign.rect.right <= result.data.scene.right
     && result.data.foreign.rect.y >= result.data.scene.y && result.data.foreign.rect.bottom <= result.data.scene.bottom);
+  // A long native select label overflowed only with the CI runner's system font
+  // at 390 px. Also exercise the declared narrow viewport so the fixture itself
+  // cannot hide that regression on a platform with narrower glyphs.
+  await page.setViewportSize({ width: 320, height: 844 });
+  viewports.push({ scenario, width: 320, height: 844, reducedMotion: true });
+  result = await verifyRig('mobile-320-largest');
+  check('largest supported body stays fully within its frame at 320 pixels', result.data.scene.width < 320
+    && result.data.foreign.rect.x >= result.data.scene.x && result.data.foreign.rect.right <= result.data.scene.right
+    && result.data.foreign.rect.y >= result.data.scene.y && result.data.foreign.rect.bottom <= result.data.scene.bottom);
+  await shot('narrow-largest-reduced');
+  await page.setViewportSize({ width: 390, height: 844 });
+  viewports.push({ scenario, width: 390, height: 844, reducedMotion: true });
   await startMotionTrace('reduced-accepted-gestures', 700);
   await play('click'); await play('keyboard'); await ready(); data = await dom();
   const reducedTrace = await finishMotionTrace();

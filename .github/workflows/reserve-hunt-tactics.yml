@@ -107,6 +107,7 @@ on:
       - 'public/game/reserve-v6/**'
       - 'public/game/reserve-v7/**'
       - 'public/assets/mounted-grip-hands/**'
+      - 'public/game/sprites/v62/heads/**'
       - 'public/game/clan-war/v240/units/u01/**'
       - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
@@ -314,6 +315,7 @@ on:
       - 'public/game/reserve-v6/**'
       - 'public/game/reserve-v7/**'
       - 'public/assets/mounted-grip-hands/**'
+      - 'public/game/sprites/v62/heads/**'
       - 'public/game/clan-war/v240/units/u01/**'
       - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
@@ -627,7 +629,7 @@ jobs:
             /public/game/ships/v12/game-preserve-ship.webp
             /public/game/ships/v14/classic-predator-spaceship.webp
             /public/game/ships/v12/classic-predator-spaceship.webp
-            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/heads/
             /public/game/sprites/v62/masks/jungle.png
             /public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp
             /public/game/customisation/biomasks/rig-heads/classic-reference.webp
