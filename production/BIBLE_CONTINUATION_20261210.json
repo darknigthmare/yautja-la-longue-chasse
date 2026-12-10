@@ -3,7 +3,7 @@
   "asOf": "2026-12-10",
   "mainCommit": "47e43fe35612d761af98f25980b3b424db43290c",
   "integrationBase": "d9338db893c5ac937aed83f5053fc651f95e2572",
-  "scope": "Quatre lots publiés après examen des branches et PR. Les résultats ciblés GitHub sur E sont prouvés; l'inventaire officiel est admis séparément, la qualification générale de la nouvelle tête reste suivie. Aucune clôture globale de la Bible ni certification artistique 1:1.",
+  "scope": "Sept lots de continuation, avec cinq P0 radio partiellement implémentés. Les contrôles historiques H et a48e restent liés à leurs vraies têtes; les suites radio, forge, V264, /dev et la composition attendent leur propre CI. Aucune clôture globale de la Bible ni certification artistique 1:1.",
   "lots": [
     {
       "id": "SYS06-R1-07",
@@ -11,7 +11,7 @@
       "title": "Ajourner et reprendre une audience",
       "state": "partially-implemented",
       "delivered": "Dossier, pièces et témoins conservés; reprise explicite et révision persistante contre les anciennes sauvegardes.",
-      "verification": "85/85 tests, huit scénarios navigateur et lint : CI GitHub E réussie (run48643972193). Audience physique et campagne complète restent ouvertes.",
+      "verification": "85 tests et huit scénarios du panneau sur H : CI 48653941742 réussie. La nouvelle composition garde sa qualification distincte.",
       "remaining": "Audience physique, parcours naturel complet, équivalence manette/tactile et autres points SYS-06.",
       "evidence": "docs/tribunal-ajournement-sys06-20261210.md"
     },
@@ -21,7 +21,7 @@
       "title": "Objets forgés visibles au foyer",
       "state": "integrated-targeted-ci-pass",
       "delivered": "Original à son emplacement enregistré; pièce portée cachée, établi, coffre et déménagement cohérents.",
-      "verification": "13/13 tests, deux parcours 1280/390 et lint : CI GitHub E réussie. Fixture réelle typée, cadrage revu localement.",
+      "verification": "13 tests et deux parcours 1280/390 sur H : CI 48653941742 réussie. Les meubles, collisions et campagne complète restent hors lot.",
       "remaining": "Art complet des meubles et trophées, collisions/lumières et parcours naturel complet.",
       "evidence": "docs/gameplay/RESIDENCE_FORGE_VISIBLE_V1_2026-12-10.md"
     },
@@ -31,19 +31,49 @@
       "title": "Références Feral, Dek et Crossbolt",
       "state": "integrated-targeted-ci-pass",
       "delivered": "Deux éditions exactes raccordées aux modèles existants; lien Crossbolt corrigé vers le master V280; archive V260 conservée.",
-      "verification": "22/22 tests et six confirmations/reprises Forge : CI GitHub E réussie; références exactes et images existantes conservées.",
-      "remaining": "232 références sans illustration/raccord dans cette base; generated-unvalidated et revue artistique humaine conservés.",
+      "verification": "22 tests et six choix/reprises Forge sur H : CI 48653941742 réussie. La suite V264 a sa propre preuve à produire.",
+      "remaining": "La suite V264 raccorde deux références supplémentaires; 230 références sans illustration/raccord sont attendues après qualification. Exalted reste ouvert faute de paire confirmée.",
       "evidence": "docs/official-arsenal-reference-links-v263.md"
     },
     {
       "id": "DEV-CATALOGUE",
       "priority": "P1",
       "title": "Accès et versions des chantiers",
-      "state": "integrated-targeted-ci-pass",
-      "delivered": "31 accès, 13 jalons; destinations existantes, versions composées distinctes des PR ouvertes, lab biomask et stockage séparé explicités.",
-      "verification": "9/9 tests et onze contrôles navigateur : CI GitHub E réussie; aucune erreur JS/HTTP ni écriture de sauvegarde.",
-      "remaining": "Les nouvelles suites des PR non composées et la qualification globale de la nouvelle tête restent ouvertes.",
+      "state": "implemented-ci-pending",
+      "delivered": "34 accès, 16 jalons; radio et outil via campagne, Anubis/Ahab via apparence temporaire; liens documentaires sur I0 réel, métadonnées PR datées.",
+      "verification": "I1 61dd602c : neuf tests et treize contrôles navigateur publiés, 34 documents I0 vérifiés dans Git. CI 48665991952 en attente; aucun PASS actuel déduit.",
+      "remaining": "Qualification de la page composée et des recettes; les suites PR non composées restent ouvertes.",
       "evidence": "docs/qa/dev-catalogue-integration-20261210/README.md"
+    },
+    {
+      "id": "SYS17-R2-01/02/03/05/10",
+      "priority": "P0",
+      "title": "Contacts radio natifs, reçus et reprise",
+      "state": "partially-implemented",
+      "delivered": "Premier saut entre vrais acteurs radio : observation figée, délai, ACK distinct, âge conservé, voix audible séparée et checkpoint validé par les deux codecs.",
+      "verification": "15 tests module, quatre cas du vrai consommateur et trois scénarios HuntCanvas monté publiés. Source46db4615; CI 48663902700 encore en attente.",
+      "remaining": "AUD07, graphes/relais, réserve finie, rencontre complète deux postes et recyclage au-delà du plafond64 restent ouverts; pas de progression hors ligne.",
+      "evidence": "docs/hunt-contact-radio-sys17-v1-20261210.md"
+    },
+    {
+      "id": "FIELD-TOOL-SERVICE-V1",
+      "priority": "P1",
+      "title": "Dépôt et remise du Flaying Tool",
+      "state": "implemented-node-pass-ci-pending",
+      "delivered": "Deux matières payées une fois; propriété conservée, outil indisponible pendant dépôt, trois gestes confirmés, pause/reprise et renfort seulement à la remise; vrai writer protège la commande.",
+      "verification": "147 tests sur a48e réussis, dont13 nouveaux avec vrai storage/stale-save/lostACK; lint ensuite corrigé. Nouvelle tête96769345 attend lint/typecheck/navigateur, sans transfert de résultats.",
+      "remaining": "AUD08 universel, identité physique des exemplaires et poste individuel non couverts; service commun aux postes admis. Recette navigateur limitée au panneau/callback réel, pas GameClient entier.",
+      "evidence": "docs/gameplay/field-tool-service-v1-20261210.md"
+    },
+    {
+      "id": "ARSENAL-REFERENCE-V264",
+      "priority": "P1",
+      "title": "Anubis Eye of Ra et Ahab trois lames",
+      "state": "implemented-ci-pending",
+      "delivered": "Deux liens vers masters existants de l’édition exacte. Exalted refusé : le master et sa référence ne confirment qu’une lame. Aucun PNG ou statut artistique changé.",
+      "verification": "28 tests prévus, quatre scénarios Forge et huit captures sur Classic/Hornhead; source 8b0e4628 et CI 48661768400 encore en attente. Comptages61/235/230 attendus.",
+      "remaining": "230 références encore sans illustration/raccord; Exalted et les cinq études restent ouverts. Aperçu sans armure ni preuve de campagne complète ou de fidélité artistique 1:1.",
+      "evidence": "docs/official-arsenal-reference-links-v264.md"
     }
   ],
   "sourcePRs": [
@@ -57,18 +87,18 @@
     },
     {
       "id": "#322",
-      "title": "Planètes : 92 astres, orbites persistantes et 40 reconnaissances natives",
-      "head": "b07e94055244da175d0cc0c535fdc4709c3bdb55",
+      "title": "Planètes : orbites persistantes, 120 régions et camps durables",
+      "head": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
       "state": "open",
-      "composition": "Suite actuelle non déclarée intégrée",
+      "composition": "Suite actuelle à 120 régions non composée ; ses destinations ne deviennent pas jouables par ce suivi.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322"
     },
     {
       "id": "#321",
       "title": "Bible : audiences ajournables, forge visible, arsenal raccordé et catalogue /dev",
-      "head": "89a63828f915246b960a3e23b9ac0fee985c8920",
+      "head": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
       "state": "open",
-      "composition": "Quatre lots publiés et contrôles ciblés sur E; inventaire G admis et qualification globale de la suite suivie séparément.",
+      "composition": "H est la tête observée; composition I0 c11d339 et page I1 61dd602 publiées séparément, à qualifier puis à intégrer.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321"
     },
     {
@@ -113,18 +143,18 @@
     },
     {
       "id": "#315",
-      "title": "Parcours de vie V9 : enquête du prototype, décès historiques et succession",
-      "head": "768d181085e2994785bda3c1940d8f994da8e996",
+      "title": "Parcours de vie V10 : recherche spatiale de Saal, mémoire et succession",
+      "head": "c442d2d31b25d524d18fec97f795254a6fa7a916",
       "state": "open",
-      "composition": "Suite actuelle non déclarée intégrée",
+      "composition": "Suite V10 non composée ; le candidat conserve son jalon V5 antérieur.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315"
     },
     {
       "id": "#314",
-      "title": "Réserve V6 — chasseur modulaire, captifs lisibles et faunes animées",
-      "head": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+      "title": "Réserve V8 — filet articulé, faunes, cadrage natif et inventaire vérifié",
+      "head": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
       "state": "open",
-      "composition": "Suite actuelle non déclarée intégrée",
+      "composition": "Suite Réserve V8 non composée ; le candidat conserve sa Réserve V5.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314"
     },
     {
@@ -137,10 +167,15 @@
     }
   ],
   "limits": [
-    "129 tests ciblés et quatre recettes navigateur sont réussis sur E89a63828 (run48643972193, job149500852794). Ce résultat n'est pas attribué à une autre tête.",
-    "La tête source G78fea91 conserve le même code produit et corrige un seul harnais de test; ses contrôles généraux sont rejoués après admission de l'inventaire.",
-    "L'inventaire G se rapporte à7033 fichiers. Les anciens inventaires, reçus et échecs sont archivés; une admission de fichiers ne prouve pas une campagne complète.",
-    "Les sources des autres PR ont été relues au2026-12-10. Les avancées plus récentes, dont PR323/30434043, ne sont pas déclarées intégrées.",
-    "Les autres points de la Bible ne changent pas de statut; les nouveaux lots radio et dépôt d'outils restent distincts tant qu'ils ne sont pas intégrés et testés."
-  ]
+    "Les 129 contrôles ciblés et quatre recettes historiques ont réussi sur H a7fc0084 (run48653941742). Ce résultat ne devient pas une réussite de la composition suivante.",
+    "Le service de forge a147 tests réussis sur a48e; ses corrections de recette/lint et la nouvelle composition doivent réussir leurs propres vérifications.",
+    "Les cinq P0 SYS17 engagés restent partiellement implémentés. Réserve finie, graphes locaux et AUD07 ne sont pas fermés.",
+    "Les comptes V264 :61 raccords/235 références seules/230manquants sont des attentes tant que les tests de sa tête n’ont pas tourné. Aucune preuve de paire Exalted n’est inventée.",
+    "L’audit d’export recense421 sources consommées, dont303 PNG existants non couverts par G. L’extension d’inventaire vérifiera leurs octets sans promouvoir leur statut artistique.",
+    "Les têtes externes #315 V10, #322 :120 régions et #314 V8 ont avancé et restent explicitement non composées. main observé 47e43fe.",
+    "Les livres de suivi, reçus et inventaires historiques gardent leurs identités. La nouvelle génération officielle, sa revue des octets et la CI générale restent des étapes distinctes."
+  ],
+  "reviewedAtUtc": "2026-12-10T22:55:00Z",
+  "codeCheckpoint": "c11d3392e3ff4145c551ea18b38cd6a8dfa088f4",
+  "devCheckpoint": "61dd602c91ff370106ee22caeed509162456277c"
 }

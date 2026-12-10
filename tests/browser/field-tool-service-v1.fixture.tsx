@@ -37,10 +37,10 @@ function Fixture(){
     if(!result.ok)return false;
     saveRef.current=result.save;setSave(result.save);return true;
   };
-  const callback=makeConservationCallback({
+  const callback=(action:ConservationPanelActionV112,id:string)=>makeConservationCallback({
     saveRef,entry:{ownerCreatedAt:save.createdAt},screen,settingsOpen:false,archiveTransferBusy:false,
     archiveRecoveryIssue:null,campaignSaveBusy:false,activeHuntSessionRef:{current:null},persistSocialProgress:commit,
-  });
+  })(action,id);
   const ledger=save.inventory.harvestV112!,order=ledger.fieldToolServiceV1;
   return <main style={{maxWidth:960,margin:"auto",fontFamily:"system-ui",padding:12,color:"#e6f1e9",background:"#101916"}}>
     <h1>Recette de composant · commande de forge</h1>
@@ -54,8 +54,9 @@ function Fixture(){
       data-purchase={quoteFieldToolV111(save,"flaying-tool").failure}>
       Poste {screen} · original possédé {ownsFieldToolV111(save.inventory,"flaying-tool")?"oui":"non"}
       {" · "}disponible {fieldToolAvailableV111(save.inventory,"flaying-tool")?"oui":"non"}</p>
+    {/* This HUD sample prepares corpse proximity; no hunt or corpse actor is mounted. */}
     <HuntFieldGuideV112 bindings={save.settings.controlBindings} phase="running" climbing={false} grounded
-      stamina={100} corpseNearby={false} toolOwned={fieldToolAvailableV111(save.inventory,"flaying-tool")}
+      stamina={100} corpseNearby toolOwned={fieldToolAvailableV111(save.inventory,"flaying-tool")}
       toolDeposited={!!order&&order.status!=="received"} toolCondition={ledger.toolCondition}/>
     <div><button onClick={()=>{failure="before";setStatus("Prochaine écriture refusée");}}>Refuser la prochaine écriture</button>{" "}
       <button onClick={()=>{failure="after";setStatus("Prochain accusé perdu");}}>Perdre le prochain accusé</button>{" "}
