@@ -89,6 +89,7 @@ import { acceptTrophyTutorialCheckpointV6, inspectTrophyTutorialV6, type TrophyT
 import ConservationPanelV112, {type ConservationPanelActionV112} from "./ConservationPanelV112";
 import { craftResidenceSconceV1 } from "./systems/residenceForgeV1";
 import { forgeReinforcedFieldToolV1 } from "./systems/fieldToolForgeV1";
+import { actFieldToolServiceV1 } from "./systems/fieldToolServiceV1";
 import {startConservationV112,workConservationV112,pauseConservationV112,resumeConservationV112,repairFieldToolV112,archiveMountedSpecimenV112,deliverHarvestV112,harvestInventoryForV112,capacityForArmorV112} from "./systems/harvestInventoryV112";
 import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import { FIELD_TOOLS_V111, quoteFieldToolV111, purchaseFieldToolV111 } from "./systems/fieldToolsV111";
@@ -7016,7 +7017,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if(settingsOpen||archiveTransferBusy||archiveRecoveryIssue||campaignSaveBusy||!(screen==="armory"||screen==="trophies"))
       return {ok:false,message:"Atelier suspendu : reprenez le poste actif avant de travailler."};
     const current=saveRef.current;
-    const result=action==="start"?startConservationV112(current,id):
+    if(current.createdAt!==entry.ownerCreatedAt)return {ok:false,message:"Cette campagne a changé de propriétaire."};
+    if(action==="forge-tool" || action.startsWith("tool-service-")) {
+      const hunt=loadActiveHuntSave();
+      if(activeHuntSessionRef.current || hunt.failure || hunt.save?.ownerSaveCreatedAt===current.createdAt)
+        return {ok:false,message:"Termine et enregistre la chasse engagée avant de déposer ou reprendre cet outil."};
+    }
+    const result=action.startsWith("tool-service-")?actFieldToolServiceV1(current,action,id,{atForge:screen==="armory"}):
+      action==="start"?startConservationV112(current,id):
       action==="work"?workConservationV112(current,id):
       action==="pause"?pauseConservationV112(current,id):
       action==="resume"?resumeConservationV112(current,id):
@@ -7027,7 +7035,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if(!persistSocialProgress({profile:result.save.profile,inventory:result.save.inventory}))
       return {ok:false,message:"Travail non confirmé : aucun succès annoncé. Réessayez le même geste pour récupérer son enregistrement."};
     return {ok:true,message:result.message};
-  },[archiveRecoveryIssue,archiveTransferBusy,campaignSaveBusy,persistSocialProgress,screen,settingsOpen]);
+  },[archiveRecoveryIssue,archiveTransferBusy,campaignSaveBusy,entry.ownerCreatedAt,persistSocialProgress,screen,settingsOpen]);
 
   const purchaseEquipmentUpgrade = useCallback(
     (request: UpgradePurchaseRequest) => {
@@ -10129,6 +10137,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 }}
                 disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
                 allowEquipmentUpgrades={!newGamePhase && chromaticFacilityV115 !== "lab"}
+                atFieldToolForge={!newGamePhase && chromaticFacilityV115 === "forge"}
                 onToolUpgrade={!newGamePhase && chromaticFacilityV115 !== "lab" && !resumableHunt ? (apply, confirmation) => {
                   const hunt = loadActiveHuntSave();
                   return !activeHuntSessionRef.current && !hunt.failure && hunt.save?.ownerSaveCreatedAt !== saveRef.current.createdAt &&

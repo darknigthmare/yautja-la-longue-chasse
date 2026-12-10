@@ -179,7 +179,7 @@ import { createMotionDetectorV275, stepMotionDetectorV275, cloneMotionDetectorV2
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
 import {carriedFieldSpecimensV112,moveFieldSpecimenV112,fieldStashCanTakeV112,stepFieldStashesV112,fieldStashGeometryValidV112} from "./systems/fieldStashV112";
 import { stepCarcassTransportV277 } from "./systems/carcassTransportV277";
-import { ownsFieldToolV111 } from "./systems/fieldToolsV111";
+import { fieldToolAvailableV111 } from "./systems/fieldToolsV111";
 import { applyAnatomyDamageV112, anatomyIntegrityV112, anatomyPartsV112 } from "./systems/anatomyHarvestV112";
 import { anatomyPartDescriptorV282, anatomyFootprintV282 } from "./systems/anatomyProfilesV282";
 import { sharedAnatomyFieldLockedReasonV282, sharedAnatomyTrophyLockedReasonV282 } from "./systems/sharedAnatomyStockV282";
@@ -2837,7 +2837,7 @@ function makeGameState(
     plasmaColorV146: lightColorV146(appearance, "plasma", "") || undefined,
     plasmaLock: null,
     ecosystem: createCorpseDiscoveryV112(huntRitesRunIdV77(mission.id, ecologyRunSeed)),
-    flayingToolOwned: ownsFieldToolV111(inventory, "flaying-tool"),
+    flayingToolOwned: fieldToolAvailableV111(inventory, "flaying-tool"),
     harvestArmorIdV112: loadout.armorId,
     harvestDepotFreeV112: HARVEST_DEPOT_LIMIT_V112 - harvest.specimens.length,
     riteToolInitialConditionV112: harvest.toolCondition,
@@ -21839,7 +21839,7 @@ export default function HuntCanvas({
       />}
       {!frozenCustomLevel && activeAccessibility.fieldGuide && <HuntFieldGuideV112 bindings={activeBindings} gamepadButtons={activeAccessibility.gamepadButtons}
         phase={ui.phase} climbing={ui.climbing} grounded={ui.grounded} stamina={ui.stamina} corpseNearby={!!ui.huntRiteMenu}
-        gripExhausted={ui.gripExhaustedV112} toolOwned={ownsFieldToolV111(inventory,"flaying-tool")}
+        gripExhausted={ui.gripExhaustedV112} toolOwned={fieldToolAvailableV111(inventory,"flaying-tool")}
         toolCondition={ui.toolConditionV112} fieldLoad={ui.fieldLoadV112}
         navigation={ui.canopyNavigationV112} gripInput={activeAccessibility.gripInput} rite={ui.huntRiteMenu}/>}
       {/* Bloc : objectif courant annoncé aux lecteurs d’écran. */}
