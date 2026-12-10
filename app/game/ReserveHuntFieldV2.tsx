@@ -39,6 +39,8 @@ import styles from "./ReserveHuntFieldV2.module.css";
 
 export interface ReserveHuntFieldPropsV2 extends ReserveHuntFieldPropsV1 {
   createSceneAudio?(): SceneAudioPort | null;
+  /** /dev owns disposable memory and must not promise a saved campaign on exit. */
+  temporary?: boolean;
 }
 const PULSED_ACTIONS = (Object.keys(ACTIONS) as (keyof typeof ACTIONS)[]).filter((action): action is HeldAction => action !== "pause" && action !== "order");
 /** Preserve presses shorter than one physics tick. Each new press gets a true
@@ -408,7 +410,9 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
       const image = new Image(); image.onload = () => image.naturalWidth ? resolve() : reject(new Error(src));
       image.onerror = () => reject(new Error(src)); image.src = src;
     }))).then(() => { if (active) setAssetsReady(true); }, () => {
-      if (active) setAssetError("Une ressource du territoire est indisponible. Le manifeste reste sauvegardé ; recharge les visuels pour reprendre.");
+      if (active) setAssetError(latest.current.temporary
+        ? "Une ressource du territoire est indisponible. Le manifeste reste dans cet essai ; recharge les visuels pour reprendre."
+        : "Une ressource du territoire est indisponible. Le manifeste reste sauvegardé ; recharge les visuels pour reprendre.");
     });
     return () => { active = false; };
   }, [initial, assetAttempt]);
@@ -927,7 +931,8 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     </div>
     {(paused || props.externallyPaused || assetError || failure) && !done(snapshot) && <div className={styles.pause}>
       <div ref={pauseRef} className={styles.pausePanel} role="dialog" aria-modal="true" aria-label="Pause de chasse" tabIndex={-1} onKeyDown={trapPauseFocus} data-reserve-pause-tab={pauseTab}>
-        <div className={styles.pauseHeader}><div><span className={styles.eyebrow}>POSITIONS ET MANIFESTE CONSERVÉS</span><h3>{failure ? "Sauvegarde en attente" : assetError ? "Territoire en attente" : deployment.active ? "Déploiement en pause" : "Chasse en pause"}</h3></div><span className={styles.pauseClock}>{timeLabel(snapshot.tick)}</span></div>
+        <div className={styles.pauseHeader}><div><span className={styles.eyebrow}>{props.temporary ? "POSITIONS CONSERVÉES DANS CET ESSAI" : "POSITIONS ET MANIFESTE CONSERVÉS"}</span><h3>{failure ? props.temporary ? "Confirmation en attente" : "Sauvegarde en attente" : assetError ? "Territoire en attente" : deployment.active ? "Déploiement en pause" : "Chasse en pause"}</h3></div><span className={styles.pauseClock}>{timeLabel(snapshot.tick)}</span></div>
+        {props.temporary && <p className={styles.pauseError}>Quitter cet essai abandonne son état temporaire. Ta campagne reste conservée.</p>}
         <div className={styles.pauseTabs} role="tablist" aria-label="Dossier de terrain" onKeyDown={navigatePauseTabs}><button id="reserve-pause-hunt" type="button" role="tab" tabIndex={pauseTab === "hunt" ? 0 : -1} aria-controls="reserve-pause-content" aria-selected={pauseTab === "hunt"} onClick={() => setPauseTab("hunt")} data-pause-tab="hunt">Chasse</button><button id="reserve-pause-map" type="button" role="tab" tabIndex={pauseTab === "map" ? 0 : -1} aria-controls="reserve-pause-content" aria-selected={pauseTab === "map"} onClick={() => setPauseTab("map")} data-pause-tab="map">Territoire</button></div>
         {(failure || assetError) && <p className={styles.pauseError} role="alert">{failure || assetError}</p>}
         <div id="reserve-pause-content" className={styles.pauseBody} role="tabpanel" aria-labelledby={pauseTab === "map" ? "reserve-pause-map" : "reserve-pause-hunt"}>
@@ -948,7 +953,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         <div className={styles.pauseActions}><button ref={firstButton} type="button" disabled={!!props.externallyPaused || !assetsReady || !!assetError} onClick={resume}>{failure ? "Réessayer et reprendre" : assetsReady ? deployment.active ? "Continuer le déploiement" : "Reprendre la chasse" : "Chargement du territoire…"}</button>
           {!!assetError && <button type="button" onClick={() => { setAssetsReady(false); setAssetError(""); setAssetAttempt(value => value + 1); }}>Recharger les visuels</button>}
           {props.onSettings && <button type="button" onClick={() => { if (flush()) props.onSettings?.(); }}>Commandes et réglages</button>}
-          <button type="button" onClick={exit} disabled={!!props.externallyPaused}>Sauvegarder et quitter</button></div>
+          <button type="button" onClick={exit} disabled={!!props.externallyPaused}>{props.temporary ? "Quitter l’essai" : "Sauvegarder et quitter"}</button></div>
       </div>
     </div>}
     {done(snapshot) && <p className={styles.terminal}>Le territoire est clos. Le bilan conserve les captures, les pertes et l’état du groupe avant la prochaine sortie.</p>}

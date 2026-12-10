@@ -1,0 +1,14 @@
+✔ recent entries resolve existing destinations and source documents, with distinct access scopes (20.683271ms)
+✔ recent search combines terms, ignores French accents and preserves the access filter (2.155351ms)
+✔ recent catalogue server render exposes real links and disables pre-hydration actions (67.962023ms)
+✔ reserve admission starts empty, preserves its caller, and resets without sharing state (14.382507ms)
+✔ the reserve fixture launches its real hybrid deployment and replays frames without browser storage (464.811012ms)
+✔ the native reserve console distinguishes temporary acknowledgement from campaign saving (100.742533ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11212.760728

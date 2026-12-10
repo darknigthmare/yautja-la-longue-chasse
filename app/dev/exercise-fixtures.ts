@@ -1,6 +1,7 @@
 import { MISSIONS, MISSION_BY_ID } from "../game/data";
 import { RANK_THRESHOLDS } from "../game/save";
 import type { SaveGame } from "../game/types";
+import { prepareDevReserveSave } from "./reserve-fixture";
 import { anatomyPartsV112 } from "../game/systems/anatomyHarvestV112";
 import { CHRONICLE_EVIDENCE, CHRONICLE_RITES, normalizeClanChronicle } from "../game/systems/clanChronicle";
 import { ELITE_CLAN_TRIALS, verifyEliteClanTrial } from "../game/systems/eliteClanRitesV175";
@@ -172,6 +173,7 @@ function prepareTrophyHall(save: SaveGame): SaveGame {
 
 /** Historical inputs are prepared only in the disposable owner created by /dev. */
 export function prepareDevExercise(save: SaveGame, id: string): SaveGame {
+  if (id === "dev-reserve-hunt") return prepareDevReserveSave(save);
   if (id === "dev-origin-companions") {
     save.prologue = preparedChronicle(save);
     save.profile = { ...save.profile, rankId: "elite", acquiredRankIdV166: "elite", honor: RANK_THRESHOLDS.elite };
