@@ -17912,6 +17912,9 @@ export interface ModularHunterCanvasFrame {
   weaponChargeSeconds?: number;
   /** Cosmetic loaded-round state. Omitted by static previews; never changes ammunition. */
   crossboltLoaded?: boolean;
+  /** Scene-owned activation pose. This visual session cannot activate equipment. */
+  weaponMechanismPoseV284?: {shieldModelId: string | null; shieldRemainingSeconds: number; gauntletOpen: number};
+  weaponRecoilSecondsV284?: number;
   weaponHeat?: number;
   plasmaHeat?: number;
   pose: HunterRigPose;
@@ -18007,6 +18010,7 @@ export async function createModularHunterCanvasRenderer(options: {
   const game = makeGameState(MISSIONS[0], loadout, defaults.inventory, "hunter", appearance, true, false, "visual-compositor");
   const visualAppearance = hunterAppearanceForLoadedVariant(appearance, bank);
   const player = game.player;
+  player.weaponMechanics = normalizeWeaponMechanics(player.weaponMechanics);
   Object.assign(player, { x: 64, y: 70, width: 256, height: 384, gauntletOpen: 0 });
   let lastTime = 0;
   let lastCue: ModularHunterCanvasFrame["faceCue"];
@@ -18030,8 +18034,18 @@ export async function createModularHunterCanvasRenderer(options: {
       player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
       player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
       player.weaponChargeSeconds = Number.isFinite(frame.weaponChargeSeconds) ? Math.max(0, frame.weaponChargeSeconds!) : 0;
+      player.weaponCooldown = Number.isFinite(frame.weaponRecoilSecondsV284) ? Math.max(0,Math.min(.12,frame.weaponRecoilSecondsV284!)) : 0;
       if (typeof frame.crossboltLoaded === "boolean") externalCrossboltLoadedV282.set(game, frame.crossboltLoaded);
       else externalCrossboltLoadedV282.delete(game);
+      const mechanismPose = frame.weaponMechanismPoseV284;
+      if (player.weaponMechanics) {
+        const selectedShield = selectedProducedArsenal(appearance, "wrist-shield")?.id;
+        const remaining = frame.alive!==false&&mechanismPose?.shieldModelId === selectedShield && Number.isFinite(mechanismPose?.shieldRemainingSeconds)
+          ? Math.max(0, mechanismPose!.shieldRemainingSeconds) : 0;
+        player.weaponMechanics.shieldModelId = remaining > 0 ? selectedShield! : null;
+        player.weaponMechanics.shieldRemainingSeconds = remaining;
+      }
+      player.gauntletOpen = Number.isFinite(mechanismPose?.gauntletOpen) ? clamp(mechanismPose!.gauntletOpen, 0, 1) : 0;
       player.grounded = frame.pose !== "jump" && frame.pose !== "fall"; player.climbing = frame.pose === "climb";
       const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities }, delta, player.velocityX * player.facing, player.velocityY);
       player.dreadAngles = dreads.angles; player.dreadVelocities = dreads.velocities;

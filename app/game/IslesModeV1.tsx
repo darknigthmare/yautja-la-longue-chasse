@@ -9,6 +9,7 @@ import { defaultSave } from "./save";
 import { GameAudio } from "./sound";
 import { selectedProducedArsenal } from "./producedArsenal";
 import { PHG_CROSSBOLT_V282 } from "./systems/phgCrossboltV282";
+import {huntProjectileVisionV276} from "./systems/huntWeaponEffectsV276";
 import { hunterBodyPartPath } from "./hunterVisuals";
 import {stepHoldTogglesV112,normalizeHuntAccessibilityV112} from "./systems/huntAccessibilityV112";
 import {anatomyBodyMassV112} from "./systems/anatomyHarvestV112";
@@ -22,10 +23,16 @@ import { solvePredatorLeapRig } from "./hunterLeapPose";
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267";
 import { islesHunterLoadoutV268, type IslesHunterLoadoutV268 } from "./isles/islesHunterLoadoutV268";
 import { createIslesEquipmentV268, stepIslesEquipmentV268, suspendIslesEquipmentV268, mitigateIslesHitV268,
-  islesWeaponLoadedV283, islesWeaponModelIdV283, islesMeleeWeaponForV283, islesWeaponHeatV283, type IslesArsenalTargetV268 } from "./isles/islesEquipmentV268";
+  islesWeaponLoadedV283, islesWeaponModelIdV283, islesMeleeWeaponForV283, islesWeaponHeatV283,
+  damageIslesReconV284,islesReconStateV284,islesObservedTargetsV284,islesWeaponAssistanceV284,type IslesWeaponHitV268,type IslesArsenalTargetV268 } from "./isles/islesEquipmentV268";
+import {createIslesWeaponStatusesV284,confirmIslesWeaponStatusContactV284,stepIslesWeaponStatusesV284,
+  islesWeaponStatusViewsV284,clearIslesWeaponStatusesV284} from "./isles/islesWeaponStatusesV284";
+import {createIslesWeaponFeedbackV284,recordIslesWeaponActivationsV284,sampleIslesWeaponFeedbackV284} from "./isles/islesWeaponFeedbackV284";
+import {stepIslesPlasmaLockV284,type IslesPlasmaLockV284} from "./isles/islesPlasmaLockV284";
 import {islesProjectileSegmentClearV283} from "./isles/islesProjectileCollisionV283";
 import { islesGamepadCodesV268, islesKeyboardCodesV268 } from "./isles/islesInputV268";
 import {collectIslesSubjectsV268} from "./isles/islesSessionSubjectsV268";
+import type {IslesCompanionTargetV268} from "./isles/islesCompanionTargetV268";
 import {createIslesFieldcraftV268,stepIslesFieldcraftV268,commandIslesFieldcraftV268,islesFieldcraftViewV268,exportIslesFieldcraftV268,recordIslesFieldcraftDamageV268,
   type IslesFieldcraftInputV268,type IslesFieldcraftCommandV268,type IslesFieldcraftResultV268} from "./isles/islesFieldcraftV268";
 import {createIslesHunterSupportV268,stepIslesHunterSupportV268,commandIslesHoundV268,commandIslesCompanionV268,damageIslesHunterSupportV268,resolveIslesSupportHitV268,requestIslesHunterTechniqueV268,
@@ -185,6 +192,9 @@ interface HudV1 {
   stamina: number; maxStamina: number;
   weapon: string; weaponId: string; ammo: number | null; medicomps: number; healing: number;
   magazine: number | null; magazineCapacity: number; reloading: number;
+  drone:ReturnType<typeof islesReconStateV284>;
+  shieldSeconds:number;stabilizerSeconds:number;
+  plasmaLockProgress:number|null;
   gear: {label:string;charges:number}[];
   leap: string; leapCharge:number; leapValid:boolean; notice:string;
   scan: number; paused:boolean; heat:number; overheated:boolean;
@@ -306,6 +316,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const commandRef=useRef<(code:string,down:boolean)=>void>(()=>{});
   const fieldCommandRef=useRef<(command:IslesFieldcraftCommandV268)=>void>(()=>{});
   const supportCommandRef=useRef<(command:IslesSupportCommandV268)=>void>(()=>{});
+  const reconCommandRef=useRef<(command:"recall"|"hold"|"follow"|"recover"|"scout"|"patrol")=>void>(()=>{});
   const [fieldOpen,setFieldOpen]=useState(false),[supportOpen,setSupportOpen]=useState(false);
   const resumeRef=useRef<HTMLButtonElement>(null);
   const photoWasPaused=useRef(false);
@@ -363,6 +374,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const modelIds=Object.fromEntries([...new Set([...hunter.loadout.weaponIds,"wristblades" as const])]
       .flatMap(weaponId=>{const model=selectedProducedArsenal(hunter.appearance,weaponId);return model?[[weaponId,model.id]]:[];}));
     const equipment=createIslesEquipmentV268(hunter.loadout,{upgrades:hunter.upgrades,difficultyId:hunter.settings.difficultyId,modelIds});
+    const weaponStatuses=createIslesWeaponStatusesV284(),weaponFeedback=createIslesWeaponFeedbackV284();
+    const weaponContacts:{targetId:string;weapon:string;modelId?:string;contact?:string;before:number;after:number;installed:boolean;at:number}[]=[];
+    const shieldContacts:{attackerId?:string;before:number;after:number;at:number;energySpent:number}[]=[];
+    let bossStatusIncarnation=0;
+    let lastWeaponShotAt=-100;
+    let lastWeaponShotId:(typeof hunter.loadout.weaponIds)[number]|null=null;
+    let plasmaLock:IslesPlasmaLockV284|null=null;
+    let pendingRecon:"recall"|"hold"|"follow"|"recover"|"scout"|"patrol"|undefined;
+    reconCommandRef.current=command=>{if(!pausedNow){pendingRecon=command;canvas.focus({preventScroll:true});}};
     const effects=normalizeYautjaEffectsPreferences(hunter.appearance.effectsV267);
     const cloakProfile=effects.cloakProfile==="auto"?yautjaCloakStyleForMaskV267(hunter.appearance.biomaskId):effects.cloakProfile;
     let maskWorn=!!hunter.appearance.biomaskId,vision:VisionMode="normal",maskFlashAt=-100;
@@ -610,10 +630,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
     };
     const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak, people: reversePeople}, seed) : null;
-    if (match) {actor = match.yautja.actor;match.mitigateDamageV268=(amount,id)=>mitigateIslesHitV268(equipment,amount,id);}
+    if (match) {actor = match.yautja.actor;match.mitigateDamageV268=(amount,id)=>mitigateHunterHitV284(amount,id);}
     const loaded = kind === "free" || kind === "world" ? loadIslesProfileV1(readProfileStorage()) : null;
     const free: FreeHuntStateV1 | null = world && loaded ? createFreeHuntV1(world, freeRules, {movement, cloak}, loaded.profile, seed) : null;
-    if (free) {actor = free.player.actor;free.mitigateDamageV268=(amount,id)=>mitigateIslesHitV268(equipment,amount,id);}
+    if (free) {actor = free.player.actor;free.mitigateDamageV268=(amount,id)=>mitigateHunterHitV284(amount,id);}
     let saveNote = loaded?.warning ?? "";
     let lastSave = performance.now();
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
@@ -621,9 +641,21 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
     const supportSpeeds=new Map<string,number>();
-    const supportTargets=()=>support.companions.filter(member=>member.status==="active"&&member.health>0).map(member=>({id:member.id,x:member.x,y:member.y,z:member.z,health:member.health,cloaked:false}));
-    if(match)match.damageSupportV268=(id,amount)=>{damageIslesHunterSupportV268(support,id,amount);};
-    if(free)free.damageSupportV268=(id,amount)=>{damageIslesHunterSupportV268(support,id,amount);};
+    const supportTargets=()=>{
+      const targets:IslesCompanionTargetV268[]=support.companions.filter(member=>member.status==="active"&&member.health>0).map(member=>({id:member.id,x:member.x,y:member.y,z:member.z,health:member.health,cloaked:false}));
+      const drone=islesReconStateV284(equipment);
+      // A drone's y already is its centre; the AI keeps its real bite height.
+      if(drone&&drone.health>0&&!["docked","spent","damaged"].includes(drone.phase))targets.push({id:"recon:"+drone.modelId,
+        x:drone.x,y:drone.y,z:drone.z,health:drone.health,cloaked:drone.cloaked,aimHeight:0});
+      return targets;
+    };
+    const damageSecondaryTargetV284=(id:string,amount:number)=>{
+      const drone=islesReconStateV284(equipment);
+      if(drone&&id==="recon:"+drone.modelId)damageIslesReconV284(equipment,amount);
+      else damageIslesHunterSupportV268(support,id,amount);
+    };
+    if(match)match.damageSupportV268=damageSecondaryTargetV284;
+    if(free)free.damageSupportV268=damageSecondaryTargetV284;
     const pendingField:IslesFieldcraftCommandV268[]=[],pendingSupport:IslesSupportCommandV268[]=[];
     fieldCommandRef.current=command=>{if(!pausedNow)pendingField.push(command);};
     supportCommandRef.current=command=>{if(!pausedNow)pendingSupport.push(command);};
@@ -775,7 +807,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       leap=suspendPredatorLeap(leap);suspendIslesEquipmentV268(equipment);faceCue=null;
       stopNetworkVocal();remoteAudio.suspend();maskOptics.clear();maskFlashAt=-100;
       holdToggles=stepHoldTogglesV112(holdToggles,{up:false,aim:false},true);gripDirection=null;aiming=false;aimTarget=undefined;
-      pendingField.length=0;pendingSupport.length=0;
+      pendingField.length=0;pendingSupport.length=0;pendingRecon=undefined;plasmaLock=null;
       audio.setPaused(next);sound.setPaused(next);setPaused(next);
       if(!next){sound.gesture();void audio.unlock();canvas.focus({preventScroll:true});}
     };
@@ -905,6 +937,34 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     };
     const nativeTarget=(id:string)=>match?match.humans.find(t=>t.id===id)??match.wildlife.find(t=>t.id===id)??match.city?.people.people.find(t=>"person:"+t.id===id):free?free.npcs.find(t=>t.id===id):
       id.startsWith("person:")?living?.people.people.find(t=>t.id===id.slice(7)):id.startsWith("animal:")?living?.fauna.animals.find(t=>t.id===id.slice(7)):undefined;
+    const liveBossIdentityV284=()=>`${living?.boss?.boss}:${bossStatusIncarnation}`;
+    const statusTargets=()=>subjects().map(target=>({id:target.id,health:target.health,
+      dead:target.dead||target.health<=0||target.id==="boss"&&living?.boss?.status!=="fighting",active:target.active,
+      // Feet on a wet tile are not enough: the burn-bearing body must reach the water.
+      immersed:["water","ford"].includes(kindAtV1(map,...tileAtV1(map,target.x,target.z)))&&target.y+.8<=movement.waterLevel,
+      identity:target.id==="boss"?liveBossIdentityV284():`${target.id}:${target.speciesId}`}));
+    const confirmWeaponHitV284=(hit:IslesWeaponHitV268,before:number,after?:number)=>{
+      const current=statusTargets().find(target=>target.id===hit.targetId),remaining=after??current?.health;
+      if(!Number.isFinite(before)||remaining===undefined||!Number.isFinite(remaining))return;
+      const installed=Object.hasOwn(WEAPON_BY_ID,hit.weapon)&&confirmIslesWeaponStatusContactV284(weaponStatuses,{
+        targetId:hit.targetId,weaponId:hit.weapon as keyof typeof WEAPON_BY_ID,modelId:hit.weaponModelId,
+        contact:hit.contact??"status",source:hit.source,healthBefore:before,healthAfter:remaining,
+        identity:hit.identity??current?.identity,immersed:current?.immersed});
+      if(remaining<before){weaponContacts.push({targetId:hit.targetId,weapon:hit.weapon,modelId:hit.weaponModelId,contact:hit.contact,
+        before,after:remaining,installed,at:seconds});if(weaponContacts.length>32)weaponContacts.shift();}
+    };
+    const mitigateHunterHitV284=(amount:number,attackerId?:string)=>{
+      const actualActor=match?.yautja.actor??free?.player.actor??actor;
+      const attacker=attackerId?subjects().find(target=>target.id===attackerId):undefined;
+      // A missing direction (gas, cold, hazards) cannot be caught by a wrist shield.
+      equipment.energy=actualActor.cloakEnergy;
+      const beforeEnergy=equipment.energy;
+      const damage=mitigateIslesHitV268(equipment,amount,attackerId,attacker?{actor:actualActor,attacker}:undefined);
+      actualActor.cloakEnergy=equipment.energy;
+      if(beforeEnergy>equipment.energy){shieldContacts.push({attackerId,before:amount,after:damage,at:seconds,energySpent:beforeEnergy-equipment.energy});
+        if(shieldContacts.length>32)shieldContacts.shift();}
+      return damage;
+    };
     const recordFieldDamage=(hit:{targetId:string;amount:number;melee:boolean;knockback?:number;verticalKnockback?:number;hitStun?:number;breaksGuard?:boolean})=>{const target=subjects().find(s=>s.id===hit.targetId);if(!target||target.dead)return;
       if(match?.yautja.duel.phase==="active"&&(!hit.melee||hit.targetId!==match.yautja.duel.humanId))return;
       if(hit.amount>0)recordIslesFieldcraftDamageV268(fieldcraft,{targetId:hit.targetId,damage:hit.amount,remainingHealth:target.health,maxHealth:target.maxHealth,source:hit.melee?"melee":"weapon"});
@@ -928,7 +988,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const taking=!!match?.yautja.trophy||!!free?.player.trophy||!!living?.trophies.taking;
       const dueling=match?.yautja.duel.phase==="active";
       const actionLocked=dead||taking||!!living?.riding;
-      if(actionLocked){pendingField.length=0;pendingSupport.length=0;}
+      if(actionLocked){pendingField.length=0;pendingSupport.length=0;pendingRecon=undefined;}
       holdToggles=stepHoldTogglesV112(holdToggles,{up:held("KeyW","ArrowUp"),aim:held("KeyK")},actionLocked);
       aiming=!actionLocked&&(accessibility.aimInput==="toggle"?holdToggles.aimLatched:held("KeyK"));
       if(accessibility.gripInput==="toggle"){
@@ -962,6 +1022,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
       if(!maskWorn||match&&match.yautja.jammedFor>0)vision="normal";
       thermal=vision==="thermal";
+      const selectedWeapon=hunter.loadout.weaponIds[first&&once("KeyU")&&!actionLocked?(equipment.selected===0?1:0):equipment.selected];
+      plasmaLock=stepIslesPlasmaLockV284(plasmaLock,{origin:{x:actor.x,y:actor.y+1.35,z:actor.z},target:aimTarget??null,dt,
+        enabled:selectedWeapon==="plasma-caster"&&aiming&&maskWorn&&!(match&&match.yautja.jammedFor>0)&&!actionLocked&&!fieldBusy,
+        stabilized:islesWeaponAssistanceV284(equipment).remainingSeconds>0,maximumRange:35,
+        clear:(a,b)=>lineClear(a,b)&&islesProjectileSegmentClearV283(map,a,b)});
       const direction=Math.hypot(input.moveX,input.moveZ)>.05?{x:input.moveX,z:input.moveZ}:undefined;
       leapPreview=previewIslesLeapV268(actor,map,stepMovement,leap.charge,direction,fieldLoad);
       const leapt=stepPredatorLeap(leap,{deltaSeconds:dt,pressed:first&&once("KeyB"),held:held("KeyB"),grounded:actor.grounded,climbing:actor.climbing,stamina:equipment.stamina,
@@ -972,12 +1037,25 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(leapt.reason)equipment.message=leapt.reason==="landing"?leapPreview.reason:leapt.reason==="stamina"?"Endurance insuffisante pour ce bond.":"Le bond est indisponible pendant cette action.";
       equipment.energy=actor.cloakEnergy;
       const gear=first&&once("Digit9")?0:first&&once("Digit0")?1:undefined;
+      const reconControl=first?pendingRecon:undefined;if(first)pendingRecon=undefined;
+      const reconCommand:Parameters<typeof stepIslesEquipmentV268>[1]["reconCommand"]=reconControl==="scout"||reconControl==="patrol"?{type:reconControl,
+        point:aimTarget?{x:aimTarget.x,y:aimTarget.y+3,z:aimTarget.z}:{x:actor.x+Math.sin(actor.facing)*8,y:actor.y+3,z:actor.z+Math.cos(actor.facing)*8}}:reconControl;
       const arsenal=stepIslesEquipmentV268(equipment,{dt,actor,loadout:hunter.loadout,targets:weaponTargets(),
-        clear:(a,b)=>islesProjectileSegmentClearV283(map,a,b),groundHeight,health:beforeHealth,maxHealth:armor.maxHealth,
-        melee:first&&(once("KeyE")||once("KeyJ")),firePressed:first&&once("KeyF"),fireHeld:held("KeyF"),aimPoint:aimTarget?{...aimTarget,y:aimTarget.y+1}:undefined,
+        clear:(a,b)=>islesProjectileSegmentClearV283(map,a,b),visible:lineClear,groundHeight,health:beforeHealth,maxHealth:armor.maxHealth,
+        melee:first&&(once("KeyE")||once("KeyJ")),firePressed:first&&once("KeyF"),fireHeld:held("KeyF"),
+        aimPoint:selectedWeapon==="plasma-caster"?(plasmaLock?.progress===1?plasmaLock.point:undefined):aimTarget?{...aimTarget,y:aimTarget.y+1}:undefined,
         guidanceEnabled:aiming&&maskWorn&&!(match&&match.yautja.jammedFor>0),
+        maskWorn,jammed:!!match&&match.yautja.jammedFor>0,reconCommand,
         switchWeapon:first&&once("KeyU"),gear,heal:first&&once("KeyH"),parry:first&&once("KeyP"),dodge:first&&once("AltLeft"),locked:actionLocked||fieldBusy,
         moving:Math.hypot(input.moveX,input.moveZ)>.05,rangedLocked:dueling,plasma:freeRules.player});
+      recordIslesWeaponActivationsV284(weaponFeedback,arsenal.activations,seconds,actor.facing);
+      if(arsenal.fired.length){lastWeaponShotAt=seconds;lastWeaponShotId=arsenal.fired[arsenal.fired.length-1];}
+      if(arsenal.activations.some(activation=>activation.kind==="targeting"||activation.kind==="recon"))flashMask("scan");
+      if(weaponStatuses.targets.size)arsenal.hits.push(...stepIslesWeaponStatusesV284(weaponStatuses,{dt,stopped:dead,targets:statusTargets()}));
+      if(arsenal.hits.some(hit=>hit.contact==="status")){
+        const currentStatusTargets=statusTargets();
+        arsenal.hits=arsenal.hits.filter(hit=>hit.contact!=="status"||currentStatusTargets.some(target=>target.id===hit.targetId&&target.identity===hit.identity));
+      }
       const previousSupport=support.companions.map(member=>({id:member.id,x:member.x,z:member.z}));
       const supported=stepIslesHunterSupportV268(support,supportInput(dt));
       for(const member of support.companions){const before=previousSupport.find(previous=>previous.id===member.id);
@@ -1015,13 +1093,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         stepReverseHuntV1(match, {...input, strike: false, plasma: false, trophyHeld: held("KeyT"),
           selfDestruct: first && once("Enter"), acceptDuel: first && once("KeyY"), thermal}, map, rules, {movement:stepMovement, cloak, people: reversePeople}, dt);
         actor = match.yautja.actor;
-        for(const hit of arsenal.hits){recordFieldDamage(hit);applyReverseWeaponHitV268(match,rules,hit,reversePeople);}
+        for(const hit of arsenal.hits){const before=subjects().find(target=>target.id===hit.targetId)?.health??NaN;
+          recordFieldDamage(hit);applyReverseWeaponHitV268(match,rules,hit,reversePeople);confirmWeaponHitV284(hit,before);}
         if (match.yautja.jammedFor > 0) {thermal = false;vision="normal";}
       } else if (free && world) {
         stepFreeHuntV1(free, {...input, useReadyWeapon: false, strike: false, plasma: false, trophyHeld: held("KeyT")&&!fieldBusy&&free.carried.length<armor.carryingCapacity, interact: first && once("KeyG")},
           world, freeRules, {movement:stepMovement, cloak}, dt);
         actor = free.player.actor;
-        for(const hit of arsenal.hits){recordFieldDamage(hit);applyFreeHuntWeaponHitV268(free,world,freeRules,hit);}
+        for(const hit of arsenal.hits){const before=subjects().find(target=>target.id===hit.targetId)?.health??NaN;
+          recordFieldDamage(hit);applyFreeHuntWeaponHitV268(free,world,freeRules,hit);confirmWeaponHitV284(hit,before);}
       } else if (archipelago && living) {
         // Weather of the island under the hunter: it drains the cloak, slows the pace and stops boats and aircraft.
         const place = archipelago.placeAt(actor.x, actor.z), islandId = place?.islandId ?? "";
@@ -1029,6 +1109,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         // Per step: G free of the vehicles, kills and wounds of the hunter, reports (read by the mission under way).
         let gFree = false, missionCivilianHurt = false, missionReported = false;
         const bossHits: {damage: number; weapon: IslesBossWeaponV1; target?: string}[] = [];
+        const bossHitSources:IslesWeaponHitV268[]=[];
+        const bossHitOwnerIdentity=liveBossIdentityV284();
         const missionKills: {id: string; type: string}[] = [];
         // Worthy kills of this step, told to the contracts and the bounties of the free hunt.
         const huntKills: {target: string; weapon: "blade" | "plasma"; seen: boolean; person?: string}[] = [];
@@ -1131,7 +1213,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
-          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageIslesHunterSupportV268(support,event.targetId,event.damage);else if(!living.riding){living.health -= mitigateIslesHitV268(equipment,event.damage,"animal:"+event.animalId); living.hurtAt = seconds;} }
+          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= mitigateHunterHitV284(event.damage,"animal:"+event.animalId); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + (livingJson.species[event.species as keyof typeof livingJson.species]?.label ?? event.species));
           if (event.type === "preyKilled") note("Un " + (livingJson.species[event.predator as keyof typeof livingJson.species]?.label ?? event.predator) + " abat un "
             + (livingJson.species[event.prey as keyof typeof livingJson.species]?.label ?? event.prey) + ".");
@@ -1143,7 +1225,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         living.people = lived.state;
         spent("people", peopleFrom);
         for (const event of lived.events) {
-          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageIslesHunterSupportV268(support,event.targetId,event.damage);else{living.health -= mitigateIslesHitV268(equipment,event.damage,"person:"+event.by); living.hurtAt = seconds;} }
+          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= mitigateHunterHitV284(event.damage,"person:"+event.by); living.hurtAt = seconds;} }
           if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; }
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
           if (event.type === "lost") note("Ils ont perdu votre trace.");
@@ -1215,10 +1297,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           }
         }
         for(const impact of arsenal.hits){
+          const before=subjects().find(target=>target.id===impact.targetId)?.health??NaN;
           recordFieldDamage(impact);
           if(impact.targetId==="boss"&&living.boss){
-            const part=Object.entries(living.boss.parts).find(([,left])=>left>0)?.[0];
+            // A status pulse retains the wounded body. It cannot retarget a new armour part.
+            const part=impact.contact!=="status"?Object.entries(living.boss.parts).find(([,left])=>left>0)?.[0]:undefined;
             bossHits.push({damage:impact.amount,weapon:impact.melee?"blade":"plasma",...(!impact.melee&&part?{target:part}:{})});
+            bossHitSources.push(impact);
             const last=bossHits[bossHits.length-1];
             if(living.boss.boss===siegeRules.boss.id)realtime?.send({type:"bossHit",boss:living.boss.boss,damage:last.damage,weapon:last.weapon,...(last.target?{part:last.target}:{})});
           }else if(impact.targetId.startsWith("person:")){
@@ -1267,6 +1352,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (hit.killed) realtime?.send({type: "kill", target: target.id, kind: "animal"});
             if (hit.killed) { living.honor += gained; note(name + " abattu" + (gained ? " · honneur + " + gained : " · aucun honneur")); } else note(name + " touché");
           }
+          if(impact.targetId!=="boss")confirmWeaponHitV284(impact,before);
         }
         // The bosses of the Hale arc (islesBossV1): set when their step comes, fought, then the final choice.
         if (worldProfile) {
@@ -1281,6 +1367,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 for (const char of wanted.boss) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
                 if (wanted.boss === siegeRules.boss.id) bossRules = islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters());
                 living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash);
+                bossStatusIncarnation++;
               }
             }
           }
@@ -1295,11 +1382,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               const remote = islesSiegeAcceptHitsV1(siegeRules, remoteBossHits.splice(0), {boss: b.boss === siegeRules.boss.id && b.status === "fighting" ? b.boss : null,
                 present: realtime?.hunters().map(item => item.id) ?? [], now: performance.now(), log: remoteHitLog});
               remoteHitLog = remote.log;
-              const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: [...bossHits, ...remote.hits],
+              const sameBoss=bossHitOwnerIdentity===liveBossIdentityV284();
+              const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: [...(sameBoss?bossHits:[]), ...remote.hits],
                 lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
                 canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt);
               living.boss = out.state;
-              if (out.hunterDamage > 0) { living.health -= mitigateIslesHitV268(equipment,out.hunterDamage,"boss"); living.hurtAt = seconds; }
+              for(const receipt of out.appliedHitsV284??[]){const impact=sameBoss?bossHitSources[receipt.index]:undefined;
+                if(impact&&receipt.target==="body")confirmWeaponHitV284(impact,receipt.healthBefore,receipt.healthAfter);}
+              if (out.hunterDamage > 0) {
+                const directed=out.events.reduce((sum,event)=>sum+(event.type==="attack"&&event.hit?event.damage:0),0);
+                living.health-=mitigateHunterHitV284(directed,"boss")+mitigateHunterHitV284(Math.max(0,out.hunterDamage-directed));
+                living.hurtAt = seconds;
+              }
               for (const event of out.events) {
                 if (event.type === "phase") note(bossRules.bosses[event.boss]?.label + " · " + event.label + (event.text ? " : " + event.text : ""));
                 else if (event.type === "line") note(event.speaker + " : « " + event.text + " »");
@@ -1444,6 +1538,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         actor = stepIslesActorV1(actor, input, map, stepMovement, cloak, dt).actor;
       }
       for(const hit of supported.hits){const target=subjects().find(s=>s.id===hit.targetId);resolveIslesSupportHitV268(support,hit,{dead:!target||target.dead,damage:target?.damage});}
+      // Reconcile deaths, removals and changed boss incarnations after authoritative owners ran.
+      if(weaponStatuses.targets.size)stepIslesWeaponStatusesV284(weaponStatuses,{dt:0,targets:statusTargets()});
       const reactionFrames=stepIslesHunterReactionsV268(reactions,{dt,targets:arsenalTargets(),clear:lineClear,groundAt:supportGround});reactionHeights.clear();
       for(const frame of reactionFrames){const target=frame.targetId==="boss"?living?.boss:nativeTarget(frame.targetId);if(target){target.x=frame.x;target.z=frame.z;
         if("restrainedForV268" in target||"state" in target||"status" in target)Object.assign(target,{restrainedForV268:Math.max((target as {restrainedForV268?:number}).restrainedForV268??0,frame.hitStunSeconds)});}
@@ -1494,6 +1590,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const weaponHeat=islesWeaponHeatV283(equipment,activeWeapon).heat/(islesWeaponModelIdV283(equipment,activeWeapon)?100:freeRules.player.plasmaOverheat);
       const plasmaHeat=islesWeaponHeatV283(equipment,"plasma-caster").heat/(islesWeaponModelIdV283(equipment,"plasma-caster")?100:freeRules.player.plasmaOverheat);
       return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,weaponHeat),plasmaHeat:Math.min(1,plasmaHeat),pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):speed>12?"run":"idle",
+        weaponMechanismPoseV284:{shieldModelId:equipment.weaponMechanics?.shieldModelId??null,
+          shieldRemainingSeconds:health()>0?(equipment.weaponMechanics?.shieldRemainingSeconds??0):0,
+          gauntletOpen:weaponFeedback.activations.some(activation=>(activation.kind==="sonic"||activation.kind==="targeting")&&seconds-activation.at<.65)?1:0},
+        weaponRecoilSecondsV284:activeWeapon===lastWeaponShotId?Math.max(0,.12-(seconds-lastWeaponShotAt))*(activeWeapon==="plasma-caster"?islesWeaponAssistanceV284(equipment).recoilMultiplier:1):0,
         ...(crossboltModel===PHG_CROSSBOLT_V282.modelId?{crossboltLoaded:islesWeaponLoadedV283(equipment,"spear-gun")}:{}),
         speed,verticalVelocity:-actor.vy*40,facing:front,maskWorn,weaponSlot:equipment.selected,
         bladeExtension:equipment.melee.phase!=="idle"?1:0,aiming:aim,aimAngle,faceCue:activeFace,vocalReceipt:faceTime!==null?faceCue?.receipt:undefined,maskFlashAt,
@@ -1515,18 +1615,27 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           facing:Math.sin(member.facing-yaw)>=0?1:-1,maskWorn:!!member.appearance.biomaskId,bladeExtension:member.attackCooldown>.5?1:0}});
       if(support.hound){const hound=support.hound;list.push({id:"support-hound:"+hound.id,kind:"animal",x:hound.x,y:hound.y,z:hound.z,facing:hound.facing,downed:hound.field.dead,
         houndKit:{catalogueId:hound.catalogueId,appearance:hound.appearance},signature:{material:"fauna",alive:!hound.field.dead}});}
-      if(aimTarget)list.push({id:"aim-target",kind:"marker",x:aimTarget.x,y:aimTarget.y+2,z:aimTarget.z,facing:0,color:"#ff7458"});
+      if(aimTarget)list.push({id:"aim-target",kind:"marker",x:aimTarget.x,y:aimTarget.y+2,z:aimTarget.z,facing:0,color:plasmaLock?.progress===1?"#a3f07b":"#ff7458"});
       const field=islesFieldcraftViewV268(fieldcraft,fieldInput());
       if(field.wristcomp.pin){const pin=field.wristcomp.pin;list.push({id:"wristcomp-pin",kind:"marker",x:pin.x,y:groundHeight(pin.x,pin.z),z:pin.z,facing:0,color:"#75f5c2"});}
       for(const stash of field.stashes)list.push({id:"field-stash:"+stash.specimenId,kind:"piece",...stash,facing:0,signature:{material:"corpse",heat:.1}});
       if(vision!=="normal")for(const track of field.tracks)if(Math.hypot(track.x-actor.x,track.z-actor.z)<18&&track.intensity>.01)list.push({...track,id:"field-track:"+track.id,kind:"projectile",y:track.y+.06,facing:0,size:[.07,.03,.07],color:"#c8d8a4",signature:{material:"terrain",heat:.2}});
       for(const projectile of equipment.projectiles)list.push({id:"arsenal:"+projectile.id,kind:"projectile",x:projectile.x,y:projectile.y,z:projectile.z,
         facing:Math.atan2(projectile.vx,projectile.vz),color:WEAPON_BY_ID[projectile.weapon].color,size:[projectile.dropped?.16:.11,.1,.1],
-        signature:{material:projectile.attack.family==="energy"?"plasma":"metal",heat:projectile.attack.family==="energy"?.98:.2,predtech:1}});
+        signature:huntProjectileVisionV276({weaponId:projectile.weapon,weaponModelId:projectile.weaponModelId,spentPickup:projectile.dropped})});
       for(const gadget of equipment.gadgets)list.push({id:"gadget:"+gadget.id,kind:"piece",x:gadget.x,y:gadget.y,z:gadget.z,facing:0,signature:{material:"technology",predtech:1}});
       if(leap.phase==="aim"&&leapPreview.landing)list.push({id:"leap-landing",kind:"marker",...leapPreview.landing,facing:0,color:leapPreview.valid?"#a3f07b":"#ed6e5f"});
       for(const [index,point] of (leap.phase==="aim"?leapPreview.points:[]).entries())list.push({id:"arc:"+index,kind:"projectile",...point,facing:0,color:leapPreview.valid?"#a3f07b":"#ed6e5f",size:[.06,.06,.06],signature:{material:"technology",predtech:1}});
-      for(const t of arsenalTargets())if(equipment.marks[t.id])list.push({id:"scan:"+t.id,kind:"marker",x:t.x,y:t.y+2,z:t.z,facing:0,color:"#d6f18c"});
+      const observed=islesObservedTargetsV284(equipment),observedIds=new Set(observed.map(mark=>mark.targetId));
+      if(maskWorn&&!(match&&match.yautja.jammedFor>0))for(const mark of observed)list.push({id:"observed:"+mark.modelId+":"+mark.targetId,kind:"marker",x:mark.x,y:mark.y+2,z:mark.z,facing:0,color:"#d6f18c"});
+      // Generic scan/support marks retain their existing contract, but never override a frozen model observation.
+      for(const t of arsenalTargets())if(equipment.marks[t.id]&&!observedIds.has(t.id))list.push({id:"scan:"+t.id,kind:"marker",x:t.x,y:t.y+2,z:t.z,facing:0,color:"#d6f18c"});
+      for(const sample of sampleIslesWeaponFeedbackV284(weaponFeedback,seconds,reducedMotion))list.push({id:sample.id,kind:"equipment-effect",x:sample.x,y:sample.y,z:sample.z,facing:sample.facing,weaponEffectV284:sample.effect});
+      if(!hunterDown&&(equipment.weaponMechanics?.shieldRemainingSeconds??0)>0)list.push({id:"active-wrist-shield",kind:"equipment-effect",x:actor.x,y:actor.y,z:actor.z,facing:actor.facing,
+        weaponEffectV284:{kind:"shield",radius:1,progress:1,opacity:.2,modelId:equipment.weaponMechanics?.shieldModelId??undefined}});
+      const drone=islesReconStateV284(equipment);
+      if(drone&&!["docked","spent"].includes(drone.phase))list.push({id:"recon:"+drone.modelId,kind:"equipment-effect",x:drone.x,y:drone.y,z:drone.z,facing:actor.facing,
+        weaponEffectV284:{kind:"drone",radius:1,progress:1,opacity:drone.cloaked&&vision==="normal"?.18:1,modelId:drone.modelId}});
       // A boss of the Hale arc: Kost, or Hale in his armour (a person of a strong colour until their models exist).
       if (living?.boss && living.boss.status !== "resolved") {
         const b = living.boss;
@@ -1644,6 +1753,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         const index=list.findIndex(e=>e.id===entityId);if(index>=0){if(body.erased)list.splice(index,1);else{Object.assign(list[index],{x:body.x,y:body.y,z:body.z});if(body.hung)list[index].downed=false;}}}
       for(const entity of list){const key=match?.city&&entity.id.startsWith("city:")?"person:"+entity.id.slice(5):living?entity.kind==="npc"?"person:"+entity.id:entity.kind==="animal"?"animal:"+entity.id:entity.id.startsWith("boss:")?"boss":entity.id:entity.id;entity.y+=reactionHeights.get(key)??0;}
       for(const entity of list)if(entity.downed&&entity.alive!==true){if(!corpseTimes.has(entity.id))corpseTimes.set(entity.id,seconds);entity.deadFor=seconds-corpseTimes.get(entity.id)!;}
+      const statusViews=weaponStatuses.targets.size?islesWeaponStatusViewsV284(weaponStatuses,statusTargets()):[];
+      for(const status of statusViews){
+        const id=status.targetId==="boss"?"boss:"+living?.boss?.boss:status.targetId.startsWith("person:")?
+          (match?.city?"city:":"")+status.targetId.slice(7):status.targetId.startsWith("animal:")?status.targetId.slice(7):status.targetId;
+        const target=list.find(entity=>entity.id===id);
+        // An obscured/culled actor gets no free-floating effect that exposes its current position.
+        if(!target||target.downed||target.alive===false)continue;
+        if(status.burn)list.push({id:"burn:"+id,kind:"equipment-effect",x:target.x,y:target.y,z:target.z,facing:target.facing,
+          weaponEffectV284:{kind:"burn",radius:1,progress:1,opacity:1,burn:status.burn}});
+        if(status.bleed)list.push({id:"bleed:"+id,kind:"equipment-effect",x:target.x,y:target.y,z:target.z,facing:target.facing,
+          weaponEffectV284:{kind:"bleed",radius:1,progress:1,opacity:1,bleed:status.bleed}});
+      }
       return list;
     };
 
@@ -1740,6 +1861,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         weapon:selectedProducedArsenal(hunter.appearance,activeWeapon)?.label??WEAPON_BY_ID[activeWeapon].name,
         weaponId:activeWeapon,ammo:equipment.ammo[activeWeapon]??null,
         magazine:magazineCapacity>0?(activeMechanism?.magazineRemaining??0):null,magazineCapacity,reloading:activeMechanism?.reloadRemainingSeconds??0,
+        drone:islesReconStateV284(equipment),shieldSeconds:equipment.weaponMechanics?.shieldRemainingSeconds??0,
+        stabilizerSeconds:islesWeaponAssistanceV284(equipment).remainingSeconds,
+        plasmaLockProgress:plasmaLock?.progress??null,
         medicomps:equipment.medicomps,healing:equipment.healRemaining,gear:hunter.loadout.gearIds.map(id=>({label:GEAR_BY_ID[id].name,charges:equipment.charges[id]??0})),
         leap:leap.phase,leapCharge:leap.charge,leapValid:leapPreview.valid,notice:equipment.message,scan:Math.max(0,fieldcraft.scanReadyAt-seconds),paused:pausedNow,heat:activeHeat.heat/(activeModel?100:freeRules.player.plasmaOverheat),overheated:activeHeat.overheated,stats: scene.stats(), reverse, free: freeHud,
         world: archipelago ? (() => {
@@ -1908,6 +2032,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         kind, hunterVisuals:()=>scene.hunterVisuals(),nativeCapture:(id:string)=>scene.nativeHunterCapture(id),nativeAppearance:()=>nativeAppearance,localRoom:()=>localNet&&({id:localNet.id,status:localNet.status,view:localNet.view(ISLES_REALTIME_TIMING_V1.viewDelayMs)}),remotePresentation:()=>({slots:remoteHunters.size(),peers:(realtime?.remotes(performance.now()).map(peer=>({id:peer.id,view:realtime.presentation(peer.id)}))??localNet?.view(150).players.map(peer=>({id:peer.id,view:localNet!.presentation(peer.id)}))??[])}), equipment:()=>equipment,leap:()=>leap,vision:()=>vision,paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
         face:()=>({cue:faceCue?.cue,audioAge:faceCue?.receipt?.time()??null,vocalStartedAt:faceCue?.receipt?.startedAt??null,vocalSource:faceCue?.receipt?.source??null,maskFlashAt,cloakChangedAt,cloakProfile}),
         actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
+        subjects:()=>subjects().map(target=>({id:target.id,x:target.x,y:target.y,z:target.z,health:target.health,dead:target.dead,speciesId:target.speciesId})),
+        weaponFeedback:()=>({activations:weaponFeedback.activations.map(activation=>({...activation,origin:{...activation.origin},targetIds:[...activation.targetIds]})),
+          effects:scene.weaponEffectsV284(),statuses:islesWeaponStatusViewsV284(weaponStatuses,statusTargets()),contacts:weaponContacts.map(contact=>({...contact})),shields:shieldContacts.map(contact=>({...contact})),
+          recon:islesReconStateV284(equipment),observations:islesObservedTargetsV284(equipment),assistance:islesWeaponAssistanceV284(equipment),
+          plasmaLock:plasmaLock?{...plasmaLock,point:{...plasmaLock.point}}:null}),
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
         // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
         forceWeather: (type: string | null) => { qaWeather = type; return type; },
@@ -1984,7 +2113,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       localHandshakeV277?.dispose();
       frameSchedulerV277.dispose();
       observer.disconnect();
-      pauseRef.current=()=>{};commandRef.current=()=>{};stopNetworkVocal();remoteAudio.dispose();vocals.dispose();audio.dispose();maskOptics.clear();
+      pauseRef.current=()=>{};commandRef.current=()=>{};reconCommandRef.current=()=>{};clearIslesWeaponStatusesV284(weaponStatuses);stopNetworkVocal();remoteAudio.dispose();vocals.dispose();audio.dispose();maskOptics.clear();
       document.removeEventListener("visibilitychange",visibility);
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
@@ -2062,6 +2191,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       <label>Endurance<meter min={0} max={hud.maxStamina} value={hud.stamina}/></label>
       <p className={styles.motion} data-isles-weapon>{hud.weapon}{hud.ammo!==null?" · "+hud.ammo+" munition(s)":""}</p>
       {hud.magazine!==null&&<p className={styles.motion} data-isles-magazine>{hud.magazine}/{hud.magazineCapacity} tirs prêts{hud.reloading>0?" · réarmement "+hud.reloading.toFixed(1)+" s":hud.magazine===0&&hud.ammo!==0?" · Tir pour réarmer":""}</p>}
+      {hud.shieldSeconds>0&&<p className={styles.motion} data-isles-shield>Garde frontale · {hud.shieldSeconds.toFixed(1)} s</p>}
+      {hud.stabilizerSeconds>0&&<p className={styles.motion} data-isles-stabilizer>Visée stabilisée · {hud.stabilizerSeconds.toFixed(1)} s</p>}
+      {hud.plasmaLockProgress!==null&&<p className={styles.motion} data-isles-plasma-lock>{hud.plasmaLockProgress===1?"Cible verrouillée":"Acquisition · "+Math.round(hud.plasmaLockProgress*100)+" %"}</p>}
+      {hud.drone&&<div data-isles-recon aria-label="Éclaireur déployé">
+        <p className={styles.motion}>{({docked:"Au perchoir",deploying:"Déploiement",following:"Suit le chasseur",holding:"Observation",scouting:"Reconnaissance",patrolling:"Patrouille",returning:"Rappel",landed:"Au sol",damaged:"Endommagé",spent:"Épuisé"} as const)[hud.drone.phase]} · {Math.round(hud.drone.resource*100)} % · {hud.drone.charges} réserve(s)</p>
+        {([['recall','Rappeler'],['hold','Observer ici'],['follow','Me suivre'],['recover','Récupérer'],['scout','Explorer devant'],['patrol','Patrouiller devant']] as const).map(([command,label])=><button type="button" key={command} disabled={paused} onClick={()=>reconCommandRef.current(command)}>{label}</button>)}
+      </div>}
       <p className={styles.motion}>Médicomps : {hud.medicomps}{hud.healing>0?" · soin "+hud.healing.toFixed(1)+" s":""}</p>
       {hud.leap==="aim"&&<p className={styles.motion} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
       {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}

@@ -182,6 +182,8 @@ export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; 
 /** The hunter as people perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot);
  * `thermalVisible: false` hides the heat of a cloaked hunter from thermal sights (true when absent). */
 export interface IslesPeoplePlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean;
+  /** Alternate airborne targets may provide their centre without moving physical y. */
+  aimHeight?: number;
   /** Id of the vehicle the hunter stands on: from inside a closed vehicle nobody sees its roof. */
   riding?: string | null; decoys?: {x:number;y:number;z:number;range:number}[] }
 
@@ -541,7 +543,7 @@ function perceives(c: StepContext, p: IslesPersonV1, range: number, dx: number, 
   if (p.aboard && !p.aboardOpen && player.riding === p.aboard) return false;
   const wary = p.state === "flee" || p.state === "alert" || p.state === "combat";
   if (d > t.nearMeters && !wary && (Math.sin(p.yaw) * dx + Math.cos(p.yaw) * dz) / d < c.rules.perception.coneDot) return false;
-  return clearView(c.map, t.shrubCover, p.x, p.y + t.eyeHeight, p.z, player.x, player.y + t.targetHeight, player.z);
+  return clearView(c.map, t.shrubCover, p.x, p.y + t.eyeHeight, p.z, player.x, player.y + (player.aimHeight ?? t.targetHeight), player.z);
 }
 
 /** First body the person has not reacted to yet and can see from where they stand. */

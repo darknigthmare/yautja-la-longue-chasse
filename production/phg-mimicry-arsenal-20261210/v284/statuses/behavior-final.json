@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-10T14:48:11.764331+00:00",
+  "finishedAt": "2026-12-10T14:48:12.056008+00:00",
+  "command": [
+    "node",
+    "--test",
+    "tests/isles-weapon-statuses-v284.test.mjs"
+  ],
+  "exitCode": 0,
+  "sourceSha256": {
+    "app/game/isles/islesWeaponStatusesV284.ts": "e12360aa71563210c1d6094d2a4f5f53e9b4633da2e73914df6254d8224cb148",
+    "tests/isles-weapon-statuses-v284.test.mjs": "e47fd870edc80860727ab20f6c39117fd91bf2adc662e885d2c617b49799d22f",
+    "app/game/systems/phgWeaponBurnV275.ts": "d09cd0b8c6e15cca3515ed20e8940a732477aac5994cc9b1d93ef3d9490604c3",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "app/game/isles/islesBossV1.ts": "222ce9d9d6f56744e72f58646bb0d5110312596f6e9d9e3a6123839e10c009bf",
+    "app/game/data/islesBossesV1.json": "fc00acfe2bf7596ab2e2f1845814cf7a827a464cc1112bcd32b1fd7930fcf32b"
+  },
+  "changedDuringProof": []
+}

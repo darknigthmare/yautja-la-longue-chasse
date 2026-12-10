@@ -13,12 +13,16 @@ import { createWeaponMechanicsState, interruptWeaponMechanics, resolveWeaponMode
   weaponMechanismMessage, weaponMeleeDeploymentSeconds, weaponModelAmmunitionCapacity,
   weaponModelChargeRatio, weaponModelImpactControl, weaponModelMeleeWeaponFor,
   type WeaponMechanicsState } from "../systems/weaponModelGameplay";
+import {activateIslesWeaponV284,isIslesWeaponActivationV284,mitigateIslesShieldHitV284,stepIslesWeaponActivationsV284,
+  type IslesIncomingHitV284,type IslesReconCommandV284,type IslesWeaponActivationStateV284,type IslesWeaponActivationV284} from "./islesWeaponActivationsV284";
+export {damageIslesReconV284,islesObservedTargetsV284,islesReconStateV284,islesWeaponAssistanceV284} from "./islesWeaponActivationsV284";
 
 /** Authored conversion, not a canonical measurement. 40 side-view pixels are one metre. */
 export const ISLES_HUNT_PIXELS_PER_METRE_V268 = 40;
 export interface IslesPointV268 { x: number; y: number; z: number }
-export interface IslesArsenalTargetV268 extends IslesPointV268 { id: string; radius?: number; dead?: boolean; armed?: boolean; health?:number }
-export interface IslesWeaponHitV268 { targetId: string; amount: number; weapon: WeaponId | "netgun" | "snare"; melee: boolean; restrain: number; pull: number; knockback?:number; verticalKnockback?:number; hitStun?:number; breaksGuard?:boolean; source?:"hunter"|"hound"|"companion" }
+export interface IslesArsenalTargetV268 extends IslesPointV268 { id: string; radius?: number; dead?: boolean; armed?: boolean; health?:number; boss?:boolean }
+export interface IslesWeaponHitV268 { targetId: string; amount: number; weapon: WeaponId | "netgun" | "snare"; melee: boolean; restrain: number; pull: number; knockback?:number; verticalKnockback?:number; hitStun?:number; breaksGuard?:boolean; source?:"hunter"|"hound"|"companion";
+  weaponModelId?:string;contact?:"blade"|"projectile"|"throw"|"status";identity?:string }
 export interface IslesProjectileV268 extends IslesPointV268 {
   id: number; weapon: WeaponId; vx: number; vy: number; vz: number; travelled: number; remaining: number;
   attack: ResolvedHunterWeaponAttack; hit: string[]; returning: boolean; dropped: boolean;
@@ -38,6 +42,7 @@ export interface IslesEquipmentV268 {
   /** A copy of the caller's validated worn models. Absent for the historical family-only adapter. */
   modelIds?: Readonly<Partial<Record<WeaponId,string>>>;
   weaponMechanics?: WeaponMechanicsState;
+  activationsV284?:IslesWeaponActivationStateV284;
 }
 export interface IslesEquipmentInputV268 {
   dt: number; actor: IslesPointV268 & {facing: number; grounded: boolean; running?: boolean}; loadout: Loadout;
@@ -49,11 +54,15 @@ export interface IslesEquipmentInputV268 {
   guidanceEnabled?: boolean;
   /** Optional native terrain height for physical pickups; no campaign geometry is fabricated here. */
   groundHeight?: (x: number, z: number) => number;
+  /** Observability can be stricter than physical projectile clearance. */
+  visible?: (a:IslesPointV268,b:IslesPointV268)=>boolean;
+  maskWorn?:boolean;jammed?:boolean;reconCommand?:IslesReconCommandV284;
   plasma?: {plasmaHeat:number;plasmaCoolPerSecond:number;plasmaOverheat:number};
 }
 export interface IslesEquipmentStepV268 {
   hits: IslesWeaponHitV268[]; events: ("slash" | "plasma" | "netgun" | "snare" | "scan" | "weapon-switch" | "medicomp" | "hit" | "objective")[];
   healed: number; noise: number; dodgeSpeed: number; lungeSpeed: number; fired: WeaponId[]; bounce:number;
+  activations:IslesWeaponActivationV284[];
 }
 const PX = ISLES_HUNT_PIXELS_PER_METRE_V268;
 const distance = (a: IslesPointV268, b: IslesPointV268) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
@@ -158,16 +167,16 @@ export function suspendIslesEquipmentV268(state: IslesEquipmentV268): void {
   if(state.weaponMechanics)state.weaponMechanics=interruptWeaponMechanics(state.weaponMechanics);
 }
 /** An incoming real hit asks the common defense windows; no healing after a fatal hit. */
-export function mitigateIslesHitV268(state: IslesEquipmentV268,amount:number,attackerId?:string): number {
+export function mitigateIslesHitV268(state: IslesEquipmentV268,amount:number,attackerId?:string,context?:IslesIncomingHitV284): number {
   if (!(amount>0) || !Number.isFinite(amount)) return 0;
   state.healRemaining=0;
   if(isHuntMeleeDodgeInvulnerable(state.melee))return 0;
   if(canHuntMeleeParry(state.melee)){state.melee=consumeHuntMeleeParry(state.melee,attackerId);return amount*.15;}
-  return amount;
+  return mitigateIslesShieldHitV284(state,amount,context);
 }
 /** Mutates only a live session. It neither reads nor writes campaign/profile storage. */
 export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquipmentInputV268):IslesEquipmentStepV268 {
-  const out:IslesEquipmentStepV268={hits:[],events:[],healed:0,noise:0,dodgeSpeed:0,lungeSpeed:0,fired:[],bounce:0};
+  const out:IslesEquipmentStepV268={hits:[],events:[],healed:0,noise:0,dodgeSpeed:0,lungeSpeed:0,fired:[],bounce:0,activations:[]};
   if(input.paused)return out;
   const dt=Number.isFinite(input.dt)?Math.max(0,Math.min(.05,input.dt)):0;
   state.time+=dt;
@@ -235,11 +244,13 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
       if(swing.kind==="aerial")out.bounce=285/PX;
       const impactModel=state.melee.profile?.modelId;
       state.melee=registerHuntMeleeTargetHit(state.melee,target.id);const c=impactModel?weaponModelImpactControl(id,impactModel):hunterWeaponImpactControl(id);
-      out.hits.push({targetId:target.id,amount:swing.isExecution?Math.max(swing.damage,target.health??0):swing.damage,weapon:id,melee:true,restrain:Math.max(c.restrainSeconds,swing.hitStunSeconds),pull:c.pullSpeedPx/PX,knockback:swing.knockbackSpeed/PX,verticalKnockback:-swing.verticalKnockbackSpeed/PX,hitStun:swing.hitStunSeconds,breaksGuard:swing.breaksGuard});
+      out.hits.push({targetId:target.id,amount:swing.isExecution?Math.max(swing.damage,target.health??0):swing.damage,weapon:id,weaponModelId:impactModel,
+        contact:swing.kind==="throw"?"throw":"blade",melee:true,restrain:Math.max(c.restrainSeconds,swing.hitStunSeconds),pull:c.pullSpeedPx/PX,knockback:swing.knockbackSpeed/PX,verticalKnockback:-swing.verticalKnockbackSpeed/PX,hitStun:swing.hitStunSeconds,breaksGuard:swing.breaksGuard});
     }
   }
   const chargeable=(modelId?weaponModelChargeRatio(weapon,1,modelId):hunterWeaponChargeRatio(weapon,1))>0;
   const rangedBusy=busy||input.rangedLocked||state.melee.defensePhase!=="neutral";
+  stepIslesWeaponActivationsV284(state,input,dt,out,!rangedBusy&&state.melee.phase==="idle");
   if(rangedBusy){state.chargeSeconds=0;state.chargeWeapon=null;}
   let fire=!rangedBusy&&input.firePressed&&!chargeable;
   if(!rangedBusy&&chargeable){
@@ -251,7 +262,9 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     if(existing){existing.returning=true;state.message="Rappel de l’arme.";}
     else if((state.cooldowns[weapon]??0)<=0){
       const a=resolveIslesWeaponAttackV283(state,weapon,state.chargeSeconds);
-      if(a.projectileSpeedPx<=0){state.message="Cette arme se manie au corps à corps.";}
+      const activationProfile=resolveWeaponModelGameplay(weapon,modelId);
+      if(isIslesWeaponActivationV284(activationProfile)){activateIslesWeaponV284(state,input,activationProfile,a,out);}
+      else if(a.projectileSpeedPx<=0){state.message="Cette arme se manie au corps à corps.";}
       else if(!modelId&&a.family==="energy"&&state.overheated){state.message="Le canon doit refroidir.";}
       else if(state.energy<a.energyCost||state.stamina<a.staminaCost||(state.ammo[weapon]??Infinity)<a.ammoCost){state.message="Énergie, endurance ou munitions insuffisantes.";}
       else{
@@ -284,7 +297,7 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
         const target=input.targets.filter(t=>!t.dead&&distance(origin,{...t,y:t.y+1})<=g.rangePx/PX&&input.clear(origin,{...t,y:t.y+1}))
           .filter(t=>{const d=Math.hypot(t.x-origin.x,t.z-origin.z);return d<.5||((t.x-origin.x)*fx+(t.z-origin.z)*fz)/d>.8;})
           .sort((a,b)=>distance(origin,a)-distance(origin,b))[0];
-        if(target){state.restraints[target.id]=g.durationSeconds;out.hits.push({targetId:target.id,amount:0,weapon:id,melee:false,restrain:g.durationSeconds,pull:0});}
+        if(target){state.restraints[target.id]=g.durationSeconds;out.hits.push({targetId:target.id,amount:0,weapon:id,contact:"projectile",melee:false,restrain:g.durationSeconds,pull:0});}
         out.events.push("netgun");
       }else{
         state.gadgets.push({...input.actor,id:++state.sequence,gear:id,remaining:g.durationSeconds,triggered:false});
@@ -296,7 +309,7 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     for(const t of input.targets){if(t.dead||distance(gadget,t)>range)continue;
       if(gadget.gear==="motion-sensor")state.marks[t.id]=Math.max(state.marks[t.id]??0,1.2);
       else if(gadget.gear==="snare"&&!gadget.triggered&&distance(gadget,t)<1.4){gadget.triggered=true;state.restraints[t.id]=definition.durationSeconds;
-        out.hits.push({targetId:t.id,amount:0,weapon:"snare",melee:false,restrain:definition.durationSeconds,pull:0});out.events.push("snare");}
+        out.hits.push({targetId:t.id,amount:0,weapon:"snare",contact:"status",melee:false,restrain:definition.durationSeconds,pull:0});out.events.push("snare");}
     }
   }
   state.gadgets=state.gadgets.filter(g=>g.remaining>0);
@@ -350,10 +363,12 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     for(const {target:t} of contacts){
       if(p.hit.includes(t.id))continue;
       p.hit.push(t.id);const c=p.weaponModelId?weaponModelImpactControl(p.weapon,p.weaponModelId):hunterWeaponImpactControl(p.weapon);
-      out.hits.push({targetId:t.id,amount:p.attack.damage,weapon:p.weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX});
+      out.hits.push({targetId:t.id,amount:p.attack.damage,weapon:p.weapon,weaponModelId:p.weaponModelId,
+        contact:p.attack.family==="thrown"?"throw":"projectile",melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX});
       if(p.attack.splashRadius>0)for(const other of input.targets){const d=distance({...other,y:other.y+1},p),radius=p.attack.splashRadius/PX;
         if(other.id===t.id||other.dead||p.hit.includes(other.id)||d>radius||!input.clear(p,{...other,y:other.y+1}))continue;
-        p.hit.push(other.id);out.hits.push({targetId:other.id,amount:p.attack.damage*.45*(1-d/radius),weapon:p.weapon,melee:false,restrain:0,pull:0});}
+        p.hit.push(other.id);out.hits.push({targetId:other.id,amount:p.attack.damage*.45*(1-d/radius),weapon:p.weapon,weaponModelId:p.weaponModelId,
+          contact:p.attack.family==="thrown"?"throw":"projectile",melee:false,restrain:0,pull:0});}
       if(p.hit.length>=p.attack.maxTargetHits)break;
     }
     const ended=blocked||p.travelled>=p.attack.rangePx/PX||p.hit.length>=p.attack.maxTargetHits||p.remaining<=0;

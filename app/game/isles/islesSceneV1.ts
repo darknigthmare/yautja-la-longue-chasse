@@ -17,6 +17,8 @@ import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisio
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
+import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
+import type {IslesWeaponEffectV284} from "./islesWeaponFeedbackV284";
 import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
 
 export type IslesNativeHunterKitV269 = Pick<IslesHunterLoadoutV268,"appearance"|"loadout"> & Partial<Pick<IslesHunterLoadoutV268,"gauntletVariantId"|"heavyWearV146">>;
@@ -37,7 +39,8 @@ export const ISLES_ZONE_TILES_V1 = 32;
 /** Something drawn on the map this frame. */
 export interface IslesViewEntityV1 {
   id: string;
-  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile";
+  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile" | "equipment-effect";
+  weaponEffectV284?: IslesWeaponEffectV284;
   /** Length, width and height in metres of a vehicle (its simple volume until a model loads). */
   size?: [number, number, number];
   /** Runtime model id (app/game/data/islesModelsV1.json); the simple volume stands in until it loads. */
@@ -166,6 +169,7 @@ export interface IslesSceneV1 {
   stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number; lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number; hunterReady: boolean; hunterMissing: number; nativeSupportReady:number; nativeSupportMissing:number; houndReady:boolean; nativeRemoteReady:number; nativeRemoteMissing:number; nativePool:ReturnType<ReturnType<typeof createIslesNativePoolV269>["stats"]>; resources:ReturnType<ReturnType<typeof createIslesRenderResourcesV270>["stats"]>};
   hunterVisuals(): {id:string;key:string|null;native:boolean;pose:string|null;maskWorn:boolean|null;maskFlashAt:number|null;crossboltLoaded:boolean|null;cloaked:number;optics:number;opticsTexture:boolean;missing:number;aiming:boolean;facing:number;leapRig:boolean;vocalCue:string|null;vocalAge:number|null}[];
   nativeHunterCapture(id:string):string|null;
+  weaponEffectsV284():{id:string;ready:boolean;x:number;y:number;z:number}[];
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
   /** Turns the distant level of detail off (browser QA measures both). */
@@ -845,7 +849,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   };
 
   // Entity pool.
-  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
+  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284> }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -911,6 +915,12 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }).catch(()=>{/* Keep the animal fallback while the native image is unavailable. */});
   };
   const make = (entity: IslesViewEntityV1): Slot => {
+    if(entity.kind==="equipment-effect"&&entity.weaponEffectV284){
+      const resources=renderResources.scope();
+      const effect=createIslesWeaponEffectMeshV284(entity.weaponEffectV284,resources,
+        (material,signature)=>withCutaway(material,uniforms,false,false,false,false,signature),options.reducedMotion);
+      return {resources,object:effect.object,kind:entity.kind,weaponEffectV284:effect};
+    }
     if (entity.kind === "yautja") {
       const hunter = buildHunter(uniforms, entity.color ?? (entity.kind === "yautja" ? "#8c7f5a" : "#5a6f8c"));
       return ownSlot({id:entity.id,object:hunter.group,kind:entity.kind,hunter});
@@ -1105,11 +1115,12 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         const mesh = node as Mesh;
         if (!mesh.isMesh) return;
         const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        for (const material of materials) if (material.userData.islesPalette) setIslesMaterialSignature(material, islesEntityVisionSignatureV268(entity));
+        for (const material of materials) if (material.userData.islesPalette&&!slot.weaponEffectV284) setIslesMaterialSignature(material, islesEntityVisionSignatureV268(entity));
       });
       object.position.set(entity.x, entity.y, entity.z);
       object.rotation.set(0, entity.facing, 0);
       object.scale.setScalar(entity.scale ?? 1);
+      if(entity.weaponEffectV284)slot.weaponEffectV284?.update(entity.weaponEffectV284,state.yaw,entity.facing);
       if (slot.mixer) {
         const moving = Boolean(entity.moving), running = Boolean(entity.running);
         if (slot.walk) slot.walk.weight = moving && !(running && slot.run) ? 1 : moving ? 0 : 1;
@@ -1230,6 +1241,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     },
     hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,crossboltLoaded:slot.frame?.crossboltLoaded??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,optics:(id==="me"?modularPainter:slot.painter)?.maskOpticsIntensity??0,opticsTexture:!!slot.opticsTexture,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0),vocalCue:slot.frame?.vocalReceipt?.cue??null,vocalAge:slot.frame?.vocalReceipt?.time()??null}));},
     nativeHunterCapture(id){const painter=id==="me"?modularPainter:pool.get(id)?.painter;return painter?.canvas.toDataURL("image/png")??null;},
+    weaponEffectsV284(){return [...pool.entries()].filter(([,slot])=>!!slot.weaponEffectV284).map(([id,slot])=>({id,ready:slot.weaponEffectV284!.ready,x:slot.object.position.x,y:slot.object.position.y,z:slot.object.position.z}));},
     dispose() {
       if(disposed)return;
       disposed = true;
