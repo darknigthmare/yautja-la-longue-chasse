@@ -20011,6 +20011,7 @@ export default function HuntCanvas({
     frozenLoyaltyPledges,
     frozenHeavyWear,
     frozenCustomLevel,
+    frozenNativePredationV3,
     frozenReserveCaptureV2,
     frozenNativeBoardingV13,
     frozenBoardingDecksV16,

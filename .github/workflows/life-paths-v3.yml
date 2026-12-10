@@ -163,7 +163,7 @@ jobs:
       - name: Check the complete TypeScript source graph
         timeout-minutes: 6
         env:
-          NODE_OPTIONS: --max-old-space-size=3072
+          NODE_OPTIONS: --max-old-space-size=4096
         run: npx tsc --noEmit --incremental false
       - name: Run V3 native bodies, journals and chapter regressions
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}

@@ -60,6 +60,10 @@ const bundle = await build({
     export * from "./app/game/producedArsenal.ts";
     export { modularWeaponKit } from "./app/game/modularWeapons.ts";
     export { sampleMedicompV270 } from "./app/game/systems/medicompPresentationV270.ts";
+    export * from "./app/game/systems/huntCarcassCarryPresentationV278.ts";
+    export { huntBloodProfileV270 } from "./app/game/systems/huntBloodV270.ts";
+    export { ecologyV8EnemyForId } from "./app/game/ecologyV8.ts";
+    export { enemyV7ForId } from "./app/game/enemyRosterV7.ts";
     export { markVisionImageImmutable } from "./app/game/visionCanvas.ts";
     export { userHunterSlotVisionV269, withHunterVisionPartV269 } from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
@@ -607,7 +611,7 @@ test("the actual GameClient confirmation wears a new native mask and removes it 
 
 const huntSource = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", huntSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "currentHuntSuspensionV271", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
+const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
 const extracted = names.map(name => ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name).getText(ast));
 const nativeCode = ts.transpileModule(extracted.join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const bindFrame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
