@@ -100,7 +100,9 @@ Le second scénario ouvre la région intérieure après ses deux retours prépar
 
 Dans chacun des deux scénarios, le bouton de suspension écrit le point avant de démonter le terrain. Un rechargement complet de la page relit cette même sortie. L’hôte et le moteur restaurent sa région, son identifiant, sa position, sa santé et ses observations. Les captures 05 et 07 montrent la pause restaurée, avant un nouveau mouvement. Aucun clic forcé ni déplacement injecté dans l’état du chasseur n’est employé.
 
-Le dernier passage emploie Chromium 158.0.8127.0 et le rendu Canvas 2D logiciel. Les processus et le tas JavaScript ont été relevés pendant l’essai ; le pic observé de tas JavaScript est de 71,69 Mio. Des tentatives préparatoires avaient subi des fermetures de page, en plus des deux défauts de contrat désormais corrigés. Le passage final complet s’est terminé sans fermeture de page. Aucun succès de ces tentatives interrompues n’est additionné aux 33 contrôles du rapport final.
+Le dernier passage emploie Chromium 158.0.8127.0, React de production dans un bundle minifié et le rendu Canvas 2D logiciel. Les processus et le tas JavaScript ont été relevés pendant l’essai ; leurs mesures figurent dans le rapport. Des tentatives préparatoires avaient subi des fermetures de page, en plus des deux défauts de contrat désormais corrigés. Le passage final complet s’est terminé sans fermeture de page. Aucun succès de ces tentatives interrompues n’est additionné aux 33 contrôles du rapport final.
+
+Après les corrections de typage du domaine signalées par la CI, le banc a été rejoué sur sa nouvelle empreinte `bcf2db48…`. Une première tentative a subi une fermeture du renderer après douze contrôles réussis, sans erreur JavaScript ni refus du niveau ; son rapport complet est conservé dans `ui-s2-browser-interrupted.json`. La seconde tentative utilise le bundle React de production plus léger et réussit les mêmes 33 contrôles, sans supprimer de garde du jeu ni d’assertion. Les preuves des cavernes et les tests de contrat non affectés ont été conservés. Les sept captures de l’interface ont été actualisées par cette seconde passe.
 
 ### Captures inspectées
 
@@ -124,7 +126,7 @@ Les empreintes complètes restent dans les rapports JSON. Repères des sources p
 | --- | --- |
 | `HuntCanvas.tsx` | `99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1` |
 | `PlanetaryExpeditionV1.tsx` | `3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d` |
-| `planetaryExpeditionV2.ts` | `3c2cb8deec6e90dcc5e8c499ab3d93d71322adb64c52c825718a1020614c6e6f` |
+| `planetaryExpeditionV2.ts` | `bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa` |
 | `huntCustomBackdropV1.ts` | `a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630` |
 | `huntCustomLevelV1.ts` | `6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1` |
 | `huntAuthoredObjectivesV1.ts` | `32cd28f84415010f20d3f24372c8d3d0542da0f17325a7480c71473252af5550` |

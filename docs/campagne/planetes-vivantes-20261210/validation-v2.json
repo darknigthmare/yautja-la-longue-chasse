@@ -30,7 +30,10 @@
     "historicalMissingResources": 136,
     "report": "art-verification/v2/expedition-ui/report.json",
     "sourceHashesMatch": true,
-    "scope": "Isolated real component/native/writer host; fixtures prepare earlier rights through reducers, not a full GameClient journey"
+    "scope": "Isolated real component/native/writer host; fixtures prepare earlier rights through reducers, not a full GameClient journey",
+    "typeCorrectionRequalification": "PASSED_ALL_33_AFTER_REGIONAL_TYPE_FIX",
+    "harnessBundle": "Production React minified; same checks and runtime guards",
+    "priorInterruptedAttempt": "art-verification/v2/expedition-ui/ui-s2-browser-interrupted.json"
   },
   "historicalHarness": {
     "nodeOptions": "--max-old-space-size=1536",
@@ -94,20 +97,38 @@
     "Future-version diagnostic precedence",
     "Pending clock/departure retry ownership",
     "Rounded native return older than exact planetary checkpoint",
-    "Camp spawn west-return hosting contract"
+    "Camp spawn west-return hosting contract",
+    "Five regional TypeScript diagnostics, with 480 unchanged before/after definitions"
   ],
   "ci": {
     "previousPublishedSource": "b07e94055244da175d0cc0c535fdc4709c3bdb55",
     "previousFullTypecheckAndVinextBuild": "PASSED",
     "previousBuildJobId": 149290546697,
     "thisSourceFullQualificationAtCapture": "PENDING_ON_PUBLISHED_COMMIT",
-    "runtimeInventoryAdmissionAtCapture": "PENDING_OFFICIAL_CANDIDATE_AND_INDEPENDENT_REVIEW"
+    "runtimeInventoryAdmissionAtCapture": "PENDING_OFFICIAL_CANDIDATE_AND_INDEPENDENT_REVIEW",
+    "supersededRegionalSource": {
+      "commit": "ea096803dab2b37b32d1e30ba968820dd75714da",
+      "fullTypecheck": "FAILED_WITH_FIVE_REGIONAL_DIAGNOSTICS",
+      "diagnostic": "v2/ci/source-ea096803-diagnostics.json",
+      "inventoryAdmission": "NOT_ADMITTED"
+    },
+    "typeCorrection": {
+      "source": "app/game/systems/planetaryExpeditionV2.ts",
+      "sha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+      "equivalenceReport": "v2/ci/type-fix/domain-equivalence-480.json",
+      "exactDefinitionsCompared": 480,
+      "domainTests": 30,
+      "nativeV2Tests": 245,
+      "nativeV1Tests": 83,
+      "localGlobalTypecheck": false,
+      "fullTypecheckAtCapture": "PENDING_ON_CORRECTIVE_SOURCE_COMMIT"
+    }
   },
   "sourceHashes": {
     "app/game/PlanetaryExpeditionV1.tsx": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d",
     "app/game/HuntCanvas.tsx": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1",
     "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
-    "app/game/systems/planetaryExpeditionV2.ts": "3c2cb8deec6e90dcc5e8c499ab3d93d71322adb64c52c825718a1020614c6e6f",
+    "app/game/systems/planetaryExpeditionV2.ts": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
     "app/game/systems/planetarySceneCheckpointV1.ts": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
     "app/game/systems/planetaryJournalV2.ts": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade",
     "app/game/systems/planetaryPersistenceV1.ts": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf",
@@ -190,6 +211,42 @@
       "decodedBytes": 17271,
       "decodedSha256": "c6dc5fbcd8e1dce7939afb8a17fb695dff32ab0fbf7d9b143d5591fc756dcf3d",
       "compressedSha256": "a7aa8576f0cce53992f675e0657214f79cb3aded269d01747f04cd79f3f8ee39"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-domain-ci-type-fix-lint.log.gz",
+      "decodedBytes": 0,
+      "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compressedSha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-domain-ci-type-fix.log.gz",
+      "decodedBytes": 3674,
+      "decodedSha256": "167dd20d1bf798537b405710321f67ae4140d4b6a6b3b37b7c5fa7ac00410e0c",
+      "compressedSha256": "8ea482e9e73cef08845050352f120a3ae858b6c4cae6b6843a8ea3569477b165"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-native-regions-v2-ci-type-fix-tap.log.gz",
+      "decodedBytes": 62239,
+      "decodedSha256": "07287ce24cf80bc180895472a18729571ed21d518a68b310769f48c7f4d4cbfe",
+      "compressedSha256": "ff32c7fb0d5edea49f7682820f2cdebdfd2ebe567cd431128a1282aa7d78aacf"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-native-regions-v2-ci-type-fix.log.gz",
+      "decodedBytes": 332,
+      "decodedSha256": "81f4650b735ee02ffdb46deff18311b74593c2aea2181019e664f1bc29a173c9",
+      "compressedSha256": "ac9385bf2408b864459b797213a2eb7a4fa146ebc4841b9d685e40b1ccc84feb"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-native-v1-ci-type-fix.log.gz",
+      "decodedBytes": 11780,
+      "decodedSha256": "0cb018396016f968eb84a12f54c1753332f57b1a5db637f3ad7449058220f52d",
+      "compressedSha256": "f2ec3d4252f3bbfe572e81462de9088f4cd22542ba6971edeec606939f727d1c"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-type-fix-equivalence.log.gz",
+      "decodedBytes": 193,
+      "decodedSha256": "edefccf44de563f05f6b09a1d4ba6341d631d5f8090c554becacacae94241d38",
+      "compressedSha256": "046eb5b71b40083d766c968ed6b834b9fed84c8ce8b4bd7f967e0f5d61cf6e8f"
     }
   ],
   "humanArtValidated": false,

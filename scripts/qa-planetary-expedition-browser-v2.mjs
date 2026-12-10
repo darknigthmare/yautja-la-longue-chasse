@@ -20,8 +20,8 @@ const out = path.resolve(root, process.env.PLANETARY_REGIONS_UI_QA_OUT ??
 await fs.mkdir(out, { recursive: true });
 const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/planetary-expedition-v2.fixture.tsx'],
   bundle: true, write: true, platform: 'browser', format: 'esm', splitting: true, jsx: 'automatic', outdir: buildOut,
-  entryNames: 'app', target: 'es2022', metafile: true, logLevel: 'warning', conditions: ['style', 'browser'],
-  define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' },
+  entryNames: 'app', target: 'es2022', metafile: true, minify: true, logLevel: 'warning', conditions: ['style', 'browser'],
+  define: { 'process.env.NODE_ENV': '"production"', 'process.env': '{}' },
   loader: { '.png': 'file', '.webp': 'file', '.jpg': 'file', '.mp3': 'file', '.ogg': 'file', '.wav': 'file' },
   external: ['/game/*', '/audio/*', '/sprites/*', '/fonts/*'] });
 await stop();
@@ -47,6 +47,7 @@ const server = createServer((request, response) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = 'http://127.0.0.1:' + server.address().port;
 const report = { date: '2026-12-10', scope: 'real-dossier-regional-host-native-checkpoint-and-writer-in-isolated-campaign',
+  reactBuild: 'production-minified',
   fixturePreparation: 'Blooded fixture; ship acquisition and orbital scan use their real reducers. Earlier regional returns are explicit reducer fixtures, not browser-played extractions.',
   checks: [], errors: [], requests: [], missingAssets: [], screenshots: [], sourceHashes: {}, steps: [], heapSamples: [] };
 for (const source of ['app/game/PlanetaryExpeditionV1.tsx', 'app/game/HuntCanvas.tsx', 'app/game/systems/planetaryRegionsV2.ts',

@@ -3,7 +3,7 @@
   "generator": "export-regions-v2.mjs",
   "sourceSha256": {
     "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
-    "app/game/systems/planetaryExpeditionV2.ts": "3c2cb8deec6e90dcc5e8c499ab3d93d71322adb64c52c825718a1020614c6e6f",
+    "app/game/systems/planetaryExpeditionV2.ts": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
     "app/game/systems/planetaryDestinationsV1.ts": "80a9a78e63a0755a98b90ee3fddbcbffa546a326d47fd7f3d801fd081a232e9f",
     "app/game/huntCustomBackdropV1.ts": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630",
     "app/game/systems/huntCustomLevelV1.ts": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",

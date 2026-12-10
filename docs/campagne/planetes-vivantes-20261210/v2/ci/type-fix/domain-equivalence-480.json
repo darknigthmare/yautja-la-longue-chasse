@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "definitionsCompared": 480,
+  "worlds": 40,
+  "regions": 120,
+  "landingApproaches": 240,
+  "campApproaches": 240,
+  "exactLevelValues": true,
+  "exactBindings": true,
+  "exactBeginAndSettleLedgers": true,
+  "baselineCommitPrefix": "ea096803",
+  "beforeSourceSha256": "3c2cb8deec6e90dcc5e8c499ab3d93d71322adb64c52c825718a1020614c6e6f",
+  "afterSourceSha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+  "scope": "Type fixes in planetaryExpeditionV2.ts only. In-memory esbuild of both source versions; exact deep comparison of complete generated levels, bindings and begin/settle states for every destination, region, route and camp insertion. This is definition equivalence; separate native reports cover actual traversal.",
+  "globalTypecheckRunLocally": false
+}

@@ -42,4 +42,6 @@ Le code raccorde le catalogue, les orbites, les routes et les reconnaissances au
 
 Le premier commit publié, `b07e940`, a depuis passé le typage complet et le build Vinext dans GitHub Actions (job V136 `149290546697`). Cette preuve porte sur ce commit ; la suite V2 requiert ses propres contrôles CI. Un assemblage JavaScript ciblé du client avait passé avant les derniers correctifs ; les deux essais finaux ont été interrompus par l’arrêt du service esbuild. Ils ne sont pas déclarés réussis.
 
+La CI du premier source V2 `ea096803` a trouvé cinq erreurs de typage dans le module régional. Le correctif est appliqué avec une comparaison de 480 configurations avant/après, sans changement des niveaux ni des journaux. Le suivi conserve ce diagnostic et sépare les contrôles du commit corrigé de cet échec initial.
+
 Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps de ce lot ont une utilité d’insertion et de reconnaissance ; le dépôt d’objets, les soins et le commerce local ne sont pas encore raccordés à ces régions.

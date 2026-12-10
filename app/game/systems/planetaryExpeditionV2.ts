@@ -85,7 +85,8 @@ export function buildPlanetaryExpeditionLevelV2(a: PlanetaryExpeditionActiveV2):
   const offset = (hash(a.bodyId) % 5) * 32 + (region.index - 1) * 224;
   const width = 4160 + offset, highY = interior ? 448 : base.world.platforms[1].y - (region.index === 2 ? 30 : 0);
   const evidenceX = 1830 + offset, landmarkX = 3260 + offset, cacheX = landmarkX + 180;
-  const prefix = `exp2-${region.id}-${a.routeId}`;
+  const regionId = region.id;
+  const prefix = `exp2-${regionId}-${a.routeId}`;
   const platform = { ...base.world.platforms[1], routeId: high ? 'ruin-highline' as const : 'ground' as const }, climb = base.world.climbables[0];
   level.id = prefix;
   level.world = { ...original, width, spawn: { x: a.insertionSiteId === 'camp' ? 720 : 160, y: 624 }, extraction: { x: 610, y: 624 },
@@ -106,7 +107,7 @@ export function buildPlanetaryExpeditionLevelV2(a: PlanetaryExpeditionActiveV2):
     ] : [],
     hazards: original.hazards.map(h => ({ ...h, id: `${prefix}-local-hazard`, x: 2280 + offset,
       ...(interior && ['whiteout', 'electrical-surge'].includes(h.kind) ? { kind: 'sand-collapse' as const, damagePerSecond: 2, movementMultiplier: .8 } : {}),
-      cycle: h.cycle ? { ...h.cycle, phaseSeconds: ((h.cycle.phaseSeconds ?? 0) + a.environmentSecondsAtDeparture) % h.cycle.periodSeconds } : undefined })),
+      cycle: h.cycle ? { ...h.cycle, phaseSeconds: ((h.cycle.phaseSeconds ?? 0) + a.environmentSecondsAtDeparture) % h.cycle.periodSeconds } : null })),
     covers: original.covers.map(c => ({ ...c, id: `${prefix}-camp-shelter` })),
     surfaces: original.surfaces.map(s => ({ ...s, id: `${prefix}-ground`, width })),
     routes: [
@@ -119,8 +120,9 @@ export function buildPlanetaryExpeditionLevelV2(a: PlanetaryExpeditionActiveV2):
     .filter(p => !interior || p.kind !== 'wind-gust-zone').map(p => ({ ...p, id: `${prefix}-${p.kind}`, x: 2280 + offset })) };
   if (interior) {
     // A real solid roof, with stable exterior threshold. No pit or teleport.
-    level.world.platforms.push({ ...platform, id: `${prefix}-roof`, x: 1180, y: 80,
-      width: width - 1180, height: 120, collision: 'solid' });
+    level.world = { ...level.world, platforms: [...level.world.platforms,
+      { ...platform, id: `${prefix}-roof`, x: 1180, y: 80,
+        width: width - 1180, height: 120, collision: 'solid' }] };
     level.backdrop = { variant: 'natural-cavern', cavernFamily: region.terrain, cavernSeed: hash(region.id),
       cavernSpan: { x: 1180, width: width - 1180, exterior: base.backdrop?.variant === 'pillar-forest' ? 'pillar-forest'
         : base.backdrop?.variant === 'dune-sea' ? 'dune-sea' : base.backdrop?.variant === 'shore-cliffs' ? 'shore-cliffs' : 'high-massif' } };
@@ -129,7 +131,7 @@ export function buildPlanetaryExpeditionLevelV2(a: PlanetaryExpeditionActiveV2):
   function add(suffix: string, action: HuntAuthoredObjectiveV1['action'], label: string, x: number, y = 624, holdSeconds?: number) {
     const previous = objectives.at(-1);
     objectives.push({ id: objectiveId(a, suffix), action, label, instruction: label, requires: previous ? [previous.id] : [], targetActorIds: [],
-      sites: [{ id: site(region.id, suffix === 'evidence' ? `${a.routeId}-evidence` : suffix), x, y, radius: 76, label, response: label,
+      sites: [{ id: site(regionId, suffix === 'evidence' ? `${a.routeId}-evidence` : suffix), x, y, radius: 76, label, response: label,
         ...(holdSeconds === undefined ? {} : { holdSeconds }) }] });
   }
   add('insertion', 'reach', a.insertionSiteId === 'camp' ? 'Arrivée au camp établi' : region.landing, a.insertionSiteId === 'camp' ? 790 : 360);
@@ -176,12 +178,13 @@ function readBody(raw: unknown, bodyId: string): PlanetaryExpeditionBodyV2 | nul
       !strings(r.discoveredSiteIds, suffixes.filter(s => definition.kind === 'interior' || s !== 'entry' && s !== 'exit').map(s => site(definition.id, s))) ||
       !strings(r.completedRouteIds, ['low', 'high']) || !integer(r.visits, 0, MAX) || !integer(r.extractions, 0, r.visits) ||
       !finite(r.environmentSeconds, 0, 1_000_000_000) || !['success', 'failed', 'abandoned'].includes(String(r.lastOutcome))) return null;
-    if (!r.visited && (r.discoveredSiteIds.length || r.completedRouteIds.length || r.campEstablished || r.extractions) ||
-      r.campEstablished && !r.discoveredSiteIds.includes(site(definition.id, 'camp')) ||
-      r.extractions > 0 && !r.discoveredSiteIds.includes(site(definition.id, 'extraction')) ||
-      r.completedRouteIds.some(route => !r.discoveredSiteIds.includes(site(definition.id, `${route}-evidence`)) || !r.discoveredSiteIds.includes(site(definition.id, 'landmark')))) return null;
+    const discoveredSiteIds = r.discoveredSiteIds;
+    if (!r.visited && (discoveredSiteIds.length || r.completedRouteIds.length || r.campEstablished || r.extractions) ||
+      r.campEstablished && !discoveredSiteIds.includes(site(definition.id, 'camp')) ||
+      r.extractions > 0 && !discoveredSiteIds.includes(site(definition.id, 'extraction')) ||
+      r.completedRouteIds.some(route => !discoveredSiteIds.includes(site(definition.id, `${route}-evidence`)) || !discoveredSiteIds.includes(site(definition.id, 'landmark')))) return null;
     if (definition.prerequisiteRegionId && r.visited && !(regions[definition.prerequisiteRegionId]?.extractions > 0)) return null;
-    regions[definition.id] = { regionId: definition.id, visited: r.visited, discoveredSiteIds: [...r.discoveredSiteIds],
+    regions[definition.id] = { regionId: definition.id, visited: r.visited, discoveredSiteIds: [...discoveredSiteIds],
       completedRouteIds: [...r.completedRouteIds] as ('low' | 'high')[], campEstablished: r.campEstablished, visits: r.visits,
       extractions: r.extractions, environmentSeconds: r.environmentSeconds, lastOutcome: r.lastOutcome as MissionResult['outcome'] };
   }
