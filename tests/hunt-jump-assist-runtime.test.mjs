@@ -100,6 +100,9 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     frozenSupportSortieV2: undefined, frozenFieldSupplyFlightV3: undefined,
     frozenPlayerInjuryModeV1: "standard", frozenPlayerTraumaEnabledV1: false,
     frozenReserveCaptureV2: undefined,
+    // Capture the same optional departure snapshot as the mounted component;
+    // the default movement hunt has no campaign biomask flight.
+    frozenBiomaskFlightV2: state.biomaskFlightV2 === undefined ? undefined : structuredClone(state.biomaskFlightV2),
     frozenNativeBoardingV13: false, nativeDecisionNotifiedV13: false,
     setOpeningHint(hint) { environment.openingHint = hint; },
     // The optional hound is absent from this movement fixture.

@@ -69,7 +69,7 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   const mission=runtime.MISSION_BY_ID["jungle-vey"];
   const encounterRun=saveRef.current.missionProgress[mission.id].attempts;
   const activeHuntSessionRef={current:{
-    runId:"v112-conservation-run",missionId:mission.id,encounterRun,ownerSaveCreatedAt:saveRef.current.createdAt,configuration:{},
+    runId:"v112-conservation-run",missionId:mission.id,encounterRun,ownerSaveCreatedAt:saveRef.current.createdAt,configuration:{},sequence:0,
   }};
   const callbacks=runtime.makeGameClientCallbacksV112({saveRef,sessionAliveRef:{current:true},activeHuntSessionRef,
     reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1:value=>{observed.captureWritePending=value;},
@@ -144,7 +144,7 @@ test("tool repair is acknowledged with the same inventory write and preserves it
 test("terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards",()=>{
   const s=api.defaultSave(),saveRef={current:s},pending=[],toasts=[];
   let writes=0,clears=0;
-  const bindings={...api,saveRef,entry:{ownerCreatedAt:s.createdAt},mimicryWriteAttemptRefV276:{current:null},pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
+  const bindings={...api,saveRef,entry:{ownerCreatedAt:s.createdAt},mimicryWriteAttemptRefV276:{current:null},pendingTrophyCommitRef:{current:null},pendingSocialWriteRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
     checkHuntSessionForSettlement:()=>true,activeHuntSessionRef:{current:{runId:"live"}},
     deliverHarvestV112:api.deliverHarvestV112,huntCargoWasExtractedV1:api.huntCargoWasExtractedV1,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
     writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;},

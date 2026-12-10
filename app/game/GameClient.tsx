@@ -3045,12 +3045,28 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
     pendingHuntResult, persistSocialProgress, playerWorkshopPresenceV1, resumableHunt, screen, settingsOpen]);
 
-  const biomaskWorkshopContextV2 = useCallback((display = false): BiomaskWorkshopContextV2 => {
+  // Display only the confirmed owner-bound observation. Transactions below
+  // re-read the live actor and session; a rendered quote grants no service access.
+  const biomaskWorkshopDisplayPresenceV2: BiomaskWorkshopPresenceV2 = hubLocation === "homeworld"
+    ? homeworldBiomaskWorkshopPresenceV2(save)
+    : hubLocation === "deck" && biomaskWorkshopDisplayV2?.ownerCreatedAt === save.createdAt
+      ? biomaskWorkshopDisplayV2.presence : { kind: "remote", inInteractionRange: false };
+  const biomaskWorkshopDisplayContextV2: BiomaskWorkshopContextV2 = {
+    ...biomaskWorkshopDisplayPresenceV2, ownerCreatedAt: save.createdAt,
+    active: hydrated && save.createdAt === entry.ownerCreatedAt && !newGamePhase &&
+      (screen === "armory" || screen === "customization"),
+    accessible: hubLocation !== "homeworld" || tribunalAccessV147(save.tribunalV147).city,
+    paused: !gameFocusedV89 || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy,
+    huntActive: !!(pendingHuntResult || resumableHunt || save.biomaskCampaignV2?.activeSortie || save.planetArrival ||
+      save.planetArrivalRun || save.spaceBoardingResumeV4 || save.reserveHuntV1?.active ||
+      save.reserveCaptureExpeditionV2 && save.reserveCaptureExpeditionV2.status !== "settled"),
+  };
+
+  const biomaskWorkshopContextV2 = useCallback((): BiomaskWorkshopContextV2 => {
     const current = saveRef.current;
     const presence: BiomaskWorkshopPresenceV2 = hubLocation === "homeworld"
       ? homeworldBiomaskWorkshopPresenceV2(current)
-      : hubLocation === "deck" ? display && biomaskWorkshopDisplayV2?.ownerCreatedAt === current.createdAt
-        ? biomaskWorkshopDisplayV2.presence : shipBiomaskWorkshopPresenceV2(biomaskWorkshopObserverRefV2.current?.() ?? null)
+      : hubLocation === "deck" ? shipBiomaskWorkshopPresenceV2(biomaskWorkshopObserverRefV2.current?.() ?? null)
         : { kind: "remote", inInteractionRange: false };
     return { ...presence, ownerCreatedAt: current.createdAt,
       active: sessionAliveRef.current && current.createdAt === entry.ownerCreatedAt && !newGamePhase &&
@@ -3060,7 +3076,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       huntActive: !!(pendingHuntResult || resumableHunt || activeHuntSessionRef.current || current.planetArrival ||
         current.planetArrivalRun || current.spaceBoardingResumeV4 || current.reserveHuntV1?.active ||
         current.reserveCaptureExpeditionV2 && current.reserveCaptureExpeditionV2.status !== "settled") };
-  }, [archiveRecoveryIssue, archiveTransferBusy, biomaskWorkshopDisplayV2, campaignSaveBusy, entry.ownerCreatedAt,
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt,
     gameFocusedV89, hubLocation, newGamePhase, pendingHuntResult, resumableHunt, screen, settingsOpen]);
 
   const openBiomaskWorkshopV2 = useCallback(() => {
@@ -3098,11 +3114,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     <h3>Établi du biomask</h3>
     <p>Consulte les pièces enregistrées et l’intégrité du masque équipé. Les réparations se font au poste de l’armurerie du vaisseau ou à l’établi des Forges du monde natal.</p>
     {!biomaskWorkshopOpenV2 ? <button type="button" className="alien-button" onClick={openBiomaskWorkshopV2}
-      disabled={!biomaskWorkshopContextV2(true).active || biomaskWorkshopContextV2(true).paused}>Ouvrir l’établi du biomask</button>
+      disabled={!biomaskWorkshopDisplayContextV2.active || biomaskWorkshopDisplayContextV2.paused}>Ouvrir l’établi du biomask</button>
       : <Suspense fallback={<p>Ouverture de l’établi…</p>}><BiomaskWorkshopPanelV2
         state={save.biomaskCampaignV2} ownerCreatedAt={save.createdAt} appearance={campaignAppearanceV146(save)}
         selectedMaskId={hunterBiomaskIdentityV2(campaignAppearanceV146(save))} clanMarks={save.profile.clanMarks}
-        context={biomaskWorkshopContextV2(true)} onCommand={commitBiomaskWorkshopV2}
+        context={biomaskWorkshopDisplayContextV2} onCommand={commitBiomaskWorkshopV2}
         onClose={() => setBiomaskWorkshopOpenV2(false)} /></Suspense>}
   </section>;
 
