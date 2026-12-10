@@ -1,72 +1,65 @@
 [
   {
-    "path": ".github/workflows/hunt-closure-v112.yml",
-    "bytes": 26077,
-    "sha256": "46d2240e5f39df02f24ce1a1317d61a51655d64157e55160ed44884ec048ea74",
-    "gitBlob": "f481cb8751f5e6d0ca41fe3b37a63d82d1b4e407",
+    "path": ".github/workflows/modular-weapons-gameplay.yml",
+    "bytes": 18833,
+    "sha256": "a29c0e198c7ee997c523a675ef5b6565388826fad09f2405741dfdc96ab53447",
+    "gitBlob": "925c5dfdf1b8787bd887a52737e65f2d069f72fb",
     "status": "MATCH"
   },
   {
-    "path": "app/game/IslesModeV1.tsx",
-    "bytes": 203829,
-    "sha256": "f7bf41cf1a3cfcf950a41bad7fd58ee6b2dbea62e947045035c1442648d7e8c7",
-    "gitBlob": "a5cdac26aec1a3b62141924e7b00035c6180585e",
+    "path": "app/game/HuntCanvas.tsx",
+    "bytes": 1030084,
+    "sha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+    "gitBlob": "1531d8bfece07561e9609368dc0514a0efe9df2d",
     "status": "MATCH"
   },
   {
-    "path": "app/game/isles/islesFrameSchedulerV277.ts",
-    "bytes": 3848,
-    "sha256": "590b030ce403a4d14568d50607b6b672b76f207750f413f15ea6b0dcddb88427",
-    "gitBlob": "8c6ff3f331e712d74dce0a0519fe6313071bec56",
+    "path": "app/game/systems/mimicryAudioV275.ts",
+    "bytes": 9813,
+    "sha256": "a51af857010426185d181bc2c1d36c286cdbffa4ee367e5a6c83cad738ec7f97",
+    "gitBlob": "646d82e5f28eb62936757ca070de166f9a7827e1",
     "status": "MATCH"
   },
   {
-    "path": "scripts/build-audio-manifest.mjs",
-    "bytes": 7503,
-    "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
-    "gitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+    "path": "app/game/systems/sceneAudio.ts",
+    "bytes": 16309,
+    "sha256": "3173cba7ed7b6b4704d00f9c6b3811cd2e2bee9b3103b3de565804b8d4ed3875",
+    "gitBlob": "c2033fd933d3737947c2186e707a2fb458f5318a",
     "status": "MATCH"
   },
   {
-    "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
-    "bytes": 12835,
-    "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
-    "gitBlob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+    "path": "app/game/systems/yautjaVocalAudio.ts",
+    "bytes": 6639,
+    "sha256": "0cd125615a4f0395e7f8cf6c25192e3153c3b700d84092802b098ece0c234785",
+    "gitBlob": "9a5be2823cf66ab557f2fc810c19530cba86e919",
     "status": "MATCH"
   },
   {
-    "path": "scripts/materialize-bible-runtime-20261203.mjs",
-    "bytes": 20877,
-    "sha256": "c13cc99e32a170e28309015e96428716758763085c7e54e04067e86112aabae5",
-    "gitBlob": "f968e3f46d495395c90838e0533380d663b888fc",
+    "path": "docs/gameplay/mimicry-audio-v275-20261209.md",
+    "bytes": 7594,
+    "sha256": "78c054d1b7c99a8c633936e5bacce656c58dab10cfff6331b588c2953403266d",
+    "gitBlob": "8e0811f62356fe9d8af5e08e37e562ec209f2cf0",
     "status": "MATCH"
   },
   {
-    "path": "scripts/qa-isles-multiclient-v272.mjs",
-    "bytes": 38215,
-    "sha256": "618af1fd5431216c862473ae9225c943121001383422f7821f2f3f7ed2146579",
-    "gitBlob": "189c27bf4fbe2070a38e6eb9373b5c7dda739490",
+    "path": "docs/gameplay/reprise-vocalisations-phg-v277-20261209.md",
+    "bytes": 7156,
+    "sha256": "799c3c3effb21574963d253b1efe92e4dc08beaba3288c6024e2e8ae3a175768",
+    "gitBlob": "6b87b611dd2388dc830ac6c35d99f84f92bb62bd",
     "status": "MATCH"
   },
   {
-    "path": "tests/audio-manifest.test.mjs",
-    "bytes": 9533,
-    "sha256": "e14faef39954089302fc82238f3652e30cdb84e474581dfcff33494d89665095",
-    "gitBlob": "836b46f93c0f5528153509bdd9ceace148ada68a",
+    "path": "scripts/test-phg-continuation-v276.mjs",
+    "bytes": 1456,
+    "sha256": "b36b2dda504872921ecd28c8d7c707723c883b44dfbdbd5eab76f1e75d1f2907",
+    "gitBlob": "25691794573ce76b091a138c472e5bfb0b55afb6",
     "status": "MATCH"
   },
   {
-    "path": "tests/isles-frame-scheduler-v277.test.mjs",
-    "bytes": 11277,
-    "sha256": "c524ec8607de54f9ed49d14f311ec57fa1b94c91f3da43589d2b16d265689a1a",
-    "gitBlob": "7191edeba79c0a60cef2163065d2423cf2097c98",
-    "status": "MATCH"
-  },
-  {
-    "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
-    "bytes": 14345,
-    "sha256": "c99057589212340db6b540e52e3591991252bd52ce7f8a33f847c4d9e2543f6a",
-    "gitBlob": "dd07fb85d8954af78f18814df3522284fcd1f541",
+    "path": "tests/mimicry-audio-v275.test.mjs",
+    "bytes": 15028,
+    "sha256": "a8ed56021341acfc5af094ff78f2a7953300d74fb05e44982a26e5cac8e1ba76",
+    "gitBlob": "70819844d803d92ddb4c23e1032257d81399b23a",
     "status": "MATCH"
   }
 ]

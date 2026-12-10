@@ -1,0 +1,36 @@
+{
+  "status": "PREPARATION_ONLY_OFFICIAL_ARTIFACT_PENDING",
+  "reviewedAtUtc": "2026-12-10T08:36:52.288134+00:00",
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "sourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
+  "previousSourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "previousSourceIsAncestor": true,
+  "officialGeneratorExecuted": false,
+  "officialCurrentCheckerExecuted": true,
+  "independentMethod": "Independent Python scope enumeration from the committed Git tree and index, direct bytes from every available regular checkout source with Git SHA1 verification and SHA256. Sparse-only source blobs, if any, are read from exact Git objects and counted separately. No V113 candidate is produced.",
+  "sourceFingerprint": {
+    "files": 6319,
+    "bytes": 202390450,
+    "inventorySha256": "7b5422f075f57b9807af7f7fd399d398797c08bc047e297643d571e4806ce48b",
+    "readOrigins": {
+      "regular-checkout-file": 6319
+    }
+  },
+  "sourceChanges": {
+    "added": 2,
+    "modified": 6,
+    "directlyHashed": 8
+  },
+  "previousInventory": {
+    "gitBlob": "0a0b9564592ef029549f930abaf7eed107316787",
+    "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+    "jsonBytes": 1296281,
+    "files": 6686,
+    "runtimeBytes": 2760850042,
+    "readFrom": "git-blob"
+  },
+  "rawGeneratorReceiptWillRemainPending": true,
+  "admissionDecision": null,
+  "officialCurrentCheckerMatchesIndependent": true,
+  "officialCurrentCheckerLogSha256": "f2c40986e2629f965a9a2356a88991adfd2ae20936f555037996d616789098b6"
+}
