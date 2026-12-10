@@ -574,6 +574,7 @@ export function HunterRigPreview({
   const boneMatrix = (boneId: HunterRigBoneId) =>
     relativeBoneMatrix(frame, BIND_FRAME, boneId);
   const [failedUserAssets, setFailedUserAssets] = useState<Readonly<Record<string, true>>>({});
+  const [userAssetRetryAttempt, setUserAssetRetryAttempt] = useState(0);
   const selectedUserVariant = userHunterVariantById(normalizeUserHunterVariant(appearance.userVariant)?.variantId);
   const replacesBackpack = feralBackpackSelectedV253(appearance);
   const gripHands = !inspectingBiomask && mountedGripHands ? mountedGripHandSelections(appearance) : [];
@@ -804,7 +805,7 @@ export function HunterRigPreview({
       {userVariantFailed && <span role="status" data-user-variant-error style={{ position: "absolute", insetInline: 0,
         bottom: 0, zIndex: 110, background: "#16241ee8", color: "#ffe2ac", fontSize: "12px", padding: "6px" }}>
         Une pièce sélectionnée n’a pas pu être chargée. Aucune autre anatomie ne la remplace.
-        <button type="button" data-user-variant-retry onClick={() => setFailedUserAssets({})}
+        <button type="button" data-user-variant-retry onClick={() => setUserAssetRetryAttempt(attempt => attempt + 1)}
           style={{ marginInlineStart: "8px", cursor: "pointer", pointerEvents: "auto" }}>Réessayer les pièces</button>
       </span>}
       {userVariantActive && [...userLayerGroups].map(([partId, layers]) => {
@@ -813,8 +814,14 @@ export function HunterRigPreview({
           includeFrameLayer(layer.matrix, layer.part.placement, layer.opacity);
           const base = registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
             `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
-            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }));
-          return <span key={layer.renderKey} data-mounted-body-layer={layer.renderKey}
+            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
+            () => setFailedUserAssets(current => {
+              if (!current[layer.part.src]) return current;
+              const next = { ...current };
+              delete next[layer.part.src];
+              return next;
+            }));
+          return <span key={`${layer.renderKey}:retry-${userAssetRetryAttempt}`} data-mounted-body-layer={layer.renderKey}
             style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>{base}</span>;
         });
         return blending ? <span key={partId} data-mounted-body-crossfade={partId}

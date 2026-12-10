@@ -1,5 +1,10 @@
 # Revérification des biomasks sans équipement — 10 décembre 2026
 
+Suite de ce chantier : [audit complémentaire, corrections de l’éditeur et inventaire
+des combinaisons à revoir](../audit-20261210/README.md). Le nouveau passage complet
+est `bare-audit-final-20261210/report-all.json`. Le présent document et
+`bare-final-20261210` conservent le contexte de la première revérification.
+
 Les essais ont été refaits avec **les pièces anatomiques sélectionnées et, lorsqu’il est porté, le biomask seul**. La demande était d’enlever l’armure et les autres éléments susceptibles de masquer un défaut de taille, de position ou de pivot. Le précédent montage d’essai retirait certaines couches dans l’aperçu DOM, alors que le Canvas conservait encore de l’équipement : cette comparaison ne permettait pas une inspection anatomique équivalente.
 
 Cette révision part du commit `c8345f74a01ef491f1145fd20d71f72c0cf04766`, qui contient déjà le système d’ajustement de la PR #309. Elle ajoute un mode d’inspection aux deux vrais rendus et corrige les défauts constatés pendant cette nouvelle inspection. **Elle ne crée aucune nouvelle calibration de production et ne certifie pas la fidélité artistique 1:1 de chaque couple masque/tête.**

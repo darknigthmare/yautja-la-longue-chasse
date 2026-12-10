@@ -187,6 +187,33 @@ test('hidden accessory failures cannot force a new body and missing anatomy rema
     'normal preview keeps its previous fallback');
 });
 
+test('inspection retry remounts the selected images and preserves each error until its image loads', () => {
+  const appearance = fitted({ ...base, userVariant: { variantId: 'observations-spiked-tail', partOverrides: {} } });
+  const pose = frame(); m.reset();
+  const imageFor = (tree, slot) => nodes(tree).find(node => node.type === 'img' && node.props['data-rig-slot'] === 'user-variant-' + slot);
+  const layerKeys = tree => nodes(tree).filter(node => node.props?.['data-mounted-body-layer']).map(node => node.key);
+  let tree = preview(appearance, pose);
+  const headSource = imageFor(tree, 'head').props.src, maskSource = imageFor(tree, 'mask').props.src;
+  imageFor(tree, 'head').props.onError(); imageFor(tree, 'mask').props.onError();
+  tree = preview(appearance, pose);
+  const originalKeys = layerKeys(tree);
+  nodes(tree).find(node => node.props?.['data-user-variant-retry'] !== undefined).props.onClick();
+  tree = preview(appearance, pose);
+  assert.equal(tree.props['data-user-variant-status'], 'asset-error-selected-anatomy', 'retry alone cannot claim successful loading');
+  assert.equal(nodes(tree).some(node => node.props?.['data-user-variant-error'] !== undefined), true);
+  assert.equal(layerKeys(tree).length, originalKeys.length);
+  assert.ok(layerKeys(tree).every((key, index) => key !== originalKeys[index]), 'every selected image is remounted to retry its unchanged source');
+  assert.equal(imageFor(tree, 'head').props.src, headSource); assert.equal(imageFor(tree, 'mask').props.src, maskSource);
+  assert.equal(nodes(tree).some(node => node.props?.['data-rig-slot'] === 'body-head'), false);
+  imageFor(tree, 'head').props.onLoad();
+  tree = preview(appearance, pose);
+  assert.equal(tree.props['data-user-variant-status'], 'asset-error-selected-anatomy', 'a second unavailable image still requires a successful load');
+  imageFor(tree, 'mask').props.onLoad();
+  tree = preview(appearance, pose);
+  assert.equal(tree.props['data-user-variant-status'], 'modular');
+  assert.equal(nodes(tree).some(node => node.props?.['data-user-variant-error'] !== undefined), false);
+});
+
 test('inspection ignores temporary mounted views and mask-frame substitutes while retaining the same selected sources', () => {
   for (const variantId of ['series02-biomech-rider', 'observations-spiked-tail']) {
   const appearance = freeze(fitted({ ...base, officialSelectionsV181: undefined,

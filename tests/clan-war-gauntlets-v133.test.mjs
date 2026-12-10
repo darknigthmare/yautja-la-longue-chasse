@@ -68,6 +68,7 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
     "huntResumePayload?.gauntletVariantId ?? hunterGauntlet.equippedId");
   // Evaluate the real rig attribute: a restricted hunt exposes no gauntlet,
   // while normal previews retain both the selected identity and its fallback.
+  // The anatomy-only biomask inspection deliberately excludes that equipment.
   const rigSource=ts.createSourceFile("HunterRigPreview.tsx",rig,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
   const rigIdentities=[];
   const collectRigIdentity=node=>{
@@ -78,11 +79,16 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
   assert.equal(rigIdentities.length,1);
   const identity=rigIdentities[0].initializer;
   assert.ok(identity&&ts.isJsxExpression(identity)&&identity.expression);
-  const evaluate=context=>runInNewContext("("+identity.expression.getText(rigSource)+")",context);
+  const evaluate=context=>runInNewContext("("+identity.expression.getText(rigSource)+")",{
+    inspectingBiomask:false,...context,
+  });
   assert.equal(evaluate({showGauntlet:true,selectedGauntlet:{id:"wolf"}}),"wolf");
   assert.equal(evaluate({showGauntlet:true,selectedGauntlet:undefined}),"jungle-hunter");
   assert.equal(evaluate({showGauntlet:false,selectedGauntlet:{id:"wolf"}}),"none");
   assert.equal(evaluate({showGauntlet:false,selectedGauntlet:undefined}),"none");
+  for (const showGauntlet of [false,true]) for (const selectedGauntlet of [undefined,{id:"wolf"}])
+    assert.equal(evaluate({inspectingBiomask:true,showGauntlet,selectedGauntlet}),"none",
+      "Anatomy-only inspection must not expose a gauntlet identity, including the default fallback.");
   assert.match(rig,/data-gauntlet-visual-validation="individual-v139-rig-blockout-not-film-approved"/);
   assert.match(panel,/useHunterGauntletV133\(save.createdAt, save.profile.rankId,save.gauntletV134\)/);
   assert.equal((panel.match(/<ClanWarAtlasV95\b/g)||[]).length,1);

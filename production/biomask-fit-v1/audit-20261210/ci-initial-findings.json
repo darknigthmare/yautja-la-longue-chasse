@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "38257758c6870b68e0a5063f4f77e03a44a5e851",
+  "reviewedOn": "2026-12-10",
+  "scope": "Observed remote failures on the preceding PR head. These results are not relabelled as checks of the follow-up commit.",
+  "findings": [
+    {
+      "kind": "adjacent-test-context",
+      "file": "tests/clan-war-gauntlets-v133.test.mjs",
+      "message": "ReferenceError: inspectingBiomask is not defined",
+      "affectedJobIds": [
+        149012096331,
+        149012096308,
+        149012095486
+      ],
+      "cause": "The test extracts the real JSX gauntlet attribute but did not provide the new inspection flag to its evaluation context.",
+      "correction": "Normal context supplied explicitly and all four inspection/equipment combinations asserted; the test is added to the dedicated biomask workflow.",
+      "localVerification": "The final Node group includes this suite; see verification.json."
+    },
+    {
+      "kind": "global-runtime-inventory",
+      "affectedJobIds": [
+        149012095778,
+        149012094916
+      ],
+      "message": "Runtime changed since V113 freeze",
+      "previousInventory": {
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "bytes": 1296281,
+        "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+        "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c"
+      },
+      "officialCandidateOnPreviousPRHead": {
+        "runId": 48506052715,
+        "jobId": 149012095778,
+        "files": 6687,
+        "inventoryBytes": 1296452,
+        "sha256": "dfe52941afd0308f3e9aeb50a20ae4607d6fdc26375e32004e00536070d56e47",
+        "generated": true,
+        "reproduced": true,
+        "admitted": false
+      },
+      "status": "REQUIRES_DISTINCT_INTEGRATION_ADMISSION",
+      "nextStep": "At integration, generate and independently review the exact integrated source candidate, preserve the prior admission and keep the raw generator receipt; then qualify the new admission commit.",
+      "protectedInventoriesModified": false,
+      "checkDisabled": false
+    }
+  ],
+  "limitations": [
+    "No all-green PR or current global admission is claimed.",
+    "The older official runtime candidate is not a candidate for the corrected follow-up sources.",
+    "Artwork and whole-game browser qualification remain separate."
+  ]
+}

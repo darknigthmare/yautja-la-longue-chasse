@@ -1,5 +1,13 @@
 # Biomasks — ajustement par gabarit et tête équipée
 
+## Audit complémentaire du 10 décembre 2026
+
+La [nouvelle revue](audit-20261210/README.md) corrige la reprise des images en panne,
+les limites de taille de l’éditeur et un test adjacent des gantelets. Elle conserve
+un nouveau passage de 42 captures sans équipement et un inventaire reproductible
+des 475 options natives et des 83 presets modulaires, avec leurs preuves et leurs
+manques de revue visuelle. Les résultats précédents ci-dessous restent historiques.
+
 ## Révision des essais du 10 décembre 2026
 
 La vérification initiale affichait encore des accessoires différents entre les deux rendus.

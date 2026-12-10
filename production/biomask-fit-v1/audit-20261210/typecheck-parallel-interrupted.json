@@ -1,0 +1,23 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=4096",
+    "node_modules/typescript/bin/tsc",
+    "--project",
+    "tsconfig.biomask-fit-v1.json",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": -9,
+  "seconds": 20.33,
+  "passed": false,
+  "log": "typecheck-final.log",
+  "sources": {
+    "app/game/BiomaskFitEditorV1.tsx": "e91961460bfa86e289986f17398eb9033493525fcc312c9f07ebfa67e7d4a8f7",
+    "app/game/HunterRigPreview.tsx": "3d1ae8480c6632a3d2ae10ac818b885b982774b4d01112dffed942ac5b698774",
+    "app/game/hunterBiomaskInspectionV1.ts": "cbd18de021f9d846456f5a8206fc8b612cf0577c0c147ff7c4487e8f4255ea55",
+    "app/game/hunterHeadArtV62.ts": "d1d226ca30a0bb50943508dbc6936b5e1f5bc18de9a47545706f35c57feeaee0",
+    "app/game/homeworldTraversalAvatarV246.ts": "3ddc43d2ce7c5487b673045ad3d0846bd77e6f47f811565f8f5bfc831ea38bb4"
+  },
+  "sourceFilesUnchangedDuringCheck": true
+}

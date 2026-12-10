@@ -29,11 +29,16 @@ on:
       - 'app/dev/appearance-exercise.tsx'
       - 'tests/biomask-*fit-v1.test.mjs'
       - 'tests/biomask-fit-profiles-v1.test.mjs'
+      - 'tests/biomask-fit-editor-v1.test.mjs'
       - 'tests/biomask-inspection-v1.test.mjs'
       - 'tests/user-hunter-part-fit-v251.test.mjs'
       - 'tests/biomask-socket-fit.test.mjs'
+      - 'tests/clan-war-gauntlets-v133.test.mjs'
       - 'tsconfig.biomask-fit-v1.json'
       - 'scripts/qa-biomask-fit-v1.mjs'
+      - 'scripts/qa-biomask-retry-v1.mjs'
+      - 'scripts/qa-biomask-fit-editor-v1.mjs'
+      - 'scripts/audit-biomask-fit-coverage-v1.mjs'
       - '.github/workflows/biomask-fit-v1.yml'
   workflow_dispatch:
 
@@ -60,12 +65,17 @@ jobs:
             /app/
             /types/
             /tests/biomask-fit-profiles-v1.test.mjs
+            /tests/biomask-fit-editor-v1.test.mjs
             /tests/biomask-inspection-v1.test.mjs
             /tests/biomask-modular-fit-v1.test.mjs
             /tests/biomask-native-render-fit-v1.test.mjs
             /tests/biomask-socket-fit.test.mjs
+            /tests/clan-war-gauntlets-v133.test.mjs
             /tests/user-hunter-part-fit-v251.test.mjs
             /scripts/qa-biomask-fit-v1.mjs
+            /scripts/qa-biomask-retry-v1.mjs
+            /scripts/qa-biomask-fit-editor-v1.mjs
+            /scripts/audit-biomask-fit-coverage-v1.mjs
             /public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp
             /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp
             /public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp
@@ -94,8 +104,14 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: node node_modules/typescript/bin/tsc --project tsconfig.biomask-fit-v1.json --pretty false
       - name: Check fitting, persistence and existing limb retargeting
-        run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/biomask-inspection-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
+        run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-fit-editor-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/biomask-inspection-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
       - name: Check browser harness syntax
-        run: node --check scripts/qa-biomask-fit-v1.mjs
+        run: |
+          node --check scripts/qa-biomask-fit-v1.mjs
+          node --check scripts/qa-biomask-retry-v1.mjs
+          node --check scripts/qa-biomask-fit-editor-v1.mjs
+          node --check scripts/audit-biomask-fit-coverage-v1.mjs
       - name: Preserve historical sockets and open mandibles
         run: node --test --test-name-pattern='every wearable|full shells' tests/biomask-socket-fit.test.mjs
+      - name: Preserve adjacent gauntlet equipment and inspection contracts
+        run: node --test tests/clan-war-gauntlets-v133.test.mjs
