@@ -1,9 +1,0 @@
-{
-  "id": "series03-green-axe-warrior",
-  "status": "pending-image-tool-refusal",
-  "tool": "image_gen.imagegen",
-  "attempts": 1,
-  "error": "HTTP400 moderation_blocked output category other",
-  "requestId": "feac192f-91e9-4366-aa7c-a5e5ce205c38",
-  "retried": false
-}

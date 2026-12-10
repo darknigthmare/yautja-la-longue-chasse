@@ -1,3 +1,0 @@
-Command: npx eslint app/game/HomeworldPublicLifeV112.tsx app/game/systems/homeworldPublicLifeV112.ts tests/homeworld-public-life-v112.test.mjs
-
-Result: PASS (exit0, no diagnostics).

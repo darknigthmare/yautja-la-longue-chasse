@@ -1,2 +1,0 @@
-2026-12-10T08:36:19.9757975Z [36;1mnode scripts/snapshot-runtime-v113.mjs --write outputs/qa-ship-interior-25d/runtime-inputs.json[0m
-2026-12-10T08:36:38.7200111Z {"status":"SNAPSHOT_WRITTEN","path":"outputs/qa-ship-interior-25d/runtime-inputs.json","bytes":1297106,"sha256":"2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"}

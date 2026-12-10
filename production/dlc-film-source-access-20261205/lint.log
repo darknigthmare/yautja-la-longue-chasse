@@ -1,3 +1,0 @@
-Command: node node_modules/eslint/bin/eslint.js --max-warnings=0 scripts/lib/archive-film-visuals-20261204.mjs tests/archive-film-source-access-20261205.test.mjs scripts/qa-film-source-access-20261205.mjs
-Exit code: 0
-ESLint emitted no diagnostics.

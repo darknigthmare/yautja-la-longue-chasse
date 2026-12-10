@@ -1,4 +1,0 @@
-PASS a fresh flash after a cue-free pose in one batch reaches actual native optical pixels once
-PASS a newer source flash survives slow simulation and removal/re-equip in the actual native factory
-PASS source expiry, stale pose and pause clear real optical pixels and recovery cannot replay their events
-{"status":"PASS","checks":3,"output":"/workspace/scratch/da24e726fdf1/yautja-continuity-v271/production/continuity-20261208-v272/optics-clock"}

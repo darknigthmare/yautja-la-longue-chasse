@@ -1,6 +1,0 @@
-Use case: stylized-concept.
-Asset type: ONE transparent atmospheric suction particle VFX sprite for a side-scrolling dark science-fiction ship interior.
-Primary request: an airy horizontal jet of escaping cabin air with fine pale blue-white vapor ribbons, sparse small glittering dust flecks and tiny dull metallic particle specks drawn into a narrow throat at the RIGHT. The left side is a wider diffuse cloud tapering right. No solid object, hole, pipe or wall. Air effect only. Broad translucent values, delicate readable strands, clean alpha gradients; not water, lightning, magic, or a solid beam. The source will be animated through layered movement in a real Canvas 2D game; make one complete soft-edged isolated effect sample, not a sprite sheet and no sequence grid.
-Art direction: detailed realistic hand-painted cinematic VFX cutout, pale cold gray/cyan, restrained highlights, compatible with sage-gray civilian sprites and bronze/charcoal industrial ship setting.
-Composition/technical output: 1536x1024 landscape, effect centered within about 80 percent width and 65 percent height, generous fully transparent border on all sides. Genuine transparency including soft edges; no black white or checkerboard backdrop baked into image.
-Exclude: typography logos watermarks frame border scenery humans creatures ships explosives flames arrows or UI.

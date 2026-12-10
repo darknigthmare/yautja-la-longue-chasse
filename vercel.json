@@ -1,14 +1,7 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "buildCommand": "node scripts/build-production-v94.mjs",
   "git": {
     "deploymentEnabled": {
-      "codex/npc-*": false,
-      "codex/clan-war-*": false,
-      "qualification/runtime-candidate-20261208": false,
-      "qualification/runtime-candidate-20261209-consolidation-25": false,
-      "qualification/behavior-corrections-20261209": false
+      "archive/gpt-customisation-originals-20261210-lot01": false
     }
   }
 }

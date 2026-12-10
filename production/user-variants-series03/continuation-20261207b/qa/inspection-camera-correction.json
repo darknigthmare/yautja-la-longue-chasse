@@ -1,9 +1,0 @@
-{
-  "status": "superseded-for-final-visual-review",
-  "cause": "Inspection Canvas used raw 2x scale unless accessory collections were explicitly requested; Chitin hands clipped during run. Production HuntCanvas draws into the scene and has no per-character local clip.",
-  "fix": "Activate existing contain mode for all reviewed characters; assert zero alpha in the 4px canvas border on every pose and add underbody run captures in both directions.",
-  "catalogueAndAssetsChanged": false,
-  "unitTestsInvalidated": false,
-  "initialFunctionalScenarios": 44,
-  "finalEvidence": "browser/verification.json"
-}

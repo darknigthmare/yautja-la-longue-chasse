@@ -1,7 +1,0 @@
-
-/workspace/scratch/65f98bf703ae/yautja/app/game/EarthCongoVoiceBank.tsx
-  173:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-
-✖ 1 problem (0 errors, 1 warning)
-
-[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/65f98bf703ae/yautja/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.

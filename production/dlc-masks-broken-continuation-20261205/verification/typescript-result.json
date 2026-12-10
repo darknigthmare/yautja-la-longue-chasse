@@ -1,6 +1,0 @@
-{
-  "command": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit --incremental false",
-  "exitCode": 0,
-  "seconds": 108.243,
-  "outputBytes": 0
-}

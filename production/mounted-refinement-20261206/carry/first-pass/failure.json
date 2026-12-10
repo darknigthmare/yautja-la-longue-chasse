@@ -1,7 +1,0 @@
-{
-  "status": "FAIL",
-  "checks": [],
-  "errors": [],
-  "missing": [],
-  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'combistick',\n-   'smart-disc'\n  ]\n\n    at file:///workspace/scratch/yautja-native-mounts-20261206/repo/scripts/qa-mounted-carry-refinement.mjs:73:12"
-}

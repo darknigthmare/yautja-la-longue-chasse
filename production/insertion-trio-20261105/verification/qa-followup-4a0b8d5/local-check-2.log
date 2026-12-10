@@ -1,3 +1,0 @@
-$ node --check scripts/qa-dev-travel-browser.mjs
-
-exitCode: 0

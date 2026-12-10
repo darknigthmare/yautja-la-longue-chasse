@@ -1,9 +1,0 @@
-{
-  "01-native-coalesced-flash.png": "ff4af6a6a528343b453fda5f41abea6b39d38553e252ba0095f2911c30b170d9",
-  "03-native-expired-source-flash.png": "f60e7e6f2407c5a8281b6231d04dd5e1673cc804052831dcfe3720327c771419",
-  "verification.json": "ce8105006f1e7f3abd7fea88348d5791800e1d2537d0bef33c7b049d0cc040de",
-  "02-native-new-flash-after-slow-step.png": "1f8846aab3164bd0554772bdca914cbb74cc2640441a4edea2591cf2d517fe4b",
-  "command.log": "c2e93e34f5e1f9d3a832ccfd326926bd608a17441aed1ec5a60a9c4ff39b931c",
-  "isles-optics-clock-v272.fixture.tsx": "464b17e2bd08fe16eeaabdcfffb92ebd470c8b78be8c74b8dd223e0e8818f97c",
-  "qa-isles-optics-clock-v272.mjs": "b8fc6e45c369d9806cfb59b858414d9fa38904cd2c0739153e7b1defa80923a3"
-}

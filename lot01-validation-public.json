@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-12-10T13:24:39.565154+00:00",
+  "source_name": "YAUTJA_CUSTOMISATION_SPRITES_20261204.zip",
+  "source_bytes": 53992491,
+  "source_sha256": "bddf3421483349b33038664fac773a58063240691ecb499b5161e75141f63066",
+  "source_git_blob_sha": "37aec680e98821740e85c51982adf6dd00082448",
+  "zip_crc_verified": true,
+  "member_count": 32,
+  "uncompressed_bytes": 64676901,
+  "member_types": {
+    ".json": 4,
+    ".csv": 7,
+    ".md": 6,
+    ".html": 1,
+    ".py": 1,
+    ".png": 13
+  },
+  "prior_source_sha256_matches": true,
+  "secret_scan": {
+    "text_entries": 19,
+    "text_bytes": 37665717,
+    "patterns": [
+      "private-key",
+      "github-token",
+      "openai-token",
+      "aws-key",
+      "bearer-token",
+      "signed-url",
+      "npm-token"
+    ],
+    "findings": 0,
+    "scope": "Complete textual member streams with 4096-byte overlap. All binary member CRCs and SHA-256 checked. No semantic inspection of image pixels."
+  },
+  "planned_chunks_max_bytes": 8388608,
+  "planned_chunk_count": 7,
+  "planned_branch": "archive/gpt-customisation-originals-20261210-lot01",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "publication_state": "APPROVED_PREPARED_NOT_YET_PUBLISHED",
+  "remote_published": false,
+  "original_source_preserved": true,
+  "chunks": [
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0001.bin",
+      "bytes": 8388608,
+      "sha256": "0e5da17216d83ba8816f7637115846aa49593dbe52dfdf3b682f9313586be1df",
+      "git_blob_sha": "53e4508056e605cd9dea4538b1c2942b86fecfab"
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0002.bin",
+      "bytes": 8388608,
+      "sha256": "3830e7525c8e8573c9714526a1b608e5d86ea0f6b919b2cc79c5957388e56df9",
+      "git_blob_sha": "e7f0566398f84ffebd64fb44943854acbbe8e89f"
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0003.bin",
+      "bytes": 8388608,
+      "sha256": "c2ba868109e23345e08417ca765ea56c13b1d217808e5c3a936eb8dd9d7e4679",
+      "git_blob_sha": "303cc79d4ffb306108aa8f79e440f0f6da3d523d"
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0004.bin",
+      "bytes": 8388608,
+      "sha256": "9987dc61996b11f35d3d3af31cd9b6f050b07f3c093169bbfe73eb97dd164b5d",
+      "git_blob_sha": "ddaf5be41be46374f7d5ea591d0ced844b76d605"
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0005.bin",
+      "bytes": 8388608,
+      "sha256": "228174ce22e8672cecf3ac2951c5ccca5b5c2b3ce36e03906dfd7498d3c6654b",
+      "git_blob_sha": "f3ac5c8f42e8e556853d45b3c78fe1c653e95732"
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0006.bin",
+      "bytes": 8388608,
+      "sha256": "04f466fb501e78092451a42fc610710f091f601ca4d385ceba476adce04b85f9",
+      "git_blob_sha": "512a661d0585501ebb4b2225bd21377aad3dfd99"
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0007.bin",
+      "bytes": 3660843,
+      "sha256": "c4ec5a078497bc171e9f1b4e7cf8bd38414edc7c3e7fcf343f89e4c4cede272e",
+      "git_blob_sha": "f7c3c5d99a6731b34b82f25a985ea19027e1830f"
+    }
+  ],
+  "members": [
+    {
+      "path": "manifest.json",
+      "bytes": 854782,
+      "sha256": "8834376710cc91ea09ced2bfee818b61e3c257eec6d8163a562fe18f1c2f4327",
+      "crc32": "477f8645"
+    },
+    {
+      "path": "references_406.csv",
+      "bytes": 233617,
+      "sha256": "e44a13d6b5631a051c32ef0dc62729128b877f694399bfbd620fd7d804f8577c",
+      "crc32": "59a4cf1f"
+    },
+    {
+      "path": "gabarits_17.csv",
+      "bytes": 19511,
+      "sha256": "1a40a63b75cdf7ab6f5e033bb34a086ee4345191165a31d365b86360ea0ed55f",
+      "crc32": "a4727b27"
+    },
+    {
+      "path": "profils_19.csv",
+      "bytes": 21107,
+      "sha256": "0e8f99c374facebd32a1f3eb992eacf5fe33f4dbc45b78b38d4574ff65558dbc",
+      "crc32": "04e46b35"
+    },
+    {
+      "path": "backlog_v180_540.csv",
+      "bytes": 98630,
+      "sha256": "e15f4a5db8c43867ab7146754e988066e16d2feaf41585ac878523fe965aaac5",
+      "crc32": "7399c731"
+    },
+    {
+      "path": "backlog_v185_260.csv",
+      "bytes": 117970,
+      "sha256": "408bbae953c5a965b2f04cbe7a8249169fcc706c2ef6601b2828da652e76aed3",
+      "crc32": "b96cecab"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 3738,
+      "sha256": "3e079e21322571d1fdaafed6366e97d24f102516df8b9736b360388326fe1f46",
+      "crc32": "6c5cebef"
+    },
+    {
+      "path": "README_INVENTAIRE_SOURCE.md",
+      "bytes": 5081,
+      "sha256": "623051b515a181fc0a72c54669469608512f85bf50e6e8875c753587aecb24e2",
+      "crc32": "f35436ae"
+    },
+    {
+      "path": "generated_assets.json",
+      "bytes": 31915,
+      "sha256": "e0c61fc5af54b8fcfb8ecd5ee35cad39a1b9f61e9ed514c6f3c4d8e828c584bb",
+      "crc32": "9c5b209f"
+    },
+    {
+      "path": "galerie.html",
+      "bytes": 36095263,
+      "sha256": "a230b16d2989d66491314d4f454ad82f2fce3111a286e062f4219542d45bdc95",
+      "crc32": "07617f80"
+    },
+    {
+      "path": "README_LIVRAISON.md",
+      "bytes": 4148,
+      "sha256": "b347dc8e0e0a88add4fd4647ee56091223895beaa0860034e17b4341460b7ad4",
+      "crc32": "75e721d3"
+    },
+    {
+      "path": "audit_images.csv",
+      "bytes": 10003,
+      "sha256": "b44dd5aec960acd2b23ae1925dded0e72b29f845aefba7d9e62a8c5ac6983925",
+      "crc32": "e9024fd8"
+    },
+    {
+      "path": "review_jungle_initial.md",
+      "bytes": 10494,
+      "sha256": "21d6094bce4c2d16f6ddd1d6e64a5a0c95bdd30ae0be782d73dc195904d6da04",
+      "crc32": "23afd5aa"
+    },
+    {
+      "path": "review_feral.md",
+      "bytes": 3813,
+      "sha256": "c75e79081007ae3bf282599e7cd4bf13816c6218a592a22141ea605a674106ac",
+      "crc32": "122c84ff"
+    },
+    {
+      "path": "review_jungle_revisions.md",
+      "bytes": 4000,
+      "sha256": "021100b7b951f3283533dfab00743b73e7520beaebfd18b984700fafbdd518c6",
+      "crc32": "a037c660"
+    },
+    {
+      "path": "package_customisation_20261204.py",
+      "bytes": 42128,
+      "sha256": "4d924ba9accd8c5d2e9ddcd7a802bd0fd894fe846889f25c5e2c088050a4ae28",
+      "crc32": "b3a7a017"
+    },
+    {
+      "path": "generation_log.json",
+      "bytes": 39232,
+      "sha256": "507598983b27b9a11d5b58d21c3f20091c7d0e6cafe2853a5fc9e7d97ed30c0c",
+      "crc32": "0f91b156"
+    },
+    {
+      "path": "delivery_manifest.json",
+      "bytes": 66137,
+      "sha256": "e1acfefe8ea1497831ce448511081ee010c9fb1bbdf93c4ffa773de1587d339a",
+      "crc32": "abc2c066"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4148,
+      "sha256": "b347dc8e0e0a88add4fd4647ee56091223895beaa0860034e17b4341460b7ad4",
+      "crc32": "75e721d3"
+    },
+    {
+      "path": "sprites/jungle-wrist-computer-closed.png",
+      "bytes": 2297220,
+      "sha256": "18a65722fc939e6d773c3a0d1c3bee109d1a7c921b2ef5e0ecd32dfb27ff803e",
+      "crc32": "b06c1241"
+    },
+    {
+      "path": "sprites/jungle-shoulder-left.png",
+      "bytes": 1345453,
+      "sha256": "127014fec50b45b5fa43c3876b8c43d4d9872ff0f8f091fdc6896be5c1627b56",
+      "crc32": "bb795a59"
+    },
+    {
+      "path": "sprites/jungle-shoulder-right.png",
+      "bytes": 1756879,
+      "sha256": "d5aa01a1bb90216e4bfd262ad58357267553b0b83f2038c1dc47d025bc42eac0",
+      "crc32": "4138d7e5"
+    },
+    {
+      "path": "sprites/jungle-shin-guard-right.png",
+      "bytes": 2154341,
+      "sha256": "6cf9511daa22f8bfbe8ad6c4cec6c226370dc902a47ef0e0daa164de92609215",
+      "crc32": "709ee35b"
+    },
+    {
+      "path": "sprites/jungle-thigh-plate-right.png",
+      "bytes": 1961002,
+      "sha256": "d09cb6008732083d60c22e37f31b0743fdba4198218873d613766acc16436246",
+      "crc32": "7f7f5ef3"
+    },
+    {
+      "path": "sprites/feral-backpack.png",
+      "bytes": 2477636,
+      "sha256": "dadc1564d4125b3106a416d87eadcae90c34c5800a25453478fbd9c8b4912b87",
+      "crc32": "5eff2eae"
+    },
+    {
+      "path": "sprites/feral-shield-deployed.png",
+      "bytes": 2548757,
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "crc32": "17fa5b37"
+    },
+    {
+      "path": "sprites/feral-shield-cuff-folded.png",
+      "bytes": 1324352,
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "crc32": "cd129c85"
+    },
+    {
+      "path": "sprites/feral-waist-front-plates.png",
+      "bytes": 1608087,
+      "sha256": "3f4e8d53a95b0f79696cab372c48bad0b0d97e3682402437c50d37a1d73c2378",
+      "crc32": "70d52cd8"
+    },
+    {
+      "path": "sprites/jungle-thigh-plate-right-r2.png",
+      "bytes": 2517707,
+      "sha256": "bb679855144cea5521ef9befa7cbc8649acb4d7293ce0ec62795a96b0f16ab14",
+      "crc32": "37e9a884"
+    },
+    {
+      "path": "sprites/jungle-wrist-computer-closed-r2.png",
+      "bytes": 2421596,
+      "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "crc32": "cb2b35ee"
+    },
+    {
+      "path": "sprites/jungle-shin-guard-right-r2.png",
+      "bytes": 2085837,
+      "sha256": "306c64e6e02d9d41377792817fd3ad1ef97d3d44e5e4fb5e3f603710b5190428",
+      "crc32": "629e0aca"
+    },
+    {
+      "path": "sprites/jungle-shoulder-left-r2.png",
+      "bytes": 2512317,
+      "sha256": "5ee47eb9598bf4c6d0899722fc6b86afa2c16f111b5d9b5a12878f80b1b28c9e",
+      "crc32": "a2954636"
+    }
+  ]
+}

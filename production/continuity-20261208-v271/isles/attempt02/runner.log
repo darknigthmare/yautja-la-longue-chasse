@@ -1,7 +1,0 @@
-PASS complete Isles observer renders the exact native remote equipped profile
-page.waitForFunction: Timeout 15000ms exceeded.
-    at active (/workspace/scratch/da24e726fdf1/yautja-continuity-v271/scripts/qa-isles-vocal-v270.mjs:36:24)
-    at start (/workspace/scratch/da24e726fdf1/yautja-continuity-v271/scripts/qa-isles-vocal-v270.mjs:38:263)
-    at async file:///workspace/scratch/da24e726fdf1/yautja-continuity-v271/scripts/qa-isles-vocal-v270.mjs:54:106
-    at async check (/workspace/scratch/da24e726fdf1/yautja-continuity-v271/scripts/qa-isles-vocal-v270.mjs:34:50)
-    at async file:///workspace/scratch/da24e726fdf1/yautja-continuity-v271/scripts/qa-isles-vocal-v270.mjs:54:3
