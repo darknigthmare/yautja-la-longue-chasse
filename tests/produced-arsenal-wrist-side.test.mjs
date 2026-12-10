@@ -172,6 +172,23 @@ function domPart(markup, slot, part) {
     }) };
 }
 
+function modularOwnerDepth(markup, slot, visual, modelId) {
+  const ancestors = [];
+  for (const [tag] of markup.matchAll(/<\/?span\b[^>]*>/g)) {
+    if (tag.startsWith("</")) { ancestors.pop(); continue; }
+    if (tag.includes(`data-rig-placement="${slot}"`)) {
+      const parent = [...ancestors].reverse().find(ancestor => ancestor.includes("data-modular-visual=") || ancestor.includes("data-modular-model="));
+      assert.ok(parent?.includes(`data-modular-visual="${visual.src}"`) && parent.includes(`data-modular-model="${modelId}"`),
+        `${slot}: exact native modular owner`);
+      const depth = Number(parent.match(/z-index:([-\d.]+)/)?.[1]);
+      assert.ok(Number.isInteger(depth), `${slot}: integer owner depth`);
+      return depth;
+    }
+    ancestors.push(tag);
+  }
+  assert.fail(`${slot}: native placement is missing`);
+}
+
 test("anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit", () => {
   for (const id of models) assert.ok(m.producedArsenalById(id));
   for (const wristSide of ["front", "Left", 1, null, ["left"], { side: "left" }]) {
@@ -213,9 +230,11 @@ test("both real Viper kits use the correct forearm in DOM and both Hunt painters
       for (const { part, matrix } of m.solveModularWeapon(f.kit, { deployment })) {
         const actual = draws.find(draw => draw.src === part.src), expected = multiply(mount, multiply(sourceToRig, matrix));
         matrixClose(actual.matrix, expected, `${id}:${pose}:${part.id}:Canvas`);
-        const dom = domPart(f.markup, `produced-wristblades-${id}-${part.id}`, part);
+        const slot = `produced-wristblades-${id}-${part.id}`;
+        const dom = domPart(f.markup, slot, part);
         matrixClose(dom.matrix, actual.matrix, `${id}:${pose}:${part.id}:DOM`);
-        assert.ok(left ? dom.z >= 48 : dom.z >= 31 && dom.z < 32, `${id}: forearm depth`);
+        assert.equal(dom.z, Math.round(part.z), `${id}: integer local part depth`);
+        assert.equal(modularOwnerDepth(f.markup, slot, f.visual, f.kit.modelId), left ? 48 : 31, `${id}: forearm depth`);
         assert.equal(actual.alpha, 1, `${id}: housing stays visible while retracted`);
       }
       const nativePivot = m.transformPoint(multiply(mount, sourceToRig), f.visual.pivot);
