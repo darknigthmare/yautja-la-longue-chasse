@@ -1,0 +1,68 @@
+# Qualification V10 — La signature dans Saal
+
+## Résultat livré
+
+La continuation de la [PR #315](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315) rend jouable la recherche orbitale qui suit OR-7 : choix du canal de recherche, faux écho, récupération d'une balise, recoupement d'une source mobile, approche tenue, retour physique et rapport. Le [bilan de gameplay](../../gameplay/life-paths-v10-20261210.md) détaille l'accès ; le [domaine](../../gameplay/prototype-search-v10.md) décrit les règles et les limites du journal.
+
+Le départ exige la coque réellement acquise, le rapport OR-7 de ce propriétaire et une position Oseris confirmée par le registre V159. Les autres sorties ne peuvent occuper le personnage en parallèle. Le canal du conseil dépend des droits sociaux actuels ; une détention bloque les deux intentions. Une recherche indépendante n'accorde aucune affiliation.
+
+La branche part du head V9 `768d181085e2994785bda3c1940d8f994da8e996`, arbre `c647b13760979d0723d170a2b45a3eeaa6761084`. La base `main` examinée reste `47e43fe35612d761af98f25980b3b424db43290c`. La composition V9 avec cette base conserve ses parents et son propre reçu historique.
+
+## Preuves locales du code et de la présentation
+
+| Ensemble | Résultat local établi | Portée |
+| --- | --- | --- |
+| Domaine V10 final | **20/20** | Rejeu natif, deux intentions, retour, réserve d'historique, archives, mutations et droits du conseil. |
+| TypeScript ciblé du domaine | **Code 0** | Domaine et imports natifs directs ; `skipLibCheck`, distinct du contrôle global. |
+| ESLint du domaine et de ses tests | **Code 0** | Deux fichiers, aucun diagnostic. |
+| Chromium final | **94/94**, quatre captures | Scène réelle, clavier/tactile, erreurs d'écriture, archives alternatives et véritable panneau Warp. |
+| ESLint scène, fixture et recette | **Code 0** | Trois fichiers ; empreintes avant/après identiques. |
+| Ressources natives | **58 fichiers**, **6 759 845 octets** | Empreintes et blobs Git vérifiés ; aucune requête manquante observée dans le navigateur. |
+| Transactions campagne avant correction sociale | **21/21** | Preuve antérieure conservée, sans la présenter comme un résultat du code final. |
+| Transactions campagne après correction sociale | **24 cas présents, exécution locale interrompue** | `SIGKILL` avant résultats individuels ; résultat à établir par le workflow du commit publié. |
+| ESLint des tests campagne finaux | **Code 0** | Deux fichiers, aucun avertissement. |
+
+Les [20 tests de domaine](prototype-search-domain/tests.log), leur [reçu](prototype-search-domain/verification.json), les [94 contrôles navigateur](prototype-browser/report.json) et la [note de présentation](prototype-browser/qualification.md) conservent leurs commandes et leurs périmètres. Les 979 entrées source de la recette navigateur sont inchangées pendant la passe et lors de leur relecture après copie.
+
+La suite campagne utilise le véritable `save.ts`, son export/import et sa réconciliation. Son stockage en mémoire provoque les pannes de quota et de relecture. La [preuve 21/21](prototype-campaign/warp-prototype-search-campaign-v10-pre-social-verification.json) et la [tentative des 24 cas](prototype-campaign/warp-prototype-search-campaign-v10-social-sigkill-verification.json) sont conservées séparément. Le [rapport transactionnel](prototype-campaign/warp-prototype-search-campaign-v10.md) ne déduit aucune réussite de l'interruption.
+
+## Régressions et contrôle global en CI
+
+Le workflow [Life paths V10](../../../.github/workflows/life-paths-v3.yml) garde le contrôle **TypeScript complet**, `npx tsc --noEmit --incremental false`, avec une limite de tas de 4 096 Mio. Il exécute également le lint des fichiers applicatifs modifiés, les 24 cas de campagne, les 20 cas de domaine, la recette Chromium finale et les anciennes suites du parcours de vie. Les régressions du moteur de vol et du premier voyage interstellaire font partie de la recette V10.
+
+Les gros contrôles locaux n'ont pas tous pu terminer. Un premier lint à 640 Mio a atteint la limite du tas ; un essai isolé de GameClient à 2 048 Mio a reçu `SIGKILL`. La passe locale de régression V9 a elle aussi reçu ce signal avant de produire ses 19 résultats. Les journaux vides ne valent pas une réussite. Les reçus restent dans [integration](integration/), avec les premiers résultats de régression distincts des vérifications finales.
+
+Cette fiche conserve l'état des preuves locales au moment de la préparation. **Le résultat distant du commit publié est indiqué dans la description de la PR #315, avec son run GitHub et son SHA.** Le workflow n'a été ni réduit ni désactivé pour contourner les limites de cet environnement. Aucun build de production Next ni déploiement ne se déduit de ces recettes.
+
+### Incertitude V9 désormais résolue
+
+Le [run V9 48582156001](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48582156001) est terminé avec succès : **29 étapes réussies**, dont le TypeScript complet et les 45 contrôles de l'enquête OR-7. Le checkout réel du merge de PR, `addc6a3f4865b4abaa38b0defe31ef4d770af0a7`, possède exactement l'arbre du head V9 publié. Le [reçu](integration/v9-ci-success.json) et les [extraits de log](integration/v9-ci-success-excerpts.log) confirment ce lien. Ce succès ne qualifie pas automatiquement les changements V10 ; les essais locaux V9 interrompus ne sont pas réécrits.
+
+## Défauts trouvés et corrigés
+
+| Défaut | Correction et preuve |
+| --- | --- |
+| OR-7 pouvait démarrer pendant le premier voyage V173. | Le contexte partagé consulte `firstInterstellarInFlightV173`. Le voyage est préparé et lancé par ses commandes natives ; la reproduction avant correction est conservée. |
+| Un titre Adjutant historique donnait encore l'aide du conseil à un exilé. | Les droits actuels de charge sont exigés. Une sortie conseil active incompatible est refusée à l'import ; la voie indépendante reste distincte. |
+| Une détention native permettait encore un départ. | Le contexte V9/V10 refuse de partir jusqu'à sa résolution. Le dossier déjà rapporté reste historique. |
+| Le checkpoint périodique pouvait mettre le vol en pause toutes les trente secondes. | Les commandes sont déjà confirmées dans la campagne ; la rotation automatique attend la fin de la sortie. Les sauvegardes manuelles sont conservées. Le chemin parent a été relu, sans exécution de GameClient complet. |
+| Deux trajectoires valides au même compteur pouvaient partager un ordre en attente. | Session et tentative sont liées au journal normalisé entier. Le navigateur vérifie le refus du rejeu sur une autre trajectoire et l'acceptation d'une simple permutation des clés JSON. |
+| Le changement de présentation au départ pouvait remonter la scène. | La scène garde sa place dans le panneau. Onze contrôles du véritable parent couvrent départ, mouvement, suspension, retour, rapport et nouvelle sortie après retrait. |
+
+Les nouveaux cas sociaux sont écrits avec les actes de justice natifs, sans drapeau de détention ou d'exil injecté. Leur exécution locale interrompue reste explicitement séparée des reproductions antérieures et des tests purs du domaine. La [preuve du compteur égal](prototype-browser/diagnostics/same-revision-before.json) décrit les reducers et l'ancienne expression de garde réellement examinés ; elle n'est pas présentée comme une exécution de l'ancienne interface.
+
+## Persistance et portée narrative
+
+Le rapport OR-7 source, son propriétaire, la coque et son empreinte sont contrôlés. Un seul ordre fait avancer la révision. Le retour est parcouru avant le rapport ; un retrait conserve les indices statiques et ouvre une nouvelle tentative. Une commande confirmée n'est pas rejouée. Pendant une sortie, les autres faits de campagne sont conservés ; les réglages et le compteur de temps restent disponibles.
+
+La recette native antérieure joue Tantalus, choisit Echo-8 et revient avant OR-7 puis Saal. Elle conserve ce voyage et exerce la migration atomique d'un registre V164 vide sans inventer un ancien trajet. La sortie locale n'ajoute ni arrivée intersystème ni saut d'année.
+
+Les prérequis de la recette campagne gardent leurs admissions documentées : seuil d'honneur et missions principales historiques. Le Temple, la remise de coque et la nomination proviennent de la recette native réutilisée. Le navigateur monte la scène et le panneau avec des callbacks de test ; il ne monte pas GameClient et ne qualifie pas l'annexe `activeHunt` d'une archive complète. Les services de sauvegarde relèvent de la suite transactionnelle distincte.
+
+La signature, la balise et les étapes sont des créations pour **La Longue Chasse**. Les images natives restent intactes ; aucune nouvelle validation artistique humaine 1:1 n'est revendiquée. Le contact du prototype reste un relevé de capteur, avec réacquisition nécessaire pour la suite. **L'abordage, les rencontres de la Rogue Space Tribe et BB-E2 restent à développer**, avec leurs résultats et leurs conséquences de succession.
+
+## Inventaire officiel
+
+L'inventaire V113 a été écrit puis reproduit avec le fallback Git du head V9 exact. Il couvre **6 792 entrées**, soit **2 762 302 923 octets** de sources et ressources. Le fichier généré mesure **1 314 732 octets** et porte le SHA-256 `1cb6cd6a0b88f608a1e203275a42b5a674ea64207f4fdd7a6d1dbeaf50adf9a6`.
+
+Les nouvelles recettes, les tests réellement exécutés par le workflow et leurs helpers sont déclarés dans `runtime-v113-inputs.json`. Les ressources absentes du checkout partiel sont lues depuis les blobs suivis ; les quatre nouveaux fichiers applicatifs sont inclus par l'énumération de `app/`. Les rapports générés restent exclus de leurs propres entrées. Les [journaux d'écriture et de contrôle](integration/inventory-verification.json) conservent les commandes et leurs résultats.

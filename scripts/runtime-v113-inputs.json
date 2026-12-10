@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "release": "V113",
-  "scope": "Qualification sources for current hunt controls/lifecycle, Preserve V6 and legacy boundaries, physical Homeworld joints/native forge, complete V113 domain recipes, and exact separate R7 publication preservation. Generated reports and workbooks are not inputs. Includes V115 supplemental NPC casting, unchanged clan PNG bytes, and exact before/after assignment evidence. Includes the final PHG native derivatives and palette provenance, original life paths and social continuity, and persistent live capture intake into the Reserve, with their actual recipes and regression sources. Includes life paths V4–V6 closure, successor transactions and the actual browser and regression recipes; native artwork pins retain their original scope.",
+  "scope": "Qualification sources for current hunt controls/lifecycle, Preserve V6 and legacy boundaries, physical Homeworld joints/native forge, complete V113 domain recipes, and exact separate R7 publication preservation. Generated reports and workbooks are not inputs. Includes V115 supplemental NPC casting, unchanged clan PNG bytes, and exact before/after assignment evidence. Includes the final PHG native derivatives and palette provenance, original life paths and social continuity, and persistent live capture intake into the Reserve, with their actual recipes and regression sources. Includes life paths V4–V6 closure, successor transactions and the actual browser and regression recipes; native artwork pins retain their original scope. Includes the V10 Saal orbital search domain, campaign transactions and browser recipes; original flight and artwork provenance remain separate.",
   "sourceInputs": [
     ".github/workflows/acolyte-wardrobe-v21.yml",
     ".github/workflows/alien-base-archive-v1.yml",
@@ -3097,6 +3097,14 @@
     "tests/warp-prototype-lead-v9.test.mjs",
     "tests/warp-prototype-wiring-v9.test.mjs",
     "tests/warp-prototype-campaign-v9.test.mjs",
-    "tests/helpers/warp-prototype-campaign-v9.mjs"
+    "tests/helpers/warp-prototype-campaign-v9.mjs",
+    "tests/warp-prototype-search-v10.test.mjs",
+    "tests/warp-prototype-search-campaign-v10.test.mjs",
+    "tests/helpers/warp-prototype-search-campaign-v10.mjs",
+    "tests/browser/warp-prototype-search-v10.fixture.tsx",
+    "scripts/qa-warp-prototype-search-v10.mjs",
+    "tests/first-interstellar-v173.test.mjs",
+    "tests/helpers/first-interstellar-fixture-v173.mjs",
+    "tests/galaxy-flight-v10.test.mjs"
   ]
 }

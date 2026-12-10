@@ -1,4 +1,4 @@
-name: Life paths V9 — historical memory, prototype investigation and succession
+name: Life paths V10 — prototype search, historical memory and succession
 on:
   push:
     branches: [main]
@@ -117,6 +117,20 @@ on:
       - 'tests/warp-prototype-wiring-v9.test.mjs'
       - 'tests/warp-prototype-campaign-v9.test.mjs'
       - 'tests/helpers/warp-prototype-campaign-v9.mjs'
+      - 'app/game/systems/warpPrototypeSearchV10.ts'
+      - 'app/game/systems/warpPrototypeSearchCampaignV10.ts'
+      - 'app/game/WarpPrototypeSearchSceneV10.tsx'
+      - 'app/game/WarpPrototypeSearchSceneV10.module.css'
+      - 'app/game/galaxyFlight.ts'
+      - 'app/game/systems/firstInterstellarV173.ts'
+      - 'tests/first-interstellar-v173.test.mjs'
+      - 'tests/helpers/first-interstellar-fixture-v173.mjs'
+      - 'tests/galaxy-flight-v10.test.mjs'
+      - 'tests/warp-prototype-search-v10.test.mjs'
+      - 'tests/warp-prototype-search-campaign-v10.test.mjs'
+      - 'tests/helpers/warp-prototype-search-campaign-v10.mjs'
+      - 'tests/browser/warp-prototype-search-v10.fixture.tsx'
+      - 'scripts/qa-warp-prototype-search-v10.mjs'
       - 'tests/chronology-arrivals-v8.test.mjs'
       - 'tests/chronology-campaign-v8.test.mjs'
       - 'tests/life-path-memory-v8.test.mjs'
@@ -258,6 +272,20 @@ on:
       - 'tests/warp-prototype-wiring-v9.test.mjs'
       - 'tests/warp-prototype-campaign-v9.test.mjs'
       - 'tests/helpers/warp-prototype-campaign-v9.mjs'
+      - 'app/game/systems/warpPrototypeSearchV10.ts'
+      - 'app/game/systems/warpPrototypeSearchCampaignV10.ts'
+      - 'app/game/WarpPrototypeSearchSceneV10.tsx'
+      - 'app/game/WarpPrototypeSearchSceneV10.module.css'
+      - 'app/game/galaxyFlight.ts'
+      - 'app/game/systems/firstInterstellarV173.ts'
+      - 'tests/first-interstellar-v173.test.mjs'
+      - 'tests/helpers/first-interstellar-fixture-v173.mjs'
+      - 'tests/galaxy-flight-v10.test.mjs'
+      - 'tests/warp-prototype-search-v10.test.mjs'
+      - 'tests/warp-prototype-search-campaign-v10.test.mjs'
+      - 'tests/helpers/warp-prototype-search-campaign-v10.mjs'
+      - 'tests/browser/warp-prototype-search-v10.fixture.tsx'
+      - 'scripts/qa-warp-prototype-search-v10.mjs'
       - 'tests/chronology-arrivals-v8.test.mjs'
       - 'tests/chronology-campaign-v8.test.mjs'
       - 'tests/life-path-memory-v8.test.mjs'
@@ -338,6 +366,9 @@ jobs:
             /public/game/childhood/v2/
             /public/game/childhood/v3/
             /public/game/warp-universe/20261109/200_module_salle_avatar_fond.png
+            /public/game/backgrounds/v11/systems/system-oseris.webp
+            /public/game/ships/v14/avpr-scout-ship-top.webp
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
             /public/game/prologue/v47/*.png
             /public/game/prologue/v72/*.png
             /public/game/training/v214/classic-balanced/nursery-*.png
@@ -586,6 +617,20 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: npx tsc --noEmit --incremental false
+      - name: Lint the prototype search and its campaign integration
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 6
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          mkdir -p outputs/life-paths-v10
+          node node_modules/eslint/bin/eslint.js app/game/GameClient.tsx app/game/save.ts \
+            app/game/WarpEpochsPanelV165.tsx app/game/WarpPrototypeSearchSceneV10.tsx \
+            app/game/systems/warpEpochsV165.ts app/game/systems/warpPrototypeLeadCampaignV9.ts \
+            app/game/systems/warpPrototypeSearchCampaignV10.ts app/game/systems/warpPrototypeSearchV10.ts \
+            tests/warp-prototype-search-v10.test.mjs tests/warp-prototype-search-campaign-v10.test.mjs \
+            tests/helpers/warp-prototype-search-campaign-v10.mjs tests/browser/warp-prototype-search-v10.fixture.tsx \
+            scripts/qa-warp-prototype-search-v10.mjs 2>&1 | tee outputs/life-paths-v10/lint.log
       - name: Run V3 native bodies, journals and chapter regressions
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 12
@@ -668,6 +713,16 @@ jobs:
           for suite in chronology-deceased-v9 warp-prototype-lead-v9 warp-prototype-wiring-v9 warp-prototype-campaign-v9; do
             node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v9/${suite}.log"
           done
+      - name: Verify the orbital prototype search and the original flight rules
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          mkdir -p outputs/life-paths-v10
+          for suite in warp-prototype-search-v10 warp-prototype-search-campaign-v10 galaxy-flight-v10 first-interstellar-v173; do
+            node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v10/${suite}.log"
+          done
       - name: Install Chromium from the locked Playwright version
         id: chromium
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -740,6 +795,13 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=1536
           WARP_PROTOTYPE_QA_OUTPUT: outputs/life-paths-v9/prototype-browser
         run: node scripts/qa-warp-prototype-v9.mjs
+      - name: Pilot the prototype search with keyboard, touch and interrupted writes
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+          WARP_PROTOTYPE_SEARCH_QA_OUTPUT: outputs/life-paths-v10/prototype-browser
+        run: node scripts/qa-warp-prototype-search-v10.mjs
       - name: Verify and fully decode the six original clan grounds
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
@@ -749,7 +811,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: life-paths-v9-qualification
+          name: life-paths-v10-qualification
           path: |
             outputs/life-paths-v3/
             outputs/life-paths-v4/
@@ -758,5 +820,6 @@ jobs:
             outputs/life-paths-v7/
             outputs/life-paths-v8/
             outputs/life-paths-v9/
+            outputs/life-paths-v10/
           retention-days: 14
           if-no-files-found: warn

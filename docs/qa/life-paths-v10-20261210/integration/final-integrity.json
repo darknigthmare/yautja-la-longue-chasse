@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "browserSourcesChecked": 979,
+  "browserChecks": 94,
+  "capturesChecked": 4,
+  "domainSourcesChecked": 4,
+  "runtimeInputsOnDiskChecked": 3918,
+  "runtimeInputsFromVerifiedGitSnapshot": 2874,
+  "runtimeManifestSha256": "1cb6cd6a0b88f608a1e203275a42b5a674ea64207f4fdd7a6d1dbeaf50adf9a6",
+  "yamlParsed": true,
+  "gitFallbackHead": "768d181085e2994785bda3c1940d8f994da8e996",
+  "limits": [
+    "This integrity check verifies bytes and metadata; it is not an additional functional or TypeScript test.",
+    "The Git fallback bytes were verified by the preceding full write/check cycle; no Git source changed afterward."
+  ]
+}

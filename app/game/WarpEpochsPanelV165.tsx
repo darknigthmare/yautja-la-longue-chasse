@@ -13,7 +13,7 @@ import {
   WARP_BRANCHES_V165, WARP_COMPONENTS_V165, WARP_PROTOTYPE_ARC_V165, WARP_W02_CONTRACTS_V165, WARP_W02_STEPS_V165,
   W02_HUNT_BASE_MISSION_ID_V165, WARP_W02_BONSHO_V165, WARP_W02_TERRACE_ALERT_V165,
   actWarpVillageV165, advanceWarpAirfieldW05, advanceWarpBranchEncounterV165, advanceWarpGreybackWGB, advanceWarpHarborW03, advanceWarpPlainsW04, warpHarborAlertedW03, advanceWarpCliffW01, advanceWarpCommonRouteV165, advanceWarpFjordW01, advanceWarpFortressW01, advanceWarpSurveyR2, applyW02HuntResultV165, branchVisitV165, canLaunchW02HuntV165, canReturnFromWarpV165,
-  advanceWarpContractV165, advanceWarpPrototypeLeadV9, createWarpEpochsV165, departWarpContractV165, departWarpV165, evaluateWarpDepartureV165, installWarpModuleV165, inspectWarpEpochsV165, normalizeWarpEpochsV165, warpContractAvailableV165,
+  advanceWarpContractV165, advanceWarpPrototypeLeadV9, advanceWarpPrototypeSearchV10, createWarpEpochsV165, departWarpContractV165, departWarpV165, evaluateWarpDepartureV165, installWarpModuleV165, inspectWarpEpochsV165, normalizeWarpEpochsV165, warpContractAvailableV165,
   resolveW02StepV165, returnFromWarpV165, selectWarpBranchV165, verifyWarpComponentV165,
   warpAccessContextFromSaveV165, warpConditionsV165, warpVillageRankAllowed, warpW02HuntMissionV165,
   type WarpEpochsStateV165, type WarpUpdateV165,
@@ -26,6 +26,9 @@ import { warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import WarpCommonSceneR2, { WarpSurveySceneR2 } from "./WarpCommonSceneR2";
 import WarpPrototypeLeadSceneV9 from "./WarpPrototypeLeadSceneV9";
 import { warpPrototypeLeadContextV9 } from "./systems/warpPrototypeLeadCampaignV9";
+import WarpPrototypeSearchSceneV10 from "./WarpPrototypeSearchSceneV10";
+import { activeWarpPrototypeSearchV10, warpPrototypeSearchContextV10 } from "./systems/warpPrototypeSearchCampaignV10";
+import { shipPaintForHullV15 } from "./systems/shipAppearance";
 import WarpFjordScene from "./WarpFjordScene";
 import WarpFortressScene from "./WarpFortressScene";
 import WarpCliffScene from "./WarpCliffScene";
@@ -54,11 +57,14 @@ export interface WarpEpochsPanelV165Props {
   onSound?: (sound: GameSfxId) => void;
   /** Disponibilité réelle du vaisseau, lue par le client (jamais devinée ici). */
   shipContext?: ChronicleAccessContext;
+  /** Settings, archive transfers and another unconfirmed scene suspend input. */
+  suspended?: boolean;
   /** Écrit l'état dans la sauvegarde ; false si l'écriture est refusée.
    * `clearLegacyTantalus` (V167) : l'ancien dossier `tantalusV164` est repris
    * dans `state` et doit être effacé dans la même écriture. */
   onPersist(state: WarpEpochsStateV165, clearLegacyTantalus?: boolean): boolean;
   onClose(): void;
+  onOpenNavigation?(): void;
 }
 
 function WarpVillage({ record, inBranch, eligible, onOrder }: {
@@ -85,12 +91,15 @@ function WarpVillage({ record, inBranch, eligible, onOrder }: {
   </article>;
 }
 
-export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSound, shipContext = { personalShipAvailable: false }, onPersist, onClose }: WarpEpochsPanelV165Props) {
+export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSound, shipContext = { personalShipAvailable: false }, suspended = false, onPersist, onClose, onOpenNavigation }: WarpEpochsPanelV165Props) {
   // V167 : un ancien dossier `tantalusV164` est relu dans l'état Warp commun.
   const merged = useMemo(() => mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt), [save]);
   const state = useMemo(() => merged.state ?? normalizeWarpEpochsV165(save.warpEpochsV165, save.createdAt) ?? createWarpEpochsV165(save.createdAt), [merged, save]);
   const ctx = useMemo(() => warpAccessContextFromSaveV165(save, shipContext), [save, shipContext]);
   const leadContext = useMemo(() => warpPrototypeLeadContextV9(save, shipContext), [save, shipContext]);
+  const searchContext = useMemo(() => warpPrototypeSearchContextV10(save, shipContext), [save, shipContext]);
+  const searchActive = useMemo(() => activeWarpPrototypeSearchV10(save), [save]);
+  const ownedHull = useMemo(() => shipReceiptV161(save).receipt, [save]);
   const warpInspection = useMemo(() => inspectWarpEpochsV165(save.warpEpochsV165, save.createdAt), [save]);
   const playRootV206 = useRef<HTMLElement>(null);
   useWarpPlayableV206(playRootV206, !!state.activeWarpTripId);
@@ -122,6 +131,12 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
       <button type="button" onClick={onClose}>Revenir au dossier de campagne</button>
     </section>
   );
+
+  const searchScene = ownedHull && <WarpPrototypeSearchSceneV10 record={state.prototypeSearchV10}
+    context={searchContext} shipId={ownedHull.shipId}
+    shipHullPaint={shipPaintForHullV15(save.shipAppearance, ownedHull.shipId, ownedHull.instanceId).hull}
+    suspended={suspended} onCommand={command => apply(advanceWarpPrototypeSearchV10(state, command, searchContext))}
+    {...(!searchActive ? { onLeave: onClose } : {})} />;
 
   if (hunting && huntMission) {
     return <div className={styles.hunt} data-warp-hunt-v165="W-02">
@@ -200,10 +215,13 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
     ["quest", "Quête commune réussie"], ["module", "Module installé"],
   ] as const;
 
-  return <section ref={playRootV206} className={styles.panel} aria-labelledby="warp-v165-title" data-warp-epochs-v165
+  return <section ref={playRootV206} className={styles.panel}
+    aria-labelledby={searchActive ? "warp-prototype-v10-title" : "warp-v165-title"} data-warp-epochs-v165
+    data-warp-prototype-active-v10={searchActive || undefined}
     data-warp-quest={state.warpQuestOutcome} data-warp-module={String(state.warpModuleInstalled)}
     data-warp-branch={state.warpBranchId ?? "none"} data-warp-trip={state.activeWarpTripId ?? "none"}
     data-warp-return={state.warpReturnReservation}>
+    {!searchActive && <>
     {state.activeWarpTripId && <p className={styles.controlsHintV206} aria-hidden="true"><kbd>A</kbd><kbd>D</kbd> marcher · <kbd>E</kbd> agir · <kbd>C</kbd> s’accroupir</p>}
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>WARP · ÉPOQUES · V165</p><h2 id="warp-v165-title">Le Warp</h2></div>
@@ -387,10 +405,21 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
     <div className={styles.section}>
       <WarpPrototypeLeadSceneV9 record={state.prototypeLeadV9} identity={save} context={leadContext}
         onCommand={command => apply(advanceWarpPrototypeLeadV9(state, leadContext, leadContext.hullInstanceId, command, leadContext.blockedReason))} />
+    </div>
+    </>}
+    {searchActive && <h2 id="warp-prototype-v10-title">La signature dans Saal</h2>}
+    <div className={styles.section}>
+      {!searchActive && state.prototypeLeadV9?.status === "reported" &&
+        searchContext.currentSystemId !== "system-oseris" && onOpenNavigation &&
+        <button type="button" onClick={onOpenNavigation}>Carte spatiale · rejoindre Oseris</button>}
+      {(state.prototypeLeadV9?.status === "reported" || state.prototypeSearchV10) && searchScene}
+    </div>
+    {searchActive && message && <p role="status">{message}</p>}
+    {!searchActive && <div className={styles.section}>
       <h4>La suite de l’arc du prototype</h4>
-      <p>La recherche du vaisseau, les engagements avec la Rogue Space Tribe et les finales Bad Blood restent à venir. Le dossier ci-dessus conserve la première piste.</p>
+      <p>Le relevé OR-7 ouvre une sortie de recherche dans Saal. Après le contact et le retour, l’abordage du prototype, les rencontres avec la Rogue Space Tribe et les finales Bad Blood restent à réaliser.</p>
       <p>{WARP_PROTOTYPE_ARC_V165.source}</p>
       <ul className={styles.list}>{WARP_PROTOTYPE_ARC_V165.figures.map(figure => <li key={figure.id}>{figure.name} : {figure.role}</li>)}</ul>
-    </div>
+    </div>}
   </section>;
 }

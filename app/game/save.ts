@@ -164,6 +164,7 @@ import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContra
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { warpPrototypeLeadWriteAllowedV9 } from "./systems/warpPrototypeLeadCampaignV9";
+import { warpPrototypeSearchCampaignMatchesV10, warpPrototypeSearchWriteAllowedV10 } from "./systems/warpPrototypeSearchCampaignV10";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
 import {
   ARMORS,
@@ -2481,6 +2482,7 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   const prototypeLeadV9 = save.warpEpochsV165?.prototypeLeadV9;
   if (prototypeLeadV9 && shipReceiptV161(save).receipt?.instanceId !== prototypeLeadV9.hullInstanceId)
     return { save: null, failure: "invalid-save" };
+  if (!warpPrototypeSearchCampaignMatchesV10(save)) return { save: null, failure: "invalid-save" };
   const verifiedWarp = !!playedWarp && !!warpCommonViewR2(playedWarp).installed;
   const chronicleWarp = save.prologue?.chronicle.evidence.some(proof => proof.id === "warp-module-quest") === true;
   if (playedWarp && (shipReceiptV161(save).receipt?.instanceId !== playedWarp.hullInstanceId ||
@@ -2703,6 +2705,8 @@ function persistCampaign(
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
       if (!warpPrototypeLeadWriteAllowedV9(previous, requested, mainMenuShipContextV81(previous, storage)))
+        return failed("save-conflict", previous);
+      if (!warpPrototypeSearchWriteAllowedV10(previous, requested, mainMenuShipContextV81(previous, storage)))
         return failed("save-conflict", previous);
       if (!chronologyArrivalClockSuccessorV8(previous.spaceRoutesV159, requested.spaceRoutesV159, previous.createdAt))
         return failed("save-conflict", previous);

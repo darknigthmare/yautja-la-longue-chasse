@@ -1,0 +1,34 @@
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node --input-type=module -e 
+import {readFileSync,writeFileSync} from 'node:fs';
+import {prototypeSearchSessionV10,prototypeSearchQaV10} from './tests/helpers/warp-prototype-search-campaign-v10.mjs';
+const supplied = process.argv[2];
+const save = supplied ? JSON.parse(readFileSync(supplied,'utf8')) : prototypeSearchSessionV10().roundtrip();
+const qa = prototypeSearchQaV10;
+const owned = qa.load('app/game/systems/shipReceiptV161.ts').shipReceiptV161(save).receipt;
+if (!owned) throw Error('Parent admission has no native hull receipt');
+const html = qa.render('app/game/HunterRigPreview.tsx',{appearance:save.appearance,armorId:save.loadout.armorId,
+  weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,size:64,facing:1}).replaceAll('&quot;','"').replaceAll('&#x27;',"'");
+const images = new Set(['public/game/warp-universe/20261109/200_module_salle_avatar_fond.png',
+  'public'+qa.load('app/game/shipCatalogue.ts').shipTopAssetPath(owned.shipId)]);
+for (const match of html.matchAll(/\/game\/[^\s"'<>);]+/g)) images.add('public'+match[0]);
+writeFileSync(process.argv[1],JSON.stringify({save,assets:[...images],shipId:owned.shipId,
+  source:supplied?'supplied importable campaign':'prototypeSearchSessionV10().roundtrip()'}));
+ /tmp/yautja-v10-search-browser-exact-journal/parent-preparation.json /tmp/v10-integration/parent-ready-campaign.json
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/qa-warp-prototype-search-v10.mjs:40:1 {
+  status: null,
+  signal: 'SIGKILL',
+  output: [ null, Buffer(0) [Uint8Array] [], Buffer(0) [Uint8Array] [] ],
+  pid: 18,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(0) [Uint8Array] []
+}
+
+Node.js v24.22.3

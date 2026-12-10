@@ -1,0 +1,21 @@
+
+<--- Last few GCs --->
+
+[6:0x22251000]     8564 ms: Mark-Compact (reduce) 633.9 (642.3) -> 633.0 (640.8) MB, pooled: 0 MB, 249.01 / 0.00 ms  (+ 1.0 ms in 11 steps since start of marking, biggest step 0.9 ms, walltime since start of marking 258 ms) (average mu = 0.375, current mu[6:0x22251000]     8963 ms: Mark-Compact 634.4 (641.1) -> 634.0 (644.3) MB, pooled: 0 MB, 373.22 / 0.00 ms  (average mu = 0.214, current mu = 0.064) allocation failure; GC in old space requested
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x91df90  [node]
+ 2: 0x75bb9f node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xc77280  [node]
+ 4: 0xc7737f  [node]
+ 5: 0xf272b5  [node]
+ 6: 0xf39d2c  [node]
+ 7: 0xf0c52b  [node]
+ 8: 0xee10b4  [node]
+ 9: 0xec8b04  [node]
+10: 0x129a2ee  [node]
+11: 0x129c952  [node]
+12: 0x13feda5  [node]
+13: 0x1b5c9b6  [node]

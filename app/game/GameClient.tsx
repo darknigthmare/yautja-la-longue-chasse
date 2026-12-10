@@ -513,6 +513,7 @@ import { advanceJusticeTime, applyJusticeAction, getJusticeStatus, getJusticeRou
 import { getHunterSocialStandingV1 } from "./systems/hunterSocialStandingV1";
 import { actLifePathV1, lifePathRetiredV1, type LifePathCommandV1 } from "./systems/lifePathsV1";
 import { activeLifeActivityV2 } from "./systems/lifeActivitiesV2";
+import { activeWarpPrototypeSearchV10 } from "./systems/warpPrototypeSearchCampaignV10";
 import { actApprenticeMentorshipV2, type ApprenticeMentorshipCommandV2 } from "./systems/apprenticeMentorshipV2";
 import { apprenticeTrialIntentForHuntV5, apprenticeTrialIntentForResumeV5, settleApprenticeTrialV5,
   type ApprenticeTrialCommandV5 } from "./systems/apprenticeTrialV5";
@@ -1715,6 +1716,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       } else if (activeLifeActivityV2(loadedSave)) {
         setLifePathsOpen(true); setNewGamePhase(null); setScreen("clan-chronicle");
         setChronicleReturnScreen(entry.location === "homeworld" ? "homeworld" : "deck");
+      } else if (activeWarpPrototypeSearchV10(loadedSave)) {
+        setNewGamePhase(null); setScreen("warp-epochs");
+        setWarpReturnScreen("clan-chronicle");
       } else if (loadedSave.amengiCampaignV1?.activeRun && !restoredStandardHunt && !activeSpaceRescuePresenceR1EF(loadedSave)?.interventionActive) {
         const departure = loadedSave.amengiCampaignV1.activeRun.departureContext;
         setAmengiCampaignOriginV1(departure.origin);
@@ -4526,6 +4530,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen, arrivalMessage?: string) => {
+      if (activeWarpPrototypeSearchV10(saveRef.current) && next !== "warp-epochs") {
+        setScreen("warp-epochs");
+        setToast("Rejoins le point de retour de Saal et enregistre le relevé ou le repli avant de changer de lieu."); return;
+      }
       if (reserveCapturePendingUpdateRefV1.current !== null) {
         setToast("Confirme l’enregistrement de la capture avant de changer de lieu.");
         return;
@@ -7609,11 +7617,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   useEffect(() => {
     if (!hydrated || !sessionAliveRef.current) return;
     const timer = window.setInterval(() => {
-      // Driving already confirms its canonical inputs every 30 frames. A slot
-      // rotation here would suspend the yard while its pending frames flush,
-      // turning an ordinary autosave into a refused drive command. Continue
-      // captures this newer workspace; manual saves and menu exit stay intact.
+      // Driving and the Saal sortie already confirm their canonical inputs.
+      // Rotating a slot here would suspend those controllers and interrupt
+      // their next command. Continue keeps the current campaign; manual saves
+      // and menu exit still use the normal checkpoint boundary.
       if (!document.hidden && !(screen === "mobility" && saveRef.current.mobilityV1?.active) && !(screen === "reserve-command" && saveRef.current.reserveHuntV1?.active) &&
+          !activeWarpPrototypeSearchV10(saveRef.current) &&
           !(saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled")) {
         void saveManagedCheckpoint("auto");
       }
@@ -7630,7 +7639,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (settingsOpen) { setSettingsOpen(false); setResetArmed(false); setImportCandidate(null); setCompleteImportPlan(null); ++archiveSelectionRef.current; setArchiveTransferBusy(false); }
     else if (trophyTutorialOpen) closeTrophyTutorial();
     else if (pendingHuntResult) setToast("Le résultat attend sa vérification. Réessayez avant de quitter cette chasse.");
-    else if (screen === "enforcer-pursuit" || screen === "clan-chronicle" && activeLifeActivityV2(saveRef.current)) setSettingsOpen(true);
+    else if (screen === "enforcer-pursuit" || screen === "clan-chronicle" && activeLifeActivityV2(saveRef.current) ||
+        screen === "warp-epochs" && activeWarpPrototypeSearchV10(saveRef.current)) setSettingsOpen(true);
     else if (screen === "amengi-campaign") go(amengiCampaignOriginV1);
     else if (screen === "badlands-native") go(badlandsNativeReturnV1);
     else if (screen === "clan-chronicle") go(chronicleReturnScreen);
@@ -8412,10 +8422,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <div className="screen-safe">
             <Suspense fallback={<DeferredGameScreen />}>
               <WarpEpochsPanelV165 save={save} createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} shipContext={mainMenuBrowserShipContextV81(save)}
+                suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy ||
+                  !!resumableHunt || !!pendingHuntResult}
                 onPersist={(state, clearLegacyTantalus) => {
                   const current = saveRef.current;
                   const prototypeChangedV9 = JSON.stringify(current.warpEpochsV165?.prototypeLeadV9) !== JSON.stringify(state.prototypeLeadV9);
-                  if (prototypeChangedV9 && (settingsOpen || archiveTransferBusy || archiveRecoveryIssue ||
+                  const prototypeChangedV10 = JSON.stringify(current.warpEpochsV165?.prototypeSearchV10) !== JSON.stringify(state.prototypeSearchV10);
+                  if ((prototypeChangedV9 || prototypeChangedV10) && (settingsOpen || archiveTransferBusy || archiveRecoveryIssue ||
                       campaignSaveBusy || resumableHunt || pendingHuntResult || activeHuntSessionRef.current)) {
                     setToast("Le relevé attend la fin de la chasse ou de l’opération de sauvegarde en cours.");
                     return false;
@@ -8431,7 +8444,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   }
                   return persistSocialProgress(update);
                 }}
-                onClose={() => go(warpReturnScreen)} />
+                onClose={() => go(warpReturnScreen)} onOpenNavigation={() => go("map")} />
             </Suspense>
           </div>
         </section>

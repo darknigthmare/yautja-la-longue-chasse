@@ -2,6 +2,7 @@ import type { SaveGame } from '../types';
 import type { ChronicleAccessContext } from './clanChronicle';
 import { activeLifeActivityV2 } from './lifeActivitiesV2';
 import { lifePathRetiredV1 } from './lifePathsV1';
+import { firstInterstellarInFlightV173 } from './firstInterstellarV173';
 import { shipReceiptV161 } from './shipReceiptV161';
 import { createWarpEpochsV165, warpAccessContextFromSaveV165 } from './warpEpochsV165';
 import { mergeLegacyTantalusV167 } from './tantalusV164';
@@ -13,12 +14,15 @@ export function warpPrototypeLeadContextV9(save: SaveGame, ship: ChronicleAccess
   const merged = mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt);
   const blockedReason = save.hardcoreV155?.death || save.blackGodV162?.sacrifice || lifePathRetiredV1(save)
     ? 'Cette chronique est close. Le relevé reste consultable.'
+    : save.justice?.detention
+      ? 'La détention doit être résolue avant de rejoindre l’Observatoire ou de repartir avec ta coque.'
     : activeLifeActivityV2(save)
       ? 'Termine ou suspends le parcours de vie engagé avant de rejoindre l’Observatoire.'
       : save.amengiCampaignV1?.activeRun || save.reserveHuntV1?.active ||
           save.reserveCaptureExpeditionV2 && save.reserveCaptureExpeditionV2.status !== 'settled'
         ? 'Termine la chasse ou l’expédition engagée avant de rejoindre l’Observatoire.'
-      : save.spaceRoutesV159?.trip || save.planetArrival || save.planetArrivalRun || save.spaceBoardingResumeV4
+      : save.spaceRoutesV159?.trip || save.planetArrival || save.planetArrivalRun || save.spaceBoardingResumeV4 ||
+          firstInterstellarInFlightV173(save.firstInterstellarV173, save.createdAt)
         ? 'Achève le déplacement engagé avant de rejoindre l’Observatoire.'
         : merged.state?.activeWarpTripId || merged.pendingLegacy
           ? 'Reviens par le retour réservé avant de rejoindre l’Observatoire.'
