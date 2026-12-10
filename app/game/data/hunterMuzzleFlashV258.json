@@ -1,0 +1,20 @@
+{
+  "version": 258,
+  "modelId": "jungle-plasmacaster",
+  "weaponId": "plasma-caster",
+  "durationSeconds": 0.14,
+  "barrel": {
+    "assetId": "jungle-plasmacaster-barrel",
+    "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+    "muzzle": { "x": 170, "y": 505 }
+  },
+  "effect": {
+    "assetId": "jungle-plasmacaster-blast",
+    "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+    "pivot": { "x": 363, "y": 2040 },
+    "lengthRigPx": 95
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "note": "Bouche mesurée dans l'ouverture visible du canon source ; effet de figurine attaché au départ du tir. Durée de 140 ms créée pour le jeu. Le modèle City et son effet distinct ne sont pas substitués."
+}

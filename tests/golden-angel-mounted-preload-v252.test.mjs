@@ -13,6 +13,10 @@ const require = createRequire(import.meta.url);
 const built = await build({ stdin: { resolveDir: root, loader: "ts", contents: `
   export * from './app/game/hunterGoldenAngelScabbardV252';
   export * from './app/game/hunterFeralBackpackV253';
+  export {hunterOfficialEquipmentAssetsV258, HUNTER_OFFICIAL_EQUIPMENT_V258, selectHunterOfficialEquipmentV258} from './app/game/hunterOfficialEquipmentV258';
+  export {hunterWristComputerBlockedV258} from './app/game/hunterEquipmentReadinessV258';
+  export {hunterLasershotAssetsV258} from './app/game/hunterOfficialEquipmentArsenalV258';
+  export {producedArsenalVisualFor} from './app/game/producedArsenal';
   export * from './app/game/hunterMountedPose';
   export * from './app/game/hunterMountedCarry';
   export * from './app/game/mountedGripHands';
@@ -38,6 +42,9 @@ const callable = ts.factory.updateFunctionDeclaration(declaration,
 const code = ts.transpileModule(ts.createPrinter().printNode(ts.EmitHint.Unspecified, callable, source), {
   compilerOptions: { jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText;
+const loaderCode = ts.transpileModule(await readFile(root + "app/game/systems/nativeImagePreloadV94.ts", "utf8"), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText;
 const retained = m.goldenAngelScabbardSourcesV252();
 const defaultAppearance = m.defaultSave("2026-12-08T00:00:00.000Z").appearance;
 const selected = m.selectGoldenAngelScabbardV252(defaultAppearance, m.GOLDEN_ANGEL_SCABBARD_V252.referenceId);
@@ -49,10 +56,22 @@ function descendants(value) {
   return [value, ...descendants(value.props?.children)];
 }
 function harness(initialProps) {
-  const states = [], effects = [], requests = [];
+  const states = [], effects = [], requests = [], refreshes = [];
   let stateCursor = 0, effectCursor = 0, pending = [], props = initialProps, tree;
+  const Image = class {
+    constructor() { requests.push(this); this.naturalWidth = 0; this.naturalHeight = 0; }
+    decode() { return new Promise((resolve, reject) => { this.resolve = resolve; this.reject = reject; }); }
+    removeAttribute() { this.detached = true; }
+  };
+  const loader = runInNewContext(`${loaderCode}\nexports`, {
+    exports: {}, Image, AbortController, setTimeout, clearTimeout,
+    fetch: async (src, options) => {
+      refreshes.push({ src, options });
+      return { ok: true, arrayBuffer: async () => new ArrayBuffer(0) };
+    },
+  });
   const component = runInNewContext(`${code}\nMountedHunterPreview`, {
-    ...m, React: { createElement }, HunterRigPreview: "production-rig-placeholder", styles: {},
+    ...m, ...loader, React: { createElement }, HunterRigPreview: "production-rig-placeholder", styles: {},
     useState(initial) {
       const index = stateCursor++;
       if (!(index in states)) states[index] = typeof initial === "function" ? initial() : initial;
@@ -65,18 +84,13 @@ function harness(initialProps) {
         pending.push(() => { previous?.cleanup?.(); effects[index] = { dependencies, cleanup: effect() }; });
       }
     },
-    Image: class {
-      constructor() { requests.push(this); this.naturalWidth = 0; this.naturalHeight = 0; }
-      set src(value) { this.path = value; }
-      get src() { return this.path; }
-    },
   });
   function render(next = props) {
     props = next; stateCursor = 0; effectCursor = 0; pending = [];
     tree = component(props); for (const effect of pending) effect(); return tree;
   }
   render();
-  return { requests, render, get props() { return props; }, get tree() { return tree; },
+  return { requests, refreshes, render, get props() { return props; }, get tree() { return tree; },
     status: () => tree.props["data-mounted-status"],
     retry() { const button = descendants(tree).find(node => node.props?.["data-mounted-retry"]);
       assert.ok(button, "the production retry control must be available"); button.props.onClick(); render(); },
@@ -90,6 +104,10 @@ function dimensions(props) {
       result.set(src, { width: frame.width, height: frame.height });
   for (const visual of [retained.sheath, retained.sword]) result.set(visual.src, visual);
   for (const visual of m.feralBackpackAssetsV253(props.appearance)) result.set(visual.src, visual);
+  for (const visual of m.hunterOfficialEquipmentAssetsV258(props.appearance, { gauntletVariantId: props.gauntletVariantId,
+    blockGauntlet: m.hunterWristComputerBlockedV258(props.appearance, props.weaponIds ?? []) })) result.set(visual.src, visual);
+  if (props.weaponIds?.includes("wristblades")) for (const visual of m.hunterLasershotAssetsV258(m.producedArsenalVisualFor(props.appearance, "wristblades")))
+    result.set(visual.src, visual);
   for (const visual of m.mountedGripHandAssets(props.appearance)) result.set(visual.src, visual);
   for (const visual of m.mountedBodyProfileAssets(props.appearance)) result.set(visual.src, visual);
   const frame = m.solveMountedHunterPose({ appearance: props.appearance, anchors: props.mount.clips[0].frames[0].anchors,
@@ -97,18 +115,25 @@ function dimensions(props) {
   for (const visual of m.mountedHunterCarryLayers(props.appearance, props.weaponIds, frame)) result.set(visual.src, visual.placement);
   return result;
 }
-async function finish(requests, props, fault) {
+async function finish(requests, props, fault, held = new Set()) {
   const sizes = dimensions(props);
-  for (const image of requests) {
-    const size = sizes.get(image.src); assert.ok(size, `unexpected image ${image.src}`);
-    image.naturalWidth = size.width; image.naturalHeight = size.height;
-    if (fault?.src === image.src && fault.kind === "missing") image.onerror?.(new Error("controlled missing source"));
-    else {
-      if (fault?.src === image.src && fault.kind === "wrong-size") image.naturalWidth--;
-      image.onload?.();
+  // The actual production loader admits only six decoders at once. Continue
+  // draining its real queue, while explicitly holding any requested source.
+  for (let pass = 0; pass < 100; pass++) {
+    let completed = 0;
+    for (const image of requests) {
+      if (image.done || image.detached || held.has(image.src)) continue;
+      const size = sizes.get(image.src); assert.ok(size, `unexpected image ${image.src}`);
+      image.naturalWidth = size.width; image.naturalHeight = size.height; image.done = true; completed++;
+      if (fault?.src === image.src && fault.kind === "missing") image.reject(new Error("controlled missing source"));
+      else {
+        if (fault?.src === image.src && fault.kind === "wrong-size") image.naturalWidth--;
+        image.resolve();
+      }
     }
+    await new Promise(resolve => setImmediate(resolve));
+    if (!completed && requests.every(image => image.done || image.detached || held.has(image.src))) break;
   }
-  await new Promise(resolve => setImmediate(resolve));
 }
 
 test("the actual mounted preloader waits for the exact Golden images, retains their dimensions and does not reload on animation ticks", async () => {
@@ -116,15 +141,15 @@ test("the actual mounted preloader waits for the exact Golden images, retains th
     const appearance = body === "native" ? selected : m.selectUserHunterVariant(selected, body);
     const h = harness({ mount, appearance, weaponIds: ["sword"], cycleMs: 0 });
     assert.equal(h.status(), "loading");
+    assert.ok(h.requests.length <= 6, "initial decoding obeys the shared concurrency budget");
+    await finish(h.requests, h.props, undefined, new Set([retained.sheath.src])); h.render();
     for (const visual of [retained.sheath, retained.sword]) assert.equal(h.requests.filter(image => image.src === visual.src).length, 1);
-    const withoutSheath = h.requests.filter(image => image.src !== retained.sheath.src);
-    await finish(withoutSheath, h.props); h.render();
     assert.equal(h.status(), "loading", "the rider cannot be declared ready before the sheath completes");
     await finish(h.requests.filter(image => image.src === retained.sheath.src), h.props); h.render();
     assert.equal(h.status(), "ready");
     const count = h.requests.length;
     for (const cycleMs of [16, 33, 87, 120, 420]) {
-      h.render({ ...h.props, cycleMs, appearance: { ...appearance } });
+      h.render({ ...h.props, cycleMs, appearance: { ...appearance }, mount: { ...mount } });
       assert.equal(h.status(), "ready"); assert.equal(h.requests.length, count, "frame/memo object changes cannot restart preload");
     }
     h.unmount();
@@ -140,10 +165,12 @@ test("a missing or malformed Golden source blocks the actual mounted composition
       "the production status gate does not expose a partially loaded mounted rider");
     const previous = [...h.requests], start = h.requests.length;
     h.retry(); assert.equal(h.status(), "loading");
-    assert.ok(previous.every(image => image.onload === null && image.onerror === null), "retry cleans the stale handlers");
+    await finish(h.requests, h.props); h.render(); assert.equal(h.status(), "ready");
     const retried = h.requests.slice(start);
     assert.equal(retried.filter(image => image.src === visual.src).length, 1);
-    await finish(retried, h.props); h.render(); assert.equal(h.status(), "ready");
+    assert.ok(h.refreshes.some(request => request.src === visual.src && request.options.cache === "reload"),
+      "retry refreshes the same source cache entry before decoding");
+    assert.ok(previous.every(image => image.done), "all previous decoders settled before this explicit retry");
     assert.equal(descendants(h.tree).filter(node => node.props?.["data-mounted-pass"]).length, 3);
     assert.equal(JSON.stringify(selected), before, "load errors/retry cannot mutate appearance or inventory selections");
     h.unmount();
@@ -152,12 +179,12 @@ test("a missing or malformed Golden source blocks the actual mounted composition
 
 test("removing the equipped sword cancels its pending preload and an old image completion cannot replace the new status", async () => {
   const h = harness({ mount, appearance: selected, weaponIds: ["sword"] });
-  const old = [...h.requests], delayedHandlers = old.map(image => image.onload), start = old.length;
+  const old = [...h.requests], delayedHandlers = old.map(image => image.resolve), start = old.length;
   h.render({ ...h.props, weaponIds: [] });
-  assert.ok(old.every(image => image.onload === null && image.onerror === null));
+  assert.ok(old.every(image => image.detached), "changing selections cancels pending decoders");
+  await finish(h.requests, h.props); h.render(); assert.equal(h.status(), "ready");
   const current = h.requests.slice(start);
   assert.equal(current.some(image => image.src === retained.sheath.src || image.src === retained.sword.src), false);
-  await finish(current, h.props); h.render(); assert.equal(h.status(), "ready");
   // Simulate callbacks already queued before cleanup. Their resolved Promise.all
   // must still observe the effect's inactive guard rather than overwrite ready.
   delayedHandlers.forEach(handler => handler?.());
@@ -170,24 +197,48 @@ test("the actual mounted preloader waits for Feral, rejects wrong dimensions, re
   const visual = m.feralBackpackSourceV253();
   const appearance = m.selectFeralBackpackV253(selected, m.FERAL_BACKPACK_V253.referenceId);
   const h = harness({ mount, appearance, weaponIds: ["sword"] });
+  await finish(h.requests, h.props, undefined, new Set([visual.src])); h.render();
   assert.equal(h.requests.filter(image => image.src === visual.src).length, 1);
-  await finish(h.requests.filter(image => image.src !== visual.src), h.props); h.render();
   assert.equal(h.status(), "loading");
   await finish(h.requests.filter(image => image.src === visual.src), h.props, { src: visual.src, kind: "wrong-size" });
   h.render(); assert.equal(h.status(), "error");
   const start = h.requests.length; h.retry();
-  await finish(h.requests.slice(start), h.props); h.render(); assert.equal(h.status(), "ready");
+  await finish(h.requests, h.props); h.render(); assert.equal(h.status(), "ready");
+  assert.equal(h.requests.slice(start).filter(image => image.src === visual.src).length, 1);
   const currentRequests = h.requests.length;
   h.render({ ...h.props, cycleMs: 120, appearance: { ...appearance } });
   assert.equal(h.requests.length, currentRequests, "animation does not reload the same accessory");
-  const old = [...h.requests], after = h.requests.length;
+  const after = h.requests.length;
   h.render({ ...h.props, appearance: m.clearFeralBackpackV253(appearance) });
-  assert.ok(old.every(image => image.onload === null && image.onerror === null));
+  await finish(h.requests, h.props); h.render(); assert.equal(h.status(), "ready");
   const retainedRequests = h.requests.slice(after);
   assert.ok(retainedRequests.every(image => image.src !== visual.src));
-  await finish(retainedRequests, h.props); h.render(); assert.equal(h.status(), "ready");
   assert.equal(m.feralBackpackSelectedV253(appearance), true, "loading and removal do not mutate the previous selection");
   h.unmount();
+});
+
+test("an unavailable City computer hidden by the equipped wrist shield cannot block the mounted rider or its selected chest", async () => {
+  const city = m.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.id === "city-wrist-computer-v258");
+  const boar = m.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.id === "boar-chest-v258");
+  for (const modular of [false, true]) {
+    const body = modular ? m.selectUserHunterVariant(selected, "observations-spiked-tail") : selected;
+    const appearance = m.selectHunterOfficialEquipmentV258(m.selectHunterOfficialEquipmentV258(body, city.referenceId), boar.referenceId);
+    const before = JSON.stringify(appearance), h = harness({ mount, appearance, gauntletVariantId: "city-hunter",
+      weaponIds: ["sword", "wrist-shield"] });
+    await finish(h.requests, h.props, { src: city.source.src, kind: "missing" }); h.render();
+    assert.equal(h.status(), "ready", "an inactive cosmetic cannot hold the mounted composition behind its load gate");
+    for (const source of [city.source, city.closedFace.source])
+      assert.equal(h.requests.some(image => image.src === source.src), false, "hidden cuff/lid sources must not be requested");
+    assert.equal(h.requests.filter(image => image.src === boar.source.src).length, 1);
+    assert.equal(descendants(h.tree).filter(node => node.props?.["data-mounted-pass"]).length, 3);
+    // Removing the actual owner makes the selected computer visible again;
+    // its genuine missing source must now participate in the load gate.
+    h.render({ ...h.props, weaponIds: ["sword"] });
+    await finish(h.requests, h.props, { src: city.source.src, kind: "missing" }); h.render();
+    assert.equal(h.requests.some(image => image.src === city.source.src), true);
+    assert.equal(h.status(), "error");
+    assert.equal(JSON.stringify(appearance), before); h.unmount();
+  }
 });
 
 test("the retained sheath and hilt fit the actual fixed mounted cameras without altering rider contacts", t => {

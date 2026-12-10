@@ -61,6 +61,8 @@ import ProducedBodyStudy from "./ProducedBodyStudy";
 import HunterOfficialVariantArchiveV181, { OFFICIAL_SLOT_LABELS_V181 } from "./HunterOfficialVariantArchiveV181";
 import { applyHunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
 import { clearFeralBackpackV253, feralBackpackReferenceV253 } from "./hunterFeralBackpackV253";
+import { clearHunterOfficialEquipmentV258, hunterOfficialEquipmentV258 } from "./hunterOfficialEquipmentV258";
+import { clearFeralMedicompV258, feralMedicompReferenceV258 } from "./feralMedicompV258";
 import { hunterCustomizationCoverageV249 } from "./hunterCustomizationCoverageV249";
 import styles from "./HunterPieceForgeV146.module.css";
 
@@ -437,7 +439,7 @@ export default function HunterPieceForgeV146({
     </div>}
 
     {tab === "collection" && <div className={styles.panel} data-workshop-collection-v249>
-      <UserHunterVariantEditor appearance={draft} loadout={save.loadout} disabled={disabled}
+      <UserHunterVariantEditor appearance={draft} loadout={save.loadout} gauntletVariantId={save.gauntletV134?.equippedId} disabled={disabled}
         onChange={next => { if (!disabled) setDraft(next); }} />
     </div>}
 
@@ -464,7 +466,9 @@ export default function HunterPieceForgeV146({
       </details>
       <HunterOfficialVariantArchiveV181 appearance={draft} disabled={disabled}
         onApply={(id, modelId) => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id, modelId)); }}
-        onRemove={id => { if (!disabled && feralBackpackReferenceV253(id)) setDraft(current => clearFeralBackpackV253(current)); }} />
+        onRemove={id => { if (!disabled) setDraft(current => feralBackpackReferenceV253(id)
+          ? clearFeralBackpackV253(current) : feralMedicompReferenceV258(id) ? clearFeralMedicompV258(current)
+          : hunterOfficialEquipmentV258(id) ? clearHunterOfficialEquipmentV258(current, id) : current); }} />
     </div>}
 
     {tab === "pieces" && <div className={styles.panel}>

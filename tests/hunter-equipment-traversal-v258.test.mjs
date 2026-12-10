@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
+import { build } from 'esbuild';
+
+const directory = fileURLToPath(new URL('../app/game/', import.meta.url));
+const compiled = await build({ stdin: { resolveDir: directory, loader: 'ts', contents:
+  readFileSync(directory + 'homeworldTraversalAvatarV246.ts', 'utf8') + `
+    export { images as qaImages };
+    export * from './hunterOfficialEquipmentV258';
+    export * from './hunterOfficialEquipmentArsenalV258';
+    export * from './hunterRig';
+    export * from './userHunterVariants';
+    export * from './producedArsenal';
+    export { defaultSave } from './save';
+  ` }, bundle: true, packages: 'external', platform: 'node', format: 'cjs', write: false, logLevel: 'silent' });
+const sourceSizes = new Map(), missing = new Set();
+class ImageMarker {
+  complete = false;
+  set src(src) {
+    this.url = src;
+    const size = sourceSizes.get(src) ?? { width: 256, height: 384 };
+    this.naturalWidth = this.width = size.width; this.naturalHeight = this.height = size.height;
+    this.complete = true;
+    if (missing.has(src)) this.onerror?.(); else this.onload?.();
+  }
+  get src() { return this.url; }
+}
+const loaded = { exports: {} };
+runInNewContext(compiled.outputFiles[0].text, { require: createRequire(import.meta.url),
+  module: loaded, exports: loaded.exports, Image: ImageMarker });
+const m = loaded.exports;
+const boar = m.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.kind === 'chest');
+const city = m.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.requiresGauntletId === 'city-hunter');
+const copy = value => JSON.parse(JSON.stringify(value));
+
+function recorder() {
+  let state = { alpha: .43, matrix: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 } };
+  const stack = [], draws = [];
+  return { draws, context: new Proxy({
+    get globalAlpha() { return state.alpha; }, set globalAlpha(value) { state.alpha = value; },
+    save() { stack.push(structuredClone(state)); }, restore() { state = stack.pop(); },
+    transform(a, b, c, d, e, f) { state.matrix = copy(m.multiplyAffine(state.matrix, { a, b, c, d, e, f })); },
+    drawImage(image) { draws.push({ src: image.src, matrix: { ...state.matrix }, alpha: state.alpha }); },
+  }, { get: (target, key) => key in target ? target[key] : () => {} }) };
+}
+
+function fixture(modular) {
+  let appearance = m.defaultSave('2026-12-10T09:00:00Z').appearance;
+  if (modular) appearance = m.selectUserHunterVariant(appearance, 'observations-spiked-tail');
+  appearance = { ...appearance, biomaskId: null, trophyAdornmentId: 'none' };
+  return { appearance, armorId: 'hunter', weaponIds: [], gearIds: [], gauntletVariantId: 'city-hunter' };
+}
+function paint(visual, frame, mounted = false) {
+  m.qaImages.clear();
+  const recorded = recorder();
+  m.drawTraversalAvatarV246(recorded.context, visual, frame, mounted);
+  return recorded.draws;
+}
+const has = (draws, src) => draws.some(draw => draw.src === src);
+
+test('traversal retains the original chest and wrist until each selected assembly is decoded', () => {
+  for (const modular of [false, true]) for (const facing of [-1, 1]) {
+    missing.clear(); sourceSizes.clear();
+    const visual = fixture(modular), frame = m.solveHunterRig({ pose: 'idle', facing });
+    const originals = m.traversalAvatarLayersV246(visual, frame);
+    const chest = originals.find(layer => modular ? layer.userPartSlot === 'chest' : layer.nativeEquipmentSlot === 'chest');
+    const cuff = originals.find(layer => modular ? layer.userPartSlot === 'gauntlet-front' : layer.nativeEquipmentSlot === 'gauntlet-base');
+    assert.ok(chest && cuff);
+    visual.appearance = m.selectHunterOfficialEquipmentV258(m.selectHunterOfficialEquipmentV258(visual.appearance, boar.referenceId), city.referenceId);
+    for (const source of m.hunterOfficialEquipmentAssetsV258(visual.appearance)) sourceSizes.set(source.src, source);
+    const before = JSON.stringify(visual);
+    const ready = paint(visual, frame);
+    assert.equal(has(ready, chest.src), false); assert.equal(has(ready, cuff.src), false);
+    assert.ok(has(ready, boar.source.src)); assert.ok(has(ready, city.closedFace.source.src));
+    missing.add(city.closedFace.source.src);
+    const partial = paint(visual, frame);
+    assert.ok(has(partial, cuff.src), 'the whole previous wrist is restored');
+    assert.equal(has(partial, city.source.src), false, 'no partial cuff or floating lid');
+    assert.ok(has(partial, boar.source.src), 'independent ready chest remains selected');
+    missing.add(boar.source.src);
+    assert.ok(has(paint(visual, frame), chest.src));
+    assert.equal(JSON.stringify(visual), before);
+  }
+});
+
+test('traversal never applies City artwork through a different equipped wrist computer', () => {
+  missing.clear(); sourceSizes.clear();
+  const visual = fixture(false), frame = m.solveHunterRig({ pose: 'idle' });
+  visual.appearance = m.selectHunterOfficialEquipmentV258(visual.appearance, city.referenceId);
+  for (const source of m.hunterOfficialEquipmentAssetsV258(visual.appearance)) sourceSizes.set(source.src, source);
+  visual.gauntletVariantId = 'jungle-hunter';
+  const draws = paint(visual, frame);
+  assert.equal(has(draws, city.source.src), false);
+  assert.ok(draws.some(draw => draw.src.includes('/jungle-hunter/base.svg')));
+});
+
+test('the traversal replacement hand draws nine parts and restores anatomy on any missing part', () => {
+  for (const modular of [false, true]) for (const mounted of [false, true]) for (const facing of [-1, 1]) {
+    missing.clear(); sourceSizes.clear();
+    const visual = fixture(modular), frame = m.solveHunterRig({ pose: 'run', phase: .3, facing });
+    visual.weaponIds = ['wristblades'];
+    visual.appearance.producedArsenalSelections = { wristblades: 'lasershot-cyber-claw' };
+    const claw = m.producedArsenalVisualFor(visual.appearance, 'wristblades');
+    const sources = m.hunterLasershotAssetsV258(claw);
+    for (const source of sources) sourceSizes.set(source.src, source);
+    const originals = m.traversalAvatarLayersV246(visual, frame, mounted).filter(layer =>
+      layer.id === 'body-hand-back' || ['hand-back', 'glove-back', 'gauntlet-back'].includes(layer.userPartSlot));
+    assert.ok(originals.length);
+    const ready = paint(visual, frame, mounted);
+    assert.equal(ready.filter(draw => sources.slice(1).some(source => source.src === draw.src)).length, 9);
+    for (const original of originals) assert.equal(has(ready, original.src), false, original.id);
+    assert.ok(ready.filter(draw => sources.slice(1).some(source => source.src === draw.src)).every(draw => draw.alpha === .43));
+    missing.add(sources[3].src);
+    const fallback = paint(visual, frame, mounted);
+    assert.equal(fallback.some(draw => sources.some(source => source.src === draw.src)), false);
+    for (const original of originals) assert.ok(has(fallback, original.src), original.id);
+  }
+});

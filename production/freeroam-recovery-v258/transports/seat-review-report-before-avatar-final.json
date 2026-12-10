@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "scope": "seat-surface-recheck-only",
+  "cases": [
+    {
+      "id": "super-colossal",
+      "heading": 3.141592653589793,
+      "zoom": 3.8,
+      "kind": "catalogue",
+      "selected": 58,
+      "ready": 58,
+      "error": 2.2737367544323206e-13,
+      "calibration": "profile-sockets",
+      "contacts": {
+        "saddle": {
+          "x": 1092.875,
+          "y": 612.8790624999999
+        },
+        "handFront": {
+          "x": 1171.8437500000002,
+          "y": 576.5118750000001
+        },
+        "handBack": {
+          "x": 1030.53125,
+          "y": 546.3790625
+        },
+        "footFront": {
+          "x": 1004.9190598615596,
+          "y": 679.9208486449561
+        },
+        "footBack": {
+          "x": 935.9765624999998,
+          "y": 654.4415625
+        }
+      },
+      "targets": {
+        "saddle": {
+          "x": 1092.875,
+          "y": 612.8790625
+        },
+        "handBack": {
+          "x": 1030.53125,
+          "y": 546.3790625
+        },
+        "handFront": {
+          "x": 1171.84375,
+          "y": 576.5118750000001
+        },
+        "footBack": {
+          "x": 935.9765624999998,
+          "y": 654.4415625
+        },
+        "footFront": {
+          "x": 1004.9190598615596,
+          "y": 679.9208486449561
+        }
+      },
+      "sourceFootrests": [
+        {
+          "x": 990.0078125,
+          "y": 685.6134375
+        },
+        {
+          "x": 935.9765624999999,
+          "y": 654.4415625
+        }
+      ],
+      "fittedFootrests": [
+        {
+          "x": 1004.9190598615595,
+          "y": 679.9208486449561
+        },
+        {
+          "x": 935.9765624999999,
+          "y": 654.4415625
+        }
+      ],
+      "maximumSupportDisplacement": 15.960916820477003
+    }
+  ],
+  "missing": [],
+  "presentationControls": null,
+  "codeSha256": {
+    "app/game/homeworldTraversalProfilesV252.ts": "54df517b8762d044b0663997ce297b9efd6f53478971530d7274b0c77933df67",
+    "app/game/data/homeworldTraversalProfilesV258.json": "52db5596e4487eed9b3a6bc2f02101636bc506a52ae92ecff6a9d2b34d458b36",
+    "app/game/homeworldTraversalOccupantV253.ts": "459e4ee676a37549c95a52b3ded92b036479d40f0c039133af116f169be837a3",
+    "app/game/homeworldTraversalSupportFitV258.ts": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+    "app/game/homeworldTraversalRiderV246.ts": "579b4b9279d6062f3379e9563e2bd5956441b9cee4285552cda0f50e28918f4d",
+    "app/game/homeworldTraversalRendererV231.ts": "2c514a80d70725bc5aa32d56abbbd12275ba24706622b821b201dce4dd81e4e1",
+    "app/game/homeworldTraversalAvatarV246.ts": "2634400b590319ffe056bb4c5a5eaad09f57a67e863f7fccf873c36c6c9f96aa",
+    "app/game/hunterMountedPose.ts": "0ee2586c0ad99b6d18d416a4788907e632892c9e6208d818b687c901e1435982"
+  },
+  "bundleSha256": "ae930739bebcd6e2a668443302dac68529890f29835751a7143081d461ea5968",
+  "assetCount": 44,
+  "assets": {
+    "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shoulder-classic.png": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh.png": "ef8a81a7b7e96f5b21c83dd0462b0fcd63eedc6a8c9b36927effa575b9bb1e40",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp": "e896561eb3d3f90850eeb8abb344b428262cdbc8b2c6710b0f5597805a860f04",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-front.webp": "346ca6d4a77c17d3123f315721c2c28442d94de3c64b387962495deb456857af",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-front.png": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-front.png": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp": "f7399c729ae833497af231eda02e658d98c8bce0eff9069baeeac9b92aa21e42",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/knee.png": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp": "468bdb32873f0fb7b398d6827ab26f9ef9be87729c982ef50711e4116385ea56",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-front.webp": "76bba290f7322e23c19f9d67d888116058ca412e90a7abd82317e8431426b26b",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-front.webp": "db585a4ccf4c7fb508f351e7b0489f680ee3097fe9fcd5c298dc11f663516ad5",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/bracer.png": "8892554299988a807513e3746b0b1155963841192154b05cc05cad444e8ade9c",
+    "/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg": "b3355956706d4896c45f2cc03c69051e8fd904bd4042ff066304b244342494e5",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp": "a3ebfff4bac56eb182e9e3eb48d307633b5e09a13259e5b9ba15101aac4dfca2",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-front.webp": "adc08623f528852f0378d87f20915f048b82f330e817c4f161af90f4f051146d",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp": "1656861f1ea89ca8d0649112364535f36f01c8bfc30fd62e7a45a181494c9b49",
+    "/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg": "ca11ff160f69a58b4faaf8a106489520003f147277f0e50f2c11d515cb91575d",
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp": "cd92f0deefe6c15deebc0429bc000ecd8985c2f87ef72e7b833f5152d4097aee",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-back.webp": "519dc201a2f1d2884e699d674386ca2ba91086ad4e9dbfc3a5ae2ab6a44cbe9c",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp": "35f9cd0404c217046b0e3f9f71b089d9b1c4b229947cb738c2620a52c10099cd",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-back.png": "850fc06ebed7d158268b86f0eaf743ca194016afc31cc2dc36e31b52f733b17c",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-back.png": "a81f32e7e14c10b0aa3bd0c1ace389a9543ebe89319feb3c3845807fe7e0163a",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp": "ba66532112beb58663dc860b80e8241887d720de2068ed35216d33a6f71a82a2",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-back.webp": "6f84c24a602ba8520780c040cb7e81776957bb1143dcabc6bbc3782ed4f6b3d4",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp": "fd354e5af0c2f387e33da69b43c74f6783710f81e013062279cb0aee643cd3b4",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp": "33ceaf45be04aec72cf9dffa10bcc7bc926d5c8cc78b70cbb35db87a9abafa1b",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp": "0613a4b390845add9c1c555e9a748b5e4ded352598bd871d1a7ac0be79b8ce3e",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/torso.webp": "bedcdbac851d463b6c3f080ced53af06cf828e9d41df9c654d65405ea2cc344b",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/chest-classic.png": "65a1c99ce1bdfd0d3ebb9320a1a1eeb92ff457cd8c2bd9992af348d61e67a169",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/pelvis.webp": "a5943324c0f0e03219037f1dc8088452c015f9f131ae697fb6edf8eed396b446",
+    "/game/customisation/biomasks/rig-heads/super-reference.webp": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/belt.png": "8a900550cefb5c88826db64f0f879a747e9a4854a9576284a749a36954fb6b3e",
+    "/game/sprites/v62/masks/jungle.png": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp": "524b2d6730f7075ccb05ee0364bc3844da5803d0887e78c88764e9621f389d25",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-back.webp": "f934e647854c00bb4b4c0009d6ebd95dad3a2c016dd10ee8ed1f04d8b502dc94",
+    "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp": "062138a3a779a98d2c008e23419b93d8661ec1216c4874941fbf1412efa4cb8a",
+    "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-back.webp": "5a9726a8d2511932cd732f8401690e4af21325305d10719a9dcbff33d9dc77cc",
+    "/assets/mounted-grip-hands/super/hand-back.png": "b4152ae599ba4aeed89d74db38b530bcbe96fcb61134f4c84a90454b2be3521b",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/blade-housing.png": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c",
+    "/assets/mounted-grip-hands/super/hand-front.png": "548ca972a5d8b4238307f61c3b21a3c068231b4985fc54f2510e63a80fad440e"
+  },
+  "captures": [
+    "skiff-super-colossal-seat513-before-avatar-final.png"
+  ],
+  "assetErrors": [],
+  "pageErrors": [],
+  "limitations": [
+    "Isolated production renderer, not a complete campaign run.",
+    "Passenger seat; separate pilot station remains unproduced.",
+    "Adjustable supports are an original presentation adaptation, not certified 1:1 art."
+  ],
+  "supersededBy": "seat-review-report.json",
+  "note": "Seat-surface correction was already present. A later source-stable detail run checks the final Avatar equipment integration; the old capture and source hashes remain here."
+}

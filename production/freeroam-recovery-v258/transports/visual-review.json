@@ -1,0 +1,46 @@
+{
+  "reviewedOn": "2026-12-10",
+  "reviewType": "assistant inspection of actual Canvas output",
+  "humanArtCertification": false,
+  "captures": {
+    "skiff-five-bodies-both-headings.png": "ad6be04952a5a24682dace0b1272859aaec26317fb0d1208da1bfe3f62c5d3d5",
+    "skiff-super-colossal-detail.png": "64e6ca0ce7777e29623c03e0eb4715e46e956e12dfa85f0c35280cd1864a7e9d",
+    "skiff-super-colossal-seat523-before.png": "c993133ea5b8839cb201aa3bb5b1bc8f3fc8de5ee46dbcdf44ca7b1b8b200d2c",
+    "skiff-seat-source-audit-v258.png": "3cd9c6cd1b0e9580525a92496980b243295ed5bb14a73c51131571ad720a2e30",
+    "skiff-super-colossal-seat513-before-avatar-final.png": "64e6ca0ce7777e29623c03e0eb4715e46e956e12dfa85f0c35280cd1864a7e9d"
+  },
+  "observations": [
+    "Les cinq corps sont visibles sur le siège passager proche dans les deux orientations ; les six sièges du véhicule restent ceux de la source.",
+    "La première composition Super/Colossal plaçait le contact sur la couture avant du coussin. La revue de source le remonte de 10 pixels vers sa surface supérieure, puis renouvelle le seul détail corrigé ; les montants du siège et le rebord proche gardent leur occlusion.",
+    "Le corps jeune conserve une taille plus faible et des appuis rapprochés.",
+    "Le personnage Couronne osseuse reste son dessin propre ; aucune substitution native ne le remplace pour atteindre les supports.",
+    "Les liaisons et appuis sont une adaptation de présentation explicitement mesurée, sans longueur de membre ajoutée."
+  ],
+  "limitations": [
+    "La source du Skiff demeure une seule vue 3/4, réfléchie pour le sens opposé.",
+    "Le pilote séparé, les cinq autres passagers, de nouvelles poses de véhicule et des perspectives anatomiques inédites ne sont pas produits.",
+    "La coque occulte une partie des jambes ; la vérification des contacts repose aussi sur les matrices et les tests du renderer, pas sur cette seule capture.",
+    "Aucune certification artistique 1:1, campagne complète ou mesure de performance globale."
+  ],
+  "seatSurfaceRevision": {
+    "initial": [
+      944,
+      523
+    ],
+    "corrected": [
+      944,
+      513
+    ],
+    "annotatedSourceCrop": "skiff-seat-source-audit-v258.png",
+    "initialDetail": "skiff-super-colossal-seat523-before.png",
+    "correctedDetail": "skiff-super-colossal-detail.png",
+    "correctedDetailInspected": true,
+    "scope": "A single Super/Colossal detail rechecked after the initial five-body gallery. Head/backrest perspective remains that of the existing 3/4 source and articulated 2D anatomy.",
+    "finalAvatarRecheck": {
+      "inspected": true,
+      "pixelsUnchanged": true,
+      "report": "seat-review-report.json",
+      "note": "One detail rerun after final Avatar source changes. The eight tracked code hashes match the final sources; previous corrected pixels and report are retained separately."
+    }
+  }
+}

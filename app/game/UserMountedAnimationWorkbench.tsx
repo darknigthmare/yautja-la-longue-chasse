@@ -22,8 +22,8 @@ function finishReducedMotionAction(state: MountedPlayback): MountedPlayback {
 }
 
 /** Inspection uses the exact production composition without writing the hunter or a mount ledger. */
-export default function UserMountedAnimationWorkbench({ appearance, initialMountId, loadout }: {
-  readonly appearance: HunterAppearance; readonly initialMountId?: string; readonly loadout?: Loadout;
+export default function UserMountedAnimationWorkbench({ appearance, initialMountId, loadout, gauntletVariantId }: {
+  readonly appearance: HunterAppearance; readonly initialMountId?: string; readonly loadout?: Loadout; readonly gauntletVariantId?: string;
 }) {
   const [mountId, setMountId] = useState(initialMountId ?? USER_HUNTER_MOUNT_ANIMATIONS[0]?.id ?? "");
   const mount = userHunterMountAnimation(mountId) ?? USER_HUNTER_MOUNT_ANIMATIONS[0];
@@ -94,7 +94,7 @@ export default function UserMountedAnimationWorkbench({ appearance, initialMount
     </div>
     <div className={styles.stage}>
       <MountedHunterPreview mount={mount} appearance={previewAppearance} action={state.action} cycleMs={animationTime}
-        armorId={loadout?.armorId} weaponIds={loadout?.weaponIds} gearIds={loadout?.gearIds}
+        armorId={loadout?.armorId} gauntletVariantId={gauntletVariantId} weaponIds={loadout?.weaponIds} gearIds={loadout?.gearIds}
         seatAmount={state.seatAmount} hurtAmount={hurt} facing={facing} debugContacts={contacts} />
     </div>
     <div className={styles.caption}>

@@ -20,6 +20,8 @@ import { PHG_OGRE_BIOMASK_ID_V131, alphaMaskEligibleV131 } from "./phgBiomaskTin
 import { applyHunterOfficialModularPartV250, hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
 import { applyHunterOfficialArsenalV251 } from "./hunterOfficialArsenalLinksV251";
 import { feralBackpackReferenceV253, selectFeralBackpackV253 } from "./hunterFeralBackpackV253";
+import { selectHunterOfficialEquipmentV258, hunterOfficialEquipmentV258 } from "./hunterOfficialEquipmentV258";
+import { feralMedicompReferenceV258, selectFeralMedicompV258 } from "./feralMedicompV258";
 import { prepareHunterOfficialNativeBodyV251 } from "./hunterOfficialNativeSelectionV251";
 import type { HunterAppearance, HunterOfficialSlotV181, HunterMorphologyProfileIdV185 } from "./types";
 
@@ -2951,6 +2953,8 @@ export function applyHunterOfficialVariantV181(
   if (!variant) return appearance;
   if (arsenalModelId !== undefined) return applyHunterOfficialArsenalV251(appearance, variant, arsenalModelId);
   if (feralBackpackReferenceV253(id)) return selectFeralBackpackV253(appearance, id);
+  if (feralMedicompReferenceV258(id)) return selectFeralMedicompV258(appearance, id);
+  if (hunterOfficialEquipmentV258(id)) return selectHunterOfficialEquipmentV258(appearance, id);
   if (hunterOfficialModularPartV250(id)) return applyHunterOfficialModularPartV250(appearance, id);
   const refs = { ...(appearance.officialSelectionsV181 ?? {}), [variant.slot]: variant.id };
   const nativeBody = prepareHunterOfficialNativeBodyV251(appearance, variant);

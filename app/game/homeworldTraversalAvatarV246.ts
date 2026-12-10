@@ -16,6 +16,14 @@ import { goldenAngelScabbardV252, drawGoldenAngelScabbardLayerV252,
   type GoldenAngelScabbardLayerV252 } from './hunterGoldenAngelScabbardV252';
 import { feralBackpackV253, drawFeralBackpackLayerV253,
   type FeralBackpackLayerV253 } from './hunterFeralBackpackV253';
+import { hunterOfficialEquipmentLayersV258, drawHunterOfficialEquipmentLayerV258,
+  type HunterOfficialEquipmentLayerV258 } from './hunterOfficialEquipmentV258';
+import { readyOfficialEquipmentLayersV258, hunterWristComputerBlockedV258 } from './hunterEquipmentReadinessV258';
+import { hunterLasershotVisualV258, hunterLasershotRegistrationV258, hunterLasershotAssetsV258,
+  hunterLasershotImagesReadyV258 } from './hunterOfficialEquipmentArsenalV258';
+import { modularWeaponKit, solveModularWeapon } from './modularWeapons';
+import { nativeHunterColorCanvasSource } from './hunterNativeColorCanvas';
+import { producedArsenalZoneColors } from './hunterEquipmentColors';
 import { producedArsenalVisualFor, producedArsenalRigPlacement, producedArsenalCasterRegistration,
   producedArsenalCasterIncludesMount, producedArsenalCasterDrawsBehindBody, producedArsenalWristCannonRegistration } from './producedArsenal';
 import { chromaticsForPieceV146, hunterFarGreaveColorPieceV178, pieceForArmorSlotV146, type HunterPieceIdV146 } from './hunterPiecesV146';
@@ -45,6 +53,9 @@ export interface TraversalAvatarLayerV246 {
   userPartSlot?: UserHunterSlot;
   scabbard?: GoldenAngelScabbardLayerV252;
   backpack?: FeralBackpackLayerV253;
+  officialEquipment?: HunterOfficialEquipmentLayerV258;
+  nativeEquipmentSlot?: string;
+  lasershot?: NonNullable<ReturnType<typeof producedArsenalVisualFor>>;
   /** Full rig-frame silhouette, used to wrap the front of a plate onto its limb. */
   maskSrc?: string;
 }
@@ -63,6 +74,16 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   for (const layer of scabbard?.layers ?? []) layers.push({ id: layer.id, src: layer.visual.src,
     bone: layer.ownerBone, matrix: layer.matrix, z: layer.z, placement: layer.placement, scabbard: layer });
   const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
+  for (const layer of hunterOfficialEquipmentLayersV258(a, frame, { gauntletVariantId: visual.gauntletVariantId,
+    blockGauntlet: hunterWristComputerBlockedV258(a, weaponIds) }))
+    layers.push({ id: layer.id, src: layer.visual.src, bone: layer.ownerBone, matrix: layer.matrix, z: layer.z,
+      placement: layer.placement, officialEquipment: layer });
+  const claw = weaponIds.includes('wristblades') ? producedArsenalVisualFor(a, 'wristblades') : null;
+  const clawRegistration = hunterLasershotRegistrationV258(claw, frame);
+  if (claw && hunterLasershotVisualV258(claw) && clawRegistration) layers.push({ id: 'lasershot-hand-v258',
+    src: claw.src, bone: 'handBack', z: 31, matrix: multiplyAffine(bone('handBack'),
+      multiplyAffine(clawRegistration, producedArsenalRigPlacement(claw).sourceToRig)),
+    placement: { x: 0, y: 0, width: claw.width, height: claw.height }, lasershot: claw });
   const user = userHunterVariantLayers(a, frame, true).filter(layer => !backpack || layer.part.slot !== "backpack");
   const grips = mounted ? mountedGripHandSelections(a) : [];
   if (!user.length && a.trophyAdornmentId === 'skull-spine') {
@@ -100,6 +121,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
     const armor = (id: string, owner: HunterRigBoneId, z: number, far = false, wrap?: { part: HunterBodyPartId; z: number }) => {
       const source = hunterNativeArmorAsset(a.bodyMorphId, id, far ? 'back' : 'front');
       const layer: TraversalAvatarLayerV246 = { id: 'armor-' + id + '-' + owner, ...source, bone: owner, matrix: bone(owner), z,
+        nativeEquipmentSlot: id === hunterArmorPlate(a, 'chest') ? 'chest' : undefined,
         filter: HUNTER_ARMOR_FILTERS_V114[a.armorTintId] + (far ? ' brightness(.72)' : ''),
         channel: 'armor', piece: far ? hunterFarGreaveColorPieceV178(a) : pieceForArmorSlotV146(id),
         decal: id === hunterArmorPlate(a, 'chest') ? 'armor' : undefined };
@@ -133,7 +155,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   if (!user.length) {
     const livery = gauntletRigColorsV139(a);
     const matrix = multiplyAffine(bone('armFrontLower'), gauntletFrontArmMatrixV145(a.bodyMorphId, true));
-    for (const [index, part] of (['base', 'lid'] as const).entries()) layers.push({ id: 'gauntlet-' + part,
+    for (const [index, part] of (['base', 'lid'] as const).entries()) layers.push({ id: 'gauntlet-' + part, nativeEquipmentSlot: 'gauntlet-' + part,
       src: gauntletRigSpriteV139(visual.gauntletVariantId ?? 'jungle-hunter', part, livery),
       bone: 'armFrontLower', matrix, z: 49 + index });
   }
@@ -231,11 +253,43 @@ function patterned(original: HTMLImageElement | HTMLCanvasElement, layer: Traver
 export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: TraversalPlayerVisualV246,
   frame: HunterRigFrame, mounted = false, pass: HunterMountedLayerVisibility = 'all') {
   const a = visual.appearance;
-  const selected = traversalAvatarLayersV246(visual, frame, mounted).filter(layer => hunterMountedBoneVisible(layer.bone, pass));
+  const allLayers = traversalAvatarLayersV246(visual, frame, mounted);
+  const candidates = allLayers.flatMap(layer => layer.officialEquipment ? [layer.officialEquipment] : []);
+  const equipment = readyOfficialEquipmentLayersV258(candidates, source => avatarImage(source.src));
+  const readyEquipment = new Set(equipment.map(layer => layer.id));
+  const replacedNative = new Set(equipment.flatMap(layer => layer.replacesNativeSlots));
+  const replacedUser = new Set(equipment.flatMap(layer => layer.replacesUserSlots));
+  const claw = allLayers.find(layer => layer.lasershot)?.lasershot;
+  // Start all independent decodes now; the readiness check itself can short-circuit.
+  for (const source of hunterLasershotAssetsV258(claw)) avatarImage(source.src);
+  const replacesBackHand = hunterLasershotImagesReadyV258(claw, avatarImage);
+  const selected = allLayers.filter(layer => hunterMountedBoneVisible(layer.bone, pass)
+    && (!layer.officialEquipment || readyEquipment.has(layer.id))
+    && (!layer.lasershot || replacesBackHand)
+    && (!layer.nativeEquipmentSlot || !replacedNative.has(layer.nativeEquipmentSlot))
+    && (!layer.userPartSlot || !replacedUser.has(layer.userPartSlot))
+    && (!replacesBackHand || !['body-hand-back', 'net-hand-back', 'blade-housing'].includes(layer.id)
+      && layer.userPartSlot !== 'hand-back' && layer.userPartSlot !== 'glove-back' && layer.userPartSlot !== 'gauntlet-back'));
   let ready = 0;
   for (const layer of selected) {
     const image = avatarImage(layer.src), mask = layer.maskSrc ? avatarImage(layer.maskSrc) : null;
     if (!image || layer.maskSrc && !mask) continue; ready++;
+    if (layer.officialEquipment) {
+      if (!drawHunterOfficialEquipmentLayerV258(g, layer.officialEquipment, image)) ready--;
+      continue;
+    }
+    if (layer.lasershot) {
+      const kit = modularWeaponKit(layer.lasershot.id)!;
+      for (const { part, matrix } of solveModularWeapon(kit, { deployment: 0 })) {
+        const source = avatarImage(part.src)!;
+        const painted = nativeHunterColorCanvasSource(source, { channel: 'armor', chromatics: a.chromaticsV113,
+          colors: producedArsenalZoneColors(a, layer.lasershot) });
+        const m = multiplyAffine(layer.matrix, matrix);
+        g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+        g.drawImage(painted ?? source, 0, 0, part.sourceRect.width, part.sourceRect.height); g.restore();
+      }
+      continue;
+    }
     if (layer.backpack) {
       if (!drawFeralBackpackLayerV253(g, layer.backpack, image)) ready--;
       continue;
