@@ -34,6 +34,7 @@ import { reserveHuntHabitatReadoutV1, reserveHuntActorCoverV1 } from "./systems/
 import { reserveHuntHabitatSceneForRulesV1 } from "./systems/reserveHuntHabitatWorldsV2";
 import { reserveHuntDiveReadoutV1, reserveHuntDiveFeedbackV1 } from "./systems/reserveHuntCanopyV1";
 import { reserveHuntRescueReadoutV1, reserveHuntSupportEvacuatingV1, RESERVE_SUPPORT_RESCUE_RULES_V1 } from "./systems/reserveHuntRescueV1";
+import { reserveHuntReturnReadoutV1, type ReserveReturnIndividualV1 } from "./systems/reserveHuntReturnReadoutV1";
 import { reserveHuntWorldV2, reserveHuntSceneV2, reserveSceneProjectV2, reserveSceneBoundsV2, reserveSceneRouteV2,
   type ReserveHuntSceneV2, type ReserveHuntWorldV2, type ReserveRectV2, type ReservePointV2 } from "./systems/reserveHuntWorldsV2";
 import type { ReserveHuntCommandV1 } from "./systems/reserveHuntV1";
@@ -42,6 +43,8 @@ import styles from "./ReserveHuntFieldV2.module.css";
 
 export interface ReserveHuntFieldPropsV2 extends ReserveHuntFieldPropsV1 {
   createSceneAudio?(): SceneAudioPort | null;
+  /** /dev owns disposable memory and must not promise a saved campaign on exit. */
+  temporary?: boolean;
 }
 const PULSED_ACTIONS = (Object.keys(ACTIONS) as (keyof typeof ACTIONS)[]).filter((action): action is HeldAction => action !== "pause" && action !== "order");
 /** Preserve presses shorter than one physics tick. Each new press gets a true
@@ -158,6 +161,42 @@ function rescueReadoutLabel(readout: ReturnType<typeof reserveHuntRescueReadoutV
     case "dodging": return "Termine l’esquive avant de porter secours";
     default: return "Rejoins le compagnon à terre";
   }
+}
+function ReturnDossier({ field, mode, interactPrompt, inactive = false }: {
+  field: FieldState; mode: "field" | "pause"; interactPrompt: string; inactive?: boolean;
+}) {
+  const returnView = reserveHuntReturnReadoutV1(field), recalling = field.phase === "extraction";
+  const names = (individuals: ReserveReturnIndividualV1[], risk = false) => individuals.map((individual, index) => <span key={individual.id}>
+    {index > 0 ? " · " : ""}<strong data-return-risk-id={risk ? individual.id : undefined} data-return-individual-id={individual.id}>{individual.name}</strong>
+  </span>);
+  return <section className={styles.returnDossier} data-reserve-return-review={mode} data-return-risk-present={returnView.hasRisk}
+    data-return-phase={field.phase} id={`reserve-return-${mode}`} aria-labelledby={`reserve-return-heading-${mode}`} inert={inactive}>
+    <header className={styles.returnHeading}><div><h4 id={`reserve-return-heading-${mode}`}>{recalling ? "Rappel du groupe en cours" : "Avant l’embarquement"}</h4>
+      <p>{returnView.securedPrey.length} en stase · {returnView.unsecuredPrey.length} hors stase{returnView.escapedPrey.length ? ` · ${returnView.escapedPrey.length} déjà évadée(s)` : ""}</p></div>
+      {mode === "field" && !recalling && <div className={styles.returnProgress}><span>Embarquement · {interactPrompt}</span>
+        <progress value={field.extractionTicks} max={45} aria-label="Embarquement au vaisseau" data-reserve-return-progress={field.extractionTicks} /></div>}
+    </header>
+    <div className={styles.returnRows} role="group" tabIndex={mode === "field" ? 0 : undefined} aria-label="Situation des individus au retour"
+      onKeyDown={event => { if (["ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) event.stopPropagation(); }}>
+      {returnView.downAcolytes.length > 0 && <p className={styles.returnWarning} data-return-risk="acolytes">{names(returnView.downAcolytes, true)} · à terre.
+        {recalling ? " Aucun rapatriement confirmé : statut « manquant » au bilan." : returnView.rescueEnabled
+          ? " Sans secours avant l’embarquement : statut « manquant » au retour." : " Impossible de rejoindre la navette : statut « manquant » au retour."}</p>}
+      {returnView.unsecuredPrey.length > 0 && <p className={styles.returnWarning} data-return-risk="prey">{names(returnView.unsecuredPrey, true)} · hors stase.
+        {returnView.unsecuredPrey.length === 1 ? " Cette proie sera inscrite comme évadée au retour." : " Ces proies seront inscrites comme évadées au retour."}</p>}
+      {returnView.downCompanions.length > 0 && <p className={styles.returnWarning} data-return-risk="companions">{names(returnView.downCompanions, true)} · à terre. Les blessures restent consignées au retour.</p>}
+      {returnView.recalledSupports.length > 0 && <p data-return-group="recall">{names(returnView.recalledSupports)} · retour à la navette par le terrain {recalling ? "en cours" : "lors du rappel"}.</p>}
+      {returnView.evacuatingSupports.length > 0 && <p data-return-group="evacuating">{names(returnView.evacuatingSupports)} · en évacuation après secours. L’arrivée à bord reste à confirmer.</p>}
+      {returnView.aboardSupports.length > 0 && <p data-return-group="aboard">Déjà à bord : {names(returnView.aboardSupports)}.</p>}
+      {mode === "pause" && returnView.securedPrey.length > 0 && <p data-return-group="stasis">En stase : {names(returnView.securedPrey)}.</p>}
+      {mode === "pause" && returnView.escapedPrey.length > 0 && <p data-return-group="escaped">Évasions déjà constatées : {names(returnView.escapedPrey)}.</p>}
+      {mode === "pause" && returnView.undeployedPrey.length > 0 && <p data-return-group="undeployed-prey">Caissons non déployés : {names(returnView.undeployedPrey)}.</p>}
+      {mode === "pause" && returnView.undeployedSupports.length > 0 && <p data-return-group="undeployed-supports">Dépose non engagée : {names(returnView.undeployedSupports)}.</p>}
+      {!returnView.hasRisk && !returnView.recalledSupports.length && !returnView.evacuatingSupports.length && !returnView.aboardSupports.length && <p>Aucun compagnon en attente sur le terrain.</p>}
+    </div>
+    <p className={styles.returnInstruction}>{recalling ? "Tu es à bord. Le rappel attend l’arrivée du groupe par ses passages habituels."
+      : mode === "field" ? `Relâche ${interactPrompt} avant la fin de la jauge pour rester sur le terrain${returnView.rescueEnabled && (returnView.downAcolytes.length || returnView.downCompanions.length) ? " et porter secours" : ""}.`
+      : "À la navette, maintenir Interagir engage l’embarquement. Le relâcher avant la fin du geste permet de rester sur le terrain."}</p>
+  </section>;
 }
 function FieldArt({ art, facing = 1, frame = 0, width = 145 }: { art: ReserveArtV1; facing?: number; frame?: number; width?: number }) {
   const nativeFrame = reserveArtNativeFrameStyleV1(art, width);
@@ -416,7 +455,9 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
       const image = new Image(); image.onload = () => image.naturalWidth ? resolve() : reject(new Error(src));
       image.onerror = () => reject(new Error(src)); image.src = src;
     }))).then(() => { if (active) setAssetsReady(true); }, () => {
-      if (active) setAssetError("Une ressource du territoire est indisponible. Le manifeste reste sauvegardé ; recharge les visuels pour reprendre.");
+      if (active) setAssetError(latest.current.temporary
+        ? "Une ressource du territoire est indisponible. Le manifeste reste dans cet essai ; recharge les visuels pour reprendre."
+        : "Une ressource du territoire est indisponible. Le manifeste reste sauvegardé ; recharge les visuels pour reprendre.");
     });
     return () => { active = false; };
   }, [initial, assetAttempt]);
@@ -673,6 +714,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   }) : [];
   const nearStunned = !traversing && snapshot.phase === "hunt" ? localPrey.find(prey => reserveHuntCanCaptureV2(snapshot, prey.id)) : undefined;
   const nearReturn = !elevatedHabitat && hybrid.player.grounded && scene.id === world.extraction.sceneId && distance(player, world.extraction) <= world.extraction.radius;
+  const showReturnDossier = !deployment.active && (snapshot.phase === "hunt" && nearReturn || snapshot.phase === "extraction");
   const descentBlocked = habitat.mode === "perch" && !habitat.canInteract && !nearStunned && !nearReturn && !rescue.canRescue;
   const recentAttack = hybrid.lastAttack && snapshot.tick - hybrid.lastAttack.tick < 6 && hybrid.lastAttack.tick !== diveFeedback?.tick ? hybrid.lastAttack : null;
   const rangedAttack = !!recentAttack && reserveHuntAttackReadoutV2(snapshot, recentAttack.kind).range > 150;
@@ -717,6 +759,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
       || traversing && ["jump", "dodge", "interact", "stun", "lethal", "mount"].includes(action)
       || elevatedHabitat && action === "mount" || diveActive;
     return <button key={action} type="button" className={extraClass} aria-label={action === "left" ? "Se déplacer à gauche" : action === "right" ? "Se déplacer à droite" : action === "up" ? "Se déplacer vers le haut" : action === "down" ? "Se déplacer vers le bas" : label} disabled={disabled || action === "interact" && descentBlocked} data-reserve-control={action} data-control-cooldown={cooldown > 0}
+      aria-describedby={action === "interact" && showReturnDossier ? "reserve-return-field" : undefined}
       title={action === "interact" && descentBlocked ? habitat.prompt ?? "Rejoins le tronc pour descendre." : cooldown > 0 ? `Disponible dans ${Math.ceil(cooldown / 30)} s` : undefined}
       onPointerDown={event => hold(action, event)} onPointerUp={() => release(action)} onPointerCancel={() => cancel(action)}
       onLostPointerCapture={() => { if (held.current.has(action)) cancel(action); }}
@@ -757,7 +800,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     data-field-captured={captured} data-reduced-motion={!!props.reducedMotion} data-field-order={hybrid.order} data-field-tactics={!!hybrid.tactics} data-field-contact={!!selectedPrey || showRescue}
     data-field-habitat={habitat.enabled} data-habitat-rules={hybrid.habitat?.version ?? 0} data-canopy-mode={habitat.mode} data-canopy-perch={habitat.perchId ?? ""}
     data-field-focus={deployment.active ? "deployment" : cameraLanding ? "dive" : canopyFrame ? "canopy" : "hunt"} data-field-scale={scale} data-field-camera-x={camera.x} data-field-camera-y={camera.y}
-    data-field-deployment={deployment.enabled} data-field-deployment-active={deployment.active}
+    data-field-deployment={deployment.enabled} data-field-deployment-active={deployment.active} data-return-review-visible={showReturnDossier}
     data-field-cover={habitat.cover?.id ?? ""} data-field-cover-reason={habitat.cover?.reason ?? "none"}
     data-rescue-enabled={rescue.enabled} data-rescue-target={rescue.targetId ?? ""} data-rescue-progress={rescue.progress} data-rescue-reason={rescue.reason}
     data-field-canopy={dive.enabled} data-dive-phase={dive.phase} data-dive-locked={dive.locked} data-dive-target={dive.targetId ?? ""}
@@ -930,6 +973,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
       {transition && <div className={styles.transition} aria-live="polite" style={{ opacity: props.reducedMotion ? 1 : clamp((54 - transitionAge) / 15, 0, 1) }}><small>{MODE[scene.mode]}</small><strong>{scene.name}</strong></div>}
       </>}
     </div>
+    {showReturnDossier && <ReturnDossier field={snapshot} mode="field" interactPrompt={prompt("interact")} inactive={paused || !!props.externallyPaused} />}
     <div className={styles.events} role="status" aria-live="polite"><span>{failure || (deployment.active ? deployment.label : snapshot.lastEvent)}</span><time aria-hidden="true">{timeLabel(snapshot.tick)}</time></div>
     <div className={styles.controls} aria-label="Commandes tactiles de chasse" inert={paused || !!props.externallyPaused || deployment.active} data-deployment-controls-locked={deployment.active}>
       <div className={styles.dpad}>{control("up", "↑", styles.up)}{control("left", "←", styles.left)}{control("down", "↓", styles.down)}{control("right", "→", styles.right)}</div>
@@ -938,7 +982,8 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     </div>
     {(paused || props.externallyPaused || assetError || failure) && !done(snapshot) && <div className={styles.pause}>
       <div ref={pauseRef} className={styles.pausePanel} role="dialog" aria-modal="true" aria-label="Pause de chasse" tabIndex={-1} onKeyDown={trapPauseFocus} data-reserve-pause-tab={pauseTab}>
-        <div className={styles.pauseHeader}><div><span className={styles.eyebrow}>POSITIONS ET MANIFESTE CONSERVÉS</span><h3>{failure ? "Sauvegarde en attente" : assetError ? "Territoire en attente" : deployment.active ? "Déploiement en pause" : "Chasse en pause"}</h3></div><span className={styles.pauseClock}>{timeLabel(snapshot.tick)}</span></div>
+        <div className={styles.pauseHeader}><div><span className={styles.eyebrow}>{props.temporary ? "POSITIONS CONSERVÉES DANS CET ESSAI" : "POSITIONS ET MANIFESTE CONSERVÉS"}</span><h3>{failure ? props.temporary ? "Confirmation en attente" : "Sauvegarde en attente" : assetError ? "Territoire en attente" : deployment.active ? "Déploiement en pause" : "Chasse en pause"}</h3></div><span className={styles.pauseClock}>{timeLabel(snapshot.tick)}</span></div>
+        {props.temporary && <p className={styles.pauseError}>Quitter cet essai abandonne son état temporaire. Ta campagne reste conservée.</p>}
         <div className={styles.pauseTabs} role="tablist" aria-label="Dossier de terrain" onKeyDown={navigatePauseTabs}><button id="reserve-pause-hunt" type="button" role="tab" tabIndex={pauseTab === "hunt" ? 0 : -1} aria-controls="reserve-pause-content" aria-selected={pauseTab === "hunt"} onClick={() => setPauseTab("hunt")} data-pause-tab="hunt">Chasse</button><button id="reserve-pause-map" type="button" role="tab" tabIndex={pauseTab === "map" ? 0 : -1} aria-controls="reserve-pause-content" aria-selected={pauseTab === "map"} onClick={() => setPauseTab("map")} data-pause-tab="map">Territoire</button></div>
         {(failure || assetError) && <p className={styles.pauseError} role="alert">{failure || assetError}</p>}
         <div id="reserve-pause-content" className={styles.pauseBody} role="tabpanel" aria-labelledby={pauseTab === "map" ? "reserve-pause-map" : "reserve-pause-hunt"}>
@@ -946,6 +991,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             <div className={styles.pauseBrief} style={{ backgroundImage: `linear-gradient(90deg,#08160ff2,#08160f88),url("${scene.background}")` }}><span>{world.name.toUpperCase()}</span><h4>{scene.name}</h4><p>{deployment.active ? deployment.label : scene.landmark}</p><small>{deployment.active ? "DÉPLOIEMENT AVANT LA CHASSE" : MODE[scene.mode]}</small></div>
             <div className={styles.pauseObjective}><div><span>{snapshot.phase === "extraction" ? "À BORD" : allResolved ? "RETOUR" : "OBJECTIF DE CHASSE"}</span><h4>{snapshot.phase === "extraction" ? "Rappeler le groupe" : allResolved ? "Rejoindre le vaisseau" : "Traquer les proies du manifeste"}</h4><p>{snapshot.phase === "extraction" ? "Tu es protégé à bord. Les alliés restent sur le terrain jusqu’à leur arrivée au point de retour." : allResolved ? "Les rencontres du manifeste sont résolues. Le retour confirme les prises et l’état du groupe." : "Observe les pistes, neutralise une proie puis maintiens Interagir près d’elle pour fermer le caisson."}</p></div><strong>{captured}<small>EN STASE / {snapshot.prey.length}</small></strong></div>
             <ReserveHuntEquipmentManifestV1 field={snapshot} appearance={worn.appearance} />
+            {!deployment.active && (snapshot.phase === "hunt" || snapshot.phase === "extraction") && <ReturnDossier field={snapshot} mode="pause" interactPrompt={prompt("interact")} />}
             <div className={styles.pauseGuide}><p><b>{prompt("stun")}</b> Neutraliser · la jauge claire montre la perte de résistance.</p><p><b>{prompt("interact")}</b> Capturer, extraire ou franchir une entrée selon ta position.</p><p><b>{prompt("dodge")}</b> Esquiver · déplace-toi hors de la ligne d’une attaque annoncée.</p></div>
             {habitat.enabled && <section className={styles.habitatGuide} aria-label={expandedHabitat && !forestHabitat ? "Couverts du territoire" : "Arbres et couverts"}><h4>{expandedHabitat && !forestHabitat ? "Rompre la ligne de vue" : "Prendre la hauteur, perdre la trace"}</h4>
               {expandedHabitat && !forestHabitat ? <p>Les roches et les débris offrent des refuges. Rejoins leur appui avant de t’y immobiliser ; les rebords se gagnent en sautant.</p>
@@ -960,7 +1006,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         <div className={styles.pauseActions}><button ref={firstButton} type="button" disabled={!!props.externallyPaused || !assetsReady || !!assetError} onClick={resume}>{failure ? "Réessayer et reprendre" : assetsReady ? deployment.active ? "Continuer le déploiement" : "Reprendre la chasse" : "Chargement du territoire…"}</button>
           {!!assetError && <button type="button" onClick={() => { setAssetsReady(false); setAssetError(""); setAssetAttempt(value => value + 1); }}>Recharger les visuels</button>}
           {props.onSettings && <button type="button" onClick={() => { if (flush()) props.onSettings?.(); }}>Commandes et réglages</button>}
-          <button type="button" onClick={exit} disabled={!!props.externallyPaused}>Sauvegarder et quitter</button></div>
+          <button type="button" onClick={exit} disabled={!!props.externallyPaused}>{props.temporary ? "Quitter l’essai" : "Sauvegarder et quitter"}</button></div>
       </div>
     </div>}
     {done(snapshot) && <p className={styles.terminal}>Le territoire est clos. Le bilan conserve les captures, les pertes et l’état du groupe avant la prochaine sortie.</p>}

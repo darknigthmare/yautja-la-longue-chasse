@@ -5,6 +5,8 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import type { SaveGame } from "./types";
 import { ARMOR_BY_ID, GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
+import HunterRigPreview from "./HunterRigPreview";
+import ReserveHuntEquipmentManifestV1 from "./ReserveHuntEquipmentManifestV1";
 import { useMenuGamepad } from "./useMenuGamepad";
 import { HUNT_GAMEPAD_LABELS_V112, normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import {
@@ -17,6 +19,9 @@ import {
 import ReserveHuntTerrainMapV2 from "./ReserveHuntTerrainMapV2";
 import ReserveHuntIntakePanelV1, { type ReserveHuntCommandResponseV1 } from "./ReserveHuntIntakePanelV1";
 import { reserveHuntWorldV2 } from "./systems/reserveHuntWorldsV2";
+import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
+import { reserveHuntSupportReturnReadoutV1 } from "./systems/reserveHuntReturnReadoutV1";
+import type { ExpeditionMemberId } from "./systems/planetInsertion";
 import styles from "./ReserveHuntCommandV1.module.css";
 import { reserveArtNativeFrameStyleV1 } from './reserveArtFrameV1';
 
@@ -96,7 +101,7 @@ function CrewGroup({ label, rows, onToggle, disabled, empty, limit }: {
     </div>}
   </section>;
 }
-function HuntDebrief({ view, onArchive }: { view: View; onArchive: () => void }) {
+function HuntDebrief({ save, view, onArchive, temporary }: { save: SaveGame; view: View; onArchive: () => void; temporary: boolean }) {
   const field = view.state.active;
   const report = field && view.state.history.find(entry => entry.runId === field.runId);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -105,11 +110,27 @@ function HuntDebrief({ view, onArchive }: { view: View; onArchive: () => void })
     heading.current?.scrollIntoView({ block: 'start' });
   }, [field?.runId]);
   if (!field || !report) return <p className={styles.warning} role="alert">Le bilan de cette chasse est indisponible. Le manifeste engagé reste conservé.</p>;
-  return <section className={styles.debrief} aria-label="Bilan individuel de la chasse">
-    <div className={styles.debriefHeading}><div><p className={styles.eyebrow}>TRANSMISSION DE RETOUR · BILAN CONFIRMÉ</p><h2 ref={heading} tabIndex={-1}>{report.outcome === 'returned' ? 'Le sort de chaque individu.' : 'La chasse s’est interrompue.'}</h2><p>Le registre de campagne conserve les résultats ci-dessous. L’archivage ouvre la préparation suivante.</p></div><span className={styles.badge} data-tone={report.outcome === 'returned' ? undefined : 'red'}>{report.outcome === 'returned' ? 'Retour au vaisseau' : 'Chasseur neutralisé'}</span></div>
+  const worn = reserveHuntPlayerPresentationV1(field, save), kit = reserveHuntEquipmentReadoutV1(field, worn.appearance);
+  return <section className={styles.debrief} aria-label="Bilan individuel de la chasse" data-reserve-hunt-debrief={field.runId}
+    data-reserve-debrief-presentation={field.presentationV1 ? "loadout-v1" : "legacy"}>
+    <div className={styles.debriefHeading}><div><p className={styles.eyebrow}>TRANSMISSION DE RETOUR · BILAN CONFIRMÉ</p><h2 ref={heading} tabIndex={-1}>{report.outcome === 'returned' ? 'Le sort de chaque individu.' : 'La chasse s’est interrompue.'}</h2><p>{temporary ? 'Le registre temporaire conserve ces résultats jusqu’à la fin de cet essai.' : 'Le registre de campagne conserve les résultats ci-dessous.'} L’archivage ouvre la préparation suivante.</p></div><span className={styles.badge} data-tone={report.outcome === 'returned' ? undefined : 'red'}>{report.outcome === 'returned' ? 'Retour au vaisseau' : 'Chasseur neutralisé'}</span></div>
     <dl className={styles.debriefMetrics}>
       <div><dt>Proies en stase</dt><dd>{report.capturedIds.length}</dd></div><div><dt>Morts</dt><dd>{report.killedIds.length}</dd></div><div><dt>Évasions</dt><dd>{report.escapedIds.length}</dd></div><div><dt>Marques engagées</dt><dd>{format(report.cost)}</dd></div>
     </dl>
+    <div className={styles.debriefLoadout}>
+      <section className={styles.debriefPlayer} aria-label="Chasseur au retour" data-reserve-debrief-player>
+        <div className={styles.debriefPlayerPortrait}><HunterRigPreview appearance={worn.appearance} armorId={field.loadout.armorId}
+          weaponIds={kit.weaponIds} gearIds={kit.gearIds} size={142} facing={1} pose="idle" phase={0} speed={0}
+          showArmor={kit.standard} showGauntlet={kit.standard} maskWorn={kit.maskWorn} bladesExtended={false} aiming={false}
+          gauntletVariantId={worn.gauntletVariantId} heavyWearV146={kit.standard ? worn.heavyWear : undefined}
+          label={`${worn.name} · ${field.presentationV1 ? "tenue du départ" : "tenue du chasseur"}`} /></div>
+        <div><p className={styles.eyebrow}>CHASSEUR AU RETOUR</p><h3>{worn.name}</h3>
+          <strong>{report.outcome === "returned" ? "De retour au vaisseau" : field.recoveryV1 ? "Récupéré après neutralisation" : "Chasseur neutralisé"}</strong>
+          <p>{worn.outfitName ? `${worn.outfitName} · ` : ""}{field.presentationV1 ? "Tenue et paquetage engagés au départ." : "Paquetage engagé pour cette sortie."}</p>
+        </div>
+      </section>
+      <ReserveHuntEquipmentManifestV1 field={field} appearance={worn.appearance} />
+    </div>
     <div className={styles.debriefRecords}>
       <section><h3 className={styles.groupHeading}>Registre des proies</h3><ul className={styles.resultList}>
         {field.prey.map(prey => {
@@ -122,23 +143,33 @@ function HuntDebrief({ view, onArchive }: { view: View; onArchive: () => void })
       <section><h3 className={styles.groupHeading}>Retour du groupe</h3>{field.supports.length ? <ul className={styles.resultList}>
         {field.supports.map(actor => {
           const row = [...view.allies, ...view.hounds, ...view.mounts].find(entry => entry.id === actor.id);
-          const missing = report.missingAllyIds.includes(actor.id), injured = report.injuredSupportIds.includes(actor.id);
-          return <li key={actor.id} data-outcome={missing ? 'escaped' : injured ? 'injured' : 'returned'}><NativePortrait art={row?.art} name={actor.name} /><div><strong>{actor.name}</strong><small>{actor.kind === 'acolyte' ? 'Acolyte' : actor.kind === 'hound' ? 'Chien de chasse' : 'Monture'}{injured && missing ? ' · blessé' : ''}</small></div><span>{missing ? 'Manquant' : injured ? 'Blessé' : actor.status === 'descending' ? 'Dépose non engagée' : actor.status === 'extracted' ? 'Rapatrié' : 'Retour interrompu'}</span></li>;
+          const result = reserveHuntSupportReturnReadoutV1(field, report, actor);
+          const member = actor.kind === "acolyte" ? reserveHuntAcolytePresentationV1(field, actor.id as ExpeditionMemberId) : null;
+          return <li key={actor.id} data-outcome={result.outcome === "missing" ? "escaped" : result.injured ? "injured" : result.outcome === "undeployed" ? "undeployed" : "returned"}
+            data-reserve-debrief-support-id={actor.id} data-return-outcome={result.outcome} data-recovering={result.recovering}>
+            {member ? <span className={`${styles.portrait} ${styles.debriefAcolytePortrait}`} data-reserve-debrief-acolyte-rig={actor.id}>
+              <HunterRigPreview appearance={member.appearance} armorId={member.loadout.armorId} weaponIds={member.loadout.weaponIds}
+                gearIds={member.loadout.gearIds} size={78} facing={1} pose="idle" phase={0} speed={0} bladesExtended={false} aiming={false}
+                label={`${actor.name} · ${field.presentationV1 ? "tenue du départ" : "tenue de l’acolyte"}`} />
+            </span> : <NativePortrait art={row?.art} name={actor.name} />}
+            <div><strong>{actor.name}</strong><small>{actor.kind === "acolyte" ? "Acolyte" : actor.kind === "hound" ? "Chien de chasse" : "Monture"}{result.injured && result.outcome === "missing" ? " · blessé" : ""}</small>
+              {result.detail && <p className={styles.debriefSupportDetail}>{result.detail}</p>}</div><span>{result.label}</span>
+          </li>;
         })}
       </ul> : <p className={styles.note}>Chasse en solitaire : aucun allié engagé.</p>}
       <p className={report.honorIncidents ? styles.warning : styles.note}>{report.honorIncidents ? `${report.honorIncidents} incident(s) au règlement relevé(s) pendant la traque.` : 'Aucun incident au règlement relevé pendant la traque.'}</p></section>
     </div>
     {field.recoveryV1 && report.outcome === 'incapacitated' && <p className={styles.warning} data-reserve-medical-return="torso">
-      Un traumatisme du tronc a été consigné. Archive ce bilan, puis rejoins l’infirmerie du vaisseau ou la Maison des soins pour une récupération gratuite.
+      {temporary ? 'Un traumatisme du tronc a été consigné dans cet essai. Recommencer réinitialise aussi ce dossier médical.' : 'Un traumatisme du tronc a été consigné. Archive ce bilan, puis rejoins l’infirmerie du vaisseau ou la Maison des soins pour une récupération gratuite.'}
       {view.medical.movementPenaltyPercent ? ` La gêne de marche reste limitée à ${view.medical.movementPenaltyPercent} %.` : ' La récupération assistée conserve toute ta mobilité.'}
     </p>}
-    <div className={styles.debriefFooter}><p>Les marques ont été engagées au départ. Les pertes, captures et blessures sont déjà inscrites dans cette campagne.</p><button className={styles.primary} type="button" onClick={onArchive}>Archiver et préparer la prochaine chasse</button></div>
+    <div className={styles.debriefFooter}><p>Les marques ont été engagées au départ. {temporary ? 'Les pertes, captures et blessures restent uniquement dans cet essai.' : 'Les pertes, captures et blessures sont déjà inscrites dans cette campagne.'}</p><button className={styles.primary} type="button" onClick={onArchive}>Archiver et préparer la prochaine chasse</button></div>
   </section>;
 }
 
 /** Preparation is rendered from the campaign owner. Commands never claim success
  * until the parent acknowledges its real persistence; local state is UI-only. */
-export default function ReserveHuntCommandV1({ save, context, onCommand, onClose, onLegacy, onCaptureExpedition, fieldSlot, blocked = false }: {
+export default function ReserveHuntCommandV1({ save, context, onCommand, onClose, onLegacy, onCaptureExpedition, fieldSlot, blocked = false, temporary = false }: {
   save: SaveGame;
   context?: ReserveHuntContextV1;
   onCommand: (command: ReserveCommand) => ReserveHuntCommandResponseV1;
@@ -147,6 +178,8 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   onCaptureExpedition?: () => void;
   fieldSlot?: ReactNode;
   blocked?: boolean;
+  /** Developer owner acknowledges memory updates; no campaign persistence is claimed. */
+  temporary?: boolean;
 }) {
   const root = useRef<HTMLElement>(null);
   const sectionHeading = useRef<HTMLHeadingElement>(null);
@@ -240,7 +273,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
       </div>
     </div> : active ? <div className={styles.fieldSlot}>
       {fieldSlot ?? <p className={styles.warning}>La liaison de terrain se prépare. Le manifeste engagé reste enregistré.</p>}
-      {view.phase === "debrief" && <HuntDebrief view={view} onArchive={() => { if (submit({ type: "archive" }).ok) navigate("stasis"); }} />}
+      {view.phase === "debrief" && <HuntDebrief save={save} view={view} temporary={temporary} onArchive={() => { if (submit({ type: "archive" }).ok) navigate("stasis"); }} />}
     </div> : <>
       <nav className={styles.stepper} aria-label="Étapes de préparation">
         {STEPS.map((item, index) => <button key={item.id} type="button" aria-current={step === item.id ? "step" : undefined}
@@ -348,7 +381,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
               <button type="button" className={styles.rule} aria-pressed={draft.preyArmament === 'disarmed'} onClick={() => configure({ preyArmament: 'disarmed' })}><strong>Armement neutralisé</strong><small>Charges, mécanismes et munitions neutralisés avant la dépose. Les armes naturelles restent intactes.</small></button>
             </div>
             {draft.preyArmament === 'disarmed' && <p className={styles.warning}>La neutralisation change les moyens de défense. Le règlement du clan peut refuser ce manifeste ; vérifie les motifs à droite.</p>}
-            <p className={styles.note}>Cette préparation ne remplace pas ton équipement de campagne. La configuration de la chasse est fixée au départ.</p>
+            <p className={styles.note}>{temporary ? 'Cette préparation conserve l’équipement de départ de cet essai.' : 'Cette préparation ne remplace pas ton équipement de campagne.'} La configuration de la chasse est fixée au départ.</p>
           </>}
 
           {step === "insertion" && <>
@@ -407,7 +440,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
           {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
           <button type="button" className={styles.primary} disabled={!ready} onClick={() => { setStep('briefing'); setConfirm(true); }}>Préparer le départ →</button>
           <button type="button" className={styles.saveButton} onClick={() => submit({ type: 'configure', draft })}>Mémoriser ce manifeste</button>
-          <p className={styles.saveCaption}>{durable ? 'Préparation enregistrée dans cette campagne.' : 'Aucun départ engagé.'}</p>
+          <p className={styles.saveCaption}>{durable ? temporary ? 'Préparation conservée dans cet essai temporaire.' : 'Préparation enregistrée dans cette campagne.' : 'Aucun départ engagé.'}</p>
         </aside>
       </div>
       <div className={styles.bottomline}><div className={styles.footerHints}><span><kbd>Tab</kbd> Parcourir</span><span><kbd>Entrée</kbd> Choisir</span><span><kbd>{HUNT_GAMEPAD_LABELS_V112[menuButtons.interact]}</kbd> Retour manette</span></div><span>CHASSE ORGANISÉE / {world.name.toLocaleUpperCase('fr')}</span><div className={styles.actions}>
@@ -417,7 +450,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     </>}
     <ClanWarCommandOverlay open={confirm && !active && !locked && !pendingCommand} onClose={() => setConfirm(false)} title="Autoriser le déploiement" eyebrow="DERNIÈRE TRANSMISSION AVANT LARGAGE" kind="dialog">
       <div className={styles.confirmBox}><h3>{world.name} · {currentDoctrine.name}</h3><p>{view.quote.preyCount} proie(s) et {selectedCrew.length} allié(s). {currentEquipment.name}. {draft.headStartSeconds} secondes d’avance. Le départ engage <strong>{format(view.quote.cost)} marques</strong> {wild ? "et la capacité de rapatriement de la proie." : "et les caissons sélectionnés."}</p>
-        <p className={styles.note}>Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi. Les prises, blessures et évasions seront rapprochées au retour.</p>
+        <p className={styles.note}>{temporary ? 'L’équipement de départ de cet essai reste à bord lorsque tu choisis un défi.' : 'Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi.'} Les prises, blessures et évasions seront rapprochées au retour.</p>
         <p className={styles.note}>Les proies sont larguées en premier. Leur avance choisie s’ajoute à la descente du paquetage et de ton groupe. Passer la séquence fait avancer la même simulation jusqu’à ton atterrissage.</p>
         <p className={styles.note}>Récupération : {view.medical.modeLabel}. Une mise hors combat laisse un traumatisme du tronc, sans perte de membre. Les soins essentiels sont gratuits au retour.</p>
         {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}

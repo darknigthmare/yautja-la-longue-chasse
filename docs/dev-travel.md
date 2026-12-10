@@ -28,10 +28,53 @@ un nouvel essai. Les commandes de déplacement restent celles des scènes du jeu
 La touche **F8** ramène au catalogue, même quand une scène ouvre sa pause ou son
 panneau de préparation. La page fonctionne également sans campagne existante.
 
+## Ajouts récents — revue du 10 décembre 2026
+
+Le bloc **Retrouver les derniers ajouts** présente quatorze accès documentés :
+Réserve, prélèvements, arsenal PHG et mimicry, visage/VFX/SFX, visions, biomasks,
+Badlands, Amengi, enfance et Bad Blood, mentorat, reconstruction, chronologie,
+abordage et traversée du monde natal. La recherche accepte les mots sans accents
+et combine plusieurs termes. Le filtre distingue quatre usages :
+
+| Type d’accès | Ce que le bouton ouvre |
+| --- | --- |
+| Essai temporaire | Une destination réelle de `/dev`, détenue en mémoire par cet essai |
+| Atelier autonome | Le laboratoire existant de visage ou de visions |
+| Parcours de campagne | Le menu du jeu ; la fiche donne le trajet et les prérequis, sans simuler une campagne |
+| Dossier de production | La présentation des personnages et références Amengi |
+
+Chaque fiche conserve des étapes, une limite de portée et un lien vers son suivi
+sur GitHub. Ces fiches ne constituent pas une nouvelle validation artistique ou
+une déclaration d’achèvement des chantiers. Les développements présents seulement
+dans une branche locale ne deviennent pas des accès jouables. Le groupe de
+destinations précédemment appelé « Ajouts récents » devient **Essais guidés** :
+il contient aussi des exercices plus anciens.
+
+### Nouvel essai Réserve
+
+`/dev?lieu=dev-reserve-hunt` ouvre `ReserveHuntCommandV1`, puis
+`ReserveHuntFieldV2` après confirmation du manifeste. Les six étapes, le marché,
+la capture locale, les règles de terrain `habitat-v4`, le largage `airdrop-v1`,
+la pause, l’extraction et le bilan utilisent leurs composants et réducteurs natifs.
+Le port audio et les préférences de mouvement réduit proviennent de la session.
+
+L’admission est explicitement préparée : rang Élite, coque de test et 3 000
+marques. Le registre de stase est vide ; le joueur doit acheter un caisson ou
+préparer une capture de faune. Aucun compagnon, captif, résultat, rite ou reçu
+de propriété n’est ajouté pour ouvrir l’essai. L’admission de captifs venant d’une
+autre campagne garde ses conditions et n’est pas déclarée testée par cet accès.
+
+Les commandes sont reconnues après publication synchrone dans la référence mémoire
+de `/dev`. Elles n’appellent pas l’écrivain de campagne. La dernière série d’entrées
+déjà jouées peut être confirmée pendant la suspension ; une nouvelle action de
+préparation reste refusée. F8 et Recommencer démontent la scène et son audio.
+Recharger ou recommencer retrouve les 3 000 marques et un registre vide.
+
 ## Périmètre
 
-Le catalogue compte **49 points** : les 31 accès initiaux et les 18 accès Wolf
-et arrivée planétaire ajoutés après l’intégration de ces scènes dans `main`.
+Le catalogue affiche son nombre de destinations depuis `DEV_DESTINATIONS`.
+Les anciens décomptes de 49 points ne décrivent plus les essais guidés et les
+insertions supplémentaires présents dans la branche courante.
 
 | Groupe | Points d’accès |
 | --- | --- |
@@ -42,6 +85,7 @@ et arrivée planétaire ajoutés après l’intégration de ces scènes dans `ma
 | Régions Homeworld | Neuf villages ordinaires, avec leurs terrains et chemins du retour |
 | Arrivées planétaires | Les huit cinématiques d’arrivée du catalogue courant, avec leur passage vers la chasse |
 | Chasses | Les huit missions du catalogue courant |
+| Essais guidés | Réserve, personnalisation, mobilité, guerre des clans, carte stellaire, abordage, monde natal, rites, Warp et autres scènes préparées |
 
 Le poste du personnel du chenil désigne le lieu extérieur existant ; il ne
 prétend pas ouvrir un bâtiment supplémentaire. La Réserve Interdite conserve
@@ -53,9 +97,9 @@ Les scènes utilisent les véritables `PhysicalShipDeck`, `ClanShipHub`,
 et `HuntCanvas`. Les panneaux autonomes de
 soins et d’entraînement réutilisent `ShipHub` avec son état contrôlé. Les
 paramètres, l’armurerie, l’apparence et le choix de mission disposent de commandes
-de test. Les services qui conservent une progression de campagne propre
-(guerre des clans, THE PIT, justice et mausolée) sont explicitement présentés
-comme hors de cette visite temporaire.
+de test. Les exercices dédiés de guerre des clans ou de Réserve gardent leurs
+propriétaires temporaires. Les accès ordinaires de THE PIT, de justice, du
+mausolée et les parcours signalés « campagne » conservent leur progression propre.
 
 ## Château et arrivées planétaires
 
@@ -105,6 +149,7 @@ de destination.
 
 ```bash
 node --experimental-strip-types --test --test-concurrency=1 tests/dev-travel-*.test.mjs
+node --experimental-strip-types --test tests/dev-travel-recent-additions-20261210.test.mjs
 node node_modules/eslint/bin/eslint.js --max-warnings=0 app/dev app/game/HomeworldHub.tsx tests/dev-travel-*.test.mjs scripts/qa-dev-travel-browser.mjs
 npm run typecheck
 npm run build:production
@@ -118,9 +163,14 @@ les écritures de stockage pendant les visites. Les rapports et captures vont
 dans `outputs/qa-dev-travel` (non versionné). Pour vérifier le serveur construit,
 utiliser `DEV_TRAVEL_QA_SERVER_MODE=production` après le build réussi.
 
-Les tests de modèle vérifient les 49 états via le parseur réel de sauvegarde,
+Les tests de modèle vérifient les destinations courantes via le parseur réel de sauvegarde,
 les points d’arrivée praticables, la restauration du bon étage, les états
 d’amarrage, les entrées des villages et les visites Wolf. Les contextes d’arrivée
 utilisent aussi leurs validateurs natifs. L’absence de données partagées entre
 essais reste contrôlée. Ces vérifications ne constituent pas une validation de tout le contenu
 de chaque campagne ou de chaque mission.
+
+Les contrôles du catalogue récent vérifient aussi les destinations et documents
+référencés, la recherche, les contrôles avant hydratation, l’achat réel d’un
+caisson dans la fixture et le lancement puis l’avancement de sa simulation native.
+Ils n’affirment pas qu’une chasse entière a été parcourue dans un navigateur.

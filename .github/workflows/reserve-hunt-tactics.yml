@@ -96,6 +96,9 @@ on:
       - 'scripts/qa-reserve-presentation-worker-v3.mjs'
       - 'scripts/qa-reserve-presentation-browser-v3.mjs'
       - 'tests/browser/reserve-presentation-v3.fixture.tsx'
+      - 'scripts/qa-reserve-return-worker-v4.mjs'
+      - 'scripts/qa-reserve-return-browser-v4.mjs'
+      - 'tests/browser/reserve-return-v4.fixture.tsx'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -250,6 +253,9 @@ on:
       - 'scripts/qa-reserve-presentation-worker-v3.mjs'
       - 'scripts/qa-reserve-presentation-browser-v3.mjs'
       - 'tests/browser/reserve-presentation-v3.fixture.tsx'
+      - 'scripts/qa-reserve-return-worker-v4.mjs'
+      - 'scripts/qa-reserve-return-browser-v4.mjs'
+      - 'tests/browser/reserve-return-v4.fixture.tsx'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -608,6 +614,8 @@ jobs:
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
             tests/reserve-hunt-presentation-v1.test.mjs \
+            tests/reserve-hunt-deployment-composition-v2.test.mjs \
+            tests/reserve-hunt-return-readout-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
             tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
@@ -706,6 +714,11 @@ jobs:
             scripts/qa-reserve-presentation-worker-v3.mjs \
             scripts/qa-reserve-presentation-browser-v3.mjs \
             tests/browser/reserve-presentation-v3.fixture.tsx \
+            tests/browser/reserve-return-v4.fixture.tsx \
+            scripts/qa-reserve-return-worker-v4.mjs \
+            scripts/qa-reserve-return-browser-v4.mjs \
+            app/game/systems/reserveHuntReturnReadoutV1.ts \
+            app/game/systems/reserveHuntDeploymentCompositionV2.ts \
             app/game/reserveArtFrameV1.ts \
             tests/game-client-reserve-capture-v2.test.mjs \
             tests/helpers/reserve-capture-runtime-v2.mjs \
@@ -735,6 +748,8 @@ jobs:
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
             tests/reserve-hunt-presentation-v1.test.mjs \
+            tests/reserve-hunt-deployment-composition-v2.test.mjs \
+            tests/reserve-hunt-return-readout-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
             tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
@@ -825,6 +840,16 @@ jobs:
         env:
           RESERVE_PRESENTATION_QA_OUTPUT: outputs/reserve-presentation-v3
         run: node scripts/qa-reserve-presentation-browser-v3.mjs 2>&1 | tee outputs/reserve-hunt-tactics/presentation-v3-browser.log
+      - name: Verify measured static capacity and disposable-cache boundaries
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 2
+        run: node --test tests/vercel-static-compaction-v87.test.mjs 2>&1 | tee outputs/reserve-hunt-tactics/static-compaction.log
+      - name: Exercise crowded deployment and individual return consequences
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_RETURN_QA_OUTPUT: outputs/reserve-return-v4
+        run: node scripts/qa-reserve-return-browser-v4.mjs 2>&1 | tee outputs/reserve-hunt-tactics/return-v4-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -838,5 +863,6 @@ jobs:
             outputs/reserve-hunt-intake-v1/
             outputs/reserve-capture-v2/
             outputs/reserve-presentation-v3/
+            outputs/reserve-return-v4/
           retention-days: 14
           if-no-files-found: warn
