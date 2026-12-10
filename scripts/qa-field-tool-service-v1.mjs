@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import path from "node:path";
 import http from "node:http";
@@ -6,6 +7,10 @@ import ts from "typescript";
 import {build} from "esbuild";
 import {chromium} from "playwright-core";
 const root=process.cwd(),out=path.resolve(process.env.QA_OUTPUT_DIR??"outputs/phase2-forge/browser");
+const sourceCommit=execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim();
+assert.match(sourceCommit,/^[a-f0-9]{40}$/,"the browser source is the exact checked-out Git commit");
+const expectedSourceCommit=process.env.YAUTJA_FIELD_TOOL_SOURCE_COMMIT;
+if(expectedSourceCommit)assert.equal(sourceCommit,expectedSourceCommit,"the field-tool recipe must exercise the declared source head");
 await mkdir(out,{recursive:true});
 const source=await readFile(path.join(root,"app/game/GameClient.tsx"),"utf8");
 const ast=ts.createSourceFile("GameClient.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
@@ -37,7 +42,7 @@ const server=http.createServer((request,response)=>{
 });
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE??"/usr/bin/google-chrome",headless:true,args:["--no-sandbox"]});
-const report={source:process.env.GITHUB_SHA??null,host:"ConservationPanelV112 + extracted GameClient callback + native writer/localStorage",
+const report={source:sourceCommit,expectedSourceCommit:expectedSourceCommit??null,sourceIdentity:"git-checkout-head",host:"ConservationPanelV112 + extracted GameClient callback + native writer/localStorage",
   fullGameClient:false,cases:[],errors:[]};
 try{
   for(const viewport of [{width:1280,height:900},{width:390,height:844}]){

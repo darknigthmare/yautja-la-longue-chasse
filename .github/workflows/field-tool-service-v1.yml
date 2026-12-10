@@ -25,7 +25,8 @@
         "NEXT_TELEMETRY_DISABLED": "1",
         "CHROMIUM_EXECUTABLE": "/usr/bin/google-chrome",
         "NODE_OPTIONS": "--max-old-space-size=4096",
-        "QA_OUTPUT_DIR": "outputs/phase2-forge/browser"
+        "QA_OUTPUT_DIR": "outputs/phase2-forge/browser",
+        "YAUTJA_FIELD_TOOL_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}"
       },
       "steps": [
         {
