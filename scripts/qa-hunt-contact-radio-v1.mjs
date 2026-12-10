@@ -15,6 +15,8 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const out=path.resolve(root,process.env.YAUTJA_CONTACT_RADIO_OUTPUT??"outputs/phase2-alerts/browser");
 await fs.mkdir(out,{recursive:true});
 const native=createPinnedNativePublicServerV94({root});
+const sourceHead=native.evidence().sourceCommit;
+if(process.env.GITHUB_SHA)assert.equal(sourceHead,process.env.GITHUB_SHA,"radio fixture must use the exact workflow head");
 let runtimeHash;
 const bundle=await build({absWorkingDir:root,entryPoints:["tests/browser/hunt-contact-radio-v1.fixture.jsx"],
  bundle:true,write:false,jsx:"automatic",platform:"browser",outfile:"fixture.js",logLevel:"silent",external:["/game/*"],
@@ -123,11 +125,15 @@ try{
   assert.deepEqual(running.network.messages.map(m=>m.acknowledgedAt),ackTimes);
   await capture("radio-native-checkpoint-resumed");
  });
+ native.assertSuccessful();
  assert.deepEqual(errors,[],"no browser runtime errors");
 }finally{
- const report={scope:"Mounted real HuntCanvas with declared three stationary human posts, flat fixture terrain and zero damage. Keyboard movement, simulation clock, decision/reception and native checkpoint codecs are production. No full campaign, artwork, real devices or frame-time performance qualification.",
-  sourceHead:process.env.GITHUB_SHA??null,runtimeSourceSha256:runtimeHash,results,errors,captures};
+ const resources=native.evidence();
+ const status=results.length===3&&results.every(result=>result.status==="PASS")&&errors.length===0&&
+  resources.assets.length>0&&resources.serverErrors.length===0&&resources.httpErrors.length===0?"PASS":"FAIL";
+ const report={status,scope:"Mounted real HuntCanvas with declared three stationary human posts, flat fixture terrain and zero damage. Keyboard movement, simulation clock, decision/reception and native checkpoint codecs are production. No full campaign, artwork, real devices or frame-time performance qualification.",
+  sourceHead,runtimeSourceSha256:runtimeHash,results,errors,captures,resources};
  await fs.writeFile(path.join(out,"report.json"),JSON.stringify(report,null,2)+"\n");
  await browser?.close();await new Promise(resolve=>server.close(resolve));await stop();
 }
-if(results.some(r=>r.status!=="PASS")||errors.length)process.exitCode=1;
+if(results.length!==3||results.some(r=>r.status!=="PASS")||errors.length)process.exitCode=1;
