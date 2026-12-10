@@ -43,7 +43,7 @@ const server=http.createServer((request,response)=>{
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE??"/usr/bin/google-chrome",headless:true,args:["--no-sandbox"]});
 const report={source:sourceCommit,expectedSourceCommit:expectedSourceCommit??null,sourceIdentity:"git-checkout-head",host:"ConservationPanelV112 + extracted GameClient callback + native writer/localStorage",
-  fullGameClient:false,cases:[],errors:[]};
+  fullGameClient:false,preparedCorpseProximity:true,cases:[],errors:[]};
 try{
   for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
     const context=await browser.newContext({viewport});const page=await context.newPage();
@@ -55,7 +55,9 @@ try{
     await page.waitForFunction(()=>document.querySelector("[data-service-summary]")?.getAttribute("data-status")==="working");
     let snap=await state();assert.equal(snap["data-ownership"],"true");assert.equal(snap["data-available"],"false");
     assert.equal(snap["data-purchase"],"already-owned");
-    await page.getByText("Ton Flaying Tool est déposé à la forge.",{exact:false}).waitFor({state:"attached"});assert.equal(snap["data-stock"],"3");
+    await page.locator("[data-guide-preparation-summary-v112]").click();
+    await page.getByText("Ton Flaying Tool est déposé à la forge.",{exact:false}).waitFor({state:"visible"});
+    await page.locator("[data-guide-preparation-summary-v112]").click();assert.equal(snap["data-stock"],"3");
     await page.getByRole("button",{name:"Refuser la prochaine écriture",exact:true}).click();
     await page.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
     await page.getByText(/Travail non confirmé/).waitFor();assert.equal((await state())["data-work"],"0");
@@ -82,10 +84,13 @@ try{
     await page.reload();await page.locator('[data-field-tool-service-v1="received"]').waitFor();
     snap=await state();assert.equal(snap["data-ownership"],"true");assert.equal(snap["data-available"],"true");
     assert.equal(snap["data-stock"],"3");assert.equal(snap["data-condition"],"60");assert.equal(snap["data-work"],"3");
+    await page.locator("[data-guide-preparation-summary-v112]").click();
+    await page.getByText("Flaying Tool possédé · état 60/100",{exact:false}).waitFor({state:"visible"});
+    await page.locator("[data-guide-preparation-summary-v112]").click();
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false,"no horizontal overflow");
     await page.locator("[data-field-tool-service-v1]").screenshot({path:path.join(out,"received-"+viewport.width+".png")});
-    report.cases.push({viewport,status:"passed",checks:["deposit","ownership","availability","write-refused","lost-ack-gesture","pause","stale-write-refused","reload","remote-post-refused","resume","three-gestures","lost-ack-receive","native-reload"],horizontalOverflow:overflow});
+    report.cases.push({viewport,status:"passed",checks:["deposit","ownership","availability","deposited-tool-hud","received-tool-hud","write-refused","lost-ack-gesture","pause","stale-write-refused","reload","remote-post-refused","resume","three-gestures","lost-ack-receive","native-reload"],horizontalOverflow:overflow});
     await context.close();
   }
   assert.deepEqual(report.errors,[]);
