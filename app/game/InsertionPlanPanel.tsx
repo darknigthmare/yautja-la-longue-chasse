@@ -154,7 +154,7 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
             </button>}
             {careAvailable && <button type="button" className="ghost-button" disabled={busy}
               onClick={() => { if (careAvailability) onCare(member.id, careAvailability); }}>
-              {entry.availability === 'missing' ? 'Organiser le rapatriement' : 'Rejoindre les soins'} · {careCost} marques au poste
+              {careAvailability === 'missing' ? 'Organiser le rapatriement' : 'Rejoindre les soins'} · {careCost} marques au poste
             </button>}
             {canAssign && <button type="button" className="ghost-button" disabled={busy}
               data-companion-assign-v29={member.id}

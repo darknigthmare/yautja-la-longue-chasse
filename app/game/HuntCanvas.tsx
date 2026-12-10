@@ -521,6 +521,8 @@ import { COMPANION_LAVA_RESCUE_SECONDS_V4, cloneCompanionMortalityV4, createComp
 import { apprenticeTrialEvidenceV5, apprenticeTrialMatchesEnemiesV5, apprenticeTrialNativeReadoutV5,
   createApprenticeTrialNativeV5, inspectApprenticeTrialIntentV5, recordApprenticeTrialStrikeV5, stepApprenticeTrialNativeV5,
   type ApprenticeTrialIntentV5 } from "./systems/apprenticeTrialNativeV5";
+import { apprenticeTrialFieldGuidanceV7 } from "./systems/apprenticeTrialGuidanceV7";
+import ApprenticeTrialFieldHudV7 from "./ApprenticeTrialFieldHudV7";
 import { hunterFarGreaveColorPieceV178, chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { camouflageVisibilityV146, heavyHitPieceV146, missionWearV146, wearFilterV146, type CustomizationV146, type HunterMarkIdV146, type SkinPatternIdV146 } from "./systems/hunterCustomizationV146";
@@ -1557,6 +1559,7 @@ interface UiSnapshot {
       { distance: number; canAid: boolean; canLeave: boolean; lavaRescueSecondsV4: number | null; meleeV27: CompanionMeleeReadoutV27 })[];
   };
   apprenticeTrialV5?: ReturnType<typeof apprenticeTrialNativeReadoutV5>;
+  apprenticeTrialGuidanceV7?: ReturnType<typeof apprenticeTrialFieldGuidanceV7>;
   fieldPackV112: {
     carried:import("./systems/harvestInventoryV112").FieldSpecimenV112[];
     nearby:Array<{item:import("./systems/harvestInventoryV112").FieldSpecimenV112;distance:number;canTake:boolean}>;
@@ -5306,6 +5309,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     player: state.player, world: state.world, enemies: state.enemies,
     enemyBrains: state.aiBrains, covers: companionCoversV27,
   };
+  const apprenticeGuidanceV7 = apprenticeTrialFieldGuidanceV7(state.insertion, companionCombatInputV27);
   return {
     enforcerPursuitBlockedV5: state.enforcerPursuitBlockedV5,
     enforcerPursuitV5: state.enforcerPursuitV5 ? { ...state.enforcerPursuitV5 } : undefined,
@@ -5375,7 +5379,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
         };
       }),
     },
-    apprenticeTrialV5: apprenticeTrialNativeReadoutV5(state.insertion?.apprenticeTrialV5),
+    apprenticeTrialV5: apprenticeGuidanceV7?.readout ?? null,
+    apprenticeTrialGuidanceV7: apprenticeGuidanceV7,
     fieldPackV112:{
       carried:fieldItems,
       nearby:(state.huntRites.stashedSpecimensV112??[]).flatMap(entry=>{
@@ -20794,15 +20799,7 @@ export default function HuntCanvas({
           {ui.insertion.members.length > 0 ? 'Triade · ordres et état' : 'Chasseur seul'}
           {ui.insertion.members.some(member => member.lavaRescueSecondsV4 !== null) ? ' · COMPAGNON EN DANGER DANS LA LAVE' : ''}
           {ui.insertion.searchRemaining > 0 ? ` · Point d’insertion recherché ${Math.ceil(ui.insertion.searchRemaining)} s` : ''}</summary>
-        {ui.apprenticeTrialV5 && <section data-apprentice-trial-hud-v5 aria-label="Épreuve personnelle de l’apprenti">
-          <strong>{expeditionMember(ui.apprenticeTrialV5.id)?.name} · {ui.apprenticeTrialV5.title}</strong>
-          <p>{ui.apprenticeTrialV5.instruction}</p>
-          <progress aria-label="Geste personnel accompli" value={ui.apprenticeTrialV5.value} max={ui.apprenticeTrialV5.target} />
-          <p>{Math.floor(ui.apprenticeTrialV5.value * 10) / 10} / {ui.apprenticeTrialV5.target} {ui.apprenticeTrialV5.unit}
-            {' · '}{ui.apprenticeTrialV5.strikes} frappe(s) personnelle(s) · {ui.apprenticeTrialV5.damageShare} % des dégâts de cette proie.</p>
-          <p>{ui.apprenticeTrialV5.ready ? 'Geste personnel observé. Ramène encore l’apprenti et son témoin vivants ; la marque sera proposée aux archives.' :
-            `L’apprenti doit porter au moins deux frappes, la moitié des dégâts et le coup décisif sous les yeux de ${expeditionMember(frozenApprenticeTrialV5?.witnessId)?.name ?? 'son témoin'}.`}</p>
-        </section>}
+        {ui.apprenticeTrialGuidanceV7 && <ApprenticeTrialFieldHudV7 guidance={ui.apprenticeTrialGuidanceV7} />}
         {!huntDialogOpen && companionOrders()}
         {ui.podRecovery && <div data-hunt-pod-panel>
           <p role="status" aria-live="polite" aria-atomic="true">

@@ -31,6 +31,8 @@ export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
 export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2,nativePredationCheckpointMatchesV3};
+export {enforcerCheckpointMatchesV5,apprenticeTrialCheckpointMatchesV5};
+export {ENFORCER_PURSUIT_LEVEL_ID_V5,ENFORCER_CONTACT_LOSS_SECONDS_V5,validEnforcerMarkerV5} from "./systems/enforcerPursuitV5";
 export {isValidSerializedWeaponBleed,updateWeaponBleeding};
 export {isValidSerializedWeaponAmmoV275,isValidSerializedWeaponBurnV275,isValidSerializedNetCaptureV275};
 export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};

@@ -1,4 +1,4 @@
-name: Life paths V5 — alternate childhood routes, personal rites and Enforcers
+name: Life paths V7 — twenty apprentices, field guidance and succession
 on:
   push:
     branches: [main]
@@ -9,6 +9,7 @@ on:
       - 'app/game/childhoodRouteRenderingV5.ts'
       - 'app/game/EnforcerPursuitHuntV5*'
       - 'app/game/ApprenticeTrialPanelV5*'
+      - 'app/game/ApprenticeTrialFieldHudV7*'
       - 'app/game/systems/childhood*V5.ts'
       - 'app/game/systems/enforcerPursuitV5.ts'
       - 'app/game/nurseryRendering.ts'
@@ -16,6 +17,11 @@ on:
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/CompanionQuartersScene*'
       - 'app/game/CampaignFrontEnd.tsx'
+      - 'app/game/CampaignMainMenu*'
+      - 'app/game/SuccessionReviewPanelV6*'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/systems/successionV6.ts'
+      - 'app/game/systems/heritageV152.ts'
       - 'app/game/systems/completeArchive.ts'
       - 'app/game/InsertionPlanPanel.tsx'
       - 'app/game/systems/childhoodGestureV4.ts'
@@ -88,6 +94,21 @@ on:
       - 'scripts/qa-apprentice-loyalty-v4.mjs'
       - 'scripts/qa-childhood-routes-v5.mjs'
       - 'scripts/qa-apprentice-trial-v5.mjs'
+      - 'scripts/qa-apprentice-rig-fit-v6.mjs'
+      - 'scripts/qa-apprentice-guidance-v7.mjs'
+      - 'tests/apprentice-guidance-v7.test.mjs'
+      - 'tests/apprentice-twenty-v7.test.mjs'
+      - 'tests/browser/apprentice-guidance-v7.fixture.tsx'
+      - 'scripts/qa-succession-v6.mjs'
+      - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/lib/runtime-sparse-git-v6.mjs'
+      - 'tests/*succession*v6*'
+      - 'tests/browser/succession-v6.fixture.tsx'
+      - 'tests/heritage-v152.test.mjs'
+      - 'tests/hardcore-v155.test.mjs'
+      - 'tests/black-god-v162.test.mjs'
+      - 'tests/campaign-import-slot-v89.test.mjs'
+      - 'tests/runtime-sparse-git-v6.test.mjs'
       - 'scripts/qa-enforcer-pursuit-v5.mjs'
       - 'package.json'
       - 'package-lock.json'
@@ -100,6 +121,7 @@ on:
       - 'app/game/childhoodRouteRenderingV5.ts'
       - 'app/game/EnforcerPursuitHuntV5*'
       - 'app/game/ApprenticeTrialPanelV5*'
+      - 'app/game/ApprenticeTrialFieldHudV7*'
       - 'app/game/systems/childhood*V5.ts'
       - 'app/game/systems/enforcerPursuitV5.ts'
       - 'app/game/nurseryRendering.ts'
@@ -107,6 +129,11 @@ on:
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/CompanionQuartersScene*'
       - 'app/game/CampaignFrontEnd.tsx'
+      - 'app/game/CampaignMainMenu*'
+      - 'app/game/SuccessionReviewPanelV6*'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/systems/successionV6.ts'
+      - 'app/game/systems/heritageV152.ts'
       - 'app/game/systems/completeArchive.ts'
       - 'app/game/InsertionPlanPanel.tsx'
       - 'app/game/systems/childhoodGestureV4.ts'
@@ -179,6 +206,21 @@ on:
       - 'scripts/qa-apprentice-loyalty-v4.mjs'
       - 'scripts/qa-childhood-routes-v5.mjs'
       - 'scripts/qa-apprentice-trial-v5.mjs'
+      - 'scripts/qa-apprentice-rig-fit-v6.mjs'
+      - 'scripts/qa-apprentice-guidance-v7.mjs'
+      - 'tests/apprentice-guidance-v7.test.mjs'
+      - 'tests/apprentice-twenty-v7.test.mjs'
+      - 'tests/browser/apprentice-guidance-v7.fixture.tsx'
+      - 'scripts/qa-succession-v6.mjs'
+      - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/lib/runtime-sparse-git-v6.mjs'
+      - 'tests/*succession*v6*'
+      - 'tests/browser/succession-v6.fixture.tsx'
+      - 'tests/heritage-v152.test.mjs'
+      - 'tests/hardcore-v155.test.mjs'
+      - 'tests/black-god-v162.test.mjs'
+      - 'tests/campaign-import-slot-v89.test.mjs'
+      - 'tests/runtime-sparse-git-v6.test.mjs'
       - 'scripts/qa-enforcer-pursuit-v5.mjs'
       - 'package.json'
       - 'package-lock.json'
@@ -249,6 +291,11 @@ jobs:
             /public/game/training/v214/young-lean/youth-*.png
             /public/game/training/v214/super-colossal/nursery-*.png
             /public/game/training/v214/super-colossal/youth-*.png
+            /public/game/training/v214/classic-balanced/portrait-right.png
+            /public/game/training/v214/feral-balanced/portrait-right.png
+            /public/game/training/v214/feral-powerful/portrait-right.png
+            /public/game/training/v214/super-balanced/portrait-right.png
+            /public/game/training/v214/super-colossal/portrait-right.png
             /public/game/homeworld/v72/civilian-roles-atlas.png
             /public/game/homeworld/v72/civic-specialists-spaced-atlas.png
             /art-source/v214/training/motion/png.mjs
@@ -372,6 +419,99 @@ jobs:
             /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh.png
             /public/game/companions/quarters-v1/hunter-alcove.png
             /public/game/customisation/biomasks/rig-heads/super-legacy-clan.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/feral.webp
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/huntress.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/celtic.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/chopper.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/feral.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/fugitive.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/jungle.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/scar.webp
+            /public/game/customisation/biomasks/rig-heads/feral-legacy-clan.webp
+            /public/game/customisation/biomasks/rig-heads/huntress-legacy-clan.webp
+            /public/game/customisation/biomasks/rig-heads/young-legacy-clan.webp
       - name: Use Node 24 as declared by package.json
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -427,6 +567,25 @@ jobs:
           for suite in childhood-routes-v5 apprentice-trial-v5 apprentice-trial-native-v5 enforcer-pursuit-v5 life-campaign-v5 hunt-departure-identity-v5 life-archive-v5 complete-archive campaign-import-slot-v89; do
             node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v5/${suite}.log"
           done
+      - name: Run V6 closure, successor slots and preserved inheritance boundaries
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          mkdir -p outputs/life-paths-v6
+          for suite in succession-v6 succession-slots-v6 succession-claims-v6 heritage-v152 hardcore-v155 black-god-v162 campaign-slots campaign-import-slot-v89 runtime-sparse-git-v6; do
+            node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v6/${suite}.log"
+          done
+      - name: Verify all twenty apprentices and field guidance boundaries
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+          APPRENTICE_TWENTY_QA_REPORT: outputs/life-paths-v7/apprentice-twenty/report.json
+        run: |
+          mkdir -p outputs/life-paths-v7/apprentice-twenty
+          node --test --test-reporter=tap --test-concurrency=1 tests/apprentice-twenty-v7.test.mjs tests/apprentice-guidance-v7.test.mjs 2>&1 | tee outputs/life-paths-v7/apprentice-twenty/tests.log
       - name: Install Chromium from the locked Playwright version
         id: chromium
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -464,6 +623,27 @@ jobs:
           APPRENTICE_TRIAL_QA_OUTPUT: outputs/life-paths-v5/apprentice/browser
           NODE_OPTIONS: --max-old-space-size=1536
         run: node scripts/qa-apprentice-trial-v5.mjs
+      - name: Verify the twenty apprentice rigs in three poses and both mask states
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          APPRENTICE_RIG_QA_OUTPUT: outputs/life-paths-v6/apprentice-fit
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: node scripts/qa-apprentice-rig-fit-v6.mjs
+      - name: Review and confirm an heir through the actual campaign menu
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          SUCCESSION_QA_OUTPUT: outputs/life-paths-v6/succession
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: node scripts/qa-succession-v6.mjs
+      - name: Verify field guidance on desktop and touch
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+          APPRENTICE_GUIDANCE_QA_OUTPUT: outputs/life-paths-v7/hud
+        run: node scripts/qa-apprentice-guidance-v7.mjs
       - name: Verify and fully decode the six original clan grounds
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
@@ -473,10 +653,12 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: life-paths-v5-qualification
+          name: life-paths-v7-qualification
           path: |
             outputs/life-paths-v3/
             outputs/life-paths-v4/
             outputs/life-paths-v5/
+            outputs/life-paths-v6/
+            outputs/life-paths-v7/
           retention-days: 14
           if-no-files-found: warn

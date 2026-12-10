@@ -7,6 +7,9 @@ import { observePlayerAnatomicalTraumaV1 } from "../app/game/systems/playerProst
 import { acheronReceivedSignal } from "../app/game/systems/acheronVacuum.ts";
 import { playerMedicalReturnViewV1 } from "../app/game/systems/playerProstheticsReturnV1.ts";
 import { retainUnchangedSaveReferencesV276 } from "../app/game/systems/mimicrySaveReferencesV276.ts";
+import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+import { fileURLToPath } from "node:url";
+const { settleApprenticeTrialV5 } = homeworldSceneSsrV78(fileURLToPath(new URL("../", import.meta.url))).load("app/game/systems/apprenticeTrialV5.ts");
 import { playerMedicalContactXFixtureV1 } from "../scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs";
 
 const owner = "2026-12-09T10:00:00.000Z", at = "2026-12-09T11:00:00.000Z";
@@ -129,7 +132,7 @@ function returnedClient(hasTrauma, writeFails = false) {
     settleCampaignHuntSupportV2: () => ({ ok: true }), settleCampaignFieldSupplyV3: () => ({ ok: true }),
     applyMissionResult: (save, result) => ({ ...save, missionProgress: {
       ...save.missionProgress, [result.missionId]: { attempts: save.missionProgress[result.missionId].attempts + 1 } } }),
-    evaluateClanShipAccess: () => ({ allowed: true }), settlePlayerProstheticsHuntV1,
+    evaluateClanShipAccess: () => ({ allowed: true }), settlePlayerProstheticsHuntV1, settleApprenticeTrialV5,
     normalizePlanetInsertionPlan: () => null, settleCompanionResidenceMission: () => ({ accepted: true, changed: false }),
     settleTribunalReparationHuntV147: (_before, next) => next,
     setPendingHuntResult: value => { c.pending = value; }, setToast: value => c.messages.push(value),

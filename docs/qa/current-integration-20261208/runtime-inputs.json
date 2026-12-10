@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6686,
-  "bytes": 2760850042,
+  "files": 6750,
+  "bytes": 2761777860,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -180,8 +180,8 @@
     },
     {
       "path": ".github/workflows/life-paths-v3.yml",
-      "bytes": 7973,
-      "sha256": "7a7b80fb6604c04f0c4cf3778c545e54c7453574c29f9a94a50017f0c091203f"
+      "bytes": 40461,
+      "sha256": "e973850a4c1c50aead619f3579aee36d83c0387eff945c934fa547e98f15d86b"
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
@@ -585,13 +585,33 @@
     },
     {
       "path": "app/game/ApprenticeMentorshipPanelV2.module.css",
-      "bytes": 6761,
-      "sha256": "bed7536a7d8584f48c2d26ee195a7e220c37dc8f58df436c8313f8b7814b9e61"
+      "bytes": 7406,
+      "sha256": "84754ed41cf0ca365160e4d6faec8feb6bd1110f03b3d6347f0124486431a05e"
     },
     {
       "path": "app/game/ApprenticeMentorshipPanelV2.tsx",
-      "bytes": 20335,
-      "sha256": "c30faee61579951443bedc0b753768d89e7d4e17289aaf9861e71375a285596d"
+      "bytes": 25898,
+      "sha256": "dbe2c2d47267995f9dcf122e5bae576467727d068ea7a030b613845438f0724a"
+    },
+    {
+      "path": "app/game/ApprenticeTrialFieldHudV7.module.css",
+      "bytes": 2864,
+      "sha256": "667feb669643e164a52457cc3c4073405ff8129c4020fd91da7558478754998f"
+    },
+    {
+      "path": "app/game/ApprenticeTrialFieldHudV7.tsx",
+      "bytes": 3252,
+      "sha256": "f428e79f368036dd1c1f68effded36ba47becf7298b1b87b40234584083326ed"
+    },
+    {
+      "path": "app/game/ApprenticeTrialPanelV5.module.css",
+      "bytes": 3160,
+      "sha256": "9940efad02b880578b23cabe2fa877dfffd3682eb015138addccd6a8dec55bfb"
+    },
+    {
+      "path": "app/game/ApprenticeTrialPanelV5.tsx",
+      "bytes": 10283,
+      "sha256": "b2ee93c2da55581dea4855ad36ad44a7dd199be8fbfff1a9ba5d29e23dac60ff"
     },
     {
       "path": "app/game/ArgosBaseSceneV207.module.css",
@@ -780,18 +800,18 @@
     },
     {
       "path": "app/game/CampaignFrontEnd.tsx",
-      "bytes": 12270,
-      "sha256": "ba8b5d8d98b511a88668d2a1f0f8b6229d4fd847b063cc527c81f55455de1b30"
+      "bytes": 13916,
+      "sha256": "90d3401242db309bbecb09f69c8c167653aef795b9d962891c0549be0f0c809f"
     },
     {
       "path": "app/game/CampaignMainMenu.module.css",
-      "bytes": 15074,
-      "sha256": "8c9bf9a67fa8ff77f6d972b7c54dd723d30ff05d3056f0814b8e6d3a4481ac2a"
+      "bytes": 15237,
+      "sha256": "49897129672b7b31a472a5e609ce94f2151821f140d1876864018ea176910054"
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 50497,
-      "sha256": "03e14cacccbb25d2309aaf7a3840ab1b9a9e7ebb3868e97721f3cfd65c2cf090"
+      "bytes": 54773,
+      "sha256": "42eccf3fef6bf639f7002d46913cb8cf12b664907db4ff3ab12bf856aa2b4f9d"
     },
     {
       "path": "app/game/CampaignSignalV208.tsx",
@@ -1525,13 +1545,13 @@
     },
     {
       "path": "app/game/CompanionQuartersScene.module.css",
-      "bytes": 1723,
-      "sha256": "963c7d765a2a7398556364e9e22b4cf98c0e29dc7999d2bb694bc33aa820f72b"
+      "bytes": 1883,
+      "sha256": "f90c7523de93591ffa8034617e20c760b13be8ae283356c348c0c797100608c3"
     },
     {
       "path": "app/game/CompanionQuartersScene.tsx",
-      "bytes": 15805,
-      "sha256": "dee8541af1cc0ae008bf5a612497d1cba64fb4c106f73b684bcaa3398d7cc058"
+      "bytes": 16946,
+      "sha256": "3f1b43507078e283eb0049a05f67dd18de0bd9e3c8780809e7636eaff1c799af"
     },
     {
       "path": "app/game/CompanionResidencePanel.module.css",
@@ -1540,8 +1560,8 @@
     },
     {
       "path": "app/game/CompanionResidencePanel.tsx",
-      "bytes": 66283,
-      "sha256": "7d70f9a15ca5f7c17ef39c444d3068427b443b95b0151d81985d0412559e4121"
+      "bytes": 68000,
+      "sha256": "7d7a90ba1b4a5d877830f020990cd1b6969631ca5747ee4c54506f00d570a448"
     },
     {
       "path": "app/game/CompanionWardrobePanelV21.module.css",
@@ -1839,6 +1859,16 @@
       "sha256": "ff63ab20ad0651491e57aa3b57280ae65476384441c0f9b9a7c516826c98ee9c"
     },
     {
+      "path": "app/game/EnforcerPursuitHuntV5.module.css",
+      "bytes": 1714,
+      "sha256": "10a5abd72a7769b24cf1005efa2b1b4f3257b2ca4f21e4825370ac2088791047"
+    },
+    {
+      "path": "app/game/EnforcerPursuitHuntV5.tsx",
+      "bytes": 13168,
+      "sha256": "da868c1fc16833464765f3f91c4a295dbc4f110987016113f49e5624b7c19660"
+    },
+    {
       "path": "app/game/ExpansionExplorationMap.tsx",
       "bytes": 6582,
       "sha256": "352a1eb391592ccc584a7cfde1a26b9ad180f4995dfcfb27e9a39dc19ef94b8e"
@@ -1995,8 +2025,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 714375,
-      "sha256": "f928ff06e4cb15e2d42e2b86c06c839f8f5af6988da8f2d6edbc910af013f8ea"
+      "bytes": 732645,
+      "sha256": "cbff473731dc43f7e1c4b9575902d33e4f4db803942bf55c3ad6822fc7c76152"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -2870,8 +2900,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1029972,
-      "sha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa"
+      "bytes": 1065236,
+      "sha256": "b2a61f82b7e4b94ef13019c09a8f7e4f59fb40abf1f8887595460a7b5f0842a2"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -3080,8 +3110,8 @@
     },
     {
       "path": "app/game/HunterRigPreview.tsx",
-      "bytes": 65551,
-      "sha256": "32fa51c82c068062d933063fa044f1afc5208bdba3c9c2d74d1922f4ea4dcccf"
+      "bytes": 65811,
+      "sha256": "b0cde7c71bea5e330e90b7c85f4d29723ac7ad24ba2353c65d18f70e25aafeb0"
     },
     {
       "path": "app/game/HuntingHoundsPanelV147.module.css",
@@ -3115,8 +3145,8 @@
     },
     {
       "path": "app/game/InsertionPlanPanel.tsx",
-      "bytes": 13351,
-      "sha256": "a354ad8804d9519565ba51bb01f97b433d18a6cd6792a707fce82cbed7abf3c6"
+      "bytes": 13968,
+      "sha256": "35faf9c9d21d0873790d68a69fbc0633aa1c17cfce0244105474fcb00abf8e2e"
     },
     {
       "path": "app/game/InterlocutorFrameV200.module.css",
@@ -3365,8 +3395,8 @@
     },
     {
       "path": "app/game/LifeMemoryV2.tsx",
-      "bytes": 3919,
-      "sha256": "72fa04e5f534773f8d96ca1a19db1ae66dc5128170b37642fcd221bfbae4e2db"
+      "bytes": 3804,
+      "sha256": "2b37692f83a783e5411478b7a3dd70544bb45b55865fec278bf10a6a78954f36"
     },
     {
       "path": "app/game/LifePathsPanelV1.module.css",
@@ -3510,13 +3540,13 @@
     },
     {
       "path": "app/game/NurseryPrologueScreen.module.css",
-      "bytes": 11343,
-      "sha256": "cc4710e0810ad393a0a0f8555bebddb5948c57dfc7ea4a684653b6c0346e8c96"
+      "bytes": 11724,
+      "sha256": "f28ecc0df0fc696726334a154eff11199c56458389bffa919622062b9b7a8bc4"
     },
     {
       "path": "app/game/NurseryPrologueScreen.tsx",
-      "bytes": 56789,
-      "sha256": "22e3095a64501b684cf0a7e615476d34a891fd94b50fc4fe2d0b5cd73f68975b"
+      "bytes": 62923,
+      "sha256": "f36271da9bc18cc1fb7143e2095b7471ee15074596324604a6bf1b0a249b2d69"
     },
     {
       "path": "app/game/OrbitalSignalsV175.module.css",
@@ -4509,6 +4539,16 @@
       "sha256": "5b5137a48500e527c2d7acd61a5557b25ec15d76dab18647038e16efa2e70995"
     },
     {
+      "path": "app/game/SuccessionReviewPanelV6.module.css",
+      "bytes": 2837,
+      "sha256": "c6c5620cf5c643baacfce66216399f8d718bdd319e41553a9e4a8092e8b9be6d"
+    },
+    {
+      "path": "app/game/SuccessionReviewPanelV6.tsx",
+      "bytes": 6462,
+      "sha256": "091aa2ed7dfab087b9d488c1a05723690d9f4a334c8cbdd865714b1429e46da1"
+    },
+    {
       "path": "app/game/SuccessorTrialR2M054Panel.module.css",
       "bytes": 2662,
       "sha256": "3ef1b5d77df19813bde8f333e42387cf1b311dae477b373ff3990ab3603a4f81"
@@ -4965,8 +5005,13 @@
     },
     {
       "path": "app/game/childhoodChapterRenderingV3.ts",
-      "bytes": 13484,
-      "sha256": "351950014cae12a5108bff5cc1810bdfbf34451411faa71f729be187f1b3bab4"
+      "bytes": 16628,
+      "sha256": "c659bd4cf0e6b233d6df2975a4d5d5441ac1e1b374086788abda6fa5f76d46df"
+    },
+    {
+      "path": "app/game/childhoodRouteRenderingV5.ts",
+      "bytes": 4088,
+      "sha256": "03cfe88acd9fe4068c5dbf2d1318c88afeb4609532e5a7abb9484dd8ad5f0c1f"
     },
     {
       "path": "app/game/clanPaletteContextV146.ts",
@@ -7860,8 +7905,13 @@
     },
     {
       "path": "app/game/nurseryRendering.ts",
-      "bytes": 41637,
-      "sha256": "fd7363bd08085ab5da9e5b3b88e0832c38c6fd13137e3e4862789ea00f60eb15"
+      "bytes": 41693,
+      "sha256": "fd12cc8b7a2ca859155190b480c36bee110d6c8afa182ae2134daa99b8528711"
+    },
+    {
+      "path": "app/game/nurserySceneArtV4.ts",
+      "bytes": 4139,
+      "sha256": "33d0b0a7755cfe04068da6b1aff37ba3f6e4872bd22686111fc912e4eb33e8cd"
     },
     {
       "path": "app/game/phgBiomaskStudiesV132.ts",
@@ -8300,8 +8350,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 183457,
-      "sha256": "0616f2168762eb5b1fc4f21793a86a5dba370342f5e061874707975aa6c02944"
+      "bytes": 184966,
+      "sha256": "0340986b7605f50e3367cecc69d3c81c65ce8c1546638f0c1e57e120626b1f87"
     },
     {
       "path": "app/game/ship-level.css",
@@ -8445,28 +8495,53 @@
     },
     {
       "path": "app/game/systems/apprenticeDepartureV3.ts",
-      "bytes": 2302,
-      "sha256": "b07e0743df629e4851111f398bea54ee9d98a517de4e5fa56f0071b48e716740"
+      "bytes": 2453,
+      "sha256": "9d113d32b6e6b4b3516e3b35237471290f57d82626233c13c8e011f6f652047d"
     },
     {
       "path": "app/game/systems/apprenticeFieldDossierV3.ts",
-      "bytes": 1610,
-      "sha256": "c7933b101665e7405e29c4e7d5f3e8e43aad951cfe5ef377a2584f88182102c7"
+      "bytes": 2850,
+      "sha256": "bee5da5f33f05ac73fca00da0eff4fbee5ffe8cbeb1cf41fc5ffc77f8c21d8ce"
+    },
+    {
+      "path": "app/game/systems/apprenticeFieldLoyaltyV4.ts",
+      "bytes": 51248,
+      "sha256": "301a9ef364c93e5df5b48b8e0563be012ed9c598fb541e81dfe61e3870774ea3"
     },
     {
       "path": "app/game/systems/apprenticeMentorshipV2.ts",
-      "bytes": 31766,
-      "sha256": "0d9d50c19aa8dc913c51a6a7b62978f64d21ee819ef198ed9683f8f7f92e7b2e"
+      "bytes": 33422,
+      "sha256": "d5578c4cea8586dbdeab6df8d968908a976aca2a7306039f3357782167ee2be7"
     },
     {
       "path": "app/game/systems/apprenticeNativeV3.ts",
       "bytes": 2399,
-      "sha256": "8635d74f040773a1ef4e06e024bb73fd7925fa72f6cebe264402b9533e3f4cbf"
+      "sha256": "fe4f3397b2d9fa88a5eed32b13ef218d596d385760891d2ed9cb9e075907bdbd"
     },
     {
       "path": "app/game/systems/apprenticeRosterV2.ts",
       "bytes": 31011,
       "sha256": "8d3001d8da36a92545a7c2ca2d129dc51b0c35fb8a54144d3d78a89bd9f30c0a"
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialGuidanceV7.ts",
+      "bytes": 13452,
+      "sha256": "ad7e37e04b9f5bfbc907ac407f962f417b74e2d10a9f7faedea3578d842530ac"
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialNativeV5.ts",
+      "bytes": 20656,
+      "sha256": "3e6d589cabd9f5534793345a3f0ddb866cb76b0e7a0dae172a7bb3ccb4e09fb1"
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialProfilesV5.ts",
+      "bytes": 11386,
+      "sha256": "9814e96a6bed0075500f7c7d6f36845f95b80bb96122f09e822d78b5821b9898"
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialV5.ts",
+      "bytes": 31437,
+      "sha256": "b5f7ff0c8e34b475e5c2884e3c34662b7a7f7ed83e182b64a6d1382800dcd662"
     },
     {
       "path": "app/game/systems/archiveDlcMausoleum.ts",
@@ -8575,8 +8650,8 @@
     },
     {
       "path": "app/game/systems/birthOriginsV1.ts",
-      "bytes": 19781,
-      "sha256": "7fb562414451b5a4853ba201c0147dabfb3b9026a06d73aac86dfc8279c56f1b"
+      "bytes": 19897,
+      "sha256": "4688842e88e064d6e696f117a18e12b0d1af75e004314e2458a4da5d456cd86e"
     },
     {
       "path": "app/game/systems/blackGodActionV1.ts",
@@ -8665,8 +8740,8 @@
     },
     {
       "path": "app/game/systems/campaignSlots.ts",
-      "bytes": 69564,
-      "sha256": "88438aa29093c922f60b0926c6efe0cc20abcc5364ee5159dc58cb3859fb4929"
+      "bytes": 89112,
+      "sha256": "d8d15fff15331462c19c5dbe89d0a4af8e8c13b42211c3d1958acd93d919d890"
     },
     {
       "path": "app/game/systems/campaignSoloV66.ts",
@@ -8745,8 +8820,23 @@
     },
     {
       "path": "app/game/systems/childhoodChaptersV3.ts",
-      "bytes": 25810,
-      "sha256": "9ea0a2378a718ddcedde5a14aef50f83e6eb6d3dea9450dcfa5f19a2afc33805"
+      "bytes": 29267,
+      "sha256": "eda36f186b9f57ba3e669217276b5e09c9d98d753a3fe40315713eb1b818a9d4"
+    },
+    {
+      "path": "app/game/systems/childhoodFieldV5.ts",
+      "bytes": 6551,
+      "sha256": "b63907c3cef4708caeca768b934025675d945dc389a3a99da17da326ef56c79e"
+    },
+    {
+      "path": "app/game/systems/childhoodGestureV4.ts",
+      "bytes": 5273,
+      "sha256": "853fadde87d7113ba475399f602640a92ca9cc4888c6d47ac41297b10fb4892f"
+    },
+    {
+      "path": "app/game/systems/childhoodRoutesV5.ts",
+      "bytes": 5424,
+      "sha256": "6fdf0374a3783931b8d0c9ae1f62d68e01339877c0fdf1cfa40fa539437b3275"
     },
     {
       "path": "app/game/systems/clanChronicle.ts",
@@ -9760,8 +9850,8 @@
     },
     {
       "path": "app/game/systems/companionCloseCombatV27.ts",
-      "bytes": 5508,
-      "sha256": "6da8e2be670bde11ccc62c930c6493773c49a4ee513d368b8431661fb563acce"
+      "bytes": 5515,
+      "sha256": "008349d4a23b722c66a1741ca1dc7c3d13d0103010d302d123a108b759752182"
     },
     {
       "path": "app/game/systems/companionCombatBalanceV251.ts",
@@ -9779,19 +9869,29 @@
       "sha256": "8e52e38433cd50d5a7c41c916ee13997bb32af058200115ddb51001534f4f866"
     },
     {
+      "path": "app/game/systems/companionDeathCampaignV4.ts",
+      "bytes": 2723,
+      "sha256": "5c5eb0118c4c113c067b13414772c1d5d2fb5717ca68d6ec89bd7c0604af45ed"
+    },
+    {
+      "path": "app/game/systems/companionDeathV4.ts",
+      "bytes": 10276,
+      "sha256": "485d61a8f6254b36f0f6cba7ecc3b2f8a255b60ca4eaceacfac110855c74e463"
+    },
+    {
       "path": "app/game/systems/companionDepartureV29.ts",
-      "bytes": 12005,
-      "sha256": "7deb661ad4c23576baabc3c828c333d9557a0d866d8ebe0a1b8eeb405141310c"
+      "bytes": 12340,
+      "sha256": "7d99c2c1e41bca63a168a327d51558b6c9db8c05cef38dc6b5cd87e1b71cf80a"
     },
     {
       "path": "app/game/systems/companionLoyaltyContractsV1.ts",
-      "bytes": 108983,
-      "sha256": "f074a511b9e4d1f2489b95ddb25b2f926d9db19de0488c3215bbfb1e79d93b09"
+      "bytes": 109328,
+      "sha256": "e56e30c1bf3a72b5845f648ad8179f12c6d30cc724d6a4d7973c7ad5528335d0"
     },
     {
       "path": "app/game/systems/companionLoyaltyMasteryBridgeV26.ts",
-      "bytes": 7608,
-      "sha256": "1523b64eed8df573c8efc5c58fb6c16673d7be573f3a5be79f0b345d27b2aefb"
+      "bytes": 8030,
+      "sha256": "d6a0b66223a05f5a24ec6c027a19c5a8b3f5d8d0f2b911ddea8c2093d42d490e"
     },
     {
       "path": "app/game/systems/companionMasteryV22.ts",
@@ -9805,8 +9905,8 @@
     },
     {
       "path": "app/game/systems/companionResidence.ts",
-      "bytes": 158900,
-      "sha256": "6d154a1ed2c00a9266deb7f8fe877accbde97157b999053101abf8955b651773"
+      "bytes": 161506,
+      "sha256": "1467960a253aaf0167ae7c7440869a7f845588c73a5682992d2ab0d34823f11e"
     },
     {
       "path": "app/game/systems/companionTrainingV23.ts",
@@ -9820,8 +9920,8 @@
     },
     {
       "path": "app/game/systems/completeArchive.ts",
-      "bytes": 15669,
-      "sha256": "8303e6cb9f59c78da71011f27583539ac605946906f7c67eaafff4305e7cdb35"
+      "bytes": 15904,
+      "sha256": "0803bfaec449512ac3d0426d2bdf2a94fc8f09f1f70aa13a94089a70c1b5a2e6"
     },
     {
       "path": "app/game/systems/controlBindings.ts",
@@ -10057,6 +10157,11 @@
       "path": "app/game/systems/endgameV213.ts",
       "bytes": 40828,
       "sha256": "8733e4f595935528f2a668a4601c586bc81976d19bc76583e2db811a25442a1f"
+    },
+    {
+      "path": "app/game/systems/enforcerPursuitV5.ts",
+      "bytes": 38959,
+      "sha256": "cf732b5aca5477c4700f450901fbad8135e6be72b912a1ce51691a5bf5a9f526"
     },
     {
       "path": "app/game/systems/expansionExplorationRegions.ts",
@@ -11624,6 +11729,11 @@
       "sha256": "6f6ec68df71675f989b425d3108cdc217f55368d69294490dbc99adb4b227a3a"
     },
     {
+      "path": "app/game/systems/huntDepartureIdentityV5.ts",
+      "bytes": 1787,
+      "sha256": "95c801e3a8a19fd43b80f8efd6ea35e83cbe4fa08976164e03329cb0ca906a1f"
+    },
+    {
       "path": "app/game/systems/huntDeviceRecoveryV276.ts",
       "bytes": 14239,
       "sha256": "993b8ceccb01a8827cb52b4789504b03826d045cd4a1464be2ddaddfea2b49e5"
@@ -11660,8 +11770,8 @@
     },
     {
       "path": "app/game/systems/huntInsertion.ts",
-      "bytes": 34222,
-      "sha256": "2efa382121d21c4874886bf31ce0a64d9b8a1b1977e09aabc34caefa0aa10229"
+      "bytes": 36669,
+      "sha256": "19db6803f5b2b4688074d5400607f708af83ca4312d91d1efe60be102ed253b7"
     },
     {
       "path": "app/game/systems/huntLevelCoherenceV157.ts",
@@ -11885,8 +11995,8 @@
     },
     {
       "path": "app/game/systems/lifeActivitiesV2.ts",
-      "bytes": 2657,
-      "sha256": "1a9a70680f7b5e432a715247f8c7e9046e42af1ea5e3d4e7147c62dc80ccefd5"
+      "bytes": 2896,
+      "sha256": "41b584ba81a82c97fd1b6ebfe305db6714236ab890c8133c94babaa986010966"
     },
     {
       "path": "app/game/systems/lifePathContentV1.ts",
@@ -12920,8 +13030,8 @@
     },
     {
       "path": "app/game/systems/planetInsertion.ts",
-      "bytes": 25639,
-      "sha256": "47b9799df6a4c9fe571cbeb047394184fd33bcee02e4152ca2b667e46ac58544"
+      "bytes": 30879,
+      "sha256": "ac51bac0bff6f5b6ed82725e3bb9c4968e1dab5408049be55da6344719e3b448"
     },
     {
       "path": "app/game/systems/planetLoreSettingsV148.ts",
@@ -13609,6 +13719,11 @@
       "sha256": "f6c812a80924dd434f0be68e9ffb0eca75388025e08b066b4aaba9d8ef3b7bf1"
     },
     {
+      "path": "app/game/systems/successionV6.ts",
+      "bytes": 9894,
+      "sha256": "b9a10cd45a2b80d12e9b62ed8678ae349263473f8dcd052591b3c1372d5f35fe"
+    },
+    {
       "path": "app/game/systems/successorTrialR2M054.ts",
       "bytes": 9732,
       "sha256": "0492862f690fa25bbdbefeb81610aa73987ffe3f5ab9ea5dbf6d8012e2dcc56f"
@@ -13995,8 +14110,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 41572,
-      "sha256": "640ed2aa05925902c3cb94aa4cec74772c4fe8c0da46fd1214e3f4baa54122b6"
+      "bytes": 41929,
+      "sha256": "88ff413d88e6f4f3aa3114d114d4dbc2c6cd6bc494d5ccfac1e4a99696563f78"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",
@@ -30214,6 +30329,11 @@
       "sha256": "3e0f0639084550ffa020032ca8e5cb59753c768cde839ab737bb6d2fee7a0cc0"
     },
     {
+      "path": "scripts/check-life-paths-v5-types.mjs",
+      "bytes": 3972,
+      "sha256": "883375c701041693ae9051b0c07fe0aa138779d1695e76b13d5f63e8f706a6a3"
+    },
+    {
       "path": "scripts/check-p0p1-coherence-20261109.mjs",
       "bytes": 4403,
       "sha256": "7bf40c64c573d29ff781cc9b3a1e397bb28b448e0ffc6cf1272841ea2d8b6e1a"
@@ -30479,6 +30599,11 @@
       "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de"
     },
     {
+      "path": "scripts/lib/runtime-sparse-git-v6.mjs",
+      "bytes": 8964,
+      "sha256": "0abe4b53dd943d3d22bb7d8fdfca577f2de69e56c094d0196660b7b89260fbcc"
+    },
+    {
       "path": "scripts/lib/trace-p0p1-file-inputs-20261109.mjs",
       "bytes": 2055,
       "sha256": "5dd78e7f3fb5bd47fee9879785565e93550d009172380d91d7789a855a29ea29"
@@ -30569,9 +30694,29 @@
       "sha256": "95b7d2547c7d94e1947e8289741012553cffde7ab13fe2412dd3c2ddaea123bb"
     },
     {
+      "path": "scripts/qa-apprentice-guidance-v7.mjs",
+      "bytes": 10001,
+      "sha256": "196b3ea629f8e3e9317f972b25b1cd088f3c68c7bdbdc888f051c86d90c73371"
+    },
+    {
+      "path": "scripts/qa-apprentice-loyalty-v4.mjs",
+      "bytes": 13578,
+      "sha256": "28010a3531398ecb5367b31052a3d7131fcb73cb4b12dae21565674f006f0ed3"
+    },
+    {
       "path": "scripts/qa-apprentice-mentorship-v2.mjs",
       "bytes": 11269,
       "sha256": "bc50c5629b21443c50d91658bc21f5bb9dfbe1dc0c85c17be986729bfc354ba2"
+    },
+    {
+      "path": "scripts/qa-apprentice-rig-fit-v6.mjs",
+      "bytes": 18401,
+      "sha256": "db2e64dfa890ec931334e92645d28ae721f8d0916ff90a2a6558e7ecb3c83de6"
+    },
+    {
+      "path": "scripts/qa-apprentice-trial-v5.mjs",
+      "bytes": 28116,
+      "sha256": "d332e9126059d5daa0188059350f931d231c9ec590cfac0acd09c2aab9d94f65"
     },
     {
       "path": "scripts/qa-asset-raccords-browser-20261120.mjs",
@@ -30612,6 +30757,16 @@
       "path": "scripts/qa-childhood-chapters-v3.mjs",
       "bytes": 16259,
       "sha256": "7a0103820e429316729603086b3899d13c7a540d18de6292787bf377cccab292"
+    },
+    {
+      "path": "scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 22205,
+      "sha256": "191b7e0d1d6e51ae7237559089387268399298078ce5dcc3ad89e441f9e31c91"
+    },
+    {
+      "path": "scripts/qa-childhood-routes-v5.mjs",
+      "bytes": 22198,
+      "sha256": "5c513a163cbf3bffc971219836e0d586c3e0bcbb0cc02ef8dce5caf1f15820d6"
     },
     {
       "path": "scripts/qa-cinder-decors-v19-20261128.mjs",
@@ -30729,6 +30884,11 @@
       "sha256": "21a884251f0791a9234db485278a899147e072fb50a1e0dbaf25bbea93743d6b"
     },
     {
+      "path": "scripts/qa-enforcer-pursuit-v5.mjs",
+      "bytes": 22457,
+      "sha256": "6e7fbad9c95deda44b8840ef50d76b17c5a4291ee2235b222824e4a72d21e82a"
+    },
+    {
       "path": "scripts/qa-homeworld-capital-v115.mjs",
       "bytes": 15224,
       "sha256": "eb528b77f62ab3892cf1fe927d9360739b6dd08abbb66285a20a828137616523"
@@ -30840,8 +31000,8 @@
     },
     {
       "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-      "bytes": 41668,
-      "sha256": "879e62f038cf87ca9dc41f86e1131a2b8268c52cac0e59932183ca7f5fdd889f"
+      "bytes": 41746,
+      "sha256": "568201746d09f29d4ed688c7d21a5788acf7bf4ef7638aa5f107e6862aeb87df"
     },
     {
       "path": "scripts/qa-hunt-mechanics-browser-v112.mjs",
@@ -31209,6 +31369,11 @@
       "sha256": "fa2fa607b8f8438b7204935c3a6f415a73bd76540284cd91c6f6a29df47e5da8"
     },
     {
+      "path": "scripts/qa-succession-v6.mjs",
+      "bytes": 28668,
+      "sha256": "83c237a65783d9be5927737f46c84300618bb7826f69b50f21d84aea48f4fd18"
+    },
+    {
       "path": "scripts/qa-temple-depths-m017.mjs",
       "bytes": 23440,
       "sha256": "04a99bc85362eefe2b65cb37e46598a9097f9d0f85c8e612e5cb45fc51b91512"
@@ -31285,8 +31450,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 249086,
-      "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab"
+      "bytes": 251047,
+      "sha256": "390e0ddc9742b59fe167b3ddee1fa9583a4f69d6fc39def294500f2b7d22f136"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -31320,13 +31485,13 @@
     },
     {
       "path": "scripts/snapshot-runtime-v112.mjs",
-      "bytes": 10110,
-      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012"
+      "bytes": 10619,
+      "sha256": "80f6aebd7e10cb24069106e7bc7fac0ebe3bd8688ab7980ef437919885121eab"
     },
     {
       "path": "scripts/snapshot-runtime-v113.mjs",
-      "bytes": 7690,
-      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a"
+      "bytes": 8260,
+      "sha256": "e42efc5873f30406460cfcbf850959938bfdd75905c6d784ef9b396fed5478d2"
     },
     {
       "path": "scripts/templates/amengi-guide-v1.html",
@@ -31364,6 +31529,11 @@
       "sha256": "f063dafa888856b032cc35bcbfa624be423687fed16572a089757c78de50a198"
     },
     {
+      "path": "tests/acolyte-story-design-v2.test.mjs",
+      "bytes": 10011,
+      "sha256": "84c36db35ec5132cb3ee69dc78cd639893e6880ac06561cbb39891498c707465"
+    },
+    {
       "path": "tests/active-hunt-ownership.test.mjs",
       "bytes": 16746,
       "sha256": "c57d860c0c73e1ba209f70046fe1832d1b85ca4e81c41362dd5410b4a2663b20"
@@ -31399,19 +31569,44 @@
       "sha256": "735856c281f9d87f35ac6979a70f5978b6357672f669bdd334298c1b1c351a3f"
     },
     {
+      "path": "tests/apprentice-guidance-v7.test.mjs",
+      "bytes": 9866,
+      "sha256": "a84da34ee6a9c1e11fedc60bff365e1e0ddf2d119e564b31e52447266972b926"
+    },
+    {
+      "path": "tests/apprentice-loyalty-v4.test.mjs",
+      "bytes": 12424,
+      "sha256": "a6d3ea24a04111866b68c6fd693d678633ea827f1ae9944c0589ea6c6988eb2b"
+    },
+    {
       "path": "tests/apprentice-mentorship-v2.test.mjs",
       "bytes": 20347,
       "sha256": "1fbe77cf3c95655f5a8a9fdfc61ed61779111f7b9d50b4e6ac30ae35285e7bee"
     },
     {
       "path": "tests/apprentice-native-hunt-v3.test.mjs",
-      "bytes": 12886,
-      "sha256": "2631aae1a6bd9f3cab84b45b77207be6a783316d238adc9adf08b79f85f046c4"
+      "bytes": 12918,
+      "sha256": "49d0b719d8076be919bfa52f4bae6ec50b9f6919bf81c29f8ba47135657b35b3"
     },
     {
       "path": "tests/apprentice-native-v3.test.mjs",
-      "bytes": 16967,
-      "sha256": "29cb0a75788497a2c3fe42a8fb19b8585ebff119b708f181d8b664500a9c5536"
+      "bytes": 17050,
+      "sha256": "1081931ea831b2b10abc57c7f2f0d9411b78701409efdc3d386a2c7a5e38f32f"
+    },
+    {
+      "path": "tests/apprentice-trial-native-v5.test.mjs",
+      "bytes": 5457,
+      "sha256": "64c0ec0fdde26c68022f1550527cd3584f7786f285c476b552424599dad38b0f"
+    },
+    {
+      "path": "tests/apprentice-trial-v5.test.mjs",
+      "bytes": 17894,
+      "sha256": "ed52166a5c8ba84cd496dd25c695d9a2038b9ad8621f15d80e7373a64cc24e7f"
+    },
+    {
+      "path": "tests/apprentice-twenty-v7.test.mjs",
+      "bytes": 7597,
+      "sha256": "fdeadf488fc53a6f2d464e6daad44a62e0abb38fa52995cc976b304e53c99cb8"
     },
     {
       "path": "tests/audio-files.test.mjs",
@@ -31487,6 +31682,11 @@
       "path": "tests/browser/amengi-campaign-v1.fixture.tsx",
       "bytes": 6917,
       "sha256": "17163a0ac016fad9eb88f1de32cde73b185719012a56778d5d86f0f12c9dd9fc"
+    },
+    {
+      "path": "tests/browser/apprentice-guidance-v7.fixture.tsx",
+      "bytes": 2121,
+      "sha256": "c3e13188bfdde67f1f9970b2dca3306e5b7a930fdf1527052508f21b7b058ad0"
     },
     {
       "path": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
@@ -31589,6 +31789,11 @@
       "sha256": "68c3d918601e74015a0b0a8bb407e3434c83111b422c3a6f84346834a5372102"
     },
     {
+      "path": "tests/browser/succession-v6.fixture.tsx",
+      "bytes": 5880,
+      "sha256": "adde707706443e632197c0aad21e521053e9a6babb2b3c800bc4e8b978ea1d7e"
+    },
+    {
       "path": "tests/browser/trophy-tutorial-v6.fixture.tsx",
       "bytes": 2840,
       "sha256": "aaa23132177cae5b5f65918791957010e06e28ee41261e40b4a514ece0287c51"
@@ -31630,8 +31835,8 @@
     },
     {
       "path": "tests/canonical-heroes-v20.test.mjs",
-      "bytes": 10497,
-      "sha256": "fb41826f6f8381028d63d07a1b77c400da4483502f5099b7c0862ab3f952d421"
+      "bytes": 10667,
+      "sha256": "75db798cda7fd2b19ebb920bf234b19786e56a49b64c7a326738db0051c93385"
     },
     {
       "path": "tests/canopy-traversal-v112.test.mjs",
@@ -31646,7 +31851,17 @@
     {
       "path": "tests/childhood-chapters-v3.test.mjs",
       "bytes": 13264,
-      "sha256": "ddbee165d2d4c6e64f838a0a9f3c473f720e402ca6bb6c55e08619d7209120a1"
+      "sha256": "342c5ca8b41b3f32007e315ff463368f62e05847bc35f3e0869b37587c44bdbe"
+    },
+    {
+      "path": "tests/childhood-presentation-v4.test.mjs",
+      "bytes": 7657,
+      "sha256": "57d97da342ad3196cb8562cd3bc5d61f089d6fe2c94e516d3873a86405fe306a"
+    },
+    {
+      "path": "tests/childhood-routes-v5.test.mjs",
+      "bytes": 14091,
+      "sha256": "9b1dea5170cb4e5d1a45ffcf8399ca04d46bf4d1d3e9cd887c06bc29a7d8b613"
     },
     {
       "path": "tests/clan-logistics-v108.test.mjs",
@@ -31719,6 +31934,16 @@
       "sha256": "88ba01c3b86a120e04978d367248c3a78c4fb3c7a52c5c2fc9be36c02872d0e6"
     },
     {
+      "path": "tests/companion-death-campaign-v4.test.mjs",
+      "bytes": 18366,
+      "sha256": "98c3d29dcbc3d10d63d0a8ce3e0e1066c262e728f7414090805867fed92e23b4"
+    },
+    {
+      "path": "tests/companion-death-v4.test.mjs",
+      "bytes": 26044,
+      "sha256": "1184a156b69bf6bf8773b80bd80d88b52c9cdb417e6f3ac616f2641a13133fd6"
+    },
+    {
       "path": "tests/companion-medical-paint-clearance-v115.test.mjs",
       "bytes": 6654,
       "sha256": "4c647e62b1b672cea558a83e2877172e7c8e269b4b274adddbcb169acfb51981"
@@ -31730,8 +31955,8 @@
     },
     {
       "path": "tests/companion-residence.test.mjs",
-      "bytes": 188812,
-      "sha256": "ad6a58503f0c79086286e9bd98b3a2912ec3630a4d49bb7498bf479e489ad613"
+      "bytes": 188950,
+      "sha256": "eb23b8b59032c8edc12a402ba710f2fe96b56133d24438ea6a43eb39bf505991"
     },
     {
       "path": "tests/companion-wardrobe-v21.test.mjs",
@@ -31784,6 +32009,11 @@
       "sha256": "b4aea35ac456341223f2f13fdba0236c5c22aa8ce47df3fcb07369afdae50790"
     },
     {
+      "path": "tests/enforcer-pursuit-v5.test.mjs",
+      "bytes": 20540,
+      "sha256": "4f665279207526f7b257853d4c72f59fa01653f259f19538ba8b65e4965d6d0f"
+    },
+    {
       "path": "tests/environment-prop-registry-v19.test.mjs",
       "bytes": 27503,
       "sha256": "925ebf5acc36dfefffbaa1bd73984d8da7bc72414642ffae4fbe43a05c809bfc"
@@ -31804,9 +32034,14 @@
       "sha256": "e296a7a7cac38582b741b83a345779478fb6658be58f6f4621977e8205c88d27"
     },
     {
+      "path": "tests/fixtures/apprentice-loyalty-v4/campaign.mjs",
+      "bytes": 3732,
+      "sha256": "76a00e3cd8f5c8806ada6b1c5a8de7273e915c3fcc9bebef4b1cffd5126e811e"
+    },
+    {
       "path": "tests/fixtures/apprentice-native-v3/campaign.mjs",
-      "bytes": 7959,
-      "sha256": "fda6135f138761c78284ba4c3c1f8a7047039f774c468b070e7c08ec053deea1"
+      "bytes": 7967,
+      "sha256": "0b4502927e94be36b5c6b73737513394e495df746725c02cd2e34220105dcaf2"
     },
     {
       "path": "tests/fixtures/apprentice-native-v3/identities.mjs",
@@ -31970,13 +32205,13 @@
     },
     {
       "path": "tests/game-client-active-hunt.test.mjs",
-      "bytes": 13345,
-      "sha256": "206a263c61471f3fc6398fec54d0966d2a3cec7056689c6d47372ea54941ba3a"
+      "bytes": 13575,
+      "sha256": "e8f07ca9d09dbc41444698f3f99c46ebf3050a034eba2062a0e81e899a21f254"
     },
     {
       "path": "tests/game-client-exploration-persistence.test.mjs",
-      "bytes": 21597,
-      "sha256": "697a8da65026ff9c5d2e72cb5b27e8f269ef738020a82e197ff50f49fdfd38e8"
+      "bytes": 21677,
+      "sha256": "d37aae492171ae23288b5741b220360c233b8f95324d3e2f91b033481e053848"
     },
     {
       "path": "tests/game-client-reserve-capture-v2.test.mjs",
@@ -31985,8 +32220,8 @@
     },
     {
       "path": "tests/game-client-ship-flow.test.mjs",
-      "bytes": 116385,
-      "sha256": "a0700baa826672e7d55b40b698f22208d30d1653edc860cb669ca99ade82e48b"
+      "bytes": 117095,
+      "sha256": "b0da170999bf73a2eea8e7b54519bca15b12e4c7808af775d29c5878b245b6ac"
     },
     {
       "path": "tests/game-client-solo-v70-integration.test.mjs",
@@ -32039,14 +32274,34 @@
       "sha256": "cb640cff66b92c60657944c9a1021f5bebd948d2c58e0d13cfdd6f9a292406c9"
     },
     {
+      "path": "tests/gauntlet-mission-resume-v142.test.mjs",
+      "bytes": 16161,
+      "sha256": "41bba264c3f8956bd7f6bb842d87d003297dbed031c4f995f3484012cad60512"
+    },
+    {
       "path": "tests/harvest-inventory-v112.test.mjs",
       "bytes": 19213,
       "sha256": "d066fb0c6a5f4e0d2c7573274fe4dd35877a1134428d86f4546c30583f7bc28f"
     },
     {
+      "path": "tests/helpers/apprentice-guidance-browser-v7.mjs",
+      "bytes": 4726,
+      "sha256": "3cc61da7ae6406592ead5d24d0b2ec82d2e1ed7009d0acea353bbdc5bb1ffafb"
+    },
+    {
       "path": "tests/helpers/apprentice-native-v3.mjs",
       "bytes": 3492,
       "sha256": "1ecf2e5f4758d593470d712bb4c84dc079ec8e4faf4e29cb2047c6fda08c0362"
+    },
+    {
+      "path": "tests/helpers/apprentice-trial-v5-fixture.mjs",
+      "bytes": 17004,
+      "sha256": "201761b9544a3bd3aa9dfb9c07ef4256dbc49752c30cd512073e4e56a2ae8b84"
+    },
+    {
+      "path": "tests/helpers/apprentice-twenty-v7.mjs",
+      "bytes": 5830,
+      "sha256": "059f479d8399cf6bda782b8521fbae5ecf6338b7d6ac8bfb9cebf1f1cd41bc2c"
     },
     {
       "path": "tests/helpers/archive-continuation-v111-route.mjs",
@@ -32094,6 +32349,11 @@
       "sha256": "6e696f607f0c14410c4e3c0672f28617c3cb5673eb3aa7af58ed74c5e819bde1"
     },
     {
+      "path": "tests/helpers/childhood-routes-v5.mjs",
+      "bytes": 4363,
+      "sha256": "a2cec6bed67e82af1e4f13c7c753ed9e013190d2bbb35dd543d99950e63085af"
+    },
+    {
       "path": "tests/helpers/clan-ship-maintenance-fixtures-20261109.mjs",
       "bytes": 4550,
       "sha256": "910306a700540ab1a32552aa35cd96e1055a3184340a4a2d1ae4a202259fe323"
@@ -32139,6 +32399,11 @@
       "sha256": "563c1bd52cef13e6c8f16d584480b17535399ec5fa9149e4ca15c5f7d6691b03"
     },
     {
+      "path": "tests/helpers/enforcer-pursuit-v5-fixture.mjs",
+      "bytes": 4264,
+      "sha256": "ce1333fe8fd1e019565955c0daa34f0d17b166804c0d998fbb47651d22ba05da"
+    },
+    {
       "path": "tests/helpers/first-interstellar-fixture-v173.mjs",
       "bytes": 2075,
       "sha256": "9c08f60a1d501416aa8190eee800bc6c18384dc5598ba3eb1727a01809cf7f40"
@@ -32147,6 +32412,11 @@
       "path": "tests/helpers/game-client-capture-write-v1.mjs",
       "bytes": 3341,
       "sha256": "62dcda66ab9f6e696c9cf377fdf6f6d192eceff2f2c46a9644f45b667565e771"
+    },
+    {
+      "path": "tests/helpers/game-client-life-v5.mjs",
+      "bytes": 4552,
+      "sha256": "b4fd2bc3069a46133916cb1c006fcd776173fdba21fbc76f1a1fb1b0bb6c32ca"
     },
     {
       "path": "tests/helpers/historical-installation-20261208.mjs",
@@ -32324,6 +32594,11 @@
       "sha256": "8a3c5154a275df15eb06269a30e4f3e7ec20de97285cb84a5ee4ba693a2768f1"
     },
     {
+      "path": "tests/helpers/succession-v6-fixture.mjs",
+      "bytes": 3537,
+      "sha256": "bbe6d5648235442f755114fef38336046e3b546529d500b78a27f53f023f789a"
+    },
+    {
       "path": "tests/helpers/war-conquest-r2-m037.mjs",
       "bytes": 1761,
       "sha256": "cffad0b1a823980a69368ee06111a3665bff67399d48646411c5af55da847718"
@@ -32337,6 +32612,11 @@
       "path": "tests/helpers/youth-patrol-played-route.mjs",
       "bytes": 10469,
       "sha256": "e2f2523c954abd2f5f8ee4b5619b068fc33391822b547baaf74d3998312cf8b7"
+    },
+    {
+      "path": "tests/heritage-v152.test.mjs",
+      "bytes": 18911,
+      "sha256": "9b15fe12a6348e77d08b4b007230d58e89947c4c09deb61dbd916e22422dea81"
     },
     {
       "path": "tests/homeworld-activity-access-v112.test.mjs",
@@ -32654,14 +32934,19 @@
       "sha256": "0b07ef2a98f4d7ee702ac0e8e7ca5f892b0653208177da60d0807a35d6cc260e"
     },
     {
+      "path": "tests/hunt-departure-identity-v5.test.mjs",
+      "bytes": 9966,
+      "sha256": "6184433768734540e4cc117cee4547109a9807c7ab645300c606f07027de9168"
+    },
+    {
       "path": "tests/hunt-device-recovery-v276.test.mjs",
       "bytes": 7946,
       "sha256": "5990dc32ceccf46beaa816ac657b7b1e11ea4198fe9e903b22a70bbb3aa7c88c"
     },
     {
       "path": "tests/hunt-exploration-save-runtime.test.mjs",
-      "bytes": 21002,
-      "sha256": "019213063b31d27cff602c4961c9ebcc10393c216715bff6cfd1906749b9ff22"
+      "bytes": 21204,
+      "sha256": "33b065e74024896f08b690473e2d89785a99e46ff1983fc1694718cf549b8b74"
     },
     {
       "path": "tests/hunt-field-audio-context-v275.test.mjs",
@@ -32702,6 +32987,11 @@
       "path": "tests/hunt-harvest-runtime-v111.test.mjs",
       "bytes": 21074,
       "sha256": "2b9a09b2d6c6f450946eb7ef677350028bcf3f537d6b53740315eb3d71cd32b0"
+    },
+    {
+      "path": "tests/hunt-hound-runtime-v147.test.mjs",
+      "bytes": 14212,
+      "sha256": "7bcd38fa4fd0240a7418f0d916d2b31f621e4b44c689a4d5f9b161cab763f2c3"
     },
     {
       "path": "tests/hunt-input-runtime.test.mjs",
@@ -32745,8 +33035,8 @@
     },
     {
       "path": "tests/hunt-opening-v78.test.mjs",
-      "bytes": 7012,
-      "sha256": "c659245175f44f5154612bd87b98135319715affed516bf96322c2605c8b90be"
+      "bytes": 7076,
+      "sha256": "182d0a599ac53b83aee05a242a0b0b13b707ff3133a4e6d47de57e9dcd10ba19"
     },
     {
       "path": "tests/hunt-physical-signatures-integration-v1.test.mjs",
@@ -32947,6 +33237,16 @@
       "path": "tests/life-activities-v2.test.mjs",
       "bytes": 30152,
       "sha256": "45a55aa06c1b8a300625c6731e20ca235f13a5eae852bf1a8af51063367c28d6"
+    },
+    {
+      "path": "tests/life-archive-v5.test.mjs",
+      "bytes": 12935,
+      "sha256": "83d0fdbc11980ca6db50e929f9838e64d7cf53022b65cbd07cf43ff5e8cd5e97"
+    },
+    {
+      "path": "tests/life-campaign-v5.test.mjs",
+      "bytes": 12194,
+      "sha256": "9d9dbe7eca726a20e33446dbd9ecebac7747da3b5005315aaf922993e7f9b0af"
     },
     {
       "path": "tests/life-chronicle-closed-v1.test.mjs",
@@ -33180,8 +33480,8 @@
     },
     {
       "path": "tests/player-prosthetics-return-v1.test.mjs",
-      "bytes": 14512,
-      "sha256": "39110f38e3d6a53fa8cef8c7a74f4a62db6dc5aaa3ae548d8e79ae7dc61938e8"
+      "bytes": 14809,
+      "sha256": "f033d13fb6807e37c818d997b59fa0f61addcc051e6be34363bac77e73e0e96e"
     },
     {
       "path": "tests/produced-arsenal-aim.test.mjs",
@@ -33314,6 +33614,11 @@
       "sha256": "3452b221d734181a1737703369dd0f36d33dd2c6afe8a8363f6eff041bbc9aa2"
     },
     {
+      "path": "tests/runtime-sparse-git-v6.test.mjs",
+      "bytes": 5702,
+      "sha256": "088254861f4369ccccc3c07287c3d6a88c2020fd5189bca146e33db168b2093b"
+    },
+    {
       "path": "tests/save-social-reconciliation.test.mjs",
       "bytes": 30407,
       "sha256": "11a411fbd6f2aeee014a86a4de668cba490f53593da963e62321fd87716e9ec4"
@@ -33332,6 +33637,21 @@
       "path": "tests/ship-boarding-native-supports-v14.test.mjs",
       "bytes": 33486,
       "sha256": "81dd47cd4f96fa92848b32b813bfa759504bce4e2d7a0b3ece5986b1f79792e8"
+    },
+    {
+      "path": "tests/succession-claims-v6.test.mjs",
+      "bytes": 12396,
+      "sha256": "26bbcc4ead8ba23968a9b61ba77ee25517f025459061baae984c7b947ae2df0a"
+    },
+    {
+      "path": "tests/succession-slots-v6.test.mjs",
+      "bytes": 12408,
+      "sha256": "c2dee9d2b6cec4dcef3178507d217eb6959d011754d1d8fc0ef7493a8e2dc36c"
+    },
+    {
+      "path": "tests/succession-v6.test.mjs",
+      "bytes": 10532,
+      "sha256": "3e5becc1fb1c8d1e8de81674fe90063af65134bd9ce2fb4e77b02134568920f2"
     },
     {
       "path": "tests/tailwind-source-boundary-v94.test.mjs",

@@ -7,6 +7,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import ts from 'typescript';
 import {snapshotRuntimeV112, fingerprintV112, assertSnapshotBytesV112, V112_JOURNEYS} from './snapshot-runtime-v112.mjs';
 import {local, proofShape} from './lib/excel-followup-evidence.mjs';
+import {sparseGitRuntimeEntryV6, readRuntimeInputV6, runtimeInputIsFileV6, withSparseGitRuntimeV6} from './lib/runtime-sparse-git-v6.mjs';
 
 export const V113_RECIPES = Object.freeze({
   Homeworld: 'scripts/qa-homeworld-public-spaces-v113.mjs',
@@ -20,6 +21,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 async function regular(root, file) {
   assert.ok(local(file), 'Unsafe runtime input: ' + file);
+  if (await sparseGitRuntimeEntryV6(root, file)) return fingerprintV112(root, file);
   const stat = await fs.lstat(path.join(root, file));
   assert.ok(stat.isFile() && !stat.isSymbolicLink(), 'Runtime inputs must be regular files: ' + file);
   assert.equal(await fs.realpath(path.join(root, file)), path.resolve(await fs.realpath(root), file),
@@ -37,7 +39,7 @@ export async function collectRecipeInputsV113(root, entrypoints) {
     await regular(root, file);
     // The base snapshot already enumerates every current application file.
     if (file.startsWith('app/') || !/\.[cm]?[jt]sx?$/.test(file)) return;
-    const source = ts.createSourceFile(file, await fs.readFile(path.join(root, file), 'utf8'), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, await readRuntimeInputV6(root, file, 'utf8'), ts.ScriptTarget.Latest, true);
     const specifiers = [];
     function inspect(node) {
       const specifier = ts.isImportDeclaration(node) || ts.isExportDeclaration(node) ? node.moduleSpecifier
@@ -53,7 +55,7 @@ export async function collectRecipeInputsV113(root, entrypoints) {
       let resolved;
       for (const suffix of ['', '.mjs', '.js', '.ts', '.tsx', '.json']) {
         try {
-          if ((await fs.lstat(path.join(root, candidate + suffix))).isFile()) { resolved = candidate + suffix; break; }
+          if (await runtimeInputIsFileV6(root, candidate + suffix)) { resolved = candidate + suffix; break; }
         } catch (error) {
           if (!['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;
         }
@@ -68,8 +70,8 @@ export async function collectRecipeInputsV113(root, entrypoints) {
 
 export async function snapshotRuntimeV113({root = V113_ROOT} = {}) {
   const previous = await snapshotRuntimeV112({root});
-  const declaration = JSON.parse(await fs.readFile(path.join(root, V113_SOURCE_DECLARATION), 'utf8'));
-  const native = JSON.parse(await fs.readFile(path.join(root, V113_PUBLIC_DECLARATION), 'utf8'));
+  const declaration = JSON.parse(await readRuntimeInputV6(root, V113_SOURCE_DECLARATION, 'utf8'));
+  const native = JSON.parse(await readRuntimeInputV6(root, V113_PUBLIC_DECLARATION, 'utf8'));
   for (const value of [declaration, native]) {
     assert.equal(value.schemaVersion, 1);
     assert.equal(value.release, 'V113');
@@ -125,8 +127,11 @@ export async function snapshotRuntimeV113({root = V113_ROOT} = {}) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [mode, file, ...extra] = process.argv.slice(2);
-  assert.ok(['--write', '--check'].includes(mode) && file && !extra.length);
-  const bytes = Buffer.from(JSON.stringify(await snapshotRuntimeV113(), null, 2) + '\n');
+  assert.ok(['--write', '--check'].includes(mode) && file &&
+    (!extra.length || extra.length === 2 && extra[0] === '--git-fallback' && /^[a-f0-9]{40}$/.test(extra[1])));
+  const result = extra.length ? await withSparseGitRuntimeV6({root: V113_ROOT, sourceCommit: extra[1]}, () => snapshotRuntimeV113()) : null;
+  const bytes = Buffer.from(JSON.stringify(result ? result.value : await snapshotRuntimeV113(), null, 2) + '\n');
+  if (result) await fs.writeFile(file + '.git-read.json', JSON.stringify(result.gitRead, null, 2) + '\n');
   if (mode === '--check') assertSnapshotBytesV112(await fs.readFile(file), bytes, 'Runtime changed since V113 freeze');
   else await fs.writeFile(file, bytes);
   console.log(JSON.stringify({status: mode === '--check' ? 'PASS' : 'SNAPSHOT_WRITTEN', path: file, bytes: bytes.length, sha256: sha(bytes)}));

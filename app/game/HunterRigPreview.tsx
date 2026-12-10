@@ -366,6 +366,10 @@ function registeredLayerBase(
     <img alt="" data-rig-slot={slot} draggable={false} src={path} onError={onError} onLoad={onLoad} style={{
       position: "absolute", left: `${placement.x / 256 * 100}%`, top: `${placement.y / 384 * 100}%`,
       width: `${placement.width / 256 * 100}%`, height: `${placement.height / 384 * 100}%`,
+      // Registered full-canvas sprites may exceed the rig rectangle. Tailwind's
+      // responsive img cap otherwise shrinks only their width and displaces
+      // the painted mask from its socket while its laser keeps the true fit.
+      maxWidth: "none",
       objectFit: "fill", pointerEvents: "none", userSelect: "none", opacity, filter,
     }} />
   </span>;
