@@ -25,6 +25,10 @@ const bundle = await build({
     export { WEAPONS, WEAPON_BY_ID, HUNT_HONOR_CODE } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/biomaskPresentationV1.ts";
+    export { biomaskWornV1 } from "./app/game/systems/biomaskLifecycleV1.ts";
+    export { biomaskInspectionAllowsUserSlotV1 } from "./app/game/hunterBiomaskInspectionV1.ts";
+    export * from "./app/game/hunterVisuals.ts";
     export * from "./app/game/hunterOfficialEquipmentV258.ts";
     export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
     export * from "./app/game/hunterEquipmentReadinessV258.ts";
@@ -105,7 +109,7 @@ const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterF
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
   "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258",
   "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
-  "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
+  "hunterBiomaskWornV1", "hunterBiomaskAttachmentV1", "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
