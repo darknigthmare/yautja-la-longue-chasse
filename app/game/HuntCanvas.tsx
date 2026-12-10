@@ -5476,7 +5476,9 @@ function resultFor(
     ...(physicalRetreat ? { physicalExtractionV1: true } : {}),
     ...(contact ? { preyContinuityV1: contact } : {}),
     score,
-    elapsedSeconds: Math.round(state.elapsed),
+    // Regional returns must not round behind the precise checkpoint accepted
+    // by the same scene, especially when abandoning directly from its pause.
+    elapsedSeconds: state.planetarySceneV1 ? state.elapsed : Math.round(state.elapsed),
     completedObjectiveIds: [...state.completedObjectives],
     honorEvents: [...state.honorEvents],
     trophyQuality: outcome === "success" ? state.trophyQuality : null,

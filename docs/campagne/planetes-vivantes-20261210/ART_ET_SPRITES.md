@@ -4,6 +4,16 @@
 
 ## Raccord réel
 
+### Extension régionale V2
+
+Le rendu natif ajoute douze familles de fond couvert : racines en voûte, abri d’érosion, galerie karstique, chambre glaciaire, tube basaltique froid, poche sous les racines, alvéole de grès, grotte marine, chambre à filaments, citerne maçonnée, faille de schiste et galerie de maintenance. Les formes sont tracées par `huntCustomBackdropV1.ts`, avec une graine de région et un volume de couverture commun au terrain. Le porche conserve le fond extérieur avant le début du plafond ; le fond de la galerie est couvert jusqu’à la limite du monde.
+
+La preuve Canvas dans `art-verification/v2/cavern/` contrôle douze silhouettes distinctes, y compris sous une palette commune en gris, et les contacts des quatre accessoires avec le support natif. La planche représente douze familles procédurales, sans annoncer douze nouveaux PNG peints ni quarante grottes dessinées séparément. Les captures du parcours régional réel sont consignées séparément dans `art-verification/v2/expedition-ui/`.
+
+Les quatre accessoires existants restent utilisés dans les 240 définitions régionales. Un camp établi ajoute une caisse installée à la composition de l’abri ; il s’agit d’un état du même matériel. Les portraits orbitaux, l’atlas d’accessoires et leurs pixels ne changent pas dans ce lot. La fidélité des créations originales n’est pas présentée comme une reproduction canonique de la franchise, et aucune validation artistique humaine n’est attribuée par les tests.
+
+### Carte orbitale conservée
+
 `GalaxyMapPanel.tsx` utilise `PlanetaryBodySpriteV1.tsx` dans les marqueurs de carte, le grand dossier et la navigation des voisins. `planetaryBodyArtV1` résout exclusivement les 26 identités déclarées ; `planetaryBodyVisualKindV1` distingue `atlas-original`, `historical-portrait` et `schematic`. Les huit mondes de chasse conservent leurs chemins V10. Les anciens auxiliaires gardent également leurs illustrations.
 
 Un corps récent sans portrait reçoit un symbole orbital explicite (station, lune, ceinture, géante ou anomalie), jamais l’illustration d’une autre identité. Si un atlas ne charge pas, le même symbole reste disponible. Les repères, clics et règles d’accès sont indépendants du dessin.

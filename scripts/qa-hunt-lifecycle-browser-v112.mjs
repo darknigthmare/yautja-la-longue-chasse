@@ -187,6 +187,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const names=['reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276','reserveIntakeStateChangedV1','trackReserveCaptureWriteV1','persistSocialProgress','performConservationActionV112','completeMission'];
    const declarations=names.map(name=>'const '+name+'='+extractCallback(callbackAst,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
+    'import {attachGameClientPlanetaryWriteV1} from "../../tests/helpers/game-client-planetary-write-v1.mjs";\n'+
     'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite} from "./save";\n'+
     'import {retainUnchangedSaveReferencesV276} from "./systems/mimicrySaveReferencesV276";\n'+
     'import {huntCargoWasExtractedV1} from "./systems/huntRetreatV1";\n'+
@@ -210,6 +211,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'export function makeGameClientCallbacksV112(h){\n'+
     'const {saveRef,sessionAliveRef,activeHuntSessionRef,setSave,setScreen,setToast,setSaveFailure,setLastResult,setLastMedicalReturnRunIdV1,clearHuntSession}=h;\n'+
     'const {reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1}=h;\n'+
+    'const {planetaryWriteStateRefV1,planetaryWriterOwnsRefV1,planetaryClockRefV1,readPlanetaryClockV1}=attachGameClientPlanetaryWriteV1(h);\n'+
     'const entry={ownerCreatedAt:saveRef.current.createdAt},mimicryWriteAttemptRefV276={current:null};\n'+
     'const screen="trophies",settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false;\n'+
     'const pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null},pendingTerminalWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},missionSettlementRef={current:false};\n'+

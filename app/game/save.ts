@@ -1,6 +1,6 @@
 import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
 import { createPlanetaryClockV1, readPlanetaryClockV1 } from './systems/planetaryClockV1';
-import { normalizePlanetaryExpeditionsV1 } from './systems/planetaryExpeditionV1';
+import { normalizePlanetaryExpeditionJournalV2 } from './systems/planetaryJournalV2';
 import { keepsPlanetaryProgressV1 } from './systems/planetaryPersistenceV1';
 import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
 import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
@@ -1403,7 +1403,7 @@ export function normalizeSave(value: unknown): SaveGame {
   const planetaryClockV1 = source.planetaryClockV1 === undefined ? createPlanetaryClockV1(planetaryOwnerV1)
     : readPlanetaryClockV1(source.planetaryClockV1, planetaryOwnerV1);
   const planetaryExpeditionsV1 = source.planetaryExpeditionsV1 === undefined ? undefined
-    : normalizePlanetaryExpeditionsV1(source.planetaryExpeditionsV1, planetaryOwnerV1);
+    : normalizePlanetaryExpeditionJournalV2(source.planetaryExpeditionsV1, planetaryOwnerV1);
   if (!planetaryClockV1 || planetaryExpeditionsV1 === null) throw new Error("Invalid planetary campaign state");
   return {
     version: SAVE_VERSION,
@@ -1899,22 +1899,33 @@ export function reconcileSaveWrite(
   return refused("save-conflict");
 }
 
-function inspectSavePayload(value: unknown): SaveImportParseResult {
-  const result = inspectSavePayloadContent(value);
-  return !result.save && (reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value)) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
-}
-
-function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
-  if (!isRecord(value)) return { save: null, failure: "invalid-save" };
+function inspectPlanetarySaveFieldsV1(value: unknown): SaveImportParseResult | null {
+  if (!isRecord(value)) return null;
   for (const key of ['planetaryClockV1', 'planetaryExpeditionsV1'] as const) {
     const raw = value[key];
     if (raw === undefined) continue;
-    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > 1)
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > (key === 'planetaryClockV1' ? 1 : 2))
       return { save: null, failure: 'future-version', protectedPlanetaryV1: true };
     if (typeof value.createdAt !== 'string' || validIsoDate(value.createdAt, '') !== value.createdAt ||
       !(key === 'planetaryClockV1' ? readPlanetaryClockV1(raw, value.createdAt)
-        : normalizePlanetaryExpeditionsV1(raw, value.createdAt))) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
+        : normalizePlanetaryExpeditionJournalV2(raw, value.createdAt))) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
   }
+  return null;
+}
+
+function inspectSavePayload(value: unknown): SaveImportParseResult {
+  const planetaryFailure = inspectPlanetarySaveFieldsV1(value);
+  // Keep the established future-format diagnosis ahead of a missing owner.
+  // A malformed planetary extension stays protected even if another field
+  // supplies the earlier failure; an older backup must not erase that state.
+  let result = planetaryFailure?.failure === 'future-version'
+    ? planetaryFailure : inspectSavePayloadContent(value, planetaryFailure);
+  if (!result.save && planetaryFailure) result = { ...result, protectedPlanetaryV1: true };
+  return !result.save && (reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value)) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
+}
+
+function inspectSavePayloadContent(value: unknown, planetaryFailure: SaveImportParseResult | null): SaveImportParseResult {
+  if (!isRecord(value)) return { save: null, failure: "invalid-save" };
   if (value.version !== undefined &&
       (!Number.isInteger(value.version) || Number(value.version) < 0)) {
     return { save: null, failure: "invalid-save",
@@ -2452,6 +2463,7 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (isRecord(selectedChildhood) && Number(selectedChildhood.version) > CHILDHOOD_LEDGER_VERSION_V175) return { save: null, failure: "future-version" };
   const selectedAdjutant = isRecord(value.homeworld) ? value.homeworld.adjutantM029 : undefined;
   if (isRecord(selectedAdjutant) && Number(selectedAdjutant.version) > 1) return { save: null, failure: "future-version" };
+  if (planetaryFailure) return planetaryFailure;
   const save = normalizeSave(value);
   if (!tribunalEvidenceMatchesCampaignV147(save)) {
     return { save: null, failure: "invalid-save" };

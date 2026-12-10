@@ -11,6 +11,8 @@ Le registre courant contient **92 corps dans 18 systèmes et 7 secteurs**. Il di
 | [Bible planétaire](BIBLE_PLANETES_VIVANTES.md) | Conception complète, temps, terrain, écologie, civilisation, retours et ambitions de développement |
 | [Catalogue et identités](CATALOGUE_ET_IDENTITES.md) | Les 92 corps, leurs parents, systèmes, secteurs, rôles, terrains et visuels |
 | [Catalogue JSON](catalogue-planetaire-v1.json) | Export reproductible des données réellement consommées |
+| [Régions et camps V2](REGIONS_ET_CAMPS_V2.md) | Les trois régions par monde, leurs accès et la logistique du camp |
+| [Catalogue régional JSON](catalogue-regions-v2.json) | Les 120 régions et les géométries de leurs 240 voies |
 | [Suivi d’implémentation](SUIVI_IMPLEMENTATION.md) | Ce qui est raccordé, ce qui a été exécuté et les limites restantes |
 | [Recettes et preuves](RECETTES.md) | Commandes de tests et parcours de vérification |
 | [Images et sprites](ART_ET_SPRITES.md) | Atlas, cadres, pivots, sources, fallback et revue à l’échelle réelle |
@@ -20,10 +22,11 @@ Le registre courant contient **92 corps dans 18 systèmes et 7 secteurs**. Il di
 
 1. Utiliser un vaisseau réellement obtenu au chantier et disponible en vol. La sélection d’une coque dans la flotte ne constitue pas un reçu d’acquisition.
 2. Rejoindre le système par les routes existantes. Neuf liaisons supplémentaires relient les six systèmes ajoutés ; les quinze routes historiques conservent leurs coûts et distances minimales.
-3. Dans la carte du système, approcher le corps à sa position présente et effectuer son balayage. Le dossier de surface donne la région, les conditions locales, les relevés déjà rapportés et les deux voies.
-4. Choisir la voie basse ou haute. Le départ est enregistré avant l’ouverture de la scène. Les quarante profils utilisent douze familles de terrain et quatre accessoires de reconnaissance.
-5. Se rendre à l’insertion, préparer l’abri, scanner l’indice de la voie, scanner le repère, revenir à la balise puis embarquer. La voie haute demande une véritable grimpe et un passage sur les appuis.
+3. Dans la carte du système, approcher le corps à sa position présente et effectuer son balayage. Le dossier donne les trois régions, leurs conditions d’accès, les relevés, camps et kits disponibles.
+4. Choisir une région ouverte, sa voie basse ou haute, une arrivée et éventuellement un kit pour installer le camp. Le départ est enregistré avant l’ouverture de la scène. Les quarante mondes utilisent douze familles de terrain et quatre accessoires de reconnaissance.
+5. Se rendre à l’insertion, reconnaître ou installer l’abri, scanner l’indice et le repère, récupérer la cache encore présente, revenir à la balise puis embarquer. La voie haute demande une véritable grimpe. Les intérieurs exigent l’entrée et le retour par le même porche, avant la navette extérieure.
 6. La pause permet de suspendre et reprendre la même sortie, avec position, état physique et observations. Le rapport reste présent jusqu’à confirmation de son enregistrement.
+7. Un retour réussi ouvre la région suivante et crédite une seule fois la cache de cette région. Un camp établi permet une arrivée plus proche lors des revisites ; les deux voies partagent ses réserves et ses installations.
 
 Ces reconnaissances remplissent leur propre carnet. Leurs missions adaptatrices ne versent pas les récompenses des huit chasses historiques. Les relais annexes ajoutés à la carte n’obtiennent pas automatiquement un intérieur ni une boutique ; les six ports opérationnels historiques restent identifiés par leurs protocoles existants.
 
@@ -35,6 +38,8 @@ Carte, anneaux, pilote automatique, radar, balayage, reconnaissance de station, 
 
 ## Portée de cette livraison
 
-Le code raccorde le catalogue, les orbites, les routes et les reconnaissances au jeu existant. Les essais natifs et les essais de composants sont détaillés dans le suivi. L’assemblage JavaScript ciblé du client a passé ; le typage global et la construction de production restent des contrôles distincts et ne sont pas déclarés validés dans ce lot tant qu’une exécution complète ne les confirme pas.
+Le code raccorde le catalogue, les orbites, les routes et les reconnaissances au jeu existant. La suite V2 porte le terrain à **120 régions paramétrées et 240 voies**, dont **40 intérieurs**. Les 245 tests natifs V2 passent, y compris les 240 extractions physiques. Les essais de sauvegarde, de composants et de régression restent détaillés dans le suivi.
 
-Les villes, populations, réserves, quêtes longues, grottes, montures, économies locales et conséquences de guerre décrites dans la bible forment la suite de production. Une reconnaissance de terrain ne vaut pas une campagne complète sur chaque monde.
+Le premier commit publié, `b07e940`, a depuis passé le typage complet et le build Vinext dans GitHub Actions (job V136 `149290546697`). Cette preuve porte sur ce commit ; la suite V2 requiert ses propres contrôles CI. Un assemblage JavaScript ciblé du client avait passé avant les derniers correctifs ; les deux essais finaux ont été interrompus par l’arrêt du service esbuild. Ils ne sont pas déclarés réussis.
+
+Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps de ce lot ont une utilité d’insertion et de reconnaissance ; le dépôt d’objets, les soins et le commerce local ne sont pas encore raccordés à ces régions.

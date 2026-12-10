@@ -131,7 +131,8 @@ const reconstruction = [
 ];
 const report = { schemaVersion: 1, date: '2026-12-10', generator: 'export-catalogue-v1.mjs', sourceSha256,
   counts, reconstruction, nativeEvidence,
-  scope: { orbitalOnlyMeaning: 'Aucun parcours de reconnaissance de surface ; les services historiques de station restent distincts.',
+  scope: { reconnaissanceVersion: 'Les définitions et preuves de parcours de cet export restent V1. Les trois régions courantes figurent dans catalogue-regions-v2.json.',
+    orbitalOnlyMeaning: 'Aucun parcours de reconnaissance de surface ; les services historiques de station restent distincts.',
     observations: 'Les profils décrivent des relevés locaux ; ils ne créent pas de proie, de trophée ou de contrat historique.',
     nativeTraversalEvidence: nativeSummary, nativeSourceStatement,
     artEvidence: 'Les cellules dédiées sont raccordées ; les symboles schématiques ne sont pas comptés comme portraits uniques. Calibration artistique 1:1 non attestée.' },
@@ -142,6 +143,7 @@ const visualLabel = row => row.visual.kind === 'atlas-original'
   ? `${row.visual.atlasId} · cellule ${row.visual.sourceRect.x},${row.visual.sourceRect.y},${row.visual.sourceRect.width},${row.visual.sourceRect.height}`
   : row.visual.kind === 'historical-portrait' ? row.visual.src : `Symbole ${row.type} · aucun portrait dédié`;
 let markdown = `# Catalogue et identités — Planètes vivantes V1\n\n` +
+  `Cet export conserve le registre orbital et les définitions de reconnaissance V1. La progression régionale courante est détaillée dans [Régions et camps V2](REGIONS_ET_CAMPS_V2.md). Les preuves natives V1 restent rattachées à leurs empreintes enregistrées.\n\n` +
   `Export du 10 décembre 2026 depuis le registre réellement assemblé et ses sources de destinations, d’orbites et de visuels. Les nombres ci-dessous sont calculés par le générateur ; la validation d’intégrité du catalogue ne signale aucune erreur.\n\n` +
   `## Périmètre calculé\n\n` +
   `| Mesure | Nombre |\n|---|---:|\n` +

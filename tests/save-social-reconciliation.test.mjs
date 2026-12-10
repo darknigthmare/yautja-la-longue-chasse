@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
@@ -25,7 +26,7 @@ const bundled = await build({
     resolveDir: fileURLToPath(new URL("../", import.meta.url)), loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
 });
-const api = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString("base64")}`);
+const api = { ...(await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString("base64")}`)), attachGameClientPlanetaryWriteV1 };
 const { defaultSave, writeSaveWithStatus, replaceSaveWithStatus, reconcileSaveWrite, loadSaveWithStatus } = api;
 // Reuse the played campaign helper with the same bundled writer instance, so
 // its private observation and reconciliation receipts stay authoritative.
@@ -213,6 +214,7 @@ const harnessSource = `
 ${captureChangeFunction.getText(clientTree)}
 export function mount(initial, api, storage, key) {
   const saveRef = { current: initial };
+  const { planetaryWriteStateRefV1, planetaryWriterOwnsRefV1, planetaryClockRefV1, readPlanetaryClockV1 } = api.attachGameClientPlanetaryWriteV1({ saveRef });
   const entry = { ownerCreatedAt: initial.createdAt };
   const { confirmedMainlineYearV1, retainUnchangedSaveReferencesV276 } = api;
   const sessionAliveRef = { current: true };

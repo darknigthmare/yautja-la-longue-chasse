@@ -1,5 +1,7 @@
 # Catalogue et identités — Planètes vivantes V1
 
+Cet export conserve le registre orbital et les définitions de reconnaissance V1. La progression régionale courante est détaillée dans [Régions et camps V2](REGIONS_ET_CAMPS_V2.md). Les preuves natives V1 restent rattachées à leurs empreintes enregistrées.
+
 Export du 10 décembre 2026 depuis le registre réellement assemblé et ses sources de destinations, d’orbites et de visuels. Les nombres ci-dessous sont calculés par le générateur ; la validation d’intégrité du catalogue ne signale aucune erreur.
 
 ## Périmètre calculé
@@ -39,7 +41,7 @@ Les **40 destinations de reconnaissance** proposent chacune une approche basse e
 
 Les tests de domaine construisent et valident les 80 approches. Le rapport natif enregistre 80/80 voies complètes, 40/40 mondes parcourus sur leurs deux voies et 12/12 familles de terrain. Ces parcours comprennent les déplacements, les relevés, la persistance/reprise et l’extraction physique. Le rapport est marqué réussi et signale 0 échec(s). Ces chiffres sont recalculés depuis les résultats détaillés de [native-scene-validation-v1.json](native-scene-validation-v1.json), puis confrontés aux identités du catalogue.
 
-Les empreintes du moteur et du test enregistrées dans le rapport concordent avec les fichiers courants. Les empreintes enregistrées et courantes figurent dans le JSON du catalogue.
+Au moins une empreinte de moteur ou de test diffère du fichier courant. La couverture ci-dessus reste la preuve du code enregistré dans le rapport ; elle ne recertifie pas les modifications ultérieures. Les empreintes enregistrées et courantes figurent dans le JSON du catalogue.
 
 - Conditions de départ fixes ; les cycles météorologiques ne sont pas explorés exhaustivement.
 - Ce rapport natif ne teste pas le stockage du navigateur ni l’interface GameClient.

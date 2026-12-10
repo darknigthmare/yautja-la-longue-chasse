@@ -12,9 +12,11 @@ export interface PlanetarySceneIdentityV1 {
   runId: string;
   bodyId: string;
   routeId: 'low' | 'high';
+  /** Required by px2 regional runs; legacy px runs keep their original marker. */
+  regionId?: string;
 }
 export interface PlanetarySceneMarkerV1 extends PlanetarySceneIdentityV1 {
-  version: 1;
+  version: 1 | 2;
   authoredRuntime: HuntAuthoredRuntimeV1;
 }
 
@@ -25,10 +27,17 @@ const stringsIn = (value: unknown, allowed: readonly string[]): value is string[
   new Set(value).size === value.length && value.every(item => typeof item === 'string' && allowed.includes(item));
 
 function identityValid(identity: PlanetarySceneIdentityV1): boolean {
-  return record(identity) && typeof identity.runId === 'string' && identity.runId.length <= 128 &&
+  if (!record(identity) || typeof identity.runId !== 'string' || identity.runId.length > 128 ||
+    typeof identity.bodyId !== 'string' || !/^planet-[a-z0-9-]+$/.test(identity.bodyId) ||
+    identity.routeId !== 'low' && identity.routeId !== 'high') return false;
+  if (identity.runId.startsWith('px2-')) {
+    const index = typeof identity.regionId === 'string' && identity.regionId.startsWith(identity.bodyId + '-region-')
+      ? identity.regionId.slice((identity.bodyId + '-region-').length) : '';
+    return /^[123]$/.test(index) && /^px2-[a-z0-9]+-[1-9][0-9]*-[a-z0-9-]+-r[123]-(?:low|high)$/.test(identity.runId) &&
+      identity.runId.endsWith(`-${identity.bodyId}-r${index}-${identity.routeId}`);
+  }
+  return (identity.regionId === undefined || identity.regionId === `${identity.bodyId}-region-1`) &&
     /^px-[a-z0-9]+-[1-9][0-9]*-[a-z0-9-]+-(?:low|high)$/.test(identity.runId) &&
-    typeof identity.bodyId === 'string' && /^planet-[a-z0-9-]+$/.test(identity.bodyId) &&
-    (identity.routeId === 'low' || identity.routeId === 'high') &&
     identity.runId.endsWith(`-${identity.bodyId}-${identity.routeId}`);
 }
 
@@ -60,15 +69,19 @@ function readAuthoredRuntime(raw: unknown, completed: readonly string[], scene: 
  * received through its live result callback instead of being resumed. */
 export function planetarySceneCheckpointEnvelopeValidV1(snapshot: unknown, identity: PlanetarySceneIdentityV1,
   level: HuntCustomLevelV1 | null | undefined): snapshot is JsonObject {
-  if (!identityValid(identity) || !level?.authoredScene || level.id !== `exp-${identity.bodyId}-${identity.routeId}` ||
+  if (!identityValid(identity)) return false;
+  const regional = identity.runId.startsWith('px2-');
+  const expectedLevelId = regional ? `exp2-${identity.regionId}-${identity.routeId}` : `exp-${identity.bodyId}-${identity.routeId}`;
+  if (!level?.authoredScene || level.id !== expectedLevelId ||
     !isBoundedJsonValue(snapshot) || !record(snapshot) || snapshot.version !== 1 ||
     !Number.isSafeInteger(snapshot.nextCheckpointIndex) || snapshot.nextCheckpointIndex !== 0 ||
     typeof snapshot.checksum !== 'string' || !record(snapshot.checkpoint) ||
     activeHuntSnapshotChecksum(JSON.stringify(snapshot.checkpoint)) !== snapshot.checksum) return false;
   const point = snapshot.checkpoint, marker = point.planetarySceneV1, scene = level.authoredScene;
   const binding = huntCustomLevelBindingV1(level)!;
-  if (!record(marker) || !onlyKeys(marker, ['version', 'runId', 'bodyId', 'routeId', 'authoredRuntime']) || marker.version !== 1 ||
+  if (!record(marker) || !onlyKeys(marker, ['version', 'runId', 'bodyId', 'routeId', 'authoredRuntime', ...(regional ? ['regionId'] : [])]) || marker.version !== (regional ? 2 : 1) ||
     marker.runId !== identity.runId || marker.bodyId !== identity.bodyId || marker.routeId !== identity.routeId ||
+    regional && marker.regionId !== identity.regionId ||
     !record(point.customLevelV1) || !onlyKeys(point.customLevelV1, ['id', 'fingerprint']) ||
     point.customLevelV1.id !== binding.id || point.customLevelV1.fingerprint !== binding.fingerprint ||
     !finite(point.elapsed, 0, 86_400) || !['target', 'extraction'].includes(String(point.phase)) ||
@@ -92,14 +105,17 @@ export function planetarySceneCheckpointEnvelopeValidV1(snapshot: unknown, ident
  * Integrity is a corruption check, never an authentication signature. */
 export function stampPlanetarySceneCheckpointV1(snapshot: JsonObject, identity: PlanetarySceneIdentityV1,
   level: HuntCustomLevelV1, authoredRuntime: HuntAuthoredRuntimeV1): JsonObject | null {
-  if (!isBoundedJsonValue(snapshot) || !record(snapshot.checkpoint) ||
+  if (!identityValid(identity) || !isBoundedJsonValue(snapshot) || !record(snapshot.checkpoint) ||
     activeHuntSnapshotChecksum(JSON.stringify(snapshot.checkpoint)) !== snapshot.checksum || !isBoundedJsonValue(authoredRuntime)) return null;
   const next = structuredClone(snapshot);
   const point = next.checkpoint as JsonObject;
   const previous = point.planetarySceneV1;
   if (previous !== undefined && (!record(previous) || previous.runId !== identity.runId ||
-    previous.bodyId !== identity.bodyId || previous.routeId !== identity.routeId)) return null;
-  point.planetarySceneV1 = { version: 1, runId: identity.runId, bodyId: identity.bodyId, routeId: identity.routeId,
+    previous.bodyId !== identity.bodyId || previous.routeId !== identity.routeId ||
+    identity.runId.startsWith('px2-') && previous.regionId !== identity.regionId)) return null;
+  const regional = identity.runId.startsWith('px2-');
+  point.planetarySceneV1 = { version: regional ? 2 : 1, runId: identity.runId, bodyId: identity.bodyId, routeId: identity.routeId,
+    ...(regional ? { regionId: identity.regionId! } : {}),
     authoredRuntime: structuredClone(authoredRuntime) as unknown as JsonObject };
   next.checksum = activeHuntSnapshotChecksum(JSON.stringify(point));
   return planetarySceneCheckpointEnvelopeValidV1(next, identity, level) ? next : null;

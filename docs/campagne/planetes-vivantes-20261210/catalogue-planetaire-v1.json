@@ -156,8 +156,8 @@
       "huntCanvas": {
         "path": "app/game/HuntCanvas.tsx",
         "recordedSha256": "e61fe189072dcedf7b3edd6cdebb04835050c58a42582ba681f0b5cfeb3f95bb",
-        "currentSha256": "e61fe189072dcedf7b3edd6cdebb04835050c58a42582ba681f0b5cfeb3f95bb",
-        "matches": true
+        "currentSha256": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1",
+        "matches": false
       },
       "test": {
         "path": "tests/planetary-native-scene-v1.test.mjs",
@@ -166,13 +166,14 @@
         "matches": true
       }
     },
-    "matchesCurrentSources": true
+    "matchesCurrentSources": false
   },
   "scope": {
+    "reconnaissanceVersion": "Les définitions et preuves de parcours de cet export restent V1. Les trois régions courantes figurent dans catalogue-regions-v2.json.",
     "orbitalOnlyMeaning": "Aucun parcours de reconnaissance de surface ; les services historiques de station restent distincts.",
     "observations": "Les profils décrivent des relevés locaux ; ils ne créent pas de proie, de trophée ou de contrat historique.",
     "nativeTraversalEvidence": "Le rapport natif enregistre 80/80 voies complètes, 40/40 mondes parcourus sur leurs deux voies et 12/12 familles de terrain. Ces parcours comprennent les déplacements, les relevés, la persistance/reprise et l’extraction physique. Le rapport est marqué réussi et signale 0 échec(s).",
-    "nativeSourceStatement": "Les empreintes du moteur et du test enregistrées dans le rapport concordent avec les fichiers courants.",
+    "nativeSourceStatement": "Au moins une empreinte de moteur ou de test diffère du fichier courant. La couverture ci-dessus reste la preuve du code enregistré dans le rapport ; elle ne recertifie pas les modifications ultérieures.",
     "artEvidence": "Les cellules dédiées sont raccordées ; les symboles schématiques ne sont pas comptés comme portraits uniques. Calibration artistique 1:1 non attestée."
   },
   "rows": [

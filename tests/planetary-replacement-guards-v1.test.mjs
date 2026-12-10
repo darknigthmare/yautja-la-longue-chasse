@@ -100,6 +100,7 @@ test('an integral import rechecks pending planetary writes after acquiring its a
 test('clock confirmation only acknowledges the requested active time after an older write is reconciled', () => {
   const environment = {
     archiveTransferBusy: false, archiveRecoveryIssue: null, campaignSaveBusy: false,
+    sessionAliveRef: { current: true },
     planetaryWriteStateRefV1: { current: { pending: null } },
     planetaryClockRefV1: { current: { elapsedGameMs: 12_000 } },
     saveRef: { current: { planetaryClockV1: { elapsedGameMs: 10_000 } } },

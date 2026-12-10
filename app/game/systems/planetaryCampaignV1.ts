@@ -4,7 +4,7 @@ import { GALAXY_SYSTEM_REGISTRY } from '../galaxyRegistry';
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from '../galaxyFlight';
 import { normalizeSpaceRoutesV159, spacePersonalShipV159 } from './spaceRoutesV159';
 import { planetaryDestinationV1 } from './planetaryDestinationsV1';
-import { normalizePlanetaryExpeditionsV1 } from './planetaryExpeditionV1';
+import { normalizePlanetaryExpeditionJournalV2 } from './planetaryJournalV2';
 import { planetaryPositionForBodyV1, projectPlanetarySystemV1, planetarySurfaceConditionsV1, validPlanetaryGameTimeV1 } from './planetaryOrbitV1';
 
 export interface PlanetaryExpeditionApproachV1 {
@@ -24,7 +24,7 @@ export function planetaryExpeditionAccessV1(save: SaveGame, bodyId: string,
   const system = GALAXY_SYSTEM_REGISTRY.find(system => system.bodies.some(body => body.id === bodyId));
   if (!system || !destination?.surface || destination.access !== 'survey-expedition')
     return refuse('Ce corps ne possède pas de site de reconnaissance ouvert.');
-  const journal = normalizePlanetaryExpeditionsV1(save.planetaryExpeditionsV1, save.createdAt);
+  const journal = normalizePlanetaryExpeditionJournalV2(save.planetaryExpeditionsV1, save.createdAt);
   if (!journal) return refuse('Le journal de reconnaissance doit être récupéré avant un nouveau départ.');
   if (journal.active) return refuse('Une reconnaissance est déjà engagée. Reprends-la ou rapporte son résultat.');
   const ship = spacePersonalShipV159(save);

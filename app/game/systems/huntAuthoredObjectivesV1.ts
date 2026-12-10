@@ -83,6 +83,8 @@ export interface HuntAuthoredSceneV1 {
   extractionObjectiveId: string;
   /** Memories close at a grounded exit, without a present-day dropship. */
   extractionMode?: 'ship' | 'memory';
+  /** A declared round trip may return to an extraction west of its insertion. */
+  allowReturnExtraction?: true;
   escortStartsAfter?: string;
 }
 export interface HuntCustomRestrictionsV1 {
@@ -250,6 +252,8 @@ export function validateHuntAuthoredSceneV1(value: unknown, world: WorldBlueprin
   const objectives = value.objectives;
   if (value.extractionMode !== undefined && !['ship', 'memory'].includes(value.extractionMode as string))
     errors.push('authored extractionMode must be ship or memory');
+  if (value.allowReturnExtraction !== undefined && value.allowReturnExtraction !== true)
+    errors.push('authored allowReturnExtraction must be true when declared');
   const support = (x: number, y: number) => y === world.floorY && !(world.pits ?? []).some(p => x > p.x && x < p.x + p.width) ||
     world.platforms.some(p => Math.abs(p.y - y) < 2 && x >= p.x + 30 && x <= p.x + p.width - 30);
   for (const raw of value.actors) {

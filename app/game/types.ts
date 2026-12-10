@@ -871,7 +871,7 @@ export interface SaveGame {
   /** Active-play astronomy. Legacy campaigns begin at zero without offline catch-up. */
   planetaryClockV1?: import("./systems/planetaryClockV1").PlanetaryClockV1;
   /** Reconnaissance owns its own scene receipts, never campaign hunt rewards. */
-  planetaryExpeditionsV1?: import("./systems/planetaryExpeditionV1").PlanetaryExpeditionsV1;
+  planetaryExpeditionsV1?: import("./systems/planetaryJournalV2").PlanetaryExpeditionJournalV2;
   /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
   lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
   /** Individual apprentices and replayed training, separate from a ship berth. */

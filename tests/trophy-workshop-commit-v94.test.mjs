@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
@@ -121,6 +122,7 @@ const rescueHelpers=runInNewContext(ts.transpileModule(`${nativeFunction('rescue
 for(const name of ['persist','persistNursery','persistSocialProgress','go','launchMission','resetProgress','confirmCompleteImport','confirmImport','saveManagedCheckpoint','returnToMainMenu','persistExplorationProgress','completeMission','exportComplete','readArchiveFile','openPit','openMap','openStationScreen','openHomeworldService'])test(`actual ${name} cannot discard or overwrite an unconfirmed rite`,async()=>{
  const messages=[],pending={current:{}};
  const env={...rescueDependencies,...rescueHelpers,activeLifeActivityV2:a.activeLifeActivityV2,reserveCapturePendingUpdateRefV1:{current:null},pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:a.defaultSave(owner)},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)};
+ attachGameClientPlanetaryWriteV1(env);
  env.entry={ownerCreatedAt:owner};env.mimicryWriteAttemptRefV276={current:null};
  env.retainUnchangedSaveReferencesV276=a.retainUnchangedSaveReferencesV276;
  for(const dependency of ['reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276']){

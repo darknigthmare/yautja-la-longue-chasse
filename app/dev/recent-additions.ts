@@ -24,12 +24,12 @@ export interface DevRecentAddition {
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
     id: 'planetary-reconnaissance', title: 'Planètes · Orbites et reconnaissances', access: 'campaign',
-    summary: '92 astres dans 18 systèmes : orbites lentes, balayage et 40 sites de reconnaissance à deux voies.',
-    keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise'],
+    summary: '92 astres dans 18 systèmes : orbites lentes, 40 mondes de reconnaissance, trois régions par monde et camps persistants.',
+    keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise', 'grotte', 'cache', 'région'],
     steps: ['Reprends une campagne disposant d’un vaisseau acquis au chantier. Rejoins réellement le système par une route.',
-      'Sur la carte du système, approche une planète de reconnaissance, effectue son balayage puis choisis la voie basse ou haute.',
-      'Prépare l’abri, relève les indices et le repère, reviens à la balise puis embarque. La pause permet de conserver la même sortie.'],
-    scope: '40 reconnaissances partagent 12 familles de terrain ; les huit chasses historiques restent distinctes. Les nouveaux relais annexes sont cartographiés, sans intérieur ajouté. Les recolorations ne sont pas de nouveaux mondes.',
+      'Approche une planète, effectue son balayage, puis choisis une région ouverte et sa voie basse ou haute. Chaque retour réussi ouvre la région suivante.',
+      'Rapporte une cache à la navette, réserve son kit lors d’un prochain départ et installe-le dans l’abri. Un camp établi devient un autre point d’arrivée.'],
+    scope: '120 régions paramétrées dans 12 familles de terrain, dont 40 intérieurs avec seuil de retour, et 240 voies. Trois caches au maximum par monde ; huit chasses historiques conservées. Les nouveaux relais orbitaux restent sans intérieur ajouté.',
     source: 'docs/campagne/planetes-vivantes-20261210/README.md',
     action: { href: '/', label: 'Reprendre la carte en campagne' },
   },

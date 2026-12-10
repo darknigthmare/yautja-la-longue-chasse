@@ -51,7 +51,8 @@ test('foreign, future or malformed planetary fields are refused and never repair
     ['planetaryClockV1', { version: 1, ownerCreatedAt: 'foreign', elapsedGameMs: 0 }, 'invalid-save'],
     ['planetaryClockV1', { version: 2, ownerCreatedAt: OWNER, elapsedGameMs: 0 }, 'future-version'],
     ['planetaryClockV1', { version: 1, ownerCreatedAt: OWNER, elapsedGameMs: -1 }, 'invalid-save'],
-    ['planetaryExpeditionsV1', { version: 2, ownerCreatedAt: OWNER }, 'future-version'],
+    ['planetaryExpeditionsV1', { version: 3, ownerCreatedAt: OWNER }, 'future-version'],
+    ['planetaryExpeditionsV1', { version: 2, ownerCreatedAt: OWNER }, 'invalid-save'],
     ['planetaryExpeditionsV1', null, 'invalid-save'],
   ]) {
     const rawSave = { ...make(), [field]: raw };

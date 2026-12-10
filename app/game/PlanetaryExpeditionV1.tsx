@@ -9,7 +9,12 @@ import { planetaryExpeditionAccessV1, planetaryDepartureConditionsV1,
   type PlanetaryExpeditionApproachV1 } from './systems/planetaryCampaignV1';
 import { buildPlanetaryExpeditionLevelV1, planetaryExpeditionDefinitionV1,
   planetaryExpeditionMissionV1, planetaryExpeditionConditionsV1,
-  type PlanetaryExpeditionActiveV1, type PlanetaryExpeditionRouteIdV1 } from './systems/planetaryExpeditionV1';
+  type PlanetaryExpeditionRouteIdV1 } from './systems/planetaryExpeditionV1';
+import { buildPlanetaryExpeditionLevelV2, normalizePlanetaryExpeditionsV2, planetaryExpeditionMissionV2,
+  planetaryLogisticsV2, planetaryRegionAvailableV2, planetaryRegionProgressV2,
+  type PlanetaryDepartureCommandV2 } from './systems/planetaryExpeditionV2';
+import { isPlanetaryExpeditionActiveV2, type PlanetaryActiveSceneV2 } from './systems/planetaryJournalV2';
+import { planetaryRegionV2, planetaryRegionsV2, type PlanetaryRegionV2 } from './systems/planetaryRegionsV2';
 import { validateHuntCustomLevelV1 } from './systems/huntCustomLevelV1';
 import { spacePersonalShipV159 } from './systems/spaceRoutesV159';
 import type { GameSfxId } from './sound';
@@ -17,35 +22,96 @@ import type { MissionResult, SaveGame } from './types';
 import styles from './PlanetaryExpeditionV1.module.css';
 
 const HuntCanvas = lazy(() => import('./HuntCanvas'));
+export type PlanetaryDepartureOptionsV2 = Pick<PlanetaryDepartureCommandV2, 'regionId' | 'insertionSiteId' | 'allocateCampKit'>;
+const interiorDanger = (region: Readonly<PlanetaryRegionV2> | null, surfaceWarning: string) => {
+  if (region?.kind !== 'interior') return surfaceWarning;
+  if (region.terrain === 'storm' || region.terrain === 'ice-shelf' || region.terrain === 'ruins' || region.terrain === 'dunes')
+    return 'Débris instables dans le passage bas ; observe leur cycle ou utilise les banquettes.';
+  if (region.terrain === 'karst' || region.terrain === 'tidal')
+    return 'Montées d’eau dans le passage bas ; observe le cycle et rejoins les appuis hauts.';
+  if (region.terrain === 'basalt' || region.terrain === 'industrial')
+    return 'Vapeur intermittente dans la galerie ; attends l’accalmie ou emprunte les appuis hauts.';
+  if (region.terrain === 'fungal') return 'Spores intermittentes dans la galerie basse ; les banquettes permettent le contournement.';
+  return 'Boue et racines humides dans le passage bas ; les appuis hauts évitent le ralentissement.';
+};
 
 export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGameMs, suspended, onBegin }: {
   body: GalaxyBodyRegistryEntry; save: SaveGame; approach: PlanetaryExpeditionApproachV1;
   elapsedGameMs: number; suspended: boolean;
-  onBegin(bodyId: string, routeId: PlanetaryExpeditionRouteIdV1, approach: PlanetaryExpeditionApproachV1): boolean;
+  onBegin(bodyId: string, routeId: PlanetaryExpeditionRouteIdV1, approach: PlanetaryExpeditionApproachV1,
+    options: PlanetaryDepartureOptionsV2): boolean;
 }) {
   const definition = planetaryExpeditionDefinitionV1(body.id);
   const access = planetaryExpeditionAccessV1(save, body.id, approach, elapsedGameMs);
-  const prior = save.planetaryExpeditionsV1?.bodies[body.id];
-  const conditions = planetaryExpeditionConditionsV1(body.id, elapsedGameMs, prior,
+  const journal = useMemo(() => normalizePlanetaryExpeditionsV2(save.planetaryExpeditionsV1, save.createdAt),
+    [save.planetaryExpeditionsV1, save.createdAt]);
+  const regions = planetaryRegionsV2(body.id);
+  const [selectedRegionId, setSelectedRegionId] = useState(`${body.id}-region-1`);
+  const [insertionSiteId, setInsertionSiteId] = useState<'landing' | 'camp'>('landing');
+  const [allocateCampKit, setAllocateCampKit] = useState(false);
+  const selected = regions.find(region => region.id === selectedRegionId) ?? regions[0];
+  const priorBody = journal?.bodies[body.id];
+  const prior = selected ? planetaryRegionProgressV2(priorBody, selected.id) : null;
+  const available = selected ? planetaryRegionAvailableV2(priorBody, selected.id) : false;
+  const logistics = journal ? planetaryLogisticsV2(journal, body.id) : null;
+  const conditions = planetaryExpeditionConditionsV1(body.id, elapsedGameMs, undefined,
     planetaryDepartureConditionsV1(body.id, elapsedGameMs));
   const [refused, setRefused] = useState(false);
-  if (!definition) return null;
+  if (!definition || !selected || !prior) return null;
+  const installationAllowed = !prior.campEstablished && (logistics?.available ?? 0) > 0;
+  const chooseRegion = (regionId: string) => {
+    setSelectedRegionId(regionId); setInsertionSiteId('landing'); setAllocateCampKit(false); setRefused(false);
+  };
   return <section className={styles.dossier} data-planetary-dossier-v1={body.id}>
-    <p className={styles.eyebrow}>Reconnaissance de surface</p>
-    <h3>{definition.region.name}</h3>
-    <p>{definition.ecology}</p>
-    <p>{conditions?.lightLabel} · {conditions?.windLabel}</p>
-    <p className={styles.warning}>{definition.danger}</p>
+    <p className={styles.eyebrow}>Régions et campements</p>
+    <div className={styles.regions} role="group" aria-label="Région à explorer">
+      {regions.map(region => {
+        const open = planetaryRegionAvailableV2(priorBody, region.id);
+        const progress = planetaryRegionProgressV2(priorBody, region.id);
+        return <button key={region.id} type="button" data-planetary-region-v2={region.id}
+          aria-pressed={selected.id === region.id} disabled={suspended}
+          onClick={() => chooseRegion(region.id)}>
+          <strong>{region.index}. {region.name}</strong>
+          <span>{region.kind === 'interior' ? 'Intérieur avec retour par le porche' : 'Région de surface'}</span>
+          <em>{progress.extractions > 0 ? 'Relevé rapporté' : open ? 'Accès ouvert' : 'Relevé précédent requis'}</em>
+        </button>;
+      })}
+    </div>
+    <h3>{selected.name}</h3>
+    <p>{selected.description} {selected.ecology}</p>
+    <p>{conditions?.lightLabel} · {selected.kind === 'interior' ? 'Galerie abritée des rafales ; arrivée à l’extérieur.' : conditions?.windLabel}</p>
+    <p className={styles.warning}>{interiorDanger(selected, definition.danger)}</p>
     <dl className={styles.stats}>
-      <div><dt>Sorties rapportées</dt><dd>{prior?.visits ?? 0}</dd></div>
-      <div><dt>Sites observés</dt><dd>{prior?.discoveredSiteIds.length ?? 0} / {definition.sites.length}</dd></div>
-      <div><dt>Voies reconnues</dt><dd>{prior?.completedRouteIds.length ?? 0} / 2</dd></div>
+      <div><dt>Retours de cette région</dt><dd>{prior.extractions}</dd></div>
+      <div><dt>Voies reconnues</dt><dd>{prior.completedRouteIds.length} / 2</dd></div>
+      <div><dt>Caches rapportées sur ce monde</dt><dd>{logistics?.earned ?? 0} / 3</dd></div>
+      <div><dt>Kits disponibles</dt><dd data-planetary-kits-v2>{logistics?.available ?? 0}</dd></div>
     </dl>
+    <div className={styles.logistics}>
+      <h4>{prior.campEstablished ? 'Camp établi' : 'Préparer un camp'}</h4>
+      <p>{prior.campEstablished
+        ? 'Ce camp permet une insertion près de l’abri et un repérage plus rapide lors des retours.'
+        : 'Rapporte une cache à la navette pour obtenir un kit. Un kit réservé sera installé en maintenant la position dans l’abri.'}</p>
+      <fieldset disabled={suspended || !access.allowed || !available}>
+        <legend>Point d’arrivée</legend>
+        <label><input type="radio" name={`insertion-${body.id}`} value="landing" checked={insertionSiteId === 'landing'}
+          onChange={() => setInsertionSiteId('landing')} /> Zone d’atterrissage</label>
+        <label><input type="radio" name={`insertion-${body.id}`} value="camp" checked={insertionSiteId === 'camp'}
+          disabled={!prior.campEstablished} onChange={() => setInsertionSiteId('camp')} /> Camp établi</label>
+        <label className={styles.kit}><input type="checkbox" data-planetary-camp-kit-v2
+          checked={allocateCampKit && installationAllowed} disabled={!installationAllowed}
+          onChange={event => setAllocateCampKit(event.target.checked)} /> Réserver un kit pour ce camp</label>
+      </fieldset>
+      <p>{priorBody?.claimedCacheRegionIds.includes(selected.id)
+        ? 'La cache de cette région a déjà été rapportée.' : 'Une cache peut être récupérée ici puis rapportée à la navette.'}</p>
+    </div>
+    {!available && <p className={styles.warning}>Rapporte le relevé de la région {selected.index - 1} à la navette pour ouvrir cet accès.</p>}
     <div className={styles.routes}>{definition.routes.map(route => <button key={route.id} type="button"
-      data-planetary-route-v1={route.id} disabled={suspended || !access.allowed}
-      onClick={() => setRefused(!onBegin(body.id, route.id, approach))}>
-      <strong>{route.label}</strong><span>{route.description}</span>
-      {prior?.completedRouteIds.includes(route.id) && <em>Relevé déjà rapporté</em>}
+      data-planetary-route-v1={route.id} disabled={suspended || !access.allowed || !available || !journal}
+      onClick={() => setRefused(!onBegin(body.id, route.id, approach, { regionId: selected.id,
+        insertionSiteId, allocateCampKit: allocateCampKit && installationAllowed }))}>
+      <strong>{route.id === 'low' ? selected.lowRoute : selected.highRoute}</strong><span>{route.description}</span>
+      {prior.completedRouteIds.includes(route.id) && <em>Relevé déjà rapporté</em>}
     </button>)}</div>
     <p role="status">{access.reason}</p>
     {refused && <p className={styles.warning} role="alert">Le départ n’a pas été confirmé. Vérifie le message de sauvegarde puis réessaie.</p>}
@@ -54,19 +120,21 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
 
 /** Local scene and report stay mounted until the campaign owner confirms them. */
 export default function PlanetaryExpeditionV1({ save, active, suspended, onSound, onCheckpoint, onSuspend, onReport }: {
-  save: SaveGame; active: PlanetaryExpeditionActiveV1; suspended: boolean;
+  save: SaveGame; active: PlanetaryActiveSceneV2; suspended: boolean;
   onSound?(sound: GameSfxId): void;
   onCheckpoint(runId: string, payload: HuntPersistencePayload): boolean;
   onSuspend(runId: string, payload?: HuntPersistencePayload): boolean;
   onReport(runId: string, result: MissionResult): boolean;
 }) {
   const [departure] = useState(() => ({ active: structuredClone(active), save,
-    prior: save.planetaryExpeditionsV1?.bodies[active.bodyId] }));
+    prior: save.planetaryExpeditionsV1?.version === 1 ? save.planetaryExpeditionsV1.bodies[active.bodyId] : undefined }));
   const sortie = departure.active;
   const definition = useMemo(() => planetaryExpeditionDefinitionV1(sortie.bodyId), [sortie.bodyId]);
-  const level = useMemo(() => buildPlanetaryExpeditionLevelV1(sortie.bodyId, sortie.routeId, departure.prior,
+  const level = useMemo(() => isPlanetaryExpeditionActiveV2(sortie) ? buildPlanetaryExpeditionLevelV2(sortie)
+    : buildPlanetaryExpeditionLevelV1(sortie.bodyId, sortie.routeId, departure.prior,
     sortie.elapsedGameMsAtDeparture, sortie.surfaceConditionsAtDeparture), [sortie, departure.prior]);
-  const mission = useMemo(() => definition ? planetaryExpeditionMissionV1(sortie.bodyId, sortie.routeId,
+  const mission = useMemo(() => definition ? isPlanetaryExpeditionActiveV2(sortie)
+    ? planetaryExpeditionMissionV2(sortie, MISSION_BY_ID[definition.hostMissionId]) : planetaryExpeditionMissionV1(sortie.bodyId, sortie.routeId,
     MISSION_BY_ID[definition.hostMissionId], departure.prior, sortie.elapsedGameMsAtDeparture,
     sortie.surfaceConditionsAtDeparture) : null, [definition, sortie, departure.prior]);
   const errors = useMemo(() => level ? validateHuntCustomLevelV1(level) : ['Site indisponible'], [level]);
@@ -96,7 +164,10 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
       <button type="button" onClick={() => onSuspend(sortie.runId)}>Revenir à la carte</button></div>
   </section>;
   const frozen = departure.save;
-  const identity = { runId: sortie.runId, bodyId: sortie.bodyId, routeId: sortie.routeId };
+  const regional = isPlanetaryExpeditionActiveV2(sortie);
+  const region = regional ? planetaryRegionV2(sortie.bodyId, sortie.regionId) : null;
+  const identity = { runId: sortie.runId, bodyId: sortie.bodyId, routeId: sortie.routeId,
+    ...(regional ? { regionId: sortie.regionId } : {}) };
   const conditions = planetaryExpeditionConditionsV1(sortie.bodyId, sortie.elapsedGameMsAtDeparture,
     departure.prior, sortie.surfaceConditionsAtDeparture);
   return <section className={styles.shell} data-planetary-expedition-v1={phase} data-body={sortie.bodyId}
@@ -122,11 +193,14 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
         <button type="button" onClick={() => onSuspend(sortie.runId)}>Conserver et revenir à la carte</button></div>}
     </div> : <div className={styles.plate}>
       <p className={styles.eyebrow}>{phase === 'report' ? 'Journal du retour' : 'Reconnaissance planétaire'}</p>
-      <h2>{definition.name}</h2><h3>{definition.region.name}</h3>
+      <h2>{definition.name}</h2><h3>{region?.name ?? definition.region.name}</h3>
       {phase === 'briefing' ? <>
         <p>{mission.briefing}</p>
-        <p>{conditions?.lightLabel} · {conditions?.windLabel}</p>
-        <p className={styles.warning}>{definition.danger}</p>
+        <p>{conditions?.lightLabel} · {region?.kind === 'interior' ? 'Galerie abritée des rafales ; retour par le même porche.' : conditions?.windLabel}</p>
+        <p className={styles.warning}>{interiorDanger(region, definition.danger)}</p>
+        {regional && <p>{sortie.insertionSiteId === 'camp' ? 'Insertion près du camp établi.' : 'Insertion dans la zone d’atterrissage.'}
+          {' '}{sortie.allocatedCampKit ? 'Un kit est réservé : l’installation prend huit secondes dans l’abri.'
+            : sortie.campEstablishedAtDeparture ? 'L’abri du camp est déjà préparé.' : 'Aucun kit réservé pour cette sortie.'}</p>}
         <ol>{level.authoredScene!.objectives.map(objective => <li key={objective.id}>{objective.instruction}</li>)}
           <li>Embarquer à bord de la navette après avoir activé la balise de retour.</li></ol>
         {sortie.checkpoint && <p>Reprise conservée à {Math.floor(sortie.checkpoint.elapsed)} secondes : position, état physique et relevés seront rétablis.</p>}
@@ -136,6 +210,9 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
       </> : <>
         <p>{result?.outcome === 'success' ? 'Extraction accomplie. Les observations sont prêtes à rejoindre le carnet.'
           : 'La sortie est terminée. Les observations faites sur place sont prêtes à rejoindre le carnet.'}</p>
+        {regional && <p>{result?.outcome === 'success' && sortie.cacheAvailableAtDeparture
+          ? 'La cache rapportée sera créditée une seule fois avec ce rapport.'
+          : 'Les camps installés restent sur place. Toute réservation inutilisée est libérée ; aucune nouvelle cache n’est créditée sans extraction.'}</p>}
         <ul>{level.authoredScene!.objectives.filter(objective => result?.completedObjectiveIds.includes(objective.id))
           .map(objective => <li key={objective.id}>{objective.label}</li>)}</ul>
         {failure && <p className={styles.warning} role="alert">{failure}</p>}

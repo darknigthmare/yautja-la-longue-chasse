@@ -1,0 +1,140 @@
+name: Planetary V1/V2 focused regressions
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/**'
+      - 'tests/planetary-*.test.mjs'
+      - 'tests/helpers/**'
+      - 'tests/browser/planetary-*'
+      - 'public/game/planetary-*/**'
+      - 'content/the-pit/les-masques-brises/*.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/planetary-regressions-v2.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app/game/**'
+      - 'tests/planetary-*.test.mjs'
+      - 'tests/helpers/**'
+      - 'tests/browser/planetary-*'
+      - 'public/game/planetary-*/**'
+      - 'content/the-pit/les-masques-brises/*.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/planetary-regressions-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planetary-regressions-v2-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  planetary-regressions:
+    name: Planetary clock, travel, saves and native regions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+      NODE_OPTIONS: '--max-old-space-size=1536'
+      YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+    steps:
+      - name: Checkout the active source and planetary art
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /types/
+            /scripts/
+            /tests/planetary-*.test.mjs
+            /tests/helpers/
+            /tests/browser/planetary-*
+            /public/**/manifest.json
+            /public/game/planetary-*/
+            /content/the-pit/les-masques-brises/*.json
+      - name: Setup Node 24 and npm cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Record the tested revision and install locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-regressions-v2
+          git rev-parse HEAD > outputs/planetary-regressions-v2/source-commit.txt
+          node --version > outputs/planetary-regressions-v2/node-version.txt
+          npm --version > outputs/planetary-regressions-v2/npm-version.txt
+          npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee outputs/planetary-regressions-v2/npm-ci.log
+      - name: Require a real browser for the React clock session proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa_browser_path="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$qa_browser_path" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium 2>&1 | tee outputs/planetary-regressions-v2/browser-install.log
+            qa_browser_path="$(node --input-type=module -e 'import { chromium } from "playwright-core"; process.stdout.write(chromium.executablePath());')"
+          fi
+          test -x "$qa_browser_path"
+          printf 'PLANETARY_QA_CHROMIUM_PATH=%s\n' "$qa_browser_path" >> "$GITHUB_ENV"
+          "$qa_browser_path" --version | tee outputs/planetary-regressions-v2/browser-version.txt
+      - name: Run every planetary suite sequentially and retain separate native proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          qa_test_files=(tests/planetary-*.test.mjs)
+          if [ "${#qa_test_files[@]}" -eq 0 ]; then
+            printf 'No planetary regression suites were checked out.\n' >&2
+            exit 1
+          fi
+          qa_report_dir=outputs/planetary-regressions-v2
+          printf 'suite\tresult\n' > "$qa_report_dir/results.tsv"
+          printf '%s\n' "${qa_test_files[@]}" > "$qa_report_dir/test-files.txt"
+          qa_failures=0
+          for qa_test_file in "${qa_test_files[@]}"; do
+            qa_suite="${qa_test_file##*/}"
+            qa_suite="${qa_suite%.test.mjs}"
+            if YAUTJA_PLANETARY_NATIVE_REPORT="$qa_report_dir/$qa_suite.native.json" \
+              node --test --test-concurrency=1 \
+                --test-reporter=spec --test-reporter-destination=stdout \
+                --test-reporter=junit --test-reporter-destination="$qa_report_dir/$qa_suite.junit.xml" \
+                "$qa_test_file" 2>&1 | tee "$qa_report_dir/$qa_suite.log"; then
+              printf '%s\tPASS\n' "$qa_suite" >> "$qa_report_dir/results.tsv"
+            else
+              qa_failures=$((qa_failures + 1))
+              printf '%s\tFAIL\n' "$qa_suite" >> "$qa_report_dir/results.tsv"
+            fi
+          done
+          {
+            printf '## Planetary V1/V2 regressions\n\n'
+            printf 'Revision: `%s`\n\n' "$(cat "$qa_report_dir/source-commit.txt")"
+            printf '%s suites executed sequentially; %s failed.\n\n' "${#qa_test_files[@]}" "$qa_failures"
+            printf '```text\n'
+            cat "$qa_report_dir/results.tsv"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$qa_failures" -eq 0
+      - name: Upload planetary logs, JUnit results and native traversal reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-regressions-v2-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-regressions-v2/
+          retention-days: 14
+          if-no-files-found: warn

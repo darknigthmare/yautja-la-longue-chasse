@@ -152,6 +152,14 @@ Les grottes du monde natal conservent leur base existante à deux niveaux et leu
 
 Les montures, véhicules, compagnons et charges suivent les mêmes contraintes de passage que le joueur. Un seuil trop étroit propose stationnement ou autre voie. L'animal ou le véhicule reste localisé avec son état et son inventaire ; aucune arrivée en profondeur ne crée un remplacement gratuit.
 
+### 7.3 Première déclinaison régionale raccordée — V2
+
+Les quarante mondes de reconnaissance disposent maintenant de **trois régions chacun**, avec une voie basse et une voie haute par région. La première conserve le nom et la connaissance du relevé historique ; la deuxième change les dimensions et les hauteurs des appuis ; la troisième utilise un intérieur couvert adapté au terrain. Ce sont **120 régions paramétrées dans douze familles**, avec **240 parcours**, dont 80 dans des intérieurs. Le [catalogue régional](REGIONS_ET_CAMPS_V2.md) donne les noms et les limites ; le JSON conserve les géométries effectives.
+
+Une extraction réussie de la première région ouvre la deuxième ; une extraction réussie de la deuxième ouvre la troisième. Observer puis abandonner conserve la connaissance acquise, sans ouvrir la région suivante. Les trois régions sont des sorties distinctes. Les intérieurs de ce lot possèdent un plafond solide, des appuis, des relevés, une cache et un seuil d’entrée/retour apparié ; l’insertion et la navette restent dehors. Ils ne sont pas des réseaux à trois étages reliés en continu, et ne reprennent pas les grottes particulières du monde natal.
+
+Chaque nouvelle sortie fige sa région, sa voie, sa pose, son état de camp et de cache, son temps orbital et ses conditions locales. L’installation d’un camp pendant la sortie ne reconstruit donc pas le terrain sous le personnage ni ne modifie le point de reprise. Les anciennes sorties V1 actives conservent leur ancien constructeur et leur ancien checkpoint jusqu’au retour confirmé. Leur journal peut ensuite migrer vers les trois régions, en préservant ses reçus et observations, sans attribuer rétroactivement de matériel.
+
 ## 8. Milieux, météo et dangers locaux
 
 Les effets sont centralisés et bornés. Le même phénomène ne retire pas deux fois des points de vie par le canal de météo et le canal du terrain. Les avertissements précèdent l'effet : mouvement du feuillage, son d'une crue, poussière, brume, vapeur ou changement d'onde dans l'eau. Un obstacle critique possède un refuge, un détour ou une procédure de retrait effectivement atteignable.
@@ -199,6 +207,16 @@ Un camp de terrain n'est pas une maison acquise. Il ne fait pas apparaître forg
 Les dépôts sont des conteneurs localisés. Abandonner une charge peut sauver une sortie, mais cette charge reste sur place avec son état. Une mission de récupération ultérieure peut la viser si le monde et la continuité l'autorisent. Les trophées conservent leur auteur, leur qualité, leur type de prélèvement et leur transport ; l'observation d'une proie n'attribue aucune prise.
 
 La sauvegarde de suspension reste disponible selon les contrats actuels. Le camp offre un choix tactique, sans devenir une punition pour le joueur qui doit fermer l'application.
+
+### 10.1 Camps et caches raccordés dans les reconnaissances V2
+
+Le premier usage du camp concerne la reconnaissance : chaque région possède **une cache de matériel**, partagée entre ses deux voies et créditée une seule fois après interaction sur place puis extraction physique. Chaque cache rapportée fournit un kit utilisable sur ce même monde. Trois caches et trois camps au maximum sont possibles par monde ; ni changement de voie, ni nouvelle visite, ni reload ne renouvelle ce stock.
+
+Le joueur réserve un kit dans le dossier avant le départ. La réserve devient une installation lorsque le maintien dans l’abri a réellement accompli ses **huit secondes** et que le checkpoint ou le retour est confirmé. Une réservation inutilisée est libérée lors de la clôture. Une installation réalisée reste en place après un abandon ou un échec ultérieur. Le bilan conserve toujours l’égalité : **kits disponibles + réservés + camps établis = caches rapportées**.
+
+Lors d’une revisite, un camp établi propose une arrivée plus proche de l’abri : position locale 720 au lieu de 160, soit 560 unités de traversée gagnées. La vérification de l’abri prend deux secondes au lieu de quatre. La navette de retour garde son emplacement et exige toujours son embarquement. Les campements réutilisent l’abri et la caisse du lot de sprites existant ; l’état établi est une composition du même matériel, sans comptage d’un nouveau modèle.
+
+Ces kits appartiennent uniquement au registre de reconnaissance. Ils ne versent pas de monnaie, ne soignent pas et ne rechargent pas les armes. Les dépôts libres d’objets, réparations, transferts de trophées, services de PNJ et logistique de compagnons décrits plus haut constituent les extensions suivantes. Le banc natif vérifie les 240 voies, y compris installations, reprise d’un maintien partiel et vraie revisite depuis un camp ; les limites de cette preuve figurent dans le rapport V2.
 
 ## 11. Revenir dans le même monde
 

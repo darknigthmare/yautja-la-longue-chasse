@@ -4,7 +4,43 @@ Date de travail : **10 décembre 2026**. Base inspectée : `47e43fe35612d761af98
 
 Les statuts ci-dessous portent sur les fichiers de ce lot. La fusion et le déploiement ne sont pas déduits d’un test local. La branche de récupération conserve séparément les sources sauvées pendant l’interruption de l’environnement.
 
-## Fonctionnalités raccordées
+## Suite V2 — régions, intérieurs et camps
+
+Le registre orbital reste à 92 corps ; l’approfondissement porte sur leurs terrains. Les quarante mondes de reconnaissance possèdent maintenant **120 régions paramétrées, 240 voies et 40 intérieurs**, dans les douze familles existantes. Le [catalogue régional](REGIONS_ET_CAMPS_V2.md) et [son export JSON](catalogue-regions-v2.json) décrivent les identités et géométries, sans présenter ces recettes comme 120 décors dessinés indépendamment.
+
+| Raccord V2 | Résultat concret | Preuve |
+| --- | --- | --- |
+| Régions | Deux surfaces puis un intérieur par monde ; progression ouverte par extraction de la région précédente | 12 tests de domaine ; 240 définitions validées |
+| Géométrie | Appuis de la seconde surface différents en hauteur et largeur ; voies basses et hautes distinctes | 240 parcours natifs, dont grimpe et extraction |
+| Intérieurs | Plafond solide jusqu’au fond, porche d’entrée/retour commun, pose et navette dehors | Volumes validés et 80 voies intérieures parcourues |
+| Camps | Kit réservé au départ, installation de 8 s, conservation après abandon, arrivée proche et contrôle d’abri de 2 s lors des revisites | Maintien partiel repris et revisite réelle par le moteur |
+| Caches | Une par région, commune aux deux voies, créditée après extraction ; trois au maximum par monde | Les parcours natifs terminent chaque monde avec 3 caches, 3 camps et aucun kit libre |
+| Migration | Ancienne sortie V1 active inchangée ; passage au journal V2 après clôture, sans matériel rétroactif | Tests domaine et vraie écriture/import/rechargement |
+| Réessai | L’horloge et le départ retenus possèdent une reprise explicite ; checkpoint et rapport gardent leur bouton natif | Test dédié des vrais callbacks GameClient, après reproduction du blocage |
+| Interface | Sélection des trois régions, accès annoncés, point d’arrivée, réservation et stock de kits | Composants réels dans le banc navigateur V2 |
+| Fond | Douze silhouettes d’intérieur procédurales, avec terrain extérieur au seuil | Rapport Canvas V2 ; comparaison aussi avec palette commune en gris |
+
+**245 tests natifs V2 réussis**, dont **240 extractions physiques sur 120 régions et 40 mondes**. Le rapport [native-scene-validation-v2.json](native-scene-validation-v2.json) conserve les parcours et cinq empreintes de source. **Les 83 tests natifs V1 repassent également** après l’extension du codec, sans réécriture de leur rapport historique. Les essais natifs emploient les vraies commandes et le contrôleur ; ils ne déplacent pas directement le personnage vers les objectifs.
+
+Les tests du vrai stockage vérifient l’import V2, les trois retours successifs, le maintien exact d’un kit réservé après échec de confirmation, l’absence de double crédit et les refus de sauvegarde étrangère, future ou incohérente. Les versions V1 restent relues sous leur contrat. Les états de terrain sont figés au départ pour qu’un camp installé ne change pas la géométrie d’un checkpoint déjà enregistré.
+
+**33 contrôles navigateur V2 passent** avec les vrais composants, le moteur, l’encodeur de checkpoint et le writer : installation sur le terrain, rapport, camp retrouvé, insertion au camp, suspension/rechargement/reprise, puis intérieur avec seuil et plafond, refus d’écriture, Échap bloqué, réessai confirmé et nouvelle reprise. Ce banc utilise un hôte de campagne isolé et prépare certains acquis par les reducers ; il ne certifie pas la totalité du parcours de menus de GameClient. Il ne signale aucune erreur JavaScript ni aucun asset planétaire propre en échec. Les **136 ressources historiques absentes** de l’overlay sont listées séparément dans son rapport ; elles restent hors de sa qualification visuelle.
+
+Ce parcours a permis de corriger deux raccords supplémentaires : les retours planétaires conservent leur temps précis pour ne pas arrondir derrière un checkpoint fractionnaire, et les scènes déclarant un retour d’extraction peuvent rejoindre la navette à l’ouest de leur insertion au camp. Le contrôle de l’hôte valide désormais chacun des scénarios natifs et les **240 configurations de départ depuis un camp**. Le scan et le Wristcomp modernes sont conservés : la restriction des souvenirs ancestraux n’est pas réutilisée. Les gardes de sol, de plafond, d’objectifs et de sauvegarde restent actifs.
+
+Les limites du rapport natif restent explicites : conditions de départ fixes, cycles météo non exhaustifs, pas d’interface complète GameClient ni de périphérique physique, pas de validation artistique humaine. Le pilote visuel natif des dreadlocks recommence à la reprise conformément au codec existant. Les contrôles navigateur V2 conservent leurs propres empreintes et le détail des ressources historiques éventuellement absentes.
+
+### Corrections de la CI du premier commit
+
+Le commit publié `b07e94055244da175d0cc0c535fdc4709c3bdb55` a passé **le typage complet et le build Vinext** dans le job V136 `149290546697` ; les journaux ont été relus. Les anciens échecs locaux de mémoire ne signifiaient donc pas un échec du typage de ce commit. La qualification de la suite V2 doit être relue sur son propre SHA.
+
+La suite corrige cinq accès React aux références pendant le rendu, les contextes des anciens tests qui extrayaient des callbacks sans leurs dépendances planétaires, et la priorité des diagnostics d’import pour les versions futures. **396 contrôles historiques sur 402 passent localement**. Les six autres s’arrêtent sur des ressources absentes du checkout : un atlas d’archive Homeworld et cinq contextes/capsules historiques Save11/12. Aucun de ces six tests n’est annoncé réussi ; les préimages et leur validation restent intactes.
+
+Un workflow `planetary-regressions-v2.yml` rejoue toutes les suites `planetary-*.test.mjs` séquentiellement avec les dépendances verrouillées. Il conserve les versions, le SHA, les logs, les JUnit et des rapports natifs séparés. Le browser est requis pour la preuve React de session. Le manifeste runtime officiel reste un contrôle distinct : ses octets doivent venir du générateur CI et être admis séparément après revue, sans recalcul depuis cet overlay incomplet.
+
+L’assemblage esbuild du client avait réussi avant les deux derniers raccords natifs. Les deux tentatives finales se sont arrêtées avec `The service was stopped`, dont une sans autre test actif. Aucune erreur de source n’a été fournie par ces arrêts, mais aucun succès d’assemblage final n’en est déduit. Les composants, tests natifs et callbacks disposent des preuves ciblées ci-dessus ; TypeScript, build et lint globaux restent à relire sur le SHA publié.
+
+## Premier lot V1 — fonctionnalités et preuves conservées
 
 | Domaine | Code et comportement | Preuve / limite |
 | --- | --- | --- |
@@ -24,7 +60,7 @@ Les statuts ci-dessous portent sur les fichiers de ce lot. La fusion et le dépl
 | Accessoires | Balise, abri, caisse et scanner placés avec rectangles source et pivots | PNG réel 2172 × 724, 320 placements dans 80 scènes contrôlés |
 | Découverte | Nouvelle entrée dans les ajouts récents de `/dev` | Accès annoncé en campagne, avec les conditions normales d’acquisition et de voyage |
 
-## Validation exécutée sur ce lot
+## Validation exécutée sur le premier lot V1
 
 **168 tests automatisés distincts ont réussi** : 85 tests de catalogue, temps, navigation, accès, données, art et persistance, puis 83 tests du moteur natif. Le groupe de 167 tests avait passé avant la dernière revue ; les 83 tests natifs ont été réexécutés après les corrections finales de checkpoint, avec un cas supplémentaire de verrouillage clavier/manette. Le rapport natif et l’export du catalogue correspondent aux empreintes finales du moteur et de son test.
 
@@ -32,9 +68,9 @@ Les **30 contrôles du banc navigateur** couvrent notamment les deux refus d’�
 
 Le contrôle final d’assemblage de `GameClient` par esbuild a réussi. Il omet les CSS et résout explicitement deux modules historiques dont les noms ne diffèrent que par la casse ; il ne remplace ni le typage ni la construction de production. Les suites historiques `space-stations-recon-v3`, `space-traffic-patrol-v3` et `dev-travel-recent-additions-20261210` ont des attentes de catalogue actualisées mais ne sont pas incluses dans les 168 tests exécutés.
 
-## Ce qui reste à qualifier avant intégration générale
+## Ce qui restait à qualifier au dépôt du premier lot V1
 
-- **Typage complet et construction de production** : le processus TypeScript global a été interrompu avec le code 137. Une tentative limitée aux modules planétaires a atteint sa borne mémoire. Aucun succès de typage n’est revendiqué. Le bundle esbuild est un contrôle d’assemblage des modules, sans remplacer Next/Vinext ni TypeScript.
+- **Typage complet et construction de production** : les essais locaux avaient été interrompus par la mémoire. Le succès ultérieur du typage et du build de `b07e940` est consigné plus haut ; il ne se transmet pas automatiquement aux modifications V2.
 - **Parcours global dans GameClient** : les tests du moteur, de la persistance, de l’accès et des composants ne suffisent pas à certifier tous les chemins de menus, imports, changement de campagne et appareils physiques. Les recettes restent documentées.
 - **Revue artistique humaine** : les cadrages ont été inspectés et les erreurs de chargement testées ; les marqueurs `humanArtValidated` restent faux.
 - **Auxiliaires** : les nouveaux corps sans portrait dédié utilisent un symbole de leur type ; ce sont des corps cartographiques, sans contenu de surface inventé.
@@ -43,10 +79,10 @@ Le contrôle final d’assemblage de `GameClient` par esbuild a réussi. Il omet
 
 | Extension | Prochaine preuve attendue |
 | --- | --- |
-| Régions supplémentaires et insertions alternatives | Deux sites géographiquement distincts du même monde, avec arrivée et sortie réellement jouées |
-| Grottes et intérieurs | Descente, navigation par étage, retour apparié, charge et compagnon conservés |
+| Régions supplémentaires et insertions alternatives | Le premier raccord V2 est réalisé ; approfondir ensuite chaque région avec des rencontres propres et des accès liés aux capacités |
+| Grottes et intérieurs | Les intérieurs V2 à porche commun sont parcourus ; restent les réseaux par étage et les transferts de charge/compagnon |
 | Faune et population propres | Roster par monde avec états perceptibles, horaires et interactions situées ; aucune duplication de figurants pour gonfler les comptes |
-| Camp durable et logistique | Installation, consommation, réparation, dépôt et récupération de biens sous propriétaire unique |
+| Camp durable et logistique | Installation et stock borné de kits raccordés ; restent réparation, dépôt libre et récupération de biens sous propriétaire unique |
 | Montures, véhicules et compagnons | Trajets compatibles avec les volumes, stationnement réel et retour du même individu |
 | Météo, saisons et marées approfondies | Effet local annoncé, refuge, durée bornée et solution de retrait jouée |
 | Chasses longues et quêtes | Rencontres, branches, échecs et récompenses propres aux nouvelles missions |

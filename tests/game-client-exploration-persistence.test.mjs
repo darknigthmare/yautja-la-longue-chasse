@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -16,6 +17,8 @@ function findNode(predicate) {
   return result;
 }
 function productionFunction(name, environment) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   const node = findNode((node) => (ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name);
   const implementation = ts.isFunctionDeclaration(node) ? node.getText(ast) : `const ${name} = ${node.initializer.arguments[0].getText(ast)};`;
   const compiled = ts.transpileModule(implementation, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
