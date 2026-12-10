@@ -2,6 +2,12 @@
 
 Nov 5, 2026 · @darknigthmare
 
+## Planètes vivantes — extension du 10 décembre 2026
+
+La [bible planétaire](planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md) relie carte stellaire, temps actif, conditions de surface, reconnaissance et retours. Le [catalogue](planetes-vivantes-20261210/CATALOGUE_ET_IDENTITES.md) compte 92 corps permanents : 48 planètes, 20 lunes, 13 stations, 5 ceintures, 4 géantes et 2 anomalies. Les recolorations, l’éclairage et les états de jeu ne créent aucune identité supplémentaire.
+
+Les 40 reconnaissances à deux voies utilisent douze familles de terrain et un journal propre. Les huit chasses historiques conservent leurs identités et leurs récompenses. Les ambitions de villes, populations, économie, guerre, grottes et écologie complète sont décrites dans la bible ; leur avancement réel reste indiqué dans le [suivi d’implémentation](planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md).
+
 ## Du cercle des slums au titre de champion
 
 La carrière de The PIT suit le chasseur de ta sauvegarde au fil de six rangs. Les trente adversaires issus du monde natal sont également jouables en combat libre. La [bible de la carrière](../the-pit/CARRIERE_DE_L_ARENE.md) réunit les affiches, les tenues, les règles du relais et de la mêlée ainsi que les titres gagnés.

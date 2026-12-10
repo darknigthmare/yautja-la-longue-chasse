@@ -81,9 +81,9 @@ test("station port markers use REAL station registry and obey timeline without g
 
 test("real reserve and protected security territories come from authored Kaail/Vardos bodies",()=>{
   const reserve=intel("system-kaail").filter(x=>x.kind==="reserve");
-  assert.equal(reserve.length,2);
+  assert.equal(reserve.length,4);
   assert.deepEqual(reserve.map(x=>x.bodyId).sort(),
-    ["planet-kaail-prime","planet-kaail-rook"].sort());
+    ["planet-kaail-prime","planet-kaail-rook","planet-kaail-mora","moon-kaail-watch"].sort());
   assert(intel("system-vardos").some(x=>x.kind==="security"));
   const src=fs.readFileSync("app/game/systems/galaxyOperationalRadarV4.ts","utf8");
   assert.match(src,/ClanWars V96 procedural worlds have NO canonical orbital/);

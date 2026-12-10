@@ -45,7 +45,7 @@ after(async () => {
   await rm(outputDirectory, { force: true, recursive: true });
 });
 
-test("explicit registry exposes 5 sectors, 12 systems, 44 bodies, 24 worlds and 8 hunts", () => {
+test("explicit registry exposes 7 sectors, 18 systems, 92 bodies, 48 worlds and the 8 historical hunts", () => {
   const bodies = GALAXY_NAVIGATION.systems.flatMap((system) => system.bodies);
   const planets = bodies.filter(({ bodyKind }) => bodyKind === "planet");
   const missionIds = GALAXY_NAVIGATION.systems.flatMap((system) =>
@@ -54,23 +54,23 @@ test("explicit registry exposes 5 sectors, 12 systems, 44 bodies, 24 worlds and 
     ),
   );
 
-  assert.equal(GALAXY_NAVIGATION.sectorCount, 5);
-  assert.equal(GALAXY_NAVIGATION.systemCount, 12);
-  assert.equal(GALAXY_NAVIGATION.bodyCount, 44);
-  assert.equal(GALAXY_NAVIGATION.planetCount, 24);
+  assert.equal(GALAXY_NAVIGATION.sectorCount, 7);
+  assert.equal(GALAXY_NAVIGATION.systemCount, 18);
+  assert.equal(GALAXY_NAVIGATION.bodyCount, 92);
+  assert.equal(GALAXY_NAVIGATION.planetCount, 48);
   assert.equal(GALAXY_NAVIGATION.huntWorldCount, 8);
-  assert.equal(GALAXY_NAVIGATION.sectors.length, 5);
-  assert.equal(GALAXY_NAVIGATION.systems.length, 12);
-  assert.equal(bodies.length, 44);
-  assert.equal(planets.length, 24);
-  assert.equal(bodies.filter(({ missions }) => missions.length === 0).length, 36);
+  assert.equal(GALAXY_NAVIGATION.sectors.length, 7);
+  assert.equal(GALAXY_NAVIGATION.systems.length, 18);
+  assert.equal(bodies.length, 92);
+  assert.equal(planets.length, 48);
+  assert.equal(bodies.filter(({ missions }) => missions.length === 0).length, 84);
   assert.equal(
     planets.filter(({ status }) => status === "surveyed").length,
-    16,
+    40,
   );
   assert.equal(
     bodies.filter(({ bodyKind }) => bodyKind !== "planet").length,
-    20,
+    44,
   );
   assert.equal(missionIds.length, GALAXY_NAVIGATION.missionCount);
   assert.equal(GALAXY_NAVIGATION.missionCount, 8);
@@ -87,10 +87,12 @@ test("explicit registry exposes 5 sectors, 12 systems, 44 bodies, 24 worlds and 
   ]);
   assert.equal(GALAXY_NAVIGATION.systems[0].name, "Système Oseris");
   assert.equal(GALAXY_NAVIGATION.systems[0].planets[0].name, "Oseris-IV");
-  assert.equal(GALAXY_NAVIGATION.systems[0].bodies.length, 4);
-  assert.equal(GALAXY_NAVIGATION.systems[0].planets.length, 2);
-  assert.equal(GALAXY_NAVIGATION.systems.at(-1).name, "Système Tempest");
-  assert.equal(GALAXY_NAVIGATION.systems.at(-1).bodies.length, 3);
+  assert.equal(GALAXY_NAVIGATION.systems[0].bodies.length, 6);
+  assert.equal(GALAXY_NAVIGATION.systems[0].planets.length, 3);
+  assert.equal(GALAXY_NAVIGATION.systems[11].name, "Système Tempest");
+  assert.equal(GALAXY_NAVIGATION.systems[11].bodies.length, 4);
+  assert.deepEqual(GALAXY_NAVIGATION.systems.slice(12).map(system => system.id),
+    ['system-eryndor', 'system-sequoia', 'system-khar-sul', 'system-aruun', 'system-velsith', 'system-thren']);
   assert.deepEqual(
     GALAXY_NAVIGATION.sectors.map(({ name, systems }) => ({
       name,
@@ -117,6 +119,14 @@ test("explicit registry exposes 5 sectors, 12 systems, 44 bodies, 24 worlds and 
         name: "Voile de Tempest",
         systems: ["system-umbra", "system-tempest"],
       },
+      {
+        name: "Lisières d’Eryndor",
+        systems: ["system-eryndor", "system-sequoia", "system-khar-sul"],
+      },
+      {
+        name: "Horizon d’Aruun",
+        systems: ["system-aruun", "system-velsith", "system-thren"],
+      },
     ],
   );
   assert.equal(GALAXY_BIOME_LABELS.swamp, "Marais acide");
@@ -137,7 +147,8 @@ test("explicit registry exposes 5 sectors, 12 systems, 44 bodies, 24 worlds and 
       assert.ok(system.position.x >= 0 && system.position.x <= 100);
       assert.ok(system.position.y >= 0 && system.position.y <= 100);
       assert.ok(system.bodies.length >= 3);
-      assert.equal(system.planets.length, 2);
+      assert.equal(system.planets.length,
+        ['system-eryndor', 'system-sequoia', 'system-khar-sul', 'system-aruun', 'system-velsith', 'system-thren'].includes(system.id) ? 2 : 3);
       assert.ok(system.description.length > 20);
       assert.ok(system.starClass.length > 3);
       assert.ok(system.visualProfile.backgroundKey.length > 3);
@@ -191,9 +202,9 @@ test("explicit registry exposes 5 sectors, 12 systems, 44 bodies, 24 worlds and 
       }
     }
   }
-  assert.equal(sectorSystemIds.length, 12);
-  assert.equal(backgroundKeys.size, 12);
-  assert.equal(new Set(sectorSystemIds).size, 12);
+  assert.equal(sectorSystemIds.length, 18);
+  assert.equal(backgroundKeys.size, 18);
+  assert.equal(new Set(sectorSystemIds).size, 18);
   assert.deepEqual(
     sectorSystemIds,
     GALAXY_NAVIGATION.systems.map(({ id }) => id),
@@ -315,7 +326,7 @@ test("pure navigation reducer drills galaxy to mission and restores breadcrumbs"
   assert.equal(state.sectorId, null);
   assert.deepEqual(
     getGalaxyNavigationItems(GALAXY_NAVIGATION, state).map(({ kind }) => kind),
-    ["sector", "sector", "sector", "sector", "sector"],
+    ["sector", "sector", "sector", "sector", "sector", "sector", "sector"],
   );
 
   state = reduceGalaxyNavigation(GALAXY_NAVIGATION, state, {
@@ -339,7 +350,7 @@ test("pure navigation reducer drills galaxy to mission and restores breadcrumbs"
   });
   assert.equal(state.level, "system");
   assert.equal(state.systemId, "system-oseris");
-  assert.equal(getGalaxyNavigationItems(GALAXY_NAVIGATION, state).length, 4);
+  assert.equal(getGalaxyNavigationItems(GALAXY_NAVIGATION, state).length, 6);
 
   state = reduceGalaxyNavigation(GALAXY_NAVIGATION, state, {
     type: "activate",
@@ -389,7 +400,7 @@ test("surveyed worlds and auxiliary bodies remain inspectable without hiding sib
   );
   assert.deepEqual(
     getGalaxyNavigationItems(GALAXY_NAVIGATION, state).map(({ id }) => id),
-    ["planet-oseris-iv", "planet-oseris-ii", "moon-khepri", "belt-saal"],
+    ["planet-oseris-iv", "planet-oseris-ii", "moon-khepri", "belt-saal", "planet-oseris-vi", "moon-saal-ridge"],
   );
 
   state = reduceGalaxyNavigation(GALAXY_NAVIGATION, state, {
@@ -402,7 +413,7 @@ test("surveyed worlds and auxiliary bodies remain inspectable without hiding sib
     getGalaxyNavigationSelection(GALAXY_NAVIGATION, state).planet?.bodyKind,
     "moon",
   );
-  assert.equal(getGalaxyNavigationItems(GALAXY_NAVIGATION, state).length, 4);
+  assert.equal(getGalaxyNavigationItems(GALAXY_NAVIGATION, state).length, 6);
 
   state = reduceGalaxyNavigation(GALAXY_NAVIGATION, state, { type: "back" });
   assert.equal(state.level, "system");
@@ -411,10 +422,10 @@ test("surveyed worlds and auxiliary bodies remain inspectable without hiding sib
 
 test("registry navigation supports a temporarily empty mission catalogue", () => {
   const emptyTree = buildGalaxyNavigation([]);
-  assert.equal(emptyTree.sectorCount, 5);
-  assert.equal(emptyTree.systemCount, 12);
-  assert.equal(emptyTree.bodyCount, 44);
-  assert.equal(emptyTree.planetCount, 24);
+  assert.equal(emptyTree.sectorCount, 7);
+  assert.equal(emptyTree.systemCount, 18);
+  assert.equal(emptyTree.bodyCount, 92);
+  assert.equal(emptyTree.planetCount, 48);
   assert.equal(emptyTree.huntWorldCount, 8);
   assert.equal(emptyTree.missionCount, 0);
   assert.equal(
@@ -430,7 +441,7 @@ test("registry navigation supports a temporarily empty mission catalogue", () =>
     { type: "open-planet", planetId: "planet-oseris-iv" },
   );
   assert.equal(inspected.level, "planet");
-  assert.equal(getGalaxyNavigationItems(emptyTree, inspected).length, 4);
+  assert.equal(getGalaxyNavigationItems(emptyTree, inspected).length, 6);
 });
 
 test("cursor wraps and invalid routes cannot corrupt the selected hierarchy", () => {

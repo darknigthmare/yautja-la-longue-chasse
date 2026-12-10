@@ -16,7 +16,7 @@ const weights = {
 const modes = ["rapide", "prudent", "clan"];
 
 test("short, cautious and clan-based routes all traverse only actual V159 edges", () => {
-  assert.equal(ids.length, 12);
+  assert.equal(ids.length, 18);
   for (const from of ids) {
     for (const to of ids) {
       for (const mode of modes) {

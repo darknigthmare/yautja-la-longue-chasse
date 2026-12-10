@@ -188,7 +188,10 @@ const route = (a: string, b: string, type: SpaceRouteTypeV159): SpaceRouteV159 =
   id: `route-${a.replace('system-', '')}-${b.replace('system-', '')}`, type,
   systems: Object.freeze([a, b]) as readonly [string, string], legs: PROPOSED_ROUTE_LEGS_V159[type],
 });
-/** Proposé : réseau tracé entre les 12 systèmes déjà présents (`galaxyRegistry.ts`). */
+/** Original chart routes. The fifteen historical links and their IDs remain
+ * unchanged so active manifests, deterministic incidents and receipts reload.
+ * The nine frontier links below connect the six survey systems without
+ * assigning them a clan owner, a human era or a new ship entitlement. */
 export const SPACE_ROUTES_V159: readonly SpaceRouteV159[] = Object.freeze([
   route('system-oseris', 'system-nivalis', 'clan'),
   route('system-nivalis', 'system-cinder', 'clan'),
@@ -205,6 +208,18 @@ export const SPACE_ROUTES_V159: readonly SpaceRouteV159[] = Object.freeze([
   route('system-vardos', 'system-umbra', 'interdite'),
   route('system-umbra', 'system-tempest', 'interdite'),
   route('system-pelagos', 'system-tempest', 'interdite'),
+  // Jardins Extérieurs: a return to Oseris and a loop between the three worlds.
+  route('system-oseris', 'system-eryndor', 'sauvage'),
+  route('system-eryndor', 'system-sequoia', 'sauvage'),
+  route('system-sequoia', 'system-khar-sul', 'sauvage'),
+  route('system-khar-sul', 'system-eryndor', 'sauvage'),
+  // Confins des Marées: an approach from Pelagos and its own return loop.
+  route('system-pelagos', 'system-aruun', 'sauvage'),
+  route('system-aruun', 'system-velsith', 'sauvage'),
+  route('system-velsith', 'system-thren', 'sauvage'),
+  route('system-thren', 'system-aruun', 'sauvage'),
+  // One frontier crossing joins the new sectors without bypassing old routes.
+  route('system-khar-sul', 'system-velsith', 'sauvage'),
 ]);
 /** Proposé : système de départ d’une ancienne sauvegarde (celui de la première chasse, Oseris-IV). */
 export const PROPOSED_DEFAULT_SYSTEM_V159 = 'system-oseris';
@@ -868,6 +883,8 @@ export interface SpaceRoutesContextV159 {
   clanMarks?: number;
   /** A verified in-game epoch only; never inferred from the browser clock. */
   confirmedYear?: number | null;
+  /** Trusted campaign clock sample, never a timestamp supplied by the action. */
+  elapsedGameMs?: number;
   stationEconomyV6?: Pick<StationPortContextV6,'marks'|'honor'|'unlockedGearIds'|'gearUpgrades'|'completedMissionIds'>;
 }
 
@@ -911,6 +928,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       systemId: state.currentSystemId,
       shipId: context.ship.shipId,
       confirmedYear: context.confirmedYear ?? null,
+      elapsedGameMs: context.elapsedGameMs,
       stationRecon: state.stationReconV3 ?? [],
       marks: context.stationEconomyV6?.marks ?? -1,
       honor: context.stationEconomyV6?.honor ?? -1,
@@ -944,6 +962,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         currentSystemId: state.currentSystemId,
         shipId: context.ship.shipId,
         confirmedYear: context.confirmedYear ?? null,
+        elapsedGameMs: context.elapsedGameMs,
         surveyRecords: state.galaxySurveys ?? [],
         stationReceipts: state.stationReconV3 ?? [],
       },
@@ -962,7 +981,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     if (state.location.kind !== 'system' || state.currentSystemId !== action.systemId)
       return deny('Le vaisseau doit être présent dans le système de cette station.');
     const recorded = performStationReconV3(
-      state.stationReconV3 ?? [], action, context.confirmedYear ?? null,
+      state.stationReconV3 ?? [], action, context.confirmedYear ?? null, context.elapsedGameMs,
     );
     if (!recorded.accepted) return deny(recorded.message);
     state.stationReconV3 = recorded.journal;
@@ -995,7 +1014,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       return deny('Rejoins réellement ce système avant d’activer les capteurs.');
     const forbiddenApproach = spaceRoutesFromV159(action.systemId).some(route => route.type === 'interdite');
     const surveyed = action.kind === 'survey-pulse'
-      ? scanGalaxySurveyV1(state.galaxySurveys ?? [], action, forbiddenApproach ? 32 : 16)
+      ? scanGalaxySurveyV1(state.galaxySurveys ?? [], action, forbiddenApproach ? 32 : 16, context.elapsedGameMs)
       : silenceGalaxySurveyV1(state.galaxySurveys ?? [], action.systemId);
     if (!surveyed.accepted) return deny(surveyed.message);
     state.galaxySurveys = surveyed.journal;

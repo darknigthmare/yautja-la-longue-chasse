@@ -1,0 +1,53 @@
+.viewport {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.viewport.nodeArt {
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.03) contrast(1.08);
+}
+
+.viewport.dossierArt {
+  width: min(64%, 570px);
+  filter: saturate(1.08) contrast(1.08) drop-shadow(0 28px 35px #000);
+  animation: bodyDrift 18s ease-in-out infinite alternate;
+}
+
+.viewport.siblingArt {
+  display: block;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid rgba(108, 229, 211, 0.3);
+  border-radius: 50%;
+  background: #071010;
+}
+
+@keyframes bodyDrift {
+  to { transform: translateY(-2.2%) scale(1.015); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport.dossierArt { animation: none; }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.schematic {
+  color: var(--node-accent, #8ddbc7);
+  background: radial-gradient(circle, rgba(28, 73, 71, 0.35), transparent 70%);
+}

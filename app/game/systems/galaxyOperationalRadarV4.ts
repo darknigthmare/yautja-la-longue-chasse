@@ -7,6 +7,7 @@ import { SPACE_HUNT_SITES_V4 } from "./spaceHuntSitesV4";
 import { stationPortSpecV6 } from "./spaceStationPortV6";
 import { orbitalSignalsInV175, type OrbitalSignalReceiptV175 } from "./orbitalSignalsV175";
 import type { StationReconJournalV3 } from "./spaceStationOpsV3";
+import { projectPlanetarySystemV1 } from './planetaryOrbitV1';
 
 /**
  * Grounded tactical map overlays. Every plotted coordinate is from a real
@@ -43,6 +44,7 @@ export interface GalaxyOperationalRadarContextV4 {
   surveyedBodyIds?: readonly string[];
   stationRecon?: StationReconJournalV3;
   orbitalReceipts?: readonly OrbitalSignalReceiptV175[];
+  elapsedGameMs?: number;
 }
 const chronology = (window: readonly [number, number] | null | undefined, year: number | null): GalaxyRadarEraV4 => {
   if (!window) return "no-era-rule";
@@ -71,7 +73,9 @@ export function galaxyOperationalContactsV4(
   const system = GALAXY_SYSTEM_REGISTRY.find(entry=>entry.id===context.systemId);
   if (!system) return [];
   const output: GalaxyRadarContactV4[] = [];
-  for (const body of system.bodies) {
+  const bodies = context.elapsedGameMs === undefined ? system.bodies
+    : projectPlanetarySystemV1(system.bodies, context.elapsedGameMs);
+  for (const body of bodies) {
     const sites = SPACE_HUNT_SITES_V4.filter(site=>
       site.systemId===system.id && site.anchorBodyId===body.id);
     for (const kind of ["physical","memory"] as const) {

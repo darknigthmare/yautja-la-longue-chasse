@@ -23,6 +23,17 @@ export interface DevRecentAddition {
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
+    id: 'planetary-reconnaissance', title: 'Planètes · Orbites et reconnaissances', access: 'campaign',
+    summary: '92 astres dans 18 systèmes : orbites lentes, balayage et 40 sites de reconnaissance à deux voies.',
+    keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise'],
+    steps: ['Reprends une campagne disposant d’un vaisseau acquis au chantier. Rejoins réellement le système par une route.',
+      'Sur la carte du système, approche une planète de reconnaissance, effectue son balayage puis choisis la voie basse ou haute.',
+      'Prépare l’abri, relève les indices et le repère, reviens à la balise puis embarque. La pause permet de conserver la même sortie.'],
+    scope: '40 reconnaissances partagent 12 familles de terrain ; les huit chasses historiques restent distinctes. Les nouveaux relais annexes sont cartographiés, sans intérieur ajouté. Les recolorations ne sont pas de nouveaux mondes.',
+    source: 'docs/campagne/planetes-vivantes-20261210/README.md',
+    action: { href: '/', label: 'Reprendre la carte en campagne' },
+  },
+  {
     id: "reserve", title: "Réserve · Préparer, larguer, chasser", access: "session",
     summary: "Les six étapes de préparation, le marché de stase, la capture de faune et les terrains hybrides réunis dans un nouvel essai.",
     keywords: ["parachutes", "cinématique", "caissons", "capture", "canopée", "habitat", "28 secteurs"],
