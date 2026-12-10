@@ -153,7 +153,10 @@ if(process.argv.includes('--check-instrumentation')){
 await mkdir(out,{recursive:true});
 const bootstrap=await build({stdin:{contents:'export {applyMissionResult,defaultSave,SAVE_STORAGE_KEY} from "./app/game/save";export {GALAXY_NAVIGATION} from "./app/game/galaxyNavigation";export {applyHunterForgeToolReinforcementV146,forgeMaterialKeyV146,planForgeToolReinforcementV146} from "./app/game/systems/hunterCustomizationPersistenceV146";export {anatomyPartsV112,anatomyPartEligibleV112} from "./app/game/systems/anatomyHarvestV112";',resolveDir:root,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node',logLevel:'silent'});
 const mod={exports:{}};
-runInNewContext(bootstrap.outputFiles[0].text,{module:mod,exports:mod.exports,require:createRequire(import.meta.url),structuredClone,TextEncoder});
+// Playwright returns host-realm objects. Decode the unchanged JSON in the
+// reducer's own VM so its strict ledger object and array prototypes match.
+const parseBootstrapJson=runInNewContext(bootstrap.outputFiles[0].text+'\n;JSON.parse;',
+  {module:mod,exports:mod.exports,require:createRequire(import.meta.url),structuredClone,TextEncoder});
 let admission=mod.exports.defaultSave('2026-11-09T00:00:00.000Z');
 admission.profile.clanMarks=100;
 admission.inventory.fieldToolIds=['flaying-tool'];
@@ -530,7 +533,11 @@ async function field(){
     const harvestReceipt=sourcePrefix+'harvest-hide:'+preyId;
     const flayReceipt=sourcePrefix+'flay:'+preyId;
     assert.deepEqual([...terminal.toolUseIdsV112].sort(),[flayReceipt,harvestReceipt].sort());
-    const withoutPart=mod.exports.applyMissionResult(before,{...terminal,specimensV112:[]});
+    const beforeJson=JSON.stringify(before),resultJson=JSON.stringify({...terminal,specimensV112:[]});
+    const oracleBefore=parseBootstrapJson(beforeJson),oracleResult=parseBootstrapJson(resultJson);
+    assert.equal(JSON.stringify(oracleBefore),beforeJson,'The reward oracle retains the exact persisted campaign snapshot');
+    assert.equal(JSON.stringify(oracleResult),resultJson,'The reward oracle retains the exact native result except the declared part removal');
+    const withoutPart=mod.exports.applyMissionResult(oracleBefore,oracleResult);
     assert.equal(save.profile.honor,withoutPart.profile.honor+3,'Only the returned part adds three points to the other hunt rewards');
     assert.equal(save.missionProgress[missionId].attempts,before.missionProgress[missionId].attempts+1);
     assert.equal(save.inventory.harvestV112.settledEncounterRuns[missionId],run);

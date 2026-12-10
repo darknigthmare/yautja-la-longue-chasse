@@ -266,7 +266,8 @@ import { unlockedHuntSupportKindsV2, campaignHuntSupportStateV2, prepareCampaign
   renounceUnreadableHuntSupportV2 } from './huntSupportCampaignV2';
 import { isHuntScoutKindV1 } from './systems/huntScoutV1';
 import type { FieldSupplyControlledV3 } from './FieldSupplyPanelV3';
-import { applyFieldSupplyRestockV3, type FieldSupplyFlightV3, type FieldSupplyReportV3,
+import { applyFieldSupplyRestockV3, forfeitFieldSupplySortieV3, isFieldSupplyFlightV3, restoreFieldSupplyV3,
+  type FieldSupplyFlightV3, type FieldSupplyReportV3,
   type FieldSupplyRestockCommandV3 } from './systems/fieldSupplyV3';
 import { campaignFieldSupplyStateV3, campaignFieldSupplyAccessV3, prepareCampaignFieldSupplyV3,
   readCampaignFieldSupplyFlightV3, settleCampaignFieldSupplyV3, abandonCampaignFieldSupplyV3,
@@ -5967,7 +5968,6 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     'ownerSaveCreatedAt' | 'missionId' | 'encounterRun' | 'runId' | 'sequence'> | null = activeHuntSessionRef.current,
     releaseContract = false, reports: HuntRetirementReportsV3 = {}): boolean => {
     if (!sessionAliveRef.current) return false;
-    if (pendingSocialWriteRef.current && !persistSocialProgress({})) return false;
     const current = saveRef.current;
     const hasArrival = !!(current.planetArrival || current.planetArrivalRun);
     const operations = current.clanShipOperations;
@@ -5979,7 +5979,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const supportRelease = (releaseContract || terminal) && !!current.supportFacilitiesV2?.activeSortie;
     const fieldSupplyRelease = (releaseContract || terminal) && !!current.fieldSupplyV3?.activeSortie;
     const biomaskReleaseV2 = (releaseContract || terminal) && !!current.biomaskCampaignV2?.activeSortie;
-    if (!hasArrival && !needsRelease && !residenceRelease && !supportRelease && !fieldSupplyRelease && !biomaskReleaseV2 && !(releaseContract && expected)) return true;
+    if (!hasArrival && !needsRelease && !residenceRelease && !supportRelease && !fieldSupplyRelease && !biomaskReleaseV2 && !(releaseContract && expected)) return !pendingSocialWriteRef.current;
     const arrival = current.planetArrival;
     if (!expected || current.createdAt !== expected.ownerSaveCreatedAt ||
         (hasArrival && (!arrival || arrival.status !== 'complete' || arrival.ownerCreatedAt !== current.createdAt ||
@@ -5988,7 +5988,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     const latest = reconcileHuntWrite();
     if (latest.failure || (latest.save
-      ? latest.save.runId !== expected.runId || latest.save.sequence !== expected.sequence
+      ? latest.save.runId !== expected.runId || latest.save.sequence !== expected.sequence ||
+        latest.save.ownerSaveCreatedAt !== expected.ownerSaveCreatedAt || latest.save.missionId !== expected.missionId ||
+        latest.save.encounterRun !== expected.encounterRun
       : expected.sequence > 0)) {
       setSaveFailure(latest.failure === 'storage-unavailable' ? 'storage-unavailable'
         : latest.failure === 'read-failed' ? 'read-failed' : 'save-conflict');
@@ -6006,29 +6008,48 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const live = activeHuntSessionRef.current;
     const configuration = latest.save?.configuration ?? (live?.runId === expected.runId ? live.configuration : undefined)
       ?? current.planetArrivalRun?.configuration;
+    // Explicitly renouncing an old sortie can close its verified support records
+    // without importing a biomask that this campaign and departure never recorded.
+    const legacyBiomaskConfigurationV2 = latest.save ? latest.save.configuration : configuration;
+    const legacyRenouncementWithoutBiomaskV2 = releaseContract && !terminal && !!reports.renounce &&
+      reports.supportReport === undefined && reports.fieldSupplyReport === undefined && reports.biomaskReportV2 === undefined &&
+      current.biomaskCampaignV2 === undefined && isJsonObject(legacyBiomaskConfigurationV2) && legacyBiomaskConfigurationV2.biomaskFlightV2 === undefined;
     if (terminal && (supportRelease && !reports.supportReport || fieldSupplyRelease && !reports.fieldSupplyReport || biomaskReleaseV2 && !reports.biomaskReportV2)) {
       setSaveFailure('save-conflict'); setToast('Le bilan de fin doit inclure tous les soutiens et consommables emportés.'); return false;
     }
-    const support = supportRelease && configuration
+    const repeatedLegacySupportV2 = legacyRenouncementWithoutBiomaskV2 && !supportRelease && reports.renounce?.supportRevision !== undefined;
+    const support = (supportRelease || repeatedLegacySupportV2) && configuration
       ? reports.renounce?.supportRevision !== undefined && releaseContract && !terminal
         ? renounceUnreadableHuntSupportV2(current, configuration, reports.renounce.supportRevision)
         : abandonCampaignHuntSupportV2(current, configuration, latest.save?.snapshot ?? null, reports.supportReport) : null;
-    if (supportRelease && (!support?.ok || !support.state)) {
+    if ((supportRelease || repeatedLegacySupportV2) && (!support?.ok || !support.state) ||
+        repeatedLegacySupportV2 && !support?.repeated) {
       setSaveFailure('save-conflict');
       setToast(support?.message ?? 'Le retour des soutiens doit être confirmé avant de retirer cette chasse.');
       return false;
     }
-    const fieldSupply = fieldSupplyRelease && configuration
+    const repeatedLegacyFieldSupplyV3 = legacyRenouncementWithoutBiomaskV2 && !fieldSupplyRelease &&
+      reports.renounce?.fieldSupplyRevision !== undefined;
+    const previousFieldSupplyV3 = repeatedLegacyFieldSupplyV3 ? restoreFieldSupplyV3(current.fieldSupplyV3, current.createdAt) : null;
+    const previousFieldFlightV3 = configuration?.fieldSupplyFlightV3;
+    const repeatedFieldSupplyV3 = previousFieldSupplyV3 && !previousFieldSupplyV3.activeSortie &&
+      previousFieldSupplyV3.revision === (reports.renounce?.fieldSupplyRevision ?? -2) + 1 &&
+      isFieldSupplyFlightV3(previousFieldFlightV3, current.createdAt, expected.missionId) &&
+      previousFieldFlightV3.lease.runId === reports.renounce?.fieldSupplyRunId
+      ? forfeitFieldSupplySortieV3(previousFieldSupplyV3, { lease: previousFieldFlightV3.lease,
+        expectedRevision: previousFieldSupplyV3.revision }) : null;
+    const fieldSupply = repeatedLegacyFieldSupplyV3 ? repeatedFieldSupplyV3 : fieldSupplyRelease && configuration
       ? reports.renounce?.fieldSupplyRevision !== undefined && reports.renounce.fieldSupplyRunId && releaseContract && !terminal
         ? forfeitCampaignFieldSupplyV3(current, { runId: reports.renounce.fieldSupplyRunId, missionId: expected.missionId,
           expectedRevision: reports.renounce.fieldSupplyRevision })
         : abandonCampaignFieldSupplyV3(current, configuration, latest.save?.snapshot ?? null, reports.fieldSupplyReport) : null;
-    if (fieldSupplyRelease && (!fieldSupply?.ok || !fieldSupply.state)) {
+    if ((fieldSupplyRelease || repeatedLegacyFieldSupplyV3) && (!fieldSupply?.ok || !fieldSupply.state) ||
+        repeatedLegacyFieldSupplyV3 && !fieldSupply?.repeated) {
       setSaveFailure('save-conflict');
       setToast(fieldSupply?.message ?? 'Le retour des consommables doit être confirmé avant de retirer cette chasse.');
       return false;
     }
-    const biomaskV2 = biomaskReleaseV2 || releaseContract
+    const biomaskV2 = !legacyRenouncementWithoutBiomaskV2 && (biomaskReleaseV2 || releaseContract)
       ? reports.renounce?.biomaskRevisionV2 !== undefined && reports.renounce.biomaskRunIdV2 && releaseContract && !terminal
         ? forfeitCampaignBiomaskV2(current, { runId: reports.renounce.biomaskRunIdV2, missionId: expected.missionId,
           expectedRevision: reports.renounce.biomaskRevisionV2 })
@@ -6038,13 +6059,28 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (biomaskV2 && !biomaskV2.ok || biomaskReleaseV2 && !biomaskV2?.state) {
       setSaveFailure("save-conflict"); setToast(biomaskV2?.message ?? "Le biomask attend la confirmation de son retour."); return false;
     }
-    return persistSocialProgress({ planetArrival: null, planetArrivalRun: null,
+    const update = { planetArrival: null, planetArrivalRun: null,
       ...(released?.changed ? { clanShipOperations: released.state } : {}),
       ...(companions?.changed ? { companionResidence: companions.state } : {}),
       ...(support?.state ? { supportFacilitiesV2: support.state } : {}),
       ...(fieldSupply?.state ? { fieldSupplyV3: fieldSupply.state } : {}),
       ...(biomaskV2?.state ? { biomaskCampaignV2: biomaskV2.state } : {}),
-    });
+    };
+    const pending = pendingSocialWriteRef.current;
+    if (pending) {
+      let requested: unknown;
+      try { requested = JSON.parse(pending.updateSerialized); } catch { return false; }
+      const requestedUpdate = requested;
+      if (!isJsonObject(requestedUpdate) || pending.attempt.save.createdAt !== current.createdAt ||
+          Object.keys(requestedUpdate).length !== Object.keys(update).length ||
+          Object.entries(update).some(([key, value]) => JSON.stringify(requestedUpdate[key]) !== JSON.stringify(value))) {
+        setToast('Une autre progression attend sa confirmation ; son reçu reste conservé.'); return false;
+      }
+    } else if (legacyRenouncementWithoutBiomaskV2 && !hasArrival && !released?.changed && !companions?.changed &&
+        (support?.repeated || fieldSupply?.repeated) &&
+        (reports.renounce?.supportRevision === undefined || support?.repeated) &&
+        (reports.renounce?.fieldSupplyRevision === undefined || fieldSupply?.repeated)) return true;
+    return persistSocialProgress(update);
   }, [persistSocialProgress, reconcileHuntWrite]);
 
   const invalidateActiveHuntPersistence = useCallback((supportReport?: HuntSupportSortieReportV2, fieldSupplyReport?: FieldSupplyReportV3,

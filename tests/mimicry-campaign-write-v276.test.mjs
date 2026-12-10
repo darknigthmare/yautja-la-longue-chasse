@@ -30,7 +30,7 @@ function implementation(name, named = false) {
 }
 const built = await build({ stdin: { contents: `
 import {defaultSave,writeSaveWithStatus as nativeWrite,reconcileSaveWrite as nativeReconcile,
-  loadSaveWithStatus,applyMissionResult as nativeApply} from './save';
+  loadSaveWithStatus,applyMissionResult as nativeApply,normalizeHunterAppearanceV146} from './save';
 import {MISSION_BY_ID} from './data';
 import {createMimicryProfileV276} from './systems/mimicryProfileV276';
 import {mimicryCapturedGoalsV276} from './systems/mimicryCapturedGoalsV276';
@@ -41,6 +41,9 @@ import {loadActiveHuntSave as nativeLoadHunt,clearActiveHuntSave as nativeClearH
   writeActiveHuntSave,ACTIVE_HUNT_STORAGE_KEY} from './systems/activeHuntSave';
 import {settleCampaignHuntSupportV2} from './huntSupportCampaignV2';
 import {settleCampaignFieldSupplyV3} from './fieldSupplyCampaignV3';
+import {settleCampaignBiomaskV2} from './biomaskCampaignBridgeV2';
+import {hunterBiomaskIdentityV2} from './systems/biomaskIdentityV2';
+import {settleApprenticeTrialV5} from './systems/apprenticeTrialV5';
 import {deliverHarvestV112} from './systems/harvestInventoryV112';
 import {huntCargoWasExtractedV1} from './systems/huntRetreatV1';
 import {evaluateClanShipAccess,settleClanShipMission} from './systems/clanShipOperations';
@@ -52,6 +55,8 @@ import {settleQueenHuntMissionV163} from './systems/queenHuntV163';
 import {settleTribunalReparationHuntV147} from './systems/tribunalReparationHuntV147';
 export {defaultSave,nativeWrite,loadSaveWithStatus,writeActiveHuntSave,ACTIVE_HUNT_STORAGE_KEY,MISSION_BY_ID};
 ${implementation("explorationWriteFailure", true)}
+${implementation("isJsonObject", true)}
+${implementation("legacyHuntBiomaskIdentityV2", true)}
 export function createCampaignHarness(host) {
   const entry={ownerCreatedAt:host.save.createdAt},ui={save:host.save,failure:null,pendingHuntResult:null,
     toasts:[],screen:'hunt',settlements:0,writes:[],clears:[]};
