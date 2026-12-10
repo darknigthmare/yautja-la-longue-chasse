@@ -1,47 +1,43 @@
 {
-  "status": "PENDING_COMBINED_RUNTIME_REVIEW",
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-10 21:38:45 UTC",
   "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "sourceAdmissions": "composition-archive-20261210.json",
-  "note": "The seven published PR tips are composed with recovered clinical work. Old admissions and pending records remain archived. The current runtime still requires its own official candidate, independent review and exact-head CI qualification.",
-  "sourcePullRequests": [
-    {
-      "number": 312,
-      "head": "1b909364ba462a39eeb57b0a055b7cfd1f632f11"
-    },
-    {
-      "number": 314,
-      "head": "c1895947d6bd14afdb6126fe999bf6544f574d1d"
-    },
-    {
-      "number": 315,
-      "head": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2"
-    },
-    {
-      "number": 316,
-      "head": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd"
-    },
-    {
-      "number": 317,
-      "head": "f8e21b0206c604a9e4165e7f98dea7a1080e1186"
-    },
-    {
-      "number": 318,
-      "head": "0b0501ab772a92987fabbbb04f6afc0e0683654c"
-    },
-    {
-      "number": 319,
-      "head": "7871035149e067f958bbaf3872e222ba8e450644"
-    }
-  ],
-  "alreadyMergedPullRequest": {
-    "number": 313,
-    "head": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+  "sourceCommit": "78fea91abe0e5f0b185b69b223ac282a9e727243",
+  "sourceTree": "7f690c1ea539184a52c4896f3f7a8a2aa62f2b07",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "gitBlob": "f41e13ef721528ff442726d791f5eaa770825b6e",
+    "sha256": "900f9458cada9f217649c92507bfb94d0b33acb5d75384b63408153e2e19cee9",
+    "bytes": 1358623,
+    "files": 7033,
+    "entryBytes": 2800418827
   },
-  "previousPendingAdmission": {
-    "path": "resume-20261210/pending-admission-before-seven-pr-composition.json",
-    "sha256": "e677e186f3302ccbbafe77d69c2bb052861af823e6200b7857b575a79983e340"
+  "officialProduction": {
+    "workflowRunId": 48651648298,
+    "jobId": 149528375960,
+    "artifactId": 16459147602,
+    "exitCode": 0,
+    "reproduction": "PASS"
   },
-  "additionalSourceAdmissionArchives": [
-    "resume-20261210/pr312-v280-admission-archive.json"
-  ]
+  "independentReview": "root-review.json",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-648a/",
+  "sourceCompositionHistory": "composition-archive-20261210.json",
+  "targetedGameplayEvidence": {
+    "sourceCommit": "89a63828f915246b960a3e23b9ac0fee985c8920",
+    "workflowRunId": 48643972193,
+    "jobId": 149500852794,
+    "conclusion": "success",
+    "tests": 129,
+    "browserRecipes": 4,
+    "qualificationTransferToNewHead": false
+  },
+  "publicationChanges": "Documentation, deterministic workbook and exact inventory admission only; all7033 runtime input rows remain unchanged from sourceCommit. The publishing head must run its own full CI.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "artworkCertified": false
+  },
+  "note": "This replaces a pending current alias only after independent byte review. Historical inventory/admission/root-review/README and all original receipts remain preserved; generation-only receipt statuses are unchanged."
 }

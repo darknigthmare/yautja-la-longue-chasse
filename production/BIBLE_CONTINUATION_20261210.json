@@ -3,7 +3,7 @@
   "asOf": "2026-12-10",
   "mainCommit": "47e43fe35612d761af98f25980b3b424db43290c",
   "integrationBase": "d9338db893c5ac937aed83f5053fc651f95e2572",
-  "scope": "Quatre lots de continuation après examen des branches et PR. Les résultats locaux et la nouvelle qualification GitHub sont distincts; aucune clôture globale de la Bible ni certification artistique 1:1.",
+  "scope": "Quatre lots publiés après examen des branches et PR. Les résultats ciblés GitHub sur E sont prouvés; l'inventaire officiel est admis séparément, la qualification générale de la nouvelle tête reste suivie. Aucune clôture globale de la Bible ni certification artistique 1:1.",
   "lots": [
     {
       "id": "SYS06-R1-07",
@@ -11,7 +11,7 @@
       "title": "Ajourner et reprendre une audience",
       "state": "partially-implemented",
       "delivered": "Dossier, pièces et témoins conservés; reprise explicite et révision persistante contre les anciennes sauvegardes.",
-      "verification": "85/85 tests locaux, 8/8 scénarios du panneau, lint réussi; nouvelles sources à rejouer dans CI.",
+      "verification": "85/85 tests, huit scénarios navigateur et lint : CI GitHub E réussie (run48643972193). Audience physique et campagne complète restent ouvertes.",
       "remaining": "Audience physique, parcours naturel complet, équivalence manette/tactile et autres points SYS-06.",
       "evidence": "docs/tribunal-ajournement-sys06-20261210.md"
     },
@@ -19,9 +19,9 @@
       "id": "RESIDENCE-FORGE-V1",
       "priority": "P1",
       "title": "Objets forgés visibles au foyer",
-      "state": "integrated-targeted-local-pass",
+      "state": "integrated-targeted-ci-pass",
       "delivered": "Original à son emplacement enregistré; pièce portée cachée, établi, coffre et déménagement cohérents.",
-      "verification": "13/13 tests locaux, deux parcours 1280/390 et lint réussis; fixture finale typée, cadrage relu.",
+      "verification": "13/13 tests, deux parcours 1280/390 et lint : CI GitHub E réussie. Fixture réelle typée, cadrage revu localement.",
       "remaining": "Art complet des meubles et trophées, collisions/lumières et parcours naturel complet.",
       "evidence": "docs/gameplay/RESIDENCE_FORGE_VISIBLE_V1_2026-12-10.md"
     },
@@ -29,9 +29,9 @@
       "id": "ARSENAL-REFERENCE-V263",
       "priority": "P1",
       "title": "Références Feral, Dek et Crossbolt",
-      "state": "integrated-targeted-local-pass",
+      "state": "integrated-targeted-ci-pass",
       "delivered": "Deux éditions exactes raccordées aux modèles existants; lien Crossbolt corrigé vers le master V280; archive V260 conservée.",
-      "verification": "22/22 tests locaux; six confirmations/reprises Forge dans un harnais local; pixels, identités et empreintes vérifiés.",
+      "verification": "22/22 tests et six confirmations/reprises Forge : CI GitHub E réussie; références exactes et images existantes conservées.",
       "remaining": "232 références sans illustration/raccord dans cette base; generated-unvalidated et revue artistique humaine conservés.",
       "evidence": "docs/official-arsenal-reference-links-v263.md"
     },
@@ -39,18 +39,18 @@
       "id": "DEV-CATALOGUE",
       "priority": "P1",
       "title": "Accès et versions des chantiers",
-      "state": "integrated-targeted-local-pass",
+      "state": "integrated-targeted-ci-pass",
       "delivered": "31 accès, 13 jalons; destinations existantes, versions composées distinctes des PR ouvertes, lab biomask et stockage séparé explicités.",
-      "verification": "9/9 tests locaux, 11/11 contrôles navigateur, aucune erreur JS/HTTP ni écriture stockage, lint réussi.",
-      "remaining": "Les nouveaux modes des PR non composées restent ouverts; la nouvelle CI reproduit les sources publiées.",
+      "verification": "9/9 tests et onze contrôles navigateur : CI GitHub E réussie; aucune erreur JS/HTTP ni écriture de sauvegarde.",
+      "remaining": "Les nouvelles suites des PR non composées et la qualification globale de la nouvelle tête restent ouvertes.",
       "evidence": "docs/qa/dev-catalogue-integration-20261210/README.md"
     }
   ],
   "sourcePRs": [
     {
       "id": "#323",
-      "title": "Ajoute les vues FPS mobile et poste aux chasses natives et aux Îles",
-      "head": "fac494d65f2b5cd768976e071ce7d97ee8b5251e",
+      "title": "Complète les vues FPS : canon, acquisition réelle et arsenal natif",
+      "head": "304340431fb143bdad4a5c0a8c1d98c317162744",
       "state": "open",
       "composition": "Suite actuelle non déclarée intégrée",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/323"
@@ -65,10 +65,10 @@
     },
     {
       "id": "#321",
-      "title": "Reprise GitHub 4 : huit PR, clinique et biomasks composés",
-      "head": "aaee37bd3e6f09b2c62231ce4878bcdbbd142ecb",
+      "title": "Bible : audiences ajournables, forge visible, arsenal raccordé et catalogue /dev",
+      "head": "89a63828f915246b960a3e23b9ac0fee985c8920",
       "state": "open",
-      "composition": "Intégration poursuivie depuis sa qualification d933",
+      "composition": "Quatre lots publiés et contrôles ciblés sur E; inventaire G admis et qualification globale de la suite suivie séparément.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321"
     },
     {
@@ -137,9 +137,10 @@
     }
   ],
   "limits": [
-    "129 tests ciblés et recettes isolées ont réussi localement; un build, une campagne complète et les nouvelles sources CI restent des qualifications distinctes.",
-    "Les reçus et captures locaux ne sont pas supposés présents dans GitHub; les recettes publiées reproduisent les artefacts via la nouvelle CI.",
-    "Le candidat officiel d933 est historique pour les nouvelles sources. Une admission séparée reste nécessaire.",
-    "Les autres points de la Bible ne changent pas de statut."
+    "129 tests ciblés et quatre recettes navigateur sont réussis sur E89a63828 (run48643972193, job149500852794). Ce résultat n'est pas attribué à une autre tête.",
+    "La tête source G78fea91 conserve le même code produit et corrige un seul harnais de test; ses contrôles généraux sont rejoués après admission de l'inventaire.",
+    "L'inventaire G se rapporte à7033 fichiers. Les anciens inventaires, reçus et échecs sont archivés; une admission de fichiers ne prouve pas une campagne complète.",
+    "Les sources des autres PR ont été relues au2026-12-10. Les avancées plus récentes, dont PR323/30434043, ne sont pas déclarées intégrées.",
+    "Les autres points de la Bible ne changent pas de statut; les nouveaux lots radio et dépôt d'outils restent distincts tant qu'ils ne sont pas intégrés et testés."
   ]
 }
