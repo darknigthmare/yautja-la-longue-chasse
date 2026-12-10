@@ -1,34 +1,41 @@
 {
   "schemaVersion": 1,
   "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
-  "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
-  "sourceTree": "10ce62940cfa596d709a130ead817e1a6b0f513a",
-  "workflowRunId": "48399067061",
+  "sourceCommit": "5ad1aa6bbfe389fdac1cfac634b539079493d74b",
+  "sourceTree": "f60a8f485eb96459aa7ab17391b98231a70da3ed",
+  "workflowRunId": "48437196136",
   "zip": {
-    "bytes": 1296526,
-    "sha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174",
+    "bytes": 1308825,
+    "sha256": "4eed9446a82df2969ccef129cdb915767111e1f9da2d424c8cceb452d2e8b0b5",
     "crc": "PASS"
   },
   "candidate": {
-    "bytes": 1276845,
-    "sha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8",
-    "gitBlob": "dc5cbd6eb25bfd960f06714c5c9097fcf1328d2e",
-    "files": 6576,
-    "entryBytes": 2756493416
+    "bytes": 1295009,
+    "sha256": "86b4e6c913ca98b4c50b0591247ea27edddf899a84b47b998d2508f9d27040d3",
+    "gitBlob": "7e9a4e51537d84f5fe6a41afef5f1e13beee7b0e",
+    "files": 6679,
+    "entryBytes": 2760720941
   },
-  "baselineSourceCommit": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
-  "unchangedRowsAndGitObjects": 6573,
-  "added": 0,
-  "changed": 3,
+  "baselineSourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "unchangedRowsAndGitObjects": 6500,
+  "added": 103,
+  "changed": 76,
   "removed": 0,
-  "directlyHashed": 3,
-  "hashedBytes": 87405,
-  "historicalFilesUnchanged": 175,
+  "directlyHashed": 179,
+  "hashedBytes": 8170363,
+  "historicalFilesUnchanged": 202,
   "nativeChanged": [],
-  "nativeAdded": [],
-  "nativeUnchanged": 1789,
-  "allAppFilesCovered": 2793,
-  "declaredInputsCovered": 2950,
+  "nativeAdded": [
+    "public/game/childhood/v3/clan-arid-grounds.webp",
+    "public/game/childhood/v3/clan-basalt-grounds.webp",
+    "public/game/childhood/v3/clan-canopy-grounds.webp",
+    "public/game/childhood/v3/clan-cavern-grounds.webp",
+    "public/game/childhood/v3/clan-crags-grounds.webp",
+    "public/game/childhood/v3/clan-marsh-grounds.webp",
+    "public/game/childhood/v3/manifest.json"
+  ],
+  "allAppFilesCovered": 2813,
+  "declaredInputsCovered": 3032,
   "sourceHeads": [
     {
       "number": 231,
@@ -215,14 +222,35 @@
       "number": 303,
       "head": "5995d718ede15852bba072e5a8230fa580f45224",
       "retainedInAncestry": true
+    },
+    {
+      "number": 304,
+      "head": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 307,
+      "head": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 308,
+      "head": "636432384922ca3858512948148b37dfa4bb7f83",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 309,
+      "head": "07b90735663adae2a94fa65cdc34b1321772ec35",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 310,
+      "head": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+      "retainedInAncestry": true
     }
   ],
   "receiptPreservedRaw": true,
-  "sourceCheckLog": "{\"result\":\"PASS_CURRENT_SOURCE_INPUTS\",\"sourceRef\":\"f33a290298953607253ce9e1543f8b97ed10cfeb\",\"files\":6257,\"bytes\":201521677,\"inventorySha256\":\"c56369be619e14f3fde50ae71e7000fba6213d0e9cc658ff3a893ac0e5d4dbcd\",\"currentSourceCovered\":true,\"runtimeExecuted\":false,\"historicalInventoryRewritten\":false}\n",
-  "consolidationSummary": "e materials without losing its custom paint (10.187438ms)\n✔ production scene leaves terrain and vegetation cold while updating nearby technological markers (6.33482ms)\n✔ production native attachment receives each observer vision and keeps the spectral canvas outside the second material conversion (11.018004ms)\n✔ a fresh public onset after stalled pose publication reaches the real receiver with its current pose first (6.583176ms)\n✔ a recent pose rejected by the unchanged 75ms send cadence does not suppress the new voice (4.095134ms)\n✔ a stop remains immediate with an old pose and cannot invoke a frame sampler (2.027296ms)\n✔ a stopped or absent transport owns no deferred onset and cannot replay it after reopening (1.801227ms)\n✔ the 81-slot publication is tied to its exact PR parent, producer and three unchanged native Congo captures (34.289671ms)\n✔ the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (1293.073377ms)\n✔ both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (274.664773ms)\n✔ the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (2.140523ms)\n✔ a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (372.472859ms)\n✔ the additive transition still rejects corruption in any of the original 38 recordings (271.07927ms)\nℹ tests 82\nℹ suites 0\nℹ pass 82\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 14083.75131\n",
-  "execution": {
-    "kind": "GitHubActionsRecovery",
-    "recoveryRunId": "48400276828"
-  },
-  "scope": "Official declared-input artifact, exact Git object preservation and source ancestry. Application CI, native journeys, production and human art review are separate."
+  "scope": "Official declared-input artifact and source ancestry only. Full application CI, native journeys, deployment and human art approval remain separate.",
+  "sourceCheckLog": "{\"result\":\"PASS_CURRENT_SOURCE_INPUTS\",\"sourceRef\":\"5ad1aa6bbfe389fdac1cfac634b539079493d74b\",\"files\":6317,\"bytes\":202324412,\"inventorySha256\":\"214ebed5de3f4a2aad2b2f73cc841fc876a602120792771c55f7672285082f61\",\"currentSourceCovered\":true,\"runtimeExecuted\":false,\"historicalInventoryRewritten\":false}\n",
+  "consolidationSummary": ".540719ms)\n\u2714 a fresh public onset after stalled pose publication reaches the real receiver with its current pose first (9.519548ms)\n\u2714 a recent pose rejected by the unchanged 75ms send cadence does not suppress the new voice (5.077665ms)\n\u2714 a stop remains immediate with an old pose and cannot invoke a frame sampler (2.711124ms)\n\u2714 a stopped or absent transport owns no deferred onset and cannot replay it after reopening (5.497857ms)\n\u2714 the 81-slot publication is tied to its exact PR parent, producer and three unchanged native Congo captures (51.485223ms)\n\u2714 the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (1896.622397ms)\n\u2714 both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (422.181198ms)\n\u2714 the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (2.91376ms)\n\u2714 a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (560.017009ms)\n\u2714 the additive transition still rejects corruption in any of the original 38 recordings (422.986172ms)\n\u2139 tests 82\n\u2139 suites 0\n\u2139 pass 82\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 20490.629484\n"
 }

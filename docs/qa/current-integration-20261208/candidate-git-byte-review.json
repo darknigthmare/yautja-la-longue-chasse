@@ -1,23 +1,1255 @@
 [
   {
-    "path": ".github/workflows/clan-war-v131.yml",
-    "bytes": 19513,
-    "sha256": "fc8e494b5999a90cba3350476d602aa6b5e94d563f7905b4ba22c57cbacf322e",
-    "gitBlob": "95cae2a9f2b2025002763ee73b8a0031344609df",
+    "path": ".github/workflows/biomask-fit-v1.yml",
+    "bytes": 3727,
+    "sha256": "b3939eb05d92c95003d42fabca29a058fbb763e7488cba56f9a88f26e5307f15",
+    "gitBlob": "b3b35305caf14f4bfba1dc7cac4244cd0f5ee169",
     "status": "MATCH"
   },
   {
-    "path": ".github/workflows/reserve-hunt-tactics.yml",
-    "bytes": 43525,
-    "sha256": "038504806c4512c5ba0046d70ccc6eb5fda67039766a31540ccf3d09a5ed9d5b",
-    "gitBlob": "af1d180281f9df6ae8d9cf989aa578043ef7dba1",
+    "path": ".github/workflows/biomask-revision-exports-20261209.yml",
+    "bytes": 4912,
+    "sha256": "9aaacc1b7fb5c3fad485455a07136805675096d034b15b85236f2baf2856c370",
+    "gitBlob": "b24f36751d2662cbc18c831ef240508e98c5a83b",
     "status": "MATCH"
   },
   {
-    "path": "scripts/qa-reserve-continuation-browser.mjs",
-    "bytes": 24367,
-    "sha256": "74623ea1036bd456b1a7cb34599cebedeeb163368edb75c83fb90c12e817fe6b",
-    "gitBlob": "6473d4855c6f2496bdeaffb66645228caad133aa",
+    "path": ".github/workflows/gameplay-cloud-v94.yml",
+    "bytes": 5968,
+    "sha256": "2f26b90cc32c9136421b1c575dfe23ef43c1ef8c4e0c299756925c88a813d44f",
+    "gitBlob": "46131ea84a9491502e2eee1082f4f8d1bb86aa83",
+    "status": "MATCH"
+  },
+  {
+    "path": ".github/workflows/life-paths-v3.yml",
+    "bytes": 7973,
+    "sha256": "7a7b80fb6604c04f0c4cf3778c545e54c7453574c29f9a94a50017f0c091203f",
+    "gitBlob": "c4a7adc621716bf028c0d9fbb7a7295df0944c3f",
+    "status": "MATCH"
+  },
+  {
+    "path": ".github/workflows/modular-weapons-gameplay.yml",
+    "bytes": 17964,
+    "sha256": "fe77675bcf33ccd88b3b620e886778e34af85b52674db855477dd3f85939ac28",
+    "gitBlob": "9a86650367d4d2462593255dbbcd254f7a85c02e",
+    "status": "MATCH"
+  },
+  {
+    "path": ".github/workflows/yautja-triad-tactics-v25.yml",
+    "bytes": 3242,
+    "sha256": "2aca7d5fe23a583741c4aa3527df55f59728258ea014078f97e3f16ed0414e3e",
+    "gitBlob": "70151c5792bac12b06276f71c1919314ed3e312a",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/dev/appearance-exercise.tsx",
+    "bytes": 8025,
+    "sha256": "43946bd38ccbc8970a0e4f8c5032e908c44b9f9f063847f4573c7afe87b7b88d",
+    "gitBlob": "7ba7818cd55850a7e1cd9d75c16725585888403e",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ApprenticeMentorshipPanelV2.tsx",
+    "bytes": 20335,
+    "sha256": "c30faee61579951443bedc0b753768d89e7d4e17289aaf9861e71375a285596d",
+    "gitBlob": "4571ceb745b2421779483d21d3965fb4a4592ea5",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/BadBloodNativeHuntV3.module.css",
+    "bytes": 2346,
+    "sha256": "4aa704759828797dc31696453e8b7a7a93ea577a96c375006a7c05efdb8b6ad5",
+    "gitBlob": "564ae9bf3387af5017ae820a96b1ebdd8b14d84e",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/BadBloodNativeHuntV3.tsx",
+    "bytes": 13076,
+    "sha256": "fd75a4cdab423c86a3d8fca440a93f67cc27c7ac2f18f323cd07fb6757a36213",
+    "gitBlob": "cc2517549d30f3a0eb02dd33f2b5e9fb4518713c",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/BadBloodPredationPanelV2.tsx",
+    "bytes": 12679,
+    "sha256": "60990b925aa224cfb996f30734538307a8b2a7fac320313cf387a5f28b67b909",
+    "gitBlob": "5e78746f0d99e32fd0999cda9e6a845792661e0e",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/BiomaskFitEditorV1.module.css",
+    "bytes": 2198,
+    "sha256": "96001563fe29aad196265ffe4d496cef1862e0bdd67e2240ee2c283d04e0e7c5",
+    "gitBlob": "f6b4201edc1328453ad4e201bb947d1e35b6d656",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/BiomaskFitEditorV1.tsx",
+    "bytes": 8097,
+    "sha256": "57763d16a393e4a2f65726e4748ac635d438e9ca6ff98ff610a88f9032c91013",
+    "gitBlob": "084748af975a3777a548e73fc43a444dd83b27c6",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/CompanionQuartersScene.tsx",
+    "bytes": 15805,
+    "sha256": "dee8541af1cc0ae008bf5a612497d1cba64fb4c106f73b684bcaa3398d7cc058",
+    "gitBlob": "1c463995abe3c440c486dd1f0914e4fd2df49674",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ConservationPanelV112.tsx",
+    "bytes": 11010,
+    "sha256": "c6fea22c41e1216ed9e80f7635446f2cecb04a57938740e1deb2309b4c8ce1a3",
+    "gitBlob": "18c4892dcf940b53c8730507fda97526000ae626",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ConservationSpecimenV271.tsx",
+    "bytes": 7562,
+    "sha256": "1dd6355fc8133d0113d567fccf933213813acc3931111dc2259232ce7c26e721",
+    "gitBlob": "c9da77395ff26ed986e6614c43c43fd15f66cd80",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/FieldPackV112.tsx",
+    "bytes": 2426,
+    "sha256": "32a7380cb18cf10c9288e5d97686c692684a98658f6e014c908847d4fe5ac0eb",
+    "gitBlob": "a5104ed95d1f105302a32a02f31929ac654ea31e",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/GameClient.tsx",
+    "bytes": 714375,
+    "sha256": "f928ff06e4cb15e2d42e2b86c06c839f8f5af6988da8f2d6edbc910af013f8ea",
+    "gitBlob": "99d5d67c3f0a89ad24776af1b8bd572671b3f069",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HardcoreChroniclePanelV155.tsx",
+    "bytes": 6300,
+    "sha256": "93631de2cb8f96bda1c83e060823a12c29ca9bb55d7592b64d01b0d9dd3094f4",
+    "gitBlob": "adc9131e1f54425a9683793b3c834a73f48867be",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HomeworldModularHunter.tsx",
+    "bytes": 21624,
+    "sha256": "02a59d9a921fc3906e88fc8ecb8a6538a3c12dc4c6a5c4944b0d063023b7cd6d",
+    "gitBlob": "bcdbe48b438ebc9d364dcdf1b15d657e23a1189b",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HuntCanvas.tsx",
+    "bytes": 1029972,
+    "sha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa",
+    "gitBlob": "34321ec6e850b90062c0e0fb9df59e8accafa16b",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HuntRitesMenuV77.module.css",
+    "bytes": 2942,
+    "sha256": "6b01da0a042ed69422bfaa4a3af5119295141d95c9b1bf4959d0e0e8b0518b27",
+    "gitBlob": "2260fc9f91761241a5c9ae9c4dafb6e714667fb0",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HuntRitesMenuV77.tsx",
+    "bytes": 15962,
+    "sha256": "63df22ff721c49756835e7c6dc315c220e97f18534491031654596b16b4bf89a",
+    "gitBlob": "1b01f7cd92b392468768ada7bece288f562c53e6",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HunterLookBasics.tsx",
+    "bytes": 22227,
+    "sha256": "1804b48d9615eb4574877f6c21b71692380bdea7b2d3a1c82cc42ee5bc50234a",
+    "gitBlob": "b30b6a51b783694aa12154004647f1f8df72b002",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HunterPieceForgeV146.tsx",
+    "bytes": 74072,
+    "sha256": "4b9e7002179bd2581f0630ee4480f75773e460965e5c99634f3265dce118ad10",
+    "gitBlob": "17f1ac07e42f44e37d69e94ad053276930cbf50d",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HunterRigPreview.tsx",
+    "bytes": 65551,
+    "sha256": "32fa51c82c068062d933063fa044f1afc5208bdba3c9c2d74d1922f4ea4dcccf",
+    "gitBlob": "012ae33e0fe7c9e02b04b17aaa2f838bf6076851",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/IslesModeV1.tsx",
+    "bytes": 203168,
+    "sha256": "773daa12d3e00f6700301d97d75231e90d45849fd7364faa7f33171d223691d2",
+    "gitBlob": "482ad6f2000b3de463a73bc9385968e23b849010",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/JusticePanel.tsx",
+    "bytes": 10842,
+    "sha256": "5a7de43b01f834ad53cd348e0831978ccbb6c7630e7d5759fd0dbf96e8646351",
+    "gitBlob": "1de8c16410c76297298c4c4ac6ddcdaf0cf92061",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/LifeMemoryV2.tsx",
+    "bytes": 3919,
+    "sha256": "72fa04e5f534773f8d96ca1a19db1ae66dc5128170b37642fcd221bfbae4e2db",
+    "gitBlob": "8b3891b7e65ec61831b2315e44a2c714e9b08b89",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/NurseryPrologueScreen.module.css",
+    "bytes": 11343,
+    "sha256": "cc4710e0810ad393a0a0f8555bebddb5948c57dfc7ea4a684653b6c0346e8c96",
+    "gitBlob": "0ddddc7305737f509f5ebcf5de7b559abee4ec0b",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/NurseryPrologueScreen.tsx",
+    "bytes": 56789,
+    "sha256": "22e3095a64501b684cf0a7e615476d34a891fd94b50fc4fe2d0b5cd73f68975b",
+    "gitBlob": "5368e5739ce2f585a5bad09ed2a6b6d4b1eb60e8",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/biomaskFitProfilesV1.ts",
+    "bytes": 7004,
+    "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc",
+    "gitBlob": "6034055ebe65d0d0467c44e12b74925a9cd0571a",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/childhoodChapterRenderingV3.ts",
+    "bytes": 13484,
+    "sha256": "351950014cae12a5108bff5cc1810bdfbf34451411faa71f729be187f1b3bab4",
+    "gitBlob": "e29e5447c4d5c4cb31d80920566c975ccfb16649",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/components/HuntMimicryControlsV275.module.css",
+    "bytes": 6348,
+    "sha256": "fc151739fbf4a08f9723a8b45e9418acef24d445d3328c5049511d6e77af26b0",
+    "gitBlob": "009dbba3b43c0c0c5de7f6b5d06ea6a46a3cc3cd",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/components/HuntMimicryControlsV275.tsx",
+    "bytes": 13516,
+    "sha256": "819a563f76650d35d704bbb51c30bfc99ee1a48c2a3125abeb7bea0d72b709d3",
+    "gitBlob": "4da4a643974056d630cc48126005eabc3b7af9e9",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/data/biomaskFitCatalogueV1.json",
+    "bytes": 43,
+    "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20",
+    "gitBlob": "039eb8f703530659f7001fbaa8834400935e268b",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/homeworldTraversalAvatarV246.ts",
+    "bytes": 22265,
+    "sha256": "218de9929b4f065ad5f57d50a192c50fa5e008e1ad89827125c5237b3dd566e0",
+    "gitBlob": "28d768a4978f019090433b3f192835355481dcde",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/hunterLaserOptics.ts",
+    "bytes": 5246,
+    "sha256": "d01fa0fa10664b9d8d9a261103945e388fe3f985c9f07a0a9509bc38b5f77697",
+    "gitBlob": "baa0666a7f8ae532f8765a30fbc1c1b19a7383b6",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/hunterLookAppearance.ts",
+    "bytes": 2940,
+    "sha256": "a705a84e6154af87f487aebcde262a0360e9dddca4a9348acc997ee9f982f186",
+    "gitBlob": "938c81df560de4ee98b45fe18c8e9db9a96c5612",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/hunterVisuals.ts",
+    "bytes": 19152,
+    "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c",
+    "gitBlob": "02a71ee405e3c729d529d3db960378ea9d86decc",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/isles/islesFieldcraftV268.ts",
+    "bytes": 30177,
+    "sha256": "8454acd627fc1400337ed5477a17b840cfe65aec1987ea44b175ce42002f9011",
+    "gitBlob": "4044f72141b1bc3f412692bd7381f5317cf3104c",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/isles/islesFrameSchedulerV277.ts",
+    "bytes": 1823,
+    "sha256": "74697d55754fcb3cd68391a0adc1b247aaa3371017eae26e6ddeef25d68ec905",
+    "gitBlob": "2bdce35efe6ba910539b9bbd4e14ef1b6c1d6471",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/pitPersonalFighterArt.ts",
+    "bytes": 15191,
+    "sha256": "f89a781913b2d5ca01a1196026744f1fbd7c796a25e1ce2c2079732e77a421dc",
+    "gitBlob": "cc4f4777da06092e95512d9f5daca9d15e017749",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/pitPersonalFighterRenderingV147.ts",
+    "bytes": 21984,
+    "sha256": "c371fdb4227ec3cabf74947e2a348e9accf01a5997ee6242c9f51c3c39c586a9",
+    "gitBlob": "6d5c008e9647b0daf7f17d061dba208aea9c0262",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/save.ts",
+    "bytes": 183457,
+    "sha256": "0616f2168762eb5b1fc4f21793a86a5dba370342f5e061874707975aa6c02944",
+    "gitBlob": "bf63d40f295ecb29e734a16a571535b1d507ee27",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/anatomyHarvestV112.ts",
+    "bytes": 13859,
+    "sha256": "7c9f4979694f268ce3aca7e59fc211a8287df8f388371b507a76ffa41d4c10a3",
+    "gitBlob": "4426d8861ad6e6e95983f8d91def943b24a80c12",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/apprenticeDepartureV3.ts",
+    "bytes": 2302,
+    "sha256": "b07e0743df629e4851111f398bea54ee9d98a517de4e5fa56f0071b48e716740",
+    "gitBlob": "050b0a61ad1c33d132fc76c3415a3664ebc622e8",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/apprenticeFieldDossierV3.ts",
+    "bytes": 1610,
+    "sha256": "c7933b101665e7405e29c4e7d5f3e8e43aad951cfe5ef377a2584f88182102c7",
+    "gitBlob": "12314a88317331476941c84a30121fc1136a34b0",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/apprenticeMentorshipV2.ts",
+    "bytes": 31766,
+    "sha256": "0d9d50c19aa8dc913c51a6a7b62978f64d21ee819ef198ed9683f8f7f92e7b2e",
+    "gitBlob": "eec4307285dd222e266d08d6feea1946c94b6144",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/apprenticeNativeV3.ts",
+    "bytes": 2399,
+    "sha256": "8635d74f040773a1ef4e06e024bb73fd7925fa72f6cebe264402b9533e3f4cbf",
+    "gitBlob": "472c1dd4040c24b27e829d4f09b61c171e75d30f",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/badBloodNativeV3.ts",
+    "bytes": 37344,
+    "sha256": "b0e21e9424c3b3549ba2524916a280aacb275132780393269f2b5eb7d8d0b575",
+    "gitBlob": "e540d8ad6a6e9cd047fc0ca9279565104e7d9ed3",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/badBloodPredationV2.ts",
+    "bytes": 26987,
+    "sha256": "637b82d3712d6054b846d30eac3ab159f5c1ec7b363bf042a99069603b9cb3da",
+    "gitBlob": "cdc21931ee9d1236718a265e757ed9aa54884efb",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/birthOriginsV1.ts",
+    "bytes": 19781,
+    "sha256": "7fb562414451b5a4853ba201c0147dabfb3b9026a06d73aac86dfc8279c56f1b",
+    "gitBlob": "3e60f2935717872b9e54a3b3a4c7c36f837eea23",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/childhoodChaptersV3.ts",
+    "bytes": 25810,
+    "sha256": "9ea0a2378a718ddcedde5a14aef50f83e6eb6d3dea9450dcfa5f19a2afc33805",
+    "gitBlob": "e4e78987fe3a22f801771cd0f8a23c8aefc89cd1",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/companionDepartureV29.ts",
+    "bytes": 12005,
+    "sha256": "7deb661ad4c23576baabc3c828c333d9557a0d866d8ebe0a1b8eeb405141310c",
+    "gitBlob": "573f6477acdff0bcf48470ed9137bdd4f9bae496",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/companionMasteryV22.ts",
+    "bytes": 7710,
+    "sha256": "32ec3f1a02d6c166c04ca5d0a2177be06cec12969b0bd3b21e70edbabb3b13f7",
+    "gitBlob": "52114074b554ee830a90c7ac5cdd72864d81d0bb",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/companionResidence.ts",
+    "bytes": 158900,
+    "sha256": "6d154a1ed2c00a9266deb7f8fe877accbde97157b999053101abf8955b651773",
+    "gitBlob": "867bfee3aa286ffb0e18cc9c918a946c25a50bcd",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/companionWardrobeV21.ts",
+    "bytes": 7118,
+    "sha256": "3d89c7ba2769f044fce821e3d9cb79ec0a4b6136eb48f9cc5cb4dd12d26d67cd",
+    "gitBlob": "102c0b0353030678d6fba5331df8506ff483d13b",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/hardcoreV155.ts",
+    "bytes": 10088,
+    "sha256": "624caa305f902e0245a9d26d0e43331767e1c3535f2c96ff1d4874abcb1f03da",
+    "gitBlob": "7299bb77019b060eb8077719a9541b99873e7db3",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/harvestInventoryV112.ts",
+    "bytes": 22701,
+    "sha256": "e93c4a7c6b5279e0ae603f87dc9c24daa0edcf8353dcf0fef917596567edc6dc",
+    "gitBlob": "81c554827392b99a62ff891ccebed0c1bea36fc7",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntCarcassCarryPresentationV278.ts",
+    "bytes": 8277,
+    "sha256": "5e45d0abb60b64cd95cbb84eb8e205f529c37910e3bbea95885248243844b8aa",
+    "gitBlob": "a482091b3389a51a47d6f873bb2a81444bdd220d",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntFieldFeedbackV112.ts",
+    "bytes": 4225,
+    "sha256": "2ffda5e7132d5315bb31a18d687d6338ad12b796295150e3ebc73dfe924cddfb",
+    "gitBlob": "42f5390f19d7cddeccbc4e1a5fd816cf088d0f9c",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntFieldPresentationV112.ts",
+    "bytes": 21660,
+    "sha256": "07bbfa83b0bb9a56e7f5f48a1a0aa606e21da9609658e9f42f01c263d6ba7a16",
+    "gitBlob": "1d071781f22267d579abe8c0bf525ac148321b05",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntFieldworkPresentationV272.ts",
+    "bytes": 8784,
+    "sha256": "0ca66e4c97b273136255ed36f56fed764906c42adcf0aefa1fd48ddb7af6d46a",
+    "gitBlob": "9b656292f01a6929d399c343575cca3962da0dfe",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntFieldworkPresentationV281.ts",
+    "bytes": 17920,
+    "sha256": "5944a522c4f30812bb287542250b62a1e0db237fdf8aa4392a7b44b1ea21d7c9",
+    "gitBlob": "18bde4a535e0839a26e5fe9bfcd67bdc014ce212",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntRiteMethodsV281.ts",
+    "bytes": 3441,
+    "sha256": "08bdd10303207cba9d35e044e79beb5b285ec4545b2cbfbdf9dbded71407915f",
+    "gitBlob": "43144d2aef9ddef3b9d66b1231d3f540885669a3",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntRitesRuntimeV77.ts",
+    "bytes": 22669,
+    "sha256": "e81301495272b870d56c7fbc3304eec0b6029da8b3e5b982e23a47548a351a7e",
+    "gitBlob": "cf948002732a211e23accd12ebc6eff37c0970db",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntRitualPresentationV270.ts",
+    "bytes": 26262,
+    "sha256": "7d487759895cf29c6b5b2ab19d569366f4b0dd5d51352b4df33420a4b4ed1b00",
+    "gitBlob": "f85e159a31d2258a103644089ea073931d624a8a",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntSuspensionPresentationV271.ts",
+    "bytes": 10069,
+    "sha256": "e9eb8ccb72b8aea6ef6e016133ec7d613b4f2446d162374633807b2236d20f03",
+    "gitBlob": "06e99b66855a44839e49b83d005c9fee08a4fec0",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntSuspensionTimingV279.ts",
+    "bytes": 2000,
+    "sha256": "60b009f37180eb209032b8ce0e662e0e7cb12609e698bef9e7bb991378e0c8a8",
+    "gitBlob": "502a587bd61ade15ddc7c1ce16d7587471fa2451",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntTrophyCueV278.ts",
+    "bytes": 9535,
+    "sha256": "4eb5ca33c84090c4f7b6ae464d2160564272df47b57a639aae679b30e2ac488f",
+    "gitBlob": "f8ef99b7bc2411d1a6e6e46d27fc4f710762db38",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/huntTrophyPartsV281.ts",
+    "bytes": 4515,
+    "sha256": "7e5b10b267a6275967a7f6d7a0ca53b6aed1f21c5c5274695d2921179e288400",
+    "gitBlob": "1b47ea56e705c1785bcec1d551eed9cc480c17be",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/justice.ts",
+    "bytes": 34251,
+    "sha256": "512321eb9bbd2d349ad3bf0daced0adbe27c801e4254011b1907eadcbe549dda",
+    "gitBlob": "f6784ffda9fa177721cc29147cb0adfbdd715dc4",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/lifeActivitiesV2.ts",
+    "bytes": 2657,
+    "sha256": "1a9a70680f7b5e432a715247f8c7e9046e42af1ea5e3d4e7147c62dc80ccefd5",
+    "gitBlob": "fa843f0936d67a5a3b764d2914a1536462c8024c",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/mimicryPreviewV277.ts",
+    "bytes": 2906,
+    "sha256": "409422b4054924d685bb44299b1f920cd47f67f75e68872f68e7d41279cb0271",
+    "gitBlob": "6344d76d5f75148145c2d0f703859e5c0581cfed",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/nurseryCampaign.ts",
+    "bytes": 7790,
+    "sha256": "b5365b588185290af1e2f79fcfc08e11c014e4d7a44db5012220da83a4358cdf",
+    "gitBlob": "dfa184e11e5d0e6c0ca59a7044329a61d51dcedf",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/planetInsertion.ts",
+    "bytes": 25639,
+    "sha256": "47b9799df6a4c9fe571cbeb047394184fd33bcee02e4152ca2b667e46ac58544",
+    "gitBlob": "b8c6bf5a638d006409ab23e900868040bd24a3bd",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/reserveCaptureExpeditionV2.ts",
+    "bytes": 51257,
+    "sha256": "e039a4110e7b93e849f16f48d6acd56ad4490b7967b12f9c79d4545eefa66bc6",
+    "gitBlob": "3067e4309c628337793ea88167fd5c32159490f4",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/ritesOfHuntV77.ts",
+    "bytes": 30872,
+    "sha256": "216c43c1e9f183207f8a4e0918132305d5a87f81556b873a793cfe8a127cd918",
+    "gitBlob": "47349821732dee3538d418f0f44db4bf16af7225",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/types.ts",
+    "bytes": 41572,
+    "sha256": "640ed2aa05925902c3cb94aa4cec74772c4fe8c0da46fd1214e3f4baa54122b6",
+    "gitBlob": "29c102405461aa37bcbf32ea3bd2f3db7a9ebd35",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/userHunterVariants.ts",
+    "bytes": 33473,
+    "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852",
+    "gitBlob": "a92bd87d41b5de52792fc1a7435631df83c7bd44",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/campagne/culture-yautja/README.md",
+    "bytes": 24279,
+    "sha256": "d2cbed2eb257391f61c3759dfa9582a3c9bf34770b2d2b53d096dbc802c9b70b",
+    "gitBlob": "b7fd18f90b6df587fff23762ff6fbc4f3d87c555",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/apprentice-native-v3-20261209.md",
+    "bytes": 10710,
+    "sha256": "ac973bc30c939cfefcbd2fc33128c43bcb48d7560f2d21aabfad621ddc5aa314",
+    "gitBlob": "a2d55fdee237f2926bc6248714af1db1b4097db8",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/bad-blood-native-v3-20261209.md",
+    "bytes": 12057,
+    "sha256": "b85c7782c200c1efebb6d715511e478edf862789306eb01624a2d26f3a7e7148",
+    "gitBlob": "6665dc077734ba564e18afb00b67d24f4198388c",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/childhood-chapters-v3-20261209.md",
+    "bytes": 9133,
+    "sha256": "29d6a65352d88611a3cc2ff64e91c4eab3face1a03985d052165571c0ecee71a",
+    "gitBlob": "d988b9777a60e9a563c67003c21b0d646c4d2c58",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/isles-v277-20261209.md",
+    "bytes": 9039,
+    "sha256": "d7ffe00180830eb65eb8c9a532cac022c159a6f9c383f2d3d3863a89de4eaec8",
+    "gitBlob": "4bf0399c9b0d5d54f86dfafa809772c350be6df1",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/life-paths-v3-20261209.md",
+    "bytes": 8168,
+    "sha256": "eb42aba218b7e8f08eac67712d04d78c838f2a2011c0d9009513027d61a48e20",
+    "gitBlob": "3e8a6bc49b0b3bd6339f4b4f65aa90ffdb715287",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/phg-disc-recovery-v277-20261209.md",
+    "bytes": 5491,
+    "sha256": "6ff6d7a0a75ca6b4f4af8c1a18c73376514a637882b35717418c0a8a58682ffe",
+    "gitBlob": "e3cd7c6129dbb4e9f0c83bef21152e041c59e174",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/reprise-vocalisations-phg-v277-20261209.md",
+    "bytes": 7054,
+    "sha256": "9338c0a12d52f6b93b5fe2690d6f6295800b5fc6dcd9eaa6cc721f22f6892e9d",
+    "gitBlob": "4779027f77efb2c4ee9e1c07a282cc28b0bb9c4b",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/hunt-feedback-v281.md",
+    "bytes": 10575,
+    "sha256": "207316de44b1acd958e72eb4524aa26c01c618609fd91fd85f70ad88ae7ef9e3",
+    "gitBlob": "bfceb0bbc91c51ecf24f056f827cad00efe51b02",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/qa/life-paths-v3-20261209/assets.json",
+    "bytes": 1519,
+    "sha256": "af10a60f2565f490ed6588d7b71f995772da70856fd01e54913a7b353c007a07",
+    "gitBlob": "75db596c4bcc7b51586dcedea668578c4da23b56",
+    "status": "MATCH"
+  },
+  {
+    "path": "production/biomask-fit-v1/README.md",
+    "bytes": 7744,
+    "sha256": "b733ccfda2c7664c6c007122dcea356621b9dc31cfa0c236606d8596ab495d7e",
+    "gitBlob": "40296c5359c5f26d9e5a169c219581ab6aba50cd",
+    "status": "MATCH"
+  },
+  {
+    "path": "production/hunt-feedback-v281/README.md",
+    "bytes": 5345,
+    "sha256": "10b61dc6bedf47c968826db7496ef170121476c0492c20a61426ab29c900bf8b",
+    "gitBlob": "3d603406fa11934bc06817a204f2a3832fe335da",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/childhood/v3/clan-arid-grounds.webp",
+    "bytes": 457938,
+    "sha256": "fae31db36b1477435da6b3b0605593f623ed575e97f5f50f6a7cd5778563a488",
+    "gitBlob": "9cf4a322e0e09338646bcc7aa654a3135fbfb5e4",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/childhood/v3/clan-basalt-grounds.webp",
+    "bytes": 369276,
+    "sha256": "0ae0fbf257d3303398f9080c9d4542f89928bf17b8cac8a335f55d24fef66df9",
+    "gitBlob": "48f4f35fde834ae85cf46a698d87498628fb8486",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/childhood/v3/clan-canopy-grounds.webp",
+    "bytes": 529712,
+    "sha256": "2bbb5d40b5e337a2f9b593b522aa713134c8c3dc771ff2fcb268c40ef6595c0a",
+    "gitBlob": "d62e05d6d4ce4fe44449e1d900a358fba6032384",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/childhood/v3/clan-cavern-grounds.webp",
+    "bytes": 415302,
+    "sha256": "4e5890e5af5fd16332c49ec0f3154d0b416d97971b8f37acbbe0444b0006396d",
+    "gitBlob": "4395e27503cd36cb941141ae268bb473dcd412ce",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/childhood/v3/clan-crags-grounds.webp",
+    "bytes": 479986,
+    "sha256": "c0d65b5fa6e4f0b94dba8e24ae906b0a0b5be81841807b2eff886790739c9f4b",
+    "gitBlob": "f46c02803d612adc23dda7299f67502d83a42183",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/childhood/v3/clan-marsh-grounds.webp",
+    "bytes": 628648,
+    "sha256": "c54107c5b18546117d4f827375f4c65263d0315f20e8e2fc770a1065782ebd8c",
+    "gitBlob": "b07f38480c519b13560db08204f4fe9969a37dee",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/childhood/v3/manifest.json",
+    "bytes": 12441,
+    "sha256": "f4865cd3b2f728f8c0d257ffd4ac30a441963dc198f406135283c3d796dfee37",
+    "gitBlob": "b40712995d063ee0885369175543af6639e81f67",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/export-biomask-revisions-20261209.mjs",
+    "bytes": 11008,
+    "sha256": "148f48380db7b2b1764df6a4bd5d380abd8c631fc4c230b38dda9b5e1b2f993d",
+    "gitBlob": "43b0164c2243712ba5a255309a54d33c6a58bac8",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-biomask-fit-v1.mjs",
+    "bytes": 23936,
+    "sha256": "cad867e6e44e29fb119f1eb2d618089a046dc78db7951659c17c6602e4df3080",
+    "gitBlob": "fd687c790d6b16c0a7114f090c87ae9a0119d381",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-birth-clans-v2.mjs",
+    "bytes": 10856,
+    "sha256": "bab75161b4a19d37fc8b02a5c2da32ef6058d6cf3c447b0f063f4344aa2801eb",
+    "gitBlob": "f30a5d23508fbfde6496062b61a8a161a8aff486",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-childhood-chapters-v3.mjs",
+    "bytes": 16259,
+    "sha256": "7a0103820e429316729603086b3899d13c7a540d18de6292787bf377cccab292",
+    "gitBlob": "6d89f360d4ceead1dfd744e9cc6a2d0a6080a477",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-hunt-carry-visibility-v278.mjs",
+    "bytes": 18446,
+    "sha256": "e14a8a83bf94064b378734dfcc8adeecb01da6b403bf569136bb0b5a063930c9",
+    "gitBlob": "1ddc5a27f689247789a6bae8967f612c667504d4",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+    "bytes": 27216,
+    "sha256": "a3fc45ef7e082378716d4eefe8c6e11839c43054af40404706f9e58254cd5664",
+    "gitBlob": "ceea73d15768457f02c07a593ea542602d2cbda7",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-hunt-scout-target-v4.mjs",
+    "bytes": 28792,
+    "sha256": "0921ac683427c4c29a735bc2daf356e72377cbe8485f7ee0451d0ebf3421c80e",
+    "gitBlob": "02ee6a37335c78a2a9c194fdbc8382d9e57f6b71",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-hunt-trophy-gestures-node-v281.mjs",
+    "bytes": 28970,
+    "sha256": "6da7daa78646365de2a5f0ff294e7d0e817408944212a5d6d17f7a2115cca7ab",
+    "gitBlob": "2c2b6d8376535d39865b57b22cb847c6b7992484",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-hunt-trophy-gestures-v281.mjs",
+    "bytes": 9162,
+    "sha256": "f1332773f4b201fd78ee024dbc9396b50f8ad9838d17c4749c81b01660ac8740",
+    "gitBlob": "192c03bf70fa870cc28276a13dfceb469407c5db",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-hunt-trophy-methods-v281.mjs",
+    "bytes": 18477,
+    "sha256": "a1828d1bc432bb832758614e882aeb18181cd6570fff08c4f2bdd8bd3b09cd84",
+    "gitBlob": "e3d8df2d169cdb458e690adeab9f3f714b37330a",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-browser-barrier-v272.mjs",
+    "bytes": 2493,
+    "sha256": "4f4f8cb504c6f8f6d8ac865a8c14939c47c840ce9a35e7ce41402875d6578a04",
+    "gitBlob": "378268c1c67056d8c6bd374c19684b896a61f4fa",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-continuation-v277.mjs",
+    "bytes": 5374,
+    "sha256": "fe0d29e346d82efc3297994601a3f578bef57fa990b827485d472cc994e00f35",
+    "gitBlob": "68e58b0479fb90cad134277035222ee1d58d34ef",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-multiclient-v272.mjs",
+    "bytes": 31428,
+    "sha256": "68fc892ba1eefa0f9cb5d95f550abbc3367228242d4d42d28c920e2767e69153",
+    "gitBlob": "a3915e5df7d35d9127fcd54708fb633c15046dc4",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-runtime-observer-v272.mjs",
+    "bytes": 12922,
+    "sha256": "8cb0508556a767df6d717c576942ce27b04b06c32e6c047fda276996e9fc5670",
+    "gitBlob": "711b7ab24a749b278a94cf727954257b2e448a76",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-runtime-observer-v277.test.mjs",
+    "bytes": 8575,
+    "sha256": "22c3a7f77e4d2c8d8b5b8f2d76aa189f01dceb5df12c1e4da7d35342c603abdf",
+    "gitBlob": "d286602d72b315f566e773026aa14a7960723665",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-three-cost-v277.mjs",
+    "bytes": 26141,
+    "sha256": "8ff4d0a74d9da373a404f3095670fef9dcbfb0509b892bc4efd1d098c9ef9579",
+    "gitBlob": "1d9fd6b19250ed1346dbefbf19b33971eaccf989",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-v273-render-profile-instrument.mjs",
+    "bytes": 4914,
+    "sha256": "9ee03956db018ee6f7f993463ffff042cfeaff0775ab5c1cb267d1079e239855",
+    "gitBlob": "baf023a7d2da9b73fc4f4ca236954e7b50b62b76",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/runtime-v113-inputs.json",
+    "bytes": 248814,
+    "sha256": "21fc4177e280111ef9c2faa977dbe0e88a0a3d3836818c897b4119701e4129d6",
+    "gitBlob": "d26c04ca88c601a4d37cb5610db6e1441c9a6bf5",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/test-phg-continuation-v276.mjs",
+    "bytes": 1240,
+    "sha256": "59d68e69d37ecfbcdbad113b4416681dbb2b508754a8deab6d2b1c69cea68940",
+    "gitBlob": "5e09acffeaedc204f36f5e13b9ee3ccc4e4d86da",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/verify-life-paths-v3-assets.mjs",
+    "bytes": 1779,
+    "sha256": "ade16655adf2b97f6bed8f011adbec8dfa42dff77f8e675d4c3cff3b92de7bc3",
+    "gitBlob": "a12a5edeea5158b453e3dc9a2396484bd3a52414",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/apprentice-native-hunt-v3.test.mjs",
+    "bytes": 12886,
+    "sha256": "2631aae1a6bd9f3cab84b45b77207be6a783316d238adc9adf08b79f85f046c4",
+    "gitBlob": "f3efe2f0c3fc5d059a77578d894c99f4ff66028d",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/apprentice-native-v3.test.mjs",
+    "bytes": 16967,
+    "sha256": "29cb0a75788497a2c3fe42a8fb19b8585ebff119b708f181d8b664500a9c5536",
+    "gitBlob": "ccfa7d41982afd339034ff72448505f2607e6569",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/bad-blood-native-canvas-v3.test.mjs",
+    "bytes": 11356,
+    "sha256": "ea6aa58d768bd2c610b2b2642e98927d3365944016406249f2f15ed5485679e7",
+    "gitBlob": "2cb5e14b221bb26cd1b3af1b87b877e0a8487060",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/bad-blood-native-medical-v3.test.mjs",
+    "bytes": 7442,
+    "sha256": "40b331c95f30abaec65cb8944d259c5983f9ce45ac71926d9b9a6a8f8809be35",
+    "gitBlob": "4f58e8863386d11403782e448a1253f69a167eca",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/bad-blood-native-v3.test.mjs",
+    "bytes": 20689,
+    "sha256": "2ddefff051ff9f54c119131286aed96ef77a3b6762419949e369fe286d4eed5e",
+    "gitBlob": "6533a49e6d66b12bc1ad651eaedc7fc050bb33fe",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/biomask-fit-profiles-v1.test.mjs",
+    "bytes": 12108,
+    "sha256": "9852141e689499637d947d11e13cf657d750ddf3cc2d57d5fa6d40ae7e47debe",
+    "gitBlob": "bc27491c1696fd7693daa56174b54a7b3e1011d6",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/biomask-modular-fit-v1.test.mjs",
+    "bytes": 8468,
+    "sha256": "37bf2055f97142f6f5bc491838509d263051b0626963252d63d455c9263dff1c",
+    "gitBlob": "81ed3354173208b7cc9421a13138c7d3a760af90",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/biomask-native-render-fit-v1.test.mjs",
+    "bytes": 5361,
+    "sha256": "0cf9c88e15bddcd3fd1e975cb07cfb681d7a2ca2274ba3956946c1ff1400d832",
+    "gitBlob": "fc868a2ddf23538be5711999f2f903cd60063a98",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/browser/hunt-carry-image-comparison-v278.mjs",
+    "bytes": 2549,
+    "sha256": "072be6c55b68244352f7463bb317badcae88f648cd4acf41efa6320df18305a3",
+    "gitBlob": "48359a0eb82313edaf3019fee2b2ba13bb772521",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "bytes": 12258,
+    "sha256": "e6d14979b91be1a30f817792f616350fe4df791125ece5c93632b7e82ec83ab0",
+    "gitBlob": "984c71c25da22d9d67981d2ea171bb22b0875a96",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "bytes": 63999,
+    "sha256": "0aa93b278ba9d8472dde7fe9e6dc3e7a6faa96223bf2ccf992a7e12107e6e94d",
+    "gitBlob": "2f9cb0ea4a891e800ef604a46ab6a1711e46aed1",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "bytes": 13011,
+    "sha256": "8dd757d531d92d73a1cadaafe4c5c2306a066ce9557f60576f3c8c511d5f2d9d",
+    "gitBlob": "2dfd5f6237297b62a4af35b24b92441614564d5d",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "bytes": 10837,
+    "sha256": "26ee61897a4023a60ed4c09a523dede4b9fca266a04f101c9fa0328ae38e7141",
+    "gitBlob": "f877e5a3f88bd04418e14f4bd34f55f2d5d53dd9",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "bytes": 12775,
+    "sha256": "ce63d5f1234fe48b8d6d4c2408314092cc1dc0e1a507c081d44bfead3cbbe6f1",
+    "gitBlob": "b9a3df3f84da7486fb75d8f148b04461f64a6146",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/canonical-heroes-v20.test.mjs",
+    "bytes": 10497,
+    "sha256": "fb41826f6f8381028d63d07a1b77c400da4483502f5099b7c0862ab3f952d421",
+    "gitBlob": "999bc99c1bb2e108b4d6f74c65ebc7994fa48231",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/carcass-anatomy-v112.test.mjs",
+    "bytes": 15130,
+    "sha256": "afcae67775060de8b963cfe4b30c0ca4a19f94cd7bc4412d0cabf236a09d38be",
+    "gitBlob": "44382ee9cd91aaeed996b701207b9bc4eed8aeb7",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/childhood-chapters-v3.test.mjs",
+    "bytes": 13264,
+    "sha256": "ddbee165d2d4c6e64f838a0a9f3c473f720e402ca6bb6c55e08619d7209120a1",
+    "gitBlob": "a9a0b030e1782a93b43c578eaae4640d314aacc6",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/companion-recovery-view-v28.test.mjs",
+    "bytes": 28699,
+    "sha256": "1e0387a1bda7a6332c36317935d4da9804c82179d740c38076a3dfff9f3a647f",
+    "gitBlob": "99c475a7ac9c27c7608e7c27309987dc02587b59",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/companion-residence.test.mjs",
+    "bytes": 188812,
+    "sha256": "ad6a58503f0c79086286e9bd98b3a2912ec3630a4d49bb7498bf479e489ad613",
+    "gitBlob": "d75884dc4368b38d63b008d811f489f47d24f958",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/companion-wardrobe-v21.test.mjs",
+    "bytes": 6712,
+    "sha256": "cf7c3434ff1426c0c4694ea9ba0e8d82fe09010413606bf73549ce479a5c1218",
+    "gitBlob": "29dc4e7e3ac798dbe6c124102d3fda5bbcabb5d0",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/fixtures/apprentice-native-v3/campaign.mjs",
+    "bytes": 7959,
+    "sha256": "fda6135f138761c78284ba4c3c1f8a7047039f774c468b070e7c08ec053deea1",
+    "gitBlob": "9923af7730ec4fa54af765a04ae0355e1dd966d7",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/fixtures/apprentice-native-v3/identities.mjs",
+    "bytes": 2197,
+    "sha256": "1295ff74408a62887934365f9408c579273472a8e2832e8fc63d0a01ac51a098",
+    "gitBlob": "bbe9327e722d96ea4b617ebc57b29a5db84cae5d",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/fixtures/isles-native-assets-v277.json",
+    "bytes": 10497,
+    "sha256": "0f4aaf99051918aa531f076ea038de8774f562bc30973d25af93ff8667ebf0ba",
+    "gitBlob": "367f0904563080d8f5a524b699e5dd0c004acc1a",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/fixtures/phg-native-assets-v276.json",
+    "bytes": 17209,
+    "sha256": "820f21afff4d88bd53abc2ea09f04f911605c818b374de18567e7761a89fca51",
+    "gitBlob": "84df951c3fb0ac1fd9432101ae2c2986a5c967d5",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/game-client-active-hunt.test.mjs",
+    "bytes": 13345,
+    "sha256": "206a263c61471f3fc6398fec54d0966d2a3cec7056689c6d47372ea54941ba3a",
+    "gitBlob": "a59527012f54190d72fbfe603195db07466c3be0",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/helpers/apprentice-native-v3.mjs",
+    "bytes": 3492,
+    "sha256": "1ecf2e5f4758d593470d712bb4c84dc079ec8e4faf4e29cb2047c6fda08c0362",
+    "gitBlob": "c1b1dbb84a58f75db6a98a4a7da168e0d7e0f422",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-accessibility-v112.test.mjs",
+    "bytes": 28328,
+    "sha256": "4a9c95a677bad85406a678d0a982a6153db2f2002c6bc9c556521aef8f0f33e5",
+    "gitBlob": "282d220181b32ff990b68038322dd9e13832ce37",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-carcass-carry-native-v278.test.mjs",
+    "bytes": 19877,
+    "sha256": "3efaa53987290c05ef2cb76d219198c9a1c24b541e6f713014bab5982cbb2c71",
+    "gitBlob": "88f12950af292ed7bd790a8578af12033f61feb1",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-carcass-carry-presentation-v278.test.mjs",
+    "bytes": 9043,
+    "sha256": "b870d4fd30d2462291b7c8278f3e2ef8e9c9022dd4b88991e37a5ce1507cc89f",
+    "gitBlob": "40cbd84140a7262a8c869c255884a3229b8d70e1",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-carried-corpse-menu-v112.test.mjs",
+    "bytes": 17707,
+    "sha256": "6e8ae42dd409fe4d59da40c41b71bd258661fa27da91e3c9eb7a2d371817b65f",
+    "gitBlob": "e2c09550ec90c7618f4598dad44f0856afe43c37",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-exploration-save-runtime.test.mjs",
+    "bytes": 21002,
+    "sha256": "019213063b31d27cff602c4961c9ebcc10393c216715bff6cfd1906749b9ff22",
+    "gitBlob": "a1cf7bd0c63aef5497877a3c255e6847c29c6451",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-fieldwork-presentation-v272.test.mjs",
+    "bytes": 15701,
+    "sha256": "6c9c454c7190db475557cca86e8a9bfa25abd2115f410829037965539c872ba5",
+    "gitBlob": "ed63888189fc3f1f4c578ab562f4d880fb4795ee",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-fieldwork-presentation-v281.test.mjs",
+    "bytes": 21399,
+    "sha256": "b7c6859f544bf8a3847d26cc2f163cf6b4e4c5bd92d27d253a4c199ce100691d",
+    "gitBlob": "3582d306363821a6c7ced5a072b2451477417025",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-harvest-runtime-v111.test.mjs",
+    "bytes": 21074,
+    "sha256": "2b9a09b2d6c6f450946eb7ef677350028bcf3f537d6b53740315eb3d71cd32b0",
+    "gitBlob": "8ab24be8d7c4bed95ccf27a90eaf73c8addc412b",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-jump-assist-runtime.test.mjs",
+    "bytes": 25940,
+    "sha256": "3a0144a16d34abfd8c1648ed02d6d9d2e5ba949d2611ddd1a82b0007d33dc163",
+    "gitBlob": "ddb12b6a1dd7eb2002ccec1b56ab0a54be64affe",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-opening-v78.test.mjs",
+    "bytes": 7012,
+    "sha256": "c659245175f44f5154612bd87b98135319715affed516bf96322c2605c8b90be",
+    "gitBlob": "3d14380f09ead5bcf9f772fe96eaa863735130cc",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-rite-methods-v281.test.mjs",
+    "bytes": 26459,
+    "sha256": "8a6eb5457a5fb100e8ae4418ab60e3f5b4621c5fbd6b82a6d8387140749af442",
+    "gitBlob": "952ca348708e385cf3733cbbc40555fe4fc1b108",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-rites-v77.test.mjs",
+    "bytes": 6444,
+    "sha256": "3bbc72e24c754679e958c9c37c4958e9e7826a1800e3702bb1207d19a0863617",
+    "gitBlob": "4d917a7ddbb52e449436f0c1ad6d4ef08c7db5a4",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-rituals-runtime-v270.test.mjs",
+    "bytes": 46574,
+    "sha256": "86d1b88cb142246d4422077e9522d1ccd366bef18c7c5a12da73c1ffcb266e37",
+    "gitBlob": "64e39c31e6b452ee37b33191b20707e977733f35",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-skinning-worksite-20261109.test.mjs",
+    "bytes": 16116,
+    "sha256": "82401706f520371a654902143e2856208fb1cf4192432ecd70a4e469eec83eed",
+    "gitBlob": "919a7eab792af93b3e5a898790d78db18d4da8e9",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-support-native-v4.test.mjs",
+    "bytes": 31019,
+    "sha256": "8555e62f3499f8b3aeb44b6c2763bf75f1f8fa11903b03bede59bb397ebea6c9",
+    "gitBlob": "7d3d34533bfaadd8adaac3b558c7dc86b18186c7",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-suspension-timing-v279.test.mjs",
+    "bytes": 10140,
+    "sha256": "ee5a33f0e3c8771e469006836181e476671b9d222bba305ed063e78aa74149ba",
+    "gitBlob": "31466ba9d62352e915c5e41a9e2fea1aec2f3a51",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-trophy-cue-v278.test.mjs",
+    "bytes": 6490,
+    "sha256": "fb85b1a4ae1a02f1092739b0973421cbca2063dd1a78098f8542b50dcba21fcf",
+    "gitBlob": "5aa645c48e9e5f598f0b426bcbc2e1213f4c6bba",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-trophy-cue-v279.test.mjs",
+    "bytes": 3470,
+    "sha256": "6f98fd5600c27856483ca1d4aae1d987bdf81293bb3a7c041de17e168b3f008b",
+    "gitBlob": "f881a6285110184e53d98bb50718996412d1652a",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-trophy-methods-native-v281.test.mjs",
+    "bytes": 14038,
+    "sha256": "64d019863990172fa1052444c82e056a586054cfe7c1295909e2f1eb4371fd39",
+    "gitBlob": "359737a4064046b1ede5ea793470892d526e8ee2",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunt-trophy-parts-v281.test.mjs",
+    "bytes": 4774,
+    "sha256": "42a4f51275a11f04aa7032f4f610c78783cfaa70fcd3ac9ab6b0634163117597",
+    "gitBlob": "5b8836d14b74d80700fe3934f1c7784815388ec2",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/hunter-rig-origin.test.mjs",
+    "bytes": 11635,
+    "sha256": "474fe625ce2eb0f13f4496bba80df018f4fac606861ac3b97cab2a653bfda0bd",
+    "gitBlob": "c5c416780ba9e52a4ff8023ba8b99efe92982a21",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/isles-fieldcraft-v268.test.mjs",
+    "bytes": 17819,
+    "sha256": "f97396fd9da3faf0cd202dd56d82aa92028f10e0fc5323893ded457124e21984",
+    "gitBlob": "1de21262ccdffffd5dd42f932ea3bd382d25fe50",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/isles-frame-scheduler-v277.test.mjs",
+    "bytes": 4766,
+    "sha256": "e40ec8fc9c30d5839abb05f436dcf3527fb0eab5399533e8d6e6f2043564b7e2",
+    "gitBlob": "a7c27677c3985e308013df639eb8ed40da8a7e99",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/life-activities-v2.test.mjs",
+    "bytes": 30152,
+    "sha256": "45a55aa06c1b8a300625c6731e20ca235f13a5eae852bf1a8af51063367c28d6",
+    "gitBlob": "02c7983e2d8f44a8759abdabf30390a49361cd35",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/mimicry-preview-v277.test.mjs",
+    "bytes": 7169,
+    "sha256": "038e10abefcfaf2fc343105bad467eab17be4c48c4fed7676f7b792b2ce65013",
+    "gitBlob": "f8e6950ce0b34559be42397e8c7457030410eb36",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/ownership-workshops-v1.test.mjs",
+    "bytes": 10880,
+    "sha256": "93b8a56e717ba411a9af2ee92983104f033eff11b40e3a61dead530926517967",
+    "gitBlob": "b74dfd983431b71bc087ffba219a81c2b901d031",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/phg-disc-recovery-native-v277.test.mjs",
+    "bytes": 13529,
+    "sha256": "9b6d24b7a2f07316dbe345fcba462b36869f6a7879d2d4eb50113b96ab8ba522",
+    "gitBlob": "e2ceadac089bd26268e7fa97af126da4ae5deff6",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/produced-arsenal-aim.test.mjs",
+    "bytes": 67574,
+    "sha256": "10cf620f604247bb9eac73808aa0917fc87a8175d5f6f61e4e409691d4ef3d65",
+    "gitBlob": "476ef6a5b85db8c8bb1011e26fd1096a4b8449c3",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/produced-arsenal-wrist-side.test.mjs",
+    "bytes": 22570,
+    "sha256": "72630b87b5f5f26ec6c41050cce63acdfad7653b91d33b4aa57195e98e963d5c",
+    "gitBlob": "b3c3b9727a26af63616ef2b5eb7e108aa6add9b1",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/user-hunter-part-fit-v251.test.mjs",
+    "bytes": 9678,
+    "sha256": "bcef2bb5c3e613b37f91909ad4b7f98c5224509a1ca528f38ca5793323907893",
+    "gitBlob": "6d9499e8bb51bf9e1bc03781870b88267eab7551",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/user-hunter-variants.test.mjs",
+    "bytes": 52705,
+    "sha256": "7a370a63d5bb3ef8011c50b7897dff905cb9a8870d932a1cbca1931b53bfca40",
+    "gitBlob": "6d3c3ff206f9b55b7502d966530d7c3823ced614",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/weapon-model-world-collision.test.mjs",
+    "bytes": 19550,
+    "sha256": "9fbb54a37d730df59ccdbcb655539dd1aa27905589f6af62f3341ec3169f1010",
+    "gitBlob": "28174184b5589aba2dbf878ecb67db7198d1071a",
+    "status": "MATCH"
+  },
+  {
+    "path": "tsconfig.biomask-fit-v1.json",
+    "bytes": 776,
+    "sha256": "42fb3201cdac221117b62dd162e798de8cea21bf0d7b84c9eae5e421511c827a",
+    "gitBlob": "2b02767734efdd65c451924c6b08775c237d7ad1",
     "status": "MATCH"
   }
 ]

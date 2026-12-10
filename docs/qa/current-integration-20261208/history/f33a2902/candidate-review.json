@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "status": "INDEPENDENT_V113_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-09T20:40:26.550874+00:00",
+  "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "sourceTree": "10ce62940cfa596d709a130ead817e1a6b0f513a",
+  "runId": 48399067061,
+  "generatorJobId": 148643422431,
+  "artifactId": 16331487941,
+  "officialRunSummaryVerified": true,
+  "zipBytes": 1296526,
+  "zipSha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174",
+  "zipDigestMatchesApi": true,
+  "zipCRC": "PASS",
+  "candidate": {
+    "bytes": 1276845,
+    "sha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8",
+    "gitBlob": "dc5cbd6eb25bfd960f06714c5c9097fcf1328d2e",
+    "files": 6576,
+    "entryBytes": 2756493416
+  },
+  "comparisonToPreviousAdmission": {
+    "sourceCommit": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
+    "admissionSourceCommit": "8fad777cccb34a430369cee40e979e81003ea377",
+    "candidateSha256": "24157f750c96d3221c400494ccfad67cab7c6bb178088a2f7c057a6652003b83",
+    "unchangedRowsAndExactGitObjects": 6573,
+    "added": [],
+    "removed": [],
+    "changed": [
+      ".github/workflows/clan-war-v131.yml",
+      ".github/workflows/reserve-hunt-tactics.yml",
+      "scripts/qa-reserve-continuation-browser.mjs"
+    ],
+    "deltaGitBlobsHashed": 3,
+    "deltaBytesHashed": 87405,
+    "nativeUnchanged": 2939,
+    "nativeAdded": [],
+    "nativeChanged": []
+  },
+  "historicalSourcesPreserved": {
+    "comparisonSource": "8fad777cccb34a430369cee40e979e81003ea377",
+    "files": [
+      "docs/qa/current-integration-20261103/README.md",
+      "docs/qa/current-integration-20261103/dressing-assets-correction.log",
+      "docs/qa/current-integration-20261103/local-validation.json",
+      "docs/qa/current-integration-20261103/logs/current-qa-historical-v110.log",
+      "docs/qa/current-integration-20261103/logs/current-qa-step50.log",
+      "docs/qa/current-integration-20261103/logs/current-qa-steps52-54.log",
+      "docs/qa/current-integration-20261103/logs/current-v113-assets-after.log",
+      "docs/qa/current-integration-20261103/logs/history-git-final-guards.log",
+      "docs/qa/current-integration-20261103/logs/history-r7-batched-bootstrap.log",
+      "docs/qa/current-integration-20261103/logs/history-r7-batched-integrity.log",
+      "docs/qa/current-integration-20261103/logs/history-source-final-validation.log",
+      "docs/qa/current-integration-20261103/logs/persistence-step27-after.log",
+      "docs/qa/current-integration-20261103/logs/typecheck-after.log",
+      "docs/qa/current-integration-20261103/native-output-completeness-red.log",
+      "docs/qa/current-integration-20261103/native-output-completeness-tests.log",
+      "docs/qa/current-integration-20261103/pr103-history-errors.log",
+      "docs/qa/current-integration-20261103/pr103-models-error.log",
+      "docs/qa/current-integration-20261103/pr103-run-receipt.json",
+      "docs/qa/current-integration-20261103/production-453abb85-http.json",
+      "docs/qa/current-integration-20261103/production-453abb85-provenance.json",
+      "docs/qa/current-integration-20261103/production-browser-453abb85.json",
+      "docs/qa/current-integration-20261103/production-menu-453abb85.jpg",
+      "docs/qa/current-integration-20261103/r7-prefetch-correction.json",
+      "docs/qa/current-integration-20261103/r7-prefetch-correction.log",
+      "docs/qa/current-integration-20261103/r7-promised-blob-regression.json",
+      "docs/qa/current-integration-20261103/runtime-inputs.json",
+      "docs/qa/current-integration-20261103/v112-shared-preimages-check-green.log",
+      "docs/qa/current-integration-20261103/v112-shared-preimages-original-tests.log",
+      "docs/qa/current-integration-20261103/v112-shared-preimages-red.log",
+      "docs/qa/current-integration-20261103/v112-shared-preimages-unit.log",
+      "docs/qa/current-integration-20261103/v112-shared-preimages-verification.json",
+      "docs/qa/current-integration-20261208/README.md",
+      "docs/qa/current-integration-20261208/admission.json",
+      "docs/qa/current-integration-20261208/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/candidate-review.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/README.md",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/artifact-verified.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/ci-context.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/historical-interactions-report.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/index.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/input-identity-F-to-G.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/medical-6e95ebd5.zip",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/native-journey-report.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/source-verified.json",
+      "docs/qa/current-integration-20261208/clinical-6e95ebd5/transaction-tests.log",
+      "docs/qa/current-integration-20261208/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/0ebb/README.md",
+      "docs/qa/current-integration-20261208/history/0ebb/admission.json",
+      "docs/qa/current-integration-20261208/history/0ebb/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/0ebb/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/0ebb/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/0ebb/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/0ebb/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/README.md",
+      "docs/qa/current-integration-20261208/history/11ddb605/admission.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-11ddb605.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/history/11ddb605/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/root-review.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/11ddb605/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/README.md",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/admission.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/root-review.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/1c60a7b9/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/README.md",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/admission.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/root-review.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/1e3f1ed4/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/75986d47/README.md",
+      "docs/qa/current-integration-20261208/history/75986d47/admission.json",
+      "docs/qa/current-integration-20261208/history/75986d47/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/75986d47/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/75986d47/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/75986d47/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/75986d47/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/75986d47/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/history/75986d47/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/75986d47/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/history/75986d47/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/75986d47/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/75986d47/root-review.json",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/75986d47/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/8b177415/README.md",
+      "docs/qa/current-integration-20261208/history/8b177415/admission.json",
+      "docs/qa/current-integration-20261208/history/8b177415/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/8b177415/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/8b177415/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/8b177415/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/8b177415/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/README.md",
+      "docs/qa/current-integration-20261208/history/9a09e65a/admission.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/ancestry-f10d72cb-addendum.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/candidate-git-byte-review.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/consolidation-regressions.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-11ddb605.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/official-artifact-9a09e65a.zip",
+      "docs/qa/current-integration-20261208/history/9a09e65a/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/remote-evidence.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/root-review.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-generator.log",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/9a09e65a/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/history/e106/README.md",
+      "docs/qa/current-integration-20261208/history/e106/admission.json",
+      "docs/qa/current-integration-20261208/history/e106/candidate-review.json",
+      "docs/qa/current-integration-20261208/history/e106/current-source-check.log",
+      "docs/qa/current-integration-20261208/history/e106/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/history/e106/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/history/e106/runtime-reproduction.log",
+      "docs/qa/current-integration-20261208/official-artifact-11ddb605.zip",
+      "docs/qa/current-integration-20261208/official-artifact-1c60a7b9.zip",
+      "docs/qa/current-integration-20261208/official-artifact-1e3f1ed4.zip",
+      "docs/qa/current-integration-20261208/official-artifact-2bb340e4.zip",
+      "docs/qa/current-integration-20261208/official-artifact-75986d47.zip",
+      "docs/qa/current-integration-20261208/official-artifact-9a09e65a.zip",
+      "docs/qa/current-integration-20261208/post-admission-v274/README.md",
+      "docs/qa/current-integration-20261208/post-admission-v274/eslint.log",
+      "docs/qa/current-integration-20261208/post-admission-v274/historical-cli.json",
+      "docs/qa/current-integration-20261208/post-admission-v274/historical-source-proof.json",
+      "docs/qa/current-integration-20261208/post-admission-v274/initial-verifier-tests.log",
+      "docs/qa/current-integration-20261208/post-admission-v274/node-tests.log",
+      "docs/qa/current-integration-20261208/post-admission-v274/publication-scope.json",
+      "docs/qa/current-integration-20261208/post-admission-v274/verification.json",
+      "docs/qa/current-integration-20261208/previous-admission-archive.json",
+      "docs/qa/current-integration-20261208/remote-evidence.json",
+      "docs/qa/current-integration-20261208/root-review.json",
+      "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "docs/qa/current-integration-20261208/runtime-generator.log",
+      "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "docs/qa/v112-hunt-integration/README.md",
+      "docs/qa/v112-hunt-integration/application-types.log",
+      "docs/qa/v112-hunt-integration/changed-source-lint.log",
+      "docs/qa/v112-hunt-integration/final-controls-22.log",
+      "docs/qa/v112-hunt-integration/final-types-after-main.log",
+      "docs/qa/v112-hunt-integration/historical-homeworld-9-and-generators.log",
+      "docs/qa/v112-hunt-integration/homeworld-planets-52.log",
+      "docs/qa/v112-hunt-integration/hunting-native-359.log",
+      "docs/qa/v112-hunt-integration/source-inputs-f269ea229.json",
+      "docs/qa/v112-hunt-integration/source-inputs.json",
+      "docs/v111-runtime-freeze.json",
+      "docs/v112-runtime-freeze.json",
+      "docs/v113-runtime-public-inputs.json",
+      "production/CUSTOMISATION_INTEGRATION_20261203.inputs.json",
+      "production/RUNTIME_REPLACEMENTS_20261203.json",
+      "scripts/lib/runtime-audio-admission-20261208.mjs",
+      "scripts/lib/runtime-audio-generation-20261208.mjs"
+    ],
+    "allExactGitObjects": true,
+    "receiptsRewritten": false
+  },
+  "sourceHeadAncestry": {
+    "previousPrHeads": 32,
+    "currentPrHeads": 32,
+    "checks": [
+      {
+        "category": "baseline-source",
+        "number": null,
+        "head": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "baseline-admission",
+        "number": null,
+        "head": "8fad777cccb34a430369cee40e979e81003ea377",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 231,
+        "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 252,
+        "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 264,
+        "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 265,
+        "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 266,
+        "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 267,
+        "head": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 268,
+        "head": "582cfbdae292e6f0556a55760891b437371b55db",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 269,
+        "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 270,
+        "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 278,
+        "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 279,
+        "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 280,
+        "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 281,
+        "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 282,
+        "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 283,
+        "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 284,
+        "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 285,
+        "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 287,
+        "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 288,
+        "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 289,
+        "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 290,
+        "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 292,
+        "head": "f42716b0187e5d555828020953809e407c070e6e",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 293,
+        "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 294,
+        "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 295,
+        "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 296,
+        "head": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 298,
+        "head": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 299,
+        "head": "a17400c39c648524de5febb160fbd6954a6adaec",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 300,
+        "head": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 301,
+        "head": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 302,
+        "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "previous-pr-heads",
+        "number": 303,
+        "head": "bc55e901d88b70425b4fd972efa10d09cccb39b7",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 231,
+        "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 252,
+        "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 264,
+        "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 265,
+        "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 266,
+        "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 267,
+        "head": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 268,
+        "head": "582cfbdae292e6f0556a55760891b437371b55db",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 269,
+        "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 270,
+        "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 278,
+        "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 279,
+        "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 280,
+        "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 281,
+        "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 282,
+        "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 283,
+        "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 284,
+        "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 285,
+        "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 287,
+        "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 288,
+        "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 289,
+        "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 290,
+        "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 292,
+        "head": "f42716b0187e5d555828020953809e407c070e6e",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 293,
+        "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 294,
+        "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 295,
+        "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 296,
+        "head": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 298,
+        "head": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 299,
+        "head": "a17400c39c648524de5febb160fbd6954a6adaec",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 300,
+        "head": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 301,
+        "head": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 302,
+        "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "current-pr-heads",
+        "number": 303,
+        "head": "5995d718ede15852bba072e5a8230fa580f45224",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "original-pr303-head",
+        "number": 303,
+        "head": "a3f9c1a2054df576b8a467bb629535aec6d6b1aa",
+        "retainedInAncestry": true
+      },
+      {
+        "category": "intermediate-pr303-head",
+        "number": 303,
+        "head": "ce52ceb70b89c2f97ca4cde29efc7a7146452a22",
+        "retainedInAncestry": true
+      }
+    ],
+    "originalPr303Head": "a3f9c1a2054df576b8a467bb629535aec6d6b1aa",
+    "intermediatePr303Head": "ce52ceb70b89c2f97ca4cde29efc7a7146452a22",
+    "previousPr303Head": "bc55e901d88b70425b4fd972efa10d09cccb39b7",
+    "currentPr303Head": "5995d718ede15852bba072e5a8230fa580f45224"
+  },
+  "sourceDeclaration": {
+    "declaredFiles": 2950,
+    "allCovered": true,
+    "appFiles": 2793,
+    "allCurrentAppFilesCovered": true
+  },
+  "sourceFingerprint": {
+    "files": 6257,
+    "bytes": 201521677,
+    "sha256": "c56369be619e14f3fde50ae71e7000fba6213d0e9cc658ff3a893ac0e5d4dbcd",
+    "matchesOfficialLog": true,
+    "specificationGitBlob": "4b512e28324a652732af8fa5c47de0eb4dd008ca",
+    "independentInventoryFile": "secondary-source-inputs.json.gz",
+    "independentInventoryGzipSha256": "e6609b8c1004ca66afdfd098f0be388b7f72cf18f0f357d1026068e0e7b832c0"
+  },
+  "generatorReceiptPreserved": {
+    "bytes": 1437,
+    "sha256": "22765c75a610a16defe72827d48f43d64536f6ca2aa61c0462f682bffb5ea644",
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admission": "pending-independent-review"
+  },
+  "reviewSpecification": {
+    "bytes": 1254,
+    "sha256": "dd5c92da7888fd6fc4b75d105bd5a52b0c3dd2803623cb820336acd899b0a2d3",
+    "allowedChangedPaths": [
+      ".github/workflows/clan-war-v131.yml",
+      ".github/workflows/reserve-hunt-tactics.yml",
+      "scripts/qa-reserve-continuation-browser.mjs"
+    ],
+    "allGitChangesCovered": true
+  },
+  "reviewExecution": {
+    "githubRunId": "48400276828",
+    "githubRunAttempt": "1",
+    "workflowCommit": "82f5892301215acad3aca2cd63f05471d00ff5e5",
+    "method": "Independent Python Git-byte review; no generator or source application code executed"
+  },
+  "scope": "Exact official artifact and Git-byte review. Unchanged admitted resources retain exact prior regular Git objects; every explicitly authorized changed input and the complete current-source fingerprint are independently rehashed. Historical receipts remain unchanged. Admission, full application CI, integrated browser journeys, deployment, physical hardware and human visual 1:1 review remain separate.",
+  "runtimeExecutedByThisReview": false,
+  "artworkCertified": false,
+  "historicalNativeRematerialized": false
+}
