@@ -1,5 +1,5 @@
 import type {FieldToolId, PlayerInventory, SaveGame} from "../types";
-import { normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
+import { normalizeHarvestInventoryV112 } from "./harvestInventoryV112.ts";
 
 /** Original balance values. Permanent tools have no charges or active gear slot. */
 export const FIELD_TOOLS_V111 = Object.freeze([Object.freeze({
