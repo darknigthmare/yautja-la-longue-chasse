@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6679,
-  "bytes": 2760720941,
+  "files": 6685,
+  "bytes": 2760811297,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -30424,6 +30424,16 @@
       "sha256": "de63f60a480b2e1d87004afa9a20403f2960bea4abb503bd4bcaa9ebfc5ce1f4"
     },
     {
+      "path": "scripts/lib/qa-hunt-full-canopy-route-v112.mjs",
+      "bytes": 3901,
+      "sha256": "35b7d074f484cc44294a8745cd062d88acb615530d02b16690053760e9efbf0c"
+    },
+    {
+      "path": "scripts/lib/qa-hunt-ground-harvest-v112.mjs",
+      "bytes": 4385,
+      "sha256": "a3a103e0de0437ff849ac847678b6edc6e44df8078590354b8e12ca9b1e70f2c"
+    },
+    {
       "path": "scripts/lib/qa-hunt-ground-policy-v112.mjs",
       "bytes": 9288,
       "sha256": "6eb7cd83dd2a7f20d78e7745d58dae39787a1ae94524bf5ba1df754c9b73b1b3"
@@ -30814,14 +30824,29 @@
       "sha256": "aa530acda2ef9012f44b0a82794fe849ee73b8f68419d614f52a25b3cf219b82"
     },
     {
+      "path": "scripts/qa-hunt-ground-campaign-v112.mjs",
+      "bytes": 35416,
+      "sha256": "c64518ed846f9ff728de5233088ba945f14a4a56ee1cfa348a97902f4dfd3068"
+    },
+    {
+      "path": "scripts/qa-hunt-ground-deposit-composition-v112.mjs",
+      "bytes": 21356,
+      "sha256": "713531ec40ab909784b65a583ac8034890ea71b57934c798d21cbc4c0f5446bc"
+    },
+    {
+      "path": "scripts/qa-hunt-harvest-preview-browser-20261109.mjs",
+      "bytes": 14739,
+      "sha256": "588aad71ed09f8ceb00f04bd13dde34800dced6e52cfaa8bc639017c95f01622"
+    },
+    {
       "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-      "bytes": 40528,
-      "sha256": "774b9702c74dab9935aeaf3f20b2cbe3e2d8d093ea871432a6d85505f0909652"
+      "bytes": 41668,
+      "sha256": "879e62f038cf87ca9dc41f86e1131a2b8268c52cac0e59932183ca7f5fdd889f"
     },
     {
       "path": "scripts/qa-hunt-mechanics-browser-v112.mjs",
-      "bytes": 18001,
-      "sha256": "07551d9a23cfb4d3ce6d12fd902d749b23fcbfc0271705c9b100e130432d7940"
+      "bytes": 18279,
+      "sha256": "e5a8e464b6d66db9ee216d1ce958ea26a65aac592c94ed26ca1510207ec6bdc4"
     },
     {
       "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
@@ -31255,8 +31280,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 248814,
-      "sha256": "21fc4177e280111ef9c2faa977dbe0e88a0a3d3836818c897b4119701e4129d6"
+      "bytes": 249044,
+      "sha256": "b31197ee3855ea21e1aef3092f1e35a70c7a1cc6c73444a687b44a6fb27eae08"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -31489,14 +31514,19 @@
       "sha256": "0aa93b278ba9d8472dde7fe9e6dc3e7a6faa96223bf2ccf992a7e12107e6e94d"
     },
     {
+      "path": "tests/browser/hunt-harvest-preview-20261109.fixture.jsx",
+      "bytes": 5556,
+      "sha256": "1c0509ce0e0c5ba084117cfce08939c391c3af8c820f95d70b6aa66e73ad75b9"
+    },
+    {
       "path": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
       "bytes": 10250,
       "sha256": "63fa45c0aebbac15b0e1bf6d3a02bdb231e9d1fcea0e2c91d8126c5d9655c481"
     },
     {
       "path": "tests/browser/hunt-mechanics-v112.fixture.jsx",
-      "bytes": 11631,
-      "sha256": "13e7dd823c0f47070be97e84be6223bd4a29f4c709c4afa7a05235155a18353e"
+      "bytes": 11647,
+      "sha256": "c14649e29d550bcd6013ec36d32dc797216b50699f69164311df7e4cec5999f6"
     },
     {
       "path": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
@@ -32685,8 +32715,8 @@
     },
     {
       "path": "tests/hunt-lifecycle-rite-wait-v112.test.mjs",
-      "bytes": 12969,
-      "sha256": "8ee764311a2e88729c579badb114e9a86a2e16181a0c307b4a28acdb2dfc3351"
+      "bytes": 16308,
+      "sha256": "c94c82fbc60ed0ded664f72ddf6fa69d18f535f62dad5c91e9e5c552f584d9a7"
     },
     {
       "path": "tests/hunt-mechanics-workbook-v112.test.mjs",
