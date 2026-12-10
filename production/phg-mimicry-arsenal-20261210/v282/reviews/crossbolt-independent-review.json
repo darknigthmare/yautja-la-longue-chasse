@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "reviewer": "/root/phg_gameplay_audit",
+  "baseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "worktreeBranch": "feat/phg-vocalisations-v282-20261210",
+  "nodeVersion": "v24.22.3",
+  "sourceSnapshot": "Uncommitted V282 working source at review time. This is not a candidate or admission certificate.",
+  "verdict": "APPROVED_WITHIN_SOURCE_AND_NATIVE_SCOPE",
+  "independent": true,
+  "scope": [
+    {
+      "path": "app/game/systems/phgCrossboltV282.ts",
+      "bytes": 3636,
+      "sha256": "cc30f2a9d8264e9492edfdcd7a86432d0ee1f5f0ee63916838b6dfd3bd4de803"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1040601,
+      "sha256": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 66900,
+      "sha256": "b931dbc69d2e8ce1d043b0bcaeff01b6fcf9ee30691eb9715f72b4ae0f4afd74"
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "bytes": 204590,
+      "sha256": "afd16bdc061ebfe7b7907f717b2c5393bf2a4ab867a81f80f6b435ce500dfe20"
+    },
+    {
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "bytes": 21581,
+      "sha256": "0b32d04c6f5557bef9942bc1603624e6dc1b39e8bc82015b3ee0159c29adb925"
+    },
+    {
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "bytes": 6115,
+      "sha256": "ffc1e42aae2ca5347946bcb7aa7a08765eb2e3480a29eed7e388a5d89bedcdc1"
+    },
+    {
+      "path": "tests/phg-crossbolt-native-v282.test.mjs",
+      "bytes": 13241,
+      "sha256": "f04b98e7eda031041c032eab3eddbe58f1d61ecbbf3d41858fa1b052c8f83be0"
+    },
+    {
+      "path": "public/assets/phg-crossbolt-v282/crossbolt.png",
+      "bytes": 203731,
+      "sha256": "d4c6818f1c8a183458336a5cce7a57550fbe11ff7efc88ce3967314eed07c5a9"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ammo-and-reload",
+      "result": "pass",
+      "evidence": "Native playerWeapon consumes an actual round and starts the actual weaponCooldown. The mounted layer is hidden during cooldown and remains hidden after the last round. A later loaded round does not depend on the older projectile lifetime."
+    },
+    {
+      "id": "asset-identity",
+      "result": "pass",
+      "evidence": "The bolt is a component of the existing exact V280 gun visual and SHA; it is not an inventory identity. The queue checks natural dimensions; tests independently pin bytes, dimensions and SHA256."
+    },
+    {
+      "id": "loaded-matrix-and-flight-pivot",
+      "result": "pass",
+      "evidence": "The source registration puts the tip at the unchanged native muzzle for both facings, three poses and three aim angles. Flight uses velocity heading and pins the same visible tip to the existing projectile point. Drawing does not mutate projectile or the subsequent collision result; canvas transforms restore on failure."
+    },
+    {
+      "id": "static-preview",
+      "result": "pass",
+      "evidence": "HunterRigPreview defaults to a loaded static model; an explicit false, recoil and compact carry suppress the layer. The projectile shares the hand weapon matrix and exact gun registration."
+    },
+    {
+      "id": "isles-local-and-wire",
+      "result": "pass",
+      "evidence": "Isles reads its existing per-family ammo and cooldown. The optional crossboltLoaded property is accepted only as a boolean, including false; null, numbers, strings and objects are rejected. The payload copies only cosmetic state and grants no ammunition or shot."
+    },
+    {
+      "id": "receiver-and-stale-state",
+      "result": "pass",
+      "evidence": "The receiver emits false for stale and legacy frames. The compositor stores explicit true/false in an object-local WeakMap, removes it on omission, and cleans it on dispose; this does not alter weaponAmmo."
+    },
+    {
+      "id": "vision-and-physics-boundary",
+      "result": "pass-static",
+      "evidence": "Loaded drawing uses the registered weapons vision part. Flight remains inside the existing projectile-signature wrapper. The diff changes no native guidance, sweep, damage, resource, lifetime or persistence rule."
+    }
+  ],
+  "validation": {
+    "command": "node --test tests/phg-crossbolt-native-v282.test.mjs",
+    "exitCode": 0,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "log": {
+      "path": "crossbolt-independent-native.log",
+      "bytes": 1098,
+      "sha256": "64c32b3b41656e4ca2e977fd66052160ec5f529a51745c005f3928d13b2864b1"
+    },
+    "diffCheckExitCode": 0
+  },
+  "findings": [],
+  "limitations": [
+    "No Chromium/browser recipe was executed by this reviewer. Root owns the separate browser qualification.",
+    "No broad game gate or performance benchmark was run by this reviewer.",
+    "This review checks placement and implementation, not canonical artistic fidelity. The registry remains generated-unvalidated / not-certified-1-to-1.",
+    "The HuntCanvas file also includes the separately owned corpse-lure gameplay repair; that repair is excluded from this independent Crossbolt verdict."
+  ]
+}

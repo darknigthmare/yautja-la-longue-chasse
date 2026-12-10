@@ -7,6 +7,8 @@ import {useEffect, useMemo, useRef, useState, type CSSProperties} from "react";
 import { GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import { defaultSave } from "./save";
 import { GameAudio } from "./sound";
+import { selectedProducedArsenal } from "./producedArsenal";
+import { PHG_CROSSBOLT_V282, phgCrossboltLoadedV282 } from "./systems/phgCrossboltV282";
 import { hunterBodyPartPath } from "./hunterVisuals";
 import {stepHoldTogglesV112,normalizeHuntAccessibilityV112} from "./systems/huntAccessibilityV112";
 import {anatomyBodyMassV112} from "./systems/anatomyHarvestV112";
@@ -505,6 +507,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(faceCue?.receipt&&faceCue.receipt!==lastNetworkReceipt&&faceCue.receipt.time()!==null){lastNetworkReceipt=faceCue.receipt;faceSequence++;lastNetworkCue={seq:faceSequence,cue:faceCue.cue};}
       return {pose:frame.pose,phase:frame.phase??seconds*(frame.pose==="run"?1.8:.25),speed:(frame.speed??0)/40,verticalVelocity:(frame.verticalVelocity??0)/40,
         maskWorn,weaponSlot:equipment.selected,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),plasmaHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),aiming:frame.aiming??false,aimAngle:frame.aimAngle??0,bladeExtension:frame.bladeExtension??0,
+        ...(typeof frame.crossboltLoaded==="boolean"?{crossboltLoaded:frame.crossboltLoaded}:{}),
         mud:fieldcraft.mud.coating,cloakProfile,cloakAmount:sampleYautjaCloakV267({profile:cloakProfile,cloaked:actor.cloaked,now:seconds,changedAt:cloakChangedAt,fromAmount:cloakFromAmount,rupture:cloakRupture}).cloakAmount,
         ...(leap.phase!=="idle"?{leap:{phase:leap.phase,charge:leap.charge,elapsedSeconds:leap.elapsedSeconds}}:{}),
         ...(flashSequence&&maskFlashAt>=0&&seconds-maskFlashAt<.56?{maskFlash:{seq:flashSequence}}:{}),
@@ -1476,7 +1479,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const activeFace=faceCue&&faceCue.cue!=="breath"&&faceTime!==null?{cue:faceCue.cue,at:faceCue.at}:undefined;
       const aimAngle=aimTarget?Math.atan2(-(aimTarget.y+1-actor.y-1.35),Math.hypot(aimTarget.x-actor.x,aimTarget.z-actor.z)):0;
       const aim=aiming||equipment.chargeSeconds>0;
+      const crossboltModel = hunter.loadout.weaponIds.includes("spear-gun")
+        ? selectedProducedArsenal(hunter.appearance, "spear-gun")?.id : null;
       return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),plasmaHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):speed>12?"run":"idle",
+        ...(crossboltModel===PHG_CROSSBOLT_V282.modelId?{crossboltLoaded:phgCrossboltLoadedV282(crossboltModel,
+          equipment.ammo["spear-gun"],equipment.cooldowns["spear-gun"]??0)}:{}),
         speed,verticalVelocity:-actor.vy*40,facing:front,maskWorn,weaponSlot:equipment.selected,
         bladeExtension:equipment.melee.phase!=="idle"?1:0,aiming:aim,aimAngle,faceCue:activeFace,vocalReceipt:faceTime!==null?faceCue?.receipt:undefined,maskFlashAt,
         faceIntent:{gaze:aim?{x:Math.cos(aimAngle)*.7,y:Math.sin(aimAngle)*.7,weight:1}:null,exertion:Math.min(1,Math.max(speed/400,Math.abs(actor.vy*40)/700))},

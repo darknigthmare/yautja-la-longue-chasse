@@ -1,0 +1,648 @@
+﻿2026-12-10T13:09:19.0037954Z Current runner version: '2.338.2'
+2026-12-10T13:09:19.0064064Z ##[group]Runner Image Provisioner
+2026-12-10T13:09:19.0065012Z Hosted Compute Agent
+2026-12-10T13:09:19.0065804Z Version: 20261111.635
+2026-12-10T13:09:19.0066471Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T13:09:19.0067308Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T13:09:19.0067968Z Worker ID: {4705726c-b193-4af9-b51d-efa5f43509d5}
+2026-12-10T13:09:19.0068762Z Region: us-east-1
+2026-12-10T13:09:19.0069308Z Cloud: AWS
+2026-12-10T13:09:19.0069786Z ##[endgroup]
+2026-12-10T13:09:19.0071666Z ##[group]Operating System
+2026-12-10T13:09:19.0072273Z Ubuntu
+2026-12-10T13:09:19.0072875Z 24.04.5
+2026-12-10T13:09:19.0073358Z LTS
+2026-12-10T13:09:19.0073827Z ##[endgroup]
+2026-12-10T13:09:19.0074438Z ##[group]Runner Image
+2026-12-10T13:09:19.0075025Z Image: ubuntu-24.04
+2026-12-10T13:09:19.0075810Z Version: 20261129.29.1
+2026-12-10T13:09:19.0077163Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T13:09:19.0078797Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T13:09:19.0079763Z ##[endgroup]
+2026-12-10T13:09:19.0080945Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T13:09:19.0083211Z Contents: read
+2026-12-10T13:09:19.0083815Z Metadata: read
+2026-12-10T13:09:19.0084364Z ##[endgroup]
+2026-12-10T13:09:19.0086867Z Secret source: Actions
+2026-12-10T13:09:19.0087772Z Cache mode: write
+2026-12-10T13:09:19.0088465Z Prepare workflow directory
+2026-12-10T13:09:19.0476230Z Prepare all required actions
+2026-12-10T13:09:19.0552697Z Getting action download info
+2026-12-10T13:09:19.3581596Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T13:09:21.2267848Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T13:09:21.4237375Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T13:09:21.7587048Z Complete job name: weapon-runtime
+2026-12-10T13:09:21.8378097Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T13:09:21.8379536Z with:
+2026-12-10T13:09:21.8380325Z   ref: e719cf69027e59c325f28a698e73173767bb84b3
+2026-12-10T13:09:21.8381497Z   persist-credentials: false
+2026-12-10T13:09:21.8382436Z   sparse-checkout-cone-mode: false
+2026-12-10T13:09:21.8391241Z   sparse-checkout: /*
+!/*/
+/app/
+/tests/
+/scripts/build-produced-arsenal-previews.mjs
+/scripts/build-modular-weapons.mjs
+/scripts/build-produced-arsenal-manifest.py
+/scripts/export-modular-weapons.mjs
+/scripts/qa-modular-weapons.mjs
+/scripts/test-phg-continuation-v276.mjs
+/scripts/qa-isles-vocal-occlusion-v281.mjs
+/scripts/qa-hunt-weapon-effects-v276.mjs
+/scripts/build-audio-manifest.mjs
+/types/
+/docs/**/*.md
+/docs/**/*.json
+/content/**/*.json
+/public/**/*.json
+/public/assets/hunt-support-v1/
+/public/game/sprites/v58/pit/falconer/
+/public/assets/produced-arsenal/
+/public/assets/modular-weapons/
+/public/audio/sfx/mimicry-congo-releve/
+/public/audio/sfx/mimicry-congo-pirogue/
+/public/audio/sfx/mimicry-congo-guetteur/
+/production/modular-weapons-20261207/
+/production/phg-mimicry-arsenal-20261209/art/
+/production/phg-mimicry-arsenal-20261210/v280/art/
+
+2026-12-10T13:09:21.8399941Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T13:09:21.8407113Z   token: ***
+2026-12-10T13:09:21.8407950Z   ssh-strict: true
+2026-12-10T13:09:21.8408739Z   ssh-user: git
+2026-12-10T13:09:21.8409527Z   clean: true
+2026-12-10T13:09:21.8410272Z   fetch-depth: 1
+2026-12-10T13:09:21.8411031Z   fetch-tags: false
+2026-12-10T13:09:21.8411877Z   show-progress: true
+2026-12-10T13:09:21.8412674Z   lfs: false
+2026-12-10T13:09:21.8413437Z   submodules: false
+2026-12-10T13:09:21.8414224Z   set-safe-directory: true
+2026-12-10T13:09:21.8415103Z   allow-unsafe-pr-checkout: false
+2026-12-10T13:09:21.8416624Z env:
+2026-12-10T13:09:21.8417367Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T13:09:21.8418406Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T13:09:21.8419321Z ##[endgroup]
+2026-12-10T13:09:25.3861658Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T13:09:25.3863165Z ##[group]Getting Git version info
+2026-12-10T13:09:25.3863641Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T13:09:25.3864311Z [command]/usr/bin/git version
+2026-12-10T13:09:25.7129993Z git version 2.56.1
+2026-12-10T13:09:25.7157914Z ##[endgroup]
+2026-12-10T13:09:25.7174090Z Temporarily overriding HOME='/home/runner/work/_temp/7e5d0a2d-afa8-4ee2-8fb9-3bdd67b72289' before making global git config changes
+2026-12-10T13:09:25.7175348Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T13:09:25.7176897Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T13:09:25.7220534Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T13:09:25.7223120Z ##[group]Initializing the repository
+2026-12-10T13:09:25.7226409Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T13:09:25.8406870Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T13:09:25.8408491Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T13:09:25.8409149Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T13:09:25.8409567Z hint: call:
+2026-12-10T13:09:25.8409841Z hint:
+2026-12-10T13:09:25.8410164Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T13:09:25.8410476Z hint:
+2026-12-10T13:09:25.8410817Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T13:09:25.8411351Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T13:09:25.8412011Z hint:
+2026-12-10T13:09:25.8412322Z hint: 	git branch -m <name>
+2026-12-10T13:09:25.8412638Z hint:
+2026-12-10T13:09:25.8413534Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T13:09:25.8414516Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T13:09:25.8423542Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T13:09:25.8477094Z ##[endgroup]
+2026-12-10T13:09:25.8477589Z ##[group]Disabling automatic garbage collection
+2026-12-10T13:09:25.8480004Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T13:09:25.8504209Z ##[endgroup]
+2026-12-10T13:09:25.8504737Z ##[group]Setting up auth
+2026-12-10T13:09:25.8509494Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T13:09:25.8535678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T13:09:26.2481423Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T13:09:26.2509036Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T13:09:26.2663636Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T13:09:26.2689777Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T13:09:26.2839833Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T13:09:26.2873371Z ##[endgroup]
+2026-12-10T13:09:26.2873912Z ##[group]Fetching the repository
+2026-12-10T13:09:26.2886610Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin e719cf69027e59c325f28a698e73173767bb84b3
+2026-12-10T13:09:26.7056935Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T13:09:26.7057527Z  * branch            e719cf69027e59c325f28a698e73173767bb84b3 -> FETCH_HEAD
+2026-12-10T13:09:26.7060961Z ##[endgroup]
+2026-12-10T13:09:26.7061477Z ##[group]Determining the checkout info
+2026-12-10T13:09:26.7063255Z ##[endgroup]
+2026-12-10T13:09:26.7063683Z ##[group]Setting up sparse checkout
+2026-12-10T13:09:26.7068904Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T13:09:26.7095168Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T13:09:26.7114703Z .git/info/sparse-checkout
+2026-12-10T13:09:26.7121132Z ##[endgroup]
+2026-12-10T13:09:26.7121571Z ##[group]Checking out the ref
+2026-12-10T13:09:26.7125341Z [command]/usr/bin/git checkout --progress --force e719cf69027e59c325f28a698e73173767bb84b3
+2026-12-10T13:09:43.1069283Z Updating files:   0% (1/11262)
+2026-12-10T13:09:43.1143356Z Updating files:   1% (113/11262)
+2026-12-10T13:09:43.1193162Z Updating files:   2% (226/11262)
+2026-12-10T13:09:43.1271226Z Updating files:   3% (338/11262)
+2026-12-10T13:09:43.1357725Z Updating files:   4% (451/11262)
+2026-12-10T13:09:43.1412535Z Updating files:   5% (564/11262)
+2026-12-10T13:09:43.1489143Z Updating files:   6% (676/11262)
+2026-12-10T13:09:43.1542924Z Updating files:   7% (789/11262)
+2026-12-10T13:09:43.1685327Z Updating files:   8% (901/11262)
+2026-12-10T13:09:43.1989778Z Updating files:   9% (1014/11262)
+2026-12-10T13:09:43.2213499Z Updating files:  10% (1127/11262)
+2026-12-10T13:09:43.2479576Z Updating files:  11% (1239/11262)
+2026-12-10T13:09:43.2541569Z Updating files:  12% (1352/11262)
+2026-12-10T13:09:43.2628723Z Updating files:  13% (1465/11262)
+2026-12-10T13:09:43.2705209Z Updating files:  14% (1577/11262)
+2026-12-10T13:09:43.2779460Z Updating files:  15% (1690/11262)
+2026-12-10T13:09:43.2867927Z Updating files:  16% (1802/11262)
+2026-12-10T13:09:43.2928706Z Updating files:  17% (1915/11262)
+2026-12-10T13:09:43.2986296Z Updating files:  18% (2028/11262)
+2026-12-10T13:09:43.3043061Z Updating files:  19% (2140/11262)
+2026-12-10T13:09:43.3110230Z Updating files:  20% (2253/11262)
+2026-12-10T13:09:43.3202313Z Updating files:  21% (2366/11262)
+2026-12-10T13:09:43.3275625Z Updating files:  22% (2478/11262)
+2026-12-10T13:09:43.3339162Z Updating files:  23% (2591/11262)
+2026-12-10T13:09:43.3414263Z Updating files:  24% (2703/11262)
+2026-12-10T13:09:43.3502574Z Updating files:  25% (2816/11262)
+2026-12-10T13:09:43.3596486Z Updating files:  26% (2929/11262)
+2026-12-10T13:09:43.3708803Z Updating files:  27% (3041/11262)
+2026-12-10T13:09:43.3829527Z Updating files:  28% (3154/11262)
+2026-12-10T13:09:43.3949793Z Updating files:  29% (3266/11262)
+2026-12-10T13:09:43.5561505Z Updating files:  30% (3379/11262)
+2026-12-10T13:09:43.5652259Z Updating files:  31% (3492/11262)
+2026-12-10T13:09:43.5769788Z Updating files:  32% (3604/11262)
+2026-12-10T13:09:43.5847019Z Updating files:  33% (3717/11262)
+2026-12-10T13:09:43.5979837Z Updating files:  34% (3830/11262)
+2026-12-10T13:09:43.6097648Z Updating files:  35% (3942/11262)
+2026-12-10T13:09:43.6150927Z Updating files:  36% (4055/11262)
+2026-12-10T13:09:43.6244962Z Updating files:  37% (4167/11262)
+2026-12-10T13:09:43.6442765Z Updating files:  38% (4280/11262)
+2026-12-10T13:09:43.6562474Z Updating files:  39% (4393/11262)
+2026-12-10T13:09:43.6657893Z Updating files:  40% (4505/11262)
+2026-12-10T13:09:43.6763176Z Updating files:  41% (4618/11262)
+2026-12-10T13:09:43.6852532Z Updating files:  42% (4731/11262)
+2026-12-10T13:09:43.6910920Z Updating files:  43% (4843/11262)
+2026-12-10T13:09:43.7007559Z Updating files:  44% (4956/11262)
+2026-12-10T13:09:43.7118897Z Updating files:  45% (5068/11262)
+2026-12-10T13:09:43.7469347Z Updating files:  46% (5181/11262)
+2026-12-10T13:09:43.7553861Z Updating files:  47% (5294/11262)
+2026-12-10T13:09:43.7770778Z Updating files:  48% (5406/11262)
+2026-12-10T13:09:43.7835152Z Updating files:  49% (5519/11262)
+2026-12-10T13:09:43.7959389Z Updating files:  50% (5631/11262)
+2026-12-10T13:09:43.8066630Z Updating files:  51% (5744/11262)
+2026-12-10T13:09:43.8182505Z Updating files:  52% (5857/11262)
+2026-12-10T13:09:43.8376647Z Updating files:  53% (5969/11262)
+2026-12-10T13:09:43.8422539Z Updating files:  54% (6082/11262)
+2026-12-10T13:09:43.8457139Z Updating files:  55% (6195/11262)
+2026-12-10T13:09:43.8510266Z Updating files:  56% (6307/11262)
+2026-12-10T13:09:43.8573671Z Updating files:  57% (6420/11262)
+2026-12-10T13:09:43.8699148Z Updating files:  58% (6532/11262)
+2026-12-10T13:09:43.8756099Z Updating files:  59% (6645/11262)
+2026-12-10T13:09:43.8822640Z Updating files:  60% (6758/11262)
+2026-12-10T13:09:43.8865625Z Updating files:  61% (6870/11262)
+2026-12-10T13:09:43.8972714Z Updating files:  62% (6983/11262)
+2026-12-10T13:09:44.0531045Z Updating files:  63% (7096/11262)
+2026-12-10T13:09:44.0652823Z Updating files:  64% (7208/11262)
+2026-12-10T13:09:44.1753671Z Updating files:  64% (7211/11262)
+2026-12-10T13:09:44.2336923Z Updating files:  65% (7321/11262)
+2026-12-10T13:09:44.3274164Z Updating files:  66% (7433/11262)
+2026-12-10T13:09:44.3968520Z Updating files:  67% (7546/11262)
+2026-12-10T13:09:44.6558463Z Updating files:  68% (7659/11262)
+2026-12-10T13:09:44.7544211Z Updating files:  69% (7771/11262)
+2026-12-10T13:09:45.0654587Z Updating files:  70% (7884/11262)
+2026-12-10T13:09:45.1012602Z Updating files:  70% (7987/11262)
+2026-12-10T13:09:45.1512165Z Updating files:  71% (7997/11262)
+2026-12-10T13:09:45.1537867Z Updating files:  72% (8109/11262)
+2026-12-10T13:09:45.2067587Z Updating files:  73% (8222/11262)
+2026-12-10T13:09:45.2754474Z Updating files:  74% (8334/11262)
+2026-12-10T13:09:45.3068978Z Updating files:  75% (8447/11262)
+2026-12-10T13:09:45.3102281Z Updating files:  76% (8560/11262)
+2026-12-10T13:09:45.3130496Z Updating files:  77% (8672/11262)
+2026-12-10T13:09:45.3159183Z Updating files:  78% (8785/11262)
+2026-12-10T13:09:45.3271748Z Updating files:  79% (8897/11262)
+2026-12-10T13:09:45.3421091Z Updating files:  80% (9010/11262)
+2026-12-10T13:09:45.3467670Z Updating files:  81% (9123/11262)
+2026-12-10T13:09:45.3512943Z Updating files:  82% (9235/11262)
+2026-12-10T13:09:45.3574355Z Updating files:  83% (9348/11262)
+2026-12-10T13:09:45.3625599Z Updating files:  84% (9461/11262)
+2026-12-10T13:09:45.3676957Z Updating files:  85% (9573/11262)
+2026-12-10T13:09:45.6333695Z Updating files:  86% (9686/11262)
+2026-12-10T13:09:45.6392244Z Updating files:  87% (9798/11262)
+2026-12-10T13:09:45.6434527Z Updating files:  88% (9911/11262)
+2026-12-10T13:09:45.6493345Z Updating files:  89% (10024/11262)
+2026-12-10T13:09:45.6547768Z Updating files:  90% (10136/11262)
+2026-12-10T13:09:45.6614922Z Updating files:  91% (10249/11262)
+2026-12-10T13:09:45.6675425Z Updating files:  92% (10362/11262)
+2026-12-10T13:09:45.6730043Z Updating files:  93% (10474/11262)
+2026-12-10T13:09:45.6782107Z Updating files:  94% (10587/11262)
+2026-12-10T13:09:45.6838310Z Updating files:  95% (10699/11262)
+2026-12-10T13:09:45.6893298Z Updating files:  96% (10812/11262)
+2026-12-10T13:09:45.6959569Z Updating files:  97% (10925/11262)
+2026-12-10T13:09:45.7011218Z Updating files:  98% (11037/11262)
+2026-12-10T13:09:45.7056839Z Updating files:  99% (11150/11262)
+2026-12-10T13:09:45.7057433Z Updating files: 100% (11262/11262)
+2026-12-10T13:09:45.7057946Z Updating files: 100% (11262/11262), done.
+2026-12-10T13:09:45.7516143Z Note: switching to 'e719cf69027e59c325f28a698e73173767bb84b3'.
+2026-12-10T13:09:45.7516442Z 
+2026-12-10T13:09:45.7516634Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T13:09:45.7517239Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T13:09:45.7517868Z state without impacting any branches by switching back to a branch.
+2026-12-10T13:09:45.7518214Z 
+2026-12-10T13:09:45.7518431Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T13:09:45.7518866Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T13:09:45.7519392Z 
+2026-12-10T13:09:45.7519541Z   git switch -c <new-branch-name>
+2026-12-10T13:09:45.7519725Z 
+2026-12-10T13:09:45.7519885Z Or undo this operation with:
+2026-12-10T13:09:45.7520040Z 
+2026-12-10T13:09:45.7520137Z   git switch -
+2026-12-10T13:09:45.7520271Z 
+2026-12-10T13:09:45.7520510Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T13:09:45.7520775Z 
+2026-12-10T13:09:45.7520957Z HEAD is now at e719cf69 Fix Isles vocal obstruction and native decoy lifecycle in V281
+2026-12-10T13:09:45.7590630Z ##[endgroup]
+2026-12-10T13:09:45.7636129Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T13:09:45.7672111Z e719cf69027e59c325f28a698e73173767bb84b3
+2026-12-10T13:09:45.7681323Z ##[group]Removing auth
+2026-12-10T13:09:45.7681820Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T13:09:45.7698459Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T13:09:45.7935106Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T13:09:45.7957663Z http.https://github.com/.extraheader
+2026-12-10T13:09:45.7963292Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T13:09:45.7987073Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T13:09:45.8213359Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T13:09:45.8234239Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T13:09:45.8452649Z ##[endgroup]
+2026-12-10T13:09:45.8652639Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T13:09:45.8652970Z with:
+2026-12-10T13:09:45.8653178Z   node-version: 24
+2026-12-10T13:09:45.8653399Z   cache: npm
+2026-12-10T13:09:45.8653609Z   always-auth: false
+2026-12-10T13:09:45.8653860Z   check-latest: false
+2026-12-10T13:09:45.8656290Z   token: ***
+2026-12-10T13:09:45.8656502Z env:
+2026-12-10T13:09:45.8656722Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T13:09:45.8656995Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T13:09:45.8657273Z ##[endgroup]
+2026-12-10T13:09:46.0804923Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-10T13:09:46.0809204Z (node:2305) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T13:09:46.0810192Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T13:09:46.0811332Z ##[group]Environment details
+2026-12-10T13:09:50.5648130Z node: v24.22.3
+2026-12-10T13:09:50.5648796Z npm: 11.19.1
+2026-12-10T13:09:50.5649012Z yarn: 1.22.22
+2026-12-10T13:09:50.5649620Z ##[endgroup]
+2026-12-10T13:09:50.5662366Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+2026-12-10T13:09:50.8109921Z /home/runner/.npm
+2026-12-10T13:09:50.9805383Z Cache hit for: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T13:09:50.9866998Z (node:2305) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T13:09:52.0348148Z Received 146800640 of 213540764 (68.7%), 139.6 MBs/sec
+2026-12-10T13:09:52.2031883Z Received 213540764 of 213540764 (100.0%), 173.9 MBs/sec
+2026-12-10T13:09:52.2037473Z Cache Size: ~204 MB (213540764 B)
+2026-12-10T13:09:52.2153106Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4cf363a3-817f-4718-9fb3-8325b49aa825/cache.tzst -P -C /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse --use-compress-program unzstd
+2026-12-10T13:09:52.3636088Z Cache restored successfully
+2026-12-10T13:09:52.3713658Z Cache restored from key: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T13:09:52.3880075Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T13:09:52.3880481Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T13:09:53.2332442Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:09:53.2332789Z env:
+2026-12-10T13:09:53.2333201Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T13:09:53.2333491Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T13:09:53.2333755Z ##[endgroup]
+2026-12-10T13:09:57.4555889Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T13:09:57.5457872Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T13:10:01.5658670Z 
+2026-12-10T13:10:01.5659580Z added 551 packages in 8s
+2026-12-10T13:10:01.6338630Z ##[group]Run node scripts/build-produced-arsenal-previews.mjs --check
+2026-12-10T13:10:01.6339196Z [36;1mnode scripts/build-produced-arsenal-previews.mjs --check[0m
+2026-12-10T13:10:01.6377300Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:10:01.6377725Z env:
+2026-12-10T13:10:01.6377989Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T13:10:01.6378393Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T13:10:01.6378757Z ##[endgroup]
+2026-12-10T13:10:10.2098436Z {"checked":true,"previews":258,"maxSidePx":512,"decodedMiB":89.32,"nativePNGsModified":0}
+2026-12-10T13:10:10.2252870Z ##[group]Run node node_modules/eslint/bin/eslint.js app/game/HuntCanvas.tsx app/game/GameClient.tsx app/game/HuntFieldAudioContextV275.tsx app/game/systems/huntWeaponEffectsV276.ts app/game/systems/mimicrySaveReferencesV276.ts app/game/systems/adultHydraSprite.ts app/game/save.ts app/game/types.ts scripts/qa-hunt-weapon-effects-v276.mjs scripts/test-phg-continuation-v276.mjs tests/hunt-weapon-effects-native-v276.test.mjs tests/hunt-weapon-effects-v276.test.mjs app/game/systems/mimicryPreviewV277.ts app/game/components/HuntMimicryControlsV275.tsx app/game/isles/islesFrameSchedulerV277.ts app/game/IslesModeV1.tsx tests/mimicry-preview-v277.test.mjs tests/phg-disc-recovery-native-v277.test.mjs app/game/systems/sceneAudio.ts app/game/systems/yautjaVocalAudio.ts app/game/systems/mimicryAudioV275.ts tests/mimicry-audio-v275.test.mjs tests/mimicry-occlusion-v278.test.mjs tests/phg-device-flight-native-v278.test.mjs tests/mimicry-lifecycle-v279.test.mjs tests/phg-device-contact-native-v279.test.mjs app/game/sound.ts app/game/isles/islesAudioEngineV1.ts app/game/isles/islesRemoteHunterV269.ts app/game/isles/islesSceneV1.ts app/game/systems/phgOniChainRenderingV280.ts app/game/producedArsenal.ts app/game/HunterRigPreview.tsx tests/*v280.test.mjs app/game/isles/islesRemoteAudioV270.ts app/game/isles/islesVocalOcclusionV281.ts app/game/systems/huntDeviceRecoveryV276.ts tests/*v281.test.mjs scripts/qa-isles-vocal-occlusion-v281.mjs --max-warnings=0
+2026-12-10T13:10:10.2260908Z [36;1mnode node_modules/eslint/bin/eslint.js app/game/HuntCanvas.tsx app/game/GameClient.tsx app/game/HuntFieldAudioContextV275.tsx app/game/systems/huntWeaponEffectsV276.ts app/game/systems/mimicrySaveReferencesV276.ts app/game/systems/adultHydraSprite.ts app/game/save.ts app/game/types.ts scripts/qa-hunt-weapon-effects-v276.mjs scripts/test-phg-continuation-v276.mjs tests/hunt-weapon-effects-native-v276.test.mjs tests/hunt-weapon-effects-v276.test.mjs app/game/systems/mimicryPreviewV277.ts app/game/components/HuntMimicryControlsV275.tsx app/game/isles/islesFrameSchedulerV277.ts app/game/IslesModeV1.tsx tests/mimicry-preview-v277.test.mjs tests/phg-disc-recovery-native-v277.test.mjs app/game/systems/sceneAudio.ts app/game/systems/yautjaVocalAudio.ts app/game/systems/mimicryAudioV275.ts tests/mimicry-audio-v275.test.mjs tests/mimicry-occlusion-v278.test.mjs tests/phg-device-flight-native-v278.test.mjs tests/mimicry-lifecycle-v279.test.mjs tests/phg-device-contact-native-v279.test.mjs app/game/sound.ts app/game/isles/islesAudioEngineV1.ts app/game/isles/islesRemoteHunterV269.ts app/game/isles/islesSceneV1.ts app/game/systems/phgOniChainRenderingV280.ts app/game/producedArsenal.ts app/game/HunterRigPreview.tsx tests/*v280.test.mjs app/game/isles/islesRemoteAudioV270.ts app/game/isles/islesVocalOcclusionV281.ts app/game/systems/huntDeviceRecoveryV276.ts tests/*v281.test.mjs scripts/qa-isles-vocal-occlusion-v281.mjs --max-warnings=0[0m
+2026-12-10T13:10:10.2292060Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:10:10.2292354Z env:
+2026-12-10T13:10:10.2292624Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T13:10:10.2292903Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T13:10:10.2293221Z ##[endgroup]
+2026-12-10T13:10:33.8671109Z [BABEL] Note: The code generator has deoptimised the styling of /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.
+2026-12-10T13:11:03.3006666Z [BABEL] Note: The code generator has deoptimised the styling of /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/app/game/GameClient.tsx as it exceeds the max of 500KB.
+2026-12-10T13:11:04.1398718Z ##[group]Run for target in hunt ui audio; do
+2026-12-10T13:11:04.1399083Z [36;1mfor target in hunt ui audio; do[0m
+2026-12-10T13:11:04.1399509Z [36;1mYAUTJA_TYPECHECK_TARGET="$target" node --input-type=module <<'NODE'[0m
+2026-12-10T13:11:04.1399872Z [36;1mimport ts from 'typescript';[0m
+2026-12-10T13:11:04.1400219Z [36;1mconst config = ts.readConfigFile('tsconfig.json', ts.sys.readFile);[0m
+2026-12-10T13:11:04.1400820Z [36;1mif (config.error) throw new Error(ts.flattenDiagnosticMessageText(config.error.messageText, '\n'));[0m
+2026-12-10T13:11:04.1401375Z [36;1mconst parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd());[0m
+2026-12-10T13:11:04.1401954Z [36;1mconst roots = ['node_modules/next/types/global.d.ts', ...(process.env.YAUTJA_TYPECHECK_TARGET === 'hunt'[0m
+2026-12-10T13:11:04.1402446Z [36;1m  ? ['app/game/HuntCanvas.tsx'][0m
+2026-12-10T13:11:04.1402768Z [36;1m  : process.env.YAUTJA_TYPECHECK_TARGET === 'ui'[0m
+2026-12-10T13:11:04.1403354Z [36;1m  ? ['app/game/HunterRigPreview.tsx', 'app/game/ModularWeaponInspector.tsx', 'app/game/ProducedArsenalSection.tsx'][0m
+2026-12-10T13:11:04.1404013Z [36;1m  : ['app/game/sound.ts', 'app/game/isles/islesAudioEngineV1.ts', 'app/game/isles/islesRemoteHunterV269.ts',[0m
+2026-12-10T13:11:04.1404668Z [36;1m     'app/game/isles/islesRemoteAudioV270.ts', 'app/game/isles/islesVocalOcclusionV281.ts', 'app/game/IslesModeV1.tsx'])];[0m
+2026-12-10T13:11:04.1405268Z [36;1mconst program = ts.createProgram(roots, {...parsed.options, noEmit: true, incremental: false});[0m
+2026-12-10T13:11:04.1406973Z [36;1mconst diagnostics = ts.getPreEmitDiagnostics(program);[0m
+2026-12-10T13:11:04.1407415Z [36;1mconsole.log(ts.formatDiagnosticsWithColorAndContext(diagnostics, {[0m
+2026-12-10T13:11:04.1407953Z [36;1m  getCanonicalFileName: value => value, getCurrentDirectory: () => process.cwd(), getNewLine: () => '\n',[0m
+2026-12-10T13:11:04.1408360Z [36;1m}));[0m
+2026-12-10T13:11:04.1408619Z [36;1mif (diagnostics.length) process.exitCode = 1;[0m
+2026-12-10T13:11:04.1408942Z [36;1mNODE[0m
+2026-12-10T13:11:04.1409151Z [36;1mdone[0m
+2026-12-10T13:11:04.1438085Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:11:04.1438439Z env:
+2026-12-10T13:11:04.1438675Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T13:11:04.1438995Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T13:11:04.1439274Z ##[endgroup]
+2026-12-10T13:11:29.6637090Z 
+2026-12-10T13:11:55.7436737Z 
+2026-12-10T13:12:22.8099137Z 
+2026-12-10T13:12:22.9582265Z ##[group]Run node --test --test-reporter=spec --test-concurrency=1 tests/weapon-model-gameplay.test.mjs tests/weapon-model-checkpoint.test.mjs tests/weapon-model-laser-mine.test.mjs tests/weapon-model-world-collision.test.mjs tests/weapon-model-recovery-physics.test.mjs tests/weapon-model-reaction-physics.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/produced-arsenal-aim.test.mjs tests/produced-arsenal.test.mjs tests/produced-arsenal-render.test.mjs tests/produced-arsenal-save.test.mjs tests/produced-arsenal-wrist-side.test.mjs tests/hunt-melee-combat.test.mjs tests/platform-collision.test.mjs tests/modular-weapons.test.mjs tests/modular-weapon-inspection.test.mjs tests/modular-weapon-catalogue-reuse.test.mjs tests/modular-weapon-melee-pose.test.mjs tests/modular-weapon-melee-render.test.mjs tests/modular-weapon-action-preview.test.mjs
+2026-12-10T13:12:22.9587539Z [36;1mnode --test --test-reporter=spec --test-concurrency=1 tests/weapon-model-gameplay.test.mjs tests/weapon-model-checkpoint.test.mjs tests/weapon-model-laser-mine.test.mjs tests/weapon-model-world-collision.test.mjs tests/weapon-model-recovery-physics.test.mjs tests/weapon-model-reaction-physics.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/produced-arsenal-aim.test.mjs tests/produced-arsenal.test.mjs tests/produced-arsenal-render.test.mjs tests/produced-arsenal-save.test.mjs tests/produced-arsenal-wrist-side.test.mjs tests/hunt-melee-combat.test.mjs tests/platform-collision.test.mjs tests/modular-weapons.test.mjs tests/modular-weapon-inspection.test.mjs tests/modular-weapon-catalogue-reuse.test.mjs tests/modular-weapon-melee-pose.test.mjs tests/modular-weapon-melee-render.test.mjs tests/modular-weapon-action-preview.test.mjs[0m
+2026-12-10T13:12:22.9618463Z shell: /usr/bin/bash -e {0}
+2026-12-10T13:12:22.9618825Z env:
+2026-12-10T13:12:22.9619113Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T13:12:22.9619403Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T13:12:22.9619680Z ##[endgroup]
+2026-12-10T13:12:23.3726639Z ✔ a campaign strike has deterministic startup, active and recovery (107.858331ms)
+2026-12-10T13:12:23.3727681Z ✔ hitboxes and target registration exist only during active frames (0.654382ms)
+2026-12-10T13:12:23.3732077Z ✔ one active action hits each target once and respects its authored cap (0.226665ms)
+2026-12-10T13:12:23.3736280Z ✔ buffer rejects early presses and accepts only the late active or recovery window (0.668697ms)
+2026-12-10T13:12:23.3737148Z ✔ the same timed input stream always produces the same melee state (0.860452ms)
+2026-12-10T13:12:23.3737724Z ✔ legacy or malformed saved melee state recovers safely to idle (0.162428ms)
+2026-12-10T13:12:23.3803040Z ✔ HuntCanvas consumes the pure melee phases and applies real hit reactions (7.466589ms)
+2026-12-10T13:12:23.3803971Z ✔ advanced hunt techniques expose authored risk, target locks and contextual gates (0.410572ms)
+2026-12-10T13:12:23.5912364Z ✔ an accepted locked technique leaves its target untouched until the active hit (209.391596ms)
+2026-12-10T13:12:23.5914064Z ✔ projection and execution reject bosses or invalid ranges and lock one vulnerable prey (0.413542ms)
+2026-12-10T13:12:23.5915157Z ✔ vertical projection launches once and lands exactly on its captured floor (0.251811ms)
+2026-12-10T13:12:23.5916776Z ✔ parry has one early active window and a deterministic cooldown (0.207021ms)
+2026-12-10T13:12:23.5917635Z ✔ a Wristblade riposte requires a live parry window and cannot strike another target (0.41338ms)
+2026-12-10T13:12:23.7381775Z ✔ the native hunt routes a successful parry through normal melee collision and hit registration (145.829903ms)
+2026-12-10T13:12:23.7383422Z ✔ dodge exposes only an opening invulnerability window and directional movement (0.324707ms)
+2026-12-10T13:12:23.7384768Z ✔ V1 saves migrate to light combat and malformed locked techniques fail closed (0.574395ms)
+2026-12-10T13:12:23.7532086Z ✔ HuntCanvas wires every advanced technique to contextual controls and hit resolution (15.171381ms)
+2026-12-10T13:12:24.0365695Z ✔ only models with existing chain joints expose the combat preview; fixed Warrior and Assassin stay fixed (2.53741ms)
+2026-12-10T13:12:24.0369666Z ✔ preview retains each model, upgrade cadence, reach and native attack request (1.604571ms)
+2026-12-10T13:12:24.0371523Z ✔ scrubbing follows preparation, damaging window, recovery and rest at the native boundaries (1.58419ms)
+2026-12-10T13:12:24.0373241Z ✔ forward seeks and ordinary small simulation steps yield the same frozen visual pose (6.370854ms)
+2026-12-10T13:12:24.0378999Z ✔ a seek longer than the combat delta cap still reaches its true time and complete rest (0.453273ms)
+2026-12-10T13:12:24.0379745Z ✔ paused samples, backwards seeks and malformed times do not mutate the source action (1.197506ms)
+2026-12-10T13:12:24.0380539Z ✔ one full-amplitude camera contains every changing-amplitude attack pose, including separated parts (17.463794ms)
+2026-12-10T13:12:25.6362790Z ✔ the real extraction and catalogue merge retain one historical model, its companion and native bytes across two kits (1514.758969ms)
+2026-12-10T13:12:26.1163692Z ✔ equipping and the real campaign export/import preserve model identity while each state selects its own kit (479.911402ms)
+2026-12-10T13:12:26.9697509Z ✔ reuse rejects changed native bytes, geometry, pivots, registration and ambiguous catalogue ownership (853.438961ms)
+2026-12-10T13:12:27.1145253Z ✔ two valid source snapshots cannot give the same compiled model or companion divergent metadata (144.69021ms)
+2026-12-10T13:12:27.1858140Z ✔ a later independent identity cannot overwrite the PNG of a reused historical companion before a collision is rejected (71.173267ms)
+2026-12-10T13:12:28.0480224Z ✔ the historical merge refuses record divergence, duplicate compiled identities and a stale source snapshot (861.982493ms)
+2026-12-10T13:12:28.5114270Z ✔ the runtime accepts distinct model identities but rejects duplicate visual ownership and invalid model IDs (463.357915ms)
+2026-12-10T13:12:28.6518521Z ✔ the non-reuse path still creates an independent model and deterministic outputs without reading a catalogue source (140.438225ms)
+2026-12-10T13:12:28.8064626Z ✔ every installed kit stays completely framed in deployed, retracted and exploded inspection poses (25.477036ms)
+2026-12-10T13:12:28.8067231Z ✔ one stable chain-cycle frame contains all 257 tested phases without changing native transforms (14.478114ms)
+2026-12-10T13:12:29.0086315Z ✔ the formerly clipped native alpha pixels of nine existing models are now in frame (202.548787ms)
+2026-12-10T13:12:29.1452364Z ✔ idle and cancelled combat stay at native rest without a scene clock (3.00552ms)
+2026-12-10T13:12:29.1455308Z ✔ all real techniques use their authored preparation, contact and recovery durations (2.621083ms)
+2026-12-10T13:12:29.1456910Z ✔ native chain transforms are continuous at preparation, contact and recovery boundaries (0.521556ms)
+2026-12-10T13:12:29.1460230Z ✔ the live engine crosses phase boundaries without changing the visual action clock (0.985768ms)
+2026-12-10T13:12:29.1463362Z ✔ pause and a JSON-restored checkpoint reproduce the same pose without modifying the saved state (2.101927ms)
+2026-12-10T13:12:29.1465062Z ✔ 30, 60 and 144 Hz reach the same native chain pose at matching simulation times (2.129416ms)
+2026-12-10T13:12:29.1466226Z ✔ a buffered combo starts its own local cycle after a settled recovery (0.575347ms)
+2026-12-10T13:12:29.1467367Z ✔ pose sampling cannot alter combat timing, contact bookkeeping or identities (2.37351ms)
+2026-12-10T13:12:29.1502928Z ✔ fixed Warrior and Assassin pieces stay fixed through every sampled attack phase (0.48749ms)
+2026-12-10T13:12:29.1504143Z ✔ invalid preview inputs rest safely and all finite samples stay bounded (0.382026ms)
+2026-12-10T13:12:31.0931647Z ✔ the actual DOM and Canvas agree on every articulated piece throughout real melee phases on both sides (135.819931ms)
+2026-12-10T13:12:31.0932816Z ℹ 28 real action/facing cases and 182 native DOM/Canvas part transforms compared
+2026-12-10T13:12:31.0934060Z ✔ walking speed and the global clock cannot initiate or retime a weapon strike (62.366804ms)
+2026-12-10T13:12:31.0934988Z ✔ pause and checkpoint restoration reproduce the same chain pose without another animation clock (139.62206ms)
+2026-12-10T13:12:31.0936197Z ✔ a different weapon or native model cannot animate the carried chain (13.040122ms)
+2026-12-10T13:12:31.0937119Z ✔ climbing and trophy extraction keep carried chains at rest even with a retained melee state (17.207459ms)
+2026-12-10T13:12:31.0938248Z ✔ Assassin and Warrior remain fixed native assemblies during a melee action (50.48174ms)
+2026-12-10T13:12:31.0940065Z ✔ a missing articulated piece falls back to one complete master, never a partial or duplicate weapon (2.33849ms)
+2026-12-10T13:12:31.0941259Z ℹ 44 independent missing-piece cases preserve the full native fallback
+2026-12-10T13:12:39.4046370Z ✔ every installed part exactly reconstructs its native master with no overlapping or missing pixels (6942.136555ms)
+2026-12-10T13:12:39.4049110Z ✔ invalid graph, duplicated identity, non-finite motion and false source scale fail closed (1.121071ms)
+2026-12-10T13:12:39.4050979Z ✔ child hinges follow their parent pivot while common source scale remains unchanged (0.261571ms)
+2026-12-10T13:12:39.4067142Z ✔ bad pose values are bounded without corrupting the part graph (1.906054ms)
+2026-12-10T13:12:39.4068200Z ✔ a complete cannon and a separate support never occupy the same attachment twice (1.253421ms)
+2026-12-10T13:12:39.5877904Z ✔ a separated support keeps the exact native pixels and shared scale of its parent assembly (183.366479ms)
+2026-12-10T13:12:39.6706816Z ✔ a fast horizontal move stops at the first thin wall, independent of array order (1.246087ms)
+2026-12-10T13:12:39.6707890Z ✔ leftward motion stops at the nearest right face (0.195879ms)
+2026-12-10T13:12:39.6708667Z ✔ upward motion hits a solid ceiling without crossing its thickness (0.134484ms)
+2026-12-10T13:12:39.6711369Z ✔ a large fall lands on the highest crossed surface before the floor (0.226974ms)
+2026-12-10T13:12:39.6712592Z ✔ one-way surfaces allow upward travel and side entry from below (0.139159ms)
+2026-12-10T13:12:39.6713504Z ✔ one-way landing uses horizontal position at impact, not only at the end (0.140941ms)
+2026-12-10T13:12:39.6715392Z ✔ one-way surfaces are ignored if the body is beside them at crossing time (0.109566ms)
+2026-12-10T13:12:39.6717992Z ✔ diagonal motion slides along a wall then lands on the floor (0.116463ms)
+2026-12-10T13:12:39.6719028Z ✔ simultaneous corner contacts block both axes independently of ordering (0.201901ms)
+2026-12-10T13:12:39.6720191Z ✔ diagonal sweep catches a short wall crossed between two clear endpoints (0.156511ms)
+2026-12-10T13:12:39.6725076Z ✔ standing contact allows horizontal movement and jumping away (0.11081ms)
+2026-12-10T13:12:39.6726287Z ✔ touching the side while moving away never catches on the wall (0.100301ms)
+2026-12-10T13:12:39.6727131Z ✔ climb attraction cannot carry a full-size hunter across a closed gate (0.090153ms)
+2026-12-10T13:12:39.6728698Z ✔ embedded legacy state has no automatic teleport and only exits the nearest face (0.187757ms)
+2026-12-10T13:12:39.6730169Z ✔ global floor catches fast falls and a legacy position beneath it (0.105ms)
+2026-12-10T13:12:39.6736615Z ✔ inputs are immutable and malformed numeric geometry fails explicitly (0.510482ms)
+2026-12-10T13:12:39.6737783Z ✔ extreme displacement still hits thin walls instead of treating their crossing as tangent (0.10781ms)
+2026-12-10T13:12:39.6738838Z ✔ walking over adjoining solid floor tiles does not snag their shared corner (0.173439ms)
+2026-12-10T13:12:47.3099403Z ✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (3.080008ms)
+2026-12-10T13:12:47.3101112Z ✔ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (350.76854ms)
+2026-12-10T13:12:47.3105656Z ℹ 23 installed native models, including every historical firearm and grapple
+2026-12-10T13:12:47.3107628Z ✔ each produced rifle fires from its visible native launch point across aim, facing and body scale (35.022841ms)
+2026-12-10T13:12:47.3110650Z ℹ 18 installed firearms tested across aim, facing and body scale
+2026-12-10T13:12:47.3111513Z ✔ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (14.657276ms)
+2026-12-10T13:12:47.3113220Z ℹ 40 native shoulder cannons with authored muzzles
+2026-12-10T13:12:47.3115011Z ✔ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (4862.010547ms)
+2026-12-10T13:12:47.3116633Z ℹ 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+2026-12-10T13:12:47.3117846Z ✔ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (149.565358ms)
+2026-12-10T13:12:47.3127730Z ℹ 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+2026-12-10T13:12:47.3129442Z ✔ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (258.149495ms)
+2026-12-10T13:12:47.3130595Z ✔ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (81.533364ms)
+2026-12-10T13:12:47.3131816Z ✔ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (65.971317ms)
+2026-12-10T13:12:47.3132797Z ✔ compact modular cannon aiming and real climb shots use the moving barrel (25.46771ms)
+2026-12-10T13:12:47.3133614Z ℹ 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+2026-12-10T13:12:47.3134595Z ✔ a worn custom biomask acquires the real caster lock even if the historical mask was absent (1.001262ms)
+2026-12-10T13:12:47.3135309Z ✔ the grappling hook still launches from the rendered hand (0.540538ms)
+2026-12-10T13:12:47.3136217Z ✔ rifle targeting agrees with the native muzzle rendered after the aim update (8.466896ms)
+2026-12-10T13:12:47.3137253Z ✔ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (77.753416ms)
+2026-12-10T13:12:47.3138219Z ℹ 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+2026-12-10T13:12:47.3139035Z ✔ the authored legacy bow aim convention remains unchanged in both renderers (14.352987ms)
+2026-12-10T13:12:47.3139705Z ✔ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (39.591919ms)
+2026-12-10T13:12:47.3140370Z ✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.525345ms)
+2026-12-10T13:12:47.3141035Z ✔ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (12.298536ms)
+2026-12-10T13:12:47.3141802Z ✔ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (52.496544ms)
+2026-12-10T13:12:47.3142675Z ✔ the installed recon drone assembly preserves every native part and its whole-master fallback (0.83081ms)
+2026-12-10T13:12:47.3143395Z ✔ the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown (2.543628ms)
+2026-12-10T13:12:47.3144180Z ✔ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (17.138904ms)
+2026-12-10T13:12:47.3144936Z ✔ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.940206ms)
+2026-12-10T13:12:47.3146119Z ✔ Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle (0.857028ms)
+2026-12-10T13:12:48.4780942Z ✔ the runtime loads only equipped native models, their states and pairs (6.113164ms)
+2026-12-10T13:12:48.4786353Z ✔ the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding (3.188721ms)
+2026-12-10T13:12:48.4787667Z ✔ the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried (2.033564ms)
+2026-12-10T13:12:48.4788839Z ✔ both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons (6.252043ms)
+2026-12-10T13:12:48.4789842Z ✔ produced melee models load from their selected family and enter the actual melee runtime (14.801734ms)
+2026-12-10T13:12:48.4791109Z ✔ native hand sprites share placement and aim transforms, select compact states and preserve colors (2.42939ms)
+2026-12-10T13:12:48.4793263Z ✔ new melee families enter the real melee runtime and the whip restrains only after contact (11.350129ms)
+2026-12-10T13:12:48.4794399Z ✔ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (4.500797ms)
+2026-12-10T13:12:48.4795835Z ✔ LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths (11.826407ms)
+2026-12-10T13:12:48.4796991Z ✔ the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge (2.472892ms)
+2026-12-10T13:12:48.4798166Z ✔ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (2.232093ms)
+2026-12-10T13:12:48.4799431Z ✔ wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock (11.593551ms)
+2026-12-10T13:12:48.4800548Z ✔ a wall stops the grapple before its control effect and manual recall preserves ammunition (1.761132ms)
+2026-12-10T13:12:48.4801456Z ✔ spear and shuriken become physical pickups while rifle rounds are consumed (4.835894ms)
+2026-12-10T13:12:48.4802371Z ✔ charged energy-rifle splash uses the real cover-aware collision path (3.419491ms)
+2026-12-10T13:12:48.4803261Z ✔ native thrown sprites and selected caster effects render without borrowing rifle art (2.40432ms)
+2026-12-10T13:12:48.4804400Z ✔ the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change (2.309782ms)
+2026-12-10T13:12:48.4805736Z ✔ the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch (2.143329ms)
+2026-12-10T13:12:48.4807071Z ✔ the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition (2.189427ms)
+2026-12-10T13:12:48.4808216Z ✔ deferred burst projectiles cannot hit during their delay or paused time (1.68321ms)
+2026-12-10T13:12:48.4809287Z ✔ real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy (6.771484ms)
+2026-12-10T13:12:48.4810714Z ✔ native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall (18.452235ms)
+2026-12-10T13:12:48.4811908Z ✔ pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment (2.096045ms)
+2026-12-10T13:12:48.4813066Z ✔ a ranged hunter extends the selected backup blades during melee startup and damages only after deployment (2.95672ms)
+2026-12-10T13:12:48.4814526Z ✔ the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark (2.217089ms)
+2026-12-10T13:12:48.4817294Z ✔ the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs (2.351642ms)
+2026-12-10T13:12:48.4847261Z ✔ Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again (59.347764ms)
+2026-12-10T13:12:48.4848422Z ✔ every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control (41.308583ms)
+2026-12-10T13:12:48.4849285Z ℹ 24 actual installed melee models from this production batch
+2026-12-10T13:12:48.4850529Z ✔ the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return (10.746224ms)
+2026-12-10T13:12:50.9841697Z ✔ the actual arsenal section initially mounts twelve models with native defaults and bounded navigation (28.659959ms)
+2026-12-10T13:12:50.9847109Z ✔ Feral's separated blade is available for inspection but never replaces the complete equipped weapon (12.688834ms)
+2026-12-10T13:12:50.9848300Z ✔ the Assassin blade equips the existing wrist housing and follows its deployment state (9.343348ms)
+2026-12-10T13:12:50.9850058Z ✔ each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear (1180.40449ms)
+2026-12-10T13:12:50.9850888Z ℹ 235 equipped models; 61 modular visuals and all 225 component images checked
+2026-12-10T13:12:50.9851808Z ✔ stored models follow the real climbing/extraction pose state without adding inventory items (18.098772ms)
+2026-12-10T13:12:50.9852994Z ✔ legacy art stays visible until selected and inactive saved models stay off the rig (4.801598ms)
+2026-12-10T13:12:50.9854120Z ✔ a source containing the complete Boar caster arm does not duplicate the legacy articulation (1.839469ms)
+2026-12-10T13:12:50.9855016Z ✔ complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts (78.219029ms)
+2026-12-10T13:12:50.9856294Z ✔ independent articulated arms replace only the support and retain a complete legacy or selected native cannon (18.950767ms)
+2026-12-10T13:12:50.9857397Z ✔ the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources (0.85347ms)
+2026-12-10T13:12:50.9858583Z ✔ the field HUD uses each explicitly selected weapon model and retains the shot lock state (5.133257ms)
+2026-12-10T13:12:52.6108492Z ✔ legacy appearances stay additive and malformed produced references disappear (8.019454ms)
+2026-12-10T13:12:52.6113219Z ✔ an earlier-sorting new model does not change the default art of an existing saved heavy weapon (1.32222ms)
+2026-12-10T13:12:52.6114414Z ✔ a reduced catalogue retains explicit choices and falls back within the correct family (0.439119ms)
+2026-12-10T13:12:52.6115652Z ✔ LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload (8.96843ms)
+2026-12-10T13:12:52.6116539Z ✔ every model selection survives the real campaign serializer and reload (162.118137ms)
+2026-12-10T13:12:52.6117574Z ✔ LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload (6.760669ms)
+2026-12-10T13:12:52.6118728Z ✔ LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload (5.826564ms)
+2026-12-10T13:12:52.6119604Z ✔ existing campaign evidence unlocks new families; a cosmetic choice grants nothing (0.856657ms)
+2026-12-10T13:12:52.6120217Z ✔ failed durable writes report failure even when a selection reducer succeeded (0.671661ms)
+2026-12-10T13:12:52.6120883Z ✔ the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped (0.699687ms)
+2026-12-10T13:12:54.5907077Z ✔ anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit (30.483497ms)
+2026-12-10T13:12:54.5916030Z ✔ both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms (177.606472ms)
+2026-12-10T13:12:54.5917270Z ℹ 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+2026-12-10T13:12:54.5918408Z ✔ complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters (196.788833ms)
+2026-12-10T13:12:54.5919402Z ℹ 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+2026-12-10T13:12:54.5920385Z ✔ inspection shows each model's actions and computed upgrade values, including distinct Viper wrists (13.880784ms)
+2026-12-10T13:12:54.5921937Z ✔ support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions (7.811044ms)
+2026-12-10T13:12:55.1572861Z ✔ every declared produced model and preferred image is admitted once, with native PNG bytes (199.471961ms)
+2026-12-10T13:12:55.1574121Z ✔ states, paired components and Emissary views do not create extra inventory weapons (0.640515ms)
+2026-12-10T13:12:55.1575842Z ✔ all models equip their own functional family without granting or mutating inventory (4.312579ms)
+2026-12-10T13:12:55.1577493Z ✔ locked families and malformed selection IDs fail closed (0.73631ms)
+2026-12-10T13:12:55.1578466Z ✔ bad asset identity, duplicate models and invalid family bindings are not compiled (9.773354ms)
+2026-12-10T13:12:55.1580655Z ✔ a firearm without its native launch point is not exposed as an equipable model (50.604157ms)
+2026-12-10T13:12:55.1581475Z ✔ native grip maps exactly to the same rig pivot under scale and rotation (0.402645ms)
+2026-12-10T13:12:55.1582375Z ✔ inspected left-facing firearm profiles point along rig +X without inverting their grip (0.252493ms)
+2026-12-10T13:12:55.1583057Z ✔ new ranged profiles have distinct resources, firing behavior and recovery (0.472572ms)
+2026-12-10T13:12:55.1583643Z ✔ each new melee family drives real combo state with its own reach and cadence (1.001657ms)
+2026-12-10T13:12:57.0190788Z ✔ the actual hunt checkpoint encoder and decoder preserve heat, magazines, reload and deployed drone without aliasing (20.232822ms)
+2026-12-10T13:12:57.0203724Z ✔ real checkpoint validation rejects impossible weapon states and still accepts legacy snapshots (30.587296ms)
+2026-12-10T13:12:57.0204838Z ✔ the actual katana contact inflicts one wound per swing; a miss, throw or invulnerable hit does not (12.158726ms)
+2026-12-10T13:12:57.0206247Z ✔ native bleed damage stops during pause and terminal phases, survives weapon switches, and credits a death once (3.384117ms)
+2026-12-10T13:12:57.0207331Z ✔ the actual simulation loop advances inflicted wounds and a bleeding boss follows the normal victory path (15.74899ms)
+2026-12-10T13:12:57.0208345Z ✔ a Hydra wound stays on the struck head, preserves the selected target, and ends when that head dies (10.314587ms)
+2026-12-10T13:12:57.0209298Z ✔ bleeding checkpoints own independent timers and reject unsupported effects without invalidating old saves (24.417656ms)
+2026-12-10T13:12:57.2808693Z ✔ each installed weapon resolves its own durable model identity and documented game balance (4.148234ms)
+2026-12-10T13:12:57.2810407Z ✔ unknown designs inherit their family while named mechanisms have explicit differences (0.671172ms)
+2026-12-10T13:12:57.2811776Z ✔ the three AVP cannon identities keep distinct heat and trade-offs while supports never fire (0.573061ms)
+2026-12-10T13:12:57.2812998Z ✔ new licensed weapon identities preserve side, blade-count and reconnaissance contracts (0.306431ms)
+2026-12-10T13:12:57.2814210Z ✔ the six next-wave profiles use their documented family without hidden powered mechanisms (0.530303ms)
+2026-12-10T13:12:57.2815272Z ✔ Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level (0.297999ms)
+2026-12-10T13:12:57.2816412Z ✔ Golden Angel preserves guided flight and a real return (0.154997ms)
+2026-12-10T13:12:57.2817357Z ✔ scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.773719ms)
+2026-12-10T13:12:57.2818251Z ✔ renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.506264ms)
+2026-12-10T13:12:57.2819475Z ✔ blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.42102ms)
+2026-12-10T13:12:57.2820840Z ✔ Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse (0.580667ms)
+2026-12-10T13:12:57.2822309Z ✔ Samurai bleeding deals the same bounded damage under coarse and fine simulation steps (4.161446ms)
+2026-12-10T13:12:57.2823128Z ✔ overheating blocks without spending again, survives slot changes, and cools only in simulation (0.456656ms)
+2026-12-10T13:12:57.2824313Z ✔ a magazine swap never creates reserve ammunition and changing models cancels it (0.313611ms)
+2026-12-10T13:12:57.2825260Z ✔ retracted blades must finish deploying before their next attack (0.167346ms)
+2026-12-10T13:12:57.2828157Z ✔ mechanical snapshots round trip without shared references and reject malformed legacy additions (0.370675ms)
+2026-12-10T13:12:57.2829156Z ✔ the shield absorbs only frontal hits, spends energy proportionally and collapses under overload (0.253081ms)
+2026-12-10T13:12:57.2830211Z ✔ gauntlet cones have a real range and angle and retain impact identity (0.18292ms)
+2026-12-10T13:12:57.2831034Z ✔ support activation expires in game time while ordinary melee remains available (0.18839ms)
+2026-12-10T13:12:57.2831861Z ✔ the recon drone preserves legacy checkpoints and deploys and returns in simulation time (0.347115ms)
+2026-12-10T13:12:59.1636870Z ✔ the prepared mine has gameplay but no unlock, catalogue entry, default model or substitute art (8.567842ms)
+2026-12-10T13:12:59.1637975Z ✔ a mine really flies, anchors to the first surface, and waits for arming without creating a projectile hit (1.950303ms)
+2026-12-10T13:12:59.1639301Z ✔ swept mine flight cannot tunnel through a wall; one-way undersides do not anchor (0.359787ms)
+2026-12-10T13:12:59.1640679Z ✔ lost cover detaches its mine into real falling motion, preserving stock and its arming cycle (0.334222ms)
+2026-12-10T13:12:59.1641597Z ✔ stock stays bounded and a rejected launch never mutates the owned network (1.203285ms)
+2026-12-10T13:12:59.1642293Z ✔ links need two armed mines and clear cover; each of the three physical ports has one connection (1.480115ms)
+2026-12-10T13:12:59.1643101Z ✔ beam collision sweeps the actor motion without diagonal bounding-box false hits (0.474981ms)
+2026-12-10T13:12:59.1644262Z ✔ the whole network shares a per-target cooldown, instead of multiplying damage at intersections (1.560855ms)
+2026-12-10T13:12:59.1645144Z ✔ jamming and depleted power stop actual collisions, with a restart threshold and no resource debt (0.668935ms)
+2026-12-10T13:12:59.1646542Z ✔ an overfull technical target fixture never emits untracked hits or erases the physical mine stock (3.074367ms)
+2026-12-10T13:12:59.1647543Z ✔ recovery removes one reachable mine and cannot retrieve through solid cover or into a full stock (0.578004ms)
+2026-12-10T13:12:59.1655989Z ✔ native mine fire is blocked before spending when its authored sprite and emitter kit are missing (6.705247ms)
+2026-12-10T13:12:59.1657446Z ✔ native contact damage credits a real death and trophy once, without an explosion projectile (4.442729ms)
+2026-12-10T13:12:59.1658528Z ✔ native pauses and terminal states stop energy and damage; missing art has no invisible network (3.241542ms)
+2026-12-10T13:12:59.1659501Z ✔ native recovery returns exactly one real charge and survives changing the active weapon slot (2.249575ms)
+2026-12-10T13:12:59.1660537Z ✔ native checkpoint roundtrip owns mines, cooldowns and launch motion; legacy snapshots restore no ghost mines (21.101724ms)
+2026-12-10T13:12:59.1661723Z ✔ checksummed snapshots reject overstock, fake anchors, IDs, non-cardinal normals and unsupported mine models (32.352691ms)
+2026-12-10T13:13:00.9801437Z ✔ real blade projections and boss heavy hits stop under a solid ceiling, while a one-way underside remains passable (45.9765ms)
+2026-12-10T13:13:00.9804557Z ✔ a throw passes upward through a thin one-way ledge and lands on its top, without snapping back to its old floor (7.55581ms)
+2026-12-10T13:13:00.9806392Z ✔ grounded prey and bosses pushed off an elevated support descend onto the first lower solid or one-way platform (17.658725ms)
+2026-12-10T13:13:00.9807715Z ✔ a flying species returns to its captured flight altitude after the real projection, including a ceiling contact (3.751592ms)
+2026-12-10T13:13:00.9809022Z ✔ a real diagonal projection can meet both a wall and a ceiling in the same frame without crossing either face (7.617324ms)
+2026-12-10T13:13:00.9810803Z ✔ the actual mid-projection checkpoint retains its vertical impulse, pauses it and resumes with independent state (11.454545ms)
+2026-12-10T13:13:02.8022962Z ✔ real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact (39.374256ms)
+2026-12-10T13:13:02.8023924Z ✔ a coarse falling step cannot skip a thin first support or land on a platform above the deposit (3.297546ms)
+2026-12-10T13:13:02.8028802Z ✔ a real side-face impact drops beside the wall and never climbs onto its higher top (1.961041ms)
+2026-12-10T13:13:02.8035220Z ✔ an expired throw falls through open space and a downward throw meets the global floor without an upward snap (5.752187ms)
+2026-12-10T13:13:02.8036459Z ✔ a removed platform or destroyed cover releases its pickup onto the next surviving support (4.638763ms)
+2026-12-10T13:13:02.8037643Z ✔ falling pickups survive real resume serialization while retry refunds once and clears the projectile (15.172246ms)
+2026-12-10T13:13:04.5306617Z node:internal/modules/run_main:107
+2026-12-10T13:13:04.5307096Z     triggerUncaughtException(
+2026-12-10T13:13:04.5307423Z     ^
+2026-12-10T13:13:04.5307584Z 
+2026-12-10T13:13:04.5307874Z AssertionError [ERR_ASSERTION]: war-club-phg: the model must own this exact modular view
+2026-12-10T13:13:04.5308578Z     at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/weapon-model-world-collision.test.mjs:27:10
+2026-12-10T13:13:04.5309098Z     at Array.map (<anonymous>)
+2026-12-10T13:13:04.5309743Z     at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/weapon-model-world-collision.test.mjs:24:59
+2026-12-10T13:13:04.5310555Z     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+2026-12-10T13:13:04.5311045Z   generatedMessage: false,
+2026-12-10T13:13:04.5311365Z   code: 'ERR_ASSERTION',
+2026-12-10T13:13:04.5311666Z   actual: false,
+2026-12-10T13:13:04.5311936Z   expected: true,
+2026-12-10T13:13:04.5312275Z   operator: '==',
+2026-12-10T13:13:04.5313197Z   diff: 'simple'
+2026-12-10T13:13:04.5313439Z }
+2026-12-10T13:13:04.5313607Z 
+2026-12-10T13:13:04.5313752Z Node.js v24.22.3
+2026-12-10T13:13:04.5413175Z ✖ tests/weapon-model-world-collision.test.mjs (1721.814049ms)
+2026-12-10T13:13:04.5414141Z ℹ tests 222
+2026-12-10T13:13:04.5414490Z ℹ suites 0
+2026-12-10T13:13:04.5414812Z ℹ pass 221
+2026-12-10T13:13:04.5415217Z ℹ fail 1
+2026-12-10T13:13:04.5415784Z ℹ cancelled 0
+2026-12-10T13:13:04.5416161Z ℹ skipped 0
+2026-12-10T13:13:04.5416497Z ℹ todo 0
+2026-12-10T13:13:04.5416895Z ℹ duration_ms 41551.879527
+2026-12-10T13:13:04.5418555Z 
+2026-12-10T13:13:04.5418862Z ✖ failing tests:
+2026-12-10T13:13:04.5419050Z 
+2026-12-10T13:13:04.5419385Z test at tests/weapon-model-world-collision.test.mjs:1:1
+2026-12-10T13:13:04.5420084Z ✖ tests/weapon-model-world-collision.test.mjs (1721.814049ms)
+2026-12-10T13:13:04.5420506Z   'test failed'
+2026-12-10T13:13:04.5637604Z ##[error]Process completed with exit code 1.
+2026-12-10T13:13:04.5767836Z Post job cleanup.
+2026-12-10T13:13:04.6448544Z [command]/usr/bin/git version
+2026-12-10T13:13:04.6478900Z git version 2.56.1
+2026-12-10T13:13:04.6503566Z Temporarily overriding HOME='/home/runner/work/_temp/7d3729d1-7a49-4937-8348-9d4095180f7b' before making global git config changes
+2026-12-10T13:13:04.6504891Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T13:13:04.6507365Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T13:13:04.6537710Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T13:13:04.6561867Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T13:13:04.6812058Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T13:13:04.6843044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T13:13:04.7090110Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T13:13:04.7122081Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T13:13:04.7481668Z Cleaning up orphan processes
+2026-12-10T13:13:04.7728503Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,84 @@
+✖ native carry, keyboard movement, turn and drop preserve the paid body lure and its current acoustic anchor (84.586168ms)
+✖ a cold native archive preserves carrying, the original pulse and paid identity without queued playback replay (54.844278ms)
+✖ occupied hands still block new placement and management; after dropping an unused lure refunds exactly once (110.676438ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2840.206734
+
+✖ failing tests:
+
+test at tests/phg-carried-mimicry-native-v282.test.mjs:92:1
+✖ native carry, keyboard movement, turn and drop preserve the paid body lure and its current acoustic anchor (84.586168ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1187.7323319684606
+  - 1190.6503267086275
+  
+      at anchored (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/phg-carried-mimicry-native-v282.test.mjs:77:10)
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/phg-carried-mimicry-native-v282.test.mjs:99:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1187.7323319684606,
+    expected: 1190.6503267086275,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phg-carried-mimicry-native-v282.test.mjs:110:1
+✖ a cold native archive preserves carrying, the original pulse and paid identity without queued playback replay (54.844278ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1182.3331802111625
+  - 1184.9476578320773
+       ^
+  
+      at anchored (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/phg-carried-mimicry-native-v282.test.mjs:77:10)
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/phg-carried-mimicry-native-v282.test.mjs:113:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1182.3331802111625,
+    expected: 1184.9476578320773,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phg-carried-mimicry-native-v282.test.mjs:125:1
+✖ occupied hands still block new placement and management; after dropping an unused lure refunds exactly once (110.676438ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0.99996 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/phg-carried-mimicry-native-v282.test.mjs:128:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0.99996,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

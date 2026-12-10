@@ -8,6 +8,11 @@ interface FaceRuntime {
   faceCue?: {cue:YautjaFaceCueV267;at:number};
   vocalReceipt?:YautjaVocalReceipt;
   pendingPrevious?:{faceCue?:{cue:YautjaFaceCueV267;at:number};vocalReceipt?:YautjaVocalReceipt};
+  /** Gestures delivered since the last render may already belong to a reset scene clock. */
+  unsampledGestures?:{face?:boolean;observe?:boolean;blink?:boolean};
+  /** One render decides whether an old death watermark belongs to a previous scene clock. */
+  deferredInactiveGestures?:Partial<Record<"face"|"observe"|"blink",
+    {cue:YautjaFaceCueV267;at:number;receipt?:YautjaVocalReceipt|null}>>;
   observeAt?:number;blinkAt?:number;intent?:YautjaFaceIntentV269;mixer?:YautjaFaceMixerV269;
   receiptIdentity?:YautjaVocalReceipt;receiptAge?:number;invalidReceipts?:WeakSet<YautjaVocalReceipt>;
   /** Scene-time watermark consumes gestures observed before/during death. */
@@ -24,19 +29,35 @@ export function getHuntFacePerformance(owner:object):FaceRuntime {
   let runtime=runtimes.get(owner);if(!runtime){runtime={};runtimes.set(owner,runtime);}return runtime;
 }
 export function clearHuntFacePerformance(owner:object):void{runtimes.delete(owner);}
+/** Removing a pending gesture consumes its receipt unless attachment accepts
+ * that exact, still-valid voice. A later callback cannot resurrect a refusal. */
+function discardDeferredHuntFaceCue(runtime:FaceRuntime,acceptedReceipt?:YautjaVocalReceipt):void {
+  const receipt=runtime.deferredInactiveGestures?.face?.receipt;
+  if(receipt&&(receipt!==acceptedReceipt||runtime.invalidReceipts?.has(receipt))){
+    runtime.invalidReceipts??=new WeakSet();runtime.invalidReceipts.add(receipt);
+  }
+  if(runtime.deferredInactiveGestures)delete runtime.deferredInactiveGestures.face;
+}
 /** Observer and blinking are additive: they never stop or replace a received voice. */
 export function triggerHuntFaceCue(owner:object,cue:YautjaFaceCueV267,at:number,receipt?:YautjaVocalReceipt|null):void{
   if(!Number.isFinite(at))return;
   const runtime=getHuntFacePerformance(owner);
-  if(cue!=="idle"&&runtime.inactiveFaceAt!==undefined&&at<=runtime.inactiveFaceAt)return;
-  if(cue==="observe"){runtime.observeAt=at;return;}
-  if(cue==="blink"){runtime.blinkAt=at;return;}
-  if(cue==="idle"){releaseHuntFaceVoice(owner);runtime.observeAt=undefined;runtime.blinkAt=undefined;return;}
+  if(cue!=="idle"&&cue!=="observe"&&cue!=="blink")discardDeferredHuntFaceCue(runtime);
+  if(cue!=="idle"&&runtime.inactiveFaceAt!==undefined&&at<=runtime.inactiveFaceAt){
+    (runtime.deferredInactiveGestures??={})[cue==="observe"||cue==="blink"?cue:"face"]={cue,at,receipt};
+    return;
+  }
+  if(cue==="observe"){runtime.observeAt=at;(runtime.unsampledGestures??={}).observe=true;return;}
+  if(cue==="blink"){runtime.blinkAt=at;(runtime.unsampledGestures??={}).blink=true;return;}
+  if(cue==="idle"){releaseHuntFaceVoice(owner);runtime.observeAt=undefined;runtime.blinkAt=undefined;runtime.deferredInactiveGestures=undefined;return;}
   if(receipt===undefined&&!runtime.pendingPrevious)runtime.pendingPrevious={faceCue:runtime.faceCue,vocalReceipt:runtime.vocalReceipt};
+  (runtime.unsampledGestures??={}).face=true;
   runtime.faceCue={cue,at};runtime.vocalReceipt=receipt??undefined;
 }
 export function attachHuntVocalReceipt(owner:object,receipt:YautjaVocalReceipt|null):void {
   const runtime=getHuntFacePerformance(owner);
+  // An answer to the asynchronous request supersedes its still-deferred silent gesture.
+  discardDeferredHuntFaceCue(runtime,receipt&&!runtime.invalidReceipts?.has(receipt)?receipt:undefined);
   if(receipt&&!runtime.invalidReceipts?.has(receipt)){
     runtime.vocalReceipt=receipt;
     if(receipt.cue!=="breath")runtime.faceCue={cue:receipt.cue,at:runtime.faceCue?.at??0};
@@ -52,6 +73,7 @@ export function releaseHuntFaceVoice(owner:object):void {
   for(const receipt of [runtime.vocalReceipt,runtime.pendingPrevious?.vocalReceipt])
     if(receipt){runtime.invalidReceipts??=new WeakSet();runtime.invalidReceipts.add(receipt);}
   runtime.faceCue=undefined;runtime.vocalReceipt=undefined;runtime.pendingPrevious=undefined;
+  discardDeferredHuntFaceCue(runtime);
 }
 /** Partial updates are permitted; pass gaze:null / exertion:0 to return naturally to rest. */
 export function setHuntFaceIntent(owner:object,intent:YautjaFaceIntentV269):void {
@@ -105,8 +127,27 @@ export function sampleHunterCloak(owner:object,input:{profile:YautjaCloakStyleV2
 }
 export function sampleHuntFace(owner:object,args:Parameters<typeof sampleYautjaFaceV267>[0]&{paused?:boolean;alive?:boolean}){
   const runtime=getHuntFacePerformance(owner);
-  if(Number.isFinite(args.now)&&runtime.mixer?.lastInput!==undefined&&args.now<runtime.mixer.lastInput)
+  const deferred=runtime.deferredInactiveGestures;runtime.deferredInactiveGestures=undefined;
+  const rewound=Number.isFinite(args.now)&&runtime.mixer?.lastInput!==undefined&&args.now<runtime.mixer.lastInput;
+  if(rewound){
     runtime.inactiveFaceAt=undefined;
+    // Resetting the blend clock must not replay already observed scene gestures.
+    // A genuinely new, due gesture may arrive before this first reset render.
+    // Audio receipts have their own monotonic clock and remain independently owned.
+    if(!runtime.unsampledGestures?.face||runtime.faceCue&&runtime.faceCue.at>args.now)runtime.faceCue=undefined;
+    if(!runtime.unsampledGestures?.observe||runtime.observeAt!==undefined&&runtime.observeAt>args.now)runtime.observeAt=undefined;
+    if(!runtime.unsampledGestures?.blink||runtime.blinkAt!==undefined&&runtime.blinkAt>args.now)runtime.blinkAt=undefined;
+    if(runtime.pendingPrevious)runtime.pendingPrevious.faceCue=undefined;
+  }
+  // A stale event alone never revives a corpse or clears its watermark. Consume
+  // it at this render unless a living scene has actually changed clock epochs.
+  if(deferred?.face?.receipt&&(!rewound||args.alive===false||deferred.face.at>args.now)){
+    runtime.invalidReceipts??=new WeakSet();runtime.invalidReceipts.add(deferred.face.receipt);
+  }
+  if(rewound&&args.alive!==false)for(const gesture of Object.values(deferred??{}))
+    if(gesture&&gesture.at<=args.now&&(!gesture.receipt||!runtime.invalidReceipts?.has(gesture.receipt)))
+      triggerHuntFaceCue(owner,gesture.cue,gesture.at,gesture.receipt);
+  runtime.unsampledGestures=undefined;
   if(args.alive===false){
     releaseHuntFaceVoice(owner);
     runtime.observeAt=undefined;runtime.blinkAt=undefined;runtime.intent={gaze:null,exertion:0};

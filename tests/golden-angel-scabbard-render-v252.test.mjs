@@ -19,6 +19,7 @@ const bundle = await build({
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export { modularWeaponMeleePose } from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
     export * from "./app/game/hunterRig.ts";
@@ -61,7 +62,7 @@ const m = loaded.exports;
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
-  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
+  "externalHunterFrames", "externalCrossboltLoadedV282", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
   "huntFieldWorkSourceV281", "currentHuntCarcassCarryV278",
   "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "drawHarvestedSkullInHandV270",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",

@@ -17,6 +17,7 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
   producedArsenalWristCannonRegistration, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
+import { PHG_CROSSBOLT_V282, phgCrossboltLoadedMatrixV282 } from "./systems/phgCrossboltV282";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import { modularWeaponKit, solveModularWeapon } from "./modularWeapons";
 import { modularWeaponMeleePose } from "./systems/modularWeaponMeleePose";
@@ -120,6 +121,8 @@ export interface HunterRigPreviewProps {
   extractionProgress?: number;
   aimAngle?: number;
   recoil?: number;
+  /** Static equipment previews show the loaded component by default. */
+  crossboltLoaded?: boolean;
   /** Existing combat clock for a real attack preview; locomotion never starts a chain strike. */
   weaponMeleeState?: HuntMeleeState;
   debugBones?: boolean;
@@ -418,6 +421,7 @@ export function HunterRigPreview({
   extractionProgress = 0,
   aimAngle,
   recoil = 0,
+  crossboltLoaded = true,
   weaponMeleeState,
   debugBones = false,
   heavyWearV146,
@@ -636,6 +640,11 @@ export function HunterRigPreview({
   const arrowMatrix = producedHand && carriedWeaponId === "yautja-bow"
     ? multiplyAffine(handWeaponMatrix, producedArsenalNockedArrowRegistration(producedHand))
     : handWeaponMatrix;
+  const crossboltSourceMatrix = producedHand && crossboltLoaded && recoil <= 0 && carriedState === "default"
+    ? phgCrossboltLoadedMatrixV282(producedHand) : null;
+  const crossboltMatrix = crossboltSourceMatrix ? multiplyAffine(handWeaponMatrix, crossboltSourceMatrix) : null;
+  if (crossboltMatrix) includeFrameLayer(crossboltMatrix,
+    { x: 0, y: 0, width: PHG_CROSSBOLT_V282.width, height: PHG_CROSSBOLT_V282.height });
   const uprightCarryMatrix: AffineMatrix = {
     a: facing,
     b: 0,
@@ -1168,6 +1177,9 @@ export function HunterRigPreview({
           producedArsenalCasterRegistration(producedHand,boneMatrix('casterCannon'),boneMatrix(producedArsenalCasterShoulderBone(producedHand)))):
         producedHand.registration.anchor==='wrist-gauntlet'?boneMatrix('armFrontLower'):handWeaponMatrix,
         producedHand.registration.anchor==='shoulder-cannon'?24:49, `produced-weapon-${carriedWeaponId}`)}
+      {hunterMountedBoneVisible("handFront", layerVisibility) && crossboltMatrix &&
+        registeredLayerBase(PHG_CROSSBOLT_V282.src, crossboltMatrix, 49.1, "crossbolt-loaded-v282", undefined, 1,
+          { x: 0, y: 0, width: PHG_CROSSBOLT_V282.width, height: PHG_CROSSBOLT_V282.height })}
       {hunterMountedBoneVisible("handFront", layerVisibility) && !producedHand && carriedWeaponId === "combistick" &&
         registeredLayer(
           HUNTER_WEAPONS_V3.combistick,

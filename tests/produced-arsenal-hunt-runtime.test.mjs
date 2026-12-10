@@ -13,6 +13,7 @@ const bundle = await build({
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export { hunterAppearanceHasMask } from "./app/game/userHunterVariants.ts";
     export { heavyHitPieceV146 } from "./app/game/systems/hunterCustomizationV146.ts";
     export { armorWearPieceIsWornV172 } from "./app/game/hunterArmorWearV172.ts";
@@ -53,6 +54,7 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = [
   "GRAVITY",
+  "externalCrossboltLoadedV282",
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "huntCloakDisturbance", "disturbCloak",

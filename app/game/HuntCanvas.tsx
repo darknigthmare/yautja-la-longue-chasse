@@ -28,6 +28,8 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
   selectedProducedArsenal, type ProducedArsenalAsset, type ProducedArsenalVisual } from "./producedArsenal";
+import { PHG_CROSSBOLT_V282, drawPhgCrossboltV282, phgCrossboltFlightMatrixV282,
+  phgCrossboltLoadedMatrixV282, phgCrossboltLoadedV282, phgCrossboltVisualV282 } from "./systems/phgCrossboltV282";
 import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./modularWeapons";
 import { modularWeaponMeleePose } from "./systems/modularWeaponMeleePose";
 import { feralBackpackAssetsV253, feralBackpackSelectedV253, feralBackpackV253,
@@ -1136,6 +1138,12 @@ function queueProducedArsenalRuntime(
   bank: AssetBank,
   queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
 ): void {
+  if (loadout.weaponIds.includes("spear-gun") && selectedProducedArsenal(appearance, "spear-gun")?.id === PHG_CROSSBOLT_V282.modelId) {
+    queueImage(PHG_CROSSBOLT_V282.src, image => {
+      bank.hunterProducedArsenal[PHG_CROSSBOLT_V282.id] = image?.naturalWidth === PHG_CROSSBOLT_V282.width &&
+        image.naturalHeight === PHG_CROSSBOLT_V282.height ? image : null;
+    });
+  }
   for (const visual of producedArsenalRuntimeVisuals(appearance, loadout)) {
     queueImage(visual.src, image => {
       bank.hunterProducedArsenal[visual.id] = image?.naturalWidth === visual.width &&
@@ -1953,6 +1961,7 @@ function currentCanopyNavigationV112(state: GameState): CanopyNavigationV112 {
 }
 
 const externalHunterFrames = new WeakMap<object, HunterRigFrame>();
+const externalCrossboltLoadedV282 = new WeakMap<object, boolean>();
 
 function solvePlayerRigFrame(
   state: GameState,
@@ -6083,6 +6092,9 @@ function drawHunterProjectilePayloadV276(
   const entry = weaponId ? selectedProducedArsenal(appearance, weaponId) : null;
   const heading = Math.atan2(projectile.velocityY, projectile.velocityX);
   const native=weaponId?producedArsenalVisualFor(appearance,weaponId):null;
+  if (!projectile.hostile && projectile.weaponModelId === PHG_CROSSBOLT_V282.modelId && phgCrossboltVisualV282(native) &&
+    drawPhgCrossboltV282(context, assets.hunterProducedArsenal[PHG_CROSSBOLT_V282.id],
+      phgCrossboltFlightMatrixV282(native, projectile.x, projectile.y, heading, state.player.height / HUNTER_RIG_CANVAS.height))) return;
   const nativeKit=native?modularWeaponKit(native.id):null;
   const nativePieces=nativeKit?solveModularWeapon(nativeKit).filter(p=>p.part.role==='projectile'):[];
   if(native&&nativePieces.length&&nativePieces.every(({part})=>assets.hunterProducedArsenal[part.src])) {
@@ -6392,6 +6404,15 @@ function drawHunterHandWeapon(
           projectileVisible: !weaponProjectileInFlight&&handAmmo!==0 },
         registration, appearance,
       });
+      const crossboltLoaded = externalCrossboltLoadedV282.get(state) ??
+        phgCrossboltLoadedV282(handProfile.modelId, handAmmo, state.player.weaponCooldown);
+      if (hand === "front" && !compact && crossboltLoaded && phgCrossboltVisualV282(produced)) {
+        const mounted = phgCrossboltLoadedMatrixV282(produced)!;
+        const matrix = multiplyAffine(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, bone),
+          registration ? multiplyAffine(registration, mounted) : mounted);
+        withHunterVisionPartV269(context, registeredHunterVisionPartV269({ piece: "weapons", path: PHG_CROSSBOLT_V282.src }),
+          () => drawPhgCrossboltV282(context, assets.hunterProducedArsenal[PHG_CROSSBOLT_V282.id], matrix));
+      }
       // The native model replaces the bow body, not its existing nocked arrow.
       if (weaponId === "yautja-bow" && !modularWeaponKit(produced.id)?.parts.some(p=>p.role==='projectile') && !weaponProjectileInFlight &&
         (state.player.aiming || state.player.weaponCooldown > 0.08)) {
@@ -10173,9 +10194,29 @@ function updateFieldGadgetsV1(state: GameState): void {
 }
 
 function huntMimicryAnchorsV275(state: GameState): MimicryAnchorV275[] {
+  // Occupied hands block placement and management, not an already fixed speaker.
   return state.huntRites.corpses.map(corpse => ({ id: corpse.id, x: corpse.x, y: corpse.y,
-    available: !corpse.erased && !corpse.claimedBy && !corpse.protectedPrey &&
-      corpse.id !== state.huntRites.carryingCorpseId }));
+    available: !corpse.erased && !corpse.claimedBy && !corpse.protectedPrey }));
+}
+
+/** Corpse transport follows trap stepping in the native frame. Reconcile only
+ * the attachment and active sound position, never a timer or playback serial. */
+function syncHuntMimicryAnchorsV282(state: GameState): void {
+  const attached = state.traps.filter(isMimicryTrapV275)
+    .filter(trap => mimicryTrapActiveV275(trap) && trap.mimicryV275.anchor);
+  if (!attached.length) return;
+  const anchors = new Map(huntMimicryAnchorsV275(state).filter(anchor => anchor.available)
+    .map(anchor => [anchor.id, anchor]));
+  let changed = false;
+  for (const trap of attached) {
+    const binding = trap.mimicryV275.anchor!, anchor = anchors.get(binding.corpseId);
+    if (!anchor) continue;
+    const x = anchor.x + binding.offsetX, y = anchor.y + binding.offsetY;
+    if (trap.x === x && trap.y === y) continue;
+    trap.x = x; trap.y = y; trap.mimicryV275.destination = { x, y };
+    changed = true;
+  }
+  if (changed) reconcileHuntMimicryNoiseV281(state);
 }
 
 function huntDeviceWorldV275(state:GameState) {
@@ -10996,6 +11037,7 @@ function syncCarcassTransportV112(state:GameState,delta=0):void {
       }else {enemy.x=target.x;enemy.y=target.y;enemy.riteFallVelocity=0;corpse.x=enemy.x+enemy.width/2;corpse.y=enemy.y+enemy.height;}
     }
   }
+  syncHuntMimicryAnchorsV282(state);
 }
 function riteContextV77(state:GameState) {
   return riteRuntimeContextV77(state.huntRites,state.player,state.enemies,riteSourceLabelV77,
@@ -17867,6 +17909,8 @@ export interface ModularHunterCanvasFrame {
   alive?: boolean;
   deadFor?: number;
   weaponChargeSeconds?: number;
+  /** Cosmetic loaded-round state. Omitted by static previews; never changes ammunition. */
+  crossboltLoaded?: boolean;
   weaponHeat?: number;
   plasmaHeat?: number;
   pose: HunterRigPose;
@@ -17985,6 +18029,8 @@ export async function createModularHunterCanvasRenderer(options: {
       player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
       player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
       player.weaponChargeSeconds = Number.isFinite(frame.weaponChargeSeconds) ? Math.max(0, frame.weaponChargeSeconds!) : 0;
+      if (typeof frame.crossboltLoaded === "boolean") externalCrossboltLoadedV282.set(game, frame.crossboltLoaded);
+      else externalCrossboltLoadedV282.delete(game);
       player.grounded = frame.pose !== "jump" && frame.pose !== "fall"; player.climbing = frame.pose === "climb";
       const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities }, delta, player.velocityX * player.facing, player.velocityY);
       player.dreadAngles = dreads.angles; player.dreadVelocities = dreads.velocities;
@@ -18018,7 +18064,7 @@ export async function createModularHunterCanvasRenderer(options: {
         maskOpticsIntensity = drawHuntMaskLenses(opticsContext, game, visualAppearance, externalHunterFrames.get(game)!, options.reducedMotion ?? false);
       }
     },
-    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; maskOpticsCanvas.width = 1; maskOpticsCanvas.height = 1; maskOpticsIntensity = 0; },
+    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); externalCrossboltLoadedV282.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; maskOpticsCanvas.width = 1; maskOpticsCanvas.height = 1; maskOpticsIntensity = 0; },
   };
 }
 

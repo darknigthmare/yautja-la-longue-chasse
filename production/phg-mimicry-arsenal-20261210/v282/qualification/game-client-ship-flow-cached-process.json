@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T13:40:39.036828+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/game-client-ship-flow.test.mjs"
+  ],
+  "exitCode": 1,
+  "elapsedSeconds": 12.548,
+  "samplePeriodSeconds": 0.25,
+  "samples": 50,
+  "peakObservedProcessTreeRssBytes": 0,
+  "peakProcesses": [],
+  "minimumHostAvailableBytes": 1281703936,
+  "childRusageMaximumRssKiB": 617336,
+  "testSummary": {
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "sourceSha256": "a31d555b318838c07e08adb8ca753e06cf60201e5bdab82a2e9c8f320f1f739e",
+  "rawLogSha256": "9ff5a21d23ce60c674dad5e2cfc68ce2d18854d09cb4e8244108c9188c982854",
+  "nodeOptionsChanged": false,
+  "browserLaunched": false,
+  "scope": "External read-only /proc observation of the exact isolated test command. No assertion, timeout, heap limit or concurrency option is changed. Baseline SIGKILL was observed without comparable RSS instrumentation; no before/after peak-memory reduction is claimed."
+}

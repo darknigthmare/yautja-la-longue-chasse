@@ -1,0 +1,28 @@
+{
+  "files": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/IslesModeV1.tsx",
+    "app/game/huntFacePerformance.ts",
+    "app/game/isles/islesHunterPresentationV269.ts",
+    "app/game/isles/islesRemoteHunterV269.ts",
+    "app/game/systems/phgCrossboltV282.ts",
+    "scripts/qa-hunt-mimicry-management-v276.mjs",
+    "scripts/qa-phg-crossbolt-v282.mjs",
+    "scripts/test-phg-continuation-v276.mjs",
+    "tests/browser/phg-crossbolt-v282.fixture.jsx",
+    "tests/golden-angel-scabbard-render-v252.test.mjs",
+    "tests/mimicry-qa-diagnostics-v282.test.mjs",
+    "tests/modular-weapon-melee-render.test.mjs",
+    "tests/phg-carried-mimicry-native-v282.test.mjs",
+    "tests/phg-crossbolt-native-v282.test.mjs",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/produced-bow-nocking-lot16.test.mjs",
+    "tests/weapon-model-world-collision.test.mjs",
+    "tests/yautja-face-timeline-v282.test.mjs"
+  ],
+  "exitCode": 0,
+  "scope": "Every changed/new application, test and QA source under app/tests/scripts",
+  "warningsAllowed": 0
+}

@@ -1,0 +1,104 @@
+✔ the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed (696.402324ms)
+ℹ 24 actual renderer cases; other-weapon matrices match the same actor without the sword
+✔ Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack (788.141166ms)
+ℹ 24 actual Hunt/DOM/traversal combinations, source-accurate image dimensions and actor alpha
+✔ switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy (92.54414ms)
+✔ the actual loader adds only the calibrated sheath for its carried model and deduplicates retained images (0.672537ms)
+✔ production DOM and traversal layers keep the same secondary sword without suppressing another hand model (101.457339ms)
+✔ a valid owned two-weapon campaign keeps its active rifle and Golden selection through actual normalization (11.264006ms)
+✔ the actual DOM and Canvas agree on every articulated piece throughout real melee phases on both sides (335.109792ms)
+ℹ 28 real action/facing cases and 182 native DOM/Canvas part transforms compared
+✔ walking speed and the global clock cannot initiate or retime a weapon strike (120.073032ms)
+✔ pause and checkpoint restoration reproduce the same chain pose without another animation clock (272.800476ms)
+✔ a different weapon or native model cannot animate the carried chain (30.575848ms)
+✔ climbing and trophy extraction keep carried chains at rest even with a retained melee state (44.460674ms)
+✔ Assassin and Warrior remain fixed native assemblies during a melee action (72.675033ms)
+✔ a missing articulated piece falls back to one complete master, never a partial or duplicate weapon (2.961987ms)
+ℹ 44 independent missing-piece cases preserve the full native fallback
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (6.06175ms)
+✔ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (524.200487ms)
+ℹ 23 installed native models, including every historical firearm and grapple
+✔ each produced rifle fires from its visible native launch point across aim, facing and body scale (71.568998ms)
+ℹ 18 installed firearms tested across aim, facing and body scale
+✔ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (25.385616ms)
+ℹ 40 native shoulder cannons with authored muzzles
+✔ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (8091.880186ms)
+ℹ 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+✔ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (227.767374ms)
+ℹ 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+✔ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (408.426563ms)
+✔ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (139.475345ms)
+✔ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (99.020403ms)
+✔ compact modular cannon aiming and real climb shots use the moving barrel (40.107999ms)
+ℹ 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+✔ a worn custom biomask acquires the real caster lock even if the historical mask was absent (1.292977ms)
+✔ the grappling hook still launches from the rendered hand (0.931776ms)
+✔ rifle targeting agrees with the native muzzle rendered after the aim update (16.007348ms)
+✔ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (124.930384ms)
+ℹ 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+✔ the authored legacy bow aim convention remains unchanged in both renderers (26.703089ms)
+✔ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (61.94728ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.890745ms)
+✔ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (16.390441ms)
+✔ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (78.334237ms)
+✔ the installed recon drone assembly preserves every native part and its whole-master fallback (0.994039ms)
+✔ the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown (3.200725ms)
+✔ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (14.843664ms)
+✔ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.983694ms)
+✔ Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle (1.377903ms)
+✔ the runtime loads only equipped native models, their states and pairs (7.861896ms)
+✔ the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding (5.718687ms)
+✔ the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried (6.857391ms)
+✔ both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons (15.857754ms)
+✔ produced melee models load from their selected family and enter the actual melee runtime (39.881208ms)
+✔ native hand sprites share placement and aim transforms, select compact states and preserve colors (4.683125ms)
+✔ new melee families enter the real melee runtime and the whip restrains only after contact (41.055105ms)
+✔ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (10.477529ms)
+✔ LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths (34.669451ms)
+✔ the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge (5.463664ms)
+✔ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (5.209783ms)
+✔ wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock (39.666688ms)
+✔ a wall stops the grapple before its control effect and manual recall preserves ammunition (5.704344ms)
+✔ spear and shuriken become physical pickups while rifle rounds are consumed (17.698801ms)
+✔ charged energy-rifle splash uses the real cover-aware collision path (8.274764ms)
+✔ native thrown sprites and selected caster effects render without borrowing rifle art (5.88154ms)
+✔ the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change (4.123738ms)
+✔ the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch (3.15109ms)
+✔ the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition (3.060063ms)
+✔ deferred burst projectiles cannot hit during their delay or paused time (2.688316ms)
+✔ real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy (21.493867ms)
+✔ native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall (37.848032ms)
+✔ pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment (5.001401ms)
+✔ a ranged hunter extends the selected backup blades during melee startup and damages only after deployment (5.614641ms)
+✔ the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark (4.974201ms)
+✔ the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs (5.126259ms)
+✔ Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again (151.231506ms)
+✔ every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control (64.599023ms)
+ℹ 24 actual installed melee models from this production batch
+✔ the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return (4.099271ms)
+✔ LOT16 the native bow preview nocks the existing arrow only while aiming on both facings (125.714627ms)
+✔ LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow (2.082739ms)
+✔ LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates (3.482225ms)
+✔ LOT16 the actual HuntCanvas preload keeps the arrow when a native bow replaces only the bow body (3.448325ms)
+✔ LOT16 the legacy bow and arrow retain their original two-sided aim transforms in both renderers (39.662306ms)
+✔ revised modular models keep their collision coverage and reject missing ownership or a false source lineage (4.292519ms)
+✔ a protective cover stops native whip contact, restraint and pull before any enemy state changes (16.123946ms)
+✔ native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact (21.278787ms)
+✔ every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact (57.451418ms)
+ℹ 28 real modular melee models checked against protective cover and an open path
+✔ real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace (81.71268ms)
+ℹ 24 real modular models fired into both cover and structural walls
+✔ launch grace permits leaving the containing cover but never skips a second obstacle (4.257756ms)
+✔ structural launch overlap stays blocked while a disc can physically leave the wall it has just hit (5.647909ms)
+✔ every delivered Smart Disc shares one contact budget across outbound flight and return (13.621028ms)
+✔ a blocked or expired disc return preserves one physical copy until local recovery (4.912627ms)
+✔ real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free (46.60225ms)
+✔ new hostile shots respect the same immediate cover protection (3.771028ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31025.746584

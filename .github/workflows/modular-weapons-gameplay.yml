@@ -31,6 +31,17 @@ on:
       - 'tests/*v279.test.mjs'
       - 'tests/*v280.test.mjs'
       - 'tests/*v281.test.mjs'
+      - 'tests/*v282.test.mjs'
+      - 'tests/weapon-model-world-collision.test.mjs'
+      - 'tests/produced-bow-nocking-lot16.test.mjs'
+      - 'tests/golden-angel-scabbard-render-v252.test.mjs'
+      - 'app/game/huntFacePerformance.ts'
+      - 'app/game/systems/phgCrossboltV282.ts'
+      - 'app/game/isles/islesHunterPresentationV269.ts'
+      - 'public/assets/phg-crossbolt-v282/**'
+      - 'scripts/qa-phg-crossbolt-v282.mjs'
+      - 'tests/browser/phg-crossbolt-v282.fixture.jsx'
+      - 'tests/fixtures/phg-crossbolt-assets-v282.json'
       - 'app/game/isles/islesRemoteAudioV270.ts'
       - 'app/game/isles/islesVocalOcclusionV281.ts'
       - 'scripts/qa-isles-vocal-occlusion-v281.mjs'
@@ -158,6 +169,7 @@ jobs:
             /scripts/export-modular-weapons.mjs
             /scripts/qa-modular-weapons.mjs
             /scripts/test-phg-continuation-v276.mjs
+            /scripts/qa-phg-crossbolt-v282.mjs
             /scripts/qa-isles-vocal-occlusion-v281.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
             /scripts/build-audio-manifest.mjs
@@ -169,6 +181,7 @@ jobs:
             /public/assets/hunt-support-v1/
             /public/game/sprites/v58/pit/falconer/
             /public/assets/produced-arsenal/
+            /public/assets/phg-crossbolt-v282/
             /public/assets/modular-weapons/
             /public/audio/sfx/mimicry-congo-releve/
             /public/audio/sfx/mimicry-congo-pirogue/
@@ -207,6 +220,16 @@ jobs:
           app/game/isles/islesRemoteAudioV270.ts app/game/isles/islesVocalOcclusionV281.ts
           app/game/systems/huntDeviceRecoveryV276.ts tests/*v281.test.mjs
           scripts/qa-isles-vocal-occlusion-v281.mjs
+          app/game/huntFacePerformance.ts app/game/systems/phgCrossboltV282.ts
+          app/game/isles/islesHunterPresentationV269.ts tests/*v282.test.mjs
+          scripts/qa-phg-crossbolt-v282.mjs tests/browser/phg-crossbolt-v282.fixture.jsx
+          tests/golden-angel-scabbard-render-v252.test.mjs
+          tests/modular-weapon-melee-render.test.mjs
+          tests/produced-arsenal-aim.test.mjs
+          tests/produced-arsenal-hunt-runtime.test.mjs
+          tests/produced-bow-nocking-lot16.test.mjs
+          tests/weapon-model-world-collision.test.mjs
+          tests/game-client-ship-flow.test.mjs
           --max-warnings=0
       - name: Check the combat and arsenal UI dependency graphs in separate processes
         run: |
@@ -316,6 +339,7 @@ jobs:
             /production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs
             /scripts/qa-phg-native-art-v280.mjs
             /scripts/qa-phg-oni-chain-v280.mjs
+            /scripts/qa-phg-crossbolt-v282.mjs
             /scripts/qa-isles-vocal-occlusion-v281.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
             /scripts/game-build-identity.ts
@@ -333,7 +357,7 @@ jobs:
           node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs';
           import {execFileSync} from 'node:child_process';
-          const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json']
+          const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json', 'tests/fixtures/phg-crossbolt-assets-v282.json']
             .flatMap(file => JSON.parse(readFileSync(file, 'utf8')).assets))];
           if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
             throw new Error('Invalid bounded native asset list');
@@ -355,6 +379,7 @@ jobs:
       - name: Exercise campaign programming and local device management
         env:
           QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v277
+          QA_MIMICRY_DIAGNOSTICS_V282: '1'
         run: node scripts/qa-hunt-mimicry-management-v276.mjs
       - name: Verify actual recorded and synthesized voice completion
         env:
@@ -376,6 +401,10 @@ jobs:
         env:
           QA_PHG_ART_V280_OUT: ${{ runner.temp }}/phg-native-ui-v277/phg-art-v280
         run: node scripts/qa-phg-native-art-v280.mjs
+      - name: Render the separate Crossbolt round through native reload, aim and projectile drawing
+        env:
+          QA_PHG_CROSSBOLT_V282_OUT: ${{ runner.temp }}/phg-native-ui-v277/crossbolt-v282
+        run: node scripts/qa-phg-crossbolt-v282.mjs
       - name: Check real Canvas pixels in every vision
         run: node scripts/qa-hunt-weapon-effects-v276.mjs
       - name: Render native Oni chain links without altering combat

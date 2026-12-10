@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "author": "/root/phg_gameplay_audit",
+  "independentReviewer": "/root/audio_face_audit",
+  "verdict": "REPAIR_VALIDATED_AWAITING_INDEPENDENT_REVIEW",
+  "baseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "nodeVersion": "v24.22.3",
+  "supersedes": "The final repair snapshot only. The preceding face-rewind-review-and-repair.json and its evidence remain untouched as historical review stages.",
+  "scope": [
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "bytes": 12711,
+      "sha256": "7ce4124b94df4b479a226d7c3dd92c23d3287485cf0302e1ac350fc18430067d"
+    },
+    {
+      "path": "tests/yautja-face-timeline-v282.test.mjs",
+      "bytes": 11075,
+      "sha256": "797e35493108f38c9b34e5239a56c6d70d306dae15969d01928779ce182d0d64"
+    }
+  ],
+  "issue": {
+    "reproducedBy": "/root/audio_face_audit and /root",
+    "summary": "A deferred receipt removed by refusal or another gesture was no longer reachable when a dead render consumed voices. Reattaching that same object after a later living rewind could reopen the jaw.",
+    "sequence": [
+      "Sample dead at scene time 5.",
+      "Deliver deferred roar at .2 with receipt R whose audio age is .7.",
+      "Refuse with attachHuntVocalReceipt(null), or replace with a deliberately silent pain gesture.",
+      "Sample still dead at 5.1, then alive after rewind at .3.",
+      "Reattach R, sample .4, advance R audio age to .9 and sample .6."
+    ],
+    "before": "The lower face opened again to the old receipt.",
+    "after": "The refused or replaced receipt stays invalid. Only attachment of the exact same still-valid deferred receipt is allowed to accept its ownership."
+  },
+  "changes": {
+    "mechanism": "discardDeferredHuntFaceCue centrally invalidates the removed receipt and deletes the deferred face event. A new vocal cue invokes it before replacing the previous event. Receipt attachment passes an exception only for the exact accepted object if it is still valid. Release uses the same disposal path. Observe and blink remain additive.",
+    "newTests": 3,
+    "cases": [
+      "Refusal consumes the deferred receipt before a dead render and later living rewind.",
+      "Replacement by either a deferred or already admissible silent gesture consumes the old receipt.",
+      "Actual acceptance of the identical valid receipt preserves its monotonic audio age and visible live expression."
+    ]
+  },
+  "validation": {
+    "before": {
+      "command": "node --test tests/yautja-face-timeline-v282.test.mjs",
+      "exitCode": 1,
+      "tests": 16,
+      "passed": 14,
+      "failed": 2,
+      "source": {
+        "path": "face-before-deferred-disposal.txt",
+        "bytes": 12116,
+        "sha256": "e5b72770ed21cea455c39a39a4ab70d8c479516f43fe770a3032c9619de9f71f"
+      },
+      "log": {
+        "path": "face-deferred-disposal-before.log",
+        "bytes": 5084,
+        "sha256": "036e6a6ab47c2b2690c53f2c43a7decfde73c887c2ba71b42bd65ea30c8a0cd5"
+      }
+    },
+    "after": {
+      "command": "node --test --test-concurrency=1 tests/yautja-face-timeline-v282.test.mjs tests/yautja-face-lifecycle-v271.test.mjs tests/yautja-face-mixer-v269.test.mjs",
+      "exitCode": 0,
+      "tests": 39,
+      "passed": 39,
+      "failed": 0,
+      "log": {
+        "path": "face-deferred-disposal-after.log",
+        "bytes": 4272,
+        "sha256": "72cb69f6f44e3100fb5b56d963933e88d5028c5a09555783ac3c92ff651b8139"
+      }
+    },
+    "lint": {
+      "command": "node_modules/.bin/eslint app/game/huntFacePerformance.ts tests/yautja-face-timeline-v282.test.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": "face-deferred-disposal-lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diffCheckExitCode": 0
+  },
+  "frozen": true,
+  "limitations": [
+    "Only the cited targeted native tests and source checks were run. No browser or broad gate was launched.",
+    "The final independent review is owned by audio_face_audit and is separate from this author report.",
+    "No earlier evidence or report was rewritten."
+  ]
+}

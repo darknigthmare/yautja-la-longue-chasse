@@ -32,6 +32,7 @@ function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):Is
     speed:fresh?frame!.speed*40:0,verticalVelocity:fresh?frame!.verticalVelocity*40:0,facing,
     maskWorn:frame?.maskWorn??!!view.profile.appearance.biomaskId,weaponSlot:frame?.weaponSlot??0,
     weaponChargeSeconds:fresh?frame?.weaponChargeSeconds??0:0,weaponHeat:frame?.weaponHeat??0,plasmaHeat:frame?.plasmaHeat??0,
+    crossboltLoaded:fresh&&frame?.crossboltLoaded===true,
     aiming:fresh?frame!.aiming:false,aimAngle:frame?.aimAngle??0,bladeExtension:fresh?frame!.bladeExtension:0,
     maskFlashAt:active&&fresh?times?.flashAt??-100:-100,
     maskFlashNow:input.nowMs/1000,

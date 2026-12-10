@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-10T13:26:53.475903+00:00",
+  "status": "PREPUBLICATION_REVIEW_APPROVED_AFTER_ROOT_COMPLETED_INPUT_FIXES",
+  "scope": "Read-only review of the Modular workflow, source declaration, additive V282 fixture and PHG launcher. No candidate admitted or downloaded.",
+  "sourcePins": {
+    ".github/workflows/modular-weapons-gameplay.yml": {
+      "bytes": 24596,
+      "sha256": "5b7a377d72d4c3b34c9a204e260c8896cbcb2447ee2f2ca4ca735f99de29eee1"
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "bytes": 251585,
+      "sha256": "d91fef96c8f379574f118bdb3abe3faa07b25c5afdd0f893719b1580e3fe79cf"
+    },
+    "scripts/test-phg-continuation-v276.mjs": {
+      "bytes": 2515,
+      "sha256": "31bfba085f26887702c6360f13dd5b14ab775cf73569eac31f18b71b2037efe0"
+    },
+    "tests/fixtures/phg-native-assets-v276.json": {
+      "bytes": 18511,
+      "sha256": "ad22ee19acb604c1bfcec5ad14f3fda81aace0e5052a789b4d62bf35748c8663"
+    },
+    "tests/fixtures/phg-native-art-assets-v280.json": {
+      "bytes": 5019,
+      "sha256": "45838ec562bea96bf673eb97faec053af93dcfd2e9d834ecd8417bea242df91a"
+    },
+    "tests/fixtures/phg-crossbolt-assets-v282.json": {
+      "bytes": 254,
+      "sha256": "42d48ea003db1f84a9bbe5023fad656915357f9b8c7ae929d90b669e9f20755b"
+    }
+  },
+  "declaredSourceCount": 3081,
+  "allNewRuntimeQaTestInputsExplicitlyDeclared": [
+    "app/game/systems/phgCrossboltV282.ts",
+    "public/assets/phg-crossbolt-v282/crossbolt.png",
+    "scripts/qa-phg-crossbolt-v282.mjs",
+    "tests/browser/phg-crossbolt-v282.fixture.jsx",
+    "tests/fixtures/phg-crossbolt-assets-v282.json",
+    "tests/mimicry-qa-diagnostics-v282.test.mjs",
+    "tests/phg-carried-mimicry-native-v282.test.mjs",
+    "tests/phg-crossbolt-native-v282.test.mjs",
+    "tests/yautja-face-timeline-v282.test.mjs",
+    "production/phg-mimicry-arsenal-20261210/v282/art/generation-receipt.json",
+    "production/phg-mimicry-arsenal-20261210/v282/art/generation-request.json"
+  ],
+  "applicationCoverage": "Existing modified app files are also automatically enumerated by snapshotRuntimeV112 walk(app); the new helper has an explicit declaration as well. The V113 declaration includes itself automatically.",
+  "repairedTests": [
+    {
+      "path": "tests/weapon-model-world-collision.test.mjs",
+      "declared": true,
+      "lintedByCi": true,
+      "inMainWeaponRuntimeStep": true,
+      "separateLocalEvidence": "qualification/ci-v281/world-collision-and-render-after.log (82/82)"
+    },
+    {
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "declared": true,
+      "lintedByCi": true,
+      "inMainWeaponRuntimeStep": true,
+      "separateLocalEvidence": "qualification/ci-v281/world-collision-and-render-after.log (82/82)"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "declared": true,
+      "lintedByCi": true,
+      "inMainWeaponRuntimeStep": true,
+      "separateLocalEvidence": "qualification/ci-v281/world-collision-and-render-after.log (82/82)"
+    },
+    {
+      "path": "tests/modular-weapon-melee-render.test.mjs",
+      "declared": true,
+      "lintedByCi": true,
+      "inMainWeaponRuntimeStep": true,
+      "separateLocalEvidence": "qualification/ci-v281/world-collision-and-render-after.log (82/82)"
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "declared": true,
+      "lintedByCi": true,
+      "inMainWeaponRuntimeStep": false,
+      "separateLocalEvidence": "qualification/ci-v281/world-collision-and-render-after.log (82/82)"
+    },
+    {
+      "path": "tests/produced-bow-nocking-lot16.test.mjs",
+      "declared": true,
+      "lintedByCi": true,
+      "inMainWeaponRuntimeStep": false,
+      "separateLocalEvidence": "qualification/ci-v281/world-collision-and-render-after.log (82/82)"
+    }
+  ],
+  "newTestsInLauncher": [
+    "tests/mimicry-qa-diagnostics-v282.test.mjs",
+    "tests/phg-carried-mimicry-native-v282.test.mjs",
+    "tests/phg-crossbolt-native-v282.test.mjs",
+    "tests/yautja-face-timeline-v282.test.mjs"
+  ],
+  "sparseJobs": {
+    "weapon-runtime": {
+      "applicationAndTestTreesHydrated": true,
+      "scriptHydrated": true,
+      "componentPngHydrated": true
+    },
+    "phg-native-ui": {
+      "applicationAndTestTreesHydrated": true,
+      "scriptHydrated": true,
+      "componentPngHydrated": true
+    },
+    "isles-network-v277": {
+      "applicationAndTestTreesHydrated": true,
+      "scriptHydrated": true,
+      "componentPngNeededByCurrentScenarios": false,
+      "reason": "Current controlled profiles equip combistick/wristblades or plasma-caster/wristblades; no spear-gun. Existing native Isles asset fixture remains unchanged."
+    }
+  },
+  "fixtureUnion": {
+    "uniqueAssets": 260,
+    "actualCrossboltBrowserServedPaths": 56,
+    "missingServedPaths": [],
+    "historicalFixturesUnchanged": true,
+    "observedProof": "production/phg-mimicry-arsenal-20261210/v282/art/native-render-initial/report.json",
+    "observedProofSha256": "ff2371ae2165c1afa8790c30f0a5c2643c0960ca9638391a05d05fd69b6ff32c",
+    "scope": "Asset hydration coverage from the preserved initial completed run only; not a new browser qualification."
+  },
+  "diagnosticSourceObservationIncludesFaceTimeline": true,
+  "protectedPathsChanged": [],
+  "resolvedFindings": [
+    "Root added the diagnostic test and two repaired AST fixtures to sourceInputs.",
+    "Root added the diagnostic test to the launcher.",
+    "Root added all six repaired test paths to CI lint and missing trigger paths."
+  ],
+  "futureAdmission": {
+    "requiredSource": "The not-yet-published exact V282 commit and tree; reject e719cf69027e59c325f28a698e73173767bb84b3 as the V282 producer.",
+    "previousAdmittedSource": "648a12082152edb9309630912ac0dfdde391e50b",
+    "workflow": ".github/workflows/assets-raccords-20261120.yml",
+    "job": "runtime-candidate",
+    "artifactName": "asset-raccords-runtime-<V282_SOURCE_SHA>",
+    "artifactTools": [
+      "mcp__codex_apps__github_fetch_workflow_run_artifacts(repo_full_name, run_id, name)",
+      "mcp__codex_apps__github_download_workflow_artifact(repo_full_name, artifact_id, file_name)"
+    ],
+    "expectedFiles": [
+      "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "outputs/qa-asset-raccords-20261120/runtime-generator-receipt.json",
+      "outputs/qa-asset-raccords-20261120/runtime-generator.log",
+      "outputs/qa-asset-raccords-20261120/runtime-reproduction.log",
+      "outputs/qa-asset-raccords-20261120/current-source-check.log",
+      "outputs/qa-bible-final-20261203/runtime-materialization.json",
+      "outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json"
+    ],
+    "receiptMustRemain": {
+      "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+      "admission": "pending-independent-review"
+    },
+    "independentReviews": {
+      "ci_visual_audit": "Pin downloaded ZIP, raw candidate size/SHA256/Git blob, sorted rows/count/byte totals; independently hash added/changed Git objects; compare native old rows and legitimate added/revised inputs against the previous admission.",
+      "audio_face_audit": "Recompute complete source fingerprint and source declaration coverage; verify protected historical inventory/archive objects and source ancestry."
+    },
+    "admissionShape": "Reuse schemaVersion 1 of current admission.json: exact sourceCommit/sourceTree, two review paths, candidate bytes/sha256/gitBlob/files/entryBytes, artifact/run/attempt/job IDs, factual producer step outcomes and whole-job conclusion, previous-admission delta, source fingerprint/declaration coverage, retained source heads and exclusions. Fill only from actual V282 artifact and completed reviews.",
+    "boundary": "A failed final comparison with the old committed inventory does not become a whole-job success. The generation, reproduction and source-check steps must pass. Preserve the raw receipt and archive the previous current admission byte-for-byte before updating current runtime-inputs.json. Historical 20261103, earlier history, clinical proofs and prior art statuses stay unchanged.",
+    "finalChecks": [
+      "node scripts/snapshot-runtime-v113.mjs --check <downloaded-runtime-inputs.candidate.json>",
+      "node scripts/check-hunt-integration-source-v112.mjs --current",
+      "After reviewed admission only: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json"
+    ]
+  },
+  "finalFollowupDocument": {
+    "path": "docs/gameplay/reprise-vocalisations-phg-v282-20261210.md",
+    "explicitlyDeclared": true,
+    "exists": true
+  },
+  "latestBrowserAttemptObserved": {
+    "path": "production/phg-mimicry-arsenal-20261210/v282/art/native-render/report.json",
+    "passed": false,
+    "failure": "page.goto: Page crashed before resource serving",
+    "scope": "Observed during this read-only preflight; root owns the final browser qualification. The successful initial run is not relabelled as a success of this later attempt."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "scope": "Strict checks of the explicitly modified modules in the actual dependency graph; not a whole-application typecheck.",
+  "groups": [
+    {
+      "targets": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "exitCode": 0,
+      "seconds": 11.13,
+      "sourceFiles": 1109,
+      "diagnostics": [],
+      "sourceSha256": {
+        "app/game/HuntCanvas.tsx": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd"
+      },
+      "sourcesStable": true
+    },
+    {
+      "targets": [
+        "app/game/HunterRigPreview.tsx",
+        "app/game/systems/phgCrossboltV282.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 7.88,
+      "sourceFiles": 1133,
+      "diagnostics": [],
+      "sourceSha256": {
+        "app/game/HunterRigPreview.tsx": "b931dbc69d2e8ce1d043b0bcaeff01b6fcf9ee30691eb9715f72b4ae0f4afd74",
+        "app/game/systems/phgCrossboltV282.ts": "cc30f2a9d8264e9492edfdcd7a86432d0ee1f5f0ee63916838b6dfd3bd4de803"
+      },
+      "sourcesStable": true
+    },
+    {
+      "targets": [
+        "app/game/IslesModeV1.tsx",
+        "app/game/isles/islesHunterPresentationV269.ts",
+        "app/game/isles/islesRemoteHunterV269.ts"
+      ],
+      "exitCode": 0,
+      "seconds": 9.26,
+      "sourceFiles": 1735,
+      "diagnostics": [],
+      "sourceSha256": {
+        "app/game/IslesModeV1.tsx": "afd16bdc061ebfe7b7907f717b2c5393bf2a4ab867a81f80f6b435ce500dfe20",
+        "app/game/isles/islesHunterPresentationV269.ts": "0b32d04c6f5557bef9942bc1603624e6dc1b39e8bc82015b3ee0159c29adb925",
+        "app/game/isles/islesRemoteHunterV269.ts": "ffc1e42aae2ca5347946bcb7aa7a08765eb2e3480a29eed7e388a5d89bedcdc1"
+      },
+      "sourcesStable": true
+    },
+    {
+      "targets": [
+        "app/game/huntFacePerformance.ts"
+      ],
+      "exitCode": 0,
+      "sourceFiles": 1109,
+      "diagnostics": [],
+      "sourceSha256": {
+        "app/game/huntFacePerformance.ts": "7ce4124b94df4b479a226d7c3dd92c23d3287485cf0302e1ac350fc18430067d"
+      },
+      "sourcesStable": true
+    }
+  ]
+}

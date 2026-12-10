@@ -24,6 +24,7 @@ const { outputFiles } = await build({
     'export * from "./app/game/visionCanvas.ts";',
     'export * from "./app/game/modularWeapons.ts";',
     'export * from "./app/game/systems/modularWeaponMeleePose.ts";',
+    'export * from "./app/game/systems/phgCrossboltV282.ts";',
     'export { resolveWeaponModelGameplay } from "./app/game/systems/weaponModelGameplay.ts";',
     'export { HUNTER_WEAPONS_V3 } from "./app/game/hunterVisuals.ts";',
     'export { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./app/game/systems/huntSystems.ts";',
@@ -36,7 +37,7 @@ new Function("require", "module", "exports", outputFiles[0].text)(require, loade
 const api = loaded.exports;
 const source = readFileSync(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_LOADOUT_ASSET_ROOT", "hunterRegisteredAssetPath", "selectedHandWeapon",
+const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_LOADOUT_ASSET_ROOT", "externalCrossboltLoadedV282", "hunterRegisteredAssetPath", "selectedHandWeapon",
   "clamp", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
