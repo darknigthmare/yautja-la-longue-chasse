@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
-  "reviewedAtUtc": "2026-12-10T03:09:34.138583+00:00",
+  "reviewedAtUtc": "2026-12-10T05:20:42.754955+00:00",
   "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
-  "sourceCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
-  "sourceTree": "46a9ba16c5f3ff24ee86ae7dad560eb40b0abcab",
+  "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "sourceTree": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
   "retainedSourcePrHeads": 37,
   "sourceHeads": [
     {
@@ -221,45 +221,45 @@
   ],
   "remoteEvidence": {
     "artifact": {
-      "id": 16361577788,
-      "node_id": "MDg6QXJ0aWZhY3QxNjM2MTU3Nzc4OA==",
-      "name": "asset-raccords-runtime-b03ae7f07c028d9daf3003eae094c79560a99623",
-      "size_in_bytes": 1309564,
-      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16361577788",
-      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16361577788/zip",
+      "id": 16368139198,
+      "node_id": "MDg6QXJ0aWZhY3QxNjM2ODEzOTE5OA==",
+      "name": "asset-raccords-runtime-daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "size_in_bytes": 1310737,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16368139198",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16368139198/zip",
       "expired": false,
-      "digest": "sha256:81a5eab4322e4313ebff494807a81a20f66bebc01ab4eb06a79d2a9caa7c6df2",
-      "created_at": "2026-12-10T03:03:12Z",
-      "updated_at": "2026-12-10T03:03:12Z",
-      "expires_at": "2027-01-09T03:03:10Z",
+      "digest": "sha256:ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a",
+      "created_at": "2026-12-10T05:13:38Z",
+      "updated_at": "2026-12-10T05:13:38Z",
+      "expires_at": "2027-01-09T05:13:36Z",
       "workflow_run": {
-        "id": 48460882066,
+        "id": 48477372179,
         "repository_id": 1305104232,
         "head_repository_id": 1305104232,
         "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-        "head_sha": "b03ae7f07c028d9daf3003eae094c79560a99623"
+        "head_sha": "daca980d071ca43e1b1a2656bd7d34f39136dc9c"
       }
     },
     "run": {
-      "id": 48460882066,
+      "id": 48477372179,
       "name": "Current asset raccords - equipment and physical supports",
-      "node_id": "WFR_kwLOTcpPaM8AAAALSH5gkg",
+      "node_id": "WFR_kwLOTcpPaM8AAAALSXn_Ew",
       "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-      "head_sha": "b03ae7f07c028d9daf3003eae094c79560a99623",
+      "head_sha": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
       "path": ".github/workflows/assets-raccords-20261120.yml",
-      "display_title": "fix(qa): await complete Next HTML within the readiness deadline",
-      "run_number": 1325,
+      "display_title": "Qualify the atomic audio producer without changing admitted recordings",
+      "run_number": 1328,
       "event": "push",
       "status": "completed",
       "conclusion": "success",
       "workflow_id": 424912462,
-      "check_suite_id": 131004567095,
-      "check_suite_node_id": "CS_kwDOTcpPaM8AAAAegHsONw",
-      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066",
-      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066",
+      "check_suite_id": 131048482549,
+      "check_suite_node_id": "CS_kwDOTcpPaM8AAAAegxkm9Q",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179",
       "pull_requests": [],
-      "created_at": "2026-12-10T02:59:37Z",
-      "updated_at": "2026-12-10T03:03:16Z",
+      "created_at": "2026-12-10T05:09:34Z",
+      "updated_at": "2026-12-10T05:13:42Z",
       "actor": {
         "login": "darknigthmare",
         "id": 7942594,
@@ -283,7 +283,7 @@
       },
       "run_attempt": 1,
       "referenced_workflows": [],
-      "run_started_at": "2026-12-10T02:59:37Z",
+      "run_started_at": "2026-12-10T05:09:34Z",
       "triggering_actor": {
         "login": "darknigthmare",
         "id": 7942594,
@@ -305,19 +305,19 @@
         "user_view_type": "public",
         "site_admin": false
       },
-      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/jobs",
-      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/logs",
-      "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/131004567095",
-      "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/artifacts",
-      "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/cancel",
-      "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48460882066/rerun",
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/logs",
+      "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/131048482549",
+      "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/artifacts",
+      "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/cancel",
+      "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/rerun",
       "previous_attempt_url": null,
       "workflow_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/workflows/424912462",
       "head_commit": {
-        "id": "b03ae7f07c028d9daf3003eae094c79560a99623",
-        "tree_id": "46a9ba16c5f3ff24ee86ae7dad560eb40b0abcab",
-        "message": "fix(qa): await complete Next HTML within the readiness deadline\n\nThe two-second readiness signal remained active after response headers, while the HTML body was read outside the readiness loop. A delayed first body therefore aborted an otherwise successful production build smoke.\n\nAdmit a response only after its complete HTML body is available. Preserve immediate rejection of invalid HTTP status or content type, all nineteen assertions, and the existing time budgets. Explicitly declare this smoke as runtime input 3037.\n\nLocal real-HTTP evidence reproduces the old timeout, verifies the complete-body retry, and rejects 500 and non-HTML responses without retry. No application, dependency, asset, workflow or deployment setting changes.",
-        "timestamp": "2026-12-10T02:59:11Z",
+        "id": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+        "tree_id": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
+        "message": "Qualify the atomic audio producer without changing admitted recordings\n\nPreserve all historical producer receipts and bind the current writer to its exact source commit. Reproduce the same 81-slot manifest from the same 41 recordings in both current consumers. Add rejection contracts for altered provenance.",
+        "timestamp": "2026-12-10T05:09:30Z",
         "author": {
           "name": "darknigthmare",
           "email": "chuckykill@hotmail.fr"
@@ -468,37 +468,44 @@
   "rootReview": "root-review.json",
   "secondaryReview": "candidate-review.json",
   "candidate": {
-    "bytes": 1296278,
-    "sha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604",
-    "gitBlob": "84b8fd02c4a8da542bd69dc113bf7998e6922ad3",
+    "bytes": 1296281,
+    "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+    "gitBlob": "0a0b9564592ef029549f930abaf7eed107316787",
     "files": 6686,
-    "entryBytes": 2760817392
+    "entryBytes": 2760850042
   },
   "comparisonToPreviousAdmission": {
-    "sourceCommit": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
-    "admissionSourceCommit": "8c4884c3543992c72fa6905b91fb41707157ac89",
-    "candidateSha256": "6821de4020be8be47744b230dc04e816c34eda5f2a13ca4c45de24f4c7930fd0",
-    "unchangedRowsAndExactGitObjects": 6684,
-    "added": [
-      "scripts/qa-next-production-v94.mjs"
-    ],
+    "sourceCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
+    "admissionSourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "candidateSha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604",
+    "unchangedRowsAndExactGitObjects": 6676,
+    "added": [],
     "removed": [],
     "changed": [
-      "scripts/runtime-v113-inputs.json"
+      ".github/workflows/hunt-closure-v112.yml",
+      "app/game/IslesModeV1.tsx",
+      "app/game/isles/islesFrameSchedulerV277.ts",
+      "scripts/build-audio-manifest.mjs",
+      "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "scripts/materialize-bible-runtime-20261203.mjs",
+      "scripts/qa-isles-multiclient-v272.mjs",
+      "tests/audio-manifest.test.mjs",
+      "tests/isles-frame-scheduler-v277.test.mjs",
+      "tests/runtime-audio-mimicry-20261209.test.mjs"
     ],
-    "deltaGitBlobsHashed": 2,
-    "deltaBytesHashed": 254200,
+    "deltaGitBlobsHashed": 10,
+    "deltaBytesHashed": 348339,
     "nativeUnchanged": 2946,
     "nativeAdded": [],
     "nativeChanged": []
   },
   "currentSourceFingerprint": {
     "files": 6317,
-    "bytes": 202332378,
-    "sha256": "d9d41bbde9fb5f2f1e666060d11cb14a46bbe34f0af2050f4a647434bc981571",
+    "bytes": 202365028,
+    "sha256": "823bfa99ad51804b3912919ab832b3f33ed4097496c85db1c785bae230bf51fd",
     "matchesOfficialLog": true,
     "independentInventoryFile": "independent-source-inputs.json.gz",
-    "independentInventoryGzipSha256": "4e64f5280967ac27972b5606dfc6e8cca3e74662f3913043b132cd59bba7a033"
+    "independentInventoryGzipSha256": "5a7ee4efc5fda6929b12bf98d9c4ad1e5e098e83f130de60477e72090bf782bf"
   },
   "sourceDeclaration": {
     "declaredFiles": 3037,
@@ -507,271 +514,278 @@
   },
   "generatorReceiptPreservedRaw": true,
   "previousAdmissionArchivedByteForByte": {
-    "sourceCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
-    "previousGenerationSource": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
+    "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "previousGenerationSource": "b03ae7f07c028d9daf3003eae094c79560a99623",
     "files": [
       {
         "path": "docs/qa/current-integration-20261208/README.md",
-        "archive": "history/bb237ada/README.md",
+        "archive": "history/b03ae7f0/README.md",
         "bytes": 2805,
-        "sha256": "28c5e4aece2e55d59d0af76811dc51ce799736799ded6135c007fb67669700b9",
-        "gitBlob": "a59379dbc5b42b90d4126f8df0bd900550ee76b0"
+        "sha256": "7cf9b06b48fe939db26cd1c3c83fe9635e6f5b1f88e54da911b1e2c99193fda8",
+        "gitBlob": "5991aec4e931013b6da15294fb78f4ff3ed2f3d7"
       },
       {
         "path": "docs/qa/current-integration-20261208/admission.json",
-        "archive": "history/bb237ada/admission.json",
-        "bytes": 41600,
-        "sha256": "b5159b6428af7d8514e547ec7bfd66cd3875eade747299832037a967f2144a9b",
-        "gitBlob": "d73ca94d7b7a1e3257466e7d0d8079a754e76fea"
+        "archive": "history/b03ae7f0/admission.json",
+        "bytes": 42511,
+        "sha256": "47025a405652fc6f751dd6db0965502c398516fde1d50486a30bd8fd499af668",
+        "gitBlob": "09d34f5bfcd374ee5c44f81bb6804756bc46d35e"
       },
       {
         "path": "docs/qa/current-integration-20261208/ancestry-f10d72cb-addendum.json",
-        "archive": "history/bb237ada/ancestry-f10d72cb-addendum.json",
+        "archive": "history/b03ae7f0/ancestry-f10d72cb-addendum.json",
         "bytes": 2230,
         "sha256": "b90e4d2dd5e8fea4864493cc4b8b9e842f52e165a70d061ad0b6ff574160ff3f",
         "gitBlob": "4973659a701b299b75012fea6690ba99d8d0efd4"
       },
       {
         "path": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
-        "archive": "history/bb237ada/candidate-git-byte-review.json",
-        "bytes": 248,
-        "sha256": "13a84006fb0afad8e05d64344a7ec22e0c0c842a60c54ca26571c58c20813067",
-        "gitBlob": "432762b06d6301f24e67a56f00e8a4afa81fde00"
+        "archive": "history/b03ae7f0/candidate-git-byte-review.json",
+        "bytes": 485,
+        "sha256": "4c1a9617a6afb0f15c4f302bf734c0cea8cb2478ba9aabbcc94776d7a63f3e8f",
+        "gitBlob": "fbf3fd685dbe921f964f14c19cf4352effbc7138"
       },
       {
         "path": "docs/qa/current-integration-20261208/candidate-review.json",
-        "archive": "history/bb237ada/candidate-review.json",
-        "bytes": 20152,
-        "sha256": "b7d645fd47497476f1c2530c28d6555d7d524f395f46c357a317cf410eb30466",
-        "gitBlob": "74d35e2d5e0e491f0cc96261d5b87c6d25dab635"
+        "archive": "history/b03ae7f0/candidate-review.json",
+        "bytes": 20424,
+        "sha256": "c7b70628befe5c83afc165fa2edc7d5c90fa7703b6a1b35a52d66003203c3bc7",
+        "gitBlob": "7eb6fbd0b36ae244f4e673f251f6dcb76ba2f2df"
       },
       {
         "path": "docs/qa/current-integration-20261208/consolidation-regressions.log",
-        "archive": "history/bb237ada/consolidation-regressions.log",
-        "bytes": 9718,
-        "sha256": "cc29cfbaea6845be066298f38fb6826ba4ad06aaab065f111705a54c19a16c19",
-        "gitBlob": "203459125a9e3721796e537ed20ece5d809f7a92"
+        "archive": "history/b03ae7f0/consolidation-regressions.log",
+        "bytes": 9717,
+        "sha256": "506ec39c0c809725d27fe859f158483cae99f90bfc48984f2f533344c209a7f9",
+        "gitBlob": "7e7d369f7c73b572bc6452b4393d776e2cdadda5"
       },
       {
         "path": "docs/qa/current-integration-20261208/current-source-check.log",
-        "archive": "history/bb237ada/current-source-check.log",
+        "archive": "history/b03ae7f0/current-source-check.log",
         "bytes": 300,
-        "sha256": "a87aab2ef8db1b3c8e40a74c4ee4b76ff081f222c0ee5d6469f699dee717a87c",
-        "gitBlob": "20c83ff449b289b7152d2387f0c7de824ff9ab9b"
+        "sha256": "c795f031492c0bd16d6b6335546a495809496d85a9b6d46b19e82d5c39b9ce19",
+        "gitBlob": "ce98d7b2ba615f5c37df90f58a90f6f891e6fa4e"
       },
       {
         "path": "docs/qa/current-integration-20261208/incoming-pr307-5cbc1dbf.json",
-        "archive": "history/bb237ada/incoming-pr307-5cbc1dbf.json",
+        "archive": "history/b03ae7f0/incoming-pr307-5cbc1dbf.json",
         "bytes": 1252,
         "sha256": "c5817e7783f63e72983cc5cf7a83c8366d8cd3b003313defb3fd656d1d986a27",
         "gitBlob": "814b7e5e52a26bb929bdf3c84d900257bf9ba02e"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-11ddb605.zip",
-        "archive": "history/bb237ada/official-artifact-11ddb605.zip",
+        "archive": "history/b03ae7f0/official-artifact-11ddb605.zip",
         "bytes": 1288880,
         "sha256": "0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b",
         "gitBlob": "83389ca8e3501099d2de95a3573685bea55c21e6"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-1c60a7b9.zip",
-        "archive": "history/bb237ada/official-artifact-1c60a7b9.zip",
+        "archive": "history/b03ae7f0/official-artifact-1c60a7b9.zip",
         "bytes": 1242183,
         "sha256": "67276b0e1e5e0164bfdb4f938284d8fef374429ee53604e161dce0007bbd5819",
         "gitBlob": "f77d48b5bec8fbcf48ce6307c109b5449e8f0ed5"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-1e3f1ed4.zip",
-        "archive": "history/bb237ada/official-artifact-1e3f1ed4.zip",
+        "archive": "history/b03ae7f0/official-artifact-1e3f1ed4.zip",
         "bytes": 1218667,
         "sha256": "2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0",
         "gitBlob": "569fa283b4ac8cb388e6294f5dc4aa71d242a8e8"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-2bb340e4.zip",
-        "archive": "history/bb237ada/official-artifact-2bb340e4.zip",
+        "archive": "history/b03ae7f0/official-artifact-2bb340e4.zip",
         "bytes": 1296541,
         "sha256": "863a68e34b6f2bcac9c4a1afc8c98d8d52a22e58f344a555865ed6f2043173f0",
         "gitBlob": "f25831ff4e2db5319830c00551f180da49d7d8d6"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-5397f06e.zip",
-        "archive": "history/bb237ada/official-artifact-5397f06e.zip",
+        "archive": "history/b03ae7f0/official-artifact-5397f06e.zip",
         "bytes": 1309450,
         "sha256": "c49b745ea102384fc8c300471b95f028ea5bd3232f4b065824ec7f92af0cc6e8",
         "gitBlob": "9a0e64805c8627863a644cfc764dc9032095c133"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-5ad1aa6b.zip",
-        "archive": "history/bb237ada/official-artifact-5ad1aa6b.zip",
+        "archive": "history/b03ae7f0/official-artifact-5ad1aa6b.zip",
         "bytes": 1308825,
         "sha256": "4eed9446a82df2969ccef129cdb915767111e1f9da2d424c8cceb452d2e8b0b5",
         "gitBlob": "263ed2726d284911f30ac53a82abd1f8cb0b813f"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-75986d47.zip",
-        "archive": "history/bb237ada/official-artifact-75986d47.zip",
+        "archive": "history/b03ae7f0/official-artifact-75986d47.zip",
         "bytes": 1288480,
         "sha256": "bd7d837de7a77648874728df3ec05604eeb130f83a12a0c39d8555ab4855e1d5",
         "gitBlob": "6b80232249d9777ce08e6924ba8bc12c3cd3e321"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-9a09e65a.zip",
-        "archive": "history/bb237ada/official-artifact-9a09e65a.zip",
+        "archive": "history/b03ae7f0/official-artifact-9a09e65a.zip",
         "bytes": 1296535,
         "sha256": "172c1f192bf3903550bd6523b1e16b4d18062ebe63f24f25cee609a2c36861df",
         "gitBlob": "3ca6dd2f28c17080e13f39b2bf1e584900c5c51f"
       },
       {
+        "path": "docs/qa/current-integration-20261208/official-artifact-b03ae7f0.zip",
+        "archive": "history/b03ae7f0/official-artifact-b03ae7f0.zip",
+        "bytes": 1309564,
+        "sha256": "81a5eab4322e4313ebff494807a81a20f66bebc01ab4eb06a79d2a9caa7c6df2",
+        "gitBlob": "688160a1eb34e342bd2f8e7846b0738a24289dd3"
+      },
+      {
         "path": "docs/qa/current-integration-20261208/official-artifact-bb237ada.zip",
-        "archive": "history/bb237ada/official-artifact-bb237ada.zip",
+        "archive": "history/b03ae7f0/official-artifact-bb237ada.zip",
         "bytes": 1309425,
         "sha256": "300388bc1f4d4c0b2901e8c603ba744b55478bf9a8837c2fc904e80985d918e9",
         "gitBlob": "ecff2ff51fb699f841c1be6a953954d7e5129435"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-artifact-f33a2902.zip",
-        "archive": "history/bb237ada/official-artifact-f33a2902.zip",
+        "archive": "history/b03ae7f0/official-artifact-f33a2902.zip",
         "bytes": 1296526,
         "sha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174",
         "gitBlob": "288d1847e24654d44c26059aa9d871aba7e72f4f"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-job.log.gz",
-        "archive": "history/bb237ada/official-job.log.gz",
+        "archive": "history/b03ae7f0/official-job.log.gz",
         "bytes": 15528,
         "sha256": "709f0a37eb37eabefe271020b882fbf3700cb272df1a99de2d4593e1617f2024",
         "gitBlob": "6d8695b63cfbff86faa462b6ace49bdcf8f63fe4"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-job.receipt.json",
-        "archive": "history/bb237ada/official-job.receipt.json",
+        "archive": "history/b03ae7f0/official-job.receipt.json",
         "bytes": 123,
         "sha256": "c55a48ab5ddc7598a480eb8ad30d2fe35293011f0dea1350cf832270b848e788",
         "gitBlob": "aea1072f0467d62eeb7c81641a1debb578b00a2f"
       },
       {
         "path": "docs/qa/current-integration-20261208/official-jobs.json",
-        "archive": "history/bb237ada/official-jobs.json",
+        "archive": "history/b03ae7f0/official-jobs.json",
         "bytes": 7188,
         "sha256": "a18361f4b09e7eeb4058a33fe0d527625ec9f2a9fb4cbc10ed3175cf48e340d6",
         "gitBlob": "f8cd4893aa3a03ada2758e4902b55083206f752c"
       },
       {
         "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
-        "archive": "history/bb237ada/previous-admission-archive.json",
-        "bytes": 12285,
-        "sha256": "556f8f030e8894bff385c6e22e45e27ff6dbd402d9141a3ae970c1e1ec16f59b",
-        "gitBlob": "21b69c8b6056eb6dc658bd5b518c27a9cf7ee57d"
+        "archive": "history/b03ae7f0/previous-admission-archive.json",
+        "bytes": 12618,
+        "sha256": "d34dae6c02c47a77fce3ade50af70789024aa4988fbf2f0279b3e17eb3c35d52",
+        "gitBlob": "c1d8185cd3716cf468d07e2819cf9f9d58e03851"
       },
       {
         "path": "docs/qa/current-integration-20261208/recovery-proof-attachment.json",
-        "archive": "history/bb237ada/recovery-proof-attachment.json",
+        "archive": "history/b03ae7f0/recovery-proof-attachment.json",
         "bytes": 1945,
         "sha256": "7af24f759c2c5fe5ef724d65c5cd1f74531ad8a1d6f6a5f84ffef56adb85cb86",
         "gitBlob": "c17c9d1764f61625b50f1c3eb0b2c76dacc85bf0"
       },
       {
         "path": "docs/qa/current-integration-20261208/recovery-provenance.json",
-        "archive": "history/bb237ada/recovery-provenance.json",
+        "archive": "history/b03ae7f0/recovery-provenance.json",
         "bytes": 820,
         "sha256": "48efdd1240b5814057839d4d92fbdb93d84fca7c49fb0b751a0726c331725ee0",
         "gitBlob": "c9ba8b28a1c95d2bae1edd04f31be01f19382c96"
       },
       {
         "path": "docs/qa/current-integration-20261208/recovery-published-admission.json",
-        "archive": "history/bb237ada/recovery-published-admission.json",
+        "archive": "history/b03ae7f0/recovery-published-admission.json",
         "bytes": 618,
         "sha256": "58679f0dd93d21b091b8a9f1168f25142921c7863184bc001d502c03eed3a61e",
         "gitBlob": "e30865c16755bbf4b8ac963b6d24431cd261954f"
       },
       {
         "path": "docs/qa/current-integration-20261208/recovery-spec.json",
-        "archive": "history/bb237ada/recovery-spec.json",
+        "archive": "history/b03ae7f0/recovery-spec.json",
         "bytes": 1254,
         "sha256": "dd5c92da7888fd6fc4b75d105bd5a52b0c3dd2803623cb820336acd899b0a2d3",
         "gitBlob": "e2a6aceebe2c589d089f9493dcf1bdc9193b3d81"
       },
       {
         "path": "docs/qa/current-integration-20261208/remote-evidence.json",
-        "archive": "history/bb237ada/remote-evidence.json",
-        "bytes": 17337,
-        "sha256": "6529003cf3755366738658d2de0401b2ebb6fe26f940a05222b39f1e6ac0b5d9",
-        "gitBlob": "df696ec11d485ca22355714e7e89524d5ea7cb8c"
+        "archive": "history/b03ae7f0/remote-evidence.json",
+        "bytes": 17831,
+        "sha256": "522798e796b9a5a654f5a6b9193f3d35f6082ad33600390e3d8a7192f21d6007",
+        "gitBlob": "fee6beb978006b934f98b0cbbcb66699bfe88c1d"
       },
       {
         "path": "docs/qa/current-integration-20261208/root-review.json",
-        "archive": "history/bb237ada/root-review.json",
-        "bytes": 7991,
-        "sha256": "6f83a8310d6086e514ed72b42f6f8dac329d5295d5f7f968e516ca18a03fafe5",
-        "gitBlob": "eef6c9b6e261ed396e657d700539302a5e47be11"
+        "archive": "history/b03ae7f0/root-review.json",
+        "bytes": 7992,
+        "sha256": "6bef0cb3dfd8544216a8560190f314780dd38db0fbc8bae78e2fca335f793e50",
+        "gitBlob": "b97d16002a3fae466ed946022f7e6c418896a453"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
-        "archive": "history/bb237ada/runtime-generator-receipt.json",
+        "archive": "history/b03ae7f0/runtime-generator-receipt.json",
         "bytes": 1437,
-        "sha256": "29b86316082a3b7941da1debfd085704431bc1527df7df0d48f887c0eaa226d4",
-        "gitBlob": "25711c8cd9043881bc88df95af2317f994335582"
+        "sha256": "f1315588e382a2f540a03cc9a1bbdff990a6db91d377ba0e59f37b3f8007ce9e",
+        "gitBlob": "c4effaa855b6dd9428ded43c0c86b883390cdd89"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-generator.log",
-        "archive": "history/bb237ada/runtime-generator.log",
+        "archive": "history/b03ae7f0/runtime-generator.log",
         "bytes": 262,
-        "sha256": "05fe755f63649952ed680e64104a99e2733a091f1e6ff245ecc1ba0dbe65e8ff",
-        "gitBlob": "f873a1aa8782bc914d4b2ca6eed20e861b937636"
+        "sha256": "55bd44e788ceacec6a3212a23566215350b4d6ccc2523fd4004a9206ed8c2a51",
+        "gitBlob": "f79aa338e2d1e4cd978f5d8783c67d8c68b80d67"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
-        "archive": "history/bb237ada/runtime-inputs.json",
-        "bytes": 1296109,
-        "sha256": "6821de4020be8be47744b230dc04e816c34eda5f2a13ca4c45de24f4c7930fd0",
-        "gitBlob": "82214be25d72772bf2465b3ae6f44e98005a984f"
+        "archive": "history/b03ae7f0/runtime-inputs.json",
+        "bytes": 1296278,
+        "sha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604",
+        "gitBlob": "84b8fd02c4a8da542bd69dc113bf7998e6922ad3"
       },
       {
         "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
-        "archive": "history/bb237ada/runtime-reproduction.log",
+        "archive": "history/b03ae7f0/runtime-reproduction.log",
         "bytes": 184,
-        "sha256": "1ff78c3562ed530428971ab9c7b71d79ffad0b37ff4e11f7f58cf18a6b27edfd",
-        "gitBlob": "63ca4001cc0ed728aefe3c0d0c5a57c39fb5a25c"
+        "sha256": "6cd923a689bfeeb21c2ea6b20f918ee7e57c45a9087a042b0408b3d5fd7489eb",
+        "gitBlob": "8ea8974b44ebebe5835c2d8dadfcb4f3086c6d54"
       },
       {
         "path": "docs/qa/current-integration-20261208/secondary-current-source-check.log",
-        "archive": "history/bb237ada/secondary-current-source-check.log",
+        "archive": "history/b03ae7f0/secondary-current-source-check.log",
         "bytes": 300,
         "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971",
         "gitBlob": "5bc031ece2d157880ae034cf616d11c721be7389"
       },
       {
         "path": "docs/qa/current-integration-20261208/secondary-delta-git-byte-checks.json",
-        "archive": "history/bb237ada/secondary-delta-git-byte-checks.json",
+        "archive": "history/b03ae7f0/secondary-delta-git-byte-checks.json",
         "bytes": 501,
         "sha256": "1ffb5a9490008d1c6689b5c7c56ab5ec89e2b7d534b37807728d64b4cd917b53",
         "gitBlob": "ac2f7fbabbe75f29d9b43ef87ec9a0653ca1c1fc"
       },
       {
         "path": "docs/qa/current-integration-20261208/secondary-generator-receipt.json",
-        "archive": "history/bb237ada/secondary-generator-receipt.json",
+        "archive": "history/b03ae7f0/secondary-generator-receipt.json",
         "bytes": 1437,
         "sha256": "22765c75a610a16defe72827d48f43d64536f6ca2aa61c0462f682bffb5ea644",
         "gitBlob": "c55e12f831cee19a0e4dc71c0da09cbc888c8a2f"
       },
       {
         "path": "docs/qa/current-integration-20261208/secondary-runtime-reproduction.log",
-        "archive": "history/bb237ada/secondary-runtime-reproduction.log",
+        "archive": "history/b03ae7f0/secondary-runtime-reproduction.log",
         "bytes": 184,
         "sha256": "ef19c72ab462f6b47ba274e03787852cccde82c5002a059cc641831d5d706360",
         "gitBlob": "40695cfc8caa51bdea01dcb66c84e8db4795498d"
       },
       {
         "path": "docs/qa/current-integration-20261208/secondary-source-inputs.json.gz",
-        "archive": "history/bb237ada/secondary-source-inputs.json.gz",
+        "archive": "history/b03ae7f0/secondary-source-inputs.json.gz",
         "bytes": 341499,
         "sha256": "e6609b8c1004ca66afdfd098f0be388b7f72cf18f0f357d1026068e0e7b832c0",
         "gitBlob": "f2a4c98a6fd5927c7dac2fc5381aca2f2886f177"
       },
       {
         "path": "docs/qa/current-integration-20261208/source-check-recovery.log",
-        "archive": "history/bb237ada/source-check-recovery.log",
+        "archive": "history/b03ae7f0/source-check-recovery.log",
         "bytes": 300,
         "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971",
         "gitBlob": "5bc031ece2d157880ae034cf616d11c721be7389"
@@ -789,6 +803,7 @@
     "history/75986d47",
     "history/8b177415",
     "history/9a09e65a",
+    "history/bb237ada",
     "history/e106",
     "history/f33a2902",
     "history/pr307-5cbc1dbf"
@@ -817,63 +832,63 @@
   "evidenceFiles": [
     {
       "path": "root-review.json",
-      "bytes": 7992,
-      "sha256": "6bef0cb3dfd8544216a8560190f314780dd38db0fbc8bae78e2fca335f793e50"
+      "bytes": 7988,
+      "sha256": "1d19754ee2d7acf1554b71674dd38e67ecf57f98e9a73ea37aae9b5a6e296d11"
     },
     {
       "path": "candidate-review.json",
-      "bytes": 20424,
-      "sha256": "c7b70628befe5c83afc165fa2edc7d5c90fa7703b6a1b35a52d66003203c3bc7"
+      "bytes": 32618,
+      "sha256": "b5b1f533cb3073ae88a8f5d3f48beb9e9f7ae9944a2517bd939f952ab3ddafec"
     },
     {
       "path": "candidate-git-byte-review.json",
-      "bytes": 485,
-      "sha256": "4c1a9617a6afb0f15c4f302bf734c0cea8cb2478ba9aabbcc94776d7a63f3e8f"
+      "bytes": 2461,
+      "sha256": "091281edad3f657c8d8a050e5925c863e540a47c01da8d92bc013bd37c73e4fc"
     },
     {
       "path": "runtime-inputs.json",
-      "bytes": 1296278,
-      "sha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604"
+      "bytes": 1296281,
+      "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029"
     },
     {
       "path": "runtime-generator-receipt.json",
       "bytes": 1437,
-      "sha256": "f1315588e382a2f540a03cc9a1bbdff990a6db91d377ba0e59f37b3f8007ce9e"
+      "sha256": "335fc5faf2e7bea6d2169f7f079a5b90c25e99dd413d783bad2183eb74d72643"
     },
     {
       "path": "runtime-generator.log",
       "bytes": 262,
-      "sha256": "55bd44e788ceacec6a3212a23566215350b4d6ccc2523fd4004a9206ed8c2a51"
+      "sha256": "42024e3e57aa9875f5dd4193c4a78a7d8b84651ecea0d00bd8cbe479e1c3c853"
     },
     {
       "path": "runtime-reproduction.log",
       "bytes": 184,
-      "sha256": "6cd923a689bfeeb21c2ea6b20f918ee7e57c45a9087a042b0408b3d5fd7489eb"
+      "sha256": "f4ab55a44b012b77bb50019b8b009de31f0caf027eaa0ea585098da0731bc059"
     },
     {
       "path": "current-source-check.log",
       "bytes": 300,
-      "sha256": "c795f031492c0bd16d6b6335546a495809496d85a9b6d46b19e82d5c39b9ce19"
+      "sha256": "99fb16523632e9ecca7fa924cae24b4b75d41553d12d9dfa892a178ad3c9a18e"
     },
     {
       "path": "consolidation-regressions.log",
-      "bytes": 9717,
-      "sha256": "506ec39c0c809725d27fe859f158483cae99f90bfc48984f2f533344c209a7f9"
+      "bytes": 10187,
+      "sha256": "60cfc23687027b949bea006b28b93aa5628be1595e85fa5f8af5a0543ec5e0fc"
     },
     {
       "path": "remote-evidence.json",
-      "bytes": 17831,
-      "sha256": "522798e796b9a5a654f5a6b9193f3d35f6082ad33600390e3d8a7192f21d6007"
+      "bytes": 17401,
+      "sha256": "3ac84b585d1a4f7e4ac2d3669828872a3c2a1d4c34ef6c722ae9b4e5c5536cb3"
     },
     {
       "path": "previous-admission-archive.json",
-      "bytes": 12618,
-      "sha256": "d34dae6c02c47a77fce3ade50af70789024aa4988fbf2f0279b3e17eb3c35d52"
+      "bytes": 12952,
+      "sha256": "bfe9eb00fc68215efe7b08bc6a6fed7f8f6efdb8de977f9dfcddefc29ad78403"
     },
     {
-      "path": "official-artifact-b03ae7f0.zip",
-      "bytes": 1309564,
-      "sha256": "81a5eab4322e4313ebff494807a81a20f66bebc01ab4eb06a79d2a9caa7c6df2"
+      "path": "official-artifact-daca980d.zip",
+      "bytes": 1310737,
+      "sha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a"
     }
   ],
   "limits": [

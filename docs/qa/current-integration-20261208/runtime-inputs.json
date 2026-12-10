@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 6686,
-  "bytes": 2760817392,
+  "bytes": 2760850042,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -155,8 +155,8 @@
     },
     {
       "path": ".github/workflows/hunt-closure-v112.yml",
-      "bytes": 24715,
-      "sha256": "18b41b9a728283f89f9983ff47f411e153b04f82398b1d25f39d8319cc46cada"
+      "bytes": 26077,
+      "sha256": "46d2240e5f39df02f24ce1a1317d61a51655d64157e55160ed44884ec048ea74"
     },
     {
       "path": ".github/workflows/hunter-chromatics-v114.yml",
@@ -3160,8 +3160,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 203168,
-      "sha256": "773daa12d3e00f6700301d97d75231e90d45849fd7364faa7f33171d223691d2"
+      "bytes": 203829,
+      "sha256": "f7bf41cf1a3cfcf950a41bad7fd58ee6b2dbea62e947045035c1442648d7e8c7"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -7605,8 +7605,8 @@
     },
     {
       "path": "app/game/isles/islesFrameSchedulerV277.ts",
-      "bytes": 1823,
-      "sha256": "74697d55754fcb3cd68391a0adc1b247aaa3371017eae26e6ddeef25d68ec905"
+      "bytes": 3848,
+      "sha256": "590b030ce403a4d14568d50607b6b672b76f207750f413f15ea6b0dcddb88427"
     },
     {
       "path": "app/game/isles/islesFreeHuntV1.ts",
@@ -30130,8 +30130,8 @@
     },
     {
       "path": "scripts/build-audio-manifest.mjs",
-      "bytes": 7242,
-      "sha256": "184da3a50d2459571c61bed0e8595bbde438f1fe6339c34ff4464d76a5e5c7f6"
+      "bytes": 7503,
+      "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5"
     },
     {
       "path": "scripts/build-badlands-screen-assets.mjs",
@@ -30470,8 +30470,8 @@
     },
     {
       "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
-      "bytes": 8115,
-      "sha256": "69b45f37d13cb982907e0a5dd5cfac131dafb12da24fd1ade792044a3fa91973"
+      "bytes": 12835,
+      "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395"
     },
     {
       "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
@@ -30500,8 +30500,8 @@
     },
     {
       "path": "scripts/materialize-bible-runtime-20261203.mjs",
-      "bytes": 18850,
-      "sha256": "426b08b28418c8247275738568c9920a7b178399825ab22ea5420f5621cff9a4"
+      "bytes": 20877,
+      "sha256": "c13cc99e32a170e28309015e96428716758763085c7e54e04067e86112aabae5"
     },
     {
       "path": "scripts/materialize-current-prop-catalogue-20261203.mjs",
@@ -30905,8 +30905,8 @@
     },
     {
       "path": "scripts/qa-isles-multiclient-v272.mjs",
-      "bytes": 32367,
-      "sha256": "a2ceff5b234e7b29c1631456712105ce769441b8b3dab6a1c12d71a36754bdc5"
+      "bytes": 38215,
+      "sha256": "618af1fd5431216c862473ae9225c943121001383422f7821f2f3f7ed2146579"
     },
     {
       "path": "scripts/qa-isles-optics-upload-v275.mjs",
@@ -31420,8 +31420,8 @@
     },
     {
       "path": "tests/audio-manifest.test.mjs",
-      "bytes": 5773,
-      "sha256": "744b8a7625fe1057a0effeca3bc03d4c4c2ca1d6260efd73ad549841f0886db8"
+      "bytes": 9533,
+      "sha256": "e14faef39954089302fc82238f3652e30cdb84e474581dfcff33494d89665095"
     },
     {
       "path": "tests/audio-pack-v54.test.mjs",
@@ -32890,8 +32890,8 @@
     },
     {
       "path": "tests/isles-frame-scheduler-v277.test.mjs",
-      "bytes": 4766,
-      "sha256": "e40ec8fc9c30d5839abb05f436dcf3527fb0eab5399533e8d6e6f2043564b7e2"
+      "bytes": 11277,
+      "sha256": "c524ec8607de54f9ed49d14f311ec57fa1b94c91f3da43589d2b16d265689a1a"
     },
     {
       "path": "tests/isles-optics-clock-v272.test.mjs",
@@ -33295,8 +33295,8 @@
     },
     {
       "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
-      "bytes": 8870,
-      "sha256": "b2eb0eaaa7fdd47e665e59797530f0a5a593102b676f78507f96bdb1938e8dc6"
+      "bytes": 14345,
+      "sha256": "c99057589212340db6b540e52e3591991252bd52ce7f8a33f847c4d9e2543f6a"
     },
     {
       "path": "tests/runtime-candidate-receipt-20261208.test.mjs",

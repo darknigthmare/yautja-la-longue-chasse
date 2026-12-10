@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
   "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
-  "sourceCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
-  "sourceTree": "46a9ba16c5f3ff24ee86ae7dad560eb40b0abcab",
-  "workflowRunId": "48460882066",
+  "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "sourceTree": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
+  "workflowRunId": "48477372179",
   "zip": {
-    "bytes": 1309564,
-    "sha256": "81a5eab4322e4313ebff494807a81a20f66bebc01ab4eb06a79d2a9caa7c6df2",
+    "bytes": 1310737,
+    "sha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a",
     "crc": "PASS"
   },
   "candidate": {
-    "bytes": 1296278,
-    "sha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604",
-    "gitBlob": "84b8fd02c4a8da542bd69dc113bf7998e6922ad3",
+    "bytes": 1296281,
+    "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+    "gitBlob": "0a0b9564592ef029549f930abaf7eed107316787",
     "files": 6686,
-    "entryBytes": 2760817392
+    "entryBytes": 2760850042
   },
-  "baselineSourceCommit": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
-  "unchangedRowsAndGitObjects": 6684,
-  "added": 1,
-  "changed": 1,
+  "baselineSourceCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
+  "unchangedRowsAndGitObjects": 6676,
+  "added": 0,
+  "changed": 10,
   "removed": 0,
-  "directlyHashed": 2,
-  "hashedBytes": 254200,
-  "historicalFilesUnchanged": 594,
+  "directlyHashed": 10,
+  "hashedBytes": 348339,
+  "historicalFilesUnchanged": 633,
   "nativeChanged": [],
   "nativeAdded": [],
   "allAppFilesCovered": 2813,
@@ -243,6 +243,6 @@
   ],
   "receiptPreservedRaw": true,
   "scope": "Official declared-input artifact and source ancestry only. Full application CI, native journeys, deployment and human art approval remain separate.",
-  "sourceCheckLog": "{\"result\":\"PASS_CURRENT_SOURCE_INPUTS\",\"sourceRef\":\"b03ae7f07c028d9daf3003eae094c79560a99623\",\"files\":6317,\"bytes\":202332378,\"inventorySha256\":\"d9d41bbde9fb5f2f1e666060d11cb14a46bbe34f0af2050f4a647434bc981571\",\"currentSourceCovered\":true,\"runtimeExecuted\":false,\"historicalInventoryRewritten\":false}\n",
-  "consolidationSummary": "328419ms)\n\u2714 a fresh public onset after stalled pose publication reaches the real receiver with its current pose first (6.375917ms)\n\u2714 a recent pose rejected by the unchanged 75ms send cadence does not suppress the new voice (3.626783ms)\n\u2714 a stop remains immediate with an old pose and cannot invoke a frame sampler (1.887664ms)\n\u2714 a stopped or absent transport owns no deferred onset and cannot replay it after reopening (1.733899ms)\n\u2714 the 81-slot publication is tied to its exact PR parent, producer and three unchanged native Congo captures (34.105579ms)\n\u2714 the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (1470.625714ms)\n\u2714 both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (284.130406ms)\n\u2714 the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (2.165288ms)\n\u2714 a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (356.628695ms)\n\u2714 the additive transition still rejects corruption in any of the original 38 recordings (275.518697ms)\n\u2139 tests 82\n\u2139 suites 0\n\u2139 pass 82\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 14283.313807\n"
+  "sourceCheckLog": "{\"result\":\"PASS_CURRENT_SOURCE_INPUTS\",\"sourceRef\":\"daca980d071ca43e1b1a2656bd7d34f39136dc9c\",\"files\":6317,\"bytes\":202365028,\"inventorySha256\":\"823bfa99ad51804b3912919ab832b3f33ed4097496c85db1c785bae230bf51fd\",\"currentSourceCovered\":true,\"runtimeExecuted\":false,\"historicalInventoryRewritten\":false}\n",
+  "consolidationSummary": "s tied to its exact PR parent, producer and three unchanged native Congo captures (33.271204ms)\n\u2714 the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (1383.452786ms)\n\u2714 both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (286.703575ms)\n\u2714 the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (2.204879ms)\n\u2714 a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (372.317111ms)\n\u2714 the additive transition still rejects corruption in any of the original 38 recordings (279.633807ms)\n\u2714 the atomic producer transition binds its exact source tree, parent and current HEAD producer (28.086282ms)\n\u2714 the atomic writer reproduces the exact same manifest and returns the historical receipt unchanged (355.452124ms)\n\u2714 the atomic transition rejects the previous writer, changed code, stale HEAD and fabricated source provenance (4.075948ms)\n\u2714 the current atomic receipt still requires the historical producer and all original audio pins (393.324894ms)\n\u2139 tests 86\n\u2139 suites 0\n\u2139 pass 86\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 15055.961476\n"
 }
