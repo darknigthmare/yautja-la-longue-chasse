@@ -36,7 +36,7 @@
             "persist-credentials": false,
             "filter": "blob:none",
             "sparse-checkout-cone-mode": false,
-            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/anubis-eye-of-ra-phg.png\n/public/assets/produced-arsenal/exalted-dual-swords-phg.png\n/public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png"
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/anubis-eye-of-ra-phg.png\n/public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png\n/production/modular-weapons-20261207/specs/exalted-dual-swords-phg.json"
           }
         },
         {
@@ -64,7 +64,7 @@
           "run": "npx eslint --max-warnings=0 app/game/hunterOfficialArsenalReferencesV264.ts app/game/hunterOfficialArsenalLinksV251.ts tests/hunter-official-references-v264.test.mjs tests/browser/official-arsenal-v264.fixture.tsx scripts/qa-official-arsenal-v264.mjs"
         },
         {
-          "name": "Actual Forge choices, confirmation, reload and decoded two-hand rendering",
+          "name": "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
           "run": "node scripts/qa-official-arsenal-v264.mjs"
         },
         {

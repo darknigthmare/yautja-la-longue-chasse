@@ -49,10 +49,9 @@ async function sourceBytes(path) {
 }
 const records = JSON.parse(await readFile(resolve(root, "app/game/data/officialArsenalReferenceLinksV264.json"), "utf8")).links;
 const cases = records;
-assert.equal(cases.length, 3, "V264 has exactly three reviewed source choices");
+assert.equal(cases.length, 2, "V264 has exactly two reviewed source choices");
 assert.deepEqual(cases.map(spec => spec.referenceId).sort(), [
   "arme-phganubis-anubis-eye-of-ra",
-  "official-v181-arme-exalted-dual-swords",
   "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
 ].sort(), "the browser must exercise V264 rather than a previous reference lot");
 const manifest = JSON.parse(await readFile(resolve(root, "app/game/data/producedArsenal.json"), "utf8"));
@@ -148,9 +147,8 @@ try {
     await page.waitForFunction(id => [...document.querySelectorAll("[data-rig-inspection] img")]
       .some(image => image.getAttribute("src")?.includes(`/modular-weapons/${id}/`) || image.getAttribute("src")?.endsWith(`/${id}.png`)), expected);
     const evidence = await observe();
-    assert.equal(evidence.kits.filter(kit => kit.modelId === spec.assetId).length,
-      spec.modelId === "exalted-dual-swords-phg" ? 2 : 1,
-      "the selected master mounts once per existing rendered owner; Exalted keeps its two hands");
+    assert.equal(evidence.kits.filter(kit => kit.modelId === spec.assetId).length, 1,
+      "each supported V264 master mounts on its one existing rendered owner");
     assert.deepEqual(evidence.failures, []);
     assert.equal(evidence.rigSlots.some(slot => slot.startsWith("armor-") || /user-variant-(chest|shoulder|knee|greave)/.test(slot)), false,
       "equipment is reviewed without covering armor");
@@ -164,8 +162,8 @@ try {
       body, didApply: !wasSelected, inventoryUnchanged: true, loadoutUnchanged: true, survivedReload: true, evidence });
     console.log(JSON.stringify({ scenario, status: "PASS" }));
   }
-  assert.equal(results.length, 6, "each V264 source must pass once on the native body and once on Hornhead");
-  assert.equal(captures.length, 12, "every passed case keeps its rig and catalogue capture");
+  assert.equal(results.length, 4, "each V264 source must pass once on the native body and once on Hornhead");
+  assert.equal(captures.length, 8, "every passed case keeps its rig and catalogue capture");
   assert.deepEqual(errors, []); assert.deepEqual(missing, []); assert.deepEqual(httpFailures, []);
 } catch (error) {
   failure = String(error); process.exitCode = 1;
@@ -175,7 +173,7 @@ try {
   const changedSources = [];
   for (const [path, hash] of Object.entries(sourceHashes)) if (sha(await readFile(resolve(root, path))) !== hash) changedSources.push(path);
   if (changedSources.length) { failure ??= "Production sources changed during the browser run"; process.exitCode = 1; }
-  const report = { scope: "Actual HunterPieceForgeV146 catalogue action and confirmation, exact arsenal source selection, localStorage-backed normalized SaveGame after reload, native and Hornhead body previews through the existing V260 inspection appearance, with native armor disabled through the unchanged inspection policy. Three V264 references: Anubis Eye of Ra, Exalted two-hand swords and Ahab three-blade wrist weapon. Isolated component recipe, not full campaign or human artistic 1:1 validation.",
+  const report = { scope: "Actual HunterPieceForgeV146 catalogue action and confirmation, exact arsenal source selection, localStorage-backed normalized SaveGame after reload, native and Hornhead body previews through the existing V260 inspection appearance, with native armor disabled through the unchanged inspection policy. Two V264 references: Anubis Eye of Ra and Ahab three-blade wrist weapon. Exalted remains reference-only because its complete pair is unconfirmed. Isolated component recipe, not full campaign or human artistic 1:1 validation.",
     startedAt, finishedAt: new Date().toISOString(), status: failure ? "FAIL" : "PASS", scenario, failure, failureEvidence,
     results, captures, errors, missing, httpFailures, sourceHashes, changedSources, bundleSha256: sha(js), assets: Object.fromEntries(assets) };
   await writeFile(resolve(attempt, "report.json"), JSON.stringify(report, null, 2) + "\n");

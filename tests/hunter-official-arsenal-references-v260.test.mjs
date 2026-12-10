@@ -134,10 +134,17 @@ test("the existing masters and modular pieces retain their exact bytes, dimensio
 test("current coverage removes nine missing references without inventing models or completing absent views", () => {
   const totals = api.hunterCustomizationCoverageTotalsV258();
   assert.equal(totals.referenceCount, 407);
-  assert.equal(totals.arsenalReferenceCount, 59);
-  assert.equal(totals.referenceOnlyCount, 237);
+  assert.equal(totals.arsenalReferenceCount, 61);
+  assert.equal(totals.referenceOnlyCount, 235);
   assert.equal(totals.producedStudyCount, 5);
-  assert.equal(totals.missingArtCount, 232);
+  assert.equal(totals.missingArtCount, 230);
+  const v264Ids = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
+  const v264Models = v264Ids.map(id => api.hunterOfficialArsenalLinksV251(id));
+  assert.deepEqual(v264Models.map(choices => choices.length), [1, 1]);
+  assert.deepEqual(v264Models.map(choices => choices[0].entry.id), ["anubis-eye-of-ra-phg", "ahab-wrist-blades-three-neca"]);
+  assert.equal(new Set(v264Models.map(choices => choices[0].referenceId)).size, 2);
+  assert.deepEqual(api.hunterOfficialArsenalLinksV251("official-v181-arme-exalted-dual-swords"), [],
+    "coverage cannot count the unresolved Exalted pair");
   const jotun = links.filter(link => link.entry.id === "jotun-shock-gauntlet-phg");
   assert.equal(jotun.length, 2);
   assert.strictEqual(jotun[0].entry, jotun[1].entry);

@@ -18,20 +18,6 @@
       "note": "Canon à main PHG Anubis raccordé au master déjà produit depuis la même annonce IllFonic. La poignée masquée, la projection orthographique et la face opposée restent des reconstructions à vérifier. Aucun chargeur, mécanisme interne ou déblocage nouveau n’est déduit."
     },
     {
-      "referenceId": "official-v181-arme-exalted-dual-swords",
-      "slot": "arme",
-      "modelId": "exalted-dual-swords-phg",
-      "assetId": "exalted-dual-swords-phg",
-      "assetSha256": "59baef8f6573f2575a5b27095686e023a2276d07e37f6d115a4d6ff780f4b684",
-      "sourceReferenceId": "exalted-dual-swords-phg-reference",
-      "referenceSourceUrl": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
-      "assetSourceUrl": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
-      "primaryEvidenceUrl": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
-      "weaponId": "sword",
-      "state": "default",
-      "note": "Épées Exalted PHG raccordées à leur master existant depuis la même annonce IllFonic. Le rendu double sur les deux mains et ses occlusions V280 restent ceux du modèle existant : une seule identité d’équipement, sans coup ni dégât supplémentaire. Faces masquées, prises et symétrie restent non certifiées 1:1."
-    },
-    {
       "referenceId": "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
       "slot": "lames-poignet",
       "modelId": "ahab-wrist-blades-three-neca",

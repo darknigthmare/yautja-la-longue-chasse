@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { build } from "esbuild";
 import sharp from "sharp";
 import { readPublicAssetV252 } from "../scripts/lib/read-public-asset-v252.mjs";
@@ -19,9 +20,12 @@ const { outputFiles } = await build({ stdin: { resolveDir: root, loader: "ts", c
 const api = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64"));
 const specs = api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V264;
 
-test("three same-edition catalogue choices expose their installed models without replacing source identities", () => {
+test("two same-edition catalogue choices expose their installed models without replacing source identities", () => {
   const links = api.hunterOfficialArsenalReferenceLinksV264();
-  assert.equal(links.length, 3);
+  assert.equal(links.length, 2);
+  assert.deepEqual(specs.map(spec => spec.referenceId).sort(), [
+    "arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+  ].sort());
   for (const spec of specs) {
     const reference = api.references.find(item => item.id === spec.referenceId);
     const link = links.find(item => item.referenceId === spec.referenceId);
@@ -45,7 +49,7 @@ test("three same-edition catalogue choices expose their installed models without
   }
 });
 
-test("all three real catalogue actions survive normalization on native and modular bodies without granting gear", () => {
+test("both real catalogue actions survive normalization on native and modular bodies without granting gear", () => {
   const base = api.defaultSave();
   for (const body of ["classic-jungle-screen", "super-berserker-screen", "hornhead-life-and-death"]) for (const spec of specs) {
     const appearance = api.applyHunterMorphologyProfileV185(base.appearance, body);
@@ -91,7 +95,7 @@ test("stale fingerprints, other states and editions cannot pass either source br
     [{ ...ahab, modelId: two.id, assetId: two.defaultAssetId }]), [], "two blades cannot impersonate the three-blade source");
 });
 
-test("the three original masters retain exact bytes, usable alpha and an unclipped visible silhouette", async () => {
+test("the two original masters retain exact bytes, usable alpha and an unclipped visible silhouette", async () => {
   for (const link of api.hunterOfficialArsenalReferenceLinksV264()) {
     const visual = link.visuals[0], bytes = readPublicAssetV252(root, visual.src);
     assert.equal(createHash("sha256").update(bytes).digest("hex"), visual.sha256);
@@ -117,11 +121,11 @@ test("the three original masters retain exact bytes, usable alpha and an unclipp
 test("the added references count once each while their other states remain the same existing model", () => {
   const references = specs.map(spec => api.references.find(item => item.id === spec.referenceId));
   const totals = api.hunterCustomizationCoverageTotalsV258([...references, ...references]);
-  assert.equal(totals.referenceCount, 3);
-  assert.equal(totals.arsenalReferenceCount, 3);
+  assert.equal(totals.referenceCount, 2);
+  assert.equal(totals.arsenalReferenceCount, 2);
   assert.equal(totals.referenceOnlyCount, 0);
   assert.equal(totals.missingArtCount, 0);
-  assert.equal(new Set(specs.map(spec => spec.modelId)).size, 3);
+  assert.equal(new Set(specs.map(spec => spec.modelId)).size, 2);
   const three = api.producedArsenalById("ahab-wrist-blades-three-neca");
   const two = api.producedArsenalById("ahab-wrist-blades-neca");
   assert.notEqual(three.id, two.id);
@@ -129,3 +133,27 @@ test("the added references count once each while their other states remain the s
   assert.deepEqual(three.visuals.map(visual => visual.state), ["default"]);
 });
 
+
+test("one produced blade and a duplicate render instance cannot claim the complete Exalted pair", async () => {
+  const source = JSON.parse(await readFile(new URL("../production/modular-weapons-20261207/specs/exalted-dual-swords-phg.json", import.meta.url), "utf8"));
+  assert.equal(source.masterBladeCount, 1);
+  assert.equal(source.dualIdentityConfirmed, false);
+  const referenceId = "official-v181-arme-exalted-dual-swords";
+  const reference = api.references.find(item => item.id === referenceId);
+  const model = api.producedArsenalById("exalted-dual-swords-phg");
+  const visual = model.visuals.find(item => item.id === model.defaultAssetId);
+  const incomplete = { referenceId, slot: reference.slot, modelId: model.id, assetId: visual.id,
+    assetSha256: visual.sha256, sourceReferenceId: model.referenceIds[0],
+    referenceSourceUrl: reference.sourceUrl, assetSourceUrl: reference.sourceUrl,
+    primaryEvidenceUrl: reference.sourceUrl, weaponId: "sword", state: "default",
+    note: "One retained master does not prove a complete pair." };
+  assert.equal(api.hunterOfficialArsenalReferenceLinksV260([model], [incomplete]).length, 1,
+    "the negative fixture has genuine source pins; absence of pair evidence is the missing condition");
+  assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV264([model], [incomplete]), [],
+    "one produced blade cannot claim the complete Exalted pair");
+  assert.deepEqual(api.hunterOfficialArsenalLinksV251(referenceId), [],
+    "the catalogue must keep the unresolved pair unavailable");
+  const renamed = { ...incomplete, referenceId: "not-a-pair-reference" };
+  assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV264([model], [renamed]), [],
+    "renaming a reference cannot turn the same single master into a confirmed pair");
+});
