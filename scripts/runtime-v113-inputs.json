@@ -3038,6 +3038,7 @@
     "scripts/qa-hunt-harvest-preview-browser-20261109.mjs",
     "scripts/qa-hunt-ground-deposit-composition-v112.mjs",
     "scripts/qa-hunt-ground-campaign-v112.mjs",
-    "tests/browser/hunt-harvest-preview-20261109.fixture.jsx"
+    "tests/browser/hunt-harvest-preview-20261109.fixture.jsx",
+    "scripts/qa-next-production-v94.mjs"
   ]
 }
