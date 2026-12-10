@@ -289,8 +289,8 @@ export function deliverHarvestV112(save:SaveGame,rawItems:unknown,rawUseIds:unkn
       s.flayMethodV281!==undefined&&!uses.includes(prefix+"flay:"+s.sourceId.slice(prefix.length)))||!returnedAnatomyMatchesV282(s,uses,prefix)||
     (items as FieldSpecimenV112[]).slice(0,index).some(other=>other.sourceId===s.sourceId&&anatomyItemsConflictV282(other,s))))
     return refuse("Le trophée demande un reçu de prélèvement unique sur les parties encore présentes de cette proie.");
-  if(uses.length&&(!save.inventory.fieldToolIds.includes("flaying-tool") ||
-    ledger.fieldToolServiceV1 && ledger.fieldToolServiceV1.status!=="received"))
+  if(uses.length&&!save.inventory.fieldToolIds.includes("flaying-tool"))return refuse("Aucun outil acquis pour ces opérations.");
+  if(uses.length&&ledger.fieldToolServiceV1&&ledger.fieldToolServiceV1.status!=="received")
     return refuse("Outil absent du portage : aucun prélèvement attribué pendant son dépôt à la forge.");
   const next=[...ledger.specimens];
   if(success)for(const value of items as FieldSpecimenV112[]) {
