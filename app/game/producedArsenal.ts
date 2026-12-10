@@ -371,6 +371,13 @@ export function producedArsenalCasterRegistration(
   cannonMatrix: AffineMatrix,
   shoulderMatrix: AffineMatrix,
 ): AffineMatrix {
+  // City's inspected source pivot is on its underside, not the receiver's
+  // centre used by the legacy cannon. Seat that same source point on the
+  // existing yoke pivot. This is a working fit to the generic support, not a
+  // City-specific articulated mount; pixels, scale and muzzle stay native.
+  if (visual.id === "city-plasma-caster") return { a: 1, b: 0, c: 0, d: 1,
+    e: HUNTER_RIG_BIND_POINTS.casterYoke.x - visual.registration.rigPivot.x,
+    f: HUNTER_RIG_BIND_POINTS.casterYoke.y - visual.registration.rigPivot.y };
   if (!producedArsenalCasterDrawsBehindBody(visual)) {
     return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
   }

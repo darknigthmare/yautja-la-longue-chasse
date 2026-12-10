@@ -563,7 +563,7 @@ export function HunterRigPreview({
       (!meleeProfile?.modelId || meleeProfile.modelId === kit?.modelId);
     const handAssembly = hunterLasershotVisualV258(visual);
     if (kit && (handAssembly || !kit.parts.some(part => failedModularAssets[part.src]))) return <span key={slot} data-modular-visual={visual.src} data-modular-model={kit.modelId}
-      style={handAssembly ? { position: "absolute", inset: 0, zIndex: z, pointerEvents: "none" } : undefined}>
+      style={{ position: "absolute", inset: 0, zIndex: Math.round(z), pointerEvents: "none" }}>
       {solveModularWeapon(kit, { deployment: visual.registration.anchor==='wrist-blades'&&kit.includesHousing ? bladesExtended ? 1 : 0 :
         visual.registration.anchor==='wrist-gauntlet'?gauntletOpen?1:0:
         visual.registration.anchor==='wrist-shield'?aiming?1:0:producedArsenalCarryDeployment(frame.pose), recoil,
@@ -572,7 +572,10 @@ export function HunterRigPreview({
         const transform = multiplyAffine(matrix, multiplyAffine(fit.sourceToRig, partMatrix));
         const placement = {x:0,y:0,width:part.sourceRect.width,height:part.sourceRect.height};
         const partSlot = `${slot}-${part.id}`;
-        const partZ = handAssembly ? Math.round(part.z) : z + part.z * .001;
+        // CSS accepts integer depths. Keep the whole weapon at its body/hand
+        // depth and the source pieces ordered inside that stacking context.
+        // Canvas still sorts its numeric events; all source matrices are shared.
+        const partZ = Math.round(part.z);
         includeFrameLayer(transform, placement, opacity);
         const base = registeredLayerBase(part.src, transform, partZ, partSlot,
           undefined, opacity, placement, undefined, () => handAssembly ? lasershotRecovery.invalidate(part.src)

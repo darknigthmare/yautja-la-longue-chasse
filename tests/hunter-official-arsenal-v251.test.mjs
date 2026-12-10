@@ -20,7 +20,7 @@ const { outputFiles } = await build({
 const api = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64"));
 const linked = api.references.filter(reference => api.hunterOfficialArsenalLinksV251(reference.id).length);
 const historical = linked.filter(reference => reference.id !== "city-plasma-caster-reference"
-  && api.hunterOfficialArsenalLinksV251(reference.id).some(link => !link.sourceLinkV258));
+  && api.hunterOfficialArsenalLinksV251(reference.id).some(link => !link.sourceLinkV258 && !link.sourceLinkV260));
 const warriorId = "arme-necaother-warrior-fleau-et-hache-neca";
 
 test("44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath", () => {
@@ -179,13 +179,13 @@ test("coverage counts exact and documented arsenal links once, separates mounted
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
   assert.equal(total("referenceCount"), 407);
-  assert.equal(total("arsenalReferenceCount"), 48);
+  assert.equal(total("arsenalReferenceCount"), 57);
   assert.equal(total("modularReferenceCount"), 6);
   assert.equal(total("accessoryReferenceCount"), 5);
   assert.equal(total("runtimeModuleCount"), 72);
-  assert.equal(total("referenceOnlyCount"), 248);
+  assert.equal(total("referenceOnlyCount"), 239);
   assert.equal(total("producedStudyCount"), 5);
-  assert.equal(total("missingArtCount"), 243);
+  assert.equal(total("missingArtCount"), 234);
   const warrior = api.references.find(reference => reference.id === warriorId);
   const one = api.hunterCustomizationCoverageV249([warrior, warrior], []);
   assert.equal(one.reduce((sum, row) => sum + row.arsenalReferenceCount, 0), 1);

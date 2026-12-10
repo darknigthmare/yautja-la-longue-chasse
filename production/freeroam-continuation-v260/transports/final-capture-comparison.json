@@ -1,0 +1,30 @@
+{
+  "status": "matched",
+  "captures": [
+    {
+      "file": "clan_hoverbike-bare.png",
+      "sha256": "a6c40c7ea0e89d26b3e1489a605d6c369420a21ba6d34551e0fa66561fb9ce02",
+      "matchesEarlierReviewedCapture": true
+    },
+    {
+      "file": "scout_grav_sled-bare.png",
+      "sha256": "82e4a65fc3d7d47b5b921665528e243034a324a6054ea026f9aaf8d5fafc5f26",
+      "matchesEarlierReviewedCapture": true
+    },
+    {
+      "file": "trophy_carrier-bare.png",
+      "sha256": "8fec8426474be9887a2a5bff93faea8b47e3bafc19ca1a83bdd4e66d1c579546",
+      "matchesEarlierReviewedCapture": true
+    },
+    {
+      "file": "swamp_skimmer-bare.png",
+      "sha256": "898e632a513d4e867855906ee4d269e93e5f6d3c431b306755f3f24655b958dc",
+      "matchesEarlierReviewedCapture": true
+    },
+    {
+      "file": "jungle_strider-bare.png",
+      "sha256": "6655ba9fc904fbbc8644acaa44034a5373c7faf41c1340a38546e934b1d26efe",
+      "matchesEarlierReviewedCapture": true
+    }
+  ]
+}

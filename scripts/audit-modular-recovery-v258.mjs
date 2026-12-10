@@ -18,6 +18,8 @@ const built = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
   export * from './app/game/hunterFeralBackpackV253';
   export * from './app/game/feralMedicompV258';
   export * from './app/game/hunterKneeGuardsV259';
+  export * from './app/game/hunterOfficialArsenalReferencesV260';
+  export * from './app/game/homeworldCanopyGliderV260';
 ` }, bundle: true, packages: 'external', platform: 'node', format: 'cjs', write: false, logLevel: 'silent' });
 const loaded = { exports: {} };
 new Function('require', 'module', 'exports', built.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);
@@ -36,7 +38,8 @@ const entries = catalogue.map(entry => {
   return { referenceId: entry.id, slot: entry.slot, label: entry.label, status,
     integrationHistorique: entry.integration, sourceTitle: entry.sourceTitle, sourceUrl: entry.sourceUrl,
     modelIds: arsenal.map(link => link.entry.id), missingArtOrLink: missing,
-    canonicalFidelity: 'not-certified-1-to-1', noteHistorique: entry.note ?? '' };
+    canonicalFidelity: 'not-certified-1-to-1', noteHistorique: entry.note ?? '',
+    noteActuelle: arsenal.find(link => link.sourceLinkV260)?.sourceLinkV260.note ?? '' };
 }).sort((a, b) => a.slot.localeCompare(b.slot) || a.label.localeCompare(b.label));
 const totals = m.hunterCustomizationCoverageTotalsV258();
 const remaining = entries.filter(entry => entry.missingArtOrLink);
@@ -49,7 +52,7 @@ await writeFile(output + '/coverage.json', JSON.stringify({ version, date: '2026
   totals, categories: m.hunterCustomizationCoverageV249(), entries }, null, 2) + '\n');
 await writeFile(output + '/remaining-references.json', JSON.stringify({ version, note,
   count: remaining.length, references: remaining }, null, 2) + '\n');
-const columns = ['referenceId', 'slot', 'label', 'status', 'integrationHistorique', 'modelIds', 'sourceTitle', 'sourceUrl', 'canonicalFidelity', 'noteHistorique'];
+const columns = ['referenceId', 'slot', 'label', 'status', 'integrationHistorique', 'modelIds', 'sourceTitle', 'sourceUrl', 'canonicalFidelity', 'noteHistorique', 'noteActuelle'];
 const quote = value => '"' + String(Array.isArray(value) ? value.join(' | ') : value ?? '').replaceAll('"', '""') + '"';
 await writeFile(output + `/catalogue-v${version}.csv`, '\ufeff' + [columns, ...entries.map(entry => columns.map(key => entry[key]))]
   .map(row => row.map(quote).join(';')).join('\n') + '\n');
@@ -64,5 +67,16 @@ if (version >= 259) {
   await writeFile(output + '/archive-equipment.json', JSON.stringify({ version,
     note: 'Archives raccordées séparément des références officielles. Ces deux sources ne sont pas ajoutées au total du catalogue officiel.',
     count: archiveEntries.length, entries: archiveEntries }, null, 2) + '\n');
+}
+if (version >= 260) {
+  await writeFile(output + '/reference-bridges.json', JSON.stringify({ version,
+    count: m.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V260.length,
+    note: 'Raccords explicites de références aux modèles conservés. Les sources et états artistiques restent ceux des fichiers existants.',
+    links: m.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V260 }, null, 2) + '\n');
+  await writeFile(output + '/recovered-mobility-art.json', JSON.stringify({ version,
+    modelId: 'canopy_glider', count: m.CANOPY_GLIDER_FRAMES_V260.length,
+    note: 'Quatre poses du harnais original Canopy récupérées et raccordées. Ce sous-catalogue ne réduit pas le nombre de références officielles restantes ; le sac dorsal demeure ouvert.',
+    artStatus: 'generated-unvalidated', canonicalFidelity: 'original-not-franchise-replica',
+    entries: m.CANOPY_GLIDER_FRAMES_V260 }, null, 2) + '\n');
 }
 console.log(JSON.stringify({ version, references: entries.length, remaining: remaining.length, totals }));

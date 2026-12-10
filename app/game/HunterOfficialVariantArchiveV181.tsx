@@ -333,7 +333,7 @@ export default function HunterOfficialVariantArchiveV181({
             : medicomp ? "Apparence d’outil de soin disponible, adaptation à valider"
             : item.integration === "reference-a-illustrer" && hunterOfficialPartArtStudyV215(item.id)
             ? "Étude visuelle disponible · sprite équipable à terminer" : INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
-          <p>{item.note}</p>
+          <p>{arsenal.find(link => link.sourceLinkV260)?.sourceLinkV260?.note ?? item.note}</p>
           {modular && <p>
             Corps source : {modular.variant.name}. {modular.parts.length} pièce{modular.parts.length > 1 ? "s" : ""} liée{modular.parts.length > 1 ? "s" : ""}.
             {sameModularBody ? " L’action restaure uniquement ces pièces sur le corps actuel."

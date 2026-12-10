@@ -15,6 +15,8 @@ export interface TraversalProfileArtV252 {
   readonly feet: readonly [Point, Point];
   readonly posture: 'seated' | 'standing';
   readonly adjustableFootrests?: boolean;
+  /** Original adjustable command extensions; never inferred for a seat or a rail. */
+  readonly adjustableHandgrips?: boolean;
   readonly foreground: readonly (readonly Point[])[];
   readonly footY: number;
   readonly facesRight: boolean;
@@ -30,6 +32,7 @@ for (const source of [...previous.profiles, ...additions.profiles, ...occupiedSe
     feet: [point(source.feet[0]), point(source.feet[1])],
     posture: source.posture === 'standing' ? 'standing' : 'seated',
     ...('adjustableFootrests' in source && source.adjustableFootrests === true ? { adjustableFootrests: true } : {}),
+    ...('adjustableHandgrips' in source && source.adjustableHandgrips === true ? { adjustableHandgrips: true } : {}),
     foreground: source.foreground.map(polygon => polygon.map(point)),
     footY: source.footY, facesRight: source.facesRight, calibration: 'profile-sockets',
   });
