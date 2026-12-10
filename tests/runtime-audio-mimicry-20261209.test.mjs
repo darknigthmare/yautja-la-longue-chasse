@@ -12,6 +12,8 @@ import {
   RUNTIME_AUDIO_MIMICRY_20261209 as admission,
   runtimeAudioRecordingPins20261209,
   verifyRuntimeAudioMimicry20261209,
+  RUNTIME_AUDIO_ATOMIC_20261210 as atomic,
+  verifyRuntimeAudioAtomic20261210,
 } from "../scripts/lib/runtime-audio-mimicry-20261209.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -29,8 +31,13 @@ const previousInput = {
 };
 const input = {
   previousInput, currentBytes, headGitBlob: git(["rev-parse", "HEAD:" + admission.path]),
-  scriptBytes: await fs.readFile(path.join(root, admission.script.path)),
+  scriptBytes: bytesFor(admission.script),
   soundBytes: await fs.readFile(path.join(root, admission.sound.path)),
+};
+const atomicInput = {
+  scriptBytes: await fs.readFile(path.join(root, atomic.script.path)),
+  headScriptGitBlob: git(["rev-parse", "HEAD:" + atomic.script.path]),
+  sourceCommitBytes: gitBytes(["cat-file", "commit", atomic.sourceCommit]),
 };
 const pins = runtimeAudioRecordingPins20261209(currentBytes, previousInput.currentBytes);
 
@@ -53,7 +60,8 @@ test("the 81-slot publication is tied to its exact PR parent, producer and three
   assert.equal(git(["rev-parse", admission.sourceParent + ":" + admission.path]), previousGeneration.current.gitBlob);
   for (const pin of [{ path: admission.path, ...admission.current }, admission.script, admission.sound]) {
     assert.equal(git(["rev-parse", admission.sourceCommit + ":" + pin.path]), pin.gitBlob);
-    assert.equal(git(["rev-parse", "HEAD:" + pin.path]), pin.gitBlob);
+    const currentPin = pin.path === admission.script.path ? atomic.script : pin;
+    assert.equal(git(["rev-parse", "HEAD:" + currentPin.path]), currentPin.gitBlob);
   }
   assert.equal(pins.length, 41);
   for (const recording of admission.recordings) {
@@ -73,11 +81,13 @@ test("the actual GameClient workflow preflight binds HEAD to 81 slots and all 41
   assert.equal(halves.length, 2, "run the real preflight before any checkout mutation");
   const observed = JSON.parse(execFileSync(process.execPath, ["--input-type=module"], {
     cwd: root, encoding: "utf8", timeout: 60000,
-    input: halves[0] + "\nconsole.log(JSON.stringify({recordings:recordingPins.length,manifest:assets.find(row=>row.path===trackedCatalog),source:audio.sourceCommit,oldAssets:index.assets.length,preparedAssets:seen.size}));\n",
+    input: halves[0] + "\nconsole.log(JSON.stringify({recordings:recordingPins.length,manifest:assets.find(row=>row.path===trackedCatalog),source:audio.sourceCommit,oldAssets:index.assets.length,preparedAssets:seen.size,producer:atomicAudio.script.gitBlob,producerSource:atomicAudio.sourceCommit}));\n",
   }));
   assert.equal(observed.recordings, 41);
   assert.deepEqual(observed.manifest, { path: admission.path, ...admission.current });
   assert.equal(observed.source, admission.sourceCommit);
+  assert.equal(observed.producer, atomic.script.gitBlob);
+  assert.equal(observed.producerSource, atomic.sourceCommit);
   assert.ok(observed.preparedAssets >= observed.oldAssets);
 });
 
@@ -126,4 +136,72 @@ test("the additive transition still rejects corruption in any of the original 38
   const target = path.join(fixture.audioRoot, original.path.slice("public/audio/".length));
   const altered = await fs.readFile(target); altered[altered.length - 1] ^= 1; await fs.writeFile(target, altered);
   await assert.rejects(verifyRuntimeAudioMimicry20261209(fixture), /Reproduced current audio manifest SHA256 changed/);
+});
+
+test("the atomic producer transition binds its exact source tree, parent and current HEAD producer", () => {
+  assert.equal(git(["rev-parse", atomic.sourceCommit + "^{tree}"]), atomic.sourceTree);
+  assert.deepEqual(git(["cat-file", "-p", atomic.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
+    ["parent " + atomic.sourceParent]);
+  assert.equal(git(["rev-parse", atomic.sourceParent + ":" + admission.script.path]), admission.script.gitBlob);
+  assert.equal(git(["rev-parse", atomic.sourceCommit + ":" + atomic.script.path]), atomic.script.gitBlob);
+  assert.equal(git(["rev-parse", "HEAD:" + atomic.script.path]), atomic.script.gitBlob);
+  for (const pin of [{ path: admission.path, ...admission.current }, admission.sound]) {
+    assert.equal(git(["rev-parse", atomic.sourceParent + ":" + pin.path]), pin.gitBlob);
+    assert.equal(git(["rev-parse", atomic.sourceCommit + ":" + pin.path]), pin.gitBlob);
+    assert.equal(git(["rev-parse", "HEAD:" + pin.path]), pin.gitBlob);
+  }
+});
+
+test("the atomic writer reproduces the exact same manifest and returns the historical receipt unchanged", async t => {
+  const mimicryInput = await mounted(t);
+  const previous = await verifyRuntimeAudioMimicry20261209(mimicryInput);
+  const verified = await verifyRuntimeAudioAtomic20261210({ ...atomicInput, mimicryInput });
+  assert.equal(JSON.stringify(verified.historicalReceipt), JSON.stringify(previous));
+  assert.equal(verified.producerTransition.status, "PASS");
+  assert.equal(verified.producerTransition.sourceCommit, atomic.sourceCommit);
+  assert.equal(verified.producerTransition.sourceTree, atomic.sourceTree);
+  assert.equal(verified.producerTransition.sourceParent, atomic.sourceParent);
+  assert.equal(verified.producerTransition.previousProducer.gitBlob, admission.script.gitBlob);
+  assert.equal(verified.producerTransition.currentProducer.gitBlob, atomic.script.gitBlob);
+  assert.deepEqual(verified.producerTransition.unchangedManifest, { path: admission.path, ...admission.current });
+  assert.deepEqual(verified.producerTransition.unchangedSlotSource, admission.sound);
+  assert.deepEqual(verified.producerTransition.recordingPins, pins);
+  assert.equal(verified.producerTransition.slots, 81);
+  assert.equal(verified.producerTransition.recordings, 41);
+  assert.equal(verified.producerTransition.reproducedExactBytes, true);
+  assert.equal(verified.producerTransition.reproductionWriteMode, false);
+});
+
+test("the atomic transition rejects the previous writer, changed code, stale HEAD and fabricated source provenance", async () => {
+  const unchanged = { ...atomicInput, mimicryInput: input };
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...unchanged, scriptBytes: bytesFor(admission.script) }),
+    /Atomic audio producer size changed/);
+  const altered = Buffer.from(atomicInput.scriptBytes); altered[0] ^= 1;
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...unchanged, scriptBytes: altered }),
+    /Atomic audio producer SHA256 changed/);
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...unchanged, headScriptGitBlob: admission.script.gitBlob }),
+    /HEAD must preserve the exact atomic audio producer/);
+  const source = Buffer.from(atomicInput.sourceCommitBytes); source[source.indexOf(atomic.sourceParent)] ^= 1;
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...unchanged, sourceCommitBytes: source }),
+    /Atomic source commit SHA256 changed/);
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...unchanged, sourceCommitBytes: source.subarray(1) }),
+    /Atomic source commit size changed/);
+});
+
+test("the current atomic receipt still requires the historical producer and all original audio pins", async t => {
+  const mimicryInput = await mounted(t);
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...atomicInput, mimicryInput: {
+    ...mimicryInput, scriptBytes: atomicInput.scriptBytes,
+  } }), /Mimicry audio producer size changed/);
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...atomicInput, mimicryInput: {
+    ...mimicryInput, previousInput: { ...mimicryInput.previousInput,
+      historicalPin: { ...mimicryInput.previousInput.historicalPin, sha256: "0".repeat(64) } },
+  } }), /original audio inventory pin must stay unchanged/);
+  const recording = admission.recordings[0], target = path.join(mimicryInput.audioRoot, recording.path.slice("public/audio/".length));
+  const original = await fs.readFile(target), changed = Buffer.from(original); changed[changed.length - 1] ^= 1;
+  await fs.writeFile(target, changed);
+  await assert.rejects(verifyRuntimeAudioAtomic20261210({ ...atomicInput, mimicryInput }),
+    /Reproduced mimicry audio manifest SHA256 changed/);
+  await fs.writeFile(target, original);
+  assert.equal((await verifyRuntimeAudioAtomic20261210({ ...atomicInput, mimicryInput })).producerTransition.reproducedExactBytes, true);
 });

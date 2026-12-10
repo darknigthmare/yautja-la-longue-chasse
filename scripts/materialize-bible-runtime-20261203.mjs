@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission } from "./lib/runtime-audio-admission-20261208.mjs";
 import { RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration } from "./lib/runtime-audio-generation-20261208.mjs";
-import { RUNTIME_AUDIO_MIMICRY_20261209 as audioMimicry, runtimeAudioRecordingPins20261209, verifyRuntimeAudioMimicry20261209 } from "./lib/runtime-audio-mimicry-20261209.mjs";
+import { RUNTIME_AUDIO_MIMICRY_20261209 as audioMimicry, runtimeAudioRecordingPins20261209, RUNTIME_AUDIO_ATOMIC_20261210 as audioAtomic, verifyRuntimeAudioAtomic20261210 } from "./lib/runtime-audio-mimicry-20261209.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const inventoryPath = "docs/qa/current-integration-20261103/runtime-inputs.json";
@@ -51,6 +51,8 @@ ensureCommit(audioAdmission.sourceParent);
 ensureCommit(audioGeneration.sourceCommit);
 ensureCommit(audioMimicry.sourceCommit);
 ensureCommit(audioMimicry.sourceParent);
+ensureCommit(audioAtomic.sourceCommit);
+ensureCommit(audioAtomic.sourceParent);
 const inventoryBytes = execFileSync("git", ["show", historicalMain + ":" + inventoryPath], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
 const [registerBytes, manifestBytes] = await Promise.all([
   fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
@@ -98,11 +100,21 @@ for (const [commit, file, expectedBlob] of [
   [audioMimicry.sourceCommit, audioMimicry.path, audioMimicry.current.gitBlob],
   [audioMimicry.sourceCommit, audioMimicry.script.path, audioMimicry.script.gitBlob],
   [audioMimicry.sourceCommit, audioMimicry.sound.path, audioMimicry.sound.gitBlob],
+  [audioAtomic.sourceParent, audioMimicry.script.path, audioMimicry.script.gitBlob],
+  [audioAtomic.sourceCommit, audioAtomic.script.path, audioAtomic.script.gitBlob],
+  [audioAtomic.sourceParent, audioMimicry.path, audioMimicry.current.gitBlob],
+  [audioAtomic.sourceCommit, audioMimicry.path, audioMimicry.current.gitBlob],
+  [audioAtomic.sourceParent, audioMimicry.sound.path, audioMimicry.sound.gitBlob],
+  [audioAtomic.sourceCommit, audioMimicry.sound.path, audioMimicry.sound.gitBlob],
 ]) assert.equal(git(["rev-parse", commit + ":" + file]), expectedBlob, "Audio admission must bind the exact historical/source object: " + file);
 assert.deepEqual(git(["cat-file", "-p", audioAdmission.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
   ["parent " + audioAdmission.sourceParent], "The audio producer revision must retain its exact parent");
 assert.deepEqual(git(["cat-file", "-p", audioMimicry.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
   ["parent " + audioMimicry.sourceParent], "The mimicry audio publication must retain its exact parent");
+assert.equal(git(["rev-parse", audioAtomic.sourceCommit + "^{tree}"]), audioAtomic.sourceTree,
+  "The atomic audio producer must retain its exact published source tree");
+assert.deepEqual(git(["cat-file", "-p", audioAtomic.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
+  ["parent " + audioAtomic.sourceParent], "The atomic audio producer must retain its exact published parent");
 for (const recording of audioMimicry.recordings) {
   assert.equal(git(["rev-parse", audioMimicry.sourceParent + ":" + recording.originPath]), recording.gitBlob,
     "The existing Congo recording must retain its original source: " + recording.originPath);
@@ -115,6 +127,8 @@ const audioScriptBytes = execFileSync("git", ["cat-file", "blob", audioGeneratio
 const audioSoundBytes = execFileSync("git", ["cat-file", "blob", audioGeneration.sound.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const mimicryScriptBytes = execFileSync("git", ["cat-file", "blob", audioMimicry.script.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const mimicrySoundBytes = execFileSync("git", ["cat-file", "blob", audioMimicry.sound.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const atomicScriptBytes = execFileSync("git", ["cat-file", "blob", audioAtomic.script.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
+const atomicSourceCommitBytes = execFileSync("git", ["cat-file", "commit", audioAtomic.sourceCommit], { cwd: root, maxBuffer: 1024 * 1024 });
 const replacements = new Map();
 for (const replacement of register.replacements) {
   const file = replacement.path;
@@ -165,8 +179,8 @@ for (const file of files) {
   if (replacements.has(file)) assert.equal(entry.id, replacements.get(file).current.gitBlob, "Final source must preserve the declared replacement: " + file);
   if (file === audioAdmission.path) assert.equal(entry.id, audioMimicry.current.gitBlob, "Final source must preserve the generated mimicry audio declaration");
 }
-for (const producer of [audioMimicry.script, audioMimicry.sound])
-  assert.equal(tree.get(producer.path)?.id, producer.gitBlob, "Final source must preserve the admitted mimicry producer: " + producer.path);
+for (const producer of [audioAtomic.script, audioMimicry.sound])
+  assert.equal(tree.get(producer.path)?.id, producer.gitBlob, "Final source must preserve the declared current audio producer: " + producer.path);
 execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
   cwd: root, input: [...new Set([...files, ...audioRecordingPins.map(pin => pin.path)])].sort().map(file => "/" + file).join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"],
 });
@@ -185,7 +199,7 @@ for (const pin of audioRecordingPins) {
     ...(origin ? { originPath: origin.originPath, originCommit: audioMimicry.sourceParent, copiedWithoutChanges: true } : {}),
     supplementalToHistoricalInventory: !pins.has(pin.path) });
 }
-const entries = [], replacementReceipts = [], currentAudioReceipts = [];
+const entries = [], replacementReceipts = [], currentAudioReceipts = [], currentAudioProducerReceipts = [];
 let unchangedPublicPinsVerified = 0;
 for (const file of files) {
   const absolute = path.join(root, file);
@@ -205,12 +219,18 @@ for (const file of files) {
       scope: "Explicit technical source replacement; historical pin verified on the original blob and preserved unchanged. No visual or canonical approval.",
     });
   } else if (file === audioAdmission.path) {
-    currentAudioReceipts.push({ ...await verifyRuntimeAudioMimicry20261209({
-      previousInput: { historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, previousBytes: previousAudioBytes,
-        currentBytes: pinnedAudioBytes, headGitBlob: audioGeneration.current.gitBlob, scriptBytes: audioScriptBytes, soundBytes: audioSoundBytes },
-      currentBytes: bytes, headGitBlob: tree.get(file).id, scriptBytes: mimicryScriptBytes, soundBytes: mimicrySoundBytes,
-      audioRoot: path.join(root, "public/audio"),
-    }), currentSourceCommit: sourceCommit });
+    const audioVerification = await verifyRuntimeAudioAtomic20261210({
+      mimicryInput: {
+        previousInput: { historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, previousBytes: previousAudioBytes,
+          currentBytes: pinnedAudioBytes, headGitBlob: audioGeneration.current.gitBlob, scriptBytes: audioScriptBytes, soundBytes: audioSoundBytes },
+        currentBytes: bytes, headGitBlob: tree.get(file).id, scriptBytes: mimicryScriptBytes, soundBytes: mimicrySoundBytes,
+        audioRoot: path.join(root, "public/audio"),
+      },
+      scriptBytes: atomicScriptBytes, headScriptGitBlob: tree.get(audioAtomic.script.path).id,
+      sourceCommitBytes: atomicSourceCommitBytes,
+    });
+    currentAudioReceipts.push({ ...audioVerification.historicalReceipt, currentSourceCommit: sourceCommit });
+    currentAudioProducerReceipts.push({ ...audioVerification.producerTransition, currentSourceCommit: sourceCommit });
   } else if (pins.has(file)) {
     assert.equal(row.bytes, pins.get(file).bytes, "Unlisted public input size changed: " + file);
     assert.equal(row.sha256, pins.get(file).sha256, "Unlisted public input bytes changed: " + file);
@@ -220,6 +240,7 @@ for (const file of files) {
 }
 assert.equal(replacementReceipts.length, 4);
 assert.equal(currentAudioReceipts.length, 1);
+assert.equal(currentAudioProducerReceipts.length, 1);
 assert.equal(unchangedPublicPinsVerified, 832);
 assert.equal(unchangedPublicPinsVerified + replacementReceipts.length + currentAudioReceipts.length, pins.size);
 const report = {
@@ -231,10 +252,13 @@ const report = {
   files: entries.length, bytes: entries.reduce((sum, row) => sum + row.bytes, 0),
   unchangedPublicPinsVerified, historicalReplacementPinsVerified: replacementReceipts.length,
   replacementReceipts, currentAudioPinsVerified: currentAudioReceipts.length, currentAudioReceipts,
+  currentAudioProducerPinsVerified: currentAudioProducerReceipts.length, currentAudioProducerReceipts,
   currentAudioSourceReceipts, supplementalCurrentAudioFiles: currentAudioSourceReceipts.filter(row => row.supplementalToHistoricalInventory).length,
   substituteAssets: false, humanArtReview: false, canonCertified: false, entries,
 };
 const output = path.join(root, "outputs/qa-bible-final-20261203/runtime-materialization.json");
 await fs.mkdir(path.dirname(output), { recursive: true });
 await fs.writeFile(output, JSON.stringify(report, null, 2) + "\n");
+await fs.writeFile(path.join(path.dirname(output), "audio-producer-atomic-transition.json"),
+  JSON.stringify(currentAudioProducerReceipts[0], null, 2) + "\n");
 console.log(JSON.stringify({ sourceCommit, files: report.files, bytes: report.bytes, unchangedPublicPinsVerified, explicitReplacementsVerified: replacementReceipts.length, currentAudioPinsVerified: currentAudioReceipts.length }));

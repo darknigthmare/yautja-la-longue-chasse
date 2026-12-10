@@ -123,3 +123,72 @@ export async function verifyRuntimeAudioMimicry20261209({
     scope: "Additive PR298 audio publication, reproduced by its exact producer. All earlier 56/57/78-slot receipts are independently reverified and preserved. Three existing Congo captures are copied byte for byte; no substitute recording, artistic approval or canonical certification.",
   };
 }
+
+/** Additive disk-publication transition. The PR298 content and its historical
+ * producers stay immutable; only the current writer's exact implementation
+ * changes, from direct write to same-directory atomic replacement. */
+export const RUNTIME_AUDIO_ATOMIC_20261210 = Object.freeze({
+  sourceCommit: "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  sourceTree: "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+  sourceParent: "37489611d3ee77a2b94f36bac95ec333829efda4",
+  sourceObject: Object.freeze({
+    bytes: 747, sha256: "5b1a50118197410ca71bc9676c13aff91dd7ca6907ab81436a7a0897f620100e",
+  }),
+  script: Object.freeze({
+    path: "scripts/build-audio-manifest.mjs", bytes: 7503,
+    sha256: "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
+    gitBlob: "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+  }),
+});
+
+export async function verifyRuntimeAudioAtomic20261210({
+  mimicryInput, scriptBytes, headScriptGitBlob, sourceCommitBytes,
+}) {
+  const atomic = RUNTIME_AUDIO_ATOMIC_20261210, admission = RUNTIME_AUDIO_MIMICRY_20261209;
+  verifyBytes(scriptBytes, atomic.script, "Atomic audio producer");
+  assert.equal(headScriptGitBlob, atomic.script.gitBlob, "HEAD must preserve the exact atomic audio producer");
+  assert.ok(Buffer.isBuffer(sourceCommitBytes), "Atomic producer source must be the raw Git commit object");
+  assert.equal(sourceCommitBytes.length, atomic.sourceObject.bytes, "Atomic source commit size changed");
+  assert.equal(sha256(sourceCommitBytes), atomic.sourceObject.sha256, "Atomic source commit SHA256 changed");
+  assert.equal(createHash("sha1").update("commit " + sourceCommitBytes.length + "\0").update(sourceCommitBytes).digest("hex"),
+    atomic.sourceCommit, "Atomic source commit Git identity changed");
+  const header = sourceCommitBytes.toString("utf8").split("\n\n", 1)[0].split("\n");
+  assert.deepEqual(header.filter(line => line.startsWith("tree ")), ["tree " + atomic.sourceTree],
+    "Atomic producer must retain its exact published source tree");
+  assert.deepEqual(header.filter(line => line.startsWith("parent ")), ["parent " + atomic.sourceParent],
+    "Atomic producer must retain its exact published source parent");
+
+  // Reproduce and return the earlier receipt unchanged before qualifying the
+  // new writer against exactly the same sound slots and recording bytes.
+  const historicalReceipt = await verifyRuntimeAudioMimicry20261209(mimicryInput);
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "yautja-atomic-audio-producer-"));
+  try {
+    const script = path.join(temporary, atomic.script.path), sound = path.join(temporary, admission.sound.path);
+    await fs.mkdir(path.dirname(script), { recursive: true });
+    await fs.mkdir(path.dirname(sound), { recursive: true });
+    await fs.writeFile(script, scriptBytes); await fs.writeFile(sound, mimicryInput.soundBytes);
+    const producer = await import(pathToFileURL(script).href);
+    const slots = await producer.expectedAudioSlots(sound);
+    const result = await producer.buildAudioManifest({ root: mimicryInput.audioRoot, slots, write: false });
+    assert.deepEqual(result.ignored, [], "The atomic audio producer must not ignore unreadable or empty sources");
+    const generated = Buffer.from(JSON.stringify(result.manifest, null, 2) + "\n");
+    verifyBytes(generated, admission.current, "Reproduced atomic audio manifest");
+    assert.ok(generated.equals(mimicryInput.currentBytes), "The atomic producer must reproduce every admitted manifest byte");
+  } finally { await fs.rm(temporary, { recursive: true, force: true }); }
+  return {
+    historicalReceipt,
+    producerTransition: {
+      schema: "yautja.audio-producer-atomic-transition.v1", status: "PASS",
+      sourceCommit: atomic.sourceCommit, sourceTree: atomic.sourceTree, sourceParent: atomic.sourceParent,
+      sourceObject: { ...atomic.sourceObject },
+      previousProducer: { ...admission.script, sourceCommit: admission.sourceCommit },
+      currentProducer: { ...atomic.script, sourceCommit: atomic.sourceCommit },
+      unchangedManifest: { path: admission.path, ...admission.current },
+      unchangedSlotSource: { ...admission.sound },
+      slots: 81, recordings: 41,
+      recordingPins: runtimeAudioRecordingPins20261209(mimicryInput.currentBytes, mimicryInput.previousInput.currentBytes),
+      reproducedExactBytes: true, reproductionWriteMode: false,
+      scope: "Exact additive producer transition. All historical 56/57/78/81-slot receipts are independently reverified and returned unchanged. The atomic writer reproduces the same 81-slot manifest from the same 41 recordings. This content reproduction does not replace the separate atomic-write tests or assert artistic approval.",
+    },
+  };
+}
