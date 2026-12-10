@@ -9,6 +9,7 @@ Cette branche conserve les travaux Yautja locaux qui manquaient dans le dépôt 
 | `Yautja_Travaux_Locaux_20261210.zip` | 107 fichiers de travaux en cours, séparés par copie de travail et branche : biomasks sans équipement, Réserve, personnages modulaires, parcours de vie et autres chantiers présents. Le manifeste associe chaque fichier à sa branche, son chemin et son empreinte. |
 | `Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip` | 141 fichiers absents de `main`, parmi 145 fichiers locaux inventoriés : classeur d'audit, archives, références, scripts de recherche et ressources de transport. Les quatre images déjà identiques à `main` sont référencées dans le manifeste interne avec leur chemin Git. |
 | `Yautja_Variantes_Archives_20261210.zip` | 71 variantes de fichiers sauvegardés dont les octets diffèrent des homonymes dans `main`. Les originaux sont conservés sans écrasement des versions du jeu. |
+| `Yautja_Versions_Intermediaires_20261210.zip` | 9 versions intermédiaires distinctes retrouvées dans le premier instantané, notamment sur les chasses, l’enfance, les compagnons et le son de la Réserve. Les chemins et branches d’origine sont conservés ; elles ne remplacent pas les versions courantes. |
 
 Les archives conservent les copies stables de l'inventaire. Les autres conversations peuvent continuer à modifier leurs copies de travail après cet instant. Les dossiers de travail d'origine ont été préservés.
 
@@ -16,7 +17,7 @@ Les archives conservent les copies stables de l'inventaire. Les autres conversat
 
 ## Vérification et récupération
 
-1. Télécharger les trois ZIP, `MANIFEST.json` et `verify_backups.py` depuis cette branche.
+1. Télécharger les quatre ZIP, `MANIFEST.json` et `verify_backups.py` depuis cette branche.
 2. Exécuter `python3 verify_backups.py` dans le dossier contenant ces fichiers. Le contrôle vérifie les empreintes des ZIP, leur CRC et les chemins des entrées.
 3. Extraire les ZIP dans un **nouveau dossier vide** pour examiner les fichiers. Sélectionner la copie de travail et la branche indiquées dans le manifeste avant toute reprise dans un projet.
 4. Les quatre ressources déjà présentes sur GitHub se retrouvent aux chemins `already_on_main` du manifeste, au commit `c8345f74a01ef491f1145fd20d71f72c0cf04766`.
@@ -25,7 +26,7 @@ Ne pas fusionner cette branche de sauvegarde dans `main` : son arborescence est 
 
 ## Nettoyage réalisé
 
-Trois installations de dépendances ont été comparées fichier par fichier, puis remplacées par des liens vers la même installation vérifiée. Le gain d’espace libre mesuré pendant cette opération est de **2 797 158 400 octets, soit 2,60 Gio**. Le reçu `proofs/cleanup-local-result.json` précise les mesures et la résolution des dépendances après remplacement.
+Trois installations de dépendances ont été comparées fichier par fichier, puis remplacées par des liens vers la même installation vérifiée. Le gain d’espace libre mesuré pendant cette opération est de **2 797 158 400 octets, soit environ 2,6 Gio**. Le reçu `proofs/cleanup-local-result.json` précise les mesures et la résolution des dépendances après remplacement.
 
 Les 536 fichiers sauvegardés comparés disposent d’une conservation vérifiée : 465 copies identiques dans le commit source et 71 variantes dans le troisième ZIP. Les reçus du service confirment **535 mises à la corbeille**, soit **636 749 869 octets** : 464 copies déjà dans Git et les 71 variantes archivées.
 
@@ -33,7 +34,9 @@ Un seul résultat reste incertain : `kwei.png`, **2 392 389 octets**, a reçu un
 
 Les 536 identifiants ont été tentés une seule fois, avec 190 reçus réconciliés. Le quota du compte GPT n’a pas été mesuré : le volume déplacé à la corbeille ne doit pas être présenté comme une baisse de quota constatée. Les gros lots de customisation qui n’ont pas encore été vérifiés intégralement restent conservés.
 
-Les copies temporaires de vérification et le clone de livraison ont été retirés. Les 76 fichiers de la livraison ont été comparés aux objets du commit publié avant ce retrait ; le reçu est dans `proofs/final-temporary-clone-removal.json`. Leur retrait et celui d’un téléchargement interrompu annulent seulement l’espace utilisé par ce travail ; ils ne sont pas ajoutés au gain initial de 2,60 Gio.
+Les copies temporaires de vérification et le clone de livraison ont été retirés. Les 76 fichiers de la livraison ont été comparés aux objets du commit publié avant ce retrait ; le reçu est dans `proofs/final-temporary-clone-removal.json`. Leur retrait et celui d’un téléchargement interrompu annulent seulement l’espace utilisé par ce travail ; ils ne sont pas ajoutés au gain initial d’environ 2,6 Gio.
+
+La comparaison finale des instantanés a retrouvé neuf versions intermédiaires supplémentaires. Le quatrième ZIP les conserve séparément ; le manifeste détaillé est dans `proofs/intermediate-manifest.json`. Les copies des trois premiers ZIP et l’instantané final ont été retirés après relecture de leurs sauvegardes GitHub. Ces copies temporaires représentent 29 978 624 octets récupérés, comptés séparément du gain initial.
 
 ## Page développeur
 

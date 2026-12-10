@@ -53,6 +53,34 @@
       "private_marker_scan": "PASS",
       "private_marker_hits": 0,
       "name": "Yautja_Variantes_Archives_20261210.zip"
+    },
+    {
+      "name": "Yautja_Versions_Intermediaires_20261210.zip",
+      "bytes": 601286,
+      "sha256": "44f6f6385dad1707aef148221acff1167587510d99cd6070c9221dd9fdf948d0",
+      "git_blob_sha1": "c7f195e64b657a0095847b062657c5f99f3743b2",
+      "file_count": 9,
+      "source_bytes": 2346648,
+      "crc_verified": true,
+      "all_source_bytes_identical_to_initial_snapshot": true,
+      "all_nine_versions_absent_from_previous_final_archives": true,
+      "deterministic_double_build_equal": true,
+      "secret_scan": {
+        "method": "Static pattern scan of all nine original source payloads",
+        "categories": [
+          "private_key",
+          "github_token",
+          "openai_token",
+          "aws_access_key",
+          "literal_bearer",
+          "signed_url",
+          "npm_auth_token"
+        ],
+        "findings": [],
+        "boundary": "No matching token or key pattern found; this is a bounded heuristic scan."
+      },
+      "archive_entry_count": 11,
+      "manifest": "proofs/intermediate-manifest.json"
     }
   ],
   "files_considered_for_cleanup": {
@@ -69,7 +97,7 @@
     "quota_delta_measured": false,
     "receipt": "proofs/saved-files-cleanup-result.json"
   },
-  "updated_at": "2026-12-10T09:09:31.574310+00:00",
+  "updated_at": "2026-12-10T09:22:09.600399+00:00",
   "developer_page": {
     "pull_request": 313,
     "source_commit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
@@ -90,5 +118,6 @@
       "readme": "proofs/dev-production-74a/README.md"
     }
   },
-  "temporary_clone_cleanup_receipt": "proofs/final-temporary-clone-removal.json"
+  "temporary_clone_cleanup_receipt": "proofs/final-temporary-clone-removal.json",
+  "temporary_backup_cleanup_receipt": "proofs/temporary-backup-copies-removal.json"
 }

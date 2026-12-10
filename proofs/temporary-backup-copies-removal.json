@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "status": "REMOVED_COVERED_SNAPSHOT_FILES_AND_THREE_VERIFIED_LOCAL_ZIPS_PRESERVED_UNIQUE_INITIAL_VERSIONS",
+  "startedAtUtc": "2026-12-10T09:18:17.432956+00:00",
+  "finishedAtUtc": "2026-12-10T09:18:17.443199+00:00",
+  "authorization": "Explicit parent instruction to compare all temporary source contents to final published ZIPs and remove only covered copies; preserve any unique source version.",
+  "contentComparisonReceipt": "audit/temporary-backup-content-comparison.json",
+  "sourceFilesRemoved": 107,
+  "publishedArchivesReverified": [
+    {
+      "archive": "Yautja_Travaux_Locaux_20261210.zip",
+      "bytes": 4397209,
+      "sha256": "f1648f6b29aa382d2094ce286772f24326386655a830ab345f2e3e27819a24b9",
+      "membersReadAndHashed": 108,
+      "matchesPublishedReadbackReceipt": true
+    },
+    {
+      "archive": "Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip",
+      "bytes": 7816703,
+      "sha256": "c99f958e9ed37bf3c74ff8c2049566ac66fc885988ce6f2f8041a2303778fbc1",
+      "membersReadAndHashed": 142,
+      "matchesPublishedReadbackReceipt": true
+    },
+    {
+      "archive": "Yautja_Variantes_Archives_20261210.zip",
+      "bytes": 6805051,
+      "sha256": "c6c240dbd34f6db12cb345df9f7572c51b0b5a54bf20372bdd811763eb49a22a",
+      "membersReadAndHashed": 73,
+      "matchesPublishedReadbackReceipt": true
+    }
+  ],
+  "removed": [
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot/files",
+      "relativePath": "audit/wip-snapshot/files",
+      "allocatedBytes": 10952704
+    },
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/backup/Yautja_Travaux_Locaux_20261210.zip",
+      "relativePath": "backup/Yautja_Travaux_Locaux_20261210.zip",
+      "allocatedBytes": 4399104
+    },
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/backup/Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip",
+      "relativePath": "backup/Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip",
+      "allocatedBytes": 7819264
+    },
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/backup/Yautja_Variantes_Archives_20261210.zip",
+      "relativePath": "backup/Yautja_Variantes_Archives_20261210.zip",
+      "allocatedBytes": 6807552
+    }
+  ],
+  "removedAllocatedBytes": 29978624,
+  "filesystemBefore": {
+    "total": 20957446144,
+    "used": 8163901440,
+    "free": 11703025664
+  },
+  "filesystemAfter": {
+    "total": 20957446144,
+    "used": 8133922816,
+    "free": 11733004288
+  },
+  "measuredFreeIncreaseBytes": 29978624,
+  "preservedUniqueSourceArchive": {
+    "path": "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot-initial.zip",
+    "bytes": 3531385,
+    "sha256": "f35faae2e18f49e62e6e90883019502351908bdae5c61daec5683c64a90f8c20",
+    "uniqueSourceVersionsAbsentFromFinalArchives": [
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/4cdf1ea1a5b5/scripts/qa-hunter-image-recovery-v258.mjs",
+        "bytes": 9037,
+        "sha256": "43d884aef0274af2f0bc9667b5b9fc1afceab9e46637f9d7524adbeb949f5335",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/56ef028fbb44/tests/phg-device-flight-native-v278.test.mjs",
+        "bytes": 11936,
+        "sha256": "2b947dea1121bdff56140d53a8a183530ce594268febe8874608b34f499361e6",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/7ed369999505/app/game/useReserveHuntDeploymentAudioV1.ts",
+        "bytes": 2924,
+        "sha256": "44b6d8af91a7634f66a7acaa9febdb00f8dac494765fe1a7ba201b312aa55efc",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/9a95cd89e836/app/game/HuntCanvas.tsx",
+        "bytes": 1040051,
+        "sha256": "518a82b95203364e92d20db4ba687e295ea0fde9d7e7afbd157a700f3ecc372d",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/9a95cd89e836/app/game/NurseryPrologueScreen.tsx",
+        "bytes": 58798,
+        "sha256": "969b6df6d73054f3ba0bf85c8d568d51c0022cb5a9d5a819a8915c1fce4b1f35",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/9a95cd89e836/app/game/systems/companionResidence.ts",
+        "bytes": 160057,
+        "sha256": "61562f96c30b9a6541ce58c0b00bb32312b9c92fe79273dd14e1947457e77250",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/9a95cd89e836/scripts/qa-childhood-chapters-v4.mjs",
+        "bytes": 21079,
+        "sha256": "a2e771ab0217b91ee77d46f492fca7b7f7ad9c09a5409620d4ba8419cf5622dd",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/ca73ac7f3d23/app/game/HuntCanvas.tsx",
+        "bytes": 1033827,
+        "sha256": "b4b70b4ed8642c75750397cf4aa7badaa33bfcfa1e8015edfa0486b292afd5f0",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      },
+      {
+        "container": "audit/wip-snapshot-initial.zip",
+        "path": "files/ca73ac7f3d23/app/game/systems/huntAnatomyPoseV282.ts",
+        "bytes": 8939,
+        "sha256": "c75c810d8ae2fa2ad8181169253cd5b2fcf98acd3a61653d5c619f51684a1647",
+        "matchesFinalArchives": [],
+        "emptyObservedPlaceholder": false
+      }
+    ]
+  },
+  "preservedManifestAndObservedPlaceholders": [
+    "audit/wip-snapshot/index.json",
+    "audit/wip-snapshot/prior-observed/"
+  ],
+  "preservedBackupFiles": {
+    "/workspace/scratch/f11ad19fed5f/backup/MANIFEST.json": {
+      "bytes": 3376,
+      "sha256": "676d85568842325dda52085f0ff58efcbc3c9e6942c6bc220e184bfa25d3b2c0"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/variants-archive.json": {
+      "bytes": 802,
+      "sha256": "baeeae7648c9af19840eed8742e9e9b0cfa3fe969914da4eccdaca9ff6e91767"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/README.md": {
+      "bytes": 6071,
+      "sha256": "e876469fc147075128611e2af6f029949adc4c239e43b73fadc78de959216adf"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/standalone-archive.json": {
+      "bytes": 327,
+      "sha256": "1c420e553fac0792c33e29f6b1cd7e21c401bbccad287c2c03ad20a1dd0f62b3"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/standalone-manifest.json": {
+      "bytes": 44888,
+      "sha256": "97f4b6b172c67c7e469712c4ee0cad0db93d6d874ac01dadaaa7e8fa235b2095"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/verify_backups.py": {
+      "bytes": 1408,
+      "sha256": "052583315615812d04f63be9cce514e5ba910e3f879445c8d5aaa6883c200ff4"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/wip-archive.json": {
+      "bytes": 301,
+      "sha256": "4d3b006862ff3c65427312d807d41ddf56314737b03f1eb8a9e5cebe573cd475"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/vercel.json": {
+      "bytes": 154,
+      "sha256": "d97490378ea121abbe8570e8fcfc83d7180d62054d2e0f9ce0064c0104278df1"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/final-clone-removal-preflight.json": {
+      "bytes": 1719,
+      "sha256": "00ff9b383b50cdc5188251918d9e1447703b2a8fe7055f7b6b9ef1310de8f5c1"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/github-variants-readback.json": {
+      "bytes": 436,
+      "sha256": "c85b6abf895484fe84fb2e7c1f6779c7ff91349bd92b663352b91a14926f85c8"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/interrupted-fetch-pack-removal.json": {
+      "bytes": 1796,
+      "sha256": "a7dab9b1cea8ee61cf2869c7bfbbc0a6f0b0a0adf8268bd5dbbe325c8d1bf74d"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/dev-final-published-readback.json": {
+      "bytes": 37500,
+      "sha256": "4ba53a562e21b0e58b526441572a44d05e2ac538c01391e8deeba97f5b000a81"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/saved-files-cleanup-result.json": {
+      "bytes": 1668,
+      "sha256": "7f3dd1cd2019d3ec43564832e6075db21171cce09b2fdbba2163a8dc86feaacb"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/final-temporary-clone-removal.json": {
+      "bytes": 2709,
+      "sha256": "d587e9e85f0d6fd6dec50ca06b7f5c669505b88212205953ba596860a89ac2a0"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/dev-production-74a/README.md": {
+      "bytes": 1824,
+      "sha256": "2faa6b7b455bda7946b6ae5145bc20ceb845c1364be8066b1842e1b2f1e1fc02"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/dev-production-74a/report-from-ci-log.json": {
+      "bytes": 72732,
+      "sha256": "739b22c60eb9d333f07ee827c1464c4784d3584a53742f92fa589d2e581a0b82"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/dev-production-74a/artifact-metadata.json": {
+      "bytes": 938,
+      "sha256": "2b4fa26d30a4f5ebb96ed689b083a741fe97ff767f96764dd733cbd215b9fa44"
+    },
+    "/workspace/scratch/f11ad19fed5f/backup/proofs/dev-production-74a/job.log.gz": {
+      "bytes": 35738,
+      "sha256": "f71a851001477349984e8b8ba704124149c85e6fed251b4655f230b0894fd75b"
+    },
+    "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot/index.json": {
+      "bytes": 100422,
+      "sha256": "18a72b82f3a5126a0a88d9b9d93f6dbc731ac3434dc152409df7c5d36d68f497"
+    },
+    "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot-initial.zip": {
+      "bytes": 3531385,
+      "sha256": "f35faae2e18f49e62e6e90883019502351908bdae5c61daec5683c64a90f8c20"
+    }
+  },
+  "metadataRepositoryPreserved": true,
+  "previousWorkspacesUntouched": true,
+  "accounting": {
+    "category": "Removal of redundant backup copies created during this turn",
+    "additionalInitialWorkspaceGainBytes": 0,
+    "doNotAddToInitialDependencyDeduplicationGain": true
+  },
+  "otherDirectoriesRemoved": false
+}

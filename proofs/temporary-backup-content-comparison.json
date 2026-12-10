@@ -1,0 +1,2599 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-10T09:17:19.591146+00:00",
+  "archives": [
+    {
+      "archive": "Yautja_Travaux_Locaux_20261210.zip",
+      "bytes": 4397209,
+      "sha256": "f1648f6b29aa382d2094ce286772f24326386655a830ab345f2e3e27819a24b9",
+      "membersReadAndHashed": 108,
+      "matchesPublishedReadbackReceipt": true
+    },
+    {
+      "archive": "Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip",
+      "bytes": 7816703,
+      "sha256": "c99f958e9ed37bf3c74ff8c2049566ac66fc885988ce6f2f8041a2303778fbc1",
+      "membersReadAndHashed": 142,
+      "matchesPublishedReadbackReceipt": true
+    },
+    {
+      "archive": "Yautja_Variantes_Archives_20261210.zip",
+      "bytes": 6805051,
+      "sha256": "c6c240dbd34f6db12cb345df9f7572c51b0b5a54bf20372bdd811763eb49a22a",
+      "membersReadAndHashed": 73,
+      "matchesPublishedReadbackReceipt": true
+    }
+  ],
+  "checkedSourceOccurrences": 191,
+  "matchedSourceOccurrences": 177,
+  "excludedEmptyObservedPlaceholders": [
+    {
+      "container": "audit/wip-snapshot",
+      "path": "prior-observed/4cdf1ea1a5b5/public/assets/user-variants/series03-bone-crown-lineart/chest.png",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "prior-observed/4cdf1ea1a5b5/public/assets/user-variants/series03-bone-crown-lineart/upper-arm-back.png",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "prior-observed/56ef028fbb44/public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-ligneux-spirale.webp",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/public/assets/user-variants/series03-bone-crown-lineart/chest.png",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/56ef028fbb44/public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-ligneux-spirale.webp",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    }
+  ],
+  "uniqueSourcesAbsentFromFinalArchives": [
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/scripts/qa-hunter-image-recovery-v258.mjs",
+      "bytes": 9037,
+      "sha256": "43d884aef0274af2f0bc9667b5b9fc1afceab9e46637f9d7524adbeb949f5335",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/56ef028fbb44/tests/phg-device-flight-native-v278.test.mjs",
+      "bytes": 11936,
+      "sha256": "2b947dea1121bdff56140d53a8a183530ce594268febe8874608b34f499361e6",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/useReserveHuntDeploymentAudioV1.ts",
+      "bytes": 2924,
+      "sha256": "44b6d8af91a7634f66a7acaa9febdb00f8dac494765fe1a7ba201b312aa55efc",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/HuntCanvas.tsx",
+      "bytes": 1040051,
+      "sha256": "518a82b95203364e92d20db4ba687e295ea0fde9d7e7afbd157a700f3ecc372d",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/NurseryPrologueScreen.tsx",
+      "bytes": 58798,
+      "sha256": "969b6df6d73054f3ba0bf85c8d568d51c0022cb5a9d5a819a8915c1fce4b1f35",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/companionResidence.ts",
+      "bytes": 160057,
+      "sha256": "61562f96c30b9a6541ce58c0b00bb32312b9c92fe79273dd14e1947457e77250",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 21079,
+      "sha256": "a2e771ab0217b91ee77d46f492fca7b7f7ad9c09a5409620d4ba8419cf5622dd",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/ca73ac7f3d23/app/game/HuntCanvas.tsx",
+      "bytes": 1033827,
+      "sha256": "b4b70b4ed8642c75750397cf4aa7badaa33bfcfa1e8015edfa0486b292afd5f0",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/ca73ac7f3d23/app/game/systems/huntAnatomyPoseV282.ts",
+      "bytes": 8939,
+      "sha256": "c75c810d8ae2fa2ad8181169253cd5b2fcf98acd3a61653d5c619f51684a1647",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    }
+  ],
+  "metadataToPreserve": [
+    {
+      "container": "audit/wip-snapshot",
+      "path": "index.json",
+      "bytes": 100422,
+      "sha256": "18a72b82f3a5126a0a88d9b9d93f6dbc731ac3434dc152409df7c5d36d68f497"
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "index.json",
+      "bytes": 66140,
+      "sha256": "42532947fe88d7bb5cb010a638ad7381c216edb2655068ba24853f2005c26790"
+    }
+  ],
+  "checks": [
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/HuntCanvas.tsx",
+      "bytes": 1031499,
+      "sha256": "ee7fdda869e7f9759e8a0653ef9aea0324ea0dd02837043b918cd11c88c4ba34",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/HuntCanvas.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/HunterPieceForgeV146.tsx",
+      "bytes": 74248,
+      "sha256": "92d1662a6d2cad9f0c03f8045a40163d9761d28378a492bbc892421d8f0836c0",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/HunterPieceForgeV146.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/HunterRigPreview.tsx",
+      "bytes": 65965,
+      "sha256": "b1e9478442fe28547f1c17b4ee758a393b81422ef7e9fa194e935bdff0ec0e19",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/HunterRigPreview.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/MountedHunterPreview.tsx",
+      "bytes": 10753,
+      "sha256": "c95c6697ecbc59681b747d0aca3bb5e716176191af82e67193d49989ec14f02d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/MountedHunterPreview.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/OfficialEquipmentLayersV258.tsx",
+      "bytes": 1730,
+      "sha256": "4476fd3d846a599d4c330a5c514925455e15057a471ff89382df116d0666f158",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/OfficialEquipmentLayersV258.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/data/feralMedicompV258.json",
+      "bytes": 965,
+      "sha256": "41008d49d12cabb7d21a33f2bf99241ff77773fa5fd5cbf8db84ca06de257afc",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/feralMedicompV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/data/homeworldTraversalProfilesV258.json",
+      "bytes": 3043,
+      "sha256": "09f213d87bebe251f2fdf27764eced9a4c966b90f7bc9cc944255ede81cafd34",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/homeworldTraversalProfilesV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/data/hunterMuzzleFlashV258.json",
+      "bytes": 809,
+      "sha256": "ec373c606215030c9dd9d7e42f2c831cc6c0ca07a95bce758369cfa03ed71295",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/hunterMuzzleFlashV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentArsenalLinksV258.json",
+      "bytes": 1806,
+      "sha256": "366a524d6a7708df6fb2d8967f8a8dd38ecd866957a827fcc8de2c2091931a2e",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentArsenalLinksV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentV258.json",
+      "bytes": 9927,
+      "sha256": "62f849dae7c80cba7efac2b75ef09cc580e02ca0be89911b194b763a431ebe23",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/data/producedArsenal.json",
+      "bytes": 547967,
+      "sha256": "bbe2cd82705532f645449f7afcc0da5a168f893009d52852578b03a2cacd73b5",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/producedArsenal.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/feralMedicompV258.ts",
+      "bytes": 5452,
+      "sha256": "b5692ab01b85de1dd17276eabde228d9fe89c165771e54e1870dc66ee3fc8189",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/feralMedicompV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalOccupantV253.ts",
+      "bytes": 1666,
+      "sha256": "459e4ee676a37549c95a52b3ded92b036479d40f0c039133af116f169be837a3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalOccupantV253.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalProfilesV252.ts",
+      "bytes": 2934,
+      "sha256": "54df517b8762d044b0663997ce297b9efd6f53478971530d7274b0c77933df67",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalProfilesV252.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalRiderV246.ts",
+      "bytes": 11119,
+      "sha256": "579b4b9279d6062f3379e9563e2bd5956441b9cee4285552cda0f50e28918f4d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalRiderV246.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalSupportFitV258.ts",
+      "bytes": 3252,
+      "sha256": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalSupportFitV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/hunterMuzzleFlashV258.ts",
+      "bytes": 3255,
+      "sha256": "d75416e5e50171f1cdefd41d86afc9a480635144a27cb12b0be2d2b7ed779711",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/hunterMuzzleFlashV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/hunterOfficialEquipmentV258.ts",
+      "bytes": 14783,
+      "sha256": "d0ab16d35e8594a65c9bce3157bc22c268cb1601efc7eb301ff72d4fc85e15e5",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/hunterOfficialEquipmentV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/hunterOfficialVariantsV181.ts",
+      "bytes": 134838,
+      "sha256": "dc612684e7b8e7f4ee793767b62956f49283d9dffac4398ec9f09b2482251b62",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/hunterOfficialVariantsV181.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/systems/medicompPresentationV270.ts",
+      "bytes": 14594,
+      "sha256": "797de8e106346649312d0f93d4011771e9141be09c31f90e4622246c583a3413",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/systems/medicompPresentationV270.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/app/game/useHunterImageRecoveryV258.ts",
+      "bytes": 3116,
+      "sha256": "ad98eb14cbe354552b40a26de7ad8bfecc59a519e3fe2b9b3ea324f724d1395a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/useHunterImageRecoveryV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/docs/freeroam-driver-stations-v258.md",
+      "bytes": 6753,
+      "sha256": "f11bb895af927a5ec4e044ff8b03c363477533fad0d345718c38cc3fd7d65d63",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/docs/freeroam-driver-stations-v258.md"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-02-46-101Z/report.json",
+      "bytes": 93800,
+      "sha256": "99171c006f7e8729ddf5716fe97b8e04217a4da85e18f68810d40cdfbcf1c883",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-02-46-101Z/report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-04-20-215Z/report.json",
+      "bytes": 94714,
+      "sha256": "8851621f76566ea833e417437d9d83a101c4ed3f483093e2f6538a708362a255",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-04-20-215Z/report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-05-26-608Z/report.json",
+      "bytes": 102081,
+      "sha256": "6145df49bf5e7c9706fc8e7f0a8d1f6d59dd35402b5a930c1a4472be69709e37",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-05-26-608Z/report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-17-605Z/observations-spiked-tail-recovered.png",
+      "bytes": 129239,
+      "sha256": "9aa69db84533cb6c81d062cb297fbd5066101d11d18f59b9299341265c9252c0",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-17-605Z/observations-spiked-tail-recovered.png"
+        },
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/observations-spiked-tail-recovered.png"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-17-605Z/report.json",
+      "bytes": 106710,
+      "sha256": "123133cfc9bd2fbfdc1b14aa56f6bcd217595604a62e4da4331f31d581bfd164",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-17-605Z/report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/observations-hornhead-recovered.png",
+      "bytes": 124871,
+      "sha256": "c857b051b5152720b8858da034f0554ecb4afed5f20853e9e46de4f3c9b815ae",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/observations-hornhead-recovered.png"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/observations-spiked-tail-recovered.png",
+      "bytes": 129239,
+      "sha256": "9aa69db84533cb6c81d062cb297fbd5066101d11d18f59b9299341265c9252c0",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-17-605Z/observations-spiked-tail-recovered.png"
+        },
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/observations-spiked-tail-recovered.png"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/report.json",
+      "bytes": 136958,
+      "sha256": "8af815d8c22482dbfcd1df73ae53ee0e49e5177d49421ec3823ebe94c43b2291",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/report.json"
+        },
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/latest-report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/latest-report.json",
+      "bytes": 136958,
+      "sha256": "8af815d8c22482dbfcd1df73ae53ee0e49e5177d49421ec3823ebe94c43b2291",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-07-36-800Z/report.json"
+        },
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/latest-report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-recovery-v258/transports/verification.json",
+      "bytes": 2743,
+      "sha256": "24829348a04102455fea1194ca56723ea7729de487d9c13cb541c25146e51e87",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-recovery-v258/transports/verification.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/public/assets/official-equipment-v258/city-computer-lid-exterior.png",
+      "bytes": 1996113,
+      "sha256": "c5d35fb01ce98622db67153089bc766db81ecae0c19b3f4c41144b03fc9edc23",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/public/assets/official-equipment-v258/city-computer-lid-exterior.png"
+        },
+        {
+          "archive": "Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip",
+          "member": "4cdf1ea1a5b5/generated_images/exec-9cef2f12-a70a-42fe-a079-3ddafef44fd2.png"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/scripts/build-produced-arsenal-manifest.py",
+      "bytes": 71838,
+      "sha256": "32b6bb315e72d3d79f30b69a67da24d47dfee6e2d95dba9d09a623b55a63914a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/scripts/build-produced-arsenal-manifest.py"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/scripts/qa-hunter-image-recovery-v258.mjs",
+      "bytes": 9211,
+      "sha256": "dfef0f6774b80c9a5f50adaff804f6799bb47ea9bebc1770d06ddedb46160e02",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/scripts/qa-hunter-image-recovery-v258.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/scripts/qa-traversal-supports-v258.mjs",
+      "bytes": 12268,
+      "sha256": "f5196b189819a78d120e9aad1b2da01200091013fe1d05b0dafb093a8cffc029",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/scripts/qa-traversal-supports-v258.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/browser/hunter-image-recovery-v258.fixture.tsx",
+      "bytes": 1507,
+      "sha256": "40b35afd117f3a6c866a247b3c0e947cfe5bbb9b62ba7fc6c952272636e89371",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/browser/hunter-image-recovery-v258.fixture.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/feral-medicomp-v258.test.mjs",
+      "bytes": 7145,
+      "sha256": "62227982a5b9f4304c6cadf28b851c3d8da45fe0d4992f1bd0aff35a444841a0",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/feral-medicomp-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/golden-angel-mounted-preload-v252.test.mjs",
+      "bytes": 14848,
+      "sha256": "d95f17364f5b2e135aa8f05277ae05ac0149d02ed6efe48989dfdeb76c1089e6",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/golden-angel-mounted-preload-v252.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v252.test.mjs",
+      "bytes": 7818,
+      "sha256": "e38c27b43fe84c8793610b32cbdf50cb7d0f871e0d0eddd4ce9bd9444ac7e730",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v252.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v253.test.mjs",
+      "bytes": 12126,
+      "sha256": "bca40ff038cb9f07e7a4347814d0dbc20d37f9c0f1863585471416620858ec6d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v253.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/homeworld-traversal-supports-v258.test.mjs",
+      "bytes": 11644,
+      "sha256": "ce2134ea96e9d3f535d699834242d830bdc5755cd034c6c4139e1085d2869a3a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/homeworld-traversal-supports-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/hunter-image-recovery-v258.test.mjs",
+      "bytes": 8158,
+      "sha256": "e0f35f03d0f208054f7cd504a8d8c65e3e55b91650d3f7c145b06ffec4b2fdb6",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/hunter-image-recovery-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/4cdf1ea1a5b5/tests/hunter-muzzle-flash-v258.test.mjs",
+      "bytes": 5959,
+      "sha256": "660eabf0730740606858c87d08cfa90f11fed8251e40ac30a1ad10edc545739e",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/hunter-muzzle-flash-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/app/game/HuntCanvas.tsx",
+      "bytes": 1030084,
+      "sha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/app/game/HuntCanvas.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/app/game/systems/mimicryAudioV275.ts",
+      "bytes": 9706,
+      "sha256": "06cf2ac0715a51af014cf076ac2d94d959b13e8b35a0690a58f90b3ab779ebfd",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/app/game/systems/mimicryAudioV275.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/app/game/systems/sceneAudio.ts",
+      "bytes": 16149,
+      "sha256": "60952d71f5fce8af64cd19ca96609064a917dcc52e8dd6c903bcfffde1df4455",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/app/game/systems/sceneAudio.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/app/game/systems/yautjaVocalAudio.ts",
+      "bytes": 6624,
+      "sha256": "ed8ec84808058a8d16776c80331631cb0d1b2c4932f734ef83d8af5db260a938",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/app/game/systems/yautjaVocalAudio.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/baseline.log",
+      "bytes": 9403,
+      "sha256": "2429f79a59cf06cbe7010c0991896a12540013687f74558563cb058cc912530f",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/baseline.log"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/fixed.log",
+      "bytes": 1975,
+      "sha256": "e95af74791e757f48786ba52032198bcf10525347e472be6ff8c28f2c31d6d95",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/fixed.log"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/qualification.json",
+      "bytes": 5160,
+      "sha256": "c02adfeb4cfe6230f2106c47411871a2f0600b23ef3730cf84f9042f6ed2c0f2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/production/phg-mimicry-arsenal-20261210/v278/device-flight/qualification.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/tests/mimicry-audio-v275.test.mjs",
+      "bytes": 15030,
+      "sha256": "35f7461917f9e4944bb0207fc8650d28b0c2a7840913659e720a58a47c3a853d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/tests/mimicry-audio-v275.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/tests/mimicry-occlusion-v278.test.mjs",
+      "bytes": 10579,
+      "sha256": "829d9b1f8e767cd199132726ed4d2369e5928a394bb65bf0109540c199b5a706",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/tests/mimicry-occlusion-v278.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/56ef028fbb44/tests/phg-device-flight-native-v278.test.mjs",
+      "bytes": 11936,
+      "sha256": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/56ef028fbb44/tests/phg-device-flight-native-v278.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/5efa8c40bd3d/app/game/HunterRigPreview.tsx",
+      "bytes": 69391,
+      "sha256": "4f109c3ad27c5258d42bac4023c394ed4768034c2e0e31a0b6c314ba45860fa9",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/app/game/HunterRigPreview.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/5efa8c40bd3d/app/game/homeworldTraversalAvatarV246.ts",
+      "bytes": 24433,
+      "sha256": "3ddc43d2ce7c5487b673045ad3d0846bd77e6f47f811565f8f5bfc831ea38bb4",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/app/game/homeworldTraversalAvatarV246.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/5efa8c40bd3d/app/game/hunterBiomaskInspectionV1.ts",
+      "bytes": 609,
+      "sha256": "8d81d9f50eae3722fcda998870f8b82a81ddee638dc6ca83df85d9d6c11a9709",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/app/game/hunterBiomaskInspectionV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/5efa8c40bd3d/production/biomask-fit-v1/README.md",
+      "bytes": 8177,
+      "sha256": "2b0706e4369c8cc4e42762c20a7bdcec13afd43abb4edc9002b8d010a60dc5cc",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/production/biomask-fit-v1/README.md"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/5efa8c40bd3d/scripts/qa-biomask-fit-v1.mjs",
+      "bytes": 31572,
+      "sha256": "60a4705b474f75bb14db0cbd61ac70a6e85a9564c2e2ba50f6120fb40bf363e3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/scripts/qa-biomask-fit-v1.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/5efa8c40bd3d/tests/biomask-inspection-v1.test.mjs",
+      "bytes": 12983,
+      "sha256": "61787fd920e920a0b3d1001633fa3daf59c987e3b6f9bda8a45b729466b7c9f9",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/tests/biomask-inspection-v1.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/.github/workflows/reserve-hunt-tactics.yml",
+      "bytes": 45288,
+      "sha256": "0ca7607f632339486000f8bc5fbe7bf08e9ce3a19c0e1d7c7dc33ec00ef99f3a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/.github/workflows/reserve-hunt-tactics.yml"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.module.css",
+      "bytes": 7274,
+      "sha256": "8160defa1fd01728065b81c49652763e4cf24709debda9a287cb2e95f275e7e3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.module.css"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.tsx",
+      "bytes": 15453,
+      "sha256": "0cf25e888fd49e539803a45bddfca044454c8e39f5ce185b8c8b2a98fdef0521",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveHuntCommandV1.tsx",
+      "bytes": 48610,
+      "sha256": "45551baa4d5e5b9d761e870c56da788f6d435cb68c78e45ec1eaaa590f1ac5a1",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntCommandV1.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.module.css",
+      "bytes": 5781,
+      "sha256": "c7c8cb2bbdb72b07d761f013d2e6cf03b19c41c6f358b426cceb547f2250a83d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.module.css"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "bytes": 22029,
+      "sha256": "af14b0c6c7bccb1806df9799ecdadf9464ec0c84512a803f0e59d84815ae5bd2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.module.css",
+      "bytes": 1107,
+      "sha256": "1a55f56968f9ebfd77b149833dc168b825842ffbd6e0daf6ff29ea1765931aed",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.module.css"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.tsx",
+      "bytes": 1472,
+      "sha256": "d731d8fded751269a62506765b5ef4c5c307464268b550fdfc0cb84504796d14",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/ReserveHuntFieldV2.tsx",
+      "bytes": 104620,
+      "sha256": "034b37233f65c83bf98fa16b904e229b640f7cc9406da6afa42403fa9200e1a2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntFieldV2.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/systems/reserveCaptureAvailabilityV3.ts",
+      "bytes": 4377,
+      "sha256": "4c98fc6267cc1931904574fd3399bad5be3d996243867d44c8be2f42ac49dc71",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveCaptureAvailabilityV3.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntDeploymentAudioV1.ts",
+      "bytes": 9897,
+      "sha256": "8faeec8870b7101aa7079f02406c1f01cfa844acc3470e798655e1116001b73d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntDeploymentAudioV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntPresentationV1.ts",
+      "bytes": 10082,
+      "sha256": "6692f681acf5462486b1e4a85e6bda46fa5bc70b39b6ab7d6217c0857b106ccb",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntPresentationV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntSimulationV1.ts",
+      "bytes": 20076,
+      "sha256": "8aa71a36ace8c8d0ad8274a64e7ded64948d6e4922d691de5551d6931ac0cb94",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntSimulationV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntV1.ts",
+      "bytes": 48159,
+      "sha256": "254052f97b190926be4436a60dfa3f428c267ebfdb0a796c54f2ccc1230bd0c7",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/app/game/useReserveHuntDeploymentAudioV1.ts",
+      "bytes": 3177,
+      "sha256": "7708484b517b5bb6fe3b5da6885df6e36eccd81e90f42df35c7ee1a162d78e5d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/useReserveHuntDeploymentAudioV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/scripts/qa-reserve-presentation-browser-v3.mjs",
+      "bytes": 16206,
+      "sha256": "e14e23b2c91ffe932d9dfd261a11bafee9d7889f4e6a0efa3352c7928ede87f3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/scripts/qa-reserve-presentation-browser-v3.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/scripts/qa-reserve-presentation-worker-v3.mjs",
+      "bytes": 2157,
+      "sha256": "97220ba763f4268b1744698085813eac7a97106e81a532ec373f9f1b16b13812",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/scripts/qa-reserve-presentation-worker-v3.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/tests/browser/reserve-presentation-v3.fixture.tsx",
+      "bytes": 6403,
+      "sha256": "0bfd30257c172417615820702fcc2f96aebd8f83267c189eb8fa3a52336ed650",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/browser/reserve-presentation-v3.fixture.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/tests/reserve-capture-availability-v3.test.mjs",
+      "bytes": 8088,
+      "sha256": "655fc8af6f28a86f5c0845eea411fddba3ab03e8d2f9808fc9910cbaaeefbe11",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/reserve-capture-availability-v3.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/tests/reserve-hunt-deployment-audio-v1.test.mjs",
+      "bytes": 13800,
+      "sha256": "32cf0351184b26f2ae30c3ae349b315cbbf44b5fb587b505d29f4a8d94d83200",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/reserve-hunt-deployment-audio-v1.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/7ed369999505/tests/reserve-hunt-presentation-v1.test.mjs",
+      "bytes": 12964,
+      "sha256": "c90409302e6d74987356291086cb281a650d2708cb1c0f6618aa50b5cf4efa2d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/reserve-hunt-presentation-v1.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/GameClient.tsx",
+      "bytes": 716893,
+      "sha256": "1c7f982c622dd04ab6dfb6f3f047095212b5652a2cd58733d523fbb86410b173",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/GameClient.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/HuntCanvas.tsx",
+      "bytes": 1040202,
+      "sha256": "8a9c01db39241f120f8b9f90d48aef1631e882685f4a1044fc42875decc0d9ac",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/HuntCanvas.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/NurseryPrologueScreen.tsx",
+      "bytes": 58988,
+      "sha256": "2a45e151a7b8b0a2e4ddd7b6f3c8828d5e2a73a6f69dc773378d82d416550107",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/NurseryPrologueScreen.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/childhoodChapterRenderingV3.ts",
+      "bytes": 14989,
+      "sha256": "5d0ec8a3368c82522172d92c6971499e1a7a3c60f22bb8099d99256873569828",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/childhoodChapterRenderingV3.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/nurseryRendering.ts",
+      "bytes": 41693,
+      "sha256": "fd12cc8b7a2ca859155190b480c36bee110d6c8afa182ae2134daa99b8528711",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/nurseryRendering.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/nurserySceneArtV4.ts",
+      "bytes": 4139,
+      "sha256": "33d0b0a7755cfe04068da6b1aff37ba3f6e4872bd22686111fc912e4eb33e8cd",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/nurserySceneArtV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/save.ts",
+      "bytes": 183845,
+      "sha256": "2db27659c2e5dfac555e47f20aab97a8c3ba3a49c645839369fadc580077e146",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/save.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/apprenticeFieldLoyaltyV4.ts",
+      "bytes": 46971,
+      "sha256": "fa495d232de224f398a1029b8f5515d564bb9320941a8a6713a08e65483cf2e2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/apprenticeFieldLoyaltyV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/childhoodGestureV4.ts",
+      "bytes": 5185,
+      "sha256": "0364a3a54d58e445398258faf0665045d800d365fa391a2de023c8d72fc7c685",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/childhoodGestureV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/companionDeathCampaignV4.ts",
+      "bytes": 2723,
+      "sha256": "5c5eb0118c4c113c067b13414772c1d5d2fb5717ca68d6ec89bd7c0604af45ed",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionDeathCampaignV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/companionDeathV4.ts",
+      "bytes": 10133,
+      "sha256": "f80442ac12fc858be7c34fb6b29bace540306528116d85dbbcc82816dd15cdb4",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionDeathV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/companionLoyaltyContractsV1.ts",
+      "bytes": 109328,
+      "sha256": "e56e30c1bf3a72b5845f648ad8179f12c6d30cc724d6a4d7973c7ad5528335d0",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionLoyaltyContractsV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/companionLoyaltyMasteryBridgeV26.ts",
+      "bytes": 8030,
+      "sha256": "d6a0b66223a05f5a24ec6c027a19c5a8b3f5d8d0f2b911ddea8c2093d42d490e",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionLoyaltyMasteryBridgeV26.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/companionResidence.ts",
+      "bytes": 160689,
+      "sha256": "c24a5883969e722c24c95c87ae07fd5d2465b17d25dcec55edd69d66915706fe",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionResidence.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/huntInsertion.ts",
+      "bytes": 35564,
+      "sha256": "386347765ac447afc4f8f1005963d4650daa97dd8b8678ae48b6788e534390d2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/huntInsertion.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/app/game/systems/planetInsertion.ts",
+      "bytes": 30879,
+      "sha256": "ac51bac0bff6f5b6ed82725e3bb9c4968e1dab5408049be55da6344719e3b448",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/planetInsertion.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 21200,
+      "sha256": "3bb26e9deed249706685fdcf8f862057ac5691ba89df2e15689ee87551f95375",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/scripts/qa-childhood-chapters-v4.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/tests/childhood-presentation-v4.test.mjs",
+      "bytes": 7657,
+      "sha256": "57d97da342ad3196cb8562cd3bc5d61f089d6fe2c94e516d3873a86405fe306a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/tests/childhood-presentation-v4.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/9a95cd89e836/tests/companion-death-v4.test.mjs",
+      "bytes": 16426,
+      "sha256": "402929fac8345434219ff61b87712206b0c56f0ae3aac9c59ecfcd666e87d31a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/tests/companion-death-v4.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/ca73ac7f3d23/app/game/HuntCanvas.tsx",
+      "bytes": 1039742,
+      "sha256": "d819dbf8169a3445accbc78310aac3a376a23b6e5dc7ae603085ebc65383e587",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/ca73ac7f3d23/app/game/HuntCanvas.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/ca73ac7f3d23/app/game/systems/anatomyProfilesV282.ts",
+      "bytes": 20693,
+      "sha256": "4a3574b87684b409472dc38c1db1af09d463ab7b3fb7c5948036d4f268170cf3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/ca73ac7f3d23/app/game/systems/anatomyProfilesV282.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/ca73ac7f3d23/app/game/systems/huntAnatomyPoseV282.ts",
+      "bytes": 8894,
+      "sha256": "97a690d3fafe96e4fa8e03e575ec81824eadeb5715255939dcf2e3c1b8c8fbda",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/ca73ac7f3d23/app/game/systems/huntAnatomyPoseV282.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/ca73ac7f3d23/app/game/systems/huntFieldPresentationV112.ts",
+      "bytes": 22083,
+      "sha256": "1041ad82ce0902780b672a17c2062208680cde99fb433f0afc8769b7be208777",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/ca73ac7f3d23/app/game/systems/huntFieldPresentationV112.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/ca73ac7f3d23/app/game/systems/huntFieldworkPresentationV272.ts",
+      "bytes": 9643,
+      "sha256": "1a67fd096bac5523207c9634eecb3d6dc7781c2d40701c18f5f35578ba757776",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/ca73ac7f3d23/app/game/systems/huntFieldworkPresentationV272.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/ca73ac7f3d23/app/game/systems/huntFieldworkPresentationV281.ts",
+      "bytes": 19630,
+      "sha256": "4b36f2d8479bdc4c9fa7d8be02d2a948256e3e1e7f5c980e8d26f5e3b7452e68",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/ca73ac7f3d23/app/game/systems/huntFieldworkPresentationV281.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "files/ca73ac7f3d23/app/game/systems/huntTrophyVictoryV282.ts",
+      "bytes": 10783,
+      "sha256": "ce8f4368aaf2de879458d8e4ed234d6a534d1761b1e5e7633b44209aef6bbea9",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/ca73ac7f3d23/app/game/systems/huntTrophyVictoryV282.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "prior-observed/4cdf1ea1a5b5/public/assets/user-variants/series03-bone-crown-lineart/chest.png",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "prior-observed/4cdf1ea1a5b5/public/assets/user-variants/series03-bone-crown-lineart/upper-arm-back.png",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot",
+      "path": "prior-observed/56ef028fbb44/public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-ligneux-spirale.webp",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/HuntCanvas.tsx",
+      "bytes": 1031499,
+      "sha256": "ee7fdda869e7f9759e8a0653ef9aea0324ea0dd02837043b918cd11c88c4ba34",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/HuntCanvas.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/HunterPieceForgeV146.tsx",
+      "bytes": 74248,
+      "sha256": "92d1662a6d2cad9f0c03f8045a40163d9761d28378a492bbc892421d8f0836c0",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/HunterPieceForgeV146.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/HunterRigPreview.tsx",
+      "bytes": 65965,
+      "sha256": "b1e9478442fe28547f1c17b4ee758a393b81422ef7e9fa194e935bdff0ec0e19",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/HunterRigPreview.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/MountedHunterPreview.tsx",
+      "bytes": 10753,
+      "sha256": "c95c6697ecbc59681b747d0aca3bb5e716176191af82e67193d49989ec14f02d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/MountedHunterPreview.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/OfficialEquipmentLayersV258.tsx",
+      "bytes": 1730,
+      "sha256": "4476fd3d846a599d4c330a5c514925455e15057a471ff89382df116d0666f158",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/OfficialEquipmentLayersV258.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/data/feralMedicompV258.json",
+      "bytes": 965,
+      "sha256": "41008d49d12cabb7d21a33f2bf99241ff77773fa5fd5cbf8db84ca06de257afc",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/feralMedicompV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/data/homeworldTraversalProfilesV258.json",
+      "bytes": 3043,
+      "sha256": "09f213d87bebe251f2fdf27764eced9a4c966b90f7bc9cc944255ede81cafd34",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/homeworldTraversalProfilesV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/data/hunterMuzzleFlashV258.json",
+      "bytes": 809,
+      "sha256": "ec373c606215030c9dd9d7e42f2c831cc6c0ca07a95bce758369cfa03ed71295",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/hunterMuzzleFlashV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentArsenalLinksV258.json",
+      "bytes": 1806,
+      "sha256": "366a524d6a7708df6fb2d8967f8a8dd38ecd866957a827fcc8de2c2091931a2e",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentArsenalLinksV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentV258.json",
+      "bytes": 9927,
+      "sha256": "62f849dae7c80cba7efac2b75ef09cc580e02ca0be89911b194b763a431ebe23",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/officialEquipmentV258.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/data/producedArsenal.json",
+      "bytes": 547967,
+      "sha256": "bbe2cd82705532f645449f7afcc0da5a168f893009d52852578b03a2cacd73b5",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/data/producedArsenal.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/feralMedicompV258.ts",
+      "bytes": 5452,
+      "sha256": "b5692ab01b85de1dd17276eabde228d9fe89c165771e54e1870dc66ee3fc8189",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/feralMedicompV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalOccupantV253.ts",
+      "bytes": 1666,
+      "sha256": "459e4ee676a37549c95a52b3ded92b036479d40f0c039133af116f169be837a3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalOccupantV253.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalProfilesV252.ts",
+      "bytes": 2934,
+      "sha256": "54df517b8762d044b0663997ce297b9efd6f53478971530d7274b0c77933df67",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalProfilesV252.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalRiderV246.ts",
+      "bytes": 11119,
+      "sha256": "579b4b9279d6062f3379e9563e2bd5956441b9cee4285552cda0f50e28918f4d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalRiderV246.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/homeworldTraversalSupportFitV258.ts",
+      "bytes": 3252,
+      "sha256": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/homeworldTraversalSupportFitV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/hunterMuzzleFlashV258.ts",
+      "bytes": 3255,
+      "sha256": "d75416e5e50171f1cdefd41d86afc9a480635144a27cb12b0be2d2b7ed779711",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/hunterMuzzleFlashV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/hunterOfficialEquipmentV258.ts",
+      "bytes": 14783,
+      "sha256": "d0ab16d35e8594a65c9bce3157bc22c268cb1601efc7eb301ff72d4fc85e15e5",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/hunterOfficialEquipmentV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/hunterOfficialVariantsV181.ts",
+      "bytes": 134838,
+      "sha256": "dc612684e7b8e7f4ee793767b62956f49283d9dffac4398ec9f09b2482251b62",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/hunterOfficialVariantsV181.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/systems/medicompPresentationV270.ts",
+      "bytes": 14594,
+      "sha256": "797de8e106346649312d0f93d4011771e9141be09c31f90e4622246c583a3413",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/systems/medicompPresentationV270.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/app/game/useHunterImageRecoveryV258.ts",
+      "bytes": 3116,
+      "sha256": "ad98eb14cbe354552b40a26de7ad8bfecc59a519e3fe2b9b3ea324f724d1395a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/app/game/useHunterImageRecoveryV258.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-02-46-101Z/report.json",
+      "bytes": 93800,
+      "sha256": "99171c006f7e8729ddf5716fe97b8e04217a4da85e18f68810d40cdfbcf1c883",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-02-46-101Z/report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-04-20-215Z/report.json",
+      "bytes": 94714,
+      "sha256": "8851621f76566ea833e417437d9d83a101c4ed3f483093e2f6538a708362a255",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-04-20-215Z/report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/latest-report.json",
+      "bytes": 94714,
+      "sha256": "8851621f76566ea833e417437d9d83a101c4ed3f483093e2f6538a708362a255",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/production/freeroam-continuation-v258/image-recovery/attempts/2026-12-10T08-04-20-215Z/report.json"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/public/assets/official-equipment-v258/city-computer-lid-exterior.png",
+      "bytes": 1996113,
+      "sha256": "c5d35fb01ce98622db67153089bc766db81ecae0c19b3f4c41144b03fc9edc23",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/public/assets/official-equipment-v258/city-computer-lid-exterior.png"
+        },
+        {
+          "archive": "Yautja_Fichiers_Locaux_Hors_Depots_20261210.zip",
+          "member": "4cdf1ea1a5b5/generated_images/exec-9cef2f12-a70a-42fe-a079-3ddafef44fd2.png"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/public/assets/user-variants/series03-bone-crown-lineart/chest.png",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/scripts/build-produced-arsenal-manifest.py",
+      "bytes": 71838,
+      "sha256": "32b6bb315e72d3d79f30b69a67da24d47dfee6e2d95dba9d09a623b55a63914a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/scripts/build-produced-arsenal-manifest.py"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/scripts/qa-hunter-image-recovery-v258.mjs",
+      "bytes": 9037,
+      "sha256": "43d884aef0274af2f0bc9667b5b9fc1afceab9e46637f9d7524adbeb949f5335",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/scripts/qa-traversal-supports-v258.mjs",
+      "bytes": 12268,
+      "sha256": "f5196b189819a78d120e9aad1b2da01200091013fe1d05b0dafb093a8cffc029",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/scripts/qa-traversal-supports-v258.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/browser/hunter-image-recovery-v258.fixture.tsx",
+      "bytes": 1507,
+      "sha256": "40b35afd117f3a6c866a247b3c0e947cfe5bbb9b62ba7fc6c952272636e89371",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/browser/hunter-image-recovery-v258.fixture.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/feral-medicomp-v258.test.mjs",
+      "bytes": 7145,
+      "sha256": "62227982a5b9f4304c6cadf28b851c3d8da45fe0d4992f1bd0aff35a444841a0",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/feral-medicomp-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/golden-angel-mounted-preload-v252.test.mjs",
+      "bytes": 14848,
+      "sha256": "d95f17364f5b2e135aa8f05277ae05ac0149d02ed6efe48989dfdeb76c1089e6",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/golden-angel-mounted-preload-v252.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v252.test.mjs",
+      "bytes": 7818,
+      "sha256": "e38c27b43fe84c8793610b32cbdf50cb7d0f871e0d0eddd4ce9bd9444ac7e730",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v252.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v253.test.mjs",
+      "bytes": 12126,
+      "sha256": "bca40ff038cb9f07e7a4347814d0dbc20d37f9c0f1863585471416620858ec6d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/homeworld-traversal-profiles-v253.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/homeworld-traversal-supports-v258.test.mjs",
+      "bytes": 11644,
+      "sha256": "ce2134ea96e9d3f535d699834242d830bdc5755cd034c6c4139e1085d2869a3a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/homeworld-traversal-supports-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/hunter-image-recovery-v258.test.mjs",
+      "bytes": 8158,
+      "sha256": "e0f35f03d0f208054f7cd504a8d8c65e3e55b91650d3f7c145b06ffec4b2fdb6",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/hunter-image-recovery-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/4cdf1ea1a5b5/tests/hunter-muzzle-flash-v258.test.mjs",
+      "bytes": 5959,
+      "sha256": "660eabf0730740606858c87d08cfa90f11fed8251e40ac30a1ad10edc545739e",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/4cdf1ea1a5b5/tests/hunter-muzzle-flash-v258.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/56ef028fbb44/public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-ligneux-spirale.webp",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": true
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/56ef028fbb44/tests/phg-device-flight-native-v278.test.mjs",
+      "bytes": 11936,
+      "sha256": "2b947dea1121bdff56140d53a8a183530ce594268febe8874608b34f499361e6",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/5efa8c40bd3d/app/game/HunterRigPreview.tsx",
+      "bytes": 69391,
+      "sha256": "4f109c3ad27c5258d42bac4023c394ed4768034c2e0e31a0b6c314ba45860fa9",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/app/game/HunterRigPreview.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/5efa8c40bd3d/app/game/homeworldTraversalAvatarV246.ts",
+      "bytes": 24433,
+      "sha256": "3ddc43d2ce7c5487b673045ad3d0846bd77e6f47f811565f8f5bfc831ea38bb4",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/app/game/homeworldTraversalAvatarV246.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/5efa8c40bd3d/app/game/hunterBiomaskInspectionV1.ts",
+      "bytes": 609,
+      "sha256": "8d81d9f50eae3722fcda998870f8b82a81ddee638dc6ca83df85d9d6c11a9709",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/5efa8c40bd3d/app/game/hunterBiomaskInspectionV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/.github/workflows/reserve-hunt-tactics.yml",
+      "bytes": 45288,
+      "sha256": "0ca7607f632339486000f8bc5fbe7bf08e9ce3a19c0e1d7c7dc33ec00ef99f3a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/.github/workflows/reserve-hunt-tactics.yml"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.module.css",
+      "bytes": 7274,
+      "sha256": "8160defa1fd01728065b81c49652763e4cf24709debda9a287cb2e95f275e7e3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.module.css"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.tsx",
+      "bytes": 15453,
+      "sha256": "0cf25e888fd49e539803a45bddfca044454c8e39f5ce185b8c8b2a98fdef0521",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveCaptureExpeditionPanelV2.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveHuntCommandV1.tsx",
+      "bytes": 48610,
+      "sha256": "45551baa4d5e5b9d761e870c56da788f6d435cb68c78e45ec1eaaa590f1ac5a1",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntCommandV1.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.module.css",
+      "bytes": 5781,
+      "sha256": "c7c8cb2bbdb72b07d761f013d2e6cf03b19c41c6f358b426cceb547f2250a83d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.module.css"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "bytes": 22029,
+      "sha256": "af14b0c6c7bccb1806df9799ecdadf9464ec0c84512a803f0e59d84815ae5bd2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntDeploymentSceneV1.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.module.css",
+      "bytes": 1107,
+      "sha256": "1a55f56968f9ebfd77b149833dc168b825842ffbd6e0daf6ff29ea1765931aed",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.module.css"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.tsx",
+      "bytes": 1472,
+      "sha256": "d731d8fded751269a62506765b5ef4c5c307464268b550fdfc0cb84504796d14",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntEquipmentManifestV1.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/ReserveHuntFieldV2.tsx",
+      "bytes": 104620,
+      "sha256": "034b37233f65c83bf98fa16b904e229b640f7cc9406da6afa42403fa9200e1a2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/ReserveHuntFieldV2.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/systems/reserveCaptureAvailabilityV3.ts",
+      "bytes": 4377,
+      "sha256": "4c98fc6267cc1931904574fd3399bad5be3d996243867d44c8be2f42ac49dc71",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveCaptureAvailabilityV3.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntDeploymentAudioV1.ts",
+      "bytes": 9897,
+      "sha256": "8faeec8870b7101aa7079f02406c1f01cfa844acc3470e798655e1116001b73d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntDeploymentAudioV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntPresentationV1.ts",
+      "bytes": 10082,
+      "sha256": "6692f681acf5462486b1e4a85e6bda46fa5bc70b39b6ab7d6217c0857b106ccb",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntPresentationV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntSimulationV1.ts",
+      "bytes": 20076,
+      "sha256": "8aa71a36ace8c8d0ad8274a64e7ded64948d6e4922d691de5551d6931ac0cb94",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntSimulationV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/systems/reserveHuntV1.ts",
+      "bytes": 48159,
+      "sha256": "254052f97b190926be4436a60dfa3f428c267ebfdb0a796c54f2ccc1230bd0c7",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/app/game/systems/reserveHuntV1.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/app/game/useReserveHuntDeploymentAudioV1.ts",
+      "bytes": 2924,
+      "sha256": "44b6d8af91a7634f66a7acaa9febdb00f8dac494765fe1a7ba201b312aa55efc",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/scripts/qa-reserve-presentation-browser-v3.mjs",
+      "bytes": 16206,
+      "sha256": "e14e23b2c91ffe932d9dfd261a11bafee9d7889f4e6a0efa3352c7928ede87f3",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/scripts/qa-reserve-presentation-browser-v3.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/scripts/qa-reserve-presentation-worker-v3.mjs",
+      "bytes": 2157,
+      "sha256": "97220ba763f4268b1744698085813eac7a97106e81a532ec373f9f1b16b13812",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/scripts/qa-reserve-presentation-worker-v3.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/tests/browser/reserve-presentation-v3.fixture.tsx",
+      "bytes": 6403,
+      "sha256": "0bfd30257c172417615820702fcc2f96aebd8f83267c189eb8fa3a52336ed650",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/browser/reserve-presentation-v3.fixture.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/tests/reserve-capture-availability-v3.test.mjs",
+      "bytes": 8088,
+      "sha256": "655fc8af6f28a86f5c0845eea411fddba3ab03e8d2f9808fc9910cbaaeefbe11",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/reserve-capture-availability-v3.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/tests/reserve-hunt-deployment-audio-v1.test.mjs",
+      "bytes": 13800,
+      "sha256": "32cf0351184b26f2ae30c3ae349b315cbbf44b5fb587b505d29f4a8d94d83200",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/reserve-hunt-deployment-audio-v1.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/7ed369999505/tests/reserve-hunt-presentation-v1.test.mjs",
+      "bytes": 12964,
+      "sha256": "c90409302e6d74987356291086cb281a650d2708cb1c0f6618aa50b5cf4efa2d",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/7ed369999505/tests/reserve-hunt-presentation-v1.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/GameClient.tsx",
+      "bytes": 716893,
+      "sha256": "1c7f982c622dd04ab6dfb6f3f047095212b5652a2cd58733d523fbb86410b173",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/GameClient.tsx"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/HuntCanvas.tsx",
+      "bytes": 1040051,
+      "sha256": "518a82b95203364e92d20db4ba687e295ea0fde9d7e7afbd157a700f3ecc372d",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/NurseryPrologueScreen.tsx",
+      "bytes": 58798,
+      "sha256": "969b6df6d73054f3ba0bf85c8d568d51c0022cb5a9d5a819a8915c1fce4b1f35",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/childhoodChapterRenderingV3.ts",
+      "bytes": 14989,
+      "sha256": "5d0ec8a3368c82522172d92c6971499e1a7a3c60f22bb8099d99256873569828",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/childhoodChapterRenderingV3.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/nurseryRendering.ts",
+      "bytes": 41693,
+      "sha256": "fd12cc8b7a2ca859155190b480c36bee110d6c8afa182ae2134daa99b8528711",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/nurseryRendering.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/nurserySceneArtV4.ts",
+      "bytes": 4139,
+      "sha256": "33d0b0a7755cfe04068da6b1aff37ba3f6e4872bd22686111fc912e4eb33e8cd",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/nurserySceneArtV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/save.ts",
+      "bytes": 183845,
+      "sha256": "2db27659c2e5dfac555e47f20aab97a8c3ba3a49c645839369fadc580077e146",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/save.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/childhoodGestureV4.ts",
+      "bytes": 5185,
+      "sha256": "0364a3a54d58e445398258faf0665045d800d365fa391a2de023c8d72fc7c685",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/childhoodGestureV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/companionDeathCampaignV4.ts",
+      "bytes": 2723,
+      "sha256": "5c5eb0118c4c113c067b13414772c1d5d2fb5717ca68d6ec89bd7c0604af45ed",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionDeathCampaignV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/companionDeathV4.ts",
+      "bytes": 10133,
+      "sha256": "f80442ac12fc858be7c34fb6b29bace540306528116d85dbbcc82816dd15cdb4",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionDeathV4.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/companionLoyaltyMasteryBridgeV26.ts",
+      "bytes": 8030,
+      "sha256": "d6a0b66223a05f5a24ec6c027a19c5a8b3f5d8d0f2b911ddea8c2093d42d490e",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/companionLoyaltyMasteryBridgeV26.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/companionResidence.ts",
+      "bytes": 160057,
+      "sha256": "61562f96c30b9a6541ce58c0b00bb32312b9c92fe79273dd14e1947457e77250",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/huntInsertion.ts",
+      "bytes": 35564,
+      "sha256": "386347765ac447afc4f8f1005963d4650daa97dd8b8678ae48b6788e534390d2",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/huntInsertion.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/app/game/systems/planetInsertion.ts",
+      "bytes": 30879,
+      "sha256": "ac51bac0bff6f5b6ed82725e3bb9c4968e1dab5408049be55da6344719e3b448",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/app/game/systems/planetInsertion.ts"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 21079,
+      "sha256": "a2e771ab0217b91ee77d46f492fca7b7f7ad9c09a5409620d4ba8419cf5622dd",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/9a95cd89e836/tests/childhood-presentation-v4.test.mjs",
+      "bytes": 7657,
+      "sha256": "57d97da342ad3196cb8562cd3bc5d61f089d6fe2c94e516d3873a86405fe306a",
+      "matchesFinalArchives": [
+        {
+          "archive": "Yautja_Travaux_Locaux_20261210.zip",
+          "member": "files/9a95cd89e836/tests/childhood-presentation-v4.test.mjs"
+        }
+      ],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/ca73ac7f3d23/app/game/HuntCanvas.tsx",
+      "bytes": 1033827,
+      "sha256": "b4b70b4ed8642c75750397cf4aa7badaa33bfcfa1e8015edfa0486b292afd5f0",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    },
+    {
+      "container": "audit/wip-snapshot-initial.zip",
+      "path": "files/ca73ac7f3d23/app/game/systems/huntAnatomyPoseV282.ts",
+      "bytes": 8939,
+      "sha256": "c75c810d8ae2fa2ad8181169253cd5b2fcf98acd3a61653d5c619f51684a1647",
+      "matchesFinalArchives": [],
+      "emptyObservedPlaceholder": false
+    }
+  ],
+  "deletePerformed": false
+}
