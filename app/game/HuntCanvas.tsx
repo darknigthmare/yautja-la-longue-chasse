@@ -24,7 +24,7 @@ import { yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEff
 import { cloneFieldSupplyFlightV3, fieldSupplyReportFromArsenalV3, isFieldSupplyFlightV3,
   sameFieldSupplyFlightV3, seedFieldSupplyArsenalV3, type FieldSupplyFlightV3, type FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
-import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalOffhandRegistrationV280, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
   selectedProducedArsenal, type ProducedArsenalAsset, type ProducedArsenalVisual } from "./producedArsenal";
@@ -54,6 +54,7 @@ import { huntDeviceReadoutsV276, manageHuntDeviceV276, huntDeviceBlockerLabelV27
   isHuntDeviceRecoveryLedgerV276, cloneHuntDeviceRecoveryLedgerV276,
   type HuntDeviceReadoutV276, type HuntDeviceActionV276 } from "./systems/huntDeviceRecoveryV276";
 import { huntProjectileVisionV276, drawHuntWeaponBurnV276 } from "./systems/huntWeaponEffectsV276";
+import { drawOniChainWhipV280 } from "./systems/phgOniChainRenderingV280";
 import { applyWeaponBurnV275, isWeaponBurnSnapshotV275, tickWeaponBurnV275,
   type WeaponBurnStateV275 } from "./systems/phgWeaponBurnV275";
 import { cloneLaserMineNetwork, isLaserMineNetworkSnapshot, laserMineGeometryValid, laserMineLinks,
@@ -4130,8 +4131,14 @@ function restoreCheckpoint(
   if ((checkpoint.customLevelV1 !== undefined || state.customLevel) &&
     huntCustomLevelResumeIssueV1(checkpoint.customLevelV1, state.customLevel)) return { ...state, paused: true,
     message: 'Le terrain ne correspond pas à cette rencontre ; reprise refusée.', messageTimer: 5 };
-  const worldBeforeCollapse = state.customLevel ? resolveHuntWorldV1(state.world.missionId, exploration, state.customLevel)
+  const authoredWorld = state.customLevel ? resolveHuntWorldV1(state.world.missionId, exploration, state.customLevel)
     : applyExplorationWorld(worldBlueprintFor(state.world.missionId), exploration);
+  // Derived collision blocks share their cover's lifetime. Rebuild only this
+  // hunt's world; the cached authored terrain must stay intact for other hunts.
+  const worldBeforeCollapse = state.customLevel && checkpoint.brokenPillarIds.size > 0
+    ? { ...authoredWorld, platforms: authoredWorld.platforms.filter(platform =>
+      !platform.id.endsWith("--cover-block") || !checkpoint.brokenPillarIds.has(platform.id.replace(/--cover-block$/, ""))) }
+    : authoredWorld;
   const arenaSeconds = checkpoint.bossMechanics.missionId === "ruins-ancient-guardian"
     ? checkpoint.bossMechanics.guardianArenaSeconds : undefined;
   const restoredWorldV112 = arenaSeconds === undefined
@@ -6092,12 +6099,16 @@ function drawHunterProjectilePayloadV276(
     const angle = wrist ? wristCannonAimAngle(state) : state.player.aiming ? state.player.aimAngle : undefined;
     const frame=solvePlayerRigFrame(state,state.player,wrist?undefined:angle,wrist?angle:undefined,appearance);
     const origin=hunterWeaponProjectileOrigin(frame,weaponId!,angle,appearance)??frame.anchors.handGrip;
-    context.strokeStyle = "#b4a790";
-    context.globalAlpha = 0.6;
-    context.lineWidth = 1.5;
-    context.beginPath(); context.moveTo(origin.x, origin.y);
-    context.lineTo(projectile.x, projectile.y); context.stroke();
-    context.globalAlpha = 1;
+    if (projectile.weaponModelId === "oni-chain-whip-phg") {
+      drawOniChainWhipV280(context, origin, projectile, { reducedMotion: state.reducedMotionV270 });
+    } else {
+      context.strokeStyle = "#b4a790";
+      context.globalAlpha = 0.6;
+      context.lineWidth = 1.5;
+      context.beginPath(); context.moveTo(origin.x, origin.y);
+      context.lineTo(projectile.x, projectile.y); context.stroke();
+      context.globalAlpha = 1;
+    }
   }
   const effect = entry?.visuals.find(visual => visual.role === "effect");
   const thrown = weaponId === "combistick" || weaponId === "smart-disc" ||
@@ -6332,6 +6343,7 @@ function drawHunterHandWeapon(
   assets: AssetBank,
   frame: HunterRigFrame,
   appearance?: HunterAppearance,
+  hand: "front" | "back" = "front",
 ): void {
   if (state.fieldGadgetsV1?.operation) return;
   const weaponTint = appearance ? { pieceTint: { appearance, piece: "weapons" as const } } : {};
@@ -6340,6 +6352,7 @@ function drawHunterHandWeapon(
     state.player.activeWeaponSlot,
   );
   if (!weaponId) return;
+  if (hand === "back" && selectedProducedArsenal(appearance ?? {}, weaponId)?.id !== "exalted-dual-swords-phg") return;
   const handWeaponSlot = loadout.weaponIds.indexOf(weaponId) as 0 | 1;
   const handAmmo = state.player.weaponAmmo[handWeaponSlot];
   const handProfile = resolveWeaponModelGameplay(weaponId, selectedProducedArsenal(appearance ?? {}, weaponId)?.id);
@@ -6355,12 +6368,13 @@ function drawHunterHandWeapon(
   if (produced) {
     const shoulder=produced.registration.anchor==='shoulder-cannon';
     const wrist=produced.registration.anchor==='wrist-gauntlet';
-    const bone=shoulder?'casterCannon':wrist?'armFrontLower':'handFront';
+    const bone=shoulder?'casterCannon':wrist?'armFrontLower':hand === "back" ? "handBack" : "handFront";
     const thrownOut = weaponProjectileInFlight && weaponId === "smart-disc" || handAmmo === 0 &&
       (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook" ||
         handProfile.thrownAmmoCapacity !== null);
     if (!thrownOut || shoulder) {
-      const registration = wrist && produced.muzzle
+      const registration = hand === "back" ? producedArsenalOffhandRegistrationV280(produced, HUNTER_BIND_FRAME) ?? undefined
+        : wrist && produced.muzzle
         ? producedArsenalWristCannonRegistration(produced, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower"),
           appearance?.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance?.bodyMorphId ?? "classic",
           loadout.weaponIds[state.player.activeWeaponSlot] === weaponId ? wristCannonAimAngle(state) : undefined)
@@ -6828,8 +6842,10 @@ function drawUserHunterInHunt(
     { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!handsBusy });
   for (const layer of scabbard?.layers ?? []) add(layer.z,
     () => { drawGoldenAngelScabbardLayerV252(context, layer, assets.hunterProducedArsenal[layer.visual.id]); });
-  if (!handsBusy && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
+  if (!handsBusy && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon)) {
+    add(24, () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance, "back"));
     add(49, () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
+  }
   add(53, () => drawHunterBeltLoadout(context, assets, frame, loadout, appearance));
   add(48, () => drawHunterWristCannon(context, state, loadout, assets, frame, appearance));
   add(48, () => drawHunterWeaponMechanisms(context, state, loadout, assets, frame, appearance));
@@ -7100,6 +7116,10 @@ function drawHunterLayeredParts(
     drawHunterTrophyLayers(context, assets, frame, 0.82, false, undefined, appearance);
   }
 
+  // The far sword belongs behind the torso and beneath its own fingers. The
+  // front pass below retains its established hand and anatomy order.
+  if (!fieldWork && !medicomp && !suspension && !carry)
+    drawHunterHandWeapon(context, state, loadout, assets, frame, appearance, "back");
   if (atomicBodyReady) {
     for (const partId of HUNTER_BACK_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
@@ -15830,6 +15850,8 @@ function updateBoss(
     );
     if (pillar) {
       state.brokenPillarIds.add(pillar.id);
+      if (state.customLevel) state.world = { ...state.world, platforms: state.world.platforms
+        .filter(platform => platform.id !== `${pillar.id}--cover-block`) };
       state.bossHitPillar = true;
       boss.velocityX *= -0.18;
       if (state.screenShakeEnabled) state.screenShake = 16;
@@ -15936,9 +15958,11 @@ function settleRecoverableProjectile(
     projectile.radius + 12,
     state.world.width - projectile.radius - 12,
   );
-  // Keep the impact point; only an old/out-of-bounds shot is clamped to the
-  // global floor. The spent projectile falls onto its actual support below.
-  projectile.y = Math.min(projectile.y, state.world.floorY - projectile.radius);
+  // Keep the impact point. A real opening has no global floor to lift an
+  // expired weapon back onto; its spent body continues falling into the gap.
+  const insidePit = state.world.pits?.some(pit =>
+    projectile.x - projectile.radius >= pit.x && projectile.x + projectile.radius <= pit.x + pit.width);
+  if (!insidePit) projectile.y = Math.min(projectile.y, state.world.floorY - projectile.radius);
   projectile.velocityX = 0;
   projectile.velocityY = 0;
   projectile.damage = 0;
@@ -15963,6 +15987,22 @@ function updateProjectiles(
 ): void {
   if (!Number.isFinite(delta) || delta <= 0) return;
   const next: ProjectileState[] = [];
+  // The world floor is interrupted by the same authored openings used by the
+  // hunter. Keep real edge supports, including when a gap is narrower than a body.
+  const floorSupports: { id: string; x: number; y: number; width: number; height: number;
+    collision: "one-way"; protection: number; destructible: boolean; structural: boolean }[] = [];
+  let floorEdge = 0;
+  for (const pit of [...(state.world.pits ?? [])].sort((a, b) => a.x - b.x)) {
+    const left = Math.max(0, Math.min(state.world.width, pit.x));
+    const right = Math.max(left, Math.min(state.world.width, pit.x + pit.width));
+    if (left > floorEdge) floorSupports.push({ id: `recoverable-world-floor:${floorEdge}`,
+      x: floorEdge, y: state.world.floorY, width: left - floorEdge, height: 1,
+      collision: "one-way", protection: 1, destructible: false, structural: true });
+    floorEdge = Math.max(floorEdge, right);
+  }
+  if (floorEdge < state.world.width) floorSupports.push({ id: `recoverable-world-floor:${floorEdge}`,
+    x: floorEdge, y: state.world.floorY, width: state.world.width - floorEdge, height: 1,
+    collision: "one-way", protection: 1, destructible: false, structural: true });
   for (const projectile of state.projectiles) {
     let flightDelta = delta;
     if ((projectile.launchDelaySeconds ?? 0) > 0) {
@@ -15981,13 +16021,18 @@ function updateProjectiles(
         { x: projectile.x - projectile.radius, y: projectile.y - projectile.radius + fallVelocity * flightDelta },
         [...state.world.platforms, ...state.world.covers
           .filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id))
-          .map(cover => ({ ...cover, collision: "solid" as const }))],
-        state.world.floorY,
+          .map(cover => ({ ...cover, collision: "solid" as const })), ...floorSupports],
+        state.world.pits?.length ? state.world.floorY + 2000 : state.world.floorY,
       );
       projectile.x = pickupMotion.x + projectile.radius;
       projectile.y = pickupMotion.y + projectile.radius;
       projectile.velocityX = 0;
       projectile.velocityY = pickupMotion.velocityY;
+      // The hunter's authored pit fall resolves below this depth as well. A
+      // spent weapon past it is lost in-world; removing it never refunds ammo.
+      if (projectile.y - projectile.radius > state.world.floorY + 60 &&
+        state.world.pits?.some(pit => projectile.x - projectile.radius >= pit.x &&
+          projectile.x + projectile.radius <= pit.x + pit.width)) continue;
       const pickupBox = {
         x: projectile.x - projectile.radius - 5,
         y: projectile.y - projectile.radius - 5,
@@ -16025,9 +16070,29 @@ function updateProjectiles(
       continue;
     }
 
-    if (projectile.netCaptureV275 || projectile.weaponId === "smart-disc") {
-      flightDelta = Math.min(flightDelta, Math.max(0, projectile.life));
-    }
+    const finishFlight = () => {
+      if (projectile.recovery === "pickup") {
+        settleRecoverableProjectile(state, projectile);
+        next.push(projectile);
+      } else if (projectile.recovery === "return") {
+        if (projectile.returning) {
+          if (projectile.weaponId === "smart-disc") {
+            settleSmartDiscReturnV277(state, projectile);
+            next.push(projectile);
+          } else restoreProjectileAmmo(state, projectile, "Grappin rappelé par sécurité.");
+        } else {
+          projectile.returning = true;
+          projectile.outboundSeconds = 0;
+          projectile.life = 2.5;
+          next.push(projectile);
+        }
+      }
+    };
+    // Every projectile owns only its remaining flight time, including the
+    // residual part of a delayed launch. An expired checkpoint cannot hit again.
+    if (projectile.life <= 0) { finishFlight(); continue; }
+    flightDelta = Math.min(flightDelta, projectile.life);
+    if (flightDelta <= 0) { next.push(projectile); continue; }
     const movementStart = { x: projectile.x, y: projectile.y };
     let catchAfterCollisionV277 = false;
     if (
@@ -16098,9 +16163,7 @@ function updateProjectiles(
     // Sweep the complete fixed step and choose the first obstacle in space,
     // not the first entry in an authored array. Thin covers remain solid.
     const coverImpact = [...state.world.covers.map(cover => ({ ...cover, structural: false })),
-          ...(projectile.recovery === "pickup" || projectile.weaponId === "smart-disc" || projectile.netCaptureV275 ? [{ id: "recoverable-world-floor", x: 0,
-            y: state.world.floorY, width: state.world.width, height: 1,
-            protection: 1, destructible: false, structural: true }] : []),
+          ...(projectile.recovery === "pickup" || projectile.weaponId === "smart-disc" || projectile.netCaptureV275 ? floorSupports : []),
           ...(state.world.platforms ?? []).filter(platform => platform.collision === "solid")
             .map(platform => ({ ...platform, protection: 1, destructible: false, structural: true }))]
           .filter(cover => !state.brokenPillarIds.has(cover.id))
@@ -16308,6 +16371,8 @@ function updateProjectiles(
         projectile.damage >= breakThreshold
       ) {
         state.brokenPillarIds.add(blockingCover.id);
+        if (state.customLevel) state.world = { ...state.world, platforms: state.world.platforms
+          .filter(platform => platform.id !== `${blockingCover.id}--cover-block`) };
         if (state.screenShakeEnabled) state.screenShake = 7;
       }
       if (projectile.recovery === "pickup") {
@@ -16353,22 +16418,7 @@ function updateProjectiles(
       projectile.y > minimumProjectileY &&
       projectile.y < maximumProjectileY;
     if (projectile.life <= 0 || !withinWorld) {
-      if (projectile.recovery === "pickup") {
-        settleRecoverableProjectile(state, projectile);
-        next.push(projectile);
-      } else if (projectile.recovery === "return") {
-        if (projectile.returning) {
-          if (projectile.weaponId === "smart-disc") {
-            settleSmartDiscReturnV277(state, projectile);
-            next.push(projectile);
-          } else restoreProjectileAmmo(state, projectile, "Grappin rappelé par sécurité.");
-        } else {
-          projectile.returning = true;
-          projectile.outboundSeconds = 0;
-          projectile.life = 2.5;
-          next.push(projectile);
-        }
-      }
+      finishFlight();
       continue;
     }
     if (
@@ -17876,7 +17926,11 @@ export async function createModularHunterCanvasRenderer(options: {
   }
   for (const id of loadout.gearIds) queue(hunterRegisteredAssetPath("gear", id), image => { bank.hunterGear[id] = image; });
   await Promise.all(tasks);
-  const canvas = document.createElement("canvas"); canvas.width = 384; canvas.height = 512;
+  // The horizontal Crossbolt needs room outside the standing body's old
+  // bounds. Add transparent margin without scaling its artwork or hand rig.
+  const wideCrossbolt = loadout.weaponIds.includes("spear-gun") &&
+    selectedProducedArsenal(appearance, "spear-gun")?.id === "feral-crossbolt-gun-phg";
+  const canvas = document.createElement("canvas"); canvas.width = wideCrossbolt ? 512 : 384; canvas.height = 512;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("Le rendu du chasseur modulaire demande Canvas 2D.");
   // The Isles keeps optical emission after refracting the physical mask. The same
@@ -17929,6 +17983,7 @@ export async function createModularHunterCanvasRenderer(options: {
         facing: player.facing, speed: player.velocityX, verticalVelocity: player.velocityY, scale: 1,
         aimAngle: player.aiming ? player.aimAngle : undefined, worldX: 64, worldY: 70 }));
       context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height);
+      context.translate((canvas.width - 384) / 2, 0);
       const vision = normalizeVisionMode(frame.visionMode);
       const spectral = createVisionCanvasContext(context, vision);
       drawHunterLayered(spectral, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146,
@@ -17936,6 +17991,7 @@ export async function createModularHunterCanvasRenderer(options: {
           weaponHeat: frame.weaponHeat, plasmaHeat: frame.plasmaHeat });
       markVisionProcessed(canvas, vision);
       opticsContext.setTransform(1, 0, 0, 1, 0, 0); opticsContext.clearRect(0, 0, maskOpticsCanvas.width, maskOpticsCanvas.height);
+      opticsContext.translate((maskOpticsCanvas.width - 384) / 2, 0);
       maskOpticsIntensity = 0;
       // Other visions already include the emissive material in the spectral body
       // texture. User variant masks need their own registered optical contours.

@@ -1,7 +1,7 @@
 import manifest from "./data/producedArsenal.json";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
 import type { GearId, HunterAppearance, HunterBodyMorphId, Loadout, SaveGame, WeaponId } from "./types";
-import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix, type HunterRigPose } from "./hunterRig";
+import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix, type HunterRigFrame, type HunterRigPose } from "./hunterRig";
 import { hunterWristbladeRegistrationMatrix } from "./hunterVisuals";
 import { GAUNTLET_FRONT_ARM_V145 } from "./systems/gauntletRigSpritesV139";
 import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./modularWeapons";
@@ -268,6 +268,22 @@ export function producedArsenalRigPlacement(visual: ProducedArsenalAsset, calibr
     e: rigPivot.x - scale * cos * flipX * sourcePivot.x + scale * sin * sourcePivot.y,
     f: rigPivot.y - scale * sin * flipX * sourcePivot.x - scale * cos * sourcePivot.y };
   return { placement, registration, sourceToRig, pivot: rigPivot, scale };
+}
+
+/** Official Exalted views show the same sword in each hand. Seat the second
+ * retained source on the back hand's native grip; its own bone supplies motion
+ * and facing. This adds a visual component of one equipped item, never a hit. */
+export function producedArsenalOffhandRegistrationV280(
+  visual: ProducedArsenalAsset,
+  bindFrame: HunterRigFrame,
+): AffineMatrix | null {
+  if (visual.id !== "exalted-dual-swords-phg" || visual.registration.anchor !== "hand-grip") return null;
+  const grip = transformPoint(bindFrame.bones.handBack, { x: 2, y: 12 });
+  // Open the far blade outward, as in the front reference. Mirroring about
+  // its registered grip keeps the whole hilt in hand instead of burying the
+  // blade inside the torso; world facing is still owned by the hand bone.
+  return { a: -1, b: 0, c: 0, d: 1,
+    e: grip.x + visual.registration.rigPivot.x, f: grip.y - visual.registration.rigPivot.y };
 }
 
 /**

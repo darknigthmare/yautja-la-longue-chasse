@@ -836,7 +836,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
 #include <tonemapping_fragment>`);
     };
     material.customProgramCacheKey=()=>"isles-native-hunter-spectral-cloak-optics-v271";
-    const height=3.2,mesh=new Mesh(new PlaneGeometry(height*384/512,height),material);
+    const height=3.2,mesh=new Mesh(new PlaneGeometry(height*painter.canvas.width/painter.canvas.height,height),material);
     mesh.position.y=(painter.footAnchor.y-.5)*height;mesh.castShadow=false;mesh.name="native-modular-hunter";
     for(const child of slot.object.children)child.visible=false;
     slot.attachmentResources = renderResources.scope(); slot.attachmentResources.tree(mesh);

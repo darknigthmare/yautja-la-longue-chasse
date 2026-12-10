@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/phg_remaining_review",
+  "reviewDate": "2026-12-10",
+  "files": [
+    {
+      "path": "/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/app/game/systems/phgOniChainRenderingV280.ts",
+      "bytes": 3860,
+      "sha256": "7ebcb914c23273d6a0e164f85dd5bead9897b677710c95c579995cd5108993ba"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/phg-oni-chain-render-v280.test.mjs",
+      "bytes": 7800,
+      "sha256": "c90f7775c48678e891da39887459404ee0ac95dd6c8c171146320de8f7630399"
+    },
+    {
+      "path": "/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/scripts/qa-phg-oni-chain-v280.mjs",
+      "bytes": 12964,
+      "sha256": "782473f65b6a834bae06e80f73d1045903468f6a7b1d4f70ec6a308baf0ca131"
+    }
+  ],
+  "reference": {
+    "id": "oni-official-steam-28_969543s",
+    "path": "/workspace/scratch/56ef028fbb44/v280-work/art/refs/oni-official-steam-28_969543s.jpg",
+    "bytes": 128479,
+    "sha256": "35c05950ff358d3e8cc13193e94f67ebb4ae054b8355fc7c83d2cdf800673f0e",
+    "dimensions": [
+      1349,
+      926
+    ],
+    "source_kind": "browser-screenshot-of-official-publisher-trailer",
+    "inspected_pixels": true,
+    "source_page": "https://store.steampowered.com/app/3873870/Predator_Hunting_Grounds_Oni_Predator/",
+    "video_current_time_seconds": 28.969543,
+    "media_dimensions": [
+      1280,
+      720
+    ]
+  },
+  "design": "Alternating broad/narrow metallic links on the existing origin-to-projectile segment. No sag, timer, collision, ammunition, state, range or target rule. Existing generic native impact arc is retained; hidden PHG tip is not reconstructed.",
+  "renderBudget": {
+    "maxLinks": 96,
+    "maxStrokeCalls": 3,
+    "reducedMotionStrokeCalls": 2,
+    "loopBoundIndependentOfDistance": true,
+    "imageAllocation": false,
+    "canvasAllocation": false
+  },
+  "tests": {
+    "command": "node --test --test-concurrency=1 tests/phg-oni-chain-render-v280.test.mjs tests/hunt-weapon-effects-v276.test.mjs",
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 305.798511,
+    "newCases": 6,
+    "existingEffectCases": 7,
+    "log": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/art/oni-chain-render-tests.log",
+      "bytes": 1463,
+      "sha256": "f44cd12b707490b45dc15e5cc483a674f3711751e157595e6d13db34b5f2d4f6"
+    }
+  },
+  "lint": {
+    "command": "npx --no-install eslint app/game/systems/phgOniChainRenderingV280.ts tests/phg-oni-chain-render-v280.test.mjs scripts/qa-phg-oni-chain-v280.mjs",
+    "exitCode": 0
+  },
+  "portableChromiumProof": {
+    "script": "scripts/qa-phg-oni-chain-v280.mjs",
+    "prepared": true,
+    "browserExecutedByThisAgent": true,
+    "preparedManifest": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/art/oni-native-prepared/prepared.json",
+      "bytes": 1306,
+      "sha256": "68786a61be00326f4dfe7b9a31608a705c35cb79e7a6b87a1d0e6e84907c5629"
+    },
+    "runCommand": "QA_PHG_ONI_V280_OUT=/workspace/scratch/56ef028fbb44/v280-work/art/oni-native CHROMIUM_PATH=/tmp/chromium node scripts/qa-phg-oni-chain-v280.mjs",
+    "coverage": [
+      "Real native projectile draw, four visions and both motion preferences",
+      "Actual visible link-width variation and bounded stroke counts",
+      "Generic native impact circle retained",
+      "Native hit/pull/damage compared with and without drawing",
+      "Wall interception unchanged",
+      "Source hashes remain stable during proof"
+    ],
+    "qualification": "Executed after the native hook on frozen sources: eight cases and eight gates pass. Actual screenshot inspected. No human art certification.",
+    "nativeOrigin": "Same wrist/hand branch, wristCannonAimAngle, solvePlayerRigFrame and hunterWeaponProjectileOrigin as the production draw.",
+    "finalReport": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/art/oni-native/report.json",
+      "bytes": 10968,
+      "sha256": "980699947db8c6540ca17365c8d89d95dde02722f078f7d8239dd78fb53b616f",
+      "repositoryPath": "production/phg-mimicry-arsenal-20261210/v280/art/oni-native/report.json"
+    },
+    "finalScreenshot": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/art/oni-native/oni-chain-native.png",
+      "bytes": 59943,
+      "sha256": "c27e1085528a64b849dc14af533ec1791caacc842e1de0a2d295d4e5a15e9603",
+      "repositoryPath": "production/phg-mimicry-arsenal-20261210/v280/art/oni-native/oni-chain-native.png"
+    },
+    "runLog": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/art/oni-native-run.log",
+      "bytes": 941,
+      "sha256": "5b825f2acb511da553cc5b1e72579fdf2152a808bd713f30e2279a091b5b1777",
+      "repositoryPath": "production/phg-mimicry-arsenal-20261210/v280/art/oni-native/run.log"
+    },
+    "browser": "158.0.8127.0",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native call draws all four visions with and without reduced motion",
+        "pass": true
+      },
+      {
+        "name": "bounded metallic link strokes replace only the Oni cable",
+        "pass": true
+      },
+      {
+        "name": "real canvas pixels expose segmented chain widths",
+        "pass": true
+      },
+      {
+        "name": "native impact circle is retained",
+        "pass": true
+      },
+      {
+        "name": "spectral modes transform actual pixels",
+        "pass": true
+      },
+      {
+        "name": "drawing leaves native collision pull and damage unchanged",
+        "pass": true
+      },
+      {
+        "name": "no browser or asset error",
+        "pass": true
+      },
+      {
+        "name": "source remained stable during the proof",
+        "pass": true
+      }
+    ],
+    "sourceHashes": {
+      "app/game/HuntCanvas.tsx": "e6cac53fc5856e505a1560ab1f9f00c7f51c07e70481cb9ed6def5cb5b59264c",
+      "app/game/systems/phgOniChainRenderingV280.ts": "7ebcb914c23273d6a0e164f85dd5bead9897b677710c95c579995cd5108993ba",
+      "app/game/systems/huntWeaponEffectsV276.ts": "6ac085fad24a7c18a4332ee5bb98e2187f222e46715b2e57aa7b8462813311d2",
+      "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+      "app/game/visionCanvas.ts": "0d31026a06b5ae01a52a7a1652e21e5ca80b28271c6b16311b54bd090027ec97",
+      "app/game/visionMaterials.ts": "443a1406e21df541e5af6111f68e7900afde84e5a92d6efcd3c154ca3dde1bc6",
+      "app/game/visionPaintV271.ts": "7adfcd3dac7a16696a1cae2b12577b6dd8786f726032df586b6f7007320ccfbf",
+      "app/game/data/producedArsenal.json": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+      "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838",
+      "scripts/qa-phg-oni-chain-v280.mjs": "782473f65b6a834bae06e80f73d1045903468f6a7b1d4f70ec6a308baf0ca131"
+    },
+    "physics": [
+      {
+        "blocked": false,
+        "paintDidNotChangePhysics": true,
+        "health": 488.48,
+        "pullVelocity": -760,
+        "restrainedUntil": 0.7,
+        "projectiles": 0,
+        "expectedContact": true
+      },
+      {
+        "blocked": true,
+        "paintDidNotChangePhysics": true,
+        "health": 500,
+        "pullVelocity": 0,
+        "restrainedUntil": 0,
+        "projectiles": 0,
+        "expectedContact": true
+      }
+    ],
+    "visualInspection": {
+      "inspected": true,
+      "linksPerCase": 31,
+      "observedSpanWorldUnits": 185.5999999999999,
+      "observations": [
+        "Alternating metallic links visible at native size, with a larger pixel detail view.",
+        "Thermal, electro and predtech transform the actual chain pixels; electro remains dim passive metal.",
+        "Reduced motion keeps endpoints and links, removing only the fine static edge highlight.",
+        "The native circular impact cue remains visible; it is not represented as a canonical PHG tip."
+      ]
+    }
+  },
+  "HuntCanvasEditedByThisAgent": false,
+  "humanArtReviewGranted": false,
+  "isolatedTypecheck": {
+    "qualifying": false,
+    "exitCode": 2,
+    "reason": "Running a single entry outside project inclusion omits the ambient/generated Homeworld art declarations. The project TypeScript gate remains parent-owned; no pass is claimed from these isolated attempts.",
+    "diagnosticOnNewRenderer": false,
+    "logs": [
+      {
+        "path": "/workspace/scratch/56ef028fbb44/v280-work/art/oni-chain-typecheck.log",
+        "bytes": 39961,
+        "sha256": "83439bb1216a7f2157e5b441fdb7b205b4344ba002e42c99b4e46018111a004d"
+      },
+      {
+        "path": "/workspace/scratch/56ef028fbb44/v280-work/art/oni-chain-typecheck-project-options.log",
+        "bytes": 25721,
+        "sha256": "023530fec37bd60160a874cb2f357257446528ab2fd04b24062503031acd56fc"
+      }
+    ]
+  }
+}

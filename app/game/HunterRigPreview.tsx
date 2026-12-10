@@ -13,7 +13,7 @@ import FeralBackpackLayerV253 from "./FeralBackpackLayerV253";
 import { feralBackpackSelectedV253, feralBackpackV253 } from "./hunterFeralBackpackV253";
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
-import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalOffhandRegistrationV280, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
   producedArsenalWristCannonRegistration, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
@@ -503,6 +503,7 @@ export function HunterRigPreview({
   const carriedState = pose === "climb" || pose === "extract"
     ? carriedWeaponId === "whip" ? "coiled" : "folded" : "default";
   const producedHand = carriedWeaponId ? producedArsenalVisualFor(appearance, carriedWeaponId, carriedState) : null;
+  const offhandRegistration = producedHand ? producedArsenalOffhandRegistrationV280(producedHand, BIND_FRAME) : null;
   const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
   const showsWristblades = weaponIds.includes("wristblades");
   const producedBlades = showsWristblades ? producedArsenalVisualsFor(appearance, "wristblades") : [];
@@ -1160,6 +1161,8 @@ export function HunterRigPreview({
         </span>;
       })}
 
+      {hunterMountedBoneVisible("handBack", layerVisibility) && producedHand && offhandRegistration &&
+        producedLayer(producedHand, multiplyAffine(boneMatrix("handBack"), offhandRegistration), 24, `produced-weapon-${carriedWeaponId}-back`)}
       {hunterMountedBoneVisible("handFront", layerVisibility) && producedHand && !(carriedWeaponId === "sword" && scabbard?.suppressHandWeapon) && producedLayer(producedHand,
         producedHand.registration.anchor==='shoulder-cannon'?multiplyAffine(boneMatrix('casterCannon'),
           producedArsenalCasterRegistration(producedHand,boneMatrix('casterCannon'),boneMatrix(producedArsenalCasterShoulderBone(producedHand)))):

@@ -1,0 +1,134 @@
+{
+  "schema": "isles-audio-face-v280-review-1",
+  "capturedAt": "2026-12-10T10:55:20.612304+00:00",
+  "sourceBase": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "status": "IMPLEMENTED_FROZEN_FOR_ROOT_INTEGRATION",
+  "files": {
+    "app/game/sound.ts": "6b9383109dec0eee651e03f9c85ca405c58d32125e43b16331c945864e999fd1",
+    "app/game/isles/islesAudioEngineV1.ts": "da6a2be745fc1b93c624a4af578a70ef095dc773ad8851be740c256d61adf3d9",
+    "app/game/isles/islesRemoteHunterV269.ts": "486813690c1dcebea0e7e6c72350a17af0dd5dd1086e15f68882450de5771bff",
+    "tests/isles-audio-continuity-v280.test.mjs": "7b891e6e05ba8ec3975ffb56aecdcc3c8e97bd92d25d75e0a78be67e43ce50f0",
+    "tests/isles-face-continuity-v280.test.mjs": "eb50e015f3cfea786b995b1160aa83a05644eaafc97b714088eefa220e854e5d"
+  },
+  "findings": [
+    {
+      "id": "isles-audio-live-loop-ownership",
+      "symptom": "Cached scene keys suppressed beds, vehicle loops and pad after native pause, and after an initial refused autoplay unlock.",
+      "fix": "Require the actual owned scene channel to be playing before using same-key suppression; paused updates/cues are ignored and stride accumulation resets. Existing GameSceneAudio generation protects pending unlock."
+    },
+    {
+      "id": "isles-vehicle-stereo",
+      "symptom": "Rotor pan existed only in diagnostics; neither vehicle group routed through an actual stereo panner.",
+      "fix": "Update one shared spatial output per engine/rotor from the current listener yaw and nearest source. No source recreation for a position or yaw change at the same gain step."
+    },
+    {
+      "id": "isles-music-volume",
+      "symptom": "Synth pad/pulse used the effects bus and a capped gain ratio; effects=0 silenced music despite musicVolume>0. Volume changes also rebuilt pad sources.",
+      "fix": "Optional GameAudio.createSceneAudio({bus:music}); effects remains the default. Pad and beat own music-bus channels, with original authored recipe gains."
+    },
+    {
+      "id": "isles-legacy-face-lifecycle",
+      "symptom": "A legacy V269 facial event seen or interrupted during pause/death/staleness/missing presentation kept its simulation anchor and could animate on return.",
+      "fix": "Keep its sequence watermark while clearing the playable anchor. Only a new event/session can create a fresh anchor. Current V270 receipt projection and original curves remain independent."
+    }
+  ],
+  "validation": {
+    "newAudioTests": {
+      "baseline": {
+        "passed": 1,
+        "failed": 6
+      },
+      "after": {
+        "passed": 7,
+        "failed": 0
+      }
+    },
+    "newFaceTests": {
+      "baseline": {
+        "passed": 1,
+        "failed": 5
+      },
+      "after": {
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "focusedSuites": {
+      "files": 11,
+      "passed": 100,
+      "failed": 0,
+      "raw": "audio-focused-after.log"
+    },
+    "eslint": {
+      "files": [
+        "app/game/sound.ts",
+        "app/game/isles/islesAudioEngineV1.ts",
+        "app/game/isles/islesRemoteHunterV269.ts"
+      ],
+      "exitCode": 0,
+      "raw": "audio-lint.log"
+    },
+    "nativeWebAudio": {
+      "browser": "158.0.8127.0",
+      "baselineRef": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+      "baselinePassed": 6,
+      "baselineFailed": 7,
+      "afterPassed": 13,
+      "afterFailed": 0,
+      "script": "verify-isles-audio-v280.mjs",
+      "before": "isles-browser-before.json",
+      "after": "isles-browser-after.json",
+      "method": "Production IslesAudioV1/GameAudio/GameSceneAudio with a trusted DOM click, real transport and native AnalyserNode stereo PCM RMS",
+      "score": {
+        "musicWithEffectsZero": 0.0024031620819068775,
+        "effectsWithMusicZero": 0,
+        "identityAfterMix": true,
+        "beforePause": 0.004673371204926993,
+        "afterResume": 0.0022505548442119648
+      },
+      "spatial": [
+        {
+          "kind": "engine",
+          "before": [
+            2.3806620948825357e-18,
+            0.03887916083158209
+          ],
+          "after": [
+            0.06315165076985145,
+            0
+          ],
+          "held": true,
+          "removed": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "rotor",
+          "before": [
+            6.080820237167155e-18,
+            0.0993073264684488
+          ],
+          "after": [
+            0.11398448196005341,
+            0
+          ],
+          "held": true,
+          "removed": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "strictTypes": "Root integration pass requested, not claimed locally."
+  },
+  "qualifications": [
+    "No mounted Isles UI browser case in this child review. Native production audio classes exercised in Chromium.",
+    "Behavior and native signal measurements do not certify artistic/lore or 1:1 film fidelity.",
+    "No authored waveforms, timing curves, vocal priorities, remote codecs or asset manifests changed.",
+    "No HuntCanvas, shared docs, workflows, admission inventory, commits or external publication changed by this agent.",
+    "Pinned upstream game-feel/custom-engine URLs were inaccessible via search service; local guide and installed Next client-boundary documentation were consulted."
+  ],
+  "evidenceNote": "Initial-fixture / initial-harness files are preserved as harness-development attempts, excluded from passing/failing production totals."
+}

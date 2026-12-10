@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "status": "FINAL_THREE_REVISION_PRODUCER_GATES_PASSED",
+  "capturedAt": "2026-12-10T11:22:08.838334+00:00",
+  "root": ".",
+  "baseHead": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "qualification": "Uncommitted V280 working sources qualified by direct SHA256; this is not CI for a later commit or official inventory admission.",
+  "checks": {
+    "tests": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0
+    },
+    "full": {
+      "entries": 235,
+      "assets": 258,
+      "boundVisuals": 246,
+      "auxiliaryAssets": 12,
+      "checked": true,
+      "verifiedHuntSupportRecords": 3,
+      "verifiedPngFiles": 258,
+      "nativeBytes": 165815690,
+      "generationReviewFiles": 8,
+      "retainedGenerationImagesVerified": 15,
+      "output": "app/game/data/producedArsenal.json"
+    },
+    "previews": {
+      "checked": true,
+      "previews": 258,
+      "maxSidePx": 512,
+      "decodedMiB": 89.32,
+      "nativePNGsModified": 0
+    }
+  },
+  "gateReceipts": {
+    "tests": {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/phg-produced-arsenal-v275.test.mjs",
+        "tests/phg-visual-revisions-v280.test.mjs",
+        "tests/produced-arsenal-ci-inputs.test.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T11:20:19.767650+00:00",
+      "timeoutSeconds": 300,
+      "log": "production/phg-mimicry-arsenal-20261210/v280/art/producer-checks/producer-muzzle260-final-tests.log",
+      "exitCode": 0,
+      "endedAt": "2026-12-10T11:20:36.857495+00:00",
+      "durationSeconds": 17.09,
+      "logSha256": "a30725c0a37ad50f70685052e8f8156f350a79d5ad786ebf1ff0da4110c7cf98",
+      "pathConvention": "Paths are relative to the repository root; raw process output is retained byte for byte."
+    },
+    "full-check": {
+      "command": [
+        "python3",
+        "scripts/build-produced-arsenal-manifest.py",
+        "--check"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T11:20:19.772153+00:00",
+      "timeoutSeconds": 300,
+      "log": "production/phg-mimicry-arsenal-20261210/v280/art/producer-checks/producer-muzzle260-final-full-check.log",
+      "exitCode": 0,
+      "endedAt": "2026-12-10T11:21:15.125391+00:00",
+      "durationSeconds": 55.353,
+      "logSha256": "0e9041b657f467d03eb4d81a0da217f1c0cbb0797f5af6f403d9fc76ff0a7b08",
+      "pathConvention": "Paths are relative to the repository root; raw process output is retained byte for byte."
+    },
+    "previews-check": {
+      "command": [
+        "node",
+        "scripts/build-produced-arsenal-previews.mjs",
+        "--check"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-10T11:20:19.748603+00:00",
+      "timeoutSeconds": 300,
+      "log": "production/phg-mimicry-arsenal-20261210/v280/art/producer-checks/producer-muzzle260-final-previews-check.log",
+      "exitCode": 0,
+      "endedAt": "2026-12-10T11:20:31.625985+00:00",
+      "durationSeconds": 11.877,
+      "logSha256": "ff3f9c2ffda9f0b6da4e1afd1bf25f685a9d4f04380bf2b6308b6ed43ff9b000",
+      "pathConvention": "Paths are relative to the repository root; raw process output is retained byte for byte."
+    }
+  },
+  "sourceStability": {
+    "unchanged": true,
+    "capturedFileCount": 21,
+    "changedPaths": [],
+    "beforeCapturedAt": "2026-12-10T11:20:15.566499+00:00",
+    "afterCapturedAt": "2026-12-10T11:21:18.791493+00:00",
+    "comparison": "All byte counts and direct SHA256 values in files were compared before and after the three gates; the file records below are the common result. No source copy or temporary snapshot is included in this check set."
+  },
+  "files": {
+    ".github/workflows/produced-arsenal-assets.yml": {
+      "sha256": "84c3dd6301a8ea1990905a73e5c6d5f7e7a093e19e45d67d6aa694647f723176",
+      "bytes": 14500
+    },
+    "app/game/data/producedArsenal.json": {
+      "sha256": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+      "bytes": 554292
+    },
+    "app/game/hunterRig.ts": {
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+      "bytes": 21007
+    },
+    "app/game/producedArsenal.ts": {
+      "sha256": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+      "bytes": 27826
+    },
+    "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json": {
+      "sha256": "21ea77b2efb459d458b29c6a7270cb62397e3b92f6175dd1db6aaa3d39490950",
+      "bytes": 11193
+    },
+    "production/phg-mimicry-arsenal-20261210/v280/art/generation-review.json": {
+      "sha256": "773ab1c97154c2177003c7f381040d5af09896f08a816c1f47a9d18c16b744dc",
+      "bytes": 16354
+    },
+    "public/assets/produced-arsenal/elder-sword-phg-v280.png": {
+      "sha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138",
+      "bytes": 626248
+    },
+    "public/assets/produced-arsenal/elder-sword-phg.png": {
+      "sha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+      "bytes": 746180
+    },
+    "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": {
+      "sha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+      "bytes": 913133
+    },
+    "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png": {
+      "sha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "bytes": 1059562
+    },
+    "public/assets/produced-arsenal/previews/elder-sword-phg-v280.webp": {
+      "sha256": "17417c40438fa8f60f528b10c520c9ff0502eae2dcc311a43f3b58f08e48a03b",
+      "bytes": 11020
+    },
+    "public/assets/produced-arsenal/previews/feral-crossbolt-gun-phg-v280.webp": {
+      "sha256": "e68b2450193361363d43b48a26fb95683237f7ca6ecc9f9f57aa428b256e8e54",
+      "bytes": 16314
+    },
+    "public/assets/produced-arsenal/previews/manifest.json": {
+      "sha256": "c5eb3ebbcb8ef765c504a25fe79b1abcc43851215c3c3825ac3a4f07fd3b0cb7",
+      "bytes": 114594
+    },
+    "public/assets/produced-arsenal/previews/war-club-phg-v280.webp": {
+      "sha256": "8de298b6fc245d9a858e1d03ef9b3f37299064a9b9f0d6dc2577ecfb687086e8",
+      "bytes": 30866
+    },
+    "public/assets/produced-arsenal/war-club-phg-v280.png": {
+      "sha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+      "bytes": 1105098
+    },
+    "public/assets/produced-arsenal/war-club-phg.png": {
+      "sha256": "635aec24fe2ca5727d5db2c1d3fedf1e5acd1af493cda8a6c5a81111d3bf92ac",
+      "bytes": 1194521
+    },
+    "scripts/build-produced-arsenal-manifest.py": {
+      "sha256": "0c1dfd7c5901a40b18232c32d50ddcf432d8f57c07475b49d5a1ed0d484ded68",
+      "bytes": 80963
+    },
+    "scripts/build-produced-arsenal-previews.mjs": {
+      "sha256": "ed283b6d2f663754acd4906bd8eba69c94dfdee3b7b4c1eb5672087bc28a94ee",
+      "bytes": 2364
+    },
+    "tests/phg-produced-arsenal-v275.test.mjs": {
+      "sha256": "6d08b22e315074b30855ed0cb27112c606d1aaf5b314d0731560cae78a675452",
+      "bytes": 13130
+    },
+    "tests/phg-visual-revisions-v280.test.mjs": {
+      "sha256": "1114897e6b13cf0dd03b4a5361fb630f1ad093a804a2f4a595c046e9833d5a88",
+      "bytes": 16532
+    },
+    "tests/produced-arsenal-ci-inputs.test.mjs": {
+      "sha256": "87e7ee44648791b6a9426088d7e1d683734072be5dbde29d72deb6db07590e5c",
+      "bytes": 14037
+    }
+  },
+  "revisions": [
+    {
+      "modelId": "elder-sword-phg",
+      "assetId": "elder-sword-phg-v280",
+      "previousAssetId": "elder-sword-phg",
+      "pivot": {
+        "x": 335,
+        "y": 340
+      },
+      "muzzle": null,
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 150,
+        "rotationDegrees": -70,
+        "status": "working-placement"
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "modelId": "war-club-phg",
+      "assetId": "war-club-phg-v280",
+      "previousAssetId": "war-club-phg",
+      "pivot": {
+        "x": 535,
+        "y": 650
+      },
+      "muzzle": null,
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": -70,
+        "status": "working-placement"
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "assetId": "feral-crossbolt-gun-phg-v280",
+      "previousAssetId": "feral-crossbolt-gun-phg",
+      "pivot": {
+        "x": 300,
+        "y": 400
+      },
+      "muzzle": {
+        "x": 2115,
+        "y": 260
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "producerIntegrity": {
+    "oldNativeAssetsPreserved": 255,
+    "newNativeAssets": 3,
+    "inventoryModelIdsPreserved": 235,
+    "finalMuzzle": {
+      "x": 2115,
+      "y": 260
+    },
+    "historicalHandoffVerifierByteIdentical": true,
+    "historicalHandoffPipelineTestUnchanged": true,
+    "unnecessaryHistoricalLinkExtensionAbsent": true,
+    "generatedArtCertificationGranted": false,
+    "reviewType": "Technical production validation; artistic/native gameplay visual review belongs to the separate root browser evidence."
+  },
+  "meaningfulValidation": [
+    "Exact native PNG bytes, alpha bounds, real grip alpha and truthful receipt comparison.",
+    "Finite grip registration, binding-compatible anchor and finite/in-bounds ranged muzzle with receipt equality.",
+    "No silent artistic approval inheritance from the historical visual.",
+    "Same saved equipment IDs, locked inventory behavior and runtime complete-visual selection.",
+    "Real rig transforms for front/back and both facings, including ranged muzzle projection.",
+    "Idempotent source composition without input mutation, divergent base/missing source/symlink/altered byte rejection.",
+    "Historical V275 five-native-sprite evidence retained while only declared revised defaults change.",
+    "All catalogue source/build inputs covered by CI trigger and sparse patterns."
+  ],
+  "supersededEvidence": {
+    "reason": "Previous three-revision tests/full check used Crossbolt muzzle y=386; final gates above use y=260. Their logs remain preserved and are not the final qualification.",
+    "publication": "Earlier y=386 logs and temporary fixtures remain outside this definitive check set."
+  },
+  "priorHardeningBaseline": {
+    "scope": "Earlier two-revision fixture/source snapshot, before hardening; not a new whole-app baseline.",
+    "tests": 8,
+    "passed": 5,
+    "failed": 3,
+    "publication": "Earlier development evidence is not part of this definitive three-gate check set."
+  },
+  "evidencePackaging": {
+    "pathConvention": "Repository-relative metadata and reproduction commands; raw log bytes unchanged.",
+    "originalExternalReportSha256": "f2c6d98921812e4cfd58c60ad611dea252db275b9fcae1635c7854add4dee509",
+    "originalExternalReceiptSha256": {
+      "tests": "25ef22702d20c9adfa46fd1dd557a94bbbea244d4eb523881a88f96122e34372",
+      "full-check": "26e7888bd7d85b4b4c84e9b71e3cdb00e348c7ef8471b5b73503eb3dfe853023",
+      "previews-check": "aa9e1ab329e7b3c4c4712ce468c4d83f9251618f14545e79953242321a55ddc7"
+    },
+    "excluded": "Source copies, before/after snapshot files, temporary fixtures and preliminary logs."
+  }
+}
