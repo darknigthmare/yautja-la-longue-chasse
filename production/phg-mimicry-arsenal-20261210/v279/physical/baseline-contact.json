@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/phg-device-contact-native-v279.test.mjs"
+  ],
+  "cwd": "/workspace/scratch/56ef028fbb44/yautja-vocalisations",
+  "exitCode": 1,
+  "seconds": 2.783,
+  "sourceCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "sourceSha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+  "testSha256": "877ec82a5f294617f23300d90d4444dc70d22d2d417577fc5872de08a7cc9e41",
+  "logSha256": "2a6b7d78c050244b7906b7dd1c63b1dd6c32cdabc4bddd2e1862da3e1509772f"
+}

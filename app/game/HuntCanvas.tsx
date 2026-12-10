@@ -905,6 +905,8 @@ interface ProjectileState extends Vec2 {
   source: "melee" | "weapon" | "enemy" | "boss";
   weaponId: WeaponId | null;
   coverGraceSeconds: number;
+  /** Actual muzzle at creation; absent legacy shots receive no device exemption. */
+  launchGraceOriginV279?: Vec2;
   weaponSlotIndex?: 0 | 1;
   maximumAmmo?: number;
   recovery?: HunterProjectileRecovery;
@@ -3156,6 +3158,7 @@ function cloneEnemyState(enemy: EnemyState): EnemyState {
 function cloneProjectileState(projectile: ProjectileState): ProjectileState {
   return {
     ...projectile,
+    ...(projectile.launchGraceOriginV279 ? { launchGraceOriginV279: { ...projectile.launchGraceOriginV279 } } : {}),
     ...(projectile.netCaptureV275 ? { netCaptureV275: { ...projectile.netCaptureV275 } } : {}),
     hitEnemyIds: projectile.hitEnemyIds
       ? [...projectile.hitEnemyIds]
@@ -3495,6 +3498,11 @@ function isValidSerializedHuntProjectile(value: JsonObject): boolean {
     (value.radius as number) > 0 && (value.radius as number) <= 512 &&
     (value.damage as number) >= 0 && (value.life as number) >= 0 &&
     (value.coverGraceSeconds as number) >= 0 && typeof value.hostile === "boolean" &&
+    (value.launchGraceOriginV279 === undefined || isJsonObject(value.launchGraceOriginV279) &&
+      Object.keys(value.launchGraceOriginV279).sort().join() === "x,y" &&
+      hasFiniteFields(value.launchGraceOriginV279, ["x", "y"]) &&
+      Math.abs(value.launchGraceOriginV279.x as number) <= 10_000_000 &&
+      Math.abs(value.launchGraceOriginV279.y as number) <= 10_000_000) &&
     (value.hitEnemyIds === undefined || isStringArray(value.hitEnemyIds)) &&
     (value.payloadV276 === undefined || value.payloadV276 === "plasma" && value.hostile === true &&
       value.weaponId === null && value.source === "boss" && value.netCaptureV275 === undefined) &&
@@ -10364,26 +10372,43 @@ function activateGearSlot(
   );
 }
 
-/** Projectile caller truncates its segment at the first wall/actor. */
-function hitHuntDeviceV275(state: GameState, from: {x:number;y:number}, to: {x:number;y:number}, projectileRadius = 3): {x:number;y:number} | null {
-  // Deployment has already spent the charge. Flying and arming devices are
-  // physical targets too; only terminal devices are excluded from contact.
-  const devices = [
+/** Deployment has already spent the charge. Flying and arming devices remain
+ * physical targets, sharing one contact body with blades and projectiles. */
+function huntContactDevicesV279(state: GameState) {
+  return [
     ...state.traps.filter(isMimicryTrapV275).filter(mimicryTrapActiveV275),
     ...state.motionSensorsV275.filter(motionDetectorActiveV275),
   ];
-  const hit = devices.map(device=>({device,time:sweptProjectileImpactTime(from,to,projectileRadius,
-    {x:device.x-12,y:device.y-10,width:24,height:16})})).filter(item=>item.time !== null)
-    .sort((a,b)=>a.time!-b.time!)[0];
-  if (!hit) return null;
-  state.traps = state.traps.flatMap(trap=>trap.id === hit.device.id && isMimicryTrapV275(trap)
+}
+
+function huntDeviceContactBodyV279(device: Vec2) {
+  return { x: device.x - 12, y: device.y - 10, width: 24, height: 16 };
+}
+
+/** A physical strike neutralizes the emitter without granting a pickup refund. */
+function neutralizeHuntDeviceV279(state: GameState, deviceId: string): void {
+  state.traps = state.traps.flatMap(trap=>trap.id === deviceId && isMimicryTrapV275(trap)
     ? [] : [trap]);
-  state.motionSensorsV275 = state.motionSensorsV275.filter(device=>device.id !== hit.device.id);
-  state.mimicryAudioEventsV275 = state.mimicryAudioEventsV275.filter(event=>event.deviceId !== hit.device.id);
-  state.arsenal = removeGearEffect(state.arsenal,hit.device.id);
-  const impact={x:from.x+(to.x-from.x)*hit.time!,y:from.y+(to.y-from.y)*hit.time!};
+  state.motionSensorsV275 = state.motionSensorsV275.filter(device=>device.id !== deviceId);
+  state.mimicryAudioEventsV275 = state.mimicryAudioEventsV275.filter(event=>event.deviceId !== deviceId);
+  state.arsenal = removeGearEffect(state.arsenal,deviceId);
   state.mimicryCaptionV275={label:"Dispositif neutralisé",until:state.elapsed+1.6};
-  return impact;
+}
+
+/** Projectile caller truncates its segment at the first wall/actor. */
+function hitHuntDeviceV275(state: GameState, from: Vec2, to: Vec2, projectileRadius = 3,
+  launchGraceOrigin?: Vec2): Vec2 | null {
+  const hit = huntContactDevicesV279(state)
+    .map(device => ({ device, body: huntDeviceContactBodyV279(device) }))
+    // Like a containing cover, only the overlapping launch device may be left
+    // during grace. Every other device keeps its first-contact collision.
+    .filter(({ body }) => !launchGraceOrigin ||
+      sweptProjectileImpactTime(launchGraceOrigin, launchGraceOrigin, projectileRadius, body) === null)
+    .map(({ device, body }) => ({ device, time: sweptProjectileImpactTime(from, to, projectileRadius, body) }))
+    .filter(item => item.time !== null).sort((a, b) => a.time! - b.time!)[0];
+  if (!hit) return null;
+  neutralizeHuntDeviceV279(state, hit.device.id);
+  return { x: from.x + (to.x - from.x) * hit.time!, y: from.y + (to.y - from.y) * hit.time! };
 }
 
 function updateHuntTraps(state: GameState, delta: number): void {
@@ -11745,34 +11770,45 @@ function updatePlayerMeleeCombat(
   const playerCenterX = player.x + player.width / 2;
   const activeContactCovers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
   const targets = [
-    ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
-    ...(state.boss.active && state.boss.alive ? [state.boss] : []),
+    ...[...state.enemies.filter(enemy => enemy.alive && enemy.active),
+      ...(state.boss.active && state.boss.alive ? [state.boss] : [])]
+      .map(enemy => ({ id: enemy.id, body: enemy, enemy })),
+    ...(attack.damage > 0 && !attack.isThrow && !attack.isExecution && player.melee.lockedTargetId === null ? huntContactDevicesV279(state)
+      .map(device => ({ id: device.id, body: huntDeviceContactBodyV279(device), enemy: null })) : []),
   ]
     .filter(
-      (enemy) =>
-        canHuntMeleeHitTarget(player.melee, enemy.id) &&
-        huntMeleeHitboxOverlaps(hitbox, enemy) &&
+      ({ id, body }) =>
+        canHuntMeleeHitTarget(player.melee, id) &&
+        huntMeleeHitboxOverlaps(hitbox, body) &&
         !huntStructuralBarrierV94(
           { x: playerCenterX, y: player.y + player.height / 2 },
-          { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
+          { x: body.x + body.width / 2, y: body.y + body.height / 2 },
           state.world.platforms,
         ) &&
         calculateLineOfSightOcclusion(
           { x: playerCenterX, y: player.y + player.height / 2 },
-          { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
+          { x: body.x + body.width / 2, y: body.y + body.height / 2 },
           activeContactCovers,
         ) < 0.5,
     )
     .sort((left, right) => {
-      const leftDistance = Math.abs(left.x + left.width / 2 - playerCenterX);
-      const rightDistance = Math.abs(right.x + right.width / 2 - playerCenterX);
+      const leftDistance = Math.abs(left.body.x + left.body.width / 2 - playerCenterX);
+      const rightDistance = Math.abs(right.body.x + right.body.width / 2 - playerCenterX);
       if (leftDistance !== rightDistance) return leftDistance - rightDistance;
       return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
     });
 
   let connected = false;
-  for (const enemy of targets) {
-    if (!canHuntMeleeHitTarget(player.melee, enemy.id)) break;
+  for (const target of targets) {
+    if (!canHuntMeleeHitTarget(player.melee, target.id)) break;
+    const enemy = target.enemy;
+    if (!enemy) {
+      neutralizeHuntDeviceV279(state, target.id);
+      player.melee = registerHuntMeleeTargetHit(player.melee, target.id);
+      // A gadget consumes the shared strike budget but cannot grant an aerial
+      // rebound, an execution or a living target's impact-control effects.
+      continue;
+    }
     connected = true;
     const resolvedDamage = attack.isExecution
       ? Math.max(attack.damage, enemy.health)
@@ -12122,6 +12158,7 @@ function playerWeapon(
     ...(modelId ? { weaponModelId: modelId } : {}),
     ...(burstIndex > 0 ? { launchDelaySeconds: burstIndex * profile.burstIntervalSeconds } : {}),
     coverGraceSeconds: 0.14,
+    launchGraceOriginV279: { ...projectileOrigin },
     weaponSlotIndex: slotIndex,
     maximumAmmo: weaponModelAmmunitionCapacity(weapon.id, modelId, weapon.ammo) ?? undefined,
     recovery: attack.recovery,
@@ -16090,7 +16127,7 @@ function updateProjectiles(
     const firstCoverTime = coverImpact?.time ?? Infinity;
     let deviceSweepStartTimeV275 = 0;
     const strikeDeviceBeforeV275 = (time: number): boolean => {
-      if ((!projectile.hostile && projectile.coverGraceSeconds > 0) || projectile.damage <= 0) return false;
+      if (projectile.damage <= 0) return false;
       const stopTime = Math.min(1, firstCoverTime, time);
       if (stopTime < deviceSweepStartTimeV275) return false;
       const start = { x: movementStart.x + (movementEnd.x - movementStart.x) * deviceSweepStartTimeV275,
@@ -16098,7 +16135,9 @@ function updateProjectiles(
       const end = { x: movementStart.x + (movementEnd.x - movementStart.x) * stopTime,
         y: movementStart.y + (movementEnd.y - movementStart.y) * stopTime };
       deviceSweepStartTimeV275 = stopTime;
-      const hit = hitHuntDeviceV275(state, start, end, projectile.radius);
+      const hit = hitHuntDeviceV275(state, start, end, projectile.radius,
+        !projectile.hostile && !projectile.returning && projectile.coverGraceSeconds > 0
+          ? projectile.launchGraceOriginV279 : undefined);
       if (!hit) return false;
       projectile.x = hit.x; projectile.y = hit.y;
       if (projectile.recovery === "pickup") {

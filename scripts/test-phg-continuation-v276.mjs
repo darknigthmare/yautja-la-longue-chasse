@@ -21,6 +21,8 @@ const tests = [
   "tests/phg-disc-recovery-native-v277.test.mjs",
   "tests/phg-device-flight-native-v278.test.mjs",
   "tests/mimicry-occlusion-v278.test.mjs",
+  "tests/phg-device-contact-native-v279.test.mjs",
+  "tests/mimicry-lifecycle-v279.test.mjs",
   "tests/scene-audio.test.mjs",
   "tests/yautja-spatial-vocal-v270.test.mjs",
   "tests/yautja-vocal-restoration.test.mjs",

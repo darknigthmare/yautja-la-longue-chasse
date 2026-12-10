@@ -1,0 +1,80 @@
+{
+  "author": "Musaab Shukri",
+  "primarySourcePage": "https://musaabalazawi.artstation.com/projects/e0OBaG",
+  "primarySourceAttribution": "Artist states Another asset I did for Sony game Predator hunting grounds. The actual sword pixels were inspected in three full-resolution JPGs.",
+  "accessMethod": "Visible portfolio page and original image links in the browser; media downloaded byte-for-byte, not reconstructed from screenshots.",
+  "references": [
+    {
+      "file": "elder-musaab-primary-1.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+      "role": "Profile A, complete sword, point to upper left, grip to lower right",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 171453,
+      "sha256": "53a5ba1fc97a6f2c753f06acff090d51db8e1f6533c69764e6a2b4c3de7d7abb"
+    },
+    {
+      "file": "elder-musaab-primary-2.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185",
+      "role": "Composite of two complete presentation orientations; not a separate close-up",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 232449,
+      "sha256": "da2c58cb26c7f99f583e3202d2fa4793125e574f74e632bbadb353d3b7eba465"
+    },
+    {
+      "file": "elder-musaab-primary-3.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/807/large/musaab-shukri-3.jpg?1589213217",
+      "role": "Profile B, complete sword, grip upper left, point lower right",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 166386,
+      "sha256": "b0a03bc2bc194aba9c665aa4acae3ac0d83c3850d07eef2e7a64bc4166c480ac"
+    }
+  ],
+  "current": {
+    "file": "elder-sword-phg-v275-current.png",
+    "sourceCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+    "repositoryPath": "public/assets/produced-arsenal/elder-sword-phg.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 746180,
+    "sha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+    "boundsAlphaAtLeast128": {
+      "x": 89,
+      "y": 254,
+      "width": 1993,
+      "height": 232
+    },
+    "pivot": {
+      "x": 335,
+      "y": 340
+    },
+    "longSideRigPx": 150
+  },
+  "verifiedDifferences": [
+    "Current sprite has a long carved-glyph band; neither complete reference presentation shows it. Remove that invented band.",
+    "Current grip is very dark with thick irregular wrapping and a metallic grooved butt. References show light beige wrapping with visible weave and a pale smooth rounded butt; retain the actual grip identity rather than generic leather/metal ornament.",
+    "Current tip notch is a broad smooth U. Primary references show a narrower scooped notch and a small pointed split/barb near the terminal raised edge; reproduce that observed contour.",
+    "The lower secondary notch near the grip is present in the primary source and must be retained, rather than deleting it together with the glyphs.",
+    "Primary blade faces are plain silvery surfaces with irregular wear, not the current deeply mottled engraved metal. Lighting differs, so do not equate exact RGB with an official material specification."
+  ],
+  "measurementLimits": [
+    "Primary renders are diagonal presentation views; they are not labelled orthographic engineering projections or physical dimensions.",
+    "Handle occupies approximately a quarter of the visible longitudinal silhouette both in the current sprite and the references; no large grip/total-length change is supported by this observation.",
+    "No physically measured blade length, opposite hidden surface, or exact canonical color is claimed."
+  ],
+  "recommendedLot": {
+    "scope": "One new versioned sibling Elder Sword asset and additive reference/generation receipt; preserve V275 bytes and historical metadata.",
+    "editingInputs": [
+      "elder-sword-phg-v275-current.png",
+      "elder-musaab-primary-1.jpg",
+      "elder-musaab-primary-2.jpg",
+      "elder-musaab-primary-3.jpg"
+    ],
+    "verification": "Inspect the generated pixels against both complete profiles; remeasure alpha bounds and working grip pivot; test native attachment in both directions. Keep generated-unvalidated / not-certified-1-to-1 until reviewed; source availability alone is not art certification."
+  },
+  "noImageEditingPerformed": true,
+  "noRepositoryMutation": true
+}
+

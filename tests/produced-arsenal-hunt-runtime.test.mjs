@@ -90,6 +90,7 @@ function nativeRuntime(options = {}) {
     queueSound: (_state, sound) => sounds.push(sound), emitNoise() {},
     recordPlasmaRestraintViolation() {},
     hitHuntDeviceV275: () => null, // This weapon renderer fixture has no deployed trap; real device collisions have V275 native coverage.
+    huntContactDevicesV279: () => [], // Empty-device renderer fixture; V279 runs the paid native device/blade contacts.
     damageEnemy: (_state, _mission, enemy, damage, kind) => {
       hits.push({ id: enemy.id, damage, kind });
       enemy.health -= damage;
@@ -910,7 +911,9 @@ test("the delivered Feral gauntlet marks only its two nearest visible in-cone ta
   assert.equal(f.state.player.weaponMechanics.models[modelId].heat, 0);
   assert.equal(f.state.player.weaponMechanics.shieldRemainingSeconds, 0);
   for (const enemy of f.state.enemies) {
-    const { scanned, ...after } = plain(enemy), { scanned: previousScan, ...previous } = before.get(enemy.id);
+    const after = plain(enemy), previous = plain(before.get(enemy.id));
+    delete after.scanned;
+    delete previous.scanned;
     assert.deepEqual(after, previous, `${enemy.id}: targeting changes no damage, restraint, telegraph or velocity`);
   }
   runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);

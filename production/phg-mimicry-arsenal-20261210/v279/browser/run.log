@@ -1,0 +1,44 @@
+PASS native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation
+PASS preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use
+PASS resuming the native hunt stops the paused preview before returning to field audio
+PASS natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge
+PASS refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt
+PASS lost native readback is reconciled before the retry activates its proposal
+PASS native death and checkpoint retry keep the confirmed next-device choice while the deployed trap keeps its original recording
+PASS actual keyboard movement outside reach disables collection and leaves the spent charge unchanged
+PASS native solid wall occlusion blocks both local actions; removing the admitted wall restores access
+PASS native device management fits 390px, retains 44px action targets and freezes simulation while paused
+PASS native recovery removes the intact device and restores exactly one charge with cooldown unchanged
+PASS a triggered lure can be neutralized locally without a charge refund or retained audio event
+PASS a full page reload resumes the native checkpoint and keeps the newer confirmed campaign program without audio replay
+PASS a newly mounted native hunt inherits the campaign program
+PASS real touch input programs and deploys a corpse lure on a body registered by native lethal contact; its chosen voice emits from the body and neutralization cannot refund it
+PASS a real keyboard wristblade strike neutralizes the emitting corpse lure through the native contact mask, preserving the body and spent charge while clearing its audio
+PASS sensor-only loadout exposes management and a used native detector can be neutralized after a real approach
+PASS all observed native field, gear, body and audio requests resolve without missing assets or fallback substitutions
+{
+  "passed": true,
+  "checks": [
+    "native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation",
+    "preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use",
+    "resuming the native hunt stops the paused preview before returning to field audio",
+    "natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge",
+    "refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt",
+    "lost native readback is reconciled before the retry activates its proposal",
+    "native death and checkpoint retry keep the confirmed next-device choice while the deployed trap keeps its original recording",
+    "actual keyboard movement outside reach disables collection and leaves the spent charge unchanged",
+    "native solid wall occlusion blocks both local actions; removing the admitted wall restores access",
+    "native device management fits 390px, retains 44px action targets and freezes simulation while paused",
+    "native recovery removes the intact device and restores exactly one charge with cooldown unchanged",
+    "a triggered lure can be neutralized locally without a charge refund or retained audio event",
+    "a full page reload resumes the native checkpoint and keeps the newer confirmed campaign program without audio replay",
+    "a newly mounted native hunt inherits the campaign program",
+    "real touch input programs and deploys a corpse lure on a body registered by native lethal contact; its chosen voice emits from the body and neutralization cannot refund it",
+    "a real keyboard wristblade strike neutralizes the emitting corpse lure through the native contact mask, preserving the body and spent charge while clearing its audio",
+    "sensor-only loadout exposes management and a used native detector can be neutralized after a real approach",
+    "all observed native field, gear, body and audio requests resolve without missing assets or fallback substitutions"
+  ],
+  "missingAssets": 0,
+  "errors": [],
+  "output": "/workspace/scratch/56ef028fbb44/v279-work/browser-final"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "mimicry-native-audio-interruption-v279-1",
+  "capturedAt": "2026-12-10T09:35:00.445Z",
+  "browser": "158.0.8127.0",
+  "ref": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "method": "Production modules, live AudioContext.suspend/resume and native AnalyserNode PCM RMS",
+  "note": "Synthetic calibration recording and original game vocal synthesis; no mounted UI or artistic certification.",
+  "sources": {
+    "app/game/systems/sceneAudio.ts": "3173cba7ed7b6b4704d00f9c6b3811cd2e2bee9b3103b3de565804b8d4ed3875",
+    "app/game/systems/yautjaVocalAudio.ts": "0cd125615a4f0395e7f8cf6c25192e3153c3b700d84092802b098ece0c234785",
+    "app/game/systems/mimicryAudioV275.ts": "a51af857010426185d181bc2c1d36c286cdbffa4ee367e5a6c83cad738ec7f97",
+    "app/game/systems/mimicryPreviewV277.ts": "409422b4054924d685bb44299b1f920cd47f67f75e68872f68e7d41279cb0271"
+  },
+  "bundleSha256": "66c21ae246cbcf42e05c2543deae8b5324a2fe292454f63def78ca73ae675b0e",
+  "cases": [
+    {
+      "kind": "recorded-preview",
+      "before": {
+        "time": 0.20266666666666666,
+        "rms": 0.08577657258300946
+      },
+      "suspendedState": "suspended",
+      "interrupted": {
+        "clipId": "congo-releve",
+        "status": "playing"
+      },
+      "afterObservation": [
+        {
+          "starts": 1,
+          "stops": [
+            2.046333333333333
+          ],
+          "disconnects": 0
+        }
+      ],
+      "after": {
+        "time": 0.392,
+        "rms": 0.08616069094358271,
+        "state": {
+          "clipId": "congo-releve",
+          "status": "playing"
+        }
+      }
+    },
+    {
+      "kind": "yautja-receipt",
+      "before": {
+        "time": 0.20266666666666666,
+        "rms": 0.09974019912603174
+      },
+      "suspendedState": "suspended",
+      "interrupted": null,
+      "afterObservation": [
+        {
+          "starts": 1,
+          "stops": [
+            2.046333333333333
+          ],
+          "disconnects": 0
+        }
+      ],
+      "after": {
+        "time": 0.392,
+        "rms": 0.10018684836934345,
+        "state": null
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "recorded-preview: initial native signal is present",
+      "pass": true
+    },
+    {
+      "name": "recorded-preview: observed interruption releases every owned source",
+      "pass": false
+    },
+    {
+      "name": "recorded-preview: real transport resume cannot resurrect interrupted audio",
+      "pass": false
+    },
+    {
+      "name": "recorded-preview: stopped presentation stays inactive",
+      "pass": false
+    },
+    {
+      "name": "yautja-receipt: initial native signal is present",
+      "pass": true
+    },
+    {
+      "name": "yautja-receipt: observed interruption releases every owned source",
+      "pass": false
+    },
+    {
+      "name": "yautja-receipt: real transport resume cannot resurrect interrupted audio",
+      "pass": false
+    },
+    {
+      "name": "yautja-receipt: stopped presentation stays inactive",
+      "pass": true
+    }
+  ],
+  "passed": false
+}

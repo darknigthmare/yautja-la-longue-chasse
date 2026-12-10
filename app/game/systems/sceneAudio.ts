@@ -125,6 +125,19 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     return this.addSound(graph, sound, false, playback.offsetSeconds ?? 0);
   }
 
+  /** Actual owned sources, including delayed layers, rather than a presentation
+   * deadline. Observing an unavailable owner cancels suspended sources so an
+   * obsolete one-shot cannot resume later with an already invalid receipt. */
+  isPlaying(): boolean {
+    if (this.disposed || this.voices.size === 0) return false;
+    const graph = this.owner.graph();
+    if (!graph || [...this.voices].some(voice => voice.context !== graph.context)) {
+      this.stop();
+      return false;
+    }
+    return true;
+  }
+
   /** One owned spatial bus for all layers, without touching another actor or the master mix.
    * Optional obstruction filtering follows this channel only; null bypasses it
    * at Nyquist, and gain/pan-only calls retain its chosen cutoff. Channels never

@@ -8,8 +8,9 @@ import type { GameSceneAudio } from "./sceneAudio";
 import type { WorldPoint } from "./worldBlueprints";
 import type { YautjaVocalAudio, YautjaVocalReceipt } from "./yautjaVocalAudio";
 
-export type MimicryRecordedChannelV275 = Pick<GameSceneAudio, "playRecorded" | "setSpatial" | "stop" | "dispose">;
-export type MimicryVocalChannelV275 = Pick<YautjaVocalAudio, "cue" | "setSpatial" | "stop" | "dispose">;
+type PlaybackStatus = Partial<Pick<GameSceneAudio, "isPlaying">>;
+export type MimicryRecordedChannelV275 = Pick<GameSceneAudio, "playRecorded" | "setSpatial" | "stop" | "dispose"> & PlaybackStatus;
+export type MimicryVocalChannelV275 = Pick<YautjaVocalAudio, "cue" | "setSpatial" | "stop" | "dispose"> & PlaybackStatus;
 export interface MimicryAudioOptionsV275 {
   /** Both factories return a fresh, exclusively owned channel on GameAudio's effects bus. */
   createSceneAudio?: () => MimicryRecordedChannelV275 | null;
@@ -94,12 +95,15 @@ export function createMimicryAudioV275(options: MimicryAudioOptionsV275) {
       const current = sources?.get(id);
       if ((sources && !current) || frame.elapsedSeconds >= voice.until) { release(id); continue; }
       if (current) voice.source = { x: current.x, y: current.y };
-      if (voice.receipt) {
-        try {
+      try {
+        // Native channels end with their actual sources. Older/custom ports
+        // without this signal still have the bounded simulation deadline.
+        if (voice.channel.isPlaying?.() === false) { release(id); continue; }
+        if (voice.receipt) {
           const age = voice.receipt.time();
           if (!finite(age) || age < 0 || age >= voice.receipt.duration) { release(id); continue; }
-        } catch { failures++; release(id); continue; }
-      }
+        }
+      } catch { failures++; release(id); continue; }
       const spatial = mimicrySpatialAudioV275(frame.listener, voice.source, frame.obstacles);
       if (spatial.gain <= 0) { release(id); continue; }
       try { voice.channel.setSpatial(spatial.gain, spatial.pan, spatial.occlusion > 0 ? spatial.lowpassHz : null); } catch { failures++; release(id); }

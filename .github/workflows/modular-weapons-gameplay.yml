@@ -28,7 +28,10 @@ on:
       - 'tests/*v276.test.mjs'
       - 'tests/*v277.test.mjs'
       - 'tests/*v278.test.mjs'
+      - 'tests/*v279.test.mjs'
       - 'production/phg-mimicry-arsenal-20261210/v278/audio/verify-spatial-occlusion.mjs'
+      - 'production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs'
+      - 'production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs'
       - 'tests/helpers/mimicry-native-writer-v276.mjs'
       - 'tests/game-client-ship-flow.test.mjs'
       - 'scripts/test-phg-continuation-v276.mjs'
@@ -179,6 +182,7 @@ jobs:
           app/game/systems/sceneAudio.ts app/game/systems/yautjaVocalAudio.ts
           app/game/systems/mimicryAudioV275.ts tests/mimicry-audio-v275.test.mjs
           tests/mimicry-occlusion-v278.test.mjs tests/phg-device-flight-native-v278.test.mjs
+          tests/mimicry-lifecycle-v279.test.mjs tests/phg-device-contact-native-v279.test.mjs
           --max-warnings=0
       - name: Check the combat and arsenal UI dependency graphs in separate processes
         run: |
@@ -280,6 +284,8 @@ jobs:
             /types/
             /scripts/qa-hunt-mimicry-management-v276.mjs
             /production/phg-mimicry-arsenal-20261210/v278/audio/verify-spatial-occlusion.mjs
+            /production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs
+            /production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
             /scripts/game-build-identity.ts
             /desktop/
@@ -318,6 +324,14 @@ jobs:
         env:
           QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v277
         run: node scripts/qa-hunt-mimicry-management-v276.mjs
+      - name: Verify actual recorded and synthesized voice completion
+        env:
+          QA_MIMICRY_LIFECYCLE_V279_OUT: ${{ runner.temp }}/phg-native-ui-v277/preview-end-v279.json
+        run: node production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs "$CHROMIUM_PATH"
+      - name: Verify that interrupted voices cannot resume after their receipts expire
+        env:
+          QA_MIMICRY_INTERRUPTION_V279_OUT: ${{ runner.temp }}/phg-native-ui-v277/audio-interruption-v279.json
+        run: node production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs "$CHROMIUM_PATH"
       - name: Check real Canvas pixels in every vision
         run: node scripts/qa-hunt-weapon-effects-v276.mjs
       - name: Preserve native browser reports and screenshots

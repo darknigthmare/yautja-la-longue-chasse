@@ -25,7 +25,7 @@ for (const path of ["scripts/qa-hunt-mimicry-management-v276.mjs", "tests/fixtur
 const clientSource = await readFile(resolve(root, "app/game/GameClient.tsx"), "utf8");
 const writerSource = nativeMimicryWriterModuleV276(clientSource);
 sourceHashes["app/game/GameClient.tsx"] = createHash("sha256").update(clientSource).digest("hex");
-const report = { version: 277, scope: "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, keyboard/virtual standard gamepad/touch input, death/retry/device actions, real GameAudio receipts and existing sprites. Controlled clear-ground encounter, native lethal contact on an original mission prey, authored test checkpoint and one admitted wall; not full GameClient navigation, physical-controller hardware validation or film-fidelity certification.",
+const report = { version: 279, scope: "Mounted production HuntCanvas/provider, verbatim GameClient writer and native save API, keyboard/virtual standard gamepad/touch input, death/retry/device actions, natural preview completion and native blade contact, real GameAudio receipts and existing sprites. Controlled clear-ground encounter, native lethal contact on an original mission prey, authored test checkpoint and one admitted wall; not full GameClient navigation, physical-controller hardware validation or film-fidelity certification.",
   styles: "Native globals.css processed through the repository postcss.config.mjs, including its Tailwind imports and source declarations; native CSS modules.", audioServices: "context-only; native campaign writer callback and native save API", sourceHashes, output, checks, errors, passed: false };
 let browser, server, page, failure;
 try {
@@ -169,6 +169,22 @@ try {
   await pause();
   await lure.locator("select").selectOption("yautja-click");
   mark("resuming the native hunt stops the paused preview before returning to field audio");
+  const completedPreviewStart = await state();
+  const acceptedPreviewCount = () => page.evaluate(() => window.huntMimicryManagementV276.channelEvents
+    .filter(event => event.action === "cue" && event.accepted).length);
+  const acceptedBefore = await acceptedPreviewCount();
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).click();
+  await page.waitForFunction(count => window.huntMimicryManagementV276.channelEvents
+    .filter(event => event.action === "cue" && event.accepted).length === count + 1, acceptedBefore);
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).waitFor();
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).click();
+  await page.waitForFunction(count => window.huntMimicryManagementV276.channelEvents
+    .filter(event => event.action === "cue" && event.accepted).length === count + 2, acceptedBefore);
+  await lure.getByRole("button", { name: "Écouter la voix du leurre sonore", exact: true }).waitFor();
+  assert.equal((await state()).elapsed, completedPreviewStart.elapsed);
+  assert.deepEqual((await state()).slots, completedPreviewStart.slots);
+  assert.equal((await state()).noiseCount, completedPreviewStart.noiseCount);
+  mark("natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge");
   const writeBaseline = await state();
   assert.equal(await lure.locator('option[value="congo-releve"]').isDisabled(), true);
   await page.evaluate(() => window.huntMimicryManagementV276.refuseWrites(true));
@@ -321,6 +337,25 @@ try {
   assert.equal((await state()).queuedAudio, 0);
   mark("real touch input programs and deploys a corpse lure on a body registered by native lethal contact; its chosen voice emits from the body and neutralization cannot refund it");
   await page.setViewportSize({ width: 1280, height: 960 });
+
+  await page.evaluate(() => window.huntMimicryManagementV276.newHunt(false));
+  await ready();
+  const meleeCorpseId = await page.evaluate(() => window.huntMimicryManagementV276.admitCorpse());
+  await page.keyboard.press("3");
+  await page.waitForFunction(id => window.huntMimicryManagementV276.state().traps.some(trap =>
+    trap.mimicryV275.anchor?.corpseId === id && trap.mimicryV275.pulseSerial > 0), meleeCorpseId);
+  const beforeBladeContact = await state();
+  assert.equal(beforeBladeContact.traps.length, 1);
+  // The actual standing wristblade mask reaches this body-mounted emitter.
+  // No direct combat-function call or enlarged ground-device hitbox is used.
+  await page.keyboard.press("j");
+  await page.waitForFunction(() => window.huntMimicryManagementV276.state().traps.length === 0);
+  await page.waitForFunction(() => window.huntMimicryManagementV276.channelState().every(channel => channel.stopped));
+  await pause();
+  assert.equal((await state()).slots[0].charges, beforeBladeContact.slots[0].charges);
+  assert.equal((await state()).queuedAudio, 0);
+  assert.ok((await state()).corpses.some(corpse => corpse.id === meleeCorpseId));
+  mark("a real keyboard wristblade strike neutralizes the emitting corpse lure through the native contact mask, preserving the body and spent charge while clearing its audio");
 
   await page.evaluate(() => window.huntMimicryManagementV276.newHunt(true));
   await ready(); await pause();

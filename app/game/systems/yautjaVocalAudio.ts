@@ -58,6 +58,7 @@ export class YautjaVocalAudio extends GameSceneAudio {
     const graph=this.vocalOwner.graph();if(!graph)return null;
     const context=graph.context,now=context.currentTime,preset=YAUTJA_VOCAL_PRESETS[cue];
     if(!Number.isFinite(now)||now<0)return null;
+    if(this.active&&!this.isPlaying())this.active=null;
     if(this.active&&this.active.until>now&&YAUTJA_VOCAL_PRESETS[this.active.cue].priority>preset.priority)return null;
     const last=this.last.get(cue);if(last!==undefined&&now-last<preset.cooldown)return null;
     const rawTake=options.variant??this.variant++;
@@ -84,7 +85,7 @@ export class YautjaVocalAudio extends GameSceneAudio {
     let expired=false,lastAge=offset;
     return {cue,startedAt:now-offset,duration,source,variant,time:()=>{
       const age=context.currentTime-now+offset;
-      if(expired||this.dead||this.token!==token||!this.active||this.vocalOwner.graph()?.context!==context||
+      if(expired||this.dead||this.token!==token||!this.active||!this.isPlaying()||this.vocalOwner.graph()?.context!==context||
         !Number.isFinite(age)||age<lastAge||age>=duration){expired=true;return null;}
       lastAge=age;return age;
     }};
