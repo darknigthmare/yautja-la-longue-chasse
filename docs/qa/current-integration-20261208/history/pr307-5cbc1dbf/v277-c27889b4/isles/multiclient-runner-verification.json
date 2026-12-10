@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "INCOMPLETE",
+  "createdAt": "2026-12-09T23:31:44.902Z",
+  "selected": "multiclient",
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "runnerSha256": "fe0d29e346d82efc3297994601a3f578bef57fa990b827485d472cc994e00f35",
+  "thresholdsUnchanged": {
+    "voiceStartAgeMs": 250,
+    "poseFreshMs": 750,
+    "maskFlashDurationMs": 560
+  },
+  "scope": "Native V272 receiver13 and multiclient21 recipes with V277 observed vision-input sequencing and bounded completed-render voice witnesses, complete native scenes, real transport and audio; one attempt per selected suite.",
+  "limits": [
+    "Software Chromium does not establish target-device FPS.",
+    "Gameplay and timing proofs do not certify artistic or franchise sound fidelity."
+  ],
+  "cases": [
+    {
+      "id": "multiclient",
+      "script": "scripts/qa-isles-multiclient-v272.mjs",
+      "variable": "ISLES_MULTICLIENT_REPORT_DIR",
+      "expected": 21,
+      "startedAt": "2026-12-09T23:31:44.906Z",
+      "finishedAt": "2026-12-09T23:34:10.993Z",
+      "exitCode": 1,
+      "signal": null,
+      "launchError": null,
+      "status": "FAIL",
+      "passed": 16,
+      "observedChecks": 16,
+      "expectedChecks": 21,
+      "notReached": 5,
+      "nativeStatus": "FAIL",
+      "errors": 0,
+      "nativeAssets": 124,
+      "readError": null,
+      "failure": "page.waitForFunction: Timeout 45000ms exceeded.\n    at voiceActive (/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-isles-multiclient-v272.mjs:119:38)\n    at /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-isles-multiclient-v272.mjs:222:82",
+      "report": "multiclient/verification.json"
+    }
+  ],
+  "finishedAt": "2026-12-09T23:34:10.995Z"
+}

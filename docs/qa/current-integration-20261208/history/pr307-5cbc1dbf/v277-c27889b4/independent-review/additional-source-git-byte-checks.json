@@ -1,0 +1,68 @@
+[
+  {
+    "path": "scripts/qa-hunt-scout-target-v4.mjs",
+    "bytes": 28792,
+    "sha256": "0921ac683427c4c29a735bc2daf356e72377cbe8485f7ee0451d0ebf3421c80e",
+    "gitBlob": "02ee6a37335c78a2a9c194fdbc8382d9e57f6b71"
+  },
+  {
+    "path": "scripts/qa-isles-continuation-v277.mjs",
+    "bytes": 5374,
+    "sha256": "fe0d29e346d82efc3297994601a3f578bef57fa990b827485d472cc994e00f35",
+    "gitBlob": "68e58b0479fb90cad134277035222ee1d58d34ef"
+  },
+  {
+    "path": "scripts/qa-isles-multiclient-v272.mjs",
+    "bytes": 31020,
+    "sha256": "67a865cebc9b456ada6d55715830b0f9ffa4f67468cbd937061cb7c846abeb6a",
+    "gitBlob": "def86288fbb6c9322469d6e83d7858408bf2bb23"
+  },
+  {
+    "path": "scripts/qa-isles-runtime-observer-v272.mjs",
+    "bytes": 12922,
+    "sha256": "8cb0508556a767df6d717c576942ce27b04b06c32e6c047fda276996e9fc5670",
+    "gitBlob": "711b7ab24a749b278a94cf727954257b2e448a76"
+  },
+  {
+    "path": "scripts/qa-isles-runtime-observer-v277.test.mjs",
+    "bytes": 8575,
+    "sha256": "22c3a7f77e4d2c8d8b5b8f2d76aa189f01dceb5df12c1e4da7d35342c603abdf",
+    "gitBlob": "d286602d72b315f566e773026aa14a7960723665"
+  },
+  {
+    "path": "scripts/qa-isles-three-cost-v277.mjs",
+    "bytes": 26141,
+    "sha256": "8ff4d0a74d9da373a404f3095670fef9dcbfb0509b892bc4efd1d098c9ef9579",
+    "gitBlob": "1d9fd6b19250ed1346dbefbf19b33971eaccf989"
+  },
+  {
+    "path": "tests/fixtures/isles-native-assets-v277.json",
+    "bytes": 10497,
+    "sha256": "0f4aaf99051918aa531f076ea038de8774f562bc30973d25af93ff8667ebf0ba",
+    "gitBlob": "367f0904563080d8f5a524b699e5dd0c004acc1a"
+  },
+  {
+    "path": "tests/isles-frame-scheduler-v277.test.mjs",
+    "bytes": 4766,
+    "sha256": "e40ec8fc9c30d5839abb05f436dcf3527fb0eab5399533e8d6e6f2043564b7e2",
+    "gitBlob": "a7c27677c3985e308013df639eb8ed40da8a7e99"
+  },
+  {
+    "path": "tests/mimicry-preview-v277.test.mjs",
+    "bytes": 7169,
+    "sha256": "038e10abefcfaf2fc343105bad467eab17be4c48c4fed7676f7b792b2ce65013",
+    "gitBlob": "f8e6950ce0b34559be42397e8c7457030410eb36"
+  },
+  {
+    "path": "tests/phg-disc-recovery-native-v277.test.mjs",
+    "bytes": 13529,
+    "sha256": "9b6d24b7a2f07316dbe345fcba462b36869f6a7879d2d4eb50113b96ab8ba522",
+    "gitBlob": "e2ceadac089bd26268e7fa97af126da4ae5deff6"
+  },
+  {
+    "path": "tests/weapon-model-world-collision.test.mjs",
+    "bytes": 19550,
+    "sha256": "9fbb54a37d730df59ccdbcb655539dd1aa27905589f6af62f3341ec3169f1010",
+    "gitBlob": "28174184b5589aba2dbf878ecb67db7198d1071a"
+  }
+]

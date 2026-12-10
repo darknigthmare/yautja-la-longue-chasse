@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "runId": 48422038724,
+  "runAttempt": 1,
+  "jobId": 148725789796,
+  "conclusion": "failure",
+  "failingStep": "Require the committed current inventory to match the official generator",
+  "candidateGeneration": "success",
+  "candidateReproductionAndCurrentSourceCheck": "success",
+  "logEncoding": "Exact UTF-8 content returned by the GitHub job log tool",
+  "bytes": 56123,
+  "sha256": "e266c3e6fd7b8dd0a4639b635191f49dfeb03002b37329323499f0dc26fab552",
+  "gzipSha256": "ab6f823a3b856041cae6049a252833954172c3ab1c292061e3f39045c58919f0"
+}

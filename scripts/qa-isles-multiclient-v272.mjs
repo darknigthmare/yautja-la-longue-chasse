@@ -49,6 +49,7 @@ const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete pr
     'Realtime actors are placed near the same dry spawn for deterministic mutual visibility. All move, mask, voice, flash, cloak, vision and leap outcomes use public input and production reducers.',
     'The native remote-roar image is captured after the temporal overlap assertion; it is not an atomic image of that assertion.',
     'Two-client voice overlap is armed before public vocal input and latched only after a completed native render with actual local and remote playback. Start bounds require positively observed playback, never audio positions that include catch-up offsets; later readback is recorded separately.',
+    'Each freshly mounted local WS scene receives an actual public canvas click to activate its audio through the normal gesture path; focus alone does not unlock the new GameAudio.',
     'Pulse observation latches telemetry after a completed production render without PNG encoding; captures are separate and timed. Every public transient after a capture waits for newly completed production renders.',
     'The relay replays an actual earlier clock packet from the current eldest to verify backwards world-time correction; it never mutates simulation state.'],
   limitations:['Native avatars are depth-tested 2D modular CanvasTextures in the existing Three world.',
@@ -212,6 +213,9 @@ try{
     await page.goto(origin+'/?hunter='+(['a','b'][index])+'&transport=local&localUrl='+encodeURIComponent(localUrl),{timeout:240000});
     await page.locator('[data-isles-start="view"]').click();
     await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.localRoom()?.status==='open',null,{timeout:240000});await focus(page);
+    // The entry click precedes mounting GameAudio. Activate the new scene using
+    // its public pointer gesture before asking it to receive a remote voice.
+    await page.locator('[data-isles-play-v1] > canvas').click();
   }
   await waitPeer(a);await waitPeer(b);await settle();
   check('real local WS service renders both native owned profiles through the same mode');

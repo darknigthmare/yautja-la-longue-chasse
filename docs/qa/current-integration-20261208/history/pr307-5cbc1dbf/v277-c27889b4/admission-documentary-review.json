@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_DOCUMENTARY_REVIEW_APPLICATION_QUALIFICATION_IN_PROGRESS",
+  "reviewer": "/root/phg_gaps_v277",
+  "reviewedAtUtc": "2026-12-09 23:27:49 UTC",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "previousIntegrationCommit": "0165053d205959a1992e29d0fce58ea30dd5cf54",
+  "reviewedTrees": {
+    "initial": "b0c03ff5bbdeb7c138b42c86beb818bc490aebaf",
+    "corrected": "b1f03e70a0c7997b1b032c67f448480b921624e5"
+  },
+  "method": "Read immutable Git tree/blob objects, compare preserved bytes with the independently downloaded official ZIP and original review files, verify hashes and referenced paths, and inspect qualification documents. No index or repository mutation.",
+  "checks": {
+    "scope": {
+      "result": "PASS",
+      "changedFilesVsH2": 91,
+      "onlyPrefix": "docs/qa/current-integration-20261208/",
+      "changesOutsidePrefix": 0,
+      "functionalSourcesAppAndWorkflowsIdenticalToH2": true
+    },
+    "previousAdmissionArchive": {
+      "result": "PASS",
+      "archivedFirstLevelFiles": 34,
+      "archive": "history/f33a2902-before-v277/",
+      "checks": [
+        "Exact source and archive bytes",
+        "File size and SHA-256",
+        "Git blob and file mode",
+        "Complete prior first-level file set"
+      ],
+      "priorSourceHeadsRetained": 32
+    },
+    "historicalPreservation": {
+      "result": "PASS",
+      "unchangedEarlierHistoryFiles": 126,
+      "unchangedPostAdmissionV274Files": 8,
+      "unchangedNovemberRegistryFiles": 31,
+      "unchangedPriorNamedZips": 7,
+      "unchangedRecoveryAndAddendumFiles": 6,
+      "recoveryFilesExplicitlyHistoricalInReadme": true
+    },
+    "officialArtifact": {
+      "result": "PASS",
+      "artifactId": 16345058982,
+      "workflowRunId": 48422038724,
+      "workflowRunAttempt": 1,
+      "producerJobId": 148725789796,
+      "zipSha256": "1845adf862d8f03481c319d124df4a9b5d097e432c60a18e988f1f33ac05317d",
+      "candidateSha256": "9258d17ffd436bfcfd72eea9f7f3f4ece5bc2ffd2ade14a524b60df27e672b7e",
+      "preservedZipMatchesIndependentDownload": true,
+      "rawFilesMatchZip": [
+        "runtime-inputs.json",
+        "runtime-generator-receipt.json",
+        "runtime-generator.log",
+        "runtime-reproduction.log",
+        "current-source-check.log",
+        "consolidation-regressions.log",
+        "secondary-generator-receipt.json",
+        "secondary-runtime-reproduction.log",
+        "secondary-current-source-check.log"
+      ],
+      "generatorReceiptStatus": "CANDIDATE_GENERATED_NOT_ADMITTED",
+      "generatorReceiptAdmission": "pending-independent-review"
+    },
+    "reviewEvidence": {
+      "result": "PASS",
+      "independentProofFilesMatchedToManifest": 10,
+      "rootAndSecondaryReviewCopiesMatchOriginals": true,
+      "evidenceFilePathsChecked": 19,
+      "missingEvidencePaths": [],
+      "sourceDeclarationEqualsIndependentReview": true
+    },
+    "currentSourceFingerprint": {
+      "result": "PASS",
+      "sourceRef": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+      "files": 6266,
+      "bytes": 201638848,
+      "sha256": "5603251f585db018564e5e8d6cfe7520bc0d8ed6b0cfe077badf7e38d0874b80",
+      "independentInventoryFile": "secondary-source-inputs.json.gz",
+      "independentInventoryGzipSha256": "a75d79fc812d6e62f9b30b57cedf9f352b76a03eeabccd80c93b0151b1909ab8",
+      "specificationGitBlob": "4b512e28324a652732af8fa5c47de0eb4dd008ca",
+      "gzipAndDecodedHashVerified": true,
+      "officialCurrentSourceCheckMatchesRawLog": true
+    },
+    "applicationEvidenceConsistency": {
+      "result": "PASS_SCOPE_AND_PROVENANCE_ONLY",
+      "qualificationStatus": "QUALIFICATION_IN_PROGRESS",
+      "requiredChecksPass": false,
+      "priorNativeUiSourceCommit": "23eac60471f9ecd7cf9cbea5b546ed083bd89162",
+      "identicalUiSourceFiles": 19,
+      "identicalAppTree": "5dac880884c0a15ea839caed7f9024a2bf9d01af",
+      "compressedEquipmentReportsChecked": 5,
+      "queuedJobsNotRelabelledAsPassed": true
+    },
+    "correctedAssembler": {
+      "result": "PASS",
+      "changedPathsFromInitialTree": [
+        "docs/qa/current-integration-20261208/admission.json",
+        "docs/qa/current-integration-20261208/v277-c27889b4/prepare-admission.py"
+      ],
+      "documentaryCopyEqualsScratch": true,
+      "pythonSyntaxValid": true,
+      "assemblerExecutedByThisReview": false
+    }
+  },
+  "resolvedFinding": {
+    "initialTree": "b0c03ff5bbdeb7c138b42c86beb818bc490aebaf",
+    "location": "admission.json/currentSourceFingerprint",
+    "problem": "The raw current-source log replaced the previous admission descriptor and omitted fields required to authenticate this admission as the baseline of the preserved independent reviewer.",
+    "missingFields": [
+      "sha256",
+      "independentInventoryFile",
+      "independentInventoryGzipSha256",
+      "specificationGitBlob"
+    ],
+    "resolution": "The corrected tree restores the verifiable source-inventory descriptor and preserves the raw log separately as officialCurrentSourceCheck. Source declaration, evidence paths and the in-progress qualification state are explicit.",
+    "correctedTree": "b1f03e70a0c7997b1b032c67f448480b921624e5",
+    "status": "RESOLVED_VERIFIED"
+  },
+  "unresolvedFindings": [],
+  "ciObservation": {
+    "method": "Independent GitHub connector GET during this tree review; snapshots were not refreshed when writing this report.",
+    "snapshots": [
+      {
+        "runId": 48422038724,
+        "jobs": [
+          {
+            "id": 148725789227,
+            "name": "Equipment continuity, physical support bindings and native browser evidence",
+            "headSha": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 148725789796,
+            "name": "Official current runtime candidate and required inventory check",
+            "headSha": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+            "status": "completed",
+            "conclusion": "failure"
+          }
+        ]
+      },
+      {
+        "runId": 48422038705,
+        "jobs": [
+          {
+            "id": 148725609249,
+            "name": "gameplay-cloud",
+            "headSha": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "runId": 48422038957,
+        "jobs": [
+          {
+            "id": 148725614008,
+            "name": "weapon-runtime",
+            "headSha": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 148725614488,
+            "name": "The Isles V277 native receiver",
+            "headSha": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 148725614538,
+            "name": "PHG device programming and recovery in native HuntCanvas",
+            "headSha": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+            "status": "queued",
+            "conclusion": null
+          },
+          {
+            "id": 148725614700,
+            "name": "The Isles V277 native multiclient",
+            "headSha": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "This report is tied only to the two immutable trees named above; later evidence additions or final commits require their own provenance.",
+    "This is an admission-document and byte-consistency review, not a global application qualification PASS.",
+    "No gameplay, browser suite, official generator, build or source fingerprint generator was executed by this tree review.",
+    "Native equipment gzip reports were checked against their preserved hashes; this review did not independently re-download the separate native equipment ZIP.",
+    "Prior UI results remain attributed to their original source commit; identical sources do not make a queued H2 rerun an executed run.",
+    "No merge, publication, deployment or human artistic 1:1 approval is granted by this report."
+  ],
+  "repositoryMutatedByReviewer": false
+}
