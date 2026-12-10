@@ -24,11 +24,11 @@ const SOCKETS: Readonly<Record<ResidenceSlotIdV149, {
   x: number; y: number; form: ResidenceForgePresentationV1["form"];
 }>> = {
   arrival: { x: 290, y: 565, form: "stored" },
-  "memory-1": { x: 160, y: 78, form: "mounted" },
-  "memory-2": { x: 380, y: 78, form: "mounted" },
+  "memory-1": { x: 160, y: 132, form: "mounted" },
+  "memory-2": { x: 380, y: 132, form: "mounted" },
   chest: { x: 145, y: 390, form: "stored" },
   bench: { x: 380, y: 230, form: "workpiece" },
-  display: { x: 600, y: 78, form: "mounted" },
+  display: { x: 600, y: 132, form: "mounted" },
 };
 
 const FORGED_IDS = new Set(RESIDENCE_HOUSES_V149.map(house => residenceForgeObjectIdV1(house.id)));

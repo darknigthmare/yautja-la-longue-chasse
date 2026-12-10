@@ -22,6 +22,14 @@ Lecture appliquée : `AGENTS.md`, `docs/GAMEDEV_AGENT_GUIDE.md`, `docs/campagne/
 
 Le test ciblé `tests/residence-forge-presentation-v1.test.mjs` exerce les règles réelles : échange d'un trophée préparé, fabrication, pose, sérialisation/reprise, déménagement, décrochage, emballage, annulation et arrivée. Il contrôle aussi les différentes représentations, les autres maisons et les données non admises. Un rendu React statique vérifie l'identité et l'emplacement exposés au DOM.
 
-Commande prévue : `node --test tests/residence-forge-presentation-v1.test.mjs tests/residence-forge-v1.test.mjs`.
+Commande exécutée : `node --test tests/residence-forge-presentation-v1.test.mjs tests/residence-forge-v1.test.mjs`.
 
-Ces tests ne qualifient ni le trajet naturel depuis une nouvelle partie, ni une traversée navigateur, ni la revue artistique humaine. La clôture globale des résidences, de l'artisanat et du domaine artistique reste ouverte.
+Résultat : **13/13 cas réussis**, Node 24.23.0, sur la composition `5fe6d69` augmentée des fichiers de ce lot, avec la correction du harnais CSS et les ancrages muraux à 132 unités. Les styles sont remplacés par un module vide uniquement dans le test React statique ; ce contrôle n'atteste donc pas l'image. Le premier essai avait été arrêté avant les cas par ce chargement CSS et trois manifestes absents du checkout partiel, tous rétablis avant la relance. Les journaux sont conservés dans `outputs/qa-bible-continuation-20261210/residence-tests-8gb.log` et `residence-tests-8gb.json`.
+
+La recette réutilisable `node scripts/qa-residence-forge-browser-20261210.mjs` utilise la fixture `tests/browser/residence-forge-20261210.fixture.tsx`. `CHROMIUM_EXECUTABLE` choisit le navigateur installé ; `QA_OUTPUT_DIR` peut remplacer le dossier de résultats.
+
+Deux parcours de composant réussissent : **1280 × 900 et 390 × 844**, avec le vrai panneau V149, les réducteurs de production et le rendu SVG/CSS. Ils jouent la fabrication, la pose, la reprise, le décrochage, le transport et la réception, puis vérifient que l’ancienne maison ne conserve pas une copie. Zéro erreur de page. Les captures `memory-1280.png`, `memory-390.png` et `arrival-390.png` ont été inspectées ; les pièces sont entières et le coffret se distingue de la pièce montée. Le script contrôle aussi les bornes du dessin à la projection réelle. Lint ciblé : sortie 0, sans avertissement.
+
+Le montage navigateur prépare les droits et les matériaux et emploie des repères neutres pour le sol et le mobilier. Il ne charge pas la scène régionale complète ni ses sprites. Les résultats et quatre captures se trouvent sous `outputs/qa-bible-continuation-20261210/residence-browser/`. L’essai initial arrêté dans l’environnement de 2 Go et l’échec du premier sélecteur de visibilité sont conservés comme essais infructueux ; aucune preuve ne leur est attribuée.
+
+Ces contrôles ne qualifient ni le trajet naturel depuis une nouvelle partie, ni la traversée de la scène régionale complète, ni la revue artistique humaine. La clôture globale des résidences, de l'artisanat et du domaine artistique reste ouverte.
