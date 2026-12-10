@@ -69,12 +69,26 @@
     "quota_delta_measured": false,
     "receipt": "proofs/saved-files-cleanup-result.json"
   },
-  "updated_at": "2026-12-10T08:54:36.683071+00:00",
+  "updated_at": "2026-12-10T09:09:31.574310+00:00",
   "developer_page": {
     "pull_request": 313,
     "source_commit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
     "publication_state": "source published; current inventory CI and site delivery pending",
     "published_file_count": 76,
-    "readback": "proofs/dev-final-published-readback.json"
-  }
+    "readback": "proofs/dev-final-published-readback.json",
+    "production_ci_source": {
+      "source": "74a2032654278ad877e38f68ececc9d2a208ab14",
+      "workflow": 48504186205,
+      "job": 149005736283,
+      "status": "success",
+      "regression_tests_passed": 86,
+      "dlc_input_tests_passed": 9,
+      "production_browser_checks_passed": 20,
+      "typescript_global": "passed",
+      "production_next_build": "passed",
+      "source_app_identical_to_corrective_commit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+      "readme": "proofs/dev-production-74a/README.md"
+    }
+  },
+  "temporary_clone_cleanup_receipt": "proofs/final-temporary-clone-removal.json"
 }

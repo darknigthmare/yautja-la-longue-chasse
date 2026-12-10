@@ -33,7 +33,7 @@ Un seul résultat reste incertain : `kwei.png`, **2 392 389 octets**, a reçu un
 
 Les 536 identifiants ont été tentés une seule fois, avec 190 reçus réconciliés. Le quota du compte GPT n’a pas été mesuré : le volume déplacé à la corbeille ne doit pas être présenté comme une baisse de quota constatée. Les gros lots de customisation qui n’ont pas encore été vérifiés intégralement restent conservés.
 
-Les copies temporaires de vérification ont été retirées. Leur retrait et celui d’un téléchargement interrompu annulent seulement l’espace utilisé par ce travail ; ils ne sont pas ajoutés au gain initial de 2,60 Gio.
+Les copies temporaires de vérification et le clone de livraison ont été retirés. Les 76 fichiers de la livraison ont été comparés aux objets du commit publié avant ce retrait ; le reçu est dans `proofs/final-temporary-clone-removal.json`. Leur retrait et celui d’un téléchargement interrompu annulent seulement l’espace utilisé par ce travail ; ils ne sont pas ajoutés au gain initial de 2,60 Gio.
 
 ## Page développeur
 
@@ -41,6 +41,6 @@ L’amélioration du catalogue `/dev` est publiée dans la [PR 313](https://gith
 
 Elle ajoute 14 fiches récentes, la recherche sans accents, le filtre d’accès, les parcours et limites réels, ainsi qu’un essai temporaire de la Réserve. Le registre démarre vide ; les préparatifs, le déploiement et le terrain utilisent les composants existants. La session possède sa remise à zéro et son retour F8.
 
-La compilation de production et le parcours développeur sur la source applicative `74a20326` ont réussi dans [l’exécution 48504186205](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48504186205). La nouvelle source conserve ces octets applicatifs et actualise seulement l’inventaire documentaire après deux revues indépendantes. Les contrôles du nouvel inventaire et la livraison du site restent suivis séparément ; cette sauvegarde ne prétend pas que le nouveau site est déjà en ligne.
+La compilation de production et le parcours développeur sur la source applicative `74a20326` ont réussi dans [l’exécution 48504186205](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48504186205). Les 86 régressions, 9 tests des entrées DLC et 20 contrôles navigateur de production sont documentés dans [le dossier de preuves](proofs/dev-production-74a/README.md). La nouvelle source conserve ces octets applicatifs et actualise seulement l’inventaire documentaire après deux revues indépendantes. Les contrôles du nouvel inventaire et la livraison du site restent suivis séparément ; cette sauvegarde ne prétend pas que le nouveau site est déjà en ligne.
 
 Cette branche d’archives ne produit pas de site. Son `vercel.json` désactive les déploiements automatiques pour son seul nom de branche, conformément à la [configuration Git de Vercel](https://vercel.com/docs/project-configuration/git-configuration#gitdeploymentenabled).

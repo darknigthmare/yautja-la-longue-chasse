@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "REMOVED_AUTHORIZED_TEMPORARY_CLONE_AND_TWO_METADATA_CACHES",
+  "startedAtUtc": "2026-12-10T08:59:33.731688+00:00",
+  "finishedAtUtc": "2026-12-10T08:59:33.927905+00:00",
+  "authorization": "Explicit root instruction: remove only yautja-delivery after final76-file/no-WIP/process checks, and the two reproducible metadata caches in the existing plan.",
+  "publishedSourceCommit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+  "publishedSourceTree": "8220237e351031b3a21b2c86e18bb80babcb518e",
+  "publishedLightDeliveryCommitPrefix": "501b76",
+  "finalPreflightReceipt": "audit/final-clone-removal-preflight.json",
+  "sourcePublicationReceipt": "audit/dev-final-published-readback.json",
+  "verifiedPublishedFiles": 76,
+  "newUncoveredWip": [],
+  "activeProcessesUsingClone": [],
+  "unchangedGitBlobsFetched": false,
+  "removed": [
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/yautja-delivery",
+      "relativePath": "yautja-delivery",
+      "kind": "temporary checkout",
+      "allocatedBytes": 3645353984
+    },
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/audit/inventory-correction.index",
+      "relativePath": "audit/inventory-correction.index",
+      "kind": "reproducible metadata cache",
+      "allocatedBytes": 8794112,
+      "bytes": 8790127,
+      "sha256": "f7607ff73e6391ddca6ffd28fe54edafe9ee3df604d13581c38440e5604d2e99"
+    },
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/audit/main-tree.json",
+      "relativePath": "audit/main-tree.json",
+      "kind": "reproducible metadata cache",
+      "allocatedBytes": 9420800,
+      "bytes": 9417433,
+      "sha256": "898e49d2edc25e7aba506a932bf25c555a5d85f317ae388cc43349cbf16a6215"
+    }
+  ],
+  "removedAllocatedBytes": 3663568896,
+  "filesystemBefore": {
+    "total": 20957446144,
+    "used": 11821314048,
+    "free": 8045613056
+  },
+  "filesystemAfter": {
+    "total": 20957446144,
+    "used": 8157745152,
+    "free": 11709181952
+  },
+  "measuredFreeIncreaseBytes": 3663568896,
+  "sharedDependencies": {
+    "path": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules",
+    "sameInode": true,
+    "preserved": true
+  },
+  "retained": [
+    "backup/",
+    "audit/light-metadata.git",
+    "all audit receipts",
+    "all previous workspaces",
+    "audit/wip-snapshot/",
+    "audit/wip-snapshot-initial.zip"
+  ],
+  "accounting": {
+    "category": "Removal of temporary checkout and caches created during this turn",
+    "additionalInitialWorkspaceGainBytes": 0,
+    "initialDependencyDeduplicationGainBytes": 2797158400,
+    "interruptedDownloadRecoveryReportedSeparately": true,
+    "doNotAddTemporaryRemovalsToInitialGain": true
+  },
+  "otherDirectoriesRemoved": false
+}

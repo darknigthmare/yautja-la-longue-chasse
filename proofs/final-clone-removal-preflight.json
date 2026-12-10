@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-10T08:58:59.415543+00:00",
+  "status": "FINAL_CLONE_REMOVAL_PREFLIGHT_PASS",
+  "sourceCommit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+  "sourceTree": "8220237e351031b3a21b2c86e18bb80babcb518e",
+  "verifiedFileCount": 76,
+  "gitStatusPathCount": 76,
+  "newUncoveredWip": [],
+  "activeProcessesUsingClone": [],
+  "unreadableProcessFdDirectories": [],
+  "isolatedIndex": {
+    "path": "/workspace/scratch/f11ad19fed5f/audit/inventory-correction.index",
+    "kind": "Git index cache",
+    "entries": 62542,
+    "exactlyMatchesPublishedSourceTree": true,
+    "containsUniqueSourceBytes": false
+  },
+  "treeCache": {
+    "path": "/workspace/scratch/f11ad19fed5f/audit/main-tree.json",
+    "kind": "JSON Git path/type/SHA metadata only",
+    "entries": 62483,
+    "exactlyMatchesBaseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "containsUniqueSourceBytes": false
+  },
+  "preservedCopies": [
+    {
+      "source": "scripts/native-asset-origin-v1.mjs",
+      "preservedOutsideClone": "audit/native-asset-origin-contract.mjs",
+      "bytes": 10034,
+      "sha256": "00ca39ee228fc8190242eb527fd1117b166494bfada034cbaca2ad6656278e33"
+    },
+    {
+      "source": "outputs/qa-dev-inventory-20261210/publication-manifest.json",
+      "preservedOutsideClone": "audit/runtime-publication-manifest-final.json",
+      "bytes": 30521,
+      "sha256": "b6a40d1d08ab2748ba6c07e4e8df591fbd13e19fce0d9fff17bc5ca35e4dbfa7"
+    }
+  ],
+  "sharedDependenciesTarget": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules",
+  "sharedDependenciesInode": 1061914,
+  "publicationReceipt": "audit/dev-final-published-readback.json",
+  "noUnchangedBlobFetch": true
+}
