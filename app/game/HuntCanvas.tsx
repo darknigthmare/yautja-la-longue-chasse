@@ -2,6 +2,10 @@
 import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
   type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
   type NativePredationResultV3 } from "./systems/badBloodNativeV3";
+import { createEnforcerPursuitHuntV5, enforcerAppearanceV5, validEnforcerMarkerV5, enforcerPursuitPersistenceValidV5,
+  ENFORCER_CONTACT_LOSS_SECONDS_V5, ENFORCER_PURSUIT_LEVEL_ID_V5,
+  type EnforcerPursuitNativeConfigV5, type EnforcerPursuitMarkerV5,
+  type EnforcerPursuitPersistenceV5, type EnforcerPursuitResultV5, type EnforcerPursuitOutcomeV5, type EnforcerPursuitRunV5 } from "./systems/enforcerPursuitV5";
 
 import { normalizePlayerRecoverySpeedV1, playerRecoveryVelocityV1 } from "./systems/playerProstheticsV1";
 import { MISSION_BY_ID } from "./data";
@@ -514,6 +518,9 @@ import {
 } from "./systems/huntInsertion";
 import { COMPANION_LAVA_RESCUE_SECONDS_V4, cloneCompanionMortalityV4, createCompanionMortalityV4,
   retainCompanionDeathsV4, sameCompanionDeathV4, type CompanionDeathReceiptV4 } from "./systems/companionDeathV4";
+import { apprenticeTrialEvidenceV5, apprenticeTrialMatchesEnemiesV5, apprenticeTrialNativeReadoutV5,
+  createApprenticeTrialNativeV5, inspectApprenticeTrialIntentV5, recordApprenticeTrialStrikeV5, stepApprenticeTrialNativeV5,
+  type ApprenticeTrialIntentV5 } from "./systems/apprenticeTrialNativeV5";
 import { hunterFarGreaveColorPieceV178, chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { camouflageVisibilityV146, heavyHitPieceV146, missionWearV146, wearFilterV146, type CustomizationV146, type HunterMarkIdV146, type SkinPatternIdV146 } from "./systems/hunterCustomizationV146";
@@ -575,6 +582,9 @@ import type {
 interface NativePredationConfigV3 { runId: string; targetId: NativePredationTargetIdV3; consent: boolean }
 interface NativePredationMarkerV3 extends NativePredationConfigV3 { assault: boolean; killed: boolean; extracted?: boolean }
 interface HuntCanvasProps {
+  enforcerPursuitV5?: EnforcerPursuitNativeConfigV5;
+  onEnforcerPursuitCheckpointV5?(persistence: EnforcerPursuitPersistenceV5): boolean;
+  onEnforcerPursuitFinishV5?(result: EnforcerPursuitResultV5, persistence: EnforcerPursuitPersistenceV5): boolean;
   /** Confirm the campaign tombstone and this exact native checkpoint together. */
   onCompanionDeathsV4?(payload: HuntPersistencePayload): boolean;
   knownCompanionDeathsV4?: readonly CompanionDeathReceiptV4[];
@@ -633,6 +643,8 @@ interface HuntCanvasProps {
   /** Mission-bound, separately validated pledge and XP candidate. Unlike
    * direct props, this has passed the real residence/roster/film preflight. */
   loyaltyCombatV26?: VerifiedLoyaltyCombatV26;
+  /** Accepted in the owning campaign before this exact physical departure. */
+  apprenticeTrialV5?: ApprenticeTrialIntentV5;
   /** Personal outfit snapshot, read only from the current save and frozen for
    * the hunt. No damage, movement, rights or source-locked heroes change. */
   companionWardrobesV21?: readonly CompanionWardrobeRecordV21[];
@@ -962,6 +974,7 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  enforcerPursuitV5?: EnforcerPursuitMarkerV5;
   badBloodNativeV3?: NativePredationMarkerV3;
   reserveCaptureV2?: HuntCaptureRuntimeV2;
   playerAnatomicalTraumaV1?: PlayerAnatomicalTraumaV1;
@@ -1306,6 +1319,8 @@ interface InputHub {
 }
 
 interface GameState {
+  enforcerPursuitV5?: EnforcerPursuitMarkerV5;
+  enforcerPursuitBlockedV5?: boolean;
   companionDeathBlockedV4?: boolean;
   badBloodNativeV3?: NativePredationMarkerV3;
   nativePredationBlockedV3?: boolean;
@@ -1509,6 +1524,8 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
 
 interface UiSnapshot {
+  enforcerPursuitV5?: EnforcerPursuitMarkerV5;
+  enforcerPursuitBlockedV5?: boolean;
   companionDeathBlockedV4?: boolean;
   nativePredationBlockedV3?: boolean;
   nativePredationV3?: NativePredationMarkerV3;
@@ -1539,6 +1556,7 @@ interface UiSnapshot {
     members: (Pick<HuntCompanion, 'id' | 'health' | 'maxHealth' | 'order' | 'status' | 'x' | 'y' | 'blockedSeconds'> &
       { distance: number; canAid: boolean; canLeave: boolean; lavaRescueSecondsV4: number | null; meleeV27: CompanionMeleeReadoutV27 })[];
   };
+  apprenticeTrialV5?: ReturnType<typeof apprenticeTrialNativeReadoutV5>;
   fieldPackV112: {
     carried:import("./systems/harvestInventoryV112").FieldSpecimenV112[];
     nearby:Array<{item:import("./systems/harvestInventoryV112").FieldSpecimenV112;distance:number;canTake:boolean}>;
@@ -3051,6 +3069,22 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
   return selected;
 }
 
+function configureApprenticeTrialV5(state: GameState, raw: unknown, encounterRun: number): boolean {
+  const intent = inspectApprenticeTrialIntentV5(raw);
+  if (!intent || state.customLevel || intent.runId !== state.insertionRunId || intent.missionId !== state.world.missionId ||
+      intent.encounterRun !== encounterRun) return false;
+  const trial = createApprenticeTrialNativeV5(intent, state.insertion);
+  if (!trial) return false;
+  state.insertion.apprenticeTrialV5 = trial;
+  return true;
+}
+
+function apprenticeTrialCheckpointMatchesV5(state: GameState, checkpoint: MissionCheckpointPayload): boolean {
+  const accepted = state.insertion.apprenticeTrialV5, saved = checkpoint.insertion?.apprenticeTrialV5;
+  return !accepted && !saved || !!accepted && !!saved &&
+    JSON.stringify(accepted.intent) === JSON.stringify(saved.intent);
+}
+
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number,
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
@@ -3076,6 +3110,9 @@ function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinit
     const member = state.insertion.companions.find(entry => entry.id === strike.memberId)!;
     emitNoise(state, 'melee', .46, 250, { x: member.x + member.width / 2, y: member.y + member.height / 2 }, member.id);
   }
+  stepApprenticeTrialNativeV5(state.insertion.apprenticeTrialV5, state.insertion, { elapsed: state.elapsed, delta,
+    player: state.player, enemies: state.enemies, world: state.world,
+    covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)) });
   checkpointCompanionDeathsV4(state);
 }
 
@@ -3346,6 +3383,111 @@ function damageNativePredationV3(state: GameState, enemy: EnemyState, amount: nu
     "La mort est enregistrée. Rejoins la sortie ; aucune reconnaissance de chasse n’est attribuée.", 5, "narrative");
 }
 
+interface EnforcerPursuitRuntimeV5 {
+  checkpoint: NonNullable<HuntCanvasProps["onEnforcerPursuitCheckpointV5"]>;
+  finish: NonNullable<HuntCanvasProps["onEnforcerPursuitFinishV5"]>;
+  pending: (() => boolean) | null; finished: boolean;
+}
+const enforcerPursuitRuntimeV5 = new WeakMap<GameState, EnforcerPursuitRuntimeV5>();
+function configureEnforcerPursuitV5(state: GameState, config: EnforcerPursuitNativeConfigV5, difficulty: DifficultyId): void {
+  const hunt = createEnforcerPursuitHuntV5();
+  if (state.customLevel?.id !== ENFORCER_PURSUIT_LEVEL_ID_V5 || state.badBloodNativeV3 || state.insertion.companions.length ||
+      !config.runId || !config.contextKey || config.maxProtection !== hunt.mission.boss.maxHealth * DIFFICULTY_BY_ID[difficulty].enemyHealthMultiplier)
+    throw new TypeError("Enforcer pursuit must match its own solo departure and level");
+  state.enforcerPursuitV5 = { ...config, protection: config.maxProtection, contactLostSeconds: 0, retreatSeconds: 0, outcome: null };
+  state.enemies = []; state.ecologyDeck = []; state.scanNodes = []; state.recoveryNodes = []; state.purgeConsoleNodes = [];
+  state.phase = "target"; state.lastCheckpoint = null; state.nextCheckpointIndex = 0;
+  Object.assign(state.boss, { active: true, alive: true, kind: "yautja", archetype: "enforcer-clan-captor-v5",
+    x: 470, y: state.world.floorY - state.boss.height, health: config.maxProtection, maxHealth: config.maxProtection,
+    damage: 23 * DIFFICULTY_BY_ID[difficulty].enemyDamageMultiplier, patrolLeft: 50, patrolRight: state.world.width - 130,
+    attackCooldown: 1.65, telegraph: 0, pendingAttackId: null });
+  state.aiBrains[state.boss.id] = createAiBrain(state.boss.id, "yautja");
+  state.bossVulnerabilityMultiplier = 1; state.bossThermalVisibility = 1; state.energyWeaponsLocked = false;
+  if (state.bossMechanics.missionId === "volcano-bad-blood") { state.bossMechanics.purgeResolved = true; state.bossMechanics.purgeSeconds = null; }
+  state.message = "Shaal-Keth annonce une capture vivante. Rejoins la sortie hors contact, neutralise sa protection ou rends-toi depuis la pause.";
+  state.messageTimer = 8;
+}
+function enforcerCheckpointMatchesV5(state: GameState, checkpoint: MissionCheckpointPayload): boolean {
+  const a = state.enforcerPursuitV5, b = checkpoint.enforcerPursuitV5;
+  return !a && !b || !!a && !!b && a.runId === b.runId && a.contextKey === b.contextKey && a.maxProtection === b.maxProtection &&
+    b.protection <= a.protection && (a.outcome === null || b.outcome === a.outcome);
+}
+function enforcerPursuitPayloadV5(state: GameState): EnforcerPursuitPersistenceV5 | null {
+  const snapshot = serializeActiveHuntCheckpoint(captureCheckpoint(state, "resume"), state.nextCheckpointIndex);
+  return snapshot ? { snapshot, retryCheckpoint: null, elapsed: state.elapsed } : null;
+}
+function enforcerPursuitCandidateV5(state: GameState, write: (payload: EnforcerPursuitPersistenceV5) => boolean): () => boolean {
+  const checkpoint = captureCheckpoint(state, "resume"), index = state.nextCheckpointIndex, elapsed = state.elapsed;
+  let snapshot = serializeActiveHuntCheckpoint(checkpoint, index);
+  return () => { snapshot ??= serializeActiveHuntCheckpoint(checkpoint, index); return snapshot ? write({ snapshot, retryCheckpoint: null, elapsed }) : false; };
+}
+function commitEnforcerPursuitV5(state: GameState, candidate: () => boolean): boolean {
+  const runtime = enforcerPursuitRuntimeV5.get(state);
+  if (!runtime || runtime.pending || runtime.finished) return false;
+  let accepted = false; try { accepted = candidate(); } catch { accepted = false; }
+  if (accepted) return true;
+  runtime.pending = candidate; state.enforcerPursuitBlockedV5 = true; state.paused = true;
+  announce(state, "L’interception attend son enregistrement. La scène reste figée sur ce même résultat.", 10, "tactical");
+  return false;
+}
+function retryEnforcerPursuitV5(state: GameState): boolean {
+  const runtime = enforcerPursuitRuntimeV5.get(state);
+  if (!runtime?.pending) return !state.enforcerPursuitBlockedV5;
+  let accepted = false; try { accepted = runtime.pending(); } catch { accepted = false; }
+  if (!accepted) return false;
+  runtime.pending = null; state.enforcerPursuitBlockedV5 = false; state.paused = true;
+  return true;
+}
+function checkpointEnforcerPursuitV5(state: GameState): boolean {
+  const runtime = enforcerPursuitRuntimeV5.get(state);
+  if (!runtime || runtime.pending || runtime.finished) return false;
+  return commitEnforcerPursuitV5(state, enforcerPursuitCandidateV5(state, payload => runtime.checkpoint(payload)));
+}
+function finishEnforcerPursuitV5(state: GameState, outcome: EnforcerPursuitOutcomeV5): boolean {
+  const runtime = enforcerPursuitRuntimeV5.get(state), marker = state.enforcerPursuitV5;
+  if (!runtime || !marker || runtime.pending || runtime.finished || marker.outcome || state.player.health <= 0) return false;
+  if (outcome === "escaped" && (marker.contactLostSeconds + 1e-8 < ENFORCER_CONTACT_LOSS_SECONDS_V5 ||
+      Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) > 160 ||
+      Math.abs(state.player.y + state.player.height - state.world.extraction.y) > 170)) return false;
+  if (outcome === "captured") state.player.health = 1;
+  marker.outcome = outcome; state.paused = true;
+  const result: EnforcerPursuitResultV5 = { outcome, elapsedSeconds: state.elapsed, playerHealth: state.player.health,
+    protection: marker.protection, contactLostSeconds: marker.contactLostSeconds, extracted: outcome === "escaped" };
+  return commitEnforcerPursuitV5(state, enforcerPursuitCandidateV5(state, payload => {
+    const accepted = runtime.finish(result, payload);
+    if (accepted) { runtime.finished = true; state.failureReported = true; }
+    return accepted;
+  }));
+}
+function damageEnforcerProtectionV5(state: GameState, enemy: EnemyState, amount: number,
+  attacker: "player" | "hound" | ExpeditionMemberId): void {
+  const marker = state.enforcerPursuitV5;
+  if (!marker || state.paused || state.enforcerPursuitBlockedV5 || marker.outcome || marker.protection <= 0 || attacker !== "player" || !Number.isFinite(amount) || amount <= 0) return;
+  marker.protection = Math.max(0, marker.protection - amount); enemy.hitFlash = .15;
+  // This scene targets the capture apparatus. Its finite protection is not a
+  // fabricated Yautja corpse, kill credit, trophy or second criminal case.
+  delete enemy.weaponBleed; delete enemy.weaponBurnV275;
+  if (marker.protection === 0) {
+    enemy.telegraph = 0; enemy.pendingAttackId = null; enemy.velocityX = 0;
+    announce(state, "Protection de capture neutralisée. Shaal-Keth se retire vivant ; rejoins encore la sortie.", 6, "tactical");
+    checkpointEnforcerPursuitV5(state);
+  } else announce(state, `Protection du capteur : ${Math.ceil(marker.protection)}.`, 1.4, "tactical");
+}
+function updateEnforcerPursuitV5(state: GameState, mission: MissionDefinition, delta: number): void {
+  const marker = state.enforcerPursuitV5, boss = state.boss;
+  if (!marker || state.paused || state.enforcerPursuitBlockedV5 || marker.outcome || !Number.isFinite(delta) || delta <= 0) return;
+  if (marker.protection <= 0) {
+    marker.retreatSeconds += delta;
+    boss.velocityX = -boss.moveSpeed * .75; boss.facing = -1; boss.telegraph = 0; boss.pendingAttackId = null;
+    const moved = resolvePlatformMotion({ ...boss, velocityY: 120 }, { x: boss.x + boss.velocityX * delta, y: boss.y + 120 * delta }, state.world.platforms, state.world.floorY);
+    boss.x = moved.x; boss.y = moved.y;
+    if (marker.retreatSeconds >= 1.5) boss.active = false;
+  } else updateRegularEnemy(state, boss, mission, delta);
+  if (state.paused || marker.outcome) return;
+  const contact = boss.active && marker.protection > 0 ? regularEnemyContactV20(state, boss, state.player, false) : null;
+  marker.contactLostSeconds = contact && (contact.visualContact || contact.thermalContact) ? 0 : marker.contactLostSeconds + delta;
+}
+
 function captureCheckpoint(
   state: GameState,
   mode: "retry" | "resume" = "retry",
@@ -3369,6 +3511,7 @@ function captureCheckpoint(
   }
   const houndMark = restoreHoundMarkV147(state.houndMarkV147, state.houndFieldV147, state.elapsed, state.enemies);
   return {
+    ...(state.enforcerPursuitV5 ? { enforcerPursuitV5: { ...state.enforcerPursuitV5 } } : {}),
     ...(state.badBloodNativeV3 ? { badBloodNativeV3: { ...state.badBloodNativeV3 } } : {}),
     ...(state.reserveCaptureV2 ? { reserveCaptureV2: structuredClone(state.reserveCaptureV2) } : {}),
     ...(state.supportLeaseV2 ? { supportLeaseV2: { ...state.supportLeaseV2 } } : {}),
@@ -3685,6 +3828,9 @@ function serializeActiveHuntCheckpoint(
 
 /** Active archives cannot claim an evacuation or start hoisting actors toward an absent ship. */
 function insertionCheckpointConsistent(checkpoint: MissionCheckpointPayload, insertion: HuntInsertionState, world: WorldBlueprint): boolean {
+  const trial = insertion.apprenticeTrialV5;
+  if (trial && (trial.lastAt !== null && trial.lastAt > checkpoint.elapsed + 1e-8 ||
+      !apprenticeTrialMatchesEnemiesV5(trial, checkpoint.enemies))) return false;
   if (insertion.mortalityV4?.deaths.some(receipt => receipt.atSeconds > checkpoint.elapsed + 1e-8)) return false;
   if (insertion.podRecovery?.destroyedAt !== undefined && insertion.podRecovery.destroyedAt !== null &&
       insertion.podRecovery.destroyedAt > checkpoint.elapsed) return false;
@@ -3755,6 +3901,18 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  const enforcerMarkerV5 = checkpoint.enforcerPursuitV5;
+  if (enforcerMarkerV5 !== undefined) {
+    if (!validEnforcerMarkerV5(enforcerMarkerV5) || customLevel?.id !== ENFORCER_PURSUIT_LEVEL_ID_V5 || checkpoint.badBloodNativeV3 !== undefined ||
+        !isJsonObject(checkpoint.boss) || checkpoint.boss.id !== "mission-boss" || checkpoint.boss.alive !== true ||
+        checkpoint.boss.health !== enforcerMarkerV5.maxProtection || checkpoint.boss.maxHealth !== enforcerMarkerV5.maxProtection ||
+        !isJsonObject(checkpoint.player) || typeof checkpoint.player.health !== "number" || checkpoint.player.health <= 0 ||
+        typeof checkpoint.elapsed !== "number" || enforcerMarkerV5.contactLostSeconds > checkpoint.elapsed + 1e-8 || enforcerMarkerV5.retreatSeconds > checkpoint.elapsed + 1e-8 ||
+        enforcerMarkerV5.outcome === "captured" && checkpoint.player.health !== 1 ||
+        enforcerMarkerV5.outcome === "escaped" && (enforcerMarkerV5.contactLostSeconds + 1e-8 < ENFORCER_CONTACT_LOSS_SECONDS_V5 ||
+          typeof checkpoint.player.x !== "number" || typeof checkpoint.player.width !== "number" ||
+          Math.abs(checkpoint.player.x + checkpoint.player.width / 2 - customLevel.world.extraction.x) > 160)) return null;
+  } else if (customLevel?.id === ENFORCER_PURSUIT_LEVEL_ID_V5) return null;
   const nativeMarker = checkpoint.badBloodNativeV3;
   if (nativeMarker !== undefined) {
     if (!isJsonObject(nativeMarker) || typeof nativeMarker.runId !== "string" ||
@@ -4074,6 +4232,14 @@ function deserializeActiveHuntCheckpoint(
 }
 
 /** Reuse the live decoder when validating a full archive before replacement. */
+export function isRestorableEnforcerPursuitV5(persistence: unknown, run: EnforcerPursuitRunV5): boolean {
+  if (!enforcerPursuitPersistenceValidV5(persistence, run)) return false;
+  const saved = deserializeActiveHuntCheckpoint(persistence.snapshot, createEnforcerPursuitHuntV5().level);
+  return !!saved && saved.checkpoint.enforcerPursuitV5?.runId === run.runId &&
+    saved.checkpoint.enforcerPursuitV5.contextKey === run.contextKey && saved.checkpoint.elapsed === persistence.elapsed;
+}
+
+/** Reuse the live decoder when validating a full archive before replacement. */
 export function isRestorableHuntArchive(snapshot: JsonObject, retryCheckpoint: JsonObject | null,
   customLevel: HuntCustomLevelV1 | null = null): boolean {
   return deserializeActiveHuntCheckpoint(snapshot, customLevel) !== null &&
@@ -4081,6 +4247,7 @@ export function isRestorableHuntArchive(snapshot: JsonObject, retryCheckpoint: J
 }
 
 function persistencePayloadFor(state: GameState): HuntPersistencePayload | null {
+  if (state.enforcerPursuitV5) return enforcerPursuitPayloadV5(state);
   if (state.customLevel?.authoredScene) return null;
   if (state.badBloodNativeV3) return nativePredationPayloadV3(state);
   if (state.phase === "dead" || state.phase === "finished") return null;
@@ -4176,6 +4343,8 @@ function restoreCheckpoint(
   mode: "retry" | "resume" = "retry",
 ): GameState {
   if (state.companionDeathBlockedV4) return state;
+  if (!enforcerCheckpointMatchesV5(state, checkpoint) || state.enforcerPursuitV5 && mode === "retry")
+    throw new TypeError("An interception cannot restore a different departure or reset its physical progress");
   if (!nativePredationCheckpointMatchesV3(state, checkpoint) || state.badBloodNativeV3 && mode === "retry")
     return { ...state, paused: true, message: "Cette rencontre ne peut pas effacer un acte enregistré.", messageTimer: 8 };
   if ((state.reserveCaptureV2 !== undefined) !== (checkpoint.reserveCaptureV2 !== undefined) ||
@@ -4217,6 +4386,7 @@ function restoreCheckpoint(
         captiveSourceV10,restoredWorldV112.width,restoredWorldV112.floorY))
     return {...state,paused:true,message:"Captifs étrangers à la coque : reprise refusée.",messageTimer:5};
   if (state.insertion && (!restoredInsertion || !samePlanetInsertion(restoredInsertion.plan, state.insertion.plan) ||
+    !apprenticeTrialCheckpointMatchesV5(state, checkpoint) ||
     !insertionCheckpointConsistent(checkpoint, restoredInsertion, restoredWorldV112))) return { ...state, paused: true,
     message: 'La triade ne correspond pas à cette rencontre ; reprise refusée.', messageTimer: 5 };
   if (restoredInsertion && state.insertion.mortalityV4?.deaths.length) {
@@ -4317,6 +4487,7 @@ function restoreCheckpoint(
   const houndField = restoredHoundFieldV147(state, checkpoint, mode);
   const restoredGame: GameState = {
     ...state,
+    ...(checkpoint.enforcerPursuitV5 ? { enforcerPursuitV5: { ...checkpoint.enforcerPursuitV5 } } : {}),
     ...(checkpoint.badBloodNativeV3 ? { badBloodNativeV3: { ...checkpoint.badBloodNativeV3 } } : {}),
     reserveCaptureV2: checkpoint.reserveCaptureV2 ? normalizeHuntCaptureRuntimeV2(checkpoint.reserveCaptureV2, state.reserveCaptureV2?.config) ?? undefined : undefined,
     scoutTargetV4: undefined, scoutTargetPreviewsV4: undefined, scoutTargetPreviewAtV4: undefined,
@@ -4496,7 +4667,7 @@ function restoreCheckpoint(
 }
 
 function updateMissionCheckpoint(state: GameState): void {
-  if (state.badBloodNativeV3) return;
+  if (state.badBloodNativeV3 || state.enforcerPursuitV5) return;
   if (state.boardingReturnV13) return;
   const checkpointX =
     state.checkpointPositions[state.nextCheckpointIndex];
@@ -4679,7 +4850,7 @@ function addHonor(
   value: number,
   kind: HonorEvent["kind"],
 ): void {
-  if (state.badBloodNativeV3) return;
+  if (state.badBloodNativeV3 || state.enforcerPursuitV5) return;
   if (state.honorEvents.some((event) => event.id === id)) return;
   state.honorEvents.push({ id, label, value, kind });
   state.honor += value;
@@ -4824,6 +4995,9 @@ function currentObjective(
   state: GameState,
   mission: MissionDefinition,
 ): { title: string; detail: string; glyph: ObjectiveGlyphV202 | null } {
+  if (state.enforcerPursuitV5) return { title: "Sortir du relais hors contact", glyph: "extraire",
+    detail: state.enforcerPursuitV5.protection <= 0 ? "Le capteur se retire vivant. Rejoins le seuil droit et interagis." :
+      "Perds le contact visuel et thermique pendant deux secondes, puis gagne le seuil droit. La pause permet la reddition." };
   if (state.badBloodNativeV3) return { title: "Rejoindre la sortie du secteur", glyph: "extraire",
     detail: state.badBloodNativeV3.assault ? "La transmission conserve tes actes. Atteins le seuil à droite et interagis." :
       "Le chasseur te laisse traverser. Tu peux quitter le secteur sans l’attaquer." };
@@ -5133,6 +5307,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     enemyBrains: state.aiBrains, covers: companionCoversV27,
   };
   return {
+    enforcerPursuitBlockedV5: state.enforcerPursuitBlockedV5,
+    enforcerPursuitV5: state.enforcerPursuitV5 ? { ...state.enforcerPursuitV5 } : undefined,
     nativePredationBlockedV3: state.nativePredationBlockedV3,
     companionDeathBlockedV4: state.companionDeathBlockedV4,
     nativePredationV3: state.badBloodNativeV3,
@@ -5199,6 +5375,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
         };
       }),
     },
+    apprenticeTrialV5: apprenticeTrialNativeReadoutV5(state.insertion?.apprenticeTrialV5),
     fieldPackV112:{
       carried:fieldItems,
       nearby:(state.huntRites.stashedSpecimensV112??[]).flatMap(entry=>{
@@ -5308,7 +5485,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     kills: state.kills,
     scans: state.scans,
     bossName: state.boss.active ? mission.boss.name : "",
-    bossHealth: Math.max(0, state.boss.health),
+    bossHealth: state.enforcerPursuitV5?.protection ?? Math.max(0, state.boss.health),
     bossMaxHealth: state.boss.maxHealth,
     bossPhase: state.customLevel ? "" : bossPhase?.label ?? "",
     hydraHeads: mission.id === "swamp-hydra" && state.boss.active
@@ -5540,6 +5717,7 @@ function resultFor(
     ...(state.fieldSupplyFlightV3 ? { fieldSupplyV3: fieldSupplyReportFromArsenalV3(state.fieldSupplyFlightV3,
       state.arsenal, outcome === "success" ? "extracted" : outcome) ?? undefined } : {}),
     insertionOutcome: state.insertion ? huntInsertionOutcome(state.insertion, state.insertionRunId) : undefined,
+    apprenticeTrialV5: apprenticeTrialEvidenceV5(state.insertion?.apprenticeTrialV5, state.enemies) ?? undefined,
     ...(state.houndFieldV147 ? { houndV147: houndHuntReportFromFieldV147(state.houndFieldV147) } : {}),
     exploration: normalizeExplorationProgress(state.exploration),
     difficultyId: difficulty,
@@ -6853,7 +7031,7 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
     facing: enemy.facing, grounded: true, climbing: false, climbZoneId: null, canopySwing: null,
     cloaked: false, maskOn: !!visual.appearance.biomaskId, aiming: false, medicompTreatment: undefined,
     aimAngle: enemy.facing > 0 ? 0 : Math.PI, aimPoint: { x: enemy.x + enemy.facing * 120, y: enemy.y + 45 },
-    activeWeaponSlot: 0, gauntletOpen: 0, bladeExtension: state.badBloodNativeV3?.assault ? 1 : .15,
+    activeWeaponSlot: 0, gauntletOpen: 0, bladeExtension: state.badBloodNativeV3?.assault ? 1 : state.enforcerPursuitV5 ? .3 : .15,
     attackFlash: enemy.telegraph > 0 ? .15 : 0, melee: createHuntMeleeState(),
     weaponCooldown: 0, weaponChargeSeconds: 0, dreadAngles: Array.from({ length: 8 }, () => 0),
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
@@ -9098,7 +9276,7 @@ function renderGame(
     }
   }
 
-  if (!state.customLevel?.authoredScene && !state.reserveCaptureV2 && !state.boss.active && state.phase !== "extraction") {
+  if (!state.customLevel?.authoredScene && !state.reserveCaptureV2 && !state.enforcerPursuitV5 && !state.boss.active && state.phase !== "extraction") {
     context.save();
     context.globalAlpha = 0.75;
     context.fillStyle = `${palette.danger}66`;
@@ -9400,7 +9578,7 @@ function renderGame(
     const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
       ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
     const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
-    if (state.badBloodNativeV3 && enemy.boss) {
+    if ((state.badBloodNativeV3 || state.enforcerPursuitV5) && enemy.boss) {
       drawNativePredationTargetV3(context, state, assets.nativePredationV3, alpha, reducedMotion);
     } else if (authoredActor) {
       const sprite = authoredActorSpriteV1(authoredActor, enemy, state.elapsed);
@@ -10837,6 +11015,18 @@ function hurtPlayer(
     else if (block.blocked) queueSound(state, "slash");
     if (amount <= 0) return;
   }
+  if (state.enforcerPursuitV5) {
+    if (state.paused || state.enforcerPursuitBlockedV5 || state.enforcerPursuitV5.outcome) return;
+    const remaining = player.health - amount;
+    state.damageTaken += Math.min(amount, Math.max(0, player.health - 1));
+    player.health = Math.max(1, remaining); player.invulnerability = .55;
+    forceDecloak(state, "damage");
+    if (player.medicompTreatment) interruptPlayerMedicomp(state);
+    announce(state, remaining <= 1 ? "Prise de capture achevée. Le prévôt te maintient vivant." : `Prise du capteur : ${Math.ceil(player.health)} intégrité.`, 2, "tactical");
+    queueSound(state, "hit");
+    if (remaining <= 1) finishEnforcerPursuitV5(state, "captured");
+    return;
+  }
   const crackedV146 = heavyHitPieceV146(amount, player.maxHealth, state.heavyWearHitsV146?.length ?? 0,
     piece => armorWearPieceIsWornV172(piece, state.harvestArmorIdV112, player.maskOn));
   if (crackedV146) state.heavyWearHitsV146 = [...(state.heavyWearHitsV146 ?? []), crackedV146];
@@ -11328,12 +11518,16 @@ function damageEnemy(
   struckHead?: HydraHead,
 ): void {
   if (!enemy.alive || !enemy.active) return;
+  if (state.enforcerPursuitV5 && enemy.id === "mission-boss") {
+    damageEnforcerProtectionV5(state, enemy, amount, attacker); return;
+  }
   if (state.badBloodNativeV3 && enemy.id === "mission-boss") {
     damageNativePredationV3(state, enemy, amount, attacker); return;
   }
   if (struckHead && enemy.boss && mission.id === "swamp-hydra" && !enemy.hydraHeads?.[struckHead]) return;
   const appliedAmount =
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
+  const apprenticeHealthBeforeV5 = enemy.health;
   // Keep the existing tissue-damage balance for bites; attribution is a separate fact.
   enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source === "hound" ? "weapon" : source);
   if (enemy.boss && mission.id === "swamp-hydra") {
@@ -11356,6 +11550,9 @@ function damageEnemy(
   if (enemy.boss && appliedAmount > 0) state.preyReengagedV1 = true;
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
+  recordApprenticeTrialStrikeV5(state.insertion?.apprenticeTrialV5, state.insertion, { elapsed: state.elapsed,
+    attackerId: attacker, source, enemy, healthBefore: apprenticeHealthBeforeV5, healthAfter: Math.max(0, enemy.health),
+    world: state.world, covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)) });
 
   if (enemy.boss && !enemy.scanned && !state.rangedBossViolation) {
     state.rangedBossViolation = true;
@@ -12698,6 +12895,14 @@ function interact(
   state: GameState,
   mission: MissionDefinition,
 ): void {
+  if (state.enforcerPursuitV5) {
+    if (state.enforcerPursuitBlockedV5 || state.paused || state.player.health <= 0 || state.enforcerPursuitV5.outcome) return;
+    if (!finishEnforcerPursuitV5(state, "escaped")) announce(state,
+      state.enforcerPursuitV5.contactLostSeconds + 1e-8 < ENFORCER_CONTACT_LOSS_SECONDS_V5
+        ? "Le capteur te voit encore. Perds le contact deux secondes avant de franchir le seuil."
+        : "Rejoins le seuil de sortie à droite, puis interagis.", 3, "tactical");
+    return;
+  }
   if (state.badBloodNativeV3) {
     if (state.nativePredationBlockedV3 || state.paused || state.player.health <= 0) return;
     if (Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 140 &&
@@ -12950,7 +13155,7 @@ function updateObjectiveFlow(
   mission: MissionDefinition,
   difficulty: DifficultyId,
 ): void {
-  if (state.badBloodNativeV3 || state.customLevel?.authoredScene) return;
+  if (state.badBloodNativeV3 || state.enforcerPursuitV5 || state.customLevel?.authoredScene) return;
   if (state.reserveCaptureV2) {
     state.boss.active = false;
     const actor = state.enemies.find(enemy => enemy.id === state.reserveCaptureV2!.config.actorId);
@@ -13215,7 +13420,7 @@ function updateHunterRig(player: PlayerState, delta: number, extracting: boolean
 function currentPredatorLeapWorld(state: GameState): PredatorLeapWorld {
   return {
     platforms: state.world.platforms, floorY: state.world.floorY, minY: state.world.minY ?? 0,
-    minX: 0, maxX: !state.customLevel?.authoredScene && !state.boss.active && state.phase !== "extraction"
+    minX: 0, maxX: !state.customLevel?.authoredScene && !state.enforcerPursuitV5 && !state.boss.active && state.phase !== "extraction"
       ? Math.min(state.world.width - state.player.width, state.world.bossArena.x - 90)
       : state.world.width - state.player.width,
     gravity: GRAVITY,
@@ -14249,7 +14454,7 @@ function updatePlayer(
   }
 
   let maximumX = state.world.width - player.width;
-  if (!state.customLevel?.authoredScene && !state.boss.active && state.phase !== "extraction") {
+  if (!state.customLevel?.authoredScene && !state.enforcerPursuitV5 && !state.boss.active && state.phase !== "extraction") {
     maximumX = state.world.bossArena.x - 90;
   }
   const boundedX = clamp(player.x, 0, maximumX);
@@ -15280,6 +15485,7 @@ function updateBoss(
   delta: number,
 ): void {
   const boss = state.boss;
+  if (state.enforcerPursuitV5) { updateEnforcerPursuitV5(state, mission, delta); return; }
   if (state.badBloodNativeV3) {
     if (state.nativePredationBlockedV3) return;
     if (state.badBloodNativeV3.assault) updateRegularEnemy(state, boss, mission, delta);
@@ -17540,6 +17746,9 @@ function stepGame(
   cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
 ): void {
   if (state.companionDeathBlockedV4) { state.paused = true; input.pressed.clear(); return; }
+  if (state.enforcerPursuitV5 && (state.enforcerPursuitBlockedV5 || enforcerPursuitRuntimeV5.get(state)?.finished || state.enforcerPursuitV5.outcome)) {
+    state.paused = true; input.pressed.clear(); return;
+  }
   if (state.badBloodNativeV3 && (state.nativePredationBlockedV3 || nativePredationRuntimeV3.get(state)?.finished)) {
     state.paused = true; input.pressed.clear(); return;
   }
@@ -17552,6 +17761,11 @@ function stepGame(
   }
   stepHuntSimulation(state, mission, loadout, inventory, appearance, difficulty, input, delta, finish,
     loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
+  if (state.enforcerPursuitV5 && state.player.health <= 0 && !state.enforcerPursuitBlockedV5) {
+    // The intervention has no lethal terrain or execution policy. If a generic
+    // failure path reaches zero, the owning encounter resolves a live capture.
+    state.player.health = 1; state.phase = "target"; finishEnforcerPursuitV5(state, "captured"); return;
+  }
   if (state.badBloodNativeV3 && state.player.health <= 0 && !state.nativePredationBlockedV3) {
     finishNativePredationV3(state, "failed"); return;
   }
@@ -17683,7 +17897,7 @@ function stepHuntSimulation(
   state.arsenal = tickArsenalRuntime(state.arsenal, delta);
   updateRevealEffects(state);
   updateWeaponBleeding(state, mission, delta);
-  if (state.nativePredationBlockedV3) return;
+  if (state.nativePredationBlockedV3 || state.enforcerPursuitBlockedV5 || state.enforcerPursuitV5?.outcome) return;
 
   const terrainXBeforeV1 = state.player.x;
   const terrainGroundedBeforeV1 = state.player.grounded;
@@ -17782,6 +17996,7 @@ function stepHuntSimulation(
   updateHoundV147(state, mission, playerInput, delta, directHoundOrder, directLeash, appearance, directLeashLength);
   const bossXBeforeUpdate = state.boss.x;
   updateBoss(state, mission, difficulty, delta);
+  if (state.enforcerPursuitBlockedV5 || state.enforcerPursuitV5?.outcome) return;
   if (state.customLevel?.escort || state.customLevel?.bossMotion) {
     stepHuntCustomExtensionsV1(state, mission, delta, bossXBeforeUpdate);
   }
@@ -17789,9 +18004,9 @@ function stepHuntSimulation(
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
   updateProjectiles(state, mission, delta);
-  if (state.nativePredationBlockedV3) return;
+  if (state.nativePredationBlockedV3 || state.enforcerPursuitBlockedV5 || state.enforcerPursuitV5?.outcome) return;
   updateLaserMines(state, mission, delta, previousMineTargets);
-  if (state.nativePredationBlockedV3) return;
+  if (state.nativePredationBlockedV3 || state.enforcerPursuitBlockedV5 || state.enforcerPursuitV5?.outcome) return;
   updateGoreParticles(state, delta);
   if(state.huntRites)updateHuntRitesV77(state, delta);
   updateFieldGadgetsV1(state);
@@ -18102,6 +18317,7 @@ function createEmptyHunterAssetBank(): AssetBank {
 // ---------------------------------------------------------------------------
 
 export default function HuntCanvas({
+  enforcerPursuitV5, onEnforcerPursuitCheckpointV5, onEnforcerPursuitFinishV5,
   onCompanionDeathsV4, knownCompanionDeathsV4,
   nativePredationV3, onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3,
   playerRecoverySpeedV1 = 1,
@@ -18132,6 +18348,7 @@ export default function HuntCanvas({
   companionBracersV24,
   loyaltyPledgedIds,
   loyaltyCombatV26,
+  apprenticeTrialV5,
   companionWardrobesV21,
   companionMasteryV22,
   companionTrainingV23,
@@ -18185,6 +18402,11 @@ export default function HuntCanvas({
   const [frozenPlayerInjuryModeV1] = useState(() => normalizePlayerInjuryModeV1(playerInjuryModeV1));
   const [frozenPlayerTraumaEnabledV1] = useState(() => playerTraumaEnabledV1 === true);
   const [frozenCustomLevel] = useState(() => customLevel ?? null);
+  const [frozenEnforcerPursuitV5] = useState(() => enforcerPursuitV5 ? { ...enforcerPursuitV5 } : null);
+  const enforcerCallbacksRefV5 = useRef({ onEnforcerPursuitCheckpointV5, onEnforcerPursuitFinishV5 });
+  useEffect(() => { enforcerCallbacksRefV5.current = { onEnforcerPursuitCheckpointV5, onEnforcerPursuitFinishV5 }; },
+    [onEnforcerPursuitCheckpointV5, onEnforcerPursuitFinishV5]);
+  const retryEnforcerPursuitRefV5 = useRef<() => void>(() => undefined);
   const [frozenNativePredationV3] = useState(() => nativePredationV3 ? { ...nativePredationV3 } : null);
   const nativePredationCallbacksRefV3 = useRef({ onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3 });
   useEffect(() => { nativePredationCallbacksRefV3.current = { onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3 }; },
@@ -18210,6 +18432,7 @@ export default function HuntCanvas({
   const [frozenNativeHuntV14] = useState(() => frozenNativeBoardingV13 && !!onBoardingHuntCheckpointV14);
   const [frozenPreyContinuityV1] = useState(() => preyContinuityV1 ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
+  const [frozenApprenticeTrialV5] = useState(() => apprenticeTrialV5 === undefined ? undefined : inspectApprenticeTrialIntentV5(apprenticeTrialV5));
   const [frozenHound] = useState(() => {
     if (!houndV147 || houndV147.condition !== "ready") return null;
     if (houndV147.catalogueId !== BRECHE_HOUND_ID_V147) return houndV147;
@@ -18455,6 +18678,7 @@ export default function HuntCanvas({
 
   const huntDialogOpen = !externallyPaused && (
     ui.companionDeathBlockedV4 ||
+    ui.enforcerPursuitBlockedV5 ||
     !!ui.supportExitPromptV2 ||
     (missionOpeningOpen && assetsReady) ||
     (!missionOpeningOpen && ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
@@ -18589,6 +18813,9 @@ export default function HuntCanvas({
       frozenReserveCaptureV2,
     );
     if (frozenNativePredationV3) configureNativePredationV3(game, frozenNativePredationV3, difficulty);
+    if (frozenEnforcerPursuitV5) configureEnforcerPursuitV5(game, frozenEnforcerPursuitV5, difficulty);
+    const invalidApprenticeTrialV5 = frozenApprenticeTrialV5 !== undefined &&
+      !configureApprenticeTrialV5(game, frozenApprenticeTrialV5, encounterRun);
     game.nativeBoardingV13 = frozenNativeBoardingV13;
     game.mimicryAvailableClipIdsV275 = frozenMimicryClipIdsV275;
     game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "new", profile: frozenMimicryProfileV276,
@@ -18605,6 +18832,7 @@ export default function HuntCanvas({
       frozenCustomLevel,
     );
     let invalidResume =
+      invalidApprenticeTrialV5 ||
       (resumeSnapshot != null && !restoredHunt) ||
       (resumeRetryCheckpoint != null && !restoredRetry) ||
       [restoredHunt, restoredRetry].some(saved => saved && (
@@ -18614,9 +18842,12 @@ export default function HuntCanvas({
         (saved.checkpoint.playerAnatomicalTraumaV1 !== undefined && (!game.playerTraumaEnabledV1 ||
           !isPlayerAnatomicalTraumaV1(saved.checkpoint.playerAnatomicalTraumaV1, mission.id, encounterRun, game.playerInjuryModeV1))) ||
         ((game.badBloodNativeV3 || saved.checkpoint.badBloodNativeV3) && !nativePredationCheckpointMatchesV3(game, saved.checkpoint)) ||
+        ((game.enforcerPursuitV5 || saved.checkpoint.enforcerPursuitV5) && !enforcerCheckpointMatchesV5(game, saved.checkpoint)) ||
+        (!!game.enforcerPursuitV5 && resumeRetryCheckpoint != null) ||
         !huntSupportCheckpointMatchesV2(game, saved.checkpoint) ||
         !fieldSupplyCheckpointMatchesV3(game, saved.checkpoint) ||
         !houndTrackingCheckpointMatchesV4(game, saved.checkpoint) ||
+        !apprenticeTrialCheckpointMatchesV5(game, saved.checkpoint) ||
         saved.checkpoint.insertion?.mortalityV4 && (saved.checkpoint.insertion.mortalityV4.runId !== game.insertionRunId ||
           saved.checkpoint.insertion.mortalityV4.missionId !== mission.id || saved.checkpoint.insertion.mortalityV4.encounterRun !== encounterRun) ||
         !restoreHuntInsertion(saved.checkpoint.insertion, game.insertion.runId, game.world) ||
@@ -18675,7 +18906,7 @@ export default function HuntCanvas({
     // The presentation gate never advances the simulation. Native boarding first records its real insertion.
     // Any native/legacy resume (including a passage checkpoint) skips this briefing.
     const openingRunId = `${mission.id}:${encounterRun}`;
-    let openingActive = !invalidResume && resumeSnapshot == null &&
+    let openingActive = !invalidResume && !game.enforcerPursuitV5 && resumeSnapshot == null &&
       resumeRetryCheckpoint == null && openingSeenRunRef.current !== openingRunId;
     let openingInterruptedV14 = false;
     if (resumeSnapshot != null || resumeRetryCheckpoint != null) openingSeenRunRef.current = openingRunId;
@@ -18962,7 +19193,7 @@ export default function HuntCanvas({
     // Each original campaign companion owns its anatomy/armor bank. Sharing the
     // player's appearance would turn a save or equipment change into an identity swap.
     assets.insertionCompanions = {};
-    const nativeTargetLookV3 = game.badBloodNativeV3 ? nativePredationAppearanceV3(game.badBloodNativeV3.targetId) : null;
+    const nativeTargetLookV3 = game.enforcerPursuitV5 ? enforcerAppearanceV5() : game.badBloodNativeV3 ? nativePredationAppearanceV3(game.badBloodNativeV3.targetId) : null;
     const nativeRigActorsV3: { member: HuntCompanion | null; appearance?: HunterAppearance }[] = [
       ...game.insertion.companions.map(member => ({ member })),
       ...(nativeTargetLookV3 ? [{ member: null, appearance: nativeTargetLookV3 }] : []),
@@ -19312,7 +19543,7 @@ export default function HuntCanvas({
       if (alive) {
         const missing = authoredSpritesV1.filter(sprite => !assets.authoredSpritesV1?.[sprite.src]).map(sprite => sprite.src);
         const nativeVisualV3 = assets.nativePredationV3;
-        if (game.badBloodNativeV3 && nativeVisualV3) {
+        if ((game.badBloodNativeV3 || game.enforcerPursuitV5) && nativeVisualV3) {
           const { appearance: look, assets: bank } = nativeVisualV3;
           for (const id of HUNTER_BODY_PART_IDS) if (!bank.hunterBodyParts[id])
             missing.push(hunterBodyPartPath(look.bodyMorphId, id, look.headStyleId));
@@ -19347,7 +19578,7 @@ export default function HuntCanvas({
 
     const restart = () => {
       if (game.companionDeathBlockedV4) return;
-      if (game.badBloodNativeV3) return;
+      if (game.badBloodNativeV3 || game.enforcerPursuitV5) return;
       if (frozenReserveCaptureV2) return;
       // V155: a Hardcore death is final; the retry and relay are never offered.
       if (hardcoreHunt && game.phase === "dead") return;
@@ -19493,6 +19724,15 @@ export default function HuntCanvas({
       pending: null, finished: false,
     });
     retryNativePredationRefV3.current = () => { retryNativePredationV3(game); input.pressed.clear(); setUi(snapshot(game, mission)); };
+    if (game.enforcerPursuitV5 && !invalidResume) {
+      enforcerPursuitRuntimeV5.set(game, {
+        checkpoint: payload => enforcerCallbacksRefV5.current.onEnforcerPursuitCheckpointV5?.(payload) === true,
+        finish: (result, payload) => enforcerCallbacksRefV5.current.onEnforcerPursuitFinishV5?.(result, payload) === true,
+        pending: null, finished: false,
+      });
+      checkpointEnforcerPursuitV5(game);
+    }
+    retryEnforcerPursuitRefV5.current = () => { retryEnforcerPursuitV5(game); input.pressed.clear(); setUi(snapshot(game, mission)); };
     const publishNativeDecisionV13 = () => {
       const session = game.boardingReturnV13;
       if (session?.phase !== "decision" || nativeDecisionNotifiedV13) return;
@@ -19534,6 +19774,10 @@ export default function HuntCanvas({
       handler: ((payload: HuntPersistencePayload) => void | boolean) | undefined,
     ) => {
       if (game.companionDeathBlockedV4) return;
+      if (game.enforcerPursuitV5) {
+        if (!game.enforcerPursuitBlockedV5 && !enforcerPursuitRuntimeV5.get(game)?.finished) checkpointEnforcerPursuitV5(game);
+        lastPersistedElapsed = game.elapsed; lastObservedPaused = game.paused; setUi(snapshot(game, mission)); return;
+      }
       if (game.badBloodNativeV3) {
         if (!game.nativePredationBlockedV3 && !nativePredationRuntimeV3.get(game)?.finished)
           checkpointNativePredationV3(game);
@@ -19574,6 +19818,7 @@ export default function HuntCanvas({
     }
     togglePauseRef.current = () => {
       if (game.companionDeathBlockedV4) return;
+      if (game.enforcerPursuitBlockedV5 || enforcerPursuitRuntimeV5.get(game)?.finished || game.enforcerPursuitV5?.outcome) return;
       if (game.nativePredationBlockedV3 || nativePredationRuntimeV3.get(game)?.finished) return;
       if (game.phase === "dead" || game.phase === "finished" || game.boardingCheckpointBlockedV13 || game.supportExitPromptV2 ||
           game.boardingReturnV13?.phase === "decision") return;
@@ -19599,6 +19844,7 @@ export default function HuntCanvas({
     };
     reportFailureRef.current = () => {
       if (game.companionDeathBlockedV4) return;
+      if (game.enforcerPursuitV5) { if (game.player.health <= 0) game.player.health = 1; finishEnforcerPursuitV5(game, "captured"); return; }
       if (game.badBloodNativeV3) { finishNativePredationV3(game, "failed"); return; }
       if (game.failureReported) return;
       game.failureReported = true;
@@ -19606,6 +19852,7 @@ export default function HuntCanvas({
     };
     requestAbortRef.current = () => {
       if (game.companionDeathBlockedV4) return;
+      if (game.enforcerPursuitV5) { finishEnforcerPursuitV5(game, "surrendered"); setUi(snapshot(game, mission)); return; }
       if (game.badBloodNativeV3) { finishNativePredationV3(game, game.player.health <= 0 ? "failed" : "abandoned"); setUi(snapshot(game, mission)); return; }
       // V155: abandoning cannot turn a Hardcore death into an interrupted hunt.
       if (hardcoreHunt && game.phase === "dead") return;
@@ -19627,7 +19874,7 @@ export default function HuntCanvas({
     };
     requestRetreatRefV1.current = () => {
       if (game.companionDeathBlockedV4) return;
-      if (game.badBloodNativeV3) return;
+      if (game.badBloodNativeV3 || game.enforcerPursuitV5) return;
       if (!game.paused || openingActive || game.supportExitPromptV2 || game.phase === "dead" || game.phase === "finished") return;
       if (game.customLevel?.authoredScene?.extractionMode === 'memory') {
         announce(game, 'Ce souvenir se clôt au seuil de sortie ; tu peux aussi abandonner le fragment.', 3.2);
@@ -19664,7 +19911,8 @@ export default function HuntCanvas({
       if (!intent) canvas.focus({ preventScroll: true });
     };
     requestSuspendRef.current = () => {
-      if (game.nativePredationBlockedV3) return;
+      if (game.nativePredationBlockedV3 || game.enforcerPursuitBlockedV5) return;
+      if (game.enforcerPursuitV5) { game.paused = true; checkpointEnforcerPursuitV5(game); setUi(snapshot(game, mission)); return; }
       if (game.phase === "dead" || game.phase === "finished") return;
       input.pressed.clear();
       input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
@@ -19955,6 +20203,10 @@ export default function HuntCanvas({
           input,
           fixedStep,
           (result) => {
+            if (game.enforcerPursuitV5) {
+              if (game.player.health <= 0) game.player.health = 1;
+              finishEnforcerPursuitV5(game, "captured"); return;
+            }
             if (game.badBloodNativeV3) { finishNativePredationV3(game, result.outcome); return; }
             // The owning boarding screen gets only verified local terrain
             // openings BEFORE it opens the return scene. No other hunt
@@ -20023,7 +20275,7 @@ export default function HuntCanvas({
       if (game.phase !== lastObservedPhase) {
         lastObservedPhase = game.phase;
         if (game.phase === "dead") {
-          if (!game.badBloodNativeV3 && !boardingNativeHuntLifecycleV14.has(game)) {
+          if (!game.badBloodNativeV3 && !game.enforcerPursuitV5 && !boardingNativeHuntLifecycleV14.has(game)) {
           if ((game.supportLeaseV2 || game.fieldSupplyFlightV3) && !hardcoreHunt) {
             const retryPayload = supportRetryPayloadV2(game, insertionRetryCheckpointV2);
             if (retryPayload) persistHuntRef.current?.(retryPayload);
@@ -20134,6 +20386,7 @@ export default function HuntCanvas({
     frozenMimicryProfileV276,
     gauntletVisualId,
     frozenInsertion,
+    frozenApprenticeTrialV5,
     frozenInsertionShipId,
     frozenCompanionWardrobesV21,
     frozenCompanionBracersV24,
@@ -20147,6 +20400,7 @@ export default function HuntCanvas({
     frozenHeavyWear,
     frozenCustomLevel,
     frozenNativePredationV3,
+    frozenEnforcerPursuitV5,
     frozenReserveCaptureV2,
     frozenNativeBoardingV13,
     frozenBoardingDecksV16,
@@ -20395,6 +20649,9 @@ export default function HuntCanvas({
       data-native-predation-v3={ui.nativePredationV3?.targetId}
       data-native-predation-assault={ui.nativePredationV3?.assault}
       data-native-predation-killed={ui.nativePredationV3?.killed}
+      data-enforcer-pursuit-v5={ui.enforcerPursuitV5?.runId}
+      data-enforcer-protection-v5={ui.enforcerPursuitV5?.protection}
+      data-enforcer-contact-lost-v5={ui.enforcerPursuitV5?.contactLostSeconds}
       data-hunt-host-paused={externallyPaused}
       data-gamepad-scene-v1={externallyPaused ? undefined : "hunt"}
       data-hunt-native-elapsed={ui.elapsed}
@@ -20523,12 +20780,29 @@ export default function HuntCanvas({
         </button>}
       </section>}
 
+      {ui.enforcerPursuitV5 && <section className={presentationStyles.fieldLoadV112} aria-label="Interception Enforcer" data-enforcer-status-v5>
+        <strong>Capture vivante · Protection du capteur {Math.ceil(ui.enforcerPursuitV5.protection)} / {ui.enforcerPursuitV5.maxProtection}</strong>
+        <progress aria-label="Protection de capture" value={ui.enforcerPursuitV5.protection} max={ui.enforcerPursuitV5.maxProtection} />
+        <p>{ui.enforcerPursuitV5.protection <= 0 ? "Shaal-Keth se retire vivant. Rejoins encore le seuil de sortie." :
+          `Hors contact visuel et thermique : ${Math.min(2, ui.enforcerPursuitV5.contactLostSeconds).toFixed(1)} / 2 s. Les bruits et traces peuvent encore guider sa recherche.`}</p>
+        <p>La sortie reste à droite. La pause permet de se rendre ; le mandat survit à la fuite.</p>
+      </section>}
+
       {!isAuthoredMemory && (ui.insertion.members.length > 0 || ui.insertion.method === 'ship' || ui.podRecovery) && <details className={presentationStyles.fieldLoadV112}
-        open={ui.phase === 'extraction' || ui.podRecovery?.phase === 'countdown' || ui.insertion.members.some(member => member.lavaRescueSecondsV4 !== null) ? true : undefined}>
+        open={ui.apprenticeTrialV5 || ui.phase === 'extraction' || ui.podRecovery?.phase === 'countdown' || ui.insertion.members.some(member => member.lavaRescueSecondsV4 !== null) ? true : undefined}>
         <summary>{ui.insertion.method === 'ship' ? 'Vaisseau posé' : 'Capsules au sol'}{' · '}
           {ui.insertion.members.length > 0 ? 'Triade · ordres et état' : 'Chasseur seul'}
           {ui.insertion.members.some(member => member.lavaRescueSecondsV4 !== null) ? ' · COMPAGNON EN DANGER DANS LA LAVE' : ''}
           {ui.insertion.searchRemaining > 0 ? ` · Point d’insertion recherché ${Math.ceil(ui.insertion.searchRemaining)} s` : ''}</summary>
+        {ui.apprenticeTrialV5 && <section data-apprentice-trial-hud-v5 aria-label="Épreuve personnelle de l’apprenti">
+          <strong>{expeditionMember(ui.apprenticeTrialV5.id)?.name} · {ui.apprenticeTrialV5.title}</strong>
+          <p>{ui.apprenticeTrialV5.instruction}</p>
+          <progress aria-label="Geste personnel accompli" value={ui.apprenticeTrialV5.value} max={ui.apprenticeTrialV5.target} />
+          <p>{Math.floor(ui.apprenticeTrialV5.value * 10) / 10} / {ui.apprenticeTrialV5.target} {ui.apprenticeTrialV5.unit}
+            {' · '}{ui.apprenticeTrialV5.strikes} frappe(s) personnelle(s) · {ui.apprenticeTrialV5.damageShare} % des dégâts de cette proie.</p>
+          <p>{ui.apprenticeTrialV5.ready ? 'Geste personnel observé. Ramène encore l’apprenti et son témoin vivants ; la marque sera proposée aux archives.' :
+            `L’apprenti doit porter au moins deux frappes, la moitié des dégâts et le coup décisif sous les yeux de ${expeditionMember(frozenApprenticeTrialV5?.witnessId)?.name ?? 'son témoin'}.`}</p>
+        </section>}
         {!huntDialogOpen && companionOrders()}
         {ui.podRecovery && <div data-hunt-pod-panel>
           <p role="status" aria-live="polite" aria-atomic="true">
@@ -20561,7 +20835,7 @@ export default function HuntCanvas({
           {" · "}Bruit des pas et réceptions +{Math.round((ui.fieldLoadV112.noiseMultiplier - 1) * 100)} %.
           {" "}Les carcasses se déplacent au sol et sont déposées avant un saut, une prise ou le combat.</p>
       </details>
-      {!isAuthoredMemory && !huntDialogOpen && ui.phase !== "finished" && <HuntWristcomp
+      {!isAuthoredMemory && !frozenEnforcerPursuitV5 && !huntDialogOpen && ui.phase !== "finished" && <HuntWristcomp
         state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
         trackShortcut={controlActionShortcut("hunt.wristcompTrack", activeBindings)}
         trackUnavailable={ui.wristcompTrackUnavailable}
@@ -20808,7 +21082,16 @@ export default function HuntCanvas({
             </div>
           </div>
         </HuntViewportDialogV79>}
-        {!ui.companionDeathBlockedV4 && !ui.nativePredationBlockedV3 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
+        {ui.enforcerPursuitBlockedV5 && <HuntViewportDialogV79>
+          <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
+            <div role="dialog" aria-modal="true" aria-labelledby="enforcer-save-title-v5" ref={huntDialogRef} tabIndex={-1} style={styles.modal}>
+              <h2 id="enforcer-save-title-v5">Interception figée</h2>
+              <p>La sauvegarde n’a pas confirmé le dernier point de la poursuite. Réessaie cet enregistrement exact ; la capture, la sortie et la protection du capteur ne changent pas pendant l’attente.</p>
+              <button type="button" data-enforcer-retry-v5 style={styles.primaryButton} onClick={() => retryEnforcerPursuitRefV5.current()}>Réessayer cet enregistrement</button>
+            </div>
+          </div>
+        </HuntViewportDialogV79>}
+        {!ui.companionDeathBlockedV4 && !ui.nativePredationBlockedV3 && !ui.enforcerPursuitBlockedV5 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
             <div
@@ -20820,9 +21103,10 @@ export default function HuntCanvas({
               style={{ ...styles.modal, width: "min(100%, 760px)", maxHeight: "calc(100svh - 32px)", overflowY: "auto", boxSizing: "border-box" }}
             >
               <span style={styles.modalKicker}>BIOMASK EN VEILLE</span>
-              <h2 id="hunt-pause-title" style={styles.modalTitle}>Chasse en pause · Carte et sac</h2>
+              <h2 id="hunt-pause-title" style={styles.modalTitle}>{frozenEnforcerPursuitV5 ? "Interception en pause · Passage du relais" : "Chasse en pause · Carte et sac"}</h2>
               <p style={styles.modalCopy}>
-                {frozenNativePredationV3 ? "Le passage est figé. Reprends quand tu es prêt ; les actes enregistrés restent au dossier."
+                {frozenEnforcerPursuitV5 ? "La poursuite est figée. Reprends ce même passage ou accepte la capture vivante ; la reddition conserve tes affaires et ouvre le dossier."
+                  : frozenNativePredationV3 ? "Le passage est figé. Reprends quand tu es prêt ; les actes enregistrés restent au dossier."
                   : "Les systèmes sont figés. Reprends quand tu es prêt à honorer le rite."}
               </p>
               {ui.boardingCheckpointBlockedV13 && <p role="alert" style={styles.modalCopy}>
@@ -20865,7 +21149,7 @@ export default function HuntCanvas({
                 >
                   Suspendre et sauvegarder
                 </button>}
-                {!frozenNativePredationV3 && !isShipBoardingHost && !isAuthoredMemory && <button
+                {!frozenNativePredationV3 && !frozenEnforcerPursuitV5 && !isShipBoardingHost && !isAuthoredMemory && <button
                   type="button"
                   onClick={() => requestRetreatRefV1.current()}
                   style={styles.secondaryButton}
@@ -20879,10 +21163,10 @@ export default function HuntCanvas({
                   style={styles.ghostButton}
                   disabled={ui.boardingCheckpointBlockedV13}
                 >
-                  {isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
+                  {frozenEnforcerPursuitV5 ? "Se rendre · capture vivante et dossier" : isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
                 </button>}
               </div>
-              {!isAuthoredMemory && <HuntWristcomp
+              {!isAuthoredMemory && !frozenEnforcerPursuitV5 && <HuntWristcomp
                 expanded state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
                 onPin={id => wristcompPinRef.current(id)}
               />}
@@ -20892,7 +21176,13 @@ export default function HuntCanvas({
                   {ui.authoredV1?.completedIds.includes(objective.id) ? '✓ ' : ''}{objective.label}
                 </li>)}</ol>
               </section>}
-              {!isShipBoardingHost && !frozenCustomLevel?.authoredScene && <>
+              {frozenEnforcerPursuitV5 && <section aria-label="Passage du relais" data-enforcer-pause-route-v5>
+                <h3>Sortie entre les contrevents</h3>
+                <p>{ui.objective}</p>
+                <p>Les plateformes et les contrevents offrent des passages et des couverts. Le seuil de sortie se trouve à droite ; il faut l’atteindre après deux secondes sans contact visuel ou thermique.</p>
+                <p>La reddition reste disponible ici. Une fuite conserve le mandat au dossier.</p>
+              </section>}
+              {!isShipBoardingHost && !frozenCustomLevel?.authoredScene && !frozenEnforcerPursuitV5 && <>
                 {localMapAvailableV1 && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
                   <strong>Plan local · salles, étages et passages</strong>
                   <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
@@ -20929,7 +21219,7 @@ export default function HuntCanvas({
           </HuntViewportDialogV79>
         ) : null}
 
-        {!externallyPaused && !ui.supportExitPromptV2 && ui.phase === "dead" && !frozenNativeHuntV14 && !frozenNativePredationV3 ? (
+        {!externallyPaused && !ui.supportExitPromptV2 && ui.phase === "dead" && !frozenNativeHuntV14 && !frozenNativePredationV3 && !frozenEnforcerPursuitV5 ? (
           <div style={styles.modalBackdrop} data-hunt-dialog-backdrop>
             <div
               ref={huntDialogRef}
@@ -21287,7 +21577,7 @@ export default function HuntCanvas({
       </footer>
       </details>
 
-      {!externallyPaused && !ui.nativePredationBlockedV3 && missionOpeningOpen && assetsReady ? (
+      {!externallyPaused && !ui.nativePredationBlockedV3 && !ui.enforcerPursuitBlockedV5 && missionOpeningOpen && assetsReady ? (
         <HuntViewportDialogV79>
         <div className={presentationStyles.openingBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop data-mission-opening-v78>
           <div ref={huntDialogRef} className={presentationStyles.openingPanel}

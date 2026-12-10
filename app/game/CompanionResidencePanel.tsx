@@ -51,6 +51,8 @@ import { CADET_DRILL_V23_FATIGUE_CAP, CADET_DRILL_V23_LIMIT, cadetDrillProgramV2
   cadetTrainingRecordForV23, cadetTrainingProofAvailableV23 } from './systems/companionTrainingV23';
 import { CADET_SPARRING_MENTORS_V25, isCadetSparringMentorV25 } from './systems/cadetMentorsV25';
 import styles from './CompanionResidencePanel.module.css';
+import ApprenticeTrialPanelV5 from './ApprenticeTrialPanelV5';
+import { apprenticeTrialRecordForV5, type ApprenticeTrialCommandV5 } from './systems/apprenticeTrialV5';
 
 /** Controlled by the normal campaign writer. The scene supplies live world
  * coordinates, never a menu-selected room pretending to be an inspection. */
@@ -59,6 +61,7 @@ export interface CompanionResidenceControlled {
   selectedShipId: ShipId;
   ownedShipIds: readonly ShipId[];
   onAction: (action: CompanionResidenceAction, observation: CompanionResidenceObservation) => boolean;
+  onApprenticeTrialActionV5?: (command: ApprenticeTrialCommandV5) => boolean;
 }
 export interface CompanionResidencePanelProps {
   controlled: CompanionResidenceControlled;
@@ -235,7 +238,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
           definition={definition} member={state.members.find(member => member.id === definition.id)} state={state}
           controlled={controlled} site={site} stationId={stationId} ready={stationReady} atDock={atDock}
           careOffer={careContext ? companionCareOfferV28(careContext, definition.id) : null}
-          canNavigate={available} act={act} navigate={navigate} />)}</div>
+          canNavigate={available} act={act} navigate={navigate} observe={observe} />)}</div>
       </section>
       {site === 'clan' && <section className={styles.capacity} aria-label="Capacité des quartiers du clan">
         <div><h4>Ponts du clan · {state.clanCapacity} personnes</h4><p>Joueur compris : {state.clanCapacity - 1} emplacements pour les alliés. Les capacités 7 / 13 / 19 n’attribuent aucun occupant.</p></div>
@@ -305,15 +308,17 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
 }
 
 function ResidentCard({ definition, member, state, controlled, site, stationId, ready, atDock,
-  careOffer, canNavigate = ready, act, navigate }: {
+  careOffer, canNavigate = ready, act, navigate, observe }: {
   definition: CompanionResidenceDefinition; member?: CompanionResident; state: CompanionResidenceState;
   controlled: CompanionResidenceControlled; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; atDock: boolean;
   careOffer?: CompanionCareOfferV28 | null; canNavigate?: boolean;
   act: (action: CompanionResidenceCommand) => boolean; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
+  observe: () => CompanionResidenceObservation | null;
 }) {
   const [destination, setDestination] = useState(site === 'clan' ? 'clan' : `personal:${controlled.selectedShipId}`);
   const selectId = useId();
   const { save, ownedShipIds } = controlled;
+  const personalTrial = apprenticeTrialRecordForV5(save, definition.id);
   const cadet = acolyteProfileV1(definition.id);
   const customWardrobe = isOriginalYautjaWardrobeEligibleV21(definition.id);
   const wardrobeBase = customWardrobe ? expeditionMemberAppearance(definition.id as ExpeditionMemberId) : null;
@@ -398,7 +403,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const ships = [...new Set(ownedShipIds)].filter(shipId => companionBerthCapacity({ kind: 'personal', shipId }, state) > 0);
   const target: CompanionHost = destination === 'clan' ? { kind: 'clan', shipId: 'avp-predator-mothership' } : { kind: 'personal', shipId: destination.slice(9) as ShipId };
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
-    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{statusGlyph && <CompanionGlyph id={statusGlyph} />}{deployment && availability !== 'dead' ? 'En mission' : availabilityLabel[availability]}</span></header>
+    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{personalTrial?.status === 'blooded' ? 'Blooded · Chasseur du cercle' : definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{statusGlyph && <CompanionGlyph id={statusGlyph} />}{deployment && availability !== 'dead' ? 'En mission' : availabilityLabel[availability]}</span></header>
     {deathV4 && <p className={styles.requirement} data-companion-memorial-v4={definition.id}>
       Décès confirmé après une exposition prolongée à la lave. Son identité, sa tenue et ses acquis demeurent dans ce dossier.
       Aucun soin ni rapatriement ne permet son retour ; son emplacement peut être libéré après clôture de la sortie.
@@ -604,6 +609,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         Les conditions de rang, de chasses, de justice et de serment restent obligatoires.
       </p>
     </>}
+    {personalTrial && <ApprenticeTrialPanelV5 save={save} id={definition.id} host={trainingHost} observe={observe}
+      onAction={controlled.onApprenticeTrialActionV5} disabled={!ready}
+      onOpenArchives={() => navigate(loyaltyRoom)} />}
     {loyaltyContract && <section data-companion-loyalty={definition.id} className={styles.preparation}>
       <strong>Histoire personnelle : {loyaltyContract.title}</strong>
       <p>{loyaltyContract.preface}</p>

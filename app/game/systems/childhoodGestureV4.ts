@@ -21,7 +21,7 @@ const durations: Record<ChildhoodGestureKindV4, number> = {
 export function childhoodGestureForCommandV4(scene: ChildhoodSceneV3, before: ChildhoodViewV3,
   after: ChildhoodViewV3, command: ChildhoodCommandV3): ChildhoodGestureV4 | null {
   const objective = scene.tasks[before.task];
-  const kind: ChildhoodGestureKindV4 | null = command === 'observe' ? 'observe' : command === 'signal' ? 'signal'
+  const kind: ChildhoodGestureKindV4 | null = command === 'prepare-route' ? 'secure' : command === 'observe' ? 'observe' : command === 'signal' ? 'signal'
     : command === 'wait' ? 'rest' : command === 'report' ? 'report'
       : command === 'act' && objective?.kind === 'take' ? 'take'
         : command === 'act' && objective?.kind === 'secure' ? 'secure'
@@ -29,7 +29,7 @@ export function childhoodGestureForCommandV4(scene: ChildhoodSceneV3, before: Ch
             : command === 'act' && objective?.kind === 'inspect' ? 'observe' : null;
   if (!kind || before.chapter !== after.chapter) return null;
   return { kind, sceneId: scene.id, task: before.task, age: 0, duration: durations[kind],
-    partnerReceived: command === 'signal' && before.allyX !== null && after.allyX !== before.allyX,
+    partnerReceived: command === 'signal' && before.allyX !== null && (after.allyX !== before.allyX || after.fieldV5?.allyLane !== before.fieldV5?.allyLane),
     carryingBefore: before.carrying, carryingAfter: after.carrying };
 }
 export function advanceChildhoodGestureV4(gesture: ChildhoodGestureV4 | null, deltaTicks: number,

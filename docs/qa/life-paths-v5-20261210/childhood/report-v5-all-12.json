@@ -1,0 +1,319 @@
+{
+  "status": "PASS",
+  "scope": "Real NurseryPrologueScreen, V5 version-two routes and real native atlases with a local-storage checkpoint fixture. Both physical ways traversed in every sortie. Not a complete GameClient/new-game playthrough.",
+  "resumeMethod": "Complete Chromium close and reopen using the same on-disk browser profile, without replacing the saved checkpoint.",
+  "softwareCanvas": true,
+  "sourceBudgets": [
+    {
+      "key": "classic-balanced",
+      "foyerImages": 5,
+      "completeImages": 19,
+      "foyerRgbaBytes": 31451712,
+      "completeRgbaBytes": 119541120
+    },
+    {
+      "key": "feral-balanced",
+      "foyerImages": 5,
+      "completeImages": 19,
+      "foyerRgbaBytes": 31451712,
+      "completeRgbaBytes": 119541120
+    },
+    {
+      "key": "super-balanced",
+      "foyerImages": 5,
+      "completeImages": 19,
+      "foyerRgbaBytes": 31451712,
+      "completeRgbaBytes": 119541120
+    }
+  ],
+  "decodedBudgetNote": "Width × height × four bytes for one RGBA buffer, excluding the current backdrop. This is not a measured browser RSS and does not establish the V3 crash cause.",
+  "reports": [
+    {
+      "clan": "canopy",
+      "played": [
+        "canopy-trail",
+        "canopy-partner"
+      ],
+      "rulesVersion": 2,
+      "realComponentAndCommands": true,
+      "routeReports": [
+        {
+          "scene": "canopy-trail",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Tu rapportes trois indices reliés par un trajet parcouru. Le guide peut suivre ton relevé ; il ne t’attribue aucune prise. Trajet parcouru : le tronc couché et la ramure haute. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        },
+        {
+          "scene": "canopy-partner",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Neri a fait le trajet sur ses propres appuis et revient avec toi. Le guide a vu vos deux retours. Trajet parcouru : le tronc couché et la ramure haute. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        }
+      ],
+      "restored": [
+        "canopy-trail-first-task",
+        "canopy-trail-preparation",
+        "canopy-trail-junction",
+        "canopy-trail-return",
+        "canopy-trail-report",
+        "canopy-partner-first-task",
+        "canopy-partner-preparation",
+        "canopy-partner-junction",
+        "canopy-partner-partner-junction",
+        "canopy-partner-return",
+        "canopy-partner-report"
+      ],
+      "junctionReceptions": 2,
+      "viewport": "1024x768",
+      "noOverflow": true,
+      "touch": false,
+      "keyboardPreparation": true,
+      "keyboardObservation": true,
+      "refusedPreparation": true,
+      "pauseRouteInterpolation": true,
+      "gamepadJunction": true,
+      "reducedMotion": false,
+      "foyerBankImages": 5
+    },
+    {
+      "clan": "arid",
+      "played": [
+        "arid-trail",
+        "arid-water"
+      ],
+      "rulesVersion": 2,
+      "realComponentAndCommands": true,
+      "routeReports": [
+        {
+          "scene": "arid-trail",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Ton relevé sépare les marques récentes de celles émoussées par le sable. Le guide garde le trajet que tu as vérifié. Trajet parcouru : le couloir exposé et la halte ombragée. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        },
+        {
+          "scene": "arid-water",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "La jarre et son lien sont revenus à la halte. Le guide vérifie l’objet rendu, puis te laisse défaire toi-même la sangle. Trajet parcouru : le couloir exposé et la halte ombragée. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        }
+      ],
+      "restored": [
+        "arid-trail-first-task",
+        "arid-trail-preparation",
+        "arid-trail-junction",
+        "arid-trail-return",
+        "arid-trail-report",
+        "arid-water-preparation",
+        "arid-water-first-task",
+        "arid-water-cargo",
+        "arid-water-cargo-route",
+        "arid-water-return",
+        "arid-water-report"
+      ],
+      "junctionReceptions": 0,
+      "viewport": "1024x768",
+      "noOverflow": true,
+      "touch": false,
+      "keyboardPreparation": false,
+      "keyboardObservation": false,
+      "refusedPreparation": false,
+      "pauseRouteInterpolation": false,
+      "gamepadJunction": false,
+      "reducedMotion": false,
+      "foyerBankImages": 5
+    },
+    {
+      "clan": "basalt",
+      "played": [
+        "basalt-frame",
+        "basalt-relay"
+      ],
+      "rulesVersion": 2,
+      "realComponentAndCommands": true,
+      "routeReports": [
+        {
+          "scene": "basalt-frame",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Le cadre revient attaché et posé sur ses appuis. L’artisan vérifie les deux attaches avant de reprendre son travail. Trajet parcouru : les marches de l’atelier et la rampe de service. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        },
+        {
+          "scene": "basalt-relay",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Tu rends la plaquette après la réponse reçue depuis la terrasse. Le guide distingue ton signal de l’accusé de réception. Trajet parcouru : les marches de l’atelier et la rampe de service. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        }
+      ],
+      "restored": [
+        "basalt-frame-preparation",
+        "basalt-frame-first-task",
+        "basalt-frame-cargo",
+        "basalt-frame-cargo-route",
+        "basalt-frame-return",
+        "basalt-frame-report",
+        "basalt-relay-first-task",
+        "basalt-relay-preparation",
+        "basalt-relay-junction",
+        "basalt-relay-cargo",
+        "basalt-relay-return",
+        "basalt-relay-report"
+      ],
+      "junctionReceptions": 0,
+      "viewport": "1024x768",
+      "noOverflow": true,
+      "touch": false,
+      "keyboardPreparation": false,
+      "keyboardObservation": false,
+      "refusedPreparation": false,
+      "pauseRouteInterpolation": false,
+      "gamepadJunction": false,
+      "reducedMotion": true,
+      "foyerBankImages": 5
+    },
+    {
+      "clan": "crags",
+      "played": [
+        "crags-relay",
+        "crags-partner"
+      ],
+      "rulesVersion": 2,
+      "realComponentAndCommands": true,
+      "routeReports": [
+        {
+          "scene": "crags-relay",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "La réponse a été vue depuis le balcon avant ton départ. Le guide garde le nom du relais que tu as réellement joint. Trajet parcouru : la corniche exposée et le repli sous la pierre. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        },
+        {
+          "scene": "crags-partner",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Khel et toi revenez au guide après la seconde corniche. Le guide reçoit le trajet que vous avez réellement parcouru. Trajet parcouru : la corniche exposée et le repli sous la pierre. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        }
+      ],
+      "restored": [
+        "crags-relay-first-task",
+        "crags-relay-preparation",
+        "crags-relay-junction",
+        "crags-relay-cargo",
+        "crags-relay-return",
+        "crags-relay-report",
+        "crags-partner-first-task",
+        "crags-partner-preparation",
+        "crags-partner-junction",
+        "crags-partner-partner-junction",
+        "crags-partner-return",
+        "crags-partner-report"
+      ],
+      "junctionReceptions": 2,
+      "viewport": "1024x768",
+      "noOverflow": true,
+      "touch": false,
+      "keyboardPreparation": false,
+      "keyboardObservation": false,
+      "refusedPreparation": false,
+      "pauseRouteInterpolation": false,
+      "gamepadJunction": false,
+      "reducedMotion": false,
+      "foyerBankImages": 5
+    },
+    {
+      "clan": "cavern",
+      "played": [
+        "cavern-trail",
+        "cavern-rubbing"
+      ],
+      "rulesVersion": 2,
+      "realComponentAndCommands": true,
+      "routeReports": [
+        {
+          "scene": "cavern-trail",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Le guide reçoit trois marques de passage. Tu n’as pas transformé l’écho en position certaine derrière la paroi. Trajet parcouru : la galerie basse et le rebord du coude. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        },
+        {
+          "scene": "cavern-rubbing",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "La plaque revient protégée. Le guide compare le relief avec toi ; cette copie d’exercice n’entre pas parmi les trophées. Trajet parcouru : la galerie basse et le rebord du coude. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        }
+      ],
+      "restored": [
+        "cavern-trail-first-task",
+        "cavern-trail-preparation",
+        "cavern-trail-junction",
+        "cavern-trail-return",
+        "cavern-trail-report",
+        "cavern-rubbing-preparation",
+        "cavern-rubbing-first-task",
+        "cavern-rubbing-cargo",
+        "cavern-rubbing-cargo-route",
+        "cavern-rubbing-return",
+        "cavern-rubbing-report"
+      ],
+      "junctionReceptions": 0,
+      "viewport": "1024x768",
+      "noOverflow": true,
+      "touch": false,
+      "keyboardPreparation": false,
+      "keyboardObservation": false,
+      "refusedPreparation": false,
+      "pauseRouteInterpolation": false,
+      "gamepadJunction": false,
+      "reducedMotion": false,
+      "foyerBankImages": 5
+    },
+    {
+      "clan": "marsh",
+      "played": [
+        "marsh-float",
+        "marsh-partner"
+      ],
+      "rulesVersion": 2,
+      "realComponentAndCommands": true,
+      "routeReports": [
+        {
+          "scene": "marsh-float",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Le flotteur et son cordon reviennent au râtelier. Le guide peut les remettre au prochain groupe. Trajet parcouru : la rive basse et les racines hautes. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        },
+        {
+          "scene": "marsh-partner",
+          "usedRoutes": 3,
+          "prepared": 3,
+          "summary": "Seli a rejoint l’abri puis le guide avec toi. La marée a changé le rythme du trajet, sans effacer l’un des deux retours. Trajet parcouru : la rive basse et les racines hautes. Les deux bifurcations ont été vérifiées pendant cette sortie. Dhera nomme les appuis que tu as choisis. Les attentes de Varek n’ont pas accompli le trajet à ta place."
+        }
+      ],
+      "restored": [
+        "marsh-float-preparation",
+        "marsh-float-first-task",
+        "marsh-float-cargo",
+        "marsh-float-cargo-route",
+        "marsh-float-return",
+        "marsh-float-report",
+        "marsh-partner-first-task",
+        "marsh-partner-preparation",
+        "marsh-partner-junction",
+        "marsh-partner-partner-junction",
+        "marsh-partner-return",
+        "marsh-partner-report"
+      ],
+      "junctionReceptions": 2,
+      "viewport": "390x844",
+      "noOverflow": true,
+      "touch": true,
+      "keyboardPreparation": false,
+      "keyboardObservation": false,
+      "refusedPreparation": false,
+      "pauseRouteInterpolation": false,
+      "gamepadJunction": false,
+      "reducedMotion": false,
+      "foyerBankImages": 5
+    }
+  ],
+  "pageErrors": [],
+  "assetFailures": []
+}

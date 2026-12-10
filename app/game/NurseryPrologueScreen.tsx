@@ -20,6 +20,8 @@ import { drawBirthClanV2 } from "./birthClanRenderingV2";
 import { drawChildhoodChapterV3 } from './childhoodChapterRenderingV3';
 import { actChildhoodChaptersV3, childhoodActionBlockV3, childhoodBackdropSrcV3, childhoodCanReportV3, childhoodCommandAllowedV3, childhoodMoveBlockV3, childhoodSceneV3,
   replayChildhoodChaptersV3, type ChildhoodCommandV3 } from './systems/childhoodChaptersV3';
+import { childhoodForkBitV5, childhoodRouteV5 } from './systems/childhoodRoutesV5';
+import { childhoodPrepareBlockV5, childhoodChangeRouteBlockV5 } from './systems/childhoodFieldV5';
 import type { HunterAppearance } from "./types";
 import type { OriginIdV151 } from "./systems/originsV151";
 import { NURSERY_COHORT_CHOICES, NURSERY_COHORT_STOPS, nurseryCohortInteraction } from "./systems/nurseryCohortV172";
@@ -71,7 +73,7 @@ const TOUCH_ACTIONS = [
 export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps) {
   const [initial] = useState(() => enableBirthPreludeV1(enableNurseryOpening(enableNurseryCohort(enableNurseryContinuityV72(
     normalizeNurseryCheckpoint(props.checkpoint) ?? createNurseryPrologue({ readyMode: props.readyMode }),
-  ))), props.originId, props.appearance, true));
+  ))), props.originId, props.appearance, 'routes-v5'));
   const adapterRef = useRef(createNurseryFrameAdapter(initial));
   const latestRef = useRef(props);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -95,7 +97,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   const birthProfile = useMemo(() => birthProfileForPreludeV1(props.originId, props.trainingKey, birthProgress), [props.originId, props.trainingKey, birthProgress]);
   const [foyerBackdrop, setFoyerBackdrop] = useState<{ src: string; image: HTMLImageElement } | null>(null);
   const birthVisualRef = useRef({ clan: '', x: 0, stamp: 0, tick: 0 });
-  const childhoodVisualRef = useRef({ scene: '', x: 0, allyX: null as number | null, stamp: 0, tick: 0 });
+  const childhoodVisualRef = useRef({ scene: '', x: 0, allyX: null as number | null, lane: 0, allyLane: 0, stamp: 0, tick: 0 });
   const childhoodGestureRef = useRef<ChildhoodGestureV4 | null>(null);
   const birthView = birthProfile && birthProgress ? replayBirthPreludeV1(birthProfile, birthProgress) : null;
   const birthPending = !!birthProgress && !birthView?.continued && (phase === "loading" || phase === "prompt");
@@ -103,6 +105,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
   const childhoodView = birthProgress?.version === 2 && childhoodProgress ? replayChildhoodChaptersV3(birthProgress.identity, childhoodProgress) : null;
   const childhoodPending = Boolean(birthView?.continued && childhoodView && childhoodView.phase !== 'complete' && phase === 'prompt');
   const childhoodScene = birthProgress?.version === 2 && childhoodView ? childhoodSceneV3(birthProgress.identity, childhoodView) : null;
+  const childhoodRoute = childhoodView?.fieldV5 && childhoodScene ? childhoodRouteV5(childhoodScene.clanId) : null;
   const foyerBackdropSrc = birthPending ? birthProfile?.clan?.imageSrc
     : childhoodPending && birthProgress?.version === 2 ? childhoodBackdropSrcV3(birthProgress.identity.clanId) : undefined;
   const currentBackdrop = foyerBackdrop && foyerBackdrop.src === foyerBackdropSrc ? foyerBackdrop.image : null;
@@ -272,7 +275,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
     const canvas = canvasRef.current; const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     let frameId = 0, lastUi = 0, lastCheckpointTick = adapterRef.current.state.tick, previousPadPause = false, hadPad = false, padWasActive = false;
-    let birthMove = 0, birthConfirm = false, birthAlternate = false, birthWait = false, chapterSignal = false;
+    let birthMove = 0, birthConfirm = false, birthAlternate = false, birthWait = false, chapterSignal = false, chapterPrepare = false, chapterRoute = false;
     const render = (timestamp: number) => {
       let pad: Gamepad | null = null;
       try { pad = Array.from(navigator.getGamepads?.() ?? []).find(candidate => candidate?.connected && candidate.mapping === "standard") ?? null; } catch { /* Keyboard and touch remain available. */ }
@@ -296,7 +299,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       else if (sample.neutral && releaseCodesRef.current.size === 0) armedRef.current = true;
       if (childhoodBlocks && bank && !blocked && armedRef.current && currentChildhoodView) {
         const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade,
-          wait = !!sample.actions.dodge, signal = !!sample.actions.pickup;
+          wait = !!sample.actions.dodge, signal = !!sample.actions.pickup, prepare = !!sample.actions.light, route = !!sample.actions.throw;
         if (currentChildhoodView.phase === 'briefing') { if (confirm && !birthConfirm) childhoodAct('begin'); }
         else if (currentChildhoodView.phase === 'debrief') { if (confirm && !birthConfirm) childhoodAct('continue'); }
         else {
@@ -305,8 +308,10 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           if (alternate && !birthAlternate) childhoodAct('observe');
           if (wait && !birthWait) childhoodAct('wait');
           if (signal && !chapterSignal) childhoodAct('signal');
+          if (currentChildhoodView.fieldV5 && prepare && !chapterPrepare) childhoodAct('prepare-route');
+          if (currentChildhoodView.fieldV5 && route && !chapterRoute) childhoodAct('change-route');
         }
-        birthMove = move; birthConfirm = confirm; birthAlternate = alternate; birthWait = wait; chapterSignal = signal;
+        birthMove = move; birthConfirm = confirm; birthAlternate = alternate; birthWait = wait; chapterSignal = signal; chapterPrepare = prepare; chapterRoute = route;
       } else if (birthBlocks && bank && !blocked && armedRef.current && currentBirthView) {
         const move = sample.actions.move ?? 0, confirm = !!sample.actions.confirm, alternate = !!sample.actions.blade, wait = !!sample.actions.dodge;
         if (currentBirthView.choice === null) {
@@ -321,7 +326,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           if (wait && !birthWait && currentBirthProfile?.clan) birthAct("wait");
         }
         birthMove = move; birthConfirm = confirm; birthAlternate = alternate; birthWait = wait;
-      } else { birthMove = 0; birthConfirm = false; birthAlternate = false; birthWait = false; chapterSignal = false; }
+      } else { birthMove = 0; birthConfirm = false; birthAlternate = false; birthWait = false; chapterSignal = false; chapterPrepare = false; chapterRoute = false; }
       const result = advanceNurseryFrame(adapterRef.current, armedRef.current && !birthBlocks && !childhoodBlocks ? sample.actions : {}, {
         assetsReady: bank !== null, pageVisible: !document.hidden, paused: blocked || !armedRef.current || birthBlocks || childhoodBlocks,
         nextChapterReady: latestRef.current.nextChapterReady,
@@ -334,20 +339,25 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       const drawChildhoodView = drawBirth?.version === 2 && drawBirth.chaptersV3 ? replayChildhoodChaptersV3(drawBirth.identity, drawBirth.chaptersV3) : null;
       if (childhoodBlocks && drawChildhoodView && drawBirth?.version === 2) {
         const visual = childhoodVisualRef.current, scene = childhoodSceneV3(drawBirth.identity, drawChildhoodView);
-        if (visual.scene !== scene.id) { visual.scene = scene.id; visual.x = drawChildhoodView.x; visual.allyX = drawChildhoodView.allyX; visual.tick = 0; }
+        if (visual.scene !== scene.id) { visual.scene = scene.id; visual.x = drawChildhoodView.x; visual.allyX = drawChildhoodView.allyX;
+          visual.lane = drawChildhoodView.fieldV5?.lane ?? 0; visual.allyLane = drawChildhoodView.fieldV5?.allyLane ?? 0; visual.tick = 0; }
         const delta = Math.min(50, Math.max(0, timestamp - visual.stamp)); visual.stamp = timestamp;
-        const walking = Math.abs(drawChildhoodView.x - visual.x) > .015;
+        const lane = drawChildhoodView.fieldV5?.lane ?? 0, allyLane = drawChildhoodView.fieldV5?.allyLane ?? 0;
+        const walking = Math.abs(drawChildhoodView.x - visual.x) > .015 || Math.abs(lane - visual.lane) > .015;
         if (childhoodGestureRef.current?.sceneId !== scene.id) childhoodGestureRef.current = null;
         const partnerMayMove = childhoodPartnerMayMoveV4(childhoodGestureRef.current, reducedMotion);
-        const allyWalking = partnerMayMove && visual.allyX !== null && drawChildhoodView.allyX !== null && Math.abs(drawChildhoodView.allyX - visual.allyX) > .015;
+        const allyWalking = partnerMayMove && visual.allyX !== null && drawChildhoodView.allyX !== null &&
+          (Math.abs(drawChildhoodView.allyX - visual.allyX) > .015 || Math.abs(allyLane - visual.allyLane) > .015);
         if (!blocked) {
           visual.tick += delta / 16.67;
           visual.x = reducedMotion ? drawChildhoodView.x : visual.x + Math.sign(drawChildhoodView.x - visual.x) * Math.min(Math.abs(drawChildhoodView.x - visual.x), delta / 150);
+          visual.lane = reducedMotion ? lane : visual.lane + Math.sign(lane - visual.lane) * Math.min(Math.abs(lane - visual.lane), delta / 180);
           if (partnerMayMove && drawChildhoodView.allyX !== null && visual.allyX !== null) visual.allyX = reducedMotion ? drawChildhoodView.allyX : visual.allyX + Math.sign(drawChildhoodView.allyX - visual.allyX) * Math.min(Math.abs(drawChildhoodView.allyX - visual.allyX), delta / 150);
+          if (partnerMayMove) visual.allyLane = reducedMotion ? allyLane : visual.allyLane + Math.sign(allyLane - visual.allyLane) * Math.min(Math.abs(allyLane - visual.allyLane), delta / 180);
         }
         childhoodGestureRef.current = advanceChildhoodGestureV4(childhoodGestureRef.current, delta / 16.67, blocked,
-          reducedMotion || Math.abs(drawChildhoodView.x - visual.x) <= .015);
-        drawChildhoodChapterV3(ctx, drawBirth.identity, drawChildhoodView, bank, chapterBackdrop, visual.x, visual.allyX, walking, allyWalking, visual.tick, reducedMotion, childhoodGestureRef.current);
+          reducedMotion || Math.abs(drawChildhoodView.x - visual.x) <= .015 && Math.abs(lane - visual.lane) <= .015);
+        drawChildhoodChapterV3(ctx, drawBirth.identity, drawChildhoodView, bank, chapterBackdrop, visual.x, visual.allyX, walking, allyWalking, visual.tick, reducedMotion, childhoodGestureRef.current, visual.lane, visual.allyLane);
       } else if (birthBlocks && drawBirthView && currentBirthProfile) {
         if (currentBirthProfile.clan) {
           const visual = birthVisualRef.current;
@@ -388,6 +398,11 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       canvas.dataset.childhoodAlly = childhoodBlocks ? String(drawChildhoodView?.allyX ?? '') : '';
       canvas.dataset.childhoodCargo = childhoodBlocks ? String(drawChildhoodView?.carrying ?? false) : '';
       canvas.dataset.childhoodWeather = childhoodBlocks ? String(drawChildhoodView?.weather ?? '') : '';
+      canvas.dataset.childhoodRules = childhoodBlocks ? drawChildhoodView?.fieldV5 ? 'v5' : 'v3' : '';
+      canvas.dataset.childhoodLane = childhoodBlocks ? String(drawChildhoodView?.fieldV5?.lane ?? 0) : '';
+      canvas.dataset.childhoodAllyLane = childhoodBlocks ? String(drawChildhoodView?.fieldV5?.allyLane ?? '') : '';
+      canvas.dataset.childhoodPrepared = childhoodBlocks ? String(drawChildhoodView?.fieldV5?.prepared ?? '') : '';
+      canvas.dataset.childhoodVisualLane = childhoodBlocks ? childhoodVisualRef.current.lane.toFixed(3) : '';
       canvas.dataset.childhoodArt = childhoodBlocks ? chapterBackdrop?.complete && chapterBackdrop.naturalWidth > 0 ? 'plate' : 'geometry' : '';
       canvas.dataset.childhoodVisualX = childhoodBlocks ? childhoodVisualRef.current.x.toFixed(3) : '';
       canvas.dataset.childhoodVisualTick = childhoodBlocks ? String(Math.floor(childhoodVisualRef.current.tick)) : '';
@@ -550,6 +565,10 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
           <p><kbd>Entrée</kbd><span>Agir, partir ou rendre compte · A</span></p>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.blade, props.bindings)}</kbd><span>Observer l’indice proche · Y</span></p>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.pickup, props.bindings)}</kbd><span>Transmettre un signal à portée · LB</span></p>
+          {childhoodRoute && <>
+            <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.light, props.bindings)}</kbd><span>Préparer le repère de bifurcation · X</span></p>
+            <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.throw, props.bindings)}</kbd><span>Changer de voie à la bifurcation · RB</span></p>
+          </>}
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.dodge, props.bindings)}</kbd><span>Faire halte et attendre · B</span></p>
         </div> : <div className={styles.commandList}>
           <p><kbd>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)}</kbd><span>Déplacement · stick ou croix</span></p>
@@ -592,7 +611,7 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
       </p>}
       <p className={styles.cohortKeys}>Une pression par appui · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.left, props.bindings)} / {controlActionShortcut(NURSERY_CONTROL_ACTIONS.right, props.bindings)} ou stick · Entrée / A : premier choix et geste · touche Lame / Y : second choix{birthProfile?.clan && " puis préparer le passage · Esquive / B : observer et attendre"}.</p>
     </div>}
-    {childhoodPending && bank && !effectivePaused && childhoodView && childhoodScene && birthProgress?.version === 2 && <div className={styles.cohort} data-childhood-chapters-v3={childhoodScene.id}>
+    {childhoodPending && bank && !effectivePaused && childhoodView && childhoodScene && birthProgress?.version === 2 && <div className={styles.cohort} data-childhood-chapters-v3={childhoodScene.id} data-childhood-routes-v5={Boolean(childhoodView.fieldV5)}>
       <div>
         <p className={styles.storyChapter}>Sortie {childhoodView.chapter + 1} sur 2 · {birthProfile?.clan?.name}</p>
         <h2>{childhoodScene.title}</h2><p role="status" data-childhood-message>{childhoodView.message}</p>
@@ -612,11 +631,20 @@ export default function NurseryPrologueScreen(props: NurseryPrologueScreenProps)
         </>}
         {childhoodView.phase === 'debrief' && <button type="button" data-childhood-command="continue" onClick={() => childhoodAct('continue')}>{childhoodView.chapter === 0 ? 'Découvrir la seconde sortie' : 'Rejoindre la cohorte interclans'}</button>}
       </div>
+      {childhoodRoute && ['field', 'return'].includes(childhoodView.phase) && <div className={styles.childhoodRoutes} data-childhood-route-status>
+        <p><strong>{childhoodView.fieldV5?.lane ? childhoodRoute.alternate : childhoodRoute.main}</strong> · les deux voies se rejoignent aux repères de bifurcation.</p>
+        <p>{childhoodForkBitV5(childhoodView.x) ? childhoodChangeRouteBlockV5(childhoodScene, childhoodView) ?? 'Les deux voies se rejoignent ici. Tu peux choisir ton passage.' : childhoodRoute.advice}</p>
+        {childhoodForkBitV5(childhoodView.x) !== 0 && <div className={styles.childhoodRouteButtons}>
+          <button type="button" data-childhood-command="prepare-route" disabled={!!childhoodPrepareBlockV5(childhoodScene, childhoodView)} onClick={() => childhoodAct('prepare-route')}>{childhoodRoute.preparation}</button>
+          <button type="button" data-childhood-command="change-route" disabled={!!childhoodChangeRouteBlockV5(childhoodScene, childhoodView)} onClick={() => childhoodAct('change-route')}>Rejoindre {childhoodView.fieldV5?.lane ? childhoodRoute.main.toLocaleLowerCase('fr') : childhoodRoute.alternate.toLocaleLowerCase('fr')}</button>
+        </div>}
+      </div>}
       {['field', 'return'].includes(childhoodView.phase) && <p className={styles.birthTerrain} data-childhood-terrain>
         {childhoodView.phase === 'field' ? childhoodActionBlockV3(birthProgress.identity, childhoodView) ?? 'Le geste est possible depuis cet appui.' : childhoodCanReportV3(childhoodView) ? 'Le guide peut maintenant recevoir le retour.' : 'Le retour doit être parcouru avant son compte rendu.'}
         {' '}{childhoodScene.weather[childhoodView.weather]}{childhoodView.carrying && ` · Charge confiée : souffle ${childhoodView.stamina}/5.`}
       </p>}
       <p className={styles.cohortKeys}>Une pression par appui · Entrée / A : agir, partir ou rendre compte · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.blade, props.bindings)} / Y : observer · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.pickup, props.bindings)} / LB : signal · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.dodge, props.bindings)} / B : halte.</p>
+      {childhoodRoute && <p className={styles.cohortKeys}>{controlActionShortcut(NURSERY_CONTROL_ACTIONS.light, props.bindings)} / X : préparer le repère · {controlActionShortcut(NURSERY_CONTROL_ACTIONS.throw, props.bindings)} / RB : changer de voie à la bifurcation.</p>}
     </div>}
     {opening && bank && !effectivePaused && <div className={styles.cohort} data-nursery-opening-panel>
       <div>

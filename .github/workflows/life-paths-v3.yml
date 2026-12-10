@@ -1,4 +1,4 @@
-name: Life paths V4 — childhood, apprentice loyalty and permanent losses
+name: Life paths V5 — alternate childhood routes, personal rites and Enforcers
 on:
   push:
     branches: [main]
@@ -6,12 +6,21 @@ on:
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/BadBloodNativeHuntV3*'
       - 'app/game/childhoodChapterRenderingV3.ts'
+      - 'app/game/childhoodRouteRenderingV5.ts'
+      - 'app/game/EnforcerPursuitHuntV5*'
+      - 'app/game/ApprenticeTrialPanelV5*'
+      - 'app/game/systems/childhood*V5.ts'
+      - 'app/game/systems/enforcerPursuitV5.ts'
       - 'app/game/nurseryRendering.ts'
       - 'app/game/nurserySceneArtV4.ts'
       - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/CompanionQuartersScene*'
+      - 'app/game/CampaignFrontEnd.tsx'
+      - 'app/game/systems/completeArchive.ts'
       - 'app/game/InsertionPlanPanel.tsx'
       - 'app/game/systems/childhoodGestureV4.ts'
       - 'app/game/systems/huntInsertion.ts'
+      - 'app/game/systems/huntDepartureIdentityV5.ts'
       - 'app/game/systems/badBloodNativeV3.ts'
       - 'app/game/systems/childhoodChaptersV3.ts'
       - 'app/game/systems/hardcoreV155.ts'
@@ -61,6 +70,7 @@ on:
       - 'tests/childhood-chapters-v3.test.mjs'
       - 'tests/childhood-presentation-v4.test.mjs'
       - 'tests/apprentice-loyalty-v4.test.mjs'
+      - 'tests/*v5.test.mjs'
       - 'tests/companion-death*-v4.test.mjs'
       - 'tests/companion-loyalty-mastery-bridge-v26.test.mjs'
       - 'tests/hunt-hound-runtime-v147.test.mjs'
@@ -76,6 +86,9 @@ on:
       - 'scripts/verify-life-paths-v3-assets.mjs'
       - 'scripts/qa-childhood-chapters-v4.mjs'
       - 'scripts/qa-apprentice-loyalty-v4.mjs'
+      - 'scripts/qa-childhood-routes-v5.mjs'
+      - 'scripts/qa-apprentice-trial-v5.mjs'
+      - 'scripts/qa-enforcer-pursuit-v5.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/life-paths-v3.yml'
@@ -84,12 +97,21 @@ on:
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/BadBloodNativeHuntV3*'
       - 'app/game/childhoodChapterRenderingV3.ts'
+      - 'app/game/childhoodRouteRenderingV5.ts'
+      - 'app/game/EnforcerPursuitHuntV5*'
+      - 'app/game/ApprenticeTrialPanelV5*'
+      - 'app/game/systems/childhood*V5.ts'
+      - 'app/game/systems/enforcerPursuitV5.ts'
       - 'app/game/nurseryRendering.ts'
       - 'app/game/nurserySceneArtV4.ts'
       - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/CompanionQuartersScene*'
+      - 'app/game/CampaignFrontEnd.tsx'
+      - 'app/game/systems/completeArchive.ts'
       - 'app/game/InsertionPlanPanel.tsx'
       - 'app/game/systems/childhoodGestureV4.ts'
       - 'app/game/systems/huntInsertion.ts'
+      - 'app/game/systems/huntDepartureIdentityV5.ts'
       - 'app/game/systems/badBloodNativeV3.ts'
       - 'app/game/systems/childhoodChaptersV3.ts'
       - 'app/game/systems/hardcoreV155.ts'
@@ -139,6 +161,7 @@ on:
       - 'tests/childhood-chapters-v3.test.mjs'
       - 'tests/childhood-presentation-v4.test.mjs'
       - 'tests/apprentice-loyalty-v4.test.mjs'
+      - 'tests/*v5.test.mjs'
       - 'tests/companion-death*-v4.test.mjs'
       - 'tests/companion-loyalty-mastery-bridge-v26.test.mjs'
       - 'tests/hunt-hound-runtime-v147.test.mjs'
@@ -154,6 +177,9 @@ on:
       - 'scripts/verify-life-paths-v3-assets.mjs'
       - 'scripts/qa-childhood-chapters-v4.mjs'
       - 'scripts/qa-apprentice-loyalty-v4.mjs'
+      - 'scripts/qa-childhood-routes-v5.mjs'
+      - 'scripts/qa-apprentice-trial-v5.mjs'
+      - 'scripts/qa-enforcer-pursuit-v5.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/life-paths-v3.yml'
@@ -226,6 +252,126 @@ jobs:
             /public/game/homeworld/v72/civilian-roles-atlas.png
             /public/game/homeworld/v72/civic-specialists-spaced-atlas.png
             /art-source/v214/training/motion/png.mjs
+            /public/game/interface/v213/biomasks/jungle.webp
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-base.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-lid.png
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/full.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/ringed.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-base.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-lid.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/laser.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp
+            /public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp
+            /public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/city.webp
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-city.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png
+            /public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp
+            /public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp
+            /public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/masks/jungle.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/blade-housing.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/blades.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-base.png
+            /public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-lid.png
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/braided.webp
+            /public/game/assets/v3/actors/yautja/hunter/masks/registered/berserker.webp
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/belt.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/bracer.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/chest-super.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/knee.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-back.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-front.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shoulder-super.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-back.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-front.png
+            /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh.png
+            /public/game/companions/quarters-v1/hunter-alcove.png
+            /public/game/customisation/biomasks/rig-heads/super-legacy-clan.webp
       - name: Use Node 24 as declared by package.json
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -271,6 +417,16 @@ jobs:
           for suite in childhood-presentation-v4 apprentice-loyalty-v4 companion-death-v4 companion-death-campaign-v4; do
             node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v4/${suite}.log"
           done
+      - name: Run V5 physical routes, personal trials, interceptions and campaign transactions
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          mkdir -p outputs/life-paths-v5
+          for suite in childhood-routes-v5 apprentice-trial-v5 apprentice-trial-native-v5 enforcer-pursuit-v5 life-campaign-v5 hunt-departure-identity-v5 life-archive-v5 complete-archive campaign-import-slot-v89; do
+            node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v5/${suite}.log"
+          done
       - name: Install Chromium from the locked Playwright version
         id: chromium
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -288,6 +444,26 @@ jobs:
         env:
           APPRENTICE_LOYALTY_QA_OUTPUT: outputs/life-paths-v4/loyalty
         run: node scripts/qa-apprentice-loyalty-v4.mjs
+      - name: Play both V5 routes in all twelve childhood sorties
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          CHILDHOOD_QA_OUTPUT: outputs/life-paths-v5/childhood
+        run: node scripts/qa-childhood-routes-v5.mjs
+      - name: Play the native Enforcer interception on desktop and touch
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          ENFORCER_QA_OUTPUT: outputs/life-paths-v5/enforcer
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: node scripts/qa-enforcer-pursuit-v5.mjs
+      - name: Exercise the personal trial archive ceremony in Chromium
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          APPRENTICE_TRIAL_QA_OUTPUT: outputs/life-paths-v5/apprentice/browser
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: node scripts/qa-apprentice-trial-v5.mjs
       - name: Verify and fully decode the six original clan grounds
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
@@ -297,9 +473,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: life-paths-v4-qualification
+          name: life-paths-v5-qualification
           path: |
             outputs/life-paths-v3/
             outputs/life-paths-v4/
+            outputs/life-paths-v5/
           retention-days: 14
           if-no-files-found: warn

@@ -9,6 +9,7 @@ import { APPRENTICE_FIELD_ACTIONS_V2, APPRENTICE_FIELD_LIMIT_V2, getApprenticeMe
 import styles from './ApprenticeMentorshipPanelV2.module.css';
 import { apprenticeFieldDossierV3 } from './systems/apprenticeFieldDossierV3';
 import { MISSION_BY_ID } from './data';
+import ApprenticeTrialPanelV5 from './ApprenticeTrialPanelV5';
 
 export interface ApprenticeMentorshipPanelV2Props {
   save: SaveGame; onAction: (command: ApprenticeMentorshipCommandV2) => boolean;
@@ -92,7 +93,7 @@ export default function ApprenticeMentorshipPanelV2({ save, onAction, disabled =
   const fieldDossier = apprenticeFieldDossierV3(save, profile.id);
   return <section className={styles.panel} aria-labelledby={`${uid}-title`} data-apprentice-panel>
     <header className={styles.header}><div><p className={styles.eyebrow}>Les voix du cercle</p><h2 id={`${uid}-title`}>Vingt apprentis, vingt engagements</h2><p>Rencontrer, choisir une méthode, puis enseigner par les gestes.</p></div>{onClose && <button type="button" onClick={onClose} disabled={!!view.active}>Fermer le dossier</button>}</header>
-    <p className={styles.scope}>Un accord personnel à la fois. Chacun garde son clan, son histoire et ses propres épreuves. Les apprentis de ces camps sont de jeunes adultes Unblooded.</p>
+    <p className={styles.scope}>Un accord personnel à la fois. Chacun garde son clan, son histoire et ses propres épreuves. Ces jeunes adultes commencent Unblooded ; une épreuve personnelle puis un rite avec leur témoin peuvent faire reconnaître leur rang Blooded.</p>
     {view.protectedReason && <p role="alert" className={styles.notice}>{view.protectedReason}</p>}
     {notice && <p role="alert" className={styles.notice}>{notice}</p>}
     {view.reasons.length > 0 && <div className={styles.notice}><strong>Mentorat suspendu</strong>{view.reasons.map(reason => <p key={reason}>{reason}</p>)}</div>}
@@ -119,8 +120,9 @@ export default function ApprenticeMentorshipPanelV2({ save, onAction, disabled =
     {fieldDossier && !view.active && <section className={styles.agreement} data-apprentice-native-dossier={profile.id}>
       <h3>Sa place dans la chasse</h3>
       <p>{profile.legacyCadet
-        ? `Rejoins les quartiers de ${profile.name} pour préparer son accord de chasse, sa formation et son alcôve. Ses retours, sa tenue et son état médical suivent ses propres sorties. Il reste Unblooded.`
-        : `Après les trois enseignements, prépare avec ${profile.name} une reconnaissance récente, un accord de terrain et son alcôve. Il pourra rejoindre la triade sous ton encadrement avec son apparence et son équipement personnels. Il reste Unblooded.`}</p>
+        ? `Rejoins les quartiers de ${profile.name} pour préparer son accord de chasse, sa formation et son alcôve. Ses retours, sa tenue et son état médical suivent ses propres sorties.`
+        : `Après les trois enseignements, prépare avec ${profile.name} une reconnaissance récente, un accord de terrain et son alcôve. Il pourra rejoindre la triade avec son apparence et son équipement personnels.`}</p>
+      <p><strong>Rang personnel :</strong> {fieldDossier.rank}{fieldDossier.trial?.status === 'awaiting-ceremony' ? ' · Épreuve accomplie, cérémonie encore à choisir.' : fieldDossier.trial?.status === 'blooded' ? ' · Épreuve et cérémonie reconnues avec son témoin.' : ' · Sa propre épreuve reste à accomplir.'}</p>
       <p><strong>État :</strong> {fieldDossier.protected ? 'Registre à récupérer' : fieldDossier.death ? 'Décès enregistré'
         : fieldDossier.loyalty?.status === 'independent' ? 'Route indépendante · départs dans la triade clos' : fieldDossier.deployed ? 'Sortie en cours · retour à confirmer'
         : ({ camp: 'Au camp', ready: fieldDossier.installed ? 'Installé et disponible' : 'Accord de terrain accepté · alcôve à préparer', recovering: 'Convalescence · soins nécessaires', missing: 'Disparu · rapatriement nécessaire', suspended: 'Accord de bord suspendu', dead: 'Décès enregistré' })[fieldDossier.availability]}.</p>
@@ -133,6 +135,8 @@ export default function ApprenticeMentorshipPanelV2({ save, onAction, disabled =
       {fieldDossier.receipts.length === 0 ? <p>Aucune chasse de terrain accomplie et revenue avec cet apprenti n’est encore consignée.</p>
         : <ol>{fieldDossier.receipts.slice(-5).map(receipt => <li key={receipt.runId}>{MISSION_BY_ID[receipt.missionId].title} · rencontre {receipt.encounterRun + 1} · retour du {receipt.completedAt.slice(0, 10)} · {receipt.scans} relevés. Référence : {receipt.runId}.</li>)}</ol>}
     </section>}
+    {!view.active && <ApprenticeTrialPanelV5 key={`trial-${profile.id}`} save={save} id={profile.id} disabled={blocked}
+      onAction={onAction} onPrepareHunt={onPrepareHunt} onOpenArchives={onOpenCompanions} />}
     {fieldDossier?.loyaltyContract && !view.active && <section className={`${styles.agreement} ${styles.fieldStory}`} data-apprentice-loyalty-v4={profile.id}>
       <p className={styles.eyebrow}>Son histoire dans la chasse</p>
       <h3>{fieldDossier.loyaltyContract.title}</h3>

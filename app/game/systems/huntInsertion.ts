@@ -21,6 +21,8 @@ import { huntTacticalGoalV25, huntTacticalMayTargetV25,
   huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
 import { cloneCompanionMortalityV4, restoreCompanionMortalityV4, stepCompanionMortalityV4,
   type CompanionDeathReceiptV4, type CompanionMortalityV4 } from './companionDeathV4';
+import { apprenticeTrialMayPursueV5, cloneApprenticeTrialNativeV5, restoreApprenticeTrialNativeV5,
+  type ApprenticeTrialNativeV5, type ApprenticeTrialEnemyV5 } from './apprenticeTrialNativeV5';
 
 export type HuntCompanionOrder = HuntTacticalOrderV25;
 export type HuntCompanionStatus = 'active' | 'downed' | 'boarding' | 'extracted' | 'left-behind' | 'dead';
@@ -56,6 +58,8 @@ export interface HuntInsertionState {
   podRecovery?: HuntPodRecovery;
   /** Opt-in only for a newly launched campaign hunt with a durable writer. */
   mortalityV4?: CompanionMortalityV4;
+  /** Only a frozen, accepted personal trial may create this native journal. */
+  apprenticeTrialV5?: ApprenticeTrialNativeV5;
 }
 
 export interface HuntInsertionOutcome {
@@ -124,6 +128,7 @@ export function cloneHuntInsertion(state: HuntInsertionState): HuntInsertionStat
   return { ...state, plan: { ...state.plan }, origin: { ...state.origin }, patrolIds: [...state.patrolIds],
     alertedIds: [...state.alertedIds], companions: state.companions.map(member => ({ ...member })),
     ...(state.mortalityV4 ? { mortalityV4: cloneCompanionMortalityV4(state.mortalityV4) } : {}),
+    ...(state.apprenticeTrialV5 ? { apprenticeTrialV5: cloneApprenticeTrialNativeV5(state.apprenticeTrialV5) } : {}),
     ...(state.podRecovery ? { podRecovery: cloneHuntPodRecovery(state.podRecovery) } : {}) };
 }
 
@@ -164,9 +169,12 @@ export function restoreHuntInsertion(raw: unknown, runId: string, world: WorldBl
   }
   const mortalityV4 = raw.mortalityV4 === undefined ? undefined : restoreCompanionMortalityV4(raw.mortalityV4, companions, world);
   if (mortalityV4 === null || !mortalityV4 && companions.some(member => member.status === 'dead')) return null;
+  const apprenticeTrialV5 = raw.apprenticeTrialV5 === undefined ? undefined : restoreApprenticeTrialNativeV5(raw.apprenticeTrialV5, { runId, plan, companions }, world);
+  if (apprenticeTrialV5 === null) return null;
   return { version: 1, runId, plan, origin: { x: raw.origin.x as number, y: raw.origin.y as number }, searchUntil: raw.searchUntil as number,
     patrolIds: [...raw.patrolIds] as string[], alertedIds: [...raw.alertedIds] as string[], companions,
     ...(mortalityV4 ? { mortalityV4 } : {}),
+    ...(apprenticeTrialV5 ? { apprenticeTrialV5 } : {}),
     ...(podRecovery ? { podRecovery } : {}) };
 }
 
@@ -237,7 +245,8 @@ export function huntInsertionOutcome(state: HuntInsertionState, liveRunId = stat
     injured: members.filter(member => member.status === 'extracted' && member.health < member.maxHealth).map(member => member.id) };
 }
 
-export interface InsertionEnemy extends WorldRect {
+export interface InsertionEnemy extends WorldRect, Partial<Pick<ApprenticeTrialEnemyV5,
+  'archetype' | 'kind' | 'health' | 'maxHealth' | 'authoredActorIdV1' | 'disarmed' | 'surrendered'>> {
   id: string;
   alive: boolean;
   active: boolean;
@@ -271,12 +280,14 @@ export interface CompanionStepInput {
 }
 
 /** Follow/hold preserve stealth; only a live threat authorizes defensive support (QA-C21). */
-function companionMayEngage(enemy: InsertionEnemy, state: HuntInsertionState,
+function companionMayEngage(enemy: InsertionEnemy, state: HuntInsertionState, member: HuntCompanion,
   input: Pick<CompanionStepInput, 'enemyBrains'>): boolean {
   const brain = input.enemyBrains?.[enemy.id];
+  if (member.order === 'follow' && apprenticeTrialMayPursueV5(state.apprenticeTrialV5, member.id, enemy)) return true;
   // A short-lived engage state can outlast real contact. Do not turn its memory,
   // an interrupted telegraph or a retreat into a new attack by the escort.
-  if (brain && (brain.lostContactSeconds !== 0 || brain.mode === 'flee')) return false;
+  if (brain && brain.lostContactSeconds !== 0) return false;
+  if (brain?.mode === 'flee') return false;
   const attacksGroup = !!enemy.pendingAttackId && (enemy.pendingAttackTargetId === 'hunter' ||
     state.companions.some(member => member.id === enemy.pendingAttackTargetId && member.status === 'active'));
   return attacksGroup || !!brain && ['engage', 'cover', 'coordinate'].includes(brain.mode);
@@ -305,10 +316,11 @@ export function evaluateCompanionMeleeV27(state: HuntInsertionState, member: Hun
   const rearGuardReach = isCadetDrillV23(member.id) && member.id === 'cadet-cendre' &&
     input.trainingDoctrineV23?.[member.id] === 'rear-guard' ? 115 : 100;
   const candidates = input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
-    companionMayEngage(enemy, state, input) &&
+    companionMayEngage(enemy, state, member, input) &&
     Math.abs(point(enemy).x - leader.x) <= 720 && Math.abs(point(enemy).y - self.y) < 90 &&
     Math.abs(point(enemy).x - self.x) <= (
-      member.order === 'hold' ? rearGuardReach : member.order === 'follow' ? 240 : 175
+      member.order === 'hold' ? rearGuardReach : member.order === 'follow'
+        ? apprenticeTrialMayPursueV5(state.apprenticeTrialV5, member.id, enemy) ? 650 : 240 : 175
     ) &&
     huntTacticalMayTargetV25({
       order: member.order,

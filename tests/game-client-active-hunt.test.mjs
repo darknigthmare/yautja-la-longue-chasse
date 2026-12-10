@@ -62,7 +62,7 @@ test("GameClient freezes one departure before mounting its monotonic hunt sessio
   assert.match(launchBlock, /setScreen\("planet-arrival"\)/);
   assert.doesNotMatch(launchBlock, /setScreen\(['"]mission['"]\)/);
   assert.match(mountBlock, /activeHuntSessionRef\.current = \{/);
-  assert.match(mountBlock, /runId: arrival\.runId, sequence: 0/);
+  assert.match(mountBlock, /runId: arrival\.runId, departureRunId: arrival\.runId, sequence: 0/);
   assert.match(mountBlock, /configuration: run\.configuration/);
   assert.match(launchBlock, /clearActiveHuntSave\(\)/);
   assert.match(source, /const sequence = session\.sequence \+ 1/);
@@ -174,9 +174,9 @@ test("managed death preserves a durable retry while terminal and legacy retireme
   assert.match(invalidateBlock, /if \(session\) session\.lastPersisted = null/);
   const deathBlock = huntSource.match(/if \(game\.phase !== lastObservedPhase\) \{[\s\S]*?(?=\n      if \(game\.paused !== lastObservedPaused\))/)?.[0];
   assert.ok(deathBlock);
-  // Route-owned boarding and Bad Blood encounters have their own durable settlement.
-  // The ordinary managed retry stays inside both ownership guards and its exact resource gate.
-  assert.match(deathBlock, /if \(game\.phase === "dead"\) \{\s*if \(!game\.badBloodNativeV3 && !boardingNativeHuntLifecycleV14\.has\(game\)\) \{\s*if \(\(game\.supportLeaseV2 \|\| game\.fieldSupplyFlightV3\) && !hardcoreHunt\) \{/);
+  // Route-owned boarding, Bad Blood encounters and Enforcer interceptions own their durable settlement.
+  // The ordinary managed retry stays inside the encounter ownership guards and its exact resource gate.
+  assert.match(deathBlock, /if \(game\.phase === "dead"\) \{\s*if \(!game\.badBloodNativeV3 && !game\.enforcerPursuitV5 && !boardingNativeHuntLifecycleV14\.has\(game\)\) \{\s*if \(\(game\.supportLeaseV2 \|\| game\.fieldSupplyFlightV3\) && !hardcoreHunt\) \{/);
   assert.match(deathBlock, /const retryPayload = supportRetryPayloadV2\(game, insertionRetryCheckpointV2\);\s*if \(retryPayload\) persistHuntRef\.current\?\.\(retryPayload\)/);
   assert.match(deathBlock, /invalidateHuntRef\.current\?\.\(hardcoreHunt \? huntSupportReportV2\(game, "failed"\) : undefined,/);
   assert.match(deathBlock, /hardcoreHunt && game\.fieldSupplyFlightV3 \? fieldSupplyReportFromArsenalV3\(game\.fieldSupplyFlightV3, game\.arsenal, "failed"\) \?\? undefined : undefined/);

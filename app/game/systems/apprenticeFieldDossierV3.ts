@@ -5,6 +5,7 @@ import { companionHasRecruitment, companionResidenceAvailability, inspectCompani
 import { companionMasterySnapshotV22 } from './companionMasteryV22';
 import { companionLoyaltyContractV1, loyaltyChapterForV1 } from './companionLoyaltyContractsV1';
 import { expeditionMember, EXPEDITION_MEMBER_ATTACK, EXPEDITION_MEMBER_HEALTH, inspectExpeditionRoster } from './planetInsertion';
+import { apprenticeTrialRecordForV5 } from './apprenticeTrialV5';
 
 /** Read the SAME field-history, person and medical state as the native
  * expedition. A successful mentor hunt without this individual's extraction
@@ -20,6 +21,7 @@ export function apprenticeFieldDossierV3(save: SaveGame, id: string) {
   const contact = state?.contacts.find(entry => entry.id === id);
   const death = expedition.state?.members.find(entry => entry.id === id)?.deathV4 ?? null;
   const loyalty = state?.loyalty?.find(entry => entry.id === id) ?? null;
+  const trial = apprenticeTrialRecordForV5(save, id);
   const gate = death ? 'Cet apprenti est mort. Ses enseignements et ses retours restent conservés dans le dossier.'
     : loyalty?.status === 'independent' ? 'Cet apprenti a choisi de poursuivre sa route hors de la triade. Son histoire reste conservée.'
       : apprenticeDepartureGateV3(save, id);
@@ -28,7 +30,8 @@ export function apprenticeFieldDossierV3(save: SaveGame, id: string) {
     recruited: companionHasRecruitment(save, actor.id), contactStage: contact?.stage ?? null,
     availability: member ? companionResidenceAvailability(save, member) : 'camp' as const,
     deployed: !!member?.deployment, installed: !!member?.installation,
-    mastery, receipts: record?.receipts ?? [], death, loyalty,
+    mastery, receipts: record?.receipts ?? [], death, loyalty, trial,
+    rank: trial?.status === 'blooded' ? 'Blooded' : 'Unblooded',
     loyaltyContract: companionLoyaltyContractV1(id) ?? null,
     loyaltyChapter: loyalty ? loyaltyChapterForV1(loyalty) : null,
   };

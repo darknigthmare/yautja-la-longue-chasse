@@ -65,9 +65,13 @@ import Nursery from './app/game/NurseryPrologueScreen';
 import {DEFAULT_CONTROL_BINDINGS} from './app/game/systems/controlBindings';
 import {NURSERY_CONTROL_ACTIONS} from './app/game/systems/nurseryControls';
 import {replayChildhoodChaptersV3} from './app/game/systems/childhoodChaptersV3';
+import {enableBirthPreludeV1} from './app/game/systems/birthOriginsV1';
+import {createNurseryPrologue,enableNurseryOpening,enableNurseryCohort} from './app/game/systems/nurseryPrologue';
+import {enableNurseryContinuityV72} from './app/game/systems/nurseryContinuityV72';
 const records=${JSON.stringify(profiles)}, clan=new URLSearchParams(location.search).get('clan')||'canopy';
 const [,key,body,morphology]=records.find(row=>row[0]===clan)||records[0]; const saveKey='childhood-v4-'+clan;
-const checkpoint=JSON.parse(localStorage.getItem(saveKey)||'null');
+// Keep this V4 recipe on the historical edition, even after fresh games use V5.
+const checkpoint=JSON.parse(localStorage.getItem(saveKey)||'null')||enableBirthPreludeV1(enableNurseryOpening(enableNurseryCohort(enableNurseryContinuityV72(createNurseryPrologue()))),'O1',{bodyMorphId:body,morphologyProfileIdV185:morphology},true);
 window.__childhoodRead=()=>{const birth=JSON.parse(localStorage.getItem(saveKey)||'null')?.opening?.birthPreludeV1;return birth?.version===2&&birth.chaptersV3?replayChildhoodChaptersV3(birth.identity,birth.chaptersV3):null;};
 window.__childhoodRaw=()=>JSON.parse(localStorage.getItem(saveKey)||'null');
 window.__childhoodKeys={observe:DEFAULT_CONTROL_BINDINGS[NURSERY_CONTROL_ACTIONS.blade][0],signal:DEFAULT_CONTROL_BINDINGS[NURSERY_CONTROL_ACTIONS.pickup][0],wait:DEFAULT_CONTROL_BINDINGS[NURSERY_CONTROL_ACTIONS.dodge][0]};

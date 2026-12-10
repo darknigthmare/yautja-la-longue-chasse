@@ -8,7 +8,7 @@ import { nativeApprenticeQaV3 } from './helpers/apprentice-native-v3.mjs';
 import { apprenticeNativeFixtureV3 } from './fixtures/apprentice-native-v3/campaign.mjs';
 
 const extra = ['systems/companionDeathV4', 'systems/companionDeathCampaignV4', 'systems/planetArrival',
-  'systems/activeHuntSave', 'systems/companionLoyaltyMasteryBridgeV26', 'systems/explorationProgress',
+  'systems/activeHuntSave', 'systems/huntDepartureIdentityV5', 'systems/companionLoyaltyMasteryBridgeV26', 'systems/explorationProgress',
   'systems/galacticChronologyV1', 'systems/mimicrySaveReferencesV276', 'systems/playerProstheticsV1',
   'systems/clanShipOperations', 'systems/shipInsertionEnergy', 'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'shipCatalogue'];
 const { load, canvas } = await nativeApprenticeQaV3({ canvas: true,
@@ -134,13 +134,16 @@ test('resuming a real casualty keeps the survivor field mastery, excludes the de
   assert.equal(triad.expeditionTrioReady(t.after.expeditionRoster, f.owner, f.shipId, f.plan), false);
   for (const session of [{ ...context, runId: 'next-run' }, { ...context, encounterRun: context.encounterRun + 1 }, undefined])
     assert.deepEqual(bridge.verifiedLoyaltyCombatForHuntV26(t.after, f.plan, f.shipId, session).fieldRecords, []);
-  const modules = Object.assign({}, saves, triad, residence, campaign,
+  const modules = Object.assign({}, saves, triad, residence, campaign, load('app/game/systems/huntDepartureIdentityV5.ts'),
     ...['shipCatalogue', 'systems/playerProstheticsV1', 'systems/clanShipOperations', 'systems/shipInsertionEnergy',
       'huntSupportCampaignV2', 'fieldSupplyCampaignV3'].map(file => load(`app/game/${file}.ts`)));
   modules.isJsonObject = native('isJsonObject', {});
   const normalize = native('normalizeHuntConfiguration', modules);
   assert.ok(normalize(t.after, t.after.planetArrivalRun), 'actual resume gate accepts this ongoing expedition');
-  assert.equal(normalize(t.after, { ...t.after.planetArrivalRun, runId: 'next-run' }), null);
+  assert.ok(normalize(t.after, { ...t.after.planetArrivalRun, runId: 'next-writer-lease' }),
+    'a legacy casualty belongs to its accepted arrival after writer ownership rotates');
+  assert.equal(normalize(t.after, { ...t.after.planetArrivalRun,
+    configuration: { ...t.configuration, departureRunIdV5: 'another-physical-departure' } }), null);
 });
 
 test('the real GameClient return section distinguishes the dead apprentice from the extracted survivor', () => {
@@ -237,4 +240,19 @@ test('the actual casualty callback rejects wrong attempt, terminal settlement an
     const c = client(); modify(c);
     assert.equal(c.commit(), false); assert.deepEqual(c.disk.writes, []);
   }
+});
+
+test('a rotated writer persists a native casualty against its original departure while the superseded writer cannot', () => {
+  const c = client(), previous = c.env.activeHuntSessionRef.current;
+  const claimed = active.claimActiveHuntSave(previous.lastPersisted, 'resumed-casualty-writer-v5', { storage: c.disk });
+  assert.equal(claimed.persisted, true, claimed.failure);
+  c.disk.writes.length = 0;
+  assert.equal(c.commit(), false, 'the prior writer cannot publish even a valid physical receipt');
+  assert.deepEqual(c.disk.writes, []);
+  c.env.activeHuntSessionRef.current = { ...claimed.save, departureRunId: c.t.runId,
+    lastPersisted: claimed.save, lastAttempted: claimed.save };
+  assert.equal(c.commit(), true);
+  assert.deepEqual(triad.getExpeditionDeathsV4(c.env.saveRef.current.expeditionRoster, f.owner), c.t.receipts);
+  assert.equal(active.loadActiveHuntSave({ storage: c.disk }).save.runId, 'resumed-casualty-writer-v5');
+  assert.equal(campaign.companionDeathResumeAllowedV4(c.env.saveRef.current, c.t.runId, f.shipId, f.plan), true);
 });

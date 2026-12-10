@@ -15,6 +15,7 @@ import { heritageClaimOfCampaignV152, heritageMaskLabelV152, heritageTestamentOf
 import { createHardcoreStateV155, hardcoreDeathRecordedV155, hardcoreStatusV155, type HardcoreStatusV155 } from "./hardcoreV155";
 import { blackGodSacrificedV162, blackGodStatusV162, type BlackGodStatusV162 } from "./blackGodV162";
 import { lifePathRetiredV1 } from "./lifePathsV1";
+import type { EnforcerPursuitPersistenceV5, EnforcerPursuitRunV5 } from "./enforcerPursuitV5";
 import { ARCHIVE_TRANSFER_JOURNAL_KEY, archiveTransferPending } from "./archiveTransferGuard";
 import { applyArchiveTransaction, withArchiveTransferLock, type ArchiveStorage, type ArchiveReplacement } from "./archiveTransaction";
 import { createCompleteArchive, importCompleteArchive, parseCompleteArchive, prepareCompleteArchiveImport, COMPLETE_ARCHIVE_FORMAT, type CompleteArchive } from "./completeArchive";
@@ -91,6 +92,13 @@ export interface CampaignSlotImportPreview {
 }
 export interface CampaignSlotImportPreparation {
   ok: boolean; failure: CampaignSlotFailure | null; message: string; preview: CampaignSlotImportPreview | null;
+}
+export interface CampaignSlotImportRuntime {
+  /** The menu that requested this import must still own its selection. */
+  isCurrent?: () => boolean;
+  /** Supplied lazily by the browser owner; the storage service stays independent
+   * of the Canvas bundle and refuses a physical checkpoint without its reader. */
+  readEnforcerResume?: (persistence: EnforcerPursuitPersistenceV5, run: EnforcerPursuitRunV5) => Promise<boolean>;
 }
 // An import confirmation is ephemeral, bound to this storage object and exact
 // read-only preimages. JSON or a copied preview cannot grant a write capability.
@@ -484,8 +492,32 @@ export function prepareCampaignSlotImport(id: CampaignSlotId, serialized: string
 }
 /** Explicit confirmation commits one complete slot document atomically under
  * the existing cross-tab lock. It never runs a workspace archive transfer. */
-export async function importCampaignSlot(preview: CampaignSlotImportPreview, storage: ArchiveStorage | null = browserStorage()): Promise<CampaignSlotResult> {
+export async function importCampaignSlot(preview: CampaignSlotImportPreview, storage: ArchiveStorage | null = browserStorage(),
+  runtime: CampaignSlotImportRuntime = {}): Promise<CampaignSlotResult> {
+  const plan = campaignImportPlans.get(preview);
+  // Decoding may need a lazily loaded runtime. It is read-only and happens
+  // before requesting the write lock. The exact plan, owner and storage bytes
+  // are checked again under that lock after every asynchronous wait.
+  if (plan && storage && plan.storage === storage) {
+    try {
+      if (runtime.isCurrent && !runtime.isCurrent()) fail("save-conflict", "Cette sélection de menu a changé. Relisez le fichier avant de confirmer l’import.");
+      const campaign = importedCampaign(plan.serialized).save;
+      if (campaign.createdAt !== preview.ownerCreatedAt) fail("owner-conflict", "Le propriétaire du fichier a changé.");
+      const run = campaign.enforcerPursuitV5?.active;
+      if (run?.persistence) {
+        if (!runtime.readEnforcerResume) fail("invalid-archive", "Le lecteur du terrain doit vérifier le point de reprise de l’interception avant son import.");
+        const readable = await runtime.readEnforcerResume(run.persistence, run);
+        if (runtime.isCurrent && !runtime.isCurrent()) fail("save-conflict", "Cette sélection de menu a changé pendant la lecture du terrain. Aucun import effectué.");
+        if (!readable) fail("invalid-archive", "Le point de reprise de l’interception ne peut pas être relu par cette version. Aucune archive locale modifiée.");
+      }
+    } catch (error) {
+      return { ok: false, failure: error instanceof Refusal ? error.failure : "invalid-archive",
+        message: error instanceof Refusal ? error.message : "Le terrain n’a pas pu être vérifié. Réessayez l’import ; les archives locales restent intactes.",
+        catalog: loadCampaignSlots(storage), save: null, slotId: null, checkpoint: null };
+    }
+  }
   const result = await mutation(storage, data => {
+    if (runtime.isCurrent && !runtime.isCurrent()) fail("save-conflict", "Cette sélection de menu n’est plus active. Aucun import effectué.");
     const plan = campaignImportPlans.get(preview);
     if (!plan || plan.storage !== data) fail("save-conflict", "Cette prévisualisation n’appartient pas à cette session de stockage. Relisez le fichier.");
     if ([...plan.preimage].some(([key, raw]) => data.getItem(key) !== raw)) fail("save-conflict", "Les archives ont changé depuis votre prévisualisation. Aucun import effectué ; relisez le fichier.");

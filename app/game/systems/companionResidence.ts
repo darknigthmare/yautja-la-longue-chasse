@@ -11,6 +11,7 @@ import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { NATIVE_APPRENTICES_V3, NATIVE_APPRENTICE_IDS_V3, isNativeApprenticeV3 } from './apprenticeNativeV3';
 import { apprenticeProfileV2 } from './apprenticeRosterV2';
 import { apprenticeDepartureGateV3 } from './apprenticeDepartureV3';
+import { apprenticeTrialAssemblyForV5 } from './apprenticeTrialV5';
 import { isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
   companionWardrobeEqualV21, companionWardrobeForV21, type CompanionWardrobeRecordV21,
   type CompanionWardrobeStyleV21 } from './companionWardrobeV21';
@@ -1637,6 +1638,7 @@ export interface CompanionPresence {
   /** Projection only, never persisted. True only when every attendee can take
    * part; sharing a room with a training station is not an active exercise. */
   trainingActiveV24?: true;
+  ceremonyActiveV5?: true;
 }
 /** Reconstruct visibility from evidence. Absence never reveals a named empty
  * habitat, while a deployed or missing ally keeps its installed return berth. */
@@ -1678,6 +1680,18 @@ export function companionResidencePresence(save: CompanionCampaign, target: Comp
     for (const attendee of attendees) {
       attendee!.avatarRoomId = target.kind === 'personal' ? 'training-arena' : 'entrainement';
       attendee!.trainingActiveV24 = true;
+    }
+  }
+  const assembly = apprenticeTrialAssemblyForV5(save, target);
+  if (assembly) {
+    const attendees = [assembly.id, assembly.witnessId].map(id => entries.find(entry => entry.id === id));
+    if (attendees.every(entry => entry?.avatarVisible && entry.serviceAvailable && !entry.trainingActiveV24 &&
+        !companionReservedForTrainingV25(state, entry.id) && state.members.some(member => member.id === entry.id &&
+          !member.refit && !crewBusy(save, member) && sameCompanionHost(member.installation?.host, target)))) {
+      for (const attendee of attendees) {
+        attendee!.avatarRoomId = target.kind === 'personal' ? 'clan-archives' : 'archives';
+        attendee!.ceremonyActiveV5 = true;
+      }
     }
   }
   return entries;
