@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-10T13:21:51.968822+00:00",
+  "verified_commit": "50027a1d4be51d1f40266baa7b46b95292b2ace7",
+  "branch": "archive/gpt-local-files-20261210",
+  "method": "Fresh independent bare Git repository, no shared object store, fetched from GitHub. All archive bytes, ZIP CRCs and every embedded file SHA-256 verified.",
+  "payload_files": 423,
+  "payload_bytes": 67551307,
+  "all_match": true,
+  "files": [
+    {
+      "path": "complements/20261210-095555/Yautja_Complement_20261210_Lot_01.zip",
+      "bytes": 8383251,
+      "sha256": "19035279a08536d5fc4671b25053ca64e9418abfb2f132dca2164e61eddf311d",
+      "git_blob_sha1": "9c54e43766248b7ec52d579d269221ff87f7f1b7",
+      "remote_verified": true,
+      "member_count": 45,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/Yautja_Complement_20261210_Lot_02.zip",
+      "bytes": 8145262,
+      "sha256": "3e15c650a5f9031973ddad68dc4b830a707266ae5ba61417268a50c53cf1d67f",
+      "git_blob_sha1": "20f87e76b5fb302689c7419dbedafce9a094f012",
+      "remote_verified": true,
+      "member_count": 20,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/Yautja_Complement_20261210_Lot_03.zip",
+      "bytes": 8191976,
+      "sha256": "245ca8b87818f7c6b5d932cbbe7816e00d9333b872a4c0664cff03d52882edaf",
+      "git_blob_sha1": "91d47f1641fcecdb5477687232584a6c631b7b39",
+      "remote_verified": true,
+      "member_count": 30,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/Yautja_Complement_20261210_Lot_04.zip",
+      "bytes": 8384869,
+      "sha256": "31885990beb00c8590e8976885525940421acfc1e23a1240ee84f11070434e75",
+      "git_blob_sha1": "eec1c3bffad00d4352bafcaf9fc1d9fddaa7aaba",
+      "remote_verified": true,
+      "member_count": 124,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/Yautja_Complement_20261210_Lot_05.zip",
+      "bytes": 8356853,
+      "sha256": "98d49d27f17338c4521b3349241df36c8f730f64b25e0828180cb8cc101f176f",
+      "git_blob_sha1": "4e103ce7a3b3e44d2684f495c9239d37781b5383",
+      "remote_verified": true,
+      "member_count": 159,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/Yautja_Complement_20261210_Lot_06.zip",
+      "bytes": 7666464,
+      "sha256": "620ebcfd42ff745803bd764129bb0e00b45659819a04947ee6e741acc6997a83",
+      "git_blob_sha1": "8a3fde51d1ddf23e125f0a4e87b01a765bcb6a4e",
+      "remote_verified": true,
+      "member_count": 31,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/Yautja_Complement_20261210_Lot_07.zip",
+      "bytes": 4732621,
+      "sha256": "03a0762f31c08c0edcc57f6b3298bd8fee20adba4c6f556b0d13be3f123c1c0a",
+      "git_blob_sha1": "4f5fc558b6f2eebab62b546db8d4a39e0b4184ac",
+      "remote_verified": true,
+      "member_count": 14,
+      "zip_crc_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/MANIFEST.json",
+      "bytes": 506359,
+      "sha256": "78aacb3d1c98e2e1921a582d118e12ceba7b2cb1edaecb1ef3d0b75707d6d2ea",
+      "git_blob_sha1": "e67dfc42a59f9d0a48f101897a3e77ac03089a6a",
+      "remote_verified": true
+    },
+    {
+      "path": "complements/20261210-095555/README.md",
+      "bytes": 1424,
+      "sha256": "8f4ccacefaf1f8456d518940ce362309df490826e38cf1b19cc4bdc4ef6518e1",
+      "git_blob_sha1": "985730b7ef219c5c3434010062ff4555ac9611b6",
+      "remote_verified": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 8240,
+      "sha256": "433ec764595c12fabd1f3e123bdbd27e0e80f6017bd9cdd459c10f66c613a73f",
+      "git_blob_sha1": "952e2fce2e334d776a039c96cf8f996be36f211a",
+      "remote_verified": true
+    }
+  ]
+}
