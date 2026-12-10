@@ -15,6 +15,7 @@ const { outputFiles } = await build({ stdin: { resolveDir: root, loader: "ts", c
   'export { applyHunterOfficialVariantV181, HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181 as references } from "./app/game/hunterOfficialVariantsV181";',
   'export { applyHunterMorphologyProfileV185 } from "./app/game/hunterMorphologyProfilesV185";',
   'export { hunterCustomizationCoverageTotalsV258 } from "./app/game/hunterCustomizationCoverageV249";',
+  'export { HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } from "./app/game/hunterOfficialPartArtV215";',
   'export { defaultSave, normalizeSave } from "./app/game/save";',
 ].join("\n") }, bundle: true, write: false, platform: "node", format: "esm", target: "es2022", logLevel: "silent" });
 const api = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64"));
@@ -126,6 +127,40 @@ test("the added references count once each while their other states remain the s
   assert.equal(totals.referenceOnlyCount, 0);
   assert.equal(totals.missingArtCount, 0);
   assert.equal(new Set(specs.map(spec => spec.modelId)).size, 2);
+  const studies = api.HUNTER_OFFICIAL_PART_ART_STUDIES_V215;
+  assert.equal(studies.length, 6, "no original study record is deleted or promoted");
+  for (const study of studies) {
+    assert.equal(study.status, "generated-study");
+    assert.equal(study.rigReady, false);
+    assert.equal(study.humanArtValidated, false);
+    assert.equal(study.canonicalFidelity, "not-certified-1-to-1");
+  }
+  const studyCoverage = studies.map(study => {
+    const reference = api.references.find(item => item.id === study.referenceId);
+    assert.ok(reference);
+    assert.equal(reference.integration, "reference-a-illustrer");
+    return { id: study.referenceId, totals: api.hunterCustomizationCoverageTotalsV258([reference]) };
+  });
+  assert.deepEqual(studyCoverage.filter(row => row.totals.producedStudyCount === 1).map(row => row.id).sort(), [
+    "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+    "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+    "v183-ahab-armure-dos-ahab-cape-textile",
+    "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+  ].sort(), "the four unresolved studies keep their source identities");
+  for (const id of ["v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+    "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"]) {
+    const row = studyCoverage.find(item => item.id === id);
+    assert.equal(row.totals.arsenalReferenceCount, 1);
+    assert.equal(row.totals.producedStudyCount, 0);
+    assert.equal(row.totals.missingArtCount, 0);
+  }
+  assert.equal(studies.some(study => study.referenceId === "arme-phganubis-anubis-eye-of-ra"), false);
+  const current = api.hunterCustomizationCoverageTotalsV258();
+  assert.equal(current.referenceOnlyCount, 235);
+  assert.equal(current.producedStudyCount, 4);
+  assert.equal(current.missingArtCount, 231);
+  assert.equal(current.referenceOnlyCount, current.producedStudyCount + current.missingArtCount,
+    "Ahab leaves an unlinked study; Anubis leaves the missing-art set");
   const three = api.producedArsenalById("ahab-wrist-blades-three-neca");
   const two = api.producedArsenalById("ahab-wrist-blades-neca");
   assert.notEqual(three.id, two.id);

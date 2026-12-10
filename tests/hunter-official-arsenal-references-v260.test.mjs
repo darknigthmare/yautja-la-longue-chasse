@@ -136,8 +136,8 @@ test("current coverage removes nine missing references without inventing models 
   assert.equal(totals.referenceCount, 407);
   assert.equal(totals.arsenalReferenceCount, 61);
   assert.equal(totals.referenceOnlyCount, 235);
-  assert.equal(totals.producedStudyCount, 5);
-  assert.equal(totals.missingArtCount, 230);
+  assert.equal(totals.producedStudyCount, 4);
+  assert.equal(totals.missingArtCount, 231);
   const v264Ids = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
   const v264Models = v264Ids.map(id => api.hunterOfficialArsenalLinksV251(id));
   assert.deepEqual(v264Models.map(choices => choices.length), [1, 1]);

@@ -63,9 +63,17 @@ Les 28 tests prévus comprennent six cas V264 et les régressions V251/V260/V263
 sources exactes, normalisations Classique/Super/Hornhead, absence de déblocage,
 conservation du corps et de l’emport, refus des empreintes/états/éditions
 périmés, octets, alpha et contours. Les deux contrôles de couverture attendent
-407 références, 61 raccords d’arsenal, 235 références seules, cinq études et
-230 éléments manquants ; chacun vérifie séparément les deux nouveaux IDs,
+407 références, 61 raccords d’arsenal, 235 références seules, quatre études
+encore non raccordées et 231 éléments manquants ; chacun vérifie séparément les deux nouveaux IDs,
 leurs modèles distincts et l’absence du raccord Exalted.
+
+Les six enregistrements d’étude V215 et leurs PNG restent inchangés et non validés
+artistiquement. Le modèle Ahab à deux lames était déjà raccordé ; celui à trois
+lames rejoint maintenant l’arsenal. Les quatre études encore non raccordées sont
+le support dorsal Ahab, le gauntlet droit Ahab, la cape Ahab et la main City.
+Anubis sort de la catégorie manquante ; Ahab trois lames sort de la catégorie
+étude non raccordée. Le contrôle vérifie donc aussi la partition 235 = 4 + 231,
+sans supprimer une étude ni la déclarer validée.
 
 La recette Chromium impose exactement les IDs Anubis et Ahab, quatre scénarios
 sur Classique/Hornhead et huit captures originales, une du rig et une du
@@ -89,6 +97,14 @@ Le raccord incomplet est retiré et explicitement refusé ; les comptages sont
 actualisés avec des assertions sur les identités réellement ajoutées.
 Ce résultat historique reste un échec. Le correctif doit recevoir son propre
 reçu terminal avant toute attestation de réussite.
+
+Le [run correctif 48661768400](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48661768400)
+sur `8b0e4628c42daa18d0eb6a2404ab38f711751daa` conserve lui aussi son échec :
+26 tests sur 28 réussissent, dont les six cas V264 et le refus Exalted. Les deux
+contrôles globaux attendaient encore cinq études non raccordées au lieu de quatre.
+La recette navigateur et le lint n’ont pas été exécutés après cet échec. Les
+assertions sont corrigées sans changer le code de jeu ; leur nouveau reçu reste
+à produire séparément.
 
 Les sorties sont placées sous
 `outputs/qa-bible-continuation-20261210/sprites-v264-*/`.
