@@ -21369,6 +21369,7 @@ export default function HuntCanvas({
     frozenPlayerRecoverySpeedV1,
     frozenPlayerInjuryModeV1,
     frozenPlayerTraumaEnabledV1,
+    frozenProstheticsVisualV1,
     hardcoreHunt,
     insertionRunId,
     activeBindings,

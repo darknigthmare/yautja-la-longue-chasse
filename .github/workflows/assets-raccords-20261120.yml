@@ -30,6 +30,7 @@ on:
       - 'scripts/lib/runtime-audio-generation-20261208.mjs'
       - 'scripts/lib/runtime-audio-mimicry-20261209.mjs'
       - 'scripts/lib/runtime-audio-sound-v281.mjs'
+      - 'scripts/lib/runtime-audio-composition-20261210.mjs'
       - 'public/audio/manifest.json'
       - 'scripts/lib/runtime-audio-admission-20261208.mjs'
       - 'scripts/materialize-current-prop-catalogue-20261203.mjs'
@@ -169,6 +170,7 @@ jobs:
           path: |
             outputs/qa-asset-raccords-20261120/
             outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json
             outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json
           if-no-files-found: error
           retention-days: 30
@@ -321,6 +323,7 @@ jobs:
             outputs/qa-asset-raccords-20261120/
             outputs/qa-environment-prop-raccords-20261120/
             outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json
             outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json
           if-no-files-found: error
           retention-days: 30

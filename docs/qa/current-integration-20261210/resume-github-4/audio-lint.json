@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "--max-warnings=0",
+    "scripts/lib/runtime-audio-composition-20261210.mjs",
+    "scripts/materialize-bible-runtime-20261203.mjs",
+    "tests/runtime-audio-mimicry-20261209.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 2.674,
+  "logBytes": 0,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

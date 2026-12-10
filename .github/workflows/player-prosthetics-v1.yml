@@ -12,6 +12,13 @@ on:
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
+      - 'tests/clinical-inspection-regression.test.mjs'
+      - 'tests/clinical-biomask-enforcer-coexistence.test.mjs'
+      - 'tests/helpers/apprentice-native-v3.mjs'
+      - 'tests/helpers/apprentice-trial-v5-fixture.mjs'
+      - 'tests/helpers/enforcer-pursuit-v5-fixture.mjs'
+      - 'tests/helpers/game-client-life-v5.mjs'
+      - 'tests/fixtures/apprentice-native-v3/campaign.mjs'
       - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
@@ -31,6 +38,13 @@ on:
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
+      - 'tests/clinical-inspection-regression.test.mjs'
+      - 'tests/clinical-biomask-enforcer-coexistence.test.mjs'
+      - 'tests/helpers/apprentice-native-v3.mjs'
+      - 'tests/helpers/apprentice-trial-v5-fixture.mjs'
+      - 'tests/helpers/enforcer-pursuit-v5-fixture.mjs'
+      - 'tests/helpers/game-client-life-v5.mjs'
+      - 'tests/fixtures/apprentice-native-v3/campaign.mjs'
       - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
@@ -124,6 +138,13 @@ jobs:
             /tests/player-prosthetics-browser-reload-v1.test.mjs
             /tests/player-prosthetics-return-v1.test.mjs
             /tests/player-prosthetics-visual-v1.test.mjs
+            /tests/clinical-inspection-regression.test.mjs
+            /tests/clinical-biomask-enforcer-coexistence.test.mjs
+            /tests/helpers/apprentice-native-v3.mjs
+            /tests/helpers/apprentice-trial-v5-fixture.mjs
+            /tests/helpers/enforcer-pursuit-v5-fixture.mjs
+            /tests/helpers/game-client-life-v5.mjs
+            /tests/fixtures/apprentice-native-v3/campaign.mjs
             /tests/campaign-checkpoint-navigation-v1.test.mjs
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/poses.v209.json
@@ -164,6 +185,13 @@ jobs:
               'tests/player-prosthetics-browser-reload-v1.test.mjs',
               'tests/player-prosthetics-return-v1.test.mjs',
               'tests/player-prosthetics-visual-v1.test.mjs',
+              'tests/clinical-inspection-regression.test.mjs',
+              'tests/clinical-biomask-enforcer-coexistence.test.mjs',
+              'tests/helpers/apprentice-native-v3.mjs',
+              'tests/helpers/apprentice-trial-v5-fixture.mjs',
+              'tests/helpers/enforcer-pursuit-v5-fixture.mjs',
+              'tests/helpers/game-client-life-v5.mjs',
+              'tests/fixtures/apprentice-native-v3/campaign.mjs',
               'tests/campaign-checkpoint-navigation-v1.test.mjs',
               'scripts/lib/read-public-asset-v252.mjs', 'desktop/LocalLink.tsx']
           sources += ['public/assets/user-variants/ref12-crowned-cyber-hunter/' + part + '.png'
@@ -191,6 +219,8 @@ jobs:
             tests/player-prosthetics-v1.test.mjs tests/player-prosthetics-browser-reload-v1.test.mjs \
             tests/player-prosthetics-return-v1.test.mjs \
             tests/player-prosthetics-visual-v1.test.mjs \
+            tests/clinical-inspection-regression.test.mjs \
+            tests/clinical-biomask-enforcer-coexistence.test.mjs \
             tests/campaign-checkpoint-navigation-v1.test.mjs \
             2>&1 | tee "$YAUTJA_PROSTHETICS_QA_OUTPUT/medical-transaction-tests.log"
 

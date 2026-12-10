@@ -1,0 +1,351 @@
+{
+  "status": "all-64-named-cases-passed-in-separate-processes",
+  "monolithicRunPassed": false,
+  "limitation": "The whole-file local attempts ended with SIGKILL. No whole-file PASS or remote CI PASS is asserted. All named cases are covered without skips by the listed passing group receipts.",
+  "head": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+  "testSha256": "4103f2372558349b284ae8648c48a902fdcb27b21ef9992f6d6e2f972b721927",
+  "gameClientSha256": "1f90d1253eb2fe73669da7adcc71edcd64ffadb98ce248bd00ae44a255638d25",
+  "assertionAdjustment": "The first-launch/replay case now expects exactly nine campaign writes rather than seven: two real biomask checkpoint receipts are persisted. Its biomask sequence and run lease are also asserted.",
+  "intermediateChanges": "Only the expectation local to the first-launch/replay case changed while grouping. The final version of that case was rerun in group 15-17. Production callbacks and shared fixture helpers were stable across the successful group receipts.",
+  "caseCount": 64,
+  "logs": [
+    {
+      "path": "ship-harness-single.tap",
+      "passed": 1,
+      "sha256": "832d99f616ad95eac611c6726adf137ad76d6dc70bc69a60426c0263ec73d4ae"
+    },
+    {
+      "path": "ship-harness-wolf-failures.tap",
+      "passed": 2,
+      "sha256": "14451dae4555f98e9a5cc25aa40ff0bf737efae6da491f30494e1b721965179e"
+    },
+    {
+      "path": "ship-harness-resume-roster.tap",
+      "passed": 7,
+      "sha256": "e484c27e57547d0e65e6ac00e49719256597c1b42ff87e337ac75bf4bfb986ad"
+    },
+    {
+      "path": "ship-harness-group-05-08.tap",
+      "passed": 4,
+      "sha256": "692fe0b69888a70f6faaacbb421ed43848bc1c8fcf752e498cbe75876ee0dcc1"
+    },
+    {
+      "path": "ship-harness-group-09-14.tap",
+      "passed": 6,
+      "sha256": "ab5397f596c62aced5ee0a81ad5260fc2d58a038e093a82f0b688a567826c017"
+    },
+    {
+      "path": "ship-harness-group-15-17.tap",
+      "passed": 3,
+      "sha256": "16bf2f5c77eba13feba52c2d53e04b2d42d4f0ee43c43401d368e17ea7a3aa53"
+    },
+    {
+      "path": "ship-harness-group-18-20.tap",
+      "passed": 5,
+      "sha256": "70c48c72e52528c0cbbc57047f0f316c62875e4acde5202e79a4efada8a399c1"
+    },
+    {
+      "path": "ship-harness-group-21-25.tap",
+      "passed": 5,
+      "sha256": "80258c8c638658bc9c1de86732b8c412a77de7b7e05e43fd4f8c3df232be4e1e"
+    },
+    {
+      "path": "ship-harness-group-26-31.tap",
+      "passed": 6,
+      "sha256": "430113ace9d0546f4bd4f493a1ef77197c930453533123f84f0261428b969a45"
+    },
+    {
+      "path": "ship-harness-group-32-32.tap",
+      "passed": 1,
+      "sha256": "4d6693f0aae93a47ef87639702cdb976db3cc7016a8ea0fe2253998e356f55a4"
+    },
+    {
+      "path": "ship-harness-group-33-34.tap",
+      "passed": 2,
+      "sha256": "4f202d90313339b59f89521ea095ecf6a77dcc83b4633ea2f5f634120b913f25"
+    },
+    {
+      "path": "ship-harness-group-35-37.tap",
+      "passed": 3,
+      "sha256": "ddc197b98900ca9dfc24f53fd9020c63c042d8706b6621b3284beb6d5c8e7fd6"
+    },
+    {
+      "path": "ship-harness-group-38-42.tap",
+      "passed": 5,
+      "sha256": "e51f841b17a47662ed6320b242e51e24f16406c2536bc01a209317c8be43f455"
+    },
+    {
+      "path": "ship-harness-group-43-47.tap",
+      "passed": 5,
+      "sha256": "bef99b37080e3670c1ecddff80f64486fe857bc4ac9c9b0f4daf8ae0bc7b3ebf"
+    },
+    {
+      "path": "ship-harness-group-48-53.tap",
+      "passed": 6,
+      "sha256": "987551daa24777f90b3184bbd42ef6739d1200238bb83a0bbf0370cfed4303f5"
+    },
+    {
+      "path": "ship-harness-group-54-56.tap",
+      "passed": 3,
+      "sha256": "1628192257897c9bb97c980216315081234448b90dfcbbbd969da6875b5c0886"
+    }
+  ],
+  "cases": [
+    {
+      "name": "real mission callbacks debit the Wolf depot with departure and return only native remaining doses with rewards",
+      "log": "ship-harness-single.tap"
+    },
+    {
+      "name": "the real resume callback preserves the frozen Wolf flight and spent native charges after save reload and equipment changes",
+      "log": "ship-harness-resume-roster.tap"
+    },
+    {
+      "name": "real briefing callbacks keep recruitment, assignment and reserve as separate campaign actions",
+      "log": "ship-harness-resume-roster.tap"
+    },
+    {
+      "name": "retained roster commands cannot reassign companions once the actual departure is underway",
+      "log": "ship-harness-resume-roster.tap"
+    },
+    {
+      "name": "castle checkpoint persists the last visible position while opening settings or losing focus",
+      "log": "ship-harness-group-05-08.tap"
+    },
+    {
+      "name": "castle checkpoint refuses a replaced campaign, inactive screen, busy writer and archive recovery without writes",
+      "log": "ship-harness-group-05-08.tap"
+    },
+    {
+      "name": "an unconfirmed castle checkpoint never advances the visible saved revision",
+      "log": "ship-harness-group-05-08.tap"
+    },
+    {
+      "name": "the real castle commit writes the mandate receipt and two clan marks in one confirmed primary snapshot",
+      "log": "ship-harness-group-05-08.tap"
+    },
+    {
+      "name": "quota failure before the primary write leaves both mandate and balance available until a single successful retry",
+      "log": "ship-harness-group-09-14.tap"
+    },
+    {
+      "name": "an uncertain mandate readback reconciles the exact atomic write without applying or writing the reward twice",
+      "log": "ship-harness-group-09-14.tap"
+    },
+    {
+      "name": "invalid clan-mark balances are refused before writing or consuming the victorious mandate",
+      "log": "ship-harness-group-09-14.tap"
+    },
+    {
+      "name": "replaced campaigns, inactive screens and blocked writers refuse mandate settlement before touching storage",
+      "log": "ship-harness-group-09-14.tap"
+    },
+    {
+      "name": "an uncertain mandate receipt cannot overwrite a replacement campaign on disk",
+      "log": "ship-harness-group-09-14.tap"
+    },
+    {
+      "name": "a different action after an uncertain mandate write first recovers the receipt and leaves the new request unapplied",
+      "log": "ship-harness-group-09-14.tap"
+    },
+    {
+      "name": "first launch persists the campaign owner and each replay opens a fresh autosave run",
+      "log": "ship-harness-group-15-17.tap"
+    },
+    {
+      "name": "duplicate terminal callbacks settle once; a deliberate next run can earn its own result",
+      "log": "ship-harness-group-15-17.tap"
+    },
+    {
+      "name": "all four insertion choices freeze the accepted plan and hull through arrival, mounting and the first autosave",
+      "log": "ship-harness-group-15-17.tap"
+    },
+    {
+      "name": "the real departure refuses an absent, incomplete, reassigned or recovering triad before any write",
+      "log": "ship-harness-group-18-20.tap"
+    },
+    {
+      "name": "a cloaked departure commits its energy receipt with the frozen run and never pays again on mounting or autosave",
+      "log": "ship-harness-group-18-20.tap"
+    },
+    {
+      "name": "refused owner or departure storage never spends the campaign auxiliary budget",
+      "log": "ship-harness-group-18-20.tap"
+    },
+    {
+      "name": "two actual cloaked sorties consume 100 to 70 to 40, then the real recharge callback charges twenty marks once",
+      "log": "ship-harness-group-21-25.tap"
+    },
+    {
+      "name": "the actual hunt configuration refuses cloak without its saved energy receipt and original departure identity",
+      "log": "ship-harness-group-21-25.tap"
+    },
+    {
+      "name": "arrival checkpoint and handoff reject a substituted insertion plan without replacing the frozen run",
+      "log": "ship-harness-group-21-25.tap"
+    },
+    {
+      "name": "real triad extraction or abandonment settles availability with mission rewards once in the same campaign write",
+      "log": "ship-harness-group-21-25.tap"
+    },
+    {
+      "name": "a missing or mismatched triad report retains the live hunt and campaign until a matching actual outcome arrives",
+      "log": "ship-harness-group-21-25.tap"
+    },
+    {
+      "name": "a locked destination cannot create or replace an active session",
+      "log": "ship-harness-group-26-31.tap"
+    },
+    {
+      "name": "failed campaign storage never creates an orphan autosave owner",
+      "log": "ship-harness-group-26-31.tap"
+    },
+    {
+      "name": "the native checkpoint adapter confirms only the current write and preserves the older receipt across quota refusal",
+      "log": "ship-harness-group-26-31.tap"
+    },
+    {
+      "name": "terminal reward storage precedes hunt retirement and quota failure preserves recovery",
+      "log": "ship-harness-group-26-31.tap"
+    },
+    {
+      "name": "a successful terminal write is followed by retirement of that run only",
+      "log": "ship-harness-group-26-31.tap"
+    },
+    {
+      "name": "a result for another mission or without a new attempt cannot retire the active hunt",
+      "log": "ship-harness-group-26-31.tap"
+    },
+    {
+      "name": "a failed campaign bootstrap leaves a previous suspended hunt untouched",
+      "log": "ship-harness-group-32-32.tap"
+    },
+    {
+      "name": "failed replay preserves the debrief and its settled guard",
+      "log": "ship-harness-group-33-34.tap"
+    },
+    {
+      "name": "a resumed or newer runtime cannot be settled by an obsolete tab",
+      "log": "ship-harness-group-33-34.tap"
+    },
+    {
+      "name": "a hunt write confirmed only later is not mistaken for a competing session",
+      "log": "ship-harness-group-35-37.tap"
+    },
+    {
+      "name": "unreadable hunt ownership defers results and retries after storage returns",
+      "log": "ship-harness-group-35-37.tap"
+    },
+    {
+      "name": "terminal death reconciles an uncertain write before retiring the living snapshot",
+      "log": "ship-harness-group-35-37.tap"
+    },
+    {
+      "name": "a rejected retry cannot discard proof of a previous uncertain autosave",
+      "log": "ship-harness-group-38-42.tap"
+    },
+    {
+      "name": "deferred reward retry cannot invalidate a hunt claimed elsewhere after quota failure",
+      "log": "ship-harness-group-38-42.tap"
+    },
+    {
+      "name": "unmounted campaign callbacks cannot launch, autosave, settle or clear a replacement owner",
+      "log": "ship-harness-group-38-42.tap"
+    },
+    {
+      "name": "a pending rite blocks hunt launch and terminal rewards until its receipt is resolved",
+      "log": "ship-harness-group-38-42.tap"
+    },
+    {
+      "name": "terminal death and explicit corrupt-snapshot renunciation retire campaign recovery before clearing the living snapshot",
+      "log": "ship-harness-group-38-42.tap"
+    },
+    {
+      "name": "a failed arrival-retirement write preserves both recovery records and the current screen",
+      "log": "ship-harness-group-43-47.tap"
+    },
+    {
+      "name": "arrival retirement rejects a changed owner, destination, encounter, claimed run or sequence before any write",
+      "log": "ship-harness-group-43-47.tap"
+    },
+    {
+      "name": "a pending trophy rite blocks death and corrupt-resume retirement without consuming any receipt",
+      "log": "ship-harness-group-43-47.tap"
+    },
+    {
+      "name": "arrival handoff refuses failed campaign writes and mounts exactly once after confirmation",
+      "log": "ship-harness-group-43-47.tap"
+    },
+    {
+      "name": "arrival recovery before the first canvas snapshot can be retired by its own zero-sequence runtime",
+      "log": "ship-harness-group-43-47.tap"
+    },
+    {
+      "name": "the real departure and result callbacks bind one clan encounter and commit its reward with the accepted hunt",
+      "log": "ship-harness-group-48-53.tap"
+    },
+    {
+      "name": "failed, abandoned and insufficient clan sorties release their binding and accept a new actual departure",
+      "log": "ship-harness-group-48-53.tap"
+    },
+    {
+      "name": "a refused clan result retains the session and the result for a valid retry without consuming the hunt",
+      "log": "ship-harness-group-48-53.tap"
+    },
+    {
+      "name": "an impossible clan balance leaves the whole mission pending until it can be recorded",
+      "log": "ship-harness-group-48-53.tap"
+    },
+    {
+      "name": "rejected clan hunt recovery releases its contract atomically, while death preserves it for the same-run retry",
+      "log": "ship-harness-group-48-53.tap"
+    },
+    {
+      "name": "clan contract release waits for a confirmed campaign write before deleting its recoverable hunt",
+      "log": "ship-harness-group-48-53.tap"
+    },
+    {
+      "name": "tribunal reparation follows real departure, arrival, accepted result and durable presentation",
+      "log": "ship-harness-group-54-56.tap"
+    },
+    {
+      "name": "tribunal reparation departure and return remain atomic across refused writes and retry",
+      "log": "ship-harness-group-54-56.tap"
+    },
+    {
+      "name": "tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence",
+      "log": "ship-harness-group-54-56.tap"
+    },
+    {
+      "name": "Wolf departure and return remain atomic across before-setItem",
+      "log": "ship-harness-wolf-failures.tap"
+    },
+    {
+      "name": "Wolf departure and return remain atomic across after-setItem-before-confirmation",
+      "log": "ship-harness-wolf-failures.tap"
+    },
+    {
+      "name": "roster assign: before-setItem preserves the previous confirmed state then recovers one durable transition",
+      "log": "ship-harness-resume-roster.tap"
+    },
+    {
+      "name": "roster assign: after-setItem preserves the previous confirmed state then recovers one durable transition",
+      "log": "ship-harness-resume-roster.tap"
+    },
+    {
+      "name": "roster reserve: before-setItem preserves the previous confirmed state then recovers one durable transition",
+      "log": "ship-harness-resume-roster.tap"
+    },
+    {
+      "name": "roster reserve: after-setItem preserves the previous confirmed state then recovers one durable transition",
+      "log": "ship-harness-resume-roster.tap"
+    },
+    {
+      "name": "the real paid departure recovers before-setItem without a second charge or an arrival substitution",
+      "log": "ship-harness-group-18-20.tap"
+    },
+    {
+      "name": "the real paid departure recovers after-setItem-before-confirmation without a second charge or an arrival substitution",
+      "log": "ship-harness-group-18-20.tap"
+    }
+  ]
+}

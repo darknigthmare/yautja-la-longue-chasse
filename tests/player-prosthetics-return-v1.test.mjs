@@ -11,14 +11,19 @@ import { playerMedicalReturnViewV1 } from "../app/game/systems/playerProsthetics
 import { retainUnchangedSaveReferencesV276 } from "../app/game/systems/mimicrySaveReferencesV276.ts";
 import { playerMedicalContactXFixtureV1 } from "../scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs";
 
-// completeMission also settles a possible apprentice trial. Keep that real
-// admission boundary: a clinical return without trial evidence must not gain one.
-const trialBundle = await build({ stdin: {
-  contents: 'export { settleApprenticeTrialV5 } from "./systems/apprenticeTrialV5";',
+// completeMission also settles a possible apprentice trial and the physical
+// biomask. Keep both real admission boundaries: a clinical return without their
+// departure evidence must not gain an invented trial or pristine mask record.
+const returnBundle = await build({ stdin: {
+  contents: `export { settleApprenticeTrialV5 } from "./systems/apprenticeTrialV5";
+export { settleCampaignBiomaskV2 } from "./biomaskCampaignBridgeV2";
+export { hunterBiomaskIdentityV2 } from "./systems/biomaskIdentityV2";
+export { normalizeHunterAppearanceV146 } from "./save";`,
   resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), loader: "ts",
 }, bundle: true, write: false, platform: "node", format: "esm", logLevel: "silent" });
-const { settleApprenticeTrialV5 } = await import("data:text/javascript;base64," +
-  Buffer.from(trialBundle.outputFiles[0].text).toString("base64"));
+const { settleApprenticeTrialV5, settleCampaignBiomaskV2, hunterBiomaskIdentityV2,
+  normalizeHunterAppearanceV146 } = await import("data:text/javascript;base64," +
+  Buffer.from(returnBundle.outputFiles[0].text).toString("base64"));
 
 const owner = "2026-12-09T10:00:00.000Z", at = "2026-12-09T11:00:00.000Z";
 const presence = { kind: "ship", roomId: "medbay", atTreatmentStation: true };
@@ -119,7 +124,7 @@ function returnedClient(hasTrauma, writeFails = false) {
     { id: "choose-mode", expectedRevision: 0, action: "set-mode", mode: "severe" }).state;
   const initial = { createdAt: owner, prostheticsV1: mode, profile: { honor: 5, clanMarks: 0 },
     missionProgress: { [identity.missionId]: { attempts: 0 } } };
-  const session = { ownerSaveCreatedAt: owner, missionId: identity.missionId, runId: identity.sessionId, encounterRun: 0, configuration: {} };
+  const session = { ownerSaveCreatedAt: owner, missionId: identity.missionId, runId: identity.sessionId, encounterRun: 0, sequence: 0, configuration: {} };
   const result = { missionId: identity.missionId, outcome: "abandoned", secondWindUsed: hasTrauma, completedAt: at,
     ...(hasTrauma ? { playerAnatomicalTraumaV1: observePlayerAnatomicalTraumaV1({ enabled: true, customLevel: false,
       missionId: identity.missionId, attackId: "guardian-blade", encounterRun: 0, mode: "severe", elapsed: 15,
@@ -141,6 +146,8 @@ function returnedClient(hasTrauma, writeFails = false) {
     applyMissionResult: (save, result) => ({ ...save, missionProgress: {
       ...save.missionProgress, [result.missionId]: { attempts: save.missionProgress[result.missionId].attempts + 1 } } }),
     evaluateClanShipAccess: () => ({ allowed: true }), settlePlayerProstheticsHuntV1, settleApprenticeTrialV5,
+    settleCampaignBiomaskV2, hunterBiomaskIdentityV2, normalizeHunterAppearanceV146,
+    isJsonObject: nativeCallback("isJsonObject", {}),
     normalizePlanetInsertionPlan: () => null, settleCompanionResidenceMission: () => ({ accepted: true, changed: false }),
     settleTribunalReparationHuntV147: (_before, next) => next,
     setPendingHuntResult: value => { c.pending = value; }, setToast: value => c.messages.push(value),
@@ -163,6 +170,7 @@ function returnedClient(hasTrauma, writeFails = false) {
   env.trackReserveCaptureWriteV1 = nativeCallback("trackReserveCaptureWriteV1", env);
   env.reconcileMimicryAttemptV276 = nativeCallback("reconcileMimicryAttemptV276", env);
   env.writeCampaignAfterMimicryV276 = nativeCallback("writeCampaignAfterMimicryV276", env);
+  env.legacyHuntBiomaskIdentityV2 = nativeCallback("legacyHuntBiomaskIdentityV2", env);
   return Object.assign(c, { env, result, complete: nativeCallback("completeMission", env), persist: nativeCallback("persist", env),
     social: nativeCallback("persistSocialProgress", env) });
 }
@@ -174,6 +182,7 @@ test("the actual GameClient callback keeps an ordinary abandonment on its direct
   assert.equal(c.lastResult, null); assert.equal(c.returnRunId, null);
   assert.deepEqual(c.cleared, [identity.sessionId]);
   assert.equal(c.stored.prostheticsV1.traumas.length, 0);
+  assert.equal(c.stored.biomaskCampaignV2, undefined, "a legacy clinical return without mask evidence creates no mask ledger");
 });
 
 test("the actual GameClient callback gives a newly recorded wound its native debrief", () => {

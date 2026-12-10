@@ -31,7 +31,8 @@ const bundle = await build({
 });
 const loaded = { exports: {} };
 runInNewContext(bundle.outputFiles[0].text, { module: loaded, exports: loaded.exports,
-  require: createRequire(import.meta.url), performance, HTMLImageElement: class {} });
+  require: createRequire(import.meta.url), performance, URL,
+  document: { baseURI: 'http://localhost/' }, HTMLImageElement: class {} });
 const r = loaded.exports;
 const plain = value => JSON.parse(JSON.stringify(value));
 const boar = r.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.id === 'boar-chest-v258');
