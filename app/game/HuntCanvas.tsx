@@ -9,7 +9,7 @@ import { isPlayerAnatomicalTraumaV1, normalizePlayerInjuryModeV1, observePlayerA
   PLAYER_ANATOMICAL_ATTACK_V1, type PlayerAnatomicalTraumaV1 } from "./systems/playerProstheticsCombatV1";
 import type { PlayerInjuryModeV1 } from "./systems/playerProstheticsV1";
 
-import { VISION_MODES, cycleVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionMode, type VisionRenderMode, type VisionSignature } from "./visionMaterials";
+import { VISION_MODES, cycleVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionRenderMode, type VisionSignature } from "./visionMaterials";
 import { biomaskVisionModeV1, biomaskVisionLabelV1 } from "./biomaskVisionV1";
 import { BIOMASK_RECOVERY_RANGE_V1, createBiomaskLifecycleV1, normalizeBiomaskLifecycleV1,
   commandBiomaskV1, stepBiomaskV1, damageBiomaskV1, interruptBiomaskV1, biomaskWornV1,
@@ -43,6 +43,9 @@ import { feralBackpackAssetsV253, feralBackpackSelectedV253, feralBackpackV253,
   drawFeralBackpackLayerV253 } from "./hunterFeralBackpackV253";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
+import { hunterBiomaskIdentityV2 } from "./systems/biomaskIdentityV2";
+import { isBiomaskFlightV2, sameBiomaskFlightV2, biomaskReturnFromRuntimeV2,
+  type BiomaskFlightV2, type BiomaskSortieReportV2 } from "./systems/biomaskCampaignV2";
 import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
 import { nativeHunterColorCanvasSource } from "./hunterNativeColorCanvas";
 import { goldenAngelScabbardAssetsV252, goldenAngelScabbardV252,
@@ -658,6 +661,8 @@ interface HuntCanvasProps {
   /** Campaign-owned departure stocks; absent only for the historical V1 path. */
   supportSortieV2?: HuntSupportFlightConfigurationV2;
   fieldSupplyFlightV3?: FieldSupplyFlightV3;
+  /** One campaign-owned physical piece. Null seed means the selected piece is unavailable. */
+  biomaskFlightV2?: BiomaskFlightV2;
   reducedGore: boolean;
   screenShake: boolean;
   highContrastVision: boolean;
@@ -682,7 +687,7 @@ interface HuntCanvasProps {
   resumeRetryCheckpoint?: JsonObject | null;
   onPersistHunt?(payload: HuntPersistencePayload): void | boolean;
   onSuspendHunt?(payload: HuntPersistencePayload): void;
-  onInvalidateHunt?(report?: HuntSupportSortieReportV2, fieldSupplies?: FieldSupplyReportV3): void;
+  onInvalidateHunt?(report?: HuntSupportSortieReportV2, fieldSupplies?: FieldSupplyReportV3, biomask?: BiomaskSortieReportV2): void;
   onResumeFailure?(): void;
   /** V155: Hardcore chronicle. A death is final: no retry, no relay, no abandon. */
   hardcore?: boolean;
@@ -970,6 +975,7 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  biomaskFlightV2?: BiomaskFlightV2;
   badBloodNativeV3?: NativePredationMarkerV3;
   reserveCaptureV2?: HuntCaptureRuntimeV2;
   playerAnatomicalTraumaV1?: PlayerAnatomicalTraumaV1;
@@ -1197,10 +1203,7 @@ function requestHunterMaskFlash(state: GameState, appearance: HunterAppearance, 
 
 /** Anatomy/part ownership stays with the frozen appearance, including modular masks. */
 function hunterBiomaskIdV1(appearance: HunterAppearance): string | null {
-  if (!hunterAppearanceHasMask(appearance)) return null;
-  return normalizeUserHunterVariant(appearance.userVariant)
-    ? userHunterVariantParts(appearance).find(part => part.slot === "mask")?.id ?? appearance.biomaskId
-    : appearance.biomaskId;
+  return hunterBiomaskIdentityV2(appearance);
 }
 
 function hunterBiomaskWornV1(player: PlayerState): boolean {
@@ -1313,8 +1316,11 @@ function updateHunterBiomaskV1(state: GameState, input: InputHub, delta: number)
 
 /** A checkpoint cannot supply another selected mask or place it outside this terrain. */
 function biomaskCheckpointMatchesV1(state: GameState, checkpoint: MissionCheckpointPayload): boolean {
+  if (state.biomaskFlightV2
+    ? !checkpoint.biomaskFlightV2 || !sameBiomaskFlightV2(state.biomaskFlightV2, checkpoint.biomaskFlightV2)
+    : checkpoint.biomaskFlightV2 !== undefined) return false;
   const saved = checkpoint.player.biomaskV1;
-  if (saved === undefined) return true;
+  if (saved === undefined) return state.biomaskFlightV2 === undefined;
   const expected = state.player.biomaskV1?.maskId;
   if (saved === null) return !expected && !checkpoint.player.maskOn;
   if (!expected || !normalizeBiomaskLifecycleV1(saved, expected)) return false;
@@ -1454,6 +1460,7 @@ interface GameState {
   supportLeaseV2?: HuntSupportSortieLeaseV2;
   /** Immutable campaign allocation; current charges live only in arsenal. */
   fieldSupplyFlightV3?: FieldSupplyFlightV3;
+  biomaskFlightV2?: BiomaskFlightV2;
   /** Local consent is deliberately transient and never restored from a save. */
   supportExitPromptV2?: { intent: "extraction" | "abandon"; label: string } | null;
   supportExitConfirmedV2?: { kind: HuntScoutKindV1; deploymentSerial: number } | null;
@@ -2548,7 +2555,10 @@ function makeGameState(
   playerInjuryModeV1: PlayerInjuryModeV1 = "standard",
   playerTraumaEnabledV1 = false,
   reserveCaptureConfigV2?: ReserveCaptureExpeditionConfigV2,
+  biomaskFlightV2?: BiomaskFlightV2,
 ): GameState {
+  if (biomaskFlightV2 !== undefined && (!isBiomaskFlightV2(biomaskFlightV2, undefined, mission.id) ||
+      biomaskFlightV2.maskId !== hunterBiomaskIdV1(appearance))) throw new TypeError("Invalid biomask departure configuration");
   if (supportSortieV2 !== undefined && !isHuntSupportFlightConfigurationV2(supportSortieV2, undefined, mission.id)) {
     throw new TypeError("Invalid support departure configuration");
   }
@@ -2932,6 +2942,11 @@ function makeGameState(
     if (!seeded) throw new TypeError("Field supply allocation does not match the equipped native arsenal");
     state.fieldSupplyFlightV3 = frozen;
     state.arsenal = seeded;
+  }
+  if (biomaskFlightV2) {
+    state.biomaskFlightV2 = structuredClone(biomaskFlightV2);
+    state.player.biomaskV1 = biomaskFlightV2.seed ? structuredClone(biomaskFlightV2.seed) : null;
+    state.player.maskOn = biomaskOnlineV1(state.player.biomaskV1);
   }
   getHuntFacePerformance(state).cloakProfile = selectedYautjaCloakProfile(appearance);
   if (reserveCaptureConfigV2) attachReserveCaptureExpeditionV2(state, reserveCaptureConfigV2);
@@ -3508,6 +3523,7 @@ function captureCheckpoint(
     ...(state.reserveCaptureV2 ? { reserveCaptureV2: structuredClone(state.reserveCaptureV2) } : {}),
     ...(state.supportLeaseV2 ? { supportLeaseV2: { ...state.supportLeaseV2 } } : {}),
     ...(state.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(state.fieldSupplyFlightV3) } : {}),
+    ...(state.biomaskFlightV2 ? { biomaskFlightV2: structuredClone(state.biomaskFlightV2) } : {}),
     insertion: state.insertion ? cloneHuntInsertion(state.insertion) : undefined,
     ...(state.boardingCaptivesV10 ? { boardingCaptivesV10:
       state.boardingCaptivesV10.map(actor=>({...actor})) } : {}),
@@ -3918,6 +3934,11 @@ function deserializeActiveHuntCheckpoint(
       typeof checkpoint.bossMechanics.missionId !== "string" ||
       !isFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3, undefined, checkpoint.bossMechanics.missionId) ||
       !fieldSupplyReportFromArsenalV3(checkpoint.fieldSupplyFlightV3, checkpoint.arsenal, "abandoned"))) return null;
+  if (checkpoint.biomaskFlightV2 !== undefined && (!isJsonObject(checkpoint.bossMechanics) ||
+      typeof checkpoint.bossMechanics.missionId !== "string" ||
+      !isBiomaskFlightV2(checkpoint.biomaskFlightV2, undefined, checkpoint.bossMechanics.missionId) ||
+      !isJsonObject(checkpoint.player) || !biomaskReturnFromRuntimeV2(checkpoint.biomaskFlightV2,
+        checkpoint.player.biomaskV1, 1, "abandoned"))) return null;
   if (checkpoint.supportLeaseV2 !== undefined && (!isJsonObject(checkpoint.player) || !isJsonObject(checkpoint.player.weaponMechanics) ||
       !isJsonObject(checkpoint.bossMechanics) || typeof checkpoint.bossMechanics.missionId !== "string" ||
       !isHuntSupportFlightConfigurationV2({ version: 2, lease: checkpoint.supportLeaseV2,
@@ -4387,6 +4408,7 @@ function restoreCheckpoint(
     scoutTargetV4: undefined, scoutTargetPreviewsV4: undefined, scoutTargetPreviewAtV4: undefined,
     ...(checkpoint.supportLeaseV2 ? { supportLeaseV2: { ...checkpoint.supportLeaseV2 } } : {}),
     ...(checkpoint.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3) } : {}),
+    ...(checkpoint.biomaskFlightV2 ? { biomaskFlightV2: structuredClone(checkpoint.biomaskFlightV2) } : {}),
     supportExitPromptV2: null,
     supportExitConfirmedV2: null,
     insertion: restoredInsertion ?? state.insertion,
@@ -5518,6 +5540,7 @@ function resultFor(
 
   return {
     missionId: mission.id,
+    biomaskRuntimeV1: state.player.biomaskV1 ? normalizeBiomaskLifecycleV1(state.player.biomaskV1) : null,
     ...(reserveCaptureDeliveryV2 ? { reserveCaptureDeliveryV2 } : {}),
     ...(reserveCaptureReturnV2 ? { reserveCaptureReturnV2 } : {}),
     ...(state.customLevel?.id.startsWith("ship-boarding-")
@@ -5602,6 +5625,8 @@ function resultFor(
     ...(state.supportLeaseV2 ? { supportSortieV2: huntSupportReportV2(state, outcome === "success" ? "extracted" : outcome) } : {}),
     ...(state.fieldSupplyFlightV3 ? { fieldSupplyV3: fieldSupplyReportFromArsenalV3(state.fieldSupplyFlightV3,
       state.arsenal, outcome === "success" ? "extracted" : outcome) ?? undefined } : {}),
+    ...(state.biomaskFlightV2 ? { biomaskCampaignV2: biomaskReturnFromRuntimeV2(state.biomaskFlightV2,
+      state.player.biomaskV1, 1, cargoDelivered ? "extracted" : outcome === "failed" ? "failed" : "abandoned") ?? undefined } : {}),
     insertionOutcome: state.insertion ? huntInsertionOutcome(state.insertion, state.insertionRunId) : undefined,
     ...(state.houndFieldV147 ? { houndV147: houndHuntReportFromFieldV147(state.houndFieldV147) } : {}),
     exploration: normalizeExplorationProgress(state.exploration),
@@ -12846,9 +12871,8 @@ function interact(
 ): void {
   const groundMask = state.player.biomaskV1?.ground;
   if (groundMask && Math.hypot(state.player.x + state.player.width / 2 - groundMask.x,
-    state.player.y + state.player.height - groundMask.y) <= BIOMASK_RECOVERY_RANGE_V1) {
-    commandHunterBiomaskV1(state, { type: "recover" }); return;
-  }
+    state.player.y + state.player.height - groundMask.y) <= BIOMASK_RECOVERY_RANGE_V1 &&
+    commandHunterBiomaskV1(state, { type: "recover" })) return;
   if (state.badBloodNativeV3) {
     if (state.nativePredationBlockedV3 || state.paused || state.player.health <= 0) return;
     if (Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 140 &&
@@ -13551,7 +13575,7 @@ function huntSupportReportV2(state: GameState, outcome: HuntSupportSortieReportV
   return { lease: { ...state.supportLeaseV2 }, outcome, scout: scout ? cloneHuntScoutV1(scout) : null };
 }
 function supportRetryPayloadV2(state: GameState, insertionCheckpoint: MissionCheckpointPayload): HuntPersistencePayload | null {
-  if (!state.supportLeaseV2 && !state.fieldSupplyFlightV3) return null;
+  if (!state.supportLeaseV2 && !state.fieldSupplyFlightV3 && !state.biomaskFlightV2) return null;
   const retry = state.lastCheckpoint ?? insertionCheckpoint;
   if (!huntSupportCheckpointMatchesV2(state, retry) || !fieldSupplyCheckpointMatchesV3(state, retry)) return null;
   const mask = biomaskForRetryV1(state);
@@ -18013,7 +18037,7 @@ export interface ModularHunterCanvasFrame {
   seconds: number;
   paused?: boolean;
   /** Observer's effective vision; the rendered hunter's own mask does not gate it. */
-  visionMode?: VisionMode;
+  visionMode?: VisionRenderMode;
   mud?: number;
   alive?: boolean;
   deadFor?: number;
@@ -18027,6 +18051,10 @@ export interface ModularHunterCanvasFrame {
   facing?: -1 | 1;
   maskWorn?: boolean;
   biomaskV1?: BiomaskLifecycleV1 | null;
+  /** Draw the exact detached object into its own depth-tested world billboard. */
+  biomaskObjectOnlyV1?: boolean;
+  /** An independent world billboard owns the dropped mask when false. */
+  drawGroundBiomaskV1?: boolean;
   aiming?: boolean;
   aimAngle?: number;
   bladeExtension?: number;
@@ -18167,18 +18195,18 @@ export async function createModularHunterCanvasRenderer(options: {
         aimAngle: player.aiming ? player.aimAngle : undefined, worldX: 64, worldY: 70 }));
       if (frame.biomaskV1?.operation) externalHunterFrames.delete(game);
       context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height);
-      const vision = normalizeVisionMode(frame.visionMode);
+      const vision: VisionRenderMode = frame.visionMode === "native-red" ? "native-red" : normalizeVisionMode(frame.visionMode);
       const spectral = createVisionCanvasContext(context, vision);
-      drawHunterLayered(spectral, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146,
+      if (!frame.biomaskObjectOnlyV1) drawHunterLayered(spectral, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146,
         { mud: frame.mud, alive: frame.alive, deadFor: frame.deadFor,
           weaponHeat: frame.weaponHeat, plasmaHeat: frame.plasmaHeat });
-      drawHuntGroundBiomaskV1(spectral, game, visualAppearance, bank, false);
+      if (frame.drawGroundBiomaskV1 !== false) drawHuntGroundBiomaskV1(spectral, game, visualAppearance, bank, false);
       markVisionProcessed(canvas, vision);
       opticsContext.setTransform(1, 0, 0, 1, 0, 0); opticsContext.clearRect(0, 0, maskOpticsCanvas.width, maskOpticsCanvas.height);
       maskOpticsIntensity = 0;
       // Other visions already include the emissive material in the spectral body
       // texture. User variant masks need their own registered optical contours.
-      if (vision === "normal" && !frame.paused && frame.alive !== false && bank.hunterMask && !normalizeUserHunterVariant(visualAppearance.userVariant)) {
+      if (!frame.biomaskObjectOnlyV1 && vision === "normal" && !frame.paused && frame.alive !== false && bank.hunterMask && !normalizeUserHunterVariant(visualAppearance.userVariant)) {
         maskOpticsIntensity = drawHuntMaskLenses(opticsContext, game, visualAppearance, externalHunterFrames.get(game) ?? solvePlayerRigFrame(game, player, undefined, undefined, visualAppearance), options.reducedMotion ?? false);
       }
     },
@@ -18326,6 +18354,7 @@ export default function HuntCanvas({
   houndV147,
   supportSortieV2,
   fieldSupplyFlightV3,
+  biomaskFlightV2,
   reducedGore,
   screenShake,
   highContrastVision,
@@ -18464,6 +18493,12 @@ export default function HuntCanvas({
     if (fieldSupplyFlightV3 === undefined) return undefined;
     if (!isFieldSupplyFlightV3(fieldSupplyFlightV3, undefined, mission.id)) throw new TypeError("Invalid field supply departure configuration");
     return cloneFieldSupplyFlightV3(fieldSupplyFlightV3);
+  });
+  const [frozenBiomaskFlightV2] = useState(() => {
+    if (biomaskFlightV2 === undefined) return undefined;
+    if (!isBiomaskFlightV2(biomaskFlightV2, undefined, mission.id) ||
+        biomaskFlightV2.maskId !== hunterBiomaskIdV1(appearance)) throw new TypeError("Invalid biomask departure configuration");
+    return structuredClone(biomaskFlightV2);
   });
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
@@ -18762,6 +18797,7 @@ export default function HuntCanvas({
       frozenPlayerInjuryModeV1,
       frozenPlayerTraumaEnabledV1,
       frozenReserveCaptureV2,
+      frozenBiomaskFlightV2,
     );
     if (frozenNativePredationV3) configureNativePredationV3(game, frozenNativePredationV3, difficulty);
     game.nativeBoardingV13 = frozenNativeBoardingV13;
@@ -19556,6 +19592,7 @@ export default function HuntCanvas({
             frozenPlayerInjuryModeV1,
             frozenPlayerTraumaEnabledV1,
             frozenReserveCaptureV2,
+            frozenBiomaskFlightV2,
           );
       if (biomaskBeforeRetryV1 !== undefined) {
         game.player.biomaskV1 = biomaskBeforeRetryV1; game.player.maskOn = biomaskOnlineV1(biomaskBeforeRetryV1);
@@ -20183,12 +20220,13 @@ export default function HuntCanvas({
         lastObservedPhase = game.phase;
         if (game.phase === "dead") {
           if (!game.badBloodNativeV3 && !boardingNativeHuntLifecycleV14.has(game)) {
-          if ((game.supportLeaseV2 || game.fieldSupplyFlightV3) && !hardcoreHunt) {
+          if ((game.supportLeaseV2 || game.fieldSupplyFlightV3 || game.biomaskFlightV2) && !hardcoreHunt) {
             const retryPayload = supportRetryPayloadV2(game, insertionRetryCheckpointV2);
             if (retryPayload) persistHuntRef.current?.(retryPayload);
           }
           invalidateHuntRef.current?.(hardcoreHunt ? huntSupportReportV2(game, "failed") : undefined,
-            hardcoreHunt && game.fieldSupplyFlightV3 ? fieldSupplyReportFromArsenalV3(game.fieldSupplyFlightV3, game.arsenal, "failed") ?? undefined : undefined);
+            hardcoreHunt && game.fieldSupplyFlightV3 ? fieldSupplyReportFromArsenalV3(game.fieldSupplyFlightV3, game.arsenal, "failed") ?? undefined : undefined,
+            hardcoreHunt && game.biomaskFlightV2 ? biomaskReturnFromRuntimeV2(game.biomaskFlightV2, game.player.biomaskV1, 1, "failed") ?? undefined : undefined);
           // The sidecar is retired first; the session still knows the mission.
           }
           // Route-owned boarding settles its own archive and support reports.
@@ -20298,6 +20336,7 @@ export default function HuntCanvas({
     frozenCompanionBracersV24,
     frozenSupportSortieV2,
     frozenFieldSupplyFlightV3,
+    frozenBiomaskFlightV2,
     frozenHound,
     frozenMasteryCombatV22,
     frozenCadetDoctrineV23,
@@ -20412,8 +20451,8 @@ export default function HuntCanvas({
     ? resolveWeaponModelAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id]), ui.plasmaChargeSeconds,
         weaponGameplay.modelId)
     : null;
-  const maskAvailable = userVariantStatus === "asset-error-legacy-fallback"
-    ? appearance.biomaskId !== null : hunterAppearanceHasMask(appearance);
+  const maskAvailable = ui.biomaskV1 !== undefined ? ui.biomaskV1 !== null
+    : userVariantStatus === "asset-error-legacy-fallback" ? appearance.biomaskId !== null : hunterAppearanceHasMask(appearance);
   const plasmaTargeting = ui.plasmaJammed ? "jammed"
     : !ui.maskOn || !maskAvailable ? "manual"
       : ui.plasmaLock?.progress === 1 ? "locked"

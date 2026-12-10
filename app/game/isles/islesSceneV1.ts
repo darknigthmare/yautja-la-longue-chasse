@@ -12,7 +12,7 @@ import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
 import {BODY_ABOVE_CHEST_V1, BODY_BELOW_CHEST_V1, type IslesCameraTuningV1} from "./islesCameraV1";
 import {heightAtV1, isShrubKindV1, isTreeKindV1, kindAtV1, type IslesMapV1, type IslesTileKindV1} from "./islesMapV1";
-import { type VisionMode, type VisionSignature } from "../visionMaterials";
+import { type VisionRenderMode, type VisionSignature } from "../visionMaterials";
 import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisionSignatureV268, islesTerrainVisionColorsV268, islesVisionPaletteV268 } from "./islesVisionV268";
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
@@ -37,7 +37,7 @@ export const ISLES_ZONE_TILES_V1 = 32;
 /** Something drawn on the map this frame. */
 export interface IslesViewEntityV1 {
   id: string;
-  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile";
+  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile" | "biomask";
   /** Length, width and height in metres of a vehicle (its simple volume until a model loads). */
   size?: [number, number, number];
   /** Runtime model id (app/game/data/islesModelsV1.json); the simple volume stands in until it loads. */
@@ -80,7 +80,7 @@ export interface IslesViewStateV1 {
   entities: IslesViewEntityV1[];
   thermal: boolean;
   /** Preferred shared spectral mode; thermal remains a compatibility input for old fixtures. */
-  vision?: VisionMode;
+  vision?: VisionRenderMode;
   /** Night lowers the light (the reverse hunt draws day or night at the start). */
   night?: boolean;
   /** 0 day … 1 night, with the twilights (islesAmbientV1.islesNightFactorV1); `night` alone stands for 0 or 1. */
@@ -258,7 +258,7 @@ float islesAccent(vec3 w, float wall) {
 
 const CUT_DECLARATIONS = `
 uniform vec3 uIslesFeet; uniform vec3 uIslesToCam; uniform vec3 uIslesRight; uniform vec3 uIslesUp;
-uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesVision; uniform vec3 uIslesVisionPalette[6]; uniform vec2 uIslesCanopy;
+uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesVision; uniform vec3 uIslesVisionPalette[8]; uniform vec2 uIslesCanopy;
 uniform vec4 uIslesUnder; uniform vec3 uIslesUnderCap;
 varying vec3 vIslesWorld; varying float vIslesCapTop;
 bool islesHidden() {
@@ -281,7 +281,7 @@ function setIslesMaterialSignature(material: Material, signature: VisionSignatur
   const key = JSON.stringify(signature);
   if (material.userData.islesSignatureKey === key) return;
   material.userData.islesSignatureKey = key;
-  const palette = islesVisionPaletteV268(signature).map(rgb => new Vector3(rgb[0], rgb[1], rgb[2]));
+  const palette = islesVisionPaletteV268(signature, true).map(rgb => new Vector3(rgb[0], rgb[1], rgb[2]));
   const uniform = material.userData.islesPalette as {value: Vector3[]} | undefined;
   if (uniform) uniform.value = palette;
   else material.userData.islesPalette = {value: palette};
@@ -293,7 +293,7 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms, {uIslesVisionPalette: material.userData.islesPalette});
     shader.vertexShader = "varying vec3 vIslesWorld; varying float vIslesCapTop; uniform vec4 uIslesUnder;\n"
-      + (terrain ? "attribute float islesGlow; varying float vIslesGlow; attribute vec3 islesThermal; attribute vec3 islesElectro; attribute vec3 islesPredtech; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech;\n" : "")
+      + (terrain ? "attribute float islesGlow; varying float vIslesGlow; attribute vec3 islesThermal; attribute vec3 islesElectro; attribute vec3 islesPredtech; attribute vec3 islesNativeRed; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech; varying vec3 vIslesNativeRed;\n" : "")
       + shader.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
 #ifdef USE_INSTANCING
   vIslesWorld = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
@@ -310,8 +310,8 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
     vIslesWorld.y = uIslesUnder.y;
     mvPosition = viewMatrix * vec4(vIslesWorld, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-  }` : "") + (terrain ? "\n  vIslesGlow = islesGlow; vIslesThermal = islesThermal; vIslesElectro = islesElectro; vIslesPredtech = islesPredtech;" : ""));
-    shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech;\n" + ACCENT_DECLARATIONS : "") + shader.fragmentShader
+  }` : "") + (terrain ? "\n  vIslesGlow = islesGlow; vIslesThermal = islesThermal; vIslesElectro = islesElectro; vIslesPredtech = islesPredtech; vIslesNativeRed = islesNativeRed;" : ""));
+    shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech; varying vec3 vIslesNativeRed;\n" + ACCENT_DECLARATIONS : "") + shader.fragmentShader
       .replace("void main() {", cut ? `void main() {
   if (uIslesUnder.x > 0.5 && vIslesWorld.z < uIslesUnder.w) discard;
   if (islesHidden()) { vec2 cell = mod(floor(gl_FragCoord.xy), 2.0); if (cell.x + cell.y > 0.5) discard; }` + (canopy ? `
@@ -324,12 +324,12 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
         + (terrain ? "if (uIslesUnder.x > 0.5 && uIslesAccent.w > 0.5) gl_FragColor.rgb += uIslesAccent.xyz * islesAccent(vIslesWorld, max(vIslesCapTop, step(uIslesFeet.y + 0.8, vIslesWorld.y)));\n" : "") + (terrain ? `
 if (uIslesVision > 0.5) {
   float textureLight = clamp(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
-  vec3 response = uIslesVision < 1.5 ? vIslesThermal : uIslesVision < 2.5 ? vIslesElectro : vIslesPredtech;
+  vec3 response = uIslesVision < 1.5 ? vIslesThermal : uIslesVision < 2.5 ? vIslesElectro : uIslesVision < 3.5 ? vIslesPredtech : vIslesNativeRed;
   gl_FragColor.rgb = response * (0.82 + textureLight * 0.28);
 }` : nativePalette ? "" : `
 if (uIslesVision > 0.5) {
   float textureLight = clamp(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
-  int band = uIslesVision < 1.5 ? 0 : uIslesVision < 2.5 ? 2 : 4;
+  int band = uIslesVision < 1.5 ? 0 : uIslesVision < 2.5 ? 2 : uIslesVision < 3.5 ? 4 : 6;
   gl_FragColor.rgb = mix(uIslesVisionPalette[band], uIslesVisionPalette[band + 1], textureLight);
 }`) + "\n#include <tonemapping_fragment>");
   };
@@ -358,11 +358,11 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
   // step > 1 (a far zone): step × step tiles merge into one column, the top of the highest and its kind.
   const t = map.tileMeters * step;
   const positions: number[] = [], normals: number[] = [], colors: number[] = [], glows: number[] = [];
-  const thermal: number[] = [], electro: number[] = [], predtech: number[] = [];
-  let spectral = islesTerrainVisionColorsV268("grass");
+  const thermal: number[] = [], electro: number[] = [], predtech: number[] = [], nativeRed: number[] = [];
+  let spectral = islesTerrainVisionColorsV268("grass", true);
   const color = new Color();
   const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number, glow = 0) => {
-    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); thermal.push(...spectral[0]); electro.push(...spectral[1]); predtech.push(...spectral[2]); }
+    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); thermal.push(...spectral[0]); electro.push(...spectral[1]); predtech.push(...spectral[2]); nativeRed.push(...spectral[3]); }
   };
   const groundOf = (tx: number, tz: number) => {
     if (step === 1) return groundOfV1(map, tx, tz);
@@ -379,7 +379,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
     for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx += step) {
       const {kind: groundKind, top} = groundOf(tx, tz);
       color.set(KIND_COLORS[groundKind]);
-      spectral = islesTerrainVisionColorsV268(groundKind);
+      spectral = islesTerrainVisionColorsV268(groundKind, true);
       const jitter = 0.92 + hash(tx, tz) * 0.12;
       const x = tx * map.tileMeters, z = tz * map.tileMeters;
       quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter, groundKind === "lava" ? 1 : 0);
@@ -388,7 +388,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
         const inner = color.clone();
         const innerSpectral=spectral;
         const innerKind=map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass";
-        color.set(KIND_COLORS[innerKind]);spectral=islesTerrainVisionColorsV268(innerKind);
+        color.set(KIND_COLORS[innerKind]);spectral=islesTerrainVisionColorsV268(innerKind, true);
         quad([x, 0.01, z], [x, 0.01, z + t], [x + t, 0.01, z + t], [x + t, 0.01, z], [0, 1, 0], jitter * 0.7);
         color.copy(inner);spectral=innerSpectral;
       }
@@ -417,6 +417,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
   geometry.setAttribute("islesThermal", new Float32BufferAttribute(thermal, 3));
   geometry.setAttribute("islesElectro", new Float32BufferAttribute(electro, 3));
   geometry.setAttribute("islesPredtech", new Float32BufferAttribute(predtech, 3));
+  geometry.setAttribute("islesNativeRed", new Float32BufferAttribute(nativeRed, 3));
   geometry.computeBoundingSphere();
   return geometry;
 }
@@ -844,7 +845,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.object.add(mesh);slot.modular=mesh;
   };
 
-  // Entity pool.
+  // Entity pool; the dropped mask uses the same native asset in its own fixed billboard.
   interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
@@ -876,9 +877,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   }
 
   for (const material of [cloakMaterial, pieceMaterial, beaconMaterial, headMaterial, tailMaterial, throwMaterial, searchMaterial]) sharedResources.material(material);
-  // At most two admitted partners plus the seven other local-room members (five in Realtime). Retired
+  // At most two admitted partners, seven other local-room members and the one local dropped mask. Retired
   // decoders count against this same bound until their promises settle.
-  const nativePool=createIslesNativePoolV269<ModularPainter>(9);
+  const nativePool=createIslesNativePoolV269<ModularPainter>(10);
   const detachNative=(slot:Slot)=>{
     if(slot.modular)slot.object.remove(slot.modular);
     slot.attachmentResources?.dispose();slot.attachmentResources=undefined;
@@ -911,6 +912,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }).catch(()=>{/* Keep the animal fallback while the native image is unavailable. */});
   };
   const make = (entity: IslesViewEntityV1): Slot => {
+    if (entity.kind === "biomask") return ownSlot({ id: entity.id, object: new Group(), kind: entity.kind });
     if (entity.kind === "yautja") {
       const hunter = buildHunter(uniforms, entity.color ?? (entity.kind === "yautja" ? "#8c7f5a" : "#5a6f8c"));
       return ownSlot({id:entity.id,object:hunter.group,kind:entity.kind,hunter});

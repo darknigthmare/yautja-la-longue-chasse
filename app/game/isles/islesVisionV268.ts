@@ -1,7 +1,7 @@
 /** The Isles shares material responses with the hunt; no whole-screen colour filter. */
-import { getVisionResponse, type VisionMode, type VisionSignature } from "../visionMaterials.ts";
+import { getVisionResponse, type VisionRenderMode, type VisionSignature } from "../visionMaterials.ts";
 
-export const ISLES_VISION_INDEX_V268: Record<VisionMode, number> = { normal: 0, thermal: 1, electro: 2, predtech: 3 };
+export const ISLES_VISION_INDEX_V268: Record<VisionRenderMode, number> = { normal: 0, thermal: 1, electro: 2, predtech: 3, "native-red": 4 };
 
 /** Temperature is independent of the authored paint. Red cars and blue jackets do not change heat. */
 export function islesTileVisionSignatureV268(kind: string): VisionSignature {
@@ -42,12 +42,14 @@ const linearChannel = (byte: number) => {
 };
 
 /** Two luminance endpoints keep the texture and shape readable in the material shader. */
-export function islesVisionPaletteV268(signature: VisionSignature): number[][] {
-  return (["thermal", "electro", "predtech"] as const).flatMap(mode => [0.12, 0.9].map(luminance =>
+export function islesVisionPaletteV268(signature: VisionSignature, includeNative = false): number[][] {
+  const modes: VisionRenderMode[] = includeNative ? ["thermal", "electro", "predtech", "native-red"] : ["thermal", "electro", "predtech"];
+  return modes.flatMap(mode => [0.12, 0.9].map(luminance =>
     getVisionResponse(mode, signature, luminance).map(linearChannel)));
 }
 
-export function islesTerrainVisionColorsV268(kind: string): number[][] {
-  return (["thermal", "electro", "predtech"] as const).map(mode =>
+export function islesTerrainVisionColorsV268(kind: string, includeNative = false): number[][] {
+  const modes: VisionRenderMode[] = includeNative ? ["thermal", "electro", "predtech", "native-red"] : ["thermal", "electro", "predtech"];
+  return modes.map(mode =>
     getVisionResponse(mode, islesTileVisionSignatureV268(kind), 0.58).map(linearChannel));
 }

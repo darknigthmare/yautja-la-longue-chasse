@@ -1,5 +1,7 @@
 # Cycle physique du biomask — V1
 
+La suite de ce travail est documentée dans [la continuité de campagne et l’atelier V2](biomask-campaign-workshop-v2.md) et [l’intégration The Isles](isles-biomask-lifecycle-v1.md). Les preuves V1 ci-dessous restent celles de leur livraison d’origine.
+
 État de cette livraison : 10 décembre 2026. Périmètre principal : le chasseur piloté par `HuntCanvas`, son rendu natif et ses reprises de chasse.
 
 Le biomask est désormais un objet unique, identifié, porté, rangé ou posé au sol. Retirer le masque déclenche un geste avec une déconnexion, une séparation du visage et un rangement ou un dépôt. Le remettre comporte une pose, une connexion puis une remise en route des capteurs. Son état physique et son fonctionnement électronique sont distincts : une coque peut encore couvrir le visage alors que ses capteurs sont déjà coupés.
