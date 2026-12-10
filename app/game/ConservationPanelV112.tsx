@@ -1,6 +1,9 @@
 "use client";
 import {useEffect,useState} from "react";
 import type {PlayerInventory} from "./types";
+import FieldToolServicePanelV1 from "./FieldToolServicePanelV1";
+import type { FieldToolServiceActionV1 } from "./systems/fieldToolServiceV1";
+import { fieldToolAvailableV111 } from "./systems/fieldToolsV111";
 import {enemyV7ForId} from "./enemyRosterV7";
 import {ecologyV8EnemyForId} from "./ecologyV8";
 import {CONSERVATION_STEPS_V112,HARVEST_DEPOT_LIMIT_V112,SPECIMEN_STAGE_LABELS_V112,
@@ -11,7 +14,7 @@ import styles from "./ConservationPanelV112.module.css";
 import {DEFAULT_HUNT_GAMEPAD_V112,HUNT_GAMEPAD_LABELS_V112,type HuntGamepadButtonsV112} from "./systems/huntAccessibilityV112";
 import {ConservationSpecimenV271,ConservationStagesV271,type ConservationGestureV271} from "./ConservationSpecimenV271";
 
-export type ConservationPanelActionV112 = "start" | "work" | "pause" | "resume" | "repair" | "archive" | "forge-tool";
+export type ConservationPanelActionV112 = "start" | "work" | "pause" | "resume" | "repair" | "archive" | "forge-tool" | FieldToolServiceActionV1;
 export interface ConservationPanelV112Props {
   inventory: PlayerInventory;
   clanMarks: number;
@@ -34,6 +37,7 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
   const [feedback,setFeedback]=useState("");
   const [gesture,setGesture]=useState<(ConservationGestureV271&{specimenId:string})|null>(null);
   const ledger=harvestInventoryForV112(inventory),owned=inventory.fieldToolIds.includes("flaying-tool");
+  const toolAvailable=fieldToolAvailableV111(inventory,"flaying-tool");
   useEffect(()=>{
     if(!gesture)return;
     const timer=setTimeout(()=>setGesture(current=>current?.serial===gesture.serial?null:current),720);
@@ -53,14 +57,16 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
     <div className={styles.tool}><div><h3>Entretien du Flaying Tool</h3>
       <p>{owned?"État "+ledger.toolCondition+"/100 · durée de travail ×"+flayingToolWorkMultiplierV112(ledger.toolCondition).toFixed(2):"Outil non acquis : disponible à l’armurerie."}</p>
       <p>Une opération achevée use de {fieldToolWearPerUseV112(ledger.reinforcedTool)} points{ledger.reinforcedTool?" avec votre outil renforcé":""}. Un geste interrompu ne coûte rien. Un outil émoussé reste utilisable ; l’affûtage au poste est gratuit.</p>
-      </div><button type="button" className="button" disabled={disabled||!owned||ledger.toolCondition===100}
+      </div><button type="button" className="button" disabled={disabled||!toolAvailable||ledger.toolCondition===100}
         onClick={()=>act("repair","flaying-tool")}>Affûter gratuitement</button></div>
+    <FieldToolServicePanelV1 inventory={inventory} atForge={atForge} disabled={disabled}
+      onAction={(action,request)=>act(action,request)} />
     <section className={styles.tool} data-field-tool-forge-v1 aria-label="Forge du Flaying Tool">
       <div>
         <h3>Renfort du Flaying Tool · matériaux de clan</h3>
         <p>Échange d’abord une prise contre des matériaux de clan, puis rends-toi à l’armurerie
           pour forger l’échangeur du tranchant. Ce travail original consomme {FIELD_TOOL_FORGE_V1.materialUnits}
-          unités d’une même provenance, sans créer un autre outil ni ajouter de Marques.</p>
+          unités d’une même provenance au dépôt du Flaying Tool. Trois gestes puis sa remise installent le renfort, sans créer un autre outil ni ajouter de Marques.</p>
         <p>Tier {FIELD_TOOL_FORGE_V1.tier} · {FIELD_TOOL_FORGE_V1.rarity}
           · niveau conseillé {FIELD_TOOL_FORGE_V1.recommendedLevel}/{FIELD_TOOL_FORGE_V1.targetLevelCap}
           (équilibrage original proposé, aucun XP ni rang offert).</p>
@@ -82,7 +88,7 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
               <p>{offer.reason}</p>
               <button type="button" className="button" disabled={disabled||!offer.ok}
                 onClick={()=>act("forge-tool",clan.id)}>
-                {ledger.reinforcedTool?"Renfort déjà fabriqué":`Renforcer avec ${clan.name}`}
+                {ledger.reinforcedTool?"Renfort déjà fabriqué":`Déposer et renforcer avec ${clan.name}`}
               </button>
             </div>;
           })}

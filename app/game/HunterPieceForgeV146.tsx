@@ -68,6 +68,9 @@ import { hunterKneeGuardV259 } from "./hunterKneeGuardsV259";
 import { hunterCustomizationCoverageV249 } from "./hunterCustomizationCoverageV249";
 import styles from "./HunterPieceForgeV146.module.css";
 
+import FieldToolServicePanelV1 from "./FieldToolServicePanelV1";
+import { actFieldToolServiceV1 } from "./systems/fieldToolServiceV1";
+
 type Tab = "anatomy" | "extensions" | "collection" | "assemblies" | "catalogue" | "palettes" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
   ["anatomy", "Corps et tête"], ["extensions", "Visage, dos et prothèses"],
@@ -98,11 +101,13 @@ function earnedForSave(save: SaveGame) {
 export type CustomizationApplyV146 = (save: SaveGame) => SaveGame | null;
 
 export default function HunterPieceForgeV146({
-  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,
+  save, disabled = false, allowEquipmentUpgrades = false, atFieldToolForge = false, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,
 }: {
   save: SaveGame;
   disabled?: boolean;
   allowEquipmentUpgrades?: boolean;
+  /** The Homeworld forge; the ship quarter and medical lab do not receive this order. */
+  atFieldToolForge?: boolean;
   /** Draft appearance for the preview; null restores the saved one. */
   onPreview?: (appearance: HunterAppearance | null) => void;
   /** Show the equipped draft mask when opening or changing its fit controls. */
@@ -849,7 +854,16 @@ export default function HunterPieceForgeV146({
               : "Amélioration d’arme non enregistrée. Vérifie la réserve et la chasse en cours.");
           }} />
       </>}
-      {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} onUpgrade={(apply, confirmation) => {
+      <FieldToolServicePanelV1 inventory={save.inventory} atForge={atFieldToolForge}
+        disabled={disabled||!onToolUpgrade} onAction={(action,request)=>{
+          const message=action==="tool-service-receive"?"Flaying Tool remis et renfort installé.":
+            action==="tool-service-pause"?"Travail de forge suspendu.":action==="tool-service-resume"?"Travail repris sans frais.":"Geste de forge enregistré.";
+          setMessage(onToolUpgrade?.(current=>{
+            const result=actFieldToolServiceV1(current,action,request,{atForge:atFieldToolForge});
+            return result.ok?result.save:null;
+          },message)?message:"Geste non confirmé. Relis la commande au poste avant de poursuivre.");
+        }} />
+      {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} atForge={atFieldToolForge} onUpgrade={(apply, confirmation) => {
         setMessage(onToolUpgrade(apply, confirmation) ? confirmation : "Renfort non enregistré. Vérifie la réserve et la chasse en cours.");
       }} />}
       <p className={styles.note}>Prépare puis archive les prises de chasse pour remplir la réserve de la forge.
@@ -1033,25 +1047,28 @@ function WeaponForgeMaterialsV146({ save, disabled, huntBlocksUpgrade, onUpgrade
   </fieldset>;
 }
 
-function FieldToolForgeV112({ save, disabled, onUpgrade }: {
+function FieldToolForgeV112({ save, disabled, atForge, onUpgrade }: {
   save: SaveGame;
   disabled: boolean;
+  atForge: boolean;
   onUpgrade: (apply: CustomizationApplyV146, confirmation: string) => void;
 }) {
   const [material, setMaterial] = useState("");
   const harvest = harvestInventoryForV112(save.inventory);
   if (!save.inventory.fieldToolIds.includes("flaying-tool")) return null;
+  if(harvest.fieldToolServiceV1 && harvest.fieldToolServiceV1.status!=="received")return null;
   if (harvest.reinforcedTool) return <p data-forge-tool-reinforced="true">
     Outil de dépeçage renforcé · {fieldToolWearPerUseV112(true)} points d’usure par geste achevé.
   </p>;
   const stock = harvest.archive.filter(entry => entry.partId === "bone");
-  const payment = material ? planForgeToolReinforcementV146(save, material) : null;
+  const payment = atForge && material ? planForgeToolReinforcementV146(save, material) : null;
   return <fieldset className={styles.group}>
-    <legend>Renforcer l’outil de dépeçage</legend>
+    <legend>Déposer l’outil pour son renfort</legend>
+    {!atForge&&<p>Rejoins l’armurerie ou le poste des Forges : le quartier du vaisseau ne reçoit pas cet outil.</p>}
     <p className={styles.note}>Usure par geste achevé {fieldToolWearPerUseV112()} → {fieldToolWearPerUseV112(true)} points.</p>
     <label className={styles.repairSources}>
       Os secondaire · {FORGE_FIELD_TOOL_BONE_COST_V146} unités
-      <select data-forge-tool-material value={material} disabled={disabled || !stock.length}
+      <select data-forge-tool-material value={material} disabled={disabled || !atForge || !stock.length}
         onChange={event => setMaterial(event.target.value)}>
         <option value="">Choisir les lots</option>
         <ForgeCombinedLotsOptionV146 lots={stock} cost={FORGE_FIELD_TOOL_BONE_COST_V146} />
@@ -1069,8 +1086,8 @@ function FieldToolForgeV112({ save, disabled, onUpgrade }: {
         : "Choisis la répartition ou un lot contenant assez d’os."}
     </small>
     <button type="button" data-forge-tool-apply disabled={disabled || !payment}
-      onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote), "Outil de dépeçage renforcé.")}>
-      Poser le renfort
+      onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote, {atForge}), "Flaying Tool déposé. Matières payées ; trois gestes puis une remise restent nécessaires.")}>
+      Déposer l’outil et payer les matières
     </button>
   </fieldset>;
 }
