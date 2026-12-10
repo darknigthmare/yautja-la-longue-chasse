@@ -1,0 +1,1138 @@
+TAP version 13
+# Subtest: all admitted species parts have bounded finite geometry; unknown identities never get a human fallback
+ok 1 - all admitted species parts have bounded finite geometry; unknown identities never get a human fallback
+  ---
+  duration_ms: 46.612266
+  type: 'test'
+  ...
+# Subtest: human, synthetic, xenomorph and Yautja heads have distinct structures, not palette-only variants
+ok 2 - human, synthetic, xenomorph and Yautja heads have distinct structures, not palette-only variants
+  ---
+  duration_ms: 0.852927
+  type: 'test'
+  ...
+# Subtest: consumed index, hand, tooth, jaw and mandibule remain absent inside later parent pieces
+ok 3 - consumed index, hand, tooth, jaw and mandibule remain absent inside later parent pieces
+  ---
+  duration_ms: 0.648461
+  type: 'test'
+  ...
+# Subtest: small parts, synthetic optics, thoracic spur and caudal segment stay distinguishable
+ok 4 - small parts, synthetic optics, thoracic spur and caudal segment stay distinguishable
+  ---
+  duration_ms: 0.566198
+  type: 'test'
+  ...
+# Subtest: field proportions keep small pieces smaller than a head without enlarging missing-child pieces
+ok 5 - field proportions keep small pieces smaller than a head without enlarging missing-child pieces
+  ---
+  duration_ms: 0.783714
+  type: 'test'
+  ...
+# Subtest: Canvas consumes geometry commands and preserves state, mirrored attachment and reduced motion
+ok 6 - Canvas consumes geometry commands and preserves state, mirrored attachment and reduced motion
+  ---
+  duration_ms: 2.159123
+  type: 'test'
+  ...
+# Subtest: only intact raw human head/limb and human bone pieces may reuse legacy textures
+ok 7 - only intact raw human head/limb and human bone pieces may reuse legacy textures
+  ---
+  duration_ms: 2.75844
+  type: 'test'
+  ...
+# Subtest: invalid draw inputs do not mutate context and interruptions restore existing vision state
+ok 8 - invalid draw inputs do not mutate context and interruptions restore existing vision state
+  ---
+  duration_ms: 0.665767
+  type: 'test'
+  ...
+# Subtest: anatomical tables are species-specific and never invent universal human or synthetic meat
+ok 9 - anatomical tables are species-specific and never invent universal human or synthetic meat
+  ---
+  duration_ms: 1.55586
+  type: 'test'
+  ...
+# Subtest: the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof
+ok 10 - the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof
+  ---
+  duration_ms: 19.813412
+  type: 'test'
+  ...
+# Subtest: human skull extraction uses the same finite quality, pack and interruption contract and validates saved receipts
+ok 11 - human skull extraction uses the same finite quality, pack and interruption contract and validates saved receipts
+  ---
+  duration_ms: 5.111832
+  type: 'test'
+  ...
+# Subtest: all real hits contribute deterministic damage and excessive finishing damage costs integrity
+ok 12 - all real hits contribute deterministic damage and excessive finishing damage costs integrity
+  ---
+  duration_ms: 0.184816
+  type: 'test'
+  ...
+# Subtest: analysis must precede the irreversible finite extraction and improves its previewed quality
+ok 13 - analysis must precede the irreversible finite extraction and improves its previewed quality
+  ---
+  duration_ms: 1.951962
+  type: 'test'
+  ...
+# Subtest: skin requires preparation; a full or changed pack never consumes a part
+ok 14 - skin requires preparation; a full or changed pack never consumes a part
+  ---
+  duration_ms: 1.855789
+  type: 'test'
+  ...
+# Subtest: the analysis preview shares the command prerequisite before and after irreversible extraction or deposit
+ok 15 - the analysis preview shares the command prerequisite before and after irreversible extraction or deposit
+  ---
+  duration_ms: 2.530258
+  type: 'test'
+  ...
+# Subtest: completed analysis remains unavailable without blocking analysis of another corpse
+ok 16 - completed analysis remains unavailable without blocking analysis of another corpse
+  ---
+  duration_ms: 0.627429
+  type: 'test'
+  ...
+# Subtest: damage, lost tool, source or footing interrupt anatomy without a specimen
+ok 17 - damage, lost tool, source or footing interrupt anatomy without a specimen
+  ---
+  duration_ms: 0.616072
+  type: 'test'
+  ...
+# Subtest: transport and attachment are separate, require real capacity and cannot occupy one hook twice
+ok 18 - transport and attachment are separate, require real capacity and cannot occupy one hook twice
+  ---
+  duration_ms: 1.003813
+  type: 'test'
+  ...
+# Subtest: drop preserves the single original source and an unfinished hang preserves no attachment
+ok 19 - drop preserves the single original source and an unfinished hang preserves no attachment
+  ---
+  duration_ms: 0.690955
+  type: 'test'
+  ...
+# Subtest: restoration cross-checks attachment and anatomy against the real source, tool and geometry
+ok 20 - restoration cross-checks attachment and anatomy against the real source, tool and geometry
+  ---
+  duration_ms: 3.180291
+  type: 'test'
+  ...
+# Subtest: socket authoring uses real structural geometry and excludes decoration, narrow supports and blocked space
+ok 21 - socket authoring uses real structural geometry and excludes decoration, narrow supports and blocked space
+  ---
+  duration_ms: 0.333029
+  type: 'test'
+  ...
+# Subtest: legacy corpse anatomy is derived from its real actor rather than a universal fallback mass
+ok 22 - legacy corpse anatomy is derived from its real actor rather than a universal fallback mass
+  ---
+  duration_ms: 0.312007
+  type: 'test'
+  ...
+# Subtest: old inventory migrates empty without granting a field tool
+ok 23 - old inventory migrates empty without granting a field tool
+  ---
+  duration_ms: 10.95424
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.version=2
+ok 24 - present invalid or future preservation data is refused by actual save import: x=>x.version=2
+  ---
+  duration_ms: 7.186759
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=NaN
+ok 25 - present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=NaN
+  ---
+  duration_ms: 0.443414
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=101
+ok 26 - present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=101
+  ---
+  duration_ms: 0.524095
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=4.5
+ok 27 - present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=4.5
+  ---
+  duration_ms: 0.604756
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.reinforcedTool=false
+ok 28 - present invalid or future preservation data is refused by actual save import: x=>x.reinforcedTool=false
+  ---
+  duration_ms: 0.428932
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),massKg:Infinity}]
+ok 29 - present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),massKg:Infinity}]
+  ---
+  duration_ms: 0.720689
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),stage:"invented"}]
+ok 30 - present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),stage:"invented"}]
+  ---
+  duration_ms: 0.539868
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.specimens=[item(),item()]
+ok 31 - present invalid or future preservation data is refused by actual save import: x=>x.specimens=[item(),item()]
+  ---
+  duration_ms: 0.784575
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.jobs=[{id:"invented"}]
+ok 32 - present invalid or future preservation data is refused by actual save import: x=>x.jobs=[{id:"invented"}]
+  ---
+  duration_ms: 0.860488
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.toolUseIds=["x","x"]
+ok 33 - present invalid or future preservation data is refused by actual save import: x=>x.toolUseIds=["x","x"]
+  ---
+  duration_ms: 0.446719
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.settledEncounterRuns={"unknown":0}
+ok 34 - present invalid or future preservation data is refused by actual save import: x=>x.settledEncounterRuns={"unknown":0}
+  ---
+  duration_ms: 0.36713
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.archive=[{speciesId:"x",partId:"bone",label:"Bone",count:0,qualityTotal:0}]
+ok 35 - present invalid or future preservation data is refused by actual save import: x=>x.archive=[{speciesId:"x",partId:"bone",label:"Bone",count:0,qualityTotal:0}]
+  ---
+  duration_ms: 0.342172
+  type: 'test'
+  ...
+# Subtest: present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),stage:"mounted"}]
+ok 36 - present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),stage:"mounted"}]
+  ---
+  duration_ms: 0.40782
+  type: 'test'
+  ...
+# Subtest: capacity is explicit for all armor classes and rejected pickup leaves source inventory untouched
+ok 37 - capacity is explicit for all armor classes and rejected pickup leaves source inventory untouched
+  ---
+  duration_ms: 0.681851
+  type: 'test'
+  ...
+# Subtest: volume can fill a pack before mass, and repeated anatomical part has no second slot
+ok 38 - volume can fill a pack before mass, and repeated anatomical part has no second slot
+  ---
+  duration_ms: 0.201692
+  type: 'test'
+  ...
+# Subtest: load changes movement jump climb effort and noise continuously; body mass adds load
+ok 39 - load changes movement jump climb effort and noise continuously; body mass adds load
+  ---
+  duration_ms: 0.150435
+  type: 'test'
+  ...
+# Subtest: a successful extraction deposits finite specimens and records actual tool wear atomically
+ok 40 - a successful extraction deposits finite specimens and records actual tool wear atomically
+  ---
+  duration_ms: 1.359996
+  type: 'test'
+  ...
+# Subtest: failed and abandoned extraction only records completed work wear, without bringing specimens home
+ok 41 - failed and abandoned extraction only records completed work wear, without bringing specimens home
+  ---
+  duration_ms: 0.150004
+  type: 'test'
+  ...
+# Subtest: same completed encounter cannot charge wear or restore a specimen after repair
+ok 42 - same completed encounter cannot charge wear or restore a specimen after repair
+  ---
+  duration_ms: 0.27366
+  type: 'test'
+  ...
+# Subtest: per-mission watermark compacts usage receipts safely across later encounters
+ok 43 - per-mission watermark compacts usage receipts safely across later encounters
+  ---
+  duration_ms: 0.323264
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"other:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey"],0]
+ok 44 - forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"other:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey"],0]
+  ---
+  duration_ms: 0.399007
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["other:0:flay:prey"],0]
+ok 45 - forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["other:0:flay:prey"],0]
+  ---
+  duration_ms: 0.331937
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey"],1]
+ok 46 - forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey"],1]
+  ---
+  duration_ms: 0.357855
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey","jungle-vey:0:flay:prey"],0]
+ok 47 - forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey","jungle-vey:0:flay:prey"],0]
+  ---
+  duration_ms: 0.366419
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: ["invalid",[],0]
+ok 48 - forged, duplicated, malformed or stale mission payload is refused: ["invalid",[],0]
+  ---
+  duration_ms: 0.384115
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: [[],{},0]
+ok 49 - forged, duplicated, malformed or stale mission payload is refused: [[],{},0]
+  ---
+  duration_ms: 0.294611
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":-1,"volumeUnits":2,"stage":"raw"}],[],0]
+ok 50 - forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":-1,"volumeUnits":2,"stage":"raw"}],[],0]
+  ---
+  duration_ms: 0.298306
+  type: 'test'
+  ...
+# Subtest: forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"},{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],[],0]
+ok 51 - forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"},{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],[],0]
+  ---
+  duration_ms: 0.350405
+  type: 'test'
+  ...
+# Subtest: tool-free campaign cannot claim wear or completed tool operations
+ok 52 - tool-free campaign cannot claim wear or completed tool operations
+  ---
+  duration_ms: 0.120691
+  type: 'test'
+  ...
+# Subtest: missing encounter proof cannot grant a new specimen; legacy empty results stay compatible
+ok 53 - missing encounter proof cannot grant a new specimen; legacy empty results stay compatible
+  ---
+  duration_ms: 0.109985
+  type: 'test'
+  ...
+# Subtest: start pays once, each work unit survives save roundtrip, completed step cannot repeat
+ok 54 - start pays once, each work unit survives save roundtrip, completed step cannot repeat
+  ---
+  duration_ms: 4.76924
+  type: 'test'
+  ...
+# Subtest: all four conservation stages require paid work, preserve quality, and mount a separate physical specimen
+ok 55 - all four conservation stages require paid work, preserve quality, and mount a separate physical specimen
+  ---
+  duration_ms: 5.385132
+  type: 'test'
+  ...
+# Subtest: archiving raw work is refused and insufficient marks never creates a job
+ok 56 - archiving raw work is refused and insufficient marks never creates a job
+  ---
+  duration_ms: 0.199319
+  type: 'test'
+  ...
+# Subtest: queue has 16 work stations and does not charge a seventeenth item
+ok 57 - queue has 16 work stations and does not charge a seventeenth item
+  ---
+  duration_ms: 1.675849
+  type: 'test'
+  ...
+# Subtest: full workbench refuses delivery as a whole, preserving every item and the terminal operation
+ok 58 - full workbench refuses delivery as a whole, preserving every item and the terminal operation
+  ---
+  duration_ms: 2.39111
+  type: 'test'
+  ...
+# Subtest: wear is deterministic at successful completion and worn tools remain recoverable free of charge
+ok 59 - wear is deterministic at successful completion and worn tools remain recoverable free of charge
+  ---
+  duration_ms: 0.2469
+  type: 'test'
+  ...
+# Subtest: real campaign reducer keeps specimens and tool wear through content unlocks in one result
+ok 60 - real campaign reducer keeps specimens and tool wear through content unlocks in one result
+  ---
+  duration_ms: 3.554732
+  type: 'test'
+  ...
+# Subtest: actual failed/abandoned campaign results retain wear and no raw specimens
+ok 61 - actual failed/abandoned campaign results retain wear and no raw specimens
+  ---
+  duration_ms: 1.166346
+  type: 'test'
+  ...
+# Subtest: a worn owned field tool can be sharpened with zero clan marks without blocking the campaign
+ok 62 - a worn owned field tool can be sharpened with zero clan marks without blocking the campaign
+  ---
+  duration_ms: 0.937343
+  type: 'test'
+  ...
+# Subtest: manual preservation keeps its paid partial work across a much later real save normalization
+ok 63 - manual preservation keeps its paid partial work across a much later real save normalization
+  ---
+  duration_ms: 1.472915
+  type: 'test'
+  ...
+# Subtest: the successful return of two real V77 parts credits one prey and the exact encounter once
+ok 64 - the successful return of two real V77 parts credits one prey and the exact encounter once
+  ---
+  duration_ms: 5.417981
+  type: 'test'
+  ...
+# Subtest: the return bonus caps at 20 and requires the exact part receipt from the same body
+ok 65 - the return bonus caps at 20 and requires the exact part receipt from the same body
+  ---
+  duration_ms: 5.489288
+  type: 'test'
+  ...
+# Subtest: an unsuccessful hunt keeps wear and the encounter receipt without a return bonus
+ok 66 - an unsuccessful hunt keeps wear and the encounter receipt without a return bonus
+  ---
+  duration_ms: 2.213173
+  type: 'test'
+  ...
+# Subtest: native new anatomical choices really settle in the bag for five prey families
+ok 67 - native new anatomical choices really settle in the bag for five prey families
+  ---
+  duration_ms: 69.081023
+  type: 'test'
+  ...
+# Subtest: a child followed by its parent retains missing anatomy through field, checkpoint and preview
+ok 68 - a child followed by its parent retains missing anatomy through field, checkpoint and preview
+  ---
+  duration_ms: 20.702798
+  type: 'test'
+  ...
+# Subtest: occasional native victory holds the actual received specimen and emits one audible roar
+ok 69 - occasional native victory holds the actual received specimen and emits one audible roar
+  ---
+  duration_ms: 16.465413
+  type: 'test'
+  ...
+# Subtest: pause and resume retain the same victory pose and never repeat its crossed voice marker
+ok 70 - pause and resume retain the same victory pose and never repeat its crossed voice marker
+  ---
+  duration_ms: 31.754155
+  type: 'test'
+  ...
+# Subtest: movement and damage cancel presentation immediately while preserving the rewarded item
+ok 71 - movement and damage cancel presentation immediately while preserving the rewarded item
+  ---
+  duration_ms: 42.769197
+  type: 'test'
+  ...
+# Subtest: a nearby live threat suppresses automatic celebration and forged bag identity draws nothing
+ok 72 - a nearby live threat suppresses automatic celebration and forged bag identity draws nothing
+  ---
+  duration_ms: 23.073527
+  type: 'test'
+  ...
+# Subtest: small source masks and the held part switch at the same admitted release marker
+ok 73 - small source masks and the held part switch at the same admitted release marker
+  ---
+  duration_ms: 5.108879
+  type: 'test'
+  ...
+# Subtest: native secondary trophies and field anatomy cannot award the same xenomorph head in either order
+ok 74 - native secondary trophies and field anatomy cannot award the same xenomorph head in either order
+  ---
+  duration_ms: 23.02124
+  type: 'test'
+  ...
+# Subtest: native shared anatomy rechecks the final gesture and cancels an incompatible field operation on resume
+ok 75 - native shared anatomy rechecks the final gesture and cancels an incompatible field operation on resume
+  ---
+  duration_ms: 15.835079
+  type: 'test'
+  ...
+# Subtest: native historical equipment remains independent of the body anatomy it is attached to
+ok 76 - native historical equipment remains independent of the body anatomy it is attached to
+  ---
+  duration_ms: 11.310225
+  type: 'test'
+  ...
+# Subtest: inspected human, synthetic and xenomorph death sprites keep their body and share the real cut socket
+ok 77 - inspected human, synthetic and xenomorph death sprites keep their body and share the real cut socket
+  ---
+  duration_ms: 11.989866
+  type: 'test'
+  ...
+# Subtest: closed profiles resolve authored identities only, without label or substring admission
+ok 78 - closed profiles resolve authored identities only, without label or substring admission
+  ---
+  duration_ms: 8.692586
+  type: 'test'
+  ...
+# Subtest: synthetic, xenomorph, Yautja and fauna structures retain their own materials and admissible parts
+ok 79 - synthetic, xenomorph, Yautja and fauna structures retain their own materials and admissible parts
+  ---
+  duration_ms: 0.393339
+  type: 'test'
+  ...
+# Subtest: each new action completes both fixed methods with matching worn-tool preview, metadata and receipt
+ok 80 - each new action completes both fixed methods with matching worn-tool preview, metadata and receipt
+  ---
+  duration_ms: 64.86488
+  type: 'test'
+  ...
+# Subtest: finger then hand then forearm conserve one stock, mass and volume through save reloads
+ok 81 - finger then hand then forearm conserve one stock, mass and volume through save reloads
+  ---
+  duration_ms: 8.857493
+  type: 'test'
+  ...
+# Subtest: tooth then jaw and small facial parts remain absent from a later head, never repaired by careful handling
+ok 82 - tooth then jaw and small facial parts remain absent from a later head, never repaired by careful handling
+  ---
+  duration_ms: 48.77551
+  type: 'test'
+  ...
+# Subtest: parent before child blocks all embedded stock while independent parts stay available
+ok 83 - parent before child blocks all embedded stock while independent parts stay available
+  ---
+  duration_ms: 16.716169
+  type: 'test'
+  ...
+# Subtest: xeno teeth and Yautja fangs use their own selected parent instead of a human jaw
+ok 84 - xeno teeth and Yautja fangs use their own selected parent instead of a human jaw
+  ---
+  duration_ms: 13.738842
+  type: 'test'
+  ...
+# Subtest: partial parents and dropped children keep their exact receipts at delivery, with no second honor or wear
+ok 85 - partial parents and dropped children keep their exact receipts at delivery, with no second honor or wear
+  ---
+  duration_ms: 6.85281
+  type: 'test'
+  ...
+# Subtest: paid conservation preserves parent absences, quality, material identity and idempotent jobs
+ok 86 - paid conservation preserves parent absences, quality, material identity and idempotent jobs
+  ---
+  duration_ms: 20.104832
+  type: 'test'
+  ...
+# Subtest: forged resources, missing metadata, cross-species claims and changed partial measures fail closed
+ok 87 - forged resources, missing metadata, cross-species claims and changed partial measures fail closed
+  ---
+  duration_ms: 3.635544
+  type: 'test'
+  ...
+# Subtest: old V281 specimens and active gestures retain valid identity without optional V282 metadata
+ok 88 - old V281 specimens and active gestures retain valid identity without optional V282 metadata
+  ---
+  duration_ms: 6.490288
+  type: 'test'
+  ...
+# Subtest: dignity, protected status, kind, companion and prior ownership cannot be overridden by a new method
+ok 89 - dignity, protected status, kind, companion and prior ownership cannot be overridden by a new method
+  ---
+  duration_ms: 0.611616
+  type: 'test'
+  ...
+# Subtest: paused partial work persists a fixed footprint; lost contact or changed anatomy interrupts without reward
+ok 90 - paused partial work persists a fixed footprint; lost contact or changed anatomy interrupts without reward
+  ---
+  duration_ms: 1.453046
+  type: 'test'
+  ...
+# Subtest: workshop stages retain a different registered geometry for every admitted prey family
+ok 91 - workshop stages retain a different registered geometry for every admitted prey family
+  ---
+  duration_ms: 22.067581
+  type: 'test'
+  ...
+# Subtest: workshop displays real absent components and never replaces a partial head with its intact image
+ok 92 - workshop displays real absent components and never replaces a partial head with its intact image
+  ---
+  duration_ms: 3.15869
+  type: 'test'
+  ...
+# Subtest: unknown glyphs stay absent and optional descriptive SVGs expose an accessible label
+ok 93 - unknown glyphs stay absent and optional descriptive SVGs expose an accessible label
+  ---
+  duration_ms: 0.661911
+  type: 'test'
+  ...
+# Subtest: registered source masks intersect for parent and child without toggling missing pixels back on
+ok 94 - registered source masks intersect for parent and child without toggling missing pixels back on
+  ---
+  duration_ms: 0.423574
+  type: 'test'
+  ...
+# Subtest: a lowered long trophy keeps every segment length and rests above the real floor in both directions
+ok 95 - a lowered long trophy keeps every segment length and rests above the real floor in both directions
+  ---
+  duration_ms: 4.891915
+  type: 'test'
+  ...
+# Subtest: exact source registrations match measured alpha bounds, death cell and bottom pivot
+ok 96 - exact source registrations match measured alpha bounds, death cell and bottom pivot
+  ---
+  duration_ms: 20.689077
+  type: 'test'
+  ...
+# Subtest: world source transform agrees with native death-cell paint and shares its exact incision socket
+ok 97 - world source transform agrees with native death-cell paint and shares its exact incision socket
+  ---
+  duration_ms: 0.784114
+  type: 'test'
+  ...
+# Subtest: head masks remove the inspected head region while retaining shoulders, foreground arms and tail
+ok 98 - head masks remove the inspected head region while retaining shoulders, foreground arms and tail
+  ---
+  duration_ms: 0.31422
+  type: 'test'
+  ...
+# Subtest: clip consumes the same world polygon; unknown identities, URLs and dimensions fail closed
+ok 99 - clip consumes the same world polygon; unknown identities, URLs and dimensions fail closed
+  ---
+  duration_ms: 0.528552
+  type: 'test'
+  ...
+# Subtest: all 32 persisted techniques have distinct stance, contact path and actual timing; legacy output stays identical
+ok 100 - all 32 persisted techniques have distinct stance, contact path and actual timing; legacy output stays identical
+  ---
+  duration_ms: 44.71485
+  type: 'test'
+  ...
+# Subtest: each anatomy keeps its original soles and limb lengths for every new variant, lift and hold
+ok 101 - each anatomy keeps its original soles and limb lengths for every new variant, lift and hold
+  ---
+  duration_ms: 7568.688087
+  type: 'test'
+  ...
+# Subtest: visible cuts use the real blade; the support palm contacts the body or remains naturally free
+ok 102 - visible cuts use the real blade; the support palm contacts the body or remains naturally free
+  ---
+  duration_ms: 291.019668
+  type: 'test'
+  ...
+# Subtest: new trophies detach once after tool withdrawal and have anatomically separate held categories
+ok 103 - new trophies detach once after tool withdrawal and have anatomically separate held categories
+  ---
+  duration_ms: 10.760416
+  type: 'test'
+  ...
+# Subtest: admitted small and large bodies retain real blade contact near the reach boundary
+ok 104 - admitted small and large bodies retain real blade contact near the reach boundary
+  ---
+  duration_ms: 1045.93721
+  type: 'test'
+  ...
+# Subtest: reduced motion holds each cutting stance still and pause/reload preserves its exact registered frame
+ok 105 - reduced motion holds each cutting stance still and pause/reload preserves its exact registered frame
+  ---
+  duration_ms: 379.086836
+  type: 'test'
+  ...
+# Subtest: new cut and sound markers do not depend on frame count or repeat across interruption or restored techniques
+ok 106 - new cut and sound markers do not depend on frame count or repeat across interruption or restored techniques
+  ---
+  duration_ms: 167.593432
+  type: 'test'
+  ...
+# Subtest: suspended source points stay explicit and raise the working posture without changing soles
+ok 107 - suspended source points stay explicit and raise the working posture without changing soles
+  ---
+  duration_ms: 0.711134
+  type: 'test'
+  ...
+# Subtest: admission checks the selected suspended source contact and rejects an old near-rim false positive
+ok 108 - admission checks the selected suspended source contact and rejects an old near-rim false positive
+  ---
+  duration_ms: 207.171945
+  type: 'test'
+  ...
+# Subtest: suspended torso and native elbow use the same selected-technique reach check as head and spine
+ok 109 - suspended torso and native elbow use the same selected-technique reach check as head and spine
+  ---
+  duration_ms: 488.570647
+  type: 'test'
+  ...
+# Subtest: high suspended bodies remain workable from the real floor with a stable upright stance
+ok 110 - high suspended bodies remain workable from the real floor with a stable upright stance
+  ---
+  duration_ms: 161.416742
+  type: 'test'
+  ...
+# Subtest: spine and forearm inspection targets use real retargeted arms, with exact sole and limb invariants
+ok 111 - spine and forearm inspection targets use real retargeted arms, with exact sole and limb invariants
+  ---
+  duration_ms: 4417.291955
+  type: 'test'
+  ...
+# Subtest: new anatomical families have four reproducible gestures and unchanged separation markers
+ok 112 - new anatomical families have four reproducible gestures and unchanged separation markers
+  ---
+  duration_ms: 33.353402
+  type: 'test'
+  ...
+# Subtest: source cuts stay fixed and release/inspection/receipt transitions have no pose discontinuity
+ok 113 - source cuts stay fixed and release/inspection/receipt transitions have no pose discontinuity
+  ---
+  duration_ms: 868.573167
+  type: 'test'
+  ...
+# Subtest: victory variants preserve the receipt handoff, real anatomy and idle endpoint in both directions
+ok 114 - victory variants preserve the receipt handoff, real anatomy and idle endpoint in both directions
+  ---
+  duration_ms: 2079.886915
+  type: 'test'
+  ...
+# Subtest: victory selection is occasional and deterministic; accepted receipts and safe native state are required
+ok 115 - victory selection is occasional and deterministic; accepted receipts and safe native state are required
+  ---
+  duration_ms: 12.85312
+  type: 'test'
+  ...
+# Subtest: held object rotation is continuous at the receipt and survives a mid-settle reload
+ok 116 - held object rotation is continuous at the receipt and survives a mid-settle reload
+  ---
+  duration_ms: 4.2022
+  type: 'test'
+  ...
+# Subtest: simulation time owns one roar, pauses and reloads cannot replay it, interruption wins over the cue
+ok 117 - simulation time owns one roar, pauses and reloads cannot replay it, interruption wins over the cue
+  ---
+  duration_ms: 13.812446
+  type: 'test'
+  ...
+# Subtest: reduced motion is stable and changes neither contact ownership nor the native operation clock
+ok 118 - reduced motion is stable and changes neither contact ownership nor the native operation clock
+  ---
+  duration_ms: 5.620574
+  type: 'test'
+  ...
+# Subtest: heavy trophies are supported under the same resolved attachment by the real second palm
+ok 119 - heavy trophies are supported under the same resolved attachment by the real second palm
+  ---
+  duration_ms: 769.054085
+  type: 'test'
+  ...
+# Subtest: victory interpolation never wraps a joint through a full turn or snaps back at its natural end
+ok 120 - victory interpolation never wraps a joint through a full turn or snaps back at its natural end
+  ---
+  duration_ms: 1311.768159
+  type: 'test'
+  ...
+# Subtest: historical calls and checkpoints preserve their exact base time, shape, raw stage and quality
+ok 121 - historical calls and checkpoints preserve their exact base time, shape, raw stage and quality
+  ---
+  duration_ms: 6.394079
+  type: 'test'
+  ...
+# Subtest: all work families expose two stable alternatives for each of the two admitted methods
+ok 122 - all work families expose two stable alternatives for each of the two admitted methods
+  ---
+  duration_ms: 17.338407
+  type: 'test'
+  ...
+# Subtest: quick and careful admission, preview and live worn-tool clock agree without changing elapsed units
+ok 123 - quick and careful admission, preview and live worn-tool clock agree without changing elapsed units
+  ---
+  duration_ms: 10.002378
+  type: 'test'
+  ...
+# Subtest: all harvest families complete either method as one finite specimen with one matching receipt
+ok 124 - all harvest families complete either method as one finite specimen with one matching receipt
+  ---
+  duration_ms: 19.003299
+  type: 'test'
+  ...
+# Subtest: care preserves more of the available quality, never repairs battle damage and never grants workshop stages
+ok 125 - care preserves more of the available quality, never repairs battle damage and never grants workshop stages
+  ---
+  duration_ms: 1.85751
+  type: 'test'
+  ...
+# Subtest: V281 takes retain explicit anatomy and worthy, unprotected live proof when V282 adds other head profiles
+ok 126 - V281 takes retain explicit anatomy and worthy, unprotected live proof when V282 adds other head profiles
+  ---
+  duration_ms: 1.745612
+  type: 'test'
+  ...
+# Subtest: head plus separate spine and one forearm stay finite, while combined skull consumes both head and spine
+ok 127 - head plus separate spine and one forearm stay finite, while combined skull consumes both head and spine
+  ---
+  duration_ms: 6.9691
+  type: 'test'
+  ...
+# Subtest: depositing and recovering a raw head preserves its quality, gesture and consumed stock
+ok 128 - depositing and recovering a raw head preserves its quality, gesture and consumed stock
+  ---
+  duration_ms: 1.680154
+  type: 'test'
+  ...
+# Subtest: pause/reload freezes a chosen gesture; injury interrupts it without stock or wear and retry is stable
+ok 129 - pause/reload freezes a chosen gesture; injury interrupts it without stock or wear and retry is stable
+  ---
+  duration_ms: 3.230003
+  type: 'test'
+  ...
+# Subtest: changed capacity, ownership, anatomy or physical contact cancels both methods without completion
+ok 130 - changed capacity, ownership, anatomy or physical contact cancels both methods without completion
+  ---
+  duration_ms: 2.843655
+  type: 'test'
+  ...
+# Subtest: invalid methods and cross-action or missing technique metadata are refused without migrating legacy gestures
+ok 131 - invalid methods and cross-action or missing technique metadata are refused without migrating legacy gestures
+  ---
+  duration_ms: 3.906987
+  type: 'test'
+  ...
+# Subtest: quick flaying records its skin damage ceiling and later careful extraction cannot reverse it
+ok 132 - quick flaying records its skin damage ceiling and later careful extraction cannot reverse it
+  ---
+  duration_ms: 4.51073
+  type: 'test'
+  ...
+# Subtest: returning several real parts of one prey earns one existing return bonus and consumes only completed tool uses
+ok 133 - returning several real parts of one prey earns one existing return bonus and consumes only completed tool uses
+  ---
+  duration_ms: 3.976861
+  type: 'test'
+  ...
+# Subtest: a new raw take uses every existing paid conservation step, preserves its method and quality, then archives once
+ok 134 - a new raw take uses every existing paid conservation step, preserves its method and quality, then archives once
+  ---
+  duration_ms: 61.438682
+  type: 'test'
+  ...
+# Subtest: invented anatomy, incompatible claims and missing receipt cannot be imported, carried, returned or conserved
+ok 135 - invented anatomy, incompatible claims and missing receipt cannot be imported, carried, returned or conserved
+  ---
+  duration_ms: 1.459604
+  type: 'test'
+  ...
+# Subtest: method-specific reach owns preview, admission and every live tick instead of the legacy contact point
+ok 136 - method-specific reach owns preview, admission and every live tick instead of the legacy contact point
+  ---
+  duration_ms: 1.407717
+  type: 'test'
+  ...
+# Subtest: a method reach callback cannot bypass walls, footing or occupied hands and never changes absent-method legacy work
+ok 137 - a method reach callback cannot bypass walls, footing or occupied hands and never changes absent-method legacy work
+  ---
+  duration_ms: 1.526935
+  type: 'test'
+  ...
+# Subtest: an intact corpse can be carried, suspended and then carefully flayed once through valid save round trips
+ok 138 - an intact corpse can be carried, suspended and then carefully flayed once through valid save round trips
+  ---
+  duration_ms: 2.295656
+  type: 'test'
+  ...
+# Subtest: raw transport preserves mass and ownership restrictions, and raw suspension still needs explicit dishonor confirmation
+ok 139 - raw transport preserves mass and ownership restrictions, and raw suspension still needs explicit dishonor confirmation
+  ---
+  duration_ms: 1.414988
+  type: 'test'
+  ...
+# Subtest: only actual defeated proof registers; repeated callback preserves work and does not duplicate prey
+ok 140 - only actual defeated proof registers; repeated callback preserves work and does not duplicate prey
+  ---
+  duration_ms: 1.435188
+  type: 'test'
+  ...
+# Subtest: a rite is timed while threats remain live; pause freezes identity and damage cancels without completion
+ok 141 - a rite is timed while threats remain live; pause freezes identity and damage cancels without completion
+  ---
+  duration_ms: 1.227947
+  type: 'test'
+  ...
+# Subtest: flaying requires the acquired tool; suspension requires the carried body and a real higher mass-bearing support
+ok 142 - flaying requires the acquired tool; suspension requires the carried body and a real higher mass-bearing support
+  ---
+  duration_ms: 1.171924
+  type: 'test'
+  ...
+# Subtest: dishonor needs an explicit choice and negative consequence, never a rank or trophy grant
+ok 143 - dishonor needs an explicit choice and negative consequence, never a rank or trophy grant
+  ---
+  duration_ms: 0.361891
+  type: 'test'
+  ...
+# Subtest: actual witnesses add terror and awareness once, rather than an invisible passive damage bonus
+ok 144 - actual witnesses add terror and awareness once, rather than an invisible passive damage bonus
+  ---
+  duration_ms: 0.403774
+  type: 'test'
+  ...
+# Subtest: corpse position remains usable until erased; leave preserves the exact ledger
+ok 145 - corpse position remains usable until erased; leave preserves the exact ledger
+  ---
+  duration_ms: 0.245737
+  type: 'test'
+  ...
+# Subtest: the complete ledger round trips; absent legacy ledger invents no past corpses and a foreign owner cannot import it
+ok 146 - the complete ledger round trips; absent legacy ledger invents no past corpses and a foreign owner cannot import it
+  ---
+  duration_ms: 0.938585
+  type: 'test'
+  ...
+# Subtest: shared stock binds exact authored trophy definitions to real profile slots, never historical part categories
+ok 147 - shared stock binds exact authored trophy definitions to real profile slots, never historical part categories
+  ---
+  duration_ms: 1.399554
+  type: 'test'
+  ...
+# Subtest: the nine cranial xenomorph trophies and field heads exclude one another while inner jaws and unrelated parts stay distinct
+ok 148 - the nine cranial xenomorph trophies and field heads exclude one another while inner jaws and unrelated parts stay distinct
+  ---
+  duration_ms: 2.297828
+  type: 'test'
+  ...
+# Subtest: inspected fauna lower jaws, selected canine, alar claw and horn fragment share only their declared stock
+ok 149 - inspected fauna lower jaws, selected canine, alar claw and horn fragment share only their declared stock
+  ---
+  duration_ms: 0.373669
+  type: 'test'
+  ...
+# Subtest: another actor, species, definition or encounter cannot reserve or free this body stock
+ok 150 - another actor, species, definition or encounter cannot reserve or free this body stock
+  ---
+  duration_ms: 0.277025
+  type: 'test'
+  ...
+# Subtest: principal-first is shown by both method previews and rejected on admission without a specimen, receipt or tool use
+ok 151 - principal-first is shown by both method previews and rejected on admission without a specimen, receipt or tool use
+  ---
+  duration_ms: 3.429862
+  type: 'test'
+  ...
+# Subtest: a newly conflicting principal receipt interrupts a running or restored gesture without disturbing elapsed time or rewards
+ok 152 - a newly conflicting principal receipt interrupts a running or restored gesture without disturbing elapsed time or rewards
+  ---
+  duration_ms: 1.880704
+  type: 'test'
+  ...
+# Subtest: field-first stays consumed after ground deposit, delivery, paid conservation, archive and campaign normalization
+ok 153 - field-first stays consumed after ground deposit, delivery, paid conservation, archive and campaign normalization
+  ---
+  duration_ms: 14.271613
+  type: 'test'
+  ...
+# Subtest: historical collisions remain loadable, are diagnosed, and cannot start another collection
+ok 154 - historical collisions remain loadable, are diagnosed, and cannot start another collection
+  ---
+  duration_ms: 5.856848
+  type: 'test'
+  ...
+# Subtest: floor approach and first contact are continuous across epsilon on both sides
+ok 155 - floor approach and first contact are continuous across epsilon on both sides
+  ---
+  duration_ms: 3.872724
+  type: 'test'
+  ...
+# Subtest: resting distal joints do not flip when the temporal sway or wrist rotation crosses zero
+ok 156 - resting distal joints do not flip when the temporal sway or wrist rotation crosses zero
+  ---
+  duration_ms: 52.100582
+  type: 'test'
+  ...
+# Subtest: floor bending preserves facing reflection, reduced motion and the unchanged free chain
+ok 157 - floor bending preserves facing reflection, reduced motion and the unchanged free chain
+  ---
+  duration_ms: 1.057692
+  type: 'test'
+  ...
+# Subtest: native quick/careful clocks, preview quality and settled specimen agree without changing the existing main trophy
+ok 158 - native quick/careful clocks, preview quality and settled specimen agree without changing the existing main trophy
+  ---
+  duration_ms: 125.155372
+  type: 'test'
+  ...
+# Subtest: each native held piece and corpse mask switch together at the admitted method’s release boundary
+ok 159 - each native held piece and corpse mask switch together at the admitted method’s release boundary
+  ---
+  duration_ms: 38.871202
+  type: 'test'
+  ...
+# Subtest: interrupting a careful native take cancels its hand attachment without an inventory reward or anatomical receipt
+ok 160 - interrupting a careful native take cancels its hand attachment without an inventory reward or anatomical receipt
+  ---
+  duration_ms: 9.217617
+  type: 'test'
+  ...
+# Subtest: a saved native careful operation resumes the same method, duration, choreography and progress
+ok 161 - a saved native careful operation resumes the same method, duration, choreography and progress
+  ---
+  duration_ms: 11.135016
+  type: 'test'
+  ...
+# Subtest: suspended careful work uses the actual neck, mirrored support side and existing world attachment
+ok 162 - suspended careful work uses the actual neck, mirrored support side and existing world attachment
+  ---
+  duration_ms: 70.611321
+  type: 'test'
+  ...
+# Subtest: one raw native body can be carried, hung and carefully flayed in place without creating a duplicate body
+ok 163 - one raw native body can be carried, hung and carefully flayed in place without creating a duplicate body
+  ---
+  duration_ms: 74.721118
+  type: 'test'
+  ...
+# Subtest: removing the human forearm masks only its measured source and never redraws it during sway
+ok 164 - removing the human forearm masks only its measured source and never redraws it during sway
+  ---
+  duration_ms: 2.053073
+  type: 'test'
+  ...
+# Subtest: native human exposure is local to normal vision and includes both articulated forearms
+ok 165 - native human exposure is local to normal vision and includes both articulated forearms
+  ---
+  duration_ms: 1.721207
+  type: 'test'
+  ...
+# Subtest: four held anatomy choices use distinct native sources and leave inherited Canvas state unchanged
+ok 166 - four held anatomy choices use distinct native sources and leave inherited Canvas state unchanged
+  ---
+  duration_ms: 2.390197
+  type: 'test'
+  ...
+# Subtest: reduced gore and missing images keep a nontextured part marker, without inventing anatomical textures
+ok 167 - reduced gore and missing images keep a nontextured part marker, without inventing anatomical textures
+  ---
+  duration_ms: 0.344736
+  type: 'test'
+  ...
+# Subtest: the fieldcraft kit copies real tool ownership and improved capacity without changing campaign storage
+ok 168 - the fieldcraft kit copies real tool ownership and improved capacity without changing campaign storage
+  ---
+  duration_ms: 7.051135
+  type: 'test'
+  ...
+# Subtest: armor upgrades add trophy slots while preserving the established separate kilogram and volume limits
+ok 169 - armor upgrades add trophy slots while preserving the established separate kilogram and volume limits
+  ---
+  duration_ms: 11.111675
+  type: 'test'
+  ...
+# Subtest: Wristcomp uses established scan costs, blocks lost masks and cover, and pins an observed fixed position
+ok 170 - Wristcomp uses established scan costs, blocks lost masks and cover, and pins an observed fixed position
+  ---
+  duration_ms: 1.871822
+  type: 'test'
+  ...
+# Subtest: tracks come from actual movement on a supporting material, age out and respect height and cover
+ok 171 - tracks come from actual movement on a supporting material, age out and respect height and cover
+  ---
+  duration_ms: 0.953147
+  type: 'test'
+  ...
+# Subtest: boue follows the shared pickup and washing reducer; pause preserves every live state
+ok 172 - boue follows the shared pickup and washing reducer; pause preserves every live state
+  ---
+  duration_ms: 3.06607
+  type: 'test'
+  ...
+# Subtest: only an active real defeat creates a worksite; revival removes its visual override
+ok 173 - only an active real defeat creates a worksite; revival removes its visual override
+  ---
+  duration_ms: 1.365133
+  type: 'test'
+  ...
+# Subtest: anatomy remains species-specific and real accumulated damage reduces harvested quality
+ok 174 - anatomy remains species-specific and real accumulated damage reduces harvested quality
+  ---
+  duration_ms: 3.134713
+  type: 'test'
+  ...
+# Subtest: all human trophy choices require catalogued worthy human anatomy in the Isles menu and commands
+ok 175 - all human trophy choices require catalogued worthy human anatomy in the Isles menu and commands
+  ---
+  duration_ms: 5.903197
+  type: 'test'
+  ...
+# Subtest: work has real duration, pauses exactly, and damage interrupts without item or tool wear
+ok 176 - work has real duration, pauses exactly, and damage interrupts without item or tool wear
+  ---
+  duration_ms: 1.52247
+  type: 'test'
+  ...
+# Subtest: anatomical work refuses blocked or high bodies and interrupts on another committed action
+ok 177 - anatomical work refuses blocked or high bodies and interrupts on another committed action
+  ---
+  duration_ms: 0.778576
+  type: 'test'
+  ...
+# Subtest: dropping and retrieving a specimen keeps its identity, honors 3D reach and never repeats extraction
+ok 178 - dropping and retrieving a specimen keeps its identity, honors 3D reach and never repeats extraction
+  ---
+  duration_ms: 2.006934
+  type: 'test'
+  ...
+# Subtest: shared mass and volume capacity leave an unavailable part on its body without charging wear
+ok 179 - shared mass and volume capacity leave an unavailable part on its body without charging wear
+  ---
+  duration_ms: 9.83989
+  type: 'test'
+  ...
+# Subtest: hanging requires an actual elevated anchor and a carried prepared body, never northern z
+ok 180 - hanging requires an actual elevated anchor and a carried prepared body, never northern z
+  ---
+  duration_ms: 2.770868
+  type: 'test'
+  ...
+# Subtest: a support that ceases to be elevated interrupts hanging without duplicate body or completion
+ok 181 - a support that ceases to be elevated interrupts hanging without duplicate body or completion
+  ---
+  duration_ms: 1.664832
+  type: 'test'
+  ...
+# Subtest: protected prey requires explicit dishonor and witnesses add fear once on real sight
+ok 182 - protected prey requires explicit dishonor and witnesses add fear once on real sight
+  ---
+  duration_ms: 3.085404
+  type: 'test'
+  ...
+# Subtest: witness receipts require facing the actual worksite beyond immediate proximity
+ok 183 - witness receipts require facing the actual worksite beyond immediate proximity
+  ---
+  duration_ms: 0.79478
+  type: 'test'
+  ...
+# Subtest: death deposits only carried field items once; reaching the lair delivers once and persists only durable stock
+ok 184 - death deposits only carried field items once; reaching the lair delivers once and persists only durable stock
+  ---
+  duration_ms: 1.445353
+  type: 'test'
+  ...
+# Subtest: tool sharpening is an explicit safe-lair action and cannot grant ownership
+ok 185 - tool sharpening is an explicit safe-lair action and cannot grant ownership
+  ---
+  duration_ms: 0.99512
+  type: 'test'
+  ...
+# Subtest: local profile migration keeps valid delivered stock, rejects forged anatomy and leaves old profiles unchanged
+ok 186 - local profile migration keeps valid delivered stock, rejects forged anatomy and leaves old profiles unchanged
+  ---
+  duration_ms: 1.483401
+  type: 'test'
+  ...
+# Subtest: the detailed workshop art is restricted to the same 34 allowed human skull sources across the actual enemy catalogs
+ok 187 - the detailed workshop art is restricted to the same 34 allowed human skull sources across the actual enemy catalogs
+  ---
+  duration_ms: 47.030356
+  type: 'test'
+  ...
+# Subtest: default and explicit reduced violence omit anatomical resources for raw, prepared and archived human previews
+ok 188 - default and explicit reduced violence omit anatomical resources for raw, prepared and archived human previews
+  ---
+  duration_ms: 267.598677
+  type: 'test'
+  ...
+1..188
+# tests 188
+# suites 0
+# pass 188
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59748.306892

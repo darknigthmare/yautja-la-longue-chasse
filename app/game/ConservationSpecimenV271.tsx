@@ -4,6 +4,8 @@ import { useId, useState } from "react";
 import { HUMAN_SKULL_PREY_IDS_V270 } from "./systems/anatomyHarvestV112";
 import { HUMAN_SKULL_ART_V270 } from "./systems/huntRitualPresentationV270";
 import { HUMAN_FIELD_TROPHY_ART_V281 } from "./systems/huntTrophyPartsV281";
+import { anatomyTrophyGeometryV282 } from "./systems/anatomyTrophyGeometryV282";
+import { AnatomyTrophyGlyphV282, anatomyMissingPartsLabelV282 } from "./AnatomyTrophyGlyphV282";
 import { CONSERVATION_STEPS_V112, type ConservationJobV112, type FieldSpecimenV112,
   type SpecimenStageV112 } from "./systems/harvestInventoryV112";
 import styles from "./ConservationPanelV112.module.css";
@@ -18,7 +20,7 @@ export interface ConservationGestureV271 { serial: number; stage: SpecimenStageV
 /** Same measured head and vertebral source as the actual field extraction.
  * Preparation changes the display/support, never the identity of the specimen. */
 export function ConservationSpecimenV271({ item, reducedGore = true, reducedMotion = false, compact = false, gesture }: {
-  item: Pick<FieldSpecimenV112, "speciesId" | "partId" | "stage">;
+  item: Pick<FieldSpecimenV112, "speciesId" | "partId" | "stage"> & Partial<Pick<FieldSpecimenV112,"anatomyV282">>;
   reducedGore?: boolean;
   reducedMotion?: boolean;
   compact?: boolean;
@@ -27,7 +29,9 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
   const [unavailable, setUnavailable] = useState(false);
   const clipId = useId();
   const human = ["skull","head","spine","limb"].includes(item.partId) && humans.has(item.speciesId);
-  const detailed = human && !reducedGore && !unavailable;
+  const excludedPartIds=item.anatomyV282?.excludedPartIds??[];
+  const anatomy=anatomyTrophyGeometryV282(item.speciesId,item.partId,{stage:item.stage,excludedPartIds,reducedGore});
+  const detailed = human && !reducedGore && !unavailable && excludedPartIds.length===0;
   const hasSpine = item.partId === "skull" || item.partId === "spine";
   const hasSkull = item.partId === "skull" || item.partId === "head" && item.stage !== "raw";
   const rawSource = item.partId === "head" && item.stage === "raw" ? HUMAN_FIELD_TROPHY_ART_V281.head
@@ -45,7 +49,7 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
     : item.partId.includes("hide") ? "M18 8 28 15 38 8 44 25 38 48 18 48 12 25Z"
     : item.partId.includes("tissue") ? "M28 9C4 13 12 48 28 48C45 46 52 14 28 9Z"
     : "M19 9C6 3 4 19 15 23L24 35C14 46 29 55 34 43L37 30C51 24 43 11 33 18Z";
-  return <div className={styles.specimenPreview} data-specimen-art={detailed ? "human-"+item.partId : reducedGore && human ? "reduced" : "symbol"}
+  return <div className={styles.specimenPreview} data-specimen-art={detailed ? "human-"+item.partId : reducedGore && human ? "reduced" : anatomy ? anatomy.family+'-'+item.partId : "symbol"}
     data-specimen-stage={item.stage} data-compact={compact || undefined}>
     <svg viewBox="0 0 160 220" aria-hidden="true" focusable="false">
       <path className={styles.previewGuides} d="M18 28V12H37M123 12H142V28M18 190V207H37M123 207H142V190M22 110H34M126 110H138" />
@@ -72,7 +76,9 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
           <image href={HUMAN_FIELD_TROPHY_ART_V281.path} width="1024" height="1536" clipPath={item.partId==='limb'?`url(#${clipId})`:undefined}
             onError={() => setUnavailable(true)}/>
         </svg>}
-      </g> : <g className={styles.specimenSymbol} transform="translate(24 45) scale(2)">
+      </g> : anatomy ? <AnatomyTrophyGlyphV282 x="24" y="36" width="112" height="150"
+        speciesId={item.speciesId} partId={item.partId} options={{stage:item.stage,excludedPartIds,reducedGore}}/>
+        : <g className={styles.specimenSymbol} transform="translate(24 45) scale(2)">
         <path d={shape} fill="currentColor" fillOpacity=".22" stroke="currentColor" strokeWidth="1.3" />
         <path d={item.partId === "skull" ? "M18 23h6m8 0h6M26 31h4" : "M18 29h20M28 18v23"} fill="none" stroke="currentColor" strokeWidth="1.3" />
       </g>}
@@ -84,6 +90,7 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
           : <path d="M45 39V25H61M99 25H115V39M45 179V193H61M99 193H115V179" />}
       </g>}
     </svg>
+    {excludedPartIds.length>0&&<small data-specimen-missing-v282>Pièces déjà absentes : {anatomyMissingPartsLabelV282(excludedPartIds)}.</small>}
     {unavailable && !reducedGore && <span className={styles.previewUnavailable}>Illustration indisponible</span>}
   </div>;
 }

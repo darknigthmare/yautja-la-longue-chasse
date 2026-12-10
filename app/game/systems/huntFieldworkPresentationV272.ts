@@ -30,6 +30,16 @@ const CUTS: Readonly<Record<WorkAction, readonly Cut[]>> = {
   'harvest-head': [{ start: .15, end: .22 }, { start: .25, end: .31 }],
   'harvest-spine': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
   'harvest-limb': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
+  'harvest-finger': [{ start: .22, end: .38 }, { start: .52, end: .72 }],
+  'harvest-ear': [{ start: .22, end: .38 }, { start: .52, end: .72 }],
+  'harvest-eye': [{ start: .22, end: .38 }, { start: .52, end: .72 }],
+  'harvest-tooth': [{ start: .22, end: .38 }, { start: .52, end: .72 }],
+  'harvest-hand': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
+  'harvest-mandible': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
+  'harvest-claw': [{ start: .22, end: .38 }, { start: .52, end: .72 }],
+  'harvest-horn': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
+  'harvest-jaw': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
+  'harvest-component': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
 };
 const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
 const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };

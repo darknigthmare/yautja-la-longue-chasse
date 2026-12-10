@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=3072",
+    "node_modules/typescript/bin/tsc",
+    "-p",
+    "production/hunt-feedback-v282/tsconfig.scoped.json",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 36.074,
+  "completedAt": "2026-12-10T08:48:57.965983+00:00",
+  "strictProjectConfig": true,
+  "transitiveImportsIncluded": true,
+  "fullProjectGate": false,
+  "log": "production/hunt-feedback-v282/scoped-typecheck.log",
+  "configSha256": "d67fe2c91f78893a4fbbdf0eab959abcb01b25d1018fd981c7e78123a5e906fd"
+}

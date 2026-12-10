@@ -1,0 +1,30 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/hunt-fieldwork-presentation-v281.test.mjs",
+    "tests/hunt-fieldwork-presentation-v282.test.mjs"
+  ],
+  "cwd": "/workspace/scratch/ca73ac7f3d23/yautja-gore-v282",
+  "exitCode": 0,
+  "durationSeconds": 14.271,
+  "head": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "log": "production/hunt-feedback-v282/presentation-v281-v282-tests.log",
+  "selectedSourceSha256": {
+    "app/game/systems/huntAnatomyPoseV282.ts": "3ec8a930028706b89b7bf3b26d705b503f465c7b3058d7b19cc310623d611279",
+    "app/game/systems/huntTrophyVictoryV282.ts": "608c8c225413afbb37dcdbab13cd306237549cb4de6e4124a49ce14a30a40976",
+    "app/game/systems/huntFieldworkPresentationV282.ts": "6892c5bfaf1d65af16a1eac433d19760389780b211241e65f6bc7328c005e2d5",
+    "app/game/systems/huntFieldworkPresentationV281.ts": "71d2c8877d716db47fee8c79209d3953f6c076d306623ccf476d0b12a1dbba5b",
+    "app/game/systems/huntFieldworkPresentationV272.ts": "1a67fd096bac5523207c9634eecb3d6dc7781c2d40701c18f5f35578ba757776",
+    "app/game/systems/huntFieldPresentationV112.ts": "75b845b8596b71b27abe95839ca09127bb053c8d6e94660574123cbe8096c17b",
+    "tests/hunt-fieldwork-presentation-v281.test.mjs": "b7c6859f544bf8a3847d26cc2f163cf6b4e4c5bd92d27d253a4c199ce100691d",
+    "tests/hunt-fieldwork-presentation-v282.test.mjs": "c14db072e279c70816c646bf49d0b41b3e0a90a2798b88c1dcaab93a5b264c51"
+  },
+  "selectedSourcesUnchangedDuringRun": true,
+  "reporter": "spec (observed Node default)",
+  "tests": 21,
+  "pass": 21,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0
+}
