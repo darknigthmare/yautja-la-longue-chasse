@@ -1,0 +1,37 @@
+✔ recent entries resolve existing destinations and source documents, with distinct access scopes (1.769899ms)
+✔ recent search combines terms, ignores French accents and preserves the access filter (1.271935ms)
+✔ recent catalogue server render exposes real links and disables pre-hydration actions (109.172253ms)
+✔ reserve admission starts empty, preserves its caller, and resets without sharing state (16.885997ms)
+✔ the reserve fixture launches its real hybrid deployment and replays frames without browser storage (679.588802ms)
+✔ the native reserve console distinguishes temporary acknowledgement from campaign saving (265.030137ms)
+✔ developer destination IDs are unique; unknown links cannot create a fixture (5.513352ms)
+✔ fresh fixtures import through the real save parser without creating mission rewards or touching browser stores (205.124998ms)
+✔ restarting or changing a destination never shares mutable save data with an earlier run (0.991674ms)
+✔ every Homeworld start restores its exact floor and position, with a real walking exit and no migration (21.373248ms)
+✔ all seven Clan Ship room fixtures use valid clan state and a safe spawn distinct from the personal ship (2.616426ms)
+✔ mission choices come from the real catalogue and ordinary village fixtures are admitted without a campaign (1.742188ms)
+✔ Wolf approach and all nine rooms use native valid visits, safe movement and the real return route (11.293152ms)
+✔ all eight arrivals keep the campaign unchanged and pass the native state/run boundaries separately (15.179428ms)
+✔ explicit ship and triad destinations freeze one matching plan through the cinematic and the real hunt configuration (5.437128ms)
+✔ the cloaked developer fixture pays the real auxiliary budget once and refuses an unpaid arrival context (2.359271ms)
+✔ arrival construction resolves canonical IDs and refuses a foreign owner or invalid native context (1.18265ms)
+✔ each arrival owns its full frozen equipment context independently of later mutations and resets (0.852736ms)
+✔ every fixture can finish or skip its native montage without changing the campaign or the accepted run (5.673491ms)
+✔ each memory backup store is isolated and supports literal storage keys without prototype collisions (0.266779ms)
+✔ the actual Homeworld lift remains playable but never reads, writes or restores another session during a dev run (55.825341ms)
+✔ the real server catalogue preserves every destination and disables controls until hydration (15309.359744ms)
+✔ all native arrivals and explicit insertion variants pause, resume and hand off once without changing a campaign document (955.236791ms)
+✔ natural handoff requires the real end of the native timeline and remains idempotent (63.233551ms)
+✔ arrival checkpoints reject another owner, run, mission, ship, preset, encounter or earlier time (35.847298ms)
+✔ a ship or triad session rejects a substituted insertion plan at checkpoint and handoff (126.693502ms)
+✔ leaving a presentation invalidates its late handoff even when a reset has the same synthetic owner (34.506481ms)
+✔ Wolf actions and walking checkpoints keep the native revision, menu and departure boundaries (63.568693ms)
+✔ returning from settings or blur resumes the audio owner before native scene effects can request a loop (39.693245ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61269.22347

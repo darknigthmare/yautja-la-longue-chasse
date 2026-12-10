@@ -1,248 +1,103 @@
 {
   "schemaVersion": 1,
-  "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
-  "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
-  "sourceTree": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
-  "workflowRunId": "48477372179",
-  "zip": {
-    "bytes": 1310737,
-    "sha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a",
-    "crc": "PASS"
-  },
-  "candidate": {
-    "bytes": 1296281,
-    "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
-    "gitBlob": "0a0b9564592ef029549f930abaf7eed107316787",
-    "files": 6686,
-    "entryBytes": 2760850042
-  },
-  "baselineSourceCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
-  "unchangedRowsAndGitObjects": 6676,
-  "added": 0,
-  "changed": 10,
-  "removed": 0,
-  "directlyHashed": 10,
-  "hashedBytes": 348339,
-  "historicalFilesUnchanged": 633,
-  "nativeChanged": [],
-  "nativeAdded": [],
-  "allAppFilesCovered": 2813,
-  "declaredInputsCovered": 3037,
-  "sourceHeads": [
+  "reviewer": "root, independent Git blob review",
+  "reviewedAtUtc": "2026-12-10T08:42:07.485375+00:00",
+  "sourceCommit": "74a2032654278ad877e38f68ececc9d2a208ab14",
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "candidateSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+  "candidateBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
+  "candidateBytes": 1297106,
+  "entries": 6691,
+  "totalInventoriedBytes": 2760878091,
+  "added": [
+    "app/dev/recent-additions-panel.tsx",
+    "app/dev/recent-additions.module.css",
+    "app/dev/recent-additions.ts",
+    "app/dev/reserve-exercise.tsx",
+    "app/dev/reserve-fixture.ts"
+  ],
+  "modified": [
+    "app/dev/client.tsx",
+    "app/dev/exercise-fixtures.ts",
+    "app/dev/exercise.tsx",
+    "app/dev/updates.ts",
+    "app/game/ReserveHuntCommandV1.tsx",
+    "app/game/ReserveHuntFieldV2.tsx"
+  ],
+  "removed": [],
+  "unchangedRowsAndGitObjects": 6680,
+  "verifiedSourceBlobs": [
     {
-      "number": 231,
-      "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/client.tsx",
+      "blob": "f8427745e139230209b08ba1945eae31f07bcda4",
+      "bytes": 12301,
+      "sha256": "b8c44181e7fc3cb3f8e3c19b59b6872569462a48b72e668cccc2e1ae70694f3e"
     },
     {
-      "number": 252,
-      "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/exercise-fixtures.ts",
+      "blob": "d6faaa696c713cd59dd6ee587458b2da625f59fa",
+      "bytes": 13587,
+      "sha256": "d154da371db5310413ce5ad88e2dab457078af5d6c30d732aef62d61e8c8b453"
     },
     {
-      "number": 264,
-      "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/exercise.tsx",
+      "blob": "0b62b00592693faebe5462f0b3d2d5d46e6f0297",
+      "bytes": 13447,
+      "sha256": "8e8c58171fc6ad48fec44d7b7e4ccba7de69bd07a2038500389062927de40e21"
     },
     {
-      "number": 265,
-      "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/recent-additions-panel.tsx",
+      "blob": "92f2ec971edc99887e608f0d700fc558a2181937",
+      "bytes": 3564,
+      "sha256": "5b7d07a8590b61e336e4a8225879f9afd187f1e4b6a26ee25e89bdae7b8a9cd7"
     },
     {
-      "number": 266,
-      "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/recent-additions.module.css",
+      "blob": "bd3f2317b19d95471d77ef1825dc81ed21f0b05e",
+      "bytes": 3531,
+      "sha256": "18b0bb4eac0e743ca3ac4db0a4a5fdaa58eb5baaf4802bd356368e8dba7e7690"
     },
     {
-      "number": 267,
-      "head": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/recent-additions.ts",
+      "blob": "476f5317673619faa101d281b9c5bbfe8ac0353a",
+      "bytes": 14184,
+      "sha256": "02971df154e59d977f7a8d3d9c9455bedaf9b4e48950448923f0918d6b8ab5dc"
     },
     {
-      "number": 268,
-      "head": "582cfbdae292e6f0556a55760891b437371b55db",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/reserve-exercise.tsx",
+      "blob": "edfab7cc756cb8df64af4f178e46e388e7052bb4",
+      "bytes": 2826,
+      "sha256": "6c52dd05b7df28844c9d99073422a896975c6f05a921a929ed245212f14a7e24"
     },
     {
-      "number": 269,
-      "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/reserve-fixture.ts",
+      "blob": "dc01e5973e06f8f76d9f47f15bfbe67957dfcf94",
+      "bytes": 707,
+      "sha256": "5f764b1cce3ceb68ed391b3dba13847e62fcdc62f501ffdbbd362f73bdf41894"
     },
     {
-      "number": 270,
-      "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/dev/updates.ts",
+      "blob": "eebc81690fd4800c9b50d150aeddf813c0670a4d",
+      "bytes": 27767,
+      "sha256": "34eca43a98f6934080ec645e726e6fa8ab2fb024c8b3f136fc130ad721053c52"
     },
     {
-      "number": 278,
-      "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
-      "retainedInAncestry": true,
-      "gitExit": 0
+      "path": "app/game/ReserveHuntCommandV1.tsx",
+      "blob": "f83ad344be91d64c786d507d2415e58e85a0fdca",
+      "bytes": 49307,
+      "sha256": "31fb245140ce053c35b574845e6bcfd3fd5fd9fb6df162951c326d2986b35a5a"
     },
     {
-      "number": 279,
-      "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 280,
-      "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 281,
-      "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 282,
-      "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 283,
-      "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 284,
-      "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 285,
-      "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 287,
-      "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 288,
-      "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 289,
-      "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 290,
-      "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 292,
-      "head": "f42716b0187e5d555828020953809e407c070e6e",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 293,
-      "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 294,
-      "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 295,
-      "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 296,
-      "head": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
-      "retainedInAncestry": true,
-      "gitExit": 0
-    },
-    {
-      "number": 298,
-      "head": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 299,
-      "head": "a17400c39c648524de5febb160fbd6954a6adaec",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 300,
-      "head": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 301,
-      "head": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 302,
-      "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 303,
-      "head": "5995d718ede15852bba072e5a8230fa580f45224",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 304,
-      "head": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 307,
-      "head": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 308,
-      "head": "636432384922ca3858512948148b37dfa4bb7f83",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 309,
-      "head": "07b90735663adae2a94fa65cdc34b1321772ec35",
-      "retainedInAncestry": true
-    },
-    {
-      "number": 310,
-      "head": "4424afec33262f5b02f1e099a0a2cae6e0196885",
-      "retainedInAncestry": true
+      "path": "app/game/ReserveHuntFieldV2.tsx",
+      "blob": "b1ae80656bd51548d4923b05b03a8ef487ba5e1d",
+      "bytes": 104197,
+      "sha256": "441d1fa00ad773c8e46c0efc2128e5a50dd846d492df9d1338eace46396fe9df"
     }
   ],
-  "receiptPreservedRaw": true,
-  "scope": "Official declared-input artifact and source ancestry only. Full application CI, native journeys, deployment and human art approval remain separate.",
-  "sourceCheckLog": "{\"result\":\"PASS_CURRENT_SOURCE_INPUTS\",\"sourceRef\":\"daca980d071ca43e1b1a2656bd7d34f39136dc9c\",\"files\":6317,\"bytes\":202365028,\"inventorySha256\":\"823bfa99ad51804b3912919ab832b3f33ed4097496c85db1c785bae230bf51fd\",\"currentSourceCovered\":true,\"runtimeExecuted\":false,\"historicalInventoryRewritten\":false}\n",
-  "consolidationSummary": "s tied to its exact PR parent, producer and three unchanged native Congo captures (33.271204ms)\n\u2714 the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (1383.452786ms)\n\u2714 both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (286.703575ms)\n\u2714 the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (2.204879ms)\n\u2714 a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (372.317111ms)\n\u2714 the additive transition still rejects corruption in any of the original 38 recordings (279.633807ms)\n\u2714 the atomic producer transition binds its exact source tree, parent and current HEAD producer (28.086282ms)\n\u2714 the atomic writer reproduces the exact same manifest and returns the historical receipt unchanged (355.452124ms)\n\u2714 the atomic transition rejects the previous writer, changed code, stale HEAD and fabricated source provenance (4.075948ms)\n\u2714 the current atomic receipt still requires the historical producer and all original audio pins (393.324894ms)\n\u2139 tests 86\n\u2139 suites 0\n\u2139 pass 86\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 15055.961476\n"
+  "unchangedGates": 8,
+  "officialArtifactCrcAndExtractedBytes": "PASS",
+  "reviewDecision": "ACCEPT_EXACT_INVENTORY_FOR_SEPARATE_ADMISSION",
+  "officialJobConclusionPreserved": "failure",
+  "officialCheckExitCodePreserved": 1,
+  "scope": "Independent byte comparison of the official complete candidate. The existing inventory check must pass on the updated PR before merge. This is not a browser, gameplay, artwork or deployment qualification."
 }

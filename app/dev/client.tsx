@@ -6,6 +6,7 @@ import GameVersionBadge from "../game/GameVersionBadge";
 import { DEV_DESTINATIONS, resolveDevDestination, type DevDestination } from "./destinations";
 import styles from "./dev-travel.module.css";
 import NativePaths from "./native-paths";
+import RecentAdditionsPanel from "./recent-additions-panel";
 
 const DevTravelSession = lazy(() => import("./session"));
 const IslesDevSession = lazy(() => import("./isles-session"));
@@ -13,7 +14,7 @@ const LoreCoverageInventoryV5 = lazy(() => import("./lore-inventory"));
 
 const CATEGORIES = [
   { id: "all", label: "Tous les lieux" },
-  { id: "exercises", label: "Ajouts récents" },
+  { id: "exercises", label: "Essais guidés" },
   { id: "hubs", label: "Vaisseau personnel" },
   { id: "clan", label: "Clan Ship" },
   { id: "wolf", label: "Château Wolf" },
@@ -63,11 +64,13 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
   const [manualLink, setManualLink] = useState("");
   const catalogueHeading = useRef<HTMLHeadingElement>(null);
   const lastLaunch = useRef<string | null>(null);
+  const lastLaunchFromRecent = useRef(false);
 
   const launch = (id: string) => {
     const next = resolveDevDestination(id);
     if (!next) return;
     lastLaunch.current = id;
+    lastLaunchFromRecent.current = document.activeElement?.hasAttribute("data-dev-recent-launch") ?? false;
     setDestination(next);
     setEpoch(value => value + 1);
     setNotice("");
@@ -82,8 +85,9 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
     setManualLink("");
     window.history.replaceState(null, "", destinationUrl(null));
     requestAnimationFrame(() => {
-      const button = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-launch]"))
-        .find(element => element.dataset.devLaunch === lastLaunch.current);
+      const selector = lastLaunchFromRecent.current ? "[data-dev-recent-launch]" : "[data-dev-launch]";
+      const button = Array.from(document.querySelectorAll<HTMLButtonElement>(selector))
+        .find(element => (element.dataset.devRecentLaunch ?? element.dataset.devLaunch) === lastLaunch.current);
       (button ?? catalogueHeading.current)?.focus({ preventScroll: false });
     });
   }, []);
@@ -180,6 +184,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </aside>
       </section>
       {notice && <p className={styles.notice} role="status" data-dev-notice>{notice}</p>}
+      <RecentAdditionsPanel onSelect={launch} disabled={!interactive} />
       <NativePaths onSelect={launch} disabled={!interactive} />
       <section className={styles.filters} aria-label="Trouver un lieu">
         <div className={styles.categories}>
@@ -190,7 +195,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
       <Suspense fallback={<p className={styles.loading} role="status">Inventaire des éléments connus en préparation…</p>}>
         <LoreCoverageInventoryV5 />
       </Suspense>
-      <div className={styles.listHeading}><h2>Destinations</h2><span role="status">{visible.length} lieu{visible.length > 1 ? "x" : ""}</span></div>
+      <div className={styles.listHeading} id="dev-destinations"><h2>Destinations</h2><span role="status">{visible.length} lieu{visible.length > 1 ? "x" : ""}</span></div>
       <div className={styles.grid}>
         {visible.map(item => <article key={item.id} className={styles.card} data-dev-card={item.id}>
           <div className={styles.cardTop}><span>{CATEGORIES.find(group => group.id === item.category)?.label}</span></div>

@@ -1,0 +1,958 @@
+{
+  "status": "INDEPENDENT_V113_BYTE_REVIEW_PASS",
+  "reviewImplementation": {
+    "kind": "ADAPTED_FROM_REVIEWED_B03_PROTOCOL_WITH_REQUIRED_FROZEN_SCOPE",
+    "baseProtocolSha256": "94aaf1465bbc470f2dd70601da7eb4f6fdf17f4692ecdb3cfc3caeb208c1ad92",
+    "scopeSpecSha256": "34724231446045d5a05b8736b371464db1424d2a62240773dd2d07c01c404ec9",
+    "scriptSha256": "874f35678b200567badd7670a2e03c6a6e9160102c8a9f4b9ff1f79dcdca183a",
+    "priorUnavailableScriptSha256": "d964b4e70dadc8869bbf685e061c07d049f1abe664f74c5106ec24c5f499052a",
+    "sameImplementationClaimed": false,
+    "additiveProtocolBaseSha256": "2f9b3c50383a18e288dd8c2685b49ad3004350a1f75c7b5852b26d91f929b7c2"
+  },
+  "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "sourceTree": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
+  "workflowRunId": 48477372179,
+  "jobId": 148916148968,
+  "artifactId": 16368139198,
+  "archive": {
+    "bytes": 1310737,
+    "sha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a",
+    "crcPass": true,
+    "safePaths": true
+  },
+  "candidate": {
+    "bytes": 1296281,
+    "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+    "gitBlob": "0a0b9564592ef029549f930abaf7eed107316787",
+    "files": 6686,
+    "entryBytes": 2760850042
+  },
+  "baseline": {
+    "admission": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "source": "b03ae7f07c028d9daf3003eae094c79560a99623",
+    "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+    "sha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604"
+  },
+  "comparison": {
+    "added": [],
+    "changed": [
+      ".github/workflows/hunt-closure-v112.yml",
+      "app/game/IslesModeV1.tsx",
+      "app/game/isles/islesFrameSchedulerV277.ts",
+      "scripts/build-audio-manifest.mjs",
+      "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "scripts/materialize-bible-runtime-20261203.mjs",
+      "scripts/qa-isles-multiclient-v272.mjs",
+      "tests/audio-manifest.test.mjs",
+      "tests/isles-frame-scheduler-v277.test.mjs",
+      "tests/runtime-audio-mimicry-20261209.test.mjs"
+    ],
+    "removed": [],
+    "unchangedRowsAndGitObjects": 6676,
+    "deltaBytesHashed": 348339
+  },
+  "declaration": {
+    "sourceInputs": 3037,
+    "bytes": 249086,
+    "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+    "allIncluded": true,
+    "allAppIncluded": true
+  },
+  "protectedHistoricalObjects": 650,
+  "protectedInventories": [
+    {
+      "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+      "bytes": 630955,
+      "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "bytes": 1296278,
+      "sha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604"
+    }
+  ],
+  "ancestry": [
+    {
+      "ancestor": "b03ae7f07c028d9daf3003eae094c79560a99623",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true
+    },
+    {
+      "ancestor": "37489611d3ee77a2b94f36bac95ec333829efda4",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true
+    },
+    {
+      "ancestor": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 231,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 252,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 264,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 265,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 266,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 267,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "582cfbdae292e6f0556a55760891b437371b55db",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 268,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 269,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 270,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 278,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 279,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 280,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 281,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 282,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 283,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 284,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 285,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 287,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 288,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 289,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 290,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "f42716b0187e5d555828020953809e407c070e6e",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 292,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 293,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 294,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 295,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 296,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 298,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "a17400c39c648524de5febb160fbd6954a6adaec",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 299,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 300,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 301,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 302,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "5995d718ede15852bba072e5a8230fa580f45224",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 303,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 304,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 307,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "636432384922ca3858512948148b37dfa4bb7f83",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 308,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "07b90735663adae2a94fa65cdc34b1321772ec35",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 309,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 310,
+      "group": "previousHeads"
+    },
+    {
+      "ancestor": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 231,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 252,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 264,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 265,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 266,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 267,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "582cfbdae292e6f0556a55760891b437371b55db",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 268,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 269,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 270,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 278,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 279,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 280,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 281,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 282,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 283,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 284,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 285,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 287,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 288,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 289,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 290,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "f42716b0187e5d555828020953809e407c070e6e",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 292,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 293,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 294,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 295,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 296,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 298,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "a17400c39c648524de5febb160fbd6954a6adaec",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 299,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 300,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 301,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 302,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "5995d718ede15852bba072e5a8230fa580f45224",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 303,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 304,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 307,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "636432384922ca3858512948148b37dfa4bb7f83",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 308,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "07b90735663adae2a94fa65cdc34b1321772ec35",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 309,
+      "group": "currentHeads"
+    },
+    {
+      "ancestor": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+      "descendant": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "pass": true,
+      "pr": 310,
+      "group": "currentHeads"
+    }
+  ],
+  "sourceHeadsMatchPreviousAdmission": true,
+  "fullSourceFingerprint": {
+    "files": 6317,
+    "bytes": 202365028,
+    "sha256": "823bfa99ad51804b3912919ab832b3f33ed4097496c85db1c785bae230bf51fd",
+    "matchesOfficialLog": true
+  },
+  "audio": {
+    "currentSlots": 81,
+    "currentRecordings": 41,
+    "previousSlots": 78,
+    "unchangedPublicPins": 832,
+    "replacementPins": 4,
+    "supplementalFiles": 15
+  },
+  "rawGeneratorReceipt": {
+    "sha256": "335fc5faf2e7bea6d2169f7f079a5b90c25e99dd413d783bad2183eb74d72643",
+    "statusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admissionPreserved": "pending-independent-review"
+  },
+  "limitations": {
+    "runtimeExecuted": false,
+    "fullPRQualified": false,
+    "humanArtReview": false,
+    "canonicalCertification": false,
+    "admitted": false
+  },
+  "gitReadPolicy": {
+    "lazyFetch": false,
+    "networkProtocols": "forbidden"
+  },
+  "reviewedAt": "2026-12-10T05:20:11.483632+00:00",
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-12-10T05:20:11.483632+00:00",
+  "runId": 48477372179,
+  "generatorJobId": 148916148968,
+  "zipBytes": 1310737,
+  "zipSha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a",
+  "zipDigestMatchesApi": true,
+  "zipCRC": "PASS",
+  "comparisonToPreviousAdmission": {
+    "sourceCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
+    "admissionSourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "candidateSha256": "21cac2d450b09cbd38df03bc3cce3beb2cfe97100a64d679ba38574c7aecb604",
+    "unchangedRowsAndExactGitObjects": 6676,
+    "added": [],
+    "removed": [],
+    "changed": [
+      ".github/workflows/hunt-closure-v112.yml",
+      "app/game/IslesModeV1.tsx",
+      "app/game/isles/islesFrameSchedulerV277.ts",
+      "scripts/build-audio-manifest.mjs",
+      "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "scripts/materialize-bible-runtime-20261203.mjs",
+      "scripts/qa-isles-multiclient-v272.mjs",
+      "tests/audio-manifest.test.mjs",
+      "tests/isles-frame-scheduler-v277.test.mjs",
+      "tests/runtime-audio-mimicry-20261209.test.mjs"
+    ],
+    "deltaGitBlobsHashed": 10,
+    "deltaBytesHashed": 348339,
+    "nativeUnchanged": 2946,
+    "nativeAdded": [],
+    "nativeChanged": []
+  },
+  "sourceFingerprint": {
+    "files": 6317,
+    "bytes": 202365028,
+    "sha256": "823bfa99ad51804b3912919ab832b3f33ed4097496c85db1c785bae230bf51fd",
+    "matchesOfficialLog": true,
+    "independentInventoryFile": "independent-source-inputs.json.gz",
+    "independentInventoryGzipSha256": "5a7ee4efc5fda6929b12bf98d9c4ad1e5e098e83f130de60477e72090bf782bf"
+  },
+  "sourceDeclaration": {
+    "declaredFiles": 3037,
+    "allCovered": true,
+    "allCurrentAppFilesCovered": true
+  },
+  "runtimeExecutedByThisReview": false,
+  "artworkCertified": false,
+  "historicalNativeRematerialized": false,
+  "audioProducerTransition": {
+    "status": "PASS",
+    "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "currentSourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "sourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+    "sourceParent": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "currentProducer": {
+      "path": "scripts/build-audio-manifest.mjs",
+      "bytes": 7503,
+      "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
+      "gitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+      "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d"
+    },
+    "unchangedManifest": {
+      "path": "public/audio/manifest.json",
+      "bytes": 22528,
+      "sha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+      "gitBlob": "32ff533597e5b74250fbb72455bc0f21e64501e1"
+    },
+    "recordingPinsVerified": 41,
+    "recordingPinsInCandidate": 30,
+    "supplementalRecordingPins": 11,
+    "recordingGitRows": [
+      {
+        "path": "public/audio/ambience/ceremony-brazier/embers.wav",
+        "bytes": 192044,
+        "sha256": "5c33ee612d22d190853174a450838a57f840eb3f0eebdc80f10b58c32a8f8b4b",
+        "gitBlob": "40281feb42b016a4c271b1b5b7bab1614a74757c"
+      },
+      {
+        "path": "public/audio/ambience/desert/surface-v173.ogg",
+        "bytes": 128163,
+        "sha256": "12a201acd4107b3f3b781303b8cee9e9a2090840a8225994a2ec96efded1abf1",
+        "gitBlob": "53daed557a63cd679b136e893fc5710dc87f3635"
+      },
+      {
+        "path": "public/audio/ambience/fungal/surface-v173.ogg",
+        "bytes": 121046,
+        "sha256": "bcc43dac95899a09254d6d9ea5420eddd916e97748f2b9078e7d2a605c834616",
+        "gitBlob": "097a8b7518c5af4a91df1d3238865411b0f751af"
+      },
+      {
+        "path": "public/audio/ambience/ice/surface-v173.ogg",
+        "bytes": 120163,
+        "sha256": "809465ecc03f37db989135e95c04811dd8fdfd749d9a212a7139fcc09fcb756c",
+        "gitBlob": "c71120d7a195642d870adfa1882fda416f51428e"
+      },
+      {
+        "path": "public/audio/ambience/jungle/surface-v173.ogg",
+        "bytes": 121544,
+        "sha256": "4e15beac4a1ccc4b082d4a151a743d94a4a6b5f499339ce224ec09a12e920760",
+        "gitBlob": "dd3ff81631106ca5a6e2a962fd7dbd6e8b500b0f"
+      },
+      {
+        "path": "public/audio/ambience/ocean/surface-v173.ogg",
+        "bytes": 128519,
+        "sha256": "400009765739ee3fc01aff7e896ecbba93be689dac79d77f0602c8428b492ad7",
+        "gitBlob": "a22c19caa0d14b5b3fc295f665745e7c999833ae"
+      },
+      {
+        "path": "public/audio/ambience/ruins/surface-v173.ogg",
+        "bytes": 111819,
+        "sha256": "bc83ec4d2861e234fbc709cec52ecef4227e6534a36581bda540266b35dd94e9",
+        "gitBlob": "71129a3806a3eb474bc3dde4d83c14dc9c4c21c8"
+      },
+      {
+        "path": "public/audio/ambience/ship/v54.wav",
+        "bytes": 418994,
+        "sha256": "b2ed760f17352aca514eb2a7aa6f6295127188bf2e7b02390a25ec12295d3371",
+        "gitBlob": "58329214b7f7846f1f9fcfced3301e24f626fe88"
+      },
+      {
+        "path": "public/audio/ambience/swamp/surface-v173.ogg",
+        "bytes": 120382,
+        "sha256": "011f54359798f06f64e6de6ce92c338dda5cd635adf78fe2916fbc552d867059",
+        "gitBlob": "a4c9768bc7e19c07ff4b63ae392d1437b0f97ede"
+      },
+      {
+        "path": "public/audio/ambience/volcano/surface-v173.ogg",
+        "bytes": 119395,
+        "sha256": "b066b0410616e50746208fa772565ff3ceef2159d45d37a90ce5386efbbc2993",
+        "gitBlob": "6fdf5b3b24ef7acaf10b773f3b8b6d97f378109d"
+      },
+      {
+        "path": "public/audio/music/ceremony-m006/mus-06-clan-ceremonie.ogg",
+        "bytes": 323294,
+        "sha256": "6c04950f3712a1f34c89a242466ef4ac66e6bb1b7f0395cb09985f8f6c9e3035",
+        "gitBlob": "2e0db42f2f70e0a664c621ade2ae82bf0a0cd567"
+      },
+      {
+        "path": "public/audio/music/cradle-return/MUS-15-retour.mp3",
+        "bytes": 540288,
+        "sha256": "4ed54892d66a86a6bbeafaeed58ec759a1447a1ad3f87b26c59704a45f8f8291",
+        "gitBlob": "63df405ee71d66a6d06756f7716f3dfbf0b3ebea"
+      },
+      {
+        "path": "public/audio/music/menu/mus-01.ogg",
+        "bytes": 1364078,
+        "sha256": "767b69508a2f00967627027113d9c2f18072665dace201977fb00438dfc48da0",
+        "gitBlob": "84bf5da27ad8a675904215dd5ce13e3465b54aff"
+      },
+      {
+        "path": "public/audio/music/ship/MUS-02-veille.mp3",
+        "bytes": 1080288,
+        "sha256": "22782bef14c6127cb2b4b8569ba9a6cb48120d8c64a3b64ed2be719f150f9980",
+        "gitBlob": "ed4e91123194ef7797996993062629094374bfd5"
+      },
+      {
+        "path": "public/audio/sfx/armor-repair/berceau.wav",
+        "bytes": 60044,
+        "sha256": "3cc5a366f816f310e2ce0317a119f38defcbb790489615f7e40baa79ce141f23",
+        "gitBlob": "82f799d8c522b17f00673e4a1421a54553e94b63"
+      },
+      {
+        "path": "public/audio/sfx/ceremony-cohort-response/cohort-response.wav",
+        "bytes": 62666,
+        "sha256": "58736e8a659cf8fed348d95d8e7830aff92c02cb550ae3366d15259b1a1de97c",
+        "gitBlob": "8000872c2134539e9e23d67e7477249a434f2c80"
+      },
+      {
+        "path": "public/audio/sfx/ceremony-rack/threshold-metal.wav",
+        "bytes": 52082,
+        "sha256": "6f01cdf4a4b69e330904dac05efd18a96a7f83e4fe8a581120673f2f4c330767",
+        "gitBlob": "8fd3232fe9f2e5cebe815c4070f390184cac6956"
+      },
+      {
+        "path": "public/audio/sfx/cloak-off/v54.wav",
+        "bytes": 84136,
+        "sha256": "d1b347e76fe796e4776bf235eb49b2c5becb3e868dfd9bd7045eefdcfe773815",
+        "gitBlob": "e98c5a3047534864645c51692dae6a49339fae98"
+      },
+      {
+        "path": "public/audio/sfx/cloak-on/v54.wav",
+        "bytes": 84188,
+        "sha256": "c20114f57d3fb83b7a5fde25ea6787644519f0d80fbd34bf5c079bfdb31681f0",
+        "gitBlob": "ea64c2a249c1ab5e8dae90ff7561535650a24ea3"
+      },
+      {
+        "path": "public/audio/sfx/defeat/v54.wav",
+        "bytes": 123524,
+        "sha256": "e302f3ee18a421d1940a80a4f35bb61826c546dcade2359ad8822e38f989a35c",
+        "gitBlob": "e3895f1034313a7767ed4c2888aaf7667d49d12a"
+      },
+      {
+        "path": "public/audio/sfx/enemy-alert/v54.wav",
+        "bytes": 29114,
+        "sha256": "8ed0cbb86388638679a2b6e9d7ff5970bd6a4084a875a331de1cd4061019a97d",
+        "gitBlob": "fd81a70af66a0f5ad90703a912c9fed9997c556f"
+      },
+      {
+        "path": "public/audio/sfx/footstep/v54.wav",
+        "bytes": 23770,
+        "sha256": "d7c8ed478556cf7c747bcee2f85136438dea0b4c8926ee0450b100c03758fbac",
+        "gitBlob": "38a6c61fb145829c0a384ed05ca9069223626a34"
+      },
+      {
+        "path": "public/audio/sfx/hit/v54.wav",
+        "bytes": 36654,
+        "sha256": "c9fab9d00656beaaaed4d150a574742b04fea3ccb988fd35cf51365e56fcb0c7",
+        "gitBlob": "76c8649347e85025e2e75ccb88a455cec567ba3a"
+      },
+      {
+        "path": "public/audio/sfx/jump/v54.wav",
+        "bytes": 58346,
+        "sha256": "b07f7f28dbe2b6ebef4508f0fb3b45f1b2c8d909ca4d7659773b1e32529aeb16",
+        "gitBlob": "2f247afc0946b33d99accce216c0fe404ed09029"
+      },
+      {
+        "path": "public/audio/sfx/mask-off/v54.wav",
+        "bytes": 39366,
+        "sha256": "6e7cef893466b939a2bcf7bb1705b85447cbc6f1fce44dc350f8575dba8ec516",
+        "gitBlob": "58b7d90ed59d210c4e34669e47c951e280d3d020"
+      },
+      {
+        "path": "public/audio/sfx/mask-on/v54.wav",
+        "bytes": 23092,
+        "sha256": "b29adbb030624b3c904fc38e9f0f40ec10dec8f82547a490a34eafe7f8eb625f",
+        "gitBlob": "c642b8db6fcd2f4227c90316adec910b680010d0"
+      },
+      {
+        "path": "public/audio/sfx/medicomp/v54.wav",
+        "bytes": 30408,
+        "sha256": "94f68331a930ddf1658f7fa7601cfd6bc8f12a7ec9da6ce88f268ee6f238d8f5",
+        "gitBlob": "7752cf72a930942843003b8a55f5331e24647b12"
+      },
+      {
+        "path": "public/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3",
+        "bytes": 29396,
+        "sha256": "878882b44f855beb19314b5fbf128dccac0b6adfbf21eb59725e93cc775d1bb9",
+        "gitBlob": "9eac471c063cdbd31f1698c7e38f09605da23d0f"
+      },
+      {
+        "path": "public/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3",
+        "bytes": 28940,
+        "sha256": "1937856c730cc5c9593d201cd06fa0b5bfa1b837a94e2c6cc9bad2557ba83845",
+        "gitBlob": "fce9c337b8a46132ed9320f5b22f0ddc2b3ab1ba"
+      },
+      {
+        "path": "public/audio/sfx/mimicry-congo-releve/releve-voix.mp3",
+        "bytes": 34676,
+        "sha256": "1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1",
+        "gitBlob": "2116a0f537de2c48d047ff00f998e8d4e40bbcde"
+      },
+      {
+        "path": "public/audio/sfx/netgun/v54.wav",
+        "bytes": 24740,
+        "sha256": "2cd320068b282e8e2cba7a2758d5d76f913a905426bb06e2ab5b696d651aca00",
+        "gitBlob": "2cfa3a861941e96aec6145ab76a86080c8ef0ee9"
+      },
+      {
+        "path": "public/audio/sfx/objective/v54.wav",
+        "bytes": 43298,
+        "sha256": "371d585b2783406698c4a9e94cb1acc2a8c00e006a40ecae51d1e7b3a359e07e",
+        "gitBlob": "3fc6157ea3ea1302d6369a544dea55a0db2e1e91"
+      },
+      {
+        "path": "public/audio/sfx/plasma/v54.wav",
+        "bytes": 59724,
+        "sha256": "d336712da21eea798974387a7bcf2520878317044f5182806947252184e86a4c",
+        "gitBlob": "60524791d98bd8fada8b5802a184a25995835509"
+      },
+      {
+        "path": "public/audio/sfx/scan/v54.wav",
+        "bytes": 33560,
+        "sha256": "86e2562187736d346c8fac42eeeeb87ff3e77fd75fb8ede2ee562f2a8632907d",
+        "gitBlob": "d8209d44cae679fb354b54a02adcc887166b5da0"
+      },
+      {
+        "path": "public/audio/sfx/select/v54.wav",
+        "bytes": 47584,
+        "sha256": "68771760d2a5810f9f020ee00be44f97dcbc989ef251e6b03a2049b4e02ab8c3",
+        "gitBlob": "9bba9f97245352d39717d3dcd420f467df06a4d6"
+      },
+      {
+        "path": "public/audio/sfx/slash/v54.wav",
+        "bytes": 52922,
+        "sha256": "dd4efed6463c40b749a4c832f501f7af6fbc5423164ccf0e09992e1f3ece0dd4",
+        "gitBlob": "4107c68f208050dbe0b07ba6c22afc992aba251d"
+      },
+      {
+        "path": "public/audio/sfx/snare/v54.wav",
+        "bytes": 63770,
+        "sha256": "3e1304aff0657366b8fafdfb3e5295b0840265253b08c176d28ef4aadc172b6e",
+        "gitBlob": "e8032477da77af328b1014646fba6dca829c7edb"
+      },
+      {
+        "path": "public/audio/sfx/trophy/v54.wav",
+        "bytes": 105884,
+        "sha256": "f58c1995dd144316b8474448a621440c6c8a58f4a077ace922b6d8360c1c97a4",
+        "gitBlob": "3353a51c18a741f207e6efa91cde85d78e1186f9"
+      },
+      {
+        "path": "public/audio/sfx/ui/v54.wav",
+        "bytes": 8610,
+        "sha256": "05830b46be4e59761024d276b6bec18a4025964a819d188ed68304fe92b40bed",
+        "gitBlob": "23c546256af180508bb6949b206ccece68e7543d"
+      },
+      {
+        "path": "public/audio/sfx/victory/v54.wav",
+        "bytes": 141164,
+        "sha256": "c13708e8a33adaa0f988aab76671bf39b7b5c4e80177d3f496437e1eb219575a",
+        "gitBlob": "238f00015188c69ee4b3b66a6758c33c06127f11"
+      },
+      {
+        "path": "public/audio/sfx/weapon-switch/v54.wav",
+        "bytes": 39366,
+        "sha256": "ae907ea016243a4853bd6f430a109a24c7e03ca81fbf45106f1f9dacee1e9814",
+        "gitBlob": "5a85b2f1a06e66fa8c4a26ece955ecd8c9f65302"
+      }
+    ],
+    "embeddedOfficialMaterializationVerified": true,
+    "reproducedByThisReview": false
+  }
+}
