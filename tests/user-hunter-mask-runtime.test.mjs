@@ -96,7 +96,7 @@ test("target lock and mask status follow the native mask and the real fallback a
     [native, "asset-error-legacy-fallback", false], [removed, "asset-error-legacy-fallback", true],
     [{ biomaskId: "jungle" }, "legacy", true], [{ biomaskId: null }, "legacy", false],
   ]) {
-    const maskAvailable = evaluate(`(${variable("maskAvailable")})`, { appearance, userVariantStatus: status });
+    const maskAvailable = evaluate(`(${variable("maskAvailable")})`, { appearance, userVariantStatus: status, ui: { biomaskV1: undefined } });
     assert.equal(maskAvailable, expected);
     for (const maskOn of [true, false]) {
       const ui = { maskOn, plasmaJammed: false, plasmaLock: { progress: 1 } };
@@ -106,6 +106,13 @@ test("target lock and mask status follow the native mask and the real fallback a
         !expected ? "AUCUN" : maskOn ? "ACTIF" : "RETIRÉ");
     }
   }
+  const unavailable = { biomaskV1: null, maskOn: false, plasmaJammed: false, plasmaLock: { progress: 1 } };
+  const maskAvailable = evaluate(`(${variable("maskAvailable")})`, {
+    appearance: { biomaskId: "jungle" }, userVariantStatus: "legacy", ui: unavailable,
+  });
+  assert.equal(maskAvailable, false, "a campaign piece left behind is unavailable even when its model remains selected");
+  assert.equal(evaluate(`(${variable("plasmaTargeting")})`, { ui: unavailable, maskAvailable }), "manual");
+  assert.equal(evaluate(`(${maskLabel.getText(ast)})`, { ui: unavailable, maskAvailable }), "AUCUN");
 });
 
 test("loaded and restarted checkpoints cannot leave maskOn enabled for a missing runtime mask", () => {

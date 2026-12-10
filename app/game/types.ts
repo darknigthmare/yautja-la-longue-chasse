@@ -9,6 +9,7 @@ import type { HunterMarksDisplayV146, SkinPatternIdV146, CustomizationV146 } fro
 import type { HoundHuntReportV147, HuntingHoundsV147 } from "./systems/huntingHoundsV147";
 import type { HuntSupportFacilitiesV2, HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
 import type { FieldSupplyV3, FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
+import type { BiomaskCampaignV2, BiomaskSortieReportV2 } from "./systems/biomaskCampaignV2";
 /**
  * Shared game contracts.
  *
@@ -777,6 +778,10 @@ export interface MissionResult {
   supportSortieV2?: HuntSupportSortieReportV2;
   /** V3: unused Wolf doses read from the native arsenal, bound to the departure. */
   fieldSupplyV3?: FieldSupplyReportV3;
+  /** V2: exact carried/lost mask and damage, bound to its campaign departure. */
+  biomaskCampaignV2?: BiomaskSortieReportV2;
+  /** Actual physical mask at exit, including a V1 hunt launched before campaign wear tracking. */
+  biomaskRuntimeV1?: import("./systems/biomaskLifecycleV1").BiomaskLifecycleV1 | null;
   completedAt: string;
 }
 
@@ -982,6 +987,8 @@ export interface SaveGame {
   supportFacilitiesV2?: HuntSupportFacilitiesV2;
   /** V3: Wolf case stocks at the depot; carried doses belong to native arsenal slots. */
   fieldSupplyV3?: FieldSupplyV3;
+  /** V2: per-piece mask integrity and paid workshop receipts; absence alone permits legacy migration. */
+  biomaskCampaignV2?: BiomaskCampaignV2;
   /** V147: infractions, played trials, verdicts, rank freeze and exile; older saves may omit. */
   tribunalV147?: import("./systems/honorTribunalV147").HonorTribunalV147 | null;
   /** V149: first residence, local respect, moves (BUILD5-07). Absent until first used. */

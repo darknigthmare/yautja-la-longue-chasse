@@ -117,6 +117,8 @@ import {spaceRescueRecoveryCampaignMatchesR1EH, spaceRescueRecoverySuccessorR1EH
 import {spaceRescueCrewProofR1E} from './systems/spaceRescueCrewProofR1E';
 import { isHuntSupportFacilitiesV2, restoreHuntSupportFacilitiesV2 } from "./systems/huntSupportFacilitiesV2";
 import { isFieldSupplyV3, restoreFieldSupplyV3 } from "./systems/fieldSupplyV3";
+import { isBiomaskCampaignV2, restoreBiomaskCampaignV2, isBiomaskCampaignSuccessorV2,
+  biomaskNewWorkshopCostV2 } from "./systems/biomaskCampaignV2";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
@@ -1249,7 +1251,7 @@ export function normalizeSave(value: unknown): SaveGame {
   const fallback = defaultSave(now);
   const source = migrateSavePayload(value);
   if (!source) {
-    if (isRecord(value) && (value.supportFacilitiesV2 !== undefined || value.fieldSupplyV3 !== undefined)) {
+    if (isRecord(value) && (value.supportFacilitiesV2 !== undefined || value.fieldSupplyV3 !== undefined || value.biomaskCampaignV2 !== undefined)) {
       throw new Error("Cannot normalize an invalid hunt support facilities ledger");
     }
     return fallback;
@@ -1265,6 +1267,10 @@ export function normalizeSave(value: unknown): SaveGame {
     : typeof source.createdAt === "string" && validIsoDate(source.createdAt, "") === source.createdAt
       ? restoreFieldSupplyV3(source.fieldSupplyV3, source.createdAt) : null;
   if (fieldSupplyV3 === null) throw new Error("Cannot normalize an invalid field supply ledger");
+  const biomaskCampaignV2 = source.biomaskCampaignV2 === undefined ? undefined
+    : typeof source.createdAt === "string" && validIsoDate(source.createdAt, "") === source.createdAt
+      ? restoreBiomaskCampaignV2(source.biomaskCampaignV2, source.createdAt) : null;
+  if (biomaskCampaignV2 === null) throw new Error("Cannot normalize an invalid biomask campaign ledger");
 
   const rawProfile = isRecord(source.profile) ? source.profile : {};
   const rawInventory = isRecord(source.inventory)
@@ -1516,6 +1522,7 @@ export function normalizeSave(value: unknown): SaveGame {
     }),
     ...(supportFacilitiesV2 === undefined ? {} : { supportFacilitiesV2 }),
     ...(fieldSupplyV3 === undefined ? {} : { fieldSupplyV3 }),
+    ...(biomaskCampaignV2 === undefined ? {} : { biomaskCampaignV2 }),
     ...(source.mountsV153 === undefined ? {} : {
       mountsV153: inspectMountsV153(source.mountsV153,validIsoDate(source.createdAt,fallback.createdAt)).state,
     }),
@@ -1798,6 +1805,8 @@ export interface SaveImportParseResult {
   protectedSupportFacilitiesV2?: true;
   /** A corrupt supply ledger cannot be replaced with a legacy full-stock backup. */
   protectedFieldSupplyV3?: true;
+  /** Damage/loss cannot fall back to an older pristine or absent mask ledger. */
+  protectedBiomaskCampaignV2?: true;
   /** Source capture consumption must not rewind to a pre-admission backup. */
   protectedReserveCaptureIntakeV1?: true;
 }
@@ -1900,7 +1909,10 @@ export function reconcileSaveWrite(
 
 function inspectSavePayload(value: unknown): SaveImportParseResult {
   const result = inspectSavePayloadContent(value);
-  return !result.save && (reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value)) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
+  if (result.save) return result;
+  return { ...result,
+    ...(reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value) ? { protectedReserveCaptureIntakeV1: true as const } : {}),
+    ...(isRecord(value) && value.biomaskCampaignV2 !== undefined ? { protectedBiomaskCampaignV2: true as const } : {}) };
 }
 
 function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
@@ -1935,6 +1947,14 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
         !isFieldSupplyV3(raw, value.createdAt)) {
       return { save: null, failure: "invalid-save", protectedFieldSupplyV3: true };
     }
+  }
+  if (value.biomaskCampaignV2 !== undefined) {
+    const raw = value.biomaskCampaignV2;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > 2)
+      return { save: null, failure: "future-version", protectedBiomaskCampaignV2: true };
+    if (typeof value.createdAt !== "string" || validIsoDate(value.createdAt, "") !== value.createdAt ||
+        !isBiomaskCampaignV2(raw, value.createdAt))
+      return { save: null, failure: "invalid-save", protectedBiomaskCampaignV2: true };
   }
   const medical = inspectPlayerProstheticsV1(value.prostheticsV1, typeof value.createdAt === "string" ? value.createdAt : "");
   if (medical.status === "future") return { save: null, failure: "future-version" };
@@ -2625,7 +2645,7 @@ export function loadSaveWithStatus(
   // Falling back to an older backup on a downgraded client could silently roll
   // back a valid future campaign. Keep both files untouched instead.
   if (primary?.failure === "future-version") return fresh("future-version");
-  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3 ||
+  if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3 || primary?.protectedBiomaskCampaignV2 ||
       primary?.protectedReserveCaptureIntakeV1) return fresh("invalid-save");
   try {
     const backup = storage.getItem(saveBackupKey(key));
@@ -2664,7 +2684,7 @@ function persistCampaign(
   const requested: SaveGame = {
     // Keep an invalid reserve reviewable in the refused result. Normalizing it
     // would either throw or erase stock before the caller can inspect the issue.
-    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ||
+    ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 || validated.protectedBiomaskCampaignV2 ||
       validated.protectedReserveCaptureIntakeV1 ? save : normalizeSave(save))),
     updatedAt: new Date().toISOString(),
   };
@@ -2689,7 +2709,7 @@ function persistCampaign(
       previous = parsed.save;
       if (!replaceExisting && !previous) {
         if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 ||
-            parsed.protectedFieldSupplyV3 || parsed.protectedReserveCaptureIntakeV1) return failed("protected-save");
+            parsed.protectedFieldSupplyV3 || parsed.protectedBiomaskCampaignV2 || parsed.protectedReserveCaptureIntakeV1) return failed("protected-save");
         const recovered = loadSaveWithStatus(storage, key);
         if (recovered.source !== "backup" || recovered.save.createdAt !== requested.createdAt) {
           return failed("protected-save");
@@ -2730,6 +2750,11 @@ function persistCampaign(
             JSON.stringify(requestedSupply) !== JSON.stringify(previousSupply)))) {
         return failed("save-conflict", previous);
       }
+      if (!isBiomaskCampaignSuccessorV2(previous.biomaskCampaignV2, requested.biomaskCampaignV2, previous.createdAt))
+        return failed("save-conflict", previous);
+      const biomaskCostV2 = biomaskNewWorkshopCostV2(previous.biomaskCampaignV2, requested.biomaskCampaignV2, previous.createdAt);
+      if (biomaskCostV2 !== null && requested.profile.clanMarks !== previous.profile.clanMarks - biomaskCostV2)
+        return failed("save-conflict", previous);
       if (previous.prologue?.ceremonyM006 !== requested.prologue?.ceremonyM006 ||
           previous.prologue?.templeTriadFirstM017 !== requested.prologue?.templeTriadFirstM017) return failed("save-conflict", previous);
       // This receipt ledger belongs to the confirmed campaign write. Refuse a
