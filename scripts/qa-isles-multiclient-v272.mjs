@@ -16,8 +16,74 @@ import {installIslesRuntimeObserverV272} from './qa-isles-runtime-observer-v272.
 import {awaitRecentIslesUpdateV272,captureIslesPNGWithCostV272} from './qa-isles-browser-barrier-v272.mjs';
 import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 import {createPinnedNativeAudioServer20261208} from './qa-native-audio-server-20261208.mjs';
-import {createIslesRoomServerV1} from './serve-isles-room-v1.mjs';
+import {createIslesRoomServerV1,decodeFramesV1} from './serve-isles-room-v1.mjs';
 import {attachIslesRealtimeRelayV269} from './qa-isles-realtime-relay-v269.mjs';
+
+function installLocalTransportDiagnostics374(){
+  if(new URLSearchParams(location.search).get('transport')!=='local')return;
+  const trace={schema:1,url:location.href,timeOrigin:performance.timeOrigin,limit:96,events:[],dropped:0,sockets:0};
+  Object.defineProperty(window,'__islesLocalTransportDiagnostics374',{value:trace,configurable:true});
+  const note=(socket,event,detail={})=>{try{
+    const row={socket,event,at:Date.now(),nowMs:performance.now(),phase:window.__islesV1?'local-runtime':'local-document',...detail};
+    if(trace.events.length>=trace.limit){trace.events.splice(32,1);trace.dropped++;}trace.events.push(row);
+  }catch{}};
+  const NativeSocket=window.WebSocket;
+  let messagePrototype=NativeSocket.prototype,messageDescriptor;
+  while(messagePrototype&&!messageDescriptor){messageDescriptor=Object.getOwnPropertyDescriptor(messagePrototype,'onmessage');messagePrototype=Object.getPrototypeOf(messagePrototype);}
+  window.WebSocket=class extends NativeSocket{
+    get onmessage(){return messageDescriptor.get.call(this);}
+    set onmessage(value){messageDescriptor.set.call(this,value);}
+    constructor(...args){
+      super(...args);const id=++trace.sockets;let messages=0;
+      note(id,'constructed',{url:this.url});
+      this.addEventListener('open',()=>note(id,'open',{readyState:this.readyState}));
+      this.addEventListener('message',event=>{try{
+        const ordinal=++messages;if(typeof event.data!=='string'||event.data.length>65536)return;
+        const message=JSON.parse(event.data),type=typeof message?.t==='string'?message.t:'unknown';
+        if(ordinal>8&&!['welcome','full','error'].includes(type))return;
+        note(id,'received',{ordinal,type,bytes:event.data.length,id:message.id??null,protocol:message.protocol??null,maxPlayers:message.maxPlayers??null});
+      }catch{}});
+      this.addEventListener('close',event=>note(id,'close',{code:event.code,reason:event.reason.slice(0,160),wasClean:event.wasClean,readyState:this.readyState}));
+      this.addEventListener('error',()=>note(id,'error',{readyState:this.readyState}));
+    }
+  };
+}
+function observeLocalService374(service,report){
+  const diagnostic={schema:1,limit:16,eventLimit:96,sockets:[],droppedSockets:0,observerErrors:[]};
+  report.localServiceDiagnostics=diagnostic;
+  const fault=error=>{if(diagnostic.observerErrors.length<8)diagnostic.observerErrors.push(String(error?.message??error).slice(0,160));};
+  service.server.on('upgrade',(request,socket,head)=>{try{
+    if(diagnostic.sockets.length>=diagnostic.limit){diagnostic.droppedSockets++;return;}
+    const row={socket:diagnostic.sockets.length+1,url:request.url,origin:request.headers.origin??null,remotePort:socket.remotePort,
+      at:Date.now(),nowMs:performance.now(),events:[],dropped:0,receivedBytes:0,receivedFrames:0,counts:{},firstHello:null,lastInput:null};
+    diagnostic.sockets.push(row);let buffer=Buffer.alloc(0);
+    const note=(event,detail={})=>{const item={event,at:Date.now(),nowMs:performance.now(),...detail};
+      if(row.events.length>=diagnostic.eventLimit){row.events.splice(32,1);row.dropped++;}row.events.push(item);};
+    note('upgrade',{headBytes:head.length});
+    const observe=chunk=>{try{
+      row.receivedBytes+=chunk.length;
+      if(buffer.length+chunk.length>65536){note('observer-buffer-limit',{bytes:buffer.length+chunk.length});buffer=Buffer.alloc(0);return;}
+      buffer=Buffer.concat([buffer,chunk]);const decoded=decodeFramesV1(buffer);buffer=decoded.rest;
+      if(decoded.error)note('frame-decode-error',{error:decoded.error});
+      for(const frame of decoded.frames){
+        row.receivedFrames++;
+        if(frame.opcode===8){note('received-close-frame',{code:frame.payload.length>=2?frame.payload.readUInt16BE(0):null,reason:frame.payload.subarray(2).toString('utf8').slice(0,160)});continue;}
+        if(frame.opcode!==1)continue;
+        let message;try{message=JSON.parse(frame.payload.toString('utf8'));}catch{note('received-invalid-json');continue;}
+        const type=['hello','input','strike','appearance','presentation','vocal'].includes(message?.t)?message.t:'other';
+        row.counts[type]=(row.counts[type]??0)+1;
+        if(type==='hello'){row.firstHello??={at:Date.now(),nowMs:performance.now()};note('received-hello',{protocol:message.protocol??null});}
+        if(type==='input')row.lastInput={at:Date.now(),nowMs:performance.now(),seq:message.seq??null};
+        if(row.receivedFrames<=8&&type!=='hello')note('received-message',{type,seq:message.seq??null});
+      }
+    }catch(error){fault(error);}};
+    socket.on('data',observe);
+    socket.on('end',()=>{try{note('end');}catch(error){fault(error);}});
+    socket.on('close',hadError=>{try{note('close',{hadError,destroyed:socket.destroyed,bytesRead:socket.bytesRead,bytesWritten:socket.bytesWritten,roomSize:service.room.size()});}catch(error){fault(error);}});
+    socket.on('error',error=>{try{note('error',{code:error.code??null,message:error.message.slice(0,160)});}catch(caught){fault(caught);}});
+    if(head.length)observe(Buffer.from(head));
+  }catch(error){fault(error);}});
+}
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const out=resolve(root,process.env.ISLES_MULTICLIENT_REPORT_DIR??'production/continuity-20261208-v272/isles-multiclient');
@@ -76,6 +142,7 @@ try{
   localService=await createIslesRoomServerV1({allowedOrigins:[origin]});
   await new Promise((ok,fail)=>{localService.server.once('error',fail);localService.server.listen(0,'127.0.0.1',ok);});
   const localUrl='ws://127.0.0.1:'+localService.server.address().port+'/isles';
+  observeLocalService374(localService,report);
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH??'/tmp/chromium',headless:true,
     args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--in-process-gpu','--no-zygote',
       '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-background-timer-throttling']});
@@ -87,6 +154,7 @@ try{
   const pending=new Map();let lastNative=Date.now();
   for(const id of ['a','b']){
     const context=await browser.newContext({viewport:{width:1100,height:800},deviceScaleFactor:1});
+    await context.addInitScript(installLocalTransportDiagnostics374);
     await context.addInitScript(installIslesRuntimeObserverV272,{label:id});const page=await context.newPage();pages.push(page);page.setDefaultTimeout(45000);
     page.on('crash',()=>report.crashes.push({at:new Date().toISOString(),page:id,event:'page-crash'}));
     await page.addInitScript(()=>{window.__islesDualSceneDiagnosticsV271=[];for(const event of ['webglcontextlost','webglcontextrestored'])document.addEventListener(event,e=>window.__islesDualSceneDiagnosticsV271.push({event,at:performance.now(),message:e.statusMessage??''}),true);});
@@ -256,8 +324,9 @@ try{
   report.changedDuringRun=[];for(const [file,hash]of Object.entries(hashes))if(sha(await readFile(resolve(root,file)))!==hash)report.changedDuringRun.push(file);
   assert.deepEqual(report.changedDuringRun,[],'proof must match sources at end of run');native.assertSuccessful();audio.assertSuccessful();assert.deepEqual(report.errors,[]);assert.deepEqual(report.warnings,[],"WebGL warnings are not accepted as a visual pass");
   for(const [index,page]of pages.entries())report.contextEvents.push({page:index,events:await page.evaluate(()=>window.__islesDualSceneDiagnosticsV271)});assert.ok(report.contextEvents.every(p=>p.events.length===0));assert.deepEqual(report.crashes,[]);
-}catch(error){failure=error;report.failure=error.stack??String(error);console.error(report.failure);report.failureStates=[];for(const [i,page]of pages.entries())try{report.failureStates.push(await page.evaluate(()=>{const q=window.__islesV1;return q?{actor:q.actor(),paused:q.paused(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),seconds:q.seconds(),face:q.face(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing(),now:performance.now(),hidden:document.hidden}:null;}));await page.screenshot({path:resolve(out,'failure-'+i+'.png')});}catch{}}
+}catch(error){failure=error;report.failure=error.stack??String(error);console.error(report.failure);report.failureStates=[];for(const [i,page]of pages.entries())try{report.failureStates.push(await page.evaluate(()=>{const q=window.__islesV1;return q?{actor:q.actor(),paused:q.paused(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),seconds:q.seconds(),face:q.face(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing(),now:performance.now(),hidden:document.hidden,localRoom:q.localRoom?.()??null,url:location.href,phase:window.__islesRuntimeTraceV272?.report()?.phase??null,transportDiagnostics:window.__islesLocalTransportDiagnostics374??null}:{url:location.href,phase:'runtime-unavailable',localRoom:null,transportDiagnostics:window.__islesLocalTransportDiagnostics374??null};}));await page.screenshot({path:resolve(out,'failure-'+i+'.png')});}catch{}}
 finally{
+  report.localTransportDiagnostics=[];for(const page of pages)try{report.localTransportDiagnostics.push(await page.evaluate(()=>({url:location.href,localRoom:window.__islesV1?.localRoom?.()??null,trace:window.__islesLocalTransportDiagnostics374??null})));}catch(error){report.localTransportDiagnosticFailure=String(error);}
   clearInterval(diagnosticTimer);await sampleProcesses();report.runtimeTraces=[];for(const page of pages)try{report.runtimeTraces.push(await page.evaluate(()=>window.__islesRuntimeTraceV272.report()));}catch(error){report.traceFailure=String(error);}report.finishedAt=new Date().toISOString();
   report.processSummary={samples:report.processSamples.length,peakSummedRssKiB:Math.max(0,...report.processSamples.map(s=>s.processes.reduce((sum,p)=>sum+p.rssKiB,0))),minimumAvailableKiB:Math.min(...report.processSamples.map(s=>s.availableKiB)),scope:'CDP-listed browser processes; summed RSS can double-count shared pages. Not GPU bytes or a target-device performance benchmark.'};
   report.nativeAssets=native.evidence();report.nativeAudio=audio.evidence();report.status=failure?'FAIL':'PASS';

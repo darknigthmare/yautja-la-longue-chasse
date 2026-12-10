@@ -33,7 +33,7 @@ import {buildIslesHunterAppearanceV269,type IslesHunterPresentationFrameV269} fr
 import {createIslesRemoteHuntersV269,type IslesRemoteHunterInputV269} from "./isles/islesRemoteHunterV269";
 import {createIslesRemoteAudioV270,type IslesRemoteAudioPeerV270} from "./isles/islesRemoteAudioV270";
 import {publishIslesVocalOnsetV272} from "./isles/islesVocalOnsetV272";
-import {createIslesFrameSchedulerV277} from "./isles/islesFrameSchedulerV277";
+import {createIslesFrameSchedulerV277, createIslesLocalHandshakeV277} from "./isles/islesFrameSchedulerV277";
 import {createYautjaMaskOpticsV270,type YautjaMaskFlashCauseV270} from "./biomaskOpticsV270";
 import {createIslesWorldClockV269} from "./isles/islesWorldClockV269";
 import {createIslesNetClientV1,islesRoomUrlV1} from "./isles/islesNetClientV1";
@@ -488,7 +488,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       code: roomCode, id: hunterId, name: roomName, open: roomSocket??(url => new WebSocket(url) as unknown as IslesSocketV1), clock: () => performance.now(),onChange:()=>onRemoteChange()}) : null;
     // The existing loopback test-island protocol can be hosted by a client fixture.
     // Standard game sessions never enable this seam and retain their authorities.
-    const localNet=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?createIslesNetClientV1(localRoom.url,localRoom.name,()=>onRemoteChange()):null;
+    const localNetRoom=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?localRoom:null;
+    let localNet:ReturnType<typeof createIslesNetClientV1>|null=null;
     const remoteHunters=createIslesRemoteHuntersV269();
     let networkVocal:YautjaVocalReceipt|null=null;
     const stopNetworkVocal=()=>{if(networkVocal){(realtime??localNet)?.sendVocal({action:"stop"});networkVocal=null;}};
@@ -729,6 +730,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0;
     let acc = 0, last = performance.now(), stopped = false, seconds = 0;
     const frameSchedulerV277 = createIslesFrameSchedulerV277();
+    const localHandshakeV277 = localNetRoom ? createIslesLocalHandshakeV277(
+      () => { if (!stopped) localNet = createIslesNetClientV1(localNetRoom.url, localNetRoom.name, () => onRemoteChange()); },
+      () => { if (!stopped) frameSchedulerV277.schedule(frame); },
+    ) : null;
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
 
@@ -748,7 +753,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       remoteAudio.update({nowMs:peerNow,listener:{x:actor.x,y:actor.y,z:actor.z,yaw},peers:audioPeers,paused:pausedNow,hidden:document.hidden});
       return{peerNow,audioPeers};
     };
-    onRemoteChange=()=>{refreshRemoteAudio();};
+    onRemoteChange=()=>{refreshRemoteAudio();localHandshakeV277?.statusChanged(localNet?.status);};
     refreshRemoteAudio();
 
     const setPause=(next:boolean)=>{
@@ -1862,7 +1867,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       frames++;
       if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
       if (now - lastHud > 100) publish(now);
-      frameSchedulerV277.schedule(frame, performance.now() - frameStartedAtV277);
+      // The native canvas is complete here. Preserve it while the optional
+      // local hello/welcome exchange runs outside this draw's blocking task.
+      if (!localHandshakeV277?.afterNativeRender(() => scene.hunterVisuals())) {
+        frameSchedulerV277.schedule(frame, performance.now() - frameStartedAtV277);
+      }
     };
     frameSchedulerV277.schedule(frame);
 
@@ -1870,7 +1879,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // Browser QA hooks (scripts/qa-isles-browser-v1.mjs); absent for players.
       window.__islesV1 = {
         remoteAudio:()=>remoteAudio.stats(),
-        kind, hunterVisuals:()=>scene.hunterVisuals(),nativeCapture:(id:string)=>scene.nativeHunterCapture(id),nativeAppearance:()=>nativeAppearance,localRoom:()=>localNet&&({id:localNet.id,status:localNet.status,view:localNet.view(ISLES_REALTIME_TIMING_V1.viewDelayMs)}),remotePresentation:()=>({slots:remoteHunters.size(),peers:(realtime?.remotes(performance.now()).map(peer=>({id:peer.id,view:realtime.presentation(peer.id)}))??localNet?.view(150).players.map(peer=>({id:peer.id,view:localNet.presentation(peer.id)}))??[])}), equipment:()=>equipment,leap:()=>leap,vision:()=>vision,paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
+        kind, hunterVisuals:()=>scene.hunterVisuals(),nativeCapture:(id:string)=>scene.nativeHunterCapture(id),nativeAppearance:()=>nativeAppearance,localRoom:()=>localNet&&({id:localNet.id,status:localNet.status,view:localNet.view(ISLES_REALTIME_TIMING_V1.viewDelayMs)}),remotePresentation:()=>({slots:remoteHunters.size(),peers:(realtime?.remotes(performance.now()).map(peer=>({id:peer.id,view:realtime.presentation(peer.id)}))??localNet?.view(150).players.map(peer=>({id:peer.id,view:localNet!.presentation(peer.id)}))??[])}), equipment:()=>equipment,leap:()=>leap,vision:()=>vision,paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
         face:()=>({cue:faceCue?.cue,audioAge:faceCue?.receipt?.time()??null,maskFlashAt,cloakChangedAt,cloakProfile}),
         actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
@@ -1946,6 +1955,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       onRemoteChange=()=>{};
       prepareAtRack.current = () => {};
       window.clearTimeout(mapTimer);
+      localHandshakeV277?.dispose();
       frameSchedulerV277.dispose();
       observer.disconnect();
       pauseRef.current=()=>{};commandRef.current=()=>{};stopNetworkVocal();remoteAudio.dispose();vocals.dispose();audio.dispose();maskOptics.clear();

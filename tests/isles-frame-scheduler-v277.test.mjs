@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createIslesFrameSchedulerV277, ISLES_LONG_FRAME_MS_V277} from '../app/game/isles/islesFrameSchedulerV277.ts';
+import {createIslesFrameSchedulerV277, createIslesLocalHandshakeV277, ISLES_LONG_FRAME_MS_V277} from '../app/game/isles/islesFrameSchedulerV277.ts';
 
 function host() {
   let next = 0;
@@ -78,4 +78,137 @@ test('the authored long-frame threshold is strict and invalid measurements do no
   const h = host(), scheduler = createIslesFrameSchedulerV277(h.driver);
   scheduler.schedule(() => {}, ISLES_LONG_FRAME_MS_V277 + .01);
   assert.equal(h.frames.size, 0); assert.equal(h.tasks.size, 1); scheduler.dispose();
+});
+
+const nativeHunter = [{id: 'me', native: true, pose: 'idle'}];
+
+test('local hello starts only in a task after a completed native hunter draw', () => {
+  const h = host(), events = [];
+  const gate = createIslesLocalHandshakeV277(() => events.push('connect'), () => events.push('resume'), h.driver);
+  for (const visuals of [[], [{id: 'me', native: false, pose: 'idle'}], [{id: 'peer', native: true, pose: 'idle'}], [{id: 'me', native: true, pose: null}]]) {
+    assert.equal(gate.afterNativeRender(() => visuals), false);
+    assert.equal(h.tasks.size, 0);
+  }
+  assert.equal(gate.afterNativeRender(() => nativeHunter), true);
+  assert.deepEqual(events, []);
+  assert.equal(h.tasks.size, 1);
+  h.task();
+  assert.deepEqual(events, ['connect']);
+  assert.equal(gate.afterNativeRender(() => nativeHunter), true);
+  assert.equal(h.tasks.size, 0);
+});
+
+test('local negotiation preserves the last native frame until welcome and resumes one RAF', () => {
+  const h = host(), scheduler = createIslesFrameSchedulerV277(h.driver), events = [];
+  let rendered = 0;
+  const gate = createIslesLocalHandshakeV277(() => events.push('connect'), () => {
+    events.push('welcome'); scheduler.schedule(frame);
+  }, h.driver);
+  const frame = timestamp => {
+    rendered++; events.push(['render', timestamp]);
+    const visuals = rendered === 1 ? [{id: 'me', native: false, pose: null}] : nativeHunter;
+    if (!gate.afterNativeRender(() => visuals)) scheduler.schedule(frame, 7);
+  };
+  scheduler.schedule(frame); h.frame(100); h.frame(200);
+  assert.equal(rendered, 2); assert.equal(h.frames.size, 0); assert.equal(h.tasks.size, 1);
+  h.task();
+  gate.statusChanged('connecting');
+  assert.equal(h.frames.size, 0); assert.equal(h.tasks.size, 0);
+  gate.statusChanged('open');
+  assert.equal(h.frames.size, 1);
+  const scheduled = [...h.frames.keys()];
+  gate.statusChanged('open'); gate.statusChanged('closed');
+  assert.deepEqual([...h.frames.keys()], scheduled);
+  h.frame(300);
+  assert.deepEqual(events, [['render', 100], ['render', 200], 'connect', 'welcome', ['render', 300]]);
+  assert.equal(h.frames.size, 1);
+  assert.equal(h.tasks.size, 0);
+  gate.dispose(); scheduler.dispose();
+});
+
+test('repeated native frames cannot create a second local connection', () => {
+  const h = host();
+  let connections = 0, resumes = 0;
+  const gate = createIslesLocalHandshakeV277(() => connections++, () => resumes++, h.driver);
+  gate.statusChanged('open');
+  for (let i = 0; i < 4; i++) assert.equal(gate.afterNativeRender(() => nativeHunter), true);
+  assert.equal(h.tasks.size, 1); assert.equal(resumes, 0);
+  h.task();
+  for (let i = 0; i < 4; i++) gate.afterNativeRender(() => nativeHunter);
+  assert.equal(connections, 1); assert.equal(h.tasks.size, 0);
+  gate.statusChanged('open');
+  assert.equal(gate.afterNativeRender(() => nativeHunter), false);
+  assert.equal(connections, 1); assert.equal(resumes, 1); assert.equal(h.tasks.size, 0);
+});
+
+test('local rejection or transport failure releases the frame without inventing a retry', () => {
+  for (const status of ['full', 'error', 'closed']) {
+    const h = host();
+    let connections = 0, resumes = 0;
+    const gate = createIslesLocalHandshakeV277(() => connections++, () => resumes++, h.driver);
+    gate.afterNativeRender(() => nativeHunter); h.task();
+    gate.statusChanged(status); gate.statusChanged(status);
+    assert.equal(resumes, 1); assert.equal(connections, 1);
+    assert.equal(gate.afterNativeRender(() => nativeHunter), false);
+    assert.equal(h.tasks.size, 0);
+    gate.dispose();
+  }
+});
+
+test('scene exit before local opening cancels the task and rejects a dequeued callback', () => {
+  const h = host();
+  const gate = createIslesLocalHandshakeV277(() => assert.fail('disposed scene connected'), () => assert.fail('disposed scene resumed'), h.driver);
+  gate.afterNativeRender(() => nativeHunter);
+  const staleTask = [...h.tasks.values()][0];
+  gate.dispose(); gate.dispose(); staleTask();
+  gate.statusChanged('open'); gate.afterNativeRender(() => nativeHunter);
+  assert.deepEqual(h.cancelled, [['task', 0]]);
+  assert.equal(h.tasks.size, 0); assert.equal(h.frames.size, 0);
+});
+
+test('scene exit during local negotiation rejects late welcome and terminal callbacks', () => {
+  const h = host();
+  let connections = 0;
+  const gate = createIslesLocalHandshakeV277(() => connections++, () => assert.fail('disposed scene resumed'), h.driver);
+  gate.afterNativeRender(() => nativeHunter); h.task();
+  gate.dispose();
+  for (const status of ['connecting', 'open', 'full', 'error', 'closed']) gate.statusChanged(status);
+  gate.afterNativeRender(() => nativeHunter);
+  assert.equal(connections, 1); assert.equal(h.tasks.size, 0); assert.equal(h.frames.size, 0);
+});
+
+test('a synchronous local constructor error remains observable and cannot strand the frame gate', () => {
+  for (const duringConnect of ['none', 'dispose', 'open']) {
+    const h = host(), failure = new Error('WebSocket constructor refused');
+    let connections = 0, resumes = 0;
+    const gate = createIslesLocalHandshakeV277(() => {
+      connections++;
+      if (duringConnect === 'dispose') gate.dispose();
+      if (duringConnect === 'open') gate.statusChanged('open');
+      throw failure;
+    }, () => resumes++, h.driver);
+    gate.afterNativeRender(() => nativeHunter);
+    assert.throws(() => h.task(), actual => actual === failure);
+    assert.equal(connections, 1);
+    assert.equal(resumes, duringConnect === 'dispose' ? 0 : 1);
+    gate.statusChanged('error'); gate.statusChanged('closed'); gate.statusChanged('open');
+    assert.equal(gate.afterNativeRender(() => nativeHunter), false);
+    assert.equal(resumes, duringConnect === 'dispose' ? 0 : 1);
+    assert.equal(h.tasks.size, 0);
+    gate.dispose();
+  }
+});
+
+test('native visuals are read only until the completed native frame arms local opening', () => {
+  const h = host();
+  let reads = 0;
+  const gate = createIslesLocalHandshakeV277(() => {}, () => {}, h.driver);
+  assert.equal(gate.afterNativeRender(() => { reads++; return []; }), false);
+  assert.equal(gate.afterNativeRender(() => { reads++; return nativeHunter; }), true);
+  const obsoleteRead = () => assert.fail('visual projection read after native frame was accepted');
+  gate.afterNativeRender(obsoleteRead);
+  h.task(); gate.afterNativeRender(obsoleteRead);
+  gate.statusChanged('open'); gate.afterNativeRender(obsoleteRead);
+  gate.dispose(); gate.afterNativeRender(obsoleteRead);
+  assert.equal(reads, 2);
 });

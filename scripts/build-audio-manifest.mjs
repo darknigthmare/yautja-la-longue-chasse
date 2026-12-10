@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { createReadStream, watch } from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 export const AUDIO_FORMATS = [
@@ -23,7 +23,15 @@ const digest = (file) => new Promise((resolve, reject) => {
 async function writeChanged(file, text) {
   let previous = ""; try { previous = await fs.readFile(file, "utf8"); } catch {}
   if (previous === text) return false;
-  await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(file, text); return true;
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  const temporary = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.${randomUUID()}.tmp`);
+  try {
+    await fs.writeFile(temporary, text, { flag: "wx" });
+    await fs.rename(temporary, file);
+  } finally {
+    await fs.rm(temporary, { force: true });
+  }
+  return true;
 }
 export async function expectedAudioSlots(sourceFile = path.join(projectRoot, "app/game/sound.ts")) {
   const source = await fs.readFile(sourceFile, "utf8");

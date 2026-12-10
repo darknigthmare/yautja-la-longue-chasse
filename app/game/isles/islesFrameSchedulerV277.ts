@@ -44,3 +44,54 @@ export function createIslesFrameSchedulerV277(driver: IslesFrameDriverV277 = {
     dispose() { if (closed) return; closed = true; clear(); },
   };
 }
+
+/** Start the optional local transport only after a completed native draw.
+ * Keep that canvas while its hello/welcome exchange owns the event loop; a
+ * later draw must not spend the server's unchanged hello budget on GPU work.
+ * This is a task boundary, not an added connection delay or retry policy. */
+export function createIslesLocalHandshakeV277(
+  connect: () => void,
+  resume: () => void,
+  driver: Pick<IslesFrameDriverV277, "defer" | "cancelDeferred"> = {
+    defer: callback => window.setTimeout(callback, 0),
+    cancelDeferred: handle => window.clearTimeout(handle),
+  },
+) {
+  let phase: "native" | "deferred" | "connecting" | "finished" | "disposed" = "native";
+  let taskHandle: number | null = null;
+  return {
+    afterNativeRender(readVisuals: () => readonly {id: string; native: boolean; pose: string | null}[]) {
+      if (phase === "native" && readVisuals().some(visual => visual.id === "me" && visual.native && visual.pose !== null)) {
+        phase = "deferred";
+        taskHandle = driver.defer(() => {
+          taskHandle = null;
+          if (phase !== "deferred") return;
+          phase = "connecting";
+          try {
+            connect();
+          } catch (error) {
+            // A refused WebSocket constructor still surfaces its original error.
+            // Release this gate once unless teardown already owns the scene.
+            if (phase === "connecting") {
+              phase = "finished";
+              resume();
+            }
+            throw error;
+          }
+        });
+      }
+      return phase === "deferred" || phase === "connecting";
+    },
+    statusChanged(status: "connecting" | "open" | "full" | "closed" | "error" | undefined) {
+      if (phase !== "connecting" || status === undefined || status === "connecting") return;
+      phase = "finished";
+      resume();
+    },
+    dispose() {
+      if (phase === "disposed") return;
+      phase = "disposed";
+      if (taskHandle !== null) driver.cancelDeferred(taskHandle);
+      taskHandle = null;
+    },
+  };
+}
