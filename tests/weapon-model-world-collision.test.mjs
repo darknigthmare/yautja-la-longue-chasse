@@ -13,7 +13,7 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     updateRegularEnemy, updateBoss};
   export {defaultSave} from './save';
   export {MISSION_BY_ID, WEAPON_BY_ID} from './data';
-  export {PRODUCED_ARSENAL} from './producedArsenal';
+  export {PRODUCED_ARSENAL, PRODUCED_ARSENAL_ASSETS, producedArsenalVisualFor, selectedProducedArsenal} from './producedArsenal';
   export {MODULAR_WEAPON_KITS} from './modularWeapons';
 `, resolveDir: root + "app/game", loader: "tsx" }, bundle: true, write: false, format: "cjs", platform: "node",
   jsx: "automatic", loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent" });
@@ -21,10 +21,60 @@ const loaded = { exports: {} };
 runInNewContext(bundle.outputFiles[0].text, { module: loaded, exports: loaded.exports, require: createRequire(import.meta.url),
   TextEncoder, TextDecoder, document: { hidden: false, hasFocus: () => true }, navigator: { getGamepads: () => [] } });
 const m = loaded.exports;
+const assetsById = new Map(m.PRODUCED_ARSENAL_ASSETS.map(asset => [asset.id, asset]));
+// The only retired kit view has one explicitly admitted revision edge. Pin
+// both native sources and their own provenance; a revision is not the old kit.
+const warClubMaster = {
+  id: "war-club-phg", src: "/assets/produced-arsenal/war-club-phg.png", width: 2172, height: 724,
+  sha256: "635aec24fe2ca5727d5db2c1d3fedf1e5acd1af493cda8a6c5a81111d3bf92ac",
+  referenceIds: ["war-club-phg-reference"],
+  sourceUrls: [
+    "https://forum.predator.illfonic.com/t/patch-notes-1-13/11296",
+    "https://forum.predator.illfonic.com/t/hook-is-still-lock-for-me/25552",
+    "https://forum.predator.illfonic.com/uploads/default/original/3X/1/8/1882961560baf1624afc73d89f26baa388068229.jpeg",
+  ],
+  revisionOf: null,
+};
+const warClubCurrent = {
+  id: "war-club-phg-v280", src: "/assets/produced-arsenal/war-club-phg-v280.png", width: 1774, height: 887,
+  sha256: "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+  referenceIds: ["phg-war-club-ophion-primary-v280"],
+  sourceUrls: [
+    "https://ophionstudios.artstation.com/projects/ob43oB",
+    "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771",
+  ],
+  revisionOf: "war-club-phg",
+};
+function sourceIdentity(asset) {
+  if (!asset) return null;
+  const { id, src, width, height, sha256, referenceIds, sourceUrls, revisionOf } = asset;
+  return { id, src, width, height, sha256, referenceIds: Array.from(referenceIds), sourceUrls: Array.from(sourceUrls), revisionOf };
+}
+function assertKitOwner(entry, kit, assets = assetsById) {
+  const master = assets.get(kit.visualId);
+  assert.ok(master, `${kit.id}: exact historical native source remains available`);
+  assert.deepEqual([master.src, master.sha256, master.width, master.height],
+    [kit.masterSrc, kit.masterSha256, kit.width, kit.height], `${kit.id}: exact kit master`);
+  if (entry.visuals.some(visual => visual.id === kit.visualId)) return;
+  assert.equal(entry.id, "war-club-phg", `${kit.id}: no unreviewed revision owner`);
+  assert.equal(kit.id, "war-club-phg");
+  assert.equal(kit.modelId, "war-club-phg");
+  assert.equal(kit.visualId, warClubMaster.id);
+  assert.deepEqual(sourceIdentity(master), warClubMaster);
+  const current = entry.visuals.find(visual => visual.id === warClubCurrent.id);
+  assert.deepEqual(sourceIdentity(current), warClubCurrent);
+  assert.deepEqual(sourceIdentity(assets.get(current.id)), warClubCurrent);
+  assert.equal(entry.defaultAssetId, warClubCurrent.id);
+  assert.deepEqual(Array.from(entry.referenceIds), warClubCurrent.referenceIds);
+  assert.deepEqual(Array.from(entry.sourceUrls), warClubCurrent.sourceUrls);
+  // A single current -> exact root edge is bounded and cannot contain a cycle.
+  assert.equal(current.revisionOf, master.id);
+  assert.equal(master.revisionOf, null);
+}
 const deliveredModels = [...new Map(m.MODULAR_WEAPON_KITS.map(kit => {
   const entry = m.PRODUCED_ARSENAL.find(candidate => candidate.id === kit.modelId);
   assert.ok(entry, `${kit.id}: every modular view must retain its actual catalogue model`);
-  assert.ok(entry.visuals.some(visual => visual.id === kit.visualId), `${kit.id}: the model must own this exact modular view`);
+  assertKitOwner(entry, kit);
   return [entry.id, entry];
 })).values()];
 
@@ -32,6 +82,10 @@ function fixture(weaponId, modelId) {
   const save = m.defaultSave("2026-12-07T12:00:00.000Z"), mission = m.MISSION_BY_ID["jungle-vey"];
   save.loadout.weaponIds = weaponId === "wristblades" ? ["wristblades", "plasma-caster"] : ["wristblades", weaponId];
   save.appearance.producedArsenalSelections = { [weaponId]: modelId };
+  const entry = m.PRODUCED_ARSENAL.find(candidate => candidate.id === modelId);
+  assert.equal(m.selectedProducedArsenal(save.appearance, weaponId)?.id, modelId, "the collision fixture selects the durable model");
+  assert.equal(m.producedArsenalVisualFor(save.appearance, weaponId)?.id, entry.defaultAssetId,
+    `${modelId}: collision uses the current selected visual, not the historical kit master`);
   const state = m.makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance, false, false, 1, save.exploration);
   state.world = { ...state.world, platforms: [], covers: [], hazards: [], climbables: [] };
   Object.assign(state.player, { x: 1000, y: state.world.floorY - state.player.height,
@@ -53,6 +107,28 @@ function strike(f) {
 function coverAt(x, world, protection = 1) {
   return { id: "test-cover", x, y: 0, width: 3, height: world.floorY, protection, destructible: false };
 }
+
+test("the admitted historical War Club kit rejects a changed source, unrelated revision or cycle", () => {
+  const kit = m.MODULAR_WEAPON_KITS.find(candidate => candidate.id === "war-club-phg");
+  const entry = m.PRODUCED_ARSENAL.find(candidate => candidate.id === kit.modelId);
+  assertKitOwner(entry, kit);
+  const master = assetsById.get(kit.visualId);
+  for (const change of [
+    { sha256: "0".repeat(64) }, { width: master.width + 1 },
+    { sourceUrls: ["https://example.invalid/unrelated-source"] },
+    { referenceIds: ["different-edition"] }, { revisionOf: warClubCurrent.id },
+  ]) {
+    const changed = new Map(assetsById);
+    changed.set(master.id, { ...master, ...change });
+    assert.throws(() => assertKitOwner(entry, kit, changed));
+  }
+  const current = entry.visuals.find(visual => visual.id === warClubCurrent.id);
+  for (const revisionOf of ["unrelated-master", current.id, null]) {
+    const changed = { ...entry, visuals: entry.visuals.map(visual =>
+      visual.id === current.id ? { ...visual, revisionOf } : visual) };
+    assert.throws(() => assertKitOwner(changed, kit));
+  }
+});
 
 test("a protective cover stops native whip contact, restraint and pull before any enemy state changes", () => {
   for (const modelId of ["wolf-chain-whip-avpr", "clan-leader-tentacle-neca"]) {
