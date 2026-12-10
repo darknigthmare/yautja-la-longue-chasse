@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T14:05:06.022Z",
+  "sources": {
+    "app/game/huntFacePerformance.ts": "7ce4124b94df4b479a226d7c3dd92c23d3287485cf0302e1ac350fc18430067d",
+    "app/game/systems/yautjaVocalAudio.ts": "a449674f6ece43f4afe5bd18fae187def6442a8552a702e4532470bca6c47782",
+    "app/game/sound.ts": "6b9383109dec0eee651e03f9c85ca405c58d32125e43b16331c945864e999fd1",
+    "app/game/biomaskOpticsV270.ts": "62d06d1d90d7d3ba7711d20ab19d66461b0bb5492f06716410afa81a98ec4044",
+    "app/game/biomaskStealthEffectsV267.ts": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456",
+    "app/game/facialPerformanceV267.ts": "17f1c9907e609215122d8fd35a9ea05b1e9d1ce746734b5e2a907c4e5612bcb5",
+    "app/game/facialMixerV269.ts": "2962babf512c7443704539e275c47fd787baa4c1e4517bbe0f930bd80763f925",
+    "app/game/systems/sceneAudio.ts": "4d3be365bf86de3a81b8425f95a8251b9c5439d36ffc36193b8935d4c3d06c49",
+    "app/game/audioFiles.ts": "2ec8944e6b3ae7654893f2bc46741d2c8cd2836bc369bf3309c5b706feb02d27",
+    "scripts/qa-yautja-live-mask-v283.mjs": "3f4e25ab77b632389b27d3b34f2098d5c2826fbd13ae5702194d647c7fa84bee"
+  },
+  "scope": "Native YautjaVocalAudio and GameSceneAudio, unchanged GameAudio effects bus, real Web Audio after a trusted click; continuous mask, independent world filter and receipt-driven face. Controlled signal, not the Hunt/Isles UI.",
+  "signal": "One diagnostic AudioBuffer containing 300 Hz and 5000 Hz tones exercises the native recorded-take path. It is not game or film audio and is not saved into the asset catalog. A separate growl exercises the existing original synthesis.",
+  "bundleSha256": "04c3899ed8c45f911ad436eb8a6e1d14eb2d94e9649b05a952817d961b882ad4",
+  "checks": [
+    {
+      "name": "native audio requires the real activation click",
+      "pass": true
+    },
+    {
+      "name": "the recorded diagnostic signal is audible and keeps its actual source buffer",
+      "pass": true
+    },
+    {
+      "name": "putting on a mask attenuates the measured high-frequency component",
+      "pass": true
+    },
+    {
+      "name": "removing the same mask restores the measured high frequencies within the same take",
+      "pass": true
+    },
+    {
+      "name": "mask changes keep the same native source, receipt duration and advancing face",
+      "pass": true
+    },
+    {
+      "name": "taking off the mask leaves world obstruction in place",
+      "pass": true
+    },
+    {
+      "name": "opening the path restores the voice independently of the mask",
+      "pass": true
+    },
+    {
+      "name": "stop consumes the recording and silent equipment changes never replay it",
+      "pass": true
+    },
+    {
+      "name": "original growl synthesis also accepts a mask without restarting any source",
+      "pass": true
+    },
+    {
+      "name": "disposal consumes the final receipt and releases every native source",
+      "pass": true
+    },
+    {
+      "name": "all measured source bytes stayed stable and the browser reported no error",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "158.0.8127.0",
+  "cold": {
+    "activated": false,
+    "contextCreated": false
+  },
+  "observed": {
+    "sampleRate": 44100,
+    "source": "recording",
+    "sameBuffer": true,
+    "open": {
+      "low300": 0.01765766181051731,
+      "high5000": 0.01742485538125038,
+      "rms": 0.08752289975488949,
+      "age": 0.15963718820861678,
+      "sourceCount": 1,
+      "sameSources": true,
+      "maskCutoff": 22050,
+      "wallCutoff": 22050,
+      "face": "roar"
+    },
+    "closed": {
+      "low300": 0.015522690489888191,
+      "high5000": 0.0006076464778743684,
+      "rms": 0.05271167960415395,
+      "age": 0.31927437641723355,
+      "sourceCount": 1,
+      "sameSources": true,
+      "maskCutoff": 1050,
+      "wallCutoff": 22050,
+      "face": "roar"
+    },
+    "reopened": {
+      "low300": 0.01765766181051731,
+      "high5000": 0.01742485538125038,
+      "rms": 0.08748923700239969,
+      "age": 0.4818140589569161,
+      "sourceCount": 1,
+      "sameSources": true,
+      "maskCutoff": 22050,
+      "wallCutoff": 22050,
+      "face": "roar"
+    },
+    "both": {
+      "low300": 0.016181226819753647,
+      "high5000": 0.00002775767097773496,
+      "rms": 0.05504564667160248,
+      "age": 0.6414512471655328,
+      "sourceCount": 1,
+      "sameSources": true,
+      "maskCutoff": 1050,
+      "wallCutoff": 1100,
+      "face": "roar"
+    },
+    "wallOnly": {
+      "low300": 0.018406787887215614,
+      "high5000": 0.0007959775975905359,
+      "rms": 0.06274137042763774,
+      "age": 0.8097959183673469,
+      "sourceCount": 1,
+      "sameSources": true,
+      "maskCutoff": 22050,
+      "wallCutoff": 1100,
+      "face": "roar"
+    },
+    "cleared": {
+      "low300": 0.01765766181051731,
+      "high5000": 0.01742485538125038,
+      "rms": 0.08748227861238166,
+      "age": 0.9810430839002268,
+      "sourceCount": 1,
+      "sameSources": true,
+      "maskCutoff": 22050,
+      "wallCutoff": 22050,
+      "face": "roar"
+    },
+    "stopped": {
+      "age": null,
+      "voices": 0,
+      "rms": 0
+    },
+    "afterSilentChange": 0,
+    "synth": {
+      "source": "synth",
+      "age": 0.31927437641723366,
+      "sourceCount": 6,
+      "sameSources": true,
+      "cutoff": 1050,
+      "rms": 0.0088670987209831,
+      "face": "growl"
+    },
+    "disposedAge": null,
+    "disposedVoices": 0
+  },
+  "changedDuringRun": []
+}

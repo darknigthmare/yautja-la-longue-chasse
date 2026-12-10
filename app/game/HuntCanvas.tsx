@@ -6405,7 +6405,8 @@ function drawHunterHandWeapon(
         registration, appearance,
       });
       const crossboltLoaded = externalCrossboltLoadedV282.get(state) ??
-        phgCrossboltLoadedV282(handProfile.modelId, handAmmo, state.player.weaponCooldown);
+        phgCrossboltLoadedV282(handProfile.modelId, handAmmo, state.player.weaponCooldown,
+          state.player.weaponMechanics?.models[handProfile.modelId]);
       if (hand === "front" && !compact && crossboltLoaded && phgCrossboltVisualV282(produced)) {
         const mounted = phgCrossboltLoadedMatrixV282(produced)!;
         const matrix = multiplyAffine(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, bone),
@@ -6759,7 +6760,7 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     // Keep a visual owner across frames: rebuilding the facade each render
     // would reset the facial mixer's gaze and exertion interpolation every time.
     const renderState = views.get(member.id) ?? { ...state };
-    Object.assign(renderState, { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null, carryingCorpseId: null },
+    Object.assign(renderState, { ...state, phase: "tracking", player, projectiles: [], huntRites: { ...state.huntRites, operation: null, carryingCorpseId: null },
       fieldGadgetsV1: undefined,
       trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false });
     views.set(member.id, renderState);
@@ -6805,7 +6806,7 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
     weaponCooldown: 0, weaponChargeSeconds: 0, dreadAngles: Array.from({ length: 8 }, () => 0),
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
   const view = nativePredationRenderStateV3.get(state) ?? { ...state };
-  Object.assign(view, { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
+  Object.assign(view, { ...state, phase: enemy.alive ? "tracking" : "dead", player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
     fieldGadgetsV1: undefined, trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false });
   nativePredationRenderStateV3.set(state, view);
   context.save();
@@ -20014,6 +20015,7 @@ export default function HuntCanvas({
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         const deviceAudioFrame = mimicryAudioFrameV275();
         mimicryAudioV275.update(deviceAudioFrame);
+        vocalAudio?.setMaskClosed(game.player.maskOn && hunterMaskCoversFace(runtimeAppearance));
         for (const event of game.mimicryAudioEventsV275.splice(0)) mimicryAudioV275.play(event,deviceAudioFrame);
         for (const sound of game.soundEvents.splice(0)) {
           if (sound.startsWith("yautja-")) {

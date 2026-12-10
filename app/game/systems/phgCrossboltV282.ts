@@ -1,5 +1,6 @@
 import { multiplyAffine, type AffineMatrix } from "../hunterRig";
 import { producedArsenalRigPlacement, type ProducedArsenalAsset } from "../producedArsenal";
+import type { WeaponMechanismState } from "./weaponModelGameplay";
 
 /** One native visual component of the existing Feral Crossbolt. This registry
  * grants neither an inventory identity nor a damage/collision primitive. */
@@ -24,12 +25,20 @@ export function phgCrossboltVisualV282(visual: ProducedArsenalAsset | null | und
   return visual?.id === PHG_CROSSBOLT_V282.weaponVisualId && visual.sha256 === PHG_CROSSBOLT_V282.weaponSha256;
 }
 
-/** The native cooldown is the existing reload interval. A live bolt elsewhere
- * never prevents a second loaded round once that interval ends. */
+export type PhgCrossboltMechanismV283 = Readonly<Pick<WeaponMechanismState,
+  "weaponId" | "modelId" | "magazineRemaining" | "reloadRemainingSeconds">>;
+
+/** A chambered bolt follows both the shot cooldown and the actual magazine.
+ * Before the first mechanism selection, the normal initial reserve is ready.
+ * Once that mechanism exists, an empty/interrupted magazine cannot borrow a
+ * round visually from the reserve. A live projectile elsewhere is independent. */
 export function phgCrossboltLoadedV282(modelId: string | null | undefined, ammo: number | undefined,
-  cooldown: number | undefined): boolean {
+  cooldown: number | undefined, mechanism?: PhgCrossboltMechanismV283): boolean {
   return modelId === PHG_CROSSBOLT_V282.modelId && Number.isFinite(ammo) && (ammo! > 0 || ammo === -1) &&
-    Number.isFinite(cooldown) && cooldown! <= 0;
+    Number.isFinite(cooldown) && cooldown! <= 0 && (mechanism === undefined ||
+      mechanism.weaponId === "spear-gun" && mechanism.modelId === modelId &&
+      Number.isSafeInteger(mechanism.magazineRemaining) && mechanism.magazineRemaining > 0 &&
+      mechanism.reloadRemainingSeconds === 0);
 }
 
 /** Inspected 2D placement above the rail. The original gun grip and launch point

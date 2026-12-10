@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-10T14:14:27.069944+00:00",
+  "checks": [
+    {
+      "file": "app/game/HuntCanvas.tsx",
+      "exitCode": -6,
+      "stdout": "",
+      "stderr": "\n<--- Last few GCs --->\n\n[6:0x10d4b000]    13263 ms: Scavenge 745.7 (776.7) -> 737.8 (776.7) MB, pooled: 3 MB, 1.88 / 0.00 ms  (average mu = 0.197, current mu = 0.102) allocation failure; \n[6:0x10d4b000]    13551 ms: Mark-Compact 747.5 (778.5) -> 735.9 (790.0) MB, pooled: 0 MB, 280.94 / 0.00 ms  (average mu = 0.165, current mu = 0.129) allocation failure; scavenge might not succeed\n\nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----\n\n 1: 0x91df90  [node]\n 2: 0x75bb9f node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]\n 3: 0xc77280  [node]\n 4: 0xc7737f  [node]\n 5: 0xf272b5  [node]\n 6: 0xf272e2  [node]\n 7: 0xf27664  [node]\n 8: 0xf393ca  [node]\n 9: 0xf3d880  [node]\n10: 0x1a420c1  [node]\n",
+      "sha256": "f187251ad32c657174897abdc5a59d57e6b799fc3f87937e51d806efa7bdb41f"
+    },
+    {
+      "file": "app/game/IslesModeV1.tsx",
+      "exitCode": -9,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "b5f8396f87b198fdda1bbad1707bfcd334162d63600e7852e812edf1435a858b"
+    },
+    {
+      "file": "app/game/isles/islesSceneV1.ts",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "754bbd235e63c42b32201901c55fed7061418e8c92da2c319ae16230d4a982cd"
+    },
+    {
+      "file": "tests/browser/isles-phg-v283.fixture.tsx",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "d6a73b84b5db2880a1bf04a0d76a8cbf523f985a11c5df0015d2b4e5b3ab114d"
+    },
+    {
+      "file": "scripts/qa-isles-phg-v283.mjs",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "sha256": "af7d6094a9bfa2a4920e1c921c4eeab08e7a046a336d4c89b6b078a18034986f"
+    }
+  ],
+  "scope": "Changed scene sources and new full-scene recipe, serial lint"
+}

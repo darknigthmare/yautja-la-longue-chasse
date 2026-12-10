@@ -1,0 +1,103 @@
+✔ native free air and a segment above the native five-metre wall remain clear (0.80687ms)
+✖ a real 0.3 m segment entering the native wall must be blocked (0.808672ms)
+ℹ {"map":"isles-test-island-v1","from":{"x":39.9,"y":1.35,"z":69},"to":{"x":40.2,"y":1.35,"z":69},"length":0.30000000000000426,"endpointTile":[20,34],"endpointHeight":5,"actualClear":true}
+✖ a real 0.2 m vertical segment crossing the native grass floor must be blocked (0.224627ms)
+ℹ {"from":{"x":39,"y":0.1,"z":69},"to":{"x":39,"y":-0.1,"z":69},"floor":0,"actualClear":true}
+✖ two clear endpoints do not excuse the native wall crossed by a short diagonal (0.277486ms)
+ℹ {"from":{"x":39.99,"y":2,"z":68.02},"to":{"x":40.02,"y":2,"z":67.99},"middle":{"x":40.005,"y":2,"z":68.005},"horizontalLength":0.042426406871194464,"actualClear":true}
+✖ the actual City wrist-launcher shot must stop at that wall at the scene's 1/60 s step (3.592785ms)
+ℹ {"from":{"x":39.9,"y":1.35,"z":69},"projectile":{"x":40.324999999999996,"y":1.3493402777777779,"z":69,"id":1,"weapon":"wrist-cannon","vx":25.5,"vy":-0.03958333333333333,"vz":1.5614246689128753e-15,"travelled":0.42500051203899514,"remaining":2.7676470588235293,"attack":{"weaponId":"wrist-cannon","family":"energy","chargeRatio":0,"damage":26,"cooldownSeconds":0.765,"rangePx":800,"projectileSpeedPx":1020,"staminaCost":0,"energyCost":0,"ammoCost":1,"meleeReachPx":0,"projectileRadius":6,"splashRadius":0,"maxTargetHits":1,"recovery":"none","noiseLoudness":0.8,"noiseRadius":700},"hit":[],"returning":false,"dropped":false,"weaponModelId":"city-wrist-launcher-phg"},"reserveAfter":7,"liveProjectiles":1}
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.358241
+
+✖ failing tests:
+
+test at production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:30:1
+✖ a real 0.3 m segment entering the native wall must be blocked (0.808672ms)
+  AssertionError [ERR_ASSERTION]: the projectile endpoint is inside the native wall column
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:37:1
+✖ a real 0.2 m vertical segment crossing the native grass floor must be blocked (0.224627ms)
+  AssertionError [ERR_ASSERTION]: vertical ballistics cannot pass through their native floor
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:40:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:43:1
+✖ two clear endpoints do not excuse the native wall crossed by a short diagonal (0.277486ms)
+  AssertionError [ERR_ASSERTION]: the positive-length diagonal wall crossing must be considered
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:51:1
+✖ the actual City wrist-launcher shot must stop at that wall at the scene's 1/60 s step (3.592785ms)
+  AssertionError [ERR_ASSERTION]: the new ballistic City projectile is currently kept inside the wall
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/production/phg-mimicry-arsenal-20261210/v283/crossbolt/short-segment-before/repro-native-short-segment.test.mjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

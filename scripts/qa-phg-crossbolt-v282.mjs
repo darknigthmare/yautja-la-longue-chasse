@@ -28,7 +28,8 @@ const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/p
         assert.equal(contents.split(marker).length, 2, "unique native compositor observation hook");
         contents = contents.replace(marker,
           "  window.__crossboltNativeV282 = {game, bank, context};\n" + marker);
-        contents += `\nexport const qaCrossboltNativeV282 = {playerWeapon, updatePlayer, drawHunterProjectile,
+        contents += `\nexport const qaCrossboltNativeV282 = {playerWeapon, updatePlayer, updatePlayerWeaponMechanics,
+          selectWeaponSlot, interruptPlayerWeapons, drawHunterProjectile,
           createVisionCanvasContext, quietInput() { return {keyboardHeld:new Set(), touchHeld:new HuntHeldControls(),
           gamepadHeld:new Set(), pressed:new Set(), previousGamepadButtons:[], activeGamepadIndex:null,
           gamepadNeedsNeutral:true, gamepadDialogActions:[], pointerScreen:null}; }};\n`;
@@ -77,7 +78,7 @@ try {
   const report = await page.evaluate(() => window.runCrossboltV282());
   Object.assign(final, report);
   const checks = [
-    { name: "all twenty-five carried cases and four native projectile visions rendered", pass: report.cases.length === 25 && report.flights.length === 4 },
+    { name: "all thirty-four carried cases and four native projectile visions rendered", pass: report.cases.length === 34 && report.flights.length === 4 },
     { name: "all native body and equipment assets loaded", pass: !missing.size && !report.missingAssets.length },
     { name: "the new source bytes are the pinned native PNG", pass: served.get(report.component.src)?.sha256 === report.component.sha256 && served.get(report.component.src)?.bytes === report.component.bytes },
     { name: "loaded, empty, compact and remote cases paint exactly the required component count", pass: report.cases.every(row => row.componentDraws === Number(row.expectedLoaded)) },
@@ -86,6 +87,19 @@ try {
     { name: "one real native shot pays one round and emits one projectile", pass: report.lifecycle.paidAmmo === report.lifecycle.startAmmo - 1 && report.cases.find(row => row.label === "cycle-fired").projectiles === 1 },
     { name: "native cooldown restores the loaded bolt while the previous shot remains alive", pass: report.lifecycle.reloadSteps > 0 && report.lifecycle.liveAfterReload === 1 && report.cases.find(row => row.label === "cycle-reloaded").componentDraws === 1 },
     { name: "the last round stays empty after its native cooldown", pass: report.cases.find(row => row.label === "cycle-dry").ammo === 0 && report.cases.find(row => row.label === "cycle-dry").componentDraws === 0 },
+    { name: "an empty real magazine stays empty before rearm, during rearm and after both interruptions", pass: ["empty", "rearming", "half", "pause", "switch", "restarted"]
+      .every(stage => { const row = report.cases.find(item => item.label === `cycle-magazine-${stage}`);
+        return row?.componentDraws === 0 && row.mechanism?.magazineRemaining === 0 && row.ammo > 0; }) },
+    { name: "the paid three-shot cycle restores one bolt only after the actual magazine rearm completes", pass:
+      report.lifecycle.magazinePaidAmmo === report.lifecycle.startAmmo - 3 &&
+      report.cases.find(row => row.label === "cycle-magazine-ready")?.componentDraws === 1 &&
+      report.cases.find(row => row.label === "cycle-magazine-ready")?.mechanism?.reloadRemainingSeconds === 0 &&
+      report.cases.find(row => row.label === "cycle-magazine-ready")?.projectiles === 3 },
+    { name: "this model's zero deployment delay keeps a loaded weapon ready immediately after switching", pass:
+      report.cases.find(row => row.label === "cycle-switched-loaded")?.componentDraws === 1 &&
+      report.cases.find(row => row.label === "cycle-switched-loaded")?.mechanism?.deployment < 1 &&
+      report.cases.find(row => row.label === "cycle-switch-settled")?.componentDraws === 1 &&
+      report.cases.find(row => row.label === "cycle-switch-settled")?.ammo === report.lifecycle.magazinePaidAmmo },
     { name: "carried drawing never changes ammunition or projectile simulation", pass: report.cases.every(row => row.combatUnchangedByRendering) },
     { name: "actual spectral wrappers visibly process loaded versus empty pixels", pass: report.differences.length === 3 && report.differences.every(row => row.changedPixels > 0) },
     { name: "all four projectile visions paint the same PNG exactly once with its tip at the paid native point", pass: report.flights.every(row => row.componentDraws === 1 && row.visible > 0 && row.border === 0 && row.tipError !== null && row.tipError < .0001 && row.projectileUnchanged) },

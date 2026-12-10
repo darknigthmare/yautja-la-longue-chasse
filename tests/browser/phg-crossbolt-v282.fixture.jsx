@@ -47,7 +47,7 @@ window.runCrossboltV282 = async () => {
   Object.assign(game.player, { grounded: true, x: 64, y: 70, previousY: 70, energy: game.player.maxEnergy });
   const startAmmo = game.player.weaponAmmo[slot];
   const board = document.querySelector("canvas"), out = board.getContext("2d");
-  board.width = 2048; board.height = 8 * 552; out.fillStyle = "#182127"; out.fillRect(0, 0, board.width, board.height);
+  board.width = 2048; board.height = 10 * 552; out.fillStyle = "#182127"; out.fillRect(0, 0, board.width, board.height);
   const original = CanvasRenderingContext2D.prototype.drawImage, provenance = new WeakMap();
   const rows = [], flights = [], differences = []; let observed = null;
   // Observe original PNGs through the production spectral raster cache as well
@@ -64,7 +64,8 @@ window.runCrossboltV282 = async () => {
     }
     return original.call(this, image, ...args);
   };
-  const combat = () => JSON.stringify({ ammo: game.player.weaponAmmo, projectiles: game.projectiles });
+  const combat = () => JSON.stringify({ ammo: game.player.weaponAmmo, projectiles: game.projectiles,
+    mechanisms: game.player.weaponMechanics });
   function tile(canvas, label, index) {
     const x = index % 4 * 512, y = Math.floor(index / 4) * 552;
     out.drawImage(canvas, x + (512 - canvas.width) / 2, y + 36);
@@ -81,11 +82,15 @@ window.runCrossboltV282 = async () => {
     const row = { label, frame: { ...base, ...frame }, expectedLoaded, componentDraws: componentDraws.length,
       draws, tip, muzzle, tipMuzzleError: distance(tip, muzzle), ...pixelStats(renderer.canvas),
       ammo: game.player.weaponAmmo[slot], cooldown: game.player.weaponCooldown, projectiles: game.projectiles.length,
+      mechanism: plain(game.player.weaponMechanics?.models[bolt.modelId] ?? null),
       combatUnchangedByRendering: before === combat() };
     tile(renderer.canvas, label, rows.length); rows.push(row);
     return { row, pixels: pixels(renderer.canvas) };
   }
   function fire() { native.playerWeapon(game, mission, equipped.loadout, equipped.inventory, equipped.appearance); }
+  function mechanismStep(seconds) {
+    native.updatePlayerWeaponMechanics(game, equipped.loadout, equipped.appearance, seconds);
+  }
   function reload() {
     const input = native.quietInput(); let steps = 0;
     while (game.player.weaponCooldown > 0 && steps++ < 180) {
@@ -109,6 +114,25 @@ window.runCrossboltV282 = async () => {
     render("cycle-fired", {}, false);
     const reloadSteps = reload(); render("cycle-reloaded", {}, true);
     const liveAfterReload = game.projectiles.filter(shot => shot.life > 0).length;
+    fire(); reload(); fire(); reload();
+    const magazinePaidAmmo = game.player.weaponAmmo[slot];
+    render("cycle-magazine-empty", {}, false);
+    fire(); render("cycle-magazine-rearming", {}, false);
+    mechanismStep(.625); render("cycle-magazine-half", {}, false);
+    native.interruptPlayerWeapons(game); render("cycle-magazine-pause", {}, false);
+    fire(); mechanismStep(.625);
+    native.selectWeaponSlot(game, equipped.loadout, slot === 1 ? 0 : 1, equipped.appearance);
+    mechanismStep(.05);
+    native.selectWeaponSlot(game, equipped.loadout, slot, equipped.appearance);
+    render("cycle-magazine-switch", {}, false);
+    mechanismStep(1); fire(); mechanismStep(.625);
+    render("cycle-magazine-restarted", {}, false);
+    mechanismStep(.625); render("cycle-magazine-ready", {}, true);
+    native.selectWeaponSlot(game, equipped.loadout, slot === 1 ? 0 : 1, equipped.appearance);
+    mechanismStep(.05);
+    native.selectWeaponSlot(game, equipped.loadout, slot, equipped.appearance);
+    render("cycle-switched-loaded", {}, true);
+    mechanismStep(1); render("cycle-switch-settled", {}, true);
     // Controlled last-round boundary; production firing still pays this round.
     game.player.weaponAmmo[slot] = 1; fire(); reload(); render("cycle-dry", {}, false);
     game.player.weaponAmmo[slot] = startAmmo;
@@ -137,9 +161,9 @@ window.runCrossboltV282 = async () => {
         projectileUnchanged: before === JSON.stringify(paidShot), projectile: plain(paidShot) });
       tile(canvas, `paid projectile · ${visionMode}`, rows.length + flights.length - 1);
     }
-    return { cases: rows, flights, differences, lifecycle: { startAmmo, paidAmmo, reloadSteps, liveAfterReload, paidShot },
+    return { cases: rows, flights, differences, lifecycle: { startAmmo, paidAmmo, reloadSteps, liveAfterReload, magazinePaidAmmo, paidShot },
       missingAssets: [...renderer.missingAssets], component: plain(bolt), weapon: { id: weapon.id, sha256: weapon.sha256 },
-      scope: "Actual createModularHunterCanvasRenderer and native PNGs; native playerWeapon/updatePlayer for payment, cooldown and last-round boundary; actual projectile wrapper in all four visions. Observation-only exports and a controlled empty encounter. No DOM game navigation, damage rebalance, Isles 3D projectile replacement or canon certification." };
+      scope: "Actual createModularHunterCanvasRenderer and native PNGs; native playerWeapon/updatePlayer for payment, cooldown and last-round boundary; actual magazine rearm, interruption and deployment via the production mechanism and slot handlers; actual projectile wrapper in all four visions. Observation-only exports and a controlled empty encounter. No DOM game navigation, damage rebalance, Isles 3D projectile replacement or canon certification." };
   } finally {
     observed = null; CanvasRenderingContext2D.prototype.drawImage = original; renderer.dispose();
     delete window.__crossboltNativeV282;

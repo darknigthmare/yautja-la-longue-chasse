@@ -164,7 +164,7 @@ export interface IslesSceneV1 {
   project(x: number, y: number, z: number): {x: number; y: number; visible: boolean};
   modelDimensions(modelId:string):{width:number;height:number;length:number}|null;
   stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number; lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number; hunterReady: boolean; hunterMissing: number; nativeSupportReady:number; nativeSupportMissing:number; houndReady:boolean; nativeRemoteReady:number; nativeRemoteMissing:number; nativePool:ReturnType<ReturnType<typeof createIslesNativePoolV269>["stats"]>; resources:ReturnType<ReturnType<typeof createIslesRenderResourcesV270>["stats"]>};
-  hunterVisuals(): {id:string;key:string|null;native:boolean;pose:string|null;maskWorn:boolean|null;maskFlashAt:number|null;cloaked:number;optics:number;opticsTexture:boolean;missing:number;aiming:boolean;facing:number;leapRig:boolean;vocalCue:string|null;vocalAge:number|null}[];
+  hunterVisuals(): {id:string;key:string|null;native:boolean;pose:string|null;maskWorn:boolean|null;maskFlashAt:number|null;crossboltLoaded:boolean|null;cloaked:number;optics:number;opticsTexture:boolean;missing:number;aiming:boolean;facing:number;leapRig:boolean;vocalCue:string|null;vocalAge:number|null}[];
   nativeHunterCapture(id:string):string|null;
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
@@ -1228,7 +1228,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         nativeRemoteReady:[...pool.entries()].filter(([id,s])=>id.startsWith("remote:")&&!!s.painter).length,
         nativeRemoteMissing:[...pool.entries()].reduce((sum,[id,slot])=>sum+(id.startsWith("remote:")?(slot.painter?.missingAssets.length??0):0),0),nativePool:nativePool.stats(),resources:renderResources.stats()};
     },
-    hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,optics:(id==="me"?modularPainter:slot.painter)?.maskOpticsIntensity??0,opticsTexture:!!slot.opticsTexture,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0),vocalCue:slot.frame?.vocalReceipt?.cue??null,vocalAge:slot.frame?.vocalReceipt?.time()??null}));},
+    hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,crossboltLoaded:slot.frame?.crossboltLoaded??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,optics:(id==="me"?modularPainter:slot.painter)?.maskOpticsIntensity??0,opticsTexture:!!slot.opticsTexture,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0),vocalCue:slot.frame?.vocalReceipt?.cue??null,vocalAge:slot.frame?.vocalReceipt?.time()??null}));},
     nativeHunterCapture(id){const painter=id==="me"?modularPainter:pool.get(id)?.painter;return painter?.canvas.toDataURL("image/png")??null;},
     dispose() {
       if(disposed)return;

@@ -37,6 +37,9 @@ const tests = [
   "tests/isles-audio-continuity-v280.test.mjs",
   "tests/isles-face-continuity-v280.test.mjs",
   "tests/yautja-face-timeline-v282.test.mjs",
+  "tests/hunt-face-actor-lifecycle-v283.test.mjs",
+  "tests/isles-phg-models-v283.test.mjs",
+  "tests/isles-projectile-collision-v283.test.mjs",
   "tests/isles-vocal-occlusion-v281.test.mjs",
   "tests/isles-remote-audio-v270.test.mjs",
   "tests/phg-arsenal-v275.test.mjs",
@@ -46,6 +49,7 @@ const tests = [
   "tests/scene-audio.test.mjs",
   "tests/yautja-spatial-vocal-v270.test.mjs",
   "tests/yautja-vocal-restoration.test.mjs",
+  "tests/yautja-live-mask-v283.test.mjs",
   "tests/game-client-ship-flow.test.mjs",
 ];
 const result = spawnSync(process.execPath, ["--test", "--test-reporter=spec", "--test-concurrency=1", ...tests], {

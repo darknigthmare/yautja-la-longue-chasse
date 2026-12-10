@@ -1,0 +1,137 @@
+✔ equipped wristblades reaches a real target with its shared weapon identity (6.679111ms)
+✔ equipped combistick reaches a real target with its shared weapon identity (1.707665ms)
+✔ equipped plasma-caster reaches a real target with its shared weapon identity (1.716488ms)
+✔ equipped yautja-bow reaches a real target with its shared weapon identity (1.354765ms)
+✔ equipped smart-disc reaches a real target with its shared weapon identity (1.795397ms)
+✔ equipped polearm reaches a real target with its shared weapon identity (1.314134ms)
+✔ equipped sword reaches a real target with its shared weapon identity (1.072601ms)
+✔ equipped heavy-melee reaches a real target with its shared weapon identity (1.273983ms)
+✔ equipped rifle reaches a real target with its shared weapon identity (1.104168ms)
+✔ equipped energy-rifle reaches a real target with its shared weapon identity (1.314785ms)
+✔ equipped spear-gun reaches a real target with its shared weapon identity (1.134244ms)
+✔ equipped shuriken reaches a real target with its shared weapon identity (0.841204ms)
+✔ equipped hook reaches a real target with its shared weapon identity (0.865671ms)
+✔ equipped grappling-hook reaches a real target with its shared weapon identity (1.099361ms)
+✔ equipped whip reaches a real target with its shared weapon identity (0.896006ms)
+✔ equipped wrist-cannon reaches a real target with its shared weapon identity (0.91191ms)
+✖ equipped wrist-gauntlet reaches a real target with its shared weapon identity (6.269045ms)
+✖ equipped wrist-shield reaches a real target with its shared weapon identity (4.56758ms)
+✖ equipped articulated-arm reaches a real target with its shared weapon identity (0.862896ms)
+✖ equipped recon-drone reaches a real target with its shared weapon identity (0.817888ms)
+✔ pause freezes charges, projectiles, defenses, heat, resources and medicomp time (0.708404ms)
+✔ melee hit boxes reject a target behind the hunter, cover, and duplicate damage within one swing (1.612051ms)
+✔ projectiles stop at actual cover and cannot hit a target behind it (0.48635ms)
+✔ smart disc uses bounded steering and returns ammunition to the hunter once recalled (0.921264ms)
+✔ recoverable combistick is picked up once and enables its melee again (8.360647ms)
+✔ medicomp channels, consumes one charge on completion and cancels on walking or damage (0.784037ms)
+✔ parry is consumed by one real hit; dodge has a finite invulnerability window (0.86557ms)
+✔ plasma overheat gates further energy shots and cools during simulation only (2.135297ms)
+✔ netgun and snare cause real restraint; sensor and decoy persist at deployed world positions (0.483736ms)
+✔ charged leap preview agrees with real movement and plants the landing without residual glide (3.559596ms)
+✔ leap requires a clear dry landing inside the map and cannot charge during healing (1.377539ms)
+✔ spectral signatures preserve cold vegetation, warm living bodies and warm wounded humans (1.198019ms)
+✔ shared save appearance and loadout are copied without changing campaign storage or ownership (2.892515ms)
+✔ real inventory upgrades carry through to armor, weapon damage, ammunition and gadget cooldowns (0.895255ms)
+✔ an absent or foreign ship sidecar never grants a companion habitat (0.304457ms)
+✔ controller uses saved button swaps; disconnected controllers and tiny drift cannot move or fire (0.50597ms)
+✔ explicit keyboard remapping replaces the Isles action and clears the old shortcut (0.329235ms)
+✔ real reverse hunt reducer still records surrender faults and rejects ranged duel hits (1.814294ms)
+✔ aiming at an elevated observed target changes the real projectile trajectory (1.063507ms)
+✔ a parried real attacker enables one wristblade riposte and expired opportunities do not persist (1.329968ms)
+✔ advanced techniques retain native projection impulses, execution damage and an aerial rebound (3.324013ms)
+✔ the same emport modifiers change both the leap preview and real landing (1.628957ms)
+✔ subject bridge preserves living downed humans and stops exposing a truly removed corpse (0.819611ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 39
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3539.294505
+
+✖ failing tests:
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped wrist-gauntlet reaches a real target with its shared weapon identity (6.269045ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped wrist-shield reaches a real target with its shared weapon identity (4.56758ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped articulated-arm reaches a real target with its shared weapon identity (0.862896ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped recon-drone reaches a real target with its shared weapon identity (0.817888ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

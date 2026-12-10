@@ -8,19 +8,22 @@ import { GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import { defaultSave } from "./save";
 import { GameAudio } from "./sound";
 import { selectedProducedArsenal } from "./producedArsenal";
-import { PHG_CROSSBOLT_V282, phgCrossboltLoadedV282 } from "./systems/phgCrossboltV282";
+import { PHG_CROSSBOLT_V282 } from "./systems/phgCrossboltV282";
 import { hunterBodyPartPath } from "./hunterVisuals";
 import {stepHoldTogglesV112,normalizeHuntAccessibilityV112} from "./systems/huntAccessibilityV112";
 import {anatomyBodyMassV112} from "./systems/anatomyHarvestV112";
 import { effectiveArmorStats } from "./systems/arsenal";
 import { hunterMeleeWeaponFor } from "./systems/huntSystems";
+import { resolveWeaponModelGameplay } from "./systems/weaponModelGameplay";
 import type { YautjaVocalCue, YautjaVocalReceipt } from "./systems/yautjaVocalAudio";
 import { VISION_MODES, cycleVisionMode, type VisionMode } from "./visionMaterials";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267";
 import { islesHunterLoadoutV268, type IslesHunterLoadoutV268 } from "./isles/islesHunterLoadoutV268";
-import { createIslesEquipmentV268, stepIslesEquipmentV268, suspendIslesEquipmentV268, mitigateIslesHitV268, type IslesArsenalTargetV268 } from "./isles/islesEquipmentV268";
+import { createIslesEquipmentV268, stepIslesEquipmentV268, suspendIslesEquipmentV268, mitigateIslesHitV268,
+  islesWeaponLoadedV283, islesWeaponModelIdV283, islesMeleeWeaponForV283, islesWeaponHeatV283, type IslesArsenalTargetV268 } from "./isles/islesEquipmentV268";
+import {islesProjectileSegmentClearV283} from "./isles/islesProjectileCollisionV283";
 import { islesGamepadCodesV268, islesKeyboardCodesV268 } from "./isles/islesInputV268";
 import {collectIslesSubjectsV268} from "./isles/islesSessionSubjectsV268";
 import {createIslesFieldcraftV268,stepIslesFieldcraftV268,commandIslesFieldcraftV268,islesFieldcraftViewV268,exportIslesFieldcraftV268,recordIslesFieldcraftDamageV268,
@@ -181,6 +184,7 @@ interface HudV1 {
   maskWorn: boolean;
   stamina: number; maxStamina: number;
   weapon: string; weaponId: string; ammo: number | null; medicomps: number; healing: number;
+  magazine: number | null; magazineCapacity: number; reloading: number;
   gear: {label:string;charges:number}[];
   leap: string; leapCharge:number; leapValid:boolean; notice:string;
   scan: number; paused:boolean; heat:number; overheated:boolean;
@@ -356,12 +360,16 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const vocals=audio.createYautjaVocalChannel();
     const remoteAudio=createIslesRemoteAudioV270({createChannel:()=>audio.createYautjaVocalChannel(),nowMs:()=>performance.now(),
       occlusion:(listener,source)=>sampleIslesVocalOcclusionV281(map,listener,source)});
-    const equipment=createIslesEquipmentV268(hunter.loadout,{upgrades:hunter.upgrades,difficultyId:hunter.settings.difficultyId});
+    const modelIds=Object.fromEntries([...new Set([...hunter.loadout.weaponIds,"wristblades" as const])]
+      .flatMap(weaponId=>{const model=selectedProducedArsenal(hunter.appearance,weaponId);return model?[[weaponId,model.id]]:[];}));
+    const equipment=createIslesEquipmentV268(hunter.loadout,{upgrades:hunter.upgrades,difficultyId:hunter.settings.difficultyId,modelIds});
     const effects=normalizeYautjaEffectsPreferences(hunter.appearance.effectsV267);
     const cloakProfile=effects.cloakProfile==="auto"?yautjaCloakStyleForMaskV267(hunter.appearance.biomaskId):effects.cloakProfile;
     let maskWorn=!!hunter.appearance.biomaskId,vision:VisionMode="normal",maskFlashAt=-100;
     const maskOptics=createYautjaMaskOpticsV270();
-    const bindMask=()=>{maskOptics.bind({maskId:hunter.appearance.biomaskId,worn:maskWorn,now:seconds});maskFlashAt=maskOptics.firedAt??-100;};
+    const closedVocalMask=()=>maskWorn&&hunterBodyPartPath(hunter.appearance.bodyMorphId,"head",hunter.appearance.headStyleId,hunter.appearance.biomaskId)!==hunterBodyPartPath(hunter.appearance.bodyMorphId,"head",hunter.appearance.headStyleId);
+    vocals.setMaskClosed(closedVocalMask());
+    const bindMask=()=>{maskOptics.bind({maskId:hunter.appearance.biomaskId,worn:maskWorn,now:seconds});maskFlashAt=maskOptics.firedAt??-100;vocals.setMaskClosed(closedVocalMask());};
     const flashMask=(cause:YautjaMaskFlashCauseV270)=>{bindMask();const accepted=maskOptics.flash({now:seconds,cause,automatic:effects.automaticEyeFlash});maskFlashAt=maskOptics.firedAt??-100;return accepted;};
     let faceCue:{cue:YautjaVocalCue;at:number;receipt:YautjaVocalReceipt|null}|null=null;
     let cloakChangedAt=-100,cloakFromAmount=0,cloakRupture:YautjaCloakRupture="manual";
@@ -375,7 +383,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const corpseTimes=new Map<string,number>();
     const reactions=createIslesHunterReactionsV268(),reactionHeights=new Map<string,number>();
     const speak=(cue:YautjaVocalCue)=>{
-      const maskClosed=maskWorn&&hunterBodyPartPath(hunter.appearance.bodyMorphId,"head",hunter.appearance.headStyleId,hunter.appearance.biomaskId)!==hunterBodyPartPath(hunter.appearance.bodyMorphId,"head",hunter.appearance.headStyleId);
+      const maskClosed=closedVocalMask();
       const receipt=vocals.cue(cue,{maskClosed});
       if(!receipt)return;
       faceCue={cue,at:seconds,receipt};
@@ -506,7 +514,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(maskFlashAt!==lastNetworkFlash){lastNetworkFlash=maskFlashAt;if(maskFlashAt>=0)flashSequence++;}
       if(faceCue?.receipt&&faceCue.receipt!==lastNetworkReceipt&&faceCue.receipt.time()!==null){lastNetworkReceipt=faceCue.receipt;faceSequence++;lastNetworkCue={seq:faceSequence,cue:faceCue.cue};}
       return {pose:frame.pose,phase:frame.phase??seconds*(frame.pose==="run"?1.8:.25),speed:(frame.speed??0)/40,verticalVelocity:(frame.verticalVelocity??0)/40,
-        maskWorn,weaponSlot:equipment.selected,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),plasmaHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),aiming:frame.aiming??false,aimAngle:frame.aimAngle??0,bladeExtension:frame.bladeExtension??0,
+        maskWorn,weaponSlot:equipment.selected,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:frame.weaponHeat??0,plasmaHeat:frame.plasmaHeat??0,aiming:frame.aiming??false,aimAngle:frame.aimAngle??0,bladeExtension:frame.bladeExtension??0,
         ...(typeof frame.crossboltLoaded==="boolean"?{crossboltLoaded:frame.crossboltLoaded}:{}),
         mud:fieldcraft.mud.coating,cloakProfile,cloakAmount:sampleYautjaCloakV267({profile:cloakProfile,cloaked:actor.cloaked,now:seconds,changedAt:cloakChangedAt,fromAmount:cloakFromAmount,rupture:cloakRupture}).cloakAmount,
         ...(leap.phase!=="idle"?{leap:{phase:leap.phase,charge:leap.charge,elapsedSeconds:leap.elapsedSeconds}}:{}),
@@ -688,11 +696,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       saveNote = ok ? "" : "Progression non enregistrée (stockage local indisponible).";
       free.dirty = false; lastSave = performance.now();
     };
-    const rackSlot=(weapon:IslesReadyWeapon)=>hunter.loadout.weaponIds.findIndex(id=>weapon==="plasma"?id==="plasma-caster":hunterMeleeWeaponFor(id,equipment.ammo[id]??Infinity)===id);
+    const rackSlot=(weapon:IslesReadyWeapon)=>hunter.loadout.weaponIds.findIndex(id=>weapon==="plasma"?id==="plasma-caster":islesMeleeWeaponForV283(equipment,id)===id);
     if(free){const slot=rackSlot(free.profile.readyWeapon);if(slot>=0)equipment.selected=slot as 0|1;}
     prepareAtRack.current = weapon => {
       const slot=rackSlot(weapon);
       if (free && slot>=0 && prepareVerdantWeapon(free, map, weapon)) {
+        suspendIslesEquipmentV268(equipment);
         equipment.selected=slot as 0|1;equipment.chargeSeconds=0;equipment.chargeWeapon=null;
         equipment.message=WEAPON_BY_ID[hunter.loadout.weaponIds[equipment.selected]].name+" préparé.";
         audio.playSfx("weapon-switch");persist();
@@ -964,8 +973,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       equipment.energy=actor.cloakEnergy;
       const gear=first&&once("Digit9")?0:first&&once("Digit0")?1:undefined;
       const arsenal=stepIslesEquipmentV268(equipment,{dt,actor,loadout:hunter.loadout,targets:weaponTargets(),
-        clear:(a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover),health:beforeHealth,maxHealth:armor.maxHealth,
+        clear:(a,b)=>islesProjectileSegmentClearV283(map,a,b),groundHeight,health:beforeHealth,maxHealth:armor.maxHealth,
         melee:first&&(once("KeyE")||once("KeyJ")),firePressed:first&&once("KeyF"),fireHeld:held("KeyF"),aimPoint:aimTarget?{...aimTarget,y:aimTarget.y+1}:undefined,
+        guidanceEnabled:aiming&&maskWorn&&!(match&&match.yautja.jammedFor>0),
         switchWeapon:first&&once("KeyU"),gear,heal:first&&once("KeyH"),parry:first&&once("KeyP"),dodge:first&&once("AltLeft"),locked:actionLocked||fieldBusy,
         moving:Math.hypot(input.moveX,input.moveZ)>.05,rangedLocked:dueling,plasma:freeRules.player});
       const previousSupport=support.companions.map(member=>({id:member.id,x:member.x,z:member.z}));
@@ -993,7 +1003,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
       if(arsenal.healed>0)setHealth(Math.min(armor.maxHealth,health()+arsenal.healed));
       for(const event of arsenal.events)audio.playSfx(event);
-      input.dodgeSpeed=arsenal.dodgeSpeed;
+      input.dodgeSpeed=arsenal.dodgeSpeed||arsenal.lungeSpeed;
       if(arsenal.bounce>0)actor={...actor,vy:Math.max(actor.vy,arsenal.bounce),grounded:false};
       arsenal.noise*=fieldLoad.noiseMultiplier;
       actor={...actor,cloakEnergy:equipment.energy};
@@ -1479,11 +1489,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const activeFace=faceCue&&faceCue.cue!=="breath"&&faceTime!==null?{cue:faceCue.cue,at:faceCue.at}:undefined;
       const aimAngle=aimTarget?Math.atan2(-(aimTarget.y+1-actor.y-1.35),Math.hypot(aimTarget.x-actor.x,aimTarget.z-actor.z)):0;
       const aim=aiming||equipment.chargeSeconds>0;
-      const crossboltModel = hunter.loadout.weaponIds.includes("spear-gun")
-        ? selectedProducedArsenal(hunter.appearance, "spear-gun")?.id : null;
-      return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),plasmaHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):speed>12?"run":"idle",
-        ...(crossboltModel===PHG_CROSSBOLT_V282.modelId?{crossboltLoaded:phgCrossboltLoadedV282(crossboltModel,
-          equipment.ammo["spear-gun"],equipment.cooldowns["spear-gun"]??0)}:{}),
+      const crossboltModel = islesWeaponModelIdV283(equipment,"spear-gun");
+      const activeWeapon=hunter.loadout.weaponIds[equipment.selected];
+      const weaponHeat=islesWeaponHeatV283(equipment,activeWeapon).heat/(islesWeaponModelIdV283(equipment,activeWeapon)?100:freeRules.player.plasmaOverheat);
+      const plasmaHeat=islesWeaponHeatV283(equipment,"plasma-caster").heat/(islesWeaponModelIdV283(equipment,"plasma-caster")?100:freeRules.player.plasmaOverheat);
+      return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,weaponHeat),plasmaHeat:Math.min(1,plasmaHeat),pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):speed>12?"run":"idle",
+        ...(crossboltModel===PHG_CROSSBOLT_V282.modelId?{crossboltLoaded:islesWeaponLoadedV283(equipment,"spear-gun")}:{}),
         speed,verticalVelocity:-actor.vy*40,facing:front,maskWorn,weaponSlot:equipment.selected,
         bladeExtension:equipment.melee.phase!=="idle"?1:0,aiming:aim,aimAngle,faceCue:activeFace,vocalReceipt:faceTime!==null?faceCue?.receipt:undefined,maskFlashAt,
         faceIntent:{gaze:aim?{x:Math.cos(aimAngle)*.7,y:Math.sin(aimAngle)*.7,weight:1}:null,exertion:Math.min(1,Math.max(speed/400,Math.abs(actor.vy*40)/700))},
@@ -1677,6 +1688,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
 
     let localTileX = NaN, localTileZ = NaN;
     const publish = (now: number) => {
+      const activeWeapon=hunter.loadout.weaponIds[equipment.selected],activeModel=islesWeaponModelIdV283(equipment,activeWeapon);
+      const activeHeat=islesWeaponHeatV283(equipment,activeWeapon);
       if (localMapRef.current) {
         const [tileX, tileZ] = tileAtV1(map, actor.x, actor.z);
         if (tileX !== localTileX || tileZ !== localTileZ) {
@@ -1690,7 +1703,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         return {
           remaining: rules.durationSeconds - match.time, phase: reversePhaseLabelV1(match, rules), night: match.night, rain: match.rain, fog: match.fog,
           extractionText: (words => match.extraction.phase === "inbound" ? words.inbound + " " + clock(match.extraction.eta) : words[match.extraction.phase])(reverseLabelsV1(rules).hud),
-          health: match.yautja.health / rules.yautja.health, heat: equipment.heat / rules.yautja.plasmaOverheat, overheated: equipment.overheated,
+          health: match.yautja.health / rules.yautja.health, heat: activeHeat.heat / (activeModel?100:rules.yautja.plasmaOverheat), overheated: activeHeat.overheated,
           honor: match.yautja.honor, jammed: match.yautja.jammedFor > 0,
           trophy: match.yautja.trophy ? match.yautja.trophy.progress / match.yautja.trophy.needed : null,
           selfDestruct: match.yautja.selfDestruct.phase, selfDestructTimer: match.yautja.selfDestruct.timer, duel: match.yautja.duel.phase,
@@ -1709,7 +1722,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         return {
           atRack: atVerdantRack(free, map), readyWeapon: profile.readyWeapon,
           hour: c.hour, day: c.day + 1, night: c.night, moonless: c.moonless, alert: free.alert.level, reputation: freeHuntReputationV1(free, freeRules),
-          honor: Math.round(profile.honor), health: p.health / freeRules.player.health, heat: equipment.heat / freeRules.player.plasmaOverheat, overheated: equipment.overheated,
+          honor: Math.round(profile.honor), health: p.health / freeRules.player.health, heat: activeHeat.heat / (activeModel?100:freeRules.player.plasmaOverheat), overheated: activeHeat.overheated,
           carried: free.carried.map(t => t.label), trophyProgress: p.trophy ? p.trophy.progress / freeRules.trophy.seconds : null, prompt: free.prompt,
           contracts: free.contractsToday.map(t => ({text: t.text, reward: t.reward, accepted: profile.contracts.accepted.includes(t.id), done: profile.contracts.done.includes(t.id)})),
           mission: missionText, trial: free.trial ? "Épreuve : anneau " + Math.min(free.trial.index + 1, map.markers.trialRings.length) + "/" + map.markers.trialRings.length +
@@ -1718,13 +1731,17 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         };
       })() : undefined;
       const fieldView=islesFieldcraftViewV268(fieldcraft,fieldInput());
+      const activeMechanism=activeModel?equipment.weaponMechanics?.models[activeModel]:undefined;
+      const magazineCapacity=activeModel?resolveWeaponModelGameplay(activeWeapon,activeModel).magazineCapacity:0;
       setHud({field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
         order:houndOrdersV147(support.hound.field.aptitude).find(order=>order.id===support.hound!.field.order)?.label??"Revenir",dead:support.hound.field.dead,wounded:support.hound.field.wounded}:null,
         companions:support.companions.map(member=>({id:member.id,name:member.name,health:member.health,maxHealth:member.maxHealth,order:member.order,status:member.status})),message:support.message},aiming,fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
         wading: actor.wading, running: actor.running, y: actor.y}, rotation, zoom, thermal,vision,maskWorn,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
-        weapon:WEAPON_BY_ID[hunter.loadout.weaponIds[equipment.selected]].name,weaponId:hunter.loadout.weaponIds[equipment.selected],ammo:equipment.ammo[hunter.loadout.weaponIds[equipment.selected]]??null,
+        weapon:selectedProducedArsenal(hunter.appearance,activeWeapon)?.label??WEAPON_BY_ID[activeWeapon].name,
+        weaponId:activeWeapon,ammo:equipment.ammo[activeWeapon]??null,
+        magazine:magazineCapacity>0?(activeMechanism?.magazineRemaining??0):null,magazineCapacity,reloading:activeMechanism?.reloadRemainingSeconds??0,
         medicomps:equipment.medicomps,healing:equipment.healRemaining,gear:hunter.loadout.gearIds.map(id=>({label:GEAR_BY_ID[id].name,charges:equipment.charges[id]??0})),
-        leap:leap.phase,leapCharge:leap.charge,leapValid:leapPreview.valid,notice:equipment.message,scan:Math.max(0,fieldcraft.scanReadyAt-seconds),paused:pausedNow,heat:equipment.heat/freeRules.player.plasmaOverheat,overheated:equipment.overheated,stats: scene.stats(), reverse, free: freeHud,
+        leap:leap.phase,leapCharge:leap.charge,leapValid:leapPreview.valid,notice:equipment.message,scan:Math.max(0,fieldcraft.scanReadyAt-seconds),paused:pausedNow,heat:activeHeat.heat/(activeModel?100:freeRules.player.plasmaOverheat),overheated:activeHeat.overheated,stats: scene.stats(), reverse, free: freeHud,
         world: archipelago ? (() => {
           const place = archipelago.placeAt(actor.x, actor.z);
           const hour = worldHour() % 24, w = living?.weather, stop = living ? islesNearestStopV1(living.network, actor.x, actor.z, worldClock.worldSeconds(seconds)) : null;
@@ -1889,7 +1906,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       window.__islesV1 = {
         remoteAudio:()=>remoteAudio.stats(),
         kind, hunterVisuals:()=>scene.hunterVisuals(),nativeCapture:(id:string)=>scene.nativeHunterCapture(id),nativeAppearance:()=>nativeAppearance,localRoom:()=>localNet&&({id:localNet.id,status:localNet.status,view:localNet.view(ISLES_REALTIME_TIMING_V1.viewDelayMs)}),remotePresentation:()=>({slots:remoteHunters.size(),peers:(realtime?.remotes(performance.now()).map(peer=>({id:peer.id,view:realtime.presentation(peer.id)}))??localNet?.view(150).players.map(peer=>({id:peer.id,view:localNet!.presentation(peer.id)}))??[])}), equipment:()=>equipment,leap:()=>leap,vision:()=>vision,paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
-        face:()=>({cue:faceCue?.cue,audioAge:faceCue?.receipt?.time()??null,maskFlashAt,cloakChangedAt,cloakProfile}),
+        face:()=>({cue:faceCue?.cue,audioAge:faceCue?.receipt?.time()??null,vocalStartedAt:faceCue?.receipt?.startedAt??null,vocalSource:faceCue?.receipt?.source??null,maskFlashAt,cloakChangedAt,cloakProfile}),
         actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
         // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
@@ -2044,6 +2061,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       {!r&&!f&&hud.heat>0&&<label>Plasma{hud.overheated?" (surchauffe)":""}<meter min={0} max={1} value={hud.heat} high={.8}/></label>}
       <label>Endurance<meter min={0} max={hud.maxStamina} value={hud.stamina}/></label>
       <p className={styles.motion} data-isles-weapon>{hud.weapon}{hud.ammo!==null?" · "+hud.ammo+" munition(s)":""}</p>
+      {hud.magazine!==null&&<p className={styles.motion} data-isles-magazine>{hud.magazine}/{hud.magazineCapacity} tirs prêts{hud.reloading>0?" · réarmement "+hud.reloading.toFixed(1)+" s":hud.magazine===0&&hud.ammo!==0?" · Tir pour réarmer":""}</p>}
       <p className={styles.motion}>Médicomps : {hud.medicomps}{hud.healing>0?" · soin "+hud.healing.toFixed(1)+" s":""}</p>
       {hud.leap==="aim"&&<p className={styles.motion} data-isles-leap>Bond {Math.round(hud.leapCharge*100)} % · {hud.leapValid?"réception libre":"trajectoire bloquée"}</p>}
       {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}

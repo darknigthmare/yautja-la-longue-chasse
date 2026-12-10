@@ -1,0 +1,16 @@
+{
+  "crossbolt": {
+    "report": "production/phg-mimicry-arsenal-20261210/v283/crossbolt/browser/report.json",
+    "reportSha256": "15b48fde25d5e22f32ff9b08fc549f94034a3cb68a9e582d36d01e58f259972b",
+    "sources": 852,
+    "changed": [],
+    "missing": []
+  },
+  "audio": {
+    "report": "production/phg-mimicry-arsenal-20261210/v283/audio/native-live-mask.json",
+    "reportSha256": "5857deb0a41975ac6b4094c9dd17059da6cae31ecea84beed0ef03306250c5b4",
+    "sources": 10,
+    "changed": [],
+    "missing": []
+  }
+}

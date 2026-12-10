@@ -32,6 +32,7 @@ on:
       - 'tests/*v280.test.mjs'
       - 'tests/*v281.test.mjs'
       - 'tests/*v282.test.mjs'
+      - 'tests/*v283.test.mjs'
       - 'tests/weapon-model-world-collision.test.mjs'
       - 'tests/produced-bow-nocking-lot16.test.mjs'
       - 'tests/golden-angel-scabbard-render-v252.test.mjs'
@@ -49,6 +50,14 @@ on:
       - 'app/game/isles/islesAudioEngineV1.ts'
       - 'app/game/isles/islesRemoteHunterV269.ts'
       - 'app/game/isles/islesSceneV1.ts'
+      - 'app/game/isles/islesEquipmentV268.ts'
+      - 'app/game/isles/islesHunterSupportV268.ts'
+      - 'app/game/isles/islesProjectileCollisionV283.ts'
+      - 'scripts/qa-yautja-live-mask-v283.mjs'
+      - 'scripts/qa-isles-phg-v283.mjs'
+      - 'tests/browser/isles-phg-v283.fixture.tsx'
+      - 'scripts/qa-native-public-server-v94-20261203.mjs'
+      - 'scripts/qa-native-audio-server-20261208.mjs'
       - 'app/game/systems/phgOniChainRenderingV280.ts'
       - 'production/phg-mimicry-arsenal-20261210/v280/art/**'
       - 'production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs'
@@ -171,6 +180,8 @@ jobs:
             /scripts/test-phg-continuation-v276.mjs
             /scripts/qa-phg-crossbolt-v282.mjs
             /scripts/qa-isles-vocal-occlusion-v281.mjs
+            /scripts/qa-yautja-live-mask-v283.mjs
+            /scripts/qa-isles-phg-v283.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
             /scripts/build-audio-manifest.mjs
             /types/
@@ -223,6 +234,10 @@ jobs:
           app/game/huntFacePerformance.ts app/game/systems/phgCrossboltV282.ts
           app/game/isles/islesHunterPresentationV269.ts tests/*v282.test.mjs
           scripts/qa-phg-crossbolt-v282.mjs tests/browser/phg-crossbolt-v282.fixture.jsx
+          app/game/isles/islesEquipmentV268.ts app/game/isles/islesHunterSupportV268.ts
+          app/game/isles/islesProjectileCollisionV283.ts
+          tests/*v283.test.mjs scripts/qa-yautja-live-mask-v283.mjs
+          scripts/qa-isles-phg-v283.mjs tests/browser/isles-phg-v283.fixture.tsx
           tests/golden-angel-scabbard-render-v252.test.mjs
           tests/modular-weapon-melee-render.test.mjs
           tests/produced-arsenal-aim.test.mjs
@@ -341,6 +356,10 @@ jobs:
             /scripts/qa-phg-oni-chain-v280.mjs
             /scripts/qa-phg-crossbolt-v282.mjs
             /scripts/qa-isles-vocal-occlusion-v281.mjs
+            /scripts/qa-yautja-live-mask-v283.mjs
+            /scripts/qa-isles-phg-v283.mjs
+            /scripts/qa-native-public-server-v94-20261203.mjs
+            /scripts/qa-native-audio-server-20261208.mjs
             /scripts/qa-hunt-weapon-effects-v276.mjs
             /scripts/game-build-identity.ts
             /desktop/
@@ -357,7 +376,8 @@ jobs:
           node --input-type=module <<'NODE'
           import {readFileSync} from 'node:fs';
           import {execFileSync} from 'node:child_process';
-          const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json', 'tests/fixtures/phg-crossbolt-assets-v282.json']
+          const assets = [...new Set(['tests/fixtures/phg-native-assets-v276.json', 'tests/fixtures/phg-native-art-assets-v280.json',
+            'tests/fixtures/phg-crossbolt-assets-v282.json', 'tests/fixtures/isles-native-assets-v277.json']
             .flatMap(file => JSON.parse(readFileSync(file, 'utf8')).assets))];
           if (!Array.isArray(assets) || !assets.every(path => /^\/(game|assets|audio|sprites)\//.test(path) && !path.includes('..') && !path.includes('\\')))
             throw new Error('Invalid bounded native asset list');
@@ -374,50 +394,58 @@ jobs:
           NODE
       - name: Render moving mimicry obstruction with the native Web Audio graph
         env:
-          QA_MIMICRY_OCCLUSION_V278_OUT: ${{ runner.temp }}/phg-native-ui-v277/spatial-occlusion-v278.json
+          QA_MIMICRY_OCCLUSION_V278_OUT: ${{ runner.temp }}/phg-native-ui-v283/spatial-occlusion-v278.json
         run: node production/phg-mimicry-arsenal-20261210/v278/audio/verify-spatial-occlusion.mjs "$CHROMIUM_PATH"
       - name: Exercise campaign programming and local device management
         env:
-          QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v277
+          QA_MIMICRY_V276_OUT: ${{ runner.temp }}/phg-native-ui-v283
           QA_MIMICRY_DIAGNOSTICS_V282: '1'
         run: node scripts/qa-hunt-mimicry-management-v276.mjs
       - name: Verify actual recorded and synthesized voice completion
         env:
-          QA_MIMICRY_LIFECYCLE_V279_OUT: ${{ runner.temp }}/phg-native-ui-v277/preview-end-v279.json
+          QA_MIMICRY_LIFECYCLE_V279_OUT: ${{ runner.temp }}/phg-native-ui-v283/preview-end-v279.json
         run: node production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs "$CHROMIUM_PATH"
       - name: Verify that interrupted voices cannot resume after their receipts expire
         env:
-          QA_MIMICRY_INTERRUPTION_V279_OUT: ${{ runner.temp }}/phg-native-ui-v277/audio-interruption-v279.json
+          QA_MIMICRY_INTERRUPTION_V279_OUT: ${{ runner.temp }}/phg-native-ui-v283/audio-interruption-v279.json
         run: node production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs "$CHROMIUM_PATH"
       - name: Verify native Isles pause, stereo and music continuity
         env:
-          QA_ISLES_AUDIO_V280_OUT: ${{ runner.temp }}/phg-native-ui-v277/isles-audio-v280.json
+          QA_ISLES_AUDIO_V280_OUT: ${{ runner.temp }}/phg-native-ui-v283/isles-audio-v280.json
         run: node production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs "$CHROMIUM_PATH"
       - name: Verify remote vocal obstruction and continuous native facial receipts
         env:
-          QA_ISLES_OCCLUSION_V281_OUT: ${{ runner.temp }}/phg-native-ui-v277/isles-vocal-occlusion-v281.json
+          QA_ISLES_OCCLUSION_V281_OUT: ${{ runner.temp }}/phg-native-ui-v283/isles-vocal-occlusion-v281.json
         run: node scripts/qa-isles-vocal-occlusion-v281.mjs
+      - name: Verify live mask PCM on one continuous native vocal receipt
+        env:
+          QA_YAUTJA_LIVE_MASK_V283_OUT: ${{ runner.temp }}/phg-native-ui-v283/audio/native-live-mask.json
+        run: node scripts/qa-yautja-live-mask-v283.mjs
       - name: Render source-based PHG revisions on the native modular hunter
         env:
-          QA_PHG_ART_V280_OUT: ${{ runner.temp }}/phg-native-ui-v277/phg-art-v280
+          QA_PHG_ART_V280_OUT: ${{ runner.temp }}/phg-native-ui-v283/phg-art-v280
         run: node scripts/qa-phg-native-art-v280.mjs
       - name: Render the separate Crossbolt round through native reload, aim and projectile drawing
         env:
-          QA_PHG_CROSSBOLT_V282_OUT: ${{ runner.temp }}/phg-native-ui-v277/crossbolt-v282
+          QA_PHG_CROSSBOLT_V282_OUT: ${{ runner.temp }}/phg-native-ui-v283/crossbolt-v283
         run: node scripts/qa-phg-crossbolt-v282.mjs
+      - name: Exercise equipped PHG models and vocal mask controls in the native Isles scene
+        env:
+          QA_ISLES_PHG_V283_OUT: ${{ runner.temp }}/phg-native-ui-v283/isles
+        run: node scripts/qa-isles-phg-v283.mjs
       - name: Check real Canvas pixels in every vision
         run: node scripts/qa-hunt-weapon-effects-v276.mjs
       - name: Render native Oni chain links without altering combat
         env:
-          QA_PHG_ONI_V280_OUT: ${{ runner.temp }}/phg-native-ui-v277/oni-chain-v280
+          QA_PHG_ONI_V280_OUT: ${{ runner.temp }}/phg-native-ui-v283/oni-chain-v280
         run: node scripts/qa-phg-oni-chain-v280.mjs
       - name: Preserve native browser reports and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: phg-native-ui-v277
+          name: phg-native-ui-v283
           path: |
-            ${{ runner.temp }}/phg-native-ui-v277/
+            ${{ runner.temp }}/phg-native-ui-v283/
             production/phg-mimicry-arsenal-20261209/v276/weapon-effects/
           if-no-files-found: warn
           retention-days: 30

@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-10 14:12:48 UTC",
+  "scope": "Read-only observation of the published V282 parent; no rerun, commit, push or deployment requested by this review.",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "requestedHead": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+  "pullRequest": {
+    "number": 312,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "head": "feat/phg-vocalisations-continuation-v278-20261210",
+    "headSha": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+    "updatedAt": "2026-12-10T13:50:56Z"
+  },
+  "workflowQuery": {
+    "event": "pull_request",
+    "sha": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+    "count": 47,
+    "statusCounts": {
+      "queued": 42,
+      "pending": 1,
+      "in_progress": 4
+    },
+    "concluded": 0
+  },
+  "runs": [
+    {
+      "id": 48560716901,
+      "name": "Life paths V3 — native apprentices, clan chapters and predation",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 30,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716901/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716901/logs",
+      "workflow_id": 447593854,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716901"
+    },
+    {
+      "id": 48560717137,
+      "name": "Yautja V23–V25 Cadet Training — station, mentors and movement QA",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 55,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717137/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717137/logs",
+      "workflow_id": 445304847,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717137"
+    },
+    {
+      "id": 48560717085,
+      "name": "V179 PHG detailed sprite prompt fidelity contract",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 72,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717085/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717085/logs",
+      "workflow_id": 435373775,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717085"
+    },
+    {
+      "id": 48560716721,
+      "name": "Homeworld V245 — action stories, dialogue and native quarry",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 114,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716721/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716721/logs",
+      "workflow_id": 441801139,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716721"
+    },
+    {
+      "id": 48560716970,
+      "name": "V94 regression tests",
+      "status": "pending",
+      "conclusion": null,
+      "run_number": 1990,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716970/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716970/logs",
+      "workflow_id": 386493354,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716970"
+    },
+    {
+      "id": 48560717293,
+      "name": "Yautja V22 Companion Mastery — real campaign QA",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 72,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717293/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717293/logs",
+      "workflow_id": 445260590,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717293"
+    },
+    {
+      "id": 48560716663,
+      "name": "Mobility gameplay and workbook verification",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1713,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716663/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716663/logs",
+      "workflow_id": 411136116,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716663"
+    },
+    {
+      "id": 48560717252,
+      "name": "V112 hunt closure qualifications",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1512,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717252/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717252/logs",
+      "workflow_id": 403168178,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717252"
+    },
+    {
+      "id": 48560717268,
+      "name": "Hidden developer travel and isolated sessions",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1272,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717268/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717268/logs",
+      "workflow_id": 407201753,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717268"
+    },
+    {
+      "id": 48560716891,
+      "name": "V136 Full Gauntlet Campaign and Build Integration",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1858,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716891/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716891/logs",
+      "workflow_id": 402609485,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716891"
+    },
+    {
+      "id": 48560716894,
+      "name": "Biomask fit by actual head",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 30,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716894/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716894/logs",
+      "workflow_id": 447595518,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716894"
+    },
+    {
+      "id": 48560717116,
+      "name": "P0 P1 current gameplay coherence",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1477,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717116/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717116/logs",
+      "workflow_id": 412035607,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717116"
+    },
+    {
+      "id": 48560716913,
+      "name": "Yautja universal pigments and native rendering",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 94,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716913/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716913/logs",
+      "workflow_id": 444003618,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716913"
+    },
+    {
+      "id": 48560717070,
+      "name": "Homeworld V244 — regional stories and saved choices",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 115,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717070/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717070/logs",
+      "workflow_id": 441756086,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717070"
+    },
+    {
+      "id": 48560716700,
+      "name": "Yautja Companion Cooperation Combat V23",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 77,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716700/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716700/logs",
+      "workflow_id": 445260455,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716700"
+    },
+    {
+      "id": 48560717402,
+      "name": "Yautja V27–V29 — Companion Combat and Departure",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 92,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717402/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717402/logs",
+      "workflow_id": 445301546,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717402"
+    },
+    {
+      "id": 48560716629,
+      "name": "Clan quest dialogue native regressions",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1386,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716629/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716629/logs",
+      "workflow_id": 411740548,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716629"
+    },
+    {
+      "id": 48560716743,
+      "name": "SPACE-11 Boarding & Extraction QA",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 331,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716743/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716743/logs",
+      "workflow_id": 444708470,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716743"
+    },
+    {
+      "id": 48560716821,
+      "name": "V182 PHG Jotun Shock Gauntlet draft integrity",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 60,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716821/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716821/logs",
+      "workflow_id": 435663889,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716821"
+    },
+    {
+      "id": 48560716706,
+      "name": "Ship motion sprite rendering",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 735,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716706/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716706/logs",
+      "workflow_id": 408433694,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716706"
+    },
+    {
+      "id": 48560716775,
+      "name": "V113 native PHG-inspired materials and renderer wiring",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1367,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716775/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716775/logs",
+      "workflow_id": 401624633,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716775"
+    },
+    {
+      "id": 48560717196,
+      "name": "Wolf castle and planetary arrival",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1295,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717196/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717196/logs",
+      "workflow_id": 406804019,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717196"
+    },
+    {
+      "id": 48560716550,
+      "name": "Consolidated Homeworld saves and planetary layouts",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1422,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716550/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716550/logs",
+      "workflow_id": 405938905,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716550"
+    },
+    {
+      "id": 48560716597,
+      "name": "Reserve hunts — tactics, persistence and browser recipe",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 92,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716597/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716597/logs",
+      "workflow_id": 445780918,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716597"
+    },
+    {
+      "id": 48560716763,
+      "name": "Pod atmosphere and remote recovery",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 967,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716763/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716763/logs",
+      "workflow_id": 408433696,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716763"
+    },
+    {
+      "id": 48560717282,
+      "name": "Life paths V2 — childhood, mentorship and Bad Blood",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 44,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717282/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717282/logs",
+      "workflow_id": 447106438,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717282"
+    },
+    {
+      "id": 48560716730,
+      "name": "V94 ship training persistence",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1936,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716730/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716730/logs",
+      "workflow_id": 387035999,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716730"
+    },
+    {
+      "id": 48560717246,
+      "name": "Current asset raccords - equipment and physical supports",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1356,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717246/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717246/logs",
+      "workflow_id": 424912462,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717246"
+    },
+    {
+      "id": 48560717204,
+      "name": "Modular weapons gameplay and persistence",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 79,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717204/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717204/logs",
+      "workflow_id": 444187247,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717204"
+    },
+    {
+      "id": 48560716779,
+      "name": "Produced arsenal asset coverage",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 65,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716779/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716779/logs",
+      "workflow_id": 441040394,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716779"
+    },
+    {
+      "id": 48560716898,
+      "name": "Yautja face, biomask and stealth V267",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 72,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716898/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716898/logs",
+      "workflow_id": 444168726,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716898"
+    },
+    {
+      "id": 48560716735,
+      "name": "PIT riposte, precision and the Masques Brisés prologue",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1214,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716735/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716735/logs",
+      "workflow_id": 432898017,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716735"
+    },
+    {
+      "id": 48560716702,
+      "name": "Player prosthetics V1 — native medical journey",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 68,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716702/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716702/logs",
+      "workflow_id": 446215549,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716702"
+    },
+    {
+      "id": 48560717121,
+      "name": "V113/V114 candidate production and immutable workbooks",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 781,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717121/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717121/logs",
+      "workflow_id": 404179504,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717121"
+    },
+    {
+      "id": 48560717139,
+      "name": "V94 transactional exercises and trophy confirmation",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1938,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717139/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717139/logs",
+      "workflow_id": 386994487,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717139"
+    },
+    {
+      "id": 48560717401,
+      "name": "Physical ship interior 2.5D",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1293,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717401/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717401/logs",
+      "workflow_id": 407975729,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717401"
+    },
+    {
+      "id": 48560716526,
+      "name": "Badlands Prime — native assets, expedition and save continuity",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 71,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716526/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716526/logs",
+      "workflow_id": 446301933,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716526"
+    },
+    {
+      "id": 48560717243,
+      "name": "Yautja V25 — Physical Triad Tactical Orders",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 99,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717243/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717243/logs",
+      "workflow_id": 445274783,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717243"
+    },
+    {
+      "id": 48560716626,
+      "name": "Clan war — physical RTS and lateral contracts",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 35,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716626/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716626/logs",
+      "workflow_id": 441465633,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716626"
+    },
+    {
+      "id": 48560716746,
+      "name": "V94 campaign routes and bounded cloud transport",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1923,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716746/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716746/logs",
+      "workflow_id": 387525702,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716746"
+    },
+    {
+      "id": 48560717044,
+      "name": "V180-V186 Yautja official parts, anatomy and build preview",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 183,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717044/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717044/logs",
+      "workflow_id": 435109891,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717044"
+    },
+    {
+      "id": 48560717228,
+      "name": "Yautja V26 — Verified Companion Loyalty + Field Mastery",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 96,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717228/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717228/logs",
+      "workflow_id": 445290356,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717228"
+    },
+    {
+      "id": 48560717239,
+      "name": "Ship boarding V2 - escape and return",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 241,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717239/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717239/logs",
+      "workflow_id": 444514210,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717239"
+    },
+    {
+      "id": 48560716701,
+      "name": "Homeworld V243 — fieldwork, combat and saved returns",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 117,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716701/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716701/logs",
+      "workflow_id": 441471490,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716701"
+    },
+    {
+      "id": 48560716899,
+      "name": "Clan field props — individual sprites and controls",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 1824,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716899/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716899/logs",
+      "workflow_id": 405886234,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716899"
+    },
+    {
+      "id": 48560716704,
+      "name": "V131 Gauntlet hologram dual-view checks",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 1878,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716704/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716704/logs",
+      "workflow_id": 402287754,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560716704"
+    },
+    {
+      "id": 48560717052,
+      "name": "Planetary arrival spatial audit",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 962,
+      "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717052/jobs",
+      "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717052/logs",
+      "workflow_id": 407756128,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48560717052"
+    }
+  ],
+  "focusedJobs": [
+    {
+      "runId": 48560717204,
+      "runName": "Modular weapons gameplay and persistence",
+      "jobs": [
+        {
+          "id": 149201992829,
+          "name": "weapon-runtime",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48560717204,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 149201993144,
+          "name": "The Isles V277 native multiclient",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48560717204,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 149201993171,
+          "name": "PHG device programming and recovery in native HuntCanvas",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48560717204,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 149201993354,
+          "name": "The Isles V277 native receiver",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48560717204,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "runId": 48560717246,
+      "runName": "Current asset raccords - equipment and physical supports",
+      "jobs": [
+        {
+          "id": 149201992962,
+          "name": "Official current runtime candidate and required inventory check",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48560717246,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 149201993525,
+          "name": "Equipment continuity, physical support bindings and native browser evidence",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 48560717246,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  ],
+  "commitStatuses": {
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits/2d498d035e70fd456f2ab68c42fe43edf84d16bf/status",
+    "sha": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+    "state": "failure",
+    "totalCount": 1,
+    "statuses": [
+      {
+        "state": "failure",
+        "context": "Vercel",
+        "description": "Deployment rate limited — retry in 24 hours.",
+        "targetUrl": "https://vercel.com/darknigthmares-projects?upgradeToPro=build-rate-limit",
+        "createdAt": "2026-12-10T13:50:07Z",
+        "updatedAt": "2026-12-10T13:50:07Z"
+      }
+    ]
+  },
+  "findings": [
+    "The published PR head still equals the requested V282 SHA. No workflow conclusion is available: 42 queued, 1 pending and 4 in progress.",
+    "The weapon-runtime, native PHG device programming/recovery, both focused Isles jobs and both asset/inventory jobs remain queued.",
+    "The existing V282 PHG continuation requirement of 421 cases has not been established by a completed remote job at this observation.",
+    "Vercel reports deployment rate limiting, with the original 2026-12-10T13:50:07Z timestamp. This is not evidence of a source compilation failure.",
+    "No claim of a fully green PR or of a new V283 deployment is made by this receipt."
+  ]
+}

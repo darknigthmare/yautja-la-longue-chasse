@@ -50,7 +50,15 @@ export class YautjaVocalAudio extends GameSceneAudio {
   private last=new Map<YautjaVocalCue,number>();
   private variant=0;
   private dead=false;
+  private maskClosed=false;
   constructor(owner:SceneAudioOwner){super(owner);this.vocalOwner=owner;}
+  /** Equipment follows the current actor, without requesting another voice or
+   * replacing the receipt that owns its facial animation. Open Feral masks use false. */
+  setMaskClosed(closed:boolean):void {
+    if(this.dead||this.maskClosed===closed)return;
+    this.maskClosed=closed;
+    this.setVoiceFilter(closed?.84:1,closed?1050:null);
+  }
   cue(cue:YautjaVocalCue,options:YautjaVocalOptions={}):YautjaVocalReceipt|null {
     if(this.dead||!Object.hasOwn(YAUTJA_VOCAL_PRESETS,cue))return null;
     const offset=options.offsetSeconds??0;
@@ -71,15 +79,17 @@ export class YautjaVocalAudio extends GameSceneAudio {
       selected={id,duration:buffer.duration,variant:(take+i)%candidates.length};break;
     }
     if(offset>=(selected?.duration??preset.duration))return null;
+    if(options.maskClosed!==undefined)this.setMaskClosed(options.maskClosed);
     super.stop();const token=++this.token;
     if(options.gain!==undefined||options.pan!==undefined||options.lowpassHz!==undefined)
       this.setSpatial(options.gain??1,options.pan??0,options.lowpassHz);
     let source:"synth"|"recording"="synth",duration:number=preset.duration,played=false,variant=take;
     if(selected){
-      played=this.playRecorded(selected.id,{gain:options.maskClosed?.84:1,pan:0,lowpassHz:options.maskClosed?1050:12000,preserveEnvelope:true,offsetSeconds:offset});
+      played=this.playRecorded(selected.id,{gain:1,pan:0,lowpassHz:12000,preserveEnvelope:true,offsetSeconds:offset});
       if(played){source="recording";duration=selected.duration;variant=selected.variant;}
     }
-    if(!played)played=this.play(yautjaVocalSynthesis(cue,options.maskClosed,take),{offsetSeconds:offset});
+    // Keep source articulation intact; the live mask filters the owned output.
+    if(!played)played=this.play(yautjaVocalSynthesis(cue,false,take),{offsetSeconds:offset});
     if(!played)return null;
     this.last.set(cue,now);this.active={cue,until:now+duration-offset,token};
     let expired=false,lastAge=offset;

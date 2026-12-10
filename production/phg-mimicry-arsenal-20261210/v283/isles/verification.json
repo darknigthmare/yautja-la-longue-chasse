@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2026-12-10T14:09:35.206266+00:00",
+  "status": "PASS_BOUNDED_MODEL_ADAPTER_WITH_PREEXISTING_LEGACY_GATE_FAILURES",
+  "sourceBaseCommit": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+  "sourcePins": [
+    {
+      "path": "app/game/isles/islesEquipmentV268.ts",
+      "bytes": 27523,
+      "sha256": "4dd98e2e54a551e17aab2f8d66998b63659f335ace988fe8eb18ef0f6ff6fa2e"
+    },
+    {
+      "path": "app/game/isles/islesHunterSupportV268.ts",
+      "bytes": 26707,
+      "sha256": "39d21c8c8a6cc6aa569c6153f2287b3ff4bf8e62b66324c3456f99723481ac8d"
+    },
+    {
+      "path": "tests/isles-phg-models-v283.test.mjs",
+      "bytes": 17774,
+      "sha256": "de01ab3533d21add4c16300aaa5d7df999e284e4d5f925b209c23777495db2b5"
+    }
+  ],
+  "newAndSupportTests": {
+    "command": "node --test --test-reporter=spec --test-concurrency=1 tests/isles-phg-models-v283.test.mjs tests/isles-hunter-support-v268.test.mjs",
+    "counts": {
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "newCases": 18,
+    "unchangedSupportCases": 25,
+    "log": "after-lunge-final.log"
+  },
+  "legacyComparison": {
+    "sourceV282LocalCommit": "8e0e7a80",
+    "sourceV282PublishedCommit": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+    "before": {
+      "tests": 43,
+      "pass": 39,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "after": {
+      "tests": 43,
+      "pass": 39,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "beforeFailures": [
+      "equipped articulated-arm reaches a real target with its shared weapon identity",
+      "equipped recon-drone reaches a real target with its shared weapon identity",
+      "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+      "equipped wrist-shield reaches a real target with its shared weapon identity"
+    ],
+    "afterFailures": [
+      "equipped articulated-arm reaches a real target with its shared weapon identity",
+      "equipped recon-drone reaches a real target with its shared weapon identity",
+      "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+      "equipped wrist-shield reaches a real target with its shared weapon identity"
+    ],
+    "sameFailures": true,
+    "testFileUnchanged": true,
+    "baselineLog": "legacy-baseline-v282.log",
+    "newLog": "legacy-final-v283.log",
+    "note": "The existing four generic-equipment expectations demand family damage/identity for support gear that the shared melee resolver already redirects to wristblades in V282. Their assertions are retained; this report does not count them as passes."
+  },
+  "typecheck": {
+    "scope": "Two explicit production modules, syntax and semantic diagnostics; no whole-project claim",
+    "files": [
+      "app/game/isles/islesEquipmentV268.ts",
+      "app/game/isles/islesHunterSupportV268.ts"
+    ],
+    "diagnostics": []
+  },
+  "earlierAttempts": {
+    "before": "before.log (12 initial scenarios fail before implementation)",
+    "initialCombined": "after-first.log (one support test file terminated before results; no cause inferred)",
+    "isolated": "after-isolated.log (37/37)",
+    "extended": "after-final.log (41/41)",
+    "lungeInitial": "after-lunge.log (17/18; first test fixture put the wall beyond the short lunge travel, subsequently moved starting position closer without changing the assertions or runtime)"
+  },
+  "scope": [
+    "Optional frozen validated model mapping in live session; no campaign save or network protocol change.",
+    "Shared model attack/charge/capacity/mechanics plus same named melee profiles on primary and technique actions.",
+    "Crossbolt bounded 3D guidance requires active launch identity, explicit scene permission and two real visibility checks; loss does not rewrite flight identity.",
+    "Trident single physical copy and wristblade fallback; Oni contact and pull; named kinetic and energy magazines, gravity in world metres.",
+    "Real segment/sphere contacts resolved in travel order; physical returns and pickups require clear path and respect finite capacity, expiration and life state.",
+    "Exalted lunge returns native velocity to the scene collision solver; it adds no dodge invulnerability."
+  ],
+  "limits": [
+    "No Jotun sonic, recon, shield, mine or device parity is claimed.",
+    "Model melee heat and timings are connected; burn and bleed status effects in Isles are not implemented by this adapter.",
+    "No new 3D projectile art, full campaign save continuity, browser or artistic 1:1 validation is established by these Node tests.",
+    "Exact scene HUD, rendering and audio integration are separately owned and qualified by the parent task."
+  ],
+  "lint": {
+    "command": "node_modules/.bin/eslint app/game/isles/islesEquipmentV268.ts app/game/isles/islesHunterSupportV268.ts tests/isles-phg-models-v283.test.mjs --max-warnings=0",
+    "exitCode": 0,
+    "log": "lint-release.log",
+    "sources": 3
+  }
+}

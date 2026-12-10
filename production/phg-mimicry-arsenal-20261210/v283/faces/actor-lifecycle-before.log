@@ -1,0 +1,124 @@
+✖ a confirmed dead target reaches the actual facial mixer as dead while the player remains alive (2.892915ms)
+✖ a living target keeps its own facial life state when the player is dead (0.627901ms)
+✖ confirmed target death consumes its voiced pose and the same cached owner relaxes without replay (0.84713ms)
+✖ a active companion stays facially alive when the player dies (0.852737ms)
+✖ a downed companion stays facially alive when the player dies (0.338056ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1081.616767
+
+✖ failing tests:
+
+test at tests/hunt-face-actor-lifecycle-v283.test.mjs:87:1
+✖ a confirmed dead target reaches the actual facial mixer as dead while the player remains alive (2.892915ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'tracking' !== 'dead'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-face-actor-lifecycle-v283.test.mjs:90:55)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'tracking',
+    expected: 'dead',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunt-face-actor-lifecycle-v283.test.mjs:95:1
+✖ a living target keeps its own facial life state when the player is dead (0.627901ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'dead' !== 'tracking'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-face-actor-lifecycle-v283.test.mjs:97:82)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'dead',
+    expected: 'tracking',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunt-face-actor-lifecycle-v283.test.mjs:102:1
+✖ confirmed target death consumes its voiced pose and the same cached owner relaxes without replay (0.84713ms)
+  AssertionError [ERR_ASSERTION]: jawOpen
+  
+  1 !== 0
+  
+      at neutral (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-face-actor-lifecycle-v283.test.mjs:83:139)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-face-actor-lifecycle-v283.test.mjs:109:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunt-face-actor-lifecycle-v283.test.mjs:115:44
+✖ a active companion stays facially alive when the player dies (0.852737ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'dead' !== 'tracking'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-face-actor-lifecycle-v283.test.mjs:118:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'dead',
+    expected: 'tracking',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hunt-face-actor-lifecycle-v283.test.mjs:115:44
+✖ a downed companion stays facially alive when the player dies (0.338056ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'dead' !== 'tracking'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-face-actor-lifecycle-v283.test.mjs:118:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'dead',
+    expected: 'tracking',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

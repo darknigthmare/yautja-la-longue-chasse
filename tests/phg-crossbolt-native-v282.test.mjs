@@ -13,7 +13,9 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const bundle = await build({ stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") + `
   export {makeGameState, playerWeapon, updatePlayer, updateProjectiles, drawHunterHandWeapon,
-    drawHunterProjectilePayloadV276, queueProducedArsenalRuntime, createEmptyHunterAssetBank};
+    drawHunterProjectilePayloadV276, queueProducedArsenalRuntime, createEmptyHunterAssetBank,
+    updatePlayerWeaponMechanics, selectWeaponSlot, interruptPlayerWeapons, captureCheckpoint,
+    serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint};
   export {defaultSave} from './save';
   export {MISSION_BY_ID} from './data';
   export * from './systems/phgCrossboltV282';
@@ -22,6 +24,9 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
   export {HunterRigPreview} from './HunterRigPreview';
   export {parseIslesPresentationFrameV269, buildIslesHunterAppearanceV269} from './isles/islesHunterPresentationV269';
   export {createIslesRemoteHuntersV269} from './isles/islesRemoteHunterV269';
+  export function decodeCrossboltCheckpointJsonV283(serialized) {
+    return deserializeActiveHuntCheckpoint(JSON.parse(serialized));
+  }
   export function crossboltQuietInputV282() { return {keyboardHeld:new Set(), touchHeld:new HuntHeldControls(),
     gamepadHeld:new Set(), pressed:new Set(), previousGamepadButtons:[], activeGamepadIndex:null,
     gamepadNeedsNeutral:true, gamepadDialogActions:[], pointerScreen:null}; }
@@ -89,6 +94,20 @@ function reload(f) {
   assert.equal(f.state.player.weaponCooldown, 0, "the production player step completes the existing cooldown");
 }
 
+function emptyMagazine(f) {
+  assert.ok(f.state.player.weaponAmmo[1] > 3, "the real initial reserve outlasts one magazine");
+  for (let shot = 0; shot < 3; shot++) {
+    m.playerWeapon(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance);
+    reload(f);
+  }
+  assert.equal(f.state.player.weaponMechanics.models[bolt.modelId].magazineRemaining, 0);
+  assert.equal(f.state.projectiles.length, 3);
+}
+
+function stepMechanism(f, seconds) {
+  m.updatePlayerWeaponMechanics(f.state, f.save.loadout, f.save.appearance, seconds);
+}
+
 test("the separate native PNG is pinned and adds no equipment identity or replacement of the V280 gun", async () => {
   const raw = await readFile(root + "public" + bolt.src);
   assert.equal(raw.length, bolt.bytes);
@@ -149,6 +168,74 @@ test("a dry native weapon stays empty after cooldown and compact carry never exp
   f.state.player.weaponAmmo[1] = 2; f.state.player.climbing = true; assert.equal(hand(f).length, 0);
   assert.equal(hand(fixture("feral-spear-gun-neca")).length, 0);
   for (const value of [undefined, NaN, Infinity]) assert.equal(m.phgCrossboltLoadedV282(bolt.modelId, value, 0), false);
+});
+
+test("V283: three paid shots empty the visible chamber until the real magazine rearm finishes", () => {
+  const f = fixture(), reserve = f.state.player.weaponAmmo[1];
+  emptyMagazine(f);
+  assert.equal(f.state.player.weaponAmmo[1], reserve - 3);
+  assert.equal(hand(f).length, 0, "reserve ammunition is not a loaded chamber");
+  m.playerWeapon(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance);
+  assert.equal(f.state.player.weaponMechanics.models[bolt.modelId].reloadRemainingSeconds, 1.25);
+  assert.equal(hand(f).length, 0, "starting the real rearm does not load a bolt early");
+  stepMechanism(f, .625);
+  assert.equal(hand(f).length, 0, "a partial rearm remains visibly empty");
+  stepMechanism(f, .625);
+  assert.ok(f.state.player.weaponMechanics.models[bolt.modelId].magazineRemaining > 0);
+  assert.equal(hand(f).length, 1, "the actual magazine completion restores the native bolt");
+  assert.equal(f.state.player.weaponAmmo[1], reserve - 3, "rendering and rearming spend no extra round");
+  assert.equal(f.state.projectiles.length, 3, "all three already paid projectiles remain independent");
+});
+
+test("V283: interrupted rearm stays empty across native pause and weapon changes without inventing a deployment delay", () => {
+  const f = fixture(); emptyMagazine(f);
+  for (const interrupt of [
+    () => m.interruptPlayerWeapons(f.state),
+    () => {
+      m.selectWeaponSlot(f.state, f.save.loadout, 0, f.save.appearance);
+      stepMechanism(f, .05);
+      m.selectWeaponSlot(f.state, f.save.loadout, 1, f.save.appearance);
+    },
+  ]) {
+    stepMechanism(f, 1);
+    m.playerWeapon(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance);
+    stepMechanism(f, .5);
+    assert.ok(f.state.player.weaponMechanics.models[bolt.modelId].reloadRemainingSeconds > 0);
+    interrupt();
+    assert.equal(f.state.player.weaponMechanics.models[bolt.modelId].reloadRemainingSeconds, 0);
+    assert.equal(hand(f).length, 0, "interrupting cannot replenish the chamber");
+  }
+  stepMechanism(f, 1);
+  m.playerWeapon(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance);
+  stepMechanism(f, 1.25);
+  assert.equal(hand(f).length, 1);
+  m.selectWeaponSlot(f.state, f.save.loadout, 0, f.save.appearance);
+  stepMechanism(f, .05);
+  m.selectWeaponSlot(f.state, f.save.loadout, 1, f.save.appearance);
+  const deployment = f.state.player.weaponMechanics.models[bolt.modelId].deployment;
+  assert.ok(deployment < 1, "the actual stored mechanism has not finished deploying");
+  assert.equal(hand(f).length, 1, "this model has zero native deployment delay, so a loaded weapon remains ready");
+  m.playerWeapon(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance);
+  assert.equal(f.state.projectiles.length, 4, "the unchanged gameplay permits immediate firing after that slot change");
+  reload(f);
+  assert.equal(hand(f).length, 1);
+});
+
+test("V283: a native checkpoint preserves the empty chamber and the remaining magazine rearm", () => {
+  const f = fixture(); emptyMagazine(f);
+  m.playerWeapon(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance);
+  stepMechanism(f, .5);
+  const checkpoint = m.captureCheckpoint(f.state, "resume");
+  const envelope = m.serializeActiveHuntCheckpoint(checkpoint, 0);
+  const decoded = m.decodeCrossboltCheckpointJsonV283(JSON.stringify(envelope));
+  assert.ok(decoded, "the existing checksum and schema accept this native checkpoint");
+  f.state = m.restoreCheckpoint(f.state, decoded.checkpoint, "resume");
+  const saved = f.state.player.weaponMechanics.models[bolt.modelId];
+  assert.equal(saved.magazineRemaining, 0);
+  assert.equal(saved.reloadRemainingSeconds, .75);
+  assert.equal(hand(f).length, 0, "resume cannot turn reserve ammunition into a chambered bolt");
+  stepMechanism(f, .75);
+  assert.equal(hand(f).length, 1);
 });
 
 test("the same native sprite follows the paid projectile tip without changing its state or subsequent collision result", () => {

@@ -2,6 +2,7 @@ import {YAUTJA_VOCAL_PRESETS, type YautjaVocalCue, type YautjaVocalReceipt} from
 import type {IslesHunterPresentationViewV269} from "./islesHunterPresentationV269";
 import {ISLES_VOCAL_LIMITS_V270, type IslesVocalViewV270, type IslesVocalVoiceV270} from "./islesVocalProtocolV270";
 import type {IslesVocalOcclusionV281} from "./islesVocalOcclusionV281";
+import {hunterBodyPartPath} from "../hunterVisuals";
 
 /** Authored gameplay distances in metres, not measurements of film acoustics. */
 export const ISLES_REMOTE_VOCAL_LIMITS_V270 = Object.freeze({peers:7, voices:4, freshMs:750, startAgeMs:250,
@@ -10,6 +11,8 @@ export const ISLES_REMOTE_VOCAL_LIMITS_V270 = Object.freeze({peers:7, voices:4, 
 export interface IslesRemoteVocalChannelV270 {
   cue(cue:YautjaVocalCue,options?:{maskClosed?:boolean;variant?:number;gain?:number;pan?:number;offsetSeconds?:number;lowpassHz?:number|null}):YautjaVocalReceipt|null;
   setSpatial(gain:number,pan:number,lowpassHz?:number|null):void;
+  /** Optional for older channel providers; current native channels update in place. */
+  setMaskClosed?(closed:boolean):void;
   stop():void;
   dispose():void;
 }
@@ -36,7 +39,7 @@ export interface IslesRemoteAudioOptionsV270 {
 type CueEvent = IslesVocalVoiceV270;
 type Slot = {id:string;session:string;revision:number;sequence:number;ready:boolean;alive:boolean;epoch:number;
   channel:IslesRemoteVocalChannelV270|null;creating:boolean;request:CueEvent|null;receipt:YautjaVocalReceipt|null;
-  activeSequence:number;activeDeadline:number;gain:number;pan:number;lowpassHz:number|null;peer:IslesRemoteAudioPeerV270};
+  activeSequence:number;activeDeadline:number;maskClosed:boolean;gain:number;pan:number;lowpassHz:number|null;peer:IslesRemoteAudioPeerV270};
 const finite=(v:unknown):v is number=>typeof v==="number"&&Number.isFinite(v);
 const boundedPoint=(v:{x:number;y:number;z:number})=>[v.x,v.y,v.z].every(n=>finite(n)&&Math.abs(n)<=1e9);
 const sequence=(v:unknown):v is number=>Number.isSafeInteger(v)&&(v as number)>0&&(v as number)<=2147483647;
@@ -50,6 +53,18 @@ const vocalValid=(v:IslesVocalViewV270|null,view:IslesHunterPresentationViewV269
 const eventValid=(event:IslesVocalVoiceV270|null,seq:number):event is IslesVocalVoiceV270=>!!event&&event.seq===seq&&
   cueValid(event.cue)&&Number.isInteger(event.variant)&&event.variant>=0&&event.variant<=2&&finite(event.duration)&&
   event.duration>=.025&&event.duration<=ISLES_VOCAL_LIMITS_V270.durationSeconds&&typeof event.maskClosed==="boolean"&&finite(event.startedAt);
+
+/** The fresh visual frame owns current equipment; the onset bit is only the
+ * fallback for legacy providers without an appearance. Feral/open masks remain open. */
+function currentMaskClosed(slot:Slot):boolean {
+  const view=slot.peer.presentation;
+  if(view?.frame?.maskWorn===false)return false;
+  const appearance=view?.profile?.appearance;
+  if(!appearance)return slot.maskClosed;
+  return !!view?.frame?.maskWorn&&!!appearance.biomaskId&&
+    hunterBodyPartPath(appearance.bodyMorphId,"head",appearance.headStyleId,appearance.biomaskId)!==
+    hunterBodyPartPath(appearance.bodyMorphId,"head",appearance.headStyleId);
+}
 
 /** Camera right is (cos(yaw), 0, -sin(yaw)), matching the Isles renderer. */
 export function islesSpatialVocalV270(listener:IslesAudioListenerV270,source:{x:number;y:number;z:number},cue:YautjaVocalCue) {
@@ -136,7 +151,8 @@ export function createIslesRemoteAudioV270(options:IslesRemoteAudioOptionsV270) 
     try {
       const receipt=slot.channel.cue(event.cue,{maskClosed:event.maskClosed,variant:event.variant,gain:spatial.gain,pan:spatial.pan,
         offsetSeconds:Math.max(0,currentAge(event,finalNow))/1000,...(options.occlusion?{lowpassHz:spatial.lowpassHz}:{})});
-      if(receipt){slot.receipt=receipt;slot.activeSequence=event.seq;slot.activeDeadline=(event.startedAt+event.duration)*1000;
+      if(receipt){slot.receipt=receipt;slot.activeSequence=event.seq;slot.activeDeadline=(event.startedAt+event.duration)*1000;slot.maskClosed=event.maskClosed;
+        slot.channel.setMaskClosed?.(currentMaskClosed(slot));
         if(receiptTime(slot)!==null){slot.gain=spatial.gain;slot.pan=spatial.pan;slot.lowpassHz=spatial.lowpassHz;started++;return;}
         failures++;
       }else suppressed++;
@@ -147,7 +163,10 @@ export function createIslesRemoteAudioV270(options:IslesRemoteAudioOptionsV270) 
     const spatial=spatialFor(slot,slot.receipt!.cue);
     if(spatial.gain<=0){stop(slot);return;}
     slot.gain=spatial.gain;slot.pan=spatial.pan;slot.lowpassHz=spatial.lowpassHz;
-    try{slot.channel?.setSpatial(spatial.gain,spatial.pan,options.occlusion?spatial.lowpassHz:undefined);}catch{stop(slot);failures++;}
+    try{
+      slot.channel?.setMaskClosed?.(currentMaskClosed(slot));
+      slot.channel?.setSpatial(spatial.gain,spatial.pan,options.occlusion?spatial.lowpassHz:undefined);
+    }catch{stop(slot);failures++;}
   };
   const suspend=()=>{if(closed)return;suspended=true;for(const slot of slots.values()){stop(slot);slot.ready=false;}};
   return {
@@ -175,7 +194,7 @@ export function createIslesRemoteAudioV270(options:IslesRemoteAudioOptionsV270) 
         if(!slot||slot.session!==view.session||slot.revision!==view.revision){
           if(slot)drop(peer.id);
           slot={id:peer.id,session:view.session,revision:view.revision,sequence:incoming,ready:false,alive,epoch:0,
-            channel:null,creating:false,request:null,receipt:null,activeSequence:0,activeDeadline:0,gain:0,pan:0,lowpassHz:null,peer};slots.set(peer.id,slot);
+            channel:null,creating:false,request:null,receipt:null,activeSequence:0,activeDeadline:0,maskClosed:false,gain:0,pan:0,lowpassHz:null,peer};slots.set(peer.id,slot);
         }
         slot.peer=peer;
         const revived=!slot.alive&&alive;
