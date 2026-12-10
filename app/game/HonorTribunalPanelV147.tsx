@@ -85,7 +85,13 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
       </article>)}
     </div>}
 
-    {trial && infraction && <section className={justiceStyles.confirm} aria-labelledby="tribunal-v147-trial">
+    {trial && infraction && status.trialAdjourned && <section className={justiceStyles.confirm} aria-labelledby="tribunal-v147-adjourned">
+      <h4 id="tribunal-v147-adjourned">Audience ajournée · {kindLabel(infraction.kind)}</h4>
+      <p>{JUDGE_LABELS_V147[trial.judge]} reprendra à l’étape « {STEP_LABELS[trial.step]} ». Les pièces et les témoignages déjà entendus restent conservés. Aucun verdict n’a été prononcé dans cette affaire.</p>
+      <button type="button" onClick={() => perform({ type: "resume-trial" })}>Reprendre l&apos;audience</button>
+    </section>}
+
+    {trial && infraction && !status.trialAdjourned && <section className={justiceStyles.confirm} aria-labelledby="tribunal-v147-trial">
       <h4 id="tribunal-v147-trial">Procès · {kindLabel(infraction.kind)}</h4>
       <p>{JUDGE_LABELS_V147[trial.judge]} préside. Barème : {GRAVITY_LABELS_V147[baseGravityV147(tribunal!, infraction)]}.</p>
       <ol className={styles.steps}>{(Object.keys(STEP_LABELS) as (keyof typeof STEP_LABELS)[]).map(step =>
@@ -117,6 +123,7 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
       {trial.step === "defense" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "close-evidence" })}>Clore la présentation des preuves</button></div>}
       {trial.step === "witnesses" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "close-witnesses" })}>Clore l&apos;audition des témoins</button></div>}
       {trial.step === "deliberation" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "hear-verdict" })}>Entendre le verdict</button></div>}
+      <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "adjourn-trial" })}>Ajourner l&apos;audience</button></div>
       <p>Un procès bien mené (preuve d&apos;une contrainte et témoin qui confirme) peut faire descendre la peine d&apos;un cran. Sans élément à charge ou lorsqu&apos;une preuve contraire est présentée, l&apos;acte n&apos;est pas établi et aucune peine n&apos;est prononcée.</p>
     </section>}
 

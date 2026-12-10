@@ -92,6 +92,20 @@ export function isTribunalSaveSuccessorV147(previous: SaveGame, requested: SaveG
     now: requested.updatedAt,
   };
 
+  const beforeAdjournedAt = before?.trial?.adjournedAt;
+  const afterAdjournedAt = after?.trial?.adjournedAt;
+  if (beforeAdjournedAt !== undefined && afterAdjournedAt !== undefined) {
+    // An ordinary stale write cannot continue or replace a suspended hearing.
+    if (!same(before?.trial, after?.trial)) return false;
+  } else if (beforeAdjournedAt !== afterAdjournedAt) {
+    const type = afterAdjournedAt !== undefined ? "adjourn-trial" : "resume-trial";
+    const played = applyTribunalActionV147(before, { type }, {
+      ...context, now: afterAdjournedAt ?? requested.updatedAt,
+    });
+    if (!played.ok || !same(played.tribunal, after) ||
+        requested.profile.honor !== played.honor || requested.justice.declaration !== played.declaration) return false;
+  }
+
   if (newVerdicts.length) {
     // The hearing commits one verdict from its already durable deliberation.
     if (newVerdicts.length !== 1 || before?.trial?.step !== "deliberation" ||
