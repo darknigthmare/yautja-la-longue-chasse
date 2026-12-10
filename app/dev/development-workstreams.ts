@@ -3,10 +3,10 @@ import { devSearchMatches } from "./search";
 
 export const DEV_WORKSTREAM_REVIEW = {
   "date": "2026-12-10",
-  "reviewedAt": "2026-12-10T19:03:46Z",
-  "timeLabel": "20 h 03 (Paris)",
+  "reviewedAt": "2026-12-10T19:16:03Z",
+  "timeLabel": "20 h 16 (Paris)",
   "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "catalogueCommit": "d9338db893c5ac937aed83f5053fc651f95e2572"
+  "catalogueCommit": "5fe6d69a41bb23c28dec86ac16438a0f2cd3d913"
 } as const;
 
 export interface DevDevelopmentWorkstream {
@@ -15,14 +15,74 @@ export interface DevDevelopmentWorkstream {
   summary: string;
   keywords: readonly string[];
   commit: string;
-  pullRequest: number;
-  status: "draft" | "open";
+  pullRequest?: number;
+  status: "draft" | "open" | "composed";
   scope: string;
 }
 
 /** Dated source checkpoints. A link never grants a playable destination or
  * asserts that the latest source is composed into the reviewed candidate. */
 export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = [
+  {
+    "id": "residence-forge-visible",
+    "title": "Foyer · Appliques forgées visibles",
+    "summary": "Les originaux forgés apparaissent à leur emplacement réel dans l’intérieur de la demeure.",
+    "keywords": [
+      "foyer",
+      "demeure",
+      "résidence",
+      "applique",
+      "forge",
+      "original",
+      "exposition",
+      "déménagement"
+    ],
+    "commit": "55624dd60c71291a89f80096990ffd2ea1c6f431",
+    "status": "composed",
+    "scope": "Ce lot est présent dans le candidat consulté. Il lit le registre V149 et retire le dessin du support lorsque l’objet est porté, décroché ou emballé. Le visuel original n’ajoute ni collision, ni interaction, ni lampe de simulation. Les actions et sauvegardes de la demeure gardent leurs conditions de campagne."
+  },
+  {
+    "id": "tribunal-adjournment",
+    "title": "Tribunal · Ajourner et reprendre l’audience",
+    "summary": "Le dossier de justice conserve le même procès et sa même étape pendant un ajournement, puis permet de le reprendre.",
+    "keywords": [
+      "justice",
+      "tribunal",
+      "audience",
+      "procès",
+      "ajournement",
+      "reprise",
+      "témoin",
+      "verdict",
+      "SYS06"
+    ],
+    "commit": "92ee21fcdf6af15d8064e710792ae0c07cb88cc5",
+    "status": "composed",
+    "scope": "Ce lot est présent dans le candidat consulté. Ajourner ou reprendre ne prononce aucun verdict et n’ajoute aucune sanction. Un refus d’écriture conserve l’état précédent. SYS06-R1-07 reste partiel : le lieu réel d’audience, le déplacement des témoins, l’escorte et les quatre parcours originaux restent à produire."
+  },
+  {
+    "id": "arsenal-reference-links-v263",
+    "title": "Arsenal · Références Feral et Dek V263",
+    "summary": "Deux références retrouvent les apparences existantes de leur édition exacte : le gantelet Feral Camo Reveal et le fouet Dek Bone Bison.",
+    "keywords": [
+      "arsenal",
+      "catalogue",
+      "référence",
+      "NECA",
+      "Feral",
+      "Camo",
+      "Reveal",
+      "Dek",
+      "Bone",
+      "Bison",
+      "fouet",
+      "gantelet",
+      "V263"
+    ],
+    "commit": "1fa8bc573c9738284691310dd01f8f67d7d1c3e0",
+    "status": "composed",
+    "scope": "Ce lot est présent dans le candidat consulté. Les deux liens utilisent des modèles, masters et montages déjà existants de la même édition. Choisir une apparence n’accorde aucune arme, statistique ou ressource. Aucun PNG ni statut artistique n’est ajouté ; le reste de l’arsenal garde son suivi propre."
+  },
   {
     "id": "biomask-lifecycle",
     "title": "Biomask · Dégâts, réseau et campagne V3",
@@ -238,7 +298,7 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   {
     "id": "integration-resume",
     "title": "Intégration · Chasse, clinique et sauvegardes",
-    "summary": "La branche de qualification prolonge le candidat #321 par trois corrections communes de sauvegarde, de reprise et de harnais.",
+    "summary": "Le candidat composé réunit la qualification d9338db8, le catalogue, les appliques du foyer, les deux références V263 et l’ajournement du tribunal.",
     "keywords": [
       "intégration",
       "fusion",
@@ -249,10 +309,10 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "récupération",
       "qualification"
     ],
-    "commit": "d9338db893c5ac937aed83f5053fc651f95e2572",
+    "commit": "5fe6d69a41bb23c28dec86ac16438a0f2cd3d913",
     "pullRequest": 321,
     "status": "draft",
-    "scope": "La PR #321 reste au jalon aaee37bd ; le commit lié ici est celui de sa branche de qualification. Son run officiel de génération a réussi le 10 décembre à 17 h 11 UTC. L’admission du nouvel inventaire et la qualification générale restent distinctes. Les suites des PR parallèles affichées ici ne sont pas déclarées composées ; main reste la version de référence."
+    "scope": "Le candidat consulté ajoute ces trois lots à la branche de qualification de #321. La PR #321 reste au jalon aaee37bd ; elle ne contient pas encore ces ajouts. Le run de génération d9338db8 précède cette composition : son succès ne qualifie ni ce nouveau code ni son prochain inventaire. Les suites ouvertes des PR parallèles affichées ici restent hors de cette composition."
   }
 ];
 
@@ -261,7 +321,7 @@ export function devWorkstreamUrl(item: DevDevelopmentWorkstream) {
 }
 
 export function devWorkstreamPullRequestUrl(item: DevDevelopmentWorkstream) {
-  return `https://github.com/darknigthmare/yautja-la-longue-chasse/pull/${item.pullRequest}`;
+  return item.pullRequest ? `https://github.com/darknigthmare/yautja-la-longue-chasse/pull/${item.pullRequest}` : undefined;
 }
 
 export function filterDevDevelopmentWorkstreams(query: string, access: DevRecentFilter = "all") {

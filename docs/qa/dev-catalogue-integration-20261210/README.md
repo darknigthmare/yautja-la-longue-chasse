@@ -49,3 +49,42 @@ CHROMIUM_PATH=/chemin/chromium node scripts/qa-dev-catalogue-browser-20261210.mj
 **Non exécutées lors de la préparation par connecteur GitHub** : l’environnement Cloud est encore en démarrage. Aucun succès de test, lint, navigateur ou build n’est annoncé. La recette de #320 (25 tests, neuf contrôles navigateur) reste une preuve historique de ses propres octets.
 
 Consignes lues : `AGENTS.md`, `docs/GAMEDEV_AGENT_GUIDE.md`, `package.json` et les sources réelles du catalogue/laboratoire. Le guide Link de Next 16.3.5 a été lu dans son dépôt officiel au tag correspondant ; le guide installé dans node_modules reste à relire lorsque le Cloud sera prêt.
+
+## Actualisation sur la composition 5fe6d69a
+
+Le candidat consulté est maintenant 5fe6d69a41bb23c28dec86ac16438a0f2cd3d913. Les têtes et statuts des dix PR suivies ont été relus le 10 décembre à 19 h 16 UTC ; ils sont inchangés depuis le relevé précédent. Les continuations parallèles restent séparées.
+
+Le catalogue passe à **31 accès et treize jalons**. Les trois lots réellement présents sont signalés sans numéro de PR inventé :
+
+- Appliques forgées visibles dans la demeure : parcours de campagne, avec les conditions réelles de foyer et de fabrication.
+- Ajournement et reprise du même procès : parcours de campagne dans le dossier de justice. Le déplacement des témoins, l’escorte et les audiences en lieu réel restent hors de ce lot.
+- Deux références exactes V263 : accès à la personnalisation existante et à son Catalogue des pièces, sans donner d’arme ni modifier les images.
+
+Les liens documentaires pointent vers cette composition, qui contient les trois nouveaux guides. Les autres fiches conservent leurs jalons effectivement composés, sans absorber les nouvelles têtes des PR parallèles.
+
+Une première passe sur 5fe6d69a avant cette actualisation a réussi **9/9 tests catalogue** et le **lint des trois modules**, exit 0. Les sorties et empreintes sont dans outputs/qa-bible-continuation-20261210/dev-catalogue-{tests,lint}.*. Le guide Link de Next installé a désormais été lu dans node_modules/next/dist/docs/01-app/03-api-reference/02-components/link.md.
+
+La nouvelle passe après actualisation et la recette navigateur restent à exécuter. Les résultats précédents ne sont pas attribués aux nouveaux octets.
+
+### Résultats de l’actualisation
+
+- **9/9 tests catalogue**, aucun échec, ignoré ou annulé : dev-catalogue-tests-final.json.
+- **Lint standard réussi** sur les trois modules, le test et le script navigateur. Après les dernières gardes et le cadrage du script, son lint a été répété avec succès.
+- **11 contrôles Chromium réussis** : 31 accès, treize jalons, liens, trois lots composés, retours Ahab par F8 et Lieux, filtres et focus, recherche et catalogue complet à 390 × 844. La vue bureau utilise 1440 × 1000.
+- **Zéro erreur HTTP ou JavaScript, zéro ressource manquante et zéro écriture persistante** pendant la passe finale. Les trois PNG et le rapport final restent dans outputs/qa-bible-continuation-20261210/dev-catalogue-browser/.
+- Les empreintes des sources exécutées décrivent les octets du lot au-dessus de la base 5fe6d69a ; le SHA de base seul ne prétend pas contenir ces modifications.
+
+La première passe navigateur est conservée dans dev-catalogue-browser-initial : ses onze contrôles fonctionnels passaient, mais le même PNG Ahab absent du checkout sparse a produit deux requêtes 404. L’élargissement de la garde à toutes les réponses HTTP a ensuite détecté deux requêtes pour la main City absente ; cet échec reste dans dev-catalogue-browser-http-missing-city. La passe finale a réussi avec les deux blobs originaux matérialisés dans un overlay QA, sans modifier de fichier public. Leur provenance reste dans dev-public-assets.json :
+
+| Fichier à inclure explicitement dans le checkout CI | Blob Git |
+| --- | --- |
+| public/game/customisation/parts/v215/ahab-equipment-study-native.png | 095d9d544c483a4eaaf851df08a14fb02947d459 |
+| public/assets/produced-customisation/city-hand-open-lot08-r2.png | 81d252ac56a2cc5a72a0efa475780ee984169a98 |
+
+Le script utilise normalement le dossier public du dépôt ; aucun chemin propre au sandbox n’est codé dans la source. Il refuse toute réponse HTTP en erreur et cadre les captures des nouveaux lots sur leur première carte.
+
+La relecture visuelle reste partielle : une prévisualisation mobile intermédiaire a été inspectée, puis les cadrages finaux ont été produits et les assertions ont passé. Les nouvelles captures finales ne sont pas déclarées relues. Le banc de composants ne qualifie ni le routage ou CSS de production Next, ni tous les contenus des trois lots, ni leur fidélité artistique.
+
+### Publication et preuves
+
+Les six sources de ce lot sont publiées par les outils GitHub natifs depuis leur contenu rédigé. La vérification de leurs empreintes par rapport au checkout testé reste distincte de la reproduction CI. Les sorties du sandbox ne sont pas transférées pour publier le code. Les preuves CI et ses artifacts doivent être reproduits nativement sur la composition publiée ; les contrôles exécutés dans le sandbox ne leur sont pas réattribués.
