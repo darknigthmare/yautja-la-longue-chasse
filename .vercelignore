@@ -74,3 +74,8 @@ tests
 /public/game/dlc/jim-hopper/
 /public/game/dlc/predator-2-1990/
 /public/game/dlc/killer-of-killers/
+
+# Source-light delivery: every omitted bitmap is bound to the exact source commit.
+/public/game/**/*.png
+/public/game/**/*.webp
+/public/game/**/*.jpg

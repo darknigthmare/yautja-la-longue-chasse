@@ -1,5 +1,0 @@
-
-  ../war-review/dist/app.js    11.1mb ⚠️
-  ../war-review/dist/app.css  198.5kb
-
-⚡ Done in 675ms

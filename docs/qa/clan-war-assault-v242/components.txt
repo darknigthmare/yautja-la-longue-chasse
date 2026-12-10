@@ -1,1 +1,0 @@
-Stage and dock compilation: 0 errors, 0 warnings. CSS intentionally excluded from this compile-only gate; not browser QA.
