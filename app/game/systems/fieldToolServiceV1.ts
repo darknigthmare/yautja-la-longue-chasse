@@ -37,7 +37,7 @@ export function depositFieldToolServiceV1(
       before.speciesId!=="echange-clan-v147" || before.partId!==source)return refuse("Le lot ne correspond pas au devis.");
     const remaining=before.count-removed;
     const expectedQuality=remaining===0?0:source==="bone"
-      ? Number((BigInt(before.qualityTotal)*BigInt(remaining)+BigInt(before.count)/2n)/BigInt(before.count))
+      ? Number((BigInt(before.qualityTotal)*BigInt(remaining)+BigInt(before.count)/BigInt(2))/BigInt(before.count))
       : before.qualityTotal-Math.floor(before.qualityTotal*removed/before.count);
     if((after?.qualityTotal??0)!==expectedQuality)return refuse("La qualité retirée ne correspond pas à la recette.");
     materials.push({...before,count:removed,qualityTotal:before.qualityTotal-expectedQuality});

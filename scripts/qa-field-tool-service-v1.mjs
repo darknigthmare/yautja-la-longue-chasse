@@ -49,7 +49,8 @@ try{
     await page.locator('[data-field-forge-clan="CL7"] button').click();
     await page.waitForFunction(()=>document.querySelector("[data-service-summary]")?.getAttribute("data-status")==="working");
     let snap=await state();assert.equal(snap["data-ownership"],"true");assert.equal(snap["data-available"],"false");
-    assert.equal(snap["data-purchase"],"already-owned");assert.equal(snap["data-stock"],"3");
+    assert.equal(snap["data-purchase"],"already-owned");
+    await page.getByText("Ton Flaying Tool est déposé à la forge.",{exact:false}).waitFor({state:"attached"});assert.equal(snap["data-stock"],"3");
     await page.getByRole("button",{name:"Refuser la prochaine écriture",exact:true}).click();
     await page.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
     await page.getByText(/Travail non confirmé/).waitFor();assert.equal((await state())["data-work"],"0");

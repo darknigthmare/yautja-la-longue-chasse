@@ -1,5 +1,6 @@
 import React,{useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
+import HuntFieldGuideV112 from "../../app/game/HuntFieldGuideV112";
 import ConservationPanelV112,{type ConservationPanelActionV112} from "../../app/game/ConservationPanelV112";
 import {defaultSave,loadSaveWithStatus,writeSaveWithStatus,reconcileSaveWrite,SAVE_STORAGE_KEY} from "../../app/game/save";
 import {commitHunterCustomizationV146} from "../../app/game/systems/hunterCustomizationPersistenceV146";
@@ -53,6 +54,9 @@ function Fixture(){
       data-purchase={quoteFieldToolV111(save,"flaying-tool").failure}>
       Poste {screen} · original possédé {ownsFieldToolV111(save.inventory,"flaying-tool")?"oui":"non"}
       {" · "}disponible {fieldToolAvailableV111(save.inventory,"flaying-tool")?"oui":"non"}</p>
+    <HuntFieldGuideV112 bindings={save.settings.controlBindings} phase="running" climbing={false} grounded
+      stamina={100} corpseNearby={false} toolOwned={fieldToolAvailableV111(save.inventory,"flaying-tool")}
+      toolDeposited={!!order&&order.status!=="received"} toolCondition={ledger.toolCondition}/>
     <div><button onClick={()=>{failure="before";setStatus("Prochaine écriture refusée");}}>Refuser la prochaine écriture</button>{" "}
       <button onClick={()=>{failure="after";setStatus("Prochain accusé perdu");}}>Perdre le prochain accusé</button>{" "}
       <button onClick={()=>{

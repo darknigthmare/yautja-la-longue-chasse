@@ -21840,6 +21840,7 @@ export default function HuntCanvas({
       {!frozenCustomLevel && activeAccessibility.fieldGuide && <HuntFieldGuideV112 bindings={activeBindings} gamepadButtons={activeAccessibility.gamepadButtons}
         phase={ui.phase} climbing={ui.climbing} grounded={ui.grounded} stamina={ui.stamina} corpseNearby={!!ui.huntRiteMenu}
         gripExhausted={ui.gripExhaustedV112} toolOwned={fieldToolAvailableV111(inventory,"flaying-tool")}
+          toolDeposited={!!inventory.harvestV112?.fieldToolServiceV1 && inventory.harvestV112.fieldToolServiceV1.status!=="received"}
         toolCondition={ui.toolConditionV112} fieldLoad={ui.fieldLoadV112}
         navigation={ui.canopyNavigationV112} gripInput={activeAccessibility.gripInput} rite={ui.huntRiteMenu}/>}
       {/* Bloc : objectif courant annoncé aux lecteurs d’écran. */}
