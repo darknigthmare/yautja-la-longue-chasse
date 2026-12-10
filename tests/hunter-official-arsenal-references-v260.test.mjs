@@ -131,10 +131,10 @@ test("the existing masters and modular pieces retain their exact bytes, dimensio
   assert.equal(seen.size, 23);
 });
 
-test("current coverage removes nine missing references without inventing models or completing absent views", () => {
+test("current coverage retains the nine V260 links and separate V261 study without completing absent views", () => {
   const totals = api.hunterCustomizationCoverageTotalsV258();
-  assert.equal(totals.referenceCount, 407);
-  assert.equal(totals.arsenalReferenceCount, 57);
+  assert.equal(totals.referenceCount, 408);
+  assert.equal(totals.arsenalReferenceCount, 58);
   assert.equal(totals.referenceOnlyCount, 239);
   assert.equal(totals.producedStudyCount, 5);
   assert.equal(totals.missingArtCount, 234);

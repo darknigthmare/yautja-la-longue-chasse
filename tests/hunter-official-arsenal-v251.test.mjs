@@ -23,8 +23,8 @@ const historical = linked.filter(reference => reference.id !== "city-plasma-cast
   && api.hunterOfficialArsenalLinksV251(reference.id).some(link => !link.sourceLinkV258 && !link.sourceLinkV260));
 const warriorId = "arme-necaother-warrior-fleau-et-hache-neca";
 
-test("44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath", () => {
-  assert.equal(historical.length, 44);
+test("45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath", () => {
+  assert.equal(historical.length, 45);
   const hashes = new Set();
   for (const reference of historical) {
     assert.equal(reference.integration, "reference-a-illustrer", "historical source records stay unchanged");
@@ -178,8 +178,8 @@ test("selecting a locked family's art does not bypass the existing campaign equi
 test("coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies", () => {
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
-  assert.equal(total("referenceCount"), 407);
-  assert.equal(total("arsenalReferenceCount"), 57);
+  assert.equal(total("referenceCount"), 408);
+  assert.equal(total("arsenalReferenceCount"), 58);
   assert.equal(total("modularReferenceCount"), 6);
   assert.equal(total("accessoryReferenceCount"), 5);
   assert.equal(total("runtimeModuleCount"), 72);

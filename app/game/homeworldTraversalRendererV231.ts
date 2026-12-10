@@ -1,10 +1,12 @@
 /** Canvas presentation only. Geography/collisions remain owned by the versioned simulation. */
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
 import { drawTraversalAvatarV246, drawTraversalFootHunterV246, traversalInspectionAppearanceV260, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
-import { CANOPY_GLIDER_ART_V260, CANOPY_GLIDER_FRAMES_V260, canopyGliderFamilyReadyV260,
-  canopyGliderImageV260, stepCanopyGliderPresentationV260, type CanopyGliderPresentationV260 } from './homeworldCanopyGliderV260';
+import { CANOPY_GLIDER_ART_V260,
+  stepCanopyGliderPresentationV260, type CanopyGliderPresentationV260 } from './homeworldCanopyGliderV260';
+import { CANOPY_WING_RIG_V261, canopyWingImageV261, canopyWingSourceReadyV261 } from './canopyWingRigV261';
 import { traversalTransportPilotVisibilityV252 } from './homeworldTraversalProfilesV252';
 import { traversalOccupantLayersV253 } from './homeworldTraversalOccupantV253';
+import { traversalUtilityImageReadyV261, traversalUtilityStationV261 } from './homeworldUtilityStationsV261';
 import { traversalTransportArtV246, traversalTransportGeometryV246, traversalMountedPoseV246 } from './homeworldTraversalRiderV246';
 import {
   capitalPlacesForV231, enemyDefV227, hazardActiveV225,
@@ -676,18 +678,25 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
     report?: (selected: number, ready: number, error: number, calibration: string) => void },
   canopyPresentation?: CanopyGliderPresentationV260) {
   const isCanopy = mode === 'vehicle' && modelId === 'canopy_glider';
-  const canopyImages = isCanopy ? CANOPY_GLIDER_FRAMES_V260.map(frame => sprite(frame.src)) : [];
-  const harnessReady = isCanopy && canopyGliderFamilyReadyV260(canopyImages);
-  const art = harnessReady ? CANOPY_GLIDER_ART_V260 : traversalTransportArtV246(modelId, mode);
-  const nativeTransport = art ? sprite(art.src) : null;
-  const transport = harnessReady ? canopyGliderImageV260(g.canvas, canopyImages as HTMLImageElement[],
+  const canopyImage = isCanopy ? sprite(CANOPY_WING_RIG_V261.source) : null;
+  const harnessReady = isCanopy && canopyWingSourceReadyV261(canopyImage);
+  const utilityStation = traversalUtilityStationV261(modelId, mode);
+  const utilityImage = utilityStation ? sprite(utilityStation.art.src) : null;
+  const utilityReady = traversalUtilityImageReadyV261(utilityStation, utilityImage);
+  const art = harnessReady ? CANOPY_GLIDER_ART_V260
+    : utilityReady ? utilityStation!.art : traversalTransportArtV246(modelId, mode);
+  const nativeTransport = utilityReady ? utilityImage : art ? sprite(art.src) : null;
+  const transport = harnessReady ? canopyWingImageV261(g.canvas, canopyImage!,
     canopyPresentation?.progress ?? (rider ? 1 : 0)) : nativeTransport;
   if (isCanopy && g.canvas?.dataset) g.canvas.dataset.canopyGliderArtV260 = harnessReady ? 'suspended-harness' : 'legacy-gondola';
+  if (isCanopy && g.canvas?.dataset) g.canvas.dataset.canopyWingModeV261 = harnessReady ? 'single-source-mesh' : 'legacy-gondola';
+  if (g.canvas?.dataset) g.canvas.dataset.utilityStationV261 = utilityStation
+    ? utilityReady ? 'illustrated-station' : 'legacy-unresolved-station' : '';
   if (transport && art) {
     const geometry = traversalTransportGeometryV246(art, harnessReady ? 1536 : nativeTransport!.naturalWidth,
       harnessReady ? 1024 : nativeTransport!.naturalHeight, heading, zoom, p);
-    const occupantLayers = traversalOccupantLayersV253(modelId, mode);
-    const pilotVisibility = traversalTransportPilotVisibilityV252(modelId, mode);
+    const occupantLayers = utilityReady ? utilityStation!.occupantLayers : traversalOccupantLayersV253(modelId, mode);
+    const pilotVisibility = utilityReady ? 'visible' : traversalTransportPilotVisibilityV252(modelId, mode);
     const visibleRider = pilotVisibility === 'visible' ? rider : undefined;
     const appearance = visibleRider ? visibleRider.visual.inspectionHideEquipmentV260
       ? traversalInspectionAppearanceV260(visibleRider.visual.appearance) : visibleRider.visual.appearance : null;
@@ -1055,7 +1064,10 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
       : canopyPresentation.mounted ? 'deploying' : 'folding' : '';
   const visual = options.playerVisualV246;
   canvas.dataset.modularPlayerV246 = visual ? visual.appearance.userVariant?.variantId ?? visual.appearance.bodyMorphId : 'legacy';
-  const pilotVisibility = s.mode === 'foot' ? 'on-foot' : traversalTransportPilotVisibilityV252(s.modelId, s.mode);
+  const utilityStation = s.mode === 'vehicle' ? traversalUtilityStationV261(s.modelId, s.mode) : null;
+  const utilityReady = traversalUtilityImageReadyV261(utilityStation, utilityStation ? sprite(utilityStation.art.src) : null);
+  canvas.dataset.utilityStationV261 = '';
+  const pilotVisibility = s.mode === 'foot' ? 'on-foot' : utilityReady ? 'visible' : traversalTransportPilotVisibilityV252(s.modelId, s.mode);
   canvas.dataset.riderVisibilityV252 = pilotVisibility;
   canvas.dataset.mountedRiderV246 = String(!!visual && s.mode !== 'foot' && pilotVisibility === 'visible');
   const report = (selected: number, ready: number, error = 0, calibration = 'ground') => {

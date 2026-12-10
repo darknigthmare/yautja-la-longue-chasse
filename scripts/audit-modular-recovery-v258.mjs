@@ -20,6 +20,9 @@ const built = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
   export * from './app/game/hunterKneeGuardsV259';
   export * from './app/game/hunterOfficialArsenalReferencesV260';
   export * from './app/game/homeworldCanopyGliderV260';
+  export * from './app/game/canopyWingRigV261';
+  export * from './app/game/hunterOfficialCitySupportV261';
+  export {default as UTILITY_STATIONS_V261} from './app/game/data/homeworldUtilityStationsV261.json';
 ` }, bundle: true, packages: 'external', platform: 'node', format: 'cjs', write: false, logLevel: 'silent' });
 const loaded = { exports: {} };
 new Function('require', 'module', 'exports', built.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);
@@ -39,7 +42,8 @@ const entries = catalogue.map(entry => {
     integrationHistorique: entry.integration, sourceTitle: entry.sourceTitle, sourceUrl: entry.sourceUrl,
     modelIds: arsenal.map(link => link.entry.id), missingArtOrLink: missing,
     canonicalFidelity: 'not-certified-1-to-1', noteHistorique: entry.note ?? '',
-    noteActuelle: arsenal.find(link => link.sourceLinkV260)?.sourceLinkV260.note ?? '' };
+    noteActuelle: arsenal.find(link => link.sourceLinkV260)?.sourceLinkV260.note
+      ?? m.HUNTER_OFFICIAL_CITY_SUPPORT_V261.find(source => source.id === entry.id)?.note ?? '' };
 }).sort((a, b) => a.slot.localeCompare(b.slot) || a.label.localeCompare(b.label));
 const totals = m.hunterCustomizationCoverageTotalsV258();
 const remaining = entries.filter(entry => entry.missingArtOrLink);
@@ -75,8 +79,23 @@ if (version >= 260) {
     links: m.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V260 }, null, 2) + '\n');
   await writeFile(output + '/recovered-mobility-art.json', JSON.stringify({ version,
     modelId: 'canopy_glider', count: m.CANOPY_GLIDER_FRAMES_V260.length,
-    note: 'Quatre poses du harnais original Canopy récupérées et raccordées. Ce sous-catalogue ne réduit pas le nombre de références officielles restantes ; le sac dorsal demeure ouvert.',
+    note: version >= 261
+      ? 'Quatre poses historiques du Canopy conservées. V261 anime uniquement le master déployé ; les trois autres poses restent des études archivées. Ce sous-catalogue ne réduit pas le nombre de références officielles restantes ; le sac dorsal demeure ouvert.'
+      : 'Quatre poses du harnais original Canopy récupérées et raccordées. Ce sous-catalogue ne réduit pas le nombre de références officielles restantes ; le sac dorsal demeure ouvert.',
     artStatus: 'generated-unvalidated', canonicalFidelity: 'original-not-franchise-replica',
     entries: m.CANOPY_GLIDER_FRAMES_V260 }, null, 2) + '\n');
+}
+if (version >= 261) {
+  await writeFile(output + '/original-utility-stations.json', JSON.stringify({ version,
+    note: 'Trois nouveaux postes de conduite illustrés sur les utilitaires originaux du projet. Les contacts et le pilote sont actifs uniquement avec la nouvelle image décodée ; les anciennes sources restent des secours complets sans poste inventé.',
+    count: m.UTILITY_STATIONS_V261.profiles.length, source: m.UTILITY_STATIONS_V261 }, null, 2) + '\n');
+  await writeFile(output + '/canopy-presentation.json', JSON.stringify({ version, modelId: 'canopy_glider',
+    mode: 'single-source-continuous-2d-deformation', runtimeSourceCount: 1,
+    source: m.CANOPY_WING_RIG_V261.source, sha256: m.CANOPY_WING_RIG_V261.sourceSha256,
+    limits: m.CANOPY_WING_RIG_V261.limits }, null, 2) + '\n');
+  await writeFile(output + '/city-short-support-study.json', JSON.stringify({ version,
+    count: m.HUNTER_OFFICIAL_CITY_SUPPORT_V261.length,
+    note: 'Étude générée distincte du modèle HCG historique. Source de figurine, vue trois-quarts, joints fixes ; aucune certification 1:1 ni mécanisme caché déduit.',
+    entries: m.HUNTER_OFFICIAL_CITY_SUPPORT_V261 }, null, 2) + '\n');
 }
 console.log(JSON.stringify({ version, references: entries.length, remaining: remaining.length, totals }));

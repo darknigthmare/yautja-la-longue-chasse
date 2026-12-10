@@ -390,6 +390,36 @@ test("City's underside stays on the generic yoke in actual DOM and Canvas withou
   t.diagnostic(`${cases} actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales`);
 });
 
+test("City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting", t => {
+  let cases = 0;
+  for (const morphology of ["classic-jungle-screen", "super-berserker-screen", "hornhead-life-and-death"])
+    for (const facing of [-1, 1]) for (const pose of ["idle", "run", "climb"])
+      for (const localAim of [-.6, 0, .6]) for (const scale of [.5, 1.4]) {
+        const angle = facing > 0 ? localAim : Math.PI - localAim;
+        const f = fixture("plasma-caster", "city-neca-short-mount-study-v261", true, facing, angle);
+        f.appearance = m.applyHunterMorphologyProfileV185(f.appearance, morphology);
+        f.renderCaseLabel = `${morphology}:${pose}:${facing}:${localAim}:${scale}`;
+        loadNativeParts(f);
+        const frame = m.retargetUserHunterRigFrame(f.appearance,
+          m.solveHunterRig({ pose, phase: .37, facing, scale, worldX: 83, worldY: -51, aimAngle: angle }));
+        const canvas = canvasRecorder();
+        runtime.drawProducedArsenalLayer(canvas.context, f.assets, f.visual, frame, "casterCannon");
+        const markup = previewMarkup(f, { rigFrame: frame });
+        const actual = fixedAssemblyMatrix(canvas.draws, f, markup, "produced-caster");
+        const shoulder = frame.bones[m.producedArsenalCasterShoulderBone(f.visual)];
+        pointClose(point(actual, f.visual.pivot), { x: shoulder.e, y: shoulder.f }, 1e-8,
+          `${f.renderCaseLabel}: mounting shoe on anatomical shoulder`);
+        close(Math.hypot(actual.a, actual.b), scale * 95 / 1190);
+        close(Math.hypot(actual.c, actual.d), scale * 95 / 1190);
+        pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", angle, f.appearance),
+          point(actual, f.visual.muzzle), 1e-8, "the rendered oblong aperture owns the launch point");
+        directionClose(vector(actual, { x: 1, y: 0 }), angle);
+        assert.doesNotMatch(markup, /data-rig-slot="caster-(?:mount|upper-arm|lower-arm|yoke)"/);
+        cases++;
+      }
+  t.diagnostic(`${cases} actual City V261 DOM/Canvas poses with one complete short mount and no generic duplicate`);
+});
+
 test("each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon", t => {
   const entries = nativeEntriesFor(["plasma-caster"], []).filter(entry =>
     m.producedArsenalVisualFor({ producedArsenalSelections: { "plasma-caster": entry.id } }, "plasma-caster")?.muzzle);

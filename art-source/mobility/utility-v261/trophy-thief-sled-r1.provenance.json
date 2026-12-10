@@ -1,0 +1,38 @@
+{
+  "version": 261,
+  "modelId": "trophy_thief_sled",
+  "generator": "openai-imagegen-built-in",
+  "originId": "exec-78877b5a-f5ad-4c25-a0ef-44138f116863.png",
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "original-not-franchise-replica",
+  "sourceBytesPreserved": true,
+  "sourcePath": "art-source/mobility/utility-v261/trophy-thief-sled-r1.png",
+  "publicPath": "/game/mobility/utility-v261/trophy-thief-sled-r1.png",
+  "sha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11",
+  "bytes": 2320833,
+  "sourceDimensions": [
+    1536,
+    1024
+  ],
+  "reference": {
+    "sourcePath": "art-source/mobilite/vehicules-montures/v0.2-individual-hd/28_trophy_thief_sled__3q_left.png",
+    "sha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb"
+  },
+  "prompt": "Use case: precise-object-edit. Asset type: transparent game vehicle sprite for the original fan-game Yautja — The Long Hunt. Input image 1 is the edit target, the existing Trophy Thief Sled. Produce one complete vehicle, same three-quarter LEFT-facing view, same dark weathered gunmetal and bronze panels, purple emitters, two forward telescopic loading claws, and large EMPTY rear trophy cage. Preserve these defining features. Remove the atmospheric background and ground shadow entirely, real transparent alpha around and through open spaces. Add a clearly engineered EMPTY single-person driving station OUTSIDE and directly IN FRONT OF the rear cargo cage, behind the roots of the two forward loading claws. This is a new original design addition, not a reconstruction of hidden parts. Show an obvious padded saddle with short backrest, two separate cylindrical handgrips on short telescoping control arms reaching forward from this seat, and two separate ribbed footrest plates on adjustable supports below and forward of the saddle. The saddle, both control grip ends and both footrest top surfaces must be visibly distinct, not hidden by rails, cage bars or other panels. Leave open space above the saddle for a separately rendered tall muscular pilot, with room for head, elbows and knees. The cargo cage stays behind the rider and remains visibly a cage for trophies. No driver, person, body parts, cargo, trophies, text, labels, logo, UI, border or watermark. Keep the entire craft unclipped with modest transparent margin in a 3:2 landscape canvas. Detailed sharp hand-painted bitmap matching the source, restrained purple light only in existing machinery.",
+  "review": {
+    "method": "assistant-source-inspection-not-human-certification",
+    "observed": [
+      "Empty saddle ahead of the cargo cage",
+      "Two independent articulated control grips",
+      "Two ribbed footrests on adjustable arms",
+      "Cargo cage and two loading claws retained"
+    ],
+    "limits": [
+      "Static single view reflected for reverse heading",
+      "The station is a new original addition, not proof of hidden geometry",
+      "Adjustable support links are presentation extensions; no independent mechanical-parts animation is claimed."
+    ],
+    "canvasInspection": "Six native bodies and two modular bodies, both headings, without equipment; see production/freeroam-continuation-v261/utilities/visual-review.json",
+    "humanArtReviewCompleted": false
+  }
+}
