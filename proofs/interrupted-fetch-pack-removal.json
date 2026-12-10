@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "REMOVED_EXACT_INTERRUPTED_DOWNLOAD_TEMPORARY_PACK",
+  "observedAtUtc": "2026-12-10T08:53:40.557072+00:00",
+  "path": "/workspace/scratch/f11ad19fed5f/yautja-delivery/.git/objects/pack/tmp_pack_Butm2f",
+  "authorization": "Explicit root instruction to remove only this exact temporary pack; parent reported interrupted process52690 exit130.",
+  "checks": {
+    "ordinaryFile": true,
+    "symlink": false,
+    "hardLinkCount": 1,
+    "matchedPreviouslyAuditedSize": true,
+    "packSignature": "PACK",
+    "packVersion": 2,
+    "temporaryNameNotGitIndexedPackName": true,
+    "matchingIndexCandidatesAbsent": [
+      "/workspace/scratch/f11ad19fed5f/yautja-delivery/.git/objects/pack/tmp_pack_Butm2f.idx",
+      "/workspace/scratch/f11ad19fed5f/yautja-delivery/.git/objects/pack/tmp_idx_Butm2f",
+      "/workspace/scratch/f11ad19fed5f/yautja-delivery/.git/objects/pack/pack-107801588def7a54558d561a2768363cb5b147ee.idx"
+    ],
+    "interruptedProcessAbsent": true,
+    "openFileHolders": [],
+    "unreadableProcessFdDirectories": [],
+    "sameInodeSizeMtimeImmediatelyBeforeDeletion": true
+  },
+  "removedFile": {
+    "bytes": 4869292031,
+    "allocatedBytes": 4869296128,
+    "inode": 263571,
+    "device": 65040
+  },
+  "filesystemBefore": {
+    "total": 20957446144,
+    "used": 16689774592,
+    "free": 3177152512
+  },
+  "filesystemAfter": {
+    "total": 20957446144,
+    "used": 11820478464,
+    "free": 8046448640
+  },
+  "measuredFreeIncreaseBytes": 4869296128,
+  "accounting": "Recovery of our interrupted download created during this turn. Not counted as initial workspace space saved; separate from initial dependency deduplication.",
+  "keptInPlace": [
+    "yautja-delivery",
+    "backup",
+    "audit/light-metadata.git"
+  ],
+  "otherDeletion": false
+}

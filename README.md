@@ -23,10 +23,24 @@ Les archives conservent les copies stables de l'inventaire. Les autres conversat
 
 Ne pas fusionner cette branche de sauvegarde dans `main` : son arborescence est volontairement limitée aux archives et preuves de conservation. L'amélioration de la page développeur est livrée séparément dans une branche de code.
 
-## Nettoyage
+## Nettoyage réalisé
 
-Les sources du jeu et les travaux en cours ont été conservés. Trois installations de dépendances ont été comparées fichier par fichier, puis remplacées par des liens vers la même installation vérifiée. Le reçu de nettoyage précise les volumes mesurés et les contrôles de résolution des dépendances.
+Trois installations de dépendances ont été comparées fichier par fichier, puis remplacées par des liens vers la même installation vérifiée. Le gain d’espace libre mesuré pendant cette opération est de **2 797 158 400 octets, soit 2,60 Gio**. Le reçu `proofs/cleanup-local-result.json` précise les mesures et la résolution des dépendances après remplacement.
 
-Le manifeste `proofs/saved-files-restore-manifest.json` répertorie 465 fichiers supplémentaires déjà conservés exactement dans le commit source. Les 71 variantes du troisième ZIP complètent la sauvegarde des 536 fichiers comparés, soit 639 142 258 octets. Les autres archives sauvegardées ne sont pas incluses dans ce nettoyage.
+Les 536 fichiers sauvegardés comparés disposent d’une conservation vérifiée : 465 copies identiques dans le commit source et 71 variantes dans le troisième ZIP. Les reçus du service confirment **535 mises à la corbeille**, soit **636 749 869 octets** : 464 copies déjà dans Git et les 71 variantes archivées.
 
-Les fichiers ChatGPT ne deviennent candidats au nettoyage qu'après comparaison de leurs octets avec un blob accessible dans GitHub. Les variantes différentes, les transferts non confirmés et les fichiers protégés restent conservés.
+Un seul résultat reste incertain : `kwei.png`, **2 392 389 octets**, a reçu une réponse HTTP 429. Les lectures officielles suivantes n’ont pas confirmé son état. L’opération n’a jamais été répétée. Sa copie Git immuable et son empreinte restent dans le manifeste de restauration. Le résultat public complet figure dans `proofs/saved-files-cleanup-result.json` ; aucun identifiant privé de fichier n’est publié.
+
+Les 536 identifiants ont été tentés une seule fois, avec 190 reçus réconciliés. Le quota du compte GPT n’a pas été mesuré : le volume déplacé à la corbeille ne doit pas être présenté comme une baisse de quota constatée. Les gros lots de customisation qui n’ont pas encore été vérifiés intégralement restent conservés.
+
+Les copies temporaires de vérification ont été retirées. Leur retrait et celui d’un téléchargement interrompu annulent seulement l’espace utilisé par ce travail ; ils ne sont pas ajoutés au gain initial de 2,60 Gio.
+
+## Page développeur
+
+L’amélioration du catalogue `/dev` est publiée dans la [PR 313](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/313), source `f34c9ac2cf167ee07fd9d630f9dda3f4db83682a`. La relecture des 76 fichiers publiés est conservée dans `proofs/dev-final-published-readback.json`.
+
+Elle ajoute 14 fiches récentes, la recherche sans accents, le filtre d’accès, les parcours et limites réels, ainsi qu’un essai temporaire de la Réserve. Le registre démarre vide ; les préparatifs, le déploiement et le terrain utilisent les composants existants. La session possède sa remise à zéro et son retour F8.
+
+La compilation de production et le parcours développeur sur la source applicative `74a20326` ont réussi dans [l’exécution 48504186205](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48504186205). La nouvelle source conserve ces octets applicatifs et actualise seulement l’inventaire documentaire après deux revues indépendantes. Les contrôles du nouvel inventaire et la livraison du site restent suivis séparément ; cette sauvegarde ne prétend pas que le nouveau site est déjà en ligne.
+
+Cette branche d’archives ne produit pas de site. Son `vercel.json` désactive les déploiements automatiques pour son seul nom de branche, conformément à la [configuration Git de Vercel](https://vercel.com/docs/project-configuration/git-configuration#gitdeploymentenabled).

@@ -1,0 +1,10 @@
+{
+  "remote_commit": "1989c6a0ae61eb46a9de29cf16c1905301d721a4",
+  "branch": "archive/gpt-local-files-20261210",
+  "name": "Yautja_Variantes_Archives_20261210.zip",
+  "bytes": 6805051,
+  "sha256": "c6c240dbd34f6db12cb345df9f7572c51b0b5a54bf20372bdd811763eb49a22a",
+  "git_blob_sha1": "0cb62b215f2466e12c49cf0c1fe8d845d0a4b389",
+  "verified": true,
+  "method": "Independent git fetch and git show from remote commit; SHA256 comparison"
+}
