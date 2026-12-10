@@ -17,7 +17,8 @@ test('the real server catalogue preserves every destination and disables control
   assert.ok(categories.every(button => /\bdisabled=""/.test(button)));
   const search = html.match(/<input\b[^>]*data-dev-search=[^>]*>/)?.[0];
   assert.ok(search && /\bdisabled=""/.test(search));
-  const nativePaths = html.slice(html.indexOf('data-dev-native-paths'), html.indexOf('</details>'));
+  const nativeStart = html.indexOf('data-dev-native-paths');
+  const nativePaths = html.slice(nativeStart, html.indexOf('</details>', nativeStart));
   const nativeButtons = [...nativePaths.matchAll(/<button\b[^>]*>/g)];
   assert.ok(nativeButtons.length > 0);
   assert.ok(nativeButtons.every(match => /\bdisabled=""/.test(match[0])));

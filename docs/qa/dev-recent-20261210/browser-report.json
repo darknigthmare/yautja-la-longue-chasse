@@ -1,0 +1,33 @@
+{
+  "scope": "Actual /dev React client and native reserve components in an isolated esbuild host; not a full Next deployment or complete hunt.",
+  "checks": [
+    "Fourteen recent cards rendered in the actual client.",
+    "Accent-insensitive search, combined access filter, empty state and reset.",
+    "390px layout without horizontal overflow in the recent panel.",
+    "Keyboard launch enters the native reserve preparation and updates the direct URL.",
+    "Native stasis choice and manifest commands acknowledge temporary state.",
+    "Restart replaces the native owner and restores an empty stasis register.",
+    "F8 returns to the recent launch button with keyboard focus restored.",
+    "No storage writes during preparation, reset or return; protected local value unchanged."
+  ],
+  "errors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "missingAssets": [
+    "/game/assets/v2/environments/jungle/layers/far-lake.webp",
+    "/game/backgrounds/jungle-depth-v4.webp",
+    "/game/backgrounds/desert-depth-v8.png",
+    "/game/backgrounds/ice-depth-v4.webp",
+    "/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png"
+  ],
+  "result": "passed-with-sparse-asset-limit"
+}

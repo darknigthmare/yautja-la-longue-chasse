@@ -3,9 +3,18 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts" | "reserve-hunt";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
+  {
+    id: "dev-reserve-hunt", category: "exercises", kind: "exercise", exercise: "reserve-hunt",
+    label: "Réserve · Stase, largage et terrains hybrides",
+    description: "Le bureau natif et ses six étapes, le marché, la capture de faune, la cinématique de largage et les secteurs hybrides. Rang Élite, coque et 3 000 marques préparés ; le registre de stase commence vide.",
+    walkthrough: ["Choisis un monde. Dans Stase, prépare une capture de faune locale ou achète un caisson et sélectionne son occupant.",
+      "Règle l’équipement, la doctrine, l’avance des proies et le point d’insertion. Lis le manifeste puis confirme le départ.",
+      "Joue la séquence de largage, parcours les secteurs et essaie une capture non létale. Reviens à l’extraction pour lire le bilan et archiver l’essai.",
+      "Ouvre les réglages ou la pause, puis reprends. F8 revient au catalogue ; Recommencer crée un registre vide. Aucun achat ni résultat n’est écrit dans ta campagne."],
+  },
   {
     id: "dev-reference-parts", category: "exercises", kind: "exercise", exercise: "reference-parts",
     label: "Équipement Ahab · Études visuelles des pièces",
