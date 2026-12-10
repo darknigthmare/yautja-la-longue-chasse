@@ -16,6 +16,7 @@ const built = await build({ stdin: { resolveDir: root, loader: "ts", contents: `
   export {hunterOfficialEquipmentAssetsV258, HUNTER_OFFICIAL_EQUIPMENT_V258, selectHunterOfficialEquipmentV258} from './app/game/hunterOfficialEquipmentV258';
   export {hunterWristComputerBlockedV258} from './app/game/hunterEquipmentReadinessV258';
   export {hunterLasershotAssetsV258} from './app/game/hunterOfficialEquipmentArsenalV258';
+  export {hunterKneeGuardAssetsV259} from './app/game/hunterKneeGuardsV259';
   export {producedArsenalVisualFor} from './app/game/producedArsenal';
   export * from './app/game/hunterMountedPose';
   export * from './app/game/hunterMountedCarry';
@@ -45,6 +46,9 @@ const code = ts.transpileModule(ts.createPrinter().printNode(ts.EmitHint.Unspeci
 const loaderCode = ts.transpileModule(await readFile(root + "app/game/systems/nativeImagePreloadV94.ts", "utf8"), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText;
+const recoveryCode = ts.transpileModule(await readFile(root + "app/game/useHunterImageRecoveryV258.ts", "utf8"), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText;
 const retained = m.goldenAngelScabbardSourcesV252();
 const defaultAppearance = m.defaultSave("2026-12-08T00:00:00.000Z").appearance;
 const selected = m.selectGoldenAngelScabbardV252(defaultAppearance, m.GOLDEN_ANGEL_SCABBARD_V252.referenceId);
@@ -56,8 +60,8 @@ function descendants(value) {
   return [value, ...descendants(value.props?.children)];
 }
 function harness(initialProps) {
-  const states = [], effects = [], requests = [], refreshes = [];
-  let stateCursor = 0, effectCursor = 0, pending = [], props = initialProps, tree;
+  const states = [], memos = [], effects = [], requests = [], refreshes = [];
+  let stateCursor = 0, memoCursor = 0, effectCursor = 0, pending = [], props = initialProps, tree;
   const Image = class {
     constructor() { requests.push(this); this.naturalWidth = 0; this.naturalHeight = 0; }
     decode() { return new Promise((resolve, reject) => { this.resolve = resolve; this.reject = reject; }); }
@@ -70,23 +74,35 @@ function harness(initialProps) {
       return { ok: true, arrayBuffer: async () => new ArrayBuffer(0) };
     },
   });
-  const component = runInNewContext(`${code}\nMountedHunterPreview`, {
-    ...m, ...loader, React: { createElement }, HunterRigPreview: "production-rig-placeholder", styles: {},
+  const hooks = {
+    useRef(initial) { return hooks.useState({ current: initial })[0]; },
     useState(initial) {
       const index = stateCursor++;
       if (!(index in states)) states[index] = typeof initial === "function" ? initial() : initial;
       return [states[index], update => { states[index] = typeof update === "function" ? update(states[index]) : update; }];
     },
-    useMemo: calculate => calculate(),
+    useMemo(calculate, dependencies) {
+      const index = memoCursor++, previous = memos[index];
+      if (!previous || dependencies.some((value, i) => !Object.is(value, previous.dependencies[i])))
+        memos[index] = { dependencies, value: calculate() };
+      return memos[index].value;
+    },
     useEffect(effect, dependencies) {
       const index = effectCursor++, previous = effects[index];
       if (!previous || dependencies.some((value, i) => !Object.is(value, previous.dependencies[i]))) {
         pending.push(() => { previous?.cleanup?.(); effects[index] = { dependencies, cleanup: effect() }; });
       }
     },
+  };
+  const useHunterImageRecoveryV258 = runInNewContext(`${recoveryCode}\nexports.useHunterImageRecoveryV258`, {
+    exports: {}, require: name => name === "react" ? hooks : loader,
+  });
+  const component = runInNewContext(`${code}\nMountedHunterPreview`, {
+    ...m, ...loader, ...hooks, useHunterImageRecoveryV258,
+    React: { createElement }, HunterRigPreview: "production-rig-placeholder", styles: {},
   });
   function render(next = props) {
-    props = next; stateCursor = 0; effectCursor = 0; pending = [];
+    props = next; stateCursor = 0; memoCursor = 0; effectCursor = 0; pending = [];
     tree = component(props); for (const effect of pending) effect(); return tree;
   }
   render();
@@ -217,7 +233,7 @@ test("the actual mounted preloader waits for Feral, rejects wrong dimensions, re
   h.unmount();
 });
 
-test("an unavailable City computer hidden by the equipped wrist shield cannot block the mounted rider or its selected chest", async () => {
+test("optional official equipment belongs to the rider previews and cannot block the required mounted composition", async () => {
   const city = m.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.id === "city-wrist-computer-v258");
   const boar = m.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.id === "boar-chest-v258");
   for (const modular of [false, true]) {
@@ -229,14 +245,25 @@ test("an unavailable City computer hidden by the equipped wrist shield cannot bl
     assert.equal(h.status(), "ready", "an inactive cosmetic cannot hold the mounted composition behind its load gate");
     for (const source of [city.source, city.closedFace.source])
       assert.equal(h.requests.some(image => image.src === source.src), false, "hidden cuff/lid sources must not be requested");
-    assert.equal(h.requests.filter(image => image.src === boar.source.src).length, 1);
+    assert.equal(h.requests.filter(image => image.src === boar.source.src).length, 1,
+      "one shared optional loader supplies the three rider passes");
     assert.equal(descendants(h.tree).filter(node => node.props?.["data-mounted-pass"]).length, 3);
-    // Removing the actual owner makes the selected computer visible again;
-    // its genuine missing source must now participate in the load gate.
+    // Removing the wrist owner activates City in the preview. Its failure is
+    // handled there, where the old cuff and healthy Boar remain visible.
     h.render({ ...h.props, weaponIds: ["sword"] });
     await finish(h.requests, h.props, { src: city.source.src, kind: "missing" }); h.render();
     assert.equal(h.requests.some(image => image.src === city.source.src), true);
-    assert.equal(h.status(), "error");
+    assert.equal(h.status(), "ready");
+    const previews = descendants(h.tree).filter(node => node.type === "production-rig-placeholder");
+    assert.equal(previews.length, 3);
+    for (const preview of previews) {
+      assert.equal(preview.props.appearance, appearance);
+      assert.equal(preview.props.gauntletVariantId, "city-hunter");
+      assert.deepEqual(preview.props.weaponIds, ["sword"]);
+      assert.equal(preview.props.optionalImageRecoveryV259, previews[0].props.optionalImageRecoveryV259);
+      assert.ok(preview.props.optionalImageRecoveryV259.equipment.imageFor(boar.source.src));
+      assert.equal(preview.props.optionalImageRecoveryV259.equipment.imageFor(city.source.src), undefined);
+    }
     assert.equal(JSON.stringify(appearance), before); h.unmount();
   }
 });

@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: both original knee sources preserve archive identity, complete pixels and honest art status
+ok 1 - both original knee sources preserve archive identity, complete pixels and honest art status
+  ---
+  duration_ms: 140.875369
+  type: 'test'
+  ...
+# archive-20261204:jungle-knee-guard-left: 455066 visible pixels; source unchanged
+# archive-20261204:jungle-knee-guard-right: 590489 visible pixels; source unchanged
+# Subtest: normalization admits exact source IDs and own side keys only; older appearances gain no field
+ok 2 - normalization admits exact source IDs and own side keys only; older appearances gain no field
+  ---
+  duration_ms: 10.403386
+  type: 'test'
+  ...
+# Subtest: independent selection and removal survive real save normalization without replacing Boar, anatomy or inventory
+ok 3 - independent selection and removal survive real save normalization without replacing Boar, anatomy or inventory
+  ---
+  duration_ms: 1.708099
+  type: 'test'
+  ...
+# Subtest: each source can occupy either stable rig side; hidden armor requests no assets and duplicate sources load once
+ok 4 - each source can occupy either stable rig side; hidden armor requests no assets and duplicate sources load once
+  ---
+  duration_ms: 0.842202
+  type: 'test'
+  ...
+# Subtest: outfits, mode assignment and share codes preserve both guards through their existing normalization
+ok 5 - outfits, mode assignment and share codes preserve both guards through their existing normalization
+  ---
+  duration_ms: 1.896981
+  type: 'test'
+  ...
+# Subtest: all native morphs and modular anatomies keep rigid guards attached through poses, mirroring and world scale
+ok 6 - all native morphs and modular anatomies keep rigid guards attached through poses, mirroring and world scale
+  ---
+  duration_ms: 359.986856
+  type: 'test'
+  ...
+# 2848 final-frame cases, 5696 rigid guards; maximum attachment error 6.355287432313019e-14px
+# Subtest: native front patella keeps the measured six-body registration, separate from the skeleton pivot
+ok 7 - native front patella keeps the measured six-body registration, separate from the skeleton pivot
+  ---
+  duration_ms: 0.520199
+  type: 'test'
+  ...
+# Subtest: ready sides are independent and reuse the real Canvas/SVG adapters without changing camouflage alpha
+ok 8 - ready sides are independent and reuse the real Canvas/SVG adapters without changing camouflage alpha
+  ---
+  duration_ms: 8.928927
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2999.85108

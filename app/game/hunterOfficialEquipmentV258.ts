@@ -152,7 +152,7 @@ export function hunterOfficialEquipmentAssetsV258(appearance: Appearance,
 export interface HunterOfficialEquipmentLayerV258 {
   readonly id: string;
   readonly referenceId: string;
-  readonly role: "chest" | "cuff" | "lid";
+  readonly role: "chest" | "cuff" | "lid" | "knee";
   readonly visual: OfficialEquipmentImageV258;
   readonly ownerBone: HunterRigBoneId;
   readonly matrix: AffineMatrix;

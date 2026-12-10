@@ -18,12 +18,33 @@ const frontArmJawNotchV62 = (morphId: HunterBodyMorphId, partId: string) =>
   partId === "upper-arm-front" && morphId in FRONT_ARM_JAW_NOTCH_V62
     ? FRONT_ARM_JAW_NOTCH_V62[morphId as keyof typeof FRONT_ARM_JAW_NOTCH_V62] : undefined;
 
+// V259: each 256×384 native front-hand plate also contains a detached leg island.
+// These per-morph envelopes preserve every hand pixel with alpha > 0, including
+// the Huntress thumb. Apply the same envelope to its net; do not alter source art.
+const NATIVE_FRONT_HAND_CLIPS_V259 = {
+  classic: [195, 210, 30, 32],
+  young: [193, 210, 34, 33],
+  huntress: [191, 211, 34, 27],
+  elder: [194, 211, 33, 38],
+  super: [202, 211, 35, 44],
+  feral: [195, 210, 34, 33],
+} as const satisfies Record<HunterBodyMorphId, readonly [number, number, number, number]>;
+
 export function hunterBodyPartClipV62(morphId: HunterBodyMorphId, partId: string) {
+  if (partId === "hand-front" && NATIVE_FRONT_HAND_CLIPS_V259[morphId]) {
+    return [NATIVE_FRONT_HAND_CLIPS_V259[morphId]] as const;
+  }
   const notch = frontArmJawNotchV62(morphId, partId);
   return notch ? [[0, 0, notch.left, 384], [notch.right, 0, 256 - notch.right, 384],
     [notch.left, notch.bottom, notch.right - notch.left, 384 - notch.bottom]] as const : undefined;
 }
 export function hunterBodyPartClipCssV62(morphId: HunterBodyMorphId, partId: string): string | undefined {
+  if (partId === "hand-front" && NATIVE_FRONT_HAND_CLIPS_V259[morphId]) {
+    const [x, y, width, height] = NATIVE_FRONT_HAND_CLIPS_V259[morphId];
+    const left = x / 256 * 100, right = (x + width) / 256 * 100;
+    const top = y / 384 * 100, bottom = (y + height) / 384 * 100;
+    return `polygon(${left}% ${top}%, ${right}% ${top}%, ${right}% ${bottom}%, ${left}% ${bottom}%)`;
+  }
   const notch = frontArmJawNotchV62(morphId, partId);
   if (!notch) return undefined;
   const left = notch.left / 256 * 100, right = notch.right / 256 * 100;

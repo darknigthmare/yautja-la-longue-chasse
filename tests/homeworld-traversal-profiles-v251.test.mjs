@@ -67,8 +67,10 @@ test('standing feet stay on the deck and seated pelvis stays on the cushion acro
           - Math.hypot(bind.localMatrices[bone].e, bind.localMatrices[bone].f)) < 1e-8, `${id}/${bone}: no limb stretch`);
       const handError = Math.max(pose.contactError.handFront, pose.contactError.handBack);
       if (profile.id === 'scout_grav_sled' && id === 'series03-bone-crown-lineart') {
-        assert.ok(Math.abs(handError - historicalScoutBoneCrownReach[speed]) < 1e-8,
+        assert.ok(pose.gripFitV260?.converged, 'Explicit V260 command extensions reach their new targets');
+        assert.ok(Math.abs(pose.gripFitV260.originalContactError - historicalScoutBoneCrownReach[speed]) < 1e-8,
           'The measured historical Scout/Couronne osseuse gap remains explicitly reported');
+        assert.ok(handError < .00002, 'The same case now reaches its fitted command endpoint');
       } else assert.ok(handError < 9,
         `${profile.id}/${id}: bounded control extension, original reach error remains reported`);
     }

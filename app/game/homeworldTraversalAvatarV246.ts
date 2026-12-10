@@ -8,7 +8,8 @@ import { hunterNativeArmorAsset } from './hunterNativeOutfits';
 import { hunterNativeAccessoryAsset, type HunterNativeAccessoryKey } from './hunterNativeAccessories';
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from './hunterPaletteFiltersV114';
 import { solveHunterDreadsV63, solveHunterSideDreadsV145 } from './hunterDreadsV63';
-import { hunterAppearanceHasMask, retargetUserHunterRigFrame, userHunterVariantLayers, type UserHunterSlot } from './userHunterVariants';
+import { hunterAppearanceHasMask, retargetUserHunterRigFrame, userHunterVariantLayers, USER_HUNTER_BODY_SLOTS,
+  USER_HUNTER_EQUIPMENT_SLOTS, type UserHunterSlot } from './userHunterVariants';
 import { mountedGripHandSelections, nativeMountedGripHand } from './mountedGripHands';
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from './hunterMountedPose';
 import { mountedHunterCarryLayers } from './hunterMountedCarry';
@@ -19,6 +20,7 @@ import { feralBackpackV253, drawFeralBackpackLayerV253,
 import { hunterOfficialEquipmentLayersV258, drawHunterOfficialEquipmentLayerV258,
   type HunterOfficialEquipmentLayerV258 } from './hunterOfficialEquipmentV258';
 import { readyOfficialEquipmentLayersV258, hunterWristComputerBlockedV258 } from './hunterEquipmentReadinessV258';
+import { hunterKneeGuardLayersV259 } from './hunterKneeGuardsV259';
 import { hunterLasershotVisualV258, hunterLasershotRegistrationV258, hunterLasershotAssetsV258,
   hunterLasershotImagesReadyV258 } from './hunterOfficialEquipmentArsenalV258';
 import { modularWeaponKit, solveModularWeapon } from './modularWeapons';
@@ -52,6 +54,8 @@ export interface TraversalPlayerVisualV246 {
   maskWorn?: boolean;
   /** Visual inspection only: selected anatomy and biomask, without separate equipment or effects. */
   inspectionMode?: HunterInspectionModeV1;
+  /** Anatomy review only. Never persisted, and never changes the equipped inventory. */
+  inspectionHideEquipmentV260?: boolean;
 }
 export interface TraversalAvatarLayerV246 {
   id: string; src: string; bone: HunterRigBoneId; matrix: AffineMatrix; z: number;
@@ -73,11 +77,22 @@ export interface TraversalAvatarLayerV246 {
 const BIND = solveHunterRig({ pose: 'idle', facing: 1, phase: 0 });
 const BODY_ORDER: readonly HunterBodyPartId[] = ['thigh-back', 'shin-back', 'foot-back', 'upper-arm-back', 'lower-arm-back',
   'hand-back', 'pelvis', 'torso', 'head', 'thigh-front', 'shin-front', 'foot-front', 'upper-arm-front', 'lower-arm-front', 'hand-front'];
+const INSPECTION_ANATOMY_SLOTS_V260 = new Set<UserHunterSlot>([...USER_HUNTER_BODY_SLOTS, 'dreads', 'facial-tendrils', 'tail']);
+
+/** Use this copy for posing too when an inspection removes a selected glove or boot. */
+export function traversalInspectionAppearanceV260(appearance: HunterAppearance): HunterAppearance {
+  return { ...appearance, biomaskId: null,
+    ...(appearance.userVariant ? { userVariant: { ...appearance.userVariant,
+      partOverrides: { ...appearance.userVariant.partOverrides,
+        ...Object.fromEntries(USER_HUNTER_EQUIPMENT_SLOTS.filter(slot => !INSPECTION_ANATOMY_SLOTS_V260.has(slot)).map(slot => [slot, null])) } } } : {}),
+  };
+}
 
 /** No asset substitution: each layer retains the selected body's source and native placement. */
 export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, input: HunterRigFrame, mounted = false): TraversalAvatarLayerV246[] {
-  const { appearance: a, armorId, weaponIds, gearIds = [] } = visual;
-  const maskWorn = visual.maskWorn ?? hunterAppearanceHasMask(a);
+  const { armorId, weaponIds, gearIds = [] } = visual;
+  const a = visual.inspectionHideEquipmentV260 ? traversalInspectionAppearanceV260(visual.appearance) : visual.appearance;
+  const maskWorn = !visual.inspectionHideEquipmentV260 && (visual.maskWorn ?? hunterAppearanceHasMask(a));
   const wornMask = maskWorn ? a.biomaskId : null;
   const frame = retargetUserHunterRigFrame(a, input), layers: TraversalAvatarLayerV246[] = [];
   const prosthetics = playerProstheticArmLayersV1(visual.prostheticsVisualV1, frame);
@@ -117,8 +132,8 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   for (const layer of scabbard?.layers ?? []) layers.push({ id: layer.id, src: layer.visual.src,
     bone: layer.ownerBone, matrix: layer.matrix, z: layer.z, placement: layer.placement, scabbard: layer });
   const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
-  for (const layer of hunterOfficialEquipmentLayersV258(a, frame, { gauntletVariantId: visual.gauntletVariantId,
-    blockGauntlet: hunterWristComputerBlockedV258(a, weaponIds) }))
+  for (const layer of [...hunterOfficialEquipmentLayersV258(a, frame, { gauntletVariantId: visual.gauntletVariantId,
+    blockGauntlet: hunterWristComputerBlockedV258(a, weaponIds) }), ...hunterKneeGuardLayersV259(a, frame)])
     layers.push({ id: layer.id, src: layer.visual.src, bone: layer.ownerBone, matrix: layer.matrix, z: layer.z,
       placement: layer.placement, officialEquipment: layer });
   const claw = weaponIds.includes('wristblades') ? producedArsenalVisualFor(a, 'wristblades') : null;
@@ -166,7 +181,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
     const armor = (id: string, owner: HunterRigBoneId, z: number, far = false, wrap?: { part: HunterBodyPartId; z: number }) => {
       const source = hunterNativeArmorAsset(a.bodyMorphId, id, far ? 'back' : 'front');
       const layer: TraversalAvatarLayerV246 = { id: 'armor-' + id + '-' + owner, ...source, bone: owner, matrix: bone(owner), z,
-        nativeEquipmentSlot: id === hunterArmorPlate(a, 'chest') ? 'chest' : undefined,
+        nativeEquipmentSlot: id === 'knee' ? 'knee' : id === hunterArmorPlate(a, 'chest') ? 'chest' : undefined,
         filter: HUNTER_ARMOR_FILTERS_V114[a.armorTintId] + (far ? ' brightness(.72)' : ''),
         channel: 'armor', piece: far ? hunterFarGreaveColorPieceV178(a) : pieceForArmorSlotV146(id),
         decal: id === hunterArmorPlate(a, 'chest') ? 'armor' : undefined };
@@ -245,7 +260,10 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
     if (src) layers.push({ id: 'gear-' + id, src, placement: fit?.placement, bone: 'pelvis', z: 55,
       matrix: multiplyAffine(multiplyAffine(bone('pelvis'), offset), fit?.registration ?? { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }) });
   }
-  return layers.filter(layer => !playerMissingArmForBoneV1(visual.prostheticsVisualV1, layer.bone)).sort((a, b) => a.z - b.z);
+  const visible = visual.inspectionHideEquipmentV260 ? layers.filter(layer =>
+    !!layer.prosthesisSide || (layer.userPartSlot ? INSPECTION_ANATOMY_SLOTS_V260.has(layer.userPartSlot)
+      : layer.id.startsWith('body-') || layer.id.startsWith('dread-'))) : layers;
+  return visible.filter(layer => !playerMissingArmForBoneV1(visual.prostheticsVisualV1, layer.bone)).sort((a, b) => a.z - b.z);
 }
 
 const images = new Map<string, { image: HTMLImageElement; state: 'loading' | 'ready' | 'failed' }>();

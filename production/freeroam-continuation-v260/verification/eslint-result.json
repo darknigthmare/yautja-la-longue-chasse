@@ -1,0 +1,30 @@
+{
+  "exitCode": 0,
+  "files": [
+    "app/game/HunterOfficialVariantArchiveV181.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/homeworldCanopyGliderV260.ts",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/homeworldTraversalGripFitV260.ts",
+    "app/game/homeworldTraversalProfilesV252.ts",
+    "app/game/homeworldTraversalRendererV231.ts",
+    "app/game/homeworldTraversalRiderV246.ts",
+    "app/game/hunterOfficialArsenalLinksV251.ts",
+    "app/game/hunterOfficialArsenalReferencesV260.ts",
+    "app/game/producedArsenal.ts",
+    "scripts/audit-modular-recovery-v258.mjs",
+    "scripts/qa-canopy-glider-v260.mjs",
+    "scripts/qa-official-arsenal-v260.mjs",
+    "scripts/qa-traversal-controls-v260.mjs",
+    "tests/browser/official-arsenal-v260.fixture.tsx",
+    "tests/homeworld-canopy-glider-v260.test.mjs",
+    "tests/homeworld-canopy-owner-v260.test.mjs",
+    "tests/homeworld-traversal-controls-v260.test.mjs",
+    "tests/homeworld-traversal-profiles-v251.test.mjs",
+    "tests/homeworld-traversal-profiles-v253.test.mjs",
+    "tests/hunter-official-arsenal-references-v260.test.mjs",
+    "tests/hunter-official-arsenal-v251.test.mjs",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/traversal-anatomy-inspection-v260.test.mjs"
+  ]
+}

@@ -33,6 +33,7 @@ function harness(initialSources, initialOptions = {}) {
   });
   const changed = (a, b) => !a || a.length !== b.length || b.some((value, i) => !Object.is(value, a[i]));
   const hooks = {
+    useRef(initial) { return hooks.useState({ current: initial })[0]; },
     useState(initial) {
       const index = stateCursor++;
       if (!(index in states)) states[index] = typeof initial === "function" ? initial() : initial;
@@ -170,4 +171,38 @@ test("initial preload cancels on source changes, option removal and unmount with
   h.render(old, { preload: false }); assert.equal(pending.detached, true); assert.equal(h.result.status, "idle");
   h.render(old, { preload: true }); await tick(); const unmounted = h.requests.at(-1);
   h.unmount(); assert.equal(unmounted.detached, true); assert.equal(h.refreshes.length, 0);
+});
+
+test("one failed optional image preserves independent decoded equipment through a deliberate retry", async () => {
+  const sources = [{ src: "/boar.png", width: 113, height: 97 }, { src: "/city.png", width: 21, height: 32 }];
+  const h = harness(sources, { preload: true });
+  await h.finish({ "/city.png": [21, 31] });
+  assert.equal(h.result.status, "error"); assert.equal(h.result.pending, false);
+  const boar = h.result.imageFor("/boar.png"); assert.ok(boar); assert.equal(h.result.imageFor("/city.png"), undefined);
+  h.retry(); assert.equal(h.result.pending, true);
+  assert.equal(h.result.imageFor("/boar.png"), boar, "healthy independent equipment stays available while a retry decodes");
+  await h.finish(); assert.equal(h.result.status, "ready"); assert.equal(h.result.pending, false);
+  assert.ok(h.result.imageFor("/city.png")); h.unmount();
+});
+
+test("a DOM error after preload invalidates only its source; old selection errors cannot poison the replacement", async () => {
+  const old = [{ src: "/boar.png", width: 113, height: 97 }, { src: "/city.png", width: 21, height: 32 }];
+  const h = harness(old, { preload: true }); await h.finish();
+  h.result.invalidate("/city.png"); h.render();
+  assert.equal(h.result.status, "error"); assert.ok(h.result.imageFor("/boar.png"));
+  assert.equal(h.result.imageFor("/city.png"), undefined);
+  h.retry(); await h.finish(); assert.equal(h.result.status, "ready"); assert.ok(h.result.imageFor("/city.png"));
+  const lateError = h.result.invalidate;
+  h.render([{ src: "/hornhead.png", width: 56, height: 78 }]); await h.finish();
+  lateError("/city.png"); h.render();
+  assert.equal(h.result.status, "ready"); assert.ok(h.result.imageFor("/hornhead.png"));
+  assert.equal(h.result.imageFor("/boar.png"), undefined); h.unmount();
+});
+
+test("a source that fails a later refresh loses its earlier decoded readiness", async () => {
+  const h = harness([{ src: "/city.png", width: 21, height: 32 }], { preload: true });
+  await h.finish(); assert.ok(h.result.imageFor("/city.png"));
+  h.settings.fetchStatus = 503; h.retry(); await h.finish();
+  assert.equal(h.result.status, "error"); assert.equal(h.result.pending, false);
+  assert.equal(h.result.imageFor("/city.png"), undefined); h.unmount();
 });

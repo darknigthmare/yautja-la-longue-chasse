@@ -151,21 +151,30 @@ try {
   scenario = "city-source-failure"; outage = true;
   await page.goto(`${origin}/?kind=city`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelectorAll("[data-official-equipment-error-v258]").length === 4);
-  assert.equal(await page.locator("[data-official-equipment-v258]").count(), 0);
+  // V259: only the closed assembly needs the failed exterior. The open cuff
+  // and its healthy interior stay visible, matching the Canvas readiness gate.
+  await page.waitForFunction(() => document.querySelectorAll('[data-mode="open"] [data-official-equipment-v258]').length === 4);
+  assert.equal(await page.locator("[data-official-equipment-v258]").count(), 4);
   const fallbackEvidence = await observe();
   for (const card of fallbackEvidence.filter(card => card.mode !== "baseline")) {
-    assert.ok(card.slots.includes(card.body === "native" ? "gauntlet-base" : "user-variant-gauntlet-front"),
-      "the real prior piece stays present during an HTTP source failure");
+    const oldCuff = card.body === "native" ? "gauntlet-base" : "user-variant-gauntlet-front";
+    if (card.mode === "closed") assert.ok(card.slots.includes(oldCuff),
+      "the real prior piece stays present when its replacement exterior is unavailable");
+    else {
+      assert.equal(card.equipment.length, 2);
+      assert.equal(card.equipment.find(layer => layer.id.endsWith("-lid")).face, "interior");
+      assert.equal(card.slots.includes(oldCuff), false);
+    }
   }
   results.push({ name: scenario, status: "PASS", evidence: fallbackEvidence }); await capture(scenario);
   outage = false; scenario = "city-source-retry";
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const buttons = page.locator("[data-official-equipment-retry-v258]"), count = await buttons.count();
-    if (!count) break;
-    await buttons.first().click();
-    await page.waitForFunction(previous => document.querySelectorAll("[data-official-equipment-retry-v258]").length < previous, count);
+  for (const card of await page.locator('article:not([data-mode="baseline"])').all()) {
+    await card.locator("[data-official-equipment-retry-v258]").click();
   }
-  await page.waitForFunction(() => document.querySelectorAll("[data-official-equipment-v258]").length === 8);
+  // Healthy open assemblies remain mounted while their optional exterior
+  // retries. Layer count alone no longer proves that every request settled.
+  await page.waitForFunction(() => document.querySelectorAll("[data-official-equipment-v258]").length === 8
+    && document.querySelectorAll("[data-official-equipment-error-v258]").length === 0);
   assert.equal(await page.locator("[data-official-equipment-error-v258]").count(), 0);
   results.push({ name: scenario, status: "PASS", evidence: await observe() }); await capture(scenario);
   assert.deepEqual(errors, []); assert.deepEqual(unexpectedMissing, []);

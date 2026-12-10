@@ -1,0 +1,21 @@
+{"configurations":9630,"appearances":107,"adjustedConfigurations":4760,"maximumPasses":1,"worstHandError":0.00000999228254424098,"worstOriginalErrorAtZoom1":10.146655253665264,"maximumAdjustmentAtZoom1":10.607431238938355,"worstFootError":5.1237965343830035e-14}
+✔ only five previously drawn command stations opt into the original adjustable endpoints (4.794809ms)
+✔ fitted hands, source requests and rigid anatomy across every body, build, heading, speed and zoom (66653.190827ms)
+✔ reduced motion is stable, mirror controls remain symmetric and opted-out vehicles are unchanged (380.251124ms)
+✔ four calibrated stations retain exact source pixels and never accept the wrong transport kind (227.422696ms)
+✔ standing feet stay on the deck and seated pelvis stays on the cushion across authored bodies and both headings (19599.357429ms)
+✔ standing balance follows actual stature and freezes with reduced motion (6.409036ms)
+{"configurations":1926,"appearances":107,"worstContactError":0.000009662939684484987,"worstFootAndSeatError":5.818755025955795e-14,"worstSupportDisplacementAtZoom1":17.557753149705867}
+✔ Deployment Skiff uses the observed passenger seat with unchanged source and ownership (137.755691ms)
+✔ adjustable rests retain source distances, all anatomy and the seat across every body, build, heading and zoom (12909.091444ms)
+✔ the short-leg failure is detected without the declared rest adaptation, while prior stations opt out (116.336975ms)
+✔ real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket (2.027656ms)
+✔ missing stations do not paint a fictitious driver in the cargo cage or workshop (0.70746ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112285.787468

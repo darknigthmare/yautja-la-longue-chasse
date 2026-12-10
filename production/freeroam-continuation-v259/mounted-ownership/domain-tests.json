@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-10T09:43:05.850254+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "tests/mounted-attached-equipment-v259.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 2.033,
+  "counts": {
+    "tests": 2,
+    "suites": 0,
+    "pass": 2,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "scope": "Modèles attachés réels, renderer React et arme portée conservée ; ne remplace pas la recette visuelle Chromium.",
+  "sourceHashes": {
+    "app/game/hunterMountedCarry.ts": "4c178685467a78ccffc0afb17f9a5534d6686295fb69b5306242bf1e4d97712d",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/HunterRigPreview.tsx": "327d19eb6396450d48fa1c79e5686a70c959b51b8acb340a54cce3cf6ddc4ee5",
+    "tests/mounted-attached-equipment-v259.test.mjs": "8396538f1b755078b644e270a4ee9069c6ec5e4a36197cc55f4570ea904ae19e"
+  },
+  "log": "domain-tests.tap"
+}

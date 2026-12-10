@@ -14,6 +14,7 @@ const built = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
 export * from './app/game/homeworldTraversalRiderV246';
 export * from './app/game/homeworldTraversalProfilesV252';
 export * from './app/game/homeworldTraversalOccupantV253';
+export * from './app/game/homeworldCanopyGliderV260';
 export * from './app/game/hunterWorldMorphologyV1';
 export * from './app/game/userHunterVariants';
 export * from './app/game/hunterRig';

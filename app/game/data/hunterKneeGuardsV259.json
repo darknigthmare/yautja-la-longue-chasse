@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "version": 259,
+  "date": "2026-12-10",
+  "scope": "Deux archives indépendantes, distinctes du catalogue officiel V181. Raccord de jeu sans certification artistique 1:1.",
+  "nativeBackKnees": {
+    "classic": { "x": 101, "y": 261.5 },
+    "elder": { "x": 97, "y": 260.5 },
+    "super": { "x": 99, "y": 261.5 },
+    "feral": { "x": 98, "y": 254.5 },
+    "huntress": { "x": 97, "y": 255.5 },
+    "young": { "x": 99, "y": 254.5 }
+  },
+  "nativeAnchorNote": "Avant : repères existants HUNTER_NATIVE_EQUIPMENT_MEASUREMENTS.knee. Arrière : centres visuels de rotule relus sur les six full.webp nus V3. Ces points de travail sont distincts des pivots du squelette ; ni les sprites ni les os ne sont modifiés.",
+  "items": [
+    {
+      "id": "jungle-knee-left-v259",
+      "label": "Jungle — étude gauche",
+      "source": {
+        "kind": "archive-recovery",
+        "id": "archive-20261204:jungle-knee-guard-left",
+        "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-left.png",
+        "width": 1312,
+        "height": 1199,
+        "bytes": 1278207,
+        "sha256": "9dc876eeacf9baffb915d6c4af19c338047844890b2c08e1f8ccd576281f83f7",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "provenanceManifest": "app/game/data/archiveRecoveredSprites20261204.json"
+      },
+      "sourceVisibleBounds": { "x": 244, "y": 181, "width": 801, "height": 839 },
+      "registrationPoint": { "x": 644.5, "y": 600.5 },
+      "tibiaHeightRatio": 0.46,
+      "note": "Forme triangulaire arrondie conservée ; bombé, relief et patine restent interprétés. Le nom gauche identifie la source, pas un côté imposé au squelette.",
+      "limits": ["Étude générée non validée artistiquement.", "L'orientation et l'échelle sont une adaptation au rig du jeu.", "Aucune nouvelle référence canonique n'est ajoutée au catalogue officiel."]
+    },
+    {
+      "id": "jungle-knee-right-v259",
+      "label": "Jungle — étude droite",
+      "source": {
+        "kind": "archive-recovery",
+        "id": "archive-20261204:jungle-knee-guard-right",
+        "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-right.png",
+        "width": 1312,
+        "height": 1199,
+        "bytes": 1693284,
+        "sha256": "545bc54300416b211cda128a5c216f512652e9fbb235ac17db37c4bbd6e5fff1",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "provenanceManifest": "app/game/data/archiveRecoveredSprites20261204.json"
+      },
+      "sourceVisibleBounds": { "x": 217, "y": 132, "width": 878, "height": 935 },
+      "registrationPoint": { "x": 656, "y": 599.5 },
+      "tibiaHeightRatio": 0.46,
+      "note": "Coque arrondie et arête diagonale conservées ; volume et usure restent interprétés. Le nom droite identifie la source, pas un côté imposé au squelette.",
+      "limits": ["Étude générée non validée artistiquement.", "L'orientation et l'échelle sont une adaptation au rig du jeu.", "Aucune nouvelle référence canonique n'est ajoutée au catalogue officiel."]
+    }
+  ]
+}

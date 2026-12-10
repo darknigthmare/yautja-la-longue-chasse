@@ -34,6 +34,11 @@ const bundle = await build({
     export { normalizeYautjaEffectsPreferences } from "./app/game/biomaskStealthEffectsV267.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
     export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
       useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect,
       stepArsenalFieldGadgetsV1 } from "./app/game/systems/arsenal.ts";

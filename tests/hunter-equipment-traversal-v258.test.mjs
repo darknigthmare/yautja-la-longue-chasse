@@ -12,6 +12,7 @@ const compiled = await build({ stdin: { resolveDir: directory, loader: 'ts', con
     export { images as qaImages };
     export * from './hunterOfficialEquipmentV258';
     export * from './hunterOfficialEquipmentArsenalV258';
+    export * from './hunterKneeGuardsV259';
     export * from './hunterRig';
     export * from './userHunterVariants';
     export * from './producedArsenal';
@@ -176,5 +177,51 @@ test('Lasershot replaces only the fitted back hand and a failed source restores 
     assert.equal(has(absent, hand.src), false);
     visual.prostheticsVisualV1 = clinicalArm('right-arm', true);
     assert.equal(JSON.stringify(visual), before);
+  }
+});
+
+test('traversal replaces each knee independently in native, modular and mounted views', () => {
+  for (const modular of [false, true]) for (const mounted of [false, true]) for (const facing of [-1, 1]) {
+    missing.clear(); sourceSizes.clear();
+    const visual = fixture(modular), frame = m.solveHunterRig({ pose: 'run', phase: .3, facing });
+    const originals = m.traversalAvatarLayersV246(visual, frame, mounted);
+    const originalFront = originals.find(layer => modular ? layer.userPartSlot === 'knee-front' : layer.nativeEquipmentSlot === 'knee');
+    const originalBack = originals.find(layer => layer.userPartSlot === 'knee-back');
+    assert.ok(originalFront);
+    visual.appearance = m.selectJungleKneePairV259(visual.appearance);
+    const front = m.hunterKneeGuardV259(visual.appearance.kneeGuardsV259.front).source;
+    const back = m.hunterKneeGuardV259(visual.appearance.kneeGuardsV259.back).source;
+    for (const source of m.hunterKneeGuardAssetsV259(visual.appearance)) sourceSizes.set(source.src, source);
+    const before = JSON.stringify(visual);
+    const ready = paint(visual, frame, mounted);
+    assert.equal(has(ready, originalFront.src), false);
+    if (originalBack) assert.equal(has(ready, originalBack.src), false);
+    for (const source of [front, back]) {
+      const draws = ready.filter(draw => draw.src === source.src);
+      assert.equal(draws.length, 1); assert.equal(draws[0].alpha, .43);
+    }
+    missing.add(front.src);
+    const partial = paint(visual, frame, mounted);
+    assert.ok(has(partial, originalFront.src));
+    assert.equal(has(partial, front.src), false);
+    assert.ok(has(partial, back.src));
+    if (originalBack) assert.equal(has(partial, originalBack.src), false);
+    assert.equal(JSON.stringify(visual), before);
+  }
+});
+
+test('traversal keeps knee layers attached to the mounted near/far leg passes', () => {
+  missing.clear(); sourceSizes.clear();
+  const visual = fixture(false), frame = m.solveHunterRig({ pose: 'idle' });
+  visual.appearance = m.selectJungleKneePairV259(visual.appearance);
+  const front = m.hunterKneeGuardV259(visual.appearance.kneeGuardsV259.front).source;
+  const back = m.hunterKneeGuardV259(visual.appearance.kneeGuardsV259.back).source;
+  for (const source of m.hunterKneeGuardAssetsV259(visual.appearance)) sourceSizes.set(source.src, source);
+  for (const pass of ['near', 'far', 'grip']) {
+    m.qaImages.clear(); const draw = recorder();
+    m.drawTraversalAvatarV246(draw.context, visual, frame, true, pass);
+    // The existing mounted contact map puts native Front on the far flank.
+    assert.equal(has(draw.draws, front.src), pass === 'far');
+    assert.equal(has(draw.draws, back.src), pass === 'near');
   }
 });
