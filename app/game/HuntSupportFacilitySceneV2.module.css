@@ -1,7 +1,0 @@
-.occupant { position: absolute; width: 0; height: 0; pointer-events: none; }
-.bitmap { position: absolute; display: block; overflow: hidden; }
-.bitmap > img { position: absolute; display: block; max-width: none; filter: drop-shadow(0 5px 3px #0006); }
-.label { position: absolute; left: 0; top: 24px; transform: translateX(-50%); display: grid; gap: 5px; width: 180px; padding: 8px 10px; border: 1px solid #769b7b88; border-radius: 6px; background: #0a1918e8; color: #e7eddf; text-align: center; font-size: 13px; line-height: 1.3; }
-.label strong { font-weight: 600; }
-.label > span { font-size: 11px; color: #c1d0b8; }
-.occupant[data-support-charging='true'] .bitmap > img { filter: drop-shadow(0 0 7px #83e9e9a1); }

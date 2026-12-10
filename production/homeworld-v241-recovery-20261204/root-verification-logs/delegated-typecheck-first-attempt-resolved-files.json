@@ -1,7 +1,0 @@
-{
-  "schema": "yautja.delegated-global-typecheck.resolved-files.v1",
-  "files": [],
-  "fileCount": 0,
-  "fileCountReportedByCompiler": null,
-  "source": "Unfiltered --listFiles output of this same full global tsc execution. No include/exclude or diagnostic rule was changed."
-}

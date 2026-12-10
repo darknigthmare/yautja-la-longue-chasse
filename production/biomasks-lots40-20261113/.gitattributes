@@ -1,2 +1,0 @@
-# Preserve native documentary inventory bytes despite inherited TSV text rules.
-inputs/research/inventory/*.tsv -text

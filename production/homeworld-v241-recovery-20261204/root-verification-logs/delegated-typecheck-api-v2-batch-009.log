@@ -1,5 +1,0 @@
-{"elapsedSeconds":9.436761951,"phase":"full-program-created","rootCount":1559,"sourceFileCount":3087,"scopeSha256":"fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d","memoryKiB":{"rss":1300972,"heapTotal":1174948,"heapUsed":1152600,"external":28562,"arrayBuffers":3418}}
-{"elapsedSeconds":14.93548589,"phase":"whole-program-configuration-options-syntax-globals-checked","diagnosticCount":0,"memoryKiB":{"rss":1663824,"heapTotal":1537900,"heapUsed":1498139,"external":25072,"arrayBuffers":207}}
-{"elapsedSeconds":14.936153022,"phase":"semantic-file-start","index":1436,"path":"app/game/pitArenaProduction.ts"}
-{"elapsedSeconds":19.541258738,"phase":"semantic-file-complete","index":1436,"path":"app/game/pitArenaProduction.ts","diagnosticCount":0,"memoryKiB":{"rss":1795416,"heapTotal":1665548,"heapUsed":1629818,"external":25072,"arrayBuffers":207}}
-{"elapsedSeconds":19.547636781,"phase":"batch-completed","completedFileCount":1,"nextIndex":1437,"fullSourceFileCount":3087,"diagnosticCount":0,"stopReason":"release-complete-program-checker-cache-at-rss-threshold"}

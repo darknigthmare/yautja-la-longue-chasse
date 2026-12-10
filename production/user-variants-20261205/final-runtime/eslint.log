@@ -1,7 +1,0 @@
-Command: node node_modules/eslint/bin/eslint.js app/game/userHunterVariants.ts app/game/HomeworldModularHunter.tsx app/game/HomeworldHub.tsx app/game/HomeworldPassageV67.tsx app/game/HomeworldRegionV68.tsx app/game/HuntCanvas.tsx app/game/UserHunterVariantEditor.tsx tests/browser/user-hunter-variants.fixture.tsx scripts/qa-user-hunter-variants.mjs tests/user-hunter-variants.test.mjs tests/homeworld-player-equipment-raccords-20261120.test.mjs tests/produced-arsenal-aim.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs production/user-variants-20261205/final-runtime/verify-code.mjs
-Git HEAD: a4a83d844a98c6611cb81d2aff19521fb95d43f8
-Exit code: 0; signal: null
-
-[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/64c95c4496d8/yautja/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.
-
-

@@ -1,3 +1,0 @@
-# Keep delivered source bytes and archive checksums stable on every platform.
-v0.3.0/** -text -whitespace
-archives/** -text -whitespace

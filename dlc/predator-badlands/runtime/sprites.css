@@ -1,5 +1,0 @@
-#artGrid figure { display: grid; grid-template-rows: auto 1fr; gap: .5rem; }
-.codex-thumb { display: block; width: 100%; height: auto; aspect-ratio: 168 / 116; pointer-events: none; background: #10201a; }
-#gearIcon { width: 54px; height: 40px; margin-left: 8px; float: right; aspect-ratio: auto; }
-@media (max-width: 600px) { #gearIcon { width: 32px; height: 24px; } }
-#artGrid figure small { font-size: 10px; letter-spacing: normal; color: var(--muted); }

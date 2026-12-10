@@ -1,8 +1,0 @@
-{
-  "baselineCommit": "c33e19e25d2ad570dd70fae141a41b4d54007833",
-  "records": 2794,
-  "fullOrderedRecordsSha256": "914d3f53e927d6c2e62b2cbbb890f166220a6905b0fdaaf37a6081a908875b10",
-  "packs": 66,
-  "fullOrderedPacksSha256": "2b521d0e06e1cd71af83674960930d86035e506c186bbb61c72ba9103a900757",
-  "method": "SHA256(JSON.stringify) of complete objects in their existing array order, before LOT10 registration."
-}

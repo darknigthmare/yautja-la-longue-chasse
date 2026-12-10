@@ -1,0 +1,1074 @@
+{
+  "observed_at": "2026-12-10T08:08:48.541410+00:00",
+  "scope": "Yautja local files outside git checkouts",
+  "base_commit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "files": [
+    {
+      "source_path": "0d90a8b5f627/research_v3/build_games.py",
+      "bytes": 18982,
+      "sha256": "0f9556dbc81cb369cd9c1090a1ad34c8ddddfe79399140bd1324504787869464",
+      "git_blob_sha1": "08b0ffb5bdfceb491e1f357de0af40b16fc7f140",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/comics_index.html",
+      "bytes": 135955,
+      "sha256": "da95143654b3d27ea6f74903ac176cd38715d953ec28dc6f06d1cbeeafa96146",
+      "git_blob_sha1": "f1210aaa3927486150196445d2b709ccbff26cf3",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/comics_index_links.json",
+      "bytes": 9829,
+      "sha256": "a8bba403b627de572a9cc5d89b2ed14440d6fb911dade2de76c78f99799318c5",
+      "git_blob_sha1": "f0e323ec00895c3fe1b6bb556020fd4204a19f64",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/expanded_extra_sources.json",
+      "bytes": 8285,
+      "sha256": "66337e01f3840ca7d9b436d63b1ab45903f6edb67ad100f189ebb5ae83d52db9",
+      "git_blob_sha1": "10f27f109529197058df27d9c878234278d09a01",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/expanded_fetch.py",
+      "bytes": 8948,
+      "sha256": "430b2aab4e46e51a0b85029c86ba42aefed415e73b7b879c451ae795f35e5a0f",
+      "git_blob_sha1": "e0d7dc792cffa2022bd45bf1a529f356c3cab85c",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/expanded_images/alpha.jpg",
+      "bytes": 561148,
+      "sha256": "f51af0468a5874972a0c4961a9a8cb232dd9bcc3f524208cb9dcbf4db30ef908",
+      "git_blob_sha1": "4d14ee388ceb802b5badacf2e7a90c3aaa329d25",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS001.html",
+      "bytes": 596139,
+      "sha256": "efb0209d11318f64e672a56fb9fe4d8ac812826c20cb48d62d5b00db1a658b2b",
+      "git_blob_sha1": "f5399fe8f91625e0f0ec23683b0d456250dd60eb",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS001.json",
+      "bytes": 76504,
+      "sha256": "c32ae22ca3d83b987e18577218afd6b60f661dfde2312825cdbd081a393c8bb4",
+      "git_blob_sha1": "7b0cfb4edeb3685bd60a9d755b1440144636a6d5",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS002.json",
+      "bytes": 456,
+      "sha256": "c4fbf197f364264da9d648e753cce514679ce3d48f04a016e70d67a69d97988f",
+      "git_blob_sha1": "cec20f6cc8c000bc29f5d3e392e4e7d0ed77a880",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS003.html",
+      "bytes": 552431,
+      "sha256": "1ec005aba132cbfcc6e321fd3db57794c7ffd3a12ecbf5fcfa7f6ffccdb4b0fc",
+      "git_blob_sha1": "42821872f92740c05f472881eac5f9aec7458f8b",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS003.json",
+      "bytes": 70591,
+      "sha256": "16c90127eef799f6670628d00fb529e521b68b6ec7f84b78aa8a148da6fba38e",
+      "git_blob_sha1": "54e81059a0c4007db172aa92540098f4625573c9",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS004.html",
+      "bytes": 384697,
+      "sha256": "b28baeb1ee8a665055b4968154f43611077d4109f022d997ae4ce1ce455b6049",
+      "git_blob_sha1": "785265dbdd306bdc4d1641b48b5a448c71154d0c",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS004.json",
+      "bytes": 20417,
+      "sha256": "6ee8b1de652557f1eaa9c4e7231774da7b1f4a42337de876cef1a4e24d017cc4",
+      "git_blob_sha1": "afdf3fe71b757cc48b53696c888d854cc6f7b291",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS005.html",
+      "bytes": 389906,
+      "sha256": "4e5cd15001d1f4a52e92258dd1a6bd5ae181ec9f3090af766df6e1ee8931c623",
+      "git_blob_sha1": "8c77801c9ebb3fd195bfc6c8afd72854ada9b652",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS005.json",
+      "bytes": 23144,
+      "sha256": "12efc48ab1122420bfc1974d3a30cab44bed8278eac95e2cae6bcb17129d3c8a",
+      "git_blob_sha1": "ebdc351b5ea4dcdc299e2afcb9c57878f209bb03",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS006.html",
+      "bytes": 62730,
+      "sha256": "877ae65cf612e0300a2833a2d0bbe8c5763b3d8e259ea53a4e589933a8f8a036",
+      "git_blob_sha1": "f36b5ec04b761b4b5ba2603695ba9956455c5d29",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS006.json",
+      "bytes": 14104,
+      "sha256": "db0352e90cac86812f528d8bc24a8a28062fbddb2d708ef628f712a16a84a142",
+      "git_blob_sha1": "3a75a7d34df941b520617fa1d62bfa5a14b7b6cd",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS007.html",
+      "bytes": 61920,
+      "sha256": "d9b1ed173d38dafaf4130104d070076dc569fe6a59133f796f2945fcc07cadc2",
+      "git_blob_sha1": "3032bdc339652aaadbfd0bcd3ec7d4be74f38721",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS007.json",
+      "bytes": 13949,
+      "sha256": "360d07cd556c8108a69ceb19d2db314081d5044f038c332a57ea7b9dd5b4afbf",
+      "git_blob_sha1": "a82bc586e15bddb58d5fc341897a6415478956be",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS008.html",
+      "bytes": 140592,
+      "sha256": "5c430f0766119ba4915ec35e9dd292f7fdeef568969aa34892e4cfefce008920",
+      "git_blob_sha1": "0366cd268af85a66c7d5abbf202a4c0f714f1982",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS008.json",
+      "bytes": 31154,
+      "sha256": "85f1e146720582670481a8aa33b8db156c46b20aa4e77060e8cef82c45c7aed3",
+      "git_blob_sha1": "4977682ff240bdc0b97794683f2b70715328fced",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS009.html",
+      "bytes": 141881,
+      "sha256": "d54b1bfc263dd98fb6d3b62ab9c146aa6daea0cb079fc79ad587d07b2360c477",
+      "git_blob_sha1": "7dac14b1f5c2bc497a4fe7898e9d1d0ab7710bde",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS009.json",
+      "bytes": 23491,
+      "sha256": "0a23e9fbec78f540c33860c3b351a25442596a47b586efea083101428f2408ba",
+      "git_blob_sha1": "cd18acfb6fa691a4c33ec805b99ce6eb3d860a28",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS010.html",
+      "bytes": 215901,
+      "sha256": "9aa9424d66c246a52fe55b62c1ddfa3dbcb1076ac040487e40c95091e30c741a",
+      "git_blob_sha1": "6391d5961eb4b9696682b413aa7323d957c5f0d0",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS010.json",
+      "bytes": 37613,
+      "sha256": "8a45147d71748a287384be7843d6961f11886c12bffe89d820c993debeff80dd",
+      "git_blob_sha1": "2e87e188c3dbb994a67d89f4323941680afae6e4",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS011.json",
+      "bytes": 461,
+      "sha256": "859642da779c4f59af44bbd278cbc13f0e478fc4860d65bbb3fcbfc5a2924d83",
+      "git_blob_sha1": "15f8d0ac368799bfc9943411079f0b3a7ff264df",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS012.json",
+      "bytes": 474,
+      "sha256": "f84641522f37aea2fd8915a1a2a99ad707eb0883b93f7ac8b100758bdbff431e",
+      "git_blob_sha1": "9d6338f7cb0bcb6b84c055be1cd2e07e029130be",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS013.json",
+      "bytes": 470,
+      "sha256": "d10d18aaa55500acd71f023815a640bfaa55e1bd74e9fb7ae23c98982039a093",
+      "git_blob_sha1": "8a5b94d689f673ec4fa7542ef21e3e189869a189",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS014.json",
+      "bytes": 473,
+      "sha256": "5e1615b36baac4c8e34441242df5bde4611192456e20244cd3b703d4b41a0733",
+      "git_blob_sha1": "201ff1615cf9c95509ce7b75b1a3a473063453d8",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS015.json",
+      "bytes": 500,
+      "sha256": "3b83495f71c38f68fc7799cfde7e22fb7828f0ae3fb355ab33562ce9731f67b5",
+      "git_blob_sha1": "1fd56d2052ca8732c9b2d8904f021951ef003f10",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS016.json",
+      "bytes": 486,
+      "sha256": "73dcffa9b16e6d77309a169b7b46978c7e8a97c8c63a1cf7cbeefda518050032",
+      "git_blob_sha1": "859eb11337005947027b96a5bec0a37311a00b89",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS017.json",
+      "bytes": 464,
+      "sha256": "27020c3951fab791d6c542874edbcf115e4c4faeada532f2d9213aa1674c5ea0",
+      "git_blob_sha1": "b2665824ba893a6758c2828b72e5f4dbd9d3c544",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS019.html",
+      "bytes": 785981,
+      "sha256": "3db5cab18c5ab05b7af982dd2a60398cefa4a1581a6af49a984fad6e8175d28e",
+      "git_blob_sha1": "35caa248ab0f38e6d337e2a001a37cb5640698c8",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS019.json",
+      "bytes": 311523,
+      "sha256": "ef0434f34e22d01f96c539222ad6c59fc4c4eecf853d9951bcde2f2416233ddd",
+      "git_blob_sha1": "7cdec889ec5a23b1054accb5b5ee8c8835f42c85",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS020.json",
+      "bytes": 457,
+      "sha256": "d1c5bf9febe70b4494e1500ca785570c574f630f76970ae2bf4c5c46b4c470b5",
+      "git_blob_sha1": "cca289bf4153091aa3360f95ebe55458f04ddbf6",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS021.json",
+      "bytes": 466,
+      "sha256": "0866c00642b670fde32f4195e3a7d5710687a582642a7d3d1f12f863743349a1",
+      "git_blob_sha1": "d16a2c429df78369d826a980940b723a972d1ab3",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS022.json",
+      "bytes": 512,
+      "sha256": "39e947ff640c34c445a6cd7c1ced964434b950dc62ce3f97b86a7e215270c9f4",
+      "git_blob_sha1": "2ff690a6b53c292e5aa55201175c81b141f3c89f",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS023.json",
+      "bytes": 332,
+      "sha256": "1ae17dad00b107bfa217539989a5bf143840391e68a2e71dfdb8f5e63f0edf93",
+      "git_blob_sha1": "3d9c2b76b69cd5cb78a8cb8caa104dfd48f92c60",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS024.json",
+      "bytes": 331,
+      "sha256": "982d2c0928cc1a7bbc0dd02c908dffe3cae0e488aef7afb61ce58446cbeb9f9a",
+      "git_blob_sha1": "55ca9a97f9a36de4cdb21acc70f9130cb5b115df",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS025.html",
+      "bytes": 386302,
+      "sha256": "2ddc6ae1c1fb53471ac6cc6f4df79ecf16f654f17e976f0e50889f99033f713d",
+      "git_blob_sha1": "c1b5cb37651d9586cda112253ddf6c7f32d2a1f8",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS025.json",
+      "bytes": 21324,
+      "sha256": "6bfb9043930d7c76fcffc5f68d1745ef22a1ddf997cd3ff6355432493cbc7006",
+      "git_blob_sha1": "9f07e6de0988d43275849c2660c93dc0e8e61229",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS026.html",
+      "bytes": 78418,
+      "sha256": "b385aa3ba757a5fa7136bd062d73367a9635ea8202a2f0d66168c8e7b100336f",
+      "git_blob_sha1": "d719ac362394170c2837d2ccc2975912235b3d36",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS026.json",
+      "bytes": 18054,
+      "sha256": "295c39eaddc3b4ba804d32a82b8c63103db2a97058b6c826e26c97f971da4a59",
+      "git_blob_sha1": "67e4fc05b7ba54f2a3dec6a5bc9c11c6d7a8f652",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS027.html",
+      "bytes": 416027,
+      "sha256": "812af72d749a0abaf132c2d6a04f7d19ad6fae6c836cbe4650050a7745ff5249",
+      "git_blob_sha1": "af0e06963faf54d425b913f04b6a269b3ddb6e5a",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS027.json",
+      "bytes": 37296,
+      "sha256": "9cd2752b427f9a1f22d22aa622ddfa8ef9c76ea428e34cd5214441d606cb38c9",
+      "git_blob_sha1": "22ad474a418b175bc3fc6e68c831aa6cdeb6e7d7",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS028.html",
+      "bytes": 380675,
+      "sha256": "b31ecffdadf82109444381430229a70032bd84d2fe1ccdb70a0508660b6ee955",
+      "git_blob_sha1": "512dd416d407c09511284b3e72311029c7227cd9",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS028.json",
+      "bytes": 18026,
+      "sha256": "60161c77cb371cb35787f66b26c3b377cbb7fe13c0c8129943af73f8a32f22ff",
+      "git_blob_sha1": "3f87e85e1c2125cb5ab584ff2cfbf25a6844c50f",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS029.html",
+      "bytes": 400000,
+      "sha256": "a51f294e5c10d55896b026d8c78f2966fc22f3354512c9b2caaf7b9acfc4d310",
+      "git_blob_sha1": "0c14ee50993b20ead931cd198deec8f3791e1857",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS029.json",
+      "bytes": 25713,
+      "sha256": "b55fa7d014d04379bc946b8eb4a7d31b39de82bffbfbe5679d69986059c7fe8c",
+      "git_blob_sha1": "6bd8cd691265e5115e661a270b8b2c695c3a4d9a",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS030.html",
+      "bytes": 553589,
+      "sha256": "3ebce56887911392a03e3ea4e61a35c64f32c2889471c123d6038fc677d10a8e",
+      "git_blob_sha1": "89437802ef7964814bb3c71956b0c620d7fbd9f2",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS030.json",
+      "bytes": 67885,
+      "sha256": "92423466e22a7d18efc9b7776f5e128fd82e6e1ebbc05575b9c3f81a3704665c",
+      "git_blob_sha1": "b8aba7143932d930107d7cad72472308c7023d04",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS031.html",
+      "bytes": 492012,
+      "sha256": "33249c7614969c82716c502a12b4870307e2223d458b1e269df69379ed00e331",
+      "git_blob_sha1": "4bf983ed76438bd8a5a8f64fb9048ce72679c481",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS031.json",
+      "bytes": 52034,
+      "sha256": "8e00f7b8193d389f0078e878bd0b9f7df5425e93a025518b941ac080e0aab700",
+      "git_blob_sha1": "a29a9402ca0c0ae1596552afd08555713418741d",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS032.html",
+      "bytes": 808348,
+      "sha256": "8e78ebe246fd6a880a81919fcd777e5e47b65b07ca364cf78f4c3e6c108a4838",
+      "git_blob_sha1": "a240279ec7f3b9129db8c562cc731d0fbbf3b9da",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS032.json",
+      "bytes": 21592,
+      "sha256": "19f80fb40772eae2bdcf4a56536c5ea1fd2f7e1c84ec28bbfc5b2db76a51af0a",
+      "git_blob_sha1": "de7cef2ae2846625ee10f9657e7f52551dc1c3fd",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS033.html",
+      "bytes": 213382,
+      "sha256": "990aa6773a0929ec157c8b24b39875d93634365463773b629cf8727c0c61a1e2",
+      "git_blob_sha1": "9568e1dbc9329ba57e06f409ec23fd3642ede2e0",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS033.json",
+      "bytes": 33441,
+      "sha256": "b5c5985472fc61d3ef52e21ee4413af2770bccc560267823fa0349cf680053af",
+      "git_blob_sha1": "7ae434efe2c29c44108eaf322d3041f825c11c70",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS034.json",
+      "bytes": 334,
+      "sha256": "7b1607f0ea09d2d4b27346df9c056fd4167541f6b196d556bd497bed6da9f444",
+      "git_blob_sha1": "3e5e7e7dc8ad029fe2afbd8d18d90de123c4c3d5",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS035.html",
+      "bytes": 69090,
+      "sha256": "02b341c5b835cba6fe6184c234413e60757ea7e3ca918df414aec4199d2b52ca",
+      "git_blob_sha1": "19c1633f3f8d896b58587ae5e11d90e2602c7fe5",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS035.json",
+      "bytes": 29679,
+      "sha256": "1fa28b3059f42d7317cc5159ac4a13cad58557ea871dbcb0824c331f9957bff0",
+      "git_blob_sha1": "9ae77d2f2c3a0dcccc6b66dcb707aeda8de27ba1",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS036.html",
+      "bytes": 353011,
+      "sha256": "fa0527d8a9e5af0d35c09d6f9710067da1bb97b176e7cc87ad111bfcb3c14a62",
+      "git_blob_sha1": "01f578a7656d1c8250839966083deea7192b8a87",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS036.json",
+      "bytes": 141176,
+      "sha256": "37977e038383beb6b7f2bf9af92ed1ac826d5289ddf6468e6e369e8d5e441c36",
+      "git_blob_sha1": "e5c6c2136174b4383469f8870d70aeaad898e151",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS037.json",
+      "bytes": 487,
+      "sha256": "8220029b66306f9aad969519f4051dad3299562b9e87b438faf1ab906e09c8f9",
+      "git_blob_sha1": "32ea0ba72bedf0e95e7a4e101ee4a138385f5cfe",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS038.json",
+      "bytes": 483,
+      "sha256": "83491a226da579b008490e8ff06e2c432860809b4f5caccb27985472316504e0",
+      "git_blob_sha1": "508655a100dfccf3a0d20dfdf8c5c105b841ca9f",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS039.html",
+      "bytes": 486945,
+      "sha256": "c6babb602bee25c1385ec563b301e3a62976c2761d7ce49f945b3bccd67b59af",
+      "git_blob_sha1": "b1928e3d640b59349a9e8dd4a256085c93eeeeb2",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS039.json",
+      "bytes": 72099,
+      "sha256": "08eccd808a5445f1137cb831c25e9777e9a60dfb5751702cbdfc691b7a60b125",
+      "git_blob_sha1": "3939a2474a6c2208ca9e4916ed4ddde82b8913b4",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS040.html",
+      "bytes": 432653,
+      "sha256": "fff5a48c7e0f511dfca2232dff62cb27d55a32f2db58e03613a3db001df0f6b1",
+      "git_blob_sha1": "6d600a1835db0492cfa59dad2661707f1158c756",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS040.json",
+      "bytes": 22196,
+      "sha256": "7af10f9c8e2db15a9a13a7bb36d84aa0eb4c18fb8a073d331c21dee631486e6f",
+      "git_blob_sha1": "371567c9e79259b7cd53147dc486a8f22161a5ee",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS041.json",
+      "bytes": 9290,
+      "sha256": "bf24bd50d99a60e295c5b010f837a45443c6ba859c5d608f4ebab667b833f85f",
+      "git_blob_sha1": "b509de66deb4c9f9b700bd64e9ee6e936f91e39f",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS042.html",
+      "bytes": 387366,
+      "sha256": "4a7c7f960d4aaec80806ac025e7a05abad5f212492fe74a0bd506f41a679e4d2",
+      "git_blob_sha1": "4e0f70b092a686104e4e5418edcafc8c3a511975",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS042.json",
+      "bytes": 20965,
+      "sha256": "682638772a80371d11d683f495953e8245e1a302d5bcb86d3581491f37b629eb",
+      "git_blob_sha1": "b2bbeb98012730eee7131081e35fa95e83edca55",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS043.json",
+      "bytes": 346,
+      "sha256": "ea0c6c62d04d46a685eea728963802465bc9f670bbcfe4a6d32cc348c83872dd",
+      "git_blob_sha1": "5f948a1456b73a5983b63edd3dc7df7e0cee8e64",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS044.json",
+      "bytes": 346,
+      "sha256": "0dd465ee3f42a87d4cbf6913e377bb0c0a21152e0605046701b475c8641dfe60",
+      "git_blob_sha1": "de2f18d5ab4e44abd521f6b8fab6a50d09b5a9ee",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS045.html",
+      "bytes": 5925,
+      "sha256": "7d89b1a01c880c280c0bc3579dfbdd7e2e3c15f2e3a7fffbe536abe03f481cc0",
+      "git_blob_sha1": "5db54b68ce935131d994e43e3513e2666becd0ff",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS045.json",
+      "bytes": 467,
+      "sha256": "14a95df5698cc947e9b89d5f986f02fda5cdc64cce2d7be8ef21c1b53f42303e",
+      "git_blob_sha1": "51f19734e0ed8336fe4965ace1a9772efe093d32",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS046.json",
+      "bytes": 438,
+      "sha256": "651203a2c6442173f21276535be711a751132d6a96323cb2c3c149f6c7906739",
+      "git_blob_sha1": "85f7ddb76b32b81bc1a7dd4b369ee7c094721d18",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS047.html",
+      "bytes": 341745,
+      "sha256": "7d9fa38727b4c1d02dfbd552763b35a7c0fd1b31f16c146a640e53a2f53399a7",
+      "git_blob_sha1": "ee218df8d73a9c2cd1dc5dcf8ac9819731237670",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS047.json",
+      "bytes": 31587,
+      "sha256": "8323865cdcc5f59971cd5ba5f90c3c42a52aa84270a3f7bdaa33540f3148b074",
+      "git_blob_sha1": "ad4e836112540ad3919eef4d929799a645bdad4f",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS048.html",
+      "bytes": 174999,
+      "sha256": "eab1cc578c1095af8ebdbb220130be9614b2bb5252cf49be202b7b3dd1edf609",
+      "git_blob_sha1": "525a2819483be35e53fa70b0233f8345c22b5d98",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS048.json",
+      "bytes": 60752,
+      "sha256": "b0e24b3d66de6e084a4de436d6d801f952094058c37da91497ba7267989656f4",
+      "git_blob_sha1": "7fdc4de2773877e4fb8673a88982482bce487541",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS049.html",
+      "bytes": 45016,
+      "sha256": "19c308b90e8ccfa4415bc9565a4df45dec39a833b2810197ef088f27c594bf84",
+      "git_blob_sha1": "fe7a91e087c4a51ea2a1330f0ca736e7516d8bd3",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS049.json",
+      "bytes": 12691,
+      "sha256": "33e31e4de7b6ab8a657b325de21d737f072da8c3b1110e715254ea50a7c815d0",
+      "git_blob_sha1": "f45aed4d1e5af629295cfcc69739840a8705191d",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS050.html",
+      "bytes": 68279,
+      "sha256": "3406169724a04e7b5732bd6db53d186f6a85517ac7a4029e1fb4e0434883cf93",
+      "git_blob_sha1": "6187c06a3b6ce1b4dbde2fe9c6880fe27806d90a",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS050.json",
+      "bytes": 28932,
+      "sha256": "d60b5b85213f5b0c9a5952a399d8c0b884639e6933f49f7077b626c7d5b36b59",
+      "git_blob_sha1": "6e245012ecd010b2371f17ddd3eaeac63ac0606d",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS051.html",
+      "bytes": 68659,
+      "sha256": "3dfc8af95c94e1de697e41bce114690fb6e500f5fc4342a9cb4d98a444ecabc7",
+      "git_blob_sha1": "5957b82cec5cee38b43e4f2eb9de630896864fde",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS051.json",
+      "bytes": 29510,
+      "sha256": "e289dc45feb5456196062a2310232b5362ddebf4d9f7b3131f919a00b4e77f6b",
+      "git_blob_sha1": "4ea6fe382e99ec17b46e6c40c9464843098375ea",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS052.json",
+      "bytes": 358,
+      "sha256": "bbfcb96afb7c909c78e4f8b262e05504f7d72a09c987c17849240c6d6bfc1edd",
+      "git_blob_sha1": "d4a4fc6d813af64e837e29610a8b29a2b1a90bd4",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS053.json",
+      "bytes": 354,
+      "sha256": "4fe6a6ae3d5f32bc42c80eba3cdc843bfdeb531c80f75d5281306e2f2eba113a",
+      "git_blob_sha1": "6e677c78b81bbe55fc3f7cfc64ba558f8295812c",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS054.json",
+      "bytes": 335,
+      "sha256": "a79dd5f05ee1638d037705f8c6f7b7fa56cccb40c0d09aca5396d3a9e69f380f",
+      "git_blob_sha1": "6e667f6a34a4b44cb416d257922c1fc32e2e9483",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS055.html",
+      "bytes": 67468,
+      "sha256": "0b26b817443275568923db5e98bef6682930e5b9e043e9ca9a273698e414f83b",
+      "git_blob_sha1": "bcd1dc5789a98c255ac99452bdee82cd45b52da6",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS055.json",
+      "bytes": 28684,
+      "sha256": "f970bfcfc3956527b03ed431ee81265b9e8c784afe70cc38b9de047dd93e044f",
+      "git_blob_sha1": "e271e26830f5722e33fded3afc27d06c4a083341",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS056.html",
+      "bytes": 384798,
+      "sha256": "01220a2836596abebc88b1f1958cdd9ef65efd080c632a898f17b6055b6c08e3",
+      "git_blob_sha1": "c5b6689fc6d98ae6dbf3a815cb8a26730ccae719",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS056.json",
+      "bytes": 32468,
+      "sha256": "c094973a17832c1c867105153776d170d0232f6276569da32b6500cb70ded957",
+      "git_blob_sha1": "db6ac77b8866812582d5139a5bf853343c7d547f",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/__pycache__/collect.cpython-312.pyc",
+      "bytes": 5873,
+      "sha256": "c6e203a6f457fc6d3858aa7b8a9e3b264bf5d8b928be94014bf6e7aaa81380b6",
+      "git_blob_sha1": "65084522ce99afb2a41aa4c4e1b58318f2898e24",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/collect.py",
+      "bytes": 2045,
+      "sha256": "b709b2951ac553fcae95605e683321e9f212198ecf74d202e9f3441e1aab8f35",
+      "git_blob_sha1": "bf9fe465461fae646c61fc20e26526187649786a",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/sources_extra.json",
+      "bytes": 3028,
+      "sha256": "2495f723a99e5913dac06aaa909addca1cf4e91dafbc72114749b36b1b429b0b",
+      "git_blob_sha1": "d1634b8a40a30b8b5c43e9ca86c721e196ec5275",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/sources_seed.json",
+      "bytes": 9686,
+      "sha256": "24d54369a71175098f0daf9b12e690db9e645123f6841851d68fbb10e93c5f4b",
+      "git_blob_sha1": "16f3054fc774324811d3a8dcc02cb40e58f50b47",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/games_yautja.json",
+      "bytes": 152306,
+      "sha256": "b11abb390eb5d24a1f748fefc3e439db792bef3bd28bf7cbbc7efaa27f6e94c1",
+      "git_blob_sha1": "7b5e5586739fe005902e3dbef4ddc5cea7b60a9c",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/neca18.html",
+      "bytes": 409754,
+      "sha256": "521b5b3710bc0e557bfac9dcc8faab1f66eb2c39147979d664592c9e209793d9",
+      "git_blob_sha1": "ef0671f05b9f56da85cc4af5610ff417ee1ad728",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/paths_app_relevant.txt",
+      "bytes": 1381,
+      "sha256": "46da5f78e3e96a780e18c2abe2f0abd43bf7eed6c044cbf84bb5c371689f60b2",
+      "git_blob_sha1": "0b3702722cb3bbcc883226bfad418e2fd486aaea",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/paths_docs_relevant.txt",
+      "bytes": 59742,
+      "sha256": "039b40135b7f78c46c5fdc87dcefa9a7f8f6da4393458cf6aab8edc561541fcd",
+      "git_blob_sha1": "4a0ff54701818c728d6ca6245cf7cc843d148de5",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/AGENTS.md",
+      "bytes": 4264,
+      "sha256": "111452df74d2a667980762b9a29889ca800cf0a894ac25bf65b1706faa4f4f3e",
+      "git_blob_sha1": "53e932a236c56f36d7c7763316b7902ef4b150f4",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/biomaskCatalogueV62.ts",
+      "bytes": 4951,
+      "sha256": "35eff2afbc52d2f2a41e72677702a1e356bcee83e0c1b7aff0a9469b1a7e956a",
+      "git_blob_sha1": "98beed7da826df78fddcb00800265d264b1eac47",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/biomaskFitProfilesV1.ts",
+      "bytes": 7005,
+      "sha256": "6ebb17ff3ef9500626029fa869a8b6703a6c474bcabaa6cc7e7f54f435b68e94",
+      "git_blob_sha1": "369670c8dd8204ff673c90f16a8d2a3fc5c724bb",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/catalogueAppearance.ts",
+      "bytes": 11501,
+      "sha256": "023f6e3479c58100202faa4fb89c9130cbbba02b257ef402d1d60ec5e64ce73a",
+      "git_blob_sha1": "ef299af8679f631095b5f2d84daadcb35aed46ec",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/biomaskFitCatalogueV1.json",
+      "bytes": 44,
+      "sha256": "834177723cfc1f68543b4efd1a7c9a2f53b4588fe0cdb88e174718ca7a07d2d1",
+      "git_blob_sha1": "6d9133c873e85648b9c270f9c4665f977269f675",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/hunterDreadProfilesV63.json",
+      "bytes": 20678,
+      "sha256": "dadbabc7d0b9a5c066aa98384ad2ce7d1c5dd2435a395c2781a27550361b2494",
+      "git_blob_sha1": "d02a100f27a6d036354b46a724cc265286910009",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/modularWeaponKits.json",
+      "bytes": 217255,
+      "sha256": "ea8acacc69365e86870fbfffacd6bb9476806d41a748ad99c88a8a588893d56c",
+      "git_blob_sha1": "07b1354458ae53b93f53bab8893e335d231295e6",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/shipAcquisitionSourceV89.json",
+      "bytes": 67981,
+      "sha256": "62fc61677c72d4381196354f80f6c06ffdc71e3df84b98f697650ac938a3c3ed",
+      "git_blob_sha1": "13cdacd86b2b8d17a0ae74f801dbf55278d6c768",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/shipFlightSourceV87.json",
+      "bytes": 12596,
+      "sha256": "a2479469f49479ed371ac76b5bcd5c4995034201a80bb979441c9dfafbbf1183",
+      "git_blob_sha1": "da18fe18f66e02bce1800a5e5ac57867c7623ab6",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/shipRecoveredAssetsV85.json",
+      "bytes": 23981,
+      "sha256": "a018433be00e5f695b92819be4ca1f6629e19c50c14b3ecfe89ef35dacc73a4e",
+      "git_blob_sha1": "4e6e26510bda8c96bda20d273e70ca2cf5c259b2",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterColorCatalog.ts",
+      "bytes": 19589,
+      "sha256": "067375599f6764a6243cc6070e357203bdbd4034feb5a7b35b863b07fd9775c7",
+      "git_blob_sha1": "048e9d93a54514cac02eef6ad06fdeca32df2e04",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterCustomizationV180.ts",
+      "bytes": 7903,
+      "sha256": "7cf209c3bf75f17500cdcd0b05b399dc2cc67fa4069f1b5dcfc560401c00d399",
+      "git_blob_sha1": "2e3adfb2b51f002fbea6fcaf58fb9a4d087f9bd7",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterLookAppearance.ts",
+      "bytes": 2941,
+      "sha256": "fb185c047161dd63dc2115453ddb2d7b4a75be84ca0e0413582becf9349f0192",
+      "git_blob_sha1": "78bf6c1dff1228a7e3b9a28abfe7481228633b34",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterOfficialAdditionsV183.ts",
+      "bytes": 32792,
+      "sha256": "c2d2e0918a2d8ec8bd6c5d47e6499ca2342b269e883776d04f6dee285382a01e",
+      "git_blob_sha1": "aa0248bcb8a232b267f7a0bcee960ae91a92545c",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterOfficialAdditionsV184.ts",
+      "bytes": 8388,
+      "sha256": "efe65d3744ae0cffe04722110a073fb76734e9061f44b403433eed24fa5315a3",
+      "git_blob_sha1": "667091fa155c3a5f24edf483bd758b67352c41af",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterOfficialAdditionsV186.ts",
+      "bytes": 6282,
+      "sha256": "98ed4d6636199e31940cb9e40d88df565bb419f1b0114456993f94db521fd95e",
+      "git_blob_sha1": "66f69cb14169cd2d502c96095b00fb7b8a09f051",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/shipCatalogue.ts",
+      "bytes": 38046,
+      "sha256": "fe5c821209346fac3b6a994c620400e505cf7b32338bc3aec7e0743b904e0261",
+      "git_blob_sha1": "87ae96c0730a94a94541699f5e2030a68e8d592b",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo_snapshot.json",
+      "bytes": 247,
+      "sha256": "1a56ae1a3c8a53c0806d869ea2d70148fc67f697e0a4cbc6efab306bec797252",
+      "git_blob_sha1": "e043dfd80758495f80bd83162a624d79344b7fbd",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/web/benjaminlast_badlands.html",
+      "bytes": 174098,
+      "sha256": "3ccd3c09f0384e5866f4aec422e7490c1a1b0ed6d83a96c37235b581096d4bb7",
+      "git_blob_sha1": "be8681879133c7b6c17891f729afc0de34a34962",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/sources_v3/Yautja The Long Hunt/Yautja_Audit_Franchise_et_Projet_2026-12-09.zip",
+      "bytes": 402560,
+      "sha256": "58c23d85172451b596fd037365eedcb085d936b99b35b11f16c2114daeaba379",
+      "git_blob_sha1": "2d9a60295a556a7b078df40276ea34d95d9407f5",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/sources_v3/baseline/Yautja_Audit_Franchise_et_Projet_2026-12-09.xlsx",
+      "bytes": 7871868,
+      "sha256": "d229de6e47773ee65c2088c974e0f13ffa582aa2f148af8024587a39bb53f97a",
+      "git_blob_sha1": "b17eff0e465998d2a8ca8150940cfa4540096b67",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/sources_v3/originals/Yautja_Biomasks_150_Index_et_Prompts.zip",
+      "bytes": 19220,
+      "sha256": "b292f6b2d2d4b280fa3e6f921d25f9452117d2461d10092ea4a80152bb51fe82",
+      "git_blob_sha1": "cb8050129e30c5c3f60f20860650873a6c41bfe2",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/sources_v3/originals/unpacked/Yautja_Biomasks_12_Prompts_Exacts.txt",
+      "bytes": 25232,
+      "sha256": "2baaa8067de8a796ffe37254c37484902a26b496322ddffca90bc1a294f19c24",
+      "git_blob_sha1": "a4d180a5caa12fb10a479a66e55a73cc367e16d6",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/sources_v3/originals/unpacked/Yautja_Biomasks_150_Index_Lisible.csv",
+      "bytes": 33085,
+      "sha256": "b00276f4a89fe3635a9be11d9f4d5128f8ef572e6f951c64813f9dabeda64df5",
+      "git_blob_sha1": "737eacb4d12a4038a9da3097079ab7ceae545de8",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/sources_v3/originals/unpacked/Yautja_Biomasks_Livraison.md",
+      "bytes": 6643,
+      "sha256": "69a163dd54b0f41004ea63888c3c28cd0f7cfd2c450cf699c8237ff9d9ea14e0",
+      "git_blob_sha1": "33226a0ccc61caf86438c434747ff5834b7f3c83",
+      "already_on_main": null
+    },
+    {
+      "source_path": "4cdf1ea1a5b5/transport-source-review/assets.txt",
+      "bytes": 13810,
+      "sha256": "b9f0b7e26d5ba522028f47837d087d37aac843e768ea95ae1077b8691e864367",
+      "git_blob_sha1": "3a9d98b7e43d2186ef9fc14b7a1a16a980faf155",
+      "already_on_main": null
+    },
+    {
+      "source_path": "4cdf1ea1a5b5/transport-source-review/grand_trophy_hauler.png",
+      "bytes": 2502548,
+      "sha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798",
+      "git_blob_sha1": "30286ff7c160f2b7a31c8b10633fc1fc12e34f3c",
+      "already_on_main": "public/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png"
+    },
+    {
+      "source_path": "4cdf1ea1a5b5/transport-source-review/hunt_deployment_skiff.png",
+      "bytes": 2378448,
+      "sha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "git_blob_sha1": "bed00c1bd8409795adc92ce6f488f1edbf55485d",
+      "already_on_main": "public/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png"
+    },
+    {
+      "source_path": "4cdf1ea1a5b5/transport-source-review/mobile_forge.png",
+      "bytes": 2677511,
+      "sha256": "6c68ec362ccf883bfb8a604ca4c4b25bcb883dc088c8773464a2dc819f16fa4e",
+      "git_blob_sha1": "32873a5059d9714a2625dd81ec45d18240dbb314",
+      "already_on_main": "public/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png"
+    },
+    {
+      "source_path": "4cdf1ea1a5b5/transport-source-review/trophy_thief_sled.png",
+      "bytes": 2106795,
+      "sha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb",
+      "git_blob_sha1": "760b8f61e13eecfdac5da60fcade84ef15d3cffc",
+      "already_on_main": "public/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png"
+    },
+    {
+      "source_path": "4cdf1ea1a5b5/transport-source-review/tsconfig.json",
+      "bytes": 716,
+      "sha256": "07e72942c113bbbe30344aec64e3183e1b0d48769327cc22326dc699fa098f51",
+      "git_blob_sha1": "c3d65f7f2ec134584abd09d0edd0ea52f3a77896",
+      "already_on_main": null
+    },
+    {
+      "source_path": "4cdf1ea1a5b5/generated_images/exec-9cef2f12-a70a-42fe-a079-3ddafef44fd2.png",
+      "bytes": 1996113,
+      "sha256": "c5d35fb01ce98622db67153089bc766db81ecae0c19b3f4c41144b03fc9edc23",
+      "git_blob_sha1": "4be535849433d6302e543c632aadfe04dadc0ddf",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/baseline_cells.json",
+      "bytes": 3418106,
+      "sha256": "41244effe856103d7034c8ab1ed332abb2496aa7ea6076f22aad73ff00875041",
+      "git_blob_sha1": "d8ae73f41062291af4d6b7b47b651c4b5cc20f09",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/baseline_records.json",
+      "bytes": 5045484,
+      "sha256": "f99d9cdc2c9552fadc04a34d1be40616ba6ee1253a74dcf8948089688f3916e1",
+      "git_blob_sha1": "54cff0b4ae4fc9356bcc35b687a22567208590c3",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/expanded_source_cache.json",
+      "bytes": 1329978,
+      "sha256": "134258377ccc9f1bb10cdd05497e1a95c2ed94bee3340e4082900be79de3b626",
+      "git_blob_sha1": "74153ce0644851f6896f8d64c773d81c7c7f1b43",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS018.html",
+      "bytes": 425808,
+      "sha256": "80ff853d841a52ab61ccbb1e6720ec8efd8b0fbe26d48c327dbc6006b7198b70",
+      "git_blob_sha1": "0313bb313506e0935852611dc20d1ed63a7f212e",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS018.json",
+      "bytes": 168323,
+      "sha256": "9da10b35d915cfcb36f12cca9cc9a52c6d6e70adb897c1c3683f9e33bf41a4ea",
+      "git_blob_sha1": "e6969092b57c6b452049068575889a7afff6fd27",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/film_sources/FS041.html",
+      "bytes": 1661857,
+      "sha256": "f3d3ffedbb71f8de3f811ff32d92f847e19e591c006ba63977454b2bd84c10f9",
+      "git_blob_sha1": "2c3a66e8fe7809be4981b1bc3330c0900011e898",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/biomaskEditions.json",
+      "bytes": 447111,
+      "sha256": "3b612beb346ace8acb3d5b189a50a29942d4d383f6a008d0c72d9ad82f13ead1",
+      "git_blob_sha1": "5c3ab09ce613f5cd7ae4262bd2c564c168b332f6",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/biomaskEditionsArchives.json",
+      "bytes": 131936,
+      "sha256": "d21be16fbebec011fa2650f76c107ce71750fd46b4e83c4f3fe88fd7afa0c180",
+      "git_blob_sha1": "0c31816ddbf2f10c5e8d95d17543396f7b96a1a3",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/data/producedArsenal.json",
+      "bytes": 547906,
+      "sha256": "1ac5c982d0e614fa1d232fb5883b58cd5a64cdeda7aa0579fd3cbae2e5159042",
+      "git_blob_sha1": "925824638b77c786db42996bfd46199be681d61a",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterOfficialAdditionsV182.ts",
+      "bytes": 42964,
+      "sha256": "e221c64cc021f5cb8a503216f75f674259da0ec92efd7fd835d50678dcf563d7",
+      "git_blob_sha1": "8d4a2c6ed0ee1e62be74366d3d2c07a3cbd2acee",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterOfficialAdditionsV185.ts",
+      "bytes": 26896,
+      "sha256": "afe8a49d5f97e28a4e0c63e88fa687915583e14c50258293abafc461b2f91cc2",
+      "git_blob_sha1": "3659fd3952182358f12493f3655cdd1c823cf5e8",
+      "already_on_main": null
+    },
+    {
+      "source_path": "0d90a8b5f627/research_v3/repo/app/game/hunterOfficialVariantsV181.ts",
+      "bytes": 134662,
+      "sha256": "69fcdd1583b8e6fe40653ad1ea8756524f05442bd4faafc67607bd2a09234ea7",
+      "git_blob_sha1": "fe957d761ce9e5651e971bad3d37f70483eff6a8",
+      "already_on_main": null
+    }
+  ],
+  "excluded_reproducible_metadata": [
+    {
+      "path": "0d90a8b5f627/research_v3/download_request.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/library_search.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_app.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_archives.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_content.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_docs.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_outputs.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_public_assets_modular-weapons.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_public_assets_produced-arsenal.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_public_game_customisation.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_public_game_ships.json",
+      "reason": "reproducible transfer or repository metadata"
+    },
+    {
+      "path": "0d90a8b5f627/research_v3/tree_public_game_vehicles.json",
+      "reason": "reproducible transfer or repository metadata"
+    }
+  ],
+  "issues": [],
+  "secret_scan": "No high-confidence credential patterns; biomask identifiers were reviewed as false positives."
+}

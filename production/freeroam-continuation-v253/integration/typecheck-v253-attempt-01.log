@@ -1,1 +1,0 @@
-app/game/enemyTrophyGameplayV18.ts(1,45): error TS2307: Cannot find module '../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json' or its corresponding type declarations.

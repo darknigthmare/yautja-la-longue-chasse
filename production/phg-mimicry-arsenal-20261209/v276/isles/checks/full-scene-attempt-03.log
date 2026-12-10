@@ -1,3 +1,0 @@
-page.waitForFunction: Target crashed
-    at /tmp/yautja-phg-v275-worktree/scripts/qa-isles-three-cost-v274.mjs:182:14
-{"status":"DIAGNOSTIC_INCOMPLETE","caseName":"v276-before-visible-r3","errors":3,"warnings":0,"output":"/tmp/yautja-phg-v275-worktree/production/phg-mimicry-arsenal-20261209/v276/isles/three-before-visible-r3"}

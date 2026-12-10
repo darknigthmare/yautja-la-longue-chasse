@@ -1,2 +1,0 @@
-
-RESOURCE_RESULT {"exit_code": 0, "max_rss_kb": 2941024, "seconds": 127.0}

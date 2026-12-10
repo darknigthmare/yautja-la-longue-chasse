@@ -1,5 +1,0 @@
-{"scenario":"Forge clears Greyback from a Super draft before committing","status":"PASS"}
-{"scenario":"Super Colossus becomes Young with the default compatible build","status":"PASS"}
-{"scenario":"A compatible Powerful build survives the Feral to Classic choice","status":"PASS"}
-{"scenario":"Explicit anatomy selection clears an unrelated PHG identity","status":"PASS"}
-{"status":"FAIL","browser":"153.0.8010.0","scenarios":5,"missingAssetCount":0,"errors":[],"failure":"TimeoutError: page.goto: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:34971/?reset=1&scenario=\", waiting until \"load\"\u001b[22m\n"}

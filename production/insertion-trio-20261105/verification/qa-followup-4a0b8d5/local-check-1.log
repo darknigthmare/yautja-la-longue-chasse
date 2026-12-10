@@ -1,3 +1,0 @@
-$ node --check scripts/qa-planet-arrival-spatial.mjs
-
-exitCode: 0

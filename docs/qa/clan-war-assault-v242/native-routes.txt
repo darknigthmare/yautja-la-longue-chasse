@@ -1,1 +1,0 @@
-[{"scenario":"CW120-A-OR-015","exchanges":89,"acceptedCommands":106,"replayVerified":true},{"scenario":"CW120-A-OR-009","exchanges":65,"acceptedCommands":75,"replayVerified":true}]

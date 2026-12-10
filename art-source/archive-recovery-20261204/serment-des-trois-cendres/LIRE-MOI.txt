@@ -1,5 +1,0 @@
-Le Serment des Trois Cendres
-
-PNG contient les sprites isolés, sur fond transparent. Les acteurs partagent une case de 224 × 224 pixels et un appui au sol en (112, 220). Le catalogue indique les dimensions de chaque fichier. Les 56 poses du pisteur proviennent du jeu de base. Les poses de Sa’ren articulent son modèle original. Les autres postures, objets, visages de maison et effets utilisent les illustrations du DLC.
-
-Jeu contient les atlas et images WebP tels qu’utilisés par le jeu, ainsi que les trois panoramas, la planche de six textures, les quatre modèles originaux et les manifestes.

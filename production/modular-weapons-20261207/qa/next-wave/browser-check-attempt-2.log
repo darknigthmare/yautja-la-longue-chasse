@@ -1,6 +1,0 @@
-Error: locator.click: Error: strict mode violation: locator('[data-produced-parts="jungle-articulated-arm"]').locator('summary') resolved to 2 elements:
-    1) <summary>Vue complète et 3 pièces séparées</summary> aka getByText('Vue complète et 3 pièces sé').first()
-    2) <summary>Actions et valeurs du modèle</summary> aka locator('.ProducedArsenalSection_details > .ProducedArsenalSection_kitInspector > .ProducedArsenalSection_details > summary')
-
-Call log:
-[2m  - waiting for locator('[data-produced-parts="jungle-articulated-arm"]').locator('summary')[22m

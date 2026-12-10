@@ -1,0 +1,154 @@
+{
+  "started_at": "2026-12-10T08:08:43Z",
+  "operation": "Atomic deduplication of byte-identical dependency installations",
+  "reference": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules",
+  "before": {
+    "total": 20957446144,
+    "used": 13542203392,
+    "free": 6324723712
+  },
+  "candidates": [
+    {
+      "path": "/workspace/scratch/7ed369999505/yautja-reserve/node_modules",
+      "state": "duplicate_removed_verified_symlink_installed",
+      "before": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927911936
+      },
+      "resolution": {
+        "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+        "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+        "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+      },
+      "backup_recheck": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927911936
+      },
+      "reference_recheck": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927911936
+      },
+      "duplicate_disk_bytes": 942460928
+    },
+    {
+      "path": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/node_modules",
+      "state": "duplicate_removed_verified_symlink_installed",
+      "before": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927907840
+      },
+      "resolution": {
+        "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+        "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+        "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+      },
+      "backup_recheck": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927907840
+      },
+      "reference_recheck": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927911936
+      },
+      "duplicate_disk_bytes": 942456832
+    },
+    {
+      "path": "/workspace/scratch/ca73ac7f3d23/yautja-gore-v282/node_modules",
+      "state": "duplicate_removed_verified_symlink_installed",
+      "before": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927911936
+      },
+      "resolution": {
+        "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+        "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+        "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+      },
+      "backup_recheck": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927911936
+      },
+      "reference_recheck": {
+        "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+        "count": 34215,
+        "unstable_count": 0,
+        "content_bytes": 831606511,
+        "allocated_file_bytes": 927911936
+      },
+      "duplicate_disk_bytes": 942460928
+    }
+  ],
+  "preserved_source_files": true,
+  "earlier_validation_attempt": "Rolled back before deletion after validation-script syntax error; original directory restored",
+  "reference_precheck": {
+    "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+    "count": 34215,
+    "unstable_count": 0,
+    "content_bytes": 831606511,
+    "allocated_file_bytes": 927911936
+  },
+  "verified_resolutions": {
+    "/workspace/scratch/7ed369999505/yautja-reserve": {
+      "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+      "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+      "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+    },
+    "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse": {
+      "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+      "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+      "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+    },
+    "/workspace/scratch/ca73ac7f3d23/yautja-gore-v282": {
+      "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+      "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+      "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+    },
+    "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse": {
+      "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+      "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+      "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+    },
+    "/workspace/scratch/5efa8c40bd3d/yautja-biomask-fit-bare": {
+      "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+      "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+      "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+    },
+    "/workspace/scratch/56ef028fbb44/yautja-vocalisations": {
+      "next/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/package.json",
+      "typescript/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/typescript/package.json",
+      "react/package.json": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/package.json"
+    }
+  },
+  "after": {
+    "total": 20957446144,
+    "used": 10745044992,
+    "free": 9121882112
+  },
+  "free_bytes_delta": 2797158400,
+  "duplicate_disk_bytes_removed": 2827378688,
+  "finished_at": "2026-12-10T08:09:16Z"
+}

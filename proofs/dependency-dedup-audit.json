@@ -1,0 +1,53 @@
+{
+  "observed_at": "2026-12-10T08:05:49Z",
+  "reference": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules",
+  "hash_algorithm": "SHA256 all regular files; relative symlink target and mode also compared",
+  "processes_before": [],
+  "processes_after": [],
+  "audits": [
+    {
+      "repository": "/workspace/scratch/7ed369999505/yautja-reserve",
+      "root": "/workspace/scratch/7ed369999505/yautja-reserve/node_modules",
+      "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+      "unstable_files": [],
+      "content_bytes": 831606511,
+      "allocated_file_bytes": 927911936,
+      "count": 34215,
+      "differences_from_reference": [],
+      "identical_to_reference": true
+    },
+    {
+      "repository": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse",
+      "root": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/node_modules",
+      "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+      "unstable_files": [],
+      "content_bytes": 831606511,
+      "allocated_file_bytes": 927907840,
+      "count": 34215,
+      "differences_from_reference": [],
+      "identical_to_reference": true
+    },
+    {
+      "repository": "/workspace/scratch/ca73ac7f3d23/yautja-gore-v282",
+      "root": "/workspace/scratch/ca73ac7f3d23/yautja-gore-v282/node_modules",
+      "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+      "unstable_files": [],
+      "content_bytes": 831606511,
+      "allocated_file_bytes": 927911936,
+      "count": 34215,
+      "differences_from_reference": [],
+      "identical_to_reference": true
+    },
+    {
+      "repository": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse",
+      "root": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules",
+      "manifest_sha256": "42a74a3beea919fa305aedcae6ff8c0c299bb61186cb05e3b076f92c5e20ff38",
+      "unstable_files": [],
+      "content_bytes": 831606511,
+      "allocated_file_bytes": 927911936,
+      "count": 34215,
+      "differences_from_reference": [],
+      "identical_to_reference": true
+    }
+  ]
+}
