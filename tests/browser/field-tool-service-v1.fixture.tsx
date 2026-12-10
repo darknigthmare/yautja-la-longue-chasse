@@ -37,10 +37,10 @@ function Fixture(){
     if(!result.ok)return false;
     saveRef.current=result.save;setSave(result.save);return true;
   };
-  const callback=makeConservationCallback({
+  const callback=(action:ConservationPanelActionV112,id:string)=>makeConservationCallback({
     saveRef,entry:{ownerCreatedAt:save.createdAt},screen,settingsOpen:false,archiveTransferBusy:false,
     archiveRecoveryIssue:null,campaignSaveBusy:false,activeHuntSessionRef:{current:null},persistSocialProgress:commit,
-  });
+  })(action,id);
   const ledger=save.inventory.harvestV112!,order=ledger.fieldToolServiceV1;
   return <main style={{maxWidth:960,margin:"auto",fontFamily:"system-ui",padding:12,color:"#e6f1e9",background:"#101916"}}>
     <h1>Recette de composant · commande de forge</h1>

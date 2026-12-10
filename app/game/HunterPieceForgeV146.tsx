@@ -705,6 +705,7 @@ export default function HunterPieceForgeV146({
         <legend>Berserker féminin — étude graphique V181 (non validée)</legend>
         <p className={styles.note}>Un aperçu indépendant haute définition a été produit. Il ne remplace pas la Huntress actuellement affichée par le rig et ne prouve pas une correspondance visuelle 1:1 avec la classe PHG. La vue de dos, les pièces articulées et les animations sont encore manquantes.</p>
         <figure className={styles.draftFigure}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Preserve the original draft PNG in standalone native reference viewers. */}
           <img src="/game/assets/v181/draft/berserker-f-3q-unmasked.png"
             width={256} height={384} loading="lazy"
             alt="Concept Berserker féminin en trois quarts, sans masque, non certifié PHG 1:1" />
@@ -717,6 +718,7 @@ export default function HunterPieceForgeV146({
         <legend>Jotun — Shock Gauntlet V182 (concept non validé)</legend>
         <p className={styles.note}>Le dessin individuel est une proposition artistique produite pour cette bible, et non une capture extraite de Hunting Grounds. La coque, les manivelles et le cône émetteur devront être reconstruits en pièces animables après comparaison aux vues officielles. Aucun changement d&apos;arme ou de gameplay n&apos;est appliqué ici.</p>
         <figure className={styles.draftFigure}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Preserve the original draft PNG in standalone native reference viewers. */}
           <img src="/game/assets/v182/draft/jotun-shock-gauntlet-3q.png"
             width={384} height={256} loading="lazy"
             alt="Étude Jotun Shock Gauntlet en trois quarts ; carcasse avec deux leviers et émetteur rouge, non certifiée 1:1" />
