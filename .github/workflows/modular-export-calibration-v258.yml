@@ -56,7 +56,7 @@
             "persist-credentials": false,
             "filter": "blob:none",
             "sparse-checkout-cone-mode": false,
-            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/\n/tests/modular-export-calibration-v258.test.mjs\n/tests/game-client-code-splitting.test.mjs\n"
+            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/\n/tests/modular-export-calibration-v258.test.mjs\n/tests/game-client-code-splitting.test.mjs\n/tests/phg-exalted-paired-render-native-v280.test.mjs\n"
           }
         },
         {
@@ -72,11 +72,11 @@
         },
         {
           "name": "Lint the current exporter and its targeted contract",
-          "run": "npx eslint --max-warnings=0 scripts/export-modular-weapons.mjs scripts/lib/modular-export-calibration-v258.mjs tests/modular-export-calibration-v258.test.mjs"
+          "run": "npx eslint --max-warnings=0 scripts/export-modular-weapons.mjs scripts/lib/modular-export-calibration-v258.mjs tests/modular-export-calibration-v258.test.mjs tests/game-client-code-splitting.test.mjs tests/phg-exalted-paired-render-native-v280.test.mjs"
         },
         {
-          "name": "Check actual deferred scene loading and decoder publication",
-          "run": "node --test tests/game-client-code-splitting.test.mjs"
+          "name": "Check deferred loading and exact modular ownership in the native renderers",
+          "run": "node --test tests/game-client-code-splitting.test.mjs tests/phg-exalted-paired-render-native-v280.test.mjs"
         },
         {
           "name": "Build the actual portable package with the unchanged complete asset comparison",

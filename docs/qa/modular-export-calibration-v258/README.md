@@ -25,7 +25,7 @@ Le workflow `.github/workflows/modular-export-calibration-v258.yml` construit r�
 
 Les résultats doivent être lus sur le run correspondant au commit publié. Cette note décrit le contrat; elle n’atteste aucune exécution de ce nouveau workflow avant sa publication. Le test du paquet exige son chemin dans cette CI; hors de cette CI, seuls ses cas de métadonnées sont exécutables sans construire le paquet.
 
-La correction relève de l’export et de son empreinte de sources courantes. Les deux inputs runtime existants modifiés dans cette composition de corrections sont `.github/workflows/modular-weapons-gameplay.yml` et `scripts/qa-childhood-routes-v5.mjs`; le premier matérialise le nouvel adaptateur dans son checkout. Les sources de jeu et les PNG restent inchangés. Les nouvelles sources et recettes, ainsi que le test existant `tests/game-client-code-splitting.test.mjs` qui ne figurait pas dans les 7033 entrées, doivent être ajoutées explicitement à la prochaine déclaration de qualification par l’intégrateur; les inventaires déjà publiés ne sont pas réécrits par ce lot.
+La correction relève de l’export et de son empreinte de sources courantes. Les trois inputs runtime existants modifiés dans cette composition de corrections sont `.github/workflows/modular-weapons-gameplay.yml`, `scripts/qa-childhood-routes-v5.mjs` et `tests/phg-exalted-paired-render-native-v280.test.mjs`; le premier matérialise le nouvel adaptateur dans son checkout. Les sources de jeu et les PNG restent inchangés. Les nouvelles sources et recettes, ainsi que le test existant `tests/game-client-code-splitting.test.mjs` qui ne figurait pas dans les 7033 entrées, doivent être ajoutées explicitement à la prochaine déclaration de qualification par l’intégrateur; les inventaires déjà publiés ne sont pas réécrits par ce lot.
 
 ## Contrats asynchrones voisins
 
@@ -37,3 +37,5 @@ La suite corrige également deux recettes qui attendaient une forme historique d
 La CI dédiée vérifie le contrat de chargement et le paquet. La recette navigateur enfance doit être rejouée sur la future composition ; cette note ne lui attribue aucun succès.
 
 Le chemin de paquet de la CI est relatif au workspace (`outputs/modular-export-calibration-v258-package`) afin de ne pas utiliser le contexte runner dans un env de job. Les artefacts du workflow conservent les reçus et trois JSON du paquet ; les images du paquet ne sont pas chargées comme rapports.
+
+Le test des épées Exalted vérifie désormais le propriétaire modulaire exact : profondeur corporelle 24/49 sur le parent, ordre entier des pièces à l’intérieur. Les matrices de pixels, les deux mains et leurs occlusions Canvas restent contrôlées. Le test porte sur le rendu existant V280 ; il ne confirme pas une paire canonique ni le raccord de référence V264, qui reste ouvert.

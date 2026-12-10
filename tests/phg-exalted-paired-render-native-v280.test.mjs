@@ -101,6 +101,26 @@ function domMatrix(html, slot, part) {
   }), z: Number(outer.match(/z-index:([-\d.]+)/)?.[1]) };
 }
 
+
+/** Source-piece z is local to the exact modular owner's stacking context. */
+function modularOwnerDepth(html, slot, visual, modelId) {
+  const ancestors = [];
+  for (const [tag] of html.matchAll(/<\/?span\b[^>]*>/g)) {
+    if (tag.startsWith("</")) { ancestors.pop(); continue; }
+    if (tag.includes(`data-rig-placement="${slot}"`)) {
+      const parent = [...ancestors].reverse().find(ancestor =>
+        ancestor.includes("data-modular-visual=") || ancestor.includes("data-modular-model="));
+      assert.ok(parent?.includes(`data-modular-visual="${visual.src}"`) &&
+        parent.includes(`data-modular-model="${modelId}"`), slot + ": exact native modular owner");
+      const depth = Number(parent.match(/z-index:([-\d.]+)/)?.[1]);
+      assert.ok(Number.isInteger(depth), slot + ": integer owner depth");
+      return depth;
+    }
+    ancestors.push(tag);
+  }
+  assert.fail(slot + ": native placement is missing");
+}
+
 test("the actual Exalted native renderer attaches one complete sword to each independently moving hand", () => {
   for (const body of ["native", "ref01-comic-blue-dreads"]) for (const facing of [-1, 1])
     for (const pose of ["idle", "run", "jump", "climb", "extract"]) {
@@ -146,7 +166,9 @@ test("both modular Exalted swords agree between the native canvas and menu previ
         const dom = domMatrix(html, `${slot}-${part.id}`, part);
         for (const key of ["a", "b", "c", "d", "e", "f"]) assert.ok(Math.abs(dom.matrix[key] - instances[index].matrix[key]) < .0005,
           `${body}/${facing}/${pose}/${slot}/${part.id}/${key}: same source-pixel registration`);
-        assert.ok(index === 0 ? dom.z < 25 : dom.z > 40, "each sword keeps its own body depth, including custom torsos at z=25");
+        assert.equal(dom.z, Math.round(part.z), "source pieces retain their exact integer order inside the owner");
+        assert.equal(modularOwnerDepth(html, `${slot}-${part.id}`, f.visual, f.kit.modelId), index === 0 ? 24 : 49,
+          "each complete sword keeps its own body depth, including custom torsos at z=25");
       }
     }
   }
