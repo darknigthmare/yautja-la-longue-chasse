@@ -1,0 +1,25 @@
+$ node --experimental-strip-types --test --test-concurrency=1 tests/phg-v182-gallery-recovery-20261205.test.mjs tests/harrigan-portrait-recovery-20261205.test.mjs
+✔ Harrigan preserves the native PNG, its alpha and the single original film reference (73.240785ms)
+✔ the candidate has truthful provenance and remains a portrait outside body and combat selection (362.558309ms)
+✔ the full c452 catalogue keeps its ordered values and the Harrigan pack has exactly one entry (319.412313ms)
+✔ the entire 94ad parent including V182 keeps its ordered catalogue, preferences, packs and codex (259.873929ms)
+✔ the real source gallery renders the Harrigan shortcut and pack option (203.737734ms)
+✔ all ten V182 gallery files match the immutable archived entries byte for byte (167.418986ms)
+✔ the ten paths contain nine decoded RGBA images, with the original mask/phase duplicate explicit (345.408102ms)
+✔ every existing source, preference, pack and codex record keeps its complete ordered baseline (316.032478ms)
+✔ draft sources remain outside preference, character resolution and gameplay admission (16.050901ms)
+✔ each derivative compares to the same unaltered concept, without inventing independent parts or effects (122.875661ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3929.113425
+
+$ node_modules/.bin/eslint app/game/systems/recentSpriteLibraryV85.ts app/game/RecentSpriteLibraryV85.tsx tests/phg-v182-gallery-recovery-20261205.test.mjs tests/harrigan-portrait-recovery-20261205.test.mjs --max-warnings 0
+Exit 0; no warnings or errors.
+
+$ git diff --check -- app/game/RecentSpriteLibraryV85.tsx app/game/systems/recentSpriteLibraryV85.ts tests/phg-v182-gallery-recovery-20261205.test.mjs tests/harrigan-portrait-recovery-20261205.test.mjs
+Exit 0; no output.

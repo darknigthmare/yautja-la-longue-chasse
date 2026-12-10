@@ -1,0 +1,30 @@
+2026-12-09T08:38:08.018Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --user-data-dir=/tmp/playwright_chromiumdev_profile-dglZKT --remote-debugging-pipe --no-startup-window
+2026-12-09T08:38:08.027Z pw:browser <launched> pid=30
+2026-12-09T08:38:08.110Z pw:browser [pid=30][err] [1209/093808.107108:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-09T08:38:08.180Z pw:browser [pid=30][err] [1209/093808.178174:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+2026-12-09T08:38:09.328Z pw:browser [pid=30][err] [1209/093809.328558:INFO:CONSOLE:21364] "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold", source: http://127.0.0.1:42975/fixture.js (21364)
+PASS native component finishes loading its requested artwork and admits through its real briefing button
+2026-12-09T08:38:33.436Z pw:browser [pid=30][err] [1209/093833.436169:INFO:CONSOLE:336399] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source: http://127.0.0.1:42975/fixture.js (336399)
+PASS keyboard Medicomp enters preparation; actual pause freezes treatment and Canvas without consuming its charge
+2026-12-09T08:38:34.339Z pw:browser [pid=30] <gracefully close start>
+2026-12-09T08:38:34.421Z pw:browser [pid=30] <process did exit: exitCode=0, signal=null>
+2026-12-09T08:38:34.421Z pw:browser [pid=30] starting temporary directories cleanup
+2026-12-09T08:38:34.426Z pw:browser [pid=30] finished temporary directories cleanup
+2026-12-09T08:38:34.426Z pw:browser [pid=30] <gracefully close end>
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "native component finishes loading its requested artwork and admits through its real briefing button",
+      "status": "pass"
+    },
+    {
+      "name": "keyboard Medicomp enters preparation; actual pause freezes treatment and Canvas without consuming its charge",
+      "status": "pass"
+    }
+  ],
+  "assets": 151,
+  "missing": [],
+  "errors": [],
+  "out": "/workspace/scratch/1c0b76eab9eb/yautja-gore/production/hunt-feedback-v276/mounted/attempt02"
+}

@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-08T20:18:33.222Z",
+  "diagnosticOnly": true,
+  "scope": "Deterministic production presentation store, remote adapter and native optics control methods. Synthetic monotonic source/receipt times and simulation deltas; no browser, pixels or full scene.",
+  "limitations": [
+    "These reproductions do not establish which path caused the V271 two-scene timeout.",
+    "The 25ms suppression is the existing V271 tested policy; changing it requires a deliberate bounded cue policy.",
+    "Native renderer bind/adopt/sample order is mirrored here; Canvas and shader execution are not claimed."
+  ],
+  "cases": [
+    {
+      "id": "pose-without-cue-spends-cue-window",
+      "result": "REPRODUCED",
+      "sourcePacketSpacingMs": 90,
+      "receiptSpacingMs": 1,
+      "actualNewCueAgeMs": 11,
+      "noCue": {
+        "accepted": true,
+        "publishable": true
+      },
+      "newCue": {
+        "accepted": true,
+        "publishable": false
+      },
+      "missed": {
+        "nowMs": 10501,
+        "seconds": 5.5,
+        "sourceMappedAt": null,
+        "sourceAgeMs": null,
+        "poseAgeMs": 11,
+        "fresh": true,
+        "worn": true,
+        "adapterAt": -100,
+        "adopted": false,
+        "opticalEventAt": null,
+        "intensity": 0
+      },
+      "duplicate": {
+        "nowMs": 10601,
+        "seconds": 5.6,
+        "sourceMappedAt": null,
+        "sourceAgeMs": null,
+        "poseAgeMs": 11,
+        "fresh": true,
+        "worn": true,
+        "adapterAt": -100,
+        "adopted": false,
+        "opticalEventAt": null,
+        "intensity": 0
+      },
+      "laterNew": {
+        "nowMs": 10801,
+        "seconds": 5.8,
+        "sourceMappedAt": 10.8,
+        "sourceAgeMs": 1,
+        "poseAgeMs": 1,
+        "fresh": true,
+        "worn": true,
+        "adapterAt": 5.799,
+        "adopted": true,
+        "opticalEventAt": 5.799,
+        "intensity": 0.0015558160028873742
+      },
+      "spaced": {
+        "nowMs": 10526,
+        "seconds": 5.5,
+        "sourceMappedAt": 10.49,
+        "sourceAgeMs": 36,
+        "poseAgeMs": 36,
+        "fresh": true,
+        "worn": true,
+        "adapterAt": 5.464,
+        "adopted": true,
+        "opticalEventAt": 5.464,
+        "intensity": 0.11375653871359781
+      },
+      "finding": "A single new flash after a cue-free pose is consumed at 11ms source age. Source spacing is above 75ms; the 25ms arrival budget alone suppresses it permanently."
+    },
+    {
+      "id": "new-source-event-gets-older-simulation-anchor",
+      "result": "REPRODUCED",
+      "capped": {
+        "first": {
+          "nowMs": 10100,
+          "seconds": 5,
+          "sourceMappedAt": 10.1,
+          "sourceAgeMs": 0,
+          "poseAgeMs": 0,
+          "fresh": true,
+          "worn": true,
+          "adapterAt": 5,
+          "adopted": true,
+          "opticalEventAt": 5,
+          "intensity": 0
+        },
+        "removed": {
+          "nowMs": 10120,
+          "seconds": 5.02,
+          "sourceMappedAt": 10.1,
+          "sourceAgeMs": 20,
+          "poseAgeMs": 0,
+          "fresh": true,
+          "worn": false,
+          "adapterAt": 5,
+          "adopted": false,
+          "opticalEventAt": null,
+          "intensity": 0
+        },
+        "second": {
+          "nowMs": 10600,
+          "seconds": 5.27,
+          "sourceMappedAt": 10.28,
+          "sourceAgeMs": 320,
+          "poseAgeMs": 320,
+          "fresh": true,
+          "worn": true,
+          "adapterAt": 4.949999999999999,
+          "adopted": false,
+          "opticalEventAt": null,
+          "intensity": 0
+        }
+      },
+      "normal": {
+        "first": {
+          "nowMs": 10100,
+          "seconds": 5,
+          "sourceMappedAt": 10.1,
+          "sourceAgeMs": 0,
+          "poseAgeMs": 0,
+          "fresh": true,
+          "worn": true,
+          "adapterAt": 5,
+          "adopted": true,
+          "opticalEventAt": 5,
+          "intensity": 0
+        },
+        "removed": {
+          "nowMs": 10120,
+          "seconds": 5.02,
+          "sourceMappedAt": 10.1,
+          "sourceAgeMs": 20,
+          "poseAgeMs": 0,
+          "fresh": true,
+          "worn": false,
+          "adapterAt": 5,
+          "adopted": false,
+          "opticalEventAt": null,
+          "intensity": 0
+        },
+        "second": {
+          "nowMs": 10600,
+          "seconds": 5.5,
+          "sourceMappedAt": 10.28,
+          "sourceAgeMs": 320,
+          "poseAgeMs": 320,
+          "fresh": true,
+          "worn": true,
+          "adapterAt": 5.18,
+          "adopted": true,
+          "opticalEventAt": 5.18,
+          "intensity": 0.7585317404204329
+        }
+      },
+      "finding": "After removal/re-equip and a capped observer step, a newer source flash aged 320ms maps behind the old simulation anchor and is rejected by the optics watermark."
+    },
+    {
+      "id": "source-expired-flash-survives-slow-simulation",
+      "result": "REPRODUCED",
+      "start": {
+        "nowMs": 10100,
+        "seconds": 5,
+        "sourceMappedAt": 10.1,
+        "sourceAgeMs": 0,
+        "poseAgeMs": 0,
+        "fresh": true,
+        "worn": true,
+        "adapterAt": 5,
+        "adopted": true,
+        "opticalEventAt": 5,
+        "intensity": 0
+      },
+      "stalled": {
+        "nowMs": 10800,
+        "seconds": 5.25,
+        "sourceMappedAt": 10.1,
+        "sourceAgeMs": 700,
+        "poseAgeMs": 0,
+        "fresh": true,
+        "worn": true,
+        "adapterAt": 5,
+        "adopted": false,
+        "opticalEventAt": 5,
+        "intensity": 0.7687601679136624
+      },
+      "finding": "At 700ms source age, a fresh cue-free pose retains the 2s store anchor and the native optics still lights because simulation advanced only 250ms."
+    },
+    {
+      "id": "stale-pose-sentinel-does-not-clear-native-optics",
+      "result": "REPRODUCED",
+      "start": {
+        "nowMs": 10100,
+        "seconds": 5,
+        "sourceMappedAt": 10.1,
+        "sourceAgeMs": 0,
+        "poseAgeMs": 0,
+        "fresh": true,
+        "worn": true,
+        "adapterAt": 5,
+        "adopted": true,
+        "opticalEventAt": 5,
+        "intensity": 0
+      },
+      "stale": {
+        "nowMs": 10851,
+        "seconds": 5.25,
+        "sourceMappedAt": 10.1,
+        "sourceAgeMs": 751,
+        "poseAgeMs": 751,
+        "fresh": false,
+        "worn": true,
+        "adapterAt": -100,
+        "adopted": false,
+        "opticalEventAt": 5,
+        "intensity": 0.7687601679136624
+      },
+      "finding": "A pose older than 750ms gives the native renderer maskFlashAt=-100, but invalid adoption leaves the previously adopted pulse alive on the slower simulation clock."
+    }
+  ],
+  "sourceSha256": {
+    "app/game/isles/islesHunterPresentationV269.ts": "3c8abe9c5d437d20dd5b32bd5e6da8f195675570da7073b807ee9f422b48cfc7",
+    "app/game/isles/islesRemoteHunterV269.ts": "734ccaa0e55082d35c79f6f043eba2ae346732df1fd05f4ec94e53f588c8f79a",
+    "app/game/biomaskOpticsV270.ts": "62d06d1d90d7d3ba7711d20ab19d66461b0bb5492f06716410afa81a98ec4044",
+    "app/game/biomaskStealthEffectsV267.ts": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456",
+    "app/game/IslesModeV1.tsx": "fbf15279b75e26b6ee024a34d4164b5189e27760eb1401350b1b43eec6d91c9d",
+    "app/game/HuntCanvas.tsx": "84bfbc477b3b340f3603ab8fe769cc6587d07e348c33cd794ec4ebd49c47986d",
+    "scripts/diagnose-isles-cue-timing-v272.mjs": "7e2db75257515b8f185a36766c1d3980690a46923d1bf2dc21c3de7ef97d1169"
+  }
+}

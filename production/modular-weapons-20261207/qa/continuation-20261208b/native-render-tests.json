@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "completedAtUtc": "2026-12-08T10:45:49.646276+00:00",
+  "command": "node --test --test-reporter=spec tests/produced-arsenal-aim.test.mjs",
+  "node": "v24.22.3",
+  "counts": {
+    "tests": 22,
+    "pass": 22,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "finalRunLog": "production/modular-weapons-20261207/qa/continuation-20261208b/native-render-tests.log",
+  "finalRunLogSha256": "49ffa9f0d03c0eceb59e6ff9c7926453f2ba1ed36276eb987d62f7ad19ac6a8c",
+  "scope": "Production Canvas draw functions and rig/projectile functions exercised through the existing AST harness; actual React preview SSR; no browser campaign or artistic certification.",
+  "models": [
+    {
+      "kitId": "assassin-wrist-cannon-neca",
+      "modelId": "assassin-wrist-cannon-neca",
+      "nativePieces": 3,
+      "joints": [
+        "fixed"
+      ]
+    },
+    {
+      "kitId": "warrior-flail-neca-r2",
+      "modelId": "warrior-flail-neca",
+      "nativePieces": 6,
+      "joints": [
+        "fixed"
+      ]
+    }
+  ],
+  "targetedScenarios": {
+    "assassinAimedShots": {
+      "cases": 18,
+      "axes": {
+        "facing": 2,
+        "aimAngles": 3,
+        "morphologies": [
+          "classic",
+          "super",
+          "feral"
+        ]
+      },
+      "assertions": [
+        "Every native component is drawn once with no silent master fallback",
+        "DOM and Canvas crop transforms agree for every piece",
+        "Gauntlet base and lid remain in the DOM",
+        "The source leftward firing axis follows aim",
+        "Real projectile originates at the rendered muzzle"
+      ]
+    },
+    "assassinRestingActions": {
+      "cases": 6,
+      "poses": [
+        "idle",
+        "climb",
+        "extract"
+      ],
+      "facings": 2,
+      "hipFireCaseAdditional": 1,
+      "assertions": [
+        "Every component remains mounted",
+        "Residual aim does not change resting/climbing/extracting transforms",
+        "Climb/extract block firing without spending energy",
+        "Hip fire briefly presents the wrist and launches at its native muzzle"
+      ]
+    },
+    "historicalPlacementAndColdParts": {
+      "cases": 20,
+      "models": 2,
+      "poses": [
+        "idle",
+        "run",
+        "jump",
+        "climb",
+        "extract"
+      ],
+      "facings": 2,
+      "nativeComponentTransformComparisons": 90,
+      "individualMissingComponentCases": 90,
+      "assertions": [
+        "Each crop maps to the same historical master coordinates",
+        "DOM and Canvas agree on every crop",
+        "Complete native assembly keeps historical scale, anchor and muzzle",
+        "Every individual missing part falls back to one complete master, without duplicated or partial pieces"
+      ]
+    }
+  },
+  "previousRuns": [
+    {
+      "log": "native-render-tests.initial.log",
+      "counts": {
+        "tests": 22,
+        "pass": 21,
+        "fail": 1
+      },
+      "classification": "new-test-fixture-mismatch"
+    },
+    {
+      "log": "native-render-tests.attempt2.log",
+      "counts": {
+        "tests": 22,
+        "pass": 21,
+        "fail": 1
+      },
+      "classification": "same-fixture-mismatch-not-fully-corrected"
+    },
+    {
+      "log": "native-render-tests.diagnostic.log",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1
+      },
+      "classification": "targeted-diagnostic-identifies-extract-minus-one-case"
+    }
+  ],
+  "resolvedFixtureIssue": "The new cross-pose comparison omitted extractionProgress: the bare solver inherited phase=0.35 while the DOM preview supplied its default 0. Both now receive explicit equal extraction progress; aimAngle also follows aiming consistently. No production behavior was changed.",
+  "otherCoverage": "Existing all-model render/save tests cover central model identity and real save/reload; this file does not duplicate those suites.",
+  "sourceHashesCaptured": "at completion; these are not an independent time-frozen whole-repository build proof",
+  "sources": [
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "sha256": "76f53e0af8f7663bbe22f61b22d6ecf49fcb32bd8a1e7fa6c4d1c9a11db98169"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "fa5554a5c577cf9ae9f3cdcdd61289afb7efcc0c3ebd174009cc14c41b2d22b5"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "3bf1708081b5efc6a4f9990e6145d9ad4349cb40221ddb6b1dbea8dc26f836ad"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "sha256": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74"
+    },
+    {
+      "path": "app/game/producedArsenal.ts",
+      "sha256": "ddcd34b7f3c197c39c66d7ff0d46f5e077b502031d218349051f79aa2bc3eb73"
+    },
+    {
+      "path": "app/game/modularWeapons.ts",
+      "sha256": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe"
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "sha256": "83cf26644acce6fc9d44d292469992261e23b6bf0fb097d000b0302a555546c0"
+    },
+    {
+      "path": "app/game/data/modularWeaponKits.json",
+      "sha256": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838"
+    },
+    {
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1"
+    },
+    {
+      "path": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c"
+    },
+    {
+      "path": "public/assets/modular-weapons/assassin-wrist-cannon-neca/mount-base.png",
+      "sha256": "fbb79d1815edeb9a943b1e11d9155b369810d27274a0fbb6e7a06a43b53136c9"
+    },
+    {
+      "path": "public/assets/modular-weapons/assassin-wrist-cannon-neca/support-arm.png",
+      "sha256": "bd4cfd7e8e2ad63b5bf7cc7c71a3a398e9a7aee2b1734a96405ce6ab2f81f503"
+    },
+    {
+      "path": "public/assets/modular-weapons/assassin-wrist-cannon-neca/cannon.png",
+      "sha256": "70774532634635f5869023d46e4caadb3a26f2ee0ecd8cfa34eac06d05f6cb6e"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/handle.png",
+      "sha256": "17295a64a0cce12da29bbc1bc781e8e65dc60d0affc54893b1df1918f342cc86"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-proximal.png",
+      "sha256": "ef6d5028be00a21bdedc9044efa4979701a2a11ad2c6234a8da56b3ea1083b20"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-middle-lower.png",
+      "sha256": "50c641d6b03c968208b37589fe58f8d623682d00b855d93c77b49fbd3130230a"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-middle-upper.png",
+      "sha256": "91b1b70b4c1fe61b21bc7a509bf59dcd49b1e5c4e28b2ad9705ea7922ad1b280"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-distal.png",
+      "sha256": "847354cce7408b4d9072e346e6206e54f3feb95bcdeb9cdbcf47f4606ade262b"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/spiked-head.png",
+      "sha256": "4e3061f6885b8fda1b69aab6b567c7821957d85ea3c1988e4f40cfc26ab56f9b"
+    }
+  ]
+}

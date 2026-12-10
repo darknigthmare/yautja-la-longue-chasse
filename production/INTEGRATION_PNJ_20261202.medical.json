@@ -1,0 +1,2174 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual native ClanShipInterior and ShipInterior25D mounted in a development-only fixture host. Recruitment, refits and wounded extraction source-played in Node; native room navigation browser-operated. Services, real GameClient campaign routing, production deployment and artistic canon fidelity are not certified.",
+  "sourceCommit": "9896f51994d449291753b4a0a2f869039e129e15",
+  "sourceFingerprint": "c19f8c9e69ac6d8b3ad286f30ed5654fe4109a66b94c8b8fde9a5e7094497e07",
+  "originalReceipt": {
+    "id": "medical-final",
+    "format": "medical-component-v115",
+    "sourceCommit": "9896f51994d449291753b4a0a2f869039e129e15",
+    "evidenceCommit": "8a8a24354996eac88c08c9b913882ae4d51b66ee",
+    "gitPath": "outputs/qa-npc-medical-v115-20261202/medical-component-report.json",
+    "gitBlob": "34e891975726765b59a4b7b91dd78d25dee8d386",
+    "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/medical-component-report.json",
+    "bytes": 20733484,
+    "sha256": "b4c6fc8ed3023ba68ac6b70360d54842b5252dbe0649c8771b2f71eba66a11cd"
+  },
+  "complete": true,
+  "checks": [
+    {
+      "name": "clan-two-real-extraction-patients before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "clan-two-real-extraction-patients pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "clan-two-real-extraction-patients paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "clan-two-real-extraction-patients preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "clan-two-real-extraction-patients paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "clan-two-real-extraction-patients stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "clan two visible patients",
+      "status": "PASS"
+    },
+    {
+      "name": "clan unique physical identities",
+      "status": "PASS"
+    },
+    {
+      "name": "clan exactly one loaded body per patient",
+      "status": "PASS"
+    },
+    {
+      "name": "clan separate platforms and labels",
+      "status": "PASS"
+    },
+    {
+      "name": "medical room still has its native care attendant",
+      "status": "PASS"
+    },
+    {
+      "name": "personal-two-real-extraction-patients before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "personal-two-real-extraction-patients pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "personal-two-real-extraction-patients paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "personal-two-real-extraction-patients preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "personal-two-real-extraction-patients paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "personal-two-real-extraction-patients stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "personal two visible patients",
+      "status": "PASS"
+    },
+    {
+      "name": "personal unique physical identities",
+      "status": "PASS"
+    },
+    {
+      "name": "personal exactly one loaded body per patient",
+      "status": "PASS"
+    },
+    {
+      "name": "personal separate platforms and labels",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-ash-scar before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-ash-scar pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-ash-scar paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-ash-scar preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-ash-scar paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-ash-scar stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "native officer ash-scar exists once at entrainement",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-star-watch before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-star-watch pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-star-watch paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-star-watch preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-star-watch paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-star-watch stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "native officer star-watch exists once at conseil",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-iron-claw before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-iron-claw pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-iron-claw paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-iron-claw preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-iron-claw paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-iron-claw stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "native officer iron-claw exists once at armurerie",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-cold-trace before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-cold-trace pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-cold-trace paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-cold-trace preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-cold-trace paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-cold-trace stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "native officer cold-trace exists once at archives",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-black-suture before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-black-suture pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-black-suture paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-black-suture preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-black-suture paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-black-suture stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "native officer black-suture exists once at soins",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-threshold-guard before-clock-pause has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-threshold-guard pausing the idle capture clock preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-threshold-guard paused-before-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-threshold-guard preparatory viewport paint preserves native physical state",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-threshold-guard paused-after-first-paint has three stable DOM samples",
+      "status": "PASS"
+    },
+    {
+      "name": "officer-threshold-guard stable rendered patient and crew positions",
+      "status": "PASS"
+    },
+    {
+      "name": "native officer threshold-guard exists once at hangar",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser exceptions",
+      "status": "PASS"
+    },
+    {
+      "name": "no renderer console errors",
+      "status": "PASS"
+    },
+    {
+      "name": "native images served successfully",
+      "status": "PASS"
+    },
+    {
+      "name": "all required captured images decoded",
+      "status": "PASS"
+    },
+    {
+      "name": "recorded app and driver sources unchanged",
+      "status": "PASS"
+    }
+  ],
+  "captures": [
+    {
+      "file": "clan-two-real-extraction-patients.png",
+      "sha256": "d5a60c21e65970f536f06b15e912300290d01a473df1c1601335fdf3ccac4601",
+      "bytes": 1359231,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/clan-two-real-extraction-patients.png",
+      "before": {
+        "scenario": "clan",
+        "room": "soins",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [
+          {
+            "id": "karhek",
+            "x": 270,
+            "y": 470,
+            "platform": {
+              "x": 217.875,
+              "y": 491.33538818359375,
+              "width": 168.75,
+              "height": 17.70831298828125,
+              "top": 491.33538818359375,
+              "right": 386.625,
+              "bottom": 509.043701171875,
+              "left": 217.875
+            },
+            "label": {
+              "x": 218.91665649414062,
+              "y": 217.3770751953125,
+              "width": 166.66665649414062,
+              "height": 47.47723388671875,
+              "top": 217.3770751953125,
+              "right": 385.58331298828125,
+              "bottom": 264.85430908203125,
+              "left": 218.91665649414062
+            },
+            "body": {
+              "x": 219.93092346191406,
+              "y": 312.1734619140625,
+              "width": 117.33720397949219,
+              "height": 163.21466064453125,
+              "top": 312.1734619140625,
+              "right": 337.26812744140625,
+              "bottom": 475.38812255859375,
+              "left": 219.93092346191406
+            },
+            "avatars": 1,
+            "requiredImages": 48,
+            "decodedRequiredImages": 48
+          },
+          {
+            "id": "saketh",
+            "x": 960,
+            "y": 470,
+            "platform": {
+              "x": 936.6249389648438,
+              "y": 491.33538818359375,
+              "width": 168.75006103515625,
+              "height": 17.70831298828125,
+              "top": 491.33538818359375,
+              "right": 1105.375,
+              "bottom": 509.043701171875,
+              "left": 936.6249389648438
+            },
+            "label": {
+              "x": 937.6666259765625,
+              "y": 217.3770751953125,
+              "width": 166.6666259765625,
+              "height": 47.47723388671875,
+              "top": 217.3770751953125,
+              "right": 1104.333251953125,
+              "bottom": 264.85430908203125,
+              "left": 937.6666259765625
+            },
+            "body": {
+              "x": 938.680908203125,
+              "y": 312.1734619140625,
+              "width": 117.337158203125,
+              "height": 163.21466064453125,
+              "top": 312.1734619140625,
+              "right": 1056.01806640625,
+              "bottom": 475.38812255859375,
+              "left": 938.680908203125
+            },
+            "avatars": 1,
+            "requiredImages": 60,
+            "decodedRequiredImages": 60
+          }
+        ],
+        "crew": [
+          {
+            "id": "black-suture",
+            "box": {
+              "x": 1162.413818359375,
+              "y": 324.27813720703125,
+              "width": 133.8541259765625,
+              "height": 200.78125,
+              "top": 324.27813720703125,
+              "right": 1296.2679443359375,
+              "bottom": 525.0593872070312,
+              "left": 1162.413818359375
+            },
+            "style": "left: 1160px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/healer/07.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "clan",
+        "room": "soins",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [
+          {
+            "id": "karhek",
+            "x": 270,
+            "y": 470,
+            "platform": {
+              "x": 217.875,
+              "y": 491.33538818359375,
+              "width": 168.75,
+              "height": 17.70831298828125,
+              "top": 491.33538818359375,
+              "right": 386.625,
+              "bottom": 509.043701171875,
+              "left": 217.875
+            },
+            "label": {
+              "x": 218.91665649414062,
+              "y": 217.3770751953125,
+              "width": 166.66665649414062,
+              "height": 47.47723388671875,
+              "top": 217.3770751953125,
+              "right": 385.58331298828125,
+              "bottom": 264.85430908203125,
+              "left": 218.91665649414062
+            },
+            "body": {
+              "x": 219.93092346191406,
+              "y": 312.1734619140625,
+              "width": 117.33720397949219,
+              "height": 163.21466064453125,
+              "top": 312.1734619140625,
+              "right": 337.26812744140625,
+              "bottom": 475.38812255859375,
+              "left": 219.93092346191406
+            },
+            "avatars": 1,
+            "requiredImages": 48,
+            "decodedRequiredImages": 48
+          },
+          {
+            "id": "saketh",
+            "x": 960,
+            "y": 470,
+            "platform": {
+              "x": 936.6249389648438,
+              "y": 491.33538818359375,
+              "width": 168.75006103515625,
+              "height": 17.70831298828125,
+              "top": 491.33538818359375,
+              "right": 1105.375,
+              "bottom": 509.043701171875,
+              "left": 936.6249389648438
+            },
+            "label": {
+              "x": 937.6666259765625,
+              "y": 217.3770751953125,
+              "width": 166.6666259765625,
+              "height": 47.47723388671875,
+              "top": 217.3770751953125,
+              "right": 1104.333251953125,
+              "bottom": 264.85430908203125,
+              "left": 937.6666259765625
+            },
+            "body": {
+              "x": 938.680908203125,
+              "y": 312.1734619140625,
+              "width": 117.337158203125,
+              "height": 163.21466064453125,
+              "top": 312.1734619140625,
+              "right": 1056.01806640625,
+              "bottom": 475.38812255859375,
+              "left": 938.680908203125
+            },
+            "avatars": 1,
+            "requiredImages": 60,
+            "decodedRequiredImages": 60
+          }
+        ],
+        "crew": [
+          {
+            "id": "black-suture",
+            "box": {
+              "x": 1162.413818359375,
+              "y": 324.27813720703125,
+              "width": 133.8541259765625,
+              "height": 200.78125,
+              "top": 324.27813720703125,
+              "right": 1296.2679443359375,
+              "bottom": 525.0593872070312,
+              "left": 1162.413818359375
+            },
+            "style": "left: 1160px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/healer/07.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "file": "personal-two-real-extraction-patients.png",
+      "sha256": "89f41e3f75692abe7d3eefe7987aebc09789fc82108892d6fbcc638b527de2e1",
+      "bytes": 1123000,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/personal-two-real-extraction-patients.png",
+      "before": {
+        "scenario": "personal",
+        "room": "medical-bay",
+        "viewport": {
+          "x": 20,
+          "y": 81,
+          "width": 1502,
+          "height": 1086.375,
+          "top": 81,
+          "right": 1522,
+          "bottom": 1167.375,
+          "left": 20
+        },
+        "world": [
+          {
+            "box": {
+              "x": 223.1769561767578,
+              "y": 171.1875,
+              "width": 1095.6461181640625,
+              "height": 659.9984130859375,
+              "top": 171.1875,
+              "right": 1318.8230743408203,
+              "bottom": 831.1859130859375,
+              "left": 223.1769561767578
+            },
+            "transform": "matrix(0.913038, 0, 0, 0.913038, 202.177, 0)"
+          }
+        ],
+        "patients": [
+          {
+            "id": "karhek",
+            "x": 310,
+            "y": 20,
+            "platform": {
+              "x": 432.26275634765625,
+              "y": 399.8750915527344,
+              "width": 147.9122314453125,
+              "height": 15.521636962890625,
+              "top": 399.8750915527344,
+              "right": 580.1749877929688,
+              "bottom": 415.396728515625,
+              "left": 432.26275634765625
+            },
+            "label": {
+              "x": 433.17578125,
+              "y": 178.9197998046875,
+              "width": 146.086181640625,
+              "height": 41.61457824707031,
+              "top": 178.9197998046875,
+              "right": 579.261962890625,
+              "bottom": 220.5343780517578,
+              "left": 433.17578125
+            },
+            "body": {
+              "x": 441.28021240234375,
+              "y": 258.44915771484375,
+              "width": 92.563232421875,
+              "height": 128.75439453125,
+              "top": 258.44915771484375,
+              "right": 533.8434448242188,
+              "bottom": 387.20355224609375,
+              "left": 441.28021240234375
+            },
+            "avatars": 1,
+            "requiredImages": 48,
+            "decodedRequiredImages": 48
+          },
+          {
+            "id": "saketh",
+            "x": 890,
+            "y": 20,
+            "platform": {
+              "x": 961.8250122070312,
+              "y": 399.8750915527344,
+              "width": 147.91229248046875,
+              "height": 15.521636962890625,
+              "top": 399.8750915527344,
+              "right": 1109.7373046875,
+              "bottom": 415.396728515625,
+              "left": 961.8250122070312
+            },
+            "label": {
+              "x": 962.7380981445312,
+              "y": 178.9197998046875,
+              "width": 146.08612060546875,
+              "height": 41.61457824707031,
+              "top": 178.9197998046875,
+              "right": 1108.82421875,
+              "bottom": 220.5343780517578,
+              "left": 962.7380981445312
+            },
+            "body": {
+              "x": 970.842529296875,
+              "y": 258.44915771484375,
+              "width": 92.563232421875,
+              "height": 128.75439453125,
+              "top": 258.44915771484375,
+              "right": 1063.40576171875,
+              "bottom": 387.20355224609375,
+              "left": 970.842529296875
+            },
+            "avatars": 1,
+            "requiredImages": 60,
+            "decodedRequiredImages": 60
+          }
+        ],
+        "crew": [],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "personal",
+        "room": "medical-bay",
+        "viewport": {
+          "x": 20,
+          "y": 81,
+          "width": 1502,
+          "height": 1086.375,
+          "top": 81,
+          "right": 1522,
+          "bottom": 1167.375,
+          "left": 20
+        },
+        "world": [
+          {
+            "box": {
+              "x": 223.1769561767578,
+              "y": 171.1875,
+              "width": 1095.6461181640625,
+              "height": 659.9984130859375,
+              "top": 171.1875,
+              "right": 1318.8230743408203,
+              "bottom": 831.1859130859375,
+              "left": 223.1769561767578
+            },
+            "transform": "matrix(0.913038, 0, 0, 0.913038, 202.177, 0)"
+          }
+        ],
+        "patients": [
+          {
+            "id": "karhek",
+            "x": 310,
+            "y": 20,
+            "platform": {
+              "x": 432.26275634765625,
+              "y": 399.8750915527344,
+              "width": 147.9122314453125,
+              "height": 15.521636962890625,
+              "top": 399.8750915527344,
+              "right": 580.1749877929688,
+              "bottom": 415.396728515625,
+              "left": 432.26275634765625
+            },
+            "label": {
+              "x": 433.17578125,
+              "y": 178.9197998046875,
+              "width": 146.086181640625,
+              "height": 41.61457824707031,
+              "top": 178.9197998046875,
+              "right": 579.261962890625,
+              "bottom": 220.5343780517578,
+              "left": 433.17578125
+            },
+            "body": {
+              "x": 441.28021240234375,
+              "y": 258.44915771484375,
+              "width": 92.563232421875,
+              "height": 128.75439453125,
+              "top": 258.44915771484375,
+              "right": 533.8434448242188,
+              "bottom": 387.20355224609375,
+              "left": 441.28021240234375
+            },
+            "avatars": 1,
+            "requiredImages": 48,
+            "decodedRequiredImages": 48
+          },
+          {
+            "id": "saketh",
+            "x": 890,
+            "y": 20,
+            "platform": {
+              "x": 961.8250122070312,
+              "y": 399.8750915527344,
+              "width": 147.91229248046875,
+              "height": 15.521636962890625,
+              "top": 399.8750915527344,
+              "right": 1109.7373046875,
+              "bottom": 415.396728515625,
+              "left": 961.8250122070312
+            },
+            "label": {
+              "x": 962.7380981445312,
+              "y": 178.9197998046875,
+              "width": 146.08612060546875,
+              "height": 41.61457824707031,
+              "top": 178.9197998046875,
+              "right": 1108.82421875,
+              "bottom": 220.5343780517578,
+              "left": 962.7380981445312
+            },
+            "body": {
+              "x": 970.842529296875,
+              "y": 258.44915771484375,
+              "width": 92.563232421875,
+              "height": 128.75439453125,
+              "top": 258.44915771484375,
+              "right": 1063.40576171875,
+              "bottom": 387.20355224609375,
+              "left": 970.842529296875
+            },
+            "avatars": 1,
+            "requiredImages": 60,
+            "decodedRequiredImages": 60
+          }
+        ],
+        "crew": [],
+        "canvases": []
+      }
+    },
+    {
+      "file": "officer-ash-scar.png",
+      "sha256": "0aa51289daca134b0f165a282b5b21706be57e8d53b4df1b36ad66b9637065ed",
+      "bytes": 1343730,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/officer-ash-scar.png",
+      "before": {
+        "scenario": "officers",
+        "room": "entrainement",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "ash-scar",
+            "box": {
+              "x": 1162.413818359375,
+              "y": 324.27813720703125,
+              "width": 133.8541259765625,
+              "height": 200.78125,
+              "top": 324.27813720703125,
+              "right": 1296.2679443359375,
+              "bottom": 525.0593872070312,
+              "left": 1162.413818359375
+            },
+            "style": "left: 1160px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/instructor/01.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "officers",
+        "room": "entrainement",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "ash-scar",
+            "box": {
+              "x": 1162.413818359375,
+              "y": 324.27813720703125,
+              "width": 133.8541259765625,
+              "height": 200.78125,
+              "top": 324.27813720703125,
+              "right": 1296.2679443359375,
+              "bottom": 525.0593872070312,
+              "left": 1162.413818359375
+            },
+            "style": "left: 1160px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/instructor/01.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "file": "officer-star-watch.png",
+      "sha256": "988d0517c770d3c1ca993f30cf2121054a3ca4ca377542bfa4ecb03173415657",
+      "bytes": 1468006,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/officer-star-watch.png",
+      "before": {
+        "scenario": "officers",
+        "room": "conseil",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "star-watch",
+            "box": {
+              "x": 1118.9967041015625,
+              "y": 323.0411376953125,
+              "width": 137.3861083984375,
+              "height": 206.08721923828125,
+              "top": 323.0411376953125,
+              "right": 1256.3828125,
+              "bottom": 529.1283569335938,
+              "left": 1118.9967041015625
+            },
+            "style": "left: 1120px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/dock-officer/13.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "officers",
+        "room": "conseil",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "star-watch",
+            "box": {
+              "x": 1118.9967041015625,
+              "y": 323.0411376953125,
+              "width": 137.3861083984375,
+              "height": 206.08721923828125,
+              "top": 323.0411376953125,
+              "right": 1256.3828125,
+              "bottom": 529.1283569335938,
+              "left": 1118.9967041015625
+            },
+            "style": "left: 1120px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/dock-officer/13.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "file": "officer-iron-claw.png",
+      "sha256": "173b73ee8891e9720e072061010ff87291dc7829046661b5ea1c043dc3fcd4f2",
+      "bytes": 1342896,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/officer-iron-claw.png",
+      "before": {
+        "scenario": "officers",
+        "room": "armurerie",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "iron-claw",
+            "box": {
+              "x": 867.0651245117188,
+              "y": 319.65570068359375,
+              "width": 141.2271728515625,
+              "height": 211.83270263671875,
+              "top": 319.65570068359375,
+              "right": 1008.2922973632812,
+              "bottom": 531.4884033203125,
+              "left": 867.0651245117188
+            },
+            "style": "left: 880px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/forge-master/05.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "officers",
+        "room": "armurerie",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "iron-claw",
+            "box": {
+              "x": 867.0651245117188,
+              "y": 319.65570068359375,
+              "width": 141.2271728515625,
+              "height": 211.83270263671875,
+              "top": 319.65570068359375,
+              "right": 1008.2922973632812,
+              "bottom": 531.4884033203125,
+              "left": 867.0651245117188
+            },
+            "style": "left: 880px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/forge-master/05.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "file": "officer-cold-trace.png",
+      "sha256": "3897c57077c5c4ff9a42a83b423b3d5293942a3b9bd2a3e115873f704435c296",
+      "bytes": 1442484,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/officer-cold-trace.png",
+      "before": {
+        "scenario": "officers",
+        "room": "archives",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "cold-trace",
+            "box": {
+              "x": 960.9114990234375,
+              "y": 322.95977783203125,
+              "width": 141.0318603515625,
+              "height": 211.5396728515625,
+              "top": 322.95977783203125,
+              "right": 1101.943359375,
+              "bottom": 534.4994506835938,
+              "left": 960.9114990234375
+            },
+            "style": "left: 970px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/guide/17.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "officers",
+        "room": "archives",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "cold-trace",
+            "box": {
+              "x": 960.9114990234375,
+              "y": 322.95977783203125,
+              "width": 141.0318603515625,
+              "height": 211.5396728515625,
+              "top": 322.95977783203125,
+              "right": 1101.943359375,
+              "bottom": 534.4994506835938,
+              "left": 960.9114990234375
+            },
+            "style": "left: 970px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/guide/17.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "file": "officer-black-suture.png",
+      "sha256": "278573886543eae59401f1b64bb4a1fe319269403089e9285ee6d9d196f6c653",
+      "bytes": 1320530,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/officer-black-suture.png",
+      "before": {
+        "scenario": "officers",
+        "room": "soins",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "black-suture",
+            "box": {
+              "x": 1162.413818359375,
+              "y": 324.27813720703125,
+              "width": 133.8541259765625,
+              "height": 200.78125,
+              "top": 324.27813720703125,
+              "right": 1296.2679443359375,
+              "bottom": 525.0593872070312,
+              "left": 1162.413818359375
+            },
+            "style": "left: 1160px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/healer/07.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "officers",
+        "room": "soins",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "black-suture",
+            "box": {
+              "x": 1162.413818359375,
+              "y": 324.27813720703125,
+              "width": 133.8541259765625,
+              "height": 200.78125,
+              "top": 324.27813720703125,
+              "right": 1296.2679443359375,
+              "bottom": 525.0593872070312,
+              "left": 1162.413818359375
+            },
+            "style": "left: 1160px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/healer/07.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      }
+    },
+    {
+      "file": "officer-threshold-guard.png",
+      "sha256": "7bc48cb06bcc5b247effe5d64bc43367459c712903fbef3b76c0fa21a5ff0a6d",
+      "bytes": 1422442,
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/8a8a24354996eac88c08c9b913882ae4d51b66ee/outputs/qa-npc-medical-v115-20261202/officer-threshold-guard.png",
+      "before": {
+        "scenario": "officers",
+        "room": "hangar",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "threshold-guard",
+            "box": {
+              "x": 995.9999389648438,
+              "y": 324.7989501953125,
+              "width": 133.33331298828125,
+              "height": 200,
+              "top": 324.7989501953125,
+              "right": 1129.333251953125,
+              "bottom": 524.7989501953125,
+              "left": 995.9999389648438
+            },
+            "style": "left: 1000px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/guard/10.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      },
+      "after": {
+        "scenario": "officers",
+        "room": "hangar",
+        "viewport": {
+          "x": 21,
+          "y": 174.46875,
+          "width": 1500,
+          "height": 610,
+          "top": 174.46875,
+          "right": 1521,
+          "bottom": 784.46875,
+          "left": 21
+        },
+        "world": [
+          {
+            "box": {
+              "x": 21,
+              "y": 2.7937469482421875,
+              "width": 1500,
+              "height": 833.3333129882812,
+              "top": 2.7937469482421875,
+              "right": 1521,
+              "bottom": 836.1270599365234,
+              "left": 21
+            },
+            "transform": "matrix(1.04167, 0, 0, 1.04167, 0, -171.675)"
+          }
+        ],
+        "patients": [],
+        "crew": [
+          {
+            "id": "threshold-guard",
+            "box": {
+              "x": 995.9999389648438,
+              "y": 324.7989501953125,
+              "width": 133.33331298828125,
+              "height": 200,
+              "top": 324.7989501953125,
+              "right": 1129.333251953125,
+              "bottom": 524.7989501953125,
+              "left": 995.9999389648438
+            },
+            "style": "left: 1000px; top: 500px; z-index: 500;",
+            "source": "/game/homeworld/v84/npcs/guard/10.png",
+            "decoded": true
+          }
+        ],
+        "canvases": []
+      }
+    }
+  ],
+  "imageResponses": [
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v81/prime-sky.png",
+      "status": 200,
+      "bytes": 1591952,
+      "sha256": "60647aae0158cb5932ef01d5f4aacd3f60f8741ff185e165483ba635bf73c460"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/soins-v1.webp",
+      "status": 200,
+      "bytes": 220874,
+      "sha256": "7143eee60290235d76a1fa054e85d5b8f3db2950401861aea55953a0e8866c4d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/medical-bed-v1.webp",
+      "status": 200,
+      "bytes": 137336,
+      "sha256": "b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v22/archive-terminal.webp",
+      "status": 200,
+      "bytes": 153362,
+      "sha256": "b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/dreads/registered/braided.webp",
+      "status": 200,
+      "bytes": 6982,
+      "sha256": "4f3d64b394416b061d36e176848b12d44744cbd70332884dad9b36bd38482182"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "status": 200,
+      "bytes": 6402,
+      "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "status": 200,
+      "bytes": 4900,
+      "sha256": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "status": 200,
+      "bytes": 5694,
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "status": 200,
+      "bytes": 3212,
+      "sha256": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "status": 200,
+      "bytes": 2970,
+      "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "status": 200,
+      "bytes": 9632,
+      "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "status": 200,
+      "bytes": 7340,
+      "sha256": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "status": 200,
+      "bytes": 6562,
+      "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "status": 200,
+      "bytes": 4568,
+      "sha256": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "status": 200,
+      "bytes": 2906,
+      "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "status": 200,
+      "bytes": 560,
+      "sha256": "c3cf5fa1829e0068fc7ed7515d6bf697f9aa5959b126f58eb01865de30190a7d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "status": 200,
+      "bytes": 9576,
+      "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "status": 200,
+      "bytes": 8984,
+      "sha256": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "status": 200,
+      "bytes": 14142,
+      "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "status": 200,
+      "bytes": 15080,
+      "sha256": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "status": 200,
+      "bytes": 14936,
+      "sha256": "84cbd3b70a450f15542649bd9fffdf9c886bafbf9152ceff83154e24d7a3ee10"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "status": 200,
+      "bytes": 6364,
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "status": 200,
+      "bytes": 4094,
+      "sha256": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "status": 200,
+      "bytes": 6838,
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "status": 200,
+      "bytes": 3254,
+      "sha256": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "status": 200,
+      "bytes": 2462,
+      "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "status": 200,
+      "bytes": 5454,
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "status": 200,
+      "bytes": 5770,
+      "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "status": 200,
+      "bytes": 6560,
+      "sha256": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "status": 200,
+      "bytes": 6088,
+      "sha256": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "status": 200,
+      "bytes": 3834,
+      "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+      "status": 200,
+      "bytes": 2770,
+      "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/chest-classic.webp",
+      "status": 200,
+      "bytes": 15402,
+      "sha256": "35fe4485f3da7e259803119a331b06b830e7f18e865f235890550d4f3fb38c91"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/shoulder-classic.webp",
+      "status": 200,
+      "bytes": 6826,
+      "sha256": "14dc2b779680884d2fbd1f2d50e3e463f5d02d5207a3b22e2678b91a8084380d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp",
+      "status": 200,
+      "bytes": 8758,
+      "sha256": "cf092ccd099fc4f8ae45ba3d1db74a98c14047d392203a97ce7f826cba886b13"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "status": 200,
+      "bytes": 2598,
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "status": 200,
+      "bytes": 3916,
+      "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "status": 200,
+      "bytes": 3025,
+      "sha256": "b3355956706d4896c45f2cc03c69051e8fd904bd4042ff066304b244342494e5"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "status": 200,
+      "bytes": 1212,
+      "sha256": "ca11ff160f69a58b4faaf8a106489520003f147277f0e50f2c11d515cb91575d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp",
+      "status": 200,
+      "bytes": 2438,
+      "sha256": "0ba40594355fdb58dd88c92b3d80047597583b1cf17fc924640818c81fc674e1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/companions/quarters-v1/hunter-alcove.png",
+      "status": 200,
+      "bytes": 2336667,
+      "sha256": "394df35db0eee8d07c70c604c3aa884238665b86e4d95f993b0b06df078343d6"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp",
+      "status": 200,
+      "bytes": 2088,
+      "sha256": "c03e3d729303e0d261414e88b11d2b47085751848639a7397ac8e02e00cfb773"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "status": 200,
+      "bytes": 5364,
+      "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/dreads/registered/ringed.webp",
+      "status": 200,
+      "bytes": 7018,
+      "sha256": "337501f0471e6a2f5c1db54a69846c900072a5548ffa280420c37cd9985e558a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/thigh.webp",
+      "status": 200,
+      "bytes": 3820,
+      "sha256": "9ebe51026a3a0120607b76b2b19ea9fecc77c278217376ab7180884ec2dbdda3"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/thigh-lower.webp",
+      "status": 200,
+      "bytes": 2890,
+      "sha256": "8789efc74dd361821269bc4d1b43275c72e540372a8d4b9461bec8f59694d1dc"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/shin.webp",
+      "status": 200,
+      "bytes": 3352,
+      "sha256": "c12b24910d71f9430cccc9ed8fa6883202c76144779c858cb3121424bfc1d599"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/knee.webp",
+      "status": 200,
+      "bytes": 3830,
+      "sha256": "b3ad37630606959d326b020eda039c4a25b196aafc19072246b72fa2068df097"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/armor/registered/bracer.webp",
+      "status": 200,
+      "bytes": 4306,
+      "sha256": "1e20249c97b455b17ceb7140771c7f2efa9b09c8fc95f24447274bbf77ccbc94"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+      "status": 200,
+      "bytes": 7760,
+      "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v21/door-frame.webp",
+      "status": 200,
+      "bytes": 72468,
+      "sha256": "7ad88ed29fb78b84cab555bc110793ed600e0024249410937903361a183934ab"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v21/door-leaf.webp",
+      "status": 200,
+      "bytes": 122512,
+      "sha256": "a8aadccce21c3109be1b306a02fa19a6fb2216313e51aa9521c662e22c80e0b1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "status": 200,
+      "bytes": 6490,
+      "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "status": 200,
+      "bytes": 7344,
+      "sha256": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "status": 200,
+      "bytes": 6632,
+      "sha256": "cd92f0deefe6c15deebc0429bc000ecd8985c2f87ef72e7b833f5152d4097aee"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "status": 200,
+      "bytes": 10728,
+      "sha256": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "status": 200,
+      "bytes": 3678,
+      "sha256": "efa88bea3c3c4137405092c2502122b5019462e02c61d04cc46ffbcce3670ca5"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "status": 200,
+      "bytes": 2262,
+      "sha256": "7c17b9e9d00a6debee2dcafa8dd8abea6625c7ccf0f61db3d406ef45c57c814a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "status": 200,
+      "bytes": 1782,
+      "sha256": "a31c45e5b40910966d8da8cc965f782da85c3501a614b14af9e0ffbf1575aa5d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "status": 200,
+      "bytes": 2000,
+      "sha256": "ac4016fbd50e6c09fd222cbef2f8d8b40fd2deb8a6be5c3609f50943507eafe4"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "status": 200,
+      "bytes": 2846,
+      "sha256": "bbd022057d1f716172b353acdc12b99dd8d1ebc465a1998cfc99e70214a62d6d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "status": 200,
+      "bytes": 1054,
+      "sha256": "b00cac1318d1981884126c968ffebd00b37075999255a4dfd236609b85c8398d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "status": 200,
+      "bytes": 766,
+      "sha256": "1f62632d42d613cb6e5b22bc508422bd08382ebd1c2912cc29fd0463549ee567"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/sprites/v62/masks/jungle.png",
+      "status": 200,
+      "bytes": 2624929,
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/sprites/v62/heads/classic-head.png",
+      "status": 200,
+      "bytes": 1434487,
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/healer/07.png",
+      "status": 200,
+      "bytes": 2322347,
+      "sha256": "dc792af1b9c348796e5f65e1d8e1374e201b17d0b5e592809e2ce235bf3742f8"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v22/floor-edge.webp",
+      "status": 200,
+      "bytes": 61170,
+      "sha256": "cfa859e51539f631ef6abbf15f3b0b7adadc42d526841e50151750553e9f1550"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "status": 200,
+      "bytes": 5454,
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "status": 200,
+      "bytes": 6364,
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "status": 200,
+      "bytes": 6838,
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "status": 200,
+      "bytes": 5694,
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v21/wall-observatory.webp",
+      "status": 200,
+      "bytes": 156540,
+      "sha256": "77f00d9a01f4a829eb64efb2721bc8b215ba05f09ad178d8e5ad9986ccd6ff87"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "status": 200,
+      "bytes": 5694,
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "status": 200,
+      "bytes": 6364,
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "status": 200,
+      "bytes": 6838,
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "status": 200,
+      "bytes": 5454,
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v23/navigation-console.webp",
+      "status": 200,
+      "bytes": 1326022,
+      "sha256": "863ffedfa629e0e9e90538469a858d46fe20249a01a5bce51da7b6ea910ad1af"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v23/floor-panel.png",
+      "status": 200,
+      "bytes": 2849410,
+      "sha256": "414e75e8c33ffda7b31a382163bceeef1cf680324ef27d5a8d75f68ac9e088b4"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v23/trophy-plinth.webp",
+      "status": 200,
+      "bytes": 766328,
+      "sha256": "a92dc32d62fcea1c0494e3d870cceb35888d676d2966c3790f4790fc77f9f7f4"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v21/wall-sanctum.webp",
+      "status": 200,
+      "bytes": 304676,
+      "sha256": "46e0b0fbcb4f04b4c0db7592d96c232ddbc2f93f4beb81c3d15b3a828bf73e25"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v22/archive-terminal.webp",
+      "status": 200,
+      "bytes": 153362,
+      "sha256": "b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp",
+      "status": 200,
+      "bytes": 2088,
+      "sha256": "c03e3d729303e0d261414e88b11d2b47085751848639a7397ac8e02e00cfb773"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/dreads/registered/braided.webp",
+      "status": 200,
+      "bytes": 6982,
+      "sha256": "4f3d64b394416b061d36e176848b12d44744cbd70332884dad9b36bd38482182"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "status": 200,
+      "bytes": 14936,
+      "sha256": "84cbd3b70a450f15542649bd9fffdf9c886bafbf9152ceff83154e24d7a3ee10"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/dreads/registered/ringed.webp",
+      "status": 200,
+      "bytes": 7018,
+      "sha256": "337501f0471e6a2f5c1db54a69846c900072a5548ffa280420c37cd9985e558a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp",
+      "status": 200,
+      "bytes": 2438,
+      "sha256": "0ba40594355fdb58dd88c92b3d80047597583b1cf17fc924640818c81fc674e1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+      "status": 200,
+      "bytes": 7760,
+      "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v23/medbay-bed.webp",
+      "status": 200,
+      "bytes": 956502,
+      "sha256": "36d2acae1f8d0d4eefa91bf334430d6a84ef928a65b74f7e03b22b1cda42ad95"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v21/wall-machinery.webp",
+      "status": 200,
+      "bytes": 326832,
+      "sha256": "3cd834ad4097567f202f8610253531e8162669447691e30c459b61a8a9d4727f"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v21/door-leaf.webp",
+      "status": 200,
+      "bytes": 122512,
+      "sha256": "a8aadccce21c3109be1b306a02fa19a6fb2216313e51aa9521c662e22c80e0b1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/berth-console-v1.webp",
+      "status": 200,
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ships/v12/classic-predator-spaceship.webp",
+      "status": 200,
+      "bytes": 154650,
+      "sha256": "bb374f95f28dad53ce8ed745dde6f6a18c4f9038e0181b1714eec2f6c5991f7a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/hangar-v1.webp",
+      "status": 200,
+      "bytes": 244498,
+      "sha256": "1bf116bf19693f5828d5a63695ecea335c0c5208e2fc1e360df9a7282a861907"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/guard/10.png",
+      "status": 200,
+      "bytes": 2297091,
+      "sha256": "5be9a2dfc5f4ffb49119ccbff675b96884f5e84684638f2c3a7adbe968f69e8e"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/armory-forge-v1.webp",
+      "status": 200,
+      "bytes": 217542,
+      "sha256": "d4d2f985ecede36d12d5138047a215e2b524133dbbf5aaa14c505cba9198588e"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/armory-rack-v1.webp",
+      "status": 200,
+      "bytes": 213156,
+      "sha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/armurerie-v1.webp",
+      "status": 200,
+      "bytes": 210174,
+      "sha256": "a11bb2ea4c9427b661c177691cd0b53df1c5ad15bde5afbfadceadcd4d58abe3"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/forge-master/05.png",
+      "status": 200,
+      "bytes": 2226217,
+      "sha256": "dd06e20ec327d1303b8bf5da63572c8604ab68b3ba30172762e0f54b0717061a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/entrainement-v1.webp",
+      "status": 200,
+      "bytes": 227810,
+      "sha256": "aad83f111beef4da543368d926b83410813ab76388c40da5b6474c316e4c233d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v22/armory-rack.webp",
+      "status": 200,
+      "bytes": 169014,
+      "sha256": "b4a7f41b836e3d8db98311e87bce348b54b4831024d84141aab41dbc0e295d2f"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/training-station-v1.webp",
+      "status": 200,
+      "bytes": 177044,
+      "sha256": "32e7ed6b4d3b612f1317cbd3265d71fa030c5bb1efb81f5b63ceb6f72a13f037"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/instructor/01.png",
+      "status": 200,
+      "bytes": 2140901,
+      "sha256": "474f1a3dca5c80ac69224f20c69942e3a85d41d390bf320c3a28eb2b345ca4c6"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v22/archive-terminal.webp",
+      "status": 200,
+      "bytes": 153362,
+      "sha256": "b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/conseil-v1.webp",
+      "status": 200,
+      "bytes": 253562,
+      "sha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/council-table-v1.webp",
+      "status": 200,
+      "bytes": 144870,
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/dock-officer/13.png",
+      "status": 200,
+      "bytes": 2214699,
+      "sha256": "f141467282af538a58072f16ee80479dfd0bac71131d8acaf4cc4bf5b023093d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/armurerie-v1.webp",
+      "status": 200,
+      "bytes": 210174,
+      "sha256": "a11bb2ea4c9427b661c177691cd0b53df1c5ad15bde5afbfadceadcd4d58abe3"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/armory-forge-v1.webp",
+      "status": 200,
+      "bytes": 217542,
+      "sha256": "d4d2f985ecede36d12d5138047a215e2b524133dbbf5aaa14c505cba9198588e"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/armory-rack-v1.webp",
+      "status": 200,
+      "bytes": 213156,
+      "sha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/forge-master/05.png",
+      "status": 200,
+      "bytes": 2226217,
+      "sha256": "dd06e20ec327d1303b8bf5da63572c8604ab68b3ba30172762e0f54b0717061a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/conseil-v1.webp",
+      "status": 200,
+      "bytes": 253562,
+      "sha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/council-table-v1.webp",
+      "status": 200,
+      "bytes": 144870,
+      "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v22/archive-terminal.webp",
+      "status": 200,
+      "bytes": 153362,
+      "sha256": "b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/dock-officer/13.png",
+      "status": 200,
+      "bytes": 2214699,
+      "sha256": "f141467282af538a58072f16ee80479dfd0bac71131d8acaf4cc4bf5b023093d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/archives-v1.webp",
+      "status": 200,
+      "bytes": 269652,
+      "sha256": "49ebe43415f47dd338034964f8533c12585eef0e69c6441c28c9d14019d042fb"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/archive-terminal-v1.webp",
+      "status": 200,
+      "bytes": 144098,
+      "sha256": "a8f2e997c3b1c5023f703dfa8f8b5c678387a14f66a7943e9ab7cef406bb767b"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v21/console-navigation.webp",
+      "status": 200,
+      "bytes": 126112,
+      "sha256": "64091fd62bc94577fe85fe152bd64dba7cea9933eafc5a148042d1e763adbb2a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/guide/17.png",
+      "status": 200,
+      "bytes": 2162015,
+      "sha256": "376d3c7fae52e7e58c8f9aaa681b3b0371124775a9397e1b62dedbca713164eb"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/trophees-v1.webp",
+      "status": 200,
+      "bytes": 234882,
+      "sha256": "85ee3c53ec09468bf56732d92faf2f7c456c562a18256529ea8ed33aaaba407e"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ship-interior/v22/archive-terminal.webp",
+      "status": 200,
+      "bytes": 153362,
+      "sha256": "b05026ffcb7e52fa1b4792cfda820e8ae6e7ed072359ac3e02762bacd5a34ef6"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/trophy-workbench-v1.webp",
+      "status": 200,
+      "bytes": 160024,
+      "sha256": "b3d0241516aa530ebd60a9c74e7aca05115ac1bc97535cbb6274f6b3e9e63aed"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/soins-v1.webp",
+      "status": 200,
+      "bytes": 220874,
+      "sha256": "7143eee60290235d76a1fa054e85d5b8f3db2950401861aea55953a0e8866c4d"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/medical-bed-v1.webp",
+      "status": 200,
+      "bytes": 137336,
+      "sha256": "b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/healer/07.png",
+      "status": 200,
+      "bytes": 2322347,
+      "sha256": "dc792af1b9c348796e5f65e1d8e1374e201b17d0b5e592809e2ce235bf3742f8"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/interiors/hangar-v1.webp",
+      "status": 200,
+      "bytes": 244498,
+      "sha256": "1bf116bf19693f5828d5a63695ecea335c0c5208e2fc1e360df9a7282a861907"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/ships/v12/classic-predator-spaceship.webp",
+      "status": 200,
+      "bytes": 154650,
+      "sha256": "bb374f95f28dad53ce8ed745dde6f6a18c4f9038e0181b1714eec2f6c5991f7a"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/clan-ship/props/berth-console-v1.webp",
+      "status": 200,
+      "bytes": 174630,
+      "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7"
+    },
+    {
+      "url": "http://127.0.0.1:3197/game/homeworld/v84/npcs/guard/10.png",
+      "status": 200,
+      "bytes": 2297091,
+      "sha256": "5be9a2dfc5f4ffb49119ccbff675b96884f5e84684638f2c3a7adbe968f69e8e"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "limits": "Development component host with source-played medical fixtures and native room controls; no human art, full campaign or production certification."
+}

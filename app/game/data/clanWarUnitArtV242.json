@@ -1,0 +1,695 @@
+{
+  "schema": "yautja.clan-war-unit-art.v242",
+  "sourceCommit": "b82968a2bee16dd816a36ef13bf99f0d8d8fe4ab",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "classification": "original-project-tracking-and-trap-animation",
+  "mirrored": false,
+  "entries": [
+    {
+      "unitId": "W3-U01",
+      "label": "Pisteurs de lisière",
+      "facing": "right",
+      "motion": "work",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 850,
+      "identityFamily": "generated-v240",
+      "provenance": "generated-v242",
+      "actionSemantic": "track-read",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u01/right/work-00.png",
+          "width": 516,
+          "height": 543,
+          "rect": [
+            0,
+            0,
+            516,
+            543
+          ],
+          "pivot": [
+            244,
+            534
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u01/right/work-01.png",
+          "width": 519,
+          "height": 521,
+          "rect": [
+            0,
+            0,
+            519,
+            521
+          ],
+          "pivot": [
+            245,
+            511
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u01/right/work-02.png",
+          "width": 533,
+          "height": 504,
+          "rect": [
+            0,
+            0,
+            533,
+            504
+          ],
+          "pivot": [
+            243,
+            494
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u01/right/work-03.png",
+          "width": 435,
+          "height": 535,
+          "rect": [
+            0,
+            0,
+            435,
+            535
+          ],
+          "pivot": [
+            236,
+            525
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "right",
+      "motion": "work",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 800,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "trap-work",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u16/right/work-00.png",
+          "width": 550,
+          "height": 493,
+          "rect": [
+            0,
+            0,
+            550,
+            493
+          ],
+          "pivot": [
+            275,
+            483
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/right/work-01.png",
+          "width": 541,
+          "height": 493,
+          "rect": [
+            0,
+            0,
+            541,
+            493
+          ],
+          "pivot": [
+            267,
+            483
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/right/work-02.png",
+          "width": 529,
+          "height": 496,
+          "rect": [
+            0,
+            0,
+            529,
+            496
+          ],
+          "pivot": [
+            272,
+            486
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/right/work-03.png",
+          "width": 510,
+          "height": 500,
+          "rect": [
+            0,
+            0,
+            510,
+            500
+          ],
+          "pivot": [
+            267,
+            490
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U01",
+      "label": "Pisteurs de lisière",
+      "facing": "left",
+      "motion": "work",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 850,
+      "identityFamily": "generated-v240",
+      "provenance": "generated-v242",
+      "actionSemantic": "track-read",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u01/left/work-00.png",
+          "width": 546,
+          "height": 521,
+          "rect": [
+            0,
+            0,
+            546,
+            521
+          ],
+          "pivot": [
+            273,
+            511
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u01/left/work-01.png",
+          "width": 536,
+          "height": 502,
+          "rect": [
+            0,
+            0,
+            536,
+            502
+          ],
+          "pivot": [
+            273,
+            491
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u01/left/work-02.png",
+          "width": 549,
+          "height": 488,
+          "rect": [
+            0,
+            0,
+            549,
+            488
+          ],
+          "pivot": [
+            276,
+            478
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u01/left/work-03.png",
+          "width": 486,
+          "height": 503,
+          "rect": [
+            0,
+            0,
+            486,
+            503
+          ],
+          "pivot": [
+            223,
+            493
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "left",
+      "motion": "work",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 800,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "trap-work",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u16/left/work-00.png",
+          "width": 508,
+          "height": 507,
+          "rect": [
+            0,
+            0,
+            508,
+            507
+          ],
+          "pivot": [
+            221,
+            497
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/left/work-01.png",
+          "width": 528,
+          "height": 507,
+          "rect": [
+            0,
+            0,
+            528,
+            507
+          ],
+          "pivot": [
+            241,
+            497
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/left/work-02.png",
+          "width": 499,
+          "height": 507,
+          "rect": [
+            0,
+            0,
+            499,
+            507
+          ],
+          "pivot": [
+            212,
+            496
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/left/work-03.png",
+          "width": 524,
+          "height": 506,
+          "rect": [
+            0,
+            0,
+            524,
+            506
+          ],
+          "pivot": [
+            237,
+            496
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "right",
+      "motion": "carry",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 558,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "carry-trap",
+      "frames": [
+        {
+          "cargoAnchor": [
+            364,
+            241
+          ],
+          "src": "/game/clan-war/v242/units/u16/right/carry-00.png",
+          "width": 447,
+          "height": 572,
+          "rect": [
+            0,
+            0,
+            447,
+            572
+          ],
+          "pivot": [
+            259.75,
+            562
+          ]
+        },
+        {
+          "cargoAnchor": [
+            320,
+            242
+          ],
+          "src": "/game/clan-war/v242/units/u16/right/carry-01.png",
+          "width": 375,
+          "height": 573,
+          "rect": [
+            0,
+            0,
+            375,
+            573
+          ],
+          "pivot": [
+            184.25,
+            563
+          ]
+        },
+        {
+          "cargoAnchor": [
+            366,
+            243
+          ],
+          "src": "/game/clan-war/v242/units/u16/right/carry-02.png",
+          "width": 452,
+          "height": 572,
+          "rect": [
+            0,
+            0,
+            452,
+            572
+          ],
+          "pivot": [
+            254.75,
+            563
+          ]
+        },
+        {
+          "cargoAnchor": [
+            308,
+            244
+          ],
+          "src": "/game/clan-war/v242/units/u16/right/carry-03.png",
+          "width": 362,
+          "height": 574,
+          "rect": [
+            0,
+            0,
+            362,
+            574
+          ],
+          "pivot": [
+            169.25,
+            565
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "right",
+      "motion": "walk",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 578,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "unladen-movement",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u16/right/walk-00.png",
+          "width": 460,
+          "height": 586,
+          "rect": [
+            0,
+            0,
+            460,
+            586
+          ],
+          "pivot": [
+            205.75,
+            576
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/right/walk-01.png",
+          "width": 338,
+          "height": 594,
+          "rect": [
+            0,
+            0,
+            338,
+            594
+          ],
+          "pivot": [
+            217.25,
+            584
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/right/walk-02.png",
+          "width": 468,
+          "height": 589,
+          "rect": [
+            0,
+            0,
+            468,
+            589
+          ],
+          "pivot": [
+            205.75,
+            579
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/right/walk-03.png",
+          "width": 350,
+          "height": 592,
+          "rect": [
+            0,
+            0,
+            350,
+            592
+          ],
+          "pivot": [
+            181.25,
+            582
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "left",
+      "motion": "walk",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 580,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "unladen-movement",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u16/left/walk-00.png",
+          "width": 457,
+          "height": 595,
+          "rect": [
+            0,
+            0,
+            457,
+            595
+          ],
+          "pivot": [
+            219.75,
+            585
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/left/walk-01.png",
+          "width": 326,
+          "height": 596,
+          "rect": [
+            0,
+            0,
+            326,
+            596
+          ],
+          "pivot": [
+            193.25,
+            586
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/left/walk-02.png",
+          "width": 470,
+          "height": 593,
+          "rect": [
+            0,
+            0,
+            470,
+            593
+          ],
+          "pivot": [
+            226.75,
+            583
+          ]
+        },
+        {
+          "src": "/game/clan-war/v242/units/u16/left/walk-03.png",
+          "width": 313,
+          "height": 594,
+          "rect": [
+            0,
+            0,
+            313,
+            594
+          ],
+          "pivot": [
+            172.25,
+            584
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "left",
+      "motion": "carry",
+      "fps": 8,
+      "loop": true,
+      "referenceBodyHeight": 528,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "carry-trap",
+      "frames": [
+        {
+          "cargoAnchor": [
+            76,
+            236
+          ],
+          "src": "/game/clan-war/v242/units/u16/left/carry-00.png",
+          "width": 421,
+          "height": 543,
+          "rect": [
+            0,
+            0,
+            421,
+            543
+          ],
+          "pivot": [
+            189.5,
+            533
+          ]
+        },
+        {
+          "cargoAnchor": [
+            50,
+            236
+          ],
+          "src": "/game/clan-war/v242/units/u16/left/carry-01.png",
+          "width": 285,
+          "height": 539,
+          "rect": [
+            0,
+            0,
+            285,
+            539
+          ],
+          "pivot": [
+            178.5,
+            529
+          ]
+        },
+        {
+          "cargoAnchor": [
+            74,
+            238
+          ],
+          "src": "/game/clan-war/v242/units/u16/left/carry-02.png",
+          "width": 383,
+          "height": 544,
+          "rect": [
+            0,
+            0,
+            383,
+            544
+          ],
+          "pivot": [
+            189.5,
+            534
+          ]
+        },
+        {
+          "cargoAnchor": [
+            51,
+            238
+          ],
+          "src": "/game/clan-war/v242/units/u16/left/carry-03.png",
+          "width": 291,
+          "height": 544,
+          "rect": [
+            0,
+            0,
+            291,
+            544
+          ],
+          "pivot": [
+            179.5,
+            534
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "right",
+      "motion": "idle",
+      "fps": 1,
+      "loop": false,
+      "referenceBodyHeight": 578,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "unladen-idle",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u16/right/walk-00.png",
+          "width": 460,
+          "height": 586,
+          "rect": [
+            0,
+            0,
+            460,
+            586
+          ],
+          "pivot": [
+            205.75,
+            576
+          ]
+        }
+      ],
+      "derivedStill": true
+    },
+    {
+      "unitId": "W3-U16",
+      "label": "Piégeurs de passage",
+      "facing": "left",
+      "motion": "idle",
+      "fps": 1,
+      "loop": false,
+      "referenceBodyHeight": 580,
+      "identityFamily": "generated-v236",
+      "provenance": "generated-v242",
+      "actionSemantic": "unladen-idle",
+      "frames": [
+        {
+          "src": "/game/clan-war/v242/units/u16/left/walk-00.png",
+          "width": 457,
+          "height": 595,
+          "rect": [
+            0,
+            0,
+            457,
+            595
+          ],
+          "pivot": [
+            219.75,
+            585
+          ]
+        }
+      ],
+      "derivedStill": true
+    }
+  ]
+}

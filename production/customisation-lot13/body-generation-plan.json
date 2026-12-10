@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "tool": "image_gen.imagegen",
+  "attemptPolicy": "one-built-in-call-per-subject-no-retry",
+  "referenceImagesInspected": true,
+  "styleReferenceInspected": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+  "styleReferenceUsedAsGenerationInput": false,
+  "softwarePixelEdits": 0,
+  "nativePixelsModified": false,
+  "assets": [
+    {
+      "id": "classic-balanced-jungle-equipped-three-quarter-lot13",
+      "studyId": "jungle-hunter-equipped-lot13",
+      "label": "Jungle Hunter · étude équipée masquée",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [
+        "classic-jungle-screen"
+      ],
+      "matchWithoutProfile": false,
+      "view": "three-quarter",
+      "bodyRole": "equipped-study",
+      "assetPath": "public/assets/produced-bodies/classic-balanced-jungle-equipped-three-quarter-lot13.png",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+      ],
+      "sourceImageUrl": "https://store.necaonline.com/cdn/shop/files/UltimateJH7.jpg?v=1773857407&width=1500",
+      "sourceReferences": [
+        "/tmp/yautja-lot13-body-sources/UltimateJH7.jpg"
+      ],
+      "sourceReferenceChecks": [
+        {
+          "path": "/tmp/yautja-lot13-body-sources/UltimateJH7.jpg",
+          "sha256": "82af0a1737c8873cf2f331780d4b01770a03bcd64300e2c3320490c34527a225",
+          "bytes": 483108,
+          "dimensions": [
+            1500,
+            2265
+          ],
+          "visuallyInspected": true
+        }
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one equipped character study for Yautja: The Long Hunt, delivered on genuine transparent alpha.\nInput image: the official NECA Ultimate Jungle Hunter photograph UltimateJH7.jpg is the sole design, pose and proportion reference.\nPrimary request: recreate the ONE complete masked Jungle Hunter visible in that reference as a detailed realistic game-character illustration. Preserve the observed near-frontal, slightly three-quarter orientation, grounded stance, arm positions, long legs, narrow waist and natural head-to-body proportions. Follow the photograph, without creating an alternate angle or enlarging the head, shoulders, chest, hands or feet.\nPreserve the smooth silver Jungle Hunter mask, its exact brow and lower face silhouette, dark dreadlocks with small gold bands, yellow-ochre mottled skin, and fine black diamond mesh visibly separate from the skin. Preserve the source's asymmetric armor: the larger chest and shoulder armor and shoulder-mounted plasma cannon on the character's anatomical left (image right), the different right shoulder protection, separate metallic wrist gauntlets and the extended wrist blades on the character's right arm (image left). Keep the exposed upper arms and abdomen, brown belt and layered loin armor, the original thigh protection, knee plates, shin guards, and both clawed feet. Retain the source's equipment placement, sizes and materials. The right wrist blades remain clearly attached to the forearm gauntlet, never growing out of the fingers.\nUse readable weathered metallic surfaces and realistic skin textures under neutral diffuse studio lighting, consistent with a realistic equipped character study. Preserve the observed form and silhouette; do not turn the figure into a bulky superhero or add detail where the reference is unclear. Exactly one character, two arms and two legs.\nComposition: a single portrait canvas with the whole figure, cannon, wrist blades, fingers and toes fully inside the frame. Maintain at least 8 percent clear padding around the complete silhouette on all sides. Preserve the source pose rather than inventing a turnaround.\nBackground: genuine transparent RGBA outside the character and through all gaps between limbs. No scenery, floor, stand, cast ground shadow, vignette, haze, glow, colored halo or checkerboard. No text, logo, label or packaging.\nExclude modern sweater, shirt, trousers, tunic, invented fabric under-suit, new ornaments, extra trophies, new weapons, detached accessories and additional characters.",
+      "result": "planned",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false
+    },
+    {
+      "id": "classic-balanced-alpha-equipped-front-lot13",
+      "studyId": "alpha-neca-equipped-lot13",
+      "label": "Alpha · étude équipée démasquée",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [
+        "alpha-neca-founder"
+      ],
+      "matchWithoutProfile": false,
+      "view": "front",
+      "bodyRole": "equipped-study",
+      "assetPath": "public/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png",
+      "sourceUrls": [
+        "https://necaonline.com/2020/01/predator-7-scale-action-figure-ultimate-alpha-predator-100th-edition-figure/"
+      ],
+      "sourceImageUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/01/515754.jpg",
+      "sourceReferences": [
+        "/tmp/yautja-lot13-body-sources/515754.jpg"
+      ],
+      "sourceReferenceChecks": [
+        {
+          "path": "/tmp/yautja-lot13-body-sources/515754.jpg",
+          "sha256": "c516066fa5ac661597c67aab31512ce50c8bb73ade6bc984ec22f5bb12b6fcb0",
+          "bytes": 822629,
+          "dimensions": [
+            867,
+            1300
+          ],
+          "visuallyInspected": true
+        }
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one equipped character study for Yautja: The Long Hunt, delivered on genuine transparent alpha.\nInput image: the official NECA Alpha Predator photograph 515754.jpg is the sole design, pose and proportion reference.\nPrimary request: recreate the ONE complete unmasked Alpha Predator from that reference as a detailed realistic game-character illustration. Preserve the observed near-frontal standing pose, natural body proportions, head size, arm positions, leg length and foot positions. Keep the tall bone weapon held vertically by the character's left hand (image right), including its observed grip, shape and proportions. Preserve the visible side view of that weapon rather than redesigning it.\nPreserve the pale gray-white textured Yautja skin, high ridged head, four open outer mandibles and ivory tusks, pale segmented dreadlocks and dark bindings. Follow the photographed dark reddish-brown insect-shell equipment precisely: open rib-like chest structure with the pale torso clearly visible between the ribs, asymmetric shoulder pieces and their existing spikes, upper-arm bindings, distinct forearm pieces, and the large bone gauntlet with curved pale wrist claws on the character's right arm (image left). These are separate worn equipment pieces over the body, not new biological limbs.\nKeep the rope-like belt, small skull and tooth ornaments at the waist, hanging dark loin covering, separate thigh armor, knee and shin protection and exposed clawed toes. Keep every accessory in its observed location and scale. Do not invent a shoulder cannon, modern metal armor or additional weapons.\nUse readable weathered materials and realistic skin textures under neutral diffuse studio lighting, consistent with a realistic equipped character study. Preserve the original silhouette and proportions without enlarging the head, chest, shoulders or muscles. Remove only the surrounding photographic scene and the detached mask lying on the ground; the mask is not worn by this figure. Exactly one head, two arms and two legs.\nComposition: a single portrait canvas containing the complete figure and the entire held bone weapon from tip to lower hook, all fingers and both feet, with at least 8 percent clear padding around every extremity. Keep the same observed front orientation; no turnaround or unseen rear anatomy.\nBackground: genuine transparent RGBA outside the figure and weapon and in all gaps. No rocks, scenery, floor, stand, cast ground shadow, vignette, haze, glow, colored halo or checkerboard. No detached mask, alternate head, inset portrait, packaging, text, logo or label.\nExclude sweaters, shirts, trousers, invented fabric under-suits, added ornaments, extra trophies, extra limbs and additional characters.",
+      "result": "planned",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false
+    }
+  ]
+}

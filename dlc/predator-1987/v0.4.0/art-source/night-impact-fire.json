@@ -1,0 +1,46 @@
+{
+  "id": "night-impact-fire",
+  "label": "Chasse nocturne — flammes d’impact",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Create ONE isolated native RGBA transparent fire VFX sprite for a 2D game, based on the short-lived ground impact flames in this supplied night-jungle film capture. Draw only the irregular low burst of fire: several uneven yellow-white tongues emerging from a broad low center, subdued pale yellow-green at the hottest exposed cores as in the film photography, soft orange edges and a little translucent grey-brown smoke above. No log pile, no ritual bonfire, no campfire ring, no tree, no person, no weapon, no projectile, no landscape or ground plane. The shape spreads sideways more than upward, with one taller tongue off-center and scattered tiny warm sparks. Keep a realistic photographic flame texture that matches the reference exposure; not cartoon flame symbols. Center the complete isolated effect with fully transparent generous margins, genuine soft RGBA edges. One static impact-state sprite, not a strip or animation sheet, no text or watermark.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-556.jpg",
+      "sha256": "6cc5ca1ebd0689c1b7aef835a24729856abb6d530d0059dd5d476eb67df2116a",
+      "frame": 556
+    }
+  ],
+  "file": "assets/night-impact-fire.png",
+  "generatedSourceBasename": "exec-c8fca7b5-5fa4-40ed-8a67-842f7f61bf60.png",
+  "sha256": "97179369f51cdf645cd046d5e92c8f6b16ac53995580408f144263b1f235ff94",
+  "width": 1774,
+  "height": 887,
+  "alphaExtrema": [
+    0,
+    253
+  ],
+  "bounds": {
+    "x": 257,
+    "y": 49,
+    "width": 1261,
+    "height": 742
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Flammes d’impact guidées par556, avec cœur jaune clair et fumée chaude. L’effet est isolé et sa silhouette complète reconstruite.",
+    "Cette ressource représente un impact de la chasse nocturne ; elle ne prouve pas l’existence du grand feu de préparation répertorié dans l’ancien inventaire.",
+    "Un seul dessin fixe ; apparition et extinction calculées par le moteur, sans cycle de combustion dessiné."
+  ],
+  "visualReview": {
+    "reviewer": "assistant",
+    "observations": "Flammes irrégulières basses avec langue plus haute décentrée et fumée douce ; absence de tas de bûches, de personnage et de paysage.",
+    "humanReview": false
+  }
+}

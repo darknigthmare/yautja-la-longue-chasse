@@ -1,0 +1,14 @@
+✔ every installed part exactly reconstructs its native master with no overlapping or missing pixels (10804.711285ms)
+✔ invalid graph, duplicated identity, non-finite motion and false source scale fail closed (2.340772ms)
+✔ child hinges follow their parent pivot while common source scale remains unchanged (0.638097ms)
+✔ bad pose values are bounded without corrupting the part graph (2.355476ms)
+✔ a complete cannon and a separate support never occupy the same attachment twice (2.351418ms)
+✔ a separated support keeps the exact native pixels and shared scale of its parent assembly (360.407ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15533.03053

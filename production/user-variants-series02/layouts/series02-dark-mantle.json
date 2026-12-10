@@ -1,0 +1,294 @@
+{
+  "id": "series02-dark-mantle",
+  "full": [
+    46,
+    11,
+    453,
+    982
+  ],
+  "body": [
+    522,
+    43,
+    415,
+    950
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask sombre à front allongé",
+      "crop": [
+        1013,
+        10,
+        179,
+        195
+      ],
+      "target": [
+        0.3,
+        -0.02,
+        0.4,
+        0.23
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Longs dreadlocks noirs",
+      "crop": [
+        1254,
+        8,
+        218,
+        246
+      ],
+      "target": [
+        0.23,
+        -0.01,
+        0.54,
+        0.28
+      ],
+      "keepDisconnected": false
+    },
+    {
+      "slot": "cape",
+      "name": "Mantelet de plaques et cape noire",
+      "crop": [
+        974,
+        211,
+        294,
+        544
+      ],
+      "target": [
+        -0.05,
+        0.17,
+        1.1,
+        0.8
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Plaques arrière du mantelet — extraction native",
+      "crop": [
+        974,
+        211,
+        155,
+        215
+      ],
+      "target": [
+        0.11,
+        0.16,
+        0.3,
+        0.22
+      ],
+      "polygon": [
+        [
+          977,
+          240
+        ],
+        [
+          1028,
+          216
+        ],
+        [
+          1121,
+          214
+        ],
+        [
+          1114,
+          278
+        ],
+        [
+          1092,
+          346
+        ],
+        [
+          1067,
+          390
+        ],
+        [
+          1012,
+          423
+        ],
+        [
+          977,
+          368
+        ]
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Plaques avant du mantelet — extraction native",
+      "crop": [
+        1127,
+        211,
+        141,
+        183
+      ],
+      "target": [
+        0.59,
+        0.16,
+        0.3,
+        0.22
+      ],
+      "polygon": [
+        [
+          1144,
+          214
+        ],
+        [
+          1192,
+          219
+        ],
+        [
+          1233,
+          248
+        ],
+        [
+          1265,
+          284
+        ],
+        [
+          1251,
+          342
+        ],
+        [
+          1208,
+          391
+        ],
+        [
+          1179,
+          336
+        ],
+        [
+          1146,
+          272
+        ],
+        [
+          1130,
+          234
+        ]
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard sombre arrière",
+      "crop": [
+        1295,
+        278,
+        92,
+        173
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard sombre avant",
+      "crop": [
+        1412,
+        275,
+        109,
+        176
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture de crocs",
+      "crop": [
+        1179,
+        514,
+        256,
+        129
+      ],
+      "target": [
+        0.21,
+        0.43,
+        0.58,
+        0.15
+      ],
+      "keepDisconnected": false
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Panneau de cuir arrière",
+      "crop": [
+        1130,
+        621,
+        135,
+        176
+      ],
+      "target": [
+        0.2,
+        0.49,
+        0.29,
+        0.2
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Panneau de cuir avant",
+      "crop": [
+        1322,
+        622,
+        143,
+        175
+      ],
+      "target": [
+        0.51,
+        0.49,
+        0.29,
+        0.2
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Bandes de jambe arrière",
+      "crop": [
+        1156,
+        780,
+        95,
+        213
+      ],
+      "target": [
+        0.17,
+        0.75,
+        0.23,
+        0.22
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Bandes de jambe avant",
+      "crop": [
+        1341,
+        784,
+        92,
+        207
+      ],
+      "target": [
+        0.6,
+        0.75,
+        0.23,
+        0.22
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Lames courbes de poignet sombres",
+      "type": "wristblades",
+      "crop": [
+        1469,
+        396,
+        54,
+        170
+      ],
+      "pivot": [
+        0.35,
+        0.04
+      ],
+      "longSideRigPx": 68,
+      "rotationDegrees": -18
+    }
+  ],
+  "notes": [
+    "Référence sombre et tronquée aux cuisses. Visage sous masque, jambes, pieds et extrémités cachées des lames reconstitués.",
+    "Torse découvert conservé : mantelet porté aux épaules avec cape en arrière-plan, sans pull.",
+    "Plaques d’épaule découpées de la partie haute du mantelet natif ; la cape complète reste séparée derrière le corps."
+  ]
+}

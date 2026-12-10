@@ -1,0 +1,224 @@
+{
+  "mission": "R2-M017",
+  "staging": "QA staging: save produced by the repository campaign engine up to the drone phase (templeCampaignRoute stop:'drone').",
+  "checks": [
+    "boot: phase drone, room 7, x 297",
+    "modes observed in the Nef: alert, patrol, stalk, windup",
+    "Nef fight: blade hits 3, kills 1, health 6 -> 5",
+    "after door: room 8",
+    "save mentions actors: false"
+  ],
+  "shots": [
+    {
+      "file": "m017-sprite-01-stalk.png",
+      "note": "Le rampant a perçu le chasseur et le traque.",
+      "state": {
+        "phase": "drone",
+        "room": 7,
+        "health": 6,
+        "x": 234
+      },
+      "actors": [
+        {
+          "id": "nef-1",
+          "x": 544.6000000000022,
+          "y": 430,
+          "facing": -1,
+          "hp": 3,
+          "mode": "stalk",
+          "modeTicks": 8,
+          "awareness": 0.986681818181805,
+          "lastKnownX": 234,
+          "homeX": 640,
+          "patrol": [
+            560,
+            780
+          ],
+          "target": 0,
+          "pauseTicks": 37,
+          "lungeDir": 1,
+          "struck": false,
+          "fled": false
+        }
+      ]
+    },
+    {
+      "file": "m017-sprite-02-windup.png",
+      "note": "Bond annoncé : télégraphe avant l'attaque.",
+      "state": {
+        "phase": "drone",
+        "room": 7,
+        "health": 6,
+        "x": 234
+      },
+      "actors": [
+        {
+          "id": "nef-1",
+          "x": 352.7000000000045,
+          "y": 430,
+          "facing": -1,
+          "hp": 3,
+          "mode": "windup",
+          "modeTicks": 11,
+          "awareness": 1,
+          "lastKnownX": 234,
+          "homeX": 640,
+          "patrol": [
+            560,
+            780
+          ],
+          "target": 0,
+          "pauseTicks": 37,
+          "lungeDir": 1,
+          "struck": false,
+          "fled": false,
+          "windupTicks": 36
+        }
+      ]
+    },
+    {
+      "file": "m017-sprite-03-kill.png",
+      "note": "Rampant abattu à la Lame.",
+      "state": {
+        "phase": "drone",
+        "room": 7,
+        "health": 5,
+        "x": 153.5
+      },
+      "actors": [
+        {
+          "id": "nef-1",
+          "x": 90,
+          "y": 430,
+          "facing": -1,
+          "hp": 0,
+          "mode": "dead",
+          "modeTicks": 0,
+          "awareness": 1,
+          "lastKnownX": 153.5,
+          "homeX": 640,
+          "patrol": [
+            560,
+            780
+          ],
+          "target": 0,
+          "pauseTicks": 37,
+          "lungeDir": -1,
+          "struck": true,
+          "fled": true,
+          "windupTicks": 36
+        }
+      ]
+    },
+    {
+      "file": "m017-sprite-04-vanne-patrol.png",
+      "note": "Vanne (salle 8) : rampants en ronde.",
+      "state": {
+        "phase": "drone",
+        "room": 8,
+        "health": 5,
+        "x": 80
+      },
+      "actors": [
+        {
+          "id": "vanne-1",
+          "x": 604.0999999999989,
+          "y": 430,
+          "facing": 1,
+          "hp": 3,
+          "mode": "patrol",
+          "modeTicks": 49,
+          "awareness": 0,
+          "lastKnownX": null,
+          "homeX": 560,
+          "patrol": [
+            470,
+            680
+          ],
+          "target": 1,
+          "pauseTicks": 89,
+          "lungeDir": -1,
+          "struck": false,
+          "fled": false
+        },
+        {
+          "id": "vanne-2",
+          "x": 1018.7999999999993,
+          "y": 430,
+          "facing": 1,
+          "hp": 3,
+          "mode": "patrol",
+          "modeTicks": 49,
+          "awareness": 0,
+          "lastKnownX": null,
+          "homeX": 990,
+          "patrol": [
+            880,
+            1020
+          ],
+          "target": 1,
+          "pauseTicks": 49,
+          "lungeDir": -1,
+          "struck": false,
+          "fled": false
+        }
+      ]
+    },
+    {
+      "file": "m017-sprite-05-vanne-hunt.png",
+      "note": "Vanne : rampants en traque ou bond.",
+      "state": {
+        "phase": "drone",
+        "room": 8,
+        "health": 5,
+        "x": 80
+      },
+      "actors": [
+        {
+          "id": "vanne-1",
+          "x": 678.799999999997,
+          "y": 430,
+          "facing": 1,
+          "hp": 3,
+          "mode": "patrol",
+          "modeTicks": 773,
+          "awareness": 0,
+          "lastKnownX": null,
+          "homeX": 560,
+          "patrol": [
+            470,
+            680
+          ],
+          "target": 1,
+          "pauseTicks": 11,
+          "lungeDir": -1,
+          "struck": false,
+          "fled": false
+        },
+        {
+          "id": "vanne-2",
+          "x": 899.1000000000023,
+          "y": 430,
+          "facing": 1,
+          "hp": 3,
+          "mode": "patrol",
+          "modeTicks": 773,
+          "awareness": 0,
+          "lastKnownX": null,
+          "homeX": 990,
+          "patrol": [
+            880,
+            1020
+          ],
+          "target": 1,
+          "pauseTicks": 40,
+          "lungeDir": -1,
+          "struck": false,
+          "fled": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

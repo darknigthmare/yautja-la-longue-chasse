@@ -1,0 +1,61 @@
+{
+  "assetId": "guerrilla-straw-hat",
+  "generator": "OpenAI image_gen builtin",
+  "generatedAt": "2026-12-07",
+  "prompt": "Use case: stylized-concept. Asset type: one isolated whole-body 2D game enemy sprite for Yautja The Long Hunt, Predator 1987 DLC. References: image 1 is the close-up film sentry with a pale straw hat; image 2 is the same sentry above the sandbags and gives clothing and firearm; image 3 is the existing game sprite for rendering style only, not for identity or costume. Reconstruct the straw-hat sentry faithfully from the film references: adult tan-skinned man with short dark hair, a dark moustache, broad light beige woven straw hat with shallow crown and gently curved broad brim, dark charcoal loose jacket/shirt with open collar, muted pale olive-green trousers, simple dark worn boots. His distinguishing silhouette is the LARGE PALE STRAW HAT and almost black shirt, without red bandana or equipment from the style reference. Give him the long black period camp rifle/light machine gun visible across the sandbags in image 2, simple dark sling, restrained silhouette; preserve its dark metal and long barrel, avoid adding modern attachments. Full body isolated in a low alert crouch facing right, both feet grounded and visible, two hands on the weapon at low ready, readable side-three-quarter game view. Match the restrained realistic hand-painted texture, proportions and muted 1987 jungle-film colors of image 3. In the film the lower legs are partly hidden, so use conservative plain trousers and simple boots rather than inventing additional accessories. Transparent RGBA background, fully detached figure with clean antialiased edge and clear margin around hat, gun and boots. No floor, sandbags, scenery, smoke, fire, shadow, gradient, glow, frame, text, logo, extra person or modern tactical armor.",
+  "references": [
+    {
+      "type": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-128.jpg",
+      "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-128.jpg",
+      "sha256": "eb7952ffee8684bbb84a3e905633b7f04961f4b58f58fbdd9061129af6caeea8"
+    },
+    {
+      "type": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-130.jpg",
+      "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-130.jpg",
+      "sha256": "a4ac313507fb5b331c5a52f71ff127c384b20da9be41f8cdc8ea7cc6074fa5d7"
+    },
+    {
+      "type": "game-style-only",
+      "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+    }
+  ],
+  "generatedSourcePath": "/workspace/scratch/c4a5c7de4410/generated_images/exec-9ef9b0a5-dd12-4bca-9af0-6ac6ee2ac6f0.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "limitations": [
+    "Pose complète et bas des jambes reconstruits conservativement à partir des vues partiellement occultées.",
+    "Le modèle exact de l'arme n'est pas revendiqué ; silhouette longue noire observée dans la référence130.",
+    "Candidat guidé par références, sans validation humaine1:1."
+  ],
+  "generatedSourceBasename": "exec-9ef9b0a5-dd12-4bca-9af0-6ac6ee2ac6f0.png",
+  "output": {
+    "path": "/workspace/scratch/c4a5c7de4410/film-completion/generated-fauna-enemies/guerrilla-straw-hat.png",
+    "fileName": "guerrilla-straw-hat.png",
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "sha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+    "sizeBytes": 1736580,
+    "alphaMin": 0,
+    "alphaMax": 254,
+    "transparentPixels": 1039462,
+    "alphaBBox": [
+      0,
+      9,
+      1011,
+      1514
+    ]
+  },
+  "unchangedNativePng": true,
+  "id": "guerrilla-straw-hat",
+  "file": "assets/guerrilla-straw-hat.png",
+  "sha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+  "canonical1to1Validated": false,
+  "label": "guerrilla straw hat",
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

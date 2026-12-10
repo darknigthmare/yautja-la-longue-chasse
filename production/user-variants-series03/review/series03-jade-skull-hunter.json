@@ -1,0 +1,45 @@
+{
+  "id": "series03-jade-skull-hunter",
+  "number": 17,
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "admittedToCompiled": true,
+  "cataloguesModifiedByThisAgent": false,
+  "runtimeGameplayTested": false,
+  "sourceReference": "034b7ecf40924cd68601b3d5174095cb.webp",
+  "sourceReferenceSha256": "9a57aaf2da54e2295dc31d1c2c490027e5540d987586db02ecfde5c6ab63646f",
+  "sourceKitSha256": "37d0fc3cd24be7b088e9b1d111a8c5fe3b6aa2958c52d4d9a3140713215270fc",
+  "sourceKitSize": [
+    1774,
+    887
+  ],
+  "sourceAlphaRange": [
+    0,
+    255
+  ],
+  "sourceTransparentPixels": 910482,
+  "exportAlphaCutoff": 16,
+  "bodySegments": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "bodyAnatomyTop": 0,
+  "equipmentCount": 15,
+  "weaponCount": 1,
+  "maxEquipmentRelativeAspectError": 1.8226972930968088e-07,
+  "prompts": [
+    {
+      "path": "production/user-variants-series03/prompts/series03-jade-skull-hunter.txt",
+      "sha256": "576bf0b9a0005841a2024a94ac33daa66a04b5bba204eab4c32e1fc18f1f8b41"
+    }
+  ],
+  "limitations": [
+    "Modèle jade adapté à la palette, masque bronze, épaulettes olive et armure argent de l'illustration. Base en sous-tenue opaque verte à motifs d'écailles et short opaque permanent, sans dreads ni masque.",
+    "La grande plaque de cuisse droite proposée par le kit n'est pas montée: la référence laisse cette cuisse surtout libre avec une sangle. Le crâne sec est une pièce de main indépendante utilisant le slot glove-front pour suivre la main.",
+    "Pieds et côté droit inférieur partiellement cachés, dos et visage sous le casque reconstruits. La posture neutre remplace l'appui sur le socle de crânes; le socle n'est pas un équipement.",
+    "Fidélité 1:1 non certifiée. Proportions, matériel de poitrine et motifs de la sous-tenue nécessitent validation artistique; ratios des équipements conservés."
+  ],
+  "visualReviewStatus": "assembled-contact-inspected-candidate",
+  "visualReviewDate": "2026-12-07",
+  "userArtValidation": false,
+  "layoutSha256": "edc81a2b20e60ce45937eebf1b9be1ea5ecf4d303ff776f008bf78326d1f4a92",
+  "compiledSha256": "3f8867433cd71dbefc5e10de3b5301b506a5638099a3b75aaea008d3e1394257"
+}

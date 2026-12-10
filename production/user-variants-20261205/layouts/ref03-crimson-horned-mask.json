@@ -1,0 +1,238 @@
+{
+  "id": "ref03-crimson-horned-mask",
+  "full": [
+    39,
+    9,
+    427,
+    843
+  ],
+  "body": [
+    526,
+    34,
+    420,
+    816
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask à pointes ardoise et rouge",
+      "crop": [
+        982,
+        9,
+        151,
+        201
+      ],
+      "target": [
+        0.33,
+        -0.02,
+        0.34,
+        0.215
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues dorées",
+      "crop": [
+        1167,
+        14,
+        182,
+        205
+      ],
+      "target": [
+        0.26,
+        0.005,
+        0.48,
+        0.27
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière claire gauche image",
+      "crop": [
+        1001,
+        231,
+        118,
+        106
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais rouge et résille",
+      "crop": [
+        1153,
+        219,
+        163,
+        203
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière ardoise droite image",
+      "crop": [
+        1341,
+        225,
+        150,
+        128
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet rouge gauche image",
+      "crop": [
+        1015,
+        361,
+        89,
+        141
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet rouge droite image",
+      "crop": [
+        1361,
+        365,
+        90,
+        138
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture et pagne clair",
+      "crop": [
+        1139,
+        420,
+        206,
+        259
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard rouge gauche image",
+      "crop": [
+        1053,
+        493,
+        65,
+        148
+      ],
+      "target": [
+        0.2,
+        0.48,
+        0.21,
+        0.245
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard rouge droite image",
+      "crop": [
+        1349,
+        493,
+        65,
+        148
+      ],
+      "target": [
+        0.59,
+        0.48,
+        0.21,
+        0.245
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève ardoise gauche image",
+      "crop": [
+        1099,
+        616,
+        81,
+        151
+      ],
+      "target": [
+        0.18,
+        0.71,
+        0.24,
+        0.23
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève ardoise droite image",
+      "crop": [
+        1283,
+        616,
+        81,
+        152
+      ],
+      "target": [
+        0.58,
+        0.71,
+        0.24,
+        0.23
+      ]
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Pied équipé gauche image",
+      "crop": [
+        1062,
+        758,
+        108,
+        93
+      ]
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Pied équipé droite image",
+      "crop": [
+        1296,
+        758,
+        111,
+        92
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Lames doubles de poignet rouges",
+      "type": "wristblades",
+      "crop": [
+        258,
+        874,
+        441,
+        134
+      ],
+      "pivot": [
+        0.85,
+        0.51
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 125
+    },
+    {
+      "name": "Canon d’épaule rouge",
+      "type": "plasma-caster",
+      "crop": [
+        945,
+        878,
+        224,
+        133
+      ],
+      "pivot": [
+        0.7,
+        0.85
+      ],
+      "rotationDegrees": 0,
+      "longSideRigPx": 86,
+      "muzzle": [
+        0.02,
+        0.25
+      ],
+      "flipX": true
+    }
+  ],
+  "notes": [
+    "La résille du plastron conserve un remplissage couleur peau.",
+    "Les modules de pieds incluent des orteils ; pas de coques vides certifiées.",
+    "Une seconde vue du canon en haut de planche est conservée dans la source mais non doublonnée dans l’arsenal.",
+    "QA assemblage : masque et cheveux resserrés ; cuissards et grèves recalés pour mieux couvrir les genoux."
+  ]
+}

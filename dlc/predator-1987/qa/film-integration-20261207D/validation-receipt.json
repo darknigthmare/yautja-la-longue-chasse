@@ -1,0 +1,483 @@
+{
+  "schema": "yautja-historical-validation-receipt/1",
+  "review": "predator-1987-film-integration-20261207D",
+  "version": "0.4.0-candidate.10",
+  "receiptAssembledAt": "2026-12-07T11:34:40.367550+00:00",
+  "receiptAssemblyScope": "Restore missing delivery documents from unchanged historical reports; verify checksums and links. No browser, gameplay or test rerun in this document assembly.",
+  "historicalEvidence": true,
+  "claimsApplyOnlyToRecordedSourceHashes": true,
+  "baseCommit": "d9fb475eb9c7692170e0b2576cdb1cabb45a1491",
+  "htmlSha256": "4eacbee749fa75d7c456d0b871e2c0d5ceae77415c55bdbe76e68d89c6b504cc",
+  "htmlBytes": 359605,
+  "sourceHashes": {
+    "JOUER_PREDATOR_1987.html": "4eacbee749fa75d7c456d0b871e2c0d5ceae77415c55bdbe76e68d89c6b504cc",
+    "ASSET_BUILD.json": "36c7b02c716d2b28e0bd013ae57a62d0cb0c5ccb99c5f0f0683e1099d29039b1",
+    "src/art-manifest.json": "2ee10b1fcf2a67642cb8495eaa8e25b85fa6a012e27842d23d6484b31da8f191",
+    "src/art-runtime.mjs": "d3944b6ea554f078bfa3c7e1b94f22ecdc425956ba3a713f55c1dd41e82d62f6",
+    "src/film-completion.mjs": "13df550a0f9bc32f7188198e6ae4029cce8b5d23989861f755a06b0920f2456c",
+    "src/art-sequences.json": "a6c4bbf350d06586446c7eadfec89201c94674540f6539139a29fa5a62f2bda3",
+    "src/browser-engine.js": "819a8868b2ec85086696c62984def4fb5817b71eab51d411fd7945e48df7d616",
+    "src/game-data.json": "20c6c4694f32fe372daaedf2a93ab95ebccf051a4043f143fdcfa227675f26aa",
+    "src/progress.mjs": "715e7c751fe6550d5d5e69cbedd0456d8981d93a430843b45b955d33063e5e24",
+    "src/styles.css": "4382f13d0bd557d7cafb5b3309110201430d80c702f331f98fd0b29645b16b99",
+    "src/template.html": "13f6ce824ce429744a66405bd162a3102b4987c24601c6a77f29a13e40b6c383",
+    "scripts/build.mjs": "f72d863b39a53f2d62f7e55ead7e8d2fc66a29f4f5c92873e53928ed8ead1408"
+  },
+  "historicalSourceHashesVerifiedDuringAssembly": true,
+  "sourceVerificationScope": "Original unchanged candidate.10 working tree and preserved reports; later changes to the resumed working tree require independent evidence.",
+  "catalogueSha256": "a072e1ef35c440ca5822b4ec3bc34ba4d270b3a65de15837344c9aead7969df2",
+  "inventory": {
+    "totalPngs": 192,
+    "normalScenePngs": 184,
+    "fallbackOnlyActivePngs": 5,
+    "disabledStudies": 3,
+    "runtimeWebps": 192,
+    "runtimeAssetBytes": 176303606,
+    "previousPngsPreserved": 186,
+    "newPngs": 6,
+    "articulatedSequences": 4,
+    "articulatedFrames": 20
+  },
+  "tests": {
+    "report": "tests-candidate10.tap",
+    "tests": 150,
+    "pass": 150,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "rerunDuringReceiptAssembly": false
+  },
+  "browserRuns": [
+    {
+      "report": "browser-final/film-integration-report.json",
+      "generatedAt": "2026-12-07T11:10:15.689Z",
+      "checks": 13,
+      "captures": 20,
+      "browserVersion": "158.0.8127.0",
+      "passed": true,
+      "sourceStable": true,
+      "bundleMatchesSources": {
+        "src/browser-engine.js": true,
+        "src/art-runtime.mjs": true,
+        "src/film-completion.mjs": true,
+        "src/progress.mjs": true,
+        "src/styles.css": true,
+        "src/game-data.json": true,
+        "src/art-manifest.json": true
+      },
+      "errors": [],
+      "httpFailures": [],
+      "rerunDuringReceiptAssembly": false
+    },
+    {
+      "report": "existing-sprites-final/existing-sprites-report.json",
+      "generatedAt": "2026-12-07T11:10:28.966Z",
+      "checks": 12,
+      "captures": 16,
+      "browserVersion": "158.0.8127.0",
+      "passed": true,
+      "sourceStable": true,
+      "errors": [],
+      "httpFailures": [],
+      "rerunDuringReceiptAssembly": false
+    }
+  ],
+  "sourceAudit": {
+    "report": "source/current-source-audit.json",
+    "summary": {
+      "baseCommit": "d9fb475eb9c7692170e0b2576cdb1cabb45a1491",
+      "snapshotKind": "working-tree-pinned",
+      "snapshotSha256": "b0969fd7f527949ffa2b6cb511441f92b20a7f235980b35ff230c9403f28c332",
+      "version": "0.4.0-candidate.10",
+      "manifestCount": 192,
+      "activeCount": 189,
+      "sourceSampleCount": 296,
+      "normalSourceSampleCount": 254,
+      "normalSelectedActiveCount": 184,
+      "activeWithoutNormalRoute": [
+        "briefing-interior-background",
+        "command-desk",
+        "dutch-river",
+        "guerrilla-pickup",
+        "medical-kit-open"
+      ],
+      "activeDetailOnly": [
+        "camp-wood-crate",
+        "dog-tags-hopper",
+        "dutch-binoculars",
+        "green-blood-leaf",
+        "hunter-wristbomb-open-r2",
+        "mac-razor",
+        "scorpion-yellow"
+      ],
+      "reviewOnlyActive": [],
+      "fallbackOnlyActive": [
+        "briefing-interior-background",
+        "command-desk",
+        "dutch-river",
+        "guerrilla-pickup",
+        "medical-kit-open"
+      ],
+      "hashMismatchIds": [],
+      "identicalNativeHashGroups": [],
+      "sequenceEvidence": [
+        {
+          "id": "dutch-river-swim",
+          "asset": "dutch-river-swim-sheet",
+          "declaredFrames": 4,
+          "renderedFrameIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "allFramesSourceExecuted": true
+        },
+        {
+          "id": "dutch-combat-walk",
+          "asset": "dutch-combat-walk-sheet",
+          "declaredFrames": 8,
+          "renderedFrameIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "allFramesSourceExecuted": true
+        },
+        {
+          "id": "dutch-duel-punch",
+          "asset": "dutch-duel-strike-sheet",
+          "declaredFrames": 4,
+          "renderedFrameIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "allFramesSourceExecuted": true
+        },
+        {
+          "id": "jungle-hunter-duel-punch",
+          "asset": "jungle-hunter-duel-strike-sheet",
+          "declaredFrames": 4,
+          "renderedFrameIndices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "allFramesSourceExecuted": true
+        }
+      ],
+      "proceduralIds": [
+        "mac-three-dot-sight",
+        "self-destruct-flash"
+      ],
+      "errors": [],
+      "method": "Pinned production engine executed in a VM with a non-pixel Canvas adapter and ready asset metadata. Actual sprite selection, bounds, attachment and viewport culling are executed. This is source execution, not browser pixel validation, and sampled states are not a full playthrough."
+    },
+    "pixelRasterisation": false,
+    "rerunDuringReceiptAssembly": false
+  },
+  "installedRuntime": {
+    "report": "installed-runtime-verification.json",
+    "files": 200,
+    "allFilesMatchBrowserTestedInstalledPackage": true,
+    "reinstalledDuringReceiptAssembly": false
+  },
+  "nativeCopies": {
+    "report": "references/NATIVE_REVIEW_20261207D.json",
+    "verified": 6,
+    "previousAssetsReport": "native-preservation.json",
+    "previousPngsPreserved": 186
+  },
+  "evidenceFiles": [
+    {
+      "path": "tests-candidate10.tap",
+      "bytes": 36885,
+      "sha256": "57b2a6810aa67b7317e2a71e9c677c7ba1164a9e8b7180f7895f3bb59b8cccfa"
+    },
+    {
+      "path": "browser-final/film-integration-report.json",
+      "bytes": 1443759,
+      "sha256": "c1fcc195b21206fcd5b59e8f9ee26f935fa3764135ce0bfdb52be2f7a016b9f2"
+    },
+    {
+      "path": "browser-final/asset-build.source.json",
+      "bytes": 116256,
+      "sha256": "36c7b02c716d2b28e0bd013ae57a62d0cb0c5ccb99c5f0f0683e1099d29039b1"
+    },
+    {
+      "path": "browser-final/verification-script.source.txt",
+      "bytes": 27638,
+      "sha256": "0dc626f383003224fe7d930c8ec5ccc2ebccaceb11e814bede17e762177bdb38"
+    },
+    {
+      "path": "existing-sprites-final/existing-sprites-report.json",
+      "bytes": 1110732,
+      "sha256": "480b5b26a2794aa45f3ad163a5b05d2110a37ff075b9a9dc0354c75f71a85513"
+    },
+    {
+      "path": "source/current-source-audit.json",
+      "bytes": 4507150,
+      "sha256": "76df932fd2b1d285786fe546454ce0b8bf7928596dc012dd38d45ba9609323e8"
+    },
+    {
+      "path": "source/source-snapshot.json",
+      "bytes": 3191,
+      "sha256": "964bf9bdf14399ec363a21daad12d6d216d57fb9fd6b7998a2aafccd435f4db8"
+    },
+    {
+      "path": "native-preservation.json",
+      "bytes": 59289,
+      "sha256": "f8eff797e6bb7587f5ed7158bbcc810fab809635fc440bd01a2a81ae48c79c23"
+    },
+    {
+      "path": "installed-runtime-verification.json",
+      "bytes": 35165,
+      "sha256": "1d25876adc1bf69d222687f1f1f58dafc54e3ccd03a5a7075026021783eb64ac"
+    },
+    {
+      "path": "CONTACTS_VISUAL_QA.json",
+      "bytes": 1483,
+      "sha256": "03e73cd8f40ea70ed0552bf9444588955a2ea9a44a2ea0d34df4246e89b4477f"
+    },
+    {
+      "path": "CONTACTS_VISUAL_QA.png",
+      "bytes": 137974,
+      "sha256": "3e57b06e4cf6335195c7ffad805269bb37825ca643f3ff3f2827fe0e566dc545"
+    },
+    {
+      "path": "BROWSER_REVIEW.md",
+      "bytes": 10164,
+      "sha256": "e3c15eac10da3a7f8b80e53b8dcc0086d2ba6d5a7db2c6694f70a465944c1668"
+    },
+    {
+      "path": "references/PORTABLE_REPORTS_MANIFEST.json",
+      "bytes": 1208,
+      "sha256": "8ecae74db609428fdc6c228c8cb11d7f02bd367f3a0b771cc9f11f115c914ec9"
+    },
+    {
+      "path": "references/RESEARCH_D_20261207.md",
+      "bytes": 29305,
+      "sha256": "a90cffd636e4485e65e5eaefdc4027aac742289a7c6b398acf7dfc3186d51dd3"
+    },
+    {
+      "path": "references/RESEARCH_D_20261207.json",
+      "bytes": 33875,
+      "sha256": "aad9c0424c81f0294f0e6564e908155567e079b5e3a61e1b0bf2e63e471451d8"
+    },
+    {
+      "path": "references/NATIVE_REVIEW_20261207D.md",
+      "bytes": 7067,
+      "sha256": "21c1597273bcb895656aaf5ee0b6e22d40f1d636205906e066294de04de19acd"
+    },
+    {
+      "path": "references/NATIVE_REVIEW_20261207D.json",
+      "bytes": 30022,
+      "sha256": "59b5c43660b1d7e2478f032e0fb67da6c0d7e735c0608de6f5a273198dee5fc8"
+    },
+    {
+      "path": "references/six-native-assets-contact-sheet.jpg",
+      "bytes": 381050,
+      "sha256": "0af26c80014e65d266ab86f855424f4057d1829121f4dd872e35109715b6f628"
+    }
+  ],
+  "captures": [
+    {
+      "path": "browser-final/01-briefing-native-table-and-ceiling.png",
+      "bytes": 1059054,
+      "sha256": "e981fe1e877e940009e23a01280910aa7df996fc6d68ff93675a1842d87f8bb2"
+    },
+    {
+      "path": "browser-final/02-hopper-perched-vultures.png",
+      "bytes": 1546523,
+      "sha256": "8b7506f1a8529802041ae6c1fbec3673e27865e9eba64cebf7d04dafd708077e"
+    },
+    {
+      "path": "browser-final/03-vulture-flight-paused.png",
+      "bytes": 1547393,
+      "sha256": "e8ff47ca75f0498692630ae4175ee1acfe3ddcf4316559e07ad23e4f9035607a"
+    },
+    {
+      "path": "browser-final/04-hopper-canopy-support-and-shadows.png",
+      "bytes": 1524418,
+      "sha256": "6000b5a4bd0a8a9afe706c02bf543d5a03bdff4b0d3c3a9e4e2640893142b65e"
+    },
+    {
+      "path": "browser-final/04b-camp-reconnaissance-distant-figures.png",
+      "bytes": 1522983,
+      "sha256": "2274dc2c2851629ba3dc75905de3c2f093fd1eb4ff5dda08a42e2b5d3d34c859"
+    },
+    {
+      "path": "browser-final/05-camp-variants-pickup-pump.png",
+      "bytes": 1553941,
+      "sha256": "d73d8a19be351b91ab937da831855169b691af04b5bf16f29f32a77f6d3a61c9"
+    },
+    {
+      "path": "browser-final/06-camp-native-effects-and-airborne.png",
+      "bytes": 1551231,
+      "sha256": "0b4d57e8621a0fef83f3d4a67d029d88c93493814aa43b58c3696199ca7a8f77"
+    },
+    {
+      "path": "browser-final/06b-camp-aftermath-supported-straw-hat.png",
+      "bytes": 1523321,
+      "sha256": "f13e248e0920ce0b8f59074a54718ac7f5f510af4f5020ede8926d634de24584"
+    },
+    {
+      "path": "browser-final/07-distant-wreck-behind-burned-hut.png",
+      "bytes": 1537726,
+      "sha256": "e39bb31dda11cd7a494704912d30227575b6a687ef765db02163d882c92fee3f"
+    },
+    {
+      "path": "browser-final/08-scorpion-departure.png",
+      "bytes": 1518400,
+      "sha256": "d5a0be993984a56c8a59cdae1b0b5bdeb023f587f35fc882352ffdc4b9ffede6"
+    },
+    {
+      "path": "browser-final/09-existing-boar-night.png",
+      "bytes": 1281927,
+      "sha256": "b367ddb3d01e1c5b47d062483c44008bdc88105d78a104054941c39a0fed7147"
+    },
+    {
+      "path": "browser-final/10-day-trap-leaf-cover.png",
+      "bytes": 1486666,
+      "sha256": "9f80eb1df5103be7708e99e10a25a9b8ef5ee5a2585b9d800e3b1da3d0855cf5"
+    },
+    {
+      "path": "browser-final/11-heart-leaf-jungle-layer.png",
+      "bytes": 1483977,
+      "sha256": "51680bf1631b6748c8d40080354b4d8a40345c6a3445769ee621f22ba000fe6f"
+    },
+    {
+      "path": "browser-final/12-medical-kit-closed-panel-before-treatment.png",
+      "bytes": 1504796,
+      "sha256": "11e59cb0b995d57b0f6184b6ed0153490f6fd42b214c36f9b607a69708de488d"
+    },
+    {
+      "path": "browser-final/13-medical-treatment-case-closeup.png",
+      "bytes": 1495904,
+      "sha256": "74b63a22ca0b73a90f3235a3f88354400e59ef90d4cc3074987b53942e1589f7"
+    },
+    {
+      "path": "browser-final/14-medical-treatment-preparation.png",
+      "bytes": 1432016,
+      "sha256": "e6c06c08bdd4ddf8af131880fe244df0bbf582c271cd1343ba5c464f39b9d03b"
+    },
+    {
+      "path": "browser-final/15-medical-treatment-application.png",
+      "bytes": 1420803,
+      "sha256": "5b62087802a36d4d5c4a4a8c78e81944782b8183b0cc70a48fcaf2c730098353"
+    },
+    {
+      "path": "browser-final/15b-medical-kit-open-world-after-treatment.png",
+      "bytes": 1510065,
+      "sha256": "31a758101fe7fc8cc635f05ca2a3bf623a5f937139a8e9509f7bd74c769f422d"
+    },
+    {
+      "path": "browser-final/16-final-hunt-wet-ground-web.png",
+      "bytes": 1370640,
+      "sha256": "e28f70ef59c6a297e186ca585e372ef9c603bff7b2d3541acb7a1b316b6f9b14"
+    },
+    {
+      "path": "browser-final/17-final-hunt-fallen-branches.png",
+      "bytes": 1357666,
+      "sha256": "6269eb9d7e857c0ee0b012030a3f57835b8e73c1be44f1a87218536662c07b40"
+    },
+    {
+      "path": "existing-sprites-final/01-coastal-jetranger-and-heliport.png",
+      "bytes": 1169636,
+      "sha256": "6454c693016f8c6df7138ca974b0a46c23c3edf9faba5804e79b99bed86e3665"
+    },
+    {
+      "path": "existing-sprites-final/02-billy-challenge-after-departure.png",
+      "bytes": 1508823,
+      "sha256": "44c9bb36de841e2372aac67549426724fea376e85fce34c6883f7207124eb7df"
+    },
+    {
+      "path": "existing-sprites-final/03-dillon-hunt-before-injury.png",
+      "bytes": 1509523,
+      "sha256": "e5757a25b0905e0e7c9a69f5d44a750e4fe4f5c2e19a8152a9beab37efe35ef4"
+    },
+    {
+      "path": "existing-sprites-final/03b-mac-three-dot-sight.png",
+      "bytes": 1508747,
+      "sha256": "1420377c67900e4b40c0f217b1ef8d83714b3c8bdb769407466ce4bd3c5e7169"
+    },
+    {
+      "path": "existing-sprites-final/04-dillon-wounded-after-plasma.png",
+      "bytes": 1500691,
+      "sha256": "cd63726d64e52e692ac8d83808b2b7098e46978a3fffe296bf8af471ad727497"
+    },
+    {
+      "path": "existing-sprites-final/05-net-occupied-before-escape.png",
+      "bytes": 1457397,
+      "sha256": "a35dcd264df80768ccd7cfd9d958b1b34abce2bb4067a2caa611a5674070d733"
+    },
+    {
+      "path": "existing-sprites-final/06-poncho-wounded-and-net-torn.png",
+      "bytes": 1475287,
+      "sha256": "a8c6aa04fc65fa6f60b65b9780e333fa993db5f7d90b6391e1ea0f9389e77a5f"
+    },
+    {
+      "path": "existing-sprites-final/07-poncho-wounded-with-player-on-upper-plane.png",
+      "bytes": 1471365,
+      "sha256": "f6f7c1591b6b7b97e353a45b2db91158535155354391c0405ea1bb90f0fa1411"
+    },
+    {
+      "path": "existing-sprites-final/08-trophy-skulls-before-retrieval.png",
+      "bytes": 1469794,
+      "sha256": "6e575aa227efead073d124d9ec36584d8b7a5b37f995d13e8d17e7d13b1a0585"
+    },
+    {
+      "path": "existing-sprites-final/09-arrow-impact-fire-and-sparks.png",
+      "bytes": 1369504,
+      "sha256": "6839a35f44e97a34934b0905ba2031b0935bfaa87626dfbd4ea345fbcfe01139"
+    },
+    {
+      "path": "existing-sprites-final/10-waterfall-contact-spray.png",
+      "bytes": 1322475,
+      "sha256": "2dfbe1060e011b9b7ac85524ac54b6d4bb595cb8ebd2e8da5aac1ece946832f2"
+    },
+    {
+      "path": "existing-sprites-final/10b-medical-kit-panel-before-treatment.png",
+      "bytes": 1505710,
+      "sha256": "abfa39c1519f304afca698f53961751f07039cee78893700a056eb8a379dda3e"
+    },
+    {
+      "path": "existing-sprites-final/11-medical-preparation-pose.png",
+      "bytes": 1432016,
+      "sha256": "e6c06c08bdd4ddf8af131880fe244df0bbf582c271cd1343ba5c464f39b9d03b"
+    },
+    {
+      "path": "existing-sprites-final/12-medical-application-pose.png",
+      "bytes": 1420803,
+      "sha256": "5b62087802a36d4d5c4a4a8c78e81944782b8183b0cc70a48fcaf2c730098353"
+    },
+    {
+      "path": "existing-sprites-final/13-final-self-destruct-flash.png",
+      "bytes": 249635,
+      "sha256": "4e6265795461d233792599230f424f219705993d35b83cd937d4394dbf7ce2cc"
+    },
+    {
+      "path": "existing-sprites-final/14-final-plume-after-flash.png",
+      "bytes": 772433,
+      "sha256": "6b737b5565ab5165ac9a36c70c93cdf52cb84c406e721d166f0191c9c539e61e"
+    }
+  ],
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "limitations": [
+    "Historical evidence is bound to the recorded candidate.10 source hashes, not to future revisions.",
+    "Targeted desktop browser checks do not constitute a complete playthrough or a physical mobile device test.",
+    "Source selection audit uses a non-pixel Canvas adapter; browser captures have separately documented scope.",
+    "Native preservation and lossless conversion establish byte and pixel integrity, not canonical artistic fidelity.",
+    "Five generation refusals, 21 unresolved historical concepts and the historical tripwire occurrence remain open in D."
+  ]
+}

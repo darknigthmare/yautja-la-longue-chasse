@@ -1,0 +1,57 @@
+{
+  "schema": "yautja.central-integration-patch.v1",
+  "baseCommit": "0a56eb56ed0a59a531c86ce228523ef9488e6b88",
+  "description": "Apply each unique literal replacement once. Central files intentionally excluded from detached agent tree.",
+  "patches": [
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "before": "import {warOuterRouteChoicesV142} from \"./clanWarOuterChoicesV142\";",
+      "after": "import {warOuterRouteChoicesV142} from \"./clanWarOuterChoicesV142\";\nimport {warOuterDispatchDurationV115,warOuterTimelineIsCoherentV115} from \"./clanWarOuterTimelineV115\";"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "before": "    const duration = Math.max(20000,30000 + choice.passageIds.length*10000 +\n      Math.max(0,choice.cost-primary.cost)*2000-\n      (state.escortedIds.includes(targetId)?10000:0)); // bounded source-weighted exercise estimate",
+      "after": "    const duration=warOuterDispatchDurationV115(choice.passageIds.length,\n      choice.cost,primary.cost,state.escortedIds.includes(targetId));\n    if(!Number.isSafeInteger(now+duration))\n      return reject(state,\"Horloge trop élevée pour conserver la date de retour.\");"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "before": "        order.routeDiversion.originalDueAt+5000>\n          (order.recall?.originalDueAt??order.dueAt)||\n",
+      "after": ""
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "before": "        order.routeIncident.originalDueAt+\n          (order.routeIncident.kind===\"detour\"?10000:0)!==\n          (order.recall?.originalDueAt??order.dueAt)||\n",
+      "after": ""
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "before": "        order.reconHalt.originalDueAt+order.reconHalt.extraMs!==\n          (order.routeIncident?.originalDueAt??order.recall?.originalDueAt??order.dueAt)||\n",
+      "after": ""
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "before": "      ![\"recon\",\"intercept\",\"escort\"].includes(order.focus))) return null;",
+      "after": "      ![\"recon\",\"intercept\",\"escort\"].includes(order.focus)||\n      !warOuterTimelineIsCoherentV115(order))) return null;"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "before": "import ClanWarFieldSprite from \"./ClanWarFieldSprite\";",
+      "after": "import ClanWarFieldSprite from \"./ClanWarFieldSprite\";\nimport ClanWarOuterBriefingV115 from \"./ClanWarOuterBriefingV115\";"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "before": "          now<order.dueAt&&(!order.forcedPace||transit.legProgress>=.5)&&<button type=\"button\" disabled={blocked}",
+      "after": "          now<order.dueAt&&transit.legProgress>=.5&&<button type=\"button\" disabled={blocked}"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "before": "        {!order.recall&&!order.forcedPace&&!order.reconHalt&&(order.focus===\"recon\"||order.focus===\"escort\")&&",
+      "after": "        {!order.recall&&!order.forcedPace&&!order.reconHalt&&travelLedger.workable&&(order.focus===\"recon\"||order.focus===\"escort\")&&"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "before": "    <div className={styles.launch} hidden={briefingStep!==\"teams\"}>",
+      "after": "    {mode===\"outer\"&&briefingStep===\"teams\"&&<ClanWarOuterBriefingV115\n      state={world} rules={rules} targetId={targetId} teamIds={selectedIds}\n      selectedPassageIds={selectedOuterRoute?.passageIds} focus={focus}\n      onFocusChange={setFocus} disabled={blocked}\n      issue={requestIssue??(world.outer.length>=3?\"Trois mandats sont déjà engagés. Attendez un retour avant ce départ.\":null)}/>}\n    <div className={styles.launch} hidden={briefingStep!==\"teams\"}>"
+    }
+  ]
+}

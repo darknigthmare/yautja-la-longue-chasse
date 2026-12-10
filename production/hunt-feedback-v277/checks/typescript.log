@@ -1,0 +1,25 @@
+Starting TypeScript worker remaining: 5 target(s), base 16c05dc941aa4b8bcd0e7367a39f794fac069699
+{"kind":"typescript-memory","worker":"remaining","stage":"beforeCreateProgram","seconds":0.469140631,"rss":105996288,"heapTotal":25460736,"heapUsed":15625296,"external":31553396,"arrayBuffers":9324687}
+{"kind":"typescript-memory","worker":"remaining","stage":"afterCreateProgram","seconds":6.006609122,"rss":777023488,"heapTotal":669900800,"heapUsed":554144688,"external":37228920,"arrayBuffers":2368455}
+Checked app/game/EarthCongoVoiceBank.tsx
+Checked app/game/HuntCanvas.tsx
+Checked app/game/systems/carcassTransportV277.ts
+Checked app/game/systems/huntBloodV270.ts
+Checked app/game/systems/huntRitualPresentationV270.ts
+{"kind":"typescript-memory","worker":"remaining","stage":"afterDiagnostics","seconds":16.452989938,"rss":1075683328,"heapTotal":957304832,"heapUsed":831222608,"external":37900150,"arrayBuffers":3039685}
+{
+  "status": "PASS",
+  "checkedFiles": 5,
+  "sourceFiles": 867,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "uncheckedTargets": [],
+  "workers": [
+    {
+      "id": "remaining",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

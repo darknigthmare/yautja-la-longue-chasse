@@ -1,0 +1,79 @@
+{
+  "id": "coastal-masonry-blocks",
+  "file": "assets/coastal-masonry-blocks.png",
+  "generatedSourceBasename": "exec-67444568-c6f6-4d75-94c8-4b29055477a6.png",
+  "sha256": "590cf67fa58b3c30f597c23894fff9bef141af9fd05e00a1ca4a9dafd14cb22f",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "alphaMeasurementThreshold": 16,
+  "bounds": {
+    "x": 283,
+    "y": 107,
+    "width": 956,
+    "height": 732
+  },
+  "alphaNonzeroBounds": {
+    "x": 25,
+    "y": 21,
+    "width": 1489,
+    "height": 1003
+  },
+  "transparentPixelRatio": 0.6821168263753256,
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "transparentRequested": true,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "byte-identical native image_gen PNG; no crop, rescale, recoloring or alpha repair",
+  "reviewStatus": "reference-guided-candidate",
+  "label": "Blocs maçonnés de la base côtière",
+  "prompt": "Use case: historical-scene\nAsset type: transparent environmental prop sprite for the coastal base arrival scene of a 2D Predator (1987) game.\nInput images: image 1 is the actual film screencap016. Use only the small irregular stack of pale rectangular masonry blocks behind the people on the right, not their clothing or the shelter. Image 2 is the game's beach-coast.png, for painted texture and subdued dusk palette.\nPrimary request: recreate a compact uneven stack of roughly ten pale gray-beige rough masonry blocks like the visible source stack. Rectangular hand-sized/portable construction blocks with flat rough faces, chipped corners and subtle dark joints, arranged asymmetrically in three or four low offset tiers. Keep the upper silhouette irregular. The reference does not establish large circular holes, so keep the main visible faces plain.\nComposition: entire stack visible as one isolated prop, three-quarter eye-level/low-angle view, more frontal face than top surface. Clear broad stable bottom contact line, generous transparent margins.\nStyle: detailed realistically painted 2D game sprite, muted gray stone, gentle cool twilight lighting, restrained highlights, compatible with the supplied existing beach art.\nConstraints: genuine transparent alpha background, blocks only. No person, no plants, no shelter, no floor slab or opaque shadow tile, no graffiti, no text or watermark. Keep it a small loose material stack rather than a wall or ruined building.",
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-016.jpg",
+      "sha256": "2ae230e1695a32addec02526cefeaab7a6a54c97a7fee312b93e66f0c83e32d7"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/beach-coast.png",
+      "sha256": "2c1632af65fd5debfb9a3472be5541fb2f8ccf3d92447c347108133b8dc88320"
+    }
+  ],
+  "limitations": [
+    "Le plan016 atteste un petit empilement de blocs clairs derrière les civils; nombre, joints exacts et faces cachées restent interprétés.",
+    "La texture et l’agencement ne constituent pas une copie certifiée pixel à pixel.",
+    "Alpha natif maximal254; les pixels RGB de halo extérieurs sont mesurés à alpha0, sans masque ni réparation appliquée."
+  ],
+  "visualReview": {
+    "pose": "irregular compact masonry stack",
+    "facing": "three-quarter frontal",
+    "notesFr": [
+      "Blocs pleins clairs, silhouette irrégulière sur plusieurs rangs.",
+      "Aucun mur, bâtiment ou inscription ajouté."
+    ]
+  },
+  "compositionAnchors": {
+    "groundContact": {
+      "x": 750,
+      "y": 835,
+      "boundsNormalizedX": 0.488494,
+      "boundsNormalizedY": 0.994536
+    }
+  },
+  "scenePlacement": {
+    "sceneId": "A02",
+    "group": "coastal-civilians-right",
+    "relation": "Behind the civilians on the right of the palapa, as in frame016."
+  },
+  "archivedAlternatives": [
+    "archived-studies/coastal-masonry-blocks-alpha-study-20261206B.json"
+  ]
+}

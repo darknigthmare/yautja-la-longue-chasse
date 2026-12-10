@@ -1,0 +1,56 @@
+{
+  "id": "series02-red-marked-blades",
+  "date": "2026-12-06",
+  "status": "exported-awaiting-root-catalogue-aggregation",
+  "generator": "built-in image_gen",
+  "nativeKit": "production/user-variants-series02/generated/series02-red-marked-blades-kit.png",
+  "nativeKitSha256": "57f9eec7e7bb31d4d652d7875127d067d7a08850e6491e004add47f3448464b2",
+  "prompt": "production/user-variants-series02/prompts/series02-red-marked-blades-continuation.json",
+  "layout": "production/user-variants-series02/layouts/series02-red-marked-blades.json",
+  "bodyParts": 15,
+  "equipmentParts": 11,
+  "independentWeapons": 2,
+  "exporterCommand": "python3 scripts/build-user-variants-series02.py --only series02-red-marked-blades --no-aggregate",
+  "checks": {
+    "nativeSourceBytesPreserved": true,
+    "userReferenceBytesPreserved": true,
+    "bodyReconstructionMaxRGBAError": 0,
+    "partSlotsUnique": true,
+    "allRegisteredAssetsVisibleAndTransparent": true,
+    "assetSha256MatchesCompiled": true,
+    "catalogueWrittenByThisExport": false
+  },
+  "visualReview": {
+    "completeAssemblyInspected": true,
+    "weaponSpritesInspected": 2,
+    "asymmetryPreserved": [
+      "shoulder-front",
+      "gauntlet-front",
+      "thigh-armor-front",
+      "knee-back",
+      "greave-back",
+      "foot-armor-back"
+    ],
+    "excludedGeneratedDuplicates": [
+      "opposite bronze gauntlet",
+      "opposite silver thigh plate",
+      "opposite ankle wrap"
+    ],
+    "technicalFitRefined": [
+      "shoulder moved inward and reduced",
+      "forearm guard reduced",
+      "thigh plate moved inward",
+      "red lower-leg guard reduced",
+      "ankle binding moved above toes"
+    ]
+  },
+  "limits": [
+    "The under-mask face, hidden skin and back are reconstructed; source does not establish them.",
+    "Skin mottling, crown spikes, pendants and small engraved details still require human artistic comparison.",
+    "The equipped source sheet itself contains extra mirrored equipment; the exported modular assembly excludes it.",
+    "No new hand-drawn locomotion or combat frames are supplied.",
+    "Weapons use working grip registration and existing gameplay families."
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1"
+}

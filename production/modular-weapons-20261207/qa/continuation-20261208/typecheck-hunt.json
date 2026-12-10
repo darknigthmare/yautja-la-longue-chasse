@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "typescript": "5.9.3",
+  "roots": [
+    "node_modules/next/types/global.d.ts",
+    "app/game/HuntCanvas.tsx"
+  ],
+  "sourceFiles": 1266,
+  "diagnostics": 0,
+  "durationMs": 53685
+}

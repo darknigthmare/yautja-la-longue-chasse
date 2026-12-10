@@ -1,0 +1,64 @@
+{
+  "status": "VISUALLY_REVIEWED_WORKING_PLACEMENT",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "bodyVariantId": "ref09-black-harness-hunter",
+  "equipmentCollectionId": "series02-radiant-equipment",
+  "anatomicalParts": 15,
+  "equipmentParts": 13,
+  "reviewedPoses": [
+    "idle",
+    "run",
+    "jump",
+    "fall",
+    "climb",
+    "extract"
+  ],
+  "reviewedFacings": [
+    1,
+    -1
+  ],
+  "finalDecision": {
+    "dreadsTargetPivot": [
+      133,
+      0
+    ],
+    "originalPlacementPreserved": true,
+    "nativePixelsChanged": false,
+    "otherEquipmentPlacementsChanged": false,
+    "rejectedTrials": [
+      8,
+      12
+    ],
+    "reason": "The raw review window clipped the original fan and animated limbs. Preserve the artistic head attachment and use containHunterPreview to show the full native extent."
+  },
+  "visualFindings": [
+    "Dreadlock roots remain behind the skull; their original radiating extent above it is preserved.",
+    "The head mask and dreads use the same measured production matrix in every reviewed pose and orientation.",
+    "The hollow chest harness remains transparent over the existing torso; no orange skin or net is added.",
+    "Shoulders, gauntlets, knees and greaves remain attached through the reviewed poses and mirror with the body.",
+    "All twenty-eight source parts render in DOM and Canvas; the presentation camera preserves the complete moving silhouette."
+  ],
+  "canvasFraming": "containHunterPreview, same camera as the production DOM preview",
+  "rawCanvasLimitation": "Animated limbs can leave the local 256 × 384 bind rectangle. Production HuntCanvas draws these layers into its scene without applying this local clip; the review uses a presentation camera instead of moving their attachment points.",
+  "sourceAnatomyCreated": false,
+  "nativeBodyMorphAccessoryFlowAdded": false,
+  "fixedStudy": {
+    "src": "/assets/user-variants/series02-radiant-equipment/equipped-study.png",
+    "width": 552,
+    "height": 989
+  },
+  "sourceHashes": {
+    "production/user-variants-series02/layouts/series02-radiant-equipment.json": "697c11a47d5335b05e80ed310c01b35dee328e227dec190d569796ccec0a6d36",
+    "production/user-variants-series02/accessory-compiled/series02-radiant-equipment.json": "90513800a812b17a5b06fcc414939dcd8a1190316c475d9f16657189dfd52c57",
+    "app/game/data/userHunterVariants.json": "27777e33eef43199a6f3a7789a8d19fae7d0afb36a15fbb19a1622aff4e82d0d",
+    "scripts/qa-user-hunter-variants.mjs": "7773c7e198d9a055fe61e3e457b2655c1456d4954de06e1aadcaef3fb5dc9c25",
+    "tests/browser/user-hunter-variants.fixture.tsx": "356cd5375c48e086158f36cdcff61f5bbe2e468798199f3090ae6c10d2df8bc1"
+  },
+  "evidence": [
+    "verification.json",
+    "six-poses-two-directions.png",
+    "y0-raw-versus-contained.png",
+    "rejected-placement-trials.json"
+  ]
+}

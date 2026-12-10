@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "theta-challenge-1",
+      "title": "Retour de chasse",
+      "objective": "Remporter un match complet avec Theta.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "theta-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "rampe",
+        "soute"
+      ],
+      "playerFighterId": "theta",
+      "role": "play-fighter"
+    },
+    {
+      "id": "theta-challenge-2",
+      "title": "Retourner la lame",
+      "objective": "Remporter le match complet après trois contres de technique confirmés.",
+      "kind": "parries",
+      "target": 3,
+      "cosmeticReward": "theta-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "rampe",
+        "soute"
+      ],
+      "playerFighterId": "theta",
+      "role": "play-fighter"
+    },
+    {
+      "id": "theta-challenge-3",
+      "title": "Ne rien céder",
+      "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+      "kind": "perfect",
+      "target": 1,
+      "cosmeticReward": "theta-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "rampe",
+        "soute"
+      ],
+      "playerFighterId": "theta",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "theta-cosmetic-1",
+      "type": "title",
+      "label": "Chasse inversée",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "theta"
+    },
+    {
+      "id": "theta-cosmetic-2",
+      "type": "banner",
+      "label": "Archives de la poursuite",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "theta"
+    },
+    {
+      "id": "theta-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Lame dorée",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "theta"
+    }
+  ]
+}

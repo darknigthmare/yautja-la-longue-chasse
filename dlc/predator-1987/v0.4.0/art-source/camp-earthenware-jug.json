@@ -1,0 +1,120 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "id": "camp-earthenware-jug",
+  "asset_id": "camp-earthenware-jug",
+  "created_on": "2026-12-06",
+  "createdAt": "2026-12-06",
+  "continuation": "20261206B",
+  "generator": "image_gen.imagegen",
+  "transparentRequested": true,
+  "transparent_background_requested": true,
+  "prompt": "Create ONE isolated earthenware vessel sprite for a realistic 2D side-scrolling jungle action game, on TRUE transparent alpha. Use the attached film frame 141 as the exact visible object reference: the large plain brown clay vessel sitting on the communal table in the right foreground, in front of the seated men. Match its broad rounded bulbous body, subtly uneven handmade shoulder, short narrower neck, open flared mouth and plain reddish-brown/ochre surface. The visible reference has no obvious handle: do not invent a handle, spout, stopper, painted design or decoration. Slight satin highlights on worn dark clay, restrained natural scuffs, no glossy ornamental glaze. Use the attached existing camp-office-background asset only for consistent realistic painterly rendering, shaded camp lighting and muted color palette. Show the complete upright vessel, front-facing with a tiny amount of top opening visible, vertical silhouette suitable to sit on a tabletop. Remove every person, hand, table, hat, foliage and background. No text, logo, weapon, injury, UI or frame. One complete native prop on transparent alpha, no ground or opaque drop shadow, generous transparent padding at least 10 percent on every side. A single portrait-shaped vessel, not a row, not a sheet, not a composition of multiple objects.",
+  "reference_images": [
+    "predator1-bluray-141.jpg",
+    "camp-office-background.png"
+  ],
+  "references": [
+    {
+      "file": "predator1-bluray-141.jpg",
+      "role": "film-frame-object-or-material-reference",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-141.jpg",
+      "sha256": "e8da06cd634337a1668af77c1ab1ade61369b111390536d91b2b6798165089c7"
+    },
+    {
+      "file": "camp-office-background.png",
+      "role": "existing-dlc-art-direction-reference",
+      "repositoryPath": "dlc/predator-1987/v0.4.0/assets/camp-office-background.png",
+      "sha256": "be631b1cafaa4a83b089a0887cb8cc977bb3ca34c2f2cc540a864813e627a843"
+    }
+  ],
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-141.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-141.jpg"
+  ],
+  "generatedSourceBasename": "exec-b2e091c7-9718-4b16-b9aa-f129f31d0cc6.png",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-b2e091c7-9718-4b16-b9aa-f129f31d0cc6.png",
+  "file": "assets/camp-earthenware-jug.png",
+  "output": "assets/camp-earthenware-jug.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "sha256": "4972120e76ee93f93183ce820b435dd5e07c5f078efd88d53683ebb5b92b4fca",
+  "width": 1199,
+  "height": 1312,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 179,
+    "y": 126,
+    "width": 833,
+    "height": 1082
+  },
+  "frames": 1,
+  "pixelEdits": [],
+  "humanValidated": false,
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "status": "generated-candidate",
+  "reviewStatus": "reference-guided-candidate",
+  "limitations": [
+    "Le plan 141 atteste un grand récipient de terre brune à panse ronde et col court, posé sur la table commune ; aucune anse évidente n'est visible.",
+    "Le bas partiellement masqué, l'arrière et la surface supérieure du bord sont reconstruits ; la largeur complète et les proportions ne sont pas certifiées 1:1.",
+    "La jarre est livrée sans table afin de pouvoir l'ancrer sur le fond camp-rest-hut-background.",
+    "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche."
+  ],
+  "inferences": [
+    "Le plan 141 atteste un grand récipient de terre brune à panse ronde et col court, posé sur la table commune ; aucune anse évidente n'est visible.",
+    "Le bas partiellement masqué, l'arrière et la surface supérieure du bord sont reconstruits ; la largeur complète et les proportions ne sont pas certifiées 1:1.",
+    "La jarre est livrée sans table afin de pouvoir l'ancrer sur le fond camp-rest-hut-background.",
+    "Les faibles valeurs alpha périphériques du fichier natif sont conservées sans retouche."
+  ],
+  "suggestedIntegration": {
+    "filmScenes": [
+      "p87_09_camp_assault"
+    ],
+    "type": "environment-prop",
+    "layer": "middle-ground",
+    "anchor": "bottom-center-visible-bounds",
+    "placement": "rest-hut table; base at background normalized point [0.73,0.526]",
+    "relationship": "specific plain brown earthenware vessel observed in frame 141; no visible handle",
+    "visibleBottomCenterPx": [
+      595.5,
+      1208
+    ]
+  },
+  "file_verification": {
+    "id": "camp-earthenware-jug",
+    "pixelSize": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      179,
+      126,
+      1012,
+      1208
+    ],
+    "rawAlphaBBox": [
+      0,
+      17,
+      1152,
+      1308
+    ],
+    "sha256": "4972120e76ee93f93183ce820b435dd5e07c5f078efd88d53683ebb5b92b4fca",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": false,
+    "visibleContentHasClearMarginAtAlphaGt16": true,
+    "transparentPixelCount": 913730,
+    "nearTransparentPixelCountAlpha1To16": 10080,
+    "semiTransparentPixelCountAlpha1To254": 658871,
+    "opaquePixelCountAlpha255": 487,
+    "canvasEdgeBehavior": "Weak native alpha fringes may reach the canvas edge; all content above alpha16 has a clear margin. No pixel cleanup."
+  }
+}

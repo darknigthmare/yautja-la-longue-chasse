@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-gotham-elder",
+  "arenaId": "arena-dlc-user-gotham-elder-duel",
+  "runtimeArenaId": "arena-139-batman-gotham-rooftops",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/af5eb4504e94809531fdca326c00dbe214423e447b2e9e14a381c2c552a97af7.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/af5eb4504e94809531fdca326c00dbe214423e447b2e9e14a381c2c552a97af7.png",
+    "stanceSha256": "af5eb4504e94809531fdca326c00dbe214423e447b2e9e14a381c2c552a97af7",
+    "defaultVariantId": "gotham-elder-avec-casque-af5eb4504e"
+  },
+  "variants": [
+    {
+      "id": "gotham-elder-avec-casque-af5eb4504e",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/af5eb4504e94809531fdca326c00dbe214423e447b2e9e14a381c2c552a97af7.png",
+      "sha256": "af5eb4504e94809531fdca326c00dbe214423e447b2e9e14a381c2c552a97af7"
+    },
+    {
+      "id": "gotham-elder-sans-casque-3708b390a3",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/3708b390a39695933107d191daf60c1823f379f9006ae1947c67d5bb54247e6e.png",
+      "sha256": "3708b390a39695933107d191daf60c1823f379f9006ae1947c67d5bb54247e6e"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.dc.com/graphic-novels/dc-comics/dark-horse-comics-batman-vs-predator",
+    "https://www.avpcentral.com/predator-clans"
+  ]
+}

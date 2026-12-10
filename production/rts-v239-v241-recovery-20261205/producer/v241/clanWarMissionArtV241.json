@@ -1,0 +1,75 @@
+{
+  "schema": "yautja.clan-war-mission-art.v241",
+  "sourceCommit": "41812772155fceaf19361b7bde4d9d44cf45b472",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "classification": "original-project-false-beacon-props",
+  "terrain": [
+    {
+      "id": "mission-beacon-tower-active",
+      "label": "Tour au faux signal actif",
+      "src": "/game/clan-war/v241/terrain/mission-beacon-tower-active.png",
+      "width": 684,
+      "height": 1172,
+      "pivot": [
+        362,
+        1163
+      ],
+      "referenceHeight": 1172,
+      "scaleFamily": "beacon-tower"
+    },
+    {
+      "id": "mission-beacon-tower-off",
+      "label": "Tour éteinte, optique intacte",
+      "src": "/game/clan-war/v241/terrain/mission-beacon-tower-off.png",
+      "width": 686,
+      "height": 1174,
+      "pivot": [
+        362,
+        1164
+      ],
+      "referenceHeight": 1172,
+      "scaleFamily": "beacon-tower"
+    },
+    {
+      "id": "mission-beacon-tower-damaged",
+      "label": "Tour à l’optique endommagée",
+      "src": "/game/clan-war/v241/terrain/mission-beacon-tower-damaged.png",
+      "width": 686,
+      "height": 1175,
+      "pivot": [
+        362,
+        1165
+      ],
+      "referenceHeight": 1172,
+      "scaleFamily": "beacon-tower"
+    },
+    {
+      "id": "mission-beacon-tower-empty",
+      "label": "Tour privée de son optique",
+      "src": "/game/clan-war/v241/terrain/mission-beacon-tower-empty.png",
+      "width": 686,
+      "height": 919,
+      "pivot": [
+        362,
+        909
+      ],
+      "referenceHeight": 1172,
+      "scaleFamily": "beacon-tower"
+    },
+    {
+      "id": "mission-beacon-lens",
+      "label": "Lentille amovible du faux phare",
+      "src": "/game/clan-war/v241/terrain/mission-beacon-lens.png",
+      "width": 897,
+      "height": 1065,
+      "pivot": [
+        449,
+        1055
+      ],
+      "referenceHeight": 1065,
+      "scaleFamily": "beacon-lens"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "subjectId": "series03-bronze-engraved",
+  "identity": "Exiled Predator",
+  "branch": "feat/user-variants-second-reprise-20261207",
+  "baseCommit": "4b14dcd0658d5edd87ebfdcc7c903cf4feeee7c9",
+  "sources": [
+    {
+      "role": "Original user reference: visible skin, build and Exiled identity",
+      "originalPath": "production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp",
+      "savedPath": "production/user-variants-series03/continuation-20261207b/exiled/sources/01-original-user-reference.webp",
+      "sha256": "d1cef11d910a6496910fb39646ce2cd80c6c522aef732f0fe3e0e5cf2c059cc2",
+      "bytes": 65250,
+      "dimensions": [
+        781,
+        1080
+      ],
+      "mode": "RGB"
+    },
+    {
+      "role": "Previously generated study: rendering finish and full silhouette; hidden anatomy is not attested",
+      "originalPath": "production/user-variants-series03/generated/series03-bronze-engraved-equipped-20261207.png",
+      "savedPath": "production/user-variants-series03/continuation-20261207b/exiled/sources/02-previous-equipped-study.png",
+      "sha256": "553b1a500e943aaef89408310d369242574696f7d8afd8219e28503d1cf49e32",
+      "bytes": 2368512,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "role": "Official IllFonic supporting reference: visible anatomy and character identity",
+      "originalPath": "production/user-variants-series03/continuation-20261207/references/exiled-illfonic-official.png",
+      "savedPath": "production/user-variants-series03/continuation-20261207b/exiled/sources/03-official-illfonic-reference.png",
+      "sha256": "ed265971f2bf2a2788ea1fbec3b24007e20263651b932e78a1987c92937008d8",
+      "bytes": 269382,
+      "dimensions": [
+        995,
+        1101
+      ],
+      "mode": "P"
+    }
+  ],
+  "historicalRefusal": {
+    "path": "production/user-variants-series03/review/series03-bronze-engraved.json",
+    "sha256": "29451330ffbd34c237db9a3618db589348704666e815b8a882ee6d740129dfdf",
+    "code": "moderation_blocked",
+    "stage": "output",
+    "categories": [
+      "other"
+    ],
+    "cause": "No more specific reason supplied; do not infer one."
+  },
+  "attemptPolicy": "One normal explicit builtin image_gen request after renewed user instruction; stop if refused; no alternate engine or obfuscation.",
+  "requestedOutput": "One adult Exiled modular body base, opaque shorts, no fixed equipment or dreadlocks, front A-pose, transparent PNG.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ref07-blue-dreads-polearm",
+    "sourceSha256": "3b879deee26d90755ec370cc9668b9c3caf8525a98cd715a9cfba032548e921e",
+    "maxRGBAError": 0,
+    "repeatedOpaqueSourcePixels": 42298,
+    "repeatedSemitransparentPixels": 0
+  },
+  {
+    "id": "ref19-clan-leader",
+    "sourceSha256": "dc2813989e14f1077c14b60d9438322b612c11217397e277636e068c19a8c347",
+    "maxRGBAError": 0,
+    "repeatedOpaqueSourcePixels": 33924,
+    "repeatedSemitransparentPixels": 0
+  }
+]

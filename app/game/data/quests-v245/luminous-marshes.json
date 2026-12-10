@@ -1,0 +1,3420 @@
+[
+  {
+    "id": "luminous-marshes-q01",
+    "regionId": "luminous-marshes",
+    "number": 1,
+    "title": "La rive qui te prend de flanc",
+    "tier": "surface",
+    "arc": {
+      "id": "luminous-marshes-arc-a",
+      "title": "La proie qui change de rive",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une traînée remonte derrière le poste quitté par Ish’vekhar."
+    },
+    "premise": "Ish’vekhar avait préparé sa chasse face au mauvais courant. Les carapaces ont gardé les passages qu’il croyait libres. Il te cède la reprise de cette approche et veut retrouver le repère abandonné dans son recul.",
+    "giver": {
+      "name": "Ish’vekhar",
+      "role": "Chasseur de retour",
+      "motive": "Reprendre une initiative perdue sans te faire effacer son mauvais départ.",
+      "limitedKnowledge": "Il a vu la première carapace de face ; les passages latéraux lui restaient cachés."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La traînée retournée",
+        "objective": "Examiner la trace derrière le poste.",
+        "revelation": "L’eau a déplacé les dépôts vers une approche latérale.",
+        "commentary": "Il faisait face à l’eau. Les corps venaient d’ailleurs.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier flanc",
+        "objective": "Affronter la Carapace des eaux sombres du passage latéral.",
+        "revelation": "L’adulte tenait le côté que le poste laissait ouvert.",
+        "commentary": "Sa carapace ne m’a laissé aucun angle par politesse.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le repère noyé",
+        "objective": "Récupérer le repère retenu sous la levée.",
+        "revelation": "Le repère a glissé vers le passage des deux eaux.",
+        "commentary": "Il l’a perdu en revenant, pas en avançant.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Choisir ton bord",
+        "objective": "Choisir la priorité de l’approche du fond.",
+        "revelation": "Les rides et les appuis montrent deux parts de la même route.",
+        "commentary": "Le courant n’est pas un guide qui me connaît.",
+        "choices": [
+          {
+            "label": "Lire les rides croisées",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les rides quittant les deux retraits.",
+            "consequence": "Tu privilégies les mouvements actuels autour des carapaces.",
+            "nextCommentary": "Deux rides quittent des places différentes.",
+            "id": "a",
+            "flag": "luminous-marshes-q01:a"
+          },
+          {
+            "label": "Lire les appuis secs",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis au-dessus de l’eau près des retraits.",
+            "consequence": "Tu gardes une lecture de ton retour.",
+            "nextCommentary": "Je veux savoir où mes pieds finiront après la première charge.",
+            "id": "b",
+            "flag": "luminous-marshes-q01:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le fond de la levée",
+        "objective": "Atteindre les deux retraits sous la levée.",
+        "revelation": "Deux adultes occupent des voies réunies dans le reflet du premier poste.",
+        "commentary": "Le reflet offrait un bord. Il m’en faut deux.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux sous la levée",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du fond.",
+        "revelation": "Trois prises donnent un corps aux passages de cette sortie.",
+        "commentary": "Je lui rends son repère avec trois rencontres distinctes.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre le mauvais départ",
+        "objective": "Rapporter le repère à Ish’vekhar.",
+        "revelation": "Il reconnaît tes prises et te renvoie vers Tho’shet pour la suite du passage.",
+        "commentary": "Il reprend le repère sans le replacer devant lui.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu l’as trouvé où je chassais ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Derrière toi. Le courant l’avait gardé avec ton recul."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tho’shet surveille ce passage plus bas."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je lui demanderai ce que ton poste ne voyait pas."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Ish’vekhar garde ton choix des rides ou des appuis lorsque Tho’shet reprend le passage des deux eaux.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 47,
+      "recognition": "Ish’vekhar reconnaît ton engagement dans « La rive qui te prend de flanc »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Ish’vekhar cède une reprise sans céder la responsabilité de son premier départ.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ish’vekhar tourne sa main puis l’arrête au bord du dépôt.",
+      "line": "Il faisait face à l’eau. Les corps venaient d’ailleurs.",
+      "environmentalCue": "Une traînée remonte derrière le poste quitté par Ish’vekhar."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ish’vekhar",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "luminous-marshes-q02",
+    "regionId": "luminous-marshes",
+    "number": 2,
+    "title": "Entre les deux eaux",
+    "tier": "surface",
+    "arc": {
+      "id": "luminous-marshes-arc-a",
+      "title": "La proie qui change de rive",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q01"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Tho’shet trace les deux bords visibles depuis son poste."
+    },
+    "premise": "Tho’shet croyait les carapaces enfermées dans la levée. Le repère retrouvé montre un passage de retour qu’elle ne pouvait voir. Elle te confie les deux territoires qui l’encadrent et attend que tu racontes leurs issues autant que tes quatre prises.",
+    "giver": {
+      "name": "Tho’shet",
+      "role": "Veilleuse",
+      "motive": "Retrouver une veille utile sur le passage qui lui échappait.",
+      "limitedKnowledge": "Elle voit l’eau de face, mais pas les retraits derrière la levée."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "La place qui manque",
+        "objective": "Écouter Tho’shet au hall.",
+        "revelation": "La levée laisse une issue derrière la fermeture apparente.",
+        "commentary": "Elle avait dessiné une cage là où restait un passage.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je les croyais prises entre les deux eaux."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Le repère d’Ish’vekhar y est revenu."
+          },
+          {
+            "speaker": "contact",
+            "text": "Quelque chose me manque derrière la levée."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je regarderai depuis leur côté."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le bord visible",
+        "objective": "Vaincre les deux Carapaces des eaux sombres de la première rive.",
+        "revelation": "Les adultes disposent d’une voie latérale.",
+        "commentary": "Elles n’attendaient pas que ma rive leur donne une sortie.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Derrière la fermeture",
+        "objective": "Observer le passage depuis le côté caché.",
+        "revelation": "Le niveau bas rejoint deux retraits invisibles du poste.",
+        "commentary": "Vu d’ici, son cul-de-sac a des jambes.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu donnes à la veille",
+        "objective": "Choisir la priorité de ta lecture.",
+        "revelation": "La sortie des carapaces et le retour du chasseur partagent la levée.",
+        "commentary": "La même issue ne signifie pas le même usage.",
+        "choices": [
+          {
+            "label": "Montrer leur sortie",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les voies vers l’eau basse.",
+            "consequence": "Tu privilégies les possibilités des adultes.",
+            "nextCommentary": "Elles peuvent quitter la place avant que le haut le voie.",
+            "id": "a",
+            "flag": "luminous-marshes-q02:a"
+          },
+          {
+            "label": "Montrer ton retour",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis qui permettent de quitter la levée.",
+            "consequence": "Tu privilégies ton retour après les coups.",
+            "nextCommentary": "Je ne veux pas finir pris dans ma propre description.",
+            "id": "b",
+            "flag": "luminous-marshes-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’autre rive",
+        "objective": "Atteindre le territoire derrière les retraits cachés.",
+        "revelation": "Deux autres adultes tiennent la partie que le poste ignorait.",
+        "commentary": "Sa rive n’avait jamais été toute la chasse.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le côté ignoré",
+        "objective": "Vaincre les deux Carapaces des eaux sombres de la rive cachée.",
+        "revelation": "Quatre prises terminent les deux territoires.",
+        "commentary": "Je peux compter les corps sans fermer leurs anciennes issues.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une veille à retourner",
+        "objective": "Rapporter les deux côtés du passage à Tho’shet.",
+        "revelation": "Elle confie à Nesh’ra la lecture de la dernière levée.",
+        "commentary": "Elle retourne son dessin avant de me regarder.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Étaient-elles enfermées ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elles avaient une sortie hors de ton regard."
+          },
+          {
+            "speaker": "contact",
+            "text": "La troisième levée change encore d’angle. Nesh’ra la connaît."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ta carte peut rester incomplète le temps d’une vraie chasse."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Nesh’ra reçoit ton choix de sortie ou de retour avant la chasse de la troisième rive.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 49,
+      "recognition": "Tho’shet reconnaît ton engagement dans « Entre les deux eaux »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Tho’shet corrige son poste sans enlever aux proies les possibilités qu’elle ne voyait pas.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tho’shet baisse la pointe de son arme vers l’eau invisible.",
+      "line": "Je les croyais prises entre les deux eaux.",
+      "environmentalCue": "Tho’shet trace les deux bords visibles depuis son poste."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Tho’shet",
+      "role": "Veilleuse",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "luminous-marshes-q03",
+    "regionId": "luminous-marshes",
+    "number": 3,
+    "title": "La troisième rive",
+    "tier": "surface",
+    "arc": {
+      "id": "luminous-marshes-arc-a",
+      "title": "La proie qui change de rive",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les deux repères de veille s’arrêtent avant une troisième bande de terre."
+    },
+    "premise": "Nesh’ra te propose de terminer la boucle des levées en trois engagements. Un premier adulte garde l’approche du bas, deux autres occupent le regard caché, et une dernière paire tient le retour. Tu décideras ce que ta méthode doit aux veilleurs précédents.",
+    "giver": {
+      "name": "Nesh’ra",
+      "role": "Pisteur du clan",
+      "motive": "Faire aboutir une chasse entière à partir de regards incomplets.",
+      "limitedKnowledge": "Elle connaît les trois levées, pas la réaction de chaque adulte."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "La bande laissée vide",
+        "objective": "Observer la troisième levée depuis les repères.",
+        "revelation": "La bande relie le bas des territoires à une autre voie de retour.",
+        "commentary": "Leur vide était encore une rive.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier de la boucle",
+        "objective": "Affronter la Carapace des eaux sombres de l’entrée de levée.",
+        "revelation": "Le premier adulte impose une rencontre avant le niveau inférieur.",
+        "commentary": "La rive me demande déjà de choisir mes pas.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le regard caché",
+        "objective": "Examiner les appuis sur la face basse de la levée.",
+        "revelation": "Deux retraits se distinguent depuis ce niveau.",
+        "commentary": "Il faut être descendu pour savoir ce que le haut perd.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux du regard bas",
+        "objective": "Vaincre les deux Carapaces des eaux sombres de la face cachée.",
+        "revelation": "Les rencontres du fond dépassent ce que les postes pouvaient raconter.",
+        "commentary": "Trois prises. Le retour reste à mener.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La part des autres regards",
+        "objective": "Choisir ce que tu reconnaîtras dans ta méthode.",
+        "revelation": "Les postes ont donné des points utiles sans conduire toute la sortie.",
+        "commentary": "Je peux leur rendre une part sans leur donner mes coups.",
+        "choices": [
+          {
+            "label": "Reconnaître leur préparation",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la jonction où les indications des postes deviennent utiles.",
+            "consequence": "Tu reconnais précisément la préparation des veilleurs.",
+            "nextCommentary": "Ils m’ont donné le début de ce choix.",
+            "id": "a",
+            "flag": "luminous-marshes-q03:a"
+          },
+          {
+            "label": "Nommer ton passage indépendant",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la dernière rive hors des deux champs de vue.",
+            "consequence": "Tu défends l’autonomie de la fin de ta chasse.",
+            "nextCommentary": "La fin de ma sortie ne tenait sur aucune de leurs places.",
+            "id": "b",
+            "flag": "luminous-marshes-q03:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La rive du retour",
+        "objective": "Atteindre les retraits de la sortie de boucle.",
+        "revelation": "Deux adultes occupent le retour supérieur.",
+        "commentary": "La dernière rive a deux réponses à me garder.",
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux du dernier bord",
+        "objective": "Vaincre les deux Carapaces des eaux sombres de la rive de retour.",
+        "revelation": "Cinq prises terminent les trois levées.",
+        "commentary": "Je peux enfin appeler cela une boucle parcourue.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rentrer avec toute la rive",
+        "objective": "Présenter la chasse à Nesh’ra.",
+        "revelation": "Elle reconnaît les cinq prises et la part choisie des deux veilles.",
+        "commentary": "Elle me laisse finir avant de toucher ses repères.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "À qui dois-tu ta dernière rive ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Aux premiers regards pour l’approche. À mes pas pour le reste."
+          },
+          {
+            "speaker": "contact",
+            "text": "Que dois-je leur dire ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "La part que j’ai choisie de reconnaître, avec sa limite."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Nesh’ra transmettra la part choisie des deux regards en gardant les cinq prises dans ton récit.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 51,
+      "recognition": "Nesh’ra reconnaît ton engagement dans « La troisième rive »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Nesh’ra distingue la préparation des veilleurs de l’engagement de celui qui termine la sortie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’ra trace trois directions sans les fermer en cercle.",
+      "line": "Leur vide était encore une rive.",
+      "environmentalCue": "Les deux repères de veille s’arrêtent avant une troisième bande de terre."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Nesh’ra",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "luminous-marshes-q04",
+    "regionId": "luminous-marshes",
+    "number": 4,
+    "title": "L’aiguillon qui sonnait trop tôt",
+    "tier": "surface",
+    "arc": {
+      "id": "luminous-marshes-arc-c",
+      "title": "L’aiguillon du veilleur",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le capteur frémit alors que la vasque visible semble vide."
+    },
+    "premise": "Vhe’kesh a laissé un capteur au bord d’une vasque qu’elle ne conseille plus aux chasseurs. Son alerte retentit avant que le corps arrive dans leur regard. Tu dois reprendre le capteur à travers deux territoires et choisir ce que tu lui rends de son usage.",
+    "giver": {
+      "name": "Vhe’kesh",
+      "role": "Artisane des balises",
+      "motive": "Reprendre son matériel sans cacher le décalage qu’il impose au chasseur.",
+      "limitedKnowledge": "Elle connaît le montage, pas chaque mouvement qu’il a reçu."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "L’alerte sans corps",
+        "objective": "Observer la vasque depuis le poste du capteur.",
+        "revelation": "Le mouvement peut venir sous la ligne visible.",
+        "commentary": "Le signal a commencé avant mon regard.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La présence basse",
+        "objective": "Affronter la Carapace des eaux sombres sous le poste.",
+        "revelation": "L’adulte utilisait un passage encore caché depuis le haut.",
+        "commentary": "L’alerte ne donnait pas la distance de ses plaques.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’aiguillon repris",
+        "objective": "Récupérer le capteur déposé à l’entrée du fond.",
+        "revelation": "La pièce reçoit aussi les mouvements de son support humide.",
+        "commentary": "Il sentait la place autant que le corps.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu demandes au capteur",
+        "objective": "Choisir la lecture à montrer à Vhe’kesh.",
+        "revelation": "Le signal annonce un mouvement sans décider seul de l’adversaire.",
+        "commentary": "Je peux lui garder une utilité sans lui donner mes décisions.",
+        "choices": [
+          {
+            "label": "Lire le support",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la racine qui transmet la vibration.",
+            "consequence": "Tu privilégies la portée du montage dans son terrain.",
+            "nextCommentary": "Le support lui prête des mouvements qu’il ne choisit pas.",
+            "id": "a",
+            "flag": "luminous-marshes-q04:a"
+          },
+          {
+            "label": "Lire l’approche visible",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les retraits depuis une place plus basse.",
+            "consequence": "Tu complètes l’alerte par une lecture des corps.",
+            "nextCommentary": "Je veux voir la place où le signal devient une carapace.",
+            "id": "b",
+            "flag": "luminous-marshes-q04:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Derrière le signal",
+        "objective": "Atteindre les retraits au-delà du support.",
+        "revelation": "Deux adultes occupent les passages reliés à la veille.",
+        "commentary": "Deux corps peuvent partager une seule alerte.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La réponse du fond",
+        "objective": "Vaincre les deux Carapaces des eaux sombres des retraits profonds.",
+        "revelation": "Les trois prises donnent une portée vécue au capteur.",
+        "commentary": "Je lui rends son aiguillon sans lui prêter ma chasse.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le signal garde sa place",
+        "objective": "Remettre le capteur à Vhe’kesh.",
+        "revelation": "Elle demande à Vhe’thar de lire le relais inférieur.",
+        "commentary": "Elle cesse de parler du capteur comme d’un œil.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il sonnait donc juste ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il annonçait du mouvement. Je devais encore voir ce que j’allais affronter."
+          },
+          {
+            "speaker": "contact",
+            "text": "Vhe’thar connaît le support plus bas."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’il commence par me montrer où le mouvement voyage."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Vhe’thar reprendra le support avec la limite de lecture que tu as choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 53,
+      "recognition": "Vhe’kesh reconnaît ton engagement dans « L’aiguillon qui sonnait trop tôt »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Vhe’kesh transmet une alerte située en laissant au chasseur sa décision d’engager.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhe’kesh touche le socle plutôt que la pointe sonore.",
+      "line": "Le signal a commencé avant mon regard.",
+      "environmentalCue": "Le capteur frémit alors que la vasque visible semble vide."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vhe’kesh",
+      "role": "Artisane des balises",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "luminous-marshes-q05",
+    "regionId": "luminous-marshes",
+    "number": 5,
+    "title": "Le pas sans éclaboussure",
+    "tier": "surface",
+    "arc": {
+      "id": "luminous-marshes-arc-d",
+      "title": "Le pas sans éclaboussure",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une courte empreinte sèche précède des rides sous la levée."
+    },
+    "premise": "Ysh’tesh a gagné une approche en faisant peu d’éclaboussures, puis perdu son retour quand l’eau a porté son mouvement ailleurs. Elle te confie trois adultes sur cette route et veut que tu décides ce qui mérite d’être gardé de son geste.",
+    "giver": {
+      "name": "Ysh’tesh",
+      "role": "Chasseuse",
+      "motive": "Défendre une technique personnelle sans effacer le prix de sa mauvaise lecture du retour.",
+      "limitedKnowledge": "Elle sait où son pas a réussi, pas quels contacts l’ont porté plus loin."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le pas presque sec",
+        "objective": "Examiner l’appui du départ de Ysh’tesh.",
+        "revelation": "Le pas réduit les éclaboussures mais déplace encore l’eau.",
+        "commentary": "Elle a caché un bruit sans retirer son poids.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La première approche",
+        "objective": "Affronter la Carapace des eaux sombres au-delà du pas discret.",
+        "revelation": "La rencontre éprouve le terrain où la technique avait servi.",
+        "commentary": "Le bon pas m’a amené jusqu’à elle. Il a fallu le reste de moi.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Garder le geste ou le reprendre",
+        "objective": "Choisir la préparation de la seconde rencontre.",
+        "revelation": "La route passe sur des supports cachés sous l’eau.",
+        "commentary": "Je peux garder son idée en changeant ce qu’elle touche.",
+        "choices": [
+          {
+            "label": "Lire les supports",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les bords qui révèlent les appuis immergés.",
+            "consequence": "Tu privilégies le contact de ton corps avec le fond.",
+            "nextCommentary": "Ce que je ne vois pas me porte quand même.",
+            "id": "a",
+            "flag": "luminous-marshes-q05:a"
+          },
+          {
+            "label": "Lire les rides lointaines",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les rides propagées depuis l’appui profond.",
+            "consequence": "Tu privilégies la portée du déplacement autour de toi.",
+            "nextCommentary": "L’eau parle plus loin que mes éclaboussures.",
+            "id": "b",
+            "flag": "luminous-marshes-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le retour qui répond",
+        "objective": "Atteindre les retraits reliés aux supports bas.",
+        "revelation": "Deux adultes tiennent la partie où Ysh’tesh avait perdu son avantage.",
+        "commentary": "Le retour demandait une autre méthode.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux du retour bas",
+        "objective": "Vaincre les deux Carapaces des eaux sombres des retraits immergés.",
+        "revelation": "Les prises éprouvent l’approche et le retour séparément.",
+        "commentary": "Son premier pas ne raconte pas toute ma sortie.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère de reprise",
+        "objective": "Reprendre le repère laissé au dernier appui.",
+        "revelation": "Il indique la voie vers des supports plus profonds.",
+        "commentary": "Elle avait déjà commencé à chercher autre chose.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La technique accepte une suite",
+        "objective": "Rapporter à Ysh’tesh les deux moments de chasse.",
+        "revelation": "Elle garde le geste utile et veut reprendre les supports du fond.",
+        "commentary": "Elle garde sa fierté en lui donnant une suite.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Mon pas t’a servi ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Au départ. Le retour demandait de regarder ce que l’eau touchait plus loin."
+          },
+          {
+            "speaker": "contact",
+            "text": "Il me reste à travailler le fond."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu as déjà laissé un repère pour cela."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Le fond qui répond reprend son repère avec la préparation que tu as choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Ysh’tesh reconnaît ton engagement dans « Le pas sans éclaboussure »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Ysh’tesh peut prolonger sa méthode en gardant la valeur limitée de son premier geste.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ysh’tesh ouvre la main au ras de la mousse.",
+      "line": "Elle a caché un bruit sans retirer son poids.",
+      "environmentalCue": "Une courte empreinte sèche précède des rides sous la levée."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ysh’tesh",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "luminous-marshes-q06",
+    "regionId": "luminous-marshes",
+    "number": 6,
+    "title": "La fleur qui gardait la chaleur",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Un repère retourné fait face à une fleur exposée à la chaleur du sol."
+    },
+    "premise": "Vhe’thar a veillé une silhouette qui n’a jamais bougé. Quand il a reconnu une fleur dans son regard, il a retourné son repère avant de rentrer. Il te demande de reprendre le matériel et de choisir ce que sa prochaine veille devra savoir reconnaître.",
+    "giver": {
+      "name": "Vhe’thar",
+      "role": "Veilleur",
+      "motive": "Reprendre son poste sans transmettre sa confusion aux suivants.",
+      "limitedKnowledge": "Il connaît son attente de cette nuit, pas toutes les causes de la chaleur gardée autour de la fleur."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "L’attente trop longue",
+        "objective": "Écouter Vhe’thar au sujet de sa veille.",
+        "revelation": "Il avait pris la forme chaude pour un corps immobile.",
+        "commentary": "Il a passé sa nuit à attendre une décision d’une fleur.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle ne tournait jamais. Je pensais qu’elle m’avait vu."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu as fini par t’approcher."
+          },
+          {
+            "speaker": "contact",
+            "text": "J’ai retourné mon repère avant de rentrer."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je le reprendrai sans lui demander de te défendre."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "La forme dans le masque",
+        "objective": "Observer la fleur depuis le poste.",
+        "revelation": "Chaleur, lumière et contour diffèrent selon l’angle.",
+        "commentary": "Son regard avait réuni trop vite.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le support chaud",
+        "objective": "Examiner le pied de la fleur et la roche proche.",
+        "revelation": "Le support garde une chaleur qui prolonge la forme immobile.",
+        "commentary": "Elle gardait le sol dans ses pétales.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le prochain regard",
+        "objective": "Choisir la reprise de veille que tu défendras.",
+        "revelation": "La silhouette peut être décrite avant d’être nommée.",
+        "commentary": "Il peut continuer à regarder sans devoir avoir raison tout de suite.",
+        "choices": [
+          {
+            "label": "Décrire les changements",
+            "nextActivity": "observe",
+            "nextObjective": "Observer séparément le contour et son changement avec l’angle.",
+            "consequence": "Tu privilégies l’observation avant le nom.",
+            "nextCommentary": "Qu’il dise ce qui change avant de dire qui attend.",
+            "id": "a",
+            "flag": "luminous-marshes-q06:a"
+          },
+          {
+            "label": "Reconnaître le support",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le lien entre le sol chaud et la fleur.",
+            "consequence": "Tu privilégies la comparaison avec le milieu proche.",
+            "nextCommentary": "Son corps imaginaire avait une racine dans le sol.",
+            "id": "b",
+            "flag": "luminous-marshes-q06:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "surface",
+        "activity": "recover",
+        "title": "Le repère relevé",
+        "objective": "Reprendre le repère retourné.",
+        "revelation": "Le matériel revient avec l’erreur enfin nommée.",
+        "commentary": "Il peut le poser droit sans prétendre n’avoir jamais attendu.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre sa nuit au veilleur",
+        "objective": "Présenter le repère à Vhe’thar.",
+        "revelation": "Il accepte de raconter sa confusion avec la méthode choisie.",
+        "commentary": "Il reprend le repère du bon côté.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu vas en rire devant tous ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je te laisse raconter ta nuit avant qu’un autre la passe au même endroit."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je commencerai par la fleur."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Commence par le regard. C’est lui qui a attendu."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Vhe’thar reprendra le poste avec la description ou la comparaison au milieu que tu as choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Vhe’thar reconnaît ton engagement dans « La fleur qui gardait la chaleur »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Vhe’thar peut reconnaître une confusion précise en conservant la responsabilité de sa veille.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhe’thar suit la lueur puis s’arrête sur la roche.",
+      "line": "Elle ne tournait jamais. Je pensais qu’elle m’avait vu.",
+      "environmentalCue": "Un repère retourné fait face à une fleur exposée à la chaleur du sol."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Vhe’thar",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "luminous-marshes-q07",
+    "regionId": "luminous-marshes",
+    "number": 7,
+    "title": "Les deux coques de Na’kesh",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux fragments de coque pendent à une même sangle."
+    },
+    "premise": "Na’kesh doit rendre deux pièces rapportées pendant des sorties différentes. Une sangle commune les fait passer pour une même prise. Il veut les séparer sans laisser les chasseurs s’approprier son portage avec leur réunion.",
+    "giver": {
+      "name": "Na’kesh",
+      "role": "Porteur",
+      "motive": "Rendre les pièces à leurs engagements respectifs sans s’attribuer leurs combats.",
+      "limitedKnowledge": "Il connaît les portages, pas le détail des deux chasses."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La sangle commune",
+        "objective": "Examiner la sangle utilisée pour les fragments.",
+        "revelation": "Le portage réunit des pièces dont les attaches d’origine diffèrent.",
+        "commentary": "La sangle a donné un seul récit à deux retours.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’attache oubliée",
+        "objective": "Récupérer l’attache restée au premier dépôt.",
+        "revelation": "La première pièce peut retrouver son portage distinct.",
+        "commentary": "Na’kesh avait une mémoire dans ses mains.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "La restitution défendue",
+        "objective": "Choisir ce que les détenteurs devront reconnaître.",
+        "revelation": "Séparer les pièces peut montrer les deux portages ou éviter leur confusion future.",
+        "commentary": "Je peux rendre les parts sans distribuer leurs prises.",
+        "choices": [
+          {
+            "label": "Nommer les deux portages",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques propres aux deux attaches.",
+            "consequence": "Tu reconnais les retours assurés par Na’kesh.",
+            "nextCommentary": "Son travail ne disparaîtra pas dans leur grande prise.",
+            "id": "a",
+            "flag": "luminous-marshes-q07:a"
+          },
+          {
+            "label": "Séparer d’abord les objets",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux places de restitution.",
+            "consequence": "Tu privilégies la remise matérielle des parts.",
+            "nextCommentary": "Qu’ils commencent par reprendre chacun ce qui l’attend.",
+            "id": "b",
+            "flag": "luminous-marshes-q07:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La seconde place",
+        "objective": "Examiner le second dépôt de retour.",
+        "revelation": "La seconde coque avait sa place avant leur regroupement.",
+        "commentary": "Le dépôt les séparait avant leur histoire commune.",
+        "id": "s4"
+      },
+      {
+        "location": "surface",
+        "activity": "recover",
+        "title": "Les attaches rendues",
+        "objective": "Reprendre les attaches de restitution.",
+        "revelation": "Na’kesh peut rendre les objets avec deux gestes distincts.",
+        "commentary": "Ses mains n’ont plus à porter leur confusion.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux parts, deux retours",
+        "objective": "Présenter à Na’kesh ton choix de restitution.",
+        "revelation": "Il rendra chaque pièce à part en gardant la limite de son témoignage.",
+        "commentary": "Il sépare les attaches avant de parler des noms.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Ils me demanderont lequel a eu la plus belle prise."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu as porté deux pièces. Rends deux pièces."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je peux leur dire qui les a ramenées."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ce geste-là est bien le tien."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Na’kesh rendra les coques selon la séparation et la reconnaissance de portage que tu as défendues.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Na’kesh reconnaît ton engagement dans « Les deux coques de Na’kesh »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Na’kesh distingue le mérite du portage et les prises qu’il n’a pas vues.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Na’kesh écarte les fragments qu’il voulait joindre.",
+      "line": "La sangle a donné un seul récit à deux retours.",
+      "environmentalCue": "Deux fragments de coque pendent à une même sangle."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Na’kesh",
+      "role": "Porteur",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "luminous-marshes-q08",
+    "regionId": "luminous-marshes",
+    "number": 8,
+    "title": "Le détour de la convoyeuse",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Osh’kar conserve l’attache dont l’autre moitié reste au berceau."
+    },
+    "premise": "Osh’kar a laissé un berceau de charge dans une route basse plutôt que de rompre son contenu. On l’accuse d’avoir fui les carapaces. Elle te demande de reprendre le berceau à travers trois territoires et de revenir assez entier pour parler du poids qu’elle protégeait.",
+    "giver": {
+      "name": "Osh’kar",
+      "role": "Convoyeuse",
+      "motive": "Reprendre son matériel et faire comprendre un détour choisi sous charge.",
+      "limitedKnowledge": "Elle connaît sa route, pas les positions actuelles de tous les adultes."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le détour portait quelque chose",
+        "objective": "Écouter Osh’kar sur le berceau abandonné.",
+        "revelation": "Sa charge souple imposait d’autres appuis qu’un retour seul.",
+        "commentary": "Ils ont jugé ses pas en oubliant ce qui pendait entre eux.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "On m’aurait trouvée plus brave si j’avais cassé ce que je portais."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu veux reprendre le berceau ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Et cesser de faire du poids une excuse dans leur bouche."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je prendrai ta route avec le matériel, pas avec leur voix."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier abri",
+        "objective": "Affronter la Carapace des eaux sombres du premier abri de charge.",
+        "revelation": "L’adulte occupe une place où elle avait posé le berceau.",
+        "commentary": "Même son premier arrêt demande ma lame.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le berceau repris",
+        "objective": "Récupérer le berceau replié à l’écart du passage.",
+        "revelation": "La structure avait été conservée pour éviter une rupture.",
+        "commentary": "Elle a laissé le support pour garder ce qu’il portait.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux de la voie basse",
+        "objective": "Vaincre les deux Carapaces des eaux sombres de la voie basse.",
+        "revelation": "Le passage adapté au portage impose deux rencontres proches de l’eau.",
+        "commentary": "La route de son poids devient celle de mes coups.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu rapportes du détour",
+        "objective": "Choisir ce que tu défendras devant Osh’kar.",
+        "revelation": "La voie protège une charge, mais laisse un dernier passage à affronter.",
+        "commentary": "Je peux comprendre sans appeler cela facile.",
+        "choices": [
+          {
+            "label": "Montrer les appuis de charge",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les supports qui empêchaient le berceau de se tordre.",
+            "consequence": "Tu privilégies la responsabilité envers l’objet transporté.",
+            "nextCommentary": "Elle avait choisi ce qui pouvait porter sans rompre.",
+            "id": "a",
+            "flag": "luminous-marshes-q08:a"
+          },
+          {
+            "label": "Montrer le risque choisi",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le dernier retrait imposé par le détour.",
+            "consequence": "Tu nommes le danger assumé dans le passage bas.",
+            "nextCommentary": "Son détour avait lui aussi une mâchoire à la fin.",
+            "id": "b",
+            "flag": "luminous-marshes-q08:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le dernier prix",
+        "objective": "Atteindre le retrait qui rejoint la sortie.",
+        "revelation": "Un adulte solitaire garde la remontée.",
+        "commentary": "Il reste à porter mes jambes jusqu’en haut.",
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le solitaire de la remontée",
+        "objective": "Affronter la Carapace des eaux sombres du dernier retrait.",
+        "revelation": "Quatre prises terminent le parcours du berceau.",
+        "commentary": "Je peux lui rendre un poids réel dans mes mots.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Parler du poids porté",
+        "objective": "Rendre le berceau à Osh’kar.",
+        "revelation": "Elle reconnaît tes prises et la part du détour défendue.",
+        "commentary": "Elle reprend le berceau sans demander un hommage.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Alors, une route de fuite ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Une route qui gardait ta charge et traversait encore des adultes."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu le diras à ceux qui comptent les détours ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je leur demanderai d’abord ce qu’ils portaient."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Osh’kar gardera les appuis ou le risque choisi dans la manière de raconter son détour.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 61,
+      "recognition": "Osh’kar reconnaît ton engagement dans « Le détour de la convoyeuse »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Osh’kar revendique son choix de portage sans en faire le modèle de chaque sortie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Osh’kar fait basculer une attache vide puis immobilise son poignet.",
+      "line": "On m’aurait trouvée plus brave si j’avais cassé ce que je portais.",
+      "environmentalCue": "Osh’kar conserve l’attache dont l’autre moitié reste au berceau."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Osh’kar",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "luminous-marshes-q09",
+    "regionId": "luminous-marshes",
+    "number": 9,
+    "title": "Les marques sous la mousse dormante",
+    "tier": "depths",
+    "arc": {
+      "id": "luminous-marshes-arc-b",
+      "title": "Sous la mousse dormante",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une marque de Shen’vekhar réapparaît sous la mousse sèche."
+    },
+    "premise": "Shen’vekhar a chassé cette route avant de garder les récits du village. Elle y avait laissé des marques pour une reprise jamais menée. Elle te confie la première portion maintenant que les retraits sont occupés de nouveau.",
+    "giver": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "motive": "Transmettre un engagement ancien à un chasseur libre de le faire sien.",
+      "limitedKnowledge": "Elle connaît ses marques, pas les adultes qui tiennent la route actuelle."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La marque gardée",
+        "objective": "Examiner la marque ancienne au bord du passage.",
+        "revelation": "Elle désigne un départ de chasse laissé ouvert.",
+        "commentary": "Elle avait laissé un retour possible à son désir.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier territoire repris",
+        "objective": "Affronter la Carapace des eaux sombres du premier appui.",
+        "revelation": "Le territoire actuel demande une prise avant les autres marques.",
+        "commentary": "Je n’ai rien emprunté à son ancien coup.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La seconde marque",
+        "objective": "Reprendre le repère détaché sous le support bas.",
+        "revelation": "Le support s’est abaissé depuis la sortie de Shen’vekhar.",
+        "commentary": "Sa route changeait pendant qu’elle la gardait en mots.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu reprends",
+        "objective": "Choisir le lien avec son ancien départ.",
+        "revelation": "Le repère donne un engagement ; le terrain exige une autre lecture.",
+        "commentary": "Je peux accepter son départ sans accepter tous ses pas.",
+        "choices": [
+          {
+            "label": "Reprendre sa promesse",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’appui où elle avait préparé la poursuite.",
+            "consequence": "Tu reprends une part de son ancien engagement.",
+            "nextCommentary": "Je lui dirai jusqu’où j’ai voulu porter sa promesse.",
+            "id": "a",
+            "flag": "luminous-marshes-q09:a"
+          },
+          {
+            "label": "Conduire ton parcours",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les passages actuels autour du support.",
+            "consequence": "Tu conduis la chasse depuis le terrain présent.",
+            "nextCommentary": "Je quitterai sa marque quand elle cessera de m’aider.",
+            "id": "b",
+            "flag": "luminous-marshes-q09:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux du support bas",
+        "objective": "Atteindre les retraits autour du support abaissé.",
+        "revelation": "Deux adultes utilisent le passage devenu plus bas.",
+        "commentary": "La route nouvelle a trouvé d’autres occupants.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La reprise qui t’appartient",
+        "objective": "Vaincre les deux Carapaces des eaux sombres des retraits bas.",
+        "revelation": "Les trois prises donnent une expérience actuelle à la route ancienne.",
+        "commentary": "Je lui rends ses marques. Je garde ces combats.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La gardienne retrouve son départ",
+        "objective": "Rapporter la première portion à Shen’vekhar.",
+        "revelation": "Elle demande à Vhe’kesh de relire le support déplacé.",
+        "commentary": "Elle touche sa vieille marque avec un sourire bref.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as pris ma route ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’en ai pris le départ. Le support a changé."
+          },
+          {
+            "speaker": "contact",
+            "text": "Vhe’kesh l’avait réglé avec moi."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle aura donc une place dans la suite."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Vhe’kesh reprendra le support avec le lien que tu as choisi envers l’ancien départ.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 63,
+      "recognition": "Shen’vekhar reconnaît ton engagement dans « Les marques sous la mousse dormante »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Shen’vekhar a été chasseuse avant sa fonction actuelle et laisse un autre choisir la reprise.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Shen’vekhar soulève le bord du relevé puis laisse les noms couverts.",
+      "line": "Elle avait laissé un retour possible à son désir.",
+      "environmentalCue": "Une marque de Shen’vekhar réapparaît sous la mousse sèche."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "luminous-marshes-q10",
+    "regionId": "luminous-marshes",
+    "number": 10,
+    "title": "Le passage qui s’est abaissé",
+    "tier": "depths",
+    "arc": {
+      "id": "luminous-marshes-arc-b",
+      "title": "Sous la mousse dormante",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q09"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le support porte une ligne d’eau au-dessus de ses anciennes attaches."
+    },
+    "premise": "Vhe’kesh avait préparé le support de Shen’vekhar pour un trajet sec. Son affaissement a formé un passage bas occupé par quatre adultes. Tu dois reprendre la pièce laissée là et choisir ce que tu gardes de cette route devenue différente.",
+    "giver": {
+      "name": "Vhe’kesh",
+      "role": "Artisane des balises",
+      "motive": "Faire répondre son ancien ouvrage au terrain actuel.",
+      "limitedKnowledge": "Elle connaît l’appui d’origine, pas les retraits nés de l’affaissement."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’ouvrage abaissé",
+        "objective": "Examiner les attaches du support.",
+        "revelation": "Le déplacement a laissé une voie basse différente.",
+        "commentary": "Leur bon appui a donné une autre route en cédant.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le bord ancien",
+        "objective": "Vaincre les deux Carapaces des eaux sombres au bord du support.",
+        "revelation": "Les adultes occupent les abris laissés par l’affaissement.",
+        "commentary": "L’ouvrage a perdu sa hauteur. Elles ont trouvé une place.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La pièce hors de l’eau",
+        "objective": "Récupérer la pièce au point de reprise ancien.",
+        "revelation": "Shen’vekhar l’avait retirée pour continuer plus bas.",
+        "commentary": "Elle avait changé de route avant de la quitter.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La suite du vieux départ",
+        "objective": "Choisir la lecture de la voie basse.",
+        "revelation": "Les traces anciennes et les appuis actuels rejoignent le fond.",
+        "commentary": "Je peux reprendre son intention sans chercher son sol sec.",
+        "choices": [
+          {
+            "label": "Lire son passage bas",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis marqués sous le support.",
+            "consequence": "Tu reconnais son adaptation au terrain changé.",
+            "nextCommentary": "Elle avait vu le changement avant d’en faire un souvenir.",
+            "id": "a",
+            "flag": "luminous-marshes-q10:a"
+          },
+          {
+            "label": "Lire la route actuelle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les retraits depuis le passage bas.",
+            "consequence": "Tu assumes une lecture personnelle du terrain.",
+            "nextCommentary": "Ses marques s’arrêtent. Les adultes restent.",
+            "id": "b",
+            "flag": "luminous-marshes-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le territoire né dessous",
+        "objective": "Atteindre les retraits au-delà du support.",
+        "revelation": "Deux adultes tiennent les places ouvertes par la voie basse.",
+        "commentary": "La route ne me doit aucune reconnaissance.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le passage abaissé",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du fond.",
+        "revelation": "Quatre prises terminent la traversée.",
+        "commentary": "Je rentre avec une route différente de celle que je cherchais.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La marque de l’autre rive",
+        "objective": "Reprendre la marque de sortie laissée par Shen’vekhar.",
+        "revelation": "Elle avait terminé sa sortie de l’autre côté du bassin.",
+        "commentary": "Elle n’avait pas perdu son retour. Elle l’avait déplacé.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "L’ouvrage et la chasseuse",
+        "objective": "Présenter la pièce et la marque à Vhe’kesh.",
+        "revelation": "Elle reconnaît l’adaptation de Shen’vekhar avant sa décision de rentrer.",
+        "commentary": "Elle remet son œuvre à la bonne hauteur dans ses mots.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle a passé dessous ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle avait retiré la pièce pour le faire."
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle n’a pas attendu que mon support redevienne ce qu’il était."
+          },
+          {
+            "speaker": "hunter",
+            "text": "La dernière rive dira ce qu’elle voulait encore y prendre."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Shen’vekhar recevra la marque avec le choix de lecture que tu as fait dans la voie basse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Vhe’kesh reconnaît ton engagement dans « Le passage qui s’est abaissé »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Vhe’kesh reconnaît une adaptation au-delà du rôle prévu pour son ouvrage.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhe’kesh suit la fissure puis montre la seconde fixation.",
+      "line": "Leur bon appui a donné une autre route en cédant.",
+      "environmentalCue": "Le support porte une ligne d’eau au-dessus de ses anciennes attaches."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vhe’kesh",
+      "role": "Artisane des balises",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "luminous-marshes-q11",
+    "regionId": "luminous-marshes",
+    "number": 11,
+    "title": "La rive après les marques",
+    "tier": "depths",
+    "arc": {
+      "id": "luminous-marshes-arc-b",
+      "title": "Sous la mousse dormante",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q10"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Shen’vekhar apporte le signe qu’elle n’avait pas laissé sur la dernière rive."
+    },
+    "premise": "Shen’vekhar reconnaît la sortie choisie après l’affaissement. Elle avait laissé au-delà un dernier engagement de chasse, puis préféré rentrer auprès des siens. Elle te donne son ancien signe pour une sortie de cinq prises dont elle n’exige aucune part.",
+    "giver": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "motive": "Voir son engagement repris librement sans effacer son choix ancien de rentrer.",
+      "limitedKnowledge": "Elle connaît le terme visé, pas les trois territoires actuels."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Ce qu’elle avait laissé",
+        "objective": "Entendre le terme de son ancienne sortie.",
+        "revelation": "Elle était rentrée avant les derniers territoires.",
+        "commentary": "Elle gardait un désir sans en faire une victoire.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "J’avais vu la dernière rive. Je ne l’avais pas chassée."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Pourquoi garder le signe ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Pour me rappeler ce que j’avais choisi de laisser."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je peux le reprendre sans te dire de regretter."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux avant la rive",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du premier territoire.",
+        "revelation": "La rencontre mène au départ qu’elle n’avait pas poursuivi.",
+        "commentary": "Deux prises avant le terme de son regard.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’ancien dernier regard",
+        "objective": "Observer la rive depuis sa place de décision.",
+        "revelation": "Retour et poursuite se séparent depuis cet appui.",
+        "commentary": "Elle voyait encore où rentrer quand elle a choisi.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le passage central",
+        "objective": "Affronter la Carapace des eaux sombres du territoire central.",
+        "revelation": "Le passage engage une décision qu’elle n’avait pas prise.",
+        "commentary": "Ce coup ne corrige rien dans son retour.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le signe à porter",
+        "objective": "Choisir le lien de ton récit avec son ancien signe.",
+        "revelation": "Le dernier territoire appartient à ta chasse actuelle.",
+        "commentary": "Je peux garder sa place sans y accrocher son nom à mes prises.",
+        "choices": [
+          {
+            "label": "Reconnaître son départ transmis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la jonction où son parcours t’a amené.",
+            "consequence": "Tu reconnais l’engagement laissé ouvert.",
+            "nextCommentary": "Elle m’a donné un départ assez honnête pour en sortir.",
+            "id": "a",
+            "flag": "luminous-marshes-q11:a"
+          },
+          {
+            "label": "Nommer ton choix de continuer",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la dernière rive depuis le territoire central.",
+            "consequence": "Tu défends ta décision personnelle de poursuivre.",
+            "nextCommentary": "Ce qui reste devant a mon nom à risquer.",
+            "id": "b",
+            "flag": "luminous-marshes-q11:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La rive choisie",
+        "objective": "Atteindre les retraits du dernier territoire.",
+        "revelation": "Deux adultes occupent le terme de la boucle.",
+        "commentary": "Voilà ce qu’elle avait laissé, devenu ce que je choisis.",
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux du terme",
+        "objective": "Vaincre les deux Carapaces des eaux sombres de la dernière rive.",
+        "revelation": "Cinq prises terminent ta poursuite.",
+        "commentary": "Je peux rentrer sans demander qu’elle regrette d’avoir fait de même.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux retours entiers",
+        "objective": "Présenter la chasse et rendre le signe.",
+        "revelation": "Elle reconnaît tes prises et conserve son retour comme sa propre décision.",
+        "commentary": "Elle reprend le signe sans chercher à vivre mes coups.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as trouvé ce que j’avais laissé ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cinq prises sur trois territoires. J’ai choisi de continuer."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et moi, j’avais choisi de rentrer."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Nous pouvons garder nos deux décisions entières."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Shen’vekhar garde ton lien choisi à son départ et reconnaît les cinq prises comme les tiennes.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 67,
+      "recognition": "Shen’vekhar reconnaît ton engagement dans « La rive après les marques »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : transmettre une promesse n’efface pas le choix d’un ancien chasseur de rentrer.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Shen’vekhar prolonge le trait de route sans toucher aux noms.",
+      "line": "J’avais vu la dernière rive. Je ne l’avais pas chassée.",
+      "environmentalCue": "Shen’vekhar apporte le signe qu’elle n’avait pas laissé sur la dernière rive."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "luminous-marshes-q12",
+    "regionId": "luminous-marshes",
+    "number": 12,
+    "title": "La vibration venue d’ailleurs",
+    "tier": "depths",
+    "arc": {
+      "id": "luminous-marshes-arc-c",
+      "title": "L’aiguillon du veilleur",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q04"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une racine vibre alors que l’eau visible reste presque calme."
+    },
+    "premise": "Vhe’thar reprend le capteur rendu à Vhe’kesh. Il veut connaître les deux lieux dont le support transmet les mouvements avant de conseiller son signal. Quatre adultes les occupent ; tu choisiras la limite qui accompagnera son prochain avertissement.",
+    "giver": {
+      "name": "Vhe’thar",
+      "role": "Veilleur",
+      "motive": "Relier sa veille à des lieux qu’il peut nommer.",
+      "limitedKnowledge": "Il connaît le signal reçu, pas toute la chaîne des contacts."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le support qui reçoit",
+        "objective": "Examiner le contact de la racine au poste.",
+        "revelation": "La vibration arrive d’un point plus bas que la vasque visible.",
+        "commentary": "Le calme devant ne dit rien du poids derrière.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier contact",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du premier territoire relié.",
+        "revelation": "La zone peut transmettre ses mouvements au poste.",
+        "commentary": "Son signal avait de quoi vibrer avant de montrer un corps.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La pièce du relais",
+        "objective": "Récupérer la pièce au second contact.",
+        "revelation": "Le relais touche une branche immergée tournée vers un autre retrait.",
+        "commentary": "La racine n’avait pas gardé une seule voix.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’avertissement accepté",
+        "objective": "Choisir la limite à transmettre avec le signal.",
+        "revelation": "Le signal peut orienter un regard sans nommer son adversaire.",
+        "commentary": "Je veux qu’il me donne une question utile.",
+        "choices": [
+          {
+            "label": "Nommer le contact proche",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’appui immergé le plus proche du capteur.",
+            "consequence": "Tu privilégies une portée étroite et situable.",
+            "nextCommentary": "Qu’il commence par montrer cette racine-là.",
+            "id": "a",
+            "flag": "luminous-marshes-q12:a"
+          },
+          {
+            "label": "Nommer les deux directions",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les retraits qui peuvent faire vibrer le relais.",
+            "consequence": "Tu gardes les deux origines possibles de l’alerte.",
+            "nextCommentary": "Deux directions valent mieux qu’une certitude vide.",
+            "id": "b",
+            "flag": "luminous-marshes-q12:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le second contact vivant",
+        "objective": "Atteindre le territoire de la branche immergée.",
+        "revelation": "Deux autres adultes tiennent le bout du relais.",
+        "commentary": "Le fond répondait lui aussi au poste.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Au bout du relais",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du second territoire.",
+        "revelation": "Quatre prises donnent des lieux à l’avertissement.",
+        "commentary": "Je peux nommer quatre corps sans promettre le suivant.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une alerte avec une direction",
+        "objective": "Présenter le relais à Vhe’thar.",
+        "revelation": "Il propose de lire sa portée Élite avec la limite choisie.",
+        "commentary": "Il accompagne son alerte d’un geste précis.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Que dois-je dire quand il sonne ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Où tu veux que je regarde, et ce que tu ignores encore."
+          },
+          {
+            "speaker": "contact",
+            "text": "La portée haute me manque."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Garde-la dans ta question jusqu’à mon retour."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Vhe’thar gardera la portée proche ou les deux directions au poste Élite.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 69,
+      "recognition": "Vhe’thar reconnaît ton engagement dans « La vibration venue d’ailleurs »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Vhe’thar situe son avertissement sans décider à la place du chasseur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhe’thar pose deux doigts puis frappe une seule fois du pouce.",
+      "line": "Le calme devant ne dit rien du poids derrière.",
+      "environmentalCue": "Une racine vibre alors que l’eau visible reste presque calme."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vhe’thar",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "luminous-marshes-q13",
+    "regionId": "luminous-marshes",
+    "number": 13,
+    "title": "Le fond qui répond",
+    "tier": "depths",
+    "arc": {
+      "id": "luminous-marshes-arc-d",
+      "title": "Le pas sans éclaboussure",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La marque de Ysh’tesh se prolonge sous une eau opaque."
+    },
+    "premise": "Ysh’tesh reprend les supports qu’elle avait seulement effleurés. Deux territoires et quatre adultes séparent ces appuis de leur retour. Tu dois choisir ce que ton prochain pas veut préserver : un contact mieux lu ou un regard plus large.",
+    "giver": {
+      "name": "Ysh’tesh",
+      "role": "Chasseuse",
+      "motive": "Poursuivre sa méthode par une expérience du fond.",
+      "limitedKnowledge": "Elle connaît les premiers appuis, pas tous les contacts sous le limon."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La marque sous l’eau",
+        "objective": "Observer le départ du passage marqué.",
+        "revelation": "La surface cache les supports et montre encore leurs rides.",
+        "commentary": "Le fond est invisible. Ce qu’il me fait déplacer ne l’est pas.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux du premier fond",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du territoire supérieur.",
+        "revelation": "Les adultes partagent l’eau déplacée autour des premiers appuis.",
+        "commentary": "Elles partagent mon eau sans partager mon regard.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le support prolongé",
+        "objective": "Examiner le bord accessible de la structure immergée.",
+        "revelation": "Le support rejoint un retrait caché depuis l’entrée.",
+        "commentary": "Mon pas pouvait aller plus loin que mon corps.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La méthode poursuivie",
+        "objective": "Choisir la lecture de la seconde rencontre.",
+        "revelation": "La structure et les retraits demandent deux préparations.",
+        "commentary": "Je ne peux pas tout suivre au même instant.",
+        "choices": [
+          {
+            "label": "Garder le contact précis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les contacts qui transmettent ton passage.",
+            "consequence": "Tu approfondis le geste proposé par Ysh’tesh.",
+            "nextCommentary": "Je veux savoir ce que je touche avant de croire l’avoir quitté.",
+            "id": "a",
+            "flag": "luminous-marshes-q13:a"
+          },
+          {
+            "label": "Garder le regard large",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux retraits au-delà du support.",
+            "consequence": "Tu privilégies la réponse des adultes.",
+            "nextCommentary": "Je garde mes yeux où un corps peut encore venir.",
+            "id": "b",
+            "flag": "luminous-marshes-q13:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Au-delà du contact",
+        "objective": "Atteindre le territoire derrière la structure.",
+        "revelation": "Deux adultes tiennent les retraits du fond.",
+        "commentary": "La surface me les a cachés plus longtemps que je voulais.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "L’épreuve du fond",
+        "objective": "Vaincre les deux Carapaces des eaux sombres des retraits profonds.",
+        "revelation": "Quatre prises éprouvent les deux lectures de la route.",
+        "commentary": "J’ai gardé ma méthode assez longtemps pour devoir la corriger.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère de portée haute",
+        "objective": "Reprendre le repère de la suite Élite.",
+        "revelation": "La marque prolonge les mêmes contacts sous un limon plus épais.",
+        "commentary": "Plus haut, je verrai moins ce qui me porte.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Poursuivre sans promettre",
+        "objective": "Présenter le fond éprouvé à Ysh’tesh.",
+        "revelation": "Elle garde la lecture choisie pour la suite sous le limon.",
+        "commentary": "Elle parle de contacts plutôt que de disparition.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Mon premier pas suffit-il ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il ouvre une approche. Le fond demande ce que tu touches ensuite."
+          },
+          {
+            "speaker": "contact",
+            "text": "La portée haute est plus épaisse."
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’y porterai moins de certitudes."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "La suite Élite gardera le contact précis ou le regard large choisi dans le fond.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 71,
+      "recognition": "Ysh’tesh reconnaît ton engagement dans « Le fond qui répond »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Ysh’tesh prolonge une méthode par des décisions propres à chaque support.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ysh’tesh touche une tige puis regarde la mousse éloignée.",
+      "line": "Le fond est invisible. Ce qu’il me fait déplacer ne l’est pas.",
+      "environmentalCue": "La marque de Ysh’tesh se prolonge sous une eau opaque."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ysh’tesh",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "luminous-marshes-q14",
+    "regionId": "luminous-marshes",
+    "number": 14,
+    "title": "La carapace dans le reflet",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le reflet d’une ancienne traînée suit un rebord qui en inverse la lecture."
+    },
+    "premise": "Ish’vekhar veut éprouver un reflet qui lui avait donné trop tôt une proie tournée de dos. Il confie au chasseur les deux territoires de cette vasque. Trois prises devront précéder le choix de ce qu’il racontera de sa belle image.",
+    "giver": {
+      "name": "Ish’vekhar",
+      "role": "Chasseur de retour",
+      "motive": "Ne plus confondre vue avantageuse et adversaire déjà pris.",
+      "limitedKnowledge": "Il connaît le reflet depuis un seul poste."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le dos dans l’eau",
+        "objective": "Observer le reflet des traces depuis l’ancien poste.",
+        "revelation": "L’angle du reflet inverse la direction apparente du passage ancien.",
+        "commentary": "L’eau retourne la trace. Je ne lui donnerai pas mon prochain coup.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le corps du reflet",
+        "objective": "Affronter la Carapace des eaux sombres du premier territoire.",
+        "revelation": "L’adulte défend une place que l’image faisait paraître offerte.",
+        "commentary": "Le reflet était généreux. Ses plaques l’étaient moins.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le bord qui retourne",
+        "objective": "Examiner le rebord entre le poste et la vasque.",
+        "revelation": "L’angle explique la vue avantageuse depuis le haut.",
+        "commentary": "Je comprends ma belle image après avoir payé sa distance.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux de la vasque basse",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du second territoire.",
+        "revelation": "Les adultes demandent de distinguer positions et reflets.",
+        "commentary": "Trois prises, davantage que ce que l’eau me laissait choisir du regard.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que tu gardes du reflet",
+        "objective": "Choisir la part de cette vue à transmettre.",
+        "revelation": "Le reflet peut annoncer une présence ou préciser un angle limité.",
+        "commentary": "Je garde l’eau dans ma chasse sans lui donner mes coups.",
+        "choices": [
+          {
+            "label": "Le garder comme alerte",
+            "nextActivity": "observe",
+            "nextObjective": "Observer ce que le reflet montre avant le corps.",
+            "consequence": "Tu privilégies une présence encore à situer.",
+            "nextCommentary": "Qu’il avertisse. Je déciderai où elle se trouve.",
+            "id": "a",
+            "flag": "luminous-marshes-q14:a"
+          },
+          {
+            "label": "Le garder comme angle précis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le point où le reflet donne une orientation lisible.",
+            "consequence": "Tu défends un usage précis du poste.",
+            "nextCommentary": "Depuis cette place, je sais ce qu’il retourne.",
+            "id": "b",
+            "flag": "luminous-marshes-q14:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le regard revenu",
+        "objective": "Revenir au poste après les deux territoires.",
+        "revelation": "L’avantage ancien se lit avec les distances éprouvées.",
+        "commentary": "Je vois moins de facilité après avoir fait la route.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le dos n’était pas offert",
+        "objective": "Rapporter la chasse à Ish’vekhar.",
+        "revelation": "Il reconnaît les prises et l’usage choisi du reflet.",
+        "commentary": "Il ne voit plus déjà un trophée dans la vasque.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu l’avais bien de dos ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’avais son reflet. Son corps avait encore une réponse."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je garderai cette différence."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle m’a coûté assez de distance."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Ish’vekhar conservera l’alerte ou l’angle précis que tu as choisi après les combats.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 73,
+      "recognition": "Ish’vekhar reconnaît ton engagement dans « La carapace dans le reflet »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Ish’vekhar garde une vue indirecte sans la confondre avec une proie dominée.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ish’vekhar suit l’image puis ramène son doigt vers le corps.",
+      "line": "L’eau retourne la trace. Je ne lui donnerai pas mon prochain coup.",
+      "environmentalCue": "Le reflet d’une ancienne traînée suit un rebord qui en inverse la lecture."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ish’vekhar",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "luminous-marshes-q15",
+    "regionId": "luminous-marshes",
+    "number": 15,
+    "title": "La prise que la mousse recouvrait",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Une pièce de prise dépasse d’une mousse qui protège sa face gravée."
+    },
+    "premise": "Shen’vekhar refuse qu’un visiteur gratte une vieille pièce avant de savoir ce qu’il détruirait avec la mousse. Tu dois reprendre l’empreinte accessible et choisir la part qui pourra être montrée sans compléter le nom perdu.",
+    "giver": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "motive": "Préserver ce qui se transmet encore sans fabriquer l’auteur manquant.",
+      "limitedKnowledge": "Elle connaît le dépôt, pas les signes effacés du nom."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "La main pressée",
+        "objective": "Entendre Shen’vekhar sur le visiteur.",
+        "revelation": "Il veut un nom lisible ; elle veut garder les signes présents.",
+        "commentary": "Il veut que l’objet réponde plus vite que sa surface.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il dit que la mousse cache le nom."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle peut aussi l’avoir gardé."
+          },
+          {
+            "speaker": "contact",
+            "text": "C’est ce qu’il ne veut pas attendre d’entendre."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je reprendrai les signes sans lui donner les lettres manquantes."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le bord protégé",
+        "objective": "Observer les faces exposée et recouverte.",
+        "revelation": "La face protégée conserve des reliefs perdus de l’autre côté.",
+        "commentary": "Ce qui gêne son regard a tenu contre ce qui l’efface.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’empreinte inversée",
+        "objective": "Récupérer l’empreinte déjà détachée de la gravure.",
+        "revelation": "Le nom reste partiel dans l’empreinte inversée.",
+        "commentary": "Il manque un nom entier. Pas tout le geste.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu montres",
+        "objective": "Choisir la présentation à défendre.",
+        "revelation": "Empreinte et dépôt peuvent être transmis avec leurs manques.",
+        "commentary": "Je peux rendre une part entière en laissant le reste absent.",
+        "choices": [
+          {
+            "label": "Montrer l’empreinte partielle",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les signes en gardant leurs interruptions.",
+            "consequence": "Tu défends une lecture partielle clairement présentée.",
+            "nextCommentary": "Qu’on voie aussi ce que je n’ai pas.",
+            "id": "a",
+            "flag": "luminous-marshes-q15:a"
+          },
+          {
+            "label": "Montrer le dépôt protecteur",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la place où la mousse a gardé la face.",
+            "consequence": "Tu privilégies la conservation du geste de dépôt.",
+            "nextCommentary": "La place a gardé ce que le nom ne dira plus seul.",
+            "id": "b",
+            "flag": "luminous-marshes-q15:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Les signes qui restent",
+        "objective": "Comparer la face accessible et l’empreinte.",
+        "revelation": "Aucun autre signe ne complète le nom partiel.",
+        "commentary": "Je rends moins qu’il voulait et tout ce que je peux tenir.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Sans auteur inventé",
+        "objective": "Présenter l’empreinte à Shen’vekhar.",
+        "revelation": "Elle garde le nom incomplet avec la transmission choisie.",
+        "commentary": "Elle laisse le vide sans le remplir de sa voix.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as fini son nom ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Non. J’ai gardé ce qui en reste."
+          },
+          {
+            "speaker": "contact",
+            "text": "Il voudra encore gratter."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Montre-lui d’abord ce que l’autre face a perdu."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Shen’vekhar gardera l’empreinte ou le dépôt comme centre de sa transmission.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Shen’vekhar reconnaît ton engagement dans « La prise que la mousse recouvrait »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Shen’vekhar transmet un reste incomplet sans attribuer la prise à un auteur inventé.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Shen’vekhar retient la main qui voulait gratter, puis montre l’empreinte.",
+      "line": "Il dit que la mousse cache le nom.",
+      "environmentalCue": "Une pièce de prise dépasse d’une mousse qui protège sa face gravée."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "luminous-marshes-q16",
+    "regionId": "luminous-marshes",
+    "number": 16,
+    "title": "Le souffle du médicomp vide",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un cycle métallique se répète derrière l’entrée de l’ancien abri de soin."
+    },
+    "premise": "Tho’kar entend le cycle d’un ancien médicomp depuis un abri abandonné. Le bruit lui rappelle un chasseur traité là. Elle te demande de reprendre l’outil et choisira ensuite elle-même ce qu’elle doit encore à ce souvenir.",
+    "giver": {
+      "name": "Tho’kar",
+      "role": "Soigneuse",
+      "motive": "Récupérer son outil sans laisser le bruit décider du sort de l’ancien utilisateur.",
+      "limitedKnowledge": "Elle sait qu’il avait quitté l’abri vivant ; elle ignore ce qui a déformé l’outil ensuite."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le souffle sans poitrine",
+        "objective": "Écouter le cycle depuis l’entrée de l’abri.",
+        "revelation": "La coupure revient sans respiration ni corps présent.",
+        "commentary": "Le métal continue une tâche qu’on ne lui demande plus.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le logement déformé",
+        "objective": "Examiner le logement accessible du médicomp.",
+        "revelation": "Une pièce déformée relance le cycle à vide.",
+        "commentary": "Elle entendait son ancien travail tourner seul.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu lui rends",
+        "objective": "Choisir le geste de départ que tu raconteras.",
+        "revelation": "Appuis et rangements gardent deux parts du dernier occupant.",
+        "commentary": "Je peux rendre une fin d’abri sans décider d’une fin de vie.",
+        "choices": [
+          {
+            "label": "Lire les appuis",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les appuis qui quittent le retrait.",
+            "consequence": "Tu privilégies le geste de sortie de l’occupant.",
+            "nextCommentary": "Il avait encore des pas devant lui.",
+            "id": "a",
+            "flag": "luminous-marshes-q16:a"
+          },
+          {
+            "label": "Lire le rangement",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les compartiments refermés avant l’abandon.",
+            "consequence": "Tu privilégies la préparation du départ.",
+            "nextCommentary": "Il avait choisi ce qu’il emportait.",
+            "id": "b",
+            "flag": "luminous-marshes-q16:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La fin du soin ici",
+        "objective": "Examiner le support quitté par l’utilisateur.",
+        "revelation": "L’abri conserve un départ après le soin.",
+        "commentary": "Le soin s’arrêtait ici. Son retour continuait ailleurs.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’outil repris",
+        "objective": "Récupérer le médicomp déposé et sa fermeture.",
+        "revelation": "L’outil revient aux mains qui l’avaient utilisé.",
+        "commentary": "Je lui rapporte une chose qu’elle peut encore tenir.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Entre ses mains",
+        "objective": "Remettre le médicomp à Tho’kar.",
+        "revelation": "Elle reconnaît l’outil et le geste de départ choisi.",
+        "commentary": "Elle laisse passer un cycle avant de le poser.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je me souvenais du bruit quand il respirait dessous."
+          },
+          {
+            "speaker": "hunter",
+            "text": "L’outil a continué après son départ."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je sais. J’avais besoin de le reprendre ici."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il est revenu dans tes mains."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Tho’kar garde la sortie ou le rangement que tu as choisi de lui raconter avec l’outil.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Tho’kar reconnaît ton engagement dans « Le souffle du médicomp vide »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Tho’kar peut tenir à un outil sans lui demander tout le destin d’un ancien patient.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tho’kar referme les mandibules en entendant la même coupure.",
+      "line": "Le métal continue une tâche qu’on ne lui demande plus.",
+      "environmentalCue": "Un cycle métallique se répète derrière l’entrée de l’ancien abri de soin."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Tho’kar",
+      "role": "Soigneuse",
+      "visualRole": "healer"
+    }
+  },
+  {
+    "id": "luminous-marshes-q17",
+    "regionId": "luminous-marshes",
+    "number": 17,
+    "title": "Le veilleur au milieu des rides",
+    "tier": "elite",
+    "arc": {
+      "id": "luminous-marshes-arc-c",
+      "title": "L’aiguillon du veilleur",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q12"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des rides de directions différentes se croisent sous le poste Élite."
+    },
+    "premise": "Vhe’thar veut situer les trois territoires qui envoient leurs rides au poste Élite. Six adultes seront affrontés dans cette chasse. Tu choisiras à mi-chemin laquelle de ses limites le veilleur devra garder dans ses prochains avertissements.",
+    "giver": {
+      "name": "Vhe’thar",
+      "role": "Veilleur",
+      "motive": "Reprendre sa veille sans prétendre dominer toute l’eau.",
+      "limitedKnowledge": "Il connaît les signaux du poste, pas leurs trois origines actuelles."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "La rencontre des rides",
+        "objective": "Observer les rides depuis le poste supérieur.",
+        "revelation": "Trois directions se rejoignent dans la même surface.",
+        "commentary": "Son œil réunissait ce que mes jambes vont séparer.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La première direction",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du premier territoire.",
+        "revelation": "Les premières prises occupent une direction du poste.",
+        "commentary": "Deux corps ne remplissent qu’un bord de son regard.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le contact entre les rives",
+        "objective": "Examiner le support reliant deux vasques.",
+        "revelation": "Il transmet aussi le mouvement du territoire suivant.",
+        "commentary": "L’eau prête sa surface à une autre place.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le contact voisin",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du deuxième territoire.",
+        "revelation": "La deuxième rencontre donne une autre origine aux rides.",
+        "commentary": "Quatre prises. Le poste les aurait mêlées.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que le veilleur dira",
+        "objective": "Choisir la limite de ses prochains appels.",
+        "revelation": "La troisième direction reste hors de son regard direct.",
+        "commentary": "Il doit avertir sans finir ma pensée.",
+        "choices": [
+          {
+            "label": "Nommer l’angle absent",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’écran qui cache la dernière direction au poste.",
+            "consequence": "Tu privilégies une limite clairement nommée.",
+            "nextCommentary": "Qu’il sache dire où son regard s’arrête.",
+            "id": "a",
+            "flag": "luminous-marshes-q17:a"
+          },
+          {
+            "label": "Nommer les origines séparées",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les points où les trois directions se distinguent.",
+            "consequence": "Tu privilégies les provenances du signal.",
+            "nextCommentary": "Trois lieux valent mieux qu’un grand trouble.",
+            "id": "b",
+            "flag": "luminous-marshes-q17:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "La troisième direction",
+        "objective": "Atteindre les retraits derrière l’écran.",
+        "revelation": "Deux adultes tiennent le dernier territoire.",
+        "commentary": "Le dernier bord a ses propres corps.",
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux hors du poste",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du troisième territoire.",
+        "revelation": "Six prises terminent les trois provenances.",
+        "commentary": "Le poste peut recevoir six rencontres au lieu d’une vague menace.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le repère des directions",
+        "objective": "Reprendre le repère à la séparation des voies.",
+        "revelation": "Les directions peuvent être nommées séparément.",
+        "commentary": "Je lui donne un geste pour accompagner son appel.",
+        "id": "s8"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La veille qui sait se limiter",
+        "objective": "Présenter les trois directions à Vhe’thar.",
+        "revelation": "Il reconnaît les prises et la limite choisie.",
+        "commentary": "Il pointe trois places au lieu de tout le bassin.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Puis-je tout voir venir ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu peux mieux dire d’où vient ce que tu vois."
+          },
+          {
+            "speaker": "contact",
+            "text": "Il te restera une décision."
+          },
+          {
+            "speaker": "hunter",
+            "text": "C’est celle avec laquelle je reviens."
+          }
+        ],
+        "id": "s9"
+      }
+    ],
+    "delayedConsequence": "Vhe’thar transmettra l’angle absent ou les provenances séparées selon ton choix.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 79,
+      "recognition": "Vhe’thar reconnaît ton engagement dans « Le veilleur au milieu des rides »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Vhe’thar renforce sa veille en gardant la décision du chasseur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhe’thar montre la piste avant de toucher le résonateur.",
+      "line": "Son œil réunissait ce que mes jambes vont séparer.",
+      "environmentalCue": "Des rides de directions différentes se croisent sous le poste Élite."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vhe’thar",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "luminous-marshes-q18",
+    "regionId": "luminous-marshes",
+    "number": 18,
+    "title": "Ce qui reste sous la surface",
+    "tier": "elite",
+    "arc": {
+      "id": "luminous-marshes-arc-d",
+      "title": "Le pas sans éclaboussure",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "luminous-marshes-q13"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les marques de Ysh’tesh disparaissent sous une surface qui garde ses rides."
+    },
+    "premise": "Ysh’tesh veut éprouver son premier pas sur le limon épais de la zone Élite. Trois territoires se succèdent le long des supports cachés. Tu choisiras à mi-chemin ce que tu gardes de sa méthode avant d’achever cinq prises et ton retour.",
+    "giver": {
+      "name": "Ysh’tesh",
+      "role": "Chasseuse",
+      "motive": "Poursuivre son travail sans demander au chasseur de disparaître dans une idée parfaite.",
+      "limitedKnowledge": "Elle connaît les bords des supports, pas tous leurs contacts cachés."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le support invisible",
+        "objective": "Examiner le bord englouti par le limon.",
+        "revelation": "Le contact continue sous la surface.",
+        "commentary": "Je ne vois plus ce qui me porte. Je dois choisir où peser.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le premier poids opposé",
+        "objective": "Affronter la Carapace des eaux sombres du premier territoire.",
+        "revelation": "La prise engage le premier contact de la méthode.",
+        "commentary": "Le limon n’a pas rendu son corps moins présent.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Les rides au-delà du pas",
+        "objective": "Observer les rides propagées depuis le support.",
+        "revelation": "Le déplacement touche le territoire suivant avant que l’approche soit visible.",
+        "commentary": "Mon pas voyage sans attendre mes yeux.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le contact lointain",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du deuxième territoire.",
+        "revelation": "Les adultes tiennent la partie atteinte par les contacts lointains.",
+        "commentary": "Trois prises ont demandé trois lectures du fond.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que tu gardes de sa méthode",
+        "objective": "Choisir la priorité de la dernière approche.",
+        "revelation": "Contact du pied et regard sur les retraits demandent encore un choix.",
+        "commentary": "Je n’ai pas à garder tout son geste pour le respecter.",
+        "choices": [
+          {
+            "label": "Poursuivre le contact précis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le dernier bord accessible du support.",
+            "consequence": "Tu approfondis la méthode par le terrain qui te porte.",
+            "nextCommentary": "Je veux savoir où mon poids quitte la structure.",
+            "id": "a",
+            "flag": "luminous-marshes-q18:a"
+          },
+          {
+            "label": "Prendre ton propre regard",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les derniers retraits depuis une autre rive.",
+            "consequence": "Tu assumes une approche personnelle.",
+            "nextCommentary": "Je quitte son pas sans quitter mon engagement.",
+            "id": "b",
+            "flag": "luminous-marshes-q18:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Derrière le dernier support",
+        "objective": "Atteindre les deux retraits du dernier territoire.",
+        "revelation": "Deux adultes tiennent la voie au-delà du contact suivi.",
+        "commentary": "La structure finit avant ma chasse.",
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "La dernière eau",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du troisième territoire.",
+        "revelation": "Cinq prises terminent les supports cachés.",
+        "commentary": "Je suis revenu de chaque place que la surface cachait.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La méthode accepte ton pas",
+        "objective": "Présenter à Ysh’tesh ta chasse et ta priorité.",
+        "revelation": "Elle reconnaît les prises et la part personnelle de ton approche.",
+        "commentary": "Elle ne cherche pas sa silhouette dans tous mes pas.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "As-tu gardé mon geste jusqu’au bout ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ce qui me servait. J’ai choisi le reste."
+          },
+          {
+            "speaker": "contact",
+            "text": "Montre-moi où tu l’as quitté."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je te montrerai une place où nous regardons différemment."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Ysh’tesh garde le contact approfondi ou le regard indépendant choisi avant le dernier territoire.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 81,
+      "recognition": "Ysh’tesh reconnaît ton engagement dans « Ce qui reste sous la surface »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Ysh’tesh transmet une méthode que chacun peut prolonger ou quitter en assumant son choix.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ysh’tesh suit du doigt le réseau puis laisse un espace vide.",
+      "line": "Je ne vois plus ce qui me porte. Je dois choisir où peser.",
+      "environmentalCue": "Les marques de Ysh’tesh disparaissent sous une surface qui garde ses rides."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Ysh’tesh",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "luminous-marshes-q19",
+    "regionId": "luminous-marshes",
+    "number": 19,
+    "title": "La carapace qui attendait la crue",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une traînée de carapace s’oriente vers l’issue basse au pied d’un ancien appui sec."
+    },
+    "premise": "Nesh’ra refuse qu’on appelle faible une carapace immobile au bord d’une issue basse. Elle te propose une chasse sur les deux territoires de cette rive. Tu choisiras l’étendue du second engagement après avoir affronté le premier adulte.",
+    "giver": {
+      "name": "Nesh’ra",
+      "role": "Pisteur du clan",
+      "motive": "Faire choisir l’engagement à partir des possibilités réelles des adultes.",
+      "limitedKnowledge": "Elle connaît les anciennes hauteurs d’eau, pas le dernier passage de chaque carapace."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "L’attente tournée vers l’issue",
+        "objective": "Observer l’orientation des traces et les passages proches de l’issue basse.",
+        "revelation": "Les appuis et les dépôts gardent la trace d’une attente tournée vers une issue encore utilisable.",
+        "commentary": "Cette attente avait une sortie devant elle.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le premier engagement",
+        "objective": "Affronter la Carapace des eaux sombres du bord de l’issue.",
+        "revelation": "L’adulte répond depuis la place qu’il occupait.",
+        "commentary": "Son attente n’avait rien retiré à ses plaques.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’ancienne hauteur",
+        "objective": "Examiner les dépôts autour de l’issue basse.",
+        "revelation": "L’issue change d’usage avec la hauteur de l’eau.",
+        "commentary": "La même pierre donne une autre sortie selon l’eau.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "L’étendue de ta chasse",
+        "objective": "Choisir le groupe du second territoire.",
+        "revelation": "Deux retraits proches et un troisième éloigné accueillent des adultes.",
+        "commentary": "Je peux mesurer mon désir sans le cacher derrière son attente.",
+        "choices": [
+          {
+            "label": "Prendre les deux proches",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre les deux Carapaces des eaux sombres des retraits proches.",
+            "consequence": "Tu limites ton engagement aux deux retraits reconnus.",
+            "nextCommentary": "Deux réponses encore. Je sais ce que je choisis.",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 2
+            },
+            "id": "a",
+            "flag": "luminous-marshes-q19:a"
+          },
+          {
+            "label": "Prendre aussi le retrait éloigné",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre les trois Carapaces des eaux sombres du second territoire.",
+            "consequence": "Tu assumes de prolonger volontairement la rencontre.",
+            "nextCommentary": "Le troisième sera mon choix de continuer.",
+            "nextEncounter": {
+              "role": "guard",
+              "count": 3
+            },
+            "id": "b",
+            "flag": "luminous-marshes-q19:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les adultes du second bord",
+        "objective": "Mener le second affrontement choisi.",
+        "revelation": "Les prises demandent un engagement distinct de l’adulte immobile.",
+        "commentary": "Aucune n’a porté la faiblesse que d’autres racontaient.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le repère de hauteur",
+        "objective": "Reprendre le repère de l’ancienne ligne d’eau.",
+        "revelation": "Il situe une place utile à l’adulte.",
+        "commentary": "Je peux montrer son issue sans prétendre connaître toutes ses attentes.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Reconnaître l’attente après les coups",
+        "objective": "Présenter tes engagements à Nesh’ra.",
+        "revelation": "Elle reconnaît tes prises et l’étendue choisie.",
+        "commentary": "Elle voit une possibilité dans le repère.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Était-elle faible d’attendre ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle avait une place et une issue. J’ai dû les affronter."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et toi, qu’attendais-tu ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "De savoir quelle rencontre je voulais prendre."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Nesh’ra garde l’étendue choisie de la seconde rencontre et l’issue éprouvée.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 83,
+      "recognition": "Nesh’ra reconnaît ton engagement dans « La carapace qui attendait la crue »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Nesh’ra distingue immobilité et faiblesse sans prétendre lire toute intention animale.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’ra baisse sa main jusqu’à l’ancienne ligne d’eau.",
+      "line": "Cette attente avait une sortie devant elle.",
+      "environmentalCue": "Une traînée de carapace s’oriente vers l’issue basse au pied d’un ancien appui sec."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Nesh’ra",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "luminous-marshes-q20",
+    "regionId": "luminous-marshes",
+    "number": 20,
+    "title": "La victoire que l’eau ne garde pas",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un support vide domine une eau qui a gardé des fragments de prise."
+    },
+    "premise": "Shen’vekhar te confie une chasse au-delà de vieux dépôts dont l’eau a emporté les prises. Quatre adultes occupent deux territoires Élite. Tu choisiras comment raconter tes combats présents à côté des fragments qui ont survécu aux anciens retours.",
+    "giver": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "motive": "Entendre une victoire sans exiger que tout son poids revienne au hall.",
+      "limitedKnowledge": "Elle connaît les dépôts du territoire, pas ce que tu choisiras d’en porter."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le support vide",
+        "objective": "Examiner l’ancien support au-dessus du territoire.",
+        "revelation": "L’eau a emporté des fragments, mais garde des traces du dépôt.",
+        "commentary": "Une place vide peut avoir porté plus que mon regard.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le premier dépôt",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du premier territoire.",
+        "revelation": "Deux prises sont accomplies devant les anciens dépôts.",
+        "commentary": "Je sais ce que ces coups ont demandé avant d’en prendre une plaque.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Les restes du vieux dépôt",
+        "objective": "Récupérer les fragments anciens abandonnés sur le rebord du dépôt.",
+        "revelation": "Le dépôt garde des fragments plus anciens que tes rencontres actuelles.",
+        "commentary": "Je reprends ce que l’eau a laissé. Mes coups sont encore ailleurs.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "L’autre dépôt",
+        "objective": "Vaincre les deux Carapaces des eaux sombres du second territoire.",
+        "revelation": "Quatre prises terminent les deux lieux de chasse.",
+        "commentary": "Il faut maintenant rentrer avec ce que j’ai choisi de porter.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que tu transmets",
+        "objective": "Choisir le centre de ton récit de retour.",
+        "revelation": "Fragments et places gardent des parts différentes de la sortie.",
+        "commentary": "Je ne donne pas à une plaque tout ce que mes mains ont fait.",
+        "choices": [
+          {
+            "label": "Montrer les fragments retrouvés",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les fragments anciens repris sur le rebord du dépôt.",
+            "consequence": "Tu mets les anciens restes en regard de tes combats actuels.",
+            "nextCommentary": "Ces restes ne viennent pas de mes coups. Je les raconterai séparément.",
+            "id": "a",
+            "flag": "luminous-marshes-q20:a"
+          },
+          {
+            "label": "Montrer les places",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux lieux depuis lesquels tu décriras les combats.",
+            "consequence": "Tu privilégies parcours et décisions de chasse.",
+            "nextCommentary": "Je peux donner une place à chaque rencontre sans tout suspendre à une corde.",
+            "id": "b",
+            "flag": "luminous-marshes-q20:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le retour choisi",
+        "objective": "Revoir la voie de sortie après les quatre prises.",
+        "revelation": "Le retour impose sa limite au poids conservé.",
+        "commentary": "Il faut un récit assez exact pour ne pas rendre la charge plus lourde.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le poids de tes mots",
+        "objective": "Présenter la chasse et la part choisie à Shen’vekhar.",
+        "revelation": "Shen’vekhar reconnaît tes quatre prises et garde les restes du dépôt dans leur ancien récit.",
+        "commentary": "Elle écoute les rencontres avant de compter les fragments.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Quatre prises et des fragments plus anciens ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai affronté les adultes présents. Ces restes appartiennent aux anciens dépôts."
+          },
+          {
+            "speaker": "contact",
+            "text": "Donne-moi aussi les places que tes mains ont quittées."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je te raconterai ma chasse sans la confondre avec leurs retours."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Shen’vekhar gardera fragments ou places comme centre de transmission selon ton choix.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Shen’vekhar reconnaît ton engagement dans « La victoire que l’eau ne garde pas »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Eaux Calmes : Shen’vekhar reconnaît une chasse dont les fragments ne résument pas toute l’expérience.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Shen’vekhar pose l’attache autour d’un espace laissé vide.",
+      "line": "Une place vide peut avoir porté plus que mon regard.",
+      "environmentalCue": "Un support vide domine une eau qui a gardé des fragments de prise."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Shen’vekhar",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  }
+]

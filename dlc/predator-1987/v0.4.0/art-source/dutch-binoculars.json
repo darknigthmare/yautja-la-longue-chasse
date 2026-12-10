@@ -1,0 +1,110 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "id": "dutch-binoculars",
+  "asset_id": "dutch-binoculars",
+  "created_on": "2026-12-05",
+  "createdAt": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparentRequested": true,
+  "transparent_background_requested": true,
+  "prompt": "Use case: style-transfer. Asset type: ONE independent transparent game equipment sprite, Dutch's military binoculars during the camp reconnaissance in Predator (1987). Images 1-3 show the actual prop and control its form and colors; image 4 controls ONLY the game's restrained realistic hand-painted material rendering. Isolate and reproduce just that pair of chunky olive-gray military Porro-prism binoculars, no hands or person: two broad cylindrical objective barrels, thick dark gray-green protective rubber around the objectives, subtle longitudinal raised grip ribs on the upper barrels, central angular hinged bridge and compact rear eyepieces, dark glass objective lenses with very restrained neutral reflections, naturally worn matte olive and gray military material. Match the size relationships in image 2 especially the bridge, broad lenses, angular body and short depth; no modern narrow roof-prism binoculars, no bright brass, no scope/rangefinder screen, no invented knobs, branding or writing. One intact pair, horizontal three-quarter front view showing both objective lenses and a little upper surface, full object centered with 12 percent transparent margin. The small areas obscured by Dutch's hands are a restrained reconstruction, not new accessories. Transparent alpha in all surrounding space and between the barrels, NO gradient backdrop, glow, floor, cast shadow, frame, labels, text, watermark, extra props, hands, human face or collage. A detailed realistic hand-painted game sprite with crisp readable contours, muted film-accurate colors, soft neutral illumination and opaque physical object on true empty alpha.",
+  "reference_images": [
+    "predator1-bluray-118.jpg",
+    "predator1-bluray-122.jpg",
+    "predator1-bluray-124.jpg",
+    "guerrilla-hut.png"
+  ],
+  "references": [
+    {
+      "file": "predator1-bluray-118.jpg",
+      "role": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-118.jpg",
+      "sha256": "d036f13b3c2cc7ea7a813b94afd83a945d225da281d6fda42e9008aa228307f4"
+    },
+    {
+      "file": "predator1-bluray-122.jpg",
+      "role": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-122.jpg",
+      "sha256": "5f170a7aec9b6e1c4abb274efa3af98e6180407690b231483673a8a41c019a59"
+    },
+    {
+      "file": "predator1-bluray-124.jpg",
+      "role": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-124.jpg",
+      "sha256": "43feedc2d75dcf32c76672ea75a5ef1c7f92b0e09f354bff9922c5bf157c99ed"
+    },
+    {
+      "file": "guerrilla-hut.png",
+      "role": "rendering-style-only",
+      "url": null,
+      "sha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449",
+      "repositoryPath": "dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png"
+    }
+  ],
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-118.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-122.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-124.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-118.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-122.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-124.jpg"
+  ],
+  "generatedSourceBasename": "exec-fb767f45-2ded-4398-830a-3030723aa857.png",
+  "generated_source": "/workspace/scratch/10018636996b/generated_images/exec-fb767f45-2ded-4398-830a-3030723aa857.png",
+  "file": "assets/dutch-binoculars.png",
+  "output": "assets/dutch-binoculars.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "sha256": "8ba1996ee56c9ae74ab1e34a6269149d6ce4c5d0229151ecd7bbcde9fe63aed9",
+  "width": 1536,
+  "height": 1024,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 101,
+    "y": 115,
+    "width": 1282,
+    "height": 811
+  },
+  "frames": 1,
+  "pixelEdits": [],
+  "humanValidated": false,
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "status": "generated-candidate",
+  "reviewStatus": "reference-guided-candidate",
+  "limitations": [
+    "Parties masquées par les mains de Dutch et dessous du boîtier reconstruits avec retenue depuis les photogrammes 118/122/124.",
+    "Objet statique indépendant, sans animation de prise en main.",
+    "Modèle fabricant exact non attribué faute de marquage lisible ; silhouette et matériaux seuls sont ancrés aux références."
+  ],
+  "inferences": [
+    "Parties masquées par les mains de Dutch et dessous du boîtier reconstruits avec retenue depuis les photogrammes 118/122/124.",
+    "Objet statique indépendant, sans animation de prise en main.",
+    "Modèle fabricant exact non attribué faute de marquage lisible ; silhouette et matériaux seuls sont ancrés aux références."
+  ],
+  "file_verification": {
+    "id": "dutch-binoculars",
+    "pixelSize": [
+      1536,
+      1024
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "visibleBBoxAlphaGt16": [
+      101,
+      115,
+      1383,
+      926
+    ],
+    "sha256": "8ba1996ee56c9ae74ab1e34a6269149d6ce4c5d0229151ecd7bbcde9fe63aed9",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  }
+}

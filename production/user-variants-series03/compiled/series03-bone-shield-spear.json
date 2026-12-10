@@ -1,0 +1,1176 @@
+{
+  "variant": {
+    "id": "series03-bone-shield-spear",
+    "name": "Chasseur au bouclier et à la lance en os",
+    "referenceId": "series03-bone-shield-spear-ref",
+    "description": "Chasseur au bouclier et à la lance en os.",
+    "fullBodySrc": "/assets/user-variants/series03-bone-shield-spear/full.png",
+    "referenceSrc": "/assets/user-variants/series03-bone-shield-spear-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 97.32839,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 81.99259,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 69.44511,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 158.67161,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 174.00741,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 186.55489,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 111.27003,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 100.11672,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 94.54007,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 144.72997,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 155.88328,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 161.45993,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 1104 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Crédit visible : UZBEK85 ; identité canonique non vérifiée.; Base féminine alien munie d’un bustier et d’un short opaques permanents.; Bouclier porté séparé lié à la main arrière ; objet visuel, aucune parade ou mécanique de combat nouvelle.; La lance est une arme distincte du bouclier et du personnage.; Anatomie sous le vêtement intégral et visage sous le masque reconstruits.; Découpe polygonale excluant la vignette pantalon voisine du corps ; manches de tunique dissociées du bodice et attachées aux bras.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "defaultPartIds": [
+      "series03-bone-shield-spear-head",
+      "series03-bone-shield-spear-torso",
+      "series03-bone-shield-spear-pelvis",
+      "series03-bone-shield-spear-upper-arm-back",
+      "series03-bone-shield-spear-upper-arm-front",
+      "series03-bone-shield-spear-forearm-back",
+      "series03-bone-shield-spear-forearm-front",
+      "series03-bone-shield-spear-hand-back",
+      "series03-bone-shield-spear-hand-front",
+      "series03-bone-shield-spear-thigh-back",
+      "series03-bone-shield-spear-thigh-front",
+      "series03-bone-shield-spear-shin-back",
+      "series03-bone-shield-spear-shin-front",
+      "series03-bone-shield-spear-foot-back",
+      "series03-bone-shield-spear-foot-front",
+      "series03-bone-shield-spear-mask",
+      "series03-bone-shield-spear-dreads",
+      "series03-bone-shield-spear-shoulder-back",
+      "series03-bone-shield-spear-shoulder-front",
+      "series03-bone-shield-spear-chest",
+      "series03-bone-shield-spear-upper-arm-armor-back",
+      "series03-bone-shield-spear-upper-arm-armor-front",
+      "series03-bone-shield-spear-belt",
+      "series03-bone-shield-spear-gauntlet-back",
+      "series03-bone-shield-spear-gauntlet-front",
+      "series03-bone-shield-spear-thigh-clothing-back",
+      "series03-bone-shield-spear-thigh-clothing-front",
+      "series03-bone-shield-spear-shin-clothing-back",
+      "series03-bone-shield-spear-shin-clothing-front",
+      "series03-bone-shield-spear-shield"
+    ],
+    "weaponEntryIds": [
+      "user-series03-bone-shield-spear-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-bone-shield-spear-head",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-bone-shield-spear/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 93.8,
+        "y": 25.12131,
+        "width": 68.77377,
+        "height": 74.38033
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-torso",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-bone-shield-spear/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 90.80984,
+        "y": 78.57049,
+        "width": 74.7541,
+        "height": 114.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-pelvis",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-bone-shield-spear/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 93.05246,
+        "y": 160.05246,
+        "width": 69.89508,
+        "height": 63.54098
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-upper-arm-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 73.61639,
+        "y": 89.03607,
+        "width": 34.38689,
+        "height": 69.14754
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-upper-arm-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 148.37049,
+        "y": 89.03607,
+        "width": 34.01311,
+        "height": 69.14754
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-forearm-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 59.78689,
+        "y": 139.86885,
+        "width": 31.77049,
+        "height": 61.67213
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-forearm-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 164.81639,
+        "y": 139.86885,
+        "width": 31.02295,
+        "height": 61.67213
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-hand-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 59.41311,
+        "y": 188.83279,
+        "width": 22.05246,
+        "height": 25.41639
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-hand-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 174.53443,
+        "y": 188.83279,
+        "width": 22.05246,
+        "height": 25.79016
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-thigh-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 85.20328,
+        "y": 182.10492,
+        "width": 31.77049,
+        "height": 92.69508
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-thigh-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 139.02623,
+        "y": 182.10492,
+        "width": 29.90164,
+        "height": 92.69508
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-shin-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 74.36393,
+        "y": 252.37377,
+        "width": 32.8918,
+        "height": 95.68525
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-shin-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 147.99672,
+        "y": 252.37377,
+        "width": 31.39672,
+        "height": 96.80656
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-foot-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 61.65574,
+        "y": 334.60328,
+        "width": 33.63934,
+        "height": 29.90164
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-foot-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 158.08852,
+        "y": 334.60328,
+        "width": 35.13443,
+        "height": 29.90164
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-shield-spear-mask",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "mask",
+      "name": "Masque animal osseux cousu",
+      "src": "/assets/user-variants/series03-bone-shield-spear/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 105.84772,
+        "y": 21.264,
+        "width": 44.30455,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-dreads",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "dreads",
+      "name": "Dreadlocks et plumes ocre",
+      "src": "/assets/user-variants/series03-bone-shield-spear/dreads.png",
+      "bone": "head",
+      "z": 17,
+      "placement": {
+        "x": 87.85607,
+        "y": 24.0,
+        "width": 80.28787,
+        "height": 109.44
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-shoulder-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "shoulder-back",
+      "name": "Épaulière osseuse à pointes arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 73.62761,
+        "y": 96.98147,
+        "width": 41.82492,
+        "height": 42.13703
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-shoulder-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "shoulder-front",
+      "name": "Épaulière osseuse à pointes avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 140.54748,
+        "y": 98.51137,
+        "width": 41.82492,
+        "height": 39.0773
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-chest",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "chest",
+      "name": "Bodice sombre cousu indépendant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 97.28453,
+        "y": 73.59,
+        "width": 61.43095,
+        "height": 95.76
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-upper-arm-armor-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "upper-arm-armor-back",
+      "name": "Manche sombre cousue arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/upper-arm-armor-back.png",
+      "bone": "armBackUpper",
+      "z": 43,
+      "placement": {
+        "x": 71.52241,
+        "y": 104.31489,
+        "width": 36.27618,
+        "height": 63.38021
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-upper-arm-armor-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "upper-arm-armor-front",
+      "name": "Manche sombre cousue avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/upper-arm-armor-front.png",
+      "bone": "armFrontUpper",
+      "z": 43,
+      "placement": {
+        "x": 148.36381,
+        "y": 104.3584,
+        "width": 35.9514,
+        "height": 63.29319
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-belt",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "belt",
+      "name": "Ceinture en côtes et étoffes effilées",
+      "src": "/assets/user-variants/series03-bone-shield-spear/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 88.96341,
+        "y": 176.86176,
+        "width": 78.07318,
+        "height": 101.25649
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-gauntlet-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "gauntlet-back",
+      "name": "Brassard de cuir arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 58.01943,
+        "y": 143.32029,
+        "width": 35.39885,
+        "height": 55.47941
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-gauntlet-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "gauntlet-front",
+      "name": "Brassard de cuir avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 162.36051,
+        "y": 143.26102,
+        "width": 35.84127,
+        "height": 55.59796
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-thigh-clothing-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "thigh-clothing-back",
+      "name": "Pantalon cousu de cuisse arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/thigh-clothing-back.png",
+      "bone": "legBackUpper",
+      "z": 33,
+      "placement": {
+        "x": 85.39028,
+        "y": 195.0,
+        "width": 30.84706,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-thigh-clothing-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "thigh-clothing-front",
+      "name": "Pantalon cousu de cuisse avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/thigh-clothing-front.png",
+      "bone": "legFrontUpper",
+      "z": 33,
+      "placement": {
+        "x": 140.29425,
+        "y": 195.0,
+        "width": 29.78389,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-shin-clothing-back",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "shin-clothing-back",
+      "name": "Botte à os et plumes arrière",
+      "src": "/assets/user-variants/series03-bone-shield-spear/shin-clothing-back.png",
+      "bone": "legBackLower",
+      "z": 33,
+      "placement": {
+        "x": 78.45677,
+        "y": 270.24,
+        "width": 33.56075,
+        "height": 95.76
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-shin-clothing-front",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "shin-clothing-front",
+      "name": "Botte à os et plumes avant",
+      "src": "/assets/user-variants/series03-bone-shield-spear/shin-clothing-front.png",
+      "bone": "legFrontLower",
+      "z": 33,
+      "placement": {
+        "x": 143.37247,
+        "y": 270.24,
+        "width": 34.78075,
+        "height": 95.76
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-shield-spear-shield",
+      "variantId": "series03-bone-shield-spear",
+      "slot": "shield",
+      "name": "Bouclier ovale de longs os et crânes",
+      "src": "/assets/user-variants/series03-bone-shield-spear/shield.png",
+      "bone": "handBack",
+      "z": 55,
+      "placement": {
+        "x": 19.25521,
+        "y": 140.08574,
+        "width": 79.46734,
+        "height": 171.38851
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-bone-shield-spear-weapon-1",
+      "label": "Lance osseuse à crânes et plumes · Chasseur au bouclier et à la lance en os",
+      "family": "combistick",
+      "character": "Chasseur au bouclier et à la lance en os",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "series03-bone-shield-spear-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bone-shield-spear-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-bone-shield-spear-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 74a12f27b54b92065447d0b74a1617ed.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-bone-shield-spear-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-bone-shield-spear-weapon-1.png",
+      "width": 93,
+      "height": 979,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 91,
+        "height": 977
+      },
+      "pivot": {
+        "x": 46.5,
+        "y": 567.8199999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 220,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "b8aa0009b09a9609fcdec8a17faea72b643355950d3dbb0513750c8a27984dec",
+      "bytes": 105332,
+      "referenceIds": [
+        "series03-bone-shield-spear-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-bone-shield-spear",
+    "sourceKitSha256": "c7071c2ea4d9cb59e0a74f4ae45719cec39f3d6439bdc12b447daf62996a8ca6",
+    "equipmentSources": {},
+    "fullCrop": [
+      30,
+      23,
+      382,
+      950
+    ],
+    "bodyCrop": [
+      415,
+      54,
+      373,
+      915
+    ],
+    "sourceBodySize": [
+      373,
+      915
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 15,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/head.png",
+        "width": 184,
+        "height": 199,
+        "sha256": "a8481126f6f9963279ecbf18d7bb079ece0dc34711a3eb1804e28abb8d47ebb0",
+        "bytes": 49387,
+        "visiblePixels": 16685,
+        "transparentPixels": 19931,
+        "bounds": [
+          0,
+          0,
+          184,
+          199
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/torso.png",
+        "width": 200,
+        "height": 305,
+        "sha256": "2d4bc9e7e08a34f2fdadb39954cecba730e6193f3fd18438b3b2c1d95ee7075c",
+        "bytes": 96784,
+        "visiblePixels": 37284,
+        "transparentPixels": 23716,
+        "bounds": [
+          0,
+          0,
+          200,
+          305
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/pelvis.png",
+        "width": 187,
+        "height": 170,
+        "sha256": "1e6c188dacbcbe5ae9e34b5f19e9a252516b28c8a21f4e617669ba39b2ff8d1f",
+        "bytes": 41493,
+        "visiblePixels": 16504,
+        "transparentPixels": 15286,
+        "bounds": [
+          0,
+          0,
+          187,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/upper-arm-back.png",
+        "width": 92,
+        "height": 185,
+        "sha256": "1561c264d628694c1f214e5289f6bd9229f45afdc63f25e754704749ba2f622a",
+        "bytes": 18123,
+        "visiblePixels": 6403,
+        "transparentPixels": 10617,
+        "bounds": [
+          0,
+          0,
+          92,
+          185
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/upper-arm-front.png",
+        "width": 91,
+        "height": 185,
+        "sha256": "415a5571edb96c227709240328bd5520ebaf97d1471f9a35d608555a82c5ee39",
+        "bytes": 18206,
+        "visiblePixels": 6387,
+        "transparentPixels": 10448,
+        "bounds": [
+          0,
+          0,
+          91,
+          185
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/forearm-back.png",
+        "width": 85,
+        "height": 165,
+        "sha256": "379ef5bfb2c085fa2d871879baf779e48ef9060e1d9638b350eb03418e261545",
+        "bytes": 16688,
+        "visiblePixels": 5498,
+        "transparentPixels": 8527,
+        "bounds": [
+          0,
+          0,
+          85,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/forearm-front.png",
+        "width": 83,
+        "height": 165,
+        "sha256": "16d96ac4eb535a066e31b776a47d59022ca040e3fa16aa7b405f5e12b3b646a7",
+        "bytes": 16505,
+        "visiblePixels": 5475,
+        "transparentPixels": 8220,
+        "bounds": [
+          0,
+          0,
+          83,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/hand-back.png",
+        "width": 59,
+        "height": 68,
+        "sha256": "fa836f4e008e86f09359fd99bbe1c923f4b9cb4d78ec67d5d9fe2970e7a23f9d",
+        "bytes": 5188,
+        "visiblePixels": 1486,
+        "transparentPixels": 2526,
+        "bounds": [
+          0,
+          0,
+          59,
+          68
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/hand-front.png",
+        "width": 59,
+        "height": 69,
+        "sha256": "a39d3aaac1e3deadab90ebc0b793c16c6ae8c7b0292cd39cc7d92c15b3e0f364",
+        "bytes": 5203,
+        "visiblePixels": 1506,
+        "transparentPixels": 2565,
+        "bounds": [
+          0,
+          0,
+          59,
+          69
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/thigh-back.png",
+        "width": 85,
+        "height": 248,
+        "sha256": "bbd10d40787c1fdceeeb68e665be5913deef4e46c92e843f3b83ee9b83edc0c6",
+        "bytes": 35519,
+        "visiblePixels": 13907,
+        "transparentPixels": 7173,
+        "bounds": [
+          0,
+          0,
+          85,
+          248
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/thigh-front.png",
+        "width": 80,
+        "height": 248,
+        "sha256": "e2190ef7879d5eb7e9c84f49bbaf338118d12b431321fb0e6bf81763688644d1",
+        "bytes": 36055,
+        "visiblePixels": 14250,
+        "transparentPixels": 5590,
+        "bounds": [
+          0,
+          0,
+          80,
+          248
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/shin-back.png",
+        "width": 88,
+        "height": 256,
+        "sha256": "17b51e876b6a9f19e29a1eb1301e2cf2c93370c3b244f0b4f19dc3eae48c93ba",
+        "bytes": 31622,
+        "visiblePixels": 12068,
+        "transparentPixels": 10460,
+        "bounds": [
+          0,
+          0,
+          88,
+          256
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/shin-front.png",
+        "width": 84,
+        "height": 259,
+        "sha256": "18020811ea0ab4bf491896e1a389b8ff004454aad8793dd3a86fa351787d7ea3",
+        "bytes": 31977,
+        "visiblePixels": 12313,
+        "transparentPixels": 9443,
+        "bounds": [
+          0,
+          0,
+          84,
+          259
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/foot-back.png",
+        "width": 90,
+        "height": 80,
+        "sha256": "fab837c2f196262e38750e382dafaa11cb55a111996abd709c4e902e1b299e2f",
+        "bytes": 11368,
+        "visiblePixels": 3721,
+        "transparentPixels": 3479,
+        "bounds": [
+          0,
+          0,
+          90,
+          80
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/foot-front.png",
+        "width": 94,
+        "height": 80,
+        "sha256": "2848fe9afc55c694674958f4992d37997cfa9eb7c04ab4211b4998516d2345fc",
+        "bytes": 12166,
+        "visiblePixels": 3926,
+        "transparentPixels": 3594,
+        "bounds": [
+          0,
+          0,
+          94,
+          80
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/mask.png",
+        "width": 105,
+        "height": 154,
+        "sha256": "34a1fa34b79f53056f53b2ffbecf0d78ffe1b0ffd215dfcbe48184c06d9f8100",
+        "bytes": 32916,
+        "visiblePixels": 10362,
+        "transparentPixels": 5808,
+        "bounds": [
+          0,
+          0,
+          105,
+          154
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/dreads.png",
+        "width": 168,
+        "height": 229,
+        "sha256": "e735050014d7b247da13a30fa9321fa0c56e1a8326efa78ef8c2d61a5187d720",
+        "bytes": 66617,
+        "visiblePixels": 24368,
+        "transparentPixels": 14104,
+        "bounds": [
+          0,
+          0,
+          168,
+          229
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/shoulder-back.png",
+        "width": 134,
+        "height": 135,
+        "sha256": "17746158db758bf2bf5f67cabd88edf393bdf35f8a203a13596bfe430a4d3354",
+        "bytes": 26240,
+        "visiblePixels": 7486,
+        "transparentPixels": 10604,
+        "bounds": [
+          0,
+          0,
+          134,
+          135
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/shoulder-front.png",
+        "width": 137,
+        "height": 128,
+        "sha256": "0f213c9cf54a07f99ec5498f045f0694d6679e9a44ff39faef8dfcc6cebccffc",
+        "bytes": 23995,
+        "visiblePixels": 6959,
+        "transparentPixels": 10577,
+        "bounds": [
+          0,
+          0,
+          137,
+          128
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/chest.png",
+        "width": 136,
+        "height": 212,
+        "sha256": "4b0e7ddcc9a615b998f97f7b62530a47733526f223156fb7b00ba49c9365a9c4",
+        "bytes": 58154,
+        "visiblePixels": 21778,
+        "transparentPixels": 7054,
+        "bounds": [
+          0,
+          0,
+          136,
+          212
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/upper-arm-armor-back.png",
+        "width": 108,
+        "height": 190,
+        "sha256": "99513af1e93171b5f1256d0c567cff595d2fa1cadf0904b612aa7103989c0832",
+        "bytes": 14486,
+        "visiblePixels": 4579,
+        "transparentPixels": 15941,
+        "bounds": [
+          1,
+          13,
+          105,
+          178
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/upper-arm-armor-front.png",
+        "width": 107,
+        "height": 190,
+        "sha256": "edb0d3c1561573bc0dcc8944363588cb2dc487dc4f0292425c888bf7a9a4d319",
+        "bytes": 14575,
+        "visiblePixels": 4509,
+        "transparentPixels": 15821,
+        "bounds": [
+          3,
+          13,
+          107,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/belt.png",
+        "width": 229,
+        "height": 297,
+        "sha256": "2971625444972bad8e484dbc23dd0a0221b569f200fae11af0e09d7bae0a77b2",
+        "bytes": 117951,
+        "visiblePixels": 43607,
+        "transparentPixels": 24406,
+        "bounds": [
+          0,
+          0,
+          229,
+          297
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/gauntlet-back.png",
+        "width": 78,
+        "height": 122,
+        "sha256": "0ba4bd5a3e23cf7d4565c8704a44acca79ca8f451d4847e013479c81b9e91b6a",
+        "bytes": 13293,
+        "visiblePixels": 3991,
+        "transparentPixels": 5525,
+        "bounds": [
+          2,
+          4,
+          75,
+          113
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/gauntlet-front.png",
+        "width": 79,
+        "height": 122,
+        "sha256": "68e93f7ca72527f25fd837195496415d1e834c9b089d4a7d621196299d0a94c7",
+        "bytes": 13405,
+        "visiblePixels": 4028,
+        "transparentPixels": 5610,
+        "bounds": [
+          4,
+          5,
+          76,
+          115
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/thigh-clothing-back.png",
+        "width": 80,
+        "height": 204,
+        "sha256": "e75c8648ec0083ea4706ba2849b910ea81cfee91db2f01fed6d74ea546cfb5e7",
+        "bytes": 30845,
+        "visiblePixels": 11841,
+        "transparentPixels": 4479,
+        "bounds": [
+          0,
+          0,
+          80,
+          204
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/thigh-clothing-front.png",
+        "width": 78,
+        "height": 206,
+        "sha256": "55f0d78b46521954ee5d13240045784f10248437e6564f485027b652c023ab46",
+        "bytes": 31486,
+        "visiblePixels": 12063,
+        "transparentPixels": 4005,
+        "bounds": [
+          0,
+          0,
+          78,
+          206
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/shin-clothing-back.png",
+        "width": 75,
+        "height": 214,
+        "sha256": "a9ed176ddce0f85f3b5a322ae064be352678d9c34737954615fab8c0ea4d08f0",
+        "bytes": 33283,
+        "visiblePixels": 11084,
+        "transparentPixels": 4966,
+        "bounds": [
+          0,
+          0,
+          75,
+          214
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/shin-clothing-front.png",
+        "width": 77,
+        "height": 212,
+        "sha256": "9c1c44e24e206b8f93ea1f8daa75c76843535d13b91ef58254e7b74fd61cc4bc",
+        "bytes": 34007,
+        "visiblePixels": 11345,
+        "transparentPixels": 4979,
+        "bounds": [
+          0,
+          0,
+          77,
+          212
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/shield.png",
+        "width": 268,
+        "height": 578,
+        "sha256": "45c7440dc78d22c47d449b6f41cddbced9380d3afce9bc938c86bb46685c1a6f",
+        "bytes": 291361,
+        "visiblePixels": 99510,
+        "transparentPixels": 55394,
+        "bounds": [
+          0,
+          0,
+          268,
+          578
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-shield-spear/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "30cb85b50b282ddd4ab71b2198dac4052cac622df5c19488cf0fc7a92005c42b",
+        "bytes": 1361097,
+        "visiblePixels": 528469,
+        "transparentPixels": 1044395,
+        "bounds": [
+          77,
+          85,
+          789,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bone-shield-spear-weapon-1.png",
+        "width": 93,
+        "height": 979,
+        "sha256": "b8aa0009b09a9609fcdec8a17faea72b643355950d3dbb0513750c8a27984dec",
+        "bytes": 105332,
+        "visiblePixels": 32642,
+        "transparentPixels": 58405,
+        "bounds": [
+          0,
+          0,
+          93,
+          979
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.2,
+    "series": "series03",
+    "sourceReferenceSha256": "11b0cbfb2e44fa2ef59d3a895fe73f6781520433c8b96d964820ceaa3bef7ffe",
+    "layoutSha256": "5a7efb56a46e98af82f46befebf1828915aaf429c29e8b0fb9a1d77482acf990",
+    "inventorySubjectSha256": "54c637a813b4fd9ebea6b000a7ce86ef20ddaf72ecd8386cd7f8bfacc9344e7d"
+  }
+}

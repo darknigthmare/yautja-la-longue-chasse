@@ -1,0 +1,12 @@
+{
+  "variantId": "ref07-blue-dreads-polearm",
+  "referenceId": "ref-07",
+  "source": "production/user-variants-20261205/source/74a7572fdaafcb5081e906d0cd4e1a4b.webp",
+  "output": "production/user-variants-20261205/generated/ref07-blue-dreads-polearm-kit.png",
+  "generator": "image_gen.imagegen",
+  "promptCapture": "Production intent recorded after generation; verbatim original prompt was not retained.",
+  "productionIntent": "Create a transparent modular game-art sheet from the supplied reference: equipped full figure, independent armor-free underbody, biomask, blue dreadlocks, armor and equipment pieces, and polearm. Preserve the reference silhouette, materials and palette within the game art direction. No certification of unseen details.",
+  "nativeOutputPreserved": true,
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1"
+}

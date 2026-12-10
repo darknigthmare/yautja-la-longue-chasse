@@ -1,0 +1,39 @@
+{
+  "id": "commando-rappel",
+  "label": "Commando en descente de corde — silhouette d’insertion",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one isolated transparent 2D game character sprite based strictly on the rappelling commando silhouette in the attached film still from Predator (1987). Match the tiny suspended soldier in the original: hunched torso, round dark head silhouette, bulky field vest/rucksack contour, one arm close to the rope above chest level, bent uneven legs hanging down, boots, viewed slightly from below. The entire body must fit with 10 percent empty margin. Keep the very dark blue-black dawn backlight and restrained barely visible olive cloth highlights; do not invent a visible face or identify the soldier as a named character, since the film still only establishes a silhouette. This is a static suspended pose for later animation by our game engine, realistically hand-painted with crisp readable edges. Do not include helicopter, sky, trees, ground, rope, text, frame, shadow, or other people. The hand grip must be readable so our separate rope can connect to it. True transparent background.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-060.jpg",
+      "sha256": "44344887461209b49b57e5c8d6ee9befd86c11ec2939a802af158b38f2f6ba24"
+    }
+  ],
+  "file": "assets/commando-rappel.png",
+  "generatedSourceBasename": "exec-86c88177-39e4-4cae-a98e-d21848ccbe5e.png",
+  "sha256": "08543e5baf1881aede57c273a4459117951d4ea7ae666bb609bc791aabb90eb1",
+  "width": 1060,
+  "height": 1484,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 161,
+    "y": 154,
+    "width": 707,
+    "height": 1204
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Le plan060 ne permet pas d’identifier le commando ni les détails de sa tenue; la silhouette suspendue est adaptée sans nom d’acteur.",
+    "Une pose fixe seulement : la descente est un déplacement de cette image dans le moteur, pas un cycle de gestes dessiné."
+  ]
+}

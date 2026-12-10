@@ -1,0 +1,57 @@
+{
+  "status": "REVIEWED_WITH_LIMITS",
+  "reviewKind": "assistant-visual-inspection",
+  "recordedAtUtc": "2026-12-09T08:32:42.375210+00:00",
+  "canvasReportSha256": "487587793a0b10c0fcaaa6e29248f334b4a11b51a734e41f0584f497b6b8a21a",
+  "captures": [
+    {
+      "file": "canvas-occupied-stations-left.png",
+      "sha256": "7e8bb57c42848534e071ef7d358cee1251955e8ddb086ba9f52daa6a1f6635fc"
+    },
+    {
+      "file": "canvas-occupied-stations-right.png",
+      "sha256": "5edbf545676ff1842dd5b4245ba3c3b4da0cd5cb4f318416ffa27e4d97b9d1e0"
+    },
+    {
+      "file": "canvas-contact-detail.png",
+      "sha256": "9ae70c35766e72cf7ec82b66f6305d1be6e4a38fd1db3c00fd94990244a10dd6"
+    },
+    {
+      "file": "canvas-glass-detail.png",
+      "sha256": "9b770fdd57d01330fa135d7a0a4b1905de615446cbf7db11562db92ec02c87f5"
+    }
+  ],
+  "findings": [
+    "Thirty compositions show the selected bodies at the observed gondola, interior chair and throne; near transport pixels preserve the intended visible occlusions.",
+    "The enlarged ref10-heavy-cannon-statue composition visibly retains the separation between the red target cross and the pale actual-contact circle on the back hand. Its zoom-4 distance is reported as 22.132833956670936 px; the separate unit-test maximum at zoom 1 is 5.533958489167723 px.",
+    "The enlarged Spiked Tail composition shows face and hands in both reflected directions. No new opaque seat or frame element from the three reflection patches is seen over those areas.",
+    "The glass remains a composition of the original painted sphere and three low-opacity source patches, not reconstructed optics."
+  ],
+  "clipDiagnostic": {
+    "initialFailedAttempts": [
+      "canvas-attempt-2026-12-09T08-25-48.467Z.json",
+      "canvas-attempt-2026-12-09T08-28-55.790Z.json"
+    ],
+    "roundedMaskOutsidePixels": [
+      0,
+      1
+    ],
+    "unsupportedOutsidePixels": [
+      0,
+      0
+    ],
+    "negativeControlOutsidePixels": [
+      368530,
+      368529
+    ],
+    "explanation": "The single changed right-facing pixel has an exact polygon/pixel-square intersection area of 0.011995445805951022 px^2. The final gate retains this raw boundary count and rejects unsupported pixels rather than dilating the production clipping polygon."
+  },
+  "limits": [
+    "No human art approval or 1:1 source fidelity certification.",
+    "Four ambiguous driver stations remain uncalibrated.",
+    "The observed Canopy gondola does not satisfy the separate suspended-harness brief.",
+    "Chariot role is authority, not new driver or ownership eligibility.",
+    "Displayed orientations reuse the existing source perspective; no hidden views or directional body art were created.",
+    "No full-game performance or all-equipment-combination claim."
+  ]
+}

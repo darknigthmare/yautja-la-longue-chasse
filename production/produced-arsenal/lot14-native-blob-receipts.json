@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": "Two immutable LOT14 native arsenal PNG blobs only; no tree, commit, ref or PR mutation",
+  "encoding": "base64",
+  "transport": "Native imagegen data URLs retained in functions.store; unmodified PNG payload",
+  "verification": "Returned GitHub blob SHA equals local git hash-object verified before upload",
+  "blobs": [
+    {
+      "id": "bad-blood-deluxe-sword-neca",
+      "sha": "d4ab4e0e95825452d3f8c522d6675a1a02c40248",
+      "bytes": 693703,
+      "path": "public/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "verified": true
+    },
+    {
+      "id": "bad-blood-ultimate-spear-neca",
+      "sha": "6704cdb5da61b6d8e9cf0012f8646d3dfe2fc44d",
+      "bytes": 426874,
+      "path": "public/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "verified": true
+    }
+  ],
+  "totalBytes": 1120577,
+  "treesCreated": 0,
+  "commitsCreated": 0,
+  "refsModified": 0,
+  "pullRequestsModified": 0
+}

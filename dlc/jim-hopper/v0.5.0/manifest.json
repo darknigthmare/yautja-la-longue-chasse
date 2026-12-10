@@ -1,0 +1,21 @@
+{
+  "id": "predator-hopper-1987",
+  "title": "PREDATOR: HOPPER — La première chasse",
+  "version": "0.5.0",
+  "build": "2026-09-30-v05",
+  "saveKey": "yautja.longhunt.dlc.hopper.v05",
+  "rooms": 120,
+  "regions": 20,
+  "chapters": 64,
+  "intel": 40,
+  "contentClass": "private-fan-dlc",
+  "publicDeploy": false,
+  "officialPixels": false,
+  "hostTarget": "private-dlc/gameplay/predator-hopper-1987",
+  "canonLock": true,
+  "sourceCommit": "3d8efbcfb42939a33093ee3ad923c0e97ff53ff5",
+  "eventMirror": 32,
+  "encounters": 12,
+  "plannedAssets": 96,
+  "optionalObjectiveGroups": 12
+}

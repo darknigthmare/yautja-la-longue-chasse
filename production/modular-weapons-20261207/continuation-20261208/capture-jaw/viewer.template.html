@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture Jaw — kit natif de véhicule</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#11171c;color:#e7edf3}*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:28px 20px 50px}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:8px 0 16px}h2{font-size:1.1rem;margin:0 0 12px}.status{display:inline-block;padding:6px 12px;border:1px solid #a48a49;border-radius:20px;background:#332b18;color:#f5dc9a;font-size:.88rem}p{max-width:85ch}.muted{color:#acbdc9}.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button,a.button{font:inherit;cursor:pointer;border:1px solid #617486;background:#1f2c37;color:#f0f5f8;padding:8px 14px;border-radius:7px;text-decoration:none}button[aria-pressed=true]{border-color:#68d6c6;background:#17443d}button:focus-visible,a:focus-visible{outline:3px solid #f3d87c;outline-offset:3px}.views{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{padding:18px;background:#19232c;border:1px solid #334453;border-radius:10px;min-width:0}.stage{height:690px;max-height:76vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:repeating-conic-gradient(#414b54 0% 25%,#333e47 0% 50%) 0 0/24px 24px;border-radius:5px}.stage img,.stage canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}figcaption{font-size:.87rem;color:#bac8d1;margin-top:12px}figure{margin:0}output{display:block;min-height:1.7em;margin:8px 0 16px;font-size:.9rem;color:#a6e2d7}.files{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.files a{color:#a1e2d6}.proof{margin:24px 0;padding:16px;border-left:3px solid #72c4b8;background:#182a2b}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:9px;border-bottom:1px solid #364756;white-space:nowrap}details{margin-top:24px}summary{cursor:pointer;font-weight:600}code{font-size:.85em}footer{margin-top:30px;font-size:.88rem;color:#a5b6c3}a{color:#a5dfd4}@media(max-width:720px){.views{grid-template-columns:1fr}.stage{height:560px;max-height:70vh}main{padding:20px 12px}.panel{padding:12px}button,a.button{padding:9px 10px}}
+</style>
+</head>
+<body><main>
+<span class="status">Module véhicule — intégration en attente</span>
+<h1>Blade Fighter · Capture Jaw</h1>
+<p>Le maître entier et ses quatre pièces natives. L’assemblage à droite dessine réellement les quatre PNG à leurs coordonnées d’origine. Les écarts servent à examiner les découpes ; ils ne représentent aucun mouvement mécanique.</p>
+<div class="tools" aria-label="Affichage des pièces">
+<button id="assembled" type="button" aria-pressed="true">Assemblage exact</button>
+<button id="separated" type="button" aria-pressed="false">Pièces écartées</button>
+<button id="pivots" type="button" aria-pressed="false">Repères de placement</button>
+<a class="button" href="GAMEPLAY.md">Fiche de gameplay proposée</a>
+</div>
+<output id="loading" aria-live="polite">Chargement des quatre pièces…</output>
+<section class="views" aria-label="Comparaison du maître et des pièces">
+<figure class="panel"><h2>Maître natif conservé</h2><div class="stage"><img src="master.png" width="724" height="2172" alt="Capture Jaw complète fermée, avec ses deux mâchoires, sa racine rouge et sa tige arrière"></div><figcaption>724 × 2172 · copie du PNG original. Aucun redessin.</figcaption></figure>
+<figure class="panel"><h2 id="view-title">Recomposition des quatre PNG</h2><div class="stage"><canvas id="assembly" width="724" height="2172" aria-label="Les quatre pièces à leur placement natif"></canvas></div><figcaption id="caption">Une unité de chaque pièce reste un pixel du maître. Le cadre ajuste uniquement l’échelle d’affichage globale.</figcaption></figure>
+</section>
+<div class="proof"><strong>Recomposition visible vérifiée : erreur alpha 0, erreur des couleurs visibles 0.</strong><p>555 292 pixels visibles conservés. Les pivots sont des repères de placement, sans charnière certifiée. La fidélité artistique et le montage sur un véhicule restent à valider.</p></div>
+<h2>PNG natifs et dossier technique</h2>
+<div class="files"><a href="master.png" download>Maître</a><span>·</span><a href="recomposed.png" download>Recomposition</a><span>·</span><a href="parts/left-jaw.png" download>Mâchoire gauche</a><span>·</span><a href="parts/right-jaw.png" download>Mâchoire droite</a><span>·</span><a href="parts/root.png" download>Racine</a><span>·</span><a href="parts/rear-rod.png" download>Tige</a></div>
+<div class="files"><a href="manifest.json">Manifeste</a><span>·</span><a href="qa/rgba-verification.json">Preuve RGBA</a><span>·</span><a href="qa/cut-sheet.png">Planche de contrôle</a><span>·</span><a href="README.md">Limites et reproduction</a><span>·</span><a href="gameplay.json">Paramètres de gameplay</a></div>
+<details><summary>Coordonnées natives des quatre pièces</summary><p class="muted">Origine x/y et dimensions en pixels du maître. Les rectangles incluent les franges d’alpha faible et ne sont pas des collisions.</p><div class="table-wrap"><table><thead><tr><th>Pièce</th><th>Origine x / y</th><th>Dimensions</th><th>Pivot x / y</th><th>Échelle</th></tr></thead><tbody id="part-table"></tbody></table></div></details>
+<footer>Ce lecteur fonctionne hors ligne avec ses fichiers voisins. Aucun catalogue, renderer de chasse ou contrôleur de véhicule n’est chargé. Le gameplay fourni est une proposition de conception non implémentée.</footer>
+</main>
+<script>
+"use strict";
+const kit = __CAPTURE_JAW_KIT__;
+const canvas=document.getElementById("assembly"), ctx=canvas.getContext("2d");
+const status=document.getElementById("loading");
+let mode="assembled", showPivots=false, ready=false;
+const images=new Map();
+const offsets={"left-jaw":[-180,-35],"right-jaw":[180,-35],"root":[0,70],"rear-rod":[0,250]};
+for(const p of kit.parts){const row=document.createElement("tr");for(const value of [p.label,`${p.sourceRect.x} / ${p.sourceRect.y}`,`${p.width} × ${p.height}`,`${p.pivot.x} / ${p.pivot.y}`,"1"]){const cell=document.createElement("td");cell.textContent=value;row.append(cell);}document.getElementById("part-table").append(row);}
+function render(){
+  if(!ready)return;
+  const margin=showPivots?36:0;
+  const xPad=(mode==="separated"?180:0)+margin,yPad=(mode==="separated"?35:0)+margin;
+  canvas.width=kit.width+xPad*2;canvas.height=kit.height+(mode==="separated"?285:0)+margin*2;
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;
+  for(const p of [...kit.parts].sort((a,b)=>a.z-b.z)){
+    const [dx,dy]=mode==="separated"?offsets[p.id]:[0,0];
+    ctx.drawImage(images.get(p.id),p.sourceRect.x+xPad+dx,p.sourceRect.y+yPad+dy);
+  }
+  if(showPivots){ctx.lineWidth=4;for(const p of kit.parts){const [dx,dy]=mode==="separated"?offsets[p.id]:[0,0];const x=p.pivot.x+xPad+dx,y=p.pivot.y+yPad+dy;ctx.strokeStyle="#061e22";ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(x-17,y);ctx.lineTo(x+17,y);ctx.moveTo(x,y-17);ctx.lineTo(x,y+17);ctx.stroke();ctx.strokeStyle="#88fff0";ctx.lineWidth=4;ctx.stroke();}}
+  canvas.dataset.mode=mode;canvas.dataset.partCount=String(kit.parts.length);canvas.dataset.sourceScale="1";canvas.dataset.pivots=String(showPivots);
+  document.getElementById("assembled").setAttribute("aria-pressed",String(mode==="assembled"));
+  document.getElementById("separated").setAttribute("aria-pressed",String(mode==="separated"));
+  document.getElementById("pivots").setAttribute("aria-pressed",String(showPivots));
+  document.getElementById("view-title").textContent=mode==="assembled"?"Recomposition des quatre PNG":"Pièces écartées pour inspection";
+  canvas.setAttribute("aria-label",mode==="assembled"?"Recomposition native des quatre pièces":"Les mêmes quatre pièces translatées pour inspection, sans animation mécanique");
+  status.textContent=`4 pièces chargées · ${mode==="assembled"?"placement natif exact":"écartement de contrôle"}${showPivots?" · repères de placement visibles":""} · intégration véhicule en attente`;
+}
+document.getElementById("assembled").addEventListener("click",()=>{mode="assembled";render();});
+document.getElementById("separated").addEventListener("click",()=>{mode="separated";render();});
+document.getElementById("pivots").addEventListener("click",()=>{showPivots=!showPivots;render();});
+Promise.all(kit.parts.map(p=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{if(im.naturalWidth!==p.width||im.naturalHeight!==p.height){reject(new Error("Dimensions inattendues : "+p.src));return;}images.set(p.id,im);resolve();};im.onerror=()=>reject(new Error("Fichier introuvable : "+p.src));im.src=p.src;}))).then(()=>{ready=true;render();}).catch(error=>{status.textContent="Chargement incomplet. Conservez les fichiers voisins du lecteur. "+error.message;status.style.color="#ffbaaa";});
+</script>
+</body></html>

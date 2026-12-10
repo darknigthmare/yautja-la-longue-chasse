@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "series03-green-axe-warrior",
+  "date": "2026-12-07",
+  "status": "compiled-no-aggregate",
+  "command": "python scripts/build-user-variants-series03.py --only series03-green-axe-warrior --no-aggregate",
+  "cataloguesModified": false,
+  "compiledFile": "production/user-variants-series03/compiled/series03-green-axe-warrior.json",
+  "compiledSha256": "e3e897583f4902ce4654e09ca9d14e3fcb08bf2f3ca2892c762460ca47fae75a",
+  "layoutFile": "production/user-variants-series03/layouts/series03-green-axe-warrior.json",
+  "bodyParts": 15,
+  "ownedGearParts": 14,
+  "ownedWeaponModels": 1,
+  "defaultPartCount": 29,
+  "bodyReconstructionMaxRGBAError": 0,
+  "mouthPixelsCopiedToTorso": 0,
+  "mouthRoiInBody": [
+    175,
+    82,
+    248,
+    129
+  ],
+  "sourceJointCapRadii": {
+    "head": 0.025
+  },
+  "fullPreview": {
+    "path": "public/assets/user-variants/series03-green-axe-warrior/full.png",
+    "sha256": "aa6a8b00f0f8f4a2d124fc1d461d1c8578b04ee5ad3dfb84d58bf8291af6384e",
+    "size": [
+      1024,
+      1536
+    ],
+    "alphaBoundsAbove16": [
+      168,
+      56,
+      856,
+      1464
+    ],
+    "visiblePixelsAbove16": 522172,
+    "edgePixelsAbove16": {
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0
+    }
+  },
+  "visualReview": {
+    "completeFigureVisible": true,
+    "headMouthNotDuplicatedOnTorso": true,
+    "gearScaleAndPlacementInspected": true,
+    "workbenchAnimationReviewPerformed": false
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "exportCheckpoint": "fourteen-equipment-before-independent-mesh-panels",
+  "maskSourceFile": "generated/series03-green-axe-warrior-mask-empty-20261207b.png",
+  "meshPanelsAtThisCheckpoint": 0,
+  "plannedMeshRegions": [
+    "torso",
+    "upper-arm-back",
+    "upper-arm-front",
+    "thigh-back",
+    "thigh-front"
+  ]
+}

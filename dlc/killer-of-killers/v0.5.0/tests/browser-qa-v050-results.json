@@ -1,0 +1,544 @@
+{
+  "version": "0.5.0",
+  "checks": 107,
+  "passed": 107,
+  "failed": 0,
+  "errors": [],
+  "results": [
+    {
+      "name": "title v0.5",
+      "ok": true,
+      "detail": "Predator: Killer of Killers — DLC Tantalus v0.5.0"
+    },
+    {
+      "name": "version",
+      "ok": true,
+      "detail": "0.5.0"
+    },
+    {
+      "name": "total rooms",
+      "ok": true,
+      "detail": "181"
+    },
+    {
+      "name": "human rooms",
+      "ok": true,
+      "detail": "137"
+    },
+    {
+      "name": "codex",
+      "ok": true,
+      "detail": "100"
+    },
+    {
+      "name": "achievements",
+      "ok": true,
+      "detail": "44"
+    },
+    {
+      "name": "gallery",
+      "ok": true,
+      "detail": "66"
+    },
+    {
+      "name": "challenges",
+      "ok": true,
+      "detail": "78"
+    },
+    {
+      "name": "tactical",
+      "ok": true,
+      "detail": "52"
+    },
+    {
+      "name": "trials",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "name": "intro visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new nav buttons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "game started",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "H01 companion active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4 director profiles",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "director switches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2 tactical objectives current chapter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "26 record cards",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "name": "10 trial cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "backup exports JSON",
+      "ok": true,
+      "detail": "{\"version\":\"0.5.0\",\"unlocked\":{\"human\":0,\"predator\":0},\"comp"
+    },
+    {
+      "name": "backup achievement",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "backup import score",
+      "ok": true,
+      "detail": "4321"
+    },
+    {
+      "name": "ui scale state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ui scale class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contrast class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quick restart increments stat",
+      "ok": true,
+      "detail": "0->1"
+    },
+    {
+      "name": "movement",
+      "ok": true,
+      "detail": "125->172.99999999999983"
+    },
+    {
+      "name": "melee damage",
+      "ok": true,
+      "detail": "44->22"
+    },
+    {
+      "name": "director pressure updates",
+      "ok": true,
+      "detail": "36.604625000000006->38.037595240625"
+    },
+    {
+      "name": "AI reacts to noise",
+      "ok": true,
+      "detail": "engage"
+    },
+    {
+      "name": "thin ice tagged",
+      "ok": true,
+      "detail": "['thin_ice']"
+    },
+    {
+      "name": "thin ice hazard damages",
+      "ok": true,
+      "detail": "100->97.6"
+    },
+    {
+      "name": "flak hazard spawns projectile",
+      "ok": true,
+      "detail": "0->1"
+    },
+    {
+      "name": "Grendel advanced pattern active",
+      "ok": true,
+      "detail": "0->2"
+    },
+    {
+      "name": "Oni advanced pattern active",
+      "ok": true,
+      "detail": "0->2"
+    },
+    {
+      "name": "Warlord advanced pattern active",
+      "ok": true,
+      "detail": "0->2"
+    },
+    {
+      "name": "trial launches",
+      "ok": true,
+      "detail": "TRIAL_GRENDEL"
+    },
+    {
+      "name": "trial room",
+      "ok": true,
+      "detail": "H05_V030_03"
+    },
+    {
+      "name": "trial director relentless",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trial result saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "trial exits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chapter summary opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chapter rank valid",
+      "ok": true,
+      "detail": "S"
+    },
+    {
+      "name": "2 tactical summary cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "record stored H01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "records render stored rank",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "26 chapters present",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "name": "load H01",
+      "ok": true,
+      "detail": "H01"
+    },
+    {
+      "name": "2 tactics H01",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H02",
+      "ok": true,
+      "detail": "H02"
+    },
+    {
+      "name": "2 tactics H02",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H03",
+      "ok": true,
+      "detail": "H03"
+    },
+    {
+      "name": "2 tactics H03",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H04",
+      "ok": true,
+      "detail": "H04"
+    },
+    {
+      "name": "2 tactics H04",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H05",
+      "ok": true,
+      "detail": "H05"
+    },
+    {
+      "name": "2 tactics H05",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H06",
+      "ok": true,
+      "detail": "H06"
+    },
+    {
+      "name": "2 tactics H06",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H07",
+      "ok": true,
+      "detail": "H07"
+    },
+    {
+      "name": "2 tactics H07",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H08",
+      "ok": true,
+      "detail": "H08"
+    },
+    {
+      "name": "2 tactics H08",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H09",
+      "ok": true,
+      "detail": "H09"
+    },
+    {
+      "name": "2 tactics H09",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H10",
+      "ok": true,
+      "detail": "H10"
+    },
+    {
+      "name": "2 tactics H10",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H11",
+      "ok": true,
+      "detail": "H11"
+    },
+    {
+      "name": "2 tactics H11",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H12",
+      "ok": true,
+      "detail": "H12"
+    },
+    {
+      "name": "2 tactics H12",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H13",
+      "ok": true,
+      "detail": "H13"
+    },
+    {
+      "name": "2 tactics H13",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H14",
+      "ok": true,
+      "detail": "H14"
+    },
+    {
+      "name": "2 tactics H14",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H15",
+      "ok": true,
+      "detail": "H15"
+    },
+    {
+      "name": "2 tactics H15",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H16",
+      "ok": true,
+      "detail": "H16"
+    },
+    {
+      "name": "2 tactics H16",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H17",
+      "ok": true,
+      "detail": "H17"
+    },
+    {
+      "name": "2 tactics H17",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H18",
+      "ok": true,
+      "detail": "H18"
+    },
+    {
+      "name": "2 tactics H18",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H19",
+      "ok": true,
+      "detail": "H19"
+    },
+    {
+      "name": "2 tactics H19",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load H20",
+      "ok": true,
+      "detail": "H20"
+    },
+    {
+      "name": "2 tactics H20",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load P01",
+      "ok": true,
+      "detail": "P01"
+    },
+    {
+      "name": "2 tactics P01",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load P02",
+      "ok": true,
+      "detail": "P02"
+    },
+    {
+      "name": "2 tactics P02",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load P03",
+      "ok": true,
+      "detail": "P03"
+    },
+    {
+      "name": "2 tactics P03",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load P04",
+      "ok": true,
+      "detail": "P04"
+    },
+    {
+      "name": "2 tactics P04",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load P05",
+      "ok": true,
+      "detail": "P05"
+    },
+    {
+      "name": "2 tactics P05",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "load P06",
+      "ok": true,
+      "detail": "P06"
+    },
+    {
+      "name": "2 tactics P06",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "canon predator defeat room complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "canon overlay shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "touch controls visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration v0.4 score",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration v0.4 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration new save exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration no errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "no browser console/page errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

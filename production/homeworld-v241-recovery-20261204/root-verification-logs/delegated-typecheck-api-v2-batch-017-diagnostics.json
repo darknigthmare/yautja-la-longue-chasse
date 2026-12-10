@@ -1,0 +1,223 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2620,
+  "nextIndex": 2655,
+  "completedFiles": [
+    {
+      "index": 2620,
+      "path": "app/game/BiomaskArchive.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2621,
+      "path": "app/game/HunterLookBasics.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2622,
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2623,
+      "path": "app/game/PitPersonalFighterCardV147.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2624,
+      "path": "app/game/ActionGlyphV200.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2625,
+      "path": "app/game/TrophyUsagesV147.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2626,
+      "path": "app/game/CloudAccountV71.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2627,
+      "path": "app/game/HomeworldModularHunter.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2628,
+      "path": "app/game/GameVersionBadge.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2629,
+      "path": "app/game/CampaignCoopNetPanelV223.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2630,
+      "path": "app/game/CampaignCoopExercisePanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2631,
+      "path": "app/game/CampaignCoopLobbyPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2632,
+      "path": "app/game/CampaignMainMenu.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2633,
+      "path": "app/game/MausoleumCinemaM058.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2634,
+      "path": "app/game/Mausoleum.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2635,
+      "path": "app/game/PitDlcSilhouette.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2636,
+      "path": "app/game/PitDlcPackPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2637,
+      "path": "app/game/data/lastLooksOriginal.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2638,
+      "path": "app/game/data/lastLooks.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2639,
+      "path": "app/game/LastLooksDuel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2640,
+      "path": "app/game/LastLooksListening.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2641,
+      "path": "app/game/LastLooksMirrorEvidence.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2642,
+      "path": "app/game/LastLooksCounterweight.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2643,
+      "path": "app/game/LastLooksTusk.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2644,
+      "path": "app/game/LastLooksRope.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2645,
+      "path": "app/game/LastLooksRelief.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2646,
+      "path": "app/game/LastLooksShutter.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2647,
+      "path": "app/game/LastLooksGong.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2648,
+      "path": "app/game/LastLooksStoneTrack.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2649,
+      "path": "app/game/LastLooksRecovery.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2650,
+      "path": "app/game/LastLooksOutlawConvoy.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2651,
+      "path": "app/game/LastLooksPreyHunt.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2652,
+      "path": "app/game/LastLooksHookImprint.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2653,
+      "path": "app/game/LastLooksPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2654,
+      "path": "app/game/PitBonusTrialPanelV1.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 21.101748659000002,
+  "finalMemoryKiB": {
+    "rss": 1740856,
+    "heapTotal": 1607872,
+    "heapUsed": 1579231,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 41213503,
+    "systemCPUTime": 2593426,
+    "maxRSS": 1740856,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 545329,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 32,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 19732,
+    "involuntaryContextSwitches": 1831
+  }
+}

@@ -1,0 +1,34 @@
+.panel{min-width:0;min-height:100%;padding:22px;color:#e3e7d4;background:radial-gradient(ellipse at 70% 0,#223c31aa,transparent 58%),#0a1612;font:14px/1.5 system-ui,sans-serif}
+.panel *{box-sizing:border-box}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1px solid #718b6b36}
+.header h2{margin:4px 0 7px;font:550 clamp(21px,2.4vw,31px)/1.15 system-ui,sans-serif;letter-spacing:.02em}
+.header p{margin:0;color:#b1bfab;max-width:680px}
+.eyebrow{margin:0;color:#c5bd8d!important;font-size:10px;font-weight:650;letter-spacing:.17em;text-transform:uppercase}
+.panel button{min-height:38px;border:1px solid #91a47b73;border-radius:4px;padding:8px 13px;background:#233b2ddd;color:#ecedd6;font:600 12px/1.35 system-ui,sans-serif;cursor:pointer}
+.panel button:hover:not(:disabled){background:#344a35;border-color:#c3ca8c}
+.panel button:focus-visible,.panel input:focus-visible,.panel select:focus-visible{outline:2px solid #e6d49b;outline-offset:3px}
+.panel button:disabled{opacity:.42;cursor:default}
+.header>button{flex-shrink:0}
+.rules{display:flex;flex-wrap:wrap;gap:10px 24px;margin:17px 0;color:#bac9af;font-size:12px}
+.rules span{display:flex;align-items:center;gap:8px}.rules b{font-size:17px;font-weight:600;color:#e5d7a4}
+.supplyNote{margin:0;color:#9eaf98;font-size:11px}
+.prepare{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(255px,.8fr);gap:22px;margin-top:18px;align-items:start}
+.catalogue{min-width:0}.filters{display:grid;grid-template-columns:minmax(160px,1.3fr) repeat(2,minmax(125px,1fr));gap:10px}
+.filters label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#b3c1a8}
+.filters input,.filters select{min-width:0;width:100%;min-height:39px;padding:8px 9px;border:1px solid #71866a65;border-radius:4px;color:#e3e7d4;background:#0a1814;font:inherit}
+.catalogueHeading{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 10px;font-size:11px;color:#9eaf98}
+.catalogueHeading strong{font-size:12px;color:#cfdbc4}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.panel .profile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:12px;text-align:left;background:#10241bd1;border-color:#526c4b50;overflow:hidden}
+.panel .profile[aria-pressed=true]{border-color:#d4cb91;background:#2c3b25;box-shadow:inset 3px 0 #d4cb91}
+.profile>span{font-size:9px;color:#94ab91;letter-spacing:.03em}.profile>strong{font-size:13px;font-weight:600;color:#e4e6cc}.profile small{font-size:10px;color:#b5c3a9}.profile em{margin-top:auto;font-size:9px;color:#acb58c;font-style:normal}.profile[data-capture-profile-available=false] em{color:#c6a785}
+.pagination{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}.pagination span{font-size:11px;color:#aab89f}.empty{padding:24px;text-align:center;border:1px dashed #7b8b6655;color:#abb99e}
+.selected{position:sticky;top:15px;display:flex;flex-direction:column;gap:11px;min-width:0;padding:17px;border:1px solid #7489665e;border-radius:5px;background:linear-gradient(155deg,#263a29bd,#0a1714)}
+.portrait{display:flex;align-items:center;justify-content:center;min-height:220px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#9fb58d22,transparent 67%);border-bottom:1px solid #b2bf9450}
+.image{display:block;width:230px;max-width:100%;height:230px;object-fit:contain;object-position:center bottom}.cutout{display:block;flex:none;background-repeat:no-repeat}
+.selected h3{margin:0;font:550 23px/1.15 system-ui,sans-serif}.selected p{margin:0;font-size:12px;line-height:1.55}.selected .role{font-size:11px;color:#b8c5a4}.method{padding-top:10px;border-top:1px solid #65795b50;color:#d0d5ac}.selected>button{margin-top:5px;background:#3c4a2d;color:#f0eaca;border-color:#c5bc7b9c}
+.condition{padding:10px;border-left:2px solid #b3b576;background:#40432342;color:#d5d4a9}.artNote{font-size:10px;line-height:1.4;color:#9faf9c}
+.failure,.notice{padding:12px 14px;margin:15px 0;border:1px solid #be947755;border-radius:4px;background:#3b261eaa;color:#eed0b5;font-size:12px}.failure p,.notice p{margin:0}.failure button,.notice button{margin-top:9px}.notice{border-color:#91ad6c55;background:#25391d99;color:#cfddbd}
+.selected .failure{margin:0}.return{max-width:720px;margin:28px auto;padding:24px;border:1px solid #92a47770;background:#182b21;border-radius:5px}.return h3{font-size:26px;margin:7px 0 12px;font-weight:550}.return>button{margin-top:12px}.return>p{color:#becdb4}
+.scene{position:relative;min-width:0;margin:16px -22px -22px;isolation:isolate}.scene>section{min-height:560px}
+@media(max-width:980px){.prepare{grid-template-columns:minmax(0,1.35fr) minmax(245px,.8fr);gap:14px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.portrait{min-height:180px}.image{height:185px}.selected{padding:13px}}
+@media(max-width:640px){.panel{padding:14px}.header{gap:12px;flex-direction:column}.header>button{min-height:36px;font-size:11px}.header h2{font-size:23px}.header p{font-size:12px}.rules{gap:8px 15px;font-size:10px}.prepare{display:flex;flex-direction:column-reverse;gap:18px}.selected{position:static;width:100%;display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px 12px;padding:12px}.selected .portrait{grid-row:1/5;min-height:140px;border:0}.portrait .image{width:105px;height:145px}.portrait .cutout{transform:scale(.43);transform-origin:center center;margin:-40px -50px}.selected h3{font-size:21px}.selected>p:not(.eyebrow):not(.role),.selected>button,.selected>.artNote{grid-column:1/-1}.selected>button{width:100%;min-height:42px}.catalogue{width:100%}.catalogueHeading span{max-width:170px;text-align:right}.grid{grid-template-columns:1fr 1fr}.panel .profile{min-height:127px;padding:10px}.profile>strong{font-size:12px}.profile>span{font-size:8px}.profile small,.profile em{font-size:9px}.pagination{gap:8px}.pagination button{font-size:10px;padding:7px 9px}.return{padding:17px;margin:20px auto}.scene{margin:14px -14px -14px}.scene>section{min-height:520px}}

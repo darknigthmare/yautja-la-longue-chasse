@@ -1,0 +1,458 @@
+{
+  "part": "clan",
+  "at": "2026-12-06T10:12:03.785Z",
+  "steps": [
+    {
+      "name": "convoy",
+      "samples": [
+        {
+          "x": "216",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "328.2699197396694",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "457.8461863932729",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "601.8461538675783",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "731.4461538461833",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "852.3669968218489",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "932.1675149014724",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1016.1990749239935",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1115.7535806588992",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1230.9461750064174",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1331.7461539715848",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1389.3461538528506",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1490.1461538461956",
+          "phase": "convoy",
+          "convoyX": "180",
+          "integrity": "100",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1590.9461538461562",
+          "phase": "convoy",
+          "convoyX": "182",
+          "integrity": "100",
+          "motion": "rolling",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi attend : ouvre la route jusqu'au relais suivant."
+        },
+        {
+          "x": "1706.1461538461551",
+          "phase": "convoy",
+          "convoyX": "220",
+          "integrity": "100",
+          "motion": "rolling",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi roule vers le relais suivant."
+        },
+        {
+          "x": "428.77299597404186",
+          "phase": "convoy",
+          "convoyX": "267",
+          "integrity": "100",
+          "motion": "rolling",
+          "hold": "0",
+          "held": "0",
+          "tracker": "convoy",
+          "trackerText": "ConvoiRelais 0/3 · intégrité 100 %Le convoi roule vers le relais suivant."
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "04-convoy-in-world.png"
+    },
+    {
+      "name": "evacuation",
+      "point": 1374,
+      "samples": [
+        {
+          "x": "216",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "221.6119675925926",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "303.0302296600436",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "392.9243983471203",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "482.9230932190817",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "572.9230771240418",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "662.9230769255552",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "752.9230769231075",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "842.9230769230775",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "932.9230769230772",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "1022.9230769230772",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "1127.9230769230771",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "1217.9230769230771",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Rejoins le point d'embarquement 1/3."
+        },
+        {
+          "x": "1307.9230769230771",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1397.9230769230771",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3457694528602",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3464011794588",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3464011794588",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3464011794588",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3464011794588",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3464011794588",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3464011794588",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        },
+        {
+          "x": "1424.3464011794588",
+          "phase": "holds",
+          "convoyX": "0",
+          "integrity": "0",
+          "motion": "waiting",
+          "hold": "0",
+          "held": "0",
+          "tracker": "holds",
+          "trackerText": "Point d'embarquementPoint 1/3 · tiens encore 10 s · évacués 0 · pertes 0Les blessés sont sous le feu !"
+        }
+      ]
+    },
+    {
+      "name": "shot",
+      "file": "05-evacuation-hold-zone.png"
+    },
+    {
+      "name": "pageerrors",
+      "errors": []
+    }
+  ]
+}

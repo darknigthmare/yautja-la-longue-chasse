@@ -1,0 +1,1028 @@
+{
+  "variant": {
+    "id": "series02-copper-openhelm",
+    "name": "Casque ouvert et armure cuivre",
+    "referenceId": "series02-copper-openhelm-ref",
+    "description": "Casque cuivre laissant le visage visible; peau rouge; dreads bagués.",
+    "fullBodySrc": "/assets/user-variants/series02-copper-openhelm/full.png",
+    "referenceSrc": "/assets/user-variants/series02-copper-openhelm-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 92.51529,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 74.77294,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 60.25647,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 163.48471,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 181.22706,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 195.74353,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 108.64471,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 95.74118,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 89.28941,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 147.35529,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 160.25882,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 166.71059,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 1199 × 1482 — référence buste. Parties cachées/reconstituées : jambes, pieds, dos. Casque ouvert : le visage rouge et les mandibules demeurent visibles, la zone centrale du casque est transparente.; Référence cadrée jusqu’au bassin : jambes, pieds et dos reconstitués.; Plastron asymétrique séparé en grande plaque et petite plaque pectorale.; QA : extraction de la composante principale des dreadlocks afin d’exclure un fragment voisin de gorgerin.",
+    "defaultPartIds": [
+      "series02-copper-openhelm-head",
+      "series02-copper-openhelm-torso",
+      "series02-copper-openhelm-pelvis",
+      "series02-copper-openhelm-upper-arm-back",
+      "series02-copper-openhelm-upper-arm-front",
+      "series02-copper-openhelm-forearm-back",
+      "series02-copper-openhelm-forearm-front",
+      "series02-copper-openhelm-hand-back",
+      "series02-copper-openhelm-hand-front",
+      "series02-copper-openhelm-thigh-back",
+      "series02-copper-openhelm-thigh-front",
+      "series02-copper-openhelm-shin-back",
+      "series02-copper-openhelm-shin-front",
+      "series02-copper-openhelm-foot-back",
+      "series02-copper-openhelm-foot-front",
+      "series02-copper-openhelm-mask",
+      "series02-copper-openhelm-dreads",
+      "series02-copper-openhelm-neck-wrap",
+      "series02-copper-openhelm-shoulder-back",
+      "series02-copper-openhelm-shoulder-front",
+      "series02-copper-openhelm-chest",
+      "series02-copper-openhelm-chest-accent",
+      "series02-copper-openhelm-gauntlet-back",
+      "series02-copper-openhelm-gauntlet-front",
+      "series02-copper-openhelm-trophies",
+      "series02-copper-openhelm-belt",
+      "series02-copper-openhelm-greave-back",
+      "series02-copper-openhelm-greave-front"
+    ],
+    "weaponEntryIds": []
+  },
+  "parts": [
+    {
+      "id": "series02-copper-openhelm-head",
+      "variantId": "series02-copper-openhelm",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series02-copper-openhelm/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 103.11765,
+        "y": 24.70588,
+        "width": 52.94118,
+        "height": 76.58824
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-torso",
+      "variantId": "series02-copper-openhelm",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series02-copper-openhelm/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 81.94118,
+        "y": 76.94118,
+        "width": 93.52941,
+        "height": 117.52941
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-pelvis",
+      "variantId": "series02-copper-openhelm",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series02-copper-openhelm/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 94.64706,
+        "y": 157.05882,
+        "width": 68.11765,
+        "height": 96.35294
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-upper-arm-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series02-copper-openhelm/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 65.70588,
+        "y": 92.82353,
+        "width": 39.17647,
+        "height": 66.70588
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-upper-arm-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series02-copper-openhelm/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.47059,
+        "y": 92.11765,
+        "width": 39.52941,
+        "height": 67.41176
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-forearm-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series02-copper-openhelm/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 52.64706,
+        "y": 138.70588,
+        "width": 35.29412,
+        "height": 63.88235
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-forearm-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series02-copper-openhelm/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 168.05882,
+        "y": 138.35294,
+        "width": 35.64706,
+        "height": 64.23529
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-hand-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series02-copper-openhelm/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 48.05882,
+        "y": 187.76471,
+        "width": 27.17647,
+        "height": 46.23529
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-hand-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series02-copper-openhelm/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 180.76471,
+        "y": 187.76471,
+        "width": 27.17647,
+        "height": 46.58824
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-thigh-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series02-copper-openhelm/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 84.41176,
+        "y": 180.0,
+        "width": 30.70588,
+        "height": 96.35294
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-thigh-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series02-copper-openhelm/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.88235,
+        "y": 180.0,
+        "width": 31.05882,
+        "height": 96.35294
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-shin-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series02-copper-openhelm/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 78.05882,
+        "y": 250.58824,
+        "width": 33.88235,
+        "height": 100.58824
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-shin-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series02-copper-openhelm/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 144.41176,
+        "y": 250.58824,
+        "width": 32.47059,
+        "height": 100.58824
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-foot-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series02-copper-openhelm/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 62.88235,
+        "y": 333.52941,
+        "width": 38.82353,
+        "height": 31.41176
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-foot-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series02-copper-openhelm/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 152.52941,
+        "y": 333.52941,
+        "width": 39.17647,
+        "height": 31.41176
+      },
+      "removable": false
+    },
+    {
+      "id": "series02-copper-openhelm-mask",
+      "variantId": "series02-copper-openhelm",
+      "slot": "mask",
+      "name": "Casque cuivre ouvert au visage",
+      "src": "/assets/user-variants/series02-copper-openhelm/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 97.35412,
+        "y": 13.74,
+        "width": 61.29176,
+        "height": 83.79
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-dreads",
+      "variantId": "series02-copper-openhelm",
+      "slot": "dreads",
+      "name": "Dreadlocks à bagues cuivre",
+      "src": "/assets/user-variants/series02-copper-openhelm/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 84.45059,
+        "y": 22.29,
+        "width": 87.09882,
+        "height": 92.34
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-neck-wrap",
+      "variantId": "series02-copper-openhelm",
+      "slot": "neck-wrap",
+      "name": "Gorgerin noir nervuré",
+      "src": "/assets/user-variants/series02-copper-openhelm/neck-wrap.png",
+      "bone": "torso",
+      "z": 66,
+      "placement": {
+        "x": 102.19294,
+        "y": 78.72,
+        "width": 51.61412,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-shoulder-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "shoulder-back",
+      "name": "Épaulière cuivre stratifiée",
+      "src": "/assets/user-variants/series02-copper-openhelm/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 66.70824,
+        "y": 90.69,
+        "width": 45.16235,
+        "height": 49.59
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-shoulder-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "shoulder-front",
+      "name": "Épaulière cuivre arrondie",
+      "src": "/assets/user-variants/series02-copper-openhelm/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 148.96824,
+        "y": 90.69,
+        "width": 43.54941,
+        "height": 44.46
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-chest",
+      "variantId": "series02-copper-openhelm",
+      "slot": "chest",
+      "name": "Grande plaque pectorale asymétrique",
+      "src": "/assets/user-variants/series02-copper-openhelm/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 88.48294,
+        "y": 102.66,
+        "width": 46.77529,
+        "height": 71.82
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-chest-accent",
+      "variantId": "series02-copper-openhelm",
+      "slot": "chest-accent",
+      "name": "Plaque pectorale ronde",
+      "src": "/assets/user-variants/series02-copper-openhelm/chest-accent.png",
+      "bone": "torso",
+      "z": 45,
+      "placement": {
+        "x": 134.45176,
+        "y": 104.37,
+        "width": 43.54941,
+        "height": 49.59
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-gauntlet-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "gauntlet-back",
+      "name": "Brassard cuivre arrière",
+      "src": "/assets/user-variants/series02-copper-openhelm/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 43.71072,
+        "y": 145.32067,
+        "width": 45.99503,
+        "height": 58.31865
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-gauntlet-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "gauntlet-front",
+      "name": "Brassard cuivre avant",
+      "src": "/assets/user-variants/series02-copper-openhelm/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 166.29425,
+        "y": 145.32067,
+        "width": 45.99503,
+        "height": 58.31865
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-trophies",
+      "variantId": "series02-copper-openhelm",
+      "slot": "trophies",
+      "name": "Petit trophée osseux de poitrine",
+      "src": "/assets/user-variants/series02-copper-openhelm/trophies.png",
+      "bone": "pelvis",
+      "z": 56,
+      "placement": {
+        "x": 132.83882,
+        "y": 126.6,
+        "width": 29.03294,
+        "height": 41.04
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-belt",
+      "variantId": "series02-copper-openhelm",
+      "slot": "belt",
+      "name": "Étoffe de taille grise déchirée",
+      "src": "/assets/user-variants/series02-copper-openhelm/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 84.45059,
+        "y": 162.51,
+        "width": 88.71176,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-greave-back",
+      "variantId": "series02-copper-openhelm",
+      "slot": "greave-back",
+      "name": "Grève cuivre arrière reconstituée",
+      "src": "/assets/user-variants/series02-copper-openhelm/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 73.96314,
+        "y": 280.30267,
+        "width": 43.55607,
+        "height": 72.21465
+      },
+      "removable": true
+    },
+    {
+      "id": "series02-copper-openhelm-greave-front",
+      "variantId": "series02-copper-openhelm",
+      "slot": "greave-front",
+      "name": "Grève cuivre sanglée avant reconstituée",
+      "src": "/assets/user-variants/series02-copper-openhelm/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 138.48079,
+        "y": 280.30267,
+        "width": 43.55607,
+        "height": 72.21465
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [],
+  "weaponAssets": [],
+  "verification": {
+    "id": "series02-copper-openhelm",
+    "sourceKitSha256": "92a8b60cc962e705d775536d6084a8190eb84352ff046dfc6b3abdff5d1b3fc4",
+    "equipmentSources": {},
+    "fullCrop": [
+      37,
+      9,
+      456,
+      995
+    ],
+    "bodyCrop": [
+      530,
+      35,
+      457,
+      969
+    ],
+    "sourceBodySize": [
+      457,
+      969
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 13,
+    "weaponCount": 0,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/head.png",
+        "width": 150,
+        "height": 217,
+        "sha256": "98ac0f0ac4bad2d8da64e595db1f23354f77d21a9cb1e482e9c2ab086fbc0741",
+        "bytes": 57293,
+        "visiblePixels": 20639,
+        "transparentPixels": 11911,
+        "bounds": [
+          0,
+          0,
+          150,
+          217
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/torso.png",
+        "width": 265,
+        "height": 333,
+        "sha256": "d6346aded6ee4ceb70476f0e0e7b242dd09902603967aa0cb741d34133d4793a",
+        "bytes": 130090,
+        "visiblePixels": 51834,
+        "transparentPixels": 36411,
+        "bounds": [
+          0,
+          0,
+          265,
+          333
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/pelvis.png",
+        "width": 193,
+        "height": 273,
+        "sha256": "73c62b6e35fa2d9c1988d56b0c1a2ba90effeda91cfae8cce0ba9f8ba259b735",
+        "bytes": 64085,
+        "visiblePixels": 27156,
+        "transparentPixels": 25533,
+        "bounds": [
+          0,
+          0,
+          193,
+          273
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/upper-arm-back.png",
+        "width": 111,
+        "height": 189,
+        "sha256": "241eb10107ba0311a0f0bd41b830afbd50f00a8f86af1d6e52fa0f0ad7b19191",
+        "bytes": 22124,
+        "visiblePixels": 8020,
+        "transparentPixels": 12959,
+        "bounds": [
+          0,
+          0,
+          111,
+          189
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/upper-arm-front.png",
+        "width": 112,
+        "height": 191,
+        "sha256": "1ff2d140d62922d148e76a7ca87e20a5fd2c9b66ed3aede621ecd0d728624517",
+        "bytes": 24752,
+        "visiblePixels": 8929,
+        "transparentPixels": 12463,
+        "bounds": [
+          0,
+          0,
+          112,
+          191
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/forearm-back.png",
+        "width": 100,
+        "height": 181,
+        "sha256": "9c1f466a1f74c37fd5d4ab2535589c4589f92335c7c29f9e00167e9374d3a6e3",
+        "bytes": 24287,
+        "visiblePixels": 8859,
+        "transparentPixels": 9241,
+        "bounds": [
+          0,
+          0,
+          100,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/forearm-front.png",
+        "width": 101,
+        "height": 182,
+        "sha256": "d8ada0ce2130f9ceebddc0b0243c106c0cabefa4439ba09fe9becc737f6fadc0",
+        "bytes": 25065,
+        "visiblePixels": 9099,
+        "transparentPixels": 9283,
+        "bounds": [
+          0,
+          0,
+          101,
+          182
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/hand-back.png",
+        "width": 77,
+        "height": 131,
+        "sha256": "91efdbdd65fc1d243b9017d4271da49f3fb618885f6e1d8410473f799d5f2857",
+        "bytes": 16103,
+        "visiblePixels": 5343,
+        "transparentPixels": 4744,
+        "bounds": [
+          0,
+          0,
+          77,
+          131
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/hand-front.png",
+        "width": 77,
+        "height": 132,
+        "sha256": "2db87930fb71a7140bed4c7359e975a191ba9a7985f92098a5203263cb149600",
+        "bytes": 15902,
+        "visiblePixels": 5423,
+        "transparentPixels": 4741,
+        "bounds": [
+          0,
+          0,
+          77,
+          132
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/thigh-back.png",
+        "width": 87,
+        "height": 273,
+        "sha256": "e20a6136e233cf0c0277cf73b4505da0a50d42bba09d965cf2b46e185bb804db",
+        "bytes": 42035,
+        "visiblePixels": 17020,
+        "transparentPixels": 6731,
+        "bounds": [
+          0,
+          0,
+          87,
+          273
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/thigh-front.png",
+        "width": 88,
+        "height": 273,
+        "sha256": "f9517245e3a2fd86d9028b953a3a1a3f5be67b667542a991a9d0dcc4a4b644b0",
+        "bytes": 44210,
+        "visiblePixels": 17909,
+        "transparentPixels": 6115,
+        "bounds": [
+          0,
+          0,
+          88,
+          273
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/shin-back.png",
+        "width": 96,
+        "height": 285,
+        "sha256": "b221f973f077c79849f74fd57a2175859d544a1b62503740f81a765302d96710",
+        "bytes": 43204,
+        "visiblePixels": 17292,
+        "transparentPixels": 10068,
+        "bounds": [
+          0,
+          0,
+          96,
+          285
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/shin-front.png",
+        "width": 92,
+        "height": 285,
+        "sha256": "c17561f7cae5df0e18cd1f87895caf7f6d6cb6ee15927a438d2272684017b6fd",
+        "bytes": 44057,
+        "visiblePixels": 17513,
+        "transparentPixels": 8707,
+        "bounds": [
+          0,
+          0,
+          92,
+          285
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/foot-back.png",
+        "width": 110,
+        "height": 89,
+        "sha256": "10c48d4d35aa0bdcf091425885f6bee6e334c8de6a4e288e4c6378bd4e2962b8",
+        "bytes": 16995,
+        "visiblePixels": 6160,
+        "transparentPixels": 3630,
+        "bounds": [
+          0,
+          0,
+          110,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/foot-front.png",
+        "width": 111,
+        "height": 89,
+        "sha256": "e26c75ba8d78c7ad1c480145fbb350bab6c12d5c547dab1ab206e1b2eb2000c0",
+        "bytes": 17732,
+        "visiblePixels": 6278,
+        "transparentPixels": 3601,
+        "bounds": [
+          0,
+          0,
+          111,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/mask.png",
+        "width": 172,
+        "height": 235,
+        "sha256": "2915c786e8b7b604e52af57c4b332700105f4093f41f55ac76196f125dff93e4",
+        "bytes": 62910,
+        "visiblePixels": 21521,
+        "transparentPixels": 18899,
+        "bounds": [
+          0,
+          0,
+          172,
+          235
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/dreads.png",
+        "width": 239,
+        "height": 252,
+        "sha256": "2640346eb12d11c4cec0fe5e117ed73398aed3b342c8235b872350f65947c97d",
+        "bytes": 82771,
+        "visiblePixels": 31455,
+        "transparentPixels": 28773,
+        "bounds": [
+          0,
+          0,
+          239,
+          252
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/neck-wrap.png",
+        "width": 146,
+        "height": 94,
+        "sha256": "96ab02ba700e05c1528676bfbfcb67ebd2166ef1f0a56f181b3dd29c7c3181f1",
+        "bytes": 28069,
+        "visiblePixels": 10243,
+        "transparentPixels": 3481,
+        "bounds": [
+          0,
+          0,
+          146,
+          94
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/shoulder-back.png",
+        "width": 128,
+        "height": 137,
+        "sha256": "3ffe6edf4f7bf983369214e79625fadb965bba6cc817d18923069eac96665720",
+        "bytes": 33181,
+        "visiblePixels": 11218,
+        "transparentPixels": 6318,
+        "bounds": [
+          0,
+          0,
+          128,
+          137
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/shoulder-front.png",
+        "width": 123,
+        "height": 119,
+        "sha256": "d680687501e607c1cbb1172caebc647799f91750ddb49efb50db7601d70f6d3f",
+        "bytes": 30725,
+        "visiblePixels": 10671,
+        "transparentPixels": 3966,
+        "bounds": [
+          0,
+          0,
+          123,
+          119
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/chest.png",
+        "width": 127,
+        "height": 196,
+        "sha256": "bd00b98a6edf3e442ee4df28bf88691fd7b1d8edb63e67bb8434bff5862739a2",
+        "bytes": 46074,
+        "visiblePixels": 15961,
+        "transparentPixels": 8931,
+        "bounds": [
+          0,
+          0,
+          127,
+          196
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/chest-accent.png",
+        "width": 117,
+        "height": 136,
+        "sha256": "5b53d774bede85dbdf3bb91cec802586927091332d9e73b950d1556747335929",
+        "bytes": 31955,
+        "visiblePixels": 11116,
+        "transparentPixels": 4796,
+        "bounds": [
+          0,
+          0,
+          117,
+          136
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/gauntlet-back.png",
+        "width": 137,
+        "height": 189,
+        "sha256": "dbd42e97141c76694efd8ed903d96eb129eb95751b351c1cd16f316053613896",
+        "bytes": 36036,
+        "visiblePixels": 11808,
+        "transparentPixels": 14085,
+        "bounds": [
+          7,
+          9,
+          127,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/gauntlet-front.png",
+        "width": 136,
+        "height": 188,
+        "sha256": "1c91717003f0b6b62817788314fb00e1bb95498100c541be4b0e186e234bc64e",
+        "bytes": 35678,
+        "visiblePixels": 11708,
+        "transparentPixels": 13860,
+        "bounds": [
+          10,
+          10,
+          128,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/trophies.png",
+        "width": 94,
+        "height": 118,
+        "sha256": "0168d854779ae27cab8387aeacabbf5622f7208a9615bdd27cece1332a66d03f",
+        "bytes": 15753,
+        "visiblePixels": 4331,
+        "transparentPixels": 6761,
+        "bounds": [
+          0,
+          0,
+          94,
+          118
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/belt.png",
+        "width": 249,
+        "height": 141,
+        "sha256": "e32b176f1fb1ee19a34d3b7c4be2e67ef16f61cfa4b67d3da5368cfc701262f1",
+        "bytes": 57860,
+        "visiblePixels": 21365,
+        "transparentPixels": 13744,
+        "bounds": [
+          0,
+          0,
+          249,
+          141
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/greave-back.png",
+        "width": 125,
+        "height": 199,
+        "sha256": "f10152b2f59c3f8e592c4989fcf26b700a8ac6147a25d210379740933fd84b4e",
+        "bytes": 39489,
+        "visiblePixels": 13908,
+        "transparentPixels": 10967,
+        "bounds": [
+          15,
+          3,
+          120,
+          195
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/greave-front.png",
+        "width": 127,
+        "height": 201,
+        "sha256": "329f78f2c28884bf7a9782911fea3ad8b0d2365a278fcbc644050dc20fe368ad",
+        "bytes": 39443,
+        "visiblePixels": 13820,
+        "transparentPixels": 11707,
+        "bounds": [
+          5,
+          3,
+          109,
+          198
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series02-copper-openhelm/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "dc32befc74238c44ba0e0323dbbcc682c80bdcfcb2a8e2c05b98f4387cc289af",
+        "bytes": 1194981,
+        "visiblePixels": 482667,
+        "transparentPixels": 1090197,
+        "bounds": [
+          183,
+          55,
+          840,
+          1460
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "series": "series02",
+    "sourceReferenceSha256": "7f3742774c15e0dac018942bf05b0b204e57a5bb7606a31faf601f596d375970",
+    "layoutSha256": "3aabf7c85cc5464e1198ac40925427b3f094370a60d2f7c3bf3670713de2f0fa"
+  }
+}

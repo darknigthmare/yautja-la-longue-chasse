@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "nativeFileHashesVerified": 221,
+  "models": 47,
+  "completeViews": 49,
+  "parts": 172,
+  "relativePaths": true,
+  "standaloneBrowser": "Chromium 158.0.8127.0",
+  "standaloneModelsExercised": [
+    "jungle-articulated-arm",
+    "viper-wrist-gauntlet-left-neca",
+    "viper-wrist-gauntlet-right-neca",
+    "ahab-wrist-blades-three-neca",
+    "falconer-drone",
+    "wolf-combistick-avpr",
+    "wolf-shuriken-avpr"
+  ],
+  "errors": []
+}

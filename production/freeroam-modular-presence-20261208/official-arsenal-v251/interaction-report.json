@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "results": [],
+  "failure": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:37991/?reset=1\", waiting until \"load\"\u001b[22m\n",
+  "errors": [],
+  "missingLocalAssets": [],
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "browserProcesses": 1,
+  "isolation": "This attempt planned separate resource-audit and interaction processes, but the first process crashed at initial page.goto. The second process was never launched. No complete pass or production-browser performance claim.",
+  "scope": "Production workshop, archive, actual rig, durable save writer and isolated LOT16 campaign. Fixture grants its own equipment; unlock refusal is verified separately by the V251 unit suite. No full-game or 1:1 art certification.",
+  "plannedBrowserProcesses": 2,
+  "lastStage": "fixture launch: page.goto, before any scenario"
+}

@@ -1,0 +1,49 @@
+{
+  "batch": 20,
+  "command": [
+    "node",
+    "--max-old-space-size=2048",
+    "--max-semi-space-size=4",
+    "--optimize-for-size",
+    "--expose-gc",
+    "/workspace/scratch/80d70c1168ca/audit/homeworld-v241-followup-20261204/delegated-typecheck-api-v2-worker.cjs",
+    "/workspace/scratch/ba0c9f06b5e0/yautja/production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-020-request.json",
+    "/workspace/scratch/ba0c9f06b5e0/yautja/production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-020-diagnostics.json",
+    "/workspace/scratch/ba0c9f06b5e0/yautja/production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-scope.json"
+  ],
+  "workingDirectory": "/workspace/scratch/ba0c9f06b5e0/yautja",
+  "startedAtUtc": "2026-12-04T20:19:26.605312+00:00",
+  "finishedAtUtc": "2026-12-04T20:19:48.430066+00:00",
+  "exitCode": 0,
+  "signal": null,
+  "durationSeconds": 21.825,
+  "durationSamplingResolutionSeconds": 0.25,
+  "maxRssKiB": 1758608,
+  "cpuUserSeconds": 41.384,
+  "cpuSystemSeconds": 2.877,
+  "samples": [
+    {
+      "elapsedSeconds": 0.001,
+      "VmSizeKiB": 106580,
+      "VmHWMKiB": 20,
+      "VmRSSKiB": 20
+    },
+    {
+      "elapsedSeconds": 10.049,
+      "VmSizeKiB": 2698116,
+      "VmHWMKiB": 1294948,
+      "VmRSSKiB": 1294948
+    },
+    {
+      "elapsedSeconds": 20.072,
+      "VmSizeKiB": 3130868,
+      "VmHWMKiB": 1737888,
+      "VmRSSKiB": 1737888
+    }
+  ],
+  "log": {
+    "path": "production/homeworld-v241-recovery-20261204/root-verification-logs/delegated-typecheck-api-v2-batch-020.log",
+    "bytes": 11745,
+    "sha256": "cd41553af1936d908418be606187092c9355717800a29ce38a2b56dba540854f"
+  }
+}

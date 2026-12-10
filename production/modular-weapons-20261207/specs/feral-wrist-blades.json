@@ -1,0 +1,99 @@
+{
+  "id": "feral-wrist-blades",
+  "label": "Feral — gantelet à lames courbes (Prey)",
+  "family": "wrist-blades",
+  "character": "Feral",
+  "binding": "wristblades",
+  "source": "production/modular-weapons-20261207/generated/feral-wrist-blades.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/collections/latest-drops/products/prey-ultramate-feral-predator-7-inch-scale-action-figure",
+    "https://store.necaonline.com/cdn/shop/files/51797_Ult_Feral_Predator1_RESIZED.jpg",
+    "https://store.necaonline.com/cdn/shop/files/51797_Ult_FeralPredator8.jpg"
+  ],
+  "pivot": {
+    "x": 1194,
+    "y": 369
+  },
+  "registration": {
+    "anchor": "wrist-blades",
+    "rigPivot": {
+      "x": 198,
+      "y": 211
+    },
+    "longSideRigPx": 125,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "includesHousing": true,
+  "note": "Gantelet droit et paire de lames à nervures obliques. Les deux lames partagent la projection et l’échelle natives du carter. Course de rétraction proposée à partir de la longueur visible, sans inventer les glissières internes. Référence NECA licenciée, non plan coté du film.",
+  "parts": [
+    {
+      "id": "housing",
+      "label": "Carter et embase des rails",
+      "pivot": {
+        "x": 1194,
+        "y": 369
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 3,
+      "role": "housing"
+    },
+    {
+      "id": "upper-blade",
+      "label": "Lame courbe supérieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 1194,
+        "y": 292
+      },
+      "region": {
+        "type": "rect",
+        "x": 1194,
+        "y": 225,
+        "width": 978,
+        "height": 165
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 780
+      },
+      "z": 1,
+      "role": "blade"
+    },
+    {
+      "id": "lower-blade",
+      "label": "Lame courbe inférieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 1194,
+        "y": 448
+      },
+      "region": {
+        "type": "rect",
+        "x": 1194,
+        "y": 390,
+        "width": 978,
+        "height": 180
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 780
+      },
+      "z": 2,
+      "role": "blade"
+    }
+  ]
+}

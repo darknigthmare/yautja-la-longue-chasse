@@ -1,0 +1,138 @@
+{
+  "schema": "yautja.homeworld-v241.source-delivery.20261204.v1",
+  "sourceDelivery": {
+    "kind": "git-commit",
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "375c8ae621231ec6de12f810e41655ec849e283c",
+    "pullRequest": 255,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/375c8ae621231ec6de12f810e41655ec849e283c"
+  },
+  "sourceTree": "c654fb6c4a93ab90bdba070f0a4de7fd9abe2033",
+  "previousSourceCommit": "730bf15ae36594d05bce5d698f5c85f273a2fde0",
+  "targetBaselineCommit": "8b944fe2279e57c050df19138501dbbfb99a8b87",
+  "observedAtUtc": {
+    "current_time": "2026-12-04 19:21:20 UTC"
+  },
+  "comparison": {
+    "changedFiles": 84,
+    "addedArtImages": 29,
+    "modifiedArtImages": 0,
+    "removedArtImages": 0,
+    "newArchives": 0,
+    "qaJpegs": 10
+  },
+  "summary": {
+    "selectedImages": 29,
+    "selectedPngs": 5,
+    "selectedWebps": 24,
+    "componentSheets": 2,
+    "modularComponents": 24,
+    "compositionReferences": 3,
+    "uniqueNativeBytes": 10137399,
+    "pngBytes": 7751805,
+    "webpBytes": 2385594,
+    "publicNativeCopies": 5,
+    "newGenerationsRequested": 0,
+    "pixelEdits": 0,
+    "externalGameplayImported": false,
+    "sourceImagesReplaced": 0,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "preservedPreviousRecords": 2804
+  },
+  "selectedSourcePaths": 45,
+  "installedPaths": 50,
+  "uniqueGitBlobs": 44,
+  "sourceRecords": {
+    "catalogue": "art-source/homeworld-instances-v241/catalogue.json",
+    "assemblyManifest": "art-source/homeworld-instances-v241/assemblies/manifest.json",
+    "prompts": "art-source/homeworld-instances-v241/prompts.json",
+    "producerReadme": "art-source/homeworld-instances-v241/README.md",
+    "documentarySnapshots": "production/homeworld-v241-recovery-20261204/source-records"
+  },
+  "qaImagesExcluded": [
+    {
+      "path": "docs/qa/homeworld-v241/campaign-settlement.jpg",
+      "bytes": 111119,
+      "gitBlob": "7e57a3af5dbd68fc3bbc8521f7b9ae5d1b0ca1cd",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/capital-atlas.jpg",
+      "bytes": 135534,
+      "gitBlob": "13343be66741e25594685efa7b02055eb2b392df",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/capital-exterior.jpg",
+      "bytes": 183670,
+      "gitBlob": "0e73a22a57944ff6025dfca3d6eb97719566a69d",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/capital-interior-resume.jpg",
+      "bytes": 119776,
+      "gitBlob": "66ef998ea3503779310d81373241fa97118d1f4a",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/capital-interior.jpg",
+      "bytes": 223536,
+      "gitBlob": "d31d5fac11e963a324e0cb544981d454acc33b49",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/cave-exterior.jpg",
+      "bytes": 273186,
+      "gitBlob": "62ce5f887dcabd125666b1ecfb441214f4ef0905",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/cave-interior.jpg",
+      "bytes": 227860,
+      "gitBlob": "fd77fedbb7f8a9a68c555a95bbe1f485435fafe5",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/clan-citernes-exterior.jpg",
+      "bytes": 314394,
+      "gitBlob": "266d452b94fc029aff96d96a767976eede9f8b40",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/interior-journal.jpg",
+      "bytes": 87322,
+      "gitBlob": "a2bd2e1450d5d0b8362e60e878670e452e636b06",
+      "reason": "Producer QA screenshots, not new source-art records."
+    },
+    {
+      "path": "docs/qa/homeworld-v241/lower-floor-map.jpg",
+      "bytes": 76461,
+      "gitBlob": "328f818d4019a1972369ab4e3e20a1f85308f5f1",
+      "reason": "Producer QA screenshots, not new source-art records."
+    }
+  ],
+  "styleReferences": [
+    {
+      "path": "public/game/homeworld/traversal-v232/first-city-ruins-waystation.png",
+      "sourceGitBlobSha": "f0f50a82b81ed2b766960ca0d484a63e8b162be4",
+      "targetGitBlobSha": null,
+      "sourceBlobTargetPaths": [],
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/public/game/homeworld/traversal-v232/first-city-ruins-waystation.png",
+      "imported": false,
+      "status": "External provenance link only; not counted in the 29 V241 images."
+    },
+    {
+      "path": "public/game/homeworld/traversal-v231/ancient-hunt-obelisk.png",
+      "sourceGitBlobSha": "904ad27666463b984032ee6cd16e3022e787a832",
+      "targetGitBlobSha": null,
+      "sourceBlobTargetPaths": [],
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/375c8ae621231ec6de12f810e41655ec849e283c/public/game/homeworld/traversal-v231/ancient-hunt-obelisk.png",
+      "imported": false,
+      "status": "External provenance link only; not counted in the 29 V241 images."
+    }
+  ],
+  "scope": "Only source images, source documents and V85 gallery records. No HomeworldScene, renderer, navigation, placements, collisions or save logic imported.",
+  "humanArtValidated": false,
+  "canonCertified": false
+}

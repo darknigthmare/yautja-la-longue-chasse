@@ -1,0 +1,150 @@
+{
+  "review": "film-continuation-E-browser-final-visual-review",
+  "reviewedAt": "2026-12-07T11:56:13.843079+00:00",
+  "reviewer": "integration_audit",
+  "status": "final-targeted-integration-evidence",
+  "version": "0.4.0-candidate.11",
+  "htmlSha256": "6287e3f63b157c304155f993f04b4fe125c867bd7ecaea1bc9e10036a39a8556",
+  "motionReportSha256": "905b55b4d3a8feeebf5612dda0ef8c9d4d7273adcb43c9982ff1aad486deabfa",
+  "verificationScriptSha256": "6304077544744086d153ba78ef01e4411b8781fe5f90a7bef3b51037566a6693",
+  "runtimeChecksPassed": true,
+  "runtimeCheckCount": 7,
+  "capturedImageCount": 13,
+  "totalAssetsDecoded": 198,
+  "sourceStable": true,
+  "catalogueStable": true,
+  "scriptStable": true,
+  "errors": [],
+  "httpFailures": [],
+  "visuallyRead": [
+    {
+      "file": "09-human-net-leaf-dispersal.png",
+      "sha256": "ac35e94053e477b9b1d5b1bb799000c9b57d83006f0f93705eadb2c3a6e3d409"
+    },
+    {
+      "file": "11-predator-net-escape-leaves.png",
+      "sha256": "a152e4cfd58044cf65f9012e608579b238900e12254dad0d16bc899a122db169"
+    }
+  ],
+  "comparison": {
+    "baseline": "../browser-run-01/visual-review.json",
+    "changedProductionFilesSinceBaseline": [
+      "JOUER_PREDATOR_1987.html",
+      "ASSET_BUILD.json",
+      "src/film-completion.mjs"
+    ],
+    "result": "Both final escape captures show a clearly visible brown cloud of leaves and small fragments above the net. The cloud is distinct from the net mesh; the player and human silhouettes remain readable. Its extent is comparable to the net rather than an oversized separate branch. No below-ground overlap is visible in the selected frames.",
+    "remainingArtisticScope": "Trajectory, particle composition and timing remain an adaptation for the game, not a film-frame-exact reconstruction."
+  },
+  "selectedReadOnlyObservations": [
+    {
+      "capture": "09-human-net-leaf-dispersal.png",
+      "chapterId": "H09",
+      "stepIndex": 4,
+      "elapsed": 0.35469999999925494,
+      "net": [
+        {
+          "id": "trap-net-torn",
+          "x": 248.91399999879377,
+          "y": 493.6217044402009,
+          "width": 260,
+          "height": 119.20314253647587,
+          "flip": false,
+          "layer": "back"
+        }
+      ],
+      "debris": [
+        {
+          "id": "trap-falling-leaf-cluster",
+          "x": 224.88571324565152,
+          "y": 414.2975947094118,
+          "width": 180,
+          "height": 134.01657874905803,
+          "flip": false,
+          "layer": "foreground"
+        },
+        {
+          "id": "trap-falling-leaf-cluster",
+          "x": 265.75771976859386,
+          "y": 442.6743702415189,
+          "width": 210,
+          "height": 156.35267520723437,
+          "flip": false,
+          "layer": "foreground"
+        },
+        {
+          "id": "trap-falling-leaf-cluster",
+          "x": 242.22010192287343,
+          "y": 443.95783346282525,
+          "width": 160,
+          "height": 119.12584777694046,
+          "flip": false,
+          "layer": "foreground"
+        }
+      ]
+    },
+    {
+      "capture": "11-predator-net-escape-leaves.png",
+      "chapterId": "P06",
+      "stepIndex": 2,
+      "elapsed": 0.3530999999977648,
+      "net": [
+        {
+          "id": "trap-net-torn",
+          "x": 479.2128263750135,
+          "y": 495.21464383620025,
+          "width": 260,
+          "height": 119.20314253647587,
+          "flip": false,
+          "layer": "back"
+        }
+      ],
+      "debris": [
+        {
+          "id": "trap-falling-leaf-cluster",
+          "x": 455.2487031465617,
+          "y": 414.19854149366444,
+          "width": 180,
+          "height": 134.01657874905803,
+          "flip": false,
+          "layer": "foreground"
+        },
+        {
+          "id": "trap-falling-leaf-cluster",
+          "x": 496.0002156338054,
+          "y": 442.5882137828989,
+          "width": 210,
+          "height": 156.35267520723437,
+          "flip": false,
+          "layer": "foreground"
+        },
+        {
+          "id": "trap-falling-leaf-cluster",
+          "x": 472.5458522337759,
+          "y": 443.87289899570425,
+          "width": 160,
+          "height": 119.12584777694046,
+          "flip": false,
+          "layer": "foreground"
+        }
+      ]
+    }
+  ],
+  "blockingVisualDefectsObserved": [],
+  "historicalRuns": [
+    {
+      "directory": "browser-run-01",
+      "status": "Pre-adjustment iteration. Runtime checks passed but 68/84/68 pixel debris clouds were too small for final readability. Not final visual evidence."
+    },
+    {
+      "directory": "browser-run-02",
+      "status": "Preserved failed QA iteration. The reset assertion sampled state before the next naturally rendered frame. See diagnostic.json. No runtime source fix was needed."
+    }
+  ],
+  "limitations": [
+    "This is targeted desktop Chromium integration QA, not a complete campaign run or human artistic approval.",
+    "Only the changed escape screenshots 09 and 11 were reread visually in this final run; all thirteen screenshots were read in the pre-adjustment run, and all seven interaction scenarios were repeated successfully in run 03.",
+    "Foliage pixel equality during pause establishes a stable paused image. The changed resumed patch also includes residual camera smoothing, so its difference alone does not isolate fern rotation. Actual objective chronology and the separate unit tests also support the foliage behavior.",
+    "The fixed Mac sentry and vegetation provide a partial night composition. The remaining group uses its existing following formation; a complete canonical night-defense perimeter is not certified."
+  ]
+}

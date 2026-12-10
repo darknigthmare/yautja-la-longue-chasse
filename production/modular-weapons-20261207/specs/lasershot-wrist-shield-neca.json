@@ -1,0 +1,230 @@
+{
+  "id": "lasershot-wrist-shield-neca",
+  "label": "Lasershot — bouclier énergétique de poignet",
+  "family": "shield",
+  "character": "Lasershot",
+  "binding": "wrist-shield",
+  "source": "production/modular-weapons-20261207/generated/lasershot-wrist-shield-neca.png",
+  "sourceUrls": [
+    "https://necaonline.com/2019/05/predator-7-scale-action-figure-ultimate-lasershot-predator/",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/05/5156110.jpg",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/05/515615.jpg"
+  ],
+  "pivot": {
+    "x": 534,
+    "y": 607
+  },
+  "registration": {
+    "anchor": "wrist-shield",
+    "rigPivot": {
+      "x": 198,
+      "y": 211
+    },
+    "longSideRigPx": 125,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "includesHousing": true,
+  "note": "Champ rouge et émetteur doré à deux griffes reproduits depuis les photographies officielles NECA. Vue de face du champ : aucune vue cachée de gantelet ajoutée. Découpe en champ visible et émetteur ; les griffes restent solidaires, leur mobilité n’étant pas établie par ces images. Le champ masqué derrière l’émetteur n’est pas reconstitué.",
+  "parts": [
+    {
+      "id": "field",
+      "label": "Champ énergétique visible",
+      "pivot": {
+        "x": 534,
+        "y": 607
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 0,
+      "role": "shield"
+    },
+    {
+      "id": "emitter",
+      "label": "Émetteur, bracelet et griffes",
+      "parentId": "field",
+      "pivot": {
+        "x": 534,
+        "y": 607
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            333,
+            537
+          ],
+          [
+            481,
+            528
+          ],
+          [
+            489,
+            496
+          ],
+          [
+            563,
+            424
+          ],
+          [
+            610,
+            408
+          ],
+          [
+            708,
+            405
+          ],
+          [
+            795,
+            429
+          ],
+          [
+            861,
+            469
+          ],
+          [
+            910,
+            519
+          ],
+          [
+            914,
+            532
+          ],
+          [
+            902,
+            532
+          ],
+          [
+            880,
+            520
+          ],
+          [
+            843,
+            508
+          ],
+          [
+            797,
+            495
+          ],
+          [
+            748,
+            489
+          ],
+          [
+            699,
+            486
+          ],
+          [
+            642,
+            493
+          ],
+          [
+            630,
+            509
+          ],
+          [
+            670,
+            559
+          ],
+          [
+            674,
+            645
+          ],
+          [
+            654,
+            677
+          ],
+          [
+            628,
+            705
+          ],
+          [
+            650,
+            714
+          ],
+          [
+            716,
+            731
+          ],
+          [
+            793,
+            732
+          ],
+          [
+            847,
+            714
+          ],
+          [
+            902,
+            683
+          ],
+          [
+            912,
+            684
+          ],
+          [
+            911,
+            702
+          ],
+          [
+            887,
+            737
+          ],
+          [
+            841,
+            770
+          ],
+          [
+            779,
+            796
+          ],
+          [
+            709,
+            807
+          ],
+          [
+            639,
+            806
+          ],
+          [
+            588,
+            802
+          ],
+          [
+            540,
+            773
+          ],
+          [
+            491,
+            727
+          ],
+          [
+            480,
+            704
+          ],
+          [
+            428,
+            689
+          ],
+          [
+            337,
+            686
+          ],
+          [
+            334,
+            657
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 2,
+      "role": "housing"
+    }
+  ]
+}

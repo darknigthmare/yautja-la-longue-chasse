@@ -1,0 +1,33 @@
+{
+  "attempt": "attempt04",
+  "scope": "Chromium processes visible to this launch namespace and the driver. PPid ancestry was not persisted; these are not exclusive page-memory measurements.",
+  "samples": 389,
+  "firstWallTime": "2026-12-09T08:46:49.381Z",
+  "lastWallTime": "2026-12-09T08:50:04.240Z",
+  "minimumHostAvailableKiB": 4066644,
+  "processTypes": {
+    "renderer": {
+      "peakVisibleProcessRssKiB": 543096,
+      "lastVisibleProcessRssKiB": 524624
+    },
+    "gpu-process": {
+      "peakVisibleProcessRssKiB": 160472,
+      "lastVisibleProcessRssKiB": 127248
+    },
+    "driver": {
+      "peakVisibleProcessRssKiB": 232460,
+      "lastVisibleProcessRssKiB": 230036
+    },
+    "browser": {
+      "peakVisibleProcessRssKiB": 106668,
+      "lastVisibleProcessRssKiB": 83548
+    }
+  },
+  "rawTelemetry": {
+    "file": "processes.jsonl.gz",
+    "sha256": "1bf218c02949d11f964dc06b74f5a2be9828864c86c6ba534b03ecca103ab5eb",
+    "uncompressedSha256": "9c8768fb8cc5d8930056c9d67d943cd1d4dbadfaee5481645f98f457b9deab1d",
+    "bytes": 14466,
+    "uncompressedBytes": 343844
+  }
+}

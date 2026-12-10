@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-avp-classic-2000",
+  "fighterId": "user-avp-classic-2000",
+  "title": "Predator — AVP Classic 2000 — Base coloniale — Classic 2000",
+  "stageIds": [
+    "arena-dlc-user-avp-classic-2000-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1359,
+      "sha256": "0b7af3e9ea1316152b4e4ae313e192c7fb086c6b8f6c514f7b5c7e3b1d4d4552"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 10420,
+      "sha256": "0a2d1fbe42b94f5ad57948fcbfd63131dd7375dd3de595261b71a33bdd4c2573"
+    }
+  ],
+  "content": {
+    "id": "pit-user-avp-classic-2000",
+    "fighterId": "user-avp-classic-2000",
+    "title": "Predator — AVP Classic 2000 — Base coloniale — Classic 2000",
+    "sourceWork": "Aliens versus Predator Classic 2000 · modèle joueur Rebellion · adaptation référencée",
+    "sourceUrls": [
+      "https://store.steampowered.com/app/3730/",
+      "https://store.steampowered.com/manual/3730"
+    ],
+    "continuityNote": "Base coloniale de l’édition Classic 2000 déjà adaptée. Association au jeu confirmé par ses captures et son manuel ; aucun nom individuel, niveau exact ou lieu exclusif n’est inventé.",
+    "intro": "Predator — AVP Classic 2000 entre en lice sur le terrain « Base coloniale — Classic 2000 ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-avp-classic-2000-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-avp-classic-2000-duel",
+        "slug": "duel",
+        "name": "Base coloniale — Classic 2000 · Predator — AVP Classic 2000",
+        "setting": "Intérieur d'une base coloniale, lieu-type confirmé ; mission précise non identifiée.",
+        "sector": 0,
+        "visualTheme": "Base coloniale — Classic 2000",
+        "landmarks": [],
+        "canonicalStatus": "Base coloniale de l’édition Classic 2000 déjà adaptée. Association au jeu confirmé par ses captures et son manuel ; aucun nom individuel, niveau exact ou lieu exclusif n’est inventé.",
+        "palette": {
+          "sky": "#10191c",
+          "ground": "#303738",
+          "accent": "#d1b969"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-128-avp-classic-2000-colonial-base",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-avp-classic-2000-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Predator — AVP Classic 2000 dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-avp-classic-2000",
+        "role": "play-fighter",
+        "cosmeticReward": "user-avp-classic-2000-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-avp-classic-2000-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-avp-classic-2000-title-duel",
+        "type": "title",
+        "label": "Predator — AVP Classic 2000 · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Base coloniale — Classic 2000.",
+        "exclusiveToPack": "user-avp-classic-2000"
+      }
+    ]
+  }
+}

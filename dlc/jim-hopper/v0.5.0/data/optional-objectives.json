@@ -1,0 +1,110 @@
+[
+  {
+    "campaign": "human",
+    "range": [
+      "h01",
+      "h05"
+    ],
+    "goal": "lire la piste et économiser les munitions",
+    "reward": "discipline/dossiers"
+  },
+  {
+    "campaign": "human",
+    "range": [
+      "h06",
+      "h07"
+    ],
+    "goal": "contourner la patrouille sans tirer",
+    "reward": "maîtrise ghost-column"
+  },
+  {
+    "campaign": "human",
+    "range": [
+      "h08",
+      "h15"
+    ],
+    "goal": "maintenir le moral au-dessus de 65 et esquiver au moins un verrouillage",
+    "reward": "score de discipline"
+  },
+  {
+    "campaign": "human",
+    "range": [
+      "h16",
+      "h17"
+    ],
+    "goal": "émettre une fois depuis la crête sans feu inutile",
+    "reward": "maîtrise last-call"
+  },
+  {
+    "campaign": "human",
+    "range": [
+      "h18",
+      "h21"
+    ],
+    "goal": "utiliser contre-pistage et soin de terrain avant la disparition de Doc",
+    "reward": "maîtrise field-medic"
+  },
+  {
+    "campaign": "human",
+    "range": [
+      "h22",
+      "h22"
+    ],
+    "goal": "tenir le périmètre mobile puis le dernier acte sans épuiser les munitions",
+    "reward": "maîtrise moving-wall"
+  },
+  {
+    "campaign": "predator",
+    "range": [
+      "p01",
+      "p07"
+    ],
+    "goal": "ne pas détourner la chasse vers des cibles non valides",
+    "reward": "maîtrise honor"
+  },
+  {
+    "campaign": "predator",
+    "range": [
+      "p08",
+      "p15"
+    ],
+    "goal": "maintenir l’alerte humaine sous 60",
+    "reward": "score de discrétion"
+  },
+  {
+    "campaign": "predator",
+    "range": [
+      "p16",
+      "p21"
+    ],
+    "goal": "marquer Wire puis Doc avant leur retrait; medicomp facultatif sans alerte élevée",
+    "reward": "maîtrise clean-medicomp"
+  },
+  {
+    "campaign": "predator",
+    "range": [
+      "p22",
+      "p22"
+    ],
+    "goal": "briser le périmètre mobile et préparer trois corps visibles sans violation du code",
+    "reward": "maîtrise silent-hunter"
+  },
+  {
+    "campaign": "human",
+    "range": [
+      "h23",
+      "h28"
+    ],
+    "goal": "utiliser l’écoute et deux ralliements en gardant le bruit sous 60",
+    "reward": "maîtrises jungle-ear / last-command"
+  },
+  {
+    "campaign": "predator",
+    "range": [
+      "p23",
+      "p28"
+    ],
+    "goal": "laisser la pluie casser le cloak puis refroidir la signature avant de refocaliser Hopper",
+    "reward": "maîtrises ghost-in-rain / cold-hunter"
+  }
+]

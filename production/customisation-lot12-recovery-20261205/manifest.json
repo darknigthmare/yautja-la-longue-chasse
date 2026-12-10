@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baselineCommit": "aa40d5039fa6d96a8cece63963ddfe8d84945886",
+  "sourceDelivery": {
+    "kind": "git-commit",
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+    "pullRequest": 257,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/6198593cf9357e267ae1f0a8d03ce7171a7dd69a"
+  },
+  "summary": {
+    "selectedPngs": 2,
+    "nativeBytes": 3229340,
+    "equipmentSources": 1,
+    "bodyViewSources": 1,
+    "existingSelectionsNowArchived": 14,
+    "producerArchivedPngs": 21,
+    "archivedProducerPngsNotImported": 7,
+    "newGenerationsRequested": 0,
+    "archiveImported": false,
+    "alreadyPublishedInGitHub": true,
+    "gameplayMergedFromPr257": false,
+    "sourceImagesReplaced": 0,
+    "humanArtValidated": false,
+    "oneToOneCertified": false
+  },
+  "selected": [
+    {
+      "id": "archive-20261205:assassin-wrist-cannon-neca",
+      "sourceAssetId": "assassin-wrist-cannon-neca",
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "gitBlob": "5d6d6fdcc59a710b8642cfacac1672f654fedc9c",
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "producerRecord": {
+        "id": "assassin-wrist-cannon-neca",
+        "src": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+        "width": 1983,
+        "height": 793,
+        "bounds": {
+          "x": 236,
+          "y": 125,
+          "width": 1497,
+          "height": 583
+        },
+        "pivot": {
+          "x": 1555,
+          "y": 683
+        },
+        "pivotStatus": "model-assisted-candidate-wrist-attachment",
+        "muzzle": {
+          "x": 248,
+          "y": 272
+        },
+        "registration": {
+          "anchor": "wrist-cannon",
+          "rigPivot": {
+            "x": 197.2,
+            "y": 185.8
+          },
+          "longSideRigPx": 95,
+          "rotationDegrees": -360,
+          "status": "working-placement",
+          "flipX": true
+        },
+        "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+        "bytes": 981622,
+        "referenceIds": [
+          "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+        ],
+        "sourceUrls": [
+          "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+        ],
+        "revisionOf": null,
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      }
+    },
+    {
+      "id": "archive-20261205:elder-balanced-greyback-equipped-front-lot12",
+      "sourceAssetId": "elder-balanced-greyback-equipped-front-lot12",
+      "path": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+      "gitBlob": "c14b36f1df294913ed04e494e7759e8814f70c3c",
+      "sha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+      "bytes": 2247718,
+      "producerRecord": {
+        "id": "elder-balanced-greyback-equipped-front-lot12",
+        "studyId": "elder-greyback-equipped-lot12",
+        "label": "Greyback · tenue équipée de référence",
+        "bodyMorphId": "elder",
+        "buildId": "balanced",
+        "profileIds": [
+          "elder-greyback-screen"
+        ],
+        "matchWithoutProfile": false,
+        "bodyRole": "equipped-study",
+        "view": "front",
+        "src": "/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+        "sourceUrls": [
+          "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+        ],
+        "note": "Étude frontale de Greyback équipé depuis la photo entière NECA Ultimate Elder. Filet, armure asymétrique, canon d’épaule et accessoires de chasse présents ; aucune tenue d’entraînement. Tête et thorax légèrement amplifiés, posture redressée ; gravures, trophées et mailles réinterprétés. Résidus alpha faibles aux bords et marges verticales courtes. Référence individuelle limitée au profil Greyback et au gabarit elder-balanced ; aucune équivalence à tous les Anciens, animation ou fidélité 1:1 validée.",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      }
+    }
+  ],
+  "existingRecordsToArchive": [
+    {
+      "id": "archive-20261204:super-balanced-neutral-working-template-front-lot08",
+      "src": "/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+      "sourceAssetId": "super-balanced-neutral-working-template-front-lot08",
+      "sourceStudyId": "super-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "sha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Images et preuves antérieures conservées ; aucune équivalence canonique ou validation 1:1 acquise."
+    },
+    {
+      "id": "archive-20261204:huntress-lean-training-front-lot09",
+      "src": "/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+      "sourceAssetId": "huntress-lean-training-front-lot09",
+      "sourceStudyId": "huntress-lean-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "sha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Valkyrie n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:huntress-balanced-training-front-lot09",
+      "src": "/assets/produced-bodies/huntress-balanced-training-front-lot09.png",
+      "sourceAssetId": "huntress-balanced-training-front-lot09",
+      "sourceStudyId": "huntress-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "sha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Cette étude ne représente pas la Valkyrie équipée de Hunting Grounds. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-front-lot09",
+      "src": "/assets/produced-bodies/elder-balanced-training-front-lot09.png",
+      "sourceAssetId": "elder-balanced-training-front-lot09",
+      "sourceStudyId": "elder-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "sha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude équipée de Greyback est une référence individuelle distincte. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:elder-powerful-training-front-lot09",
+      "src": "/assets/produced-bodies/elder-powerful-training-front-lot09.png",
+      "sourceAssetId": "elder-powerful-training-front-lot09",
+      "sourceStudyId": "elder-powerful-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "sha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Greyback n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:young-lean-training-front-lot09",
+      "src": "/assets/produced-bodies/young-lean-training-front-lot09.png",
+      "sourceAssetId": "young-lean-training-front-lot09",
+      "sourceStudyId": "young-lean-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "sha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude de novice adulte ne devient pas une référence canonique de Scar. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-profile-left-lot10",
+      "src": "/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+      "sourceAssetId": "elder-balanced-training-profile-left-lot10",
+      "sourceStudyId": "elder-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude équipée de Greyback est une référence individuelle distincte. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-profile-right-lot10",
+      "src": "/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+      "sourceAssetId": "elder-balanced-training-profile-right-lot10",
+      "sourceStudyId": "elder-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude équipée de Greyback est une référence individuelle distincte. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:elder-balanced-training-rear-lot10",
+      "src": "/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+      "sourceAssetId": "elder-balanced-training-rear-lot10",
+      "sourceStudyId": "elder-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude équipée de Greyback est une référence individuelle distincte. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:huntress-balanced-training-profile-left-lot10",
+      "src": "/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+      "sourceAssetId": "huntress-balanced-training-profile-left-lot10",
+      "sourceStudyId": "huntress-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Cette étude ne représente pas la Valkyrie équipée de Hunting Grounds. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:huntress-balanced-training-profile-right-lot10",
+      "src": "/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+      "sourceAssetId": "huntress-balanced-training-profile-right-lot10",
+      "sourceStudyId": "huntress-balanced-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Cette étude ne représente pas la Valkyrie équipée de Hunting Grounds. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:young-lean-training-profile-left-lot10",
+      "src": "/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+      "sourceAssetId": "young-lean-training-profile-left-lot10",
+      "sourceStudyId": "young-lean-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude de novice adulte ne devient pas une référence canonique de Scar. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:young-lean-training-profile-right-lot10",
+      "src": "/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+      "sourceAssetId": "young-lean-training-profile-right-lot10",
+      "sourceStudyId": "young-lean-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude de novice adulte ne devient pas une référence canonique de Scar. Images et preuves antérieures conservées."
+    },
+    {
+      "id": "archive-20261204:young-lean-training-rear-lot10",
+      "src": "/assets/produced-bodies/young-lean-training-rear-lot10.png",
+      "sourceAssetId": "young-lean-training-rear-lot10",
+      "sourceStudyId": "young-lean-training",
+      "sourceCatalogue": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "sha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude de novice adulte ne devient pas une référence canonique de Scar. Images et preuves antérieures conservées."
+    }
+  ],
+  "excludedProducerImages": [
+    {
+      "sourceAssetId": "elder-powerful-training-profile-left-lot11",
+      "sourceStudyId": "elder-powerful-training",
+      "sourcePath": "public/assets/produced-bodies/elder-powerful-training-profile-left-lot11.png",
+      "sha256": "1341ade4a501685e6614a716b7d7d76a1129a28063723fa37e9225c2789331a6",
+      "sourceGitBlob": "4950a7595dc4b012f609ac5ed065d537b47846c2",
+      "copied": false,
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Greyback n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "sourceAssetId": "elder-powerful-training-profile-right-lot11",
+      "sourceStudyId": "elder-powerful-training",
+      "sourcePath": "public/assets/produced-bodies/elder-powerful-training-profile-right-lot11.png",
+      "sha256": "02bf962b4f7f10f518e5da404c164a9bb0618cc55d77e63043897101f92767f4",
+      "sourceGitBlob": "4988b67d8e75af2e87c41dc08403746588d9b18a",
+      "copied": false,
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Greyback n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "sourceAssetId": "elder-powerful-training-rear-lot11",
+      "sourceStudyId": "elder-powerful-training",
+      "sourcePath": "public/assets/produced-bodies/elder-powerful-training-rear-lot11.png",
+      "sha256": "7a4fb157dbdda0669ba21fe840fe6f6eea96fbd4d032c88537f94ae2cb2a6ac9",
+      "sourceGitBlob": "4e596ea823a805fae1b357a4607603f9417573b7",
+      "copied": false,
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Greyback n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "sourceAssetId": "huntress-lean-training-profile-left-lot11",
+      "sourceStudyId": "huntress-lean-training",
+      "sourcePath": "public/assets/produced-bodies/huntress-lean-training-profile-left-lot11.png",
+      "sha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+      "sourceGitBlob": "484acd38a5ec00ddd34bb55c54e969dc731c8b55",
+      "copied": false,
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Valkyrie n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "sourceAssetId": "huntress-lean-training-profile-right-lot11",
+      "sourceStudyId": "huntress-lean-training",
+      "sourcePath": "public/assets/produced-bodies/huntress-lean-training-profile-right-lot11.png",
+      "sha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+      "sourceGitBlob": "f6ffcae53d2ef71211ea57c190ec8ddb7388b3d4",
+      "copied": false,
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Valkyrie n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "sourceAssetId": "super-balanced-training-profile-left-lot11",
+      "sourceStudyId": "super-balanced-training",
+      "sourcePath": "public/assets/produced-bodies/super-balanced-training-profile-left-lot11.png",
+      "sha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+      "sourceGitBlob": "2cc2278ccdac699599ece2a5462761802dddfdf6",
+      "copied": false,
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Images et preuves antérieures conservées ; aucune équivalence canonique ou validation 1:1 acquise."
+    },
+    {
+      "sourceAssetId": "berserker-neca-equipped-front-lot12",
+      "sourceStudyId": "berserker-neca-equipped-lot12",
+      "sourcePath": "public/assets/produced-bodies/berserker-neca-equipped-front-lot12.png",
+      "sha256": "c6684e2f6ac9ace33384e784f522c195e10bb19528ba0c6416aee04f90685323",
+      "sourceGitBlob": "049cff834e547235c7d76632c8123270438dd984",
+      "copied": false,
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "producerDisposition": "archived-reference-mismatch",
+      "reason": "LOT12 : tentative conservée uniquement dans les archives après comparaison à la source NECA. Tête, mandibules et thorax amplifiés, plaques et coiffure réinterprétées, lame issue du poing non démontrée par la référence. Aucun remplacement actif du Berserker existant et aucune fidélité 1:1 validée."
+    }
+  ],
+  "historicalCataloguesPreserved": [
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257.json",
+      "bytes": 16453,
+      "sha256": "e81eae4939c259ffbf5bdccf54cd51d7e6c931dc8aa6125bbe277db8e923dba5",
+      "gitBlob": "25caab6c7c14081f3011115ad80ac52d96147a4f"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot09.json",
+      "bytes": 30954,
+      "sha256": "05b44f5da46aeb571ef260befaeb459d29d69626c345c7d718de5ee42b51154a",
+      "gitBlob": "856ab23eba3f884c0c293d1d10f8e50d442b061b"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot10.json",
+      "bytes": 46842,
+      "sha256": "9a38a967e7c4542e5d42dda212fb83fada40ee7e425ed0af3bd578c444619487",
+      "gitBlob": "c3fed7757addd0fdf73d2485631590beaddfa41f"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "sourcePath": "app/game/data/producedBodyStudies.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/app/game/data/producedBodyStudies.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 34616,
+      "sha256": "e9585296c9c5ef2ca952d64b01455fa8f58ae8aa0a483292428c57e4039fd8ec",
+      "gitBlob": "50186d3fc1b7c20160fc337d233beee0fd2f0f38"
+    },
+    {
+      "sourcePath": "app/game/data/producedArsenal.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/app/game/data/producedArsenal.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 108990,
+      "sha256": "18847b3c105cfe89885aed2826626f284ef8c5baca56ad244b5faca362ae2959",
+      "gitBlob": "c37eeab19393a7351bbe0e78fcca448cac261083"
+    },
+    {
+      "sourcePath": "production/customisation-lot11/generation-summary.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/customisation-lot11/generation-summary.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 4911,
+      "sha256": "669f289be71bf2605513a11b3454f340df3413e3ec4809c8e6452a8b7a3c83f9",
+      "gitBlob": "6545c2bd1801b479604cc62cf64b415f628cc1eb"
+    },
+    {
+      "sourcePath": "production/customisation-lot11/arsenal-art-cross-review.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/customisation-lot11/arsenal-art-cross-review.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 3007,
+      "sha256": "6c229d959b336f905f88667ae5d5953c501d966d64f8e43bd0c2178ae3c8922a",
+      "gitBlob": "9b157968b1d4c98ed8fb8d5ef2e22b5f82eb36ba"
+    },
+    {
+      "sourcePath": "production/customisation-lot12/generation-summary.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/customisation-lot12/generation-summary.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 2074,
+      "sha256": "65f44fa6edabfcc2ec9a49a4a58da643c75f804a1c0c55fe8688caadcf7f3d3b",
+      "gitBlob": "9f2bd3030e1911654045616c959c18f5c6c24afa"
+    },
+    {
+      "sourcePath": "production/customisation-lot12/greyback-blob-receipt.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/customisation-lot12/greyback-blob-receipt.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 563,
+      "sha256": "fd310d00db6bcccb90f6a4c8554e765ec9c469628c531414bc630b9ad9479d68",
+      "gitBlob": "4a4191f753fde8a9a24d19b1b84843b7a22168ba"
+    },
+    {
+      "sourcePath": "production/customisation-lot12/body-generation-greyback-scar.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/customisation-lot12/body-generation-greyback-scar.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 9833,
+      "sha256": "e9a03c13ea802032bee7e51b0f6b71892aaf40f112fee0a890d92d1f227152d0",
+      "gitBlob": "f291e37ff94d8337f6bca8618d4f5c93fdedcdff"
+    },
+    {
+      "sourcePath": "production/customisation-lot12/greyback-scar-cross-review.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/customisation-lot12/greyback-scar-cross-review.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 5617,
+      "sha256": "fda07d74c70bef04be4d4c06a0ca2e0ad7991ff812802a29b279bdd408fda9f9",
+      "gitBlob": "21e83e62e0e01572696065fcabb82b476ed6f86c"
+    },
+    {
+      "sourcePath": "production/customisation-lot12/berserker-cross-review.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/customisation-lot12/berserker-cross-review.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 1773,
+      "sha256": "f471b33a792812b82a1b3d64778a753673741ee65e3843d58bb388cbee5323ab",
+      "gitBlob": "3f2c88c3b294ecf38337f4a45dea9832a39a5efa"
+    },
+    {
+      "sourcePath": "production/produced-arsenal/lot11-generated-review.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/produced-arsenal/lot11-generated-review.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 15930,
+      "sha256": "70b0e5a0b5b79b98f6a5a8ed7731fa9b6e6c5307a375bec9734e6bf763a42c0f",
+      "gitBlob": "e8b00da7f77fd9631bb707c39b3064a876bc5d38"
+    },
+    {
+      "sourcePath": "production/produced-arsenal/lot11-github-blob-receipts.json",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/production/produced-arsenal/lot11-github-blob-receipts.json",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 1291,
+      "sha256": "71675d3c9b4e177dcc41313b785dd375d0c149f0ae6fff0a7f6d538b1daf1862",
+      "gitBlob": "26c0484d28600fb717db6993119dfbbb10a4597c"
+    },
+    {
+      "sourcePath": "docs/customisation-lot11-delivery.md",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/docs/customisation-lot11-delivery.md",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 12584,
+      "sha256": "5f8a6f1b84cb1e26b0737d4ba667b6434d74fe206e0bfa44894864e39819a1b9",
+      "gitBlob": "1470d04cf18ab8652dc7bd5cab917a688de90e0e"
+    },
+    {
+      "sourcePath": "docs/customisation-lot12-delivery.md",
+      "path": "production/customisation-lot12-recovery-20261205/source-records/docs/customisation-lot12-delivery.md",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 10877,
+      "sha256": "e9b7aaf75fd08f568b37567829e61e1a94cd6531af576962556018fd6c04beeb",
+      "gitBlob": "596e22455f491fd48bd7853980b44b1221046db7"
+    },
+    {
+      "sourcePath": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 981622,
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "gitBlob": "5d6d6fdcc59a710b8642cfacac1672f654fedc9c"
+    },
+    {
+      "sourcePath": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+      "path": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+      "sourceCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+      "bytes": 2247718,
+      "sha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+      "gitBlob": "c14b36f1df294913ed04e494e7759e8814f70c3c"
+    }
+  ],
+  "scope": "Exact source recovery and current producer selection; no gameplay, new generation, pixel edit, rig, animation or human art approval."
+}

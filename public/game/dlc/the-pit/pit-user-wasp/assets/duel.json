@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-wasp",
+  "arenaId": "arena-dlc-user-wasp-duel",
+  "runtimeArenaId": "arena-142-dead-end-alley",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/7c078f8e5a114b6477bd7f6f48541a03088a3610e7c1e542f308b1880b9da05a.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/7c078f8e5a114b6477bd7f6f48541a03088a3610e7c1e542f308b1880b9da05a.png",
+    "stanceSha256": "7c078f8e5a114b6477bd7f6f48541a03088a3610e7c1e542f308b1880b9da05a",
+    "defaultVariantId": "wasp-avec-casque-7c078f8e5a"
+  },
+  "variants": [
+    {
+      "id": "wasp-avec-casque-7c078f8e5a",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/7c078f8e5a114b6477bd7f6f48541a03088a3610e7c1e542f308b1880b9da05a.png",
+      "sha256": "7c078f8e5a114b6477bd7f6f48541a03088a3610e7c1e542f308b1880b9da05a"
+    },
+    {
+      "id": "wasp-sans-casque-d0ecf2153d",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/d0ecf2153df9c00631855fa005a8acd646634abc242b2efbf2704a937ba2b2e5.png",
+      "sha256": "d0ecf2153df9c00631855fa005a8acd646634abc242b2efbf2704a937ba2b2e5"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-big-red-predator-action-figure",
+    "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-2013-exclusive-meet-the-albino-predator-action-figure",
+    "https://store.necaonline.com/blogs/news/174239303-shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy",
+    "https://mediamikes.com/2011/02/interview-with-sandy-collora/",
+    "https://necaonline.com/2013/08/predators-7-action-figure-series-11-asst-case-14/"
+  ]
+}

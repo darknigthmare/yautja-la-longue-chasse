@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-boar",
+  "fighterId": "user-boar",
+  "title": "Boar — Salle des trophées du vaisseau",
+  "stageIds": [
+    "arena-dlc-user-boar-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1828,
+      "sha256": "8d3ce2820411d5f3ef6d1d879c7bdef482eeafef03b561df3fee533273e4841f"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 23558,
+      "sha256": "045c84160e6a89bf2665a2985b56d1a56dedf437ef1317490cf61f638be56a99"
+    }
+  ],
+  "content": {
+    "id": "pit-user-boar",
+    "fighterId": "user-boar",
+    "title": "Boar — Salle des trophées du vaisseau",
+    "sourceWork": "Lost Tribe",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-2",
+      "https://necaonline.com/2022/05/predator-2-7-scale-action-figure-ultimate-boar-predator/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2022/05/Boar-scaled.jpg"
+    ],
+    "continuityNote": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+    "intro": "Boar entre en lice sur le terrain « Salle des trophées du vaisseau ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-boar-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-boar-duel",
+        "slug": "duel",
+        "name": "Salle des trophées du vaisseau · Boar",
+        "setting": "Intérieur du vaisseau découvert par Harrigan",
+        "sector": 0,
+        "visualTheme": "Salle des trophées du vaisseau",
+        "landmarks": [],
+        "canonicalStatus": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-106-predator-2-1990-trophy-ship",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-boar-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Boar dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-boar",
+        "role": "play-fighter",
+        "cosmeticReward": "user-boar-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-boar-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-boar-title-duel",
+        "type": "title",
+        "label": "Boar · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Salle des trophées du vaisseau.",
+        "exclusiveToPack": "user-boar"
+      }
+    ]
+  }
+}

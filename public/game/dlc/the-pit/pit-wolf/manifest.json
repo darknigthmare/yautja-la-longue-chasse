@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-wolf",
+  "fighterId": "wolf",
+  "title": "Wolf — Les traces du nettoyeur",
+  "stageIds": [
+    "arena-dlc-wolf-01",
+    "arena-dlc-wolf-02"
+  ],
+  "files": [
+    {
+      "path": "assets/game/assets/v23/pit/fighters/wolf-key-art.webp",
+      "size": 326792,
+      "sha256": "540fdda50e347ba305e474bec0a53f14b99f24881cbc9a42621868b295618fa1"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/wolf/wolf-hurt-v34.png",
+      "size": 2303054,
+      "sha256": "0ea36a0bb1526899631eb52f9062aeb920172c895700aa08f0a87b4d0f492f2a"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/wolf/wolf-repair-crouch-cannons-v34.png",
+      "size": 2207423,
+      "sha256": "d17a6db3c672db2806583cebf0fe36638e85770dbf086b6f70b465e69a1d2cf2"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/wolf/wolf-repair-guard-blades-v34.png",
+      "size": 2187113,
+      "sha256": "dfa820e2f3cfa4438f5c7ab2b8f9dad6f37a2c169938aeb599afccb3acee409e"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/wolf/wolf-repair-heavy-hand-v34.png",
+      "size": 2244957,
+      "sha256": "bf0d3242f2968b50d9c3c8454648a7213c5a916fee86b1bc68cfbeafb3735ea3"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/wolf/wolf-repair-idle-cannons-v34.png",
+      "size": 2268960,
+      "sha256": "c8e870b7e8a38f4f7b3979767213e858355536ab95ec0c2a634dc72210f672ba"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/wolf/wolf-repair-light-spacing-v34.png",
+      "size": 1698307,
+      "sha256": "dcdeb3758969669423af2c451c08588fe918df637b31baf876783dd37f8329d6"
+    },
+    {
+      "path": "assets/game/sprites/v5/film-plates/wolf.png",
+      "size": 975955,
+      "sha256": "80a36e62fa0c0595499dd3877f5a9d3e85cae1f3858f6843b09c3df281096296"
+    },
+    {
+      "path": "assets/stages/panorama.png",
+      "size": 2599048,
+      "sha256": "d17edb5670bdd343cf49db960420dacd1c1b3a15d9d670862a97cc6c4c2c374e"
+    },
+    {
+      "path": "assets/data/fighter.json",
+      "size": 3032,
+      "sha256": "fe4a208de364f69d2dddebf381584a7c7951bdf6a9f9725c04782dd66c317623"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "size": 21036,
+      "sha256": "22343a648668de6360f42fa0e4375845e65267185ac170a4418d99f9514538c2"
+    },
+    {
+      "path": "assets/data/stages.json",
+      "size": 1370,
+      "sha256": "862a9b89d073892d49035f93dff08961c0b95a5663b15c836aa9577f0b9b6975"
+    },
+    {
+      "path": "assets/data/challenges.json",
+      "size": 2261,
+      "sha256": "63c87c6f39c9ec178f7c351785ecf0253d3d565893aeb7e5614bde655b94c46c"
+    }
+  ],
+  "content": {
+    "fighterId": "wolf",
+    "title": "Wolf — Les traces du nettoyeur",
+    "sourceWork": "Aliens vs. Predator: Requiem (2007)",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem"
+    ],
+    "sourceVerification": [
+      {
+        "url": "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
+        "status": "read",
+        "scope": "Fiche officielle de l’œuvre ; elle ne décrit pas le plan des égouts de Gunnison."
+      }
+    ],
+    "continuityNote": "Wolf est le vétéran nettoyeur de Requiem. Gunnison et les égouts sont le cadre du film ; les deux pièces techniques et leur raccord sont proposés. La fiche officielle consultée n’établit pas un plan d’égouts exact.",
+    "intro": "Une traînée acide traverse le béton. Wolf suit sa lumière jusqu’à une porte de maintenance ouverte de l’intérieur.",
+    "ending": "Le passage est dégagé. Wolf reprend sa mission tandis que l’eau emporte les dernières traces du combat.",
+    "lore": [
+      "Wolf intervient pour contenir les conséquences de l’infestation.",
+      "Son fouet, ses doubles canons et son matériel de nettoyage font partie de son identité ; aucun effet de décor ne vaut une attaque non implémentée."
+    ],
+    "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+    "selectable": true,
+    "stages": [
+      {
+        "slug": "collecteur",
+        "name": "Collecteur de Gunnison",
+        "setting": "Égouts de Gunnison ; collecteur recomposé pour le duel.",
+        "visualTheme": "Béton courbe mouillé, eau noire au fond, lampes de maintenance froides ; coursive de combat sèche.",
+        "landmarks": [
+          "Grande conduite circulaire",
+          "Grille rouillée",
+          "Traces d’acide uniquement visuelles",
+          "Échelle dans le fond inaccessible"
+        ],
+        "canonicalStatus": "Cadre du film adapté ; topographie originale.",
+        "palette": {
+          "sky": "#0f2023",
+          "ground": "#354445",
+          "accent": "#74bbc0"
+        },
+        "id": "arena-dlc-wolf-01",
+        "sector": 0
+      },
+      {
+        "slug": "vannes",
+        "name": "Chambre des vannes",
+        "setting": "Pièce de maintenance contiguë au collecteur.",
+        "visualTheme": "Volants de vannes rouges, tuyaux lourds, drains et éclairage de secours ; même niveau de coursive.",
+        "landmarks": [
+          "Deux volants rouges",
+          "Pompe industrielle basse",
+          "Trappe commune au collecteur",
+          "Éclaboussures derrière le garde-corps"
+        ],
+        "canonicalStatus": "Pièce originale liée aux égouts, sans provenance de plan cinématographique revendiquée.",
+        "palette": {
+          "sky": "#131d21",
+          "ground": "#3c4546",
+          "accent": "#ca694e"
+        },
+        "id": "arena-dlc-wolf-02",
+        "sector": 1
+      }
+    ],
+    "connection": {
+      "fromStage": "collecteur",
+      "toStage": "vannes",
+      "description": "Une coursive traverse une porte étanche entre le collecteur et les vannes ; l’eau reste sous le niveau praticable dans les deux scènes.",
+      "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+      "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+    },
+    "challenges": [
+      {
+        "id": "wolf-challenge-1",
+        "title": "Zone contenue",
+        "objective": "Remporter un match complet avec Wolf.",
+        "kind": "victory",
+        "target": 1,
+        "cosmeticReward": "wolf-cosmetic-1",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "collecteur",
+          "vannes"
+        ],
+        "playerFighterId": "wolf",
+        "role": "play-fighter"
+      },
+      {
+        "id": "wolf-challenge-2",
+        "title": "Précision du nettoyeur",
+        "objective": "Remporter le match complet après quatre touches de technique confirmées.",
+        "kind": "technique-hits",
+        "target": 4,
+        "cosmeticReward": "wolf-cosmetic-2",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "collecteur",
+          "vannes"
+        ],
+        "playerFighterId": "wolf",
+        "role": "play-fighter"
+      },
+      {
+        "id": "wolf-challenge-3",
+        "title": "Intervention rapide",
+        "objective": "Remporter le match entier en 85 secondes actives de simulation ou moins, toutes manches comprises.",
+        "kind": "time-limit",
+        "target": 85,
+        "cosmeticReward": "wolf-cosmetic-3",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "collecteur",
+          "vannes"
+        ],
+        "playerFighterId": "wolf",
+        "role": "play-fighter"
+      }
+    ],
+    "rewards": [
+      "wolf-cosmetic-1",
+      "wolf-cosmetic-2",
+      "wolf-cosmetic-3"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "wolf-cosmetic-1",
+        "type": "title",
+        "label": "Nettoyeur vétéran",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "wolf"
+      },
+      {
+        "id": "wolf-cosmetic-2",
+        "type": "banner",
+        "label": "Gunnison sous la pluie",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "wolf"
+      },
+      {
+        "id": "wolf-cosmetic-3",
+        "type": "profile-frame",
+        "label": "Trace effacée",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "wolf"
+      }
+    ],
+    "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+    "id": "pit-wolf",
+    "stageIds": [
+      "arena-dlc-wolf-01",
+      "arena-dlc-wolf-02"
+    ],
+    "silhouetteKind": "yautja",
+    "role": "fighter",
+    "artStatus": "generated",
+    "panorama": {
+      "width": 2172,
+      "height": 724,
+      "groundRatio": 0.72,
+      "viewportWidthRatio": 0.6,
+      "sectorOffsets": [
+        0,
+        0.4
+      ]
+    }
+  }
+}

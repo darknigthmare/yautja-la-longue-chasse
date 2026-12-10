@@ -1,0 +1,30 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "requests": [
+    {
+      "id": "ref19-elite-dreads-v2",
+      "references": [
+        "public/assets/user-variants/ref19-elite/dreads.png",
+        "public/assets/user-variants/ref19-elite/head.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Production asset for a layered 2D Yautja character in a dark, detailed hand-painted game. Image 1 is the editable dreadlock module; image 2 is the shape and proportions of the separate uncovered head it must frame, NOT a part to include in output. Output ONLY the corrected independent dreadlock module on true transparent background. Preserve image 1's black textured thick tubular dreadlocks, antique metallic rings, pale feathers and braided pale ornaments, side symmetry and overall length. Change only the inner silhouette: widen the central transparent face-and-neck opening substantially to fit the ENTIRE wide head in image 2 without covering its skull crown, eyes, mandibles or neck. Use two side curtains of dreadlocks starting behind the temples and curving outwards at the sides, falling past the shoulders. The face opening must be broad and open at the top, at least half the total module width for the upper half, and extend transparently through the bottom center. The side curtains may be disconnected at center. No hair cap or mass over the forehead; no human scalp hair, no head, no skin, no eyes, no face, no torso, no armor, no labels, no border, no scene, no shadow background. One independent equipment module, fully in frame with margin. Keep the existing game art style, crisp organic edges and muted materials."
+    },
+    {
+      "id": "ref19-unblooded-dreads-v2",
+      "references": [
+        "public/assets/user-variants/ref19-unblooded/dreads.png",
+        "public/assets/user-variants/ref19-unblooded/head.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Production asset for a layered 2D Yautja character in a dark, detailed hand-painted game. Image 1 is the editable dreadlock module; image 2 shows the separate uncovered head whose proportions the module must fit, NOT a part to include in output. Output ONLY a corrected independent dreadlock module on true transparent background. Preserve image 1's long slate-gray and black textured thick tubular dreadlocks, modest bronze and ivory rings, sparse small hanging ornaments and natural weighted flow. Change only the inner silhouette: widen the central transparent opening enough to frame the ENTIRE wide alien head from image 2, exposing the skull crown, forehead, eyes, all four mandibles and neck. Make two side curtains starting behind the temples, curving outward, and hanging down to the upper chest. The upper central opening must be at least half of the total module width, open at the top, and continue transparently through the bottom center. The curtains may be disconnected. No central hair cap, no human scalp hair. Do not depict a head, skin, face, neck, body, armor, text, props, floor, background or cast shadow. One separate module fully in frame with generous transparent margin. Match the precise rough organic material, lighting and 2D painted game sprite aesthetic of the supplied component."
+    },
+    {
+      "id": "ref19-clan-leader-trophy-rack-v2",
+      "references": [
+        "production/user-variants-20261205/generated/ref19-clan-leader-kit.png",
+        "production/user-variants-20261205/source/fdd7c370a647552a47526558986b136b.webp"
+      ],
+      "prompt": "Use case: background-extraction and precise-object-edit. Production modular game sprite. Image 1 is the current generated component kit; the equipped character at the FAR LEFT has the FOUR trophy skulls and sticks that must be extracted and completed as ONE independent dorsal trophy rack. Image 2 is the user's original reference sheet: fourth character from left, Clan Leader, provides the arrangement. Output ONLY that four-trophy dorsal rack on true transparent background, no character. Four ivory small horned skulls total, two above each shoulder on four tall dark wood/bronze stakes with primitive lashings and small dangling teeth. The inner left and inner right stakes are tallest; the outer left and outer right stakes shorter and splay slightly outward. Arrange around a generous EMPTY central opening for the character's head: no skull in the exact center. Join the four stakes only at a low horizontal leather/wood backpack brace that sits behind shoulders, with coherent mounts. Preserve the skull designs and weathered organic materials of the kit, the painterly 2D game style, frontal orthographic camera, no perspective foreshortening. Complete the rack as a functional independent module, every skull and stake tip visible, generous transparent border. No human or alien body, no head, no armor, no hands, no weapon staff, no sword, no labels, no text, no shadows or scenery. Exactly four trophy skulls, no extra skulls and no single central skull."
+    }
+  ]
+}

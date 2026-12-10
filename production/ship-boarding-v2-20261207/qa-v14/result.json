@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-08T13:01:41.772Z",
+  "finishedAt": "2026-12-08T13:05:12.697Z",
+  "passed": true,
+  "checkoutCommit": "a0041ef937386e183554707aed313d25ab581196",
+  "sourceSha256": {
+    "app/game/SpaceTravelBoardingHandoffV1.tsx": "e828651512d4b416e65a928c95a0119f187ad9e9f579aa6c695cee23ebe2889b",
+    "app/game/ShipBoardingV1.tsx": "4686ed3cef0356ca34eb077bafe053c71de42d21ba8fc7318ab993151fbf3614",
+    "app/game/HuntCanvas.tsx": "418a2f2e7430c8cc8b73d16a871cfc4cfbdcab8cdbcd10219830fad73f17808a",
+    "app/game/GameClient.tsx": "e39a84ce5bf5fa2b155289c1d717cd90d241ae373673d7dda4df234fabb53c9b",
+    "app/game/ShipBoardingNativeHudV13.tsx": "40badef4e43d42e3bf665dec3a9095cc0d6ec0b6706236a12c6f83ece07d3948",
+    "app/game/ShipBoardingV1.module.css": "3d78f2acbe0c3e92085e9e497aa88af3afda16689cd432c0d0d4e3e5639a2abe",
+    "app/game/HuntCanvas.module.css": "faeec84e6e00ce223d2bc2f52461028a9ccad1cea9686fd0f57c4408d14283c7",
+    "app/game/systems/shipBoardingNativeSessionV13.ts": "a704d27e8a24b3874cae7e8be4c33269922057bd9470835073203d3318d8fbd3",
+    "app/game/systems/shipBoardingNativeSystemsV13.ts": "c21b8ac81f6835c8fa6737d15dc28b7fe1c08d2788c646a2d3c9115258056115",
+    "app/game/systems/shipBoardingNativeResumeV13.ts": "76ece0e891a4e9704f6821afaa98b3fdfa5c43f695771db2b8ceac51c5d40924",
+    "app/game/systems/shipBoardingNativeResumeV14.ts": "0f833fd71f979214ab8995b844f3e01408058e4f19b8029678032f6f982e5d0a",
+    "app/game/systems/shipBoardingCampaignCheckpointV14.ts": "97964cc3f1b33c385c61e2b3a225588f34912c9943599e4daadc487ec23453ea",
+    "app/game/systems/shipBoardingResumeV4.ts": "a83da4ba39c6fb51cb0b69198593bff909ca8f09a0196625b3cdc56c94837eba",
+    "app/game/systems/shipBoardingResumeShapeV13.ts": "375eecc4ff4ff4e2d70ee2bcca8cefdf7b54bd6631d77c35d217ae6fbbc5fd11",
+    "app/game/systems/shipBoardingResolutionV2.ts": "c7f0784c2c77b9b1b75cd8d397944e06932cb3a76ab2fcc664354102bcc0fb9a",
+    "app/game/systems/spaceTravelBoardingV1.ts": "c6eb0d52204ae21e47199c1fbb6903cb45a11d5383cafc8145c75ef189b765e7",
+    "app/game/systems/spaceRoutesV159.ts": "2f1fe9be993834b4b4c9162945d8b9f2d1e828d38b1d07f96c8a6f090091b93d",
+    "app/game/save.ts": "717ab30c3889cf4724191b5765dce0d458b06f129beaeef1f237a5a01cc2a577",
+    "scripts/fixtures/ship-boarding-v14.tsx": "134eb9e4b9edcd7dd1729c7d8cddfca7eaae5c2a2993a3dee9cd1e7d90075276",
+    "scripts/qa-ship-boarding-v14.mjs": "5c142584dafb20ee61c47c1a2485c175031220e866f71d31865ff7f77eedf2a3"
+  },
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "components": [
+    "SpaceTravelBoardingHandoffV1",
+    "ShipBoardingV1",
+    "HuntCanvas",
+    "ShipBoardingNativeHudV13"
+  ],
+  "productionOwnership": [
+    "prepareShipBoardingNativeCheckpointV14",
+    "writeSaveWithStatus",
+    "loadSaveWithStatus",
+    "resolveSpaceTravelContactV1"
+  ],
+  "fixture": {
+    "owner": "2026-12-08T10:00:00.024Z",
+    "contact": {
+      "contactId": "ecorcheuse-peau-morte",
+      "tripId": "voyage-v159-2",
+      "routeId": "route-cinder-pelagos",
+      "atLeg": 1,
+      "stance": "passant",
+      "direction": "attack",
+      "shipClassId": "barge-ecorcheuse",
+      "shipName": "Barge écorcheuse « Peau-Morte »",
+      "sighting": "Une barge d’écorcheurs renégats dérive moteurs froids, occupée à dépecer une prise. Des chasseurs sans code, et un bord qui déshonore tous les clans.",
+      "hail": "Aucun appel : les renégats ne répondent à aucun clan.",
+      "seed": 2393234835
+    },
+    "seed": 2393234835,
+    "levelId": "ship-boarding-attack-barge-ecorcheuse-8ea5dd93-stealth",
+    "worldWidth": 5820,
+    "captiveId": "barge-ecorcheuse-captive-01",
+    "shipReceipt": {
+      "owned": true,
+      "shipId": "classic-predator-spaceship",
+      "source": "recu-chantier-v89",
+      "reason": null,
+      "docked": false
+    },
+    "approach": "stealth"
+  },
+  "results": [
+    {
+      "test": "initial accepted campaign capture gates native combat; failed write/retry preserve original briefing and actors",
+      "status": "passed",
+      "initialRefusal": {
+        "phase": "hunt",
+        "elapsed": 0,
+        "valid": true,
+        "accepted": false,
+        "failure": "write-failed"
+      },
+      "initialArchiveVersion": 3,
+      "initialElapsed": 0
+    },
+    {
+      "test": "live native movement, AI, projectile damage and wounded actors survive durable suspension and full campaign reload",
+      "status": "passed",
+      "resumedElapsed": 2.499999999999996,
+      "savedElapsed": 2.499999999999996,
+      "playerHealth": 143,
+      "crew": [
+        {
+          "id": "karhek",
+          "health": 77,
+          "status": "active"
+        },
+        {
+          "id": "saketh",
+          "health": 120,
+          "status": "active"
+        }
+      ],
+      "captives": [
+        {
+          "id": "barge-ecorcheuse-captive-01",
+          "health": 49,
+          "status": "restrained"
+        }
+      ],
+      "projectileId": 900014,
+      "configurationDifficulty": "hunter"
+    },
+    {
+      "test": "refused pause/suspend freeze; accepted retry remains paused; explicit native decision/return keeps the resumed Canvas and V3 configuration",
+      "status": "passed",
+      "decisionRefusalHeld": true,
+      "versions": [
+        3,
+        3
+      ],
+      "phases": [
+        "hunt",
+        "decision",
+        "return"
+      ]
+    },
+    {
+      "test": "production owner rejects foreign/wrong/stale/configuration/settled checkpoints; confirmed newer campaign cannot be overwritten by suspend or retries",
+      "status": "passed",
+      "ownerRefusals": {
+        "foreignArchive": true,
+        "wrongContact": true,
+        "staleFrame": true,
+        "changedConfiguration": true,
+        "settledContact": true,
+        "durableBytesUnchanged": true
+      },
+      "writeFailure": "save-conflict",
+      "retries": 2
+    },
+    {
+      "test": "real post-Second-Wind native death is terminal; two failed writes remain reviewable; accepted result clears the living archive and settles once across reload",
+      "status": "passed",
+      "outcome": "lost",
+      "rejectedWrites": 2,
+      "acceptedWrites": 1,
+      "terminalPlayerHealth": 0,
+      "pendingAfterReload": null,
+      "checkpointAfterReload": null,
+      "clanMarksAfterResult": 60
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "failures": [],
+  "missingAssets": [],
+  "gitBlobAssetsServed": 162,
+  "imageStatus": {
+    "total": 0,
+    "loaded": 0,
+    "missing": []
+  },
+  "screenshots": [
+    "/workspace/scratch/5b16a077591c/qa-v14-final/01-initial-write-refused.png",
+    "/workspace/scratch/5b16a077591c/qa-v14-final/02-outbound-live-combat-saved.png",
+    "/workspace/scratch/5b16a077591c/qa-v14-final/03-outbound-suspend-refused.png",
+    "/workspace/scratch/5b16a077591c/qa-v14-final/04-outbound-reloaded.png",
+    "/workspace/scratch/5b16a077591c/qa-v14-final/05-native-return-after-outbound-reload.png",
+    "/workspace/scratch/5b16a077591c/qa-v14-final/06-stale-campaign-refused.png",
+    "/workspace/scratch/5b16a077591c/qa-v14-final/07-native-death-result-refused.png",
+    "/workspace/scratch/5b16a077591c/qa-v14-final/08-fatal-result-survives-reload.png"
+  ],
+  "scope": "Real host/Handoff/native simulation and actual campaign checkpoint helper/storage. Ship acquisition and route reducers establish an actual contact. Controlled projectile/body/objective arrangements and explicitly supplied triad; native movement, AI, damage, initial briefing, pause, retries, suspend, reload, decision/return and death use production paths. Terminal fixture commits route/marks/checkpoint atomically with production reducers/writer; it does not mount GameClient or certify its complete journal, roster, recruitment/eligibility, campaign rewards, full played combat, gamepad/touch, final art/audio or measured performance. Historical V13 QA is unchanged."
+}

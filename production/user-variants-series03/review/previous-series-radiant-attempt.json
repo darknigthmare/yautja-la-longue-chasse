@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-07",
+  "id": "series02-radiant-dreads",
+  "requested": "Base articulable orange portant un pagne opaque, équipement retirable",
+  "tool": "image_gen.imagegen",
+  "outcome": "moderation_blocked",
+  "stage": "output",
+  "category": "other",
+  "requestId": "f65b5f01-286a-4290-ada7-cf915b67a20d",
+  "outputFile": null,
+  "action": "Aucune relance; accessoires existants conservés; personnage non activé"
+}

@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "target": "observations-spiked-tail",
+      "donor": "observations-bone-crown",
+      "facing": 1,
+      "layers": 15,
+      "oldDistalGap": 9.788043522584069,
+      "newDistalGap": 1.1718571004216928e-13,
+      "canvasMatricesAgree": true,
+      "domMatricesAgree": true
+    },
+    {
+      "target": "observations-spiked-tail",
+      "donor": "observations-bone-crown",
+      "facing": -1,
+      "layers": 15,
+      "oldDistalGap": 9.788043522584069,
+      "newDistalGap": 8.038873388460929e-14,
+      "canvasMatricesAgree": true,
+      "domMatricesAgree": true
+    },
+    {
+      "target": "observations-hornhead",
+      "donor": "observations-spiked-tail",
+      "facing": 1,
+      "layers": 15,
+      "oldDistalGap": 8.934047295156883,
+      "newDistalGap": 1.1718571004216928e-13,
+      "canvasMatricesAgree": true,
+      "domMatricesAgree": true
+    },
+    {
+      "target": "observations-hornhead",
+      "donor": "observations-spiked-tail",
+      "facing": -1,
+      "layers": 15,
+      "oldDistalGap": 8.934047295156873,
+      "newDistalGap": 1.1368683772161603e-13,
+      "canvasMatricesAgree": true,
+      "domMatricesAgree": true
+    },
+    {
+      "target": "observations-bone-crown",
+      "donor": "observations-hornhead",
+      "facing": 1,
+      "layers": 15,
+      "oldDistalGap": 2.8094400000000044,
+      "newDistalGap": 1.1368683772161603e-13,
+      "canvasMatricesAgree": true,
+      "domMatricesAgree": true
+    },
+    {
+      "target": "observations-bone-crown",
+      "donor": "observations-hornhead",
+      "facing": -1,
+      "layers": 15,
+      "oldDistalGap": 2.809440000000032,
+      "newDistalGap": 5.684341886080802e-14,
+      "canvasMatricesAgree": true,
+      "domMatricesAgree": true
+    }
+  ],
+  "changedPixelComponents": 179133,
+  "missing": [],
+  "pageErrors": [],
+  "limitation": "Limb endpoints and source proportions are verified. Different skin contours, heads and trunk shapes still require artistic review; this is not directional art."
+}

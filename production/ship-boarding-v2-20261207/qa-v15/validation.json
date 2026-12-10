@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "1b3e33bdbf5eb41005ea03489dae8cef4325253b",
+  "branch": "feature/ship-boarding-sabotage-escape-v2-20261207",
+  "pr": 270,
+  "node": "v24.22.3",
+  "typescript": "5.9.3",
+  "tests": {
+    "passed": 294,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "files": 22,
+    "durationMs": 35263.951056,
+    "newSettlementTests": 15,
+    "newGameClientOwnerTests": 7,
+    "existingConservationTests": 12
+  },
+  "eslint": {
+    "localPassedFiles": 8,
+    "fullNineFilesLocal": "blocked-memory",
+    "ciFullNineFiles": "required-by-workflow"
+  },
+  "typecheck": {
+    "local": "blocked-memory",
+    "fullCheckRemoved": false,
+    "ciFullProject": "required-by-workflow"
+  },
+  "browser": {
+    "passed": true,
+    "resultGroups": 4,
+    "scenarios": 3,
+    "screenshots": 10,
+    "version": "158.0.8127.0",
+    "viewport": {
+      "width": 1440,
+      "height": 1100
+    },
+    "softwareRendering": true,
+    "chromiumLaunch": {
+      "ignoreDefaultArgs": [
+        "--disable-dev-shm-usage"
+      ],
+      "args": [
+        "--no-sandbox",
+        "--disable-gpu"
+      ]
+    },
+    "durationMs": 182240,
+    "sourceHashesMatched": 28,
+    "gitBlobAssetsServed": 156,
+    "jsErrors": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "missingAssets": 0,
+    "normalRendererStabilityQualified": false
+  },
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "aed6f87148798c8a9e7ed0f31120feac1d52bb040635730e7473c97149a44e67",
+    "app/game/systems/shipBoardingCampaignSettlementV15.ts": "201e04f51b653ebe9511f5fcd37ffdd9388d30cf5eca1544285a3922a34a34b9",
+    "scripts/fixtures/ship-boarding-campaign-v15.ts": "86bc66740d76fd2cb9dd81e1bd2ca764e0d5267812788e6842b9aa7ddb19e5ee",
+    "scripts/fixtures/ship-boarding-v15.tsx": "102fe42df6524587cfa137582334ffa2c70837cfcd24577b8ad1e7561aabd965",
+    "scripts/qa-ship-boarding-v15.mjs": "3c09c58c1d7f2194bdba6fa7ce6b5598a6241c718923ae4105cb7bd7a4ea2c77",
+    "scripts/qa-hunt-lifecycle-browser-v112.mjs": "7a68e0bc1878b6a739e2224978260e3b37f875f2bbfd413ee66b011bede4a6d3",
+    "tests/ship-boarding-campaign-settlement-v15.test.mjs": "b1a498244fe07f25eaf642b72c5bca7001aace4563c1fb5713647104eff469e2",
+    "tests/ship-boarding-campaign-owner-v15.test.mjs": "d820d72da6cdef66b471700fd7fca62bb066e8cb0e1b3e495590295da00522df",
+    "tests/conservation-persistence-ui-v112.test.mjs": "4e7a7ced748bddd2ce24acae5c00a1119f3799e31555c1c30f630eab9cf10f1e",
+    ".github/workflows/ship-boarding-v2.yml": "940cfb93b15b098532004ce9b96117b5d31c3491cba88c42e1c0aeef99abe5ba"
+  },
+  "testSourceSha256": {
+    "tests/ship-boarding-v1.test.mjs": "491dd4e40f8aff9bff7b62ded12e5781a542111947d5709db062588c4e2f1ce5",
+    "tests/ship-boarding-resolution-v2.test.mjs": "72ef6d14448630e32c2b913e11eaa68b29209b191e2e69595216c58c753d18b2",
+    "tests/ship-boarding-journal-v2.test.mjs": "955d62dd0f05c3cb5602ecb624ae9433877d3758ab1af75709ad3333f7f44ab4",
+    "tests/ship-boarding-resume-v4.test.mjs": "7b4bb833d8cacefbd2f88eeaddd976f74037a91f37e4904d3bec8a5523ff9d0b",
+    "tests/ship-boarding-crew-v6.test.mjs": "31fbaee2cd077ea55e9a7231891e827a782d8359b4dca4c299379ce78e7a8094",
+    "tests/ship-boarding-crew-physics-v8.test.mjs": "e09d5f4d8de43f89b2ab2b390a95b459546d74bbedfe1984b09649fd62717fde",
+    "tests/ship-boarding-captives-v10.test.mjs": "7c3b5a3b0878bf95b921896be99c30a5ebf2eb3a53b5ae62a11d465661e187b6",
+    "tests/ship-boarding-captives-v11.test.mjs": "5c85e6dec41e85a39daef90db7ea4ed5d6c6f757e3c3931018fbe90536c84e11",
+    "tests/ship-boarding-captive-combat-v12.test.mjs": "b3acb9e154959af5b4668b7bcbaf61fd468e97cb985c1c852ad8f7f3fe8736f7",
+    "tests/ship-boarding-rescue-physics-v12.test.mjs": "6e4706f79b331b18f39d75234fd4226e49303bbe1dea451cfd91bf203fba1ea0",
+    "tests/ship-boarding-return-physics-v7.test.mjs": "1889799d5facccce1290bcddecb295f863da3225c03bde6414cfb816f48859a7",
+    "tests/ship-boarding-native-systems-v13.test.mjs": "7268f819ed55d4712b4d8c79e086cebbdab8281512779fa4917fb3ccea5f1f6a",
+    "tests/ship-boarding-native-session-v13.test.mjs": "fd29cf807790a5504b7136000b6c50f783b9bfb6fe238f9c27a4cf14acd38b3f",
+    "tests/ship-boarding-native-resume-v13.test.mjs": "c208b6098d3ab3f05874d6a731268ff4ed1e0891081685be6a0c0a254e798c15",
+    "tests/ship-boarding-native-lifecycle-v14.test.mjs": "69f9451077b3f7c9f498e8329c142916db417ed1bae7d45664d585fbda31cb8b",
+    "tests/ship-boarding-native-resume-v14.test.mjs": "8becf0fcb575cc6904c37ae8502e2c80825d2380969209d6b2928cb13074f4ec",
+    "tests/platform-collision.test.mjs": "78617a335f1448c87dc0c740765d057eb970c04c8c512211395ee9aa1d596e89",
+    "tests/space-travel-boarding-v1.test.mjs": "6a922d915c02f424f3ff1e032bb44a77da3c69ce961944f7f3a803df39a9c3db",
+    "tests/hunt-physical-retreat-v1.test.mjs": "5b2e6b49ed49fedfcb14aee261f8599444aa0d8444f9e8e871e2d7f79720c779",
+    "tests/ship-boarding-campaign-settlement-v15.test.mjs": "b1a498244fe07f25eaf642b72c5bca7001aace4563c1fb5713647104eff469e2",
+    "tests/ship-boarding-campaign-owner-v15.test.mjs": "d820d72da6cdef66b471700fd7fca62bb066e8cb0e1b3e495590295da00522df",
+    "tests/conservation-persistence-ui-v112.test.mjs": "4e7a7ced748bddd2ce24acae5c00a1119f3799e31555c1c30f630eab9cf10f1e"
+  },
+  "artifactsSha256": {
+    "01-native-return-passengers-embarked.png": "c084041966601b0a45af9d57ca38518e97bc7757b07070ca883c2a800eec19bf",
+    "02-campaign-result-write-refused.png": "8b229a7fe34186549c33397ca296e012f5d88d35b647948dcbb40ebe5194ad93",
+    "03-return-confirmed-after-read-recovery.png": "c98053b3bb4654a38f8e57a8f08407649b17e954aa7751d15b34d0b794d269a0",
+    "04-successful-campaign-after-reload.png": "aa93a5cf5d404d74e8c6ca8591b9ef30c0c79eb897265b8b3eab1b5e6a65754a",
+    "05-second-page-confirms-complete-return.png": "dc884633ccd93dece80292357f1215da19b168d470cfbabd246d048427622f4f",
+    "06-stale-first-page-cannot-overwrite-return.png": "8b229a7fe34186549c33397ca296e012f5d88d35b647948dcbb40ebe5194ad93",
+    "07-native-death-campaign-write-refused.png": "058ba0912e5f8ac80334b3b7a53ca1c49e7d41f68ca6b2cf2c44a2db35f9cabf",
+    "08-fatal-campaign-result-after-reload.png": "e6f8774f4d6224d319c66e9485327fbd0af99ee2343a8f3e3b3b2876140713c5",
+    "README.md": "75c0baf97fb670204ef90cc3e38e457940d83c1c34532822889bdb9f84b37b55",
+    "commands.json": "bff7014d9ca96fb45a9f9bf4cd827a5343dc27c6cc3d064e50ee37cea96c5517",
+    "diagnostic-before-native-release-race.png": "63d657a8e0ded214e57de8f11d1f20328c81e5021cba46ca1acee25cc1c30a00",
+    "diagnostic-before-native-release-success.png": "b1c732282b8085fe426179e8cf8622b4a84b8ad9b55ebc99e8dbe18a877d08f6",
+    "eslint-modules.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node-tests.log": "c559b04d73adc09d714f140c7e3210043b7573e7729b8a5996e04fefbb276207",
+    "result.json": "302f40268f05852d9529fb5ab1bca45cd99ac4e1497a8c24564aac139487d376",
+    "static-analysis-attempts.json": "6379f0544154f26fe4652e38e08da6aa672d7a0e119807cdb9b0bd9954d82e02",
+    "typecheck-heap-limit.log": "e92fce394a1d908dbf399ecd7a660e478a3a83bc9fc3bd4b8c28a154269b1192"
+  },
+  "limitations": [
+    "Controlled body/objective poses; actual native controls and elapsed clock",
+    "Fixture campaign owner mirrors persistence; actual GameClient closures separately executed",
+    "Ordered two-owner conflict; no universal compare-and-swap guarantee",
+    "Software-rendered functional proof; normal renderer experienced unqualified exits",
+    "No production build, deployment, merge or artistic certification"
+  ]
+}

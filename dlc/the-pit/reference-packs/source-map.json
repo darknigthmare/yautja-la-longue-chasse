@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "comparedCommit": "15c78e760604a2af57b90310f29e41d69f6d9ea1",
+  "archives": [
+    {
+      "archive": "THE_PIT_LOT2_6_SPRITES_V1.zip",
+      "archiveBytes": 28608546,
+      "archiveSha256": "2ff348407a550e434009b29609c65b791f1117739be01729d4e19eab4fa1483a",
+      "files": [
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/CATALOGUE_LOT2.html",
+          "bytes": 18739657,
+          "sha256": "efb823583c35765fbb52bd58d027450e6dfd05cb9927588701f483f05f96db43",
+          "gitBlob": "7d9ada1733cf4e80cf3209b893d3cd0c496cb23d",
+          "existingPaths": [],
+          "disposition": "embedded-gallery-replaced-by-live-source-library",
+          "repositoryPath": null
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/CONTROLE_QUALITE_LOT2.json",
+          "bytes": 356,
+          "sha256": "49f8787b40994347bd87d123760e0787c103462961600aeb26c51b3694eee2e1",
+          "gitBlob": "c7973d5b650eea13584f19c82c9436ba891ef2cb",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/CONTROLE_QUALITE_LOT2.json"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/INVENTAIRE_LOT2.csv",
+          "bytes": 2210,
+          "sha256": "eab07258821ddedec1396ded0c210519b1247354ead0428fc3cad2d7d862cf30",
+          "gitBlob": "85ea4ca2365f4d1fd7183e362aac8a4b85f702c9",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/INVENTAIRE_LOT2.csv"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/LIRE_MOI_LOT2.txt",
+          "bytes": 2068,
+          "sha256": "0b31babfbef3911bbeb564fb72670dd4d693ed73a0f782e61d1eeeada4e9bbff",
+          "gitBlob": "988caf3443d3e43cdbb9cac08851ba1d5fdb1005",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/LIRE_MOI_LOT2.txt"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/MANIFESTE_LOT2.json",
+          "bytes": 6538,
+          "sha256": "a79a4fe51e903012f8b27c893512f20a6ab3bf80ba97bb302316736575d28cee",
+          "gitBlob": "ee815f650f8e8e406400140e0c9fecd538b82f1a",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/MANIFESTE_LOT2.json"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/PNG/13_Bronze_Cape_Rouge_Lance.png",
+          "bytes": 2448946,
+          "sha256": "1479d88a8c694f3ecab9134ac10046b274e049528deadd4e0e7dd784c92e9a93",
+          "gitBlob": "5bb5ba5dcaa99eb1155e329b6caebc62b37bc849",
+          "existingPaths": [
+            "public/game/sprites/v43/user-packs/lot2-13-bronze-cape-rouge-lance.png",
+            "public/game/sprites/v44/user-hunters/1479d88a8c694f3ecab9134ac10046b274e049528deadd4e0e7dd784c92e9a93.png"
+          ],
+          "disposition": "already-integrated-current-roster",
+          "repositoryPath": "public/game/sprites/v44/user-hunters/1479d88a8c694f3ecab9134ac10046b274e049528deadd4e0e7dd784c92e9a93.png"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/PNG/14_Coiffe_Plumes_Rouges_Jade_Trophee.png",
+          "bytes": 2654491,
+          "sha256": "860fa4920c236ce41942a04a9b6009a9c84a9e0b870fa3024a387004efdde145",
+          "gitBlob": "065a7ce969138ad202a9227543c267aa85009dbe",
+          "existingPaths": [
+            "public/game/sprites/v43/user-packs/lot2-14-plumes-rouges-jade.png",
+            "public/game/sprites/v44/user-hunters/860fa4920c236ce41942a04a9b6009a9c84a9e0b870fa3024a387004efdde145.png"
+          ],
+          "disposition": "already-integrated-current-roster",
+          "repositoryPath": "public/game/sprites/v44/user-hunters/860fa4920c236ce41942a04a9b6009a9c84a9e0b870fa3024a387004efdde145.png"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/PNG/15_Colosse_Blanc_Machoire_Ouverte.png",
+          "bytes": 2232319,
+          "sha256": "51b40041f37f2d01b15f0887678d32f9738a3dc8c1ddbc2f244d2ecf8fca3369",
+          "gitBlob": "f0293cd56d6d4ebcdf4d0b73ef6e535fa79203cc",
+          "existingPaths": [
+            "public/game/sprites/v43/user-packs/lot2-15-colosse-blanc.png",
+            "public/game/sprites/v44/user-hunters/51b40041f37f2d01b15f0887678d32f9738a3dc8c1ddbc2f244d2ecf8fca3369.png"
+          ],
+          "disposition": "already-integrated-current-roster",
+          "repositoryPath": "public/game/sprites/v44/user-hunters/51b40041f37f2d01b15f0887678d32f9738a3dc8c1ddbc2f244d2ecf8fca3369.png"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/PNG/16_Creature_Os_Rouge_Quatre_Bras.png",
+          "bytes": 2020372,
+          "sha256": "84b97d7d0ab484792bcdd18d9a1cb81b011db5dfc4a94a690a9b24ba9b89a3e7",
+          "gitBlob": "00006f820b0e6a0efe4844df369df1e083db1200",
+          "existingPaths": [
+            "public/game/sprites/v43/user-packs/lot2-16-creature-quatre-bras.png",
+            "public/game/sprites/v44/user-hunters/84b97d7d0ab484792bcdd18d9a1cb81b011db5dfc4a94a690a9b24ba9b89a3e7.png"
+          ],
+          "disposition": "already-integrated-current-roster",
+          "repositoryPath": "public/game/sprites/v44/user-hunters/84b97d7d0ab484792bcdd18d9a1cb81b011db5dfc4a94a690a9b24ba9b89a3e7.png"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/PNG/17_Yautja_Noel_Armure_Rouge_Sac.png",
+          "bytes": 2313551,
+          "sha256": "aed80b240ccb9e82a83b6837648cf133f7d7596f180d75697b6db1f1a5bf2039",
+          "gitBlob": "c8db37410623e6c2e4b6e74d75d4c5e23320a89b",
+          "existingPaths": [
+            "public/game/sprites/v43/user-packs/lot2-17-armure-noel.png",
+            "public/game/sprites/v44/user-hunters/aed80b240ccb9e82a83b6837648cf133f7d7596f180d75697b6db1f1a5bf2039.png"
+          ],
+          "disposition": "already-integrated-current-roster",
+          "repositoryPath": "public/game/sprites/v44/user-hunters/aed80b240ccb9e82a83b6837648cf133f7d7596f180d75697b6db1f1a5bf2039.png"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/PNG/18_Visage_Orange_Longues_Defenses_Reconstitution.png",
+          "bytes": 2379509,
+          "sha256": "d510894e8db0647685f0218f07e14d3fde64d013325222d2e400666a3e2b4d5e",
+          "gitBlob": "12159d6c465b839178d98c778d8f818a6e119f12",
+          "existingPaths": [
+            "public/game/sprites/v43/user-packs/lot2-18-visage-orange-reconstitution.png",
+            "public/game/sprites/v44/user-hunters/d510894e8db0647685f0218f07e14d3fde64d013325222d2e400666a3e2b4d5e.png"
+          ],
+          "disposition": "already-integrated-current-roster",
+          "repositoryPath": "public/game/sprites/v44/user-hunters/d510894e8db0647685f0218f07e14d3fde64d013325222d2e400666a3e2b4d5e.png"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/PROMPTS_GENERATION_LOT2.txt",
+          "bytes": 24564,
+          "sha256": "3d75af5459df32759b6882f1f9c53602bcd5b93b3b1bf99ae072927f2d3a8c9d",
+          "gitBlob": "56aeee36cbb1f97df928519dbdbf9211cc227ad5",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/PROMPTS_GENERATION_LOT2.txt"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/REFERENCES/IMG_4106.jpeg",
+          "bytes": 121834,
+          "sha256": "a66ab9600f9789bed31d7fcf8c964b83deaad8acb8181b9240423b5378154728",
+          "gitBlob": "30d0ceb0e3c0087ed84d661d2c6e79a48bf4ecbe",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/REFERENCES/IMG_4106.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/REFERENCES/IMG_4107.jpeg",
+          "bytes": 63761,
+          "sha256": "0afb7bc1f6deb4987839e5a2e603757443303d90bcd7ae4931f84a461239122b",
+          "gitBlob": "fdb7f5a410ad6c9772af6877fa50fa5ef1d4354c",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/REFERENCES/IMG_4107.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/REFERENCES/IMG_4108.jpeg",
+          "bytes": 45880,
+          "sha256": "c5c9708015d0dc364ede86976c25bf597e44ad1627e052a44e52370388a23154",
+          "gitBlob": "e5436a515c7e4070e1030c4fde4be1a1fc39eb89",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/REFERENCES/IMG_4108.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/REFERENCES/IMG_4109.jpeg",
+          "bytes": 42485,
+          "sha256": "426ec0b804563e94d22503b561d430a0b8542ee99b5f26ead4988421c3745f2f",
+          "gitBlob": "39ff4289f2ef4fc6ff8c7b9e423a28ae6504d466",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/REFERENCES/IMG_4109.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_LOT2_6_SPRITES_V1/REFERENCES/IMG_4110.jpeg",
+          "bytes": 230792,
+          "sha256": "6f5c9445ed333fde4f99e537945898145b94cf8d7b19fab04a41c238a73945d8",
+          "gitBlob": "05c0bb8e7368141df7f248af0475031b940dbb51",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/lot2-6-v1/REFERENCES/IMG_4110.jpeg"
+        }
+      ]
+    },
+    {
+      "archive": "THE_PIT_REFERENCES_12_SPRITES_V1.zip",
+      "archiveBytes": 53589752,
+      "archiveSha256": "605b38a5a0030832280bf6fd9bf642bcfc331237ddd822b67ef6a3fed79d2ef9",
+      "files": [
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/CATALOGUE.html",
+          "bytes": 35386182,
+          "sha256": "4fe690489968322b768b39e70caa1ddacce42f017603e760ec3944a6b6bf0bc8",
+          "gitBlob": "441507a9c7af7c578780e2d59b5bc97ba396de30",
+          "existingPaths": [],
+          "disposition": "embedded-gallery-replaced-by-live-source-library",
+          "repositoryPath": null
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/CONTROLE_QUALITE.json",
+          "bytes": 428,
+          "sha256": "d3ba8752a941c47767366409976142818961f24b77b942cb87d96b8d91c7632e",
+          "gitBlob": "21cd21762db1560956a6b5714184f2cbcde922ae",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/CONTROLE_QUALITE.json"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/INVENTAIRE.csv",
+          "bytes": 3287,
+          "sha256": "0dfe9207a77fcba5be1dea32ccf7d67cde806a962e696ed48c4019e443d04a9b",
+          "gitBlob": "7d3254521085e222e7d431b1bbe42eaa7126d125",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/INVENTAIRE.csv"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/LIRE_MOI.txt",
+          "bytes": 1833,
+          "sha256": "5ec0a32e6fd1be663ea70291126f17a043a63a98c665d150cfca464b8f57cc78",
+          "gitBlob": "e91150b3bc606c13004a1fa77a3a88bfa5189148",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/LIRE_MOI.txt"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/MANIFESTE.json",
+          "bytes": 11568,
+          "sha256": "55605bc75ccf8e0e345bdcdb37b241692a5bc5578e87ae49254f204851297ead",
+          "gitBlob": "70d9ce39867933e85483caa40443d9d3725a26ba",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/MANIFESTE.json"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/01_Preda_Concept_L1C1_Lancier.png",
+          "bytes": 2139566,
+          "sha256": "133e810ea72b6a3f51b184cefb9dd234ed0b4cf0bf5176644d19865e71928c60",
+          "gitBlob": "ad0fc29ccaddfac20df8dd7ef0160aebc0ad0cfa",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/01_Preda_Concept_L1C1_Lancier.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/02_Preda_Concept_L1C2_Doubles_Crochets.png",
+          "bytes": 2271244,
+          "sha256": "d5b5b4493cf3456fef5374c17162eb72ad1cdf803b176fdf169838bf3d3d50e3",
+          "gitBlob": "320a5da5b2e86611ea898ed4062662c416e2f84d",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/02_Preda_Concept_L1C2_Doubles_Crochets.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/03_Preda_Concept_L1C3_Gantelet_Complexe.png",
+          "bytes": 2216281,
+          "sha256": "14e722023d955094e0d8ef3784d0376d7b7008c05c1040bdba0ac7e335c9dc54",
+          "gitBlob": "01535925829bdb5c63e0a0d18cf1052760219fb6",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/03_Preda_Concept_L1C3_Gantelet_Complexe.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/04_Preda_Concept_L1C4_Pectoral_Bouclier.png",
+          "bytes": 2166138,
+          "sha256": "2f0e7e8f5fc634c5aee744e0c27404cdc9ad6eb2c15844704209a796ddebb905",
+          "gitBlob": "2ff42e313552c515ae76a9beb71cf3d5665467e0",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/04_Preda_Concept_L1C4_Pectoral_Bouclier.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/05_Preda_Concept_L2C1_Masque_Ivoire.png",
+          "bytes": 2194087,
+          "sha256": "76debe9f45b580c5849e189310a8fbf1805b19addd6dc8412fb4a3ccc22bceaa",
+          "gitBlob": "70883f0e15338b630515d6d50a0561d62e3ef52b",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/05_Preda_Concept_L2C1_Masque_Ivoire.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/06_Preda_Concept_L2C2_Resille_Nacre.png",
+          "bytes": 2340517,
+          "sha256": "2a1b0eb9501be408e1660c1e86542daf1c9c8225a34f8068ee4e2e333739b17e",
+          "gitBlob": "74d6f0a2aea652e12356760edabd688b9dbd21e0",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/06_Preda_Concept_L2C2_Resille_Nacre.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/07_Preda_Concept_L2C3_Armure_Menthe.png",
+          "bytes": 2272557,
+          "sha256": "9cc1bf110d200550c8b752982b20ee785047d282ee96df6c95b969beb26eca53",
+          "gitBlob": "e5296707e885b6110f77f1d899df674eda3c1c38",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/07_Preda_Concept_L2C3_Armure_Menthe.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/08_Preda_Concept_L2C4_Acier_Bleu.png",
+          "bytes": 2315305,
+          "sha256": "62e8566041596d11a5f63fc7c185a6c4fda7e9955a9da964dc2df6d469e58052",
+          "gitBlob": "afa3a2c279d092b7ad21101cecc2d5f1878d2769",
+          "existingPaths": [
+            "art-source/project-recovery-20261117/corpus/collections/Casque bleu argenté à mâchoire mécanique.png"
+          ],
+          "disposition": "existing-content-published-once",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/08_Preda_Concept_L2C4_Acier_Bleu.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/09_Portrait_Tete_Ocre_Corps_Reconstitue.png",
+          "bytes": 2326414,
+          "sha256": "5a755ff33fb8a610a9cf4b67df94b3a9661150201a27a91bbd2e2578c6e90062",
+          "gitBlob": "845225d312fc2d509301a13daa3f20599ffdc98c",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/09_Portrait_Tete_Ocre_Corps_Reconstitue.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/10_Prey_Concept_Cape_Lame.png",
+          "bytes": 1870215,
+          "sha256": "fd6aea5f354e9030fe26163d5f5a9c6b305c197ccd21d55bf6a6cea1fa2e96de",
+          "gitBlob": "17e9638bc5307be12095a9944d5a2a26ad21c06e",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/10_Prey_Concept_Cape_Lame.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/11_Concept_Armure_Verte_Casque_Grille.png",
+          "bytes": 2182210,
+          "sha256": "e53defab824e77ac5a8ebdc69820be1542ccca55aa4b628c25ad3ab73e091a74",
+          "gitBlob": "9c76e8060c845b972aa02f7eca189fa2dded3474",
+          "existingPaths": [
+            "art-source/project-recovery-20261117/corpus/collections/Alien cuirassé en garde de combat.png"
+          ],
+          "disposition": "existing-content-published-once",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/11_Concept_Armure_Verte_Casque_Grille.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PNG/12_Dek_Concept_Lame_Courbe.png",
+          "bytes": 2237163,
+          "sha256": "3b8091bd71c1a1bf7d3a5ffd6b1e41eeaaf56db9956a2ec8428c9d7aa3ec87be",
+          "gitBlob": "471e28b031ef29da46a437b71ab19a1b147500e0",
+          "existingPaths": [],
+          "disposition": "extracted-latest-source",
+          "repositoryPath": "public/game/dlc/the-pit/reference-packs/v1/PNG/12_Dek_Concept_Lame_Courbe.png"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/PROMPTS_GENERATION.txt",
+          "bytes": 40793,
+          "sha256": "f6ecb83225a6f2518fd4509e5b37a28266fa6d9f02427ebcf20c7d517fd712ff",
+          "gitBlob": "f72f717df7bf2f8b320115a4e06f8b6e3f10b83e",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/PROMPTS_GENERATION.txt"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/REFERENCES/IMG_4094.jpeg",
+          "bytes": 176026,
+          "sha256": "46c08e4122b5c5c451428a89ca6b98c0636125a8337dfaa8dbf8fc8ad4ff4075",
+          "gitBlob": "a6134d0863a63f09db7deecb0585504ac4db4d3b",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/REFERENCES/IMG_4094.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/REFERENCES/IMG_4095.jpeg",
+          "bytes": 200657,
+          "sha256": "ae1559513afbb0f72d8becbecc2bd6bfecb0450d3a083950bf291e5585c973bb",
+          "gitBlob": "2e90cbfcc45ee34e0976c2d85c6f5d67678757c0",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/REFERENCES/IMG_4095.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/REFERENCES/IMG_4096.jpeg",
+          "bytes": 24766,
+          "sha256": "b67b46cc9619a5124bae1ec5f1556dd71968298a22d1a63941729d96899063d8",
+          "gitBlob": "c9ef780823612a7123acaf9d66b68440248b5f65",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/REFERENCES/IMG_4096.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/REFERENCES/IMG_4097.jpeg",
+          "bytes": 39241,
+          "sha256": "44f7eaa0be37a74ea18056a4441947497c17a4e34741a1fbd5eef55adcc8f457",
+          "gitBlob": "1ec0d561f8a5194f4a4407874ef8a46216885ce9",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/REFERENCES/IMG_4097.jpeg"
+        },
+        {
+          "archivePath": "THE_PIT_REFERENCES_12_SPRITES_V1/REFERENCES/IMG_4098.jpeg",
+          "bytes": 99118,
+          "sha256": "90f5d821dc841e74ca0eb6de20607c8223bafd050524b1c33699be1320b63725",
+          "gitBlob": "08a9251049cc2cdea30a8157784701431048fef6",
+          "existingPaths": [],
+          "disposition": "extracted-source-metadata",
+          "repositoryPath": "dlc/the-pit/reference-packs/references-12-v1/REFERENCES/IMG_4098.jpeg"
+        }
+      ]
+    }
+  ]
+}

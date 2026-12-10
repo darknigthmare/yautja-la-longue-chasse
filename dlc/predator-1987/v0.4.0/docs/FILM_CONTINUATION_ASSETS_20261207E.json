@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.0-candidate.11",
+  "date": "2026-12-07",
+  "timezone": "Europe/Paris",
+  "newNativePngs": 6,
+  "totalManifestImages": 198,
+  "generator": "OpenAI image_gen builtin",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "assets": [
+    {
+      "id": "vulture-flight-down",
+      "label": "Vautour — battement descendant",
+      "path": "assets/vulture-flight-down.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 192,
+        "y": 151,
+        "width": 1212,
+        "height": 858
+      },
+      "sha256": "17c0b9ce1b53d77fc5c29d447ab1ed6ab294bd5d425534c69e335ff690651be3",
+      "bytes": 1938430,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/vulture-flight-down.json",
+      "fidelityNotes": [
+        "Pose intermédiaire reconstruite depuis le sprite existant ; la capture du film atteste le départ mais ne fournit pas un cycle net.",
+        "Le corps et la tête sont recalés par un pivot anatomique ; plume par plume, mouvement et durée non certifiés 1:1."
+      ],
+      "references": [
+        {
+          "path": "assets/vulture-flight.png",
+          "role": "identity-and-style-reference",
+          "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+          "bytes": 2026318
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+          "role": "film-flight-occurrence"
+        }
+      ],
+      "nativeOutputBytesPreserved": true,
+      "alphaExtrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "vulture-flight-level",
+      "label": "Vautour — ailes intermédiaires",
+      "path": "assets/vulture-flight-level.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 22,
+        "y": 137,
+        "width": 1729,
+        "height": 645
+      },
+      "sha256": "9a5cda9138f633cb2937443b59c5ad1acfd48019d7de418b6621419b424a2c88",
+      "bytes": 1305767,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/vulture-flight-level.json",
+      "fidelityNotes": [
+        "Pose de battement intermédiaire reconstruite depuis le candidat existant.",
+        "Le dessin varie entre les poses ; cycle à trois états adapté au jeu, non extraction des images du film."
+      ],
+      "references": [
+        {
+          "path": "assets/vulture-flight.png",
+          "role": "identity-and-style-reference",
+          "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+          "bytes": 2026318
+        },
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+          "role": "film-flight-occurrence"
+        }
+      ],
+      "nativeOutputBytesPreserved": true,
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "mac-night-sentry",
+      "label": "Mac — veille nocturne, buste",
+      "path": "assets/mac-night-sentry.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1712,
+      "height": 919,
+      "bounds": {
+        "x": 5,
+        "y": 0,
+        "width": 1705,
+        "height": 919
+      },
+      "sha256": "25cd426ccf883ea988d8de7d8a8dadbe2ea84dce573ec818e43a145188444f18",
+      "bytes": 1841427,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/mac-night-sentry.json",
+      "fidelityNotes": [
+        "Buste cadré comme le plan du film ; arme et torse coupés volontairement par le cadre cinématique, pas un personnage entier.",
+        "Visage, tenue et lumière guidés par les références, détails de peinture et camouflage non certifiés au pixel près."
+      ],
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-375.jpg",
+          "role": "film-pose-reference",
+          "sha256": "b7edfad1a3a22af86426641a542b7095b407723aaf122c6e853d017179382094",
+          "bytes": 78569
+        },
+        {
+          "path": "assets/mac-hunt.png",
+          "role": "existing-game-art-reference",
+          "sha256": "5aa30fe9e153427aaf2d1aeaf596c8f6fe6146abfb8ed032539688e9f7320bb9",
+          "bytes": 1991942
+        }
+      ],
+      "nativeOutputBytesPreserved": true,
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "mac-night-alert",
+      "label": "Mac — alerte nocturne, buste",
+      "path": "assets/mac-night-alert.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1711,
+      "height": 919,
+      "bounds": {
+        "x": 16,
+        "y": 7,
+        "width": 1689,
+        "height": 912
+      },
+      "sha256": "a268664a3908bf6253ae414b76d69c4fdf538c3dc20edc461b8dc27edded767d",
+      "bytes": 1481992,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/mac-night-alert.json",
+      "fidelityNotes": [
+        "Deuxième buste, en réaction à l'alerte ; bas du corps non généré.",
+        "Transition entre deux poses dessinées, pas une animation articulée complète."
+      ],
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-376.jpg",
+          "role": "film-pose-reference",
+          "sha256": "f6b4462c88926840eebb8606b23268f00ee5e1c2010cd166856d2c08b97e80f8",
+          "bytes": 87948
+        },
+        {
+          "path": "assets/mac-night-sentry.png",
+          "role": "generated-identity-and-night-palette-reference",
+          "sha256": "25cd426ccf883ea988d8de7d8a8dadbe2ea84dce573ec818e43a145188444f18",
+          "bytes": 1841427
+        }
+      ],
+      "nativeOutputBytesPreserved": true,
+      "alphaExtrema": [
+        0,
+        255
+      ]
+    },
+    {
+      "id": "trap-falling-leaf-cluster",
+      "label": "Piège — volée de feuilles et fragments",
+      "path": "assets/trap-falling-leaf-cluster.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 73,
+        "y": 10,
+        "width": 1327,
+        "height": 988
+      },
+      "sha256": "2133c83a605e1787089a491d9586c254c7e2100762b9c8a9d89c17095249df74",
+      "bytes": 2036199,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/trap-falling-leaf-cluster.json",
+      "fidelityNotes": [
+        "Masse de feuilles et petites brindilles attestée à la sortie du piège ; aucun gros tronc autonome inventé.",
+        "Distribution des particules, vitesse, trajectoire et durée adaptées au jeu ; le PNG reste une couche fixe."
+      ],
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-432.jpg",
+          "role": "film-material-and-event-reference",
+          "sha256": "260cd6fc416f129770bae66c5641388227fdb2bfadbdc16df512133739b3a8a9",
+          "bytes": 261026
+        }
+      ],
+      "nativeOutputBytesPreserved": true,
+      "alphaExtrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "id": "night-moon-background",
+      "label": "Bivouac — lune et brume",
+      "path": "assets/night-moon-background.png",
+      "kind": "background",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1672,
+      "height": 941,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "3e81729d64522fbb20f9b4ddca68d35ce6e43d6b08866f3bd4a5c7b23a1d2cee",
+      "bytes": 1627975,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/night-moon-background.json",
+      "fidelityNotes": [
+        "Plan d'établissement séparé pour éviter de superposer la lune devant la canopée.",
+        "Composition guidée par la capture ; détail du disque, brume et durée adaptés au rendu du jeu."
+      ],
+      "references": [
+        {
+          "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-374.jpg",
+          "role": "film-framing-and-light-reference",
+          "sha256": "74c241a4bcfed6b28efd9a6851bf738584cc971d9a855a7866e655fb8dd84dab",
+          "bytes": 60033
+        }
+      ],
+      "nativeOutputBytesPreserved": true,
+      "alphaExtrema": [
+        255,
+        255
+      ]
+    }
+  ]
+}

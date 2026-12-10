@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "PREPARED_COMPLETE_SNAPSHOT_NOT_YET_ATTACHED_TO_PR",
+  "createdAt": "2026-12-09 11:10:42 UTC",
+  "baseCommit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+  "baseTree": "5f202ade7d23db16299e881d433e346b77783aa2",
+  "localInitialCheckpoint": {
+    "sha": "e705c31ad875b11f8444c4bf566efa4d9a093450",
+    "preservedRef": "refs/heads/checkpoint/yautja-v274-local-20261209"
+  },
+  "preparedCommit": "a32cc3dbdb81b87a5c4bab4a04953c0e50745760",
+  "tree": "5e4afeab32f88076b89dc6a3b2ad97d557311f6a",
+  "changedFiles": 150,
+  "application": {
+    "path": "app/game/isles/islesSceneV1.ts",
+    "sha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77"
+  },
+  "documentation": {
+    "path": "docs/BILAN_OMBRES_ET_CONTINUITE_V274_20261209.md",
+    "blob": "60423b62800edcae94881ccfe4d6ce69820602f8",
+    "sha256": "cf19957c03b4e9321fef95381d9b018d217866ccca81e7f2a5039eb355109901"
+  },
+  "coreObjects": "v274-object-preparation.json",
+  "events": [
+    {
+      "operation": "create_blob for corrected bilan",
+      "status": "PASS_EXACT_BLOB"
+    },
+    {
+      "operation": "create_tree from immutable V273 base",
+      "status": "PASS_EXACT_LOCAL_TREE",
+      "sha": "5e4afeab32f88076b89dc6a3b2ad97d557311f6a"
+    },
+    {
+      "operation": "create_commit initial attempt",
+      "status": "API_ERROR",
+      "code": 422,
+      "message": "Tree SHA does not exist"
+    },
+    {
+      "operation": "independent tree read after initial error",
+      "status": "PASS",
+      "sha": "5e4afeab32f88076b89dc6a3b2ad97d557311f6a",
+      "rootEntries": 74,
+      "truncated": false
+    },
+    {
+      "operation": "create_commit after confirmed tree availability",
+      "status": "PASS",
+      "sha": "a32cc3dbdb81b87a5c4bab4a04953c0e50745760"
+    },
+    {
+      "operation": "independent Git fetch and verification",
+      "status": "PASS",
+      "command": "git -c gc.auto=0 fetch --no-write-fetch-head --filter=blob:none --no-tags https://github.com/darknigthmare/yautja-la-longue-chasse.git a32cc3dbdb81b87a5c4bab4a04953c0e50745760",
+      "verified": [
+        "exact tree",
+        "sole parent 140c",
+        "index matches snapshot tree",
+        "tracked worktree clean",
+        "initial local checkpoint retained"
+      ]
+    }
+  ],
+  "remoteBranchAdvanced": false,
+  "publicationJournalsIncludedInSnapshot": false,
+  "purpose": "Attach this complete snapshot and its V272/V273 ancestors to the feature-branch history only after the incremental publication is verified. Object creation alone is not branch publication.",
+  "spaceRecovery": {
+    "applicationAndEvidenceUnchanged": true,
+    "regularGitPackFiles": 1020,
+    "bytesPreserved": 1087652120,
+    "method": "Verified copies on the temporary volume, SHA-256 equality for every pack file, original Git object path retained through a directory symlink. No regular Git object, source or evidence was discarded."
+  }
+}

@@ -1,0 +1,1946 @@
+TAP version 13
+# Subtest: manifest validation rejects external/path-traversal URLs and duplicate event definitions
+ok 1 - manifest validation rejects external/path-traversal URLs and duplicate event definitions
+  ---
+  duration_ms: 7.59017
+  type: 'test'
+  ...
+# Subtest: known missing slots never issue speculative audio requests
+ok 2 - known missing slots never issue speculative audio requests
+  ---
+  duration_ms: 26.917355
+  type: 'test'
+  ...
+# Subtest: a slow effect is never replayed after its procedural event; the next trigger uses the file
+ok 3 - a slow effect is never replayed after its procedural event; the next trigger uses the file
+  ---
+  duration_ms: 12.241069
+  type: 'test'
+  ...
+# Subtest: unsupported and unavailable encodings are skipped before a usable source; corrupt effects remain bounded
+ok 4 - unsupported and unavailable encodings are skipped before a usable source; corrupt effects remain bounded
+  ---
+  duration_ms: 9.535101
+  type: 'test'
+  ...
+# Subtest: rapid context changes never resurrect an old loop; a missing new score stops the previous music
+ok 5 - rapid context changes never resurrect an old loop; a missing new score stops the previous music
+  ---
+  duration_ms: 7.555213
+  type: 'test'
+  ...
+# Subtest: a finite return cue follows the music transport and cannot finish a superseded scene
+ok 6 - a finite return cue follows the music transport and cannot finish a superseded scene
+  ---
+  duration_ms: 5.224493
+  type: 'test'
+  ...
+# Subtest: return score falls back to the ship loop after ending or becoming unavailable
+ok 7 - return score falls back to the ship loop after ending or becoming unavailable
+  ---
+  duration_ms: 3.018586
+  type: 'test'
+  ...
+# Subtest: M006 score finishes once per open ceremony
+ok 8 - M006 score finishes once per open ceremony
+  ---
+  duration_ms: 1.718165
+  type: 'test'
+  ...
+# Subtest: blocked autoplay is distinct from missing and resumes after a later unlock
+ok 9 - blocked autoplay is distinct from missing and resumes after a later unlock
+  ---
+  duration_ms: 8.278163
+  type: 'test'
+  ...
+# Subtest: disposal cancels streams and immediate cleanup also includes sources fading out
+ok 10 - disposal cancels streams and immediate cleanup also includes sources fading out
+  ---
+  duration_ms: 8.612649
+  type: 'test'
+  ...
+# Subtest: every legacy direct SFX method and playSfx use exactly one replacement dispatch
+ok 11 - every legacy direct SFX method and playSfx use exactly one replacement dispatch
+  ---
+  duration_ms: 7.381471
+  type: 'test'
+  ...
+# Subtest: a manifest change discards a pending old decode and removal immediately restores fallback
+ok 12 - a manifest change discards a pending old decode and removal immediately restores fallback
+  ---
+  duration_ms: 2.912204
+  type: 'test'
+  ...
+# Subtest: a changed manifest stops an active score and a removed file cannot remain the active loop
+ok 13 - a changed manifest stops an active score and a removed file cannot remain the active loop
+  ---
+  duration_ms: 3.516908
+  type: 'test'
+  ...
+# Subtest: dispose during a stream load aborts it and late canplay cannot resurrect any loop
+ok 14 - dispose during a stream load aborts it and late canplay cannot resurrect any loop
+  ---
+  duration_ms: 3.366386
+  type: 'test'
+  ...
+# Subtest: dispose during SFX decoding settles owned work without trying another encoding
+ok 15 - dispose during SFX decoding settles owned work without trying another encoding
+  ---
+  duration_ms: 5.832543
+  type: 'test'
+  ...
+# Subtest: pause freezes the current stream, discards one-shots and resumes the same transport
+ok 16 - pause freezes the current stream, discards one-shots and resumes the same transport
+  ---
+  duration_ms: 1.063723
+  type: 'test'
+  ...
+# Subtest: pause invalidates a pending loop and only the latest scene starts after resume
+ok 17 - pause invalidates a pending loop and only the latest scene starts after resume
+  ---
+  duration_ms: 7.083315
+  type: 'test'
+  ...
+# Subtest: leaving pause without a previous unlock cannot play a stream
+ok 18 - leaving pause without a previous unlock cannot play a stream
+  ---
+  duration_ms: 2.07845
+  type: 'test'
+  ...
+# Subtest: inventory covers every declared effect, biome and music context without requiring audio
+ok 19 - inventory covers every declared effect, biome and music context without requiring audio
+  ---
+  duration_ms: 21.754695
+  type: 'test'
+  ...
+# Subtest: a real file wins over the missing marker, empty audio is excluded and URL names are escaped
+ok 20 - a real file wins over the missing marker, empty audio is excluded and URL names are escaped
+  ---
+  duration_ms: 21.233662
+  type: 'test'
+  ...
+# Subtest: format ordering, deterministic output and content fingerprints survive adds, replacement and removal
+ok 21 - format ordering, deterministic output and content fingerprints survive adds, replacement and removal
+  ---
+  duration_ms: 53.972885
+  type: 'test'
+  ...
+# Subtest: a configurable local public prefix is supported and unsafe prefixes are rejected
+ok 22 - a configurable local public prefix is supported and unsafe prefixes are rejected
+  ---
+  duration_ms: 7.472165
+  type: 'test'
+  ...
+# [audio] inventory updated: 1 supplied slots
+# [audio] inventory updated: 0 supplied slots
+# Subtest: development watcher updates added and deleted audio without rewriting its own manifest forever
+ok 23 - development watcher updates added and deleted audio without rewriting its own manifest forever
+  ---
+  duration_ms: 838.696019
+  type: 'test'
+  ...
+# Subtest: the mounted field provider shares factories, stabilizes captures and isolates campaign owners
+ok 24 - the mounted field provider shares factories, stabilizes captures and isolates campaign owners
+  ---
+  duration_ms: 733.142988
+  type: 'test'
+  ...
+# Subtest: the actual GameClient main tree places nested hunt hosts under the shared provider
+ok 25 - the actual GameClient main tree places nested hunt hosts under the shared provider
+  ---
+  duration_ms: 420.878013
+  type: 'test'
+  ...
+# Subtest: a campaign strike has deterministic startup, active and recovery
+ok 26 - a campaign strike has deterministic startup, active and recovery
+  ---
+  duration_ms: 173.524447
+  type: 'test'
+  ...
+# Subtest: hitboxes and target registration exist only during active frames
+ok 27 - hitboxes and target registration exist only during active frames
+  ---
+  duration_ms: 1.440802
+  type: 'test'
+  ...
+# Subtest: one active action hits each target once and respects its authored cap
+ok 28 - one active action hits each target once and respects its authored cap
+  ---
+  duration_ms: 0.671848
+  type: 'test'
+  ...
+# Subtest: buffer rejects early presses and accepts only the late active or recovery window
+ok 29 - buffer rejects early presses and accepts only the late active or recovery window
+  ---
+  duration_ms: 1.18407
+  type: 'test'
+  ...
+# Subtest: the same timed input stream always produces the same melee state
+ok 30 - the same timed input stream always produces the same melee state
+  ---
+  duration_ms: 1.386027
+  type: 'test'
+  ...
+# Subtest: legacy or malformed saved melee state recovers safely to idle
+ok 31 - legacy or malformed saved melee state recovers safely to idle
+  ---
+  duration_ms: 0.229434
+  type: 'test'
+  ...
+# Subtest: HuntCanvas consumes the pure melee phases and applies real hit reactions
+ok 32 - HuntCanvas consumes the pure melee phases and applies real hit reactions
+  ---
+  duration_ms: 14.046827
+  type: 'test'
+  ...
+# Subtest: advanced hunt techniques expose authored risk, target locks and contextual gates
+ok 33 - advanced hunt techniques expose authored risk, target locks and contextual gates
+  ---
+  duration_ms: 0.820529
+  type: 'test'
+  ...
+# Subtest: an accepted locked technique leaves its target untouched until the active hit
+ok 34 - an accepted locked technique leaves its target untouched until the active hit
+  ---
+  duration_ms: 450.797107
+  type: 'test'
+  ...
+# Subtest: projection and execution reject bosses or invalid ranges and lock one vulnerable prey
+ok 35 - projection and execution reject bosses or invalid ranges and lock one vulnerable prey
+  ---
+  duration_ms: 0.644293
+  type: 'test'
+  ...
+# Subtest: vertical projection launches once and lands exactly on its captured floor
+ok 36 - vertical projection launches once and lands exactly on its captured floor
+  ---
+  duration_ms: 0.724616
+  type: 'test'
+  ...
+# Subtest: parry has one early active window and a deterministic cooldown
+ok 37 - parry has one early active window and a deterministic cooldown
+  ---
+  duration_ms: 0.317409
+  type: 'test'
+  ...
+# Subtest: a Wristblade riposte requires a live parry window and cannot strike another target
+ok 38 - a Wristblade riposte requires a live parry window and cannot strike another target
+  ---
+  duration_ms: 0.997519
+  type: 'test'
+  ...
+# Subtest: the native hunt routes a successful parry through normal melee collision and hit registration
+ok 39 - the native hunt routes a successful parry through normal melee collision and hit registration
+  ---
+  duration_ms: 581.787213
+  type: 'test'
+  ...
+# Subtest: dodge exposes only an opening invulnerability window and directional movement
+ok 40 - dodge exposes only an opening invulnerability window and directional movement
+  ---
+  duration_ms: 1.146198
+  type: 'test'
+  ...
+# Subtest: V1 saves migrate to light combat and malformed locked techniques fail closed
+ok 41 - V1 saves migrate to light combat and malformed locked techniques fail closed
+  ---
+  duration_ms: 7.211952
+  type: 'test'
+  ...
+# Subtest: HuntCanvas wires every advanced technique to contextual controls and hit resolution
+ok 42 - HuntCanvas wires every advanced technique to contextual controls and hit resolution
+  ---
+  duration_ms: 67.726274
+  type: 'test'
+  ...
+# Subtest: real audio and snare slots debit once and freeze independent recordings for the deployed devices
+ok 43 - real audio and snare slots debit once and freeze independent recordings for the deployed devices
+  ---
+  duration_ms: 168.094013
+  type: 'test'
+  ...
+# Subtest: a proximity lure remains silent through arming, then emits from its own position
+ok 44 - a proximity lure remains silent through arming, then emits from its own position
+  ---
+  duration_ms: 8.267364
+  type: 'test'
+  ...
+# Subtest: the native snare restrains once after arming and its selected sound is not redirected to the player
+ok 45 - the native snare restrains once after arming and its selected sound is not redirected to the player
+  ---
+  duration_ms: 4.873601
+  type: 'test'
+  ...
+# Subtest: unsupported ground and unreachable bodies refuse placement without debiting a native charge
+ok 46 - unsupported ground and unreachable bodies refuse placement without debiting a native charge
+  ---
+  duration_ms: 41.465735
+  type: 'test'
+  ...
+# Subtest: a real corpse carries the attached lure, rejects a second anchor and loses the device when erased
+ok 47 - a real corpse carries the attached lure, rejects a second anchor and loses the device when erased
+  ---
+  duration_ms: 6.483263
+  type: 'test'
+  ...
+# Subtest: native arced flight stops at a solid wall and cannot activate against a prey behind it
+ok 48 - native arced flight stops at a solid wall and cannot activate against a prey behind it
+  ---
+  duration_ms: 5.673466
+  type: 'test'
+  ...
+# Subtest: the native thrown detector samples moving living prey with line of sight and only temporarily reveals it
+ok 49 - the native thrown detector samples moving living prey with line of sight and only temporarily reveals it
+  ---
+  duration_ms: 4.79728
+  type: 'test'
+  ...
+# Subtest: pause freezes native devices and resume restores their ledgers without persisting or replaying the audio queue
+ok 50 - pause freezes native devices and resume restores their ledgers without persisting or replaying the audio queue
+  ---
+  duration_ms: 29.145128
+  type: 'test'
+  ...
+# Subtest: native semantic archive validation rejects malformed device snapshots and accepts legacy archives
+ok 51 - native semantic archive validation rejects malformed device snapshots and accepts legacy archives
+  ---
+  duration_ms: 98.399037
+  type: 'test'
+  ...
+# Subtest: native archives reject colliding device IDs and clocks later than their enclosing simulation
+ok 52 - native archives reject colliding device IDs and clocks later than their enclosing simulation
+  ---
+  duration_ms: 51.464157
+  type: 'test'
+  ...
+# Subtest: losing a support preserves played lure and detector ledgers through falling, archive and restore
+ok 53 - losing a support preserves played lure and detector ledgers through falling, archive and restore
+  ---
+  duration_ms: 29.748624
+  type: 'test'
+  ...
+# Subtest: already armed devices expire while falling instead of extending their useful lifetime
+ok 54 - already armed devices expire while falling instead of extending their useful lifetime
+  ---
+  duration_ms: 6.628551
+  type: 'test'
+  ...
+# Subtest: a valid fresh pose in a queued batch immediately repairs the clock before any view call
+ok 55 - a valid fresh pose in a queued batch immediately repairs the clock before any view call
+  ---
+  duration_ms: 4.766099
+  type: 'test'
+  ...
+# Subtest: coalescing does not invent a fresh timestamp for an old or aged baseline pose
+ok 56 - coalescing does not invent a fresh timestamp for an old or aged baseline pose
+  ---
+  duration_ms: 0.825423
+  type: 'test'
+  ...
+# Subtest: the 25ms cue budget consumes throttled IDs without replay or replacing an existing cue anchor
+ok 57 - the 25ms cue budget consumes throttled IDs without replay or replacing an existing cue anchor
+  ---
+  duration_ms: 1.106304
+  type: 'test'
+  ...
+# Subtest: a stale event ID in a delayed batch cannot acquire the newer pose timestamp
+ok 58 - a stale event ID in a delayed batch cannot acquire the newer pose timestamp
+  ---
+  duration_ms: 0.664651
+  type: 'test'
+  ...
+# Subtest: reordered sequence/source time, wrong identity and backwards receipt time cannot alter the current snapshot
+ok 59 - reordered sequence/source time, wrong identity and backwards receipt time cannot alter the current snapshot
+  ---
+  duration_ms: 1.120201
+  type: 'test'
+  ...
+# Subtest: a join consumes its first event; V269 visual cues alone never start or prolong audio
+ok 60 - a join consumes its first event; V269 visual cues alone never start or prolong audio
+  ---
+  duration_ms: 6.044169
+  type: 'test'
+  ...
+# Subtest: source variant, filter state and start offset reach the owned channel and the face follows its receipt clock
+ok 61 - source variant, filter state and start offset reach the owned channel and the face follows its receipt clock
+  ---
+  duration_ms: 0.846248
+  type: 'test'
+  ...
+# Subtest: distance attenuation and stereo use world metres and the same camera-right vector as the Isles view
+ok 62 - distance attenuation and stereo use world metres and the same camera-right vector as the Isles view
+  ---
+  duration_ms: 2.110233
+  type: 'test'
+  ...
+# Subtest: inaudible starts are consumed; walking into range never replays them, and leaving range stops an active voice
+ok 63 - inaudible starts are consumed; walking into range never replays them, and leaving range stops an active voice
+  ---
+  duration_ms: 1.443094
+  type: 'test'
+  ...
+# Subtest: seven peers and four simultaneous remote voices are hard bounds; peer replacements never touch the local voice
+ok 64 - seven peers and four simultaneous remote voices are hard bounds; peer replacements never touch the local voice
+  ---
+  duration_ms: 1.656409
+  type: 'test'
+  ...
+# Subtest: death, leave, revision change and final disposal release exactly their owned channels
+ok 65 - death, leave, revision change and final disposal release exactly their owned channels
+  ---
+  duration_ms: 0.805701
+  type: 'test'
+  ...
+# Subtest: pause, hidden and explicit suspension silence immediately and consume both in-pause and first resumed cues
+ok 66 - pause, hidden and explicit suspension silence immediately and consume both in-pause and first resumed cues
+  ---
+  duration_ms: 1.315045
+  type: 'test'
+  ...
+# Subtest: stale peers, a session replacement and backwards observer time establish silent baselines
+ok 67 - stale peers, a session replacement and backwards observer time establish silent baselines
+  ---
+  duration_ms: 0.519162
+  type: 'test'
+  ...
+# Subtest: out-of-order stops cannot cancel a later start and rejected sequences cannot be repaired into a replay
+ok 68 - out-of-order stops cannot cancel a later start and rejected sequences cannot be repaired into a replay
+  ---
+  duration_ms: 0.51954
+  type: 'test'
+  ...
+# Subtest: slow asynchronous channel preparation never starts on resolution or restarts an expired cue from its beginning
+ok 69 - slow asynchronous channel preparation never starts on resolution or restarts an expired cue from its beginning
+  ---
+  duration_ms: 0.93851
+  type: 'test'
+  ...
+# Subtest: a pending channel may serve a fresh replacement only, while stop, pause, departure and disposal cancel its original request
+ok 70 - a pending channel may serve a fresh replacement only, while stop, pause, departure and disposal cancel its original request
+  ---
+  duration_ms: 1.412799
+  type: 'test'
+  ...
+# Subtest: pending factory work stays bounded across rapid membership churn and every orphan channel is disposed once
+ok 71 - pending factory work stays bounded across rapid membership churn and every orphan channel is disposed once
+  ---
+  duration_ms: 6.163632
+  type: 'test'
+  ...
+# Subtest: live channels and orphaned asynchronous work share the same total peer resource budget
+ok 72 - live channels and orphaned asynchronous work share the same total peer resource budget
+  ---
+  duration_ms: 0.711875
+  type: 'test'
+  ...
+# Subtest: synchronous factory delays, failed preparation and unavailable unlock consume the event without future retries
+ok 73 - synchronous factory delays, failed preparation and unavailable unlock consume the event without future retries
+  ---
+  duration_ms: 0.815258
+  type: 'test'
+  ...
+# Subtest: actual receipt expiry, invalidated audio graphs and source duration caps release the face and voice together
+ok 74 - actual receipt expiry, invalidated audio graphs and source duration caps release the face and voice together
+  ---
+  duration_ms: 0.526787
+  type: 'test'
+  ...
+# Subtest: nonfinite listener state blocks playback and the first valid frame consumes any intervening cue
+ok 75 - nonfinite listener state blocks playback and the first valid frame consumes any intervening cue
+  ---
+  duration_ms: 0.456421
+  type: 'test'
+  ...
+# Subtest: native remote keeps equipped identity and observer-relative rig, without gameplay fields
+ok 76 - native remote keeps equipped identity and observer-relative rig, without gameplay fields
+  ---
+  duration_ms: 3.450915
+  type: 'test'
+  ...
+# Subtest: cue clocks stay stable across fixed-step jitter and change only on a new event
+ok 77 - cue clocks stay stable across fixed-step jitter and change only on a new event
+  ---
+  duration_ms: 0.543266
+  type: 'test'
+  ...
+# Subtest: stale peers settle to idle without replaying optics, voice, aim, leap or blade motion
+ok 78 - stale peers settle to idle without replaying optics, voice, aim, leap or blade motion
+  ---
+  duration_ms: 0.225071
+  type: 'test'
+  ...
+# Subtest: legacy peers retain their existing volume; membership and session changes release cue anchors
+ok 79 - legacy peers retain their existing volume; membership and session changes release cue anchors
+  ---
+  duration_ms: 0.450953
+  type: 'test'
+  ...
+# Subtest: local eight-seat room bounds cue memory to its seven other participants
+ok 80 - local eight-seat room bounds cue memory to its seven other participants
+  ---
+  duration_ms: 0.793731
+  type: 'test'
+  ...
+# Subtest: native thermal death age begins on observed death and clears on revival
+ok 81 - native thermal death age begins on observed death and clears on revival
+  ---
+  duration_ms: 0.414139
+  type: 'test'
+  ...
+# Subtest: V270 remote receipt drives the native face without replaying the old visual cue after stop
+ok 82 - V270 remote receipt drives the native face without replaying the old visual cue after stop
+  ---
+  duration_ms: 1.389544
+  type: 'test'
+  ...
+# Subtest: observer pause, death and stale presentation never pass an audible receipt or optics to the native face
+ok 83 - observer pause, death and stale presentation never pass an audible receipt or optics to the native face
+  ---
+  duration_ms: 0.427205
+  type: 'test'
+  ...
+# Subtest: appearance revision resets transient event anchors for the newly equipped mask
+ok 84 - appearance revision resets transient event anchors for the newly equipped mask
+  ---
+  duration_ms: 1.184251
+  type: 'test'
+  ...
+# Subtest: zone scopes release real instanced objects while all eight shared shapes survive until their final owner
+ok 85 - zone scopes release real instanced objects while all eight shared shapes survive until their final owner
+  ---
+  duration_ms: 14.532985
+  type: 'test'
+  ...
+# Subtest: skinned clones free private materials and bone textures without invalidating their sibling or cached template
+ok 86 - skinned clones free private materials and bone textures without invalidating their sibling or cached template
+  ---
+  duration_ms: 4.991145
+  type: 'test'
+  ...
+# Subtest: texture maps and shader uniform arrays share one disposal despite repeated material references
+ok 87 - texture maps and shader uniform arrays share one disposal despite repeated material references
+  ---
+  duration_ms: 0.724157
+  type: 'test'
+  ...
+# Subtest: shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap
+ok 88 - shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap
+  ---
+  duration_ms: 0.516975
+  type: 'test'
+  ...
+# Subtest: a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity
+ok 89 - a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity
+  ---
+  duration_ms: 1.455764
+  type: 'test'
+  ...
+# Subtest: closing a model cache before its queued load starts launches no new loader
+ok 90 - closing a model cache before its queued load starts launches no new loader
+  ---
+  duration_ms: 0.258355
+  type: 'test'
+  ...
+# Subtest: late primary and run assets release every scene, texture and skeleton after scene closure
+ok 91 - late primary and run assets release every scene, texture and skeleton after scene closure
+  ---
+  duration_ms: 10.269463
+  type: 'test'
+  ...
+# Subtest: a rejected model keeps its fallback and is not fetched repeatedly in the same scene
+ok 92 - a rejected model keeps its fallback and is not fetched repeatedly in the same scene
+  ---
+  duration_ms: 0.497395
+  type: 'test'
+  ...
+# Subtest: production zone streaming preserves the four unit prop buffers through repeated unload and reload
+ok 93 - production zone streaming preserves the four unit prop buffers through repeated unload and reload
+  ---
+  duration_ms: 218.24272
+  type: 'test'
+  ...
+# Subtest: production removal releases every fallback kind and hidden originals only once
+ok 94 - production removal releases every fallback kind and hidden originals only once
+  ---
+  duration_ms: 77.276029
+  type: 'test'
+  ...
+# Subtest: merged LOD rebuilds retain night shapes and pool textures until scene closure
+ok 95 - merged LOD rebuilds retain night shapes and pool textures until scene closure
+  ---
+  duration_ms: 204.618539
+  type: 'test'
+  ...
+# Subtest: merged helicopter tints, kits and headlights keep private and shared ownership distinct
+ok 96 - merged helicopter tints, kits and headlights keep private and shared ownership distinct
+  ---
+  duration_ms: 24.467526
+  type: 'test'
+  ...
+# Subtest: production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment
+ok 97 - production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment
+  ---
+  duration_ms: 23.126397
+  type: 'test'
+  ...
+# Subtest: production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes
+ok 98 - production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes
+  ---
+  duration_ms: 26.382909
+  type: 'test'
+  ...
+# Subtest: production native attachments release remote canvases while retaining the reusable local hunter texture
+ok 99 - production native attachments release remote canvases while retaining the reusable local hunter texture
+  ---
+  duration_ms: 18.035248
+  type: 'test'
+  ...
+# Subtest: production native painter completing after scene closure is disposed without attaching
+ok 100 - production native painter completing after scene closure is disposed without attaching
+  ---
+  duration_ms: 13.538392
+  type: 'test'
+  ...
+# Subtest: native optical emission owns separate actor textures and releases them across detach, reattach and exit
+ok 101 - native optical emission owns separate actor textures and releases them across detach, reattach and exit
+  ---
+  duration_ms: 16.205186
+  type: 'test'
+  ...
+# Subtest: native optics upload only when sampled and refresh on every return to refraction
+ok 102 - native optics upload only when sampled and refresh on every return to refraction
+  ---
+  duration_ms: 30.265336
+  type: 'test'
+  ...
+# Subtest: vocal packets have a closed cue/variant/mask/duration contract and no asset paths or replay fields
+ok 103 - vocal packets have a closed cue/variant/mask/duration contract and no asset paths or replay fields
+  ---
+  duration_ms: 6.216521
+  type: 'test'
+  ...
+# Subtest: both transports validate the optional envelope while legacy V269 pose parsing remains strict
+ok 104 - both transports validate the optional envelope while legacy V269 pose parsing remains strict
+  ---
+  duration_ms: 2.050307
+  type: 'test'
+  ...
+# Subtest: a live voice uses the established monotonic peer mapping and keeps explicit variant and real duration
+ok 105 - a live voice uses the established monotonic peer mapping and keeps explicit variant and real duration
+  ---
+  duration_ms: 1.895459
+  type: 'test'
+  ...
+# Subtest: duplicates, delayed starts, future timestamps and out-of-order stops are consumed without later replay
+ok 106 - duplicates, delayed starts, future timestamps and out-of-order stops are consumed without later replay
+  ---
+  duration_ms: 0.754891
+  type: 'test'
+  ...
+# Subtest: pre-appearance, unknown-session and departed events allocate no history; cosmetic revisions invalidate active voices
+ok 107 - pre-appearance, unknown-session and departed events allocate no history; cosmetic revisions invalidate active voices
+  ---
+  duration_ms: 5.963101
+  type: 'test'
+  ...
+# Subtest: expired or stale voices never revive after pose freshness returns
+ok 108 - expired or stale voices never revive after pose freshness returns
+  ---
+  duration_ms: 0.606957
+  type: 'test'
+  ...
+# Subtest: start cadence is bounded while an accepted voice always retains one immediate stop
+ok 109 - start cadence is bounded while an accepted voice always retains one immediate stop
+  ---
+  duration_ms: 0.589021
+  type: 'test'
+  ...
+# Subtest: outgoing calls are immediate only, validated, monotonic and never queued through reconnect
+ok 110 - outgoing calls are immediate only, validated, monotonic and never queued through reconnect
+  ---
+  duration_ms: 0.571292
+  type: 'test'
+  ...
+# Subtest: actual Realtime clients send start/stop with differing clock origins and never reannounce a playing voice to late joins
+ok 111 - actual Realtime clients send start/stop with differing clock origins and never reannounce a playing voice to late joins
+  ---
+  duration_ms: 14.734961
+  type: 'test'
+  ...
+# Subtest: real loopback WS clients deliver transient voices, stop immediately, and give new members no audio replay
+ok 112 - real loopback WS clients deliver transient voices, stop immediately, and give new members no audio replay
+  ---
+  duration_ms: 518.62608
+  type: 'test'
+  ...
+# Subtest: the real WS relay derives vocal ownership from the socket seat and consumes stale/replayed sequences
+ok 113 - the real WS relay derives vocal ownership from the socket seat and consumes stale/replayed sequences
+  ---
+  duration_ms: 285.845701
+  type: 'test'
+  ...
+# Subtest: trap speaker attenuation uses its world position, stereo bearing and real cover intersections
+ok 114 - trap speaker attenuation uses its world position, stereo bearing and real cover intersections
+  ---
+  duration_ms: 2.857931
+  type: 'test'
+  ...
+# Subtest: Yautja mimicry gets a dedicated speaker; the local actor receives no cue or audio receipt
+ok 115 - Yautja mimicry gets a dedicated speaker; the local actor receives no cue or audio receipt
+  ---
+  duration_ms: 1.143252
+  type: 'test'
+  ...
+# Subtest: each Congo capture plays its exact authored inventory sample with intact envelope on the trap bus
+ok 116 - each Congo capture plays its exact authored inventory sample with intact envelope on the trap bus
+  ---
+  duration_ms: 0.983636
+  type: 'test'
+  ...
+# Subtest: moving corpse sources update spatial gain and pan; obstacle changes attenuate active voices
+ok 117 - moving corpse sources update spatial gain and pan; obstacle changes attenuate active voices
+  ---
+  duration_ms: 1.043019
+  type: 'test'
+  ...
+# Subtest: one serial plays once, a later pulse replaces its channel, and distinct devices remain independent
+ok 118 - one serial plays once, a later pulse replaces its channel, and distinct devices remain independent
+  ---
+  duration_ms: 0.466621
+  type: 'test'
+  ...
+# Subtest: pause, death, hidden pages, invalid time and backwards simulation clocks stop without replay
+ok 119 - pause, death, hidden pages, invalid time and backwards simulation clocks stop without replay
+  ---
+  duration_ms: 0.550906
+  type: 'test'
+  ...
+# Subtest: events emitted while blocked or out of range are consumed and cannot wait for later audibility
+ok 120 - events emitted while blocked or out of range are consumed and cannot wait for later audibility
+  ---
+  duration_ms: 0.567309
+  type: 'test'
+  ...
+# Subtest: unavailable native recordings stay silent; there is no substitute or deferred unlock replay
+ok 121 - unavailable native recordings stay silent; there is no substitute or deferred unlock replay
+  ---
+  duration_ms: 0.900296
+  type: 'test'
+  ...
+# Subtest: the actual vocal receipt and bounded simulation window release finished speakers
+ok 122 - the actual vocal receipt and bounded simulation window release finished speakers
+  ---
+  duration_ms: 0.762631
+  type: 'test'
+  ...
+# Subtest: channel failures are contained and every allocated speaker is released
+ok 123 - channel failures are contained and every allocated speaker is released
+  ---
+  duration_ms: 1.451172
+  type: 'test'
+  ...
+# Subtest: twelve concurrent speakers bound resources and suppressed overflow emissions never replay
+ok 124 - twelve concurrent speakers bound resources and suppressed overflow emissions never replay
+  ---
+  duration_ms: 0.985585
+  type: 'test'
+  ...
+# Subtest: bounded consumed-device memory never evicts an old serial to replay it
+ok 125 - bounded consumed-device memory never evicts an old serial to replay it
+  ---
+  duration_ms: 12.555167
+  type: 'test'
+  ...
+# Subtest: malformed events do not allocate audio, fetch URLs or manufacture a voice
+ok 126 - malformed events do not allocate audio, fetch URLs or manufacture a voice
+  ---
+  duration_ms: 0.922379
+  type: 'test'
+  ...
+# Subtest: Congo captures are read only from the matching active, last and archived contract
+ok 127 - Congo captures are read only from the matching active, last and archived contract
+  ---
+  duration_ms: 1.033431
+  type: 'test'
+  ...
+# Subtest: malformed and inherited journal data cannot unlock Congo recordings
+ok 128 - malformed and inherited journal data cannot unlock Congo recordings
+  ---
+  duration_ms: 0.343397
+  type: 'test'
+  ...
+# Subtest: the three trap recordings are byte-identical to native Congo source blobs and remain declared manifest slots
+ok 129 - the three trap recordings are byte-identical to native Congo source blobs and remain declared manifest slots
+  ---
+  duration_ms: 22.757555
+  type: 'test'
+  ...
+# Subtest: only the exact Congo contract grants captured voices from the active or last visit
+ok 130 - only the exact Congo contract grants captured voices from the active or last visit
+  ---
+  duration_ms: 1.823625
+  type: 'test'
+  ...
+# Subtest: captured frequencies survive later travel through the contract archive and stay deduplicated
+ok 131 - captured frequencies survive later travel through the contract archive and stay deduplicated
+  ---
+  duration_ms: 0.402197
+  type: 'test'
+  ...
+# Subtest: missing, malformed and inherited completed fields never fabricate a recording
+ok 132 - missing, malformed and inherited completed fields never fabricate a recording
+  ---
+  duration_ms: 1.546591
+  type: 'test'
+  ...
+# Subtest: old saves and unknown program versions receive independent default choices
+ok 133 - old saves and unknown program versions receive independent default choices
+  ---
+  duration_ms: 2.582969
+  type: 'test'
+  ...
+# Subtest: updating the decoy preserves the independently programmed capture trap
+ok 134 - updating the decoy preserves the independently programmed capture trap
+  ---
+  duration_ms: 0.280008
+  type: 'test'
+  ...
+# Subtest: captured sound and separate placements survive a JSON checkpoint roundtrip
+ok 135 - captured sound and separate placements survive a JSON checkpoint roundtrip
+  ---
+  duration_ms: 0.262826
+  type: 'test'
+  ...
+# Subtest: corrupt form options cannot assign a corpse to a snare or grant a missing voice
+ok 136 - corrupt form options cannot assign a corpse to a snare or grant a missing voice
+  ---
+  duration_ms: 0.218021
+  type: 'test'
+  ...
+# Subtest: only captured Congo voices are offered; preset choice stays valid with no voice archive
+ok 137 - only captured Congo voices are offered; preset choice stays valid with no voice archive
+  ---
+  duration_ms: 2.232342
+  type: 'test'
+  ...
+# Subtest: unavailable clips and the device cap are rejected before inventory is charged
+ok 138 - unavailable clips and the device cap are rejected before inventory is charged
+  ---
+  duration_ms: 0.703158
+  type: 'test'
+  ...
+# Subtest: throw follows a visible arc, lands and arms silently before proximity can trigger
+ok 139 - throw follows a visible arc, lands and arms silently before proximity can trigger
+  ---
+  duration_ms: 1.540904
+  type: 'test'
+  ...
+# Subtest: the first solid intersection ends flight and starts a fresh arming interval
+ok 140 - the first solid intersection ends flight and starts a fresh arming interval
+  ---
+  duration_ms: 0.679353
+  type: 'test'
+  ...
+# Subtest: proximity excludes the owner, dead, inactive, friendly and occluded targets
+ok 141 - proximity excludes the owner, dead, inactive, friendly and occluded targets
+  ---
+  duration_ms: 0.509485
+  type: 'test'
+  ...
+# Subtest: an armed snare restrains exactly once while its chosen voice finishes
+ok 142 - an armed snare restrains exactly once while its chosen voice finishes
+  ---
+  duration_ms: 0.329979
+  type: 'test'
+  ...
+# Subtest: strong prey resists a snare without bypassing the one-trigger ledger
+ok 143 - strong prey resists a snare without bypassing the one-trigger ledger
+  ---
+  duration_ms: 0.310051
+  type: 'test'
+  ...
+# Subtest: selection is frozen at deployment and the original configuration object cannot change it
+ok 144 - selection is frozen at deployment and the original configuration object cannot change it
+  ---
+  duration_ms: 0.20408
+  type: 'test'
+  ...
+# Subtest: zero-delta pause and duplicate simulation timestamps cannot arm or replay
+ok 145 - zero-delta pause and duplicate simulation timestamps cannot arm or replay
+  ---
+  duration_ms: 0.539306
+  type: 'test'
+  ...
+# Subtest: arming-triggered audio plays once without a prey nearby
+ok 146 - arming-triggered audio plays once without a prey nearby
+  ---
+  duration_ms: 0.469099
+  type: 'test'
+  ...
+# Subtest: repeat calls stay separated, survive a checkpoint, and never burst on a delayed step
+ok 147 - repeat calls stay separated, survive a checkpoint, and never burst on a delayed step
+  ---
+  duration_ms: 0.418525
+  type: 'test'
+  ...
+# Subtest: repeating snare bait can attract prey and still catches only one on arrival
+ok 148 - repeating snare bait can attract prey and still catches only one on arrival
+  ---
+  duration_ms: 0.399546
+  type: 'test'
+  ...
+# Subtest: a corpse emitter moves with its real anchor and is disabled when the body disappears
+ok 149 - a corpse emitter moves with its real anchor and is disabled when the body disappears
+  ---
+  duration_ms: 0.538724
+  type: 'test'
+  ...
+# Subtest: destroying a flying or arming device prevents every later trigger
+ok 150 - destroying a flying or arming device prevents every later trigger
+  ---
+  duration_ms: 0.440835
+  type: 'test'
+  ...
+# Subtest: empty traps expire without inventing a trigger, sound or captured target
+ok 151 - empty traps expire without inventing a trigger, sound or captured target
+  ---
+  duration_ms: 0.355123
+  type: 'test'
+  ...
+# Subtest: restore rejects corrupt phases, timers, unknown media, and unowned captured voices
+ok 152 - restore rejects corrupt phases, timers, unknown media, and unowned captured voices
+  ---
+  duration_ms: 0.928174
+  type: 'test'
+  ...
+# Subtest: a snare catching during a repeated call restrains once without restarting the current recording
+ok 153 - a snare catching during a repeated call restrains once without restarting the current recording
+  ---
+  duration_ms: 0.347001
+  type: 'test'
+  ...
+# Subtest: corpse anchors are reserved for the audio decoy in creation and restore
+ok 154 - corpse anchors are reserved for the audio decoy in creation and restore
+  ---
+  duration_ms: 0.195426
+  type: 'test'
+  ...
+# Subtest: detector travels to the requested point and arms without detecting during flight
+ok 155 - detector travels to the requested point and arms without detecting during flight
+  ---
+  duration_ms: 2.428307
+  type: 'test'
+  ...
+# Subtest: contact with a surface interrupts the arc and begins a complete arming delay
+ok 156 - contact with a surface interrupts the arc and begins a complete arming delay
+  ---
+  duration_ms: 0.546964
+  type: 'test'
+  ...
+# Subtest: only moving living visible hostile targets inside the sensor's own radius are observed
+ok 157 - only moving living visible hostile targets inside the sensor's own radius are observed
+  ---
+  duration_ms: 0.711228
+  type: 'test'
+  ...
+# Subtest: sampled marks do not track later hidden movement and their expiry is not renewed without detection
+ok 158 - sampled marks do not track later hidden movement and their expiry is not renewed without detection
+  ---
+  duration_ms: 0.272536
+  type: 'test'
+  ...
+# Subtest: a restored detector keeps its pulse clock, with no replay on pause or duplicate timestamp
+ok 159 - a restored detector keeps its pulse clock, with no replay on pause or duplicate timestamp
+  ---
+  duration_ms: 0.341751
+  type: 'test'
+  ...
+# Subtest: a delayed frame makes one current observation instead of recreating missed pulses
+ok 160 - a delayed frame makes one current observation instead of recreating missed pulses
+  ---
+  duration_ms: 0.222525
+  type: 'test'
+  ...
+# Subtest: battery expiry and destruction cannot produce a final phantom detection
+ok 161 - battery expiry and destruction cannot produce a final phantom detection
+  ---
+  duration_ms: 0.262102
+  type: 'test'
+  ...
+# Subtest: admission shares the twelve-device cap and rejects invalid geometry
+ok 162 - admission shares the twelve-device cap and rejects invalid geometry
+  ---
+  duration_ms: 0.254947
+  type: 'test'
+  ...
+# Subtest: strict checkpoint validation rejects impossible pulse, phase and timer combinations
+ok 163 - strict checkpoint validation rejects impossible pulse, phase and timer combinations
+  ---
+  duration_ms: 0.476133
+  type: 'test'
+  ...
+# Subtest: native handheld and Eye of Ra consume their own magazines, reload without reserve ammo, and never charge on aim
+ok 164 - native handheld and Eye of Ra consume their own magazines, reload without reserve ammo, and never charge on aim
+  ---
+  duration_ms: 196.984843
+  type: 'test'
+  ...
+# Subtest: native Trident throws exactly one object, falls back to blades, and resume/retry/recovery cannot duplicate it
+ok 165 - native Trident throws exactly one object, falls back to blades, and resume/retry/recovery cannot duplicate it
+  ---
+  duration_ms: 39.53995
+  type: 'test'
+  ...
+# Subtest: native Jotun rejects an airborne blast without state or resource costs and its grounded wave pushes visible prey
+ok 166 - native Jotun rejects an airborne blast without state or resource costs and its grounded wave pushes visible prey
+  ---
+  duration_ms: 5.912736
+  type: 'test'
+  ...
+# Subtest: native Exalted heavy attack lunges during contact and remains blocked by the ordinary world solver
+ok 167 - native Exalted heavy attack lunges during contact and remains blocked by the ordinary world solver
+  ---
+  duration_ms: 15.854016
+  type: 'test'
+  ...
+# Subtest: native Father blade inflicts a saved, pause-safe burn only on damaging blade contact
+ok 168 - native Father blade inflicts a saved, pause-safe burn only on damaging blade contact
+  ---
+  duration_ms: 47.327805
+  type: 'test'
+  ...
+# Subtest: native Crossbolt uses its own guided projectile; the Feral figure spear gun stays ballistic and walls stop both
+ok 169 - native Crossbolt uses its own guided projectile; the Feral figure spear gun stays ballistic and walls stop both
+  ---
+  duration_ms: 7.690282
+  type: 'test'
+  ...
+# Subtest: native Oni throws its chain and pulls a distant victim; the Wolf whip retains close melee
+ok 170 - native Oni throws its chain and pulls a distant victim; the Wolf whip retains close melee
+  ---
+  duration_ms: 5.047541
+  type: 'test'
+  ...
+# Subtest: native Wrist Launcher spends finite incendiary ammunition and starts burn only after actual impact
+ok 171 - native Wrist Launcher spends finite incendiary ammunition and starts burn only after actual impact
+  ---
+  duration_ms: 12.696837
+  type: 'test'
+  ...
+# Subtest: native Alpha Sickle and Elder Sword reach actual contacts through their distinct authored melee profiles
+ok 172 - native Alpha Sickle and Elder Sword reach actual contacts through their distinct authored melee profiles
+  ---
+  duration_ms: 6.547161
+  type: 'test'
+  ...
+# Subtest: native Net Gun pays one gear charge, flies from the hunter, stops at walls and captures only its first prey
+ok 173 - native Net Gun pays one gear charge, flies from the hunter, stops at walls and captures only its first prey
+  ---
+  duration_ms: 10.60526
+  type: 'test'
+  ...
+# Subtest: native missed nets expire at their physical range and collide with the floor without a remote capture
+ok 174 - native missed nets expire at their physical range and collide with the floor without a remote capture
+  ---
+  duration_ms: 4.029578
+  type: 'test'
+  ...
+# Subtest: native net flight and confirmed wrapping survive resume without aliased timers, free charges or paused movement
+ok 175 - native net flight and confirmed wrapping survive resume without aliased timers, free charges or paused movement
+  ---
+  duration_ms: 42.825633
+  type: 'test'
+  ...
+# Subtest: native Apex net resistance shortens capture and prevents new attacks while immobilized
+ok 176 - native Apex net resistance shortens capture and prevents new attacks while immobilized
+  ---
+  duration_ms: 4.582347
+  type: 'test'
+  ...
+# Subtest: portable PHG casters use smaller/faster-or-slower energy magazines, not a held charge
+ok 177 - portable PHG casters use smaller/faster-or-slower energy magazines, not a held charge
+  ---
+  duration_ms: 6.019897
+  type: 'test'
+  ...
+# Subtest: old Eye of Ra heat checkpoints survive the magazine migration without a free refill
+ok 178 - old Eye of Ra heat checkpoints survive the magazine migration without a free refill
+  ---
+  duration_ms: 0.360143
+  type: 'test'
+  ...
+# Subtest: Trident has one recoverable copy and falls back to blades; other polearms do not gain throwing
+ok 179 - Trident has one recoverable copy and falls back to blades; other polearms do not gain throwing
+  ---
+  duration_ms: 0.917497
+  type: 'test'
+  ...
+# Subtest: Crossbolt guidance requires a supplied visible target and preserves finite kinetic ammunition
+ok 180 - Crossbolt guidance requires a supplied visible target and preserves finite kinetic ammunition
+  ---
+  duration_ms: 0.575249
+  type: 'test'
+  ...
+# Subtest: Oni's distance pull remains distinct from the existing Wolf melee whip
+ok 181 - Oni's distance pull remains distinct from the existing Wolf melee whip
+  ---
+  duration_ms: 0.559818
+  type: 'test'
+  ...
+# Subtest: Shock Gauntlet rejects an airborne request before changing weapon state or heat
+ok 182 - Shock Gauntlet rejects an airborne request before changing weapon state or heat
+  ---
+  duration_ms: 0.297792
+  type: 'test'
+  ...
+# Subtest: Exalted secondary lunges only during contact, crosses guards and keeps a longer recovery
+ok 183 - Exalted secondary lunges only during contact, crosses guards and keeps a longer recovery
+  ---
+  duration_ms: 1.519157
+  type: 'test'
+  ...
+# Subtest: Battle Axe ends its light chain after two blows, while Alpha and Elder retain distinct three-hit timing
+ok 184 - Battle Axe ends its light chain after two blows, while Alpha and Elder retain distinct three-hit timing
+  ---
+  duration_ms: 0.988752
+  type: 'test'
+  ...
+# Subtest: Wrist Launcher consumes a bounded reserve and both burning weapons cannot ignite through body throws
+ok 185 - Wrist Launcher consumes a bounded reserve and both burning weapons cannot ignite through body throws
+  ---
+  duration_ms: 0.830247
+  type: 'test'
+  ...
+# Subtest: five PHG identities compile with their exact generated native bytes and additive source rows
+ok 186 - five PHG identities compile with their exact generated native bytes and additive source rows
+  ---
+  duration_ms: 162.658317
+  type: 'test'
+  ...
+# Subtest: equipping a PHG model selects its functional family without granting or mutating inventory
+ok 187 - equipping a PHG model selects its functional family without granting or mutating inventory
+  ---
+  duration_ms: 1.687572
+  type: 'test'
+  ...
+# Subtest: the five added models preserve legacy family defaults and distinct source identities
+ok 188 - the five added models preserve legacy family defaults and distinct source identities
+  ---
+  duration_ms: 0.653086
+  type: 'test'
+  ...
+# Subtest: native grip, wrist attachment and muzzle transforms remain finite and reflected across actual rig poses
+ok 189 - native grip, wrist attachment and muzzle transforms remain finite and reflected across actual rig poses
+  ---
+  duration_ms: 6.35653
+  type: 'test'
+  ...
+# Subtest: the source builder verifies native alpha and merges only five rows, without a destructive sparse rebuild
+ok 190 - the source builder verifies native alpha and merges only five rows, without a destructive sparse rebuild
+  ---
+  duration_ms: 122.857133
+  type: 'test'
+  ...
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 191 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 6.98001
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 192 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 1701.490189
+  type: 'test'
+  ...
+# 23 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 193 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 173.847011
+  type: 'test'
+  ...
+# 18 installed firearms tested across aim, facing and body scale
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 194 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 49.343387
+  type: 'test'
+  ...
+# 40 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 195 - complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 13533.682229
+  type: 'test'
+  ...
+# 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 196 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 279.143985
+  type: 'test'
+  ...
+# 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+# Subtest: only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+ok 197 - only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+  ---
+  duration_ms: 531.971942
+  type: 'test'
+  ...
+# Subtest: Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+ok 198 - Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+  ---
+  duration_ms: 202.535719
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 199 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 199.811762
+  type: 'test'
+  ...
+# Subtest: compact modular cannon aiming and real climb shots use the moving barrel
+ok 200 - compact modular cannon aiming and real climb shots use the moving barrel
+  ---
+  duration_ms: 58.986905
+  type: 'test'
+  ...
+# 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 201 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 2.077749
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 202 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 2.088922
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 203 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 23.8632
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+ok 204 - a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 201.017455
+  type: 'test'
+  ...
+# 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 205 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 64.085739
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 206 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 151.787451
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 207 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 1.203551
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 208 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 33.856175
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+ok 209 - the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+  ---
+  duration_ms: 134.197522
+  type: 'test'
+  ...
+# Subtest: the installed recon drone assembly preserves every native part and its whole-master fallback
+ok 210 - the installed recon drone assembly preserves every native part and its whole-master fallback
+  ---
+  duration_ms: 2.586414
+  type: 'test'
+  ...
+# Subtest: the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+ok 211 - the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+  ---
+  duration_ms: 7.121672
+  type: 'test'
+  ...
+# Subtest: the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+ok 212 - the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+  ---
+  duration_ms: 52.876346
+  type: 'test'
+  ...
+# Subtest: a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+ok 213 - a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+  ---
+  duration_ms: 1.558541
+  type: 'test'
+  ...
+# Subtest: Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+ok 214 - Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+  ---
+  duration_ms: 2.79759
+  type: 'test'
+  ...
+# Subtest: arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file
+not ok 215 - arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file
+  ---
+  duration_ms: 4.900331
+  type: 'test'
+  location: '/tmp/yautja-phg-v275-worktree/tests/produced-arsenal-ci-inputs.test.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: 'The regression must inspect installed standalone equipment inputs'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    accessoryInputs (file:///tmp/yautja-phg-v275-worktree/tests/produced-arsenal-ci-inputs.test.mjs:35:10)
+    TestContext.<anonymous> (file:///tmp/yautja-phg-v275-worktree/tests/produced-arsenal-ci-inputs.test.mjs:100:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: arsenal CI triggers and sparse checkout cover every modular master, piece and build receipt
+ok 216 - arsenal CI triggers and sparse checkout cover every modular master, piece and build receipt
+  ---
+  duration_ms: 111.604183
+  type: 'test'
+  ...
+# Subtest: arsenal CI retains the generated support receipt, primary bindings, image manifest and native source copies
+not ok 217 - arsenal CI retains the generated support receipt, primary bindings, image manifest and native source copies
+  ---
+  duration_ms: 1.798153
+  type: 'test'
+  location: '/tmp/yautja-phg-v275-worktree/tests/produced-arsenal-ci-inputs.test.mjs:127:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/tmp/yautja-phg-v275-worktree/production/hunt-support-v1/compiled-arsenal.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:483:20)
+    huntSupportInputs (file:///tmp/yautja-phg-v275-worktree/tests/produced-arsenal-ci-inputs.test.mjs:80:30)
+    TestContext.<anonymous> (file:///tmp/yautja-phg-v275-worktree/tests/produced-arsenal-ci-inputs.test.mjs:128:18)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: arsenal CI retains all five PHG V275 PNGs and their additive production source
+ok 218 - arsenal CI retains all five PHG V275 PNGs and their additive production source
+  ---
+  duration_ms: 155.067401
+  type: 'test'
+  ...
+# Subtest: PHG source composition preserves historical records before exhaustive PNG validation
+ok 219 - PHG source composition preserves historical records before exhaustive PNG validation
+  ---
+  duration_ms: 550.369225
+  type: 'test'
+  ...
+# Subtest: the runtime loads only equipped native models, their states and pairs
+ok 220 - the runtime loads only equipped native models, their states and pairs
+  ---
+  duration_ms: 11.991427
+  type: 'test'
+  ...
+# Subtest: the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding
+ok 221 - the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding
+  ---
+  duration_ms: 7.314201
+  type: 'test'
+  ...
+# Subtest: the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried
+ok 222 - the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried
+  ---
+  duration_ms: 4.549969
+  type: 'test'
+  ...
+# Subtest: both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+ok 223 - both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons
+  ---
+  duration_ms: 63.327304
+  type: 'test'
+  ...
+# Subtest: produced melee models load from their selected family and enter the actual melee runtime
+ok 224 - produced melee models load from their selected family and enter the actual melee runtime
+  ---
+  duration_ms: 85.60021
+  type: 'test'
+  ...
+# Subtest: native hand sprites share placement and aim transforms, select compact states and preserve colors
+ok 225 - native hand sprites share placement and aim transforms, select compact states and preserve colors
+  ---
+  duration_ms: 9.038667
+  type: 'test'
+  ...
+# Subtest: new melee families enter the real melee runtime and the whip restrains only after contact
+ok 226 - new melee families enter the real melee runtime and the whip restrains only after contact
+  ---
+  duration_ms: 47.087787
+  type: 'test'
+  ...
+# Subtest: the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+ok 227 - the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock
+  ---
+  duration_ms: 10.492296
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths
+ok 228 - LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths
+  ---
+  duration_ms: 85.750897
+  type: 'test'
+  ...
+# Subtest: the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+ok 229 - the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge
+  ---
+  duration_ms: 4.530968
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+ok 230 - the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path
+  ---
+  duration_ms: 9.766886
+  type: 'test'
+  ...
+# Subtest: wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+ok 231 - wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock
+  ---
+  duration_ms: 26.949843
+  type: 'test'
+  ...
+# Subtest: a wall stops the grapple before its control effect and manual recall preserves ammunition
+ok 232 - a wall stops the grapple before its control effect and manual recall preserves ammunition
+  ---
+  duration_ms: 3.207979
+  type: 'test'
+  ...
+# Subtest: spear and shuriken become physical pickups while rifle rounds are consumed
+ok 233 - spear and shuriken become physical pickups while rifle rounds are consumed
+  ---
+  duration_ms: 9.301213
+  type: 'test'
+  ...
+# Subtest: charged energy-rifle splash uses the real cover-aware collision path
+ok 234 - charged energy-rifle splash uses the real cover-aware collision path
+  ---
+  duration_ms: 6.915471
+  type: 'test'
+  ...
+# Subtest: native thrown sprites and selected caster effects render without borrowing rifle art
+ok 235 - native thrown sprites and selected caster effects render without borrowing rifle art
+  ---
+  duration_ms: 5.128665
+  type: 'test'
+  ...
+# Subtest: the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change
+ok 236 - the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change
+  ---
+  duration_ms: 6.351642
+  type: 'test'
+  ...
+# Subtest: the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch
+ok 237 - the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch
+  ---
+  duration_ms: 4.371398
+  type: 'test'
+  ...
+# Subtest: the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition
+ok 238 - the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition
+  ---
+  duration_ms: 4.3854
+  type: 'test'
+  ...
+# Subtest: deferred burst projectiles cannot hit during their delay or paused time
+ok 239 - deferred burst projectiles cannot hit during their delay or paused time
+  ---
+  duration_ms: 3.876775
+  type: 'test'
+  ...
+# Subtest: real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy
+ok 240 - real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy
+  ---
+  duration_ms: 16.910027
+  type: 'test'
+  ...
+# Subtest: native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall
+ok 241 - native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall
+  ---
+  duration_ms: 49.236875
+  type: 'test'
+  ...
+# Subtest: pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment
+ok 242 - pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment
+  ---
+  duration_ms: 6.49213
+  type: 'test'
+  ...
+# Subtest: a ranged hunter extends the selected backup blades during melee startup and damages only after deployment
+ok 243 - a ranged hunter extends the selected backup blades during melee startup and damages only after deployment
+  ---
+  duration_ms: 9.854548
+  type: 'test'
+  ...
+# Subtest: the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark
+ok 244 - the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark
+  ---
+  duration_ms: 7.847147
+  type: 'test'
+  ...
+# Subtest: the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs
+ok 245 - the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs
+  ---
+  duration_ms: 5.113251
+  type: 'test'
+  ...
+# Subtest: Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again
+ok 246 - Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again
+  ---
+  duration_ms: 125.345926
+  type: 'test'
+  ...
+# Subtest: every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control
+ok 247 - every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control
+  ---
+  duration_ms: 105.419388
+  type: 'test'
+  ...
+# 24 actual installed melee models from this production batch
+# Subtest: the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return
+ok 248 - the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return
+  ---
+  duration_ms: 9.572591
+  type: 'test'
+  ...
+# Subtest: anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+ok 249 - anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+  ---
+  duration_ms: 110.574741
+  type: 'test'
+  ...
+# Subtest: both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+ok 250 - both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+  ---
+  duration_ms: 437.649243
+  type: 'test'
+  ...
+# 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+# Subtest: complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+ok 251 - complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+  ---
+  duration_ms: 548.319231
+  type: 'test'
+  ...
+# 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+# Subtest: inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+ok 252 - inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+  ---
+  duration_ms: 32.03704
+  type: 'test'
+  ...
+# Subtest: support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+ok 253 - support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+  ---
+  duration_ms: 20.381678
+  type: 'test'
+  ...
+# Subtest: a stopped ambience cannot start after a delayed autoplay unlock
+ok 254 - a stopped ambience cannot start after a delayed autoplay unlock
+  ---
+  duration_ms: 2.484303
+  type: 'test'
+  ...
+# Subtest: the latest location wins even when unlock promises resolve out of order
+ok 255 - the latest location wins even when unlock promises resolve out of order
+  ---
+  duration_ms: 4.239318
+  type: 'test'
+  ...
+# Subtest: duplicate pending ambience requests create a single persistent voice
+ok 256 - duplicate pending ambience requests create a single persistent voice
+  ---
+  duration_ms: 0.79853
+  type: 'test'
+  ...
+# Subtest: returning to the active location cancels an earlier pending replacement
+ok 257 - returning to the active location cancels an earlier pending replacement
+  ---
+  duration_ms: 0.488823
+  type: 'test'
+  ...
+# Subtest: disposing cancels a pending ambience and audio stays safe without a browser
+ok 258 - disposing cancels a pending ambience and audio stays safe without a browser
+  ---
+  duration_ms: 2.229566
+  type: 'test'
+  ...
+# Subtest: the actual hunt checkpoint encoder and decoder preserve heat, magazines, reload and deployed drone without aliasing
+ok 259 - the actual hunt checkpoint encoder and decoder preserve heat, magazines, reload and deployed drone without aliasing
+  ---
+  duration_ms: 193.434194
+  type: 'test'
+  ...
+# Subtest: real checkpoint validation rejects impossible weapon states and still accepts legacy snapshots
+ok 260 - real checkpoint validation rejects impossible weapon states and still accepts legacy snapshots
+  ---
+  duration_ms: 59.521566
+  type: 'test'
+  ...
+# Subtest: the actual katana contact inflicts one wound per swing; a miss, throw or invulnerable hit does not
+ok 261 - the actual katana contact inflicts one wound per swing; a miss, throw or invulnerable hit does not
+  ---
+  duration_ms: 29.001856
+  type: 'test'
+  ...
+# Subtest: native bleed damage stops during pause and terminal phases, survives weapon switches, and credits a death once
+ok 262 - native bleed damage stops during pause and terminal phases, survives weapon switches, and credits a death once
+  ---
+  duration_ms: 6.325374
+  type: 'test'
+  ...
+# Subtest: the actual simulation loop advances inflicted wounds and a bleeding boss follows the normal victory path
+ok 263 - the actual simulation loop advances inflicted wounds and a bleeding boss follows the normal victory path
+  ---
+  duration_ms: 29.548593
+  type: 'test'
+  ...
+# Subtest: a Hydra wound stays on the struck head, preserves the selected target, and ends when that head dies
+ok 264 - a Hydra wound stays on the struck head, preserves the selected target, and ends when that head dies
+  ---
+  duration_ms: 36.445611
+  type: 'test'
+  ...
+# Subtest: bleeding checkpoints own independent timers and reject unsupported effects without invalidating old saves
+ok 265 - bleeding checkpoints own independent timers and reject unsupported effects without invalidating old saves
+  ---
+  duration_ms: 48.046691
+  type: 'test'
+  ...
+# Subtest: each installed weapon resolves its own durable model identity and documented game balance
+ok 266 - each installed weapon resolves its own durable model identity and documented game balance
+  ---
+  duration_ms: 7.591376
+  type: 'test'
+  ...
+# Subtest: unknown designs inherit their family while named mechanisms have explicit differences
+ok 267 - unknown designs inherit their family while named mechanisms have explicit differences
+  ---
+  duration_ms: 1.192071
+  type: 'test'
+  ...
+# Subtest: the three AVP cannon identities keep distinct heat and trade-offs while supports never fire
+ok 268 - the three AVP cannon identities keep distinct heat and trade-offs while supports never fire
+  ---
+  duration_ms: 1.116323
+  type: 'test'
+  ...
+# Subtest: new licensed weapon identities preserve side, blade-count and reconnaissance contracts
+ok 269 - new licensed weapon identities preserve side, blade-count and reconnaissance contracts
+  ---
+  duration_ms: 0.495713
+  type: 'test'
+  ...
+# Subtest: the six next-wave profiles use their documented family without hidden powered mechanisms
+ok 270 - the six next-wave profiles use their documented family without hidden powered mechanisms
+  ---
+  duration_ms: 0.952747
+  type: 'test'
+  ...
+# Subtest: Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level
+ok 271 - Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level
+  ---
+  duration_ms: 0.573698
+  type: 'test'
+  ...
+# Subtest: Golden Angel preserves guided flight and a real return
+ok 272 - Golden Angel preserves guided flight and a real return
+  ---
+  duration_ms: 0.286721
+  type: 'test'
+  ...
+# Subtest: scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+ok 273 - scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+  ---
+  duration_ms: 1.258934
+  type: 'test'
+  ...
+# Subtest: renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+ok 274 - renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+  ---
+  duration_ms: 0.875635
+  type: 'test'
+  ...
+# Subtest: blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+ok 275 - blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent
+  ---
+  duration_ms: 0.694609
+  type: 'test'
+  ...
+# Subtest: Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse
+ok 276 - Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse
+  ---
+  duration_ms: 3.993328
+  type: 'test'
+  ...
+# Subtest: Samurai bleeding deals the same bounded damage under coarse and fine simulation steps
+ok 277 - Samurai bleeding deals the same bounded damage under coarse and fine simulation steps
+  ---
+  duration_ms: 9.600882
+  type: 'test'
+  ...
+# Subtest: overheating blocks without spending again, survives slot changes, and cools only in simulation
+ok 278 - overheating blocks without spending again, survives slot changes, and cools only in simulation
+  ---
+  duration_ms: 0.633486
+  type: 'test'
+  ...
+# Subtest: a magazine swap never creates reserve ammunition and changing models cancels it
+ok 279 - a magazine swap never creates reserve ammunition and changing models cancels it
+  ---
+  duration_ms: 0.649255
+  type: 'test'
+  ...
+# Subtest: retracted blades must finish deploying before their next attack
+ok 280 - retracted blades must finish deploying before their next attack
+  ---
+  duration_ms: 0.325761
+  type: 'test'
+  ...
+# Subtest: mechanical snapshots round trip without shared references and reject malformed legacy additions
+ok 281 - mechanical snapshots round trip without shared references and reject malformed legacy additions
+  ---
+  duration_ms: 0.799043
+  type: 'test'
+  ...
+# Subtest: the shield absorbs only frontal hits, spends energy proportionally and collapses under overload
+ok 282 - the shield absorbs only frontal hits, spends energy proportionally and collapses under overload
+  ---
+  duration_ms: 0.375445
+  type: 'test'
+  ...
+# Subtest: gauntlet cones have a real range and angle and retain impact identity
+ok 283 - gauntlet cones have a real range and angle and retain impact identity
+  ---
+  duration_ms: 0.271895
+  type: 'test'
+  ...
+# Subtest: support activation expires in game time while ordinary melee remains available
+ok 284 - support activation expires in game time while ordinary melee remains available
+  ---
+  duration_ms: 0.266438
+  type: 'test'
+  ...
+# Subtest: the recon drone preserves legacy checkpoints and deploys and returns in simulation time
+ok 285 - the recon drone preserves legacy checkpoints and deploys and returns in simulation time
+  ---
+  duration_ms: 0.700753
+  type: 'test'
+  ...
+# Subtest: real blade projections and boss heavy hits stop under a solid ceiling, while a one-way underside remains passable
+ok 286 - real blade projections and boss heavy hits stop under a solid ceiling, while a one-way underside remains passable
+  ---
+  duration_ms: 191.840104
+  type: 'test'
+  ...
+# Subtest: a throw passes upward through a thin one-way ledge and lands on its top, without snapping back to its old floor
+ok 287 - a throw passes upward through a thin one-way ledge and lands on its top, without snapping back to its old floor
+  ---
+  duration_ms: 96.349926
+  type: 'test'
+  ...
+# Subtest: grounded prey and bosses pushed off an elevated support descend onto the first lower solid or one-way platform
+ok 288 - grounded prey and bosses pushed off an elevated support descend onto the first lower solid or one-way platform
+  ---
+  duration_ms: 105.541969
+  type: 'test'
+  ...
+# Subtest: a flying species returns to its captured flight altitude after the real projection, including a ceiling contact
+ok 289 - a flying species returns to its captured flight altitude after the real projection, including a ceiling contact
+  ---
+  duration_ms: 78.459677
+  type: 'test'
+  ...
+# Subtest: a real diagonal projection can meet both a wall and a ceiling in the same frame without crossing either face
+ok 290 - a real diagonal projection can meet both a wall and a ceiling in the same frame without crossing either face
+  ---
+  duration_ms: 173.084701
+  type: 'test'
+  ...
+# Subtest: the actual mid-projection checkpoint retains its vertical impulse, pauses it and resumes with independent state
+ok 291 - the actual mid-projection checkpoint retains its vertical impulse, pauses it and resumes with independent state
+  ---
+  duration_ms: 41.922718
+  type: 'test'
+  ...
+# Subtest: real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact
+ok 292 - real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact
+  ---
+  duration_ms: 263.069199
+  type: 'test'
+  ...
+# Subtest: a coarse falling step cannot skip a thin first support or land on a platform above the deposit
+ok 293 - a coarse falling step cannot skip a thin first support or land on a platform above the deposit
+  ---
+  duration_ms: 6.148696
+  type: 'test'
+  ...
+# Subtest: a real side-face impact drops beside the wall and never climbs onto its higher top
+ok 294 - a real side-face impact drops beside the wall and never climbs onto its higher top
+  ---
+  duration_ms: 3.482682
+  type: 'test'
+  ...
+# Subtest: an expired throw falls through open space and a downward throw meets the global floor without an upward snap
+ok 295 - an expired throw falls through open space and a downward throw meets the global floor without an upward snap
+  ---
+  duration_ms: 11.92795
+  type: 'test'
+  ...
+# Subtest: a removed platform or destroyed cover releases its pickup onto the next surviving support
+ok 296 - a removed platform or destroyed cover releases its pickup onto the next surviving support
+  ---
+  duration_ms: 10.327853
+  type: 'test'
+  ...
+# Subtest: falling pickups survive real resume serialization while retry refunds once and clears the projectile
+ok 297 - falling pickups survive real resume serialization while retry refunds once and clears the projectile
+  ---
+  duration_ms: 36.944119
+  type: 'test'
+  ...
+# Subtest: a protective cover stops native whip contact, restraint and pull before any enemy state changes
+ok 298 - a protective cover stops native whip contact, restraint and pull before any enemy state changes
+  ---
+  duration_ms: 147.402628
+  type: 'test'
+  ...
+# Subtest: native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact
+ok 299 - native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact
+  ---
+  duration_ms: 21.445476
+  type: 'test'
+  ...
+# Subtest: every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact
+ok 300 - every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact
+  ---
+  duration_ms: 87.926269
+  type: 'test'
+  ...
+# 28 real modular melee models checked against protective cover and an open path
+# Subtest: real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace
+ok 301 - real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace
+  ---
+  duration_ms: 123.138206
+  type: 'test'
+  ...
+# 24 real modular models fired into both cover and structural walls
+# Subtest: launch grace permits leaving the containing cover but never skips a second obstacle
+ok 302 - launch grace permits leaving the containing cover but never skips a second obstacle
+  ---
+  duration_ms: 5.901293
+  type: 'test'
+  ...
+# Subtest: structural launch overlap stays blocked while a disc can physically leave the wall it has just hit
+ok 303 - structural launch overlap stays blocked while a disc can physically leave the wall it has just hit
+  ---
+  duration_ms: 7.696219
+  type: 'test'
+  ...
+# Subtest: every delivered Smart Disc shares one contact budget across outbound flight and return
+ok 304 - every delivered Smart Disc shares one contact budget across outbound flight and return
+  ---
+  duration_ms: 21.829876
+  type: 'test'
+  ...
+# Subtest: a blocked or expired disc return preserves the existing one-time safety recovery
+ok 305 - a blocked or expired disc return preserves the existing one-time safety recovery
+  ---
+  duration_ms: 3.939763
+  type: 'test'
+  ...
+# Subtest: real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free
+ok 306 - real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free
+  ---
+  duration_ms: 72.788969
+  type: 'test'
+  ...
+# Subtest: new hostile shots respect the same immediate cover protection
+ok 307 - new hostile shots respect the same immediate cover protection
+  ---
+  duration_ms: 5.361707
+  type: 'test'
+  ...
+# Subtest: every produced model has exactly one searchable palette with its existing name and identity
+ok 308 - every produced model has exactly one searchable palette with its existing name and identity
+  ---
+  duration_ms: 26.586017
+  type: 'test'
+  ...
+# Subtest: all visual states and companion equipment retain distinct samples covering every produced sprite
+ok 309 - all visual states and companion equipment retain distinct samples covering every produced sprite
+  ---
+  duration_ms: 4.202303
+  type: 'test'
+  ...
+# Subtest: all source PNG bytes, dimensions and provenance match the immutable arsenal catalogue
+not ok 310 - all source PNG bytes, dimensions and provenance match the immutable arsenal catalogue
+  ---
+  duration_ms: 3.225341
+  type: 'test'
+  location: '/tmp/yautja-phg-v275-worktree/tests/yautja-arsenal-colors.test.mjs:93:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/tmp/yautja-phg-v275-worktree/public/assets/produced-arsenal/ahab-engineer-gun.png'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:621:18)
+    readFileSync (node:fs:487:35)
+    read (file:///tmp/yautja-phg-v275-worktree/tests/yautja-arsenal-colors.test.mjs:10:22)
+    TestContext.<anonymous> (file:///tmp/yautja-phg-v275-worktree/tests/yautja-arsenal-colors.test.mjs:109:19)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: all arsenal swatches are valid reference pigments without body assignments or official colour claims
+ok 311 - all arsenal swatches are valid reference pigments without body assignments or official colour claims
+  ---
+  duration_ms: 1.920401
+  type: 'test'
+  ...
+# Subtest: selecting an arsenal reference as a whole palette leaves appearance and model ownership untouched
+ok 312 - selecting an arsenal reference as a whole palette leaves appearance and model ownership untouched
+  ---
+  duration_ms: 2.863377
+  type: 'test'
+  ...
+# Subtest: every produced sprite contributes a reusable armour pigment while geometry and equipment remain unchanged
+ok 313 - every produced sprite contributes a reusable armour pigment while geometry and equipment remain unchanged
+  ---
+  duration_ms: 14.223846
+  type: 'test'
+  ...
+1..313
+# tests 313
+# suites 0
+# pass 310
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79173.891063

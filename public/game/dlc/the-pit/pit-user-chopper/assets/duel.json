@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-chopper",
+  "arenaId": "arena-dlc-user-chopper-duel",
+  "runtimeArenaId": "arena-122-avp-2004-sacrificial-chamber",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/148c44c1530494151b4cd66aae7befd901740c2b0e8a8f83020134f5f96c64fd.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/148c44c1530494151b4cd66aae7befd901740c2b0e8a8f83020134f5f96c64fd.png",
+    "stanceSha256": "148c44c1530494151b4cd66aae7befd901740c2b0e8a8f83020134f5f96c64fd",
+    "defaultVariantId": "chopper-avec-casque-148c44c153"
+  },
+  "variants": [
+    {
+      "id": "chopper-avec-casque-148c44c153",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/148c44c1530494151b4cd66aae7befd901740c2b0e8a8f83020134f5f96c64fd.png",
+      "sha256": "148c44c1530494151b4cd66aae7befd901740c2b0e8a8f83020134f5f96c64fd"
+    },
+    {
+      "id": "chopper-sans-casque-f7b9b954ac",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/f7b9b954ace3f8cf043fc6e167572b3c78fd960a90aac047c392b34981f3814a.png",
+      "sha256": "f7b9b954ace3f8cf043fc6e167572b3c78fd960a90aac047c392b34981f3814a"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/alien-vs-predator",
+    "https://youtu.be/c02eQqMbIBg",
+    "https://necaonline.com/2015/12/closer-look-predators-series-14-action-figures-final/"
+  ]
+}

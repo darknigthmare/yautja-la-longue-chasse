@@ -1,0 +1,121 @@
+{
+  "nativeMaskReferencesAdded": 5,
+  "manifest": "app/game/data/biomaskEditionsArchives.json",
+  "mappings": [
+    {
+      "referenceId": "v182-viper-masque-accessoire-viper-biomask-amovible",
+      "label": "Viper — biomask amovible",
+      "slot": "masque-accessoire",
+      "sourceTitle": "NECA · Viper Predator Series 12",
+      "sourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "editionKey": "mask-edition-archive-neca-viper-series-12-archive-b",
+      "editionSource": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-expansion-20261113/references/neca/viper-catalog.jpg",
+      "officialIds": [
+        "v182-viper-masque-accessoire-viper-biomask-amovible"
+      ],
+      "src": "/game/customisation/biomasks/archives/neca-viper-series-12/b-rig.png",
+      "placement": {
+        "x": 127.5,
+        "y": 15.24286,
+        "width": 57,
+        "height": 82.28571
+      },
+      "availableLocally": true,
+      "bytes": 48108,
+      "sha256": "ba40599969dc0d9710585a428d764a8d37437dd393303bccad63f7016853a2b0",
+      "runtimeScope": "Registered native body only; explicit conversion from a modular body. No cross-body skull registration inferred."
+    },
+    {
+      "referenceId": "v182-kenner13-masque-accessoire-scavage-biomask-amovible",
+      "label": "Scavage — biomask amovible",
+      "slot": "masque-accessoire",
+      "sourceTitle": "NECA · Series 13 Kenner tribute",
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13",
+      "editionKey": "mask-edition-archive-neca-scavage-series-13-2015-archive-b",
+      "editionSource": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-7-scale-action-figures-series-13?_pos=1&_sid=5b5e0f831&_ss=r",
+      "officialIds": [
+        "v182-kenner13-masque-accessoire-scavage-biomask-amovible"
+      ],
+      "src": "/game/customisation/biomasks/archives/neca-scavage-series-13-2015/b-rig.png",
+      "placement": {
+        "x": 125.5,
+        "y": 12.17776,
+        "width": 61,
+        "height": 81.9021
+      },
+      "availableLocally": true,
+      "bytes": 56511,
+      "sha256": "4ae3f2a726bd5adb671fe17407aa1b365914ee16f8492f90a42eec03e5c21b0b",
+      "runtimeScope": "Registered native body only; explicit conversion from a modular body. No cross-body skull registration inferred."
+    },
+    {
+      "referenceId": "v185-spiked-tail-kenner-masque-accessoire-spiked-tail-biomask-orne-de-pointes",
+      "label": "Spiked Tail — biomask orné de pointes",
+      "slot": "masque-accessoire",
+      "sourceTitle": "OAFE · examen détaillé Spiked Tail et tresse-masse",
+      "sourceUrl": "https://www.oafe.net/yo/necapredkenst.php",
+      "editionKey": "mask-edition-archive-neca-spiked-tail-series-16-2016-archive-b",
+      "editionSource": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51533_spiked-tail1/",
+      "officialIds": [
+        "v185-spiked-tail-kenner-masque-accessoire-spiked-tail-biomask-orne-de-pointes"
+      ],
+      "src": "/game/customisation/biomasks/archives/neca-spiked-tail-series-16-2016/b-rig.png",
+      "placement": {
+        "x": 125,
+        "y": -1.60783,
+        "width": 62,
+        "height": 103.51304
+      },
+      "availableLocally": true,
+      "bytes": 44154,
+      "sha256": "87c186760c8ed51db73ad6ebbab18f060d87a2e62c3abb1bb40587af4ca3f956",
+      "runtimeScope": "Registered native body only; explicit conversion from a modular body. No cross-body skull registration inferred."
+    },
+    {
+      "referenceId": "v185-stalker-kenner-glow-masque-accessoire-stalker-kenner-biomask-amovible",
+      "label": "Stalker Kenner — biomask amovible",
+      "slot": "masque-accessoire",
+      "sourceTitle": "NECA · Series 16 — Stalker phosphorescent",
+      "sourceUrl": "https://store.necaonline.com/blogs/news/closer-look-predator-series-16-action-figures-a-kenner-tribute",
+      "editionKey": "mask-edition-archive-neca-stalker-kenner-series-16-archive-b",
+      "editionSource": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3b88ba9850e43e5f06af3ef50481367aba1c616d/production/biomasks-neutral-20261113/references/neca/att-1200x-51534_stalker_predator1-photo.jpg",
+      "officialIds": [
+        "v185-stalker-kenner-glow-masque-accessoire-stalker-kenner-biomask-amovible"
+      ],
+      "src": "/game/customisation/biomasks/archives/neca-stalker-kenner-series-16/b-rig.png",
+      "placement": {
+        "x": 126.5,
+        "y": 6.692,
+        "width": 59,
+        "height": 94.4
+      },
+      "availableLocally": true,
+      "bytes": 49039,
+      "sha256": "589462c2e37fb77d83014cc233151de9f5ee48b9cfcfdd0f9ac50a11e6d00a84",
+      "runtimeScope": "Registered native body only; explicit conversion from a modular body. No cross-body skull registration inferred."
+    },
+    {
+      "referenceId": "v185-ghost-kenner-series16-masque-accessoire-ghost-kenner-biomask-amovible",
+      "label": "Ghost Kenner — biomask amovible",
+      "slot": "masque-accessoire",
+      "sourceTitle": "NECA · Series 16 — Spiked Tail, Stalker, Ghost",
+      "sourceUrl": "https://store.necaonline.com/blogs/news/closer-look-predator-series-16-action-figures-a-kenner-tribute",
+      "editionKey": "mask-edition-archive-neca-ghost-series-16-2016-archive-b",
+      "editionSource": "http://necaonline.com/2016/10/closer-look-predator-series-16-action-figures-a-kenner-tribute/1200x-51535_ghost_predator1/",
+      "officialIds": [
+        "v185-ghost-kenner-series16-masque-accessoire-ghost-kenner-biomask-amovible"
+      ],
+      "src": "/game/customisation/biomasks/archives/neca-ghost-series-16-2016/b-rig.png",
+      "placement": {
+        "x": 127.5,
+        "y": 9.6578,
+        "width": 57,
+        "height": 86.17323
+      },
+      "availableLocally": true,
+      "bytes": 48251,
+      "sha256": "e5f9d35929280d41149d1a5ad8cabe15d812aaf55d5da7e6fa94de95c0ee902d",
+      "runtimeScope": "Registered native body only; explicit conversion from a modular body. No cross-body skull registration inferred."
+    }
+  ]
+}

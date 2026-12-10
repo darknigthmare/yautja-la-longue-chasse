@@ -1,0 +1,40 @@
+{
+  "id": "beach-coast",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Produce a single full-width background plate for a 2D lateral game, faithful to the opening coastline of Predator (1987). References 1-2 show the actual coastline and sandy settlement edge; reference 3 is only detailed painted 2D game rendering style, no creature. Twilight grey-peach sky, dark blue-grey Pacific water, rocky jungle headland entering at the left, gently curved waterline and grey tan sandy shore occupying the lower quarter, dense authentic broadleaf tropical foliage at far edge. Keep horizon in upper half and foreground walkable sand horizontal across the entire bottom, clear gameplay plane. This is the beach BACKGROUND layer: exclude all helicopters, boats, people, vehicles, buildings, HUD or text so these can be independent sprites. Cinematic but legible dusky values, subtle hand-painted surfaces, realistic perspective and geography based on frames, no generic bright tropical resort, no modern buildings. Wide landscape, 16:9 or wider. No logos or borders. Opaque background.",
+  "transparentRequested": false,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-006.jpg",
+      "sha256": "2062ce20eda4fd538fc626bb95012e47d8015903d06d2dbab4a3ca646d2eb04a"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-016.jpg",
+      "sha256": "2ae230e1695a32addec02526cefeaab7a6a54c97a7fee312b93e66f0c83e32d7"
+    },
+    {
+      "role": "style-only",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2a93898daf2e49abcd4a7c38d040a684fa0d3979/art-source/v93/pit/jungle-hunter/004-jungle-hunter-masked-idle-r2-v93.png",
+      "sha256": "12d339692c1d34e72035f1b733979a570b6475e799c7d610bdf566b00abbfdc3"
+    }
+  ],
+  "file": "assets/beach-coast.png",
+  "generatedSourceBasename": "exec-9330f159-640b-46fb-8ca8-b4aea69700a0.png",
+  "sha256": "2c1632af65fd5debfb9a3472be5541fb2f8ccf3d92447c347108133b8dc88320",
+  "width": 1672,
+  "height": 941,
+  "alphaExtrema": null,
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1672,
+    "height": 941
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": []
+}

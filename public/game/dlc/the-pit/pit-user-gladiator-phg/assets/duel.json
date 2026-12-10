@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-gladiator-phg",
+  "arenaId": "arena-dlc-user-gladiator-phg-duel",
+  "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/78272dbb293dc528c51c372c03e54c160e0be234e483a0116f662e01df8a0d41.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/78272dbb293dc528c51c372c03e54c160e0be234e483a0116f662e01df8a0d41.png",
+    "stanceSha256": "78272dbb293dc528c51c372c03e54c160e0be234e483a0116f662e01df8a0d41",
+    "defaultVariantId": "gladiator-phg-avec-casque-78272dbb29"
+  },
+  "variants": [
+    {
+      "id": "gladiator-phg-avec-casque-78272dbb29",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/78272dbb293dc528c51c372c03e54c160e0be234e483a0116f662e01df8a0d41.png",
+      "sha256": "78272dbb293dc528c51c372c03e54c160e0be234e483a0116f662e01df8a0d41"
+    },
+    {
+      "id": "gladiator-phg-sans-casque-43a289f7d5",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/43a289f7d51c868b5879223cd0d3529529b562db735db0b5cbc55705ef04f3da.png",
+      "sha256": "43a289f7d51c868b5879223cd0d3529529b562db735db0b5cbc55705ef04f3da"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://blog.playstation.com/2020/03/24/predator-hunting-grounds-trial-weekend-overview/",
+    "https://predator.illfonic.com/",
+    "https://store.steampowered.com/dlc/1556200/Predator_Hunting_Grounds/",
+    "https://store.steampowered.com/app/3228960/Predator_Hunting_Grounds__Gladiator_Predator/",
+    "https://store.steampowered.com/app/3228960/"
+  ]
+}

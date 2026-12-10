@@ -1,0 +1,171 @@
+{
+  "qaOnly": true,
+  "width": 1480,
+  "height": 2708,
+  "sourceAssetsUnchanged": true,
+  "humanValidationClaimed": false,
+  "canonical1to1Claimed": false,
+  "sha256": "d686f35d13e05a28d1a2aac4a5c58212d6de02c222510f155f57957a2f42cb84",
+  "sources": [
+    {
+      "id": "guerrilla-airborne",
+      "sourceSha256": "04062cf3b839195b7417425237b4c5f26206909fcb07f1d5f8471f7c9455032e",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "guerrilla-camp-camo",
+      "sourceSha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "guerrilla-machine-gunner",
+      "sourceSha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "guerrilla-olive-beret",
+      "sourceSha256": "74f423130cae9eeb87d69ee42b55cc6af6a7e8a8836484f7adb175db40bad1ed",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "guerrilla-straw-hat",
+      "sourceSha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "scorpion-yellow",
+      "sourceSha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "vulture-flight",
+      "sourceSha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "vulture-perched",
+      "sourceSha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "guerrilla-pickup-on-blocks",
+      "sourceSha256": "3b49902d2a145165a781d5f4b89fe2f3315e98cb34336132b948638f49b1aaf3",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "medical-oval-instrument-large",
+      "sourceSha256": "f2c9e8d79cece736642bd0181c0daffb81194eaa8461399f48dcd6c2bb355d94",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "medical-oval-instrument-small",
+      "sourceSha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "medical-surgical-clamp",
+      "sourceSha256": "d4a6bf6ae929a9059a33a8158e405fc342e20fa634cfe7e9625c57ff5d13b897",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "medical-tree-perch",
+      "sourceSha256": "a299ab7c51e057b7bbf1f28cbedab9d19b2430fea15b0b5a44437019ddf7eefc",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "medical-veterinary-injector",
+      "sourceSha256": "8ace85adf1ea9fc6167e97523dc8324dd34c8c17f374ea3f324e39b64d2e8858",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "camp-earth-ground",
+      "sourceSha256": "17f43211027ba9dba37368675447bc7116cc4ab23c21fab677bb296e31c61c0a",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "camp-helicopter-burned",
+      "sourceSha256": "b976ace93fbbc5e024ff64c8b7d2f0739246ffb3eaff6661b086f25b1f9de4d3",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "jungle-ground-leaflitter",
+      "sourceSha256": "296991218f6b684e97b19fc40b499e8db13a9f25a3e3ab531d07e1ef81c13025",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "jungle-moss-trunk",
+      "sourceSha256": "330a80bbbecfba54efb6f1de89463f28c6f44cfd035e229bc12f5c9da5715573",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "previous-team-hanging-shadow",
+      "sourceSha256": "5bb64af222d76330ac0809a115027f77e7a6aecdeab0f361a95bbd2534cb91bc",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "wet-jungle-ground",
+      "sourceSha256": "e6fa68e87d74f1a26d6570bc4a1d4be83d7c3d51a8d4130219a90f4c63665255",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "briefing-bottles",
+      "sourceSha256": "2fd9f354806360fd433707caed7ea1ccdf18e6ab0c3a08c331fe7ffb30a18803",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "briefing-ceiling-fan",
+      "sourceSha256": "cab5346882a7f92e4b6fdaf4c9c062a3d32748241391ac35b595daf52532df79",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "briefing-green-lamp",
+      "sourceSha256": "5584e7d4b9a869a3fd98ba7fd1f2c9ffda7a5b71790120a60f8ca8cf0e4327fc",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "camp-pump-outflow",
+      "sourceSha256": "9ef95d9122042c0be08eec6d4ce401b03d0f14b8f41a135a71829292c4266594",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "jungle-canopy",
+      "sourceSha256": "20c631fdd7c146586440c442a549395a5730105f9315ad5908f45561a853fbcb",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "jungle-fallen-branches",
+      "sourceSha256": "17a4f269ac1b72fd75b278da601c9f218a276b5148b50869d6e817a55a65171f",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "jungle-hanging-moss-curtain",
+      "sourceSha256": "69314b4da3ff5ae5d0e330ccb753d9887d59c1ec5a1180f40b526339134a870e",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "jungle-heart-leaf",
+      "sourceSha256": "e29efcc80049e36bcbb46d313da8eeca4d5092615a155eb7a91990083da5dff2",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "jungle-orb-web",
+      "sourceSha256": "aee693fd26dd7a6932287a86df3f67a49c8fd8f431cd526a8a2231116ace4947",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "previous-team-support-branch",
+      "sourceSha256": "d1d7810c27b5be0c39c5c6d88203a7f6cac148e491eb02e366587cb1fe830ae1",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "trap-leaf-cover",
+      "sourceSha256": "9d393b5a7774fe1ffd018c1e10d997f69df6fc25c356fb41ff6607d37fbd4dd3",
+      "qaPreviewOnly": true
+    },
+    {
+      "id": "camp-fuel-jerrycan-red",
+      "sourceSha256": "0491138ab6ac07d81f2247359d68dc7df82ce4468476d03029148861b4cc662e",
+      "qaPreviewOnly": true
+    }
+  ]
+}

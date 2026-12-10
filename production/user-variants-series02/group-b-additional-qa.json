@@ -1,0 +1,1167 @@
+{
+  "schemaVersion": 1,
+  "group": "B-additional",
+  "variants": [
+    {
+      "id": "series02-blue-horns",
+      "verification": {
+        "id": "series02-blue-horns",
+        "sourceKitSha256": "716e8f8caf36ebbd8180025a4d3ead6f2aa5adba76174cb47200057650a54af2",
+        "equipmentSources": {},
+        "fullCrop": [
+          47,
+          7,
+          408,
+          962
+        ],
+        "bodyCrop": [
+          501,
+          55,
+          421,
+          912
+        ],
+        "sourceBodySize": [
+          421,
+          912
+        ],
+        "bodyPartCount": 15,
+        "bodyReconstructionMaxRGBAError": 0,
+        "gearCount": 18,
+        "weaponCount": 0,
+        "assets": [
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/head.png",
+            "width": 238,
+            "height": 202,
+            "sha256": "3ac1311c9ee2eea760dad2e411265c335271a8ed777c65e0145af02b11b3f777",
+            "bytes": 52218,
+            "visiblePixels": 18613,
+            "transparentPixels": 29463,
+            "bounds": [
+              0,
+              0,
+              238,
+              202
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/torso.png",
+            "width": 247,
+            "height": 312,
+            "sha256": "e0ad4b8faae2cfa8149dedad78aa029f8f2d66dd64f751ac8869cd6be1dc3b6a",
+            "bytes": 106670,
+            "visiblePixels": 43306,
+            "transparentPixels": 33758,
+            "bounds": [
+              0,
+              0,
+              247,
+              312
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/pelvis.png",
+            "width": 219,
+            "height": 201,
+            "sha256": "5cf2ece110ae1993230a665305e6e7fe3de82458f35cedd06b9e4f304c7f89c8",
+            "bytes": 47404,
+            "visiblePixels": 20768,
+            "transparentPixels": 23251,
+            "bounds": [
+              0,
+              0,
+              219,
+              201
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/upper-arm-back.png",
+            "width": 118,
+            "height": 187,
+            "sha256": "38f2bbe14ad3c043cfbf1fac243f0ef73acaee3c230c27e787c364dbd214c061",
+            "bytes": 25067,
+            "visiblePixels": 9809,
+            "transparentPixels": 12257,
+            "bounds": [
+              0,
+              0,
+              118,
+              187
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/upper-arm-front.png",
+            "width": 117,
+            "height": 187,
+            "sha256": "c8e26bab0916caa5eba55445ac86d99076ff5b1055a3f0b9b5c50ecf9cd69c8f",
+            "bytes": 25364,
+            "visiblePixels": 9687,
+            "transparentPixels": 12192,
+            "bounds": [
+              0,
+              0,
+              117,
+              187
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/forearm-back.png",
+            "width": 99,
+            "height": 168,
+            "sha256": "284ebfde35516a3d64557dad376c9694a2beddc049245927f8915767c7bb1a9d",
+            "bytes": 20837,
+            "visiblePixels": 7204,
+            "transparentPixels": 9428,
+            "bounds": [
+              0,
+              0,
+              99,
+              168
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/forearm-front.png",
+            "width": 98,
+            "height": 169,
+            "sha256": "ab6282f3b3ad4fd35b4f163fc4ae90e976a725e56cc12a4641ccbe1a961ee6ff",
+            "bytes": 20702,
+            "visiblePixels": 7227,
+            "transparentPixels": 9335,
+            "bounds": [
+              0,
+              0,
+              98,
+              169
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/hand-back.png",
+            "width": 99,
+            "height": 84,
+            "sha256": "9cd9ae6485f26c33cf9fecbcdf1012afa99a4fdc3f5b171f83cd91ad5042fd12",
+            "bytes": 8604,
+            "visiblePixels": 2624,
+            "transparentPixels": 5692,
+            "bounds": [
+              0,
+              0,
+              99,
+              84
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/hand-front.png",
+            "width": 98,
+            "height": 84,
+            "sha256": "7e596403494486f8814a50dcea599e140f512f0fe4a026e3647008eb38253a33",
+            "bytes": 8215,
+            "visiblePixels": 2557,
+            "transparentPixels": 5675,
+            "bounds": [
+              0,
+              0,
+              98,
+              84
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/thigh-back.png",
+            "width": 93,
+            "height": 256,
+            "sha256": "caab3ea6cbc390f070e6210d97c27367f9713093a2e01e32041293a10188a366",
+            "bytes": 36222,
+            "visiblePixels": 16124,
+            "transparentPixels": 7684,
+            "bounds": [
+              0,
+              0,
+              93,
+              256
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/thigh-front.png",
+            "width": 91,
+            "height": 256,
+            "sha256": "d9fc6915712ed986d1004fa936352f9fc22e2053f784eb7df9235d5d5cd5cfb1",
+            "bytes": 36331,
+            "visiblePixels": 16112,
+            "transparentPixels": 7184,
+            "bounds": [
+              0,
+              0,
+              91,
+              256
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/shin-back.png",
+            "width": 88,
+            "height": 267,
+            "sha256": "b14dc7903ffc98e5ef4314d2a27efe9f2d0c13610a47ec0b1c0e67d0f09dda80",
+            "bytes": 35322,
+            "visiblePixels": 15219,
+            "transparentPixels": 8277,
+            "bounds": [
+              0,
+              0,
+              88,
+              267
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/shin-front.png",
+            "width": 89,
+            "height": 267,
+            "sha256": "852f2a40ac614811679530c805bf4a967d553e6bd5d17ff5afd892d603c70bc4",
+            "bytes": 35534,
+            "visiblePixels": 15369,
+            "transparentPixels": 8394,
+            "bounds": [
+              0,
+              0,
+              89,
+              267
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/foot-back.png",
+            "width": 98,
+            "height": 84,
+            "sha256": "f9049035a04735bc5b011423cc8d63768712ad99e74effb658b9bba8b7571a20",
+            "bytes": 14357,
+            "visiblePixels": 5172,
+            "transparentPixels": 3060,
+            "bounds": [
+              0,
+              0,
+              98,
+              84
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/foot-front.png",
+            "width": 98,
+            "height": 84,
+            "sha256": "909465a40a36502a71d1a2c2437bb2c3d676054b7016f53ae803dad23650820c",
+            "bytes": 14607,
+            "visiblePixels": 5247,
+            "transparentPixels": 2985,
+            "bounds": [
+              0,
+              0,
+              98,
+              84
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/mask.png",
+            "width": 172,
+            "height": 197,
+            "sha256": "313cac408334483759253cc82fd93f07faaab86ec0951b97845a10dc0bbacbe5",
+            "bytes": 45057,
+            "visiblePixels": 15863,
+            "transparentPixels": 18021,
+            "bounds": [
+              0,
+              0,
+              172,
+              197
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/dreads.png",
+            "width": 289,
+            "height": 253,
+            "sha256": "d8479cf021a9aef4735e3003cadae0598222233341febb2b49b26188e0eb3fab",
+            "bytes": 88171,
+            "visiblePixels": 36180,
+            "transparentPixels": 36937,
+            "bounds": [
+              0,
+              0,
+              289,
+              253
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/shoulder-back.png",
+            "width": 108,
+            "height": 115,
+            "sha256": "22166cd78ae0d6c5a7294f0794a4884fbef4ddd82b2590f6329d4a946d6dc96a",
+            "bytes": 23135,
+            "visiblePixels": 8532,
+            "transparentPixels": 3888,
+            "bounds": [
+              0,
+              0,
+              108,
+              115
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/shoulder-front.png",
+            "width": 154,
+            "height": 146,
+            "sha256": "4b07f1a51254914bddb3b51fd9ce0ebca05f4043edfadd1646dc65e309f5109b",
+            "bytes": 40823,
+            "visiblePixels": 15688,
+            "transparentPixels": 6796,
+            "bounds": [
+              0,
+              0,
+              154,
+              146
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/chest.png",
+            "width": 219,
+            "height": 165,
+            "sha256": "1121dc849f21dc7dbf40bf681673a340ad706ef38324db14bbdd5daa37cc1974",
+            "bytes": 67879,
+            "visiblePixels": 27416,
+            "transparentPixels": 8719,
+            "bounds": [
+              0,
+              0,
+              219,
+              165
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/gauntlet-back.png",
+            "width": 135,
+            "height": 183,
+            "sha256": "11e4ef1c2e0a9cbb3a81e0921d8b87ba37a8304e22e65911f3a696ebebe19ed1",
+            "bytes": 26310,
+            "visiblePixels": 9360,
+            "transparentPixels": 15345,
+            "bounds": [
+              5,
+              10,
+              127,
+              162
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/gauntlet-front.png",
+            "width": 132,
+            "height": 183,
+            "sha256": "0dc756a429c3839c7f2de145d16734659c2dd7a0c69f1091c0b26ec9b93ff377",
+            "bytes": 26814,
+            "visiblePixels": 9410,
+            "transparentPixels": 14746,
+            "bounds": [
+              8,
+              9,
+              127,
+              163
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/belt.png",
+            "width": 262,
+            "height": 132,
+            "sha256": "5c1a645d1c0ab262bdda247e8b6af5b8a55358092b16414104a7d578d3bc9214",
+            "bytes": 46684,
+            "visiblePixels": 18924,
+            "transparentPixels": 15660,
+            "bounds": [
+              0,
+              0,
+              262,
+              132
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/thigh-armor-back.png",
+            "width": 103,
+            "height": 163,
+            "sha256": "128316c9e45d14cc4706d7b28629650ff7b5fede45349d848dc64c5fabde1a93",
+            "bytes": 25958,
+            "visiblePixels": 9931,
+            "transparentPixels": 6858,
+            "bounds": [
+              0,
+              0,
+              103,
+              163
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/thigh-armor-front.png",
+            "width": 101,
+            "height": 167,
+            "sha256": "5093efa9d656b8a8bf3a7408f66ab357d08affc9ce4ef92b0cc16b06d72c4d71",
+            "bytes": 26783,
+            "visiblePixels": 10250,
+            "transparentPixels": 6617,
+            "bounds": [
+              0,
+              0,
+              101,
+              167
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/thigh-clothing-back.png",
+            "width": 83,
+            "height": 119,
+            "sha256": "db7844f66cb82627631f49e60439ccb3c94b1320d73bce2400779b33166f7e40",
+            "bytes": 17616,
+            "visiblePixels": 7335,
+            "transparentPixels": 2542,
+            "bounds": [
+              0,
+              0,
+              83,
+              119
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/thigh-clothing-front.png",
+            "width": 82,
+            "height": 118,
+            "sha256": "4b93a1d1d55a27807cbf0a47d1368e7fbc47df86c0e6bd1409865b7b0d77bf63",
+            "bytes": 17267,
+            "visiblePixels": 7244,
+            "transparentPixels": 2432,
+            "bounds": [
+              0,
+              0,
+              82,
+              118
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/knee-back.png",
+            "width": 74,
+            "height": 93,
+            "sha256": "ec16d21531ace697dd7139d30ee118739d479e59aca015265e67c95ea5aa3050",
+            "bytes": 12178,
+            "visiblePixels": 4822,
+            "transparentPixels": 2060,
+            "bounds": [
+              0,
+              0,
+              74,
+              93
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/knee-front.png",
+            "width": 73,
+            "height": 93,
+            "sha256": "5d538f9ffd79336f745c096437868971ebd3b971c1372f1f48b9694589533f44",
+            "bytes": 11921,
+            "visiblePixels": 4717,
+            "transparentPixels": 2072,
+            "bounds": [
+              0,
+              0,
+              73,
+              93
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/greave-back.png",
+            "width": 114,
+            "height": 215,
+            "sha256": "0b50cee95477137a08470da0df0b97d85fe32891f61b0a46f95999c6fe95913c",
+            "bytes": 30188,
+            "visiblePixels": 11990,
+            "transparentPixels": 12520,
+            "bounds": [
+              12,
+              2,
+              111,
+              211
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/greave-front.png",
+            "width": 113,
+            "height": 215,
+            "sha256": "a06a3b525ae78327eb3f56569f85fddebbb8ff98dfb28814ac137c1d7c14433b",
+            "bytes": 29548,
+            "visiblePixels": 11992,
+            "transparentPixels": 12303,
+            "bounds": [
+              4,
+              2,
+              102,
+              210
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/foot-armor-back.png",
+            "width": 104,
+            "height": 116,
+            "sha256": "1d53dd978ff8e7497bc29c89a8a45f72ce5be43e9a3812520c022c663ceb0bfe",
+            "bytes": 20499,
+            "visiblePixels": 7348,
+            "transparentPixels": 4716,
+            "bounds": [
+              0,
+              0,
+              104,
+              116
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/foot-armor-front.png",
+            "width": 108,
+            "height": 115,
+            "sha256": "c395e8ea895ad7dd67f06528e05655270a2996802f31908baf17b289ee5d331b",
+            "bytes": 21301,
+            "visiblePixels": 7599,
+            "transparentPixels": 4821,
+            "bounds": [
+              0,
+              0,
+              108,
+              115
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-blue-horns/full.png",
+            "width": 1024,
+            "height": 1536,
+            "sha256": "9d6af77c4dfe891cbb568b4382932116a337b61961e971f8de027ab2304ade79",
+            "bytes": 1178603,
+            "visiblePixels": 533045,
+            "transparentPixels": 1039819,
+            "bounds": [
+              180,
+              21,
+              843,
+              1491
+            ]
+          }
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "series": "series02",
+        "sourceReferenceSha256": "5342f73fbb294ad58d772947cea0c76458d91ccfe387cbb64e05aa63aa2eea6a",
+        "layoutSha256": "681106c0c685c2e5edb9e094d52bc2fd86e88a473e223e66a3f42e44b2da2b8d"
+      },
+      "composedPreviewVisuallyInspected": true,
+      "notes": [
+        "Référence cadrée aux cuisses et armes à feu tronquées : aucune arme complète inventée ni enregistrée.",
+        "Sous-corps anatomique initial refusé ; la version native acceptée utilise une armature mécanique sombre couvrante et non une anatomie biologique attestée. Cette interprétation technique reste documentée.",
+        "Jambes, pieds et dos absents de la référence sont reconstitués.",
+        "Toutes les pièces proviennent exclusivement du kit approuvé ; quatre plaques de cuisses sont séparées (latérales et antérieures)."
+      ]
+    },
+    {
+      "id": "series02-biomech-rider",
+      "verification": {
+        "id": "series02-biomech-rider",
+        "sourceKitSha256": "094593621a0826f42dfb19febafb67633a6be2d8af9d6b43185479f2b96aee73",
+        "equipmentSources": {},
+        "fullCrop": [
+          26,
+          32,
+          392,
+          948
+        ],
+        "bodyCrop": [
+          418,
+          32,
+          393,
+          948
+        ],
+        "sourceBodySize": [
+          393,
+          948
+        ],
+        "bodyPartCount": 15,
+        "bodyReconstructionMaxRGBAError": 0,
+        "gearCount": 15,
+        "weaponCount": 2,
+        "assets": [
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/head.png",
+            "width": 148,
+            "height": 208,
+            "sha256": "369b1e2016dd08dccd80aaedda925bf6664c0790d5712cae9759110a8a38dc7d",
+            "bytes": 50612,
+            "visiblePixels": 17687,
+            "transparentPixels": 13097,
+            "bounds": [
+              0,
+              0,
+              148,
+              208
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/torso.png",
+            "width": 230,
+            "height": 316,
+            "sha256": "eb7a4bb2b87839ab4847e8fca987e286fe098ae68f8e9eef52a90319ae06e8c7",
+            "bytes": 110997,
+            "visiblePixels": 43693,
+            "transparentPixels": 28987,
+            "bounds": [
+              0,
+              0,
+              230,
+              316
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/pelvis.png",
+            "width": 187,
+            "height": 288,
+            "sha256": "d50891818a839627d49cb52b70dd6c79584cb97c48395fcfe90f4ce4dd61961b",
+            "bytes": 60437,
+            "visiblePixels": 24132,
+            "transparentPixels": 29724,
+            "bounds": [
+              0,
+              0,
+              187,
+              288
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/upper-arm-back.png",
+            "width": 110,
+            "height": 189,
+            "sha256": "7d18fe029f8f420cac35dd7744cf6d5bdff4f71030b99ac38a8e3e76df06a422",
+            "bytes": 26325,
+            "visiblePixels": 9712,
+            "transparentPixels": 11078,
+            "bounds": [
+              0,
+              0,
+              110,
+              189
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/upper-arm-front.png",
+            "width": 102,
+            "height": 186,
+            "sha256": "bf31ee72802e13cefb5b44f8ece8d75d381714551a7b5ca820d4e682a6beee15",
+            "bytes": 22283,
+            "visiblePixels": 7933,
+            "transparentPixels": 11039,
+            "bounds": [
+              0,
+              0,
+              102,
+              186
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/forearm-back.png",
+            "width": 85,
+            "height": 171,
+            "sha256": "2a6069087db86c1c776f5609948c54e73307222c4dd816bd00c1657983ed2124",
+            "bytes": 21621,
+            "visiblePixels": 7786,
+            "transparentPixels": 6749,
+            "bounds": [
+              0,
+              0,
+              85,
+              171
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/forearm-front.png",
+            "width": 88,
+            "height": 171,
+            "sha256": "2d308525f826467e75fd27d9b9c246106f9e1b398eac8b3cf098f47b6f8a43d1",
+            "bytes": 22089,
+            "visiblePixels": 7970,
+            "transparentPixels": 7078,
+            "bounds": [
+              0,
+              0,
+              88,
+              171
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/hand-back.png",
+            "width": 67,
+            "height": 112,
+            "sha256": "35d60598f0a96a1d9a2a43a52802a745c467168b79806427980a0b7112bd92b3",
+            "bytes": 12995,
+            "visiblePixels": 4109,
+            "transparentPixels": 3395,
+            "bounds": [
+              0,
+              0,
+              67,
+              112
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/hand-front.png",
+            "width": 69,
+            "height": 111,
+            "sha256": "aec0a6999ffb68f1833a0a1d6dab099d59ed09d8a5c5f9a042334c9b7c80e3bb",
+            "bytes": 12792,
+            "visiblePixels": 4094,
+            "transparentPixels": 3565,
+            "bounds": [
+              0,
+              0,
+              69,
+              111
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/thigh-back.png",
+            "width": 79,
+            "height": 259,
+            "sha256": "dd8597d7587e70fa8f71b4519bdab9e38fe9e33b331158a2647b665d53762ce0",
+            "bytes": 38024,
+            "visiblePixels": 15501,
+            "transparentPixels": 4960,
+            "bounds": [
+              0,
+              0,
+              79,
+              259
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/thigh-front.png",
+            "width": 78,
+            "height": 259,
+            "sha256": "801edb2fe93e815b1c470b65575915807693d62e373282b16e786d4369d25647",
+            "bytes": 38782,
+            "visiblePixels": 15588,
+            "transparentPixels": 4614,
+            "bounds": [
+              0,
+              0,
+              78,
+              259
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/shin-back.png",
+            "width": 87,
+            "height": 271,
+            "sha256": "3c12f6d7778551e6f51b10cc10949b95c5e10f66e8bebcedae678b93c789db93",
+            "bytes": 39003,
+            "visiblePixels": 15240,
+            "transparentPixels": 8337,
+            "bounds": [
+              0,
+              0,
+              87,
+              271
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/shin-front.png",
+            "width": 93,
+            "height": 271,
+            "sha256": "6650ed21c903f1f68d94b2da6291d5ce62576ed8917cdfdc59c2d1f0b20dff3d",
+            "bytes": 38789,
+            "visiblePixels": 15102,
+            "transparentPixels": 10101,
+            "bounds": [
+              0,
+              0,
+              93,
+              271
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/foot-back.png",
+            "width": 95,
+            "height": 85,
+            "sha256": "b7e8a0434697291de61ad56e0a5fcb5bb6384da2bd089266e74fe1fcac7a58ec",
+            "bytes": 14476,
+            "visiblePixels": 5004,
+            "transparentPixels": 3071,
+            "bounds": [
+              0,
+              0,
+              95,
+              85
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/foot-front.png",
+            "width": 98,
+            "height": 84,
+            "sha256": "b6298e7a392c616de01137962b691a0da1da3589fcc57276e1868a7592613b4e",
+            "bytes": 14857,
+            "visiblePixels": 5058,
+            "transparentPixels": 3174,
+            "bounds": [
+              0,
+              0,
+              98,
+              84
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/dreads.png",
+            "width": 192,
+            "height": 215,
+            "sha256": "c623e6b5ab62261737c6f8c640ce3096e34ab0bdeb71514d0377b1f4ced88e9d",
+            "bytes": 69025,
+            "visiblePixels": 24079,
+            "transparentPixels": 17201,
+            "bounds": [
+              0,
+              0,
+              192,
+              215
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/shoulder-back.png",
+            "width": 125,
+            "height": 109,
+            "sha256": "3f3f14017d171f1aa211bd13cc0f297a728bef9371e1f6fdb7a315914be83542",
+            "bytes": 26778,
+            "visiblePixels": 9060,
+            "transparentPixels": 4565,
+            "bounds": [
+              0,
+              0,
+              125,
+              109
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/shoulder-front.png",
+            "width": 122,
+            "height": 111,
+            "sha256": "4eb4fec638fc89b69caf7ff0fd5280a1f34c8f6cb90a651ad06aa03baf159ae8",
+            "bytes": 29617,
+            "visiblePixels": 10230,
+            "transparentPixels": 3312,
+            "bounds": [
+              0,
+              0,
+              122,
+              111
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/chest.png",
+            "width": 184,
+            "height": 162,
+            "sha256": "560c0fbe41b078b17fa1647353b5f35a3cdfa7a6c55eab4410a337952af8c716",
+            "bytes": 46623,
+            "visiblePixels": 14728,
+            "transparentPixels": 15080,
+            "bounds": [
+              0,
+              0,
+              184,
+              162
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/gauntlet-back.png",
+            "width": 112,
+            "height": 150,
+            "sha256": "faaa94134a0013e3ce7b29e6e95094fc0fda2a6bb762f5765dbc07db3767461c",
+            "bytes": 22311,
+            "visiblePixels": 6645,
+            "transparentPixels": 10155,
+            "bounds": [
+              4,
+              8,
+              103,
+              136
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/gauntlet-front.png",
+            "width": 112,
+            "height": 148,
+            "sha256": "f8d43cbb66085fb9d59ddef0629e0300cf1bd920d7676538540c098a62da5cd7",
+            "bytes": 22478,
+            "visiblePixels": 6752,
+            "transparentPixels": 9824,
+            "bounds": [
+              9,
+              7,
+              104,
+              135
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/belt.png",
+            "width": 206,
+            "height": 310,
+            "sha256": "6c71cc0d587b1030840d5d3254d3c9019f51a993bdf560f46240bfe6d7ac7426",
+            "bytes": 97531,
+            "visiblePixels": 36190,
+            "transparentPixels": 27670,
+            "bounds": [
+              0,
+              0,
+              206,
+              310
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/thigh-armor-back.png",
+            "width": 95,
+            "height": 138,
+            "sha256": "8a5943192dac389d8cbbebeddd52eb8ed6391f926b56684b12e396b9a8238e10",
+            "bytes": 19452,
+            "visiblePixels": 6458,
+            "transparentPixels": 6652,
+            "bounds": [
+              0,
+              0,
+              95,
+              138
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/thigh-armor-front.png",
+            "width": 86,
+            "height": 129,
+            "sha256": "88d299597f250731011be1188748850116d6753aa95174e37ca53a3d7b277470",
+            "bytes": 17156,
+            "visiblePixels": 5573,
+            "transparentPixels": 5521,
+            "bounds": [
+              0,
+              0,
+              86,
+              129
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/knee-back.png",
+            "width": 87,
+            "height": 80,
+            "sha256": "1f41ba4c7cd3061b0cee58365a82d40b0da225f9738c7fc4cd80f664da58a252",
+            "bytes": 14195,
+            "visiblePixels": 4903,
+            "transparentPixels": 2057,
+            "bounds": [
+              0,
+              0,
+              87,
+              80
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/knee-front.png",
+            "width": 79,
+            "height": 85,
+            "sha256": "963d85a97489ba96cf9a0b1fd6ad0af26bd4b25c8958edd4c11750224de97242",
+            "bytes": 13427,
+            "visiblePixels": 4640,
+            "transparentPixels": 2075,
+            "bounds": [
+              0,
+              0,
+              79,
+              85
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/greave-back.png",
+            "width": 114,
+            "height": 186,
+            "sha256": "afb2e852199d2f6c0d6be6661fa5dfb9b87e6607bcb42169486571c93589a56f",
+            "bytes": 33416,
+            "visiblePixels": 11144,
+            "transparentPixels": 10060,
+            "bounds": [
+              12,
+              2,
+              110,
+              183
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/greave-front.png",
+            "width": 111,
+            "height": 177,
+            "sha256": "386976801095ee2dbdc22546d8ff903600c442cb88fc13b32d4a028a1b3efe71",
+            "bytes": 30760,
+            "visiblePixels": 10584,
+            "transparentPixels": 9063,
+            "bounds": [
+              3,
+              10,
+              98,
+              174
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/foot-armor-back.png",
+            "width": 116,
+            "height": 91,
+            "sha256": "8f8c1e3f8964136e8d48a8b23548fcdef7b337084fe658a68d8047c9e3e3f5ec",
+            "bytes": 18087,
+            "visiblePixels": 5811,
+            "transparentPixels": 4745,
+            "bounds": [
+              0,
+              0,
+              116,
+              91
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/foot-armor-front.png",
+            "width": 125,
+            "height": 91,
+            "sha256": "322a36e39e0a273e434e83744a6d4e237ae3095d5c07a5a1fb979746479c02f0",
+            "bytes": 19649,
+            "visiblePixels": 6309,
+            "transparentPixels": 5066,
+            "bounds": [
+              0,
+              0,
+              125,
+              91
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/full.png",
+            "width": 1024,
+            "height": 1536,
+            "sha256": "3285631ee24844424e34abca512ebb86e7ea863a432b3b34f0852c795550dfaf",
+            "bytes": 1119144,
+            "visiblePixels": 436918,
+            "transparentPixels": 1135946,
+            "bounds": [
+              216,
+              99,
+              801,
+              1471
+            ]
+          },
+          {
+            "path": "public/assets/produced-arsenal/user-series02-biomech-rider-weapon-1.png",
+            "width": 116,
+            "height": 904,
+            "sha256": "dc8b1fda5adfb8a3f8a3304109e6ce3339cf2c6f38f78e315cde85704f3eff13",
+            "bytes": 91396,
+            "visiblePixels": 28787,
+            "transparentPixels": 76077,
+            "bounds": [
+              0,
+              0,
+              116,
+              904
+            ]
+          },
+          {
+            "path": "public/assets/produced-arsenal/user-series02-biomech-rider-weapon-2.png",
+            "width": 71,
+            "height": 440,
+            "sha256": "76d393b9f22615d36616429350c28e3d3204e06f76986db45422ba59fee9c4e4",
+            "bytes": 43491,
+            "visiblePixels": 13844,
+            "transparentPixels": 17396,
+            "bounds": [
+              0,
+              0,
+              71,
+              440
+            ]
+          },
+          {
+            "path": "public/assets/user-variants/series02-biomech-rider/mount-study.png",
+            "width": 1536,
+            "height": 1024,
+            "sha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+            "bytes": 2542688,
+            "visiblePixels": 700005,
+            "transparentPixels": 872859,
+            "bounds": [
+              0,
+              0,
+              1528,
+              1024
+            ]
+          }
+        ],
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "bodyHandSideBoundary": 0.19,
+        "series": "series02",
+        "sourceReferenceSha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+        "layoutSha256": "cf0e794b57c11ef42156617a5515397c135c741f74859ad2e595832a3c884d0d",
+        "mountSource": {
+          "path": "production/user-variants-series02/mounts/series02-biomech-rider-mount-kit.png",
+          "sha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603"
+        }
+      },
+      "composedPreviewVisuallyInspected": true,
+      "notes": [
+        "Personnage sans biomask : crête crânienne, visage et mandibules anatomiques conservés ; dreadlocks séparés derrière la tête. La tête habillée supplémentaire de la planche est un aperçu, pas un équipement de masque.",
+        "Deux mains des silhouettes sources se touchent. Rectangles de corps explicitement disjoints à x418, position mesurée au minimum alpha : seuls pixels approuvés utilisés, sans ajout ni régénération. La séparation de quelques pixels de contact reste ambiguë et signalée.",
+        "Le petit élément bronze x1248,y95,131×58 est le garde-museau de monture, non un gorgerin inventé sur le cavalier ; conservé dans la planche et la mountStudy.",
+        "Référence montée : pose debout, surfaces cachées et ajustements des équipements sont des reconstructions.",
+        "QA : dreadlocks derrière toute anatomie (z8) pour éviter la démarcation rectiligne du découpage de tête. Crête et visage préservés ; mèches frontales sur les épaules moins visibles que sur la référence équipée."
+      ]
+    }
+  ],
+  "cataloguesModifiedByBuild": false,
+  "visualChecks": [
+    "Blue horns composed full inspected: complete covered mechanical underlayer, blue armor and head cover coherent.",
+    "Biomech rider composed full inspected: dreads z8 eliminates rectangular neck seam while preserving exposed crest and face.",
+    "Biomech equipment and weapons crops inspected. Mount nose guard excluded from character collar; mount study inspected."
+  ],
+  "limitations": [
+    "Blue horns uses technical fully covered armature; unseen biology is not asserted. No gun registered from cropped source firearms.",
+    "Biomech source rider is mounted; neutral standing pose and obscured surfaces are reconstructed.",
+    "Biomech dreads behind whole anatomy makes frontal strands less visible than equipped source.",
+    "Mount study is visual only, not a playable animated mount."
+  ],
+  "rejectedHeadPolygonProposal": {
+    "variantId": "series02-biomech-rider",
+    "normalizedPolygon": [
+      [
+        0.25,
+        0
+      ],
+      [
+        0.75,
+        0
+      ],
+      [
+        0.75,
+        0.12
+      ],
+      [
+        0.62,
+        0.16
+      ],
+      [
+        0.6,
+        0.19
+      ],
+      [
+        0.4,
+        0.19
+      ],
+      [
+        0.38,
+        0.16
+      ],
+      [
+        0.25,
+        0.12
+      ]
+    ],
+    "used": false,
+    "reason": "Stable minimal z8 layering selected; no segmentation compiler change."
+  }
+}

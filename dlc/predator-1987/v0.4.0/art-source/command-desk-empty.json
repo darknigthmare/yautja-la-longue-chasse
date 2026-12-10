@@ -1,0 +1,42 @@
+{
+  "id": "command-desk-empty",
+  "label": "Bureau modulaire du poste de commandement",
+  "kind": "sprite",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "useCase": "precise-object-edit",
+  "prompt": "Use case: precise-object-edit. Asset type: transparent game prop layer for Yautja — La Longue Chasse, Predator 1987 DLC. Input image 1 is the edit target, our existing painted command desk sprite. Create the SAME wooden desk, SAME front three-quarter perspective, wood grain, wear, shape and leg proportions. Remove ONLY the pressure lantern, bottle, glass and stack of maps/papers from the tabletop, including their painted glow and shadows. Reconstruct the empty wooden tabletop where those objects were. Keep all four legs complete and the entire desk with generous transparent margins. Do not redesign the desk, do not add objects, environment, text, frame or floor. Detailed realistic hand-painted 2D game finish identical to the target. Truly transparent background. This empty base will receive the existing separate lantern, bottle/glass and photographs sprites in the game.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "existing-game-layer-edit-target",
+      "path": "assets/command-desk.png",
+      "sha256": "d453e56d9aa043be9cf30cd15a856b036cf6fce8835c4b300fba756c396f45d0"
+    }
+  ],
+  "file": "assets/command-desk-empty.png",
+  "generatedSource": "/workspace/scratch/c4a5c7de4410/generated_images/exec-0953095d-a7fc-4523-9673-6a484511a81d.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "animationStatus": "static-pose",
+  "pixelEdits": [],
+  "limitations": [
+    "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+    "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+  ],
+  "width": 1536,
+  "height": 1024,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 183,
+    "y": 336,
+    "width": 1170,
+    "height": 673
+  },
+  "sha256": "2e4df1f76407b79109300c04383a1922625fba145376e4542a326243a107ab81"
+}

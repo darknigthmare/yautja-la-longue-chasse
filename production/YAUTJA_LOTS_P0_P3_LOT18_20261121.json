@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "63b49bdaa840fafdef2d7b9f717f3d1170eb277b",
+  "excelFilterDatabase": true,
+  "lots": [
+    {
+      "priority": "P0",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L18-P0-TELEPHONE",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "R2‑M017 · Téléphone réel",
+          "criterion": "Jouer triade, portes, reprise et seuil sur un téléphone physique.",
+          "status": "À QUALIFIER",
+          "result": "La recette émulée et les commandes tactiles sont disponibles. Appareil physique requis.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266205739",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/bloodedTempleV174.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "priority": "P1",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L18-P1-ARGOS-EXTENSION",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "Contre-chasse et évasion",
+          "criterion": "Ajouter le duel complet de la cheffe, les autres déclencheurs et les séquences natives.",
+          "status": "PARTIEL",
+          "result": "Capture et évasion tactiques jouables à Norilsk.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266163093",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/earthArgosEscape.ts"
+          ]
+        },
+        {
+          "id": "L18-P1-TERRE-MUR",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "Boss, prélèvements et atelier",
+          "criterion": "Raccorder les autres cibles et la mise en scène des prises.",
+          "status": "PARTIEL",
+          "result": "Cinq prises et six suites tactiques servent de référence.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266432244",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/earthFieldHunts.ts"
+          ]
+        },
+        {
+          "id": "L18-P1-WARP-CONTRATS",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "L‑10",
+          "criterion": "Déployer les six secteurs et les contrats rejouables par époque.",
+          "status": "PARTIEL",
+          "result": "Les quatre nouvelles suites du Warp ont leur deuxième voyage et leur prise.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265725437",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/warpBranchEncounterV165.ts"
+          ]
+        },
+        {
+          "id": "L18-P1-RITE-COMBATS",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "R2‑M017 et rite Blooded",
+          "criterion": "Jouer chaque affrontement qualifiant avec ses acteurs et gestes propres.",
+          "status": "PARTIEL",
+          "result": "Forme tactique et preuve nominative existent au rite.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266205739",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/bloodedTempleV174.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "priority": "P2",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L18-P2-MONTURES-BIOMES",
+          "source": "docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md",
+          "sourceDetail": "Vol et fouissage",
+          "criterion": "Raccorder les circuits aux destinations, aux combats et aux alliés.",
+          "status": "PARTIEL",
+          "result": "Deux pratiques d’espèce intégrées à la mobilité et contrôlables au banc.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266517489",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md"
+          ]
+        },
+        {
+          "id": "L18-P2-LIGNEE-TERRAIN",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Descendance",
+          "criterion": "Retourner aux lieux de chasse et étendre les dialogues de lignée.",
+          "status": "PARTIEL",
+          "result": "Trois postes du Mausolée jouables et sauvegardés.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265698301",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/heritageV152.ts"
+          ]
+        },
+        {
+          "id": "L18-P2-MYCORA-AUTRES",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Canopée · récolte chargée",
+          "criterion": "Vérifier les autres biomes et les parcours avec prise jusqu’à l’atelier.",
+          "status": "PARTIEL",
+          "result": "La règle de transfert et le trajet chargé de Mycora‑V ont leur propre recette.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266681422",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/scripts/qa-mycora-loaded-canopy-v112.mjs"
+          ]
+        }
+      ]
+    },
+    {
+      "priority": "P3",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L18-P3-HABILLAGES",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "Terre, Warp et montures",
+          "criterion": "Générer des habillages propres aux duels et qualifier la lisibilité en situation.",
+          "status": "PARTIEL",
+          "result": "Présentation tactique raccordée. Les décors et animations spécifiques restent à produire.",
+          "evidence": [
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266432244",
+            "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/earthFieldHunts.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "L18-TERRE-THAR",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "T‑CT‑PAT‑01 · T‑CT‑20D",
+      "criterion": "Consigner puis extraire la chasse du renégat avant de prendre le mandat.",
+      "status": "RACCORDÉ",
+      "result": "La veille du fjord ouvre le mandat au rang Ancien. Le duel conserve un débrief sans trophée imposé.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265572660",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/earthFieldTharKesh.ts"
+      ]
+    },
+    {
+      "id": "L18-TERRE-ARGOS",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "T‑CT‑19A · T‑SC‑08 · T‑SC‑09",
+      "criterion": "Captivité déclenchée en jeu, réessai, libération et sortie.",
+      "status": "PREMIER PARCOURS",
+      "result": "Six salles, matériel repris, évasion sur l’horloge et honneur rejouable.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266163093",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/earthArgosEscape.ts"
+      ]
+    },
+    {
+      "id": "L18-TERRE-TROPHEES",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "Cinq chasses et un duel",
+      "criterion": "Combattre, prendre puis extraire. Présenter la provenance au Mur.",
+      "status": "PREMIER PARCOURS",
+      "result": "Crinière-Noire, Sahl, Rourke, Nuit-Ronde et le Vieux du Fitzroy donnent une prise. Le duel Thar-Kesh scelle une preuve.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266432244",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/earthFieldHunts.ts"
+      ]
+    },
+    {
+      "id": "L18-WARP-DUELS",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "L‑10 · W‑03, W‑04, W‑05 et Greyback",
+      "criterion": "Ouvrir un second voyage après le relevé et revenir avec la prise.",
+      "status": "PREMIER PARCOURS",
+      "result": "Quatre patrons de duel, dont un duel à trois altitudes en 1942.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265725437",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/warpBranchEncounterV165.ts"
+      ]
+    },
+    {
+      "id": "L18-MONTURES-TERRAINS",
+      "source": "docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md",
+      "sourceDetail": "Fiches 46 et 48",
+      "criterion": "Jouer le vol, le retour et le fouissage depuis le registre V156.",
+      "status": "RACCORDÉ",
+      "result": "Falaises battues et galeries du puits fossile. Balises de route et reprise de session.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266517489",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md"
+      ]
+    },
+    {
+      "id": "L18-LIGNEE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Héritage vers la partie suivante",
+      "criterion": "Parcourir trois postes et garder la provenance de l’ancien chasseur.",
+      "status": "PREMIER PARCOURS",
+      "result": "Quête au Mausolée selon le legs. La fin Bad Blood conserve le traitement de la légende.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46265698301",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/heritageV152.ts"
+      ]
+    },
+    {
+      "id": "L18-RITE-PREUVES",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "R2‑M017 · Rite V174",
+      "criterion": "Montrer l’origine de chaque prise et présenter les preuves au témoin.",
+      "status": "RACCORDÉ",
+      "result": "Le dossier relit les preuves par membre réel et par salle.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266205739",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/app/game/systems/bloodedTempleV174.ts"
+      ]
+    },
+    {
+      "id": "L18-CANOPEE-MYCORA",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "REM112‑06 · REM112‑08",
+      "criterion": "Vérifier le transfert du tronc à la liane en portant la même récolte.",
+      "status": "RACCORDÉ",
+      "result": "Chromium confirme le premier transfert direct avec la même récolte de 0,4 kg. La suite de la recette reste suivie.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266611855",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46266681422",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/da5823fb3bbbae0b7a8c74ec09cc00607aca7bc5/scripts/qa-mycora-loaded-canopy-v112.mjs"
+      ]
+    }
+  ]
+}

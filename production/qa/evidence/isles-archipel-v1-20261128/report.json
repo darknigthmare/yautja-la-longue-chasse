@@ -1,0 +1,696 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "l’archipel de 48 × 49 km s’ouvre sur Verdant, sans carte stockée",
+      "zones": 49,
+      "terrainTriangles": 208158,
+      "instances": 11530,
+      "drawCalls": 63,
+      "modelsReady": 0,
+      "cached": 94
+    },
+    {
+      "step": "le chasseur court sur le monde chargé en continu"
+    },
+    {
+      "step": "carte de tout l’archipel (touche M)"
+    },
+    {
+      "step": "voyage en vaisseau par un clic sur la carte : Calder, Downtown"
+    },
+    {
+      "step": "voyage : Frost Isle · Le glacier"
+    },
+    {
+      "step": "voyage : Ember · Le volcan"
+    },
+    {
+      "step": "voyage : Redmesa · Désert ouvert et canyons"
+    },
+    {
+      "step": "voyage : The Shallows · Les mangroves et les passes"
+    },
+    {
+      "step": "voyage : Hollowpine · Montagne et lac"
+    },
+    {
+      "step": "voyage : Saltmarsh · Les bayous"
+    },
+    {
+      "step": "voyage : Calder · Aéroport de Calder (Jumelle ouest)"
+    },
+    {
+      "step": "voyage : Calder · Complexe sportif des Jumelles (Jumelle est)"
+    },
+    {
+      "step": "voyage : Calder · Le Big Ball et le circuit"
+    },
+    {
+      "step": "voyage : Calder · Marina de Richou"
+    },
+    {
+      "step": "voyage : Calder · Calder Beach"
+    },
+    {
+      "step": "voyage : Eastbank · Gull Pier et les boutiques du front de mer"
+    },
+    {
+      "step": "voyage : Eastbank · Parc d’attractions"
+    },
+    {
+      "step": "voyage : Eastbank · Le zoo et le grand parc"
+    },
+    {
+      "step": "voyage : Steelwater · Raffinerie lourde"
+    },
+    {
+      "step": "voyage : Steelwater · Zone des conteneurs"
+    },
+    {
+      "step": "voyage : Blackrock · Prison fédérale de Blackrock"
+    },
+    {
+      "step": "relief à la vraie échelle : sommet de l’Ember",
+      "altitude": 1479
+    },
+    {
+      "step": "horloge, nuit et météo par climat",
+      "before": {
+        "hour": 7.985277777777687,
+        "weather": "pluie"
+      },
+      "after": {
+        "hour": 21.033333333333303,
+        "weather": "clair"
+      },
+      "chip": "07 h 58 · jour · pluie · altitude 264 m"
+    },
+    {
+      "step": "transports : monter sur un métro, voyager, descendre",
+      "vehicle": "M2#3",
+      "kind": "metro",
+      "metres": 246
+    },
+    {
+      "step": "ferry : embarquer à quai, traverser par la mer",
+      "ferry": "F2#5",
+      "line": "F2"
+    },
+    {
+      "step": "faune par île : troupeaux de la savane, proie abattue",
+      "species": "antilope",
+      "honor": 4,
+      "log": [
+        "Signalé : alerte 1",
+        "Ils ont perdu votre trace.",
+        "Solana : la battue est finie.",
+        "antilope abattu · honneur + 4"
+      ],
+      "health": 240
+    },
+    {
+      "step": "trophée pris à la proie, rapporté au repaire du lodge",
+      "carried": 0,
+      "kept": 1,
+      "log": [
+        "antilope abattu · honneur + 4",
+        "Trophée pris : antilope. Rapportez-le à un repaire pour le garder.",
+        "Envol : vautours",
+        "Trophées rapportés au repaire : 1 · honneur + 1."
+      ]
+    },
+    {
+      "step": "humains : civils de jour à Midtown, témoin, alerte",
+      "civilians": 23,
+      "alert": {
+        "level": 1,
+        "x": 35170.62657653105,
+        "z": 25578.18825662802,
+        "searchRadius": 80
+      },
+      "armed": 6,
+      "log": [
+        "Envol : vautours",
+        "Trophées rapportés au repaire : 1 · honneur + 1.",
+        "Signalé : alerte 1",
+        "Renforts : 2 (police)"
+      ]
+    },
+    {
+      "step": "code d’honneur : policier abattu (+ honneur), civil tué (faute grave, alerte)",
+      "honorBefore": 5,
+      "honorArmed": 28,
+      "honor": 0,
+      "faults": 1,
+      "alert": 3,
+      "log": [
+        "Renforts : 2 (police)",
+        "Faute grave : citadin n’était pas armé · honneur -100",
+        "Renforts : 6 (police)",
+        "Renforts : 4 (police)"
+      ]
+    },
+    {
+      "step": "gens à bord : depuis le bus, personne ne voit le toit ; devant le bus, le conducteur et les passagers voient le chasseur",
+      "roof": "B4#2",
+      "crew": [
+        "conducteur",
+        "sans-abri"
+      ],
+      "front": "B4#3",
+      "seeing": [
+        "conducteur · flee",
+        "sans-abri · flee"
+      ],
+      "driver": "Le conducteur du bus prend peur et accélère."
+    },
+    {
+      "step": "fermier : interdit au calme, il prend son arme quand il voit le chasseur ; les chiens de la ferme",
+      "farmer": "149:275:d:0:1",
+      "log": [
+        "L’Ember entre en éruption : cendres sur l’île, bombes de lave près du sommet.",
+        "Blackrock : les gardiens ont repris la prison.",
+        "fermier prend son arme : c’est une proie"
+      ],
+      "dogs": [
+        {
+          "id": "150:276:d:1:0",
+          "state": "walk",
+          "dead": false
+        },
+        {
+          "id": "148:274:d:1:0",
+          "state": "walk",
+          "dead": false
+        }
+      ]
+    },
+    {
+      "step": "chien : il reste près de son maître",
+      "dog": "148:274:d:1:0",
+      "master": "148:274:d:0:0",
+      "type": "fermier",
+      "gap": 1.2502142373472753
+    },
+    {
+      "step": "modèles des nouveaux types : fermier et bûcheron",
+      "farmerModel": "fermier",
+      "lumberjackModel": "bucheron"
+    },
+    {
+      "step": "mission I-MP-02 Les enclos : G à la porte du lodge, archives à l’intérieur (G), sortie, départ ; gardée dans le profil",
+      "hud": "Mission I-MP-02 Les enclos · Entrer au lodge (G à la porte).",
+      "log": [
+        "Envol : vautours",
+        "Mission accomplie : Les enclos · honneur + 840 (1 objectif tenu)"
+      ]
+    },
+    {
+      "step": "faune vivante : Hale's Pride, lion légendaire de Tallgrass",
+      "day": 3,
+      "label": "Hale's Pride",
+      "health01": 1
+    },
+    {
+      "step": "événement : éruption de l’Ember, cendres et bombes de lave",
+      "weather": "cendres",
+      "health": [
+        240,
+        216.1666666666646
+      ]
+    },
+    {
+      "step": "événement : évasion de Blackrock, mutins armés dans la prison",
+      "mutineers": 10,
+      "hud": "En cours : évasion de Blackrock"
+    },
+    {
+      "step": "lieux nommés des autres îles : mur, base, lycée, station polaire, pilotis, épave, ranch",
+      "places": [
+        "1N.2",
+        "1S.5",
+        "2.5",
+        "13.2",
+        "12.2",
+        "10.3",
+        "14.3"
+      ]
+    },
+    {
+      "step": "observatoire de l’Ember (3.4) ; mur de Grayhaven sur le relief, à 2 km de la porte",
+      "observatory": "3.4",
+      "wall": {
+        "x": 9851,
+        "z": 22701,
+        "y": 180
+      }
+    },
+    {
+      "step": "Ironhook : zone interdite, alerte immédiate",
+      "before": 0,
+      "alert": 3,
+      "people": [
+        "militaire",
+        "argos",
+        "chien"
+      ],
+      "log": [
+        "Zone interdite : Base d’Ironhook · alerte 3",
+        "Renforts : 3 (armee)",
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)"
+      ]
+    },
+    {
+      "step": "métro de Downtown : G à la bouche de métro, le hall souterrain, G pour ressortir",
+      "place": "Calder · souterrain · 4.1 Downtown, le centre d’affaires",
+      "weather": "clair",
+      "out": 3
+    },
+    {
+      "step": "I-MP-07 : Rhea Kost dans la salle des trophées du manoir, ses phases, vaincue ; la mission est accomplie",
+      "phases": [
+        0,
+        1,
+        2
+      ],
+      "log": [
+        "Rhea Kost tombe. Son viseur thermique s'éteint. · honneur + 150",
+        "Mission accomplie : La salle · honneur + 4800 (1 objectif tenu)"
+      ]
+    },
+    {
+      "step": "après tous les voyages, le monde en mémoire reste borné",
+      "zones": 49,
+      "terrainTriangles": 174810,
+      "instances": 187,
+      "drawCalls": 24,
+      "modelsReady": 237,
+      "cached": 900
+    }
+  ],
+  "metrics": {
+    "world": {
+      "tilesWide": 24000,
+      "tilesDeep": 24600,
+      "sites": 102
+    },
+    "start": {
+      "zones": 49,
+      "terrainTriangles": 208158,
+      "instances": 11530,
+      "drawCalls": 63,
+      "modelsReady": 0,
+      "cached": 94
+    },
+    "lines": [
+      {
+        "id": "M1",
+        "kind": "metro",
+        "vehicles": 4
+      },
+      {
+        "id": "M2",
+        "kind": "metro",
+        "vehicles": 3
+      },
+      {
+        "id": "T1",
+        "kind": "train",
+        "vehicles": 2
+      },
+      {
+        "id": "T2",
+        "kind": "train-fret",
+        "vehicles": 1
+      },
+      {
+        "id": "T3",
+        "kind": "train",
+        "vehicles": 1
+      },
+      {
+        "id": "T4",
+        "kind": "train-fret",
+        "vehicles": 1
+      },
+      {
+        "id": "B1",
+        "kind": "bus",
+        "vehicles": 4
+      },
+      {
+        "id": "B2",
+        "kind": "bus",
+        "vehicles": 2
+      },
+      {
+        "id": "B3",
+        "kind": "bus",
+        "vehicles": 2
+      },
+      {
+        "id": "B4",
+        "kind": "bus",
+        "vehicles": 4
+      },
+      {
+        "id": "B5",
+        "kind": "bus",
+        "vehicles": 2
+      },
+      {
+        "id": "B6",
+        "kind": "bus",
+        "vehicles": 2
+      },
+      {
+        "id": "C1",
+        "kind": "camion",
+        "vehicles": 3
+      },
+      {
+        "id": "C2",
+        "kind": "camion",
+        "vehicles": 1
+      },
+      {
+        "id": "P1",
+        "kind": "pickup",
+        "vehicles": 1
+      },
+      {
+        "id": "P2",
+        "kind": "pickup",
+        "vehicles": 2
+      },
+      {
+        "id": "P3",
+        "kind": "pickup",
+        "vehicles": 4
+      },
+      {
+        "id": "P4",
+        "kind": "motoneige",
+        "vehicles": 2
+      },
+      {
+        "id": "F1",
+        "kind": "ferry",
+        "vehicles": 4
+      },
+      {
+        "id": "F2",
+        "kind": "ferry",
+        "vehicles": 6
+      },
+      {
+        "id": "F3",
+        "kind": "ferry",
+        "vehicles": 1
+      },
+      {
+        "id": "F4",
+        "kind": "ferry",
+        "vehicles": 2
+      },
+      {
+        "id": "S1",
+        "kind": "bateau",
+        "vehicles": 1
+      },
+      {
+        "id": "S2",
+        "kind": "bateau",
+        "vehicles": 3
+      },
+      {
+        "id": "S3",
+        "kind": "bateau",
+        "vehicles": 3
+      },
+      {
+        "id": "S4",
+        "kind": "barge",
+        "vehicles": 4
+      },
+      {
+        "id": "S5",
+        "kind": "cargo",
+        "vehicles": 1
+      },
+      {
+        "id": "A1",
+        "kind": "avion",
+        "vehicles": 1
+      },
+      {
+        "id": "A2",
+        "kind": "avion-brousse",
+        "vehicles": 2
+      },
+      {
+        "id": "H1",
+        "kind": "helicoptere",
+        "vehicles": 1
+      },
+      {
+        "id": "H2",
+        "kind": "helicoptere",
+        "vehicles": 1
+      },
+      {
+        "id": "K1",
+        "kind": "telepherique",
+        "vehicles": 6
+      },
+      {
+        "id": "K2",
+        "kind": "telepherique",
+        "vehicles": 1
+      }
+    ],
+    "end": {
+      "zones": 49,
+      "terrainTriangles": 174810,
+      "instances": 187,
+      "drawCalls": 24,
+      "modelsReady": 237,
+      "cached": 900
+    }
+  },
+  "captures": [
+    {
+      "file": "01-verdant-autel.png",
+      "sha256": "30dda7930b6194260dd1bdcff6f7d17a46329b8d1ef471137c65fa3fc924bd6f"
+    },
+    {
+      "file": "02-carte-de-l-archipel.png",
+      "sha256": "3d3bd74fea0462aa939549a79d88990e93f9c01be9b126fecd6756fe70c036e4"
+    },
+    {
+      "file": "03-calder-downtown.png",
+      "sha256": "901d5e036e9afbfefa7030303dc53d8593fe1a87577d003057cd5053e9f8e6d3"
+    },
+    {
+      "file": "04-frost-isle-glacier.png",
+      "sha256": "4435adeeccbe3729a4cad328e1c7c714d047f662426157a86e59564421266a2a"
+    },
+    {
+      "file": "05-ember-volcan.png",
+      "sha256": "9e270eafb284b33ac7340004444b5f81b5f762fc502edf2efbdc9e43214c5f71"
+    },
+    {
+      "file": "06-redmesa-desert.png",
+      "sha256": "8524b7d5ac83f9103bbb1468d571302e2e5e9acb625e6c77c70bab786db48560"
+    },
+    {
+      "file": "07-shallows-atoll.png",
+      "sha256": "cab0fb47ccfae2533cedf56b67e22313eb8cb39b0d20efe643e0e8b6cb631fa9"
+    },
+    {
+      "file": "08-hollowpine-montagne.png",
+      "sha256": "8e85755251c39308246f58c52cfdab3036fa60b93e1df1017b9743a2edcad702"
+    },
+    {
+      "file": "09-saltmarsh-bayous.png",
+      "sha256": "9df4d30302d353446eecf708b6b8e4c7f59c23e51c3e3653faddb44ab1e9429c"
+    },
+    {
+      "file": "10-calder-aeroport.png",
+      "sha256": "3c8cb7733c7061dd172b6100f76dce09101bc5a8934ee491afcb8b1367d65783"
+    },
+    {
+      "file": "11-calder-complexe-sportif.png",
+      "sha256": "d117c63e677333970820ce08449fab5ca34580aa1ff753519f89a5575ddb8485"
+    },
+    {
+      "file": "12-calder-big-ball-circuit.png",
+      "sha256": "2968d1b9c0b6d1d3cd0d5c385bd3cd9cf0a6c22285997d94f2092fce69c863c4"
+    },
+    {
+      "file": "13-calder-marina-richou.png",
+      "sha256": "5f436c41e8bf39f675b23c209e223e92fee534f78997f0bc4e7b996a915711aa"
+    },
+    {
+      "file": "14-calder-beach.png",
+      "sha256": "79c803f26f9e16cf68a5f89496319eb8b7f9acc67ec30070695febc41a5ee9b5"
+    },
+    {
+      "file": "15-eastbank-gull-pier.png",
+      "sha256": "56657ae857ba9777c073fbe871240ce12ebbdd7deeae1f53b65a0ace467938bf"
+    },
+    {
+      "file": "16-eastbank-parc-attractions.png",
+      "sha256": "fbbfe1d13960b7f14982eb82fb5bdfdb1f63e9f84ab14f904628aff0568b2a15"
+    },
+    {
+      "file": "17-eastbank-zoo.png",
+      "sha256": "ab47bd6d5b9b01e0630e037cb11d6675cb2c3810d79af2760429ffcc9ff792e9"
+    },
+    {
+      "file": "18-steelwater-raffinerie.png",
+      "sha256": "a881c88639f5fc9369d7e81a48e3879736818beec9a81003385cab1eb8ea7d5e"
+    },
+    {
+      "file": "19-steelwater-conteneurs.png",
+      "sha256": "50da28d33c00709738b8200ec8f807b12864da8c807e15b4a226d4cdc32d2999"
+    },
+    {
+      "file": "20-blackrock-prison.png",
+      "sha256": "468ea42047d77a00b05dd9ed2e4248c405467ee781c9a8d73045c86bebc0355f"
+    },
+    {
+      "file": "21-ember-sommet-vraie-echelle.png",
+      "sha256": "f7710dfb19fd4800bf1146bbeafeed77c12c69935b7b50ba83b1dfe375c86176"
+    },
+    {
+      "file": "22-hollowpine-altitude.png",
+      "sha256": "8f33e2680cbb5206b63e6fc0b572b97b452ab2a6a6c647eb03b1fbcb08e88e79"
+    },
+    {
+      "file": "23-nuit-et-meteo.png",
+      "sha256": "60456e2af0d7aeef79a9901709a610be99c1872946212581a0f5f82a7bf8065b"
+    },
+    {
+      "file": "24-sur-le-toit-du-metro.png",
+      "sha256": "921a7bbd2ce3e54d2e840ea231eabf8df1288602ee57ee961b2777c298ab35b1"
+    },
+    {
+      "file": "25-voyage-en-metro.png",
+      "sha256": "15b490abca80adbde4f6272b912a42c618cc2f16d4bd69abea995c9d0c7f8ea4"
+    },
+    {
+      "file": "25b-en-ferry.png",
+      "sha256": "f62443cb7db0ad43c7b9603f217e6855d7a2b1af180229ca54e9fa6f0c5ce2b4"
+    },
+    {
+      "file": "26-faune-de-tallgrass.png",
+      "sha256": "51f5f9cef7a5d434fcdb6cfa48f5d6da5bcd28d15d6e60a108c8e8979b923655"
+    },
+    {
+      "file": "27-proie-abattue.png",
+      "sha256": "d69498f53fc11619a72efdb51f454c70b22cddc461a686e3b6749c44f9f0f940"
+    },
+    {
+      "file": "27b-trophee-pris.png",
+      "sha256": "fe5dbc3b9d1bea2ed0667abbdb437ce23a7788232a91c55e2c4645bc3178b35a"
+    },
+    {
+      "file": "28-midtown-civils-de-jour.png",
+      "sha256": "5135c73711f8ea6c2e5a3efd44de584d02526ea4395921781cf635782237179e"
+    },
+    {
+      "file": "29-alerte-a-calder.png",
+      "sha256": "e783b3bb91ca26089c1982ed8a211506932a360fa955946044a90d79fb499274"
+    },
+    {
+      "file": "30-code-d-honneur-faute.png",
+      "sha256": "9eaf25749d3b90bffe48e46543eb5da4af43506b0447c80cf57a584f79db2d3c"
+    },
+    {
+      "file": "39-passagers-du-bus.png",
+      "sha256": "de4885ffc92d5102374ed57225201f6590693a68e9e4acd04dcfb75c15620175"
+    },
+    {
+      "file": "40-fermier-prend-son-arme.png",
+      "sha256": "d35958f4670149a1ad9a1b100e0661076cd06f8a4e36a70b2054e767aa7b03e1"
+    },
+    {
+      "file": "43-modele-fermier.png",
+      "sha256": "59298dfdaad015775df32f6dad0e43870fe70b4bf026a985ea2de37ee73593f5"
+    },
+    {
+      "file": "44-modele-bucheron.png",
+      "sha256": "d8a8452fd6bcd9e3c11c517c644944b18c8ce75e1e5ac75077dc9e8c69f04142"
+    },
+    {
+      "file": "47-mission-les-enclos.png",
+      "sha256": "cc8021c39604c0636fb839bc6e9a7cc87ab30d1415d17a0885c1fa4541211cdc"
+    },
+    {
+      "file": "48-tallgrass-hales-pride.png",
+      "sha256": "02b26e3c6fcf35e1b9ea7b3f60d1e307eaa06835428dd164cbcd17428355ca0b"
+    },
+    {
+      "file": "45-ember-eruption.png",
+      "sha256": "a97386cabe157d975465f29cdf08fa4f1214b0ff1a9803ce49e82dbd1dc01464"
+    },
+    {
+      "file": "46-blackrock-evasion.png",
+      "sha256": "fc3dcde33a8f05b53ce9805ae9a313b2533df74078950c8004f2b840a088d0e2"
+    },
+    {
+      "file": "31-grayhaven-mur-de-quarantaine.png",
+      "sha256": "288809f4959ec6614957a286a7bca7ca2302dbf23d331abac02a5304edf1da11"
+    },
+    {
+      "file": "32-redmesa-base-militaire.png",
+      "sha256": "44a132c940d819c92347f9adf8f13e44e5c529e521da7abc1e37f7b5ece24261"
+    },
+    {
+      "file": "33-hollowpine-lycee.png",
+      "sha256": "f87f4c2c5609ea24a27f2a63d8837b699c87f49668159d9f70cd8a642c60e206"
+    },
+    {
+      "file": "34-frost-station-polaire.png",
+      "sha256": "60354e562303464fbae36a545b60122b23e9515dba3d318d3779531b3d9de4eb"
+    },
+    {
+      "file": "35-saltmarsh-pilotis.png",
+      "sha256": "12c20d666383d057385e34d983482974a1dee8828ec3a02277e26a9b0f2072f6"
+    },
+    {
+      "file": "36-shallows-epave.png",
+      "sha256": "875c944f82d9c58614199249ab5fe772a3d3c195963d8ec61d4bd7f1cee3321e"
+    },
+    {
+      "file": "37-tallgrass-ranch.png",
+      "sha256": "ccb74de5873917f2ffd9aa332029a03da96977a725c78cffb8b13b086c23aeaf"
+    },
+    {
+      "file": "41-ember-observatoire.png",
+      "sha256": "1ec03640d4bb0026382bf34be030cec5b0f235b90d3b7de993ee7477bc43fe1a"
+    },
+    {
+      "file": "42-grayhaven-mur-sur-le-relief.png",
+      "sha256": "7a06b3ec38e23c739dfe87e91b16f19efda7fc0b9c3c6f32a4ded0e5f2ace698"
+    },
+    {
+      "file": "38-ironhook-zone-interdite.png",
+      "sha256": "ce8c156e83d5f8b66346af818ceaec64fed3818b7471bff92932a0f1405312ef"
+    },
+    {
+      "file": "49-metro-downtown-hall.png",
+      "sha256": "bf53a99c4113fa546dca0a9e19b45b20ee4ad3b25988b68feff4ecd5290776b9"
+    },
+    {
+      "file": "50-kost-salle-des-trophees.png",
+      "sha256": "32229561c3fc74dbf051761fb7b0a6faa8742c48627a96fb9e138162d04b4002"
+    }
+  ],
+  "errors": []
+}

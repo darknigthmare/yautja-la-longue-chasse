@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "baselineCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+  "recordedAt": "2026-12-05T07:37:06.395581+00:00",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "--max-warnings=0",
+    "scripts/lib/archive-film-visuals-20261204.mjs",
+    "tests/archive-film-source-access-20261205.test.mjs",
+    "scripts/qa-film-source-access-20261205.mjs"
+  ],
+  "exitCode": 0,
+  "status": "PASS",
+  "diagnostics": [],
+  "files": [
+    {
+      "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+      "sha256": "0936fce4d15070afc6bfea90aa950ee0448979c845eda4476fefbfdc00ef035d"
+    },
+    {
+      "path": "tests/archive-film-source-access-20261205.test.mjs",
+      "sha256": "612812aa6ea0bb03a4ad91e1be656219265eee679cf918d552b63f6e31d618a5"
+    },
+    {
+      "path": "scripts/qa-film-source-access-20261205.mjs",
+      "sha256": "a97ca7041cb88eb5f2757a0aec280d079f6e46e5c8eff28cab03fc98bff898ea"
+    }
+  ],
+  "log": "production/dlc-film-source-access-20261205/lint.log"
+}

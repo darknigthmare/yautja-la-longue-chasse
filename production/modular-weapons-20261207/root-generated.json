@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "method": "built-in-image_gen",
+  "productionDate": "2026-12-07",
+  "entries": [
+    {
+      "id": "lasershot-cyber-claw",
+      "nativePath": "/workspace/scratch/747d7f378fde/generated_images/exec-76ce81c0-a301-4713-8eff-ab9b5998a893.png",
+      "projectPath": "production/modular-weapons-20261207/generated/lasershot-cyber-claw.png",
+      "inputAsset": "public/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+      "sourceUrls": [
+        "https://necaonline.com/2019/05/predator-7-scale-action-figure-ultimate-lasershot-predator/"
+      ],
+      "prompt": "Use case: precise-object-edit. Asset type: transparent game sprite for Yautja — La Longue Chasse. Use the referenced existing Lasershot Predator cybernetic claw sprite as the exact design and proportions reference. Recreate ONE full isolated mechanical claw in the same frontal orthographic 2D view, fingertips up, preserve its four visible articulated digits (three parallel fingers plus opposing thumb), pointed blades, greenish-bronze worn metal plates, joint topology, finger lengths and all visible contour details. Make the materials look like real working alien metal in our detailed realistic 2D game, never molded plastic. Replace only the obvious beige plastic toy ball-joint and insertion peg at the wrist with a restrained dark-metal circular mechanical wrist coupling of the same visible width and attachment position, with no anatomy. This lower coupling is an adaptation for the game, do not redesign the fingers. All fingertips, wrist and thumb fully visible with margins. Fingers slightly separated enough for exact pixel slicing but same original pose and proportions, every part in one common perspective and scale. Neutral diffuse light with metallic highlights, no dramatic rim light, no cast shadow or halo. Genuine transparent background, no black backdrop, no scenery, no labels, no duplicate views or exploded sheet. One complete master for later deterministic extraction of palm, fingers and phalanges. Maintain the full reference silhouette; no extra spikes, no human hand, no toy mounting peg.",
+      "artStatus": "generated-unvalidated",
+      "canonFidelityCertified": false,
+      "visualInspection": "Four visible digits retained; native full frontal view. Toy ball-joint replaced with mechanical wrist coupling; this new coupling is a game adaptation, not claimed canonical.",
+      "reconstructionNotes": [
+        "Wrist coupling replaces beige toy ball joint; original source is preserved.",
+        "No reverse side or newly exposed knuckle surface is certified."
+      ]
+    }
+  ]
+}

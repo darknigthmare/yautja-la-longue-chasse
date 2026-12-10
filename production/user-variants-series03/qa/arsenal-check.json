@@ -1,0 +1,5 @@
+{
+  "command": "python scripts/build-produced-arsenal-manifest.py --check",
+  "exitCode": 0,
+  "seconds": 30.29
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "startedAt": "2026-12-09T08:28:16.325Z",
+  "finishedAt": "2026-12-09T08:28:21.679Z",
+  "command": [
+    "./node_modules/.bin/eslint",
+    "app/game/hunterFeralBackpackV253.ts",
+    "app/game/FeralBackpackLayerV253.tsx",
+    "tests/browser/feral-backpack-v253.fixture.tsx",
+    "scripts/qa-feral-backpack-v253.mjs",
+    "tests/feral-backpack-v253.test.mjs"
+  ],
+  "sourceHashes": {
+    "app/game/hunterFeralBackpackV253.ts": "f4eb3e9edb852404b3c2c77e51a75e1976ffeaa95ea752ca23d2a9ea5dcbd2c9",
+    "app/game/FeralBackpackLayerV253.tsx": "06eb05c9e06541c9e008d7b1c3d98669d60e1a04c6b5e6026118824010ad2604",
+    "tests/browser/feral-backpack-v253.fixture.tsx": "1874d2aea9fa1dbf4e7ace866c1809d9205586e631619c3230d295a33ebbf846",
+    "scripts/qa-feral-backpack-v253.mjs": "7e54194fc72c895037c3f182a9dc07d832bf413ac5e98f02834cb84f898f8883",
+    "tests/feral-backpack-v253.test.mjs": "ecd9405ef60e23e9cef423f8102117511191bc2655d9f6f6075a4337ec9a9553"
+  }
+}

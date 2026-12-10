@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "kok-warlord-challenge-1",
+      "title": "Ouvrir le cercle",
+      "objective": "Remporter un match complet contre Warlord avec un combattant installé.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "kok-warlord-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "captifs",
+        "cercle"
+      ],
+      "opponentId": "kok-warlord",
+      "role": "defeat-boss"
+    },
+    {
+      "id": "kok-warlord-challenge-2",
+      "title": "Déplacer le colosse",
+      "objective": "Remporter le match complet contre Warlord après deux projections réussies.",
+      "kind": "throws",
+      "target": 2,
+      "cosmeticReward": "kok-warlord-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "captifs",
+        "cercle"
+      ],
+      "opponentId": "kok-warlord",
+      "role": "defeat-boss"
+    },
+    {
+      "id": "kok-warlord-challenge-3",
+      "title": "Le défi du cercle",
+      "objective": "Remporter le match entier en 110 secondes actives de simulation ou moins, toutes manches comprises.",
+      "kind": "time-limit",
+      "target": 110,
+      "cosmeticReward": "kok-warlord-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "captifs",
+        "cercle"
+      ],
+      "opponentId": "kok-warlord",
+      "role": "defeat-boss"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "kok-warlord-cosmetic-1",
+      "type": "title",
+      "label": "Briseur du cercle",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "kok-warlord"
+    },
+    {
+      "id": "kok-warlord-cosmetic-2",
+      "type": "banner",
+      "label": "Gradins des captifs",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "kok-warlord"
+    },
+    {
+      "id": "kok-warlord-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Porte du Warlord",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "kok-warlord"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-07T09:14:50.436839+00:00",
+  "status": "PASS",
+  "failedGitHubRunId": 47786591390,
+  "failedGitHubJobId": 146518208246,
+  "method": "Two isolated Git non-cone sparse checkouts via read-tree -mu. Both read the published commit objects; the corrected fixture overlays only the proposed workflow and dependency-coverage test in a temporary tree. No commits or refs are created in the project. The full native-byte validator is unchanged.",
+  "before": {
+    "checkedOutFileCount": 290,
+    "sourceCommit": "e4cd38e01e1b272a7a79e1d3af659d9664103032",
+    "sparsePatterns": [
+      "/app/game/data/producedArsenal.json",
+      "/app/game/data/userHunterVariants.json",
+      "/production/user-variants-*/compiled/",
+      "/production/user-variants-*/accessory-compiled/",
+      "/production/user-variants-series02/reference-inventory.json",
+      "/production/user-variants-series02/layouts/series02-radiant-equipment.json",
+      "/production/user-variants-series02/generated/series02-radiant-dreads-equipment-kit.png",
+      "/production/user-variants-series02/generated/series02-radiant-chest-native.png",
+      "/production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp",
+      "/production/arsenal-lot07/",
+      "/production/produced-arsenal/lot*-generated-review.json",
+      "/public/assets/produced-arsenal/",
+      "/public/assets/user-variants/series02-radiant-equipment/",
+      "/public/assets/user-variants/series02-radiant-dreads-ref.webp",
+      "/scripts/build-produced-arsenal-manifest.py"
+    ],
+    "command": "python3 scripts/build-produced-arsenal-manifest.py --check",
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "Produced arsenal: Missing or non-regular standalone equipment sourceKit: production/user-variants-series03/generated/series03-black-bronze-biomask-kit.png\n",
+    "catalogueSha256": {
+      "app/game/data/producedArsenal.json": "272e6eecb00666ce65f6a04b474bfd59ed01287bd9488d36e220f3b0e0cb0bb5",
+      "app/game/data/userHunterVariants.json": "1fc8eb4da1b544a162dfaf948ad35b6cc2db23fae561f6de0cc7c6a6508948b5"
+    }
+  },
+  "after": {
+    "checkedOutFileCount": 311,
+    "sourceCommit": "e4cd38e01e1b272a7a79e1d3af659d9664103032",
+    "sparsePatterns": [
+      "/app/game/data/producedArsenal.json",
+      "/app/game/data/userHunterVariants.json",
+      "/production/user-variants-*/compiled/",
+      "/production/user-variants-*/accessory-compiled/",
+      "/production/user-variants-series02/reference-inventory.json",
+      "/production/user-variants-series02/layouts/series02-radiant-equipment.json",
+      "/production/user-variants-series02/generated/series02-radiant-dreads-equipment-kit.png",
+      "/production/user-variants-series02/generated/series02-radiant-chest-native.png",
+      "/production/user-variants-series02/source/a7ab8bd803da9f68004e4ceaba8e260a.webp",
+      "/production/arsenal-lot07/",
+      "/production/produced-arsenal/lot*-generated-review.json",
+      "/public/assets/produced-arsenal/",
+      "/public/assets/user-variants/series02-radiant-equipment/",
+      "/public/assets/user-variants/series02-radiant-dreads-ref.webp",
+      "/production/user-variants-series03/reference-inventory.json",
+      "/production/user-variants-series03/layouts/series03-black-bronze-biomask.json",
+      "/production/user-variants-series03/layouts/series03-ivory-gold-engraved-mask.json",
+      "/production/user-variants-series03/layouts/series03-white-slotted-tusk-mask.json",
+      "/production/user-variants-series03/generated/series03-black-bronze-biomask-kit.png",
+      "/production/user-variants-series03/generated/series03-ivory-gold-engraved-mask-kit.png",
+      "/production/user-variants-series03/generated/series03-white-slotted-tusk-mask-kit.png",
+      "/production/user-variants-series03/source/ed957ff7fe612189d905611bc203a39e.webp",
+      "/production/user-variants-series03/source/f4d7ff8ef77c3e2244007d7dd8485f88.webp",
+      "/production/user-variants-series03/source/73fab9a788735aab373938cffb84ae9c.webp",
+      "/public/assets/user-variants/series03-black-bronze-biomask/",
+      "/public/assets/user-variants/series03-ivory-gold-engraved-mask/",
+      "/public/assets/user-variants/series03-white-slotted-tusk-mask/",
+      "/public/assets/user-variants/series03-black-bronze-biomask-ref.webp",
+      "/public/assets/user-variants/series03-ivory-gold-engraved-mask-ref.webp",
+      "/public/assets/user-variants/series03-white-slotted-tusk-mask-ref.webp",
+      "/tests/produced-arsenal-ci-inputs.test.mjs",
+      "/.github/workflows/produced-arsenal-assets.yml",
+      "/scripts/build-produced-arsenal-manifest.py"
+    ],
+    "command": "python3 scripts/build-produced-arsenal-manifest.py --check",
+    "exitCode": 0,
+    "stdout": "{\"entries\": 157, \"assets\": 176, \"boundVisuals\": 167, \"auxiliaryAssets\": 9, \"checked\": true, \"verifiedPngFiles\": 176, \"nativeBytes\": 75516388, \"generationReviewFiles\": 8, \"retainedGenerationImagesVerified\": 15, \"output\": \"/tmp/arsenal-ci-real-sparse-2b2oj0v1/app/game/data/producedArsenal.json\"}\n",
+    "stderr": "",
+    "catalogueSha256": {
+      "app/game/data/producedArsenal.json": "272e6eecb00666ce65f6a04b474bfd59ed01287bd9488d36e220f3b0e0cb0bb5",
+      "app/game/data/userHunterVariants.json": "1fc8eb4da1b544a162dfaf948ad35b6cc2db23fae561f6de0cc7c6a6508948b5"
+    },
+    "regression": {
+      "command": "node --test --test-reporter=tap tests/produced-arsenal-ci-inputs.test.mjs",
+      "exitCode": 0,
+      "stdout": "TAP version 13\n# Subtest: arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file\nok 1 - arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file\n  ---\n  duration_ms: 40.341926\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 163.779884\n",
+      "stderr": ""
+    },
+    "arsenalReport": {
+      "entries": 157,
+      "assets": 176,
+      "boundVisuals": 167,
+      "auxiliaryAssets": 9,
+      "checked": true,
+      "verifiedPngFiles": 176,
+      "nativeBytes": 75516388,
+      "generationReviewFiles": 8,
+      "retainedGenerationImagesVerified": 15,
+      "output": "/tmp/arsenal-ci-real-sparse-2b2oj0v1/app/game/data/producedArsenal.json"
+    }
+  },
+  "protectedFileSha256Before": {
+    "app/game/data/producedArsenal.json": "272e6eecb00666ce65f6a04b474bfd59ed01287bd9488d36e220f3b0e0cb0bb5",
+    "app/game/data/userHunterVariants.json": "1fc8eb4da1b544a162dfaf948ad35b6cc2db23fae561f6de0cc7c6a6508948b5",
+    "scripts/build-produced-arsenal-manifest.py": "fb81a22bf6f2c6005013741686507149bbf1e50760a98f02bb6aee79b0345589"
+  },
+  "protectedFileSha256After": {
+    "app/game/data/producedArsenal.json": "272e6eecb00666ce65f6a04b474bfd59ed01287bd9488d36e220f3b0e0cb0bb5",
+    "app/game/data/userHunterVariants.json": "1fc8eb4da1b544a162dfaf948ad35b6cc2db23fae561f6de0cc7c6a6508948b5",
+    "scripts/build-produced-arsenal-manifest.py": "fb81a22bf6f2c6005013741686507149bbf1e50760a98f02bb6aee79b0345589"
+  },
+  "protectedFilesUnchanged": true,
+  "mainSparseConfigurationUnchanged": true,
+  "workflowSha256": "32e5758c7c1a09b3600efa2e677aef7d67915832fcbd8fab70dabb26429e4025",
+  "regressionSha256": "36bbd399b728e0058cfb5ef85d4f0ba33f25ae54ba73c886fd8bffadb731ff5d"
+}

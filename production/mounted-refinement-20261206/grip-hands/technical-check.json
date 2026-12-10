@@ -1,0 +1,570 @@
+{
+  "status": "PASS",
+  "authoredHands": 16,
+  "owners": 8,
+  "sourceSheets": [
+    {
+      "ownerId": "classic",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/classic-v1.png",
+      "sha256": "d53325ad44f95d1be8fe7649d2d16ba798fcfc3b64f8336c66d2bfc9c2d85e79"
+    },
+    {
+      "ownerId": "elder",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/elder-v1.png",
+      "sha256": "d51b8a47ed980bafe91033636c0b254e532de2da94f564ceba03438832dc9b98"
+    },
+    {
+      "ownerId": "super",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/super-v1.png",
+      "sha256": "9d9687f94774e36a6e0aa830a23f1fdaf4f366cca9ce2dbab97573277e171a59"
+    },
+    {
+      "ownerId": "feral",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/feral-v1.png",
+      "sha256": "c6ddfefd75770c948b6a4e1a39778b498b30ddd574496465f6eeec17efe23a18"
+    },
+    {
+      "ownerId": "huntress",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/huntress-v1.png",
+      "sha256": "b9f6415169801bd59f25aaa77f9daf100e85ca3e9efbb6c06e712512e57c7459"
+    },
+    {
+      "ownerId": "young",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/young-v1.png",
+      "sha256": "cae294278b5783066294fbb5c8cbfb8b43d7821481913db95aac0ebdafd81b35"
+    },
+    {
+      "ownerId": "series02-rhino-rider",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/series02-rhino-rider-v1.png",
+      "sha256": "5e9d70d9513bf04511e13a3b9e339611785e135e37c8bff519e54e8493fa0fac"
+    },
+    {
+      "ownerId": "series02-biomech-rider",
+      "path": "production/mounted-refinement-20261206/grip-hands/raw/series02-biomech-rider-v1.png",
+      "sha256": "b551da6f711e2ff308fdebcfc69c7be840c5c183a4ba54d760049d71284c8c75"
+    }
+  ],
+  "operations": [
+    "rectangular source-cell extraction",
+    "rectangular transparent-margin crop"
+  ],
+  "resampling": false,
+  "repainting": false,
+  "alphaModification": false,
+  "registrationNote": "wristSource is the original rig's wrist/hand bind landmark projected into the new pose, not the top edge of the painted wrist cuff. contactSource is measured on the visible curled-finger/palm contact surface. Uniform placement maps wristSource exactly to the original owner's hand bone bind point.",
+  "artStatus": "generated-unvalidated",
+  "hands": [
+    {
+      "id": "mounted-grip-classic-back",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "originalSha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        252,
+        316,
+        569,
+        687
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        268,
+        332,
+        553,
+        671
+      ],
+      "uniformRigScale": 0.08849557522123894,
+      "bindPoint": {
+        "x": 45,
+        "y": 219
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "9e4d9fd560a95a4e38d0844aed73e1de135b89277871d39b319b27426cdaf9ff"
+    },
+    {
+      "id": "mounted-grip-classic-front",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "originalSha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        216,
+        316,
+        515,
+        692
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        232,
+        332,
+        499,
+        676
+      ],
+      "uniformRigScale": 0.0872093023255814,
+      "bindPoint": {
+        "x": 212,
+        "y": 216
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "cbd33d4b5360462d4c78b2bda78e5a8fe9727c3a04a98c0e83feee538335894b"
+    },
+    {
+      "id": "mounted-grip-elder-back",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-back.webp",
+      "originalSha256": "9fd939384b34601a0dc380d2956f474e5dec3e3181cf6d07c840d420aaf5230b",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        242,
+        306,
+        549,
+        672
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        258,
+        322,
+        533,
+        656
+      ],
+      "uniformRigScale": 0.08982035928143713,
+      "bindPoint": {
+        "x": 45,
+        "y": 219
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "8918b542f2186b05502d471bc08207219c6b58466d6a00cffc142b79e571eaf4"
+    },
+    {
+      "id": "mounted-grip-elder-front",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-front.webp",
+      "originalSha256": "a5328b461cd2582374a304a90a22c12a1718ae2f0087e443c1c6f867fb5b5f0c",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        222,
+        306,
+        515,
+        676
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        238,
+        322,
+        499,
+        660
+      ],
+      "uniformRigScale": 0.08875739644970414,
+      "bindPoint": {
+        "x": 212,
+        "y": 216
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "f05dcee49c9dcb67d7bea9d2979ac90f5377afb7ffc834b6c4152515fd7e33ad"
+    },
+    {
+      "id": "mounted-grip-super-back",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "originalSha256": "f8b761ee11d88e170eda7b93d85b05723e99b77b837b3d105308af1fe9f16d99",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        238,
+        264,
+        608,
+        702
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        254,
+        280,
+        592,
+        686
+      ],
+      "uniformRigScale": 0.08620689655172414,
+      "bindPoint": {
+        "x": 45,
+        "y": 219
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "b4152ae599ba4aeed89d74db38b530bcbe96fcb61134f4c84a90454b2be3521b"
+    },
+    {
+      "id": "mounted-grip-super-front",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "originalSha256": "0561f9040e7cef83b92d39d31d4bf253807c232f42eaba934a30065159b06f79",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        173,
+        265,
+        527,
+        706
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        189,
+        281,
+        511,
+        690
+      ],
+      "uniformRigScale": 0.08557457212713937,
+      "bindPoint": {
+        "x": 212,
+        "y": 216
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "548ca972a5d8b4238307f61c3b21a3c068231b4985fc54f2510e63a80fad440e"
+    },
+    {
+      "id": "mounted-grip-feral-back",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-back.webp",
+      "originalSha256": "183d935718d7c4bccae45a922b8113252ddd1690b19d03a4b62922c192d6ac90",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        259,
+        291,
+        556,
+        671
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        275,
+        307,
+        540,
+        655
+      ],
+      "uniformRigScale": 0.08620689655172414,
+      "bindPoint": {
+        "x": 45,
+        "y": 219
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "daa67cddcee2d319f4269f6c76d892ab03b6b248d7dae8ab378ac2516ccb6370"
+    },
+    {
+      "id": "mounted-grip-feral-front",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-front.webp",
+      "originalSha256": "ec12aeff761ef1af95ad32d312f6a84098b48b0b028f35f9aa5d10a699cb006a",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        226,
+        291,
+        513,
+        687
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        242,
+        307,
+        497,
+        671
+      ],
+      "uniformRigScale": 0.08241758241758242,
+      "bindPoint": {
+        "x": 212,
+        "y": 216
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "02f1b4972ae7f43aac23dd851c2cb11d91b041051726f415d120295eed0fb8e0"
+    },
+    {
+      "id": "mounted-grip-huntress-back",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-back.webp",
+      "originalSha256": "f18f66dd9ba0ac98e4b1779de73143cce5d805ac17a931a9faa88aaba492abd7",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        260,
+        295,
+        568,
+        665
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        276,
+        311,
+        552,
+        649
+      ],
+      "uniformRigScale": 0.08284023668639054,
+      "bindPoint": {
+        "x": 45,
+        "y": 219
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "465235f2d3988e2110d2e159da0b825d2ce43b828162c6c020f6e519bde03c64"
+    },
+    {
+      "id": "mounted-grip-huntress-front",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-front.webp",
+      "originalSha256": "84b4a010ecdb7ca83c87886acf0c826afc2de8b2bf7779102f4685d3d5f837bf",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        210,
+        296,
+        510,
+        673
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        226,
+        312,
+        494,
+        657
+      ],
+      "uniformRigScale": 0.08115942028985507,
+      "bindPoint": {
+        "x": 212,
+        "y": 216
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "663b474f1856fce619da7236dbb01b668de5d5373d3fb29ae0859845dea63867"
+    },
+    {
+      "id": "mounted-grip-young-back",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-back.webp",
+      "originalSha256": "45eddd1ba476ba36216ab1f98a8c5a7c9d00456bf257c85584bdd153b3ed60bb",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        260,
+        274,
+        573,
+        651
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        276,
+        290,
+        557,
+        635
+      ],
+      "uniformRigScale": 0.08115942028985507,
+      "bindPoint": {
+        "x": 45,
+        "y": 219
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "ed2d737e7fa2c72bd23fe9410e2dedc7835523b64fac544a55360dcf5545dc38"
+    },
+    {
+      "id": "mounted-grip-young-front",
+      "originalPath": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-front.webp",
+      "originalSha256": "fa761ceffae3593e948a1096a32c15c0df2b596d2f0081b0bf68d4756564f614",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        196,
+        274,
+        511,
+        656
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        212,
+        290,
+        495,
+        640
+      ],
+      "uniformRigScale": 0.08,
+      "bindPoint": {
+        "x": 212,
+        "y": 216
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "a583fc2ffd739f8e518b56c205d8bf120d24ad0935aa9530e023dc55104a286d"
+    },
+    {
+      "id": "mounted-grip-series02-rhino-rider-back",
+      "originalPath": "public/assets/user-variants/series02-rhino-rider/glove-back.png",
+      "originalSha256": "e25dd5d223a9a43ad4ba6cd49da7d60e61f7352ec2c604bbc4cb088ed5abe588",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        196,
+        252,
+        642,
+        786
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        212,
+        268,
+        626,
+        770
+      ],
+      "uniformRigScale": 0.061752988047808766,
+      "bindPoint": {
+        "x": 59.71717,
+        "y": 195.0
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "efdd62f86350f7a6be2fe268db1b323a0bbd5bf818400166f2004ecfdcf2f13b"
+    },
+    {
+      "id": "mounted-grip-series02-rhino-rider-front",
+      "originalPath": "public/assets/user-variants/series02-rhino-rider/glove-front.png",
+      "originalSha256": "d105d463835c33f4ba10c2d9c23f64b0817bbb71de093579e052e6aed0d039b3",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        122,
+        250,
+        571,
+        789
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        138,
+        266,
+        555,
+        773
+      ],
+      "uniformRigScale": 0.0611439842209073,
+      "bindPoint": {
+        "x": 196.28283,
+        "y": 195.0
+      },
+      "contactAlpha": 252,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "96775f99d9997ad1fe90006526248941d21854f71012f3811b4dea9eab360d76"
+    },
+    {
+      "id": "mounted-grip-series02-biomech-rider-back",
+      "originalPath": "public/assets/user-variants/series02-biomech-rider/hand-back.png",
+      "originalSha256": "35d60598f0a96a1d9a2a43a52802a745c467168b79806427980a0b7112bd92b3",
+      "sourceCell": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        225,
+        229,
+        639,
+        789
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        241,
+        245,
+        623,
+        773
+      ],
+      "uniformRigScale": 0.056818181818181816,
+      "bindPoint": {
+        "x": 68.45304,
+        "y": 195.0
+      },
+      "contactAlpha": 253,
+      "maximumOuterEdgeAlpha": 0,
+      "imageSha256": "14bf01938e0ea4acbf40e4d890d41fc2f20542c3628823ab61c214e0bde97982"
+    },
+    {
+      "id": "mounted-grip-series02-biomech-rider-front",
+      "originalPath": "public/assets/user-variants/series02-biomech-rider/hand-front.png",
+      "originalSha256": "aec0a6999ffb68f1833a0a1d6dab099d59ed09d8a5c5f9a042334c9b7c80e3bb",
+      "sourceCell": [
+        768,
+        0,
+        768,
+        1024
+      ],
+      "cropBoxWithinCell": [
+        151,
+        228,
+        551,
+        792
+      ],
+      "sourcePixelsPreserved": true,
+      "sourceBoundsAlphaOver32": [
+        167,
+        244,
+        535,
+        776
+      ],
+      "uniformRigScale": 0.05639097744360902,
+      "bindPoint": {
+        "x": 187.54696,
+        "y": 195.0
+      },
+      "contactAlpha": 252,
+      "maximumOuterEdgeAlpha": 1,
+      "imageSha256": "1727093e6b15f5a5801629be5d074f0b190c9ee7d4cdcf36595bdfbf22b73026"
+    }
+  ]
+}

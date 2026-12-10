@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-08T11:18:13.322Z",
+  "status": "PASS",
+  "reviews": [
+    {
+      "name": "face",
+      "file": "production/facial-performance-20261208/review/verification.json",
+      "reportSha256": "697efa69afb97b71e22f7ce064750b9a67d83ef3c9585572db505a512d0f5f77",
+      "status": "pass",
+      "bundleSha256": "ac3c5ec97f40b3d36fcf7e28510dcda70575f5d6b2bad3c170f855497c3159a7",
+      "checks": 10,
+      "sourceCount": 514,
+      "current": true,
+      "mismatches": []
+    },
+    {
+      "name": "leap",
+      "file": "production/restoration-20261208/leap-review/verification.json",
+      "reportSha256": "ccae7310681392426585577a1a06f38e2ee3f90c04bb8810793cd14f86614dee",
+      "status": "PASS",
+      "bundleSha256": "eef49dbfd979c098ac06cc420f0545ed46a44b8f496fa522b4a2dcc49c7a023c",
+      "checks": 12,
+      "sourceCount": 544,
+      "current": true,
+      "mismatches": []
+    },
+    {
+      "name": "vision",
+      "file": "production/restoration-20261208/vision/verification.json",
+      "reportSha256": "d7fce840fd9c5a0a0dad36cfee87f7e81ecfa4fd92355feab7c2d8cd00192fb7",
+      "status": "PASS",
+      "bundleSha256": "e02d410d9a4ca645e63ce44289ad1f683a610efd14d7f626a3e24535de5e1d8e",
+      "checks": 7,
+      "sourceCount": 5,
+      "current": true,
+      "mismatches": []
+    },
+    {
+      "name": "hunt",
+      "file": "production/restoration-20261208/hunt/verification.json",
+      "reportSha256": "9978a0d1ddb07993d983d25bc5874ac376ac92ab00731612a51d70975d8d031a",
+      "status": "PASS",
+      "bundleSha256": "5c2cf8f027d9f3768913146ae164c12c5709686434865c7e74410e9831250ab5",
+      "checks": 6,
+      "sourceCount": 614,
+      "current": true,
+      "mismatches": []
+    },
+    {
+      "name": "isles",
+      "file": "production/restoration-20261208/isles/verification.json",
+      "reportSha256": "2fa8a6633b4d4914e02383f4804ee617f76f9f3a92539686f1fe23f9b5509d82",
+      "status": "PASS",
+      "bundleSha256": "cf10afd944fd5e964a8f8850303ab0abdc24616d0e820bb3bf09c41625f2f804",
+      "checks": 22,
+      "sourceCount": 683,
+      "current": true,
+      "mismatches": []
+    }
+  ],
+  "regression": {
+    "status": "PASS",
+    "current": true,
+    "tests": {
+      "tests": 638,
+      "suites": 0,
+      "pass": 638,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "strict": true,
+    "checkedTypeScriptFiles": 64,
+    "mismatches": []
+  },
+  "failures": [],
+  "scope": "Verifies five recorded browser reviews, strict changed-file diagnostics and regression logs against current source bytes; does not execute scenarios, certify art, or benchmark hardware."
+}

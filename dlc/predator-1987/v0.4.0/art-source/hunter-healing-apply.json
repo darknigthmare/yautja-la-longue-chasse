@@ -1,0 +1,81 @@
+{
+  "id": "hunter-healing-apply",
+  "label": "Jungle Hunter — contact de l’instrument en gros plan",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: precise-object-edit.\nAsset type: second transparent cinematic close-up treatment sprite for the Predator (1987) game.\nImage 1 is the exact EDIT TARGET, our hunter-healing-prep close-up. Image 2 is film frame348, contact-position reference only. Preserve the complete camera, canvas framing, limb angle, two hand identities, lower supporting hand, armor plates, mesh pattern, scale, lighting, palette, alpha transparency and entire composition of image 1.\nChange only the tool-holding upper hand and the syringe-like instrument: lower them slightly toward the small existing yellow-green stain until the short tip visibly touches the treatment point, as in image2. Fingers retain the same natural grip. Keep the tool axis, size and dark-silver surfaces consistent. The lower supporting hand remains exactly positioned. A tiny green sheen at the contact point is enough; no open wound, puncture, tissue detail, extra fluid jet or gore. The tool contact must be visibly distinguishable from the preparation pose when displayed in a 2-state insert.\nKeep every other part unchanged. Do not add the medical case, background, scene, whole body, smoke aura, captions, panels or text. Keep actual transparent alpha. This is one separate fixed contact-state image, not a sprite sheet or simultaneous before-and-after montage.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-348.jpg",
+      "sha256": "722464c25b6431938843a63882931206b13ba6008d19421ab43de2010c3dec22",
+      "frameId": "avpg-348"
+    },
+    {
+      "role": "edit-target",
+      "url": "../assets/hunter-healing-prep.png",
+      "sha256": "8e8be22a4e3d926e99bcb5f176cbf5986075686b8c4689e792a7a5f4011b2ede"
+    }
+  ],
+  "file": "assets/hunter-healing-apply.png",
+  "generatedSourceBasename": "exec-021e258f-5c0c-4d94-8c54-160f9b07560a.png",
+  "sha256": "19695824b128c528dd24e314eb72d64dae5380fa7de016e9cd5767a6dbd5ea22",
+  "width": 1713,
+  "height": 918,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1713,
+    "height": 918
+  },
+  "visibleBoundsByAlphaThreshold": {
+    "8": [
+      0,
+      0,
+      1713,
+      918
+    ],
+    "128": [
+      0,
+      0,
+      1713,
+      918
+    ]
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "intendedRuntime": {
+    "chapters": [
+      "P05"
+    ],
+    "mode": "treatment-insert",
+    "state": "apply"
+  },
+  "limitations": [
+    "Édition native du candidat hunter-healing-prep pour rapprocher la main et l’instrument jusqu’au contact ; conservation générale du cadrage, de l’armure et de la main d’appui.",
+    "Les deux sorties sont deux états dessinés distincts, pas un cycle continu de soin ni une reproduction temporelle exacte du film.",
+    "Petite trace verte non graphique ; la blessure détaillée du plan source n’est pas reproduite.",
+    "Des variations fines de texture, d’éclairage et de contours subsistent entre générations. Aucune interpolation ni correction raster par script n’a été utilisée.",
+    "Insert recadré aux limites des membres ; aucun sprite plein corps ni visage du Hunter n’est fourni par ce fichier."
+  ],
+  "technicalReview": {
+    "nativeBytesPreserved": true,
+    "copiedNativeSha256": "19695824b128c528dd24e314eb72d64dae5380fa7de016e9cd5767a6dbd5ea22",
+    "hasTransparentAndVisiblePixels": true,
+    "edgePixelsAlpha128": {
+      "top": 128,
+      "bottom": 1470,
+      "left": 526,
+      "right": 665
+    },
+    "cropIntent": "intentional cinematic close-up crop at forearm and limb boundaries"
+  }
+}

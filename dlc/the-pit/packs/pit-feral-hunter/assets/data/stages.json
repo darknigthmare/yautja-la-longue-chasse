@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "trappeurs",
+    "name": "Clairière des trappeurs",
+    "setting": "Terrain boisé enfumé inspiré de la confrontation avec les trappeurs.",
+    "visualTheme": "Troncs morts, fumée grise, équipement colonial abandonné et lumière solaire froide ; boue praticable au premier plan.",
+    "landmarks": [
+      "Piquets et cordes abandonnés",
+      "Tronc sectionné",
+      "Tissu d’un abri bas",
+      "Fumée filtrant entre les arbres"
+    ],
+    "canonicalStatus": "Motifs du film adaptés ; agencement original.",
+    "palette": {
+      "sky": "#282d28",
+      "ground": "#5a513a",
+      "accent": "#cbb784"
+    },
+    "id": "arena-dlc-feral-hunter-01",
+    "sector": 0
+  },
+  {
+    "slug": "bourbier",
+    "name": "Lisière du bourbier",
+    "setting": "Bord ferme d’une zone boueuse reliée à la clairière par les racines.",
+    "visualTheme": "Mares sombres et racines épaisses, reflets cuivrés, branchages au premier plan ; pas d’enlisement aléatoire en duel.",
+    "landmarks": [
+      "Grande racine arquée",
+      "Vase profonde en arrière-plan",
+      "Souche renversée",
+      "Mousse et roseaux au bord du passage"
+    ],
+    "canonicalStatus": "Bourbier du récit évoqué ; bord praticable et connexion créés pour THE PIT.",
+    "palette": {
+      "sky": "#1d2c24",
+      "ground": "#4b4130",
+      "accent": "#af9961"
+    },
+    "id": "arena-dlc-feral-hunter-02",
+    "sector": 1
+  }
+]

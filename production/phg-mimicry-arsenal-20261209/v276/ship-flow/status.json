@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "INCOMPLETE_WORKER_SIGKILL",
+  "target": "tests/game-client-ship-flow.test.mjs",
+  "codeChange": {
+    "addedLines": 7,
+    "removedLines": 0,
+    "assertionsChanged": false,
+    "dependencies": [
+      "mimicryWriteAttemptRefV276",
+      "actual reconcileMimicryAttemptV276 callback extracted from GameClient",
+      "actual writeCampaignAfterMimicryV276 callback extracted from GameClient",
+      "actual retainUnchangedSaveReferencesV276 helper"
+    ],
+    "saveApi": "Existing VM-realm reconcileSaveWrite; durable fixtures bind durableSaveWrite and loadSaveWithStatus to their fault-injecting storage"
+  },
+  "syntaxCheckExitCode": 0,
+  "diffCheckExitCode": 0,
+  "attempts": [
+    {
+      "report": "attempt-01/verification.json",
+      "exitCode": 1,
+      "workerSignal": "NOT_REPORTED",
+      "durationSeconds": 46.137,
+      "individualCasesReported": 0
+    },
+    {
+      "report": "attempt-02/verification.json",
+      "exitCode": 1,
+      "workerSignal": "SIGKILL",
+      "reportedFileDurationMs": 6150.872306,
+      "individualCasesReported": 0
+    }
+  ],
+  "sourceSha256": {
+    "tests/game-client-ship-flow.test.mjs": "3ade70ee10d56b0d98dcdb9290cf317a73ffc133d304f3907a4377ab31c83c6b",
+    "app/game/GameClient.tsx": "289a3cb66a08a05517c783a32a1f4cec050a9caf3bc64099486cb6335b4787fc",
+    "app/game/save.ts": "e836f25a5ef3b802a87a975419b2b8917b2491e0b211d54b585266e6215d74c1",
+    "app/game/systems/mimicrySaveReferencesV276.ts": "14315d4f9cd5bdcc2b9055466d78d39c03763818d7742cd5e980c79b5a296994"
+  },
+  "changedDuringRuns": [],
+  "limits": [
+    "The reporter recorded the test-file process, not individual assertion results.",
+    "SIGKILL is established for attempt 02; its external cause is not established by this log.",
+    "No third attempt was run. CI must validate the complete unchanged-assertion suite."
+  ],
+  "completedIndividualCaseCount": 0,
+  "passed": false,
+  "fullSuiteValidationRequired": "CI",
+  "activeProcessesOwnedByAgent": 0
+}

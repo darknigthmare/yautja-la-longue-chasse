@@ -1,0 +1,193 @@
+{
+  "gear": [
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks à ouverture faciale dégagée",
+      "crop": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "target": [
+        0.17,
+        0.008,
+        0.66,
+        0.35
+      ],
+      "z": 62,
+      "sourceFile": "generated/ref19-elite-dreads-v2.png",
+      "keepDisconnected": true
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière lourde arrière",
+      "crop": [
+        1040,
+        199,
+        132,
+        176
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière lourde avant",
+      "crop": [
+        1366,
+        199,
+        132,
+        174
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron et abdomen blindés",
+      "crop": [
+        1164,
+        220,
+        207,
+        246
+      ],
+      "target": [
+        0.25,
+        0.19,
+        0.5,
+        0.29
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "crop": [
+        1041,
+        375,
+        96,
+        155
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "crop": [
+        1398,
+        374,
+        98,
+        156
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture crâne",
+      "crop": [
+        1153,
+        460,
+        228,
+        154
+      ],
+      "target": [
+        0.25,
+        0.43,
+        0.5,
+        0.16
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard lourd arrière",
+      "crop": [
+        1040,
+        532,
+        115,
+        172
+      ],
+      "target": [
+        0.19,
+        0.49,
+        0.25,
+        0.23
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard lourd avant",
+      "crop": [
+        1380,
+        534,
+        112,
+        170
+      ],
+      "target": [
+        0.56,
+        0.49,
+        0.25,
+        0.23
+      ]
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère arrière",
+      "crop": [
+        1151,
+        609,
+        92,
+        94
+      ]
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère avant",
+      "crop": [
+        1280,
+        609,
+        92,
+        93
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève arrière",
+      "crop": [
+        1098,
+        688,
+        93,
+        219
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève avant",
+      "crop": [
+        1329,
+        687,
+        97,
+        220
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Doubles lames longues Elite",
+      "type": "wristblades",
+      "crop": [
+        1043,
+        913,
+        424,
+        48
+      ],
+      "pivot": [
+        0.1,
+        0.5
+      ],
+      "rotationDegrees": 68,
+      "longSideRigPx": 110
+    }
+  ],
+  "notes": [
+    "Sous-couche corrigée séparément pour retirer les dreadlocks au cou. Gravures et anatomie sous armure reconstituées.",
+    "Correction visuelle finale 2026-12-05 : dreadlocks générées séparément avec ouverture faciale élargie, source historique conservée ; contour supérieur et cou lisibles dans assemblage.",
+    "Segmentation finale : les bords externes des cuisses restent liés aux cuisses, frontière latérale des mains bornée à 0,20 ; aucun pixel source supprimé."
+  ],
+  "id": "ref19-elite",
+  "bodyFile": "generated/ref19-elite-body-corrected.png",
+  "bodyHandSideBoundary": 0.2
+}

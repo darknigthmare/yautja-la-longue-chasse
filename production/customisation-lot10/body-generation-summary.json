@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "tool": "image_gen.imagegen",
+  "newBodyRequests": 9,
+  "generatedBodyViews": 8,
+  "blockedBodyViews": 1,
+  "historicalBlockedRequestsRetried": 0,
+  "retainedBodyIds": [
+    "elder-balanced-training-profile-left-lot10",
+    "elder-balanced-training-profile-right-lot10",
+    "elder-balanced-training-rear-lot10",
+    "huntress-balanced-training-profile-left-lot10",
+    "huntress-balanced-training-profile-right-lot10",
+    "young-lean-training-profile-left-lot10",
+    "young-lean-training-profile-right-lot10",
+    "young-lean-training-rear-lot10"
+  ],
+  "blockedBodyIds": [
+    "huntress-balanced-training-rear-lot10"
+  ],
+  "reports": [
+    "body-generation-elder.json",
+    "body-generation-huntress.json",
+    "body-generation-young.json"
+  ],
+  "newNativeBytes": 8514753,
+  "nativeBytesPreserved": true,
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "newViewRequestsUsingReferences": 9,
+  "correctionPasses": 0,
+  "softwarePixelEdits": 0,
+  "overwrittenFrontImages": 0
+}

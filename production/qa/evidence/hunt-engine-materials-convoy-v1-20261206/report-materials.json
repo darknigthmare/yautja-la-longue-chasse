@@ -1,0 +1,109 @@
+{
+  "part": "materials",
+  "at": "2026-12-06T10:15:06.958Z",
+  "steps": [
+    {
+      "name": "pillar-jungle",
+      "errs": [],
+      "where": {
+        "ledge": "homeworld-hunt-pillar-jungle-1352956-s0-ledge-1",
+        "x": 540,
+        "y": 392,
+        "material": "root",
+        "hazards": [
+          [
+            "predatory-flora",
+            300
+          ],
+          [
+            "predatory-flora",
+            1540
+          ],
+          [
+            "spore-cloud",
+            2150
+          ],
+          [
+            "predatory-flora",
+            3280
+          ]
+        ]
+      },
+      "look": "jungle-wood"
+    },
+    {
+      "name": "shot",
+      "file": "01-materials-jungle-wood.png"
+    },
+    {
+      "name": "glass-desert",
+      "errs": [],
+      "where": {
+        "ledge": "homeworld-hunt-glass-desert-1352956-s1-ledge-0",
+        "x": 920,
+        "y": 500,
+        "material": "obsidian",
+        "hazards": [
+          [
+            "sand-collapse",
+            290
+          ],
+          [
+            "sand-collapse",
+            1920
+          ],
+          [
+            "sand-collapse",
+            2340
+          ],
+          [
+            "glass-storm",
+            2760
+          ]
+        ]
+      },
+      "look": "sandstone"
+    },
+    {
+      "name": "shot",
+      "file": "02-materials-desert-sandstone-glass.png"
+    },
+    {
+      "name": "thermal-caves",
+      "errs": [],
+      "where": {
+        "ledge": "homeworld-hunt-thermal-caves-1352956-s0-ledge-1",
+        "x": 440,
+        "y": 512,
+        "material": "basalt",
+        "hazards": [
+          [
+            "lava",
+            380
+          ],
+          [
+            "ash-squall",
+            1420
+          ],
+          [
+            "steam-vent",
+            2085
+          ],
+          [
+            "lava",
+            2860
+          ]
+        ]
+      },
+      "look": "cave-basalt"
+    },
+    {
+      "name": "shot",
+      "file": "03-materials-caves-basalt-vents.png"
+    },
+    {
+      "name": "pageerrors",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "command": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false",
+  "exitCode": 0,
+  "result": "PASS",
+  "typescript": "5.9.3",
+  "rootFiles": 1562,
+  "trackedEligibleTypeScriptRoots": 1562,
+  "trackedRootsOmitted": [],
+  "rootPathsSha256": "def5f7760c4f5d5517978157744cfc589e341dd17529bae574e70c597c2ae5ff",
+  "tsconfigSha256": "56fd758ba07adb3c97503d314d1e60d72290a3eed4c306b379df24729c256e1d",
+  "configurationModified": false,
+  "priorAttempts": [
+    {
+      "heapMegabytes": 2048,
+      "result": "interrupted-out-of-memory",
+      "exitCode": 134
+    },
+    {
+      "heapMegabytes": 6144,
+      "result": "missing-sparse-checkout-imports",
+      "exitCode": 2,
+      "resolution": "Restored exact tracked JSON and MJS dependencies from the pinned baseline, then ran the same compiler command successfully."
+    }
+  ],
+  "finalApplicationInputs": [
+    {
+      "path": "app/game/systems/recentSpriteLibraryV85.ts",
+      "sha256": "43178ce174b8928516903d617cd018cf6d1a8de4802f12e763e38a79aed450b4"
+    },
+    {
+      "path": "app/game/RecentSpriteLibraryV85.tsx",
+      "sha256": "60bfd1cc3992a9f443ee7da55f3f2345c159f8cebf95758d73a101dd306ae9b5"
+    },
+    {
+      "path": "app/game/data/archiveRecoveredCustomisationPr257Lot12.json",
+      "sha256": "e5a98f637463dd8591c89fc1cdb52a6fc82a7c869f62391ecb5b3df827b3340c"
+    },
+    {
+      "path": "app/game/data/rtsV239V241SourceRecovery20261205.json",
+      "sha256": "944ab45d5febc09a217854ccf3e9188d08f24f7a0aea2a7643f9af9d89979d11"
+    },
+    {
+      "path": "app/game/data/predator2018SourceRecovery20261205.json",
+      "sha256": "9e14e7925055b5aafcff3621c496be79ccd0f5a72a912d1f41b63af9ae44ced5"
+    }
+  ],
+  "finalScope": "Complete unchanged tsconfig after Fugitive integration; all 1562 tracked eligible roots present."
+}

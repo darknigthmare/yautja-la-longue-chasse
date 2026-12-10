@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-jla-flash-meta",
+  "fighterId": "user-jla-flash-meta",
+  "title": "Meta-Predator — Flash — Salle des Routes Stellaires",
+  "stageIds": [
+    "arena-dlc-user-jla-flash-meta-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1833,
+      "sha256": "288707e71d54aeca1bd4351a524ea6c7eeb16db6e4cfbf058b1e96995c954008"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27194,
+      "sha256": "51ab183a41d8722384c008b65eb0e9e0f037f7205450757341bbef626c9f3f74"
+    }
+  ],
+  "content": {
+    "id": "pit-user-jla-flash-meta",
+    "fighterId": "user-jla-flash-meta",
+    "title": "Meta-Predator — Flash — Salle des Routes Stellaires",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.reddit.com/r/respectthreads/comments/1edfy6j/respect_the_predators_darkhorsedc_comics/",
+      "https://4thletter.net/2012/10/crossover-celebration-part-1-jla-vs-predators/"
+    ],
+    "continuityNote": "Exposition crossover originale commune dans la Salle des Routes Stellaires du projet. Aucun lieu JLA primaire n’est suffisamment vérifié : ce décor n’est ni Watchtower ni laboratoire Dominator, et les pouvoirs/costumes ne servent pas à attribuer Atlantis, Mars ou Metropolis.",
+    "intro": "Meta-Predator — Flash entre en lice sur le terrain « Salle des Routes Stellaires ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-jla-flash-meta-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-jla-flash-meta-duel",
+        "slug": "duel",
+        "name": "Salle des Routes Stellaires · Meta-Predator — Flash",
+        "setting": "Carte galactique projetée derrière un sol sobre",
+        "sector": 0,
+        "visualTheme": "Salle des Routes Stellaires",
+        "landmarks": [],
+        "canonicalStatus": "Exposition crossover originale commune dans la Salle des Routes Stellaires du projet. Aucun lieu JLA primaire n’est suffisamment vérifié : ce décor n’est ni Watchtower ni laboratoire Dominator, et les pouvoirs/costumes ne servent pas à attribuer Atlantis, Mars ou Metropolis.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-079-salle-des-routes-stellaires",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-jla-flash-meta-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Meta-Predator — Flash dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-jla-flash-meta",
+        "role": "play-fighter",
+        "cosmeticReward": "user-jla-flash-meta-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-jla-flash-meta-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-jla-flash-meta-title-duel",
+        "type": "title",
+        "label": "Meta-Predator — Flash · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Salle des Routes Stellaires.",
+        "exclusiveToPack": "user-jla-flash-meta"
+      }
+    ]
+  }
+}

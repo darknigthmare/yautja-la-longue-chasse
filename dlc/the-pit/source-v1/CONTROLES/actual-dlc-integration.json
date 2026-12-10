@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "checkedAt": "2026-09-20T13:40:56.356Z",
+  "checks": [
+    "18 packs et 36 stages détectés sur leurs vrais fichiers via le service PC",
+    "Retrait réel du dossier : personnage et deux stages verrouillés, ressource PC inaccessible",
+    "Réinstallation du dossier détectée sans redémarrage",
+    "Corruption d’un PNG de même taille : pack invalidé et téléchargement refusé",
+    "Réparation des octets : pack disponible à nouveau",
+    "Erreur de lecture : sélection fermée ; identités inconnues refusées"
+  ],
+  "packCount": 18,
+  "stageCount": 36,
+  "finalSnapshot": {
+    "phase": "ready",
+    "packs": {
+      "pit-jungle-hunter": {
+        "status": "installed"
+      },
+      "pit-city-hunter": {
+        "status": "installed"
+      },
+      "pit-scar": {
+        "status": "installed"
+      },
+      "pit-celtic": {
+        "status": "installed"
+      },
+      "pit-wolf": {
+        "status": "installed"
+      },
+      "pit-feral-hunter": {
+        "status": "installed"
+      },
+      "pit-berserker": {
+        "status": "installed"
+      },
+      "pit-falconer": {
+        "status": "installed"
+      },
+      "pit-scarface": {
+        "status": "installed"
+      },
+      "pit-valkyrie": {
+        "status": "installed"
+      },
+      "pit-witch": {
+        "status": "installed"
+      },
+      "pit-enforcer": {
+        "status": "installed"
+      },
+      "pit-tracker": {
+        "status": "installed"
+      },
+      "pit-greyback": {
+        "status": "installed"
+      },
+      "pit-theta": {
+        "status": "installed"
+      },
+      "pit-machiko-noguchi": {
+        "status": "installed"
+      },
+      "pit-kok-warlord": {
+        "status": "installed"
+      },
+      "pit-stone-heart": {
+        "status": "installed"
+      }
+    },
+    "revision": 7
+  }
+}

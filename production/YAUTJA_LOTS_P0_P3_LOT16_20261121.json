@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "date": "2026-11-29",
+  "baseCommit": "3f2b67adf482779ef579f0ba684b36a551cddf66",
+  "lots": [
+    {
+      "priority": "P0",
+      "limit": 10,
+      "entries": []
+    },
+    {
+      "priority": "P1",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L16-WARP-CHASSES",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Missions du Warp",
+          "criterion": "Relier chaque reconnaissance à son épisode de chasse et au trophée associé.",
+          "status": "PARTIEL",
+          "result": "Les reconnaissances et les chasses s’évaluent séparément. La branche Greyback et les épisodes de la Space Tribe gardent leurs fiches.",
+          "evidence": []
+        },
+        {
+          "id": "L16-TERRE-FICHES",
+          "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+          "sourceDetail": "Avenant Terre",
+          "criterion": "Aller du premier relevé à la résolution et à l’extraction du trophée dans chaque contrat.",
+          "status": "PARTIEL",
+          "result": "60 contrats et issues dans le classeur Bible. 4 reconnaissances et 56 parcours encore au stade de la fiche.",
+          "evidence": []
+        },
+        {
+          "id": "L16-RESERVE-CESSION",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Ancrage et planète réserve",
+          "criterion": "Relier le relevé d’une planète au droit de propriété après le rite de Clan Leader.",
+          "status": "À DÉMARRER",
+          "result": "Roche‑Voilée est prospectée au rang Elite. La cession, la réserve active et ses assauts attendent leur progression.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "priority": "P2",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L16-MONTURES-RECRUTEMENTS",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Montures · Catalogue V153",
+          "criterion": "Créer l’approche, l’accord et le retour de chaque monture encore sans recrutement.",
+          "status": "À DÉMARRER",
+          "result": "Swamp Strider, Night Stalker, Blood Beast, Grande Bête des Elders, Bone-Bison de guerre, Razorwing, Cliff Leaper, Burrow Wyrm, Ash Horn, Storm Runner.",
+          "evidence": []
+        },
+        {
+          "id": "L16-ANCRAGE-SERVICES",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Ancrage",
+          "criterion": "Brancher les aménagements du quai, de la galerie, de l’atelier et du chenil sur les services de la base.",
+          "status": "PARTIEL",
+          "result": "Le premier accostage valide les postes. Les aménagements et le port d’attache du navire de clan restent ouverts.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "priority": "P3",
+      "limit": 10,
+      "entries": [
+        {
+          "id": "L16-DESCENTE-CLASSEMENT",
+          "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+          "sourceDetail": "Queen Hunt",
+          "criterion": "Relier une remontée validée à un classement en ligne par profondeur.",
+          "status": "À DÉMARRER",
+          "result": "Les prises et la meilleure remontée sont enregistrées dans le dossier local.",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "L16-DESCENTE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Mode Queen Hunt · Descente",
+      "criterion": "Ouvrir les paliers, annoncer les attaques, déclencher une reine tous les cinq paliers et conserver les prises remontées.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "La Descente jouable alterne passages, garde et attaque à l’ouverture. Une reine garde chaque cinquième palier. La remontée archive la chitine et les fragments royaux dans le registre local. Reste · Classement en ligne, variantes de ruches et récompenses hors registre.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251375851"
+      ]
+    },
+    {
+      "id": "L16-SUNDARBANS",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "Terre · Sundarbans",
+      "criterion": "Observer le ponton à marée haute, récupérer un relevé sous les pilotis à marée basse et le ramener au dépôt.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "Trois strates de déplacement, marée alternée et témoin civil. Le relevé se conserve et s’archive au retour à bord. Reste · Traque de Viktor Sahl, fuite en bateau, jugement, trophée et contrats T‑CT‑02B/C.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251690842/job/141311124416",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251690842/artifacts/15306815537"
+      ]
+    },
+    {
+      "id": "L16-ROCHE_VOILEE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Ancrage du joueur et planète réserve",
+      "criterion": "À partir du dossier de campagne, choisir un secteur, poser trois balises sur le terrain et remettre un rapport à la navette.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "La prospection Elite permet de jouer les deux secteurs et reprend au pied d’une balise. Le retour archive le dossier de réserve. Reste · Cession au rang Clan Leader, transfert ou relâche de proies, arènes et attaques.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251750104",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251750104/artifacts/15305903042"
+      ]
+    },
+    {
+      "id": "L16-CHENIL",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Au-delà du chasseur · Chiens",
+      "criterion": "Choisir pelage, motif et harnais par chien et conserver le même rendu sur le compagnon de chasse.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "Le chenil et le compagnon en chasse reprennent les mêmes pigments et la géométrie du sprite d’origine. Reste · Exemples et planches d’apparence propres aux autres espèces de compagnon.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/job/141312457332",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/artifacts/15306053539"
+      ]
+    },
+    {
+      "id": "L16-MONTURES",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Au-delà du chasseur · Montures",
+      "criterion": "Enregistrer les teintes de la monture choisie et les observer en chevauchée.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "L’atelier des montures utilise une finition par animal et le même rendu en chevauchée. Reste · Dix recrutements de montures documentés restent à ouvrir. La monte hors de l’aire des convois suit ses propres parcours.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/job/141312457332",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252114684/artifacts/15306053539"
+      ]
+    },
+    {
+      "id": "L16-LIVREE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Au-delà du chasseur · Navire",
+      "criterion": "Enregistrer les trois réglages dans le Hangar et vérifier leurs effets sur le pont, en galerie et en vol.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "Les couleurs suivent la coque personnelle active. L’habillage s’applique au sprite en vol, à la bannière sur le pont et à la lumière de la salle. Reste · Livrées du navire de clan et pièces propres à l’Ancrage.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252269963",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252269963/artifacts/15306940962"
+      ]
+    },
+    {
+      "id": "L16-GALERIE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Au-delà du chasseur · Trophées exposés",
+      "criterion": "Régler les trois zones de la prise installée dans une alcôve puis les retrouver sur la même exposition en revenant.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "Patine, support et éclairage sont distincts et persistants dans la galerie personnelle. Le démontage termine l’installation. Reste · Surfaces des expositions à domicile et dans les salles de l’Ancrage.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251845530",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46251845530/artifacts/15306397167"
+      ]
+    },
+    {
+      "id": "L16-PANTANAL",
+      "source": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceDetail": "Terre · Pantanal",
+      "criterion": "Repérer le pick-up, intervenir sur la vanne quand le feu l’impose et extraire le relevé.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "Le front de feu change les trajets possibles. Le joueur suit les repères et choisit son dépôt de retour si la forêt est coupée. Reste · Chasse de Rourke, résultat de l’affrontement, trophée et sorties T‑CT‑03B/C.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252495752/job/141313691977",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252495752/artifacts/15306393132"
+      ]
+    },
+    {
+      "id": "L16-ANCRAGE",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "Ancrage du joueur et planète réserve",
+      "criterion": "Après le rite Elite, débarquer au quai, contrôler les trois postes puis remettre le relevé en revenant au quai.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "Le premier accostage rend l’atelier, la galerie et le chenil visitables. Le registre mémorise le parcours et les contrôles confirmés. Reste · Services complets, aménagement et rattachement au navire de clan.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252597812",
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46252597812/artifacts/15306807319"
+      ]
+    },
+    {
+      "id": "L16-W04",
+      "source": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceDetail": "L‑10 · W‑04",
+      "criterion": "Lire le vent sur l’éperon, relever les empreintes à couvert et archiver le rapport à l’ancre.",
+      "status": "PREMIÈRE BOUCLE JOUABLE",
+      "result": "La reconnaissance se joue à pied. Les hautes herbes demandent de s’accroupir. Le retour ordinaire archive le relevé et le repli d’urgence ramène au vaisseau. Reste · Chasse et trophée propres à l’époque, W‑05 et la piste de Greyback.",
+      "evidence": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46254700737"
+      ]
+    }
+  ],
+  "excelFilterDatabase": true
+}

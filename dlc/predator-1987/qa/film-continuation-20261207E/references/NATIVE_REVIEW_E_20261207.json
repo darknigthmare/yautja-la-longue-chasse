@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "id": "predator-1987-native-review-e-20261207",
+  "date": "2026-12-07",
+  "timeZone": "Europe/Paris",
+  "reviewKind": "assistant-native-visual-inspection",
+  "scopeFr": "Inspection individuelle des six PNG natifs E, comparaison aux captures déjà inspectées, proposition de repères anatomiques pour trois poses de vautour. Aucun contrôle navigateur effectué par cette revue.",
+  "newNativeImagesReviewed": 6,
+  "existingNativeImagesReviewed": ["vulture-flight", "mac-hunt", "night-jungle-background"],
+  "sourcePixelsModified": false,
+  "historicalReportsRewritten": false,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "assets": [
+    {
+      "assetId": "vulture-flight-down",
+      "file": "../../../v0.4.0/assets/vulture-flight-down.png",
+      "nativeGeneratedFile": "exec-db1d841e-af29-402b-810b-771f10412c6b.png",
+      "inspection": "native-individual-view_image",
+      "observedFr": "Même direction vers la droite, tête rose nue, bec clair crochu, plumage brun-noir, pattes repliées. Les deux ailes descendent ; l'aile proche est nettement plus basse que l'aile lointaine dans la projection.",
+      "decisionFr": "Candidat utilisable comme position basse d'un battement reconstruit, après registration du torse.",
+      "limitationsFr": [
+        "La capture AVPG092 atteste le départ en vol, mais pas cette silhouette nette exacte.",
+        "Le contour du dos, les articulations des ailes, la queue et la longueur apparente du cou changent légèrement entre générations.",
+        "Une taille identique des bounding boxes ferait grossir la tête dans cet état ; employer l'échelle anatomique proposée.",
+        "Une seule image ne constitue pas un cycle d'animation."
+      ]
+    },
+    {
+      "assetId": "vulture-flight-level",
+      "file": "../../../v0.4.0/assets/vulture-flight-level.png",
+      "nativeGeneratedFile": "exec-a825432c-0da8-4898-b125-c48e7a9a5fbd.png",
+      "inspection": "native-individual-view_image",
+      "observedFr": "Ailes largement étendues latéralement, tête et bec cohérents avec les deux autres états ; pattes repliées et queue inclinée vers le bas gauche.",
+      "decisionFr": "Position intermédiaire utilisable avec une largeur de rendu supérieure à celle de la pose ailes hautes, pour conserver la taille du corps.",
+      "limitationsFr": [
+        "La pose est reconstruite pour le jeu ; le film ne fournit pas cette frame entière nette.",
+        "L'orientation du torse et la queue ne correspondent pas parfaitement à celles des deux autres générations.",
+        "La registration proposée réduit le pompage d'échelle ; elle ne supprime pas les différences de dessin anatomique."
+      ]
+    },
+    {
+      "assetId": "mac-night-sentry",
+      "file": "../../../v0.4.0/assets/mac-night-sentry.png",
+      "nativeGeneratedFile": "exec-8e1e2c93-d7d3-48a9-a16b-b07ba1ac4eca.png",
+      "inspection": "native-individual-view_image",
+      "references": ["avpg-375", "mac-hunt"],
+      "observedFr": "Gros plan du buste et de la tête, yeux presque fermés, visage relevé, arme tenue droite du côté droit de l'image, éclairage bleu nocturne.",
+      "decisionFr": "Adapté à un insert cinématique de veille, pas à un acteur entier placé au sol.",
+      "limitationsFr": [
+        "Le bas du torse et le haut du canon sont volontairement hors cadre ; aucune silhouette entière n'est livrée.",
+        "Détails du camouflage, brillance de la peau, doigts, équipement et portions d'arme sont réinterprétés.",
+        "La ressemblance et la continuité avec le sprite existant sont une observation de l'assistant, pas une validation artistique humaine."
+      ]
+    },
+    {
+      "assetId": "mac-night-alert",
+      "file": "../../../v0.4.0/assets/mac-night-alert.png",
+      "nativeGeneratedFile": "exec-c7ce04a2-48ad-42e3-a919-6e612072487f.png",
+      "inspection": "native-individual-view_image",
+      "references": ["avpg-376", "mac-hunt"],
+      "observedFr": "Gros plan du buste tourné, yeux ouverts regardant sur le côté, arme oblique vers le haut gauche, éclairage bleu nocturne.",
+      "decisionFr": "Adapté au deuxième plan de l'insert de veille, après le gros plan de repos.",
+      "limitationsFr": [
+        "Le torse est coupé au bord inférieur ; ce n'est pas une nouvelle pose de marche ou de combat complète.",
+        "Le cadre et la position du corps diffèrent du premier état ; traiter le passage comme un changement de plan et non comme une interpolation rigide du sprite entier.",
+        "Détails du visage, des vêtements, des doigts et de l'arme ne sont pas certifiés au pixel près."
+      ]
+    },
+    {
+      "assetId": "trap-falling-leaf-cluster",
+      "file": "../../../v0.4.0/assets/trap-falling-leaf-cluster.png",
+      "nativeGeneratedFile": "exec-4c06b00d-7203-451d-b575-bdc2baf9cd27.png",
+      "inspection": "native-individual-view_image",
+      "references": ["avpg-432"],
+      "observedFr": "Nuage fragmenté brun de feuilles, petits débris et poussière ; concentration plus dense en haut gauche et traînée diagonale vers le bas droit.",
+      "decisionFr": "Effet d'évasion du filet exploitable comme une couche statique déplacée et estompée par le runtime.",
+      "limitationsFr": [
+        "La référence432 montre une projection plus verticale et sombre ; le candidat est plus terreux et diagonal.",
+        "Les feuilles individuelles et leurs trajectoires sont reconstruites ; ce PNG ne prouve pas une grosse branche indépendante tombante.",
+        "Durée, accélération, rotation et disparition restent des choix d'animation du jeu.",
+        "La référence appartient à p87_17_trap_escape, pas à l'embuscade Hawkins."
+      ]
+    },
+    {
+      "assetId": "night-moon-background",
+      "file": "../../../v0.4.0/assets/night-moon-background.png",
+      "nativeGeneratedFile": "exec-98e20502-1df1-495c-9f7c-48dfc612965a.png",
+      "inspection": "native-individual-view_image",
+      "references": ["avpg-374"],
+      "observedFr": "Disque de pleine lune bleu pâle, ciel très sombre et voiles nuageux diagonaux. Diamètre relatif proche de22% de la largeur, centre horizontal proche de48%, cohérents avec374.",
+      "decisionFr": "Plan d'établissement nocturne distinct. Le fond de jungle existant contient une canopée dense et aucune lune lisible.",
+      "limitationsFr": [
+        "Lune et nuages sont peints ensemble ; ce n'est pas un disque détouré indépendant.",
+        "Le centre vertical est légèrement plus haut que dans374, environ46% contre49% de la hauteur d'image selon mesure visuelle.",
+        "La répartition des nuages et la surface lunaire sont réinterprétées.",
+        "Ne pas afficher ce fond opaque par-dessus les branches d'une scène de jungle."
+      ]
+    }
+  ],
+  "vultureRegistrationProposal": {
+    "status": "visually-estimated-not-browser-verified",
+    "anchorFr": "Base du cou au raccord avec l'avant du torse, commune aux trois poses ; jamais le centre de la bounding box des ailes.",
+    "coordinates": "Native PNG image pixels; selfU/selfV normalized within the visible bounds supplied by the integration pass",
+    "baseWorldWidth": 118,
+    "scaleMethodFr": "Têtes et cous de dimensions natives proches : conserver le facteur de rendu 118/1337 unités par pixel de source. widthScale = largeurBounds/1337.",
+    "formulas": {
+      "selfU": "(anchorX - bounds.x) / bounds.w",
+      "selfV": "(anchorY - bounds.y) / bounds.h",
+      "widthScale": "bounds.w / 1337"
+    },
+    "poses": {
+      "vulture-flight": {
+        "bounds": {"x": 94, "y": 9, "w": 1337, "h": 978},
+        "nativeAnchor": {"x": 1070, "y": 683},
+        "selfU": 0.729993,
+        "selfV": 0.689162,
+        "widthScale": 1,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "vulture-flight-down": {
+        "bounds": {"x": 192, "y": 151, "w": 1212, "h": 858},
+        "nativeAnchor": {"x": 1059, "y": 273},
+        "selfU": 0.715347,
+        "selfV": 0.142191,
+        "widthScale": 0.906507,
+        "offsetX": 0,
+        "offsetY": 0
+      },
+      "vulture-flight-level": {
+        "bounds": {"x": 22, "y": 137, "w": 1729, "h": 645},
+        "nativeAnchor": {"x": 1109, "y": 486},
+        "selfU": 0.628687,
+        "selfV": 0.541085,
+        "widthScale": 1.293194,
+        "offsetX": 0,
+        "offsetY": 0
+      }
+    },
+    "remainingReviewFr": "Lire la boucle dans le runtime avec point d'ancrage et taille du torse visibles. Les coordonnées sont une estimation visuelle, pas une registration automatique au pixel ni une nouvelle validation humaine."
+  },
+  "referenceCorrectionsE": [
+    {
+      "concepts": ["camp_perimeter", "sentry_post"],
+      "reference": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-348.jpg",
+      "inspection": "native-individual-view_image",
+      "correctionFr": "RESEARCH_D rattache ces deux concepts à AVPG348. La capture348 montre en réalité le soin du Predator : main, injecteur, blessure verte et Médicomp. Elle ne documente ni le bivouac nocturne, ni un poste de veille, ni un périmètre défensif. Cette correction E complète les preuves sans modifier le rapport D.",
+      "historicalDModified": false
+    },
+    {
+      "concepts": ["camp_perimeter", "sentry_post"],
+      "correctionFr": "AVPG355/360/365/370–373 montrent encore la discussion diurne. AVPG374 établit la transition nocturne ;375/376 documentent Mac en veille puis en alerte. Les vues de jour restent utiles au contexte du terrain, sans prouver la position nocturne exacte.",
+      "historicalDModified": false
+    },
+    {
+      "concepts": ["foliage_disturbance", "falling_branches"],
+      "correctionFr": "AVPG430/432 appartiennent au piège et à son évasion p87_17. Elles ne constituent pas une preuve du moment Hawkins p87_12. Les vues250/253/255/257/260/270 et MSC04801 inspectées enE rétablissent le contexte de jungle de ce passage, sans mesurer la dynamique des feuilles.",
+      "historicalDModified": false
+    }
+  ],
+  "finalCompletenessReview": {
+    "baseline": "FILM_CONTINUATION_COVERAGE_20261207E.md: 17 concepts still unrepresented, plus the distinct historical tripwire occurrence",
+    "sourceReportsRead": [
+      "../../film-completion-20261207C/references/SECOND_PASS_REFERENCES.md",
+      "../../film-integration-20261207D/references/RESEARCH_D_20261207.md",
+      "../../../v0.4.0/docs/FILM_CONTINUATION_COVERAGE_20261207E.md"
+    ],
+    "newNightFramesIndividuallyInspected": [
+      {
+        "id": "avpg-378",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-378.jpg",
+        "observedFr": "Gros plan nocturne de personnages derrière des feuilles, faisceau de lampe très lumineux ; aucun plan complet du périmètre."
+      },
+      {
+        "id": "avpg-379",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-379.jpg",
+        "observedFr": "Mac près d'un tronc, buste et feuillage de premier plan ; posture entière et organisation du groupe non dégagées."
+      },
+      {
+        "id": "avpg-382",
+        "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-382.jpg",
+        "observedFr": "Gros plan nocturne des visages de Dutch et Billy ; aucun tracé de fils ni géométrie défensive complète."
+      }
+    ],
+    "campPerimeterConclusionFr": "Les plans374–376 étayent la lune et les inserts de Mac déjà ajoutés. Les gros plans378/379/382 n'établissent ni les distances et orientations relatives de tout le groupe, ni les obstacles et liaisons du périmètre. Aucun nouveau PNG de périmètre ou placement exact supplémentaire n'est justifié par ces vues.",
+    "historicalTripwireConclusionFr": "Le fil du piège diurne ne clôt pas les occurrences historiques du camp et de la défense nocturne. L'existence narrative de fils ne suffit pas à relever leur tracé, leurs points d'attache et leur placement exact. Aucun nouveau lien prétendu1:1 n'est justifié par les références visuelles revues ici.",
+    "trophyTakenConclusionFr": "Une mention narrative de la disparition du corps de Blain peut être envisagée ultérieurement, mais elle ne constitue ni une preuve visuelle d'un objet autonome, ni un sprite, ni une clôture du manque visuel trophy_taken. Aucun nouveau PNG ou changement de statut n'est proposé.",
+    "existingCoverageQualificationsFr": [
+      "camp-storage-crates-stack couvre les contenants visibles, sans établir qu'il s'agit de caisses de munitions.",
+      "Le flash final documenté ne prouve pas une onde circulaire distincte.",
+      "La branche-support, la mousse et les silhouettes existantes ne documentent pas les nœuds occultés de rope_bindings.",
+      "Les grands pieux du piège final ne documentent pas des piquets autonomes de fil déclencheur."
+    ],
+    "immediateExactAssetOrLinkAdditions": [],
+    "documentaryCorrectionApplied": "AVPG348 reidentified as Predator medical treatment, not camp_perimeter or sentry_post",
+    "closureDecisionFr": "Conserver les17 concepts et l'occurrence historique tripwire ouverts. Les références revues ne permettent aucun nouvel asset ou liaison1:1 immédiatement justifiable ; ce constat ne prouve pas leur absence dans le film entier.",
+    "newGenerationCalls": 0,
+    "codeModified": false,
+    "historicalRefusalsRetried": false
+  },
+  "alphaObservationFr": "L'aperçu natif laisse apparaître des couleurs brunes hors silhouette sur certains PNG. Des pixels échantillonnés ont un alpha0 : leur couleur RVB ne prouve pas un halo visible en jeu. Juger les franges semi-transparentes sur le composite réel ; aucune suppression ni retouche effectuée.",
+  "generationPromptsAndHashes": "Maintained separately by the integration pass in art-source and asset manifests; not duplicated here."
+}

@@ -1,0 +1,367 @@
+{
+  "version": "0.4.0-candidate.1",
+  "standaloneSha256": "6a0a128b3c605be047babdef38dd55016de95d177cf0816a827c094dcdd0e145",
+  "assetBuild": {
+    "total": 55,
+    "generated": 54,
+    "reused": 1
+  },
+  "scope": "Final background-only correction; final-art-report.json retains the prior focused 55-resource validation, report.json the full 51-resource baseline.",
+  "checks": [
+    "Every final resource decodes successfully in the same loaded document",
+    "Final background pass records the PNG scenery without the old opaque ground band or unrequested geometric trees",
+    "Camp props, full squad, canopy support and the first mud interaction remain connected after removing those overlays"
+  ],
+  "captures": [
+    "22-clean-canopy.png",
+    "23-clean-jungle-squad.png",
+    "24-clean-camp-ground.png",
+    "25-clean-mud-bank.png"
+  ],
+  "states": [
+    {
+      "capture": "22-clean-canopy.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "predator",
+      "chapterId": "P01",
+      "locationId": "L03",
+      "x": 654.008999999999,
+      "facing": 1,
+      "lane": 2,
+      "camera": 199.79625977650315,
+      "stepIndex": 0,
+      "ammo": 0,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [],
+      "drawnAssets": [
+        "jungle-background",
+        "jungle-hunter"
+      ],
+      "drawnSprites": [
+        {
+          "id": "jungle-hunter",
+          "x": 454.21274022349587,
+          "y": 363.2501706605275,
+          "width": 132.57911392405063,
+          "height": 183.75,
+          "flip": false
+        }
+      ]
+    },
+    {
+      "capture": "23-clean-jungle-squad.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H06",
+      "locationId": "L12",
+      "x": 811.4729999999998,
+      "facing": 1,
+      "lane": 0,
+      "camera": 356.2836680299951,
+      "stepIndex": 0,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [],
+      "drawnAssets": [
+        "jungle-background",
+        "dillon-combat",
+        "mac-combat",
+        "blain-hunt",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "anna-captured",
+        "dutch-hunt"
+      ],
+      "drawnSprites": [
+        {
+          "id": "dillon-combat",
+          "x": 370.18933197000473,
+          "y": 575,
+          "width": 64.0574412532637,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "mac-combat",
+          "x": 288.18933197000473,
+          "y": 575,
+          "width": 77.846875,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "blain-hunt",
+          "x": 206.18933197000473,
+          "y": 575,
+          "width": 86.66824457593688,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "billy-hunt",
+          "x": 540.1893319700048,
+          "y": 575,
+          "width": 82.44502617801047,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "poncho-combat",
+          "x": 622.1893319700048,
+          "y": 575,
+          "width": 58.50039215686274,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "hawkins-combat",
+          "x": 704.1893319700048,
+          "y": 575,
+          "width": 62.923521681997364,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "anna-captured",
+          "x": 786.1893319700048,
+          "y": 575,
+          "width": 41.38128732581287,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "dutch-hunt",
+          "x": 455.18933197000473,
+          "y": 575,
+          "width": 77.98880842659645,
+          "height": 145,
+          "flip": false
+        }
+      ]
+    },
+    {
+      "capture": "24-clean-camp-ground.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H05",
+      "locationId": "L10",
+      "x": 1481.910000000003,
+      "facing": 1,
+      "lane": 0,
+      "camera": 1020.8249307255664,
+      "stepIndex": 0,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [],
+      "drawnAssets": [
+        "jungle-background",
+        "guerrilla-hut",
+        "guerrilla-pickup",
+        "guerrilla-rifle",
+        "dillon-combat",
+        "mac-combat",
+        "blain-combat",
+        "billy-hunt",
+        "poncho-combat",
+        "hawkins-combat",
+        "dutch-combat"
+      ],
+      "drawnSprites": [
+        {
+          "id": "guerrilla-hut",
+          "x": 439.17506927443355,
+          "y": 570,
+          "width": 480,
+          "height": 186.01398601398603,
+          "flip": false
+        },
+        {
+          "id": "guerrilla-pickup",
+          "x": 9.175069274433554,
+          "y": 570,
+          "width": 375,
+          "height": 186.62075029308323,
+          "flip": false
+        },
+        {
+          "id": "guerrilla-rifle",
+          "x": 349.92740260777236,
+          "y": 550,
+          "width": 59.63371235651587,
+          "height": 97.266,
+          "flip": false
+        },
+        {
+          "id": "guerrilla-rifle",
+          "x": 1185.8417359411005,
+          "y": 550,
+          "width": 59.63371235651587,
+          "height": 97.266,
+          "flip": true
+        },
+        {
+          "id": "guerrilla-rifle",
+          "x": 7.496735941099587,
+          "y": 575,
+          "width": 69.34152599594869,
+          "height": 113.10000000000001,
+          "flip": false
+        },
+        {
+          "id": "guerrilla-rifle",
+          "x": 180.17156927443534,
+          "y": 575,
+          "width": 69.34152599594869,
+          "height": 113.10000000000001,
+          "flip": false
+        },
+        {
+          "id": "guerrilla-rifle",
+          "x": 548.2677359411034,
+          "y": 575,
+          "width": 69.34152599594869,
+          "height": 113.10000000000001,
+          "flip": true
+        },
+        {
+          "id": "guerrilla-rifle",
+          "x": 750.6785692744365,
+          "y": 575,
+          "width": 69.34152599594869,
+          "height": 113.10000000000001,
+          "flip": true
+        },
+        {
+          "id": "guerrilla-rifle",
+          "x": 975.2584026077686,
+          "y": 575,
+          "width": 69.34152599594869,
+          "height": 113.10000000000001,
+          "flip": true
+        },
+        {
+          "id": "dillon-combat",
+          "x": 376.0850692744366,
+          "y": 575,
+          "width": 64.0574412532637,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "mac-combat",
+          "x": 294.0850692744366,
+          "y": 575,
+          "width": 77.846875,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "blain-combat",
+          "x": 212.0850692744366,
+          "y": 575,
+          "width": 90.71154598825831,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "billy-hunt",
+          "x": 546.0850692744366,
+          "y": 575,
+          "width": 82.44502617801047,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "poncho-combat",
+          "x": 628.0850692744366,
+          "y": 575,
+          "width": 58.50039215686274,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "hawkins-combat",
+          "x": 710.0850692744366,
+          "y": 575,
+          "width": 62.923521681997364,
+          "height": 139.2,
+          "flip": false
+        },
+        {
+          "id": "dutch-combat",
+          "x": 461.0850692744366,
+          "y": 575,
+          "width": 88.76968503937007,
+          "height": 145,
+          "flip": false
+        }
+      ]
+    },
+    {
+      "capture": "25-clean-mud-bank.png",
+      "mode": "play",
+      "prologue": false,
+      "campaignId": "human",
+      "chapterId": "H13",
+      "locationId": "L28",
+      "x": 1400.9370000000015,
+      "facing": 1,
+      "lane": 0,
+      "camera": 916.7311954202579,
+      "stepIndex": 2,
+      "ammo": 30,
+      "cloak": false,
+      "thermal": false,
+      "kills": 0,
+      "targets": [],
+      "trophies": [],
+      "completedArrival": [],
+      "drawnAssets": [
+        "river-background",
+        "mud-bank",
+        "dutch-mud-vest"
+      ],
+      "drawnSprites": [
+        {
+          "id": "mud-bank",
+          "x": 463.2688045797421,
+          "y": 595,
+          "width": 800,
+          "height": 283.52941176470586,
+          "flip": false
+        },
+        {
+          "id": "dutch-mud-vest",
+          "x": 484.2058045797436,
+          "y": 575,
+          "width": 54.12309728656519,
+          "height": 145,
+          "flip": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Horizontal mirrors are rendering transforms, not newly drawn views or equipment-laterality certification",
+    "Static poses and prototype canopy supports remain",
+    "Chapter selection and these targeted interactions are not proof that all missions have been completed",
+    "No artistic 1:1 certification"
+  ]
+}

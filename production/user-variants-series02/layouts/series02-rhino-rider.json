@@ -1,0 +1,508 @@
+{
+  "id": "series02-rhino-rider",
+  "full": [
+    36,
+    15,
+    448,
+    946
+  ],
+  "body": [
+    508,
+    24,
+    444,
+    934
+  ],
+  "bodyHandSideBoundary": 0.18,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask blanc marqué",
+      "crop": [
+        1029,
+        9,
+        136,
+        173
+      ],
+      "target": [
+        0.35,
+        -0.008602,
+        0.3,
+        0.173118
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noires du cavalier",
+      "crop": [
+        1175,
+        13,
+        231,
+        188
+      ],
+      "target": [
+        0.261364,
+        0.010753,
+        0.481818,
+        0.234409
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron blanc segmenté",
+      "crop": [
+        1100,
+        206,
+        182,
+        216
+      ],
+      "target": [
+        0.3,
+        0.177419,
+        0.397727,
+        0.216129
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "neck-wrap",
+      "name": "Col noir du cavalier",
+      "crop": [
+        208,
+        169,
+        94,
+        29
+      ],
+      "target": [
+        0.384091,
+        0.148387,
+        0.213636,
+        0.062366
+      ],
+      "rotationDegrees": 0,
+      "polygon": [
+        [
+          212,
+          169
+        ],
+        [
+          298,
+          169
+        ],
+        [
+          297,
+          197
+        ],
+        [
+          215,
+          197
+        ],
+        [
+          210,
+          190
+        ]
+      ],
+      "z": 43
+    },
+    {
+      "slot": "upper-arm-armor-back",
+      "name": "Protection noire et plaque de bras arrière",
+      "crop": [
+        87,
+        244,
+        91,
+        121
+      ],
+      "target": [
+        0.102273,
+        0.234409,
+        0.206818,
+        0.130108
+      ],
+      "rotationDegrees": 0,
+      "polygon": [
+        [
+          123,
+          247
+        ],
+        [
+          156,
+          258
+        ],
+        [
+          174,
+          287
+        ],
+        [
+          159,
+          326
+        ],
+        [
+          137,
+          360
+        ],
+        [
+          90,
+          339
+        ],
+        [
+          99,
+          313
+        ],
+        [
+          106,
+          281
+        ]
+      ]
+    },
+    {
+      "slot": "upper-arm-armor-front",
+      "name": "Protection noire et plaque de bras avant",
+      "crop": [
+        348,
+        243,
+        76,
+        121
+      ],
+      "target": [
+        0.695455,
+        0.233333,
+        0.172727,
+        0.130108
+      ],
+      "rotationDegrees": 0,
+      "polygon": [
+        [
+          358,
+          247
+        ],
+        [
+          385,
+          258
+        ],
+        [
+          405,
+          293
+        ],
+        [
+          421,
+          338
+        ],
+        [
+          381,
+          358
+        ],
+        [
+          363,
+          327
+        ],
+        [
+          351,
+          284
+        ]
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière blanche arrière",
+      "crop": [
+        968,
+        189,
+        132,
+        131
+      ],
+      "target": [
+        0.140909,
+        0.13871,
+        0.254545,
+        0.150538
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière blanche avant",
+      "crop": [
+        1276,
+        196,
+        124,
+        123
+      ],
+      "target": [
+        0.618182,
+        0.139785,
+        0.254545,
+        0.148387
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet pointu arrière",
+      "crop": [
+        981,
+        321,
+        101,
+        149
+      ],
+      "target": [
+        0.020455,
+        0.335484,
+        0.197727,
+        0.141935
+      ],
+      "rotationDegrees": -8
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet pointu avant",
+      "crop": [
+        1302,
+        321,
+        102,
+        149
+      ],
+      "target": [
+        0.777273,
+        0.335484,
+        0.204545,
+        0.141935
+      ],
+      "rotationDegrees": 9
+    },
+    {
+      "slot": "glove-back",
+      "name": "Main gantée arrière",
+      "crop": [
+        37,
+        454,
+        69,
+        124
+      ],
+      "target": [
+        -0.011364,
+        0.460215,
+        0.156818,
+        0.133333
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    },
+    {
+      "slot": "glove-front",
+      "name": "Main gantée avant",
+      "crop": [
+        412,
+        451,
+        72,
+        127
+      ],
+      "target": [
+        0.840909,
+        0.456989,
+        0.163636,
+        0.136559
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture du cavalier",
+      "crop": [
+        1090,
+        428,
+        204,
+        54
+      ],
+      "target": [
+        0.3,
+        0.374194,
+        0.402273,
+        0.058065
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Pagne noir déchiré",
+      "crop": [
+        1086,
+        479,
+        211,
+        342
+      ],
+      "target": [
+        0.229545,
+        0.419355,
+        0.543182,
+        0.392473
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard blanc arrière",
+      "crop": [
+        979,
+        483,
+        95,
+        134
+      ],
+      "target": [
+        0.206818,
+        0.496774,
+        0.172727,
+        0.137634
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard blanc avant",
+      "crop": [
+        1310,
+        482,
+        94,
+        135
+      ],
+      "target": [
+        0.613636,
+        0.496774,
+        0.177273,
+        0.136559
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère blanche arrière",
+      "crop": [
+        996,
+        608,
+        75,
+        92
+      ],
+      "target": [
+        0.243182,
+        0.634409,
+        0.156818,
+        0.094624
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère blanche avant",
+      "crop": [
+        1315,
+        608,
+        75,
+        92
+      ],
+      "target": [
+        0.620455,
+        0.634409,
+        0.156818,
+        0.094624
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève blanche arrière",
+      "crop": [
+        988,
+        705,
+        102,
+        164
+      ],
+      "target": [
+        0.184091,
+        0.729032,
+        0.213636,
+        0.150538
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève blanche avant",
+      "crop": [
+        1293,
+        705,
+        102,
+        164
+      ],
+      "target": [
+        0.595455,
+        0.729032,
+        0.211364,
+        0.150538
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Botte blindée arrière",
+      "crop": [
+        975,
+        869,
+        121,
+        127
+      ],
+      "target": [
+        0.104545,
+        0.870968,
+        0.277273,
+        0.126882
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Botte blindée avant",
+      "crop": [
+        1279,
+        868,
+        122,
+        128
+      ],
+      "target": [
+        0.652273,
+        0.870968,
+        0.277273,
+        0.126882
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [
+    {
+      "type": "polearm",
+      "name": "Lance du cavalier à trois pointes",
+      "crop": [
+        1439,
+        10,
+        76,
+        958
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "longSideRigPx": 330,
+      "rotationDegrees": 90
+    }
+  ],
+  "notes": [
+    "Le cavalier est séparé de sa monture. L’armure et la vue frontale debout sont une adaptation du cavalier de la référence montée.",
+    "Les gants, le col noir et les protections de haut de bras sont réellement isolés depuis la figure équipée ; ces deux protections de bras suivent les bras supérieurs, séparément des épaulières. La sous-couche native laisse quelques raccords de peau entre les pièces, alors que la figure équipée porte une sous-couche noire plus continue. La monture reste une étude statique séparée ; aucune commande de monte ni animation n’est ajoutée."
+  ],
+  "mountStudy": {
+    "name": "Rhinocéros blindé et bardage",
+    "sourceFile": "mounts/series02-rhino-rider-mount-kit.png",
+    "fidelityNote": "Étude native statique avec cavalier, monture seule et pièces de bardage ; angles cachés reconstruits depuis la référence frontale. Aucun rig monté jouable. Le corps seul a été corrigé pour retirer son anneau de corne."
+  }
+}
