@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "74a2032654278ad877e38f68ececc9d2a208ab14",
+  "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
   "command": [
     "node",
     "scripts/snapshot-runtime-v113.mjs",
@@ -9,15 +9,15 @@
   "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
   "exitCode": 0,
   "path": "outputs/qa-ship-interior-25d/runtime-inputs.json",
-  "workflowRunId": "48504186288",
-  "workflowJobId": "149005737455",
-  "artifactId": "16383911463",
-  "artifactSha256": "00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399",
+  "workflowRunId": "48659347368",
+  "workflowJobId": "149555763461",
+  "artifactId": "16465446047",
+  "artifactSha256": "a87ec67416cd0bfe4f2cf0cd6e3e737c0802e8c8b0fe2553de70e12b7109eda8",
   "receiptKind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
   "rawReceiptInArtifact": false,
-  "producerSuccessEvidence": "SNAPSHOT_WRITTEN log at 2026-12-10T08:36:38.7200111Z",
+  "producerSuccessEvidence": "SNAPSHOT_WRITTEN line at 2026-12-10T22:47:06.2283458Z",
   "workflowJobConclusion": "failure",
-  "workflowFailure": "The subsequent --check recomputed the same candidate bytes but rejected the unchanged preceding inventory.",
+  "workflowFailure": "The following unchanged committed-inventory check recomputed this exact candidate, then rejected the preceding admitted inventory.",
   "officialCheck": {
     "command": [
       "node",
@@ -26,20 +26,21 @@
       "docs/qa/current-integration-20261208/runtime-inputs.json"
     ],
     "exitCode": 1,
-    "expectedBytes": 1296281,
-    "expectedSha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
-    "currentBytes": 1297106,
-    "currentSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
-    "observedAt": "2026-12-10T08:36:45.1770203Z"
+    "expectedBytes": 1297106,
+    "expectedSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+    "currentBytes": 1300420,
+    "currentSha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242",
+    "observedAt": "2026-12-10T22:47:14.6001814Z"
   },
+  "standaloneCandidateCheckExecuted": false,
   "schemaVersion": 1,
   "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
   "admission": "pending-independent-review",
-  "runtimeFiles": 6691,
-  "runtimeBytes": 2760878091,
-  "bytes": 1297106,
-  "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
-  "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
+  "runtimeFiles": 6710,
+  "runtimeBytes": 2761159104,
+  "bytes": 1300420,
+  "sha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242",
+  "gitBlob": "6d92749665140aca44b6b9e134ababf6e3bf3ec0",
   "completeInventoryInArtifact": true,
   "admittedInventorySelfReference": false
 }
