@@ -19,7 +19,7 @@ Les archives conservent les copies stables de l'inventaire. Les autres conversat
 
 1. Télécharger les quatre ZIP, `MANIFEST.json` et `verify_backups.py` depuis cette branche.
 2. Exécuter `python3 verify_backups.py` dans le dossier contenant ces fichiers. Le contrôle vérifie les empreintes des ZIP, leur CRC et les chemins des entrées.
-3. Extraire les ZIP dans un **nouveau dossier vide** pour examiner les fichiers. Sélectionner la copie de travail et la branche indiquées dans le manifeste avant toute reprise dans un projet.
+3. Extraire **chaque ZIP dans son propre nouveau dossier vide**, avec un dossier distinct par archive. Certaines versions portent les mêmes chemins : ne pas superposer les extractions. Sélectionner ensuite la copie de travail et la branche indiquées dans son manifeste avant toute reprise dans un projet.
 4. Les quatre ressources déjà présentes sur GitHub se retrouvent aux chemins `already_on_main` du manifeste, au commit `c8345f74a01ef491f1145fd20d71f72c0cf04766`.
 
 Ne pas fusionner cette branche de sauvegarde dans `main` : son arborescence est volontairement limitée aux archives et preuves de conservation. L'amélioration de la page développeur est livrée séparément dans une branche de code.
