@@ -1,0 +1,92 @@
+"use client";
+
+/**
+ * RECOVERY DRAFT — source prepared after the host interruption.
+ * Does not move, select, discover or authorize access to an orbital body.
+ */
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import styles from "./PlanetaryBodySpriteV1.module.css";
+import {
+  planetaryBodyArtV1,
+  planetaryArtEllipseV1,
+  type PlanetaryArtEllipseV1,
+} from "./systems/planetaryArtV1";
+
+export interface PlanetaryBodySpriteV1Props {
+  bodyId: string;
+  /** Omit for decoration already described by the containing button/card. */
+  label?: string;
+  className?: string;
+  style?: CSSProperties;
+  /** Pass the existing galaxyBodyVisualPath image to preserve historical art. */
+  fallback?: ReactNode;
+  /** Calibrated normalized ellipse. Omission retains the complete atlas cell. */
+  ellipse?: PlanetaryArtEllipseV1 | null;
+}
+
+export default function PlanetaryBodySpriteV1({
+  bodyId,
+  label,
+  className,
+  style,
+  fallback = null,
+  ellipse,
+}: PlanetaryBodySpriteV1Props) {
+  const instanceId = useId();
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const art = planetaryBodyArtV1(bodyId);
+  if (!art || failedSrc === art.src) return <>{fallback}</>;
+
+  const rect = art.sourceRect;
+  const mask = planetaryArtEllipseV1(art, ellipse);
+  const clipId = "planetary-body-" + instanceId.replace(/:/g, "");
+  const title = label?.trim();
+  const viewportStyle: CSSProperties = {
+    aspectRatio: String(rect.width) + " / " + String(rect.height),
+    ...style,
+  };
+
+  return (
+    <span
+      className={[styles.viewport, className].filter(Boolean).join(" ")}
+      style={viewportStyle}
+      data-planetary-body-art={bodyId}
+      data-planetary-art-atlas={art.atlasId}
+    >
+      <svg
+        className={styles.image}
+        viewBox={"0 0 " + rect.width + " " + rect.height}
+        preserveAspectRatio="xMidYMid meet"
+        role={title ? "img" : undefined}
+        aria-label={title || undefined}
+        aria-hidden={title ? undefined : true}
+        focusable="false"
+      >
+        {title ? <title>{title}</title> : null}
+        {mask ? (
+          <defs>
+            <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+              <ellipse
+                cx={mask.centerX * rect.width}
+                cy={mask.centerY * rect.height}
+                rx={mask.radiusX * rect.width}
+                ry={mask.radiusY * rect.height}
+              />
+            </clipPath>
+          </defs>
+        ) : null}
+        <g clipPath={mask ? "url(#" + clipId + ")" : undefined}>
+          <image
+            href={art.src}
+            x={-rect.x}
+            y={-rect.y}
+            width={art.atlasWidth}
+            height={art.atlasHeight}
+            preserveAspectRatio="none"
+            onError={() => setFailedSrc(art.src)}
+          />
+        </g>
+      </svg>
+    </span>
+  );
+}

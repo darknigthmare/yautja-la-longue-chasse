@@ -1,0 +1,643 @@
+/**
+ * RECOVERY DRAFT — not wired into the game or reviewed in a browser.
+ * Derived from atlas-production-recovery-v2.json, 2026-12-10.
+ * Explicit project-original identities only; historical portraits keep their paths.
+ */
+export interface PlanetaryBodyArtV1 {
+  readonly bodyId: string;
+  readonly atlasId: string;
+  readonly src: string;
+  readonly atlasWidth: number;
+  readonly atlasHeight: number;
+  readonly sourceRect: Readonly<{ x: number; y: number; width: number; height: number }>;
+  readonly pivot: Readonly<{ x: number; y: number }>;
+  readonly shape: 'disc' | 'ringed';
+  readonly origin: 'project-original';
+  readonly productionStatus: 'generated-not-wired';
+  readonly humanArtValidated: false;
+}
+
+/** All units are normalized within sourceRect. A caller must calibrate this
+ * mask from the rendered subject; it is not inferred from the frame bounds. */
+export interface PlanetaryArtEllipseV1 {
+  readonly centerX: number;
+  readonly centerY: number;
+  readonly radiusX: number;
+  readonly radiusY: number;
+}
+
+export const PLANETARY_ART_MANIFEST_V1 =
+  '/game/planetary-v1/atlas-production-recovery-v2.json';
+
+export const PLANETARY_PRESERVED_HISTORICAL_SURVEY_BODIES_V1: readonly string[] =
+  Object.freeze([
+  "planet-oseris-ii",
+  "planet-nivalis-c",
+  "planet-ferrum-6",
+  "planet-naraka-theta",
+  "planet-serekh-prime",
+  "planet-thalassa-8",
+  "planet-mycora-nox",
+  "planet-acheron-tau",
+  "planet-kaail-prime",
+  "planet-kaail-rook",
+  "planet-vardos-iii",
+  "planet-carcer-7",
+  "planet-umbra-terminus",
+  "planet-noctis-4",
+  "planet-aeris",
+  "planet-fulmen"
+]);
+
+export const PLANETARY_PRESERVED_CAMPAIGN_BODIES_V1: readonly string[] =
+  Object.freeze([
+  "planet-oseris-iv",
+  "planet-nivalis-k",
+  "planet-cinder-12",
+  "planet-naraka-delta",
+  "planet-serekh-9",
+  "planet-pelagos-m",
+  "planet-mycora-v",
+  "planet-acheron-sigma"
+]);
+
+const ENTRIES_V1: readonly PlanetaryBodyArtV1[] = [
+  {
+    "bodyId": "planet-oseris-vi",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 0,
+      "y": 0,
+      "width": 443,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-nivalis-r",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 443,
+      "y": 0,
+      "width": 444,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-cinder-ashen",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 887,
+      "y": 0,
+      "width": 443,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-naraka-rho",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 1330,
+      "y": 0,
+      "width": 444,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-serekh-kyre",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 0,
+      "y": 443,
+      "width": 443,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-pelagos-n",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 443,
+      "y": 443,
+      "width": 444,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-mycora-delta",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 887,
+      "y": 443,
+      "width": 443,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-acheron-eta",
+    "atlasId": "planetary-new-worlds-a-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 1330,
+      "y": 443,
+      "width": 444,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-kaail-mora",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 0,
+      "y": 0,
+      "width": 443,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-vardos-vii",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 443,
+      "y": 0,
+      "width": 444,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-umbra-vesper",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 887,
+      "y": 0,
+      "width": 443,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-tempest-ravel",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 1330,
+      "y": 0,
+      "width": 444,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-eryndor-ii",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 0,
+      "y": 443,
+      "width": 443,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-sequoia-vi",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 443,
+      "y": 443,
+      "width": 444,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-khar-sul-vesh",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 887,
+      "y": 443,
+      "width": 443,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-aruun-sere",
+    "atlasId": "planetary-new-worlds-b-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 1330,
+      "y": 443,
+      "width": 444,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-velsith-iv",
+    "atlasId": "planetary-new-worlds-c-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+    "atlasWidth": 1254,
+    "atlasHeight": 1254,
+    "sourceRect": {
+      "x": 0,
+      "y": 0,
+      "width": 627,
+      "height": 627
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-velsith-rim",
+    "atlasId": "planetary-new-worlds-c-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+    "atlasWidth": 1254,
+    "atlasHeight": 1254,
+    "sourceRect": {
+      "x": 627,
+      "y": 0,
+      "width": 627,
+      "height": 627
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-thren-ii",
+    "atlasId": "planetary-new-worlds-c-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+    "atlasWidth": 1254,
+    "atlasHeight": 1254,
+    "sourceRect": {
+      "x": 0,
+      "y": 627,
+      "width": 627,
+      "height": 627
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-thren-vaal",
+    "atlasId": "planetary-new-worlds-c-v1",
+    "src": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+    "atlasWidth": 1254,
+    "atlasHeight": 1254,
+    "sourceRect": {
+      "x": 627,
+      "y": 627,
+      "width": 627,
+      "height": 627
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-eryndor-v",
+    "atlasId": "planetary-bodies-cleanup-v2",
+    "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 0,
+      "y": 0,
+      "width": 443,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-sequoia-ix",
+    "atlasId": "planetary-bodies-cleanup-v2",
+    "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 443,
+      "y": 0,
+      "width": 444,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-khar-sul",
+    "atlasId": "planetary-bodies-cleanup-v2",
+    "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 887,
+      "y": 0,
+      "width": 443,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "planet-aruun-prime",
+    "atlasId": "planetary-bodies-cleanup-v2",
+    "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 1330,
+      "y": 0,
+      "width": 444,
+      "height": 443
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "moon-aruun-vel",
+    "atlasId": "planetary-bodies-cleanup-v2",
+    "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 887,
+      "y": 443,
+      "width": 443,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "disc",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  },
+  {
+    "bodyId": "giant-aruun-nacre",
+    "atlasId": "planetary-bodies-cleanup-v2",
+    "src": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+    "atlasWidth": 1774,
+    "atlasHeight": 887,
+    "sourceRect": {
+      "x": 1330,
+      "y": 443,
+      "width": 444,
+      "height": 444
+    },
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "shape": "ringed",
+    "origin": "project-original",
+    "productionStatus": "generated-not-wired",
+    "humanArtValidated": false
+  }
+];
+
+const BODY_ART_V1 = new Map<string, PlanetaryBodyArtV1>();
+for (const entry of ENTRIES_V1) {
+  BODY_ART_V1.set(entry.bodyId, Object.freeze({
+    ...entry,
+    sourceRect: Object.freeze({ ...entry.sourceRect }),
+    pivot: Object.freeze({ ...entry.pivot }),
+  }));
+}
+
+export const PLANETARY_ART_BODY_IDS_V1: readonly string[] =
+  Object.freeze(Array.from(BODY_ART_V1.keys()));
+
+/** No biome, name or color fallback can substitute another world's portrait. */
+export function planetaryBodyArtV1(bodyId: unknown): PlanetaryBodyArtV1 | null {
+  return typeof bodyId === 'string' ? BODY_ART_V1.get(bodyId) ?? null : null;
+}
+
+/** Optional native render mask. Ringed bodies always retain their full frame.
+ * Invalid masks fall back to the full cell rather than clipping the subject. */
+export function planetaryArtEllipseV1(
+  art: PlanetaryBodyArtV1,
+  ellipse?: PlanetaryArtEllipseV1 | null,
+): PlanetaryArtEllipseV1 | null {
+  if (!ellipse || art.shape === 'ringed') return null;
+  const { centerX, centerY, radiusX, radiusY } = ellipse;
+  if (![centerX, centerY, radiusX, radiusY].every(Number.isFinite) ||
+      radiusX <= 0 || radiusY <= 0 ||
+      centerX - radiusX < 0 || centerX + radiusX > 1 ||
+      centerY - radiusY < 0 || centerY + radiusY > 1) return null;
+  return { centerX, centerY, radiusX, radiusY };
+}

@@ -1,0 +1,19 @@
+/* RECOVERY DRAFT — review in the actual galaxy marker and dossier sizes. */
+.viewport {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
