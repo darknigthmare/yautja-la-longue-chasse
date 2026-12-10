@@ -4,6 +4,7 @@
 import type { EnemyKind, EnemyState, HuntPhase, MedicompTreatment, MissionCheckpointPayload, RestoredActiveHuntSnapshot } from "../HuntCanvas";
 import type { AiCoordinationGroup } from './huntSystems';
 import { isPlayerAnatomicalTraumaV1 } from "./playerProstheticsCombatV1";
+import { isBiomaskRuntimeConsistentV1 } from "./biomaskLifecycleV1";
 import { fieldSupplyReportFromArsenalV3, isFieldSupplyFlightV3 } from "./fieldSupplyV3";
 import { isWeaponMechanicsSnapshot, isWeaponBleedSnapshot } from "./weaponModelGameplay";
 import { isLaserMineNetworkSnapshot, laserMineGeometryValid, LASER_MINE_TUNING } from "./laserMineNetwork";
@@ -452,6 +453,7 @@ export function decodeHuntCaptureNativeCheckpointV2(
     typeof checkpoint.player.grounded !== "boolean" ||
     typeof checkpoint.player.cloaked !== "boolean" ||
     typeof checkpoint.player.maskOn !== "boolean" ||
+    !isBiomaskRuntimeConsistentV1(checkpoint.player.biomaskV1, checkpoint.player.maskOn) ||
     typeof checkpoint.player.aiming !== "boolean" ||
     typeof checkpoint.player.climbing !== "boolean" ||
     (checkpoint.player.climbReattachSeconds !== undefined &&

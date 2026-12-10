@@ -1,0 +1,4677 @@
+{
+  "generatedAt": "2026-12-10T08:14:38.552Z",
+  "runId": "bare-remaining-20261210",
+  "phase": "remaining",
+  "source": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "scope": "Real BiomaskFitEditorV1, HunterRigPreview and drawTraversalAvatarV246; inspectionMode=biomask, anatomy and selected mask only.",
+  "cssMatrixTolerance": 0.001,
+  "contract": {
+    "inspectionMode": "biomask",
+    "expectedBodyLayers": 15,
+    "mandatoryHeadStyle": "reference",
+    "optionalHeadStyle": "legacy-clan",
+    "cameras": {
+      "head": {
+        "cssSize": [
+          260,
+          240
+        ],
+        "rigScale": 2,
+        "translation": [
+          -132,
+          -3
+        ]
+      },
+      "body": {
+        "cssSize": [
+          260,
+          384
+        ],
+        "rigScale": 1,
+        "translation": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Test adjustment values are not production calibrations or a 1:1 artistic validation.",
+    "Reference young/huntress currently reuse classic head artwork; distinct fit keys do not create distinct anatomy.",
+    "No worn equipment layers, net, separate dreadlocks, pigments, animated eyes or visual effects are permitted in these captures.",
+    "Details already painted into anatomical source images are retained; this mode does not repaint those images.",
+    "Fixture save/reload exercises the real fit-profile normalizer; campaign persistence has separate Node tests.",
+    "Physical shell volume and dedicated front/back artwork are outside this 2D inspection."
+  ],
+  "workingSources": [
+    {
+      "path": "scripts/qa-biomask-fit-v1.mjs",
+      "sha256": "0f13d21f19fec662de9a2253577d18e2f9cc494872d07259b024948d608c7fc4"
+    },
+    {
+      "path": "app/game/BiomaskFitEditorV1.tsx",
+      "sha256": "57763d16a393e4a2f65726e4748ac635d438e9ca6ff98ff610a88f9032c91013"
+    },
+    {
+      "path": "app/game/BiomaskFitEditorV1.module.css",
+      "sha256": "96001563fe29aad196265ffe4d496cef1862e0bdd67e2240ee2c283d04e0e7c5"
+    },
+    {
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+    },
+    {
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "d8e3d2710d544b12c14d6c6e0d58c5e09cdd4c883c389a47a08b20ced84241fd"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "3ddc43d2ce7c5487b673045ad3d0846bd77e6f47f811565f8f5bfc831ea38bb4"
+    },
+    {
+      "path": "app/game/hunterBiomaskInspectionV1.ts",
+      "sha256": "cbd18de021f9d846456f5a8206fc8b612cf0577c0c147ff7c4487e8f4255ea55"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "sha256": "5b95ab1ce256b7ccac9f3576c8f4b15751c982dbc8863d029475eac1a94c28bf"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Disabled and unequipped controls preserve the actual naked anatomy",
+      "passed": true
+    },
+    {
+      "name": "Bare and worn attachments remain aligned in run/jump and both facings",
+      "passed": true
+    },
+    {
+      "name": "The open Feral visor retains the uncovered head source",
+      "passed": true
+    },
+    {
+      "name": "Mobile has no horizontal overflow and supports actual keyboard adjustment",
+      "passed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "remaining-run-droite-tete-nue.jpg",
+      "bytes": 41906,
+      "sha256": "b3f0939834009f0ce218e6b2f42aa90fc75c0d0390941e40c78cfe7ce211696e",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": null,
+        "pose": "run",
+        "facing": 1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-run-droite-jungle.jpg",
+      "bytes": 40355,
+      "sha256": "eb182a28c51c57814f44267cea1acf2fc12e8958327cddeabe955c4d1bbc1842",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": "jungle",
+        "pose": "run",
+        "facing": 1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-run-gauche-tete-nue.jpg",
+      "bytes": 42920,
+      "sha256": "a3f7a5b106a2c2ddaf54cc15695643634e3b9241b87b478a2ed33238af185809",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": null,
+        "pose": "run",
+        "facing": -1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-run-gauche-jungle.jpg",
+      "bytes": 41667,
+      "sha256": "23b07cf3aa523fa291d1137164ca6e58d66dead033b4a2401aa3a2f08a56f753",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": "jungle",
+        "pose": "run",
+        "facing": -1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-jump-droite-tete-nue.jpg",
+      "bytes": 40589,
+      "sha256": "cc553275d01caa0abb33fa889d34827063e244124bd0f05ae4002b3eff7ca841",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": null,
+        "pose": "jump",
+        "facing": 1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-jump-droite-jungle.jpg",
+      "bytes": 38902,
+      "sha256": "0fcee9f3df62b94f509a43950705972f523f3c47df6cb27bebdc1a44d49317ab",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": "jungle",
+        "pose": "jump",
+        "facing": 1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-jump-gauche-tete-nue.jpg",
+      "bytes": 41612,
+      "sha256": "0e734809814db8044c1bfb9544cf4a732b2eaf4fa4b293e892e4802cb6ef0125",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": null,
+        "pose": "jump",
+        "facing": -1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-jump-gauche-jungle.jpg",
+      "bytes": 40256,
+      "sha256": "f1ebaa667bb17835d0d8fc2adbefb46169169708822c7db6463817f26b7a495d",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": "jungle",
+        "pose": "jump",
+        "facing": -1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-feral-ouvert-sur-super.jpg",
+      "bytes": 43249,
+      "sha256": "1d57da24dbd631742ff435fa2bb117961f034e7869e745ba259a75793cc9f906",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": "feral",
+        "pose": "idle",
+        "facing": -1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "remaining-mobile-anatomie-et-reglage.jpg",
+      "bytes": 110149,
+      "sha256": "1a7fa02a333c57536e93ded2246d2c5d98fd3083b6702713f330380dc5dbaadf",
+      "case": {
+        "morph": "super",
+        "style": "reference",
+        "mask": "jungle",
+        "pose": "idle",
+        "facing": -1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+      "blob": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+      "bytes": 6664,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+      "blob": "fb43818f52e527e910197297220d9b96068fb41d",
+      "bytes": 5710,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+      "blob": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+      "bytes": 2888,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+      "blob": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+      "bytes": 10750,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+      "blob": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+      "bytes": 6972,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+      "blob": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+      "bytes": 9304,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "blob": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+      "bytes": 14662,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "blob": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "bytes": 3514,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "blob": "48964a1968973286845d3466400f82d70a579bce",
+      "bytes": 5642,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+      "blob": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+      "bytes": 7558,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+      "blob": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+      "bytes": 2326,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+      "blob": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+      "bytes": 5392,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+      "blob": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+      "bytes": 6756,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "blob": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+      "bytes": 3374,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "blob": "c8e828982665c04052c942e9f3131af8bc1e8954",
+      "bytes": 942392,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/sprites/v62/masks/jungle.png",
+      "blob": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd",
+      "bytes": 2624929,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/sprites/v62/heads/super-head.png",
+      "blob": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+      "bytes": 1802252,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/sprites/v62/masks/feral.png",
+      "blob": "75cdda9666f1bee51012e438474842908d62179e",
+      "bytes": 1609827,
+      "source": "checkout object"
+    }
+  ],
+  "unavailableAssets": [],
+  "skippedCases": [],
+  "layerChecks": [
+    {
+      "label": "disabled-then-mask-removed",
+      "inspectionMode": "biomask",
+      "mask": null,
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": 1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 15,
+        "ready": 15,
+        "failed": 0
+      },
+      "visiblePixels": 124009,
+      "matrices": {
+        "dom": null,
+        "canvas": null
+      }
+    },
+    {
+      "label": "run-droite-tete-nue",
+      "inspectionMode": "biomask",
+      "mask": null,
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "run",
+      "facing": 1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 15,
+        "ready": 15,
+        "failed": 0
+      },
+      "visiblePixels": 129099,
+      "matrices": {
+        "dom": null,
+        "canvas": null
+      }
+    },
+    {
+      "label": "run-droite-jungle",
+      "inspectionMode": "biomask",
+      "mask": "jungle",
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "run",
+      "facing": 1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "mask-jungle",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "biomask",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 146805,
+      "matrices": {
+        "dom": {
+          "a": 0.996656,
+          "b": 0.0817113,
+          "c": -0.0817113,
+          "d": 0.996656,
+          "e": 10.77925,
+          "f": -13.0488
+        },
+        "canvas": {
+          "a": 0.9966560426941762,
+          "b": 0.08171127560615342,
+          "c": -0.08171127560615342,
+          "d": 0.9966560426941762,
+          "e": 10.779263001969996,
+          "f": -13.048823528150157
+        }
+      }
+    },
+    {
+      "label": "run-gauche-tete-nue",
+      "inspectionMode": "biomask",
+      "mask": null,
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "run",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 15,
+        "ready": 15,
+        "failed": 0
+      },
+      "visiblePixels": 133075,
+      "matrices": {
+        "dom": null,
+        "canvas": null
+      }
+    },
+    {
+      "label": "run-gauche-jungle",
+      "inspectionMode": "biomask",
+      "mask": "jungle",
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "run",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "mask-jungle",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "biomask",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 150781,
+      "matrices": {
+        "dom": {
+          "a": -0.996656,
+          "b": 0.0817113,
+          "c": 0.0817113,
+          "d": 0.996656,
+          "e": 245.2205,
+          "f": -13.0488
+        },
+        "canvas": {
+          "a": -0.9966560426941762,
+          "b": 0.08171127560615342,
+          "c": 0.08171127560615342,
+          "d": 0.9966560426941762,
+          "e": 245.22073699803,
+          "f": -13.048823528150157
+        }
+      }
+    },
+    {
+      "label": "jump-droite-tete-nue",
+      "inspectionMode": "biomask",
+      "mask": null,
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "jump",
+      "facing": 1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 15,
+        "ready": 15,
+        "failed": 0
+      },
+      "visiblePixels": 114928,
+      "matrices": {
+        "dom": null,
+        "canvas": null
+      }
+    },
+    {
+      "label": "jump-droite-jungle",
+      "inspectionMode": "biomask",
+      "mask": "jungle",
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "jump",
+      "facing": 1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "mask-jungle",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "biomask",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 132691,
+      "matrices": {
+        "dom": {
+          "a": 0.988568,
+          "b": -0.150773,
+          "c": 0.150773,
+          "d": 0.988568,
+          "e": -35.5136,
+          "f": 19.5045
+        },
+        "canvas": {
+          "a": 0.9885684746901001,
+          "b": -0.1507725798973047,
+          "c": 0.1507725798973047,
+          "d": 0.9885684746901001,
+          "e": -35.51360724786906,
+          "f": 19.504513967462977
+        }
+      }
+    },
+    {
+      "label": "jump-gauche-tete-nue",
+      "inspectionMode": "biomask",
+      "mask": null,
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "jump",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 15,
+        "ready": 15,
+        "failed": 0
+      },
+      "visiblePixels": 117654,
+      "matrices": {
+        "dom": null,
+        "canvas": null
+      }
+    },
+    {
+      "label": "jump-gauche-jungle",
+      "inspectionMode": "biomask",
+      "mask": "jungle",
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "jump",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "mask-jungle",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "biomask",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 135416,
+      "matrices": {
+        "dom": {
+          "a": -0.988568,
+          "b": -0.150773,
+          "c": -0.150773,
+          "d": 0.988568,
+          "e": 291.5135,
+          "f": 19.5045
+        },
+        "canvas": {
+          "a": -0.9885684746901001,
+          "b": -0.1507725798973047,
+          "c": -0.1507725798973047,
+          "d": 0.9885684746901001,
+          "e": 291.5136072478691,
+          "f": 19.504513967462977
+        }
+      }
+    },
+    {
+      "label": "feral-ouvert-sur-super",
+      "inspectionMode": "biomask",
+      "mask": "feral",
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "mask-feral",
+          "src": "/game/sprites/v62/masks/feral.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "biomask",
+          "src": "/game/sprites/v62/masks/feral.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/heads/super-head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/masks/feral.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 132366,
+      "matrices": {
+        "dom": {
+          "a": -0.99999,
+          "b": 0.0043738,
+          "c": 0.0043738,
+          "d": 0.99999,
+          "e": 254.219,
+          "f": 0.52743
+        },
+        "canvas": {
+          "a": -0.9999904349005728,
+          "b": 0.0043737978192047704,
+          "c": 0.0043737978192047704,
+          "d": 0.9999904349005728,
+          "e": 254.21914344536987,
+          "f": 0.5274288244009853
+        }
+      }
+    },
+    {
+      "label": "mobile-anatomie-et-reglage",
+      "inspectionMode": "biomask",
+      "mask": "jungle",
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "mask-jungle",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "biomask",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 145492,
+      "matrices": {
+        "dom": {
+          "a": -0.995804,
+          "b": 0.0915121,
+          "c": 0.0915121,
+          "d": 0.995804,
+          "e": 242.834,
+          "f": -11.4605
+        },
+        "canvas": {
+          "a": -0.9958039677928486,
+          "b": 0.09151206329233016,
+          "c": 0.09151206329233016,
+          "d": 0.9958039677928486,
+          "e": 242.8341410612377,
+          "f": -11.460479202616245
+        }
+      }
+    },
+    {
+      "label": "final-state",
+      "inspectionMode": "biomask",
+      "mask": "jungle",
+      "variant": null,
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "loaded": true
+        },
+        {
+          "slot": "mask-jungle",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "body-thigh-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "bone": "legBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "bone": "legBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "bone": "footBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "bone": "armBackUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "bone": "armBackLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-back",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "bone": "handBack",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-pelvis",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "bone": "pelvis",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-torso",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "bone": "torso",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-head",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-thigh-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "bone": "legFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-shin-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "bone": "legFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-foot-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "bone": "footFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-upper-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "bone": "armFrontUpper",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-lower-arm-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "bone": "armFrontLower",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "body-hand-front",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "bone": "handFront",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "biomask",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "bone": "head",
+          "userPartSlot": null,
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+          "filter": "grayscale(.9) sepia(.32) saturate(.65) brightness(.76)"
+        },
+        {
+          "kind": "image",
+          "src": "/game/sprites/v62/masks/jungle.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 145492,
+      "matrices": {
+        "dom": {
+          "a": -0.995804,
+          "b": 0.0915121,
+          "c": 0.0915121,
+          "d": 0.995804,
+          "e": 242.834,
+          "f": -11.4605
+        },
+        "canvas": {
+          "a": -0.9958039677928486,
+          "b": 0.09151206329233016,
+          "c": 0.09151206329233016,
+          "d": 0.9958039677928486,
+          "e": 242.8341410612377,
+          "f": -11.460479202616245
+        }
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "requestFailures": [],
+  "fixtureSha256": "1ddf80f8470afc2fb2fe285274e95c14825b930eced8b02d6ae7d5463418c0c2",
+  "bundleSha256": "a0d6141bb8338634955ba8d6f75fd631ab330cbef262a8a20d63b47e12b85e6b",
+  "launchConfigSha256": "5a8b2810ba8fff4ebb4e086a23af5285c207d6899472c989c2ac4b1850682986",
+  "browserLaunch": {
+    "executablePath": "/tmp/chromium",
+    "headless": true,
+    "args": [
+      "--ash-no-nudges",
+      "--disable-domain-reliability",
+      "--disable-print-preview",
+      "--disk-cache-size=33554432",
+      "--no-default-browser-check",
+      "--no-pings",
+      "--font-render-hinting=none",
+      "--disable-features=AudioServiceOutOfProcess",
+      "--enable-features=SharedArrayBuffer",
+      "--ignore-gpu-blocklist",
+      "--in-process-gpu",
+      "--disable-webgl",
+      "--disable-setuid-sandbox",
+      "--headless='shell'",
+      "--no-sandbox",
+      "--no-zygote",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "browser": "158.0.8127.0",
+  "browserBatches": 1,
+  "finalState": {
+    "appearance": {
+      "presetId": "custom",
+      "bodyMorphId": "super",
+      "headStyleId": "reference",
+      "biomaskId": "jungle",
+      "skinId": "ochre-mottle",
+      "dreadStyleId": "classic",
+      "dreadTintId": "obsidian",
+      "armorStyleId": "classic",
+      "armorTintId": "bronze",
+      "trophyAdornmentId": "none",
+      "laserColorId": "crimson",
+      "biomaskFitsV1": {
+        "native|jungle|super|reference": {
+          "offsetX": 6.25,
+          "offsetY": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotationDeg": 5,
+          "pivotU": 0.5,
+          "pivotV": 0.5,
+          "depthOffset": 0
+        }
+      }
+    },
+    "fit": {
+      "key": "native|jungle|super|reference",
+      "settings": {
+        "offsetX": 6.25,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotationDeg": 5,
+        "pivotU": 0.5,
+        "pivotV": 0.5,
+        "depthOffset": 0
+      },
+      "matrix": {
+        "a": 0.9961946980917455,
+        "b": 0.08715574274765817,
+        "c": -0.08715574274765817,
+        "d": 0.9961946980917455,
+        "e": 11.332460799466993,
+        "f": -12.037589060084386
+      },
+      "status": "adjusted",
+      "placement": {
+        "x": 99.38952465,
+        "y": 11.180186200000009,
+        "width": 82.0095291,
+        "height": 82.0095291
+      }
+    },
+    "pose": "idle",
+    "facing": -1,
+    "disabled": false,
+    "token": "{\"appearance\":{\"presetId\":\"custom\",\"bodyMorphId\":\"super\",\"headStyleId\":\"reference\",\"biomaskId\":\"jungle\",\"skinId\":\"ochre-mottle\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"trophyAdornmentId\":\"none\",\"laserColorId\":\"crimson\",\"biomaskFitsV1\":{\"native|jungle|super|reference\":{\"offsetX\":6.25,\"offsetY\":0,\"scaleX\":1,\"scaleY\":1,\"rotationDeg\":5,\"pivotU\":0.5,\"pivotV\":0.5,\"depthOffset\":0}}},\"pose\":\"idle\",\"facing\":-1,\"camera\":\"head\"}",
+    "camera": "head",
+    "maskWorn": true
+  },
+  "passed": true,
+  "coverage": {
+    "referenceCaptures": 10,
+    "legacyCaptures": 0,
+    "legacySkipped": 0
+  }
+}

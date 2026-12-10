@@ -37,8 +37,10 @@ test("V139: V62 compact heads align face decals for all six morphological famili
     assert.ok(p.tile.x>=p.ownerPx.x);
     assert.ok(p.tile.y>=p.ownerPx.y);
   }
-  assert.equal(HUNTER_HEAD_FAMILY_V62.huntress,"classic");
-  assert.equal(HUNTER_HEAD_FAMILY_V62.young,"classic");
+  assert.equal(HUNTER_HEAD_FAMILY_V62.huntress,"huntress");
+  assert.equal(HUNTER_HEAD_FAMILY_V62.young,"young");
+  assert.equal(new Set(Object.keys(HUNTER_HEAD_FAMILY_V62).map(morph => hunterHeadArtV62(morph).path)).size, 6,
+    "each registered morphology retains its own head source");
 });
 test("V139: all seven V137 translated concept biomasks have real owner offset",()=>{
  assert.equal(Y_A_U_T_J_A_CONCEPT_MASKS_V133.length,7);

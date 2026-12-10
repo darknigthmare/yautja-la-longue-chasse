@@ -9,9 +9,15 @@ const bundle = await build({ stdin: { contents: `
   export * from './app/game/systems/huntMeleeCombat.ts';
   export * from './app/game/systems/phgWeaponBurnV275.ts';
   export { effectiveWeaponStats } from './app/game/systems/arsenal.ts';
+  export { PHG_NAMED_REFERENCES_V177 } from './app/game/phgCustomizationReferencesV177.ts';
 `, loader: "ts", resolveDir: root }, bundle: true, write: false, format: "esm", platform: "node", target: "es2022", logLevel: "silent" });
 const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
 const attack = (weapon, model, charge = 0) => m.resolveWeaponModelAttack(weapon, m.effectiveWeaponStats(weapon, 0), charge, model);
+
+test("the Dual Swords reference points to their Exalted announcement", () => {
+  const reference = m.PHG_NAMED_REFERENCES_V177.find(item => item.id === "weapon-dual-swords");
+  assert.equal(reference?.sourceUrl, "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265");
+});
 
 test("portable PHG casters use smaller/faster-or-slower energy magazines, not a held charge", () => {
   const handheld = m.resolveWeaponModelGameplay("energy-rifle", "handheld-plasma-caster-phg");
@@ -154,7 +160,7 @@ test("Battle Axe ends its light chain after two blows, while Alpha and Elder ret
 });
 
 test("Wrist Launcher consumes a bounded reserve and both burning weapons cannot ignite through body throws", () => {
-  assert.equal(m.weaponModelAmmunitionCapacity("wrist-cannon", "city-wrist-launcher-phg", null), 10);
+  assert.equal(m.weaponModelAmmunitionCapacity("wrist-cannon", "city-wrist-launcher-phg", null), 8);
   const launcher = attack("wrist-cannon", "city-wrist-launcher-phg");
   assert.equal(launcher.ammoCost, 1); assert.equal(launcher.energyCost, 0);
   assert.equal(m.applyWeaponBurnV275(null, "sword", "father-yautja-sword-phg", "throw"), null);

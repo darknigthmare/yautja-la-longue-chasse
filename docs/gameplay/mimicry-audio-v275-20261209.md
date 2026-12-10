@@ -1,5 +1,8 @@
 # V275 — voix déportées des pièges et captures Congo
 
+Suite intégrée au chantier : [V278 — obstruction sonore actualisée pendant la lecture](reprise-vocalisations-phg-v278-20261210.md).
+Le présent document conserve le contrat et les preuves historiques de V275.
+
 ## Contrat livré
 
 `app/game/systems/mimicryAudioV275.ts` consomme les événements `audio` émis par

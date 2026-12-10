@@ -1,0 +1,54 @@
+✖ native shared anatomy rechecks the final gesture and cancels an incompatible field operation on resume (23.146124ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5625.107106
+
+✖ failing tests:
+
+test at tests/hunt-anatomy-native-v282.test.mjs:242:1
+✖ native shared anatomy rechecks the final gesture and cancels an incompatible field operation on resume (23.146124ms)
+  AssertionError [ERR_ASSERTION]: La triade ne correspond pas à cette rencontre ; reprise refusée.
+  + actual - expected
+
+  + {
+  +   action: 'harvest-head',
+  +   anatomyV282: {
+  +     anatomyId: 'xenomorph',
+  +     excludedPartIds: [],
+  +     regionId: 'head',
+  +     resourceIds: [
+  +       'jaw-core',
+  +       'selected-tooth',
+  +       'xeno-head-shell'
+  +     ],
+  +     slotId: 'xeno-head-shell',
+  +     version: 1
+  +   },
+  +   confirmedDishonor: false,
+  +   corpseId: 'body',
+  +   elapsed: 0,
+  +   methodV281: 'careful',
+  +   startHealth: 160,
+  +   supportId: null,
+  +   techniqueV281: 'head-careful-1'
+  + }
+  - null
+
+      at TestContext.<anonymous> (file:///workspace/scratch/ca73ac7f3d23/yautja-gore-v282/tests/hunt-anatomy-native-v282.test.mjs:247:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { corpseId: 'body', action: 'harvest-head', elapsed: 0, startHealth: 160, supportId: null, confirmedDishonor: false, anatomyV282: { version: 1, anatomyId: 'xenomorph', regionId: 'head', slotId: 'xeno-head-shell', resourceIds: [Array], excludedPartIds: [] }, methodV281: 'careful', techniqueV281: 'head-careful-1' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

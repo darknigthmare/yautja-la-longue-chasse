@@ -985,7 +985,10 @@
       "source": "production/modular-weapons-20261207/generated/exalted-dual-swords-phg.png",
       "sourceUrls": [
         "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
-        "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg"
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg",
+        "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/b05f6a663c9a83d08bafecca950bb2e149e70b21/ss_b05f6a663c9a83d08bafecca950bb2e149e70b21.1920x1080.jpg?t=1764096297",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/c0dd5cd08eea3e532991e076570ae04da88dafa0/ss_c0dd5cd08eea3e532991e076570ae04da88dafa0.1920x1080.jpg?t=1764096297"
       ],
       "pivot": {
         "x": 369,
@@ -1001,7 +1004,7 @@
         "rotationDegrees": -70,
         "status": "working-placement"
       },
-      "note": "Une seule lame maîtresse représentée ; l’identité visuelle exacte de la seconde lame reste à confirmer avant duplication. La poignée masquée et le profil orthographique sont reconstruits. Assemblage fixe.",
+      "note": "Les captures officielles Exalted montrent deux lames du même langage visuel, une par main. Le maître natif et ses trois pièces sont montés sur les deux os de main avec occlusion distincte. La symétrie des faces cachées, la prise exacte et la projection orthographique restent des reconstructions non certifiées 1:1 ; aucun dégât ni équipement supplémentaire n’est accordé par ce rendu double.",
       "parts": [
         {
           "id": "hilt",

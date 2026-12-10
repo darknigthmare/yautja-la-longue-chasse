@@ -143,7 +143,7 @@ if(process.argv.includes('--check-instrumentation')){
   process.exit(0);
 }
 await mkdir(out,{recursive:true});
-const bootstrap=await build({stdin:{contents:'export {applyMissionResult,defaultSave,SAVE_STORAGE_KEY} from "./app/game/save";export {GALAXY_NAVIGATION} from "./app/game/galaxyNavigation";export {applyHunterForgeToolReinforcementV146,forgeMaterialKeyV146,planForgeToolReinforcementV146} from "./app/game/systems/hunterCustomizationPersistenceV146";',resolveDir:root,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node',logLevel:'silent'});
+const bootstrap=await build({stdin:{contents:'export {applyMissionResult,defaultSave,SAVE_STORAGE_KEY} from "./app/game/save";export {GALAXY_NAVIGATION} from "./app/game/galaxyNavigation";export {applyHunterForgeToolReinforcementV146,forgeMaterialKeyV146,planForgeToolReinforcementV146} from "./app/game/systems/hunterCustomizationPersistenceV146";export {anatomyPartsV112,anatomyPartEligibleV112} from "./app/game/systems/anatomyHarvestV112";',resolveDir:root,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node',logLevel:'silent'});
 const mod={exports:{}};
 runInNewContext(bootstrap.outputFiles[0].text,{module:mod,exports:mod.exports,require:createRequire(import.meta.url),structuredClone,TextEncoder});
 let admission=mod.exports.defaultSave('2026-11-09T00:00:00.000Z');
@@ -339,7 +339,13 @@ async function field(){
     const tool=await page.locator('[data-rite-tool-preview-v112]').innerText();
     const stock=await page.locator('[data-rite-stock-v112]').innerText();
     assert.match(tool,/25\s*\/\s*100/);
-    assert.match(stock,/2\s*\/\s*2/);
+    const initial=await observation(),corpse=initial.rites.corpses.find(item=>item.id==='qa-durable-field-prey');
+    const parts=mod.exports.anatomyPartsV112(corpse.sourceEnemyId).filter(part=>mod.exports.anatomyPartEligibleV112(part,corpse));
+    assert.ok(parts.some(part=>part.action==='harvest-hide')&&parts.some(part=>part.action==='harvest-tissue'),'the original hide and tissue remain authored');
+    assert.equal(initial.rites.specimensV112.length,0);
+    const quantities=/(\d+)\s*\/\s*(\d+)/.exec(stock);assert.ok(quantities,'the native menu displays remaining and total choices');
+    assert.deepEqual(quantities.slice(1).map(Number),[parts.length,parts.length],'all eligible authored choices are intact before work');
+    assert.deepEqual((await page.locator('[data-rite-action-v112^="harvest-"]').evaluateAll(buttons=>buttons.map(button=>button.getAttribute('data-rite-action-v112')))).sort(),parts.map(part=>part.action).sort(),'every displayed choice belongs to the actual species catalogue');
     assert.equal(await page.locator('[data-rite-action-v112="flay"]').isEnabled(),true);
     data.initialMenu={tool,stock,text:await page.locator('[data-hunt-rites-v77]').innerText()};
     await capture('01-field-before-work');
@@ -426,6 +432,9 @@ async function field(){
     assert.equal(state.rites.completedEventIds.filter(id=>id.startsWith('harvest-')).length,1);
     assert.equal(state.rites.specimensV112[0].stage,'raw');
     data.specimen=state.rites.specimensV112[0];
+    const reopen=page.getByRole('button',{name:'Examiner la proie vaincue',exact:true});
+    if(await reopen.count())await reopen.click();
+    assert.deepEqual((await observation()).rites.specimensV112,[data.specimen],'reopening the worksite preserves the harvested identity and quality');
     assert.equal(await page.locator('[data-rite-action-v112="harvest-hide"]').isDisabled(),true);
     assert.equal(await page.locator('[data-rite-action-v112="analyze"]').isDisabled(),true);
     await capture('03-native-harvest-complete');

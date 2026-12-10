@@ -15,6 +15,7 @@ on:
       - 'production/quetes-vivantes-suite-20261109/**'
       - 'scripts/snapshot-runtime-v11*.mjs'
       - 'scripts/runtime-v113-inputs.json'
+      - 'scripts/lib/exact-runtime-materialization-20261209.mjs'
       - 'docs/qa/current-integration-20261208/**'
       - '.github/workflows/clan-quest-dialogue.yml'
       - 'package*.json'
@@ -75,6 +76,17 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Materialize the exact current runtime declaration
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { declaredRuntimeSourceInputs, materializeExactGitInputs } from './scripts/lib/exact-runtime-materialization-20261209.mjs';
+          const root = process.cwd(), sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          const receipt = await materializeExactGitInputs({ root, sourceCommit,
+            files: declaredRuntimeSourceInputs({ root, sourceCommit }),
+            scope: 'Current declared runtime sources from this exact checkout; historical inventories and public byte pins remain independently checked.' });
+          console.log(JSON.stringify({ sourceCommit, files: receipt.files, bytes: receipt.bytes, substituteAssets: receipt.substituteAssets }));
+          NODE
       - name: Check official current inventory without rewriting evidence
         run: |
           node scripts/materialize-current-prop-catalogue-20261203.mjs

@@ -11,6 +11,7 @@ import ts from "typescript";
 const root = new URL("../", import.meta.url).pathname;
 const core = await build({
   stdin: { contents: [
+    'export * from "./app/game/playerProstheticsVisualV1.ts";',
     'export * from "./app/game/hunterCasterColorsV188.ts";',
     'export * from "./app/game/hunterPieceZonesV148.ts";',
     'export * from "./app/game/hunterRig.ts";',

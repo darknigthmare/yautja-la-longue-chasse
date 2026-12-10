@@ -25,6 +25,8 @@ on:
       - 'tests/expedition-roster-assignment.test.mjs'
       - 'tests/pod-audio.test.mjs'
       - 'scripts/qa-pod-systems.mjs'
+      - 'scripts/runtime-v113-inputs.json'
+      - 'scripts/lib/exact-runtime-materialization-20261209.mjs'
       - 'docs/qa/current-integration-20261103/runtime-inputs.json'
       - 'docs/qa/current-integration-20261208/**'
       - '.github/workflows/pod-systems.yml'
@@ -91,6 +93,17 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Materialize the exact current runtime declaration
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          import { declaredRuntimeSourceInputs, materializeExactGitInputs } from './scripts/lib/exact-runtime-materialization-20261209.mjs';
+          const root = process.cwd(), sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          const receipt = await materializeExactGitInputs({ root, sourceCommit,
+            files: declaredRuntimeSourceInputs({ root, sourceCommit }),
+            scope: 'Current declared runtime sources from this exact checkout; historical inventories and public byte pins remain independently checked.' });
+          console.log(JSON.stringify({ sourceCommit, files: receipt.files, bytes: receipt.bytes, substituteAssets: receipt.substituteAssets }));
+          NODE
       - name: Materialize original runtime inputs and native arrival artwork
         run: |
           node --input-type=module <<'NODE'

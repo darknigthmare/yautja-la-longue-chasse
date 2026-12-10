@@ -4,7 +4,7 @@ import { useState } from "react";
 import HunterChromaticForgeV113 from "../game/HunterChromaticForgeV113";
 import HunterLookBasics from "../game/HunterLookBasics";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "../game/HunterPieceForgeV146";
-import HunterRigPreview from "../game/HunterRigPreview";
+import BiomaskInspectionPreviewV1 from "../game/BiomaskInspectionPreviewV1";
 import HunterRearInspectionV180 from "../game/HunterRearInspectionV180";
 import HunterOfficialAssemblyPickerV183 from "../game/HunterOfficialAssemblyPickerV183";
 import HunterOfficialVariantArchiveV181 from "../game/HunterOfficialVariantArchiveV181";
@@ -34,6 +34,7 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
   const [draftChromatics, setDraftChromatics] = useState<HunterChromaticsV113 | null>(null);
   const [showMask, setShowMask] = useState(true);
   const [aiming, setAiming] = useState(false);
+  const [inspectBiomask, setInspectBiomask] = useState(false);
   const [view, setView] = useState<"right" | "left" | "rear">("right");
   const [trainingKey, setTrainingKey] = useState<TrainingArchetypeKeyV214>(() => trainingArchetypeV214(save.appearance).key);
   const appearance = {
@@ -76,17 +77,25 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
     onNotify("Références appliquées dans cet essai. Les sprites absents ne sont pas créés et aucun équipement de combat n’est accordé.");
   };
   const maskWorn = showMask && hunterAppearanceHasMask(appearance);
-  const canAim = maskWorn && save.loadout.weaponIds.includes("plasma-caster");
+  const canAim = !inspectBiomask && maskWorn && save.loadout.weaponIds.includes("plasma-caster");
+  const inspectMask = (next: HunterAppearance) => {
+    setInspectBiomask(true);
+    setShowMask(hunterAppearanceHasMask(next));
+    setAiming(false);
+    setView(current => current === "rear" ? "right" : current);
+  };
 
   return <div className={styles.forgeLab} data-dev-appearance-exercise>
     <div className={`${styles.forgePreview} ${styles.appearancePreview}`} data-dev-appearance-preview>
       <div className={styles.actions} role="group" aria-label="Angle de l’aperçu">
         <button type="button" disabled={disabled} aria-pressed={view === "right"} onClick={() => setView("right")}>Profil droit</button>
         <button type="button" disabled={disabled} aria-pressed={view === "left"} onClick={() => setView("left")}>Profil opposé</button>
-        <button type="button" disabled={disabled} aria-pressed={view === "rear"} onClick={() => setView("rear")}>Dos · inspection</button>
+        <button type="button" disabled={disabled} aria-pressed={view === "rear"}
+          onClick={() => { setInspectBiomask(false); setView("rear"); }}>Dos · inspection</button>
       </div>
       {view === "rear" ? <HunterRearInspectionV180 appearance={appearance} weaponIds={save.loadout.weaponIds} size={280} /> :
-        <HunterRigPreview appearance={appearance} armorId={save.loadout.armorId}
+        <BiomaskInspectionPreviewV1 appearance={appearance} armorId={save.loadout.armorId}
+          enabled={inspectBiomask} onEnabledChange={setInspectBiomask} disabled={disabled}
           weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds}
           maskWorn={maskWorn} aiming={aiming && canAim} facing={view === "left" ? -1 : 1} size={280} />}
       <button type="button" aria-pressed={maskWorn} disabled={disabled || !hunterAppearanceHasMask(appearance)}
@@ -97,15 +106,15 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
     <div className={styles.appearanceEditors}>
       <HunterLookBasics appearance={save.appearance} skinOptions={HUNTER_SKIN_TONES} disabled={disabled}
         assemblyProgressV188={progressFromSaveV196(save)}
-        onInspectFace={() => { setShowMask(false); setView("right"); }} onInspectRear={() => setView("rear")}
+        onInspectFace={() => { setInspectBiomask(true); setShowMask(false); setAiming(false); setView("right"); }}
+        onInspectRear={() => { setInspectBiomask(false); setView("rear"); }} onInspectMask={inspectMask}
         editorLinks={{ chromatics: "#dev-hunter-pigments", pieces: "#dev-hunter-pieces" }}
         onChange={(next, field) => {
           if (disabled) return;
           const normalized = normalizeHunterAppearanceV146(next);
           replaceSave({ ...readSave(), appearance: normalized });
           if (field === "biomaskFitsV1") {
-            setShowMask(hunterAppearanceHasMask(normalized));
-            setView(current => current === "rear" ? "right" : current);
+            inspectMask(normalized);
           }
         }} />
       <section className={styles.studySection} data-dev-official-appearance>
@@ -130,10 +139,7 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
       <div id="dev-hunter-pieces">
         <HunterPieceForgeV146 save={save} disabled={disabled}
           onPreview={setDraftPieces} onCommit={commitPieces}
-          onInspectMask={next => {
-            setShowMask(hunterAppearanceHasMask(next));
-            setView(current => current === "rear" ? "right" : current);
-          }} />
+          onInspectMask={inspectMask} />
       </div>
     </div>
   </div>;

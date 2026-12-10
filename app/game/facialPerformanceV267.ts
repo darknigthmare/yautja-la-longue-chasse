@@ -1,17 +1,22 @@
 import type { HunterBodyMorphId } from "./types";
+import distinctHeadRegistrationV1 from "./data/hunterHeadDistinctRegistrationV1.json" with { type: "json" };
 
 /** Seconds, radians and source-crop coordinates. Cosmetic state never changes the rig root. */
-export type YautjaFaceFamilyV267 = "classic" | "elder" | "super" | "feral";
+export type YautjaFaceFamilyV267 = "classic" | "elder" | "super" | "feral" | "young" | "huntress";
 export type YautjaFaceCueV267 = "idle" | "observe" | "click" | "growl" | "roar" | "pain" | "blink";
-export const YAUTJA_FACE_FAMILIES_V267: readonly YautjaFaceFamilyV267[] = ["classic", "elder", "super", "feral"];
+export const YAUTJA_FACE_FAMILIES_V267: readonly YautjaFaceFamilyV267[] = ["classic", "elder", "super", "feral", "young", "huntress"];
 export const YAUTJA_FACE_CUES_V267: readonly YautjaFaceCueV267[] = ["idle", "observe", "click", "growl", "roar", "pain", "blink"];
 
-/** Measured on the native V62 three-quarter PNGs (2026-12-08). These are not frontal heads. */
+/** Native three-quarter source registrations; these are not frontal heads.
+ * The four original V267 anchors remain intact. Young/Huntress use their own
+ * generated source landmarks, with provenance in the adjacent registration file. */
 export const YAUTJA_FACE_REGISTRATION_V267 = {
   classic: { forehead: [.66, .40], leftEye: [.596, .506], rightEye: [.785, .522], upperLeft: [.566, .604], upperRight: [.822, .605], lowerLeft: [.558, .720], lowerRight: [.835, .729], mouth: [.711, .665], spread: 1 },
   elder: { forehead: [.66, .40], leftEye: [.607, .511], rightEye: [.783, .527], upperLeft: [.584, .601], upperRight: [.824, .603], lowerLeft: [.584, .728], lowerRight: [.833, .733], mouth: [.719, .673], spread: .84 },
   super: { forehead: [.62, .35], leftEye: [.532, .474], rightEye: [.758, .473], upperLeft: [.462, .536], upperRight: [.848, .540], lowerLeft: [.474, .752], lowerRight: [.865, .751], mouth: [.663, .650], spread: 1.17 },
   feral: { forehead: [.66, .32], leftEye: [.589, .461], rightEye: [.839, .464], upperLeft: [.578, .565], upperRight: [.863, .565], lowerLeft: [.637, .733], lowerRight: [.861, .730], mouth: [.746, .662], spread: .91 },
+  young: distinctHeadRegistrationV1.young.registration,
+  huntress: distinctHeadRegistrationV1.huntress.registration,
 } as const;
 
 /** Authored timing, not a claim of frame-exact reproduction of a film shot. */
@@ -27,7 +32,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 
 const smooth = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
 const pulse = (t: number, attack: number, release: number, duration: number) => smooth(t / attack) * (1 - smooth((t - (duration - release)) / release));
 export function yautjaFaceFamilyV267(morph: HunterBodyMorphId | YautjaFaceFamilyV267): YautjaFaceFamilyV267 {
-  return morph === "elder" || morph === "super" || morph === "feral" ? morph : "classic";
+  return morph === "elder" || morph === "super" || morph === "feral" || morph === "young" || morph === "huntress" ? morph : "classic";
 }
 function spontaneousBlink(now: number): number {
   const phase = ((now % 4.7) + 4.7) % 4.7;

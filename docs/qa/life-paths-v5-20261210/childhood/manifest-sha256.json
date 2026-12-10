@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-10",
+  "baseCommit": "ca78a87ff2d9d2ed6fdd1126236d928705d58213",
+  "scope": "Final childhood V5 sources, tests, recipes and selected raw evidence; the parent integrates other life paths separately. Not a commit hash for the uncommitted delivery.",
+  "files": [
+    {
+      "path": "app/game/NurseryPrologueScreen.tsx",
+      "bytes": 62923,
+      "sha256": "f36271da9bc18cc1fb7143e2095b7471ee15074596324604a6bf1b0a249b2d69"
+    },
+    {
+      "path": "app/game/NurseryPrologueScreen.module.css",
+      "bytes": 11724,
+      "sha256": "f28ecc0df0fc696726334a154eff11199c56458389bffa919622062b9b7a8bc4"
+    },
+    {
+      "path": "app/game/childhoodChapterRenderingV3.ts",
+      "bytes": 16628,
+      "sha256": "c659bd4cf0e6b233d6df2975a4d5d5441ac1e1b374086788abda6fa5f76d46df"
+    },
+    {
+      "path": "app/game/childhoodRouteRenderingV5.ts",
+      "bytes": 4088,
+      "sha256": "03cfe88acd9fe4068c5dbf2d1318c88afeb4609532e5a7abb9484dd8ad5f0c1f"
+    },
+    {
+      "path": "app/game/systems/birthOriginsV1.ts",
+      "bytes": 19897,
+      "sha256": "4688842e88e064d6e696f117a18e12b0d1af75e004314e2458a4da5d456cd86e"
+    },
+    {
+      "path": "app/game/systems/childhoodChaptersV3.ts",
+      "bytes": 29267,
+      "sha256": "eda36f186b9f57ba3e669217276b5e09c9d98d753a3fe40315713eb1b818a9d4"
+    },
+    {
+      "path": "app/game/systems/childhoodRoutesV5.ts",
+      "bytes": 5424,
+      "sha256": "6fdf0374a3783931b8d0c9ae1f62d68e01339877c0fdf1cfa40fa539437b3275"
+    },
+    {
+      "path": "app/game/systems/childhoodFieldV5.ts",
+      "bytes": 6551,
+      "sha256": "b63907c3cef4708caeca768b934025675d945dc389a3a99da17da326ef56c79e"
+    },
+    {
+      "path": "app/game/systems/childhoodGestureV4.ts",
+      "bytes": 5273,
+      "sha256": "853fadde87d7113ba475399f602640a92ca9cc4888c6d47ac41297b10fb4892f"
+    },
+    {
+      "path": "tests/childhood-routes-v5.test.mjs",
+      "bytes": 14091,
+      "sha256": "9b1dea5170cb4e5d1a45ffcf8399ca04d46bf4d1d3e9cd887c06bc29a7d8b613"
+    },
+    {
+      "path": "tests/childhood-chapters-v3.test.mjs",
+      "bytes": 13264,
+      "sha256": "342c5ca8b41b3f32007e315ff463368f62e05847bc35f3e0869b37587c44bdbe"
+    },
+    {
+      "path": "tests/helpers/childhood-routes-v5.mjs",
+      "bytes": 4363,
+      "sha256": "a2cec6bed67e82af1e4f13c7c753ed9e013190d2bbb35dd543d99950e63085af"
+    },
+    {
+      "path": "scripts/qa-childhood-routes-v5.mjs",
+      "bytes": 22198,
+      "sha256": "5c513a163cbf3bffc971219836e0d586c3e0bcbb0cc02ef8dce5caf1f15820d6"
+    },
+    {
+      "path": "scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 22077,
+      "sha256": "468780818b29812c950e326fd45325209d23bcf1e780211d7f1fcefc1048b9e3"
+    },
+    {
+      "path": "docs/gameplay/childhood-routes-v5-20261210.md",
+      "bytes": 10771,
+      "sha256": "6df091b6a5dbc1a926f5dff50d6330bdbd734ef0fa7fb769ae7a881c6558cfe6"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/README.md",
+      "bytes": 8842,
+      "sha256": "f1bed1407def84a93da08315a10ee935b935bebe7474906ce591296e08197057"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/arid-water-cargo-route.png",
+      "bytes": 810699,
+      "sha256": "fceab40ff4332cb09e46f3e2464683ffe58ab15caf68e262be5ee6be792919f8"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/basalt-frame-cargo-route.png",
+      "bytes": 731278,
+      "sha256": "0e540376a75ccb5cb72f6826ebfa411f8c22421292d06661eccadb47132f253e"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/browser-legacy.log",
+      "bytes": 1839,
+      "sha256": "afb2ef5a779c1224a5c661e7528c5f056184d7b355b1b56b147056f8731376a8"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/browser-v5.log",
+      "bytes": 10291,
+      "sha256": "cd69e66682a09247bc914cb1f219be55eb96292432ad8ee0688be048725e3fc3"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/canopy-partner-partner-junction.png",
+      "bytes": 895130,
+      "sha256": "c497b6ab7703a28778115addb4ae16abbbab3f075194e0ddba30fc9b1f31d5bc"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/cavern-trail-preparation.png",
+      "bytes": 804995,
+      "sha256": "62bbc91e9e0ef571454d8bd1c99149292e8c631eeb3cfe02a1e91a3e878a780d"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/crags-relay-upper-route.png",
+      "bytes": 833975,
+      "sha256": "22e7f428de239765121290756f681ee0e5d74b66c78f5289de6c77a0a9525f4f"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/marsh-float-cargo-route.png",
+      "bytes": 219692,
+      "sha256": "98ff68ea24a72d3315a4afb3209eb55b93a33767cf281774f6e5a8158df2d829"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/marsh-partner-return.png",
+      "bytes": 222492,
+      "sha256": "c5923e112b09b26160d6aae293f55ae8e713645a3f65d03c64dd7081be233755"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/report-legacy-4.json",
+      "bytes": 2211,
+      "sha256": "ce87c42ef4130fee09f4054d8e418689b9d8abb17051145cf2984b4c36ce2041"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/report-v5-all-12.json",
+      "bytes": 12795,
+      "sha256": "3c2c2a203a1bd45dec09406b26f7dcd3c25656e32d67b521498fd5a21b3a88dc"
+    },
+    {
+      "path": "docs/qa/life-paths-v5-20261210/childhood/tests.log",
+      "bytes": 7943,
+      "sha256": "b6f4bc4c43084b9b5bdcee8fb7622d2c28c10c16492b43bdc89f915354788be9"
+    }
+  ]
+}

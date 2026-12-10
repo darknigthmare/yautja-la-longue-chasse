@@ -23,6 +23,14 @@ const bundle = await build({
     export { defaultSave } from "./app/game/save.ts";
     export { WEAPONS, WEAPON_BY_ID, HUNT_HONOR_CODE } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
+    export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/systems/huntTrophyVictoryV282.ts";
+    export { carriedFieldSpecimensV112 } from "./app/game/systems/fieldStashV112.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/producedArsenal.ts";
@@ -87,6 +95,7 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "clamp", "selectedHandWeapon", "equippedWeapon",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
+  "drawPlayerProstheticArmV1", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "currentFieldTrophyVictoryV282",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
   "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
   "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];

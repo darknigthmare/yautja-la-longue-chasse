@@ -4,7 +4,7 @@ import { reserveHuntDriverV2 } from './reserve-hunt-driver-v2.mjs';
 /** An established Elite campaign and an already recruited Kar'hek are declared
  * fixtures. After the first write every hunt position, injury and return below
  * comes from deterministic inputs replayed by the production campaign writer. */
-export function reserveRescueCampaignV1(source, { rescue = true, terrainRules = 'habitat-v3' } = {}) {
+export function reserveRescueCampaignV1(source, { rescue = true, terrainRules = 'habitat-v3', presentationRules } = {}) {
   const saves = source.load('app/game/save.ts');
   const domain = source.load('app/game/systems/reserveHuntV1.ts');
   const sim = source.load('app/game/systems/reserveHuntSimulationV1.ts');
@@ -54,7 +54,8 @@ export function reserveRescueCampaignV1(source, { rescue = true, terrainRules = 
   act({ type: 'buy', offerId: offer.id });
   act({ type: 'configure', draft: { ...game.save.reserveHuntV1.draft, allyIds: ['karhek'],
     preyIds: game.save.reserveHuntV1.captives.map(c => c.id), doctrine: 'clan', dropZoneId: 'near', preyArmament: 'original', headStartSeconds: 0 } });
-  act({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules, ...(rescue ? { rescueRules: 'support-rescue-v1' } : {}) });
+  act({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules,
+    ...(rescue ? { rescueRules: 'support-rescue-v1' } : {}), ...(presentationRules ? { presentationRules } : {}) });
   const pilot = reserveHuntDriverV2(worlds);
   return { game, act, prepare, commit, advance, pilot, sim, domain, saves, worlds };
 }

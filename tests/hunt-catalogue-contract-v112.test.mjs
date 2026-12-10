@@ -7,6 +7,7 @@ const compiled=await build({stdin:{contents:[
   "anatomyHarvestV112","carcassSupportsV112","canopyTraversalV112",
   "harvestInventoryV112","huntAccessibilityV112","ritesOfHuntV77","huntRitesRuntimeV77",
 ].map(name=>'export * from "./app/game/systems/'+name+'";').join("\n")+
+  '\nexport {LEGACY_ANATOMY_CATALOGUE_V112} from "./app/game/systems/anatomyCatalogueDataV282";'+
   '\nexport {defaultSave,normalizeSave,parseSaveImport} from "./app/game/save";',
   resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
@@ -24,6 +25,10 @@ const expectedSpeciesActions=Object.fromEntries([
   ["pelagos-m--razor-shark","hide tissue"],
 ].flatMap(([species,parts])=>species.split(" ").map(id=>[id,parts.split(" ")])));
 const species=Object.keys(expectedSpeciesActions);
+// V282 adds authored parts (including mutually exclusive extractions). This
+// historical contract still checks every original V112 part against production,
+// without treating new species or new parts as regressions in the old catalogue.
+const legacyParts=id=>api.anatomyPartsV112(id).filter(part=>expectedSpeciesActions[id].includes(part.partId));
 const partFields=part=>({label:part.label,massKg:part.massKg,volumeUnits:part.volumeUnits,
   seconds:part.seconds,fragility:part.fragility,requiresFlay:part.requiresFlay});
 const documentedParts=row=>row.rule.split("\n").map(line=>{
@@ -40,7 +45,7 @@ const parameter=number=>{
 
 test("every one of the 39 documented V112 fauna species retains its exact production parts and physical values",()=>{
   assert.equal(species.length,39);
-  const legacySpecies=Object.keys(api.ANATOMY_CATALOGUE_V112).filter(id=>
+  const legacySpecies=Object.keys(api.LEGACY_ANATOMY_CATALOGUE_V112).filter(id=>
     !id.startsWith("isles:")&&!api.HUMAN_SKULL_PREY_IDS_V270.includes(id));
   assert.deepEqual(legacySpecies.sort(),[...species].sort());
   const catalogue=rows.filter(row=>/^CAT112-\d+$/.test(row.id)&&row.id!=="CAT112-00");
@@ -48,7 +53,7 @@ test("every one of the 39 documented V112 fauna species retains its exact produc
   assert.deepEqual(catalogue.map(row=>row.topic).sort(),[...species].sort());
   let parts=0;
   for(const id of species){
-    const actual=api.anatomyPartsV112(id),row=catalogue.find(entry=>entry.topic===id);
+    const actual=legacyParts(id),row=catalogue.find(entry=>entry.topic===id);
     assert.deepEqual(actual.map(part=>part.partId),expectedSpeciesActions[id],id+": compatibility");
     assert.deepEqual(actual.map(partFields),documentedParts(row),id+": all names, masses, volumes, durations, fragilities and preparation guards");
     for(const part of actual){
@@ -60,11 +65,15 @@ test("every one of the 39 documented V112 fauna species retains its exact produc
     parts+=actual.length;
   }
   assert.equal(parts,56);
-  for(const id of ["unknown-human","weyland-synth","unknown-species","unknown--plant"]){
+  for(const id of ["unknown-human","unknown-species","unknown--plant"]){
     assert.deepEqual(api.anatomyPartsV112(id),[]);
+  }
+  // The explicitly authored synthetic now has mechanical extractions, while
+  // the old organic hide/tissue/bone prohibition remains exact.
+  assert.ok(api.anatomyPartsV112("weyland-synth").some(part=>part.action==="harvest-component"));
+  for(const id of ["unknown-human","weyland-synth","unknown-species","unknown--plant"])
     for(const action of ["harvest-hide","harvest-tissue","harvest-bone"])
       assert.equal(api.makeAnatomySpecimenV112("jungle-vey:0","corpse",id,action,100,true),null);
-  }
 });
 
 function scene(speciesId){
@@ -93,7 +102,7 @@ function operate(f,action,{rejectAtCompletion=false}={}){
   assert.equal(completion.accepted,!rejectAtCompletion,completion.message);
 }
 for(const id of species)test("finite anatomy, actual source restore and single campaign delivery: "+id,()=>{
-  const f=scene(id),parts=api.anatomyPartsV112(id);
+  const f=scene(id),parts=legacyParts(id);
   for(const action of ["harvest-hide","harvest-tissue","harvest-bone"]){
     if(!parts.some(part=>part.action===action))
       assert.equal(api.startHuntRiteV77(f.state,"body",action,f.context()).accepted,false,"Absent part is unavailable");

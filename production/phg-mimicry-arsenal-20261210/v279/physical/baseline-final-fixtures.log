@@ -1,0 +1,235 @@
+✖ freshly launched Combistick hits an exposed audio-decoy during its initial grace (15.372309ms)
+✖ freshly launched Combistick hits an exposed snare during its initial grace (5.1561ms)
+✖ freshly launched Combistick hits an exposed motion-sensor during its initial grace (3.417123ms)
+✖ launch grace excludes only the containing device and preserves the next device and wall contacts (3.440248ms)
+✖ native blade contact neutralizes audio-decoy once, only in active frames, including after resume (4.594749ms)
+✖ native blade contact neutralizes snare once, only in active frames, including after resume (4.469672ms)
+✖ native blade contact neutralizes motion-sensor once, only in active frames, including after resume (2.459498ms)
+✖ native blades require actual device overlap and an unblocked path for both orientations (2.673328ms)
+✖ devices and actors share nearest contact order and the same per-swing limit across resume (6.736581ms)
+✖ a native corpse-attached emitter is neutralized by its real blade contact without harming the corpse (7.016671ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3335.702228
+
+✖ failing tests:
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:105:3
+✖ freshly launched Combistick hits an exposed audio-decoy during its initial grace (15.372309ms)
+  AssertionError [ERR_ASSERTION]: launch grace must not bypass an exposed physical device
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:115:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:105:3
+✖ freshly launched Combistick hits an exposed snare during its initial grace (5.1561ms)
+  AssertionError [ERR_ASSERTION]: launch grace must not bypass an exposed physical device
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:115:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:105:3
+✖ freshly launched Combistick hits an exposed motion-sensor during its initial grace (3.417123ms)
+  AssertionError [ERR_ASSERTION]: launch grace must not bypass an exposed physical device
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:115:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:129:1
+✖ launch grace excludes only the containing device and preserves the next device and wall contacts (3.440248ms)
+  AssertionError [ERR_ASSERTION]: another device has full physical contact
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:142:25)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:149:3
+✖ native blade contact neutralizes audio-decoy once, only in active frames, including after resume (4.594749ms)
+  AssertionError [ERR_ASSERTION]: the native blade hitbox intersects and neutralizes the paid device
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:156:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:149:3
+✖ native blade contact neutralizes snare once, only in active frames, including after resume (4.469672ms)
+  AssertionError [ERR_ASSERTION]: the native blade hitbox intersects and neutralizes the paid device
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:156:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:149:3
+✖ native blade contact neutralizes motion-sensor once, only in active frames, including after resume (2.459498ms)
+  AssertionError [ERR_ASSERTION]: the native blade hitbox intersects and neutralizes the paid device
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:156:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:170:1
+✖ native blades require actual device overlap and an unblocked path for both orientations (2.673328ms)
+  AssertionError [ERR_ASSERTION]: opening the path during the same active swing permits the actual contact
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:184:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:189:1
+✖ devices and actors share nearest contact order and the same per-swing limit across resume (6.736581ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:203:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../v279-work/physical/baseline-final-fixtures.test.mjs:218:1
+✖ a native corpse-attached emitter is neutralized by its real blade contact without harming the corpse (7.016671ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs:232:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

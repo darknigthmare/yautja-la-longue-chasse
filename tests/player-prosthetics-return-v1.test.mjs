@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 import ts from "typescript";
 import { emptyPlayerProstheticsV1, recordPlayerSevereInjuryV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1 } from "../app/game/systems/playerProstheticsV1.ts";
 import { observePlayerAnatomicalTraumaV1 } from "../app/game/systems/playerProstheticsCombatV1.ts";
@@ -8,6 +10,15 @@ import { acheronReceivedSignal } from "../app/game/systems/acheronVacuum.ts";
 import { playerMedicalReturnViewV1 } from "../app/game/systems/playerProstheticsReturnV1.ts";
 import { retainUnchangedSaveReferencesV276 } from "../app/game/systems/mimicrySaveReferencesV276.ts";
 import { playerMedicalContactXFixtureV1 } from "../scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs";
+
+// completeMission also settles a possible apprentice trial. Keep that real
+// admission boundary: a clinical return without trial evidence must not gain one.
+const trialBundle = await build({ stdin: {
+  contents: 'export { settleApprenticeTrialV5 } from "./systems/apprenticeTrialV5";',
+  resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), loader: "ts",
+}, bundle: true, write: false, platform: "node", format: "esm", logLevel: "silent" });
+const { settleApprenticeTrialV5 } = await import("data:text/javascript;base64," +
+  Buffer.from(trialBundle.outputFiles[0].text).toString("base64"));
 
 const owner = "2026-12-09T10:00:00.000Z", at = "2026-12-09T11:00:00.000Z";
 const presence = { kind: "ship", roomId: "medbay", atTreatmentStation: true };
@@ -129,7 +140,7 @@ function returnedClient(hasTrauma, writeFails = false) {
     settleCampaignHuntSupportV2: () => ({ ok: true }), settleCampaignFieldSupplyV3: () => ({ ok: true }),
     applyMissionResult: (save, result) => ({ ...save, missionProgress: {
       ...save.missionProgress, [result.missionId]: { attempts: save.missionProgress[result.missionId].attempts + 1 } } }),
-    evaluateClanShipAccess: () => ({ allowed: true }), settlePlayerProstheticsHuntV1,
+    evaluateClanShipAccess: () => ({ allowed: true }), settlePlayerProstheticsHuntV1, settleApprenticeTrialV5,
     normalizePlanetInsertionPlan: () => null, settleCompanionResidenceMission: () => ({ accepted: true, changed: false }),
     settleTribunalReparationHuntV147: (_before, next) => next,
     setPendingHuntResult: value => { c.pending = value; }, setToast: value => c.messages.push(value),

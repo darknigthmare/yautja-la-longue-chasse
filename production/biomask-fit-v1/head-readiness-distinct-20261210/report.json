@@ -1,0 +1,1178 @@
+{
+  "schemaVersion": 1,
+  "sourceAnchor": "5196cffc3432e436d65390d0781ba91be5de38f3",
+  "purpose": "native-head-source-readiness",
+  "qualification": "technical-source-checks-only; artistic-fidelity-and-animation-not-certified",
+  "sources": [
+    {
+      "path": "app/game/biomaskCatalogueV62.ts",
+      "bytes": 4950,
+      "sha256": "f3f32609f9eb67d92ab1f1cccfacedd8c06dcb530cafcb3bb80b5d6440b8359b",
+      "gitBlob": "cfb3fee887c499727f17e6610a5efbd9e55ed476"
+    },
+    {
+      "path": "app/game/biomaskEditions.ts",
+      "bytes": 1541,
+      "sha256": "3334ce3d51846a571e7ad29874116d0f61620d24cd5b7ebdacf5fa9e760e8041",
+      "gitBlob": "c943c04457f8053bc6e0bbee1f2187cfb35621cc"
+    },
+    {
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "bytes": 7004,
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc",
+      "gitBlob": "6034055ebe65d0d0467c44e12b74925a9cd0571a"
+    },
+    {
+      "path": "app/game/conceptBiomasksV133.ts",
+      "bytes": 408,
+      "sha256": "0604a2a5d9572c2b5eb448a82150005e4972a7548885e284d525b3ab933c2d60",
+      "gitBlob": "fdc147e0bb019cd4a7c32311f70b03a177ea5805"
+    },
+    {
+      "path": "app/game/conceptMaskFitV137.ts",
+      "bytes": 1406,
+      "sha256": "cd93ef3e19eb8d78b91bd06d0d2cd9b015f3ba57f7362f16caeb5cf1c737afc3",
+      "gitBlob": "75dde3176a69daf27d59736c7243c9288da40290"
+    },
+    {
+      "path": "app/game/data/biomaskEditions.json",
+      "bytes": 447110,
+      "sha256": "b45049490cae09d6f4690e5b971edd3a45190005fbdcb7fc6256d52eaba70ead",
+      "gitBlob": "ea872545443a44b998d25c609bd8afe530331e05"
+    },
+    {
+      "path": "app/game/data/biomaskEditionsArchives.json",
+      "bytes": 131935,
+      "sha256": "cf7eb9652ef6d2a8e97ce1303c6e2b5b7a85bfb562bb89d6336b7c0121880e21",
+      "gitBlob": "8f2c770eb44b7cc09506ec434ac070cad5bc6618"
+    },
+    {
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "bytes": 43,
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20",
+      "gitBlob": "039eb8f703530659f7001fbaa8834400935e268b"
+    },
+    {
+      "path": "app/game/data/biomaskSocket.json",
+      "bytes": 46146,
+      "sha256": "3a37f03160c878577028d40fe045455cd4baa6cbf5928304ff1b68d4cb637bd5",
+      "gitBlob": "038477f83015c935985f9b7e4a9b81f1c6c5c603"
+    },
+    {
+      "path": "app/game/data/conceptBiomasksV133.json",
+      "bytes": 3575,
+      "sha256": "6c827ff1ad772883c74cffc3158f5558feec8a42f12ec1ddbaea34a15b5c040b",
+      "gitBlob": "66cc1c71a868bbc871f313cf8e54cc2c0b78686b"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "bytes": 4102,
+      "sha256": "c39cfa9869beadf272d7a05a1c00c98a9bdd6ba757adcfa991bbf49a6d265896",
+      "gitBlob": "c9b74ca7ff3ec66a4bc7e378888325fd98f4c68a"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "bytes": 21007,
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+      "gitBlob": "d4c2ac6162bbdf2e59b43491c14a00102df191fe"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "bytes": 19328,
+      "sha256": "751f5ebaf41105a12d1ed3772ac3581ff3bddc12c9793c82e44a287608764019",
+      "gitBlob": "d54266c6799b5319a2325cfcd2d5ae88d7e478f7"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 392816,
+      "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+      "gitBlob": "7f2e99740b4466cd8494d48c5457d92cccd5d0c2"
+    },
+    {
+      "path": "scripts/audit-hunter-head-readiness-v1.mjs",
+      "bytes": 11485,
+      "sha256": "1910e2e370083e03daae8c23c4fd2f462429818cbcd7b2853fe78aa9fec7135f",
+      "gitBlob": "179846a78d56608e5c93a06d32042805d18deabc"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "bytes": 14936,
+      "sha256": "84cbd3b70a450f15542649bd9fffdf9c886bafbf9152ceff83154e24d7a3ee10",
+      "gitBlob": "a847e6ef7f893abe54f5ba9f3cfc85a42afb27e5",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 5091,
+      "substantialPixels": 5043,
+      "transparentFraction": 0.948211669921875,
+      "bounds": {
+        "left": 94,
+        "top": 16,
+        "right": 181,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 94,
+        "top": 16,
+        "right": 74,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "e2a95db70e97dccb35d46a164aa8fe88ae46945559b2388f49abe7192bcef77d",
+      "silhouetteAlpha16Sha256": "d158b9eaf377d671e0c3afa06c62ea14ca50dfdd1679fefd1d41e1d2d80783b4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/head.webp",
+      "bytes": 15792,
+      "sha256": "ab3a84fcbacef538e03134128d567dc38e8b63ab8423879fd6186eca780327eb",
+      "gitBlob": "cd0274c854378b4a65947a6b005c54c8a2c49ca9",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 5571,
+      "substantialPixels": 5532,
+      "transparentFraction": 0.943328857421875,
+      "bounds": {
+        "left": 92,
+        "top": 16,
+        "right": 183,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 92,
+        "top": 16,
+        "right": 72,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "a6cd09670692be69c44a682ca9028a7a20d518f9494073dea74558adbb53f0ba",
+      "silhouetteAlpha16Sha256": "817f4b082b6a4dbbc7c498ea498a46b93a716df34663dc379d63620d943e9a9b"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp",
+      "bytes": 16078,
+      "sha256": "5c1a11e91073b2049aa5921eafab0d29dbfc35815145a7acfc4f5728b3666d7a",
+      "gitBlob": "7bf0d1c1f7800a5d1b16e84f6831536c60b19a86",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 5579,
+      "substantialPixels": 5523,
+      "transparentFraction": 0.9432474772135416,
+      "bounds": {
+        "left": 86,
+        "top": 16,
+        "right": 186,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 86,
+        "top": 16,
+        "right": 69,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "6d45549aa1faed8bcdb6b0c09176c07982375c468d3feb740fe9250d62b513cd",
+      "silhouetteAlpha16Sha256": "3f5f8d95371290765989997f9075d2966a08260b99b78c056d7930746745880e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp",
+      "bytes": 14598,
+      "sha256": "0e5c41252b91fb3d84b71c0c57cb1e07402a5681d4e2315efbd95a87beefc83e",
+      "gitBlob": "82bddded4827352c99237edee71e659b3805fbff",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 5063,
+      "substantialPixels": 5019,
+      "transparentFraction": 0.9484965006510416,
+      "bounds": {
+        "left": 92,
+        "top": 16,
+        "right": 177,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 92,
+        "top": 16,
+        "right": 78,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "0a8d693cc5bdf4beeb498494c5884c1e37a3ee4e03920cfdf6514f585d1fcd4b",
+      "silhouetteAlpha16Sha256": "30d7c5dce63d048d1270279f047e77c9e424d2c008af92274f62525d00a73fb8"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp",
+      "bytes": 16836,
+      "sha256": "45055e6e2fb39bad33b058763c92ec0bb011bf1e76c53f9546eda1c86b6205a1",
+      "gitBlob": "63a7f504e48ae4a5d8d04fd75ce145f8040efd4b",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 6156,
+      "substantialPixels": 6108,
+      "transparentFraction": 0.9373779296875,
+      "bounds": {
+        "left": 85,
+        "top": 16,
+        "right": 190,
+        "bottom": 101
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 85,
+        "top": 16,
+        "right": 65,
+        "bottom": 282
+      },
+      "visibleRgbaSha256": "8ac801410020202817fdfea905f2d85b33e3e9df50d425ec02af292b0035165a",
+      "silhouetteAlpha16Sha256": "6ec75ecc678ca89d31a41043f931d2deae267c9a36677614d2eb8bccc24597a8"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp",
+      "bytes": 15110,
+      "sha256": "08fc005377f5c438b7f5a5ed616d7e23e15e6c092273e4e4bc290dbe57d91893",
+      "gitBlob": "d5f39c795c46293363ac6daeb9e0650ef492094f",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 5335,
+      "substantialPixels": 5285,
+      "transparentFraction": 0.9457295735677084,
+      "bounds": {
+        "left": 94,
+        "top": 16,
+        "right": 183,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 94,
+        "top": 16,
+        "right": 72,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "11818dcbc38cf5d2bf484c2dfaeac100904520d91ff81d5d99d9f8037efb2dd8",
+      "silhouetteAlpha16Sha256": "b71774d155f974ec2b274a80a4584f8f51e57b377f499569d3d21d16f16a5e83"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp",
+      "bytes": 12708,
+      "sha256": "bc0a41b70ae3334c2a387ea3d039f2e257b7563ac7b1355a6589f27a9461779c",
+      "gitBlob": "b546b8dc78ad45ddacc8d47177844773484eaa0e",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 4181,
+      "substantialPixels": 4072,
+      "transparentFraction": 0.9574686686197916,
+      "bounds": {
+        "left": 94,
+        "top": 16,
+        "right": 175,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 94,
+        "top": 16,
+        "right": 80,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "eafb7adcc75a29119c7c451ee8fd44745d1aa5d42c562ca55674dad5c4e634e7",
+      "silhouetteAlpha16Sha256": "2af9e92b820b36317c093c18ad811441747d16b355f0fbda4989c913557c8283"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "bytes": 905282,
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206",
+      "gitBlob": "9ce410ea16c825d2ca11d181c0324839f81f90c7",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 636355,
+      "substantialPixels": 621315,
+      "transparentFraction": 0.5953268520002339,
+      "bounds": {
+        "left": 0,
+        "top": 51,
+        "right": 1231,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 51,
+        "right": 22,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "075e1f8fc9ba46e54b271fdcfecdd0152829f383a39a2c192a707fdb58dd902e",
+      "silhouetteAlpha16Sha256": "ebf1fb972a34cd3d568595b2f1455c0ea7da10554d5a1ee047c88de336a64f72"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/elder-legacy-clan.webp",
+      "bytes": 12990,
+      "sha256": "36e655eb336bf903c63b736d1fae99ec481775d5acad872646117488d8835faa",
+      "gitBlob": "e9c7b0adf87e35d1fd2e398814648a459ee65c73",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 4533,
+      "substantialPixels": 4435,
+      "transparentFraction": 0.953887939453125,
+      "bounds": {
+        "left": 92,
+        "top": 16,
+        "right": 177,
+        "bottom": 99
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 92,
+        "top": 16,
+        "right": 78,
+        "bottom": 284
+      },
+      "visibleRgbaSha256": "fb33ec5fddb248ea39c31db6cf1ca911810105599c0d186b670a4a5e96796c9e",
+      "silhouetteAlpha16Sha256": "852c84ec7a821ed7022cd2624e95ecd15543663f73ae0e37ab22e48ca7dbe732"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/elder-reference.webp",
+      "bytes": 941830,
+      "sha256": "10d157b53786b42ca0a1823a5ea81fed03a726b05e1623a5a09394af5f5c0ab4",
+      "gitBlob": "8bb31a2a017132b8d07f8d039d40920431d99cfa",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 645885,
+      "substantialPixels": 629342,
+      "transparentFraction": 0.5892665003090589,
+      "bounds": {
+        "left": 0,
+        "top": 21,
+        "right": 1233,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 21,
+        "right": 20,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "3f1383eedc2770d11f7586696de9a97c7b9e65006ba65bf8e5a113e009c77b03",
+      "silhouetteAlpha16Sha256": "899a4b83dd711a6097d021c71ac18115f45208f2ec8f93e20de9ec236298a37a"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/feral-legacy-clan.webp",
+      "bytes": 13218,
+      "sha256": "6cad400277647f769b1d0e40bd5857031391cf343f793362444cc733f1882353",
+      "gitBlob": "27a6fd8fee75f5612f9d1978416a81cb0ba82c4e",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 4571,
+      "substantialPixels": 4468,
+      "transparentFraction": 0.9535013834635416,
+      "bounds": {
+        "left": 86,
+        "top": 16,
+        "right": 179,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 86,
+        "top": 16,
+        "right": 76,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "f47180c26a855c1f16156909c3c14309524665581406b9a422bade9fce703e96",
+      "silhouetteAlpha16Sha256": "3a5f9329666f0bd5ab27eed86f2eabdc1216de623a76b70fbdb6fd6095babc43"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/feral-reference.webp",
+      "bytes": 674026,
+      "sha256": "0526c823f8636ff8b7c668125d03c7aeb7236e38c792b0b9e657332609ad0ca2",
+      "gitBlob": "a7549cf1a1a569ad2ebee09380ec3426817bed13",
+      "width": 1122,
+      "height": 1402,
+      "visiblePixels": 552844,
+      "substantialPixels": 535924,
+      "transparentFraction": 0.6485514709060903,
+      "bounds": {
+        "left": 0,
+        "top": 19,
+        "right": 1095,
+        "bottom": 1401
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 19,
+        "right": 26,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "36f45527208481c249b6e4b3dacae81a588f2a3c050c3a56848112d923b30dd0",
+      "silhouetteAlpha16Sha256": "93e87aab3c8fe641112ce03b41ab2fede87f3b5f872c2e47a04c8e38f1ac012e"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/huntress-legacy-clan.webp",
+      "bytes": 12090,
+      "sha256": "37c4645f1e186cb775c047860bc94141d70291812bd8e06c68b8a3cc4c37e754",
+      "gitBlob": "814dcbd90d834f6f88674e74da48e3ce18b5a082",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 4059,
+      "substantialPixels": 3959,
+      "transparentFraction": 0.958709716796875,
+      "bounds": {
+        "left": 92,
+        "top": 16,
+        "right": 172,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 92,
+        "top": 16,
+        "right": 83,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "53b23fb0c30b7ed5775a08f0ff0fc1499e8507e881b0d05078810126e0badad8",
+      "silhouetteAlpha16Sha256": "a4f64cd6d8142eb22d02fab75724eb68e82a83736042f77de60730f488a39946"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/huntress-reference.webp",
+      "bytes": 884676,
+      "sha256": "703a9113328a8d29c7a92dce8348d72bca71eada437075f1975515c7ddf5c5a2",
+      "gitBlob": "5a19719129714f98add87ae473191f063ccc6d31",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 608435,
+      "substantialPixels": 587291,
+      "transparentFraction": 0.6130818382770032,
+      "bounds": {
+        "left": 0,
+        "top": 25,
+        "right": 1231,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 25,
+        "right": 22,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "d48fd08da6604c702eb0dbcc247a6b80bfc5d53fb4b0242876625acf9fed7e10",
+      "silhouetteAlpha16Sha256": "017eb4933dda482651f7e11ad7f960f99d699ff79f1f9a994ab33274cfe0aca7"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/super-legacy-clan.webp",
+      "bytes": 14558,
+      "sha256": "51eabde5ac1fdca981bebfc3735d54aaaa5ed33a02a33e5a70b7601110a17f67",
+      "gitBlob": "d1795afc46ff8466df954f53bbdd47af91ca9ddd",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 5239,
+      "substantialPixels": 5137,
+      "transparentFraction": 0.9467061360677084,
+      "bounds": {
+        "left": 85,
+        "top": 16,
+        "right": 184,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 85,
+        "top": 16,
+        "right": 71,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "8666fda1a0adb6eafb5642bb91cd7f96d78018de681dd8de02ca90d5400b3673",
+      "silhouetteAlpha16Sha256": "339cd3de47ae3575e735926e9c0f6f6bf7e8314b9bb3bd7b572bf4de9098ccb1"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "bytes": 942392,
+      "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15",
+      "gitBlob": "c8e828982665c04052c942e9f3131af8bc1e8954",
+      "width": 1199,
+      "height": 1312,
+      "visiblePixels": 597421,
+      "substantialPixels": 580770,
+      "transparentFraction": 0.6202240434101589,
+      "bounds": {
+        "left": 0,
+        "top": 9,
+        "right": 1151,
+        "bottom": 1311
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 9,
+        "right": 47,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "2078d2b34cbeb1edd32662291ed147adc861874471cab7bdc0f2450476da27d9",
+      "silhouetteAlpha16Sha256": "a9c89ac142cc1518e701559705d2f70372f05aaf424539ed8d5c8a0b57f422ba"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/young-legacy-clan.webp",
+      "bytes": 12572,
+      "sha256": "fec104f839f6162c20c8a184307135bee78198b1134a3731a666ac0a5d560fd5",
+      "gitBlob": "1f3205c5cdc18510938b13e2339fd0ec8089b280",
+      "width": 256,
+      "height": 384,
+      "visiblePixels": 4377,
+      "substantialPixels": 4268,
+      "transparentFraction": 0.955474853515625,
+      "bounds": {
+        "left": 94,
+        "top": 16,
+        "right": 178,
+        "bottom": 100
+      },
+      "borderAlphaMax": 0,
+      "alphaMargin": {
+        "left": 94,
+        "top": 16,
+        "right": 77,
+        "bottom": 283
+      },
+      "visibleRgbaSha256": "8d1ebbffe0604a92ce9197f90f985f76fc499a5e2685f0daa32bf18f7323fa13",
+      "silhouetteAlpha16Sha256": "f629e9e94784cb8f53a601812dec642aba0a8d87c91bfd603190bd43a2bde396"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/young-reference.webp",
+      "bytes": 759558,
+      "sha256": "6c62dca5674ca5f8e6f2bbb385a8e9c983e5c80e1c7ad6201f77f5d02b3448eb",
+      "gitBlob": "806d94a13f4878327c2f4518caca3f7764abd295",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 533194,
+      "substantialPixels": 518930,
+      "transparentFraction": 0.6609293641527336,
+      "bounds": {
+        "left": 0,
+        "top": 21,
+        "right": 1233,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 21,
+        "right": 20,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "e978553ca3ed00c9bce536de614441eecd753a495162b6dd9362e9637c964f77",
+      "silhouetteAlpha16Sha256": "2e42af1d1e8961f3ef0643789685ed36feb6b7268f0b788b25ca0ccde91ac4a1"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/classic-head.png",
+      "bytes": 1434487,
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+      "gitBlob": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 772469,
+      "substantialPixels": 750795,
+      "transparentFraction": 0.5087687502066751,
+      "bounds": {
+        "left": 0,
+        "top": 51,
+        "right": 1231,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 51,
+        "right": 22,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "53298a1c92f1ad796adc20cc5c6a87d121695109118c12daeafe2162c7e57da7",
+      "silhouetteAlpha16Sha256": "e999c5ed63845987183a6d0e6a2232f88f86bd21c050478e45e8e1466a80ed56"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/elder-head.png",
+      "bytes": 1581931,
+      "sha256": "f9aae9ef9723b7bf20002a66b75130c34c8898ba49ceab91fa9b4b870103d12a",
+      "gitBlob": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 774383,
+      "substantialPixels": 751223,
+      "transparentFraction": 0.5075515924798222,
+      "bounds": {
+        "left": 0,
+        "top": 21,
+        "right": 1233,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 21,
+        "right": 20,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "3cd4bff58f22b546db9fb6c04a80a7c1672123c8e6b4cafe7c10814fd40298e8",
+      "silhouetteAlpha16Sha256": "59fd53e7ff93c842078f08685234c10b63e34f59c9eecb03fdd5c02dd42cbaa2"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/feral-head.png",
+      "bytes": 1228956,
+      "sha256": "98e248ad3fce6d6157f8b0d79593dbe822dd9b09652eff84cb6ba3527852ec0c",
+      "gitBlob": "522b94378ec08531420429f8087f7406916b4b5a",
+      "width": 1122,
+      "height": 1402,
+      "visiblePixels": 733608,
+      "substantialPixels": 710949,
+      "transparentFraction": 0.5336379656258821,
+      "bounds": {
+        "left": 0,
+        "top": 19,
+        "right": 1103,
+        "bottom": 1401
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 19,
+        "right": 18,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "28b600fd455144a5dea75a74ac68ce42eeb870bfa2f54e067aaf5c122a88be6d",
+      "silhouetteAlpha16Sha256": "e74594233b384097bdf4c7639cf4cbcef114ef18827d3b83680fe1db45590213"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/huntress-head.png",
+      "bytes": 1306231,
+      "sha256": "751469e53dd9c5be6e32fea192e6b26fa19e667b16259398cf3f7cb0b5992a99",
+      "gitBlob": "b506bd504d10f8a7055233a78571d8bdda698bcd",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 631759,
+      "substantialPixels": 598558,
+      "transparentFraction": 0.5982495567612667,
+      "bounds": {
+        "left": 0,
+        "top": 15,
+        "right": 1239,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 15,
+        "right": 14,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "38ba82279e8527a1c0622658234a986138290b0b7157535ebb5af2fb411bf60d",
+      "silhouetteAlpha16Sha256": "60c195ee106460e8fe0819cb0418c67ed9dc87e19a64b9af69322eeebbcd6e90"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/super-head.png",
+      "bytes": 1802252,
+      "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9",
+      "gitBlob": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+      "width": 1199,
+      "height": 1312,
+      "visiblePixels": 828796,
+      "substantialPixels": 801066,
+      "transparentFraction": 0.4731407270286214,
+      "bounds": {
+        "left": 0,
+        "top": 9,
+        "right": 1184,
+        "bottom": 1311
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 9,
+        "right": 14,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "2ae1ff85e04a3fddc07e4762cb5118eab6cb74fd00d999a347d1483414e34d23",
+      "silhouetteAlpha16Sha256": "89cf5fbfbae5234cd331bedec012e610134a94709a22ee04a29767f86a1542b2"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/young-head.png",
+      "bytes": 1108398,
+      "sha256": "e925204401104726be80dea2ba5f11679061e59ac277049ee1bb2705f96ae23d",
+      "gitBlob": "5aa9016c9fa2f8e68a087b4e6de9e19e00e40037",
+      "width": 1254,
+      "height": 1254,
+      "visiblePixels": 552191,
+      "substantialPixels": 529193,
+      "transparentFraction": 0.6488487239557499,
+      "bounds": {
+        "left": 0,
+        "top": 7,
+        "right": 1235,
+        "bottom": 1253
+      },
+      "borderAlphaMax": 1,
+      "alphaMargin": {
+        "left": 0,
+        "top": 7,
+        "right": 18,
+        "bottom": 0
+      },
+      "visibleRgbaSha256": "64c7ee1264da0de75dd25511d1f647d323cbc059fa8f3117794f9f9360416cfa",
+      "silhouetteAlpha16Sha256": "1b2da044815e0808486965a2603615a1765e2f6c604849e085996904a067f85c"
+    }
+  ],
+  "cases": [
+    {
+      "morph": "classic",
+      "style": "reference",
+      "family": "classic",
+      "bare": "public/game/sprites/v62/heads/classic-head.png",
+      "closed": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "open": "public/game/sprites/v62/heads/classic-head.png",
+      "placement": {
+        "x": 88.83758,
+        "y": 11.42584,
+        "width": 96.98817,
+        "height": 96.98817
+      },
+      "eyeSocket": {
+        "x": 156,
+        "y": 60.5,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 88.83758,
+          "top": 15.37033495215311,
+          "right": 184.12420315789473,
+          "bottom": 108.41400999999999
+        },
+        "closed": {
+          "left": 88.83758,
+          "top": 15.37033495215311,
+          "right": 184.12420315789473,
+          "bottom": 108.41400999999999
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "classic",
+      "style": "legacy-clan",
+      "family": "classic",
+      "bare": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "closed": "public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp",
+      "open": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 384
+      },
+      "eyeSocket": {
+        "x": 160,
+        "y": 56.4,
+        "scaleX": 1.035,
+        "scaleY": 1.035
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 94,
+          "top": 16,
+          "right": 182,
+          "bottom": 101
+        },
+        "closed": {
+          "left": 94,
+          "top": 16,
+          "right": 176,
+          "bottom": 101
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "elder",
+      "style": "reference",
+      "family": "elder",
+      "bare": "public/game/sprites/v62/heads/elder-head.png",
+      "closed": "public/game/customisation/biomasks/rig-heads/elder-reference.webp",
+      "open": "public/game/sprites/v62/heads/elder-head.png",
+      "placement": {
+        "x": 89.98429,
+        "y": 12.35368,
+        "width": 95.68223,
+        "height": 95.68223
+      },
+      "eyeSocket": {
+        "x": 155.7,
+        "y": 61.8,
+        "scaleX": 0.99,
+        "scaleY": 0.99
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 89.98429,
+          "top": 13.956013995215311,
+          "right": 184.14048762360449,
+          "bottom": 108.03591
+        },
+        "closed": {
+          "left": 89.98429,
+          "top": 13.956013995215311,
+          "right": 184.14048762360449,
+          "bottom": 108.03591
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "elder",
+      "style": "legacy-clan",
+      "family": "elder",
+      "bare": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/head.webp",
+      "closed": "public/game/customisation/biomasks/rig-heads/elder-legacy-clan.webp",
+      "open": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/head.webp",
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 384
+      },
+      "eyeSocket": {
+        "x": 160,
+        "y": 57.8,
+        "scaleX": 1.06,
+        "scaleY": 1.06
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 92,
+          "top": 16,
+          "right": 184,
+          "bottom": 101
+        },
+        "closed": {
+          "left": 92,
+          "top": 16,
+          "right": 178,
+          "bottom": 100
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "super",
+      "style": "reference",
+      "family": "super",
+      "bare": "public/game/sprites/v62/heads/super-head.png",
+      "closed": "public/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "open": "public/game/sprites/v62/heads/super-head.png",
+      "placement": {
+        "x": 94.66194,
+        "y": 13.3172,
+        "width": 85.07095,
+        "height": 93.08848
+      },
+      "eyeSocket": {
+        "x": 150,
+        "y": 57.7,
+        "scaleX": 1.035,
+        "scaleY": 1.035
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 94.66194,
+          "top": 13.955764268292683,
+          "right": 178.7395678148457,
+          "bottom": 106.40568
+        },
+        "closed": {
+          "left": 94.66194,
+          "top": 13.955764268292683,
+          "right": 176.3981655212677,
+          "bottom": 106.40568
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "super",
+      "style": "legacy-clan",
+      "family": "super",
+      "bare": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp",
+      "closed": "public/game/customisation/biomasks/rig-heads/super-legacy-clan.webp",
+      "open": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp",
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 384
+      },
+      "eyeSocket": {
+        "x": 167,
+        "y": 61.3,
+        "scaleX": 1.2,
+        "scaleY": 1.2
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 85,
+          "top": 16,
+          "right": 191,
+          "bottom": 102
+        },
+        "closed": {
+          "left": 85,
+          "top": 16,
+          "right": 185,
+          "bottom": 101
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "feral",
+      "style": "reference",
+      "family": "feral",
+      "bare": "public/game/sprites/v62/heads/feral-head.png",
+      "closed": "public/game/customisation/biomasks/rig-heads/feral-reference.webp",
+      "open": "public/game/sprites/v62/heads/feral-head.png",
+      "placement": {
+        "x": 96.29784,
+        "y": 11.91847,
+        "width": 79.34276,
+        "height": 99.14309
+      },
+      "eyeSocket": {
+        "x": 152.4,
+        "y": 58.1,
+        "scaleX": 0.94,
+        "scaleY": 0.94
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 96.29784,
+          "top": 13.262063944365192,
+          "right": 174.36772149732622,
+          "bottom": 111.06156
+        },
+        "closed": {
+          "left": 96.29784,
+          "top": 13.262063944365192,
+          "right": 173.80199771836004,
+          "bottom": 111.06156
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "feral",
+      "style": "legacy-clan",
+      "family": "feral",
+      "bare": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp",
+      "closed": "public/game/customisation/biomasks/rig-heads/feral-legacy-clan.webp",
+      "open": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp",
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 384
+      },
+      "eyeSocket": {
+        "x": 164,
+        "y": 56,
+        "scaleX": 1.065,
+        "scaleY": 1.065
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 86,
+          "top": 16,
+          "right": 187,
+          "bottom": 101
+        },
+        "closed": {
+          "left": 86,
+          "top": 16,
+          "right": 180,
+          "bottom": 101
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "huntress",
+      "style": "reference",
+      "family": "huntress",
+      "bare": "public/game/sprites/v62/heads/huntress-head.png",
+      "closed": "public/game/customisation/biomasks/rig-heads/huntress-reference.webp",
+      "open": "public/game/sprites/v62/heads/huntress-head.png",
+      "placement": {
+        "x": 85.982459,
+        "y": 10.857143,
+        "width": 99.52381,
+        "height": 99.52381
+      },
+      "eyeSocket": {
+        "x": 150.545951,
+        "y": 62.603175,
+        "scaleX": 0.936813,
+        "scaleY": 1.028787
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 85.982459,
+          "top": 12.04761919617225,
+          "right": 184.39515788357255,
+          "bottom": 110.380953
+        },
+        "closed": {
+          "left": 85.982459,
+          "top": 12.841269993620415,
+          "right": 183.76023724561404,
+          "bottom": 110.380953
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "huntress",
+      "style": "legacy-clan",
+      "family": "huntress",
+      "bare": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp",
+      "closed": "public/game/customisation/biomasks/rig-heads/huntress-legacy-clan.webp",
+      "open": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp",
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 384
+      },
+      "eyeSocket": {
+        "x": 157,
+        "y": 54,
+        "scaleX": 1.02,
+        "scaleY": 1.02
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 92,
+          "top": 16,
+          "right": 178,
+          "bottom": 101
+        },
+        "closed": {
+          "left": 92,
+          "top": 16,
+          "right": 173,
+          "bottom": 101
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "young",
+      "style": "reference",
+      "family": "young",
+      "bare": "public/game/sprites/v62/heads/young-head.png",
+      "closed": "public/game/customisation/biomasks/rig-heads/young-reference.webp",
+      "open": "public/game/sprites/v62/heads/young-head.png",
+      "placement": {
+        "x": 86.893929,
+        "y": 16.667925,
+        "width": 97.007547,
+        "height": 97.007547
+      },
+      "eyeSocket": {
+        "x": 148.935439,
+        "y": 65.249057,
+        "scaleX": 0.766483,
+        "scaleY": 1.020619
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 86.893929,
+          "top": 17.209434433014355,
+          "right": 182.50902317224882,
+          "bottom": 113.675472
+        },
+        "closed": {
+          "left": 86.893929,
+          "top": 18.292453299043064,
+          "right": 182.35430619138756,
+          "bottom": 113.675472
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    },
+    {
+      "morph": "young",
+      "style": "legacy-clan",
+      "family": "young",
+      "bare": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp",
+      "closed": "public/game/customisation/biomasks/rig-heads/young-legacy-clan.webp",
+      "open": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp",
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 384
+      },
+      "eyeSocket": {
+        "x": 163,
+        "y": 56.2,
+        "scaleX": 1.06,
+        "scaleY": 1.06
+      },
+      "boundsInRig": {
+        "bare": {
+          "left": 94,
+          "top": 16,
+          "right": 184,
+          "bottom": 101
+        },
+        "closed": {
+          "left": 94,
+          "top": 16,
+          "right": 179,
+          "bottom": 101
+        }
+      },
+      "distinctVisibleStates": true,
+      "eyeSocketInsideBareBounds": true
+    }
+  ],
+  "summary": {
+    "bodyMorphs": 6,
+    "headStylePairs": 12,
+    "uniqueHeadFiles": 24,
+    "distinctVisibleBareHeads": {
+      "reference": 6,
+      "legacyClan": 6
+    },
+    "sharedReferenceMorphs": [],
+    "assetsTouchingSourceBorder": [],
+    "pairsWithEyeSocketOutsideBareBounds": [],
+    "decodedNonemptyTransparentSources": 24
+  },
+  "limitations": [
+    "Unique files, visible pixel hashes and silhouettes are different measurements; none proves a new canonical anatomy.",
+    "Eye sockets are registration data. Being inside an alpha bounding box does not prove they coincide with the drawn eyes.",
+    "This audit does not render animations, inspect armor contacts, or approve human artistic fidelity.",
+    "A missing shared-head notice is not an approval of all other anatomy or hidden source surfaces."
+  ],
+  "passed": true
+}

@@ -42,8 +42,10 @@ import { hardcoreStatusV155, isFutureHardcoreV155, normalizeHardcoreV155, record
 import { isFutureBlackGodV162, normalizeBlackGodV162 } from "./systems/blackGodV162";
 import { inspectLifePathsV1, lifePathsSuccessorV1, retiredLifeWriteAllowedV1 } from "./systems/lifePathsV1";
 import { inspectApprenticeMentorshipV2, apprenticeMentorshipSuccessorV2 } from "./systems/apprenticeMentorshipV2";
+import { apprenticeTrialCampaignConsistencyV5 } from "./systems/apprenticeTrialV5";
 import { inspectBadBloodPredationV2, badBloodPredationSuccessorV2, predationJusticeConsistentV2 } from "./systems/badBloodPredationV2";
 import { inspectBadBloodNativeV3, badBloodNativeSuccessorV3, nativePredationJusticeConsistentV3 } from "./systems/badBloodNativeV3";
+import { inspectEnforcerPursuitV5, enforcerPursuitSuccessorV5, enforcerPursuitJusticeConsistentV5 } from "./systems/enforcerPursuitV5";
 import { lifeActivitiesCompatibleV2, lifeActivityWriteAllowedV2 } from "./systems/lifeActivitiesV2";
 import { inspectMountsV153 } from "./systems/mobility/mountsV153";
 import { inspectMountRidesV156 } from "./systems/mobility/mountRidingV156";
@@ -140,7 +142,8 @@ import { inspectClanShipTrophyHearing } from "./systems/clanShipTrophyHearing";
 import { inspectClanShipReturnEscort, evaluateClanShipReturnEscortCampaign } from "./systems/clanShipReturnEscort";
 import { inspectPlanetArrival } from "./systems/planetArrival";
 import { inspectPlanetArrivalRun } from "./systems/planetArrivalRun";
-import { expeditionTrioReady, inspectExpeditionRoster } from "./systems/planetInsertion";
+import { expeditionTrioReady, expeditionInsertionContinuityV4, inspectExpeditionRoster } from "./systems/planetInsertion";
+import { companionDeathWriteAllowedV4 } from "./systems/companionDeathCampaignV4";
 import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shipInsertionEnergy";
 import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipAppearance";
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
@@ -1568,6 +1571,13 @@ export function normalizeSave(value: unknown): SaveGame {
           : source.badBloodNativeV3 as SaveGame["badBloodNativeV3"];
       })(),
     }),
+    ...(source.enforcerPursuitV5 === undefined ? {} : {
+      enforcerPursuitV5: (() => {
+        const inspected = inspectEnforcerPursuitV5(source.enforcerPursuitV5, validIsoDate(source.createdAt, fallback.createdAt));
+        return inspected.status === "valid" || inspected.status === "absent" ? inspected.state
+          : source.enforcerPursuitV5 as SaveGame["enforcerPursuitV5"];
+      })(),
+    }),
     ...(source.blackGodV162 === undefined ? {} : {
       blackGodV162: source.blackGodV162 === null ? null : normalizeBlackGodV162(source.blackGodV162, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -1997,7 +2007,9 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
        arrival.state?.insertion?.team === 'triad') &&
       !evaluateClanShipAccess(value as unknown as Pick<SaveGame, 'prologue'>).allowed) return { save: null, failure: 'invalid-save' };
   if (arrival.state?.insertion?.team === 'triad' && !expeditionTrioReady(expedition.state,
-      arrival.state.ownerCreatedAt, arrival.state.personalShipId, arrival.state.insertion)) return { save: null, failure: 'invalid-save' };
+      arrival.state.ownerCreatedAt, arrival.state.personalShipId, arrival.state.insertion) &&
+      !expeditionInsertionContinuityV4(expedition.state, arrival.state.ownerCreatedAt,
+        arrival.state.personalShipId, arrival.state.insertion, arrival.state)) return { save: null, failure: 'invalid-save' };
   if (arrival.state) {
     const progress = isRecord(value.missionProgress) ? value.missionProgress[arrival.state.missionId] : null;
     if (!isRecord(progress) || progress.status === "locked" || progress.attempts !== arrival.state.encounterRun ||
@@ -2101,8 +2113,11 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (predation.status === "future-version" || predation.status === "invalid-save") return { save: null, failure: predation.status };
   const nativePredation = inspectBadBloodNativeV3(value.badBloodNativeV3, typeof value.createdAt === "string" ? value.createdAt : "");
   if (nativePredation.status === "future-version" || nativePredation.status === "invalid-save") return { save: null, failure: nativePredation.status };
+  const enforcerPursuit = inspectEnforcerPursuitV5(value.enforcerPursuitV5, typeof value.createdAt === "string" ? value.createdAt : "");
+  if (enforcerPursuit.status === "future-version" || enforcerPursuit.status === "invalid-save") return { save: null, failure: enforcerPursuit.status };
   if (!lifeActivitiesCompatibleV2(value as unknown as SaveGame) || !predationJusticeConsistentV2(value as unknown as SaveGame) ||
-      !nativePredationJusticeConsistentV3(value as unknown as SaveGame))
+      !nativePredationJusticeConsistentV3(value as unknown as SaveGame) || !enforcerPursuitJusticeConsistentV5(value as unknown as SaveGame) ||
+      !apprenticeTrialCampaignConsistencyV5(value as unknown as SaveGame).allowed)
     return { save: null, failure: "invalid-save" };
   if (lifePaths.state?.retirement) {
     const testament = normalizeHeritageV152(value.heritageV152, String(value.createdAt))?.testament;
@@ -2682,10 +2697,11 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!companionDeathWriteAllowedV4(previous, requested)) return failed("save-conflict", previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
       if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||
-          !badBloodNativeSuccessorV3(previous, requested) ||
+          !badBloodNativeSuccessorV3(previous, requested) || !enforcerPursuitSuccessorV5(previous, requested) ||
           !lifeActivityWriteAllowedV2(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);

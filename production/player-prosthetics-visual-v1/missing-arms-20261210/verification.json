@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-10T09:55:46.575860+00:00",
+  "sourceCommit": "ebc1d32e4098bba1f180e70c61dbadd885bad136",
+  "applicationCommit": "9bcc315dd7b9e7b1e87e6886cd4e635b7d868de1",
+  "workingTreeAtChecksStart": "",
+  "scope": "This clinical branch only: native severed arm omission, medical reconstruction and two complete reloads. Does not qualify the composed PR tree.",
+  "checks": [
+    {
+      "name": "Medical, save, rig, traversal and adjacent real weapon rendering tests",
+      "sourceCommit": "ebc1d32e4098bba1f180e70c61dbadd885bad136",
+      "workingTreeAtStart": "",
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "tests/player-prosthetics-browser-reload-v1.test.mjs",
+        "tests/player-prosthetics-campaign-v1.test.mjs",
+        "tests/player-prosthetics-native-combat-v1.test.mjs",
+        "tests/player-prosthetics-return-v1.test.mjs",
+        "tests/player-prosthetics-v1.test.mjs",
+        "tests/player-prosthetics-visual-v1.test.mjs",
+        "tests/campaign-checkpoint-navigation-v1.test.mjs",
+        "tests/user-hunter-part-fit-v251.test.mjs",
+        "tests/homeworld-traversal-avatar-v246.test.mjs",
+        "tests/user-hunter-variants.test.mjs",
+        "tests/produced-arsenal-aim.test.mjs",
+        "tests/hunter-equipment-colors.test.mjs",
+        "tests/modular-weapon-melee-render.test.mjs",
+        "tests/produced-arsenal-wrist-side.test.mjs",
+        "tests/produced-bow-nocking-lot16.test.mjs",
+        "tests/hunter-caster-colors-lot14.test.mjs",
+        "tests/golden-angel-scabbard-render-v252.test.mjs"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "tests": 175,
+      "failed": 0,
+      "durationMs": 58912.1574,
+      "rawLog": "checks/regression.txt",
+      "rawLogSha256": "60349286fe7b30b00971cd55b1642dbd3fe9b4d6c6db5c05bb56ab79d60fb8f5"
+    },
+    {
+      "name": "Focused clinical ESLint",
+      "sourceCommit": "ebc1d32e4098bba1f180e70c61dbadd885bad136",
+      "workingTreeAtStart": "",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/playerProstheticsVisualV1.ts",
+        "app/game/ProstheticsWorkshopPanelV1.tsx",
+        "app/game/homeworldTraversalAvatarV246.ts",
+        "app/game/HunterRigPreview.tsx",
+        "scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+        "tests/player-prosthetics-visual-v1.test.mjs"
+      ],
+      "nodeOptions": "--max-old-space-size=3072",
+      "exitCode": 0,
+      "passed": true,
+      "rawLog": "checks/lint.txt",
+      "rawLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "Native impact, omitted arm, return, missing-arm reload, physical care, reconstruction and second reload",
+      "sourceCommit": "ebc1d32e4098bba1f180e70c61dbadd885bad136",
+      "command": "GIT_NO_LAZY_FETCH=1 CHROMIUM_EXECUTABLE=/tmp/chromium NODE_OPTIONS=--max-old-space-size=3072 GOMEMLIMIT=1GiB YAUTJA_PROSTHETICS_HUNT_QA_OUTPUT=outputs/qa-medical-missing-arms-20261210/native-clinical-02 node scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+      "passed": true,
+      "checks": 21,
+      "browserExceptions": 0,
+      "missingAssets": 0,
+      "captures": 7,
+      "exitCode": 0,
+      "report": "native-clinical-02/report.json",
+      "reportSha256": "865cb39826e436f4456273f2e20634e190970eca539eb2b00831dca6c85af809",
+      "sourceBinding": "native-clinical-02/source-binding.json",
+      "sourceBindingSha256": "de7ce8fd922fb36cd13d5eba0c89bc841a39f8f2f20e180ae35449925882db28",
+      "boundInputs": 2598,
+      "captureReview": "Native Canvas pixels, native return, missing arm after reload, before and after medical treatment, and reconstruction after second reload were each opened and inspected. The pause screenshot remains context only. No human artistic validation."
+    }
+  ],
+  "retainedFailures": [
+    {
+      "name": "First absence journey",
+      "sourceCommit": "9bcc315dd7b9e7b1e87e6886cd4e635b7d868de1",
+      "report": "native-clinical-01/report.json",
+      "reportSha256": "d747f083350cffca80fabfe8f955a69f0257c33ee55b19e4bc0c06a685a68b29",
+      "passed": false,
+      "completedChecks": 11,
+      "result": "Chromium target crashed during native ship navigation after the missing-arm reload. Eleven preceding checks passed and no JavaScript exception was recorded. No precise crash cause was established. The next recipe bounds image tracing to the first document and removes it after observation; application source hashes remain identical.",
+      "captureLimit": "The first attempt locator screenshot named 01a-missing-arm-native-canvas includes the overlaid pause UI. It is not a readable anatomical proof. Attempt 02 instead captures the actual Canvas pixels."
+    },
+    {
+      "name": "Optional extended arsenal harness outside the final qualified command",
+      "passed": false,
+      "result": "produced-arsenal-hunt-runtime.test.mjs could not start because production/modular-weapons-20261207/spec.json was unavailable in the sparse local checkout/cache. This suite is not included in the 175 successes. The other completed weapon rendering suites use actual modules; no specification was fabricated."
+    }
+  ],
+  "limits": [
+    "Only arm anatomy is omitted/reconstructed; legs and eyes remain future work.",
+    "No stump/cap PNG was invented. The shoulder end has no newly authored artistic treatment.",
+    "Existing ref-12 clan-arm source PNGs remain generated-unvalidated, original-clan-adaptation; no Bionic/Jotun 1:1 claim.",
+    "Existing two-hand Medicomp and hauling-rope props are omitted while an arm is absent. No one-hand replacement animation was authored; gameplay operations are unchanged.",
+    "Native recipe initializes a declared pre-impact checkpoint; it is not a fully played earned campaign.",
+    "Original GameClient is served by split/minified esbuild with production React and original PostCSS. Next routing, SSR, hydration, full typecheck/build and deployment are not qualified here.",
+    "Other unconnected render hosts remain listed in the historical README. Inspection biomask, V282 victory and subsequent PR318 art need their own composed-tree qualification.",
+    "Historical 15-check reports remain bound to their previous source; their pre-care visual limitation is not retroactively removed."
+  ],
+  "files": {
+    "checks/lint-context.json": "77edc38343221a6dea804208f6ba6e892e2c4d1d4bbfa2e0bec347dc1e9bea18",
+    "checks/lint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checks/regression-context.json": "63331f3309e0814fafe2287337e0f05a34e1c8d39001e97ed7289ee720108c03",
+    "checks/regression.txt": "60349286fe7b30b00971cd55b1642dbd3fe9b4d6c6db5c05bb56ab79d60fb8f5",
+    "native-clinical-01/01-played-injury-paused.png": "ffa1190cc6821a42260e88b4efbbe365adf08e281f2efbe7e9e7e54d93d03298",
+    "native-clinical-01/01a-missing-arm-native-canvas.png": "73c64453e253dd2ce9f6f2fd8d58eb9f164f55711a28f3ab36af34e0da1de0f5",
+    "native-clinical-01/02-native-return.png": "4c5bc6bbd161413ee5ebe4472faff11383b25c6e1c6d8a9f05006fc53d070af3",
+    "native-clinical-01/02a-missing-arm-ship-after-reload.png": "705573692e1a1e979c892d727c8614a44be81b43c4a52baf2a4a6d88c0dce397",
+    "native-clinical-01/initial-fixture.json": "38cf27e4a2e5eb9274fc05544610a91f6f56c8062731e41d714092bd255a7b6c",
+    "native-clinical-01/report.json": "d747f083350cffca80fabfe8f955a69f0257c33ee55b19e4bc0c06a685a68b29",
+    "native-clinical-01/source-binding.json": "de7ce8fd922fb36cd13d5eba0c89bc841a39f8f2f20e180ae35449925882db28",
+    "native-clinical-02/01-played-injury-paused.png": "9c6e214630be882b361cf0d9f193026476877b63dfd9a474c9019a5f0235f0da",
+    "native-clinical-02/01a-missing-arm-native-canvas.png": "7fbb1b62b60edd5b9bc7f6fe22786fe0a6bbe5d36f07edca74384e0c8412243c",
+    "native-clinical-02/02-native-return.png": "4c5bc6bbd161413ee5ebe4472faff11383b25c6e1c6d8a9f05006fc53d070af3",
+    "native-clinical-02/02a-missing-arm-ship-after-reload.png": "705573692e1a1e979c892d727c8614a44be81b43c4a52baf2a4a6d88c0dce397",
+    "native-clinical-02/02b-missing-arm-at-physical-station.png": "b528de4ff055f3c64854f5b368596ccbe67f5a4e795153a1770f7a7553fbe6df",
+    "native-clinical-02/03-reconstructed-at-physical-station.png": "d4afae513c2968b431ecc36324258e0f923acc49f8c1bb94fc69801efe815ead",
+    "native-clinical-02/04-visible-reconstruction-after-reload.png": "d0439d494e923e91e3ed05d4d4c50f4da91d66685448d2029d85df821c1c9d3b",
+    "native-clinical-02/initial-fixture.json": "9966d8d87639a83cb3e52fd8d4839702a31f7e7cc963beda087e64f1cf2b38fe",
+    "native-clinical-02/report.json": "865cb39826e436f4456273f2e20634e190970eca539eb2b00831dca6c85af809",
+    "native-clinical-02/source-binding.json": "de7ce8fd922fb36cd13d5eba0c89bc841a39f8f2f20e180ae35449925882db28"
+  }
+}

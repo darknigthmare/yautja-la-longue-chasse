@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "version": 258,
+  "status": "working-registration",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "items": [
+    {
+      "id": "boar-chest-v258",
+      "referenceId": "armure-piece-necaother-boar-plastron-amovible-neca",
+      "officialSlot": "armure-piece",
+      "label": "Plastron Boar",
+      "kind": "chest",
+      "source": {
+        "kind": "archive-recovery",
+        "id": "archive-20261204:boar-removable-chest-armor-neca",
+        "src": "/game/imports/archive-recovery-20261204/customisation-lot05/boar-removable-chest-armor-neca.png",
+        "width": 1334,
+        "height": 1179,
+        "sha256": "86d91f0b4b56aafc51f189e7b4404b2e4642e264a67feba5efab0b6419d0ea77",
+        "bytes": 1864567,
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "provenanceManifest": "app/game/data/archiveRecoveredSprites20261204.json"
+      },
+      "sourceReferenceIds": [
+        "armure-piece-necaother-boar-plastron-amovible-neca"
+      ],
+      "sourceUrls": [
+        "https://www.avpgalaxy.net/merch/neca/predator/other/"
+      ],
+      "registrationPoint": {
+        "x": 665,
+        "y": 560
+      },
+      "clip": [
+        [
+          0,
+          0
+        ],
+        [
+          1334,
+          0
+        ],
+        [
+          1334,
+          1179
+        ],
+        [
+          0,
+          1179
+        ]
+      ],
+      "mount": {
+        "ownerBone": "torso",
+        "heightReference": 1109,
+        "heightRatio": 1.12,
+        "shoulderOffsetRatio": 0.46,
+        "nativeZ": 35,
+        "modularZ": 44
+      },
+      "replacesUserSlots": [
+        "chest"
+      ],
+      "replacesNativeSlots": [
+        "chest"
+      ],
+      "applyLabel": "Porter le plastron Boar",
+      "removeLabel": "Retirer le plastron Boar",
+      "note": "Le plastron suit le torse sans changer le corps ni les statistiques. Le retrait rétablit la plaque précédente.",
+      "limits": [
+        "Une seule vue de la pièce; envers, micro-reliefs et raccords cachés non validés.",
+        "Le col noir est une surface de la source, pas un trou de transparence créé artificiellement."
+      ]
+    },
+    {
+      "id": "jungle-wrist-computer-v258",
+      "referenceId": "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant",
+      "officialSlot": "gauntlet",
+      "label": "Ordinateur de poignet Jungle Hunter",
+      "kind": "wrist-computer",
+      "source": {
+        "kind": "produced-arsenal",
+        "id": "jungle-wrist-computer-open-r2",
+        "src": "/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+        "bytes": 2592476,
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "sourceReferenceIds": [
+        "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1"
+      ],
+      "registrationPoint": {
+        "x": 398,
+        "y": 780
+      },
+      "clip": [
+        [
+          140,
+          240
+        ],
+        [
+          550,
+          230
+        ],
+        [
+          605,
+          245
+        ],
+        [
+          647,
+          318
+        ],
+        [
+          650,
+          406
+        ],
+        [
+          677,
+          406
+        ],
+        [
+          678,
+          574
+        ],
+        [
+          697,
+          581
+        ],
+        [
+          701,
+          658
+        ],
+        [
+          680,
+          680
+        ],
+        [
+          679,
+          1018
+        ],
+        [
+          700,
+          1027
+        ],
+        [
+          700,
+          1118
+        ],
+        [
+          677,
+          1118
+        ],
+        [
+          677,
+          1285
+        ],
+        [
+          640,
+          1340
+        ],
+        [
+          195,
+          1350
+        ],
+        [
+          140,
+          1310
+        ],
+        [
+          90,
+          1225
+        ],
+        [
+          80,
+          1140
+        ],
+        [
+          92,
+          1080
+        ],
+        [
+          96,
+          1010
+        ],
+        [
+          95,
+          820
+        ],
+        [
+          90,
+          750
+        ],
+        [
+          110,
+          715
+        ],
+        [
+          96,
+          665
+        ],
+        [
+          92,
+          610
+        ],
+        [
+          82,
+          555
+        ],
+        [
+          65,
+          550
+        ],
+        [
+          55,
+          470
+        ],
+        [
+          65,
+          400
+        ],
+        [
+          100,
+          360
+        ],
+        [
+          125,
+          275
+        ]
+      ],
+      "lidClip": [
+        [
+          677,
+          406
+        ],
+        [
+          726,
+          325
+        ],
+        [
+          800,
+          270
+        ],
+        [
+          850,
+          225
+        ],
+        [
+          900,
+          220
+        ],
+        [
+          940,
+          240
+        ],
+        [
+          966,
+          275
+        ],
+        [
+          975,
+          1175
+        ],
+        [
+          940,
+          1240
+        ],
+        [
+          880,
+          1285
+        ],
+        [
+          677,
+          1305
+        ],
+        [
+          677,
+          1118
+        ],
+        [
+          700,
+          1118
+        ],
+        [
+          700,
+          1027
+        ],
+        [
+          679,
+          1018
+        ],
+        [
+          680,
+          680
+        ],
+        [
+          701,
+          658
+        ],
+        [
+          697,
+          581
+        ],
+        [
+          678,
+          574
+        ]
+      ],
+      "hinge": {
+        "start": {
+          "x": 671,
+          "y": 418
+        },
+        "end": {
+          "x": 673,
+          "y": 1268
+        },
+        "closedPerpendicularScale": 1.3
+      },
+      "mount": {
+        "ownerBone": "armFrontLower",
+        "heightReference": 1106,
+        "heightRatio": 0.86,
+        "forearmOffsetRatio": 0.52,
+        "nativeZ": 47.1,
+        "modularZ": 48.1
+      },
+      "requiresGauntletId": "jungle-hunter",
+      "replacesUserSlots": [
+        "gauntlet-front"
+      ],
+      "replacesNativeSlots": [
+        "gauntlet-base",
+        "gauntlet-lid"
+      ],
+      "applyLabel": "Choisir l’apparence Jungle Hunter",
+      "removeLabel": "Rétablir l’apparence de brassard précédente",
+      "note": "Cette apparence suit l’ouverture du brassard Jungle Hunter équipé. Elle ne débloque ni modèle de campagne ni arme.",
+      "limits": [
+        "La coque et l’intérieur du capot viennent du master ouvert; seul l’extérieur est isolé de la vue fermée historique.",
+        "Le recalage de la plaque fermée et le rabattement sont des réglages de présentation, sans certification artistique."
+      ],
+      "closedFace": {
+        "source": {
+          "kind": "produced-arsenal",
+          "id": "jungle-wrist-computer-closed-r2",
+          "src": "/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+          "width": 1024,
+          "height": 1536,
+          "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+          "bytes": 2421596,
+          "artStatus": "generated-unvalidated",
+          "canonicalFidelity": "not-certified-1-to-1"
+        },
+        "clip": [
+          [
+            413,
+            250
+          ],
+          [
+            465,
+            234
+          ],
+          [
+            670,
+            258
+          ],
+          [
+            703,
+            272
+          ],
+          [
+            727,
+            315
+          ],
+          [
+            728,
+            372
+          ],
+          [
+            718,
+            392
+          ],
+          [
+            731,
+            446
+          ],
+          [
+            738,
+            710
+          ],
+          [
+            753,
+            914
+          ],
+          [
+            750,
+            955
+          ],
+          [
+            728,
+            980
+          ],
+          [
+            493,
+            986
+          ],
+          [
+            470,
+            972
+          ],
+          [
+            450,
+            939
+          ],
+          [
+            423,
+            722
+          ],
+          [
+            416,
+            497
+          ]
+        ],
+        "sourceToLid": {
+          "a": -0.9084626658513623,
+          "b": 0.4786225237554475,
+          "c": 0.0468217686282503,
+          "d": 1.2213842704481264,
+          "e": 1309.3981015054014,
+          "f": -263.4957924467869
+        },
+        "registrationStatus": "working-placement",
+        "registrationNote": "Seule la plaque extérieure de la source fermée est isolée. Trois points la recalent sur le plan du capot ouvert; aucune coque de projection différente ne se superpose."
+      }
+    },
+    {
+      "id": "city-wrist-computer-v258",
+      "referenceId": "v183-city-gauntlet-city-hunter-gauntlet-ouvrant",
+      "officialSlot": "gauntlet",
+      "label": "Ordinateur de poignet City Hunter",
+      "kind": "wrist-computer",
+      "source": {
+        "kind": "produced-arsenal",
+        "id": "city-wrist-computer-open",
+        "src": "/assets/produced-arsenal/city-wrist-computer-open.png",
+        "width": 1199,
+        "height": 1312,
+        "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+        "bytes": 2140063,
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "sourceReferenceIds": [
+        "v183-city-gauntlet-city-hunter-gauntlet-ouvrant"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "registrationPoint": {
+        "x": 470,
+        "y": 650
+      },
+      "clip": [
+        [
+          0,
+          0
+        ],
+        [
+          805,
+          0
+        ],
+        [
+          805,
+          263
+        ],
+        [
+          805,
+          302
+        ],
+        [
+          805,
+          402
+        ],
+        [
+          805,
+          606
+        ],
+        [
+          818,
+          625
+        ],
+        [
+          818,
+          740
+        ],
+        [
+          805,
+          770
+        ],
+        [
+          805,
+          1312
+        ],
+        [
+          0,
+          1312
+        ]
+      ],
+      "lidClip": [
+        [
+          797,
+          246
+        ],
+        [
+          1084,
+          135
+        ],
+        [
+          1120,
+          142
+        ],
+        [
+          1147,
+          170
+        ],
+        [
+          1155,
+          735
+        ],
+        [
+          1125,
+          782
+        ],
+        [
+          835,
+          827
+        ],
+        [
+          801,
+          817
+        ]
+      ],
+      "hinge": {
+        "start": {
+          "x": 792,
+          "y": 340
+        },
+        "end": {
+          "x": 800,
+          "y": 677
+        },
+        "closedPerpendicularScale": 0.88
+      },
+      "mount": {
+        "ownerBone": "armFrontLower",
+        "heightReference": 1281,
+        "heightRatio": 0.88,
+        "forearmOffsetRatio": 0.52,
+        "nativeZ": 47.1,
+        "modularZ": 48.1
+      },
+      "requiresGauntletId": "city-hunter",
+      "replacesUserSlots": [
+        "gauntlet-front"
+      ],
+      "replacesNativeSlots": [
+        "gauntlet-base",
+        "gauntlet-lid"
+      ],
+      "applyLabel": "Choisir l’apparence City Hunter",
+      "removeLabel": "Rétablir l’apparence de brassard précédente",
+      "note": "Visible lorsque le brassard City Hunter est réellement équipé. Le rang et le déblocage de campagne restent requis.",
+      "limits": [
+        "La face extérieure provient d’une reconstruction originale distincte, non certifiée 1:1; la coque conserve exactement sa source.",
+        "Les clips séparent la coque, l’intérieur du capot et son extérieur; leur charnière animée reste une adaptation de jeu."
+      ],
+      "closedFace": {
+        "source": {
+          "kind": "generated-supplement",
+          "id": "city-computer-lid-exterior-v258",
+          "src": "/assets/official-equipment-v258/city-computer-lid-exterior.png",
+          "width": 1048,
+          "height": 1501,
+          "sha256": "c5d35fb01ce98622db67153089bc766db81ecae0c19b3f4c41144b03fc9edc23",
+          "bytes": 1996113,
+          "artStatus": "generated-unvalidated",
+          "canonicalFidelity": "not-certified-1-to-1",
+          "provenanceManifest": "app/game/data/officialEquipmentV258.json",
+          "provenance": {
+            "tool": "image_gen",
+            "date": "2026-12-10",
+            "referenceAssetId": "city-wrist-computer-open",
+            "referenceSha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+            "promptSummary": "Reconstituer séparément la face extérieure du capot City à partir du master ouvert: même bronze patiné, charnières à gauche, capot isolé transparent, sans coque ni écran ni gravure ajoutée.",
+            "status": "original-hidden-face-reconstruction-unvalidated",
+            "alphaSilhouetteThreshold": 8
+          }
+        },
+        "clip": [
+          [
+            244,
+            322
+          ],
+          [
+            281,
+            274
+          ],
+          [
+            774,
+            69
+          ],
+          [
+            800,
+            64
+          ],
+          [
+            825,
+            70
+          ],
+          [
+            846,
+            93
+          ],
+          [
+            859,
+            130
+          ],
+          [
+            859,
+            1249
+          ],
+          [
+            847,
+            1283
+          ],
+          [
+            822,
+            1300
+          ],
+          [
+            266,
+            1411
+          ],
+          [
+            235,
+            1405
+          ],
+          [
+            217,
+            1372
+          ],
+          [
+            214,
+            1326
+          ],
+          [
+            217,
+            1009
+          ],
+          [
+            219,
+            572
+          ],
+          [
+            232,
+            378
+          ]
+        ],
+        "sourceToLid": {
+          "a": 0.5226875775113683,
+          "b": -0.00021444811905746176,
+          "c": 0.010670731707317074,
+          "d": 0.49847560975609756,
+          "e": 674.6336528524183,
+          "f": 112.77085830921865
+        },
+        "registrationStatus": "working-placement",
+        "registrationNote": "Les deux points de charnière et le coin extérieur supérieur sont recalés sur le plan du capot master. Le clip exclut les charnières reconstruites et le halo alpha inférieur à 8; la coque et les charnières visibles restent celles du master."
+      }
+    }
+  ]
+}

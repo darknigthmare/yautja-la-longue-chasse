@@ -1,0 +1,102 @@
+✔ a campaign strike has deterministic startup, active and recovery (185.641482ms)
+✔ hitboxes and target registration exist only during active frames (1.218167ms)
+✔ one active action hits each target once and respects its authored cap (0.463595ms)
+✔ buffer rejects early presses and accepts only the late active or recovery window (1.109334ms)
+✔ the same timed input stream always produces the same melee state (1.663576ms)
+✔ legacy or malformed saved melee state recovers safely to idle (0.427972ms)
+✖ HuntCanvas consumes the pure melee phases and applies real hit reactions (25.509934ms)
+✔ advanced hunt techniques expose authored risk, target locks and contextual gates (19.748101ms)
+✔ an accepted locked technique leaves its target untouched until the active hit (559.739467ms)
+✔ projection and execution reject bosses or invalid ranges and lock one vulnerable prey (0.922183ms)
+✔ vertical projection launches once and lands exactly on its captured floor (0.365509ms)
+✔ parry has one early active window and a deterministic cooldown (0.326449ms)
+✔ a Wristblade riposte requires a live parry window and cannot strike another target (0.540761ms)
+✔ the native hunt routes a successful parry through normal melee collision and hit registration (592.117712ms)
+✔ dodge exposes only an opening invulnerability window and directional movement (0.652729ms)
+✔ V1 saves migrate to light combat and malformed locked techniques fail closed (2.742872ms)
+✔ HuntCanvas wires every advanced technique to contextual controls and hit resolution (79.552446ms)
+✔ real audio and snare slots debit once and freeze independent recordings for the deployed devices (17.470962ms)
+✔ a proximity lure remains silent through arming, then emits from its own position (4.52914ms)
+✔ the native snare restrains once after arming and its selected sound is not redirected to the player (2.933067ms)
+✔ unsupported ground and unreachable bodies refuse placement without debiting a native charge (21.715715ms)
+✔ a real corpse carries the attached lure, rejects a second anchor and loses the device when erased (5.248468ms)
+✔ native arced flight stops at a solid wall and cannot activate against a prey behind it (4.437463ms)
+✔ the native thrown detector samples moving living prey with line of sight and only temporarily reveals it (4.037322ms)
+✔ pause freezes native devices and resume restores their ledgers without persisting or replaying the audio queue (16.189871ms)
+✔ native semantic archive validation rejects malformed device snapshots and accepts legacy archives (47.199239ms)
+✔ native archives reject colliding device IDs and clocks later than their enclosing simulation (20.510238ms)
+✔ losing a support preserves played lure and detector ledgers through falling, archive and restore (18.13039ms)
+✔ already armed devices expire while falling instead of extending their useful lifetime (2.846778ms)
+✔ native handheld and Eye of Ra consume their own magazines, reload without reserve ammo, and never charge on aim (49.187783ms)
+✔ native Trident throws exactly one object, falls back to blades, and resume/retry/recovery cannot duplicate it (21.450723ms)
+✔ native Jotun rejects an airborne blast without state or resource costs and its grounded wave pushes visible prey (4.101883ms)
+✔ native Exalted heavy attack lunges during contact and remains blocked by the ordinary world solver (10.14129ms)
+✔ native Father blade inflicts a saved, pause-safe burn only on damaging blade contact (42.773513ms)
+✔ native Crossbolt uses its own guided projectile; the Feral figure spear gun stays ballistic and walls stop both (5.439158ms)
+✔ native Oni throws its chain and pulls a distant victim; the Wolf whip retains close melee (4.070325ms)
+✔ native Wrist Launcher spends finite incendiary ammunition and starts burn only after actual impact (8.055141ms)
+✔ native Alpha Sickle and Elder Sword reach actual contacts through their distinct authored melee profiles (4.77341ms)
+✔ native Net Gun pays one gear charge, flies from the hunter, stops at walls and captures only its first prey (6.877935ms)
+✔ native missed nets expire at their physical range and collide with the floor without a remote capture (2.437395ms)
+✔ native net flight and confirmed wrapping survive resume without aliased timers, free charges or paused movement (54.90652ms)
+✔ native Apex net resistance shortens capture and prevents new attacks while immobilized (4.271106ms)
+✔ freshly launched Combistick hits an exposed audio-decoy during its initial grace (18.366248ms)
+✔ freshly launched Combistick hits an exposed snare during its initial grace (3.574098ms)
+✔ freshly launched Combistick hits an exposed motion-sensor during its initial grace (2.942622ms)
+✔ launch grace excludes only the containing device and preserves the next device and wall contacts (7.855269ms)
+✔ native blade contact neutralizes audio-decoy once, only in active frames, including after resume (17.322553ms)
+✔ native blade contact neutralizes snare once, only in active frames, including after resume (8.664842ms)
+✔ native blade contact neutralizes motion-sensor once, only in active frames, including after resume (10.033906ms)
+✔ native blades require actual device overlap and an unblocked path for both orientations (22.213366ms)
+✔ devices and actors share nearest contact order and the same per-swing limit across resume (19.057414ms)
+✔ a native corpse-attached emitter is neutralized by its real blade contact without harming the corpse (10.144772ms)
+✔ native audio-decoy destroyed in flight never arms, emits or refunds after resume (26.64012ms)
+✔ native snare destroyed in flight never arms, emits or refunds after resume (9.80447ms)
+✔ native motion-sensor destroyed in flight never arms, emits or refunds after resume (9.515217ms)
+✔ the first wall or flying device decides the native shot contact in both orders (4.836932ms)
+✔ a flying device only intercepts fire when it is ahead of the actual actor contact (7.384953ms)
+✔ native projectile radius governs grazing device contact during flight and after landing (8.619413ms)
+✔ a paid Combistick remains one recoverable weapon after intercepting a flying trap (4.944414ms)
+✔ a returning Smart Disc deposits once when a flying device blocks its final path (3.273819ms)
+✔ real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact (50.706766ms)
+✔ a coarse falling step cannot skip a thin first support or land on a platform above the deposit (4.404165ms)
+✔ a real side-face impact drops beside the wall and never climbs onto its higher top (2.74097ms)
+✔ an expired throw falls through open space and a downward throw meets the global floor without an upward snap (68.283807ms)
+✔ a removed platform or destroyed cover releases its pickup onto the next surviving support (25.370809ms)
+✔ falling pickups survive real resume serialization while retry refunds once and clears the projectile (22.92371ms)
+✔ a protective cover stops native whip contact, restraint and pull before any enemy state changes (15.156729ms)
+✔ native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact (15.911541ms)
+✔ every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact (74.935954ms)
+ℹ 28 real modular melee models checked against protective cover and an open path
+✔ real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace (98.822345ms)
+ℹ 24 real modular models fired into both cover and structural walls
+✔ launch grace permits leaving the containing cover but never skips a second obstacle (3.728472ms)
+✔ structural launch overlap stays blocked while a disc can physically leave the wall it has just hit (8.910677ms)
+✔ every delivered Smart Disc shares one contact budget across outbound flight and return (16.362968ms)
+✔ a blocked or expired disc return preserves one physical copy until local recovery (4.176714ms)
+✔ real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free (44.228675ms)
+✔ new hostile shots respect the same immediate cover protection (4.022062ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19262.232096
+
+✖ failing tests:
+
+test at tests/hunt-melee-combat.test.mjs:228:1
+✖ HuntCanvas consumes the pure melee phases and applies real hit reactions (25.509934ms)
+  AssertionError [ERR_ASSERTION]: missing live melee integration: huntMeleeHitboxOverlaps(hitbox, enemy)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/hunt-melee-combat.test.mjs:243:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "release": "V113",
-  "scope": "Verified original public files used by Homeworld, native forge and Preserve V6, with newly integrated W-02 scenery and field hound art and their original source images. The unchanged WARP-199 bay and WARP-193 bell source PNGs are reused in the pilot and W-02. The Quatza-Rij sprite sheet and trophies are pinned with their provenance manifest.",
+  "scope": "Verified original public files used by Homeworld, native forge and Preserve V6, with newly integrated W-02 scenery and field hound art and their original source images. The unchanged WARP-199 bay and WARP-193 bell source PNGs are reused in the pilot and W-02. The Quatza-Rij sprite sheet and trophies are pinned with their provenance manifest. Includes the separate generated-unvalidated City/Super closed-jaw sibling and its exact original generation receipt; existing shared heads and original runtime pins remain unchanged, without human art certification. Includes the V258 City wrist-computer exterior lid as generated-unvalidated artwork, with an exact copy of the original PR318 equipment source manifest preserved under art-source/v113; this source copy is not an independent image-generation receipt or a 1:1 art certification. All existing asset and original runtime pins remain unchanged.",
   "sourceSnapshot": {
     "commit": "03cf51badd450338d748da55599a317a71debd28",
     "tree": "8955aa3ae57f3c1c5151fc6e2980d083bbcd0aaa"
   },
   "assets": [
     {
+      "path": "public/assets/official-equipment-v258/city-computer-lid-exterior.png",
+      "bytes": 1996113,
+      "sha256": "c5d35fb01ce98622db67153089bc766db81ecae0c19b3f4c41144b03fc9edc23"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/huntress-reference.webp",
+      "bytes": 884676,
+      "sha256": "703a9113328a8d29c7a92dce8348d72bca71eada437075f1975515c7ddf5c5a2"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/super-reference-city-v2.png",
+      "bytes": 1784044,
+      "sha256": "f89b305d530778d76d74dd99b51dc9f775aa04aba50f6cd1ba6b063d7f58392b"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/young-reference.webp",
+      "bytes": 759558,
+      "sha256": "6c62dca5674ca5f8e6f2bbb385a8e9c983e5c80e1c7ad6201f77f5d02b3448eb"
+    },
+    {
       "path": "public/game/hounds/v147/field-hound.webp",
       "bytes": 19826,
       "sha256": "25ff327482e87e9fc5fa73edb223a74612290521a5d25842e4de89ea97a627d4"
-    },
-    {
-      "path": "public/game/warp/w02/cedar-pass-1629.webp",
-      "bytes": 248416,
-      "sha256": "45aa9c38a40fb0f5c209e10b2c8bbe302ed6b7f560c536b11592d6cdf2e77136"
-    },
-    {
-      "path": "public/game/quatza-rij/poses.png",
-      "bytes": 116961,
-      "sha256": "5299f3228c1ad96fd2c40ca1fe4f3849958ca29bc81b3a18471ae068b2965633"
-    },
-    {
-      "path": "public/game/quatza-rij/skull.png",
-      "bytes": 8358,
-      "sha256": "965dc1980d2213af7c5b7df2562bb1db2c3447b3ccd51b1ed272362f3c94dffd"
-    },
-    {
-      "path": "public/game/quatza-rij/hide.png",
-      "bytes": 10153,
-      "sha256": "826df71b7646950aee05e8cc08feabd831ac488563d73e29537086fa6c80df7a"
     },
     {
       "path": "public/game/mobility/mounts/41_swamp_strider_mount.webp",
@@ -81,6 +81,36 @@
       "path": "public/game/mobility/mounts/50_storm_runner.webp",
       "bytes": 10234,
       "sha256": "6f70636b9d71230bae1429a960a442c68295f149bd6250e158a6a0fadddddb86"
+    },
+    {
+      "path": "public/game/quatza-rij/hide.png",
+      "bytes": 10153,
+      "sha256": "826df71b7646950aee05e8cc08feabd831ac488563d73e29537086fa6c80df7a"
+    },
+    {
+      "path": "public/game/quatza-rij/poses.png",
+      "bytes": 116961,
+      "sha256": "5299f3228c1ad96fd2c40ca1fe4f3849958ca29bc81b3a18471ae068b2965633"
+    },
+    {
+      "path": "public/game/quatza-rij/skull.png",
+      "bytes": 8358,
+      "sha256": "965dc1980d2213af7c5b7df2562bb1db2c3447b3ccd51b1ed272362f3c94dffd"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/huntress-head.png",
+      "bytes": 1306231,
+      "sha256": "751469e53dd9c5be6e32fea192e6b26fa19e667b16259398cf3f7cb0b5992a99"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/young-head.png",
+      "bytes": 1108398,
+      "sha256": "e925204401104726be80dea2ba5f11679061e59ac277049ee1bb2705f96ae23d"
+    },
+    {
+      "path": "public/game/warp/w02/cedar-pass-1629.webp",
+      "bytes": 248416,
+      "sha256": "45aa9c38a40fb0f5c209e10b2c8bbe302ed6b7f560c536b11592d6cdf2e77136"
     }
   ],
   "provenance": [
@@ -95,9 +125,34 @@
       "sha256": "0b60b93e8233549599b41d50b6e2835f726afe3803e1543d305ccec1221710ed"
     },
     {
-      "path": "docs/suivi-production/v113-warp-p0p1-20261120.md",
-      "bytes": 1978,
-      "sha256": "3dc6253a85f0bf857ed202fedc9fd0ab2fa05bc749550e8bafc3261a8033573f"
+      "path": "art-source/v113/20261210-biomask-calibration/super-city-head-generation.json",
+      "bytes": 3018,
+      "sha256": "611a86448958292bed8623ccd584f74e194323efa0a55bc4fdc5cc3dcaf09d67"
+    },
+    {
+      "path": "art-source/v113/20261210-city-lid/official-equipment-v258-source.json",
+      "bytes": 15161,
+      "sha256": "a225327c986ab50e6bca5428a685c1d392ac857c4b392c4f8a157536b7959eb7"
+    },
+    {
+      "path": "art-source/v113/20261210-distinct-heads/prompts-bare.json",
+      "bytes": 3393,
+      "sha256": "df4d1e3e9c8a78832bee24d235b7af0134607dedb5a94e456d0bf17995984ff9"
+    },
+    {
+      "path": "art-source/v113/20261210-distinct-heads/prompts-folded.json",
+      "bytes": 2179,
+      "sha256": "3d461e944655ed1676b377c7e1029b17136249b2f5bc2824469a72dce40005e9"
+    },
+    {
+      "path": "art-source/v113/20261210-distinct-heads/registration-provenance.json",
+      "bytes": 3169,
+      "sha256": "58dd6472444cd59faad3e1b6945b48bfd119d8ca69414243b079563fd9f6eb19"
+    },
+    {
+      "path": "docs/suivi-production/v113-montures-lot-xvii-20261129/manifest.json",
+      "bytes": 3199,
+      "sha256": "5e6fd53a80cb59d3cc83dbaf565c9dd898dee2ad094d7dae836d61ea32f2762c"
     },
     {
       "path": "docs/suivi-production/v113-quatza-rij-20261121/manifest.json",
@@ -105,9 +160,9 @@
       "sha256": "3355eb75dca1d04ecd6ddc2b9046197299ba5f3163e5c44fc5fe742d1eded96a"
     },
     {
-      "path": "docs/suivi-production/v113-montures-lot-xvii-20261129/manifest.json",
-      "bytes": 3199,
-      "sha256": "5e6fd53a80cb59d3cc83dbaf565c9dd898dee2ad094d7dae836d61ea32f2762c"
+      "path": "docs/suivi-production/v113-warp-p0p1-20261120.md",
+      "bytes": 1978,
+      "sha256": "3dc6253a85f0bf857ed202fedc9fd0ab2fa05bc749550e8bafc3261a8033573f"
     }
   ],
   "runtimeAssets": [

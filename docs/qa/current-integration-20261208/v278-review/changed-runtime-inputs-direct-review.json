@@ -1,0 +1,83 @@
+[
+  {
+    "path": ".github/workflows/modular-weapons-gameplay.yml",
+    "bytes": 18833,
+    "sha256": "a29c0e198c7ee997c523a675ef5b6565388826fad09f2405741dfdc96ab53447",
+    "gitBlob": "925c5dfdf1b8787bd887a52737e65f2d069f72fb",
+    "previousGitBlob": "9a86650367d4d2462593255dbbcd254f7a85c02e",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "app/game/HuntCanvas.tsx",
+    "bytes": 1030084,
+    "sha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+    "gitBlob": "1531d8bfece07561e9609368dc0514a0efe9df2d",
+    "previousGitBlob": "34321ec6e850b90062c0e0fb9df59e8accafa16b",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "app/game/systems/mimicryAudioV275.ts",
+    "bytes": 9813,
+    "sha256": "a51af857010426185d181bc2c1d36c286cdbffa4ee367e5a6c83cad738ec7f97",
+    "gitBlob": "646d82e5f28eb62936757ca070de166f9a7827e1",
+    "previousGitBlob": "7607d9b4387ddec54a51b3dd5c707ed5879551f0",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "app/game/systems/sceneAudio.ts",
+    "bytes": 16309,
+    "sha256": "3173cba7ed7b6b4704d00f9c6b3811cd2e2bee9b3103b3de565804b8d4ed3875",
+    "gitBlob": "c2033fd933d3737947c2186e707a2fb458f5318a",
+    "previousGitBlob": "8c0ed403f535ed1f183db154facf5291801a7bae",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "app/game/systems/yautjaVocalAudio.ts",
+    "bytes": 6639,
+    "sha256": "0cd125615a4f0395e7f8cf6c25192e3153c3b700d84092802b098ece0c234785",
+    "gitBlob": "9a5be2823cf66ab557f2fc810c19530cba86e919",
+    "previousGitBlob": "d5327efd7525c45152ea8e778790e71fd85bbb98",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "docs/gameplay/mimicry-audio-v275-20261209.md",
+    "bytes": 7594,
+    "sha256": "78c054d1b7c99a8c633936e5bacce656c58dab10cfff6331b588c2953403266d",
+    "gitBlob": "8e0811f62356fe9d8af5e08e37e562ec209f2cf0",
+    "previousGitBlob": "0551276977a582701b79e8a545fb50721d2c47a4",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "docs/gameplay/reprise-vocalisations-phg-v277-20261209.md",
+    "bytes": 7156,
+    "sha256": "799c3c3effb21574963d253b1efe92e4dc08beaba3288c6024e2e8ae3a175768",
+    "gitBlob": "6b87b611dd2388dc830ac6c35d99f84f92bb62bd",
+    "previousGitBlob": "4779027f77efb2c4ee9e1c07a282cc28b0bb9c4b",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "scripts/test-phg-continuation-v276.mjs",
+    "bytes": 1456,
+    "sha256": "b36b2dda504872921ecd28c8d7c707723c883b44dfbdbd5eab76f1e75d1f2907",
+    "gitBlob": "25691794573ce76b091a138c472e5bfb0b55afb6",
+    "previousGitBlob": "5e09acffeaedc204f36f5e13b9ee3ccc4e4d86da",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  },
+  {
+    "path": "tests/mimicry-audio-v275.test.mjs",
+    "bytes": 15028,
+    "sha256": "a8ed56021341acfc5af094ff78f2a7953300d74fb05e44982a26e5cac8e1ba76",
+    "gitBlob": "70819844d803d92ddb4c23e1032257d81399b23a",
+    "previousGitBlob": "637e85173949bb74ee05880f8edec0a10f344973",
+    "change": "modified",
+    "readFrom": "regular-checkout-file"
+  }
+]

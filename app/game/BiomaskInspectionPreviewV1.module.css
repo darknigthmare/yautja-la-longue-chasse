@@ -1,0 +1,15 @@
+.workbench { width: 100%; min-width: 0; }
+.controls { box-sizing: border-box; margin: 0 0 .65rem; padding: .7rem; min-width: 0; border: 1px solid #496555; color: #d9e8dd; background: #101e17; text-align: left; }
+.controls legend { padding-inline: .35rem; font-size: .9rem; font-weight: 650; }
+.controls button, .controls select { min-height: 44px; max-width: 100%; border: 1px solid #587765; border-radius: 4px; background: #1b3025; color: #e4f0e7; padding: .45rem .6rem; font: inherit; font-size: .82rem; cursor: pointer; }
+.controls button[aria-pressed="true"] { background: #355641; border-color: #9dc197; }
+.controls button:disabled, .controls select:disabled { opacity: .6; cursor: default; }
+.controls button:focus-visible, .controls select:focus-visible, .controls input:focus-visible { outline: 2px solid #e8cf85; outline-offset: 3px; }
+.modes, .transport { display: flex; flex-wrap: wrap; gap: .4rem; }
+.modes button { flex: 1 1 110px; }
+.note { font-size: .78rem; line-height: 1.45; color: #bfd0c2; margin: .5rem 0; overflow-wrap: anywhere; }
+.pose, .timeline { display: grid; min-width: 0; gap: .35rem; font-size: .82rem; }
+.pose select { width: 100%; min-width: 0; }
+.timeline { margin-top: .65rem; }
+.timeline input { width: 100%; min-width: 0; min-height: 36px; margin: 0; accent-color: #a4d19c; }
+.stage { display: grid; place-items: center; min-width: 0; overflow: hidden; }

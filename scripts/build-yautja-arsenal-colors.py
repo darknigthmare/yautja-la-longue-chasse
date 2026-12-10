@@ -2,6 +2,8 @@
 """Sample portable pigments from every produced arsenal sprite, without changing assets.
 
 Each installed model keeps its catalogue identity and all its authored visual states.
+Retained source revisions stay in that model's palette through their explicit
+revisionOf relationship; they never become additional gameplay visual states.
 Equipment sprites with no weapon entry receive explicitly named accessory palettes;
 they are never misrepresented as additional states of an unrelated weapon.
 """
@@ -59,11 +61,45 @@ def ordered_unique(values):
 
 
 def visual_label(visual: dict, default_asset_id: str) -> str:
+    if visual.get("role") == "retained-revision":
+        return "Pigments de la source antérieure conservée"
     role, state = visual.get("role", "main"), visual.get("state", "default")
     if visual["assetId"] == default_asset_id and state == "default" and role == "main":
         return "Pigments de l’arme"
     label = ROLE_LABELS.get(role, role)
     return label + (" · " + STATE_LABELS.get(state, state) if state != "default" else "")
+
+
+def model_sources(entry: dict, assets: dict) -> list[dict]:
+    """Keep active visuals first, then their explicitly linked retained sources.
+
+    Some older revisions are no longer installed. A missing ancestor terminates
+    that chain; it does not authorize any unrelated asset. Cycles are invalid
+    even when every member is already an active visual of the model.
+    """
+    ordered = sorted(entry["visuals"], key=lambda visual: visual["assetId"] != entry["defaultAssetId"])
+    source_ids = {visual["assetId"] for visual in ordered}
+    retained = []
+    for visual in ordered:
+        current = visual["assetId"]
+        visited = set()
+        while current in assets:
+            if current in visited:
+                raise ValueError("Cyclic arsenal source revision in model: " + entry["id"])
+            visited.add(current)
+            ancestor = assets[current].get("revisionOf")
+            if ancestor is None:
+                break
+            if not isinstance(ancestor, str) or not ancestor:
+                raise ValueError("Invalid arsenal source revision: " + current)
+            if ancestor not in assets:
+                break
+            if ancestor not in source_ids:
+                retained.append({"assetId": ancestor, "role": "retained-revision", "state": "superseded",
+                                 "retainedForAssetId": current})
+                source_ids.add(ancestor)
+            current = ancestor
+    return [*ordered, *retained]
 
 
 def build(check: bool) -> None:
@@ -78,7 +114,7 @@ def build(check: bool) -> None:
     palettes, proofs, sampled = [], [], {}
 
     def measured(asset_id: str, palette_id: str, label: str, model_id: str | None,
-                 role: str, state: str) -> dict:
+                 role: str, state: str, retained_for_asset_id: str | None = None) -> dict:
         asset = assets[asset_id]
         if asset_id not in sampled:
             path = ROOT / "public" / asset["src"].lstrip("/")
@@ -97,6 +133,8 @@ def build(check: bool) -> None:
                        "role": role, "state": state, "referenceIds": asset.get("referenceIds", []),
                        "sourceUrls": asset.get("sourceUrls", []), "artStatus": asset.get("artStatus"),
                        "canonicalFidelity": asset.get("canonicalFidelity")})
+        if retained_for_asset_id is not None:
+            proofs[-1]["retainedForAssetId"] = retained_for_asset_id
         return {"id": asset_id, "channel": "reference", "label": label, "colors": sampled[asset_id]}
 
     for entry in entries:
@@ -105,15 +143,18 @@ def build(check: bool) -> None:
         visual_ids = [visual["assetId"] for visual in visuals]
         if default_asset_id not in visual_ids or len(set(visual_ids)) != len(visual_ids):
             raise ValueError("Missing default or duplicate visual in model: " + entry["id"])
-        ordered = sorted(visuals, key=lambda visual: visual["assetId"] != default_asset_id)
+        ordered = model_sources(entry, assets)
         palette_id = "arsenal-" + entry["id"]
         samples = [measured(visual["assetId"], palette_id, visual_label(visual, default_asset_id),
-                            entry["id"], visual.get("role", "main"), visual.get("state", "default"))
+                            entry["id"], visual.get("role", "main"), visual.get("state", "default"),
+                            visual.get("retainedForAssetId"))
                    for visual in ordered]
         palettes.append({"id": palette_id, "label": entry["label"], "origin": "produced-arsenal",
                          "family": entry["family"], "evidence": "sampled-game-art",
                          "producedArsenalEntryId": entry["id"], "sourceAssetId": default_asset_id,
-                         "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+                         "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées."
+                                 + (" Les sources antérieures conservées sont identifiées séparément des visuels actifs."
+                                    if len(ordered) > len(visuals) else ""),
                          "sourceUrls": ordered_unique(entry.get("sourceUrls", []) + [url for visual in ordered for url in assets[visual["assetId"]].get("sourceUrls", [])]),
                          "sourceReferenceIds": ordered_unique(entry.get("referenceIds", []) + [reference for visual in ordered for reference in assets[visual["assetId"]].get("referenceIds", [])]),
                          "channels": {}, "samples": samples})

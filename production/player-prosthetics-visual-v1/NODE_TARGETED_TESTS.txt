@@ -1,0 +1,28 @@
+✔ all six bodies retain their own anatomy, worn mask, registered armour and selected wrist computer (6.17054ms)
+✔ user cutouts and a removed mask survive free-roam and mounted selection without a native body substitute (19.544656ms)
+✔ transport art belongs to the selected identity; unsupported IDs never borrow Kha-rha or skimmer (0.382012ms)
+✔ seat and both feet stay attached across six bodies, builds, speeds and 16 transport headings (61.734554ms)
+✔ body, armour and grip layers belong to exactly one mounted depth pass (1.776543ms)
+✔ selected trophy adornments remain attached to the pelvis during traversal (0.912097ms)
+✔ reduced motion is deterministic and does not change the stored appearance (0.453199ms)
+✔ only this owner's actually installed arm produces a clinical visual projection (3.797853ms)
+✔ damage and free repair preserve the same installed arm and never restore natural anatomy (0.646285ms)
+✔ the visual is derived again after save reload, never persisted in an outfit or appearance (10.114842ms)
+✔ anatomical sides are explicit and a descriptor is never inferred from facing or a cosmetic slot (1.392841ms)
+✔ the original clan adaptation keeps its exact six source pieces, without promoting Bionic or Jotun (1.525399ms)
+✔ both reconstruction joints remain attached in locomotion, airborne, mirrored and retargeted poses (11.810355ms)
+✔ DOM and traversal replace one arm only, retain its equipment and never pigment the metal as skin (56.570718ms)
+✔ front armour wraps use the reconstruction silhouette and mounted passes never restore a biological grip (6.125162ms)
+✔ complete source kits retain their owner registration and linked shoulder contacts in both directions (972.308432ms)
+✔ borrowed limbs reach both recipient joints through locomotion, airborne poses and mirrored world scaling (1488.260841ms)
+✔ limb armour uses the same fit as its borrowed anatomy; head and torso keep their source registration (49.924823ms)
+✔ a saved mixed body keeps its selection and both production renderers consume the fitted transforms (66.500614ms)
+✔ degenerate foreign segment measurements keep a finite legacy registration (0.355086ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7677.506217

@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'app/game/facialPerformanceV267.ts'
+      - 'app/game/data/hunterHeadDistinctRegistrationV1.json'
       - 'app/game/facialCanvasV267.ts'
       - 'app/game/biomaskStealthEffectsV267.ts'
       - 'app/game/HuntCanvas.tsx'
@@ -18,7 +19,7 @@ permissions:
 
 jobs:
   verify:
-    name: 4 anatomy families, 7 cues, 4 cloaks and 13 optics
+    name: 6 anatomy families, 7 cues, 4 cloaks and 13 optics
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -29,6 +30,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/game/facialPerformanceV267.ts
+            /app/game/data/hunterHeadDistinctRegistrationV1.json
             /app/game/biomaskStealthEffectsV267.ts
             /tests/yautja-face-stealth-audio-v267.test.mjs
       - name: Use Node 22

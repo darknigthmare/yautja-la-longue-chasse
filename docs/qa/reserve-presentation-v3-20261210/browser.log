@@ -1,0 +1,38 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS desktop: Excluded cards expose their real status
+PASS desktop: Excluded selection cannot launch
+PASS desktop: Exclusion explanation is visible in the selected record
+PASS desktop: Empty filters remove the old departure action
+PASS desktop: Hostility conditions remain distinct
+PASS desktop: UI departure freezes a presentation manifest
+PASS desktop: Departure is committed once through the writer
+PASS desktop: Actual Web Audio playback accepted during descent
+PASS desktop: Pause freezes deployment time
+PASS desktop: Pause emits no later one-shots
+PASS desktop: Reload preserves exact frozen appearance and equipment
+PASS desktop: Reload stays paused without replaying earlier sounds
+PASS desktop: A declared blur signal freezes deployment and stops new contacts
+PASS desktop: A declared focus signal still requires an explicit resume
+PASS desktop: Cargo exposes the committed package
+PASS desktop: Fully opened player canopy stays above its own rig
+PASS desktop: Natural deployment hands over to the hunt
+PASS desktop: Field retains the same presentation manifest
+PASS desktop: Opening and landing reach the actual audio graph after reload
+PASS desktop: Natural handoff plays the final contact exactly once
+PASS mobile: UI departure freezes a presentation manifest
+PASS mobile: Departure is committed once through the writer
+PASS mobile: Effects volume zero prevents audible one-shots
+PASS mobile: Skip persists one canonical command
+PASS mobile: Unarmed field has no rendered armor or mask
+PASS mobile: Skip does not replay pending descent sounds
+PASS mobile: Mobile field fits viewport width
+PASS blades: UI departure freezes a presentation manifest
+PASS blades: Departure is committed once through the writer
+PASS blades: Skip scenario has an enabled mix and accepted descent audio
+PASS blades: Audible departure skip consumes contacts without replay
+PASS blades: Blades-only departure and skipped field share the same frozen presentation
+PASS blades: Blades-only field leaves armor, mask and devices aboard
+PASS blades: No browser page errors
+PASS blades: All requested native resources were served
+{"status":"passed","checks":35,"out":"/workspace/scratch/7ed369999505/yautja-reserve/outputs/reserve-presentation-v3-final"}

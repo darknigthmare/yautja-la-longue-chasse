@@ -1,0 +1,101 @@
+{
+  "createdAt": "2026-12-10T08:48:00.464260+00:00",
+  "reviewer": "assistant visual inspection, not human artistic approval",
+  "method": "Viewed both original PNG sheets and four unaltered frames extracted from the produced MP4 (frames 48, 91, 151, 175); inspected numeric measurements for all recorded frames.",
+  "reviewedArtifacts": [
+    {
+      "file": "01-anatomy-and-victory-native.png",
+      "sha256": "6151ef822b4c5881c3537e08d732cdbaae35306da6defd6a487dba7e73aa6b85"
+    },
+    {
+      "file": "02-anatomy-and-victory-native.png",
+      "sha256": "91767ceee41f4cfd3b9e0b98c7382d697edab336fa413e407d514c47ebdf60e9"
+    },
+    {
+      "file": "03-head-methods-victory-native.mp4",
+      "sha256": "665810613193a707fd6ddfba7c195b0bab501c3b2584d6303a626bbfa795be84"
+    }
+  ],
+  "sourceConsistency": {
+    "productionInputs": 871,
+    "currentSourceMismatches": [],
+    "assetCount": 58,
+    "missingNativeAssets": []
+  },
+  "observed": [
+    "Six scenes cover the five admitted families and new human small parts on the actual native hunter.",
+    "The partial human hand retains the missing index in its persisted anatomy and its geometry.",
+    "Small specimens are now smaller than the hunter head; the synthetic head is close to the legacy human head scale.",
+    "The exact synthetic and xenomorph source corpses remain visible after extraction, retaining their original limbs, shoulder and tail.",
+    "The raw colonial-marine body remains visible in every quick/careful video frame after extraction, with armour, boots and near forearm retained.",
+    "The enlarged human catalogue now uses a compact available/total counter rather than a long line of circles.",
+    "One actual specimen is registered per video method, and one roar plus one vocalization-noise event is queued by production for each victory."
+  ],
+  "measurements": {
+    "poses": 18,
+    "maxSampledFootOriginDrift": 3.2155493553843715e-13,
+    "maxSourceSocketDifference": 0,
+    "nativePreyPaintsPerSample": 1,
+    "videoFPS": 24,
+    "videoSeconds": 10,
+    "minimumNativeCorpsePaintsPerVideoState": 1,
+    "runtimeWarnings": [
+      {
+        "scene": "synthetic-head",
+        "label": "COUPE",
+        "kind": "grip-target-distance",
+        "units": 1.1749383406512268
+      }
+    ],
+    "motion": [
+      {
+        "method": "quick",
+        "maxHandTravelPerFrame": 17.910077913028733,
+        "atReceipt": {
+          "at": 2,
+          "handTravel": 4.455736150916907,
+          "from": "secure",
+          "to": "raise",
+          "receipt": true,
+          "exit": false
+        },
+        "atVictoryExit": {
+          "at": 5.5,
+          "handTravel": 0.4618558341377847,
+          "from": "raise",
+          "to": "rangé",
+          "receipt": false,
+          "exit": true
+        }
+      },
+      {
+        "method": "careful",
+        "maxHandTravelPerFrame": 7.389920263966226,
+        "atReceipt": {
+          "at": 5.458333333333333,
+          "handTravel": 0.5204721825276264,
+          "from": "secure",
+          "to": "present",
+          "receipt": true,
+          "exit": false
+        },
+        "atVictoryExit": {
+          "at": 8.875,
+          "handTravel": 1.0795246858536713,
+          "from": "present",
+          "to": "rangé",
+          "receipt": false,
+          "exit": true
+        }
+      }
+    ]
+  },
+  "limits": [
+    "The synthetic cut sample has a solved-hand/target distance of 1.1749383406512268 world units (about 1.74 output pixels at zoom 1.48). The incision socket itself matches its source mask exactly; this small IK difference is retained in the report.",
+    "Only the three exact source death cells are registered. Other human, synthetic and xenomorph source variants retain the existing fallback until measured individually.",
+    "A flat source image does not contain hidden body pixels behind an overlapping head. The clip preserves the visible source; it does not invent hidden artwork.",
+    "This is Node/Skia production rendering in controlled scenes, not a played browser session or complete UI acceptance.",
+    "The MP4 is silent; queued Web Audio roar events are measured but no browser audio bus is rendered.",
+    "New nonhuman and small specimens use original procedural artwork, not newly generated film-faithful textures."
+  ]
+}

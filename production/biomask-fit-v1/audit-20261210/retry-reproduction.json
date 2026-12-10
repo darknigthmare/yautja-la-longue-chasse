@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "startedAtUtc": "2026-12-10T09:34:47.542Z",
+  "expected": "fixed",
+  "scope": "Network lifecycle only: synthetic 1x1 PNG responses; no artwork, Canvas or full-game qualification.",
+  "syntheticImages": {
+    "mimeType": "image/png",
+    "width": 1,
+    "height": 1,
+    "originalArtLoaded": false
+  },
+  "sourceCommit": "38257758c6870b68e0a5063f4f77e03a44a5e851",
+  "sources": [
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "3d1ae8480c6632a3d2ae10ac818b885b982774b4d01112dffed942ac5b698774"
+    }
+  ],
+  "scriptSha256": "5d8721f53baa6c66081aae23103dc23fda5ad316df87ea02ac53ade24a53798a",
+  "nodeVersion": "v24.22.3",
+  "fixture": {
+    "variantId": "observations-spiked-tail",
+    "inspectionMode": "biomask",
+    "expectedImages": 16
+  },
+  "pageErrors": [],
+  "browserLaunch": {
+    "executablePath": "/tmp/chromium",
+    "headless": true,
+    "args": [
+      "--ash-no-nudges",
+      "--disable-domain-reliability",
+      "--disable-print-preview",
+      "--disk-cache-size=33554432",
+      "--no-default-browser-check",
+      "--no-pings",
+      "--font-render-hinting=none",
+      "--disable-features=AudioServiceOutOfProcess",
+      "--enable-features=SharedArrayBuffer",
+      "--ignore-gpu-blocklist",
+      "--in-process-gpu",
+      "--disable-webgl",
+      "--disable-setuid-sandbox",
+      "--headless='shell'",
+      "--no-sandbox",
+      "--no-zygote",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "browserVersion": "158.0.8127.0",
+  "before": {
+    "requests": 16,
+    "status": "asset-error-selected-anatomy",
+    "imageCount": 16
+  },
+  "whileLoading": {
+    "requests": 22,
+    "status": "asset-error-selected-anatomy",
+    "errorShown": 1
+  },
+  "after": {
+    "requests": 32,
+    "status": "modular",
+    "errorShown": 0,
+    "head": {
+      "sameElement": false,
+      "complete": true,
+      "naturalWidth": 1
+    },
+    "loadedImages": 16
+  },
+  "status": "RETRY_RECOVERY_VERIFIED",
+  "finishedAtUtc": "2026-12-10T09:34:49.198Z",
+  "requestPaths": [
+    "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+    "/assets/user-variants/observations-spiked-tail/shin-back.png",
+    "/assets/user-variants/observations-spiked-tail/foot-back.png",
+    "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+    "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+    "/assets/user-variants/observations-spiked-tail/torso.png",
+    "/assets/user-variants/observations-spiked-tail/pelvis.png",
+    "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+    "/assets/user-variants/observations-spiked-tail/shin-front.png",
+    "/assets/user-variants/observations-spiked-tail/foot-front.png",
+    "/assets/user-variants/observations-spiked-tail/head.png",
+    "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+    "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+    "/assets/user-variants/observations-spiked-tail/hand-back.png",
+    "/assets/user-variants/observations-spiked-tail/mask.png",
+    "/assets/user-variants/observations-spiked-tail/hand-front.png",
+    "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+    "/assets/user-variants/observations-spiked-tail/shin-back.png",
+    "/assets/user-variants/observations-spiked-tail/foot-back.png",
+    "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+    "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+    "/assets/user-variants/observations-spiked-tail/torso.png",
+    "/assets/user-variants/observations-spiked-tail/mask.png",
+    "/assets/user-variants/observations-spiked-tail/head.png",
+    "/assets/user-variants/observations-spiked-tail/pelvis.png",
+    "/assets/user-variants/observations-spiked-tail/shin-front.png",
+    "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+    "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+    "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+    "/assets/user-variants/observations-spiked-tail/foot-front.png",
+    "/assets/user-variants/observations-spiked-tail/hand-back.png",
+    "/assets/user-variants/observations-spiked-tail/hand-front.png"
+  ]
+}

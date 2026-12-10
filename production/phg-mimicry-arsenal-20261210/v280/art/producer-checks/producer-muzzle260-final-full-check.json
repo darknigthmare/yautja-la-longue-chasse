@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "scripts/build-produced-arsenal-manifest.py",
+    "--check"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T11:20:19.772153+00:00",
+  "timeoutSeconds": 300,
+  "log": "production/phg-mimicry-arsenal-20261210/v280/art/producer-checks/producer-muzzle260-final-full-check.log",
+  "exitCode": 0,
+  "endedAt": "2026-12-10T11:21:15.125391+00:00",
+  "durationSeconds": 55.353,
+  "logSha256": "0e9041b657f467d03eb4d81a0da217f1c0cbb0797f5af6f403d9fc76ff0a7b08",
+  "pathConvention": "Paths are relative to the repository root; raw process output is retained byte for byte."
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "equipmentCountBefore": 235,
+  "equipmentCountAfter": 235,
+  "equipmentIdsPreserved": true,
+  "bindingsPreserved": true,
+  "nativeImagesBefore": 255,
+  "nativeImagesAfter": 258,
+  "originalNativePngFilesVerified": 255,
+  "originalNativePngFilesChanged": [],
+  "appendedNativeAssets": [
+    "elder-sword-phg-v280",
+    "feral-crossbolt-gun-phg-v280",
+    "war-club-phg-v280"
+  ],
+  "changedHistoricalAssetMetadata": [
+    "exalted-dual-swords-phg"
+  ],
+  "changedEquipmentMetadata": [
+    "exalted-dual-swords-phg",
+    "war-club-phg",
+    "elder-sword-phg",
+    "feral-crossbolt-gun-phg"
+  ],
+  "reason": "Three appended native image revisions select the same existing equipment identities. Exalted adds primary reference URLs and a corrected two-hand description; native PNGs, inventory IDs and family bindings are preserved. City reserve is separately aligned to primary patch 2.39 in weaponModelGameplay."
+}

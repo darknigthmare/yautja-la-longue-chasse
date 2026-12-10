@@ -1,0 +1,29 @@
+✔ all 32 persisted techniques have distinct stance, contact path and actual timing; legacy output stays identical (41.541316ms)
+✔ each anatomy keeps its original soles and limb lengths for every new variant, lift and hold (8205.175664ms)
+✔ visible cuts use the real blade; the support palm contacts the body or remains naturally free (325.538776ms)
+✔ new trophies detach once after tool withdrawal and have anatomically separate held categories (11.333408ms)
+✔ admitted small and large bodies retain real blade contact near the reach boundary (1054.854921ms)
+✔ reduced motion holds each cutting stance still and pause/reload preserves its exact registered frame (721.395165ms)
+✔ new cut and sound markers do not depend on frame count or repeat across interruption or restored techniques (167.710022ms)
+✔ suspended source points stay explicit and raise the working posture without changing soles (0.642392ms)
+✔ admission checks the selected suspended source contact and rejects an old near-rim false positive (211.29122ms)
+✔ suspended torso and native elbow use the same selected-technique reach check as head and spine (454.733554ms)
+✔ high suspended bodies remain workable from the real floor with a stable upright stance (123.056109ms)
+✔ spine and forearm inspection targets use real retargeted arms, with exact sole and limb invariants (3668.409207ms)
+✔ new anatomical families have four reproducible gestures and unchanged separation markers (25.260531ms)
+✔ source cuts stay fixed and release/inspection/receipt transitions have no pose discontinuity (649.915501ms)
+✔ victory variants preserve the receipt handoff, real anatomy and idle endpoint in both directions (1994.31167ms)
+✔ victory selection is occasional and deterministic; accepted receipts and safe native state are required (10.954873ms)
+✔ held object rotation is continuous at the receipt and survives a mid-settle reload (3.918447ms)
+✔ simulation time owns one roar, pauses and reloads cannot replay it, interruption wins over the cue (12.351402ms)
+✔ reduced motion is stable and changes neither contact ownership nor the native operation clock (4.600067ms)
+✔ heavy trophies are supported under the same resolved attachment by the real second palm (687.774426ms)
+✔ victory interpolation never wraps a joint through a full turn or snaps back at its natural end (1125.923928ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14197.156745

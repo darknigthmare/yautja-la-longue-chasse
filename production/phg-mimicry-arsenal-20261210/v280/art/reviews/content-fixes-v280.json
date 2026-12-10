@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/phg_remaining_review",
+  "reviewDate": "2026-12-10",
+  "base": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "scope": "Two source corrections and two targeted test files; no HuntCanvas, asset, builder, runner, workflow or admission edits by this agent.",
+  "files": [
+    {
+      "path": "app/game/phgCustomizationReferencesV177.ts",
+      "bytes": 18900,
+      "sha256": "54facd2a0452b6fdeaa779808500af42b9e563d2643e294558f1df882319d971"
+    },
+    {
+      "path": "app/game/systems/weaponModelGameplay.ts",
+      "bytes": 50955,
+      "sha256": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23"
+    },
+    {
+      "path": "tests/phg-arsenal-v275.test.mjs",
+      "bytes": 13009,
+      "sha256": "8cee3b9b033b4c53e378e53cdd0d1a95927df25efeb004b6d8afca457d0a1b69"
+    },
+    {
+      "path": "tests/phg-arsenal-native-v275.test.mjs",
+      "bytes": 26506,
+      "sha256": "c110b0629fcc037733ec5df268f8b3f6082b7a0c44477d9e46fb0f6d6c793be8"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "city-wrist-launcher-phg",
+      "field": "reserveAmmoCapacity",
+      "before": 10,
+      "after": 8,
+      "originalPrimarySource": {
+        "url": "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316",
+        "author": "Courier",
+        "published": "2022-04-19",
+        "sourceType": "original official patch announcement",
+        "observation": "Base total ammunition reduced from 10 to 8."
+      },
+      "laterPrimarySourcesConsulted": [
+        {
+          "url": "https://predator.illfonic.com/news/patch-notes-3-00/",
+          "observation": "Reticle ammo bar corrected; no revised quantity announced."
+        },
+        {
+          "url": "https://predator.illfonic.com/news/patch-notes-2-50/",
+          "observation": "Private-match Gear Amount and Starting Ammo modifiers corrected; not a new base reserve."
+        }
+      ],
+      "researchLimit": "No later explicit reserve-quantity change found in the official primary results consulted. This is not a claim that every patch through 2026 was exhaustively audited. Damage, burning duration, cadence and loadout family remain project adaptations. This patch changes the capacity profile, not a save-schema migration."
+    },
+    {
+      "id": "weapon-dual-swords",
+      "field": "sourceUrl",
+      "before": "Witch announcement",
+      "after": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+      "runtimeStatusChanged": false
+    }
+  ],
+  "verification": {
+    "command": "node --test --test-concurrency=1 tests/phg-arsenal-v275.test.mjs tests/phg-arsenal-native-v275.test.mjs",
+    "pass": 24,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 4515.699897,
+    "log": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/art/content-regression-tests-final.log",
+      "bytes": 2825,
+      "sha256": "3057e2b493ac4e1ddd80852663734402429ccf3c12df1e66b28a6761cf0dddf9"
+    },
+    "nativeBehaviors": [
+      "Eight actual accepted projectile launches from fresh loadout",
+      "One charge consumed per shot, no energy debit",
+      "Impact required before burning",
+      "Seven remaining charges survive checkpoint codec and restore",
+      "Weapon-slot switch does not refill a partly spent launcher",
+      "Empty launcher remains empty after checkpoint and slot changes",
+      "Ninth shot rejected without a new projectile",
+      "Legacy ten-charge checkpoints with stocks 9, 3 and 0 resume as 8, 3 and 0; existing checkpoint remains unmodified."
+    ],
+    "gitDiffCheck": "pass"
+  },
+  "initialAttempt": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/phg-customization-references-v177.test.mjs tests/phg-arsenal-v275.test.mjs tests/phg-arsenal-native-v275.test.mjs",
+    "passedArsenalTests": 22,
+    "failure": "Historical V177 test cannot load extensionless hunterCustomizationV180 import under raw Node24; no scenario executed in that file. Test file restored unchanged; source assertion executed in bundled V275 test instead.",
+    "log": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/art/content-regression-tests.log",
+      "bytes": 4080,
+      "sha256": "44beb16b1993924380488c7f9b20192a6ae31f79fa4bb2be4dbc420c8655ecb9"
+    }
+  },
+  "primaryReferenceManifest": {
+    "path": "/workspace/scratch/56ef028fbb44/v280-work/art/refs/downloaded-reference-files.json",
+    "bytes": 13857,
+    "sha256": "0bad5d0e043a8f826037d3e038a2f8b6ea3383372e3e8270920b2c3c0cfda9be"
+  },
+  "artCertificationGranted": false
+}

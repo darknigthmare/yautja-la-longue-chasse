@@ -1,0 +1,61 @@
+{
+  "format": "git-bundle-v2-split",
+  "sourceLocalCommit": "f537a932d57297d2440754a78726389d5820c0e0",
+  "sourceTree": "319012a506ef04f3ab5d00d61576c793f55c8774",
+  "bundleBytes": 20694045,
+  "bundleSha256": "4d8372ee1d82d81707b0155712f45ad2c39cfb1b6d084fb7c05c2ef0f80c0029",
+  "parts": [
+    {
+      "path": "checkpoint.bundle.part-001",
+      "bytes": 2097152,
+      "sha256": "ce96d64b59025679a05ef7b1cf77cbe9b9191482dda63b3ffd72d62ab41addb8"
+    },
+    {
+      "path": "checkpoint.bundle.part-002",
+      "bytes": 2097152,
+      "sha256": "34feb21f9f1a208359c97f1386a2c9af4302d6a19b07102774029e666ae298f2"
+    },
+    {
+      "path": "checkpoint.bundle.part-003",
+      "bytes": 2097152,
+      "sha256": "3ee961b9ac63e9f02a797789fb88d99f8c8080ecf1e5d6259c240fba84655c66"
+    },
+    {
+      "path": "checkpoint.bundle.part-004",
+      "bytes": 2097152,
+      "sha256": "29802bfdb066124ff33e9229f0da5261ba3a1ad8ddcebcd6c73c06489682648a"
+    },
+    {
+      "path": "checkpoint.bundle.part-005",
+      "bytes": 2097152,
+      "sha256": "f1823350127a28d8a869d0f9aa3c39cf33e76cac697be10aabc6cc8bd3611ea6"
+    },
+    {
+      "path": "checkpoint.bundle.part-006",
+      "bytes": 2097152,
+      "sha256": "1f920e96a69698270e375eb84a979d2c94ed2b56c3370b59c444482302a69ccc"
+    },
+    {
+      "path": "checkpoint.bundle.part-007",
+      "bytes": 2097152,
+      "sha256": "df9c1a352b0d193f2f8b428a56ecb7da94b4e127a077182b58b5061ff8c0bca4"
+    },
+    {
+      "path": "checkpoint.bundle.part-008",
+      "bytes": 2097152,
+      "sha256": "2ded9cf732a4bf3fb5fe6b9699a64d4223436f2606f11ab88e050ce09326475d"
+    },
+    {
+      "path": "checkpoint.bundle.part-009",
+      "bytes": 2097152,
+      "sha256": "1a439d9cec12836000147496ae2fdac29101943b42b21ae732ef4a8aaaacfdac"
+    },
+    {
+      "path": "checkpoint.bundle.part-010",
+      "bytes": 1819677,
+      "sha256": "38af332385cdfa51100d5ae9d9f104ed62b3110ddf33a69ba6338a2e35c7368f"
+    }
+  ],
+  "verifiedBy": "git bundle verify",
+  "scope": "Exact local Git checkpoints underlying historical clinical and combined test proofs. The later API commit has its own identity and official qualification."
+}

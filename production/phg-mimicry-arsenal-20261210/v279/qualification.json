@@ -1,0 +1,89 @@
+{
+  "schema": "phg-vocalisations-continuation-v279-qualification-1",
+  "baseCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "productionSources": {
+    "app/game/HuntCanvas.tsx": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7",
+    "app/game/systems/mimicryAudioV275.ts": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a",
+    "app/game/systems/mimicryPreviewV277.ts": "e6c63f8ad0ea8613fc0f602148392a322a260aa8f8cc1e50539ec98ce92adb97"
+  },
+  "newRegressionCases": {
+    "physical": 12,
+    "audioAndFace": 11,
+    "total": 23
+  },
+  "fullPHGRunner": {
+    "report": "full-run.json",
+    "stats": {
+      "tests": 250,
+      "pass": 250,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "durationSeconds": 223.399,
+    "inputCount": 6570,
+    "changedInputs": [],
+    "inputSha256": "c08e8697a822509d3085190d69bcb32358e4ca68edd61cb169a3b342fad1498e",
+    "passed": true
+  },
+  "nativeBrowser": {
+    "report": "browser/report.json",
+    "checks": 18,
+    "passed": true,
+    "assetsServed": 249,
+    "missing": [],
+    "javascriptErrors": [],
+    "limits": "Controlled native encounter, real keyboard/touch and virtual standard pad; no complete campaign, physical controller or art fidelity certification."
+  },
+  "realAudio": {
+    "nativeMp3Completion": {
+      "report": "audio/preview-end-after-portable.json",
+      "passed": 7,
+      "total": 7
+    },
+    "liveContextInterruption": {
+      "report": "audio/audio-interruption-after.json",
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "strictTypes": {
+    "report": "typescript.json",
+    "graphFiles": 1532,
+    "diagnostics": 0,
+    "passed": true
+  },
+  "lint": {
+    "report": "lint.json",
+    "files": 13,
+    "passed": true
+  },
+  "sourceQualification": {
+    "productionStillMatchesFullRunnerAndAudioAndTypes": true,
+    "changesAfterFullRunner": [
+      "scripts/qa-hunt-mimicry-management-v276.mjs"
+    ],
+    "explanation": "Only the browser driver assertion was strengthened to require channel cleanup before pause. The final 18/18 native browser run executes that exact driver; application and unit test bytes remain those of the full 250/250 runner."
+  },
+  "retainedIncompleteAttempts": [
+    {
+      "report": "full-run-initial-missing-manifests.json",
+      "reason": "Five original compile-time JSON manifests were absent after local sparse checkout configuration; restored from Git before the completed runner."
+    },
+    {
+      "report": "browser-initial/report.json",
+      "reason": "17 behavioural checks passed; the asset gate rejected 11 absent original resources requested by the additional real hunt mount. Their exact Git objects were added to bounded hydration, then final 18/18 passed."
+    }
+  ],
+  "art": {
+    "newSpriteProduced": false,
+    "elderPrimaryReferencesInspected": 3,
+    "editAttempt": "art/elder-generation-attempt.json",
+    "status": "generated-unvalidated / not-certified-1-to-1 preserved for all five V275 images"
+  },
+  "remoteCI": "Not claimed by this local receipt; inspect source-bound workflow receipts in the subsequent admission.",
+  "passed": true
+}

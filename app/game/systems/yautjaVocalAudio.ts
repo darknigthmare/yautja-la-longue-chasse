@@ -9,6 +9,8 @@ export interface YautjaVocalReceipt {
 }
 export interface YautjaVocalOptions {
   maskClosed?:boolean;variant?:number;gain?:number;pan?:number;offsetSeconds?:number;
+  /** Optional world obstruction; null bypasses it without changing authored mask or vocal layers. */
+  lowpassHz?:number|null;
 }
 export const YAUTJA_VOCAL_PRESETS = {
   click:{duration:1.1,priority:1,cooldown:.3},growl:{duration:1.6,priority:2,cooldown:.5},
@@ -56,6 +58,7 @@ export class YautjaVocalAudio extends GameSceneAudio {
     const graph=this.vocalOwner.graph();if(!graph)return null;
     const context=graph.context,now=context.currentTime,preset=YAUTJA_VOCAL_PRESETS[cue];
     if(!Number.isFinite(now)||now<0)return null;
+    if(this.active&&!this.isPlaying())this.active=null;
     if(this.active&&this.active.until>now&&YAUTJA_VOCAL_PRESETS[this.active.cue].priority>preset.priority)return null;
     const last=this.last.get(cue);if(last!==undefined&&now-last<preset.cooldown)return null;
     const rawTake=options.variant??this.variant++;
@@ -69,7 +72,8 @@ export class YautjaVocalAudio extends GameSceneAudio {
     }
     if(offset>=(selected?.duration??preset.duration))return null;
     super.stop();const token=++this.token;
-    if(options.gain!==undefined||options.pan!==undefined)this.setSpatial(options.gain??1,options.pan??0);
+    if(options.gain!==undefined||options.pan!==undefined||options.lowpassHz!==undefined)
+      this.setSpatial(options.gain??1,options.pan??0,options.lowpassHz);
     let source:"synth"|"recording"="synth",duration:number=preset.duration,played=false,variant=take;
     if(selected){
       played=this.playRecorded(selected.id,{gain:options.maskClosed?.84:1,pan:0,lowpassHz:options.maskClosed?1050:12000,preserveEnvelope:true,offsetSeconds:offset});
@@ -81,7 +85,7 @@ export class YautjaVocalAudio extends GameSceneAudio {
     let expired=false,lastAge=offset;
     return {cue,startedAt:now-offset,duration,source,variant,time:()=>{
       const age=context.currentTime-now+offset;
-      if(expired||this.dead||this.token!==token||!this.active||this.vocalOwner.graph()?.context!==context||
+      if(expired||this.dead||this.token!==token||!this.active||!this.isPlaying()||this.vocalOwner.graph()?.context!==context||
         !Number.isFinite(age)||age<lastAge||age>=duration){expired=true;return null;}
       lastAge=age;return age;
     }};

@@ -134,7 +134,7 @@ test("V180 preview shows a real opposing profile and labels the rear schematic h
   const rear = source("app/game/HunterRearInspectionV180.tsx");
   const appearance = source("app/game/HunterLookBasics.tsx");
   assert.match(client, /previewViewV180 === "left" \? -1 : 1/);
-  assert.match(client, /previewViewV180 === "rear" \? <HunterRearInspectionV180/);
+  assert.match(client, /previewViewV180 === "rear" \? <div className="customization-rig-stage"><HunterRearInspectionV180/);
   assert.match(client, /setPreviewMaskWorn\(false\)/);
   assert.match(appearance, /Examiner le visage sans masque/);
   assert.match(rig, /maskWorn = hunterAppearanceHasMask\(appearance\)/);

@@ -1,0 +1,26 @@
+✔ a native loss is admitted only by its completed departure, and an older campaign cannot resurrect it (124.051732ms)
+✔ resuming a real casualty keeps the survivor field mastery, excludes the dead and forbids a new departure (98.137886ms)
+✔ the real GameClient return section distinguishes the dead apprentice from the extracted survivor (38.977177ms)
+✔ the actual GameClient commits the permanent fact before the sidecar and can retry a refused sidecar (198.88402ms)
+✔ failed and uncertain campaign writes keep the old live state until the identical fact is confirmed (359.203037ms)
+✔ the actual casualty callback rejects wrong attempt, terminal settlement and corrupt native proof without writes (955.196533ms)
+✔ a rotated writer persists a native casualty against its original departure while the superseded writer cannot (163.135609ms)
+✔ two actual resume callbacks rotate writer ownership while preserving the original personal-trial departure and native checkpoint (386.798286ms)
+✔ the trial or its immutable identity cannot be grafted onto a different departure or removed from its sidecar (248.996943ms)
+✔ the actual mission settlement after two claims records the personal proof and both physical returns exactly once (879.895692ms)
+✔ the actual departure callback publishes no scene or stale temporal consent until both warrant and interception are durable (446.866282ms)
+✔ focus, owner, overlay and active hunt guards prevent a new interception and preserve its previous destination (1328.014276ms)
+✔ the actual mission launch is intercepted before it can create an arrival or deploy a companion (173.681998ms)
+✔ the actual field callback refuses portable start/clearance and settles surrender only after confirmed storage (141.156586ms)
+✔ a tampered incident, foreign owner or missing warrant cannot turn the persistent interception into a cleared departure (140.392477ms)
+✔ the portable mentor callback cannot assemble witnesses, mark Blooded or fabricate a return (144.601804ms)
+✔ actual archive commands assemble both returned bodies and confirm Blooded only after a durable ceremony (929.484627ms)
+✔ the actual archive callback requires the owned present hull, real archive location and unobstructed campaign (1762.840712ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17733.31073

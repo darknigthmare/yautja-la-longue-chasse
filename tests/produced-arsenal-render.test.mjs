@@ -52,14 +52,15 @@ function producedImages(markup) {
 function assertNativeVisuals(markup, visuals, label) {
   const actual = producedImages(markup);
   const expected = visuals.flatMap(visual => {
+    const instances = visual.id === "exalted-dual-swords-phg" ? 2 : 1;
     const kit = m.modularWeaponKit(visual.id);
-    if (!kit) return [visual.src];
+    if (!kit) return Array(instances).fill(visual.src);
     assert.ok(kit.parts.length > 0, `${label}:${visual.id}: nonempty modular assembly`);
     assert.ok(markup.includes(`data-modular-model="${kit.modelId}"`), `${label}:${visual.id}: model wrapper`);
     assert.equal(actual.filter(src => src === visual.src).length, 0, `${label}:${visual.id}: no master duplicated behind the parts`);
-    for (const part of kit.parts) assert.equal(actual.filter(src => src === part.src).length, 1,
-      `${label}:${visual.id}:${part.id}: every authored piece appears exactly once`);
-    return kit.parts.map(part => part.src);
+    for (const part of kit.parts) assert.equal(actual.filter(src => src === part.src).length, instances,
+      `${label}:${visual.id}:${part.id}: every authored piece appears once per held sword`);
+    return Array.from({ length: instances }, () => kit.parts.map(part => part.src)).flat();
   });
   assert.deepEqual(actual.sort(), expected.sort(), `${label}: exact native images, with no missing, duplicated or unrelated layer`);
 }

@@ -1,0 +1,866 @@
+{
+  "generatedAt": "2026-12-10T08:27:35.465Z",
+  "source": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "phase": "calibration",
+  "memoryBefore": [
+    "MemTotal:       10206448 kB",
+    "MemFree:         6277168 kB",
+    "MemAvailable:    6820020 kB"
+  ],
+  "scope": "Real BiomaskFitEditorV1, HunterRigPreview and drawTraversalAvatarV246 in a local React browser fixture.",
+  "cssMatrixTolerance": 0.001,
+  "limitations": [
+    "Fixture save/reload uses the real fit-profile normalizer; campaign persistence is checked by separate Node tests.",
+    "No personal adjustment is injected; the current registration is recorded for review, not certified 1:1.",
+    "The preview and traversal renderers have different accessory sets; comparisons target the same mask attachment.",
+    "Dedicated front/back projections and physical shell volume are outside this 2D fit contract."
+  ],
+  "workingSources": [
+    {
+      "path": "app/game/BiomaskFitEditorV1.tsx",
+      "sha256": "57763d16a393e4a2f65726e4748ac635d438e9ca6ff98ff610a88f9032c91013"
+    },
+    {
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+    },
+    {
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "sha256": "f75f0dab205576fc8754ba9d6e3270ea82a060a2b66958b1d002a1375e448225"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "edd8831749f7868c5dc265dd185889adf5561281562a004fa9fc52543455e225"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "3f0355a7e5cb56bdec00e5bbd3347c3bc8f23b35cd164f0e64af413cd802a82a"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "sha256": "5b95ab1ce256b7ccac9f3576c8f4b15751c982dbc8863d029475eac1a94c28bf"
+    },
+    {
+      "path": "app/game/hunterMaskEyes.ts",
+      "sha256": "32b0db31552e98e3988d64b927dca26396006a5f4446a8d6c293da5a5f439bad"
+    },
+    {
+      "path": "app/game/hunterLaserOptics.ts",
+      "sha256": "d01fa0fa10664b9d8d9a261103945e388fe3f985c9f07a0a9509bc38b5f77697"
+    },
+    {
+      "path": "app/game/data/biomaskSocket.json",
+      "sha256": "f5309c1aaaef1e6001332badbba9b107db1191a31fe3e738a8cca3d9866f6840"
+    },
+    {
+      "path": "scripts/qa-biomask-fit-v1.mjs",
+      "sha256": "230fda7e3ea742f1c2d32e504ef8177e6311c81ff7a6abc1df08665874bad94e"
+    }
+  ],
+  "tests": [
+    {
+      "name": "city/super: original head, mask and traversal layers load",
+      "passed": true
+    },
+    {
+      "name": "city/super: shell, lenses and three ports share the live attachment",
+      "passed": true
+    },
+    {
+      "name": "city/super: attachment follows run/jump in both facings",
+      "passed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-city-super-attachment.jpg",
+      "bytes": 34539,
+      "sha256": "b365d30f7eea3e598493a8beac1e499b120b125468d4b074d31b946caa752ae0"
+    },
+    {
+      "file": "01-city-super-folded-head.jpg",
+      "bytes": 12474,
+      "sha256": "0665204de046b6686b0667ef07720f288c632248b66091c03444a66b5f34ecb3"
+    },
+    {
+      "file": "01-city-super-silhouette.jpg",
+      "bytes": 38132,
+      "sha256": "1f7dd4e715d79a2533740bb71c22072c5e5e0ee19417f8398d3293f44e7eb755"
+    },
+    {
+      "file": "01-city-super-jump-left.jpg",
+      "bytes": 34340,
+      "sha256": "6dbe5439c1b24cb7c2521c74491c656586937135281a24a5874c439b7ba78c17"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "blob": "2e936b61e9f5635ee06e43d0d115e6a4d78942d7",
+      "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a",
+      "bytes": 6490,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-back.webp",
+      "blob": "3d0990197bf9dac941ecde73b4a0dca65cbc6ac0",
+      "sha256": "519dc201a2f1d2884e699d674386ca2ba91086ad4e9dbfc3a5ae2ab6a44cbe9c",
+      "bytes": 1712,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+      "blob": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+      "sha256": "35f9cd0404c217046b0e3f9f71b089d9b1c4b229947cb738c2620a52c10099cd",
+      "bytes": 6664,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+      "blob": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+      "sha256": "fd354e5af0c2f387e33da69b43c74f6783710f81e013062279cb0aee643cd3b4",
+      "bytes": 2888,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-back.webp",
+      "blob": "bc3cb226fdf82621c5e12c8b3562404b91af8841",
+      "sha256": "6f84c24a602ba8520780c040cb7e81776957bb1143dcabc6bbc3782ed4f6b3d4",
+      "bytes": 1374,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+      "blob": "fb43818f52e527e910197297220d9b96068fb41d",
+      "sha256": "ba66532112beb58663dc860b80e8241887d720de2068ed35216d33a6f71a82a2",
+      "bytes": 5710,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-front.webp",
+      "blob": "1f03e57e3459b156e3cf31d721930fd0176f4d94",
+      "sha256": "76bba290f7322e23c19f9d67d888116058ca412e90a7abd82317e8431426b26b",
+      "bytes": 1246,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+      "blob": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+      "sha256": "1656861f1ea89ca8d0649112364535f36f01c8bfc30fd62e7a45a181494c9b49",
+      "bytes": 5392,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/torso.webp",
+      "blob": "5468386340caaa21d9598d9adf18ff2be62ba0d6",
+      "sha256": "bedcdbac851d463b6c3f080ced53af06cf828e9d41df9c654d65405ea2cc344b",
+      "bytes": 6838,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "blob": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+      "sha256": "0613a4b390845add9c1c555e9a748b5e4ded352598bd871d1a7ac0be79b8ce3e",
+      "bytes": 14662,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-back.webp",
+      "blob": "180dd7f9c7a3854731da7831c8f054e52b351d84",
+      "sha256": "f934e647854c00bb4b4c0009d6ebd95dad3a2c016dd10ee8ed1f04d8b502dc94",
+      "bytes": 2336,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "blob": "48964a1968973286845d3466400f82d70a579bce",
+      "sha256": "a3ebfff4bac56eb182e9e3eb48d307633b5e09a13259e5b9ba15101aac4dfca2",
+      "bytes": 5642,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+      "blob": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+      "sha256": "33ceaf45be04aec72cf9dffa10bcc7bc926d5c8cc78b70cbb35db87a9abafa1b",
+      "bytes": 9304,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-front.webp",
+      "blob": "ea53536eddb7b25674a84b6786274a9897e8c914",
+      "sha256": "adc08623f528852f0378d87f20915f048b82f330e817c4f161af90f4f051146d",
+      "bytes": 3194,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+      "blob": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+      "sha256": "e896561eb3d3f90850eeb8abb344b428262cdbc8b2c6710b0f5597805a860f04",
+      "bytes": 7558,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+      "blob": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+      "sha256": "062138a3a779a98d2c008e23419b93d8661ec1216c4874941fbf1412efa4cb8a",
+      "bytes": 6972,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/pelvis.webp",
+      "blob": "df619c9e4923c8891ce49da6ff8344f35ff92360",
+      "sha256": "a5943324c0f0e03219037f1dc8088452c015f9f131ae697fb6edf8eed396b446",
+      "bytes": 5526,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "blob": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "sha256": "f8b761ee11d88e170eda7b93d85b05723e99b77b837b3d105308af1fe9f16d99",
+      "bytes": 3514,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+      "blob": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+      "sha256": "f7399c729ae833497af231eda02e658d98c8bce0eff9069baeeac9b92aa21e42",
+      "bytes": 6756,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-back.webp",
+      "blob": "cfb2895c7ea9d90253b6be931ae76555a8d9f243",
+      "sha256": "5a9726a8d2511932cd732f8401690e4af21325305d10719a9dcbff33d9dc77cc",
+      "bytes": 1608,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+      "blob": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+      "sha256": "468bdb32873f0fb7b398d6827ab26f9ef9be87729c982ef50711e4116385ea56",
+      "bytes": 2326,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-front.webp",
+      "blob": "ed41af10c502451d21e6fd4ffa8ee5d0b24f378a",
+      "sha256": "346ca6d4a77c17d3123f315721c2c28442d94de3c64b387962495deb456857af",
+      "bytes": 2846,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+      "blob": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+      "sha256": "524b2d6730f7075ccb05ee0364bc3844da5803d0887e78c88764e9621f389d25",
+      "bytes": 10750,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-back.webp",
+      "blob": "09acfa81f489119df9d331d65c9c523d3cddd47e",
+      "sha256": "c4f3c54720791185879de4f118ae975a878573da416ed0bd7939fb279d47ef86",
+      "bytes": 318,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/super-reference-city-v2.png",
+      "blob": "47cf08a3993850051a59e1ea648baf627ab01837",
+      "sha256": "f89b305d530778d76d74dd99b51dc9f775aa04aba50f6cd1ba6b063d7f58392b",
+      "bytes": 1784044,
+      "source": "working tree candidate",
+      "headBlob": null
+    },
+    {
+      "path": "/game/sprites/v62/masks/city.png",
+      "blob": "5e135658f324f48d40c617c70c765be94ad4c7e0",
+      "sha256": "012836522b6e78090d272d26cc452c61050df6d3cb71148862b26959a608ca12",
+      "bytes": 1959679,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "blob": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+      "sha256": "0561f9040e7cef83b92d39d31d4bf253807c232f42eaba934a30065159b06f79",
+      "bytes": 3374,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-front.webp",
+      "blob": "6539294eaf9f8710859da0038dc3ef0d143c09ba",
+      "sha256": "caf7ead6513ca79f82adf79422c31c456de2258fad0d433223eacde673e9f029",
+      "bytes": 1198,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-front.webp",
+      "blob": "cc3dc3eb4392a2e4c827520d20afb7a38b4f0d73",
+      "sha256": "db585a4ccf4c7fb508f351e7b0489f680ee3097fe9fcd5c298dc11f663516ad5",
+      "bytes": 3830,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/chest-classic.png",
+      "blob": "c12dc2c3d0b42d87d28f8b4b6d674d7fff48f24e",
+      "sha256": "65a1c99ce1bdfd0d3ebb9320a1a1eeb92ff457cd8c2bd9992af348d61e67a169",
+      "bytes": 23627,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shoulder-classic.png",
+      "blob": "0f03a181a99ef33b1d844ae7a971f00adf6bb049",
+      "sha256": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896",
+      "bytes": 8871,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/belt.png",
+      "blob": "f3093cbe9efdf5dd6b3e9d8704f6d3a90dcb8383",
+      "sha256": "8a900550cefb5c88826db64f0f879a747e9a4854a9576284a749a36954fb6b3e",
+      "bytes": 12467,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "blob": "116feeb119d63b8d8411e95316eeb690ecff32ef",
+      "sha256": "b3355956706d4896c45f2cc03c69051e8fd904bd4042ff066304b244342494e5",
+      "bytes": 3025,
+      "source": "checkout file matching HEAD"
+    },
+    {
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "blob": "788cec8d37955fc497eb4a896e6b3ed1d574d1e3",
+      "sha256": "ca11ff160f69a58b4faaf8a106489520003f147277f0e50f2c11d515cb91575d",
+      "bytes": 1212,
+      "source": "checkout file matching HEAD"
+    }
+  ],
+  "unavailableAssets": [],
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "calibration": {
+    "expectedPairs": 12,
+    "selectedPairs": 1,
+    "artReview": "pending-human-review",
+    "pairs": [
+      {
+        "mask": "city",
+        "morph": "super",
+        "style": "reference",
+        "captures": [
+          "01-city-super-attachment.jpg",
+          "01-city-super-folded-head.jpg",
+          "01-city-super-silhouette.jpg",
+          "01-city-super-jump-left.jpg"
+        ],
+        "poses": [
+          {
+            "pose": "idle",
+            "facing": 1,
+            "dom": {
+              "a": 0.99999,
+              "b": 0.0043738,
+              "c": -0.0043738,
+              "d": 0.99999,
+              "e": 1.780855,
+              "f": 0.52743
+            },
+            "canvas": {
+              "a": 0.9999904349005728,
+              "b": 0.0043737978192047704,
+              "c": -0.0043737978192047704,
+              "d": 0.9999904349005728,
+              "e": 1.7808565546301338,
+              "f": 0.5274288244009853
+            }
+          },
+          {
+            "pose": "run",
+            "facing": 1,
+            "dom": {
+              "a": 0.999985,
+              "b": -0.00546396,
+              "c": 0.00546396,
+              "d": 0.999985,
+              "e": -0.2372595,
+              "f": -0.95086
+            },
+            "canvas": {
+              "a": 0.9999850724693515,
+              "b": -0.005463958131789223,
+              "c": 0.005463958131789223,
+              "d": 0.9999850724693515,
+              "e": -0.23725948109176898,
+              "f": -0.9508600577399164
+            }
+          },
+          {
+            "pose": "run",
+            "facing": -1,
+            "dom": {
+              "a": -0.999985,
+              "b": -0.00546396,
+              "c": -0.00546396,
+              "d": 0.999985,
+              "e": 256.2375,
+              "f": -0.95086
+            },
+            "canvas": {
+              "a": -0.9999850724693515,
+              "b": -0.005463958131789223,
+              "c": -0.005463958131789223,
+              "d": 0.9999850724693515,
+              "e": 256.23725948109177,
+              "f": -0.9508600577399164
+            }
+          },
+          {
+            "pose": "jump",
+            "facing": 1,
+            "dom": {
+              "a": 0.971666,
+              "b": -0.236358,
+              "c": 0.236358,
+              "d": 0.971666,
+              "e": -43.43685,
+              "f": 33.82045
+            },
+            "canvas": {
+              "a": 0.9716659769999914,
+              "b": -0.23635826437984422,
+              "c": 0.23635826437984422,
+              "d": 0.9716659769999914,
+              "e": -43.436873690587916,
+              "f": 33.82046090187396
+            }
+          },
+          {
+            "pose": "jump",
+            "facing": -1,
+            "dom": {
+              "a": -0.971666,
+              "b": -0.236358,
+              "c": -0.236358,
+              "d": 0.971666,
+              "e": 299.437,
+              "f": 33.82045
+            },
+            "canvas": {
+              "a": -0.9716659769999914,
+              "b": -0.23635826437984422,
+              "c": -0.23635826437984422,
+              "d": 0.9716659769999914,
+              "e": 299.43687369058796,
+              "f": 33.82046090187396
+            }
+          }
+        ],
+        "artReview": "pending-human-review",
+        "key": "native|city|super|reference",
+        "fitStatus": "inherited",
+        "settings": {
+          "offsetX": 0,
+          "offsetY": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotationDeg": 0,
+          "pivotU": 0.5,
+          "pivotV": 0.5,
+          "depthOffset": 0
+        },
+        "placement": {
+          "x": 95.0788635,
+          "y": 2.205670150000003,
+          "width": 94.57718219999998,
+          "height": 94.57718219999998
+        },
+        "correctionMatrix": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "d": 1,
+          "e": 0,
+          "f": 0
+        },
+        "images": [
+          {
+            "slot": "body-head",
+            "path": "/game/customisation/biomasks/rig-heads/super-reference-city-v2.png",
+            "width": 1199,
+            "height": 1312
+          },
+          {
+            "slot": "mask-city",
+            "path": "/game/sprites/v62/masks/city.png",
+            "width": 1254,
+            "height": 1254
+          }
+        ],
+        "optics": {
+          "matrix": {
+            "a": 0.99999,
+            "b": 0.0043738,
+            "c": -0.0043738,
+            "d": 0.99999,
+            "e": 1.780855,
+            "f": 0.52743
+          },
+          "lenses": [
+            [
+              {
+                "x": 133.09889221191406,
+                "y": 54.696006774902344
+              },
+              {
+                "x": 137.92233276367188,
+                "y": 57.24959182739258
+              },
+              {
+                "x": 149.55531311035156,
+                "y": 61.032676696777344
+              },
+              {
+                "x": 149.17701721191406,
+                "y": 63.018798828125
+              },
+              {
+                "x": 145.6776580810547,
+                "y": 64.34288024902344
+              },
+              {
+                "x": 140.4759063720703,
+                "y": 63.302528381347656
+              },
+              {
+                "x": 134.4229736328125,
+                "y": 59.33028793334961
+              }
+            ],
+            [
+              {
+                "x": 161.4720458984375,
+                "y": 61.032676696777344
+              },
+              {
+                "x": 166.01174926757812,
+                "y": 57.533321380615234
+              },
+              {
+                "x": 168.659912109375,
+                "y": 55.64177703857422
+              },
+              {
+                "x": 167.8087158203125,
+                "y": 60.559791564941406
+              },
+              {
+                "x": 164.6876678466797,
+                "y": 63.20795440673828
+              },
+              {
+                "x": 161.37747192382812,
+                "y": 63.49168395996094
+              }
+            ]
+          ],
+          "ports": [
+            {
+              "x": 118.80890809214212,
+              "y": 41.71082478427865
+            },
+            {
+              "x": 117.140701353941,
+              "y": 44.4980550454197
+            },
+            {
+              "x": 120.45266967433169,
+              "y": 44.5125410637969
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "fixtureBundleSha256": "eef60cfa37624a182ccfd702e329abd38558d496401556cd77553de39c039c9b",
+  "browser": "158.0.8127.0",
+  "finalState": {
+    "appearance": {
+      "presetId": "custom",
+      "bodyMorphId": "super",
+      "headStyleId": "reference",
+      "biomaskId": "city",
+      "skinId": "ochre-mottle",
+      "dreadStyleId": "classic",
+      "dreadTintId": "obsidian",
+      "armorStyleId": "classic",
+      "armorTintId": "bronze",
+      "trophyAdornmentId": "none",
+      "laserColorId": "crimson"
+    },
+    "fit": {
+      "key": "native|city|super|reference",
+      "settings": {
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotationDeg": 0,
+        "pivotU": 0.5,
+        "pivotV": 0.5,
+        "depthOffset": 0
+      },
+      "matrix": {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "d": 1,
+        "e": 0,
+        "f": 0
+      },
+      "status": "inherited",
+      "placement": {
+        "x": 95.0788635,
+        "y": 2.205670150000003,
+        "width": 94.57718219999998,
+        "height": 94.57718219999998
+      }
+    },
+    "pose": "jump",
+    "facing": -1,
+    "disabled": false,
+    "ports": [
+      {
+        "x": 175.93779998185036,
+        "y": 45.636371469343004
+      },
+      {
+        "x": 176.88637566995288,
+        "y": 48.7431013278825
+      },
+      {
+        "x": 173.66821795412892,
+        "y": 47.96028275625646
+      }
+    ],
+    "lenses": [
+      [
+        {
+          "x": 133.0988907444,
+          "y": 54.696006270999995
+        },
+        {
+          "x": 137.9223270366,
+          "y": 57.24959019039999
+        },
+        {
+          "x": 149.5553204472,
+          "y": 61.03267747839999
+        },
+        {
+          "x": 149.17701171839997,
+          "y": 63.01879830459999
+        },
+        {
+          "x": 145.677655977,
+          "y": 64.34287885539999
+        },
+        {
+          "x": 140.47591095599998,
+          "y": 63.30252985119999
+        },
+        {
+          "x": 134.4229712952,
+          "y": 59.33028819879999
+        }
+      ],
+      [
+        {
+          "x": 161.47204540439998,
+          "y": 61.03267747839999
+        },
+        {
+          "x": 166.01175014999998,
+          "y": 57.53332173699999
+        },
+        {
+          "x": 168.65991125159996,
+          "y": 55.641778092999985
+        },
+        {
+          "x": 167.80871661179998,
+          "y": 60.55979156739999
+        },
+        {
+          "x": 164.68766959919998,
+          "y": 63.207952668999994
+        },
+        {
+          "x": 161.37746822219998,
+          "y": 63.491684215599996
+        }
+      ]
+    ]
+  },
+  "imageReadiness": [
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-back.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/pelvis.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/torso.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/customisation/biomasks/rig-heads/super-reference-city-v2.png",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-front.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "loaded": true
+    },
+    {
+      "src": "/game/sprites/v62/masks/city.png",
+      "loaded": true
+    }
+  ],
+  "passed": true
+}

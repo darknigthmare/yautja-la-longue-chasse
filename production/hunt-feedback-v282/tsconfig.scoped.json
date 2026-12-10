@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "typeRoots": [
+      "../../node_modules/@types"
+    ]
+  },
+  "include": [],
+  "files": [
+    "../../app/game/HuntCanvas.tsx",
+    "../../app/game/HuntRitesMenuV77.tsx",
+    "../../app/game/ConservationSpecimenV271.tsx",
+    "../../app/game/AnatomyTrophyGlyphV282.tsx",
+    "../../app/game/isles/islesFieldcraftV268.ts",
+    "../../app/game/systems/huntAnatomyTrophyV282.ts",
+    "../../app/game/systems/huntTrophyVictoryV282.ts",
+    "../../app/game/systems/huntHumanPartMasksV282.ts",
+    "../../app/game/systems/anatomyTrophyGeometryV282.ts",
+    "../../app/game/systems/anatomyProfilesV282.ts",
+    "../../app/game/systems/huntAnatomyPoseV282.ts",
+    "../../app/game/systems/huntFieldworkPresentationV282.ts",
+    "../../app/game/systems/anatomyCatalogueDataV282.ts",
+    "../../node_modules/next/types/global.d.ts"
+  ]
+}

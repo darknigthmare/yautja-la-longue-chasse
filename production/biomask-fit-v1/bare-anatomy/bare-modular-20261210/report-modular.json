@@ -1,0 +1,1871 @@
+{
+  "generatedAt": "2026-12-10T08:16:05.844Z",
+  "runId": "bare-modular-20261210",
+  "phase": "modular",
+  "source": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "scope": "Real BiomaskFitEditorV1, HunterRigPreview and drawTraversalAvatarV246; inspectionMode=biomask, anatomy and selected mask only.",
+  "cssMatrixTolerance": 0.001,
+  "contract": {
+    "inspectionMode": "biomask",
+    "expectedBodyLayers": 15,
+    "mandatoryHeadStyle": "reference",
+    "optionalHeadStyle": "legacy-clan",
+    "cameras": {
+      "head": {
+        "cssSize": [
+          260,
+          240
+        ],
+        "rigScale": 2,
+        "translation": [
+          -132,
+          -3
+        ]
+      },
+      "body": {
+        "cssSize": [
+          260,
+          384
+        ],
+        "rigScale": 1,
+        "translation": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Test adjustment values are not production calibrations or a 1:1 artistic validation.",
+    "Reference young/huntress currently reuse classic head artwork; distinct fit keys do not create distinct anatomy.",
+    "No worn equipment layers, net, separate dreadlocks, pigments, animated eyes or visual effects are permitted in these captures.",
+    "Details already painted into anatomical source images are retained; this mode does not repaint those images.",
+    "Fixture save/reload exercises the real fit-profile normalizer; campaign persistence has separate Node tests.",
+    "Physical shell volume and dedicated front/back artwork are outside this 2D inspection."
+  ],
+  "workingSources": [
+    {
+      "path": "scripts/qa-biomask-fit-v1.mjs",
+      "sha256": "0f13d21f19fec662de9a2253577d18e2f9cc494872d07259b024948d608c7fc4"
+    },
+    {
+      "path": "app/game/BiomaskFitEditorV1.tsx",
+      "sha256": "57763d16a393e4a2f65726e4748ac635d438e9ca6ff98ff610a88f9032c91013"
+    },
+    {
+      "path": "app/game/BiomaskFitEditorV1.module.css",
+      "sha256": "96001563fe29aad196265ffe4d496cef1862e0bdd67e2240ee2c283d04e0e7c5"
+    },
+    {
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+    },
+    {
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "d8e3d2710d544b12c14d6c6e0d58c5e09cdd4c883c389a47a08b20ced84241fd"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "3ddc43d2ce7c5487b673045ad3d0846bd77e6f47f811565f8f5bfc831ea38bb4"
+    },
+    {
+      "path": "app/game/hunterBiomaskInspectionV1.ts",
+      "sha256": "cbd18de021f9d846456f5a8206fc8b612cf0577c0c147ff7c4487e8f4255ea55"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "sha256": "5b95ab1ce256b7ccac9f3576c8f4b15751c982dbc8863d029475eac1a94c28bf"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Spiked Tail retains selected modular anatomy with no independent accessories or fallback",
+      "passed": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "modular-spiked-tail-tete-nue.jpg",
+      "bytes": 37329,
+      "sha256": "2c137b0ebb608020c18b18a47bea2bae674ee83d89b7a1bee9f606586337c9d5",
+      "case": {
+        "morph": "observations-spiked-tail",
+        "style": "modular",
+        "mask": null,
+        "pose": "idle",
+        "facing": 1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "modular-spiked-tail-masque.jpg",
+      "bytes": 39854,
+      "sha256": "49ee9f2a97d74afb5f7ca38ba2dd4f73301f903a0baa6c225849b7706b22b483",
+      "case": {
+        "morph": "observations-spiked-tail",
+        "style": "modular",
+        "mask": "observations-spiked-tail-mask",
+        "pose": "idle",
+        "facing": 1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    },
+    {
+      "file": "modular-spiked-tail-masque-reglage-gauche.jpg",
+      "bytes": 41125,
+      "sha256": "56ff23a37cc02555019e4cda7a4d6d0cb958bc002c5f85d62e02a4e561c6910e",
+      "case": {
+        "morph": "observations-spiked-tail",
+        "style": "modular",
+        "mask": "observations-spiked-tail-mask",
+        "pose": "idle",
+        "facing": -1,
+        "camera": "head"
+      },
+      "allSelectedLayersLoaded": true,
+      "inspectionMode": "biomask"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+      "blob": "fb43818f52e527e910197297220d9b96068fb41d",
+      "bytes": 5710,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+      "blob": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+      "bytes": 6664,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+      "blob": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+      "bytes": 2888,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+      "blob": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+      "bytes": 10750,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+      "blob": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+      "bytes": 6972,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "blob": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "bytes": 3514,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+      "blob": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+      "bytes": 9304,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+      "blob": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+      "bytes": 5392,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "blob": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+      "bytes": 14662,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+      "blob": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+      "bytes": 7558,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "blob": "48964a1968973286845d3466400f82d70a579bce",
+      "bytes": 5642,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "blob": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+      "bytes": 3374,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+      "blob": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+      "bytes": 2326,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+      "blob": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+      "bytes": 6756,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "blob": "c8e828982665c04052c942e9f3131af8bc1e8954",
+      "bytes": 942392,
+      "source": "checkout object"
+    },
+    {
+      "path": "/game/sprites/v62/masks/jungle.png",
+      "blob": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd",
+      "bytes": 2624929,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+      "blob": "0c23ce5d2b4fb67e0444e8265e751a562b3eb731",
+      "bytes": 50246,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+      "blob": "291f62bd268ce443a2665ab78db124fb1db741eb",
+      "bytes": 18423,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+      "blob": "bd88591fda3d08ad2f923bba950a4f879589e5b9",
+      "bytes": 54142,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+      "blob": "82fe2b4a65b85f318f8973a8d563b16e366068c6",
+      "bytes": 31475,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+      "blob": "e5694fdba85567e5d923c3a21f0c5698ea343d56",
+      "bytes": 25251,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/torso.png",
+      "blob": "86f89d29fd2d6896ad6f788ca993e5a2b46ef9fe",
+      "bytes": 123663,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+      "blob": "38ad86fc68d823de7b0859044a3a975ec80b6871",
+      "bytes": 74798,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+      "blob": "da1d814b74cba7cd5b5d0bddeb7ce893c2ec410f",
+      "bytes": 56823,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+      "blob": "301c225ce9f26808f53a29e6252e370a21d04bda",
+      "bytes": 50094,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+      "blob": "6f2f2d30a632bab4ab8184cdfa2a9bdd9778256d",
+      "bytes": 25299,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+      "blob": "d50d902e9c8540ae075c8888db1df7471b7171d2",
+      "bytes": 18335,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+      "blob": "a04d0b21d90051f6717f6845aef0308cbc833105",
+      "bytes": 29574,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/head.png",
+      "blob": "41982e6c3a461c4598fb838a441c12506cc9bee8",
+      "bytes": 87952,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+      "blob": "a294050feee9289dd9381c738e51bc583bcca565",
+      "bytes": 13036,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+      "blob": "1d61336e88dbc28b821c5e93b634bfed3c6ceec5",
+      "bytes": 13498,
+      "source": "checkout object"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/mask.png",
+      "blob": "4b5a701b04691413ea9afc11d78d45e5064ba8d6",
+      "bytes": 26067,
+      "source": "checkout object"
+    }
+  ],
+  "unavailableAssets": [],
+  "skippedCases": [],
+  "layerChecks": [
+    {
+      "label": "spiked-tail-tete-nue",
+      "inspectionMode": "biomask",
+      "mask": null,
+      "variant": "observations-spiked-tail",
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": 1,
+      "images": [
+        {
+          "slot": "user-variant-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "observations-spiked-tail-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "bone": "legBackUpper",
+          "userPartSlot": "thigh-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "bone": "legBackLower",
+          "userPartSlot": "shin-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "bone": "footBack",
+          "userPartSlot": "foot-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "bone": "armBackUpper",
+          "userPartSlot": "upper-arm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "bone": "armBackLower",
+          "userPartSlot": "forearm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "bone": "torso",
+          "userPartSlot": "torso",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "bone": "pelvis",
+          "userPartSlot": "pelvis",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "bone": "legFrontUpper",
+          "userPartSlot": "thigh-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "bone": "legFrontLower",
+          "userPartSlot": "shin-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "bone": "footFront",
+          "userPartSlot": "foot-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "bone": "armFrontUpper",
+          "userPartSlot": "upper-arm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "bone": "armFrontLower",
+          "userPartSlot": "forearm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "bone": "head",
+          "userPartSlot": "head",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "bone": "handBack",
+          "userPartSlot": "hand-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "bone": "handFront",
+          "userPartSlot": "hand-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 15,
+        "ready": 15,
+        "failed": 0
+      },
+      "visiblePixels": 78038,
+      "matrices": {
+        "dom": null,
+        "canvas": null
+      }
+    },
+    {
+      "label": "spiked-tail-masque",
+      "inspectionMode": "biomask",
+      "mask": "observations-spiked-tail-mask",
+      "variant": "observations-spiked-tail",
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": 1,
+      "images": [
+        {
+          "slot": "user-variant-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-mask",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "observations-spiked-tail-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "bone": "legBackUpper",
+          "userPartSlot": "thigh-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "bone": "legBackLower",
+          "userPartSlot": "shin-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "bone": "footBack",
+          "userPartSlot": "foot-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "bone": "armBackUpper",
+          "userPartSlot": "upper-arm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "bone": "armBackLower",
+          "userPartSlot": "forearm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "bone": "torso",
+          "userPartSlot": "torso",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "bone": "pelvis",
+          "userPartSlot": "pelvis",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "bone": "legFrontUpper",
+          "userPartSlot": "thigh-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "bone": "legFrontLower",
+          "userPartSlot": "shin-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "bone": "footFront",
+          "userPartSlot": "foot-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "bone": "armFrontUpper",
+          "userPartSlot": "upper-arm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "bone": "armFrontLower",
+          "userPartSlot": "forearm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "bone": "head",
+          "userPartSlot": "head",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "bone": "handBack",
+          "userPartSlot": "hand-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "bone": "handFront",
+          "userPartSlot": "hand-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-mask",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "bone": "head",
+          "userPartSlot": "mask",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 81408,
+      "matrices": {
+        "dom": {
+          "a": 0.99999,
+          "b": 0.0043738,
+          "c": -0.0043738,
+          "d": 0.99999,
+          "e": 1.42251,
+          "f": 0.468038
+        },
+        "canvas": {
+          "a": 0.9999904349005728,
+          "b": 0.0043737978192047704,
+          "c": -0.0043737978192047704,
+          "d": 0.9999904349005728,
+          "e": 1.4225090626756725,
+          "f": 0.4680380820790617
+        }
+      }
+    },
+    {
+      "label": "spiked-tail-masque-reglage-gauche",
+      "inspectionMode": "biomask",
+      "mask": "observations-spiked-tail-mask",
+      "variant": "observations-spiked-tail",
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "user-variant-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-mask",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "observations-spiked-tail-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "bone": "legBackUpper",
+          "userPartSlot": "thigh-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "bone": "legBackLower",
+          "userPartSlot": "shin-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "bone": "footBack",
+          "userPartSlot": "foot-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "bone": "armBackUpper",
+          "userPartSlot": "upper-arm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "bone": "armBackLower",
+          "userPartSlot": "forearm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "bone": "torso",
+          "userPartSlot": "torso",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "bone": "pelvis",
+          "userPartSlot": "pelvis",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "bone": "legFrontUpper",
+          "userPartSlot": "thigh-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "bone": "legFrontLower",
+          "userPartSlot": "shin-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "bone": "footFront",
+          "userPartSlot": "foot-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "bone": "armFrontUpper",
+          "userPartSlot": "upper-arm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "bone": "armFrontLower",
+          "userPartSlot": "forearm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "bone": "head",
+          "userPartSlot": "head",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "bone": "handBack",
+          "userPartSlot": "hand-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "bone": "handFront",
+          "userPartSlot": "hand-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-mask",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "bone": "head",
+          "userPartSlot": "mask",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 81900,
+      "matrices": {
+        "dom": {
+          "a": -0.99786,
+          "b": -0.0653927,
+          "c": -0.0653927,
+          "d": 0.99786,
+          "e": 255.799,
+          "f": 9.61835
+        },
+        "canvas": {
+          "a": -0.997859609173236,
+          "b": -0.06539266304897476,
+          "c": -0.06539266304897476,
+          "d": 0.997859609173236,
+          "e": 255.79893431317595,
+          "f": 9.618359844305486
+        }
+      }
+    },
+    {
+      "label": "final-state",
+      "inspectionMode": "biomask",
+      "mask": "observations-spiked-tail-mask",
+      "variant": "observations-spiked-tail",
+      "bodySlots": [
+        "head",
+        "torso",
+        "pelvis",
+        "upper-arm-back",
+        "upper-arm-front",
+        "forearm-back",
+        "forearm-front",
+        "hand-back",
+        "hand-front",
+        "thigh-back",
+        "thigh-front",
+        "shin-back",
+        "shin-front",
+        "foot-back",
+        "foot-front"
+      ],
+      "camera": "head",
+      "morph": "super",
+      "style": "reference",
+      "pose": "idle",
+      "facing": -1,
+      "images": [
+        {
+          "slot": "user-variant-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "loaded": true
+        },
+        {
+          "slot": "user-variant-mask",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "loaded": true
+        }
+      ],
+      "forbiddenDom": 0,
+      "layers": [
+        {
+          "id": "observations-spiked-tail-thigh-back",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "bone": "legBackUpper",
+          "userPartSlot": "thigh-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-back",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "bone": "legBackLower",
+          "userPartSlot": "shin-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-back",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "bone": "footBack",
+          "userPartSlot": "foot-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "bone": "armBackUpper",
+          "userPartSlot": "upper-arm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-back",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "bone": "armBackLower",
+          "userPartSlot": "forearm-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-torso",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "bone": "torso",
+          "userPartSlot": "torso",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-pelvis",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "bone": "pelvis",
+          "userPartSlot": "pelvis",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-thigh-front",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "bone": "legFrontUpper",
+          "userPartSlot": "thigh-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-shin-front",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "bone": "legFrontLower",
+          "userPartSlot": "shin-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-foot-front",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "bone": "footFront",
+          "userPartSlot": "foot-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-upper-arm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "bone": "armFrontUpper",
+          "userPartSlot": "upper-arm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-forearm-front",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "bone": "armFrontLower",
+          "userPartSlot": "forearm-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-head",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "bone": "head",
+          "userPartSlot": "head",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-back",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "bone": "handBack",
+          "userPartSlot": "hand-back",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-hand-front",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "bone": "handFront",
+          "userPartSlot": "hand-front",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        },
+        {
+          "id": "observations-spiked-tail-mask",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "bone": "head",
+          "userPartSlot": "mask",
+          "maskSrc": null,
+          "backpack": false,
+          "scabbard": false
+        }
+      ],
+      "draws": [
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/head.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+          "filter": "none"
+        },
+        {
+          "kind": "image",
+          "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+          "filter": "none"
+        }
+      ],
+      "pathPaints": [],
+      "ready": {
+        "selected": 16,
+        "ready": 16,
+        "failed": 0
+      },
+      "visiblePixels": 81900,
+      "matrices": {
+        "dom": {
+          "a": -0.99786,
+          "b": -0.0653927,
+          "c": -0.0653927,
+          "d": 0.99786,
+          "e": 255.799,
+          "f": 9.61835
+        },
+        "canvas": {
+          "a": -0.997859609173236,
+          "b": -0.06539266304897476,
+          "c": -0.06539266304897476,
+          "d": 0.997859609173236,
+          "e": 255.79893431317595,
+          "f": 9.618359844305486
+        }
+      }
+    }
+  ],
+  "runtimeErrors": [],
+  "failedRequests": [],
+  "requestFailures": [],
+  "fixtureSha256": "1ddf80f8470afc2fb2fe285274e95c14825b930eced8b02d6ae7d5463418c0c2",
+  "bundleSha256": "a0d6141bb8338634955ba8d6f75fd631ab330cbef262a8a20d63b47e12b85e6b",
+  "launchConfigSha256": "5a8b2810ba8fff4ebb4e086a23af5285c207d6899472c989c2ac4b1850682986",
+  "browserLaunch": {
+    "executablePath": "/tmp/chromium",
+    "headless": true,
+    "args": [
+      "--ash-no-nudges",
+      "--disable-domain-reliability",
+      "--disable-print-preview",
+      "--disk-cache-size=33554432",
+      "--no-default-browser-check",
+      "--no-pings",
+      "--font-render-hinting=none",
+      "--disable-features=AudioServiceOutOfProcess",
+      "--enable-features=SharedArrayBuffer",
+      "--ignore-gpu-blocklist",
+      "--in-process-gpu",
+      "--disable-webgl",
+      "--disable-setuid-sandbox",
+      "--headless='shell'",
+      "--no-sandbox",
+      "--no-zygote",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "browser": "158.0.8127.0",
+  "browserBatches": 1,
+  "finalState": {
+    "appearance": {
+      "presetId": "custom",
+      "bodyMorphId": "super",
+      "headStyleId": "reference",
+      "biomaskId": "jungle",
+      "skinId": "ochre-mottle",
+      "dreadStyleId": "classic",
+      "dreadTintId": "obsidian",
+      "armorStyleId": "classic",
+      "armorTintId": "bronze",
+      "trophyAdornmentId": "none",
+      "laserColorId": "crimson",
+      "userVariant": {
+        "variantId": "observations-spiked-tail",
+        "partOverrides": {}
+      },
+      "biomaskFitsV1": {
+        "modular|observations-spiked-tail-mask|observations-spiked-tail-head|observations-spiked-tail": {
+          "offsetX": 5,
+          "offsetY": 0,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotationDeg": -4,
+          "pivotU": 0.5,
+          "pivotV": 0.5,
+          "depthOffset": 0
+        }
+      }
+    },
+    "fit": {
+      "key": "modular|observations-spiked-tail-mask|observations-spiked-tail-head|observations-spiked-tail",
+      "settings": {
+        "offsetX": 5,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "rotationDeg": -4,
+        "pivotU": 0.5,
+        "pivotV": 0.5,
+        "depthOffset": 0
+      },
+      "matrix": {
+        "a": 0.9975640502598242,
+        "b": -0.0697564737441253,
+        "c": 0.0697564737441253,
+        "d": 0.9975640502598242,
+        "e": -1.1814100352556576,
+        "f": 9.155576584862558
+      },
+      "status": "adjusted",
+      "placement": {
+        "x": 104.51118,
+        "y": 78.036,
+        "width": 46.97764,
+        "height": 30.096
+      },
+      "maskPartId": "observations-spiked-tail-mask",
+      "headPartId": "observations-spiked-tail-head",
+      "variantId": "observations-spiked-tail"
+    },
+    "pose": "idle",
+    "facing": -1,
+    "disabled": false,
+    "token": "{\"appearance\":{\"presetId\":\"custom\",\"bodyMorphId\":\"super\",\"headStyleId\":\"reference\",\"biomaskId\":\"jungle\",\"skinId\":\"ochre-mottle\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"trophyAdornmentId\":\"none\",\"laserColorId\":\"crimson\",\"userVariant\":{\"variantId\":\"observations-spiked-tail\",\"partOverrides\":{}},\"biomaskFitsV1\":{\"modular|observations-spiked-tail-mask|observations-spiked-tail-head|observations-spiked-tail\":{\"offsetX\":5,\"offsetY\":0,\"scaleX\":1,\"scaleY\":1,\"rotationDeg\":-4,\"pivotU\":0.5,\"pivotV\":0.5,\"depthOffset\":0}}},\"pose\":\"idle\",\"facing\":-1,\"camera\":\"head\"}",
+    "camera": "head",
+    "maskWorn": true
+  },
+  "passed": true,
+  "coverage": {
+    "referenceCaptures": 0,
+    "legacyCaptures": 0,
+    "legacySkipped": 0
+  }
+}

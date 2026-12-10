@@ -15,6 +15,7 @@ import { createReserveHuntFieldV1, stepReserveHuntField, reserveHuntFieldValidV1
   type ReserveHuntInputV1, type ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 import { upgradeReserveHuntFieldV2, skipReserveHuntDeploymentV1 } from './reserveHuntSimulationV2';
 import { enableReserveHuntDeploymentV1, reserveHuntDeploymentActiveV1 } from './reserveHuntDeploymentV1';
+import { enableReserveHuntPresentationV1 } from './reserveHuntPresentationV1';
 import { enableReserveHuntTacticsV1 } from './reserveHuntTacticsV1';
 import { createReserveHuntRecoveryV1, reserveHuntMedicalViewV1, settleReserveHuntMedicalV1 } from './reserveHuntMedicalV1';
 import { enableReserveHuntHabitatV1 } from './reserveHuntHabitatV1';
@@ -51,7 +52,7 @@ type CommandPayload =
   | { type: 'buy'; offerId: string }
   | { type: 'admit-capture'; captureId: string; expectedSourceRevision: number }
   | { type: 'configure'; draft: ReserveHuntDraftV1 }
-  | { type: 'launch'; layout?: 'hybrid-v2'; encounterRules?: 'tactics-v1'; terrainRules?: 'habitat-v1' | 'habitat-v2' | 'habitat-v3' | 'habitat-v4'; medicalRules?: 'recovery-v1'; rescueRules?: 'support-rescue-v1'; deploymentRules?: 'airdrop-v1' }
+  | { type: 'launch'; layout?: 'hybrid-v2'; encounterRules?: 'tactics-v1'; terrainRules?: 'habitat-v1' | 'habitat-v2' | 'habitat-v3' | 'habitat-v4'; medicalRules?: 'recovery-v1'; rescueRules?: 'support-rescue-v1'; deploymentRules?: 'airdrop-v1'; presentationRules?: 'loadout-v1' }
   | { type: 'field-advance'; frames: ReserveHuntInputV1[] }
   | { type: 'deployment-skip' }
   | { type: 'archive' } | { type: 'restock' };
@@ -110,7 +111,8 @@ function commandValid(v: unknown): v is ReserveHuntCommandV1 {
   if (v.type === 'field-advance') return exact(v, [...base, 'frames']) && Array.isArray(v.frames) && v.frames.length > 0 && v.frames.length <= 120 && v.frames.every(reserveHuntInputValidV1);
   if (v.type === 'launch') {
     const launchKeys = [...base, ...(Object.hasOwn(v, 'medicalRules') ? ['medicalRules'] : []), ...(Object.hasOwn(v, 'rescueRules') ? ['rescueRules'] : []),
-      ...(Object.hasOwn(v, 'deploymentRules') ? ['deploymentRules'] : [])];
+      ...(Object.hasOwn(v, 'deploymentRules') ? ['deploymentRules'] : []), ...(Object.hasOwn(v, 'presentationRules') ? ['presentationRules'] : [])];
+    if (Object.hasOwn(v, 'presentationRules') && (v.presentationRules !== 'loadout-v1' || v.layout !== 'hybrid-v2')) return false;
     if (Object.hasOwn(v, 'medicalRules') && v.medicalRules !== 'recovery-v1') return false;
     if (Object.hasOwn(v, 'rescueRules') && (v.rescueRules !== 'support-rescue-v1' || v.layout !== 'hybrid-v2'
       || v.encounterRules !== 'tactics-v1' || !['habitat-v2', 'habitat-v3', 'habitat-v4'].includes(v.terrainRules as string))) return false;
@@ -181,7 +183,10 @@ export function normalizeReserveHuntV1(raw: unknown, owner: string): ReserveHunt
         admitted.lastRunId !== null || admitted.provenance.acquiredRevision !== state.revision || state.active !== null) return null;
   }
   if (state.active !== null) {
-    if (!reserveHuntFieldValidV1(state.active) || !draftValid(state.active.draft) ||
+    if (!reserveHuntFieldValidV1(state.active)) return null;
+    if (state.active.presentationV1 && !state.active.hybrid ||
+        state.lastCommand?.type === 'launch' && Boolean(state.active.presentationV1) !== (state.lastCommand.presentationRules === 'loadout-v1')) return null;
+    if (!draftValid(state.active.draft) ||
         state.active.runId !== `reserve:${owner}:${state.nextRun - 1}` || state.active.launchRevision > state.revision ||
         !equal(state.active.draft, state.draft) || state.active.prey.some(prey => prey.source === 'stasis' && !state.captives.some(captive => captive.id === prey.id && captive.definitionId === prey.definitionId)) ||
         (state.draft.source === 'stasis' ? !equal(state.active.prey.map(prey => prey.id), state.draft.preyIds) : state.active.prey.length !== 1 ||
@@ -456,6 +461,10 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
         state.active = enableReserveHuntHabitatV1(state.active, command.terrainRules === 'habitat-v4' ? 3 : command.terrainRules === 'habitat-v3' ? 2 : 1);
       if (command.terrainRules === 'habitat-v2' || command.terrainRules === 'habitat-v3' || command.terrainRules === 'habitat-v4') state.active = enableReserveHuntCanopyV1(state.active);
       if (command.rescueRules === 'support-rescue-v1') state.active = enableReserveHuntRescueV1(state.active);
+      if (command.presentationRules === 'loadout-v1') {
+        try { state.active = enableReserveHuntPresentationV1(state.active, save); }
+        catch { return refuse('La tenue ou le paquetage ne peut pas être engagé. Revois la préparation avant le départ.'); }
+      }
       if (command.deploymentRules === 'airdrop-v1') state.active = enableReserveHuntDeploymentV1(state.active);
       if (state.draft.source === 'stasis') state.captives = state.captives.map(captive => state.draft.preyIds.includes(captive.id) ? { ...captive, status: 'deployed', lastRunId: runId } : captive);
       state.nextRun += 1; state.spentMarks += view.quote.cost;

@@ -5,6 +5,7 @@ import { mobilityDefinition } from './systems/mobility/catalogue';
 import { mountedHunterContactOffsets, solveMountedHunterPose, type MountedHunterPose } from './hunterMountedPose';
 import { multiplyAffine, solveHunterRig, transformPoint, type HunterRigBoneId } from './hunterRig';
 import { retargetUserHunterRigFrame } from './userHunterVariants';
+import { fitTraversalFootrestsV258, type TraversalSupportFitV258 } from './homeworldTraversalSupportFitV258';
 import type { UserMountAnchors } from './userHunterMountAnimations';
 import type { HunterAppearance } from './types';
 import type { Vec } from './systems/homeworldOpenWorldV225';
@@ -16,6 +17,8 @@ export interface TraversalTransportArtV246 {
   footY?: number; facesRight?: boolean;
   /** Standing stations are measured on the deck; the pelvis is fitted above its foot supports. */
   posture?: 'seated' | 'standing';
+  /** Authored support extensions may fit a seated passenger's real leg reach. */
+  adjustableFootrests?: boolean;
   foreground?: readonly (readonly Vec[])[];
   calibration: 'native-sockets' | 'profile-sockets' | 'existing-saddle' | 'catalogue-preview';
 }
@@ -71,7 +74,7 @@ export function traversalTransportGeometryV246(art: TraversalTransportArtV246, n
 /** The existing IK solver retains rigid limb lengths and reports unreachable contacts. */
 export function traversalMountedPoseV246(appearance: HunterAppearance, art: TraversalTransportArtV246,
   geometry: ReturnType<typeof traversalTransportGeometryV246>, speed: number, distance: number,
-  reducedMotion = false, heightScale = 1, widthScale = heightScale): MountedHunterPose {
+  reducedMotion = false, heightScale = 1, widthScale = heightScale): MountedHunterPose & { supportFitV258?: TraversalSupportFitV258 } {
   const { zoom, facing } = geometry;
   const station = geometry.point(art.saddle);
   const scale = 68 / 346 * zoom * heightScale;
@@ -87,7 +90,7 @@ export function traversalMountedPoseV246(appearance: HunterAppearance, art: Trav
         y: station.y + (p.y - station.y) * (art.posture === 'standing' ? heightScale : supportFit) }; });
   // A shorter rider uses shortened stirrup straps, rather than elongated legs.
   // Their visible links still terminate on the transport's original supports.
-  const feet = art.feet?.map(socket => { const p = geometry.point(socket);
+  let feet = art.feet?.map(socket => { const p = geometry.point(socket);
     return art.posture === 'standing' ? p
       : { x: station.x + (p.x - station.x) * supportFit, y: station.y + (p.y - station.y) * supportFit }; });
   let saddle = station;
@@ -117,6 +120,10 @@ export function traversalMountedPoseV246(appearance: HunterAppearance, art: Trav
       saddle.y = Math.max(saddle.y, ankleY - verticalReach - hipOffset + .05 * zoom);
     }
   }
+  const supportFitV258 = art.adjustableFootrests && art.posture === 'seated' && feet
+    ? fitTraversalFootrestsV258(appearance, saddle, feet, scale, widthRatio, facing,
+      art.feet!.map(socket => geometry.point(socket))) : undefined;
+  if (supportFitV258) feet = supportFitV258.fittedFootrests.map(point => ({ ...point }));
   const local = (x: number, y: number): Vec => ({ x: saddle.x + x * scale * facing, y: saddle.y + y * scale });
   // Overhead grips/footrests are sampled from the transport sheet. Profile assets
   // retain their measured saddle and use the registered rider's articulated reach.
@@ -131,7 +138,7 @@ export function traversalMountedPoseV246(appearance: HunterAppearance, art: Trav
   const pose = solveMountedHunterPose({ appearance, anchors, riderScale: scale, canvasWidth: 0, facing,
     action: reducedMotion || Math.abs(speed) < 5 ? 'idle' : Math.abs(speed) > 160 ? 'run' : 'walk',
     phase: reducedMotion ? 0 : distance / 95 % 1, bodyProfile: false, stance: art.posture });
-  if (widthRatio === 1) return pose;
+  if (widthRatio === 1) return supportFitV258 ? { ...pose, supportFitV258 } : pose;
   // One global body transform also owns armour, hands and equipped cutouts.
   // Inverse-fitting the contacts above keeps the final sockets in world space.
   const stretch = { a: widthRatio, b: 0, c: 0, d: 1, e: saddle.x * (1 - widthRatio), f: 0 };
@@ -141,7 +148,7 @@ export function traversalMountedPoseV246(appearance: HunterAppearance, art: Trav
     [key, transformPoint(stretch, p)])) as unknown as typeof pose.frame.anchors;
   const contacts = Object.fromEntries(Object.entries(pose.contacts).map(([key, p]) => [key, transformPoint(stretch, p)])) as unknown as typeof pose.contacts;
   const targets = Object.fromEntries(Object.entries(pose.targets).map(([key, p]) => [key, transformPoint(stretch, p)])) as unknown as typeof pose.targets;
-  return { ...pose, contacts, targets, contactError: Object.fromEntries(Object.entries(contacts).map(([key, p]) => {
+  return { ...pose, contacts, targets, ...(supportFitV258 ? { supportFitV258 } : {}), contactError: Object.fromEntries(Object.entries(contacts).map(([key, p]) => {
     const target = targets[key as keyof typeof targets]; return [key, Math.hypot(p.x - target.x, p.y - target.y)];
   })) as unknown as typeof pose.contactError };
 }

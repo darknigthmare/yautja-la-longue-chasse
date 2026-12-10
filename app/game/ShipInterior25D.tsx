@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- game sprites use their measured native alpha bounds */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import type { PlayerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import { ShipBanner } from "./ShipAppearancePanel";
 import type { ShipPaint } from "./systems/shipAppearance";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
@@ -103,6 +104,8 @@ function rescueRestoredFrame(transfer?: ShipRescueTransferR1EE): Frame | null {
   return { roomId: 'launch-airlock', actor: { ...ROOMS['launch-airlock'].station.approach, facing: 1 }, phase: 0, moving: false, path: [] };
 }
 export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trophyDisplays"> & {
+  /** Player-only clinical presentation; residents keep their own anatomy. */
+  prostheticsVisualV1?: PlayerProstheticsVisualV1 | null;
   onOpenPersonalTrophyHall?: () => void;
   /** Read-only live proximity; unlike an interface shortcut, this never invents presence. */
   onMedicalStationObserverV1?: (observer: PlayerMedicalStationObserverV1 | null) => void;
@@ -580,6 +583,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
         <div className={styles.actor} style={actorStyle} data-ship-actor data-actor-depth={Math.round(frame.actor.y)} data-actor-moving={frame.moving}>
           <span className={styles.actorShadow} />
           <HunterRigPreview appearance={appearance} armorId={loadout.armorId} weaponIds={loadout.weaponIds} gearIds={loadout.gearIds}
+            prostheticsVisualV1={props.prostheticsVisualV1}
             size={ACTOR_WIDTH} pose={frame.moving && !suspended && !reducedMotion ? "run" : "idle"} phase={reducedMotion ? 0 : frame.phase}
             speed={frame.moving && !suspended ? METRICS.speed : 0} facing={frame.actor.facing} label="Ton chasseur équipé dans le vaisseau"
             style={{ position: "absolute", left: -ACTOR_WIDTH / 2, top: -ACTOR_FOOT }} />

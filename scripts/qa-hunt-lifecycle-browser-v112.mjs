@@ -198,6 +198,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {settleCampaignHuntSupportV2} from "./huntSupportCampaignV2";\n'+
     'import {settleCampaignFieldSupplyV3} from "./fieldSupplyCampaignV3";\n'+
     'import {settlePlayerProstheticsHuntV1} from "./systems/playerProstheticsV1";\n'+
+    'import {settleApprenticeTrialV5} from "./systems/apprenticeTrialV5";\n'+
     'import {normalizePlanetInsertionPlan,settleExpeditionOutcome} from "./systems/planetInsertion";\n'+
     'import {isShipId} from "./shipCatalogue";\n'+
     'import {settleClanShipMission,evaluateClanShipAccess} from "./systems/clanShipOperations";\n'+
@@ -385,6 +386,9 @@ try{
   const done=await state();assert.equal(done.corpses.length,1);assert.equal(done.harvested.length,1);assert.equal(done.harvested[0].stage,'raw');
   assert.equal(done.events.filter(id=>id.startsWith('flay:')).length,1);assert.equal(done.events.filter(id=>id.startsWith('harvest-')).length,1);
   await page.getByRole('button',{name:'Interrompre le geste',exact:true}).waitFor({state:'hidden'});
+  const reopen=page.getByRole('button',{name:'Examiner la proie vaincue',exact:true});
+  if(await reopen.count())await reopen.click();
+  assert.deepEqual((await state()).harvested,done.harvested,'reopening after the native presentation preserves the exact take');
   await page.locator('[data-rite-action-v112^="harvest-"]:disabled').first().waitFor({state:'visible'});
   await capture('mounted-harvest');
  });

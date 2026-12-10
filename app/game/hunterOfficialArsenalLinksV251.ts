@@ -2,6 +2,7 @@ import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { PRODUCED_ARSENAL, type ProducedArsenalEntry, type ProducedArsenalVisual } from "./producedArsenal";
 import { GOLDEN_ANGEL_SCABBARD_V252, goldenAngelScabbardReferenceV252,
   goldenAngelScabbardSourcesV252 } from "./hunterGoldenAngelScabbardV252";
+import { hunterOfficialEquipmentArsenalLinksV258, type HunterOfficialEquipmentSourceBridgeV258 } from "./hunterOfficialEquipmentArsenalV258";
 
 export interface HunterOfficialArsenalLinkV251 {
   readonly referenceId: string;
@@ -9,6 +10,7 @@ export interface HunterOfficialArsenalLinkV251 {
   /** Source-matched equipment art; the measured Golden Angel sheath is explicit. */
   readonly visuals: readonly ProducedArsenalVisual[];
   readonly carriedAccessory?: "scabbard";
+  readonly sourceLinkV258?: HunterOfficialEquipmentSourceBridgeV258;
 }
 
 /** Both the durable model and a registered asset must name the exact source ID.
@@ -25,6 +27,9 @@ for (const entry of PRODUCED_ARSENAL) {
     byReference.set(referenceId, Object.freeze([...(byReference.get(referenceId) ?? []),
       Object.freeze({ referenceId, entry, visuals, ...(sheath ? { carriedAccessory: "scabbard" as const } : {}) })]));
   }
+}
+for (const link of hunterOfficialEquipmentArsenalLinksV258()) {
+  byReference.set(link.referenceId, Object.freeze([...(byReference.get(link.referenceId) ?? []), Object.freeze(link)]));
 }
 const EMPTY: readonly HunterOfficialArsenalLinkV251[] = Object.freeze([]);
 
