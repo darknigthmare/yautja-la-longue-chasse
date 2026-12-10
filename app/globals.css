@@ -1664,6 +1664,30 @@ select:focus-visible,
   text-align: center;
 }
 
+/* The biomask player has real controls above its stage. Keep all of them in
+   document flow so the former absolute rig camera cannot cover the controls. */
+.customization-preview[data-biomask-workbench="true"] {
+  position: relative;
+  top: auto;
+  min-height: 0;
+  padding: 12px;
+}
+.customization-preview[data-biomask-workbench="true"] .customization-rig-stage {
+  position: relative;
+  inset: auto;
+  height: clamp(320px, 54svh, 460px);
+}
+.customization-preview[data-biomask-workbench="true"] .rig-state-controls {
+  position: relative;
+  inset: auto;
+  margin-block: .75rem;
+}
+.customization-preview[data-biomask-workbench="true"] .customization-note {
+  position: relative;
+  inset: auto;
+  margin-block: .75rem 0;
+}
+
 .customization-sections {
   display: grid;
   gap: 18px;

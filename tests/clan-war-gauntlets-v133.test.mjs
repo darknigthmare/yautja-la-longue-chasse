@@ -27,6 +27,7 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
   const panel=read("app/game/ClanWarPanelV85.tsx");
   const game=read("app/game/GameClient.tsx");
   const rig=read("app/game/HunterRigPreview.tsx");
+  const inspection=read("app/game/BiomaskInspectionPreviewV1.tsx");
   const operation=read("app/game/ClanWarOperationsV115.tsx");
   const bible=read("app/game/ClanWarBibleV6Panel.tsx");
   assert.match(game,/data-testid="hunter-gauntlet-slot-v133"/);
@@ -35,7 +36,8 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
   // The three previews and each Homeworld parent receive current owner equipment.
   // HuntCanvas preserves the V142 mission-start identity for a suspended hunt.
   const source=ts.createSourceFile("GameClient.tsx",game,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-  const elementCounts=new Map([["HunterRigPreview",3],["HomeworldHub",1],["HomeworldRegionV68",1],["HomeworldPassageV67",1]]);
+  const elementCounts=new Map([["HunterRigPreview",2],["BiomaskInspectionPreviewV1",1],
+    ["HomeworldHub",1],["HomeworldRegionV68",1],["HomeworldPassageV67",1]]);
   const elements=new Map([...elementCounts.keys()].map(name=>[name,[]]));
   const huntElements=[];
   function collectElements(node){
@@ -46,6 +48,8 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
     ts.forEachChild(node,collectElements);
   }
   collectElements(source);
+  assert.equal(elements.get("HunterRigPreview").length+elements.get("BiomaskInspectionPreviewV1").length,3,
+    "All three character/armory previews retain the current owner's gauntlet, including the inspection wrapper.");
   for (const [name,count] of elementCounts) {
     const matches=elements.get(name);
     assert.equal(matches.length,count,name+" must retain its real JSX elements");
@@ -59,6 +63,40 @@ test("gauntlet UI integrates with the REAL ship armory, character and clan war",
         name+" must use the owner-resolved equipped identity");
     }
   }
+  // The customization preview now owns a local inspection clock. Prove that
+  // this actual wrapper forwards the owner's gauntlet into the real renderer,
+  // rather than merely accepting a replacement tag with the right prop name.
+  const inspectionSource=ts.createSourceFile("BiomaskInspectionPreviewV1.tsx",inspection,
+    ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  const rigImport=inspectionSource.statements.find(node=>ts.isImportDeclaration(node)
+    &&ts.isStringLiteral(node.moduleSpecifier)&&node.moduleSpecifier.text==="./HunterRigPreview");
+  assert.equal(rigImport?.importClause?.name?.text,"HunterRigPreview",
+    "The inspection wrapper imports the real renderer.");
+  const wrapper=inspectionSource.statements.find(node=>ts.isFunctionDeclaration(node)
+    &&node.name?.text==="BiomaskInspectionPreviewV1");
+  assert.ok(wrapper?.parameters[0]&&ts.isObjectBindingPattern(wrapper.parameters[0].name));
+  const parameter=wrapper.parameters[0].name;
+  const rest=parameter.elements.filter(binding=>binding.dotDotDotToken);
+  assert.equal(rest.length,1);
+  assert.equal(rest[0].name.getText(inspectionSource),"preview");
+  assert.equal(parameter.elements.some(binding=>!binding.dotDotDotToken
+    &&(binding.propertyName??binding.name).getText(inspectionSource)==="gauntletVariantId"),false,
+    "The rest props must retain gauntletVariantId.");
+  const forwardedRigs=[];
+  const collectForwarded=node=>{
+    if((ts.isJsxSelfClosingElement(node)||ts.isJsxOpeningElement(node))
+      &&ts.isIdentifier(node.tagName)&&node.tagName.text==="HunterRigPreview")forwardedRigs.push(node);
+    ts.forEachChild(node,collectForwarded);
+  };
+  collectForwarded(wrapper);
+  assert.equal(forwardedRigs.length,1,"The inspection wrapper retains one real renderer.");
+  const attributes=forwardedRigs[0].attributes.properties;
+  const spreads=attributes.filter(ts.isJsxSpreadAttribute);
+  assert.equal(spreads.length,1,"No second prop spread may replace the owner-resolved gauntlet.");
+  assert.equal(spreads[0].expression.getText(inspectionSource),"preview");
+  assert.equal(attributes.some(prop=>ts.isJsxAttribute(prop)
+    &&prop.name.getText(inspectionSource)==="gauntletVariantId"),false,
+    "The inspection wrapper must not override its inherited gauntlet identity.");
   assert.equal(huntElements.length,1,"The real hunt must retain one owner-resolved gauntlet prop.");
   const huntIdentity=huntElements[0].attributes.properties.filter(prop=>
     ts.isJsxAttribute(prop)&&prop.name.getText(source)==="gauntletVariantId");
@@ -122,6 +160,7 @@ test("all modified TS and TSX files at least parse, including the full GameClien
     "app/game/ClanWarGauntletLockerV132.tsx",
     "app/game/HunterGauntletArtV132.tsx",
     "app/game/HunterRigPreview.tsx",
+    "app/game/BiomaskInspectionPreviewV1.tsx",
     "app/game/ClanWarBibleV6Panel.tsx",
     "app/game/ClanWarOperationsV115.tsx",
     "app/game/ClanWarPanelV85.tsx",

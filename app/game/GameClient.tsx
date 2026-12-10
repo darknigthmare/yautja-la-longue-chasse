@@ -98,6 +98,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import BiomaskInspectionPreviewV1 from "./BiomaskInspectionPreviewV1";
 import HunterRearInspectionV180 from "./HunterRearInspectionV180";
 import HunterOfficialVariantArchiveV181 from "./HunterOfficialVariantArchiveV181";
 import HunterOfficialAssemblyPickerV183 from "./HunterOfficialAssemblyPickerV183";
@@ -1412,6 +1413,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const pendingTerminalWriteAttemptRef = useRef<SaveWriteResult | null>(null);
   const [pendingHuntResult, setPendingHuntResult] = useState<{ result: MissionResult; returnToDeck: boolean } | null>(null);
   const [previewMaskWorn, setPreviewMaskWorn] = useState(true);
+  const [previewBiomaskInspectionV1, setPreviewBiomaskInspectionV1] = useState(false);
   const [previewViewV180, setPreviewViewV180] = useState<"right" | "left" | "rear">("right");
   // One shared facing value for armory and customization; the rear is schematic only.
   const previewFacing: 1 | -1 = previewViewV180 === "left" ? -1 : 1;
@@ -6811,7 +6813,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setSelectedCatalogueEntryId(null);
       if (field === "userVariant" || field === "biomaskFitsV1") {
         setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
-        if (field === "biomaskFitsV1") setPreviewViewV180(current => current === "rear" ? "right" : current);
+        if (field === "biomaskFitsV1") {
+          setPreviewBiomaskInspectionV1(true);
+          setPreviewAiming(false);
+          setPreviewViewV180(current => current === "rear" ? "right" : current);
+        }
       }
     }
   }, [commitCustomizationV146, equipBiomask, updateAppearance]);
@@ -9593,8 +9599,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               }}
               disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
               onChange={confirmHunterLook}
-              onInspectFace={() => { setPreviewMaskWorn(false); setPreviewViewV180("right"); }}
-              onInspectRear={() => setPreviewViewV180("rear")}
+              onInspectFace={() => { setPreviewBiomaskInspectionV1(true); setPreviewMaskWorn(false); setPreviewAiming(false); setPreviewViewV180("right"); }}
+              onInspectRear={() => { setPreviewBiomaskInspectionV1(false); setPreviewViewV180("rear"); }}
+              onInspectMask={appearance => {
+                setPreviewBiomaskInspectionV1(true);
+                setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
+                setPreviewAiming(false);
+                setPreviewViewV180(current => current === "rear" ? "right" : current);
+              }}
               assemblyProgressV188={progressFromSaveV196(save)}
             />
             <HunterOfficialAssemblyPickerV183
@@ -9662,7 +9674,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 save={save}
                 onPreview={setDraftAppearanceV146}
                 onInspectMask={appearance => {
+                  setPreviewBiomaskInspectionV1(true);
                   setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
+                  setPreviewAiming(false);
                   setPreviewViewV180(current => current === "rear" ? "right" : current);
                 }}
                 disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
@@ -9677,7 +9691,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               />
             </div>
             <div className="customization-layout">
-              <aside id="customization-look-preview" className="customization-preview" tabIndex={-1}>
+              <aside id="customization-look-preview" className="customization-preview" tabIndex={-1}
+                data-biomask-workbench={previewViewV180 !== "rear" ? "true" : undefined}>
                 <div role="group" aria-label="Vue du chasseur"
                   style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: ".35rem", marginBottom: ".6rem" }}>
                   <button type="button" className="ghost-button" aria-pressed={previewViewV180 === "right"}
@@ -9685,7 +9700,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <button type="button" className="ghost-button" aria-pressed={previewViewV180 === "left"}
                     onClick={() => setPreviewViewV180("left")}>Profil opposé</button>
                   <button type="button" className="ghost-button" aria-pressed={previewViewV180 === "rear"}
-                    onClick={() => setPreviewViewV180("rear")}>Dos · inspection</button>
+                    onClick={() => { setPreviewBiomaskInspectionV1(false); setPreviewViewV180("rear"); }}>Dos · inspection</button>
                 </div>
                 <div style={{ textAlign: "center", marginBlockEnd: ".75rem" }}>
                   <button type="button" className="ghost-button"
@@ -9700,14 +9715,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     Les profils signalés comme références attendent encore leurs pièces dédiées.
                   </p>
                 </div>
-                <div className="customization-rig-stage">
-                  {previewViewV180 === "rear" ? <HunterRearInspectionV180
+                {previewViewV180 === "rear" ? <div className="customization-rig-stage"><HunterRearInspectionV180
                     appearance={draftChromaticsV114
                       ? applyBiomaskPigmentV116(draftAppearanceV146 ?? save.appearance, draftChromaticsV114)
                       : draftAppearanceV146 ?? save.appearance}
                     weaponIds={save.loadout.weaponIds}
                     size="min(88%, 440px)"
-                  /> : <HunterRigPreview
+                  /></div> : <BiomaskInspectionPreviewV1
+                    enabled={previewBiomaskInspectionV1}
+                    onEnabledChange={setPreviewBiomaskInspectionV1}
+                    disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
+                    stageClassName="customization-rig-stage"
                     className="customization-rig"
                     framing="contain"
                     worldMorphologyV246={previewBodyBuildV186}
@@ -9728,8 +9746,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     bladesExtended={previewBladesExtended}
                     aiming={previewAiming}
                   />}
-                </div>
                 {previewViewV180 !== "rear" && <RigStateControls
+                  inspectionMode={previewBiomaskInspectionV1}
                   maskWorn={previewMaskWorn}
                   facing={previewFacing}
                   onFacing={togglePreviewFacing}
@@ -11305,6 +11323,7 @@ function AppearanceOption({
 }
 
 function RigStateControls({
+  inspectionMode = false,
   maskWorn,
   facing,
   onFacing,
@@ -11317,6 +11336,7 @@ function RigStateControls({
   onBlades,
   onAim,
 }: {
+  inspectionMode?: boolean;
   maskWorn: boolean;
   facing: 1 | -1;
   onFacing: () => void;
@@ -11348,22 +11368,22 @@ function RigStateControls({
     {
       id: "gauntlet",
       label: gauntletOpen ? "Fermer gant" : "Ouvrir gant",
-      active: gauntletOpen,
-      disabled: false,
+      active: !inspectionMode && gauntletOpen,
+      disabled: inspectionMode,
       onClick: onGauntlet,
     },
     {
       id: "blades",
       label: bladesExtended ? "Rentrer griffes" : "Sortir griffes",
-      active: bladesExtended,
-      disabled: false,
+      active: !inspectionMode && bladesExtended,
+      disabled: inspectionMode,
       onClick: onBlades,
     },
     {
       id: "aim",
       label: aiming ? "Relâcher visée" : "Cadrer plasma",
-      active: aiming,
-      disabled: false,
+      active: !inspectionMode && aiming,
+      disabled: inspectionMode,
       onClick: onAim,
     },
   ];

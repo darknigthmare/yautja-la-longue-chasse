@@ -54,7 +54,6 @@ import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
-import { hunterAppearanceHasMask } from "./userHunterVariants";
 import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import { preserveBiomaskFitsV1 } from "./biomaskFitProfilesV1";
 import ProducedBodyStudy from "./ProducedBodyStudy";
@@ -155,7 +154,7 @@ export default function HunterPieceForgeV146({
     ? morphologyVariantV250 : null;
   const coverage = useMemo(() => hunterCustomizationCoverageV249(), []);
   const inspectMask = (appearance: HunterAppearance = draft) => {
-    if (!disabled && hunterAppearanceHasMask(appearance)) onInspectMask?.(appearance);
+    if (!disabled) onInspectMask?.(appearance);
   };
 
   const setPieceColor = (zone: keyof PieceColorsV146, value: string | null) => setDraft(current => {
@@ -483,6 +482,8 @@ export default function HunterPieceForgeV146({
       <fieldset className={styles.editor} disabled={disabled || (Boolean(draft.userVariant) && NATIVE_ONLY_PIECES_V250.has(pieceId))}
         style={{ border: 0, minWidth: 0, margin: 0 }}>
         <h3>{piece.label}</h3>
+        {pieceId === "biomask" && onInspectMask && <button type="button" data-biomask-inspect-fit
+          onClick={() => inspectMask()}>Examiner le raccord sans armure</button>}
         {pieceId === "biomask" && <BiomaskFitEditorV1 appearance={draft} disabled={disabled}
           onChange={next => { if (!disabled) { setDraft(next); inspectMask(next); } }} />}
         {draft.userVariant && NATIVE_ONLY_PIECES_V250.has(pieceId) && <p className={styles.note}>

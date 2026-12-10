@@ -13,7 +13,7 @@ import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const scriptPath = 'scripts/audit-biomask-fit-coverage-v1.mjs';
-const defaultReport = 'production/biomask-fit-v1/bare-anatomy/bare-audit-final-20261210/report-all.json';
+const defaultReport = 'production/biomask-fit-v1/bare-anatomy/bare-continuation-final-20261210/report-all.json';
 const execute = promisify(execFile);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const gitBlob = bytes => createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
@@ -92,6 +92,8 @@ async function runtimeCatalogue() {
 
 async function verifyEvidence(reportPath, report, currentTree, sourceTree) {
   assert.equal(report.passed, true, 'The supplied browser report did not pass.');
+  assert.notEqual(report.qualifiesAnatomyCoverage, false, 'Equipment-contact evidence cannot qualify anatomy-only coverage.');
+  assert.notEqual(report.contract?.inspectionMode, 'equipment-contact', 'Supply an anatomy-only browser report, not equipment-contact comparisons.');
   assert.ok(Array.isArray(report.tests) && report.tests.length && report.tests.every(test => test.passed === true));
   for (const field of ['runtimeErrors', 'failedRequests', 'requestFailures']) {
     assert.deepEqual(report[field], [], 'Browser errors in ' + field);
@@ -177,14 +179,17 @@ function collectCases(report, runtime, assets) {
   for (const capture of report.captures) {
     if (!capture.case.mask) continue;
     const sourceCases = capture.sourceScreenshots
-      ? capture.sourceScreenshots.map(cell => ({ ...capture.case, morph: cell.morph }))
+      ? capture.sourceScreenshots.map(cell => ({ ...capture.case, morph: cell.morph ?? capture.case.morph,
+        pose: cell.pose ?? capture.case.pose, facing: cell.facing ?? capture.case.facing,
+        camera: cell.camera ?? capture.case.camera, motionPhase: cell.motionPhase ?? capture.case.motionPhase }))
       : [capture.case];
     for (const sourceCase of sourceCases) {
       const matches = [...labels.values()].filter(({ check }) =>
         (check.variant ?? check.morph) === sourceCase.morph &&
         (check.variant ? 'modular' : check.style) === sourceCase.style &&
         check.mask === sourceCase.mask && check.pose === sourceCase.pose &&
-        check.facing === sourceCase.facing && check.camera === sourceCase.camera);
+        check.facing === sourceCase.facing && check.camera === sourceCase.camera &&
+        (sourceCase.motionPhase === undefined || check.motionPhase === sourceCase.motionPhase));
       const keys = sorted(matches.map(row => row.key).filter(Boolean));
       assert.equal(keys.length, 1, 'Capture lacks one unambiguous recorded fit key: ' + capture.file);
       cases.get(keys[0]).captures.push(capture.file);

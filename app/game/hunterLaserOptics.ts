@@ -87,14 +87,14 @@ export function hunterLaserEmitter(
   const mark = fittedEmitters[maskId];
   const socketSet = headStyleId === "legacy-clan" ? socketData.clan : socketData.reference;
   const [baseX, baseY] = socketData.reference.classic;
-  const [targetX, targetY, scale] = morphId ? socketSet[morphId] : socketData.reference.classic;
+  const [targetX, targetY, scaleX, scaleY = scaleX] = morphId ? socketSet[morphId] : socketData.reference.classic;
   const origin = morphId && mark ? { x: mark[0], y: mark[1] } : socket;
   const fit = morphId ? hunterMaskFitV1({ biomaskId: maskId, bodyMorphId: morphId,
     headStyleId, biomaskFitsV1: profiles }).matrix : null;
   const port = ({ x, y }: RigPoint) => {
     const point = {
-      x: targetX + (origin.x + x - baseX) * scale,
-      y: targetY + (origin.y + y - baseY) * scale,
+      x: targetX + (origin.x + x - baseX) * scaleX,
+      y: targetY + (origin.y + y - baseY) * scaleY,
     };
     return transformPoint(head, fit ? transformPoint(fit, point) : point);
   };
