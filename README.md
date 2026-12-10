@@ -49,3 +49,8 @@ La compilation de production et le parcours développeur sur la source applicati
 La source corrigée `f34c9ac2` dispose aussi de sa [recette Ship de production réussie](proofs/dev-production-f34/README.md) : inventaire officiel conforme, véritable compilation Next et TypeScript, 14 régressions, 9 tests des entrées DLC et 17 contrôles navigateur. Aucun échec ni actif manquant n’a été observé dans cette recette. Le résumé précise les limites de la CI et fournit le journal officiel compressé ; il ne remplace pas les vérifications du site Vercel.
 
 Cette branche d’archives ne produit pas de site. Son `vercel.json` désactive les déploiements automatiques pour son seul nom de branche, conformément à la [configuration Git de Vercel](https://vercel.com/docs/project-configuration/git-configuration#gitdeploymentenabled).
+
+
+## Reprise : complément des travaux locaux
+
+Le [complément du 10 décembre à 09:55 UTC](complements/20261210-095555/README.md) conserve **423 versions de fichiers**, réparties en **sept ZIP indépendants**. Sources, tests, captures et preuves de chantiers en cours sont accompagnés de leurs empreintes ; cette sauvegarde ne vaut pas intégration dans le jeu.
