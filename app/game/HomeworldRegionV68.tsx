@@ -45,6 +45,7 @@ import HomeworldVillageAtlasV70 from './HomeworldVillageAtlasV70';
 import { villageFacadeFadedV70, villagePaintOccludedV70 } from './systems/homeworldVillageOcclusionV70';
 import YautjaTranslationV67 from './YautjaTranslationV67';
 import { houseForBuildingV149 } from './systems/residenceV149';
+import HomeworldResidenceForgeV1 from './HomeworldResidenceForgeV1';
 import { createOriginV151 } from './systems/originsV151';
 import { trainingYardViewO6, type TrainingYardOrderO6 } from './systems/originTrainingYardO6';
 import { continuationViewO6, type ContinuationOrderO6 } from './systems/originContinuationO6';
@@ -456,6 +457,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
         {state.zone === 'interior' && <>
           {interiorShell?.groups.map(group => <span key={group.side} className={styles.interiorPanels} data-region-interior-panels={group.side} style={{ ...group.clip, left: group.clip.left + 25, top: group.clip.top + 35 * d }}>{group.panels.map(panel => <HomeworldNativePropV64 key={panel.id} id={panel.id} artId={panel.artId} art={panel.art} x={panel.localPaintPivot.x} y={panel.localPaintPivot.y} depth={group.side === 'north' ? 0 : panel.groundPivot.y} />)}</span>)}
           {homeworldRegionInteriorPropsV68(state.buildingId).map(prop => { const p = project(prop); return <HomeworldNativePropV64 key={prop.id} id={prop.id} artId={prop.artId} art={HOMEWORLD_PROP_ART_V64[prop.artId]} x={p.x} y={p.y} depth={prop.y} />; })}
+          <HomeworldResidenceForgeV1 residence={save.residenceV149} regionId={regionId} buildingId={state.buildingId} project={project} />
           {serviceHost && drawSupplementalNpc(serviceHost)}
           {guests.filter(g => g.inside).map(g => { const n = definition.residents.find(r => r.id === g.residentId); return n ? <span key={`guest-${g.residentId}`} data-residence-guest-v150={g.residentId} data-guest-inside>{drawActor(`guest-${n.id}`, g.x, g.y, n.morphId, n.dreadStyleId, false, n)}</span> : null; })}
           {soloReturn && <>
