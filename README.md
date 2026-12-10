@@ -36,7 +36,7 @@ Les 536 identifiants ont été tentés une seule fois, avec 190 reçus réconcil
 
 Les copies temporaires de vérification et le clone de livraison ont été retirés. Les 76 fichiers de la livraison ont été comparés aux objets du commit publié avant ce retrait ; le reçu est dans `proofs/final-temporary-clone-removal.json`. Leur retrait et celui d’un téléchargement interrompu annulent seulement l’espace utilisé par ce travail ; ils ne sont pas ajoutés au gain initial d’environ 2,6 Gio.
 
-La comparaison finale des instantanés a retrouvé neuf versions intermédiaires supplémentaires. Le quatrième ZIP les conserve séparément ; le manifeste détaillé est dans `proofs/intermediate-manifest.json`. Les copies des trois premiers ZIP et l’instantané final ont été retirés après relecture de leurs sauvegardes GitHub. Ces copies temporaires représentent 29 978 624 octets récupérés, comptés séparément du gain initial.
+La comparaison finale des instantanés a retrouvé neuf versions intermédiaires supplémentaires. Le quatrième ZIP les conserve séparément ; le manifeste détaillé est dans `proofs/intermediate-manifest.json`. Les quatre ZIP ont été relus depuis GitHub et leurs contenus comparés aux copies locales. Le reçu complémentaire est dans `proofs/github-intermediate-readback.json`. Les copies locales des ZIP et les deux instantanés ont ensuite été retirés ; les reçus de retrait gardent leurs mesures séparées du gain initial. Les originaux des autres chantiers sont conservés.
 
 ## Page développeur
 

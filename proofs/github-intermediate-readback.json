@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "observed_at": "2026-12-10T09:24:57.801472+00:00",
+  "status": "REMOTE_INTERMEDIATE_ARCHIVE_AND_SIX_CHANGED_OBJECTS_VERIFIED",
+  "remote_commit": "d064211e6f910593c9ac7b34373da7f5596d6b05",
+  "remote_tree": "406b576ced58674f5f25ac8040a013e9ed096ce8",
+  "branch": "archive/gpt-local-files-20261210",
+  "method": "Independent filtered Git fetch of the immutable commit, trees and six changed blob objects; Git object ID verification; decoded remote ZIP comparison against local ZIP and original nine source members. No new clone.",
+  "name": "Yautja_Versions_Intermediaires_20261210.zip",
+  "bytes": 601286,
+  "sha256": "44f6f6385dad1707aef148221acff1167587510d99cd6070c9221dd9fdf948d0",
+  "git_blob_sha1": "c7f195e64b657a0095847b062657c5f99f3743b2",
+  "verified": true,
+  "crc_verified": true,
+  "zip_members": 11,
+  "source_files_verified": 9,
+  "source_bytes": 2346648,
+  "sources": [
+    {
+      "path": "files/4cdf1ea1a5b5/scripts/qa-hunter-image-recovery-v258.mjs",
+      "bytes": 9037,
+      "sha256": "43d884aef0274af2f0bc9667b5b9fc1afceab9e46637f9d7524adbeb949f5335",
+      "git_blob_sha1": "190789818814ebdbf2eb21929c916e3bbe20eafe",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/56ef028fbb44/tests/phg-device-flight-native-v278.test.mjs",
+      "bytes": 11936,
+      "sha256": "2b947dea1121bdff56140d53a8a183530ce594268febe8874608b34f499361e6",
+      "git_blob_sha1": "57c664d224a235993581af21eebd68ae4c5e2109",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/7ed369999505/app/game/useReserveHuntDeploymentAudioV1.ts",
+      "bytes": 2924,
+      "sha256": "44b6d8af91a7634f66a7acaa9febdb00f8dac494765fe1a7ba201b312aa55efc",
+      "git_blob_sha1": "8ee490f0fe6dffd196681325e9923154f8dc675e",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/9a95cd89e836/app/game/HuntCanvas.tsx",
+      "bytes": 1040051,
+      "sha256": "518a82b95203364e92d20db4ba687e295ea0fde9d7e7afbd157a700f3ecc372d",
+      "git_blob_sha1": "54ad119bcab0d4f83495cba748c9bf70d9e82e84",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/9a95cd89e836/app/game/NurseryPrologueScreen.tsx",
+      "bytes": 58798,
+      "sha256": "969b6df6d73054f3ba0bf85c8d568d51c0022cb5a9d5a819a8915c1fce4b1f35",
+      "git_blob_sha1": "8735c793ea7ed1a45d65421563972bec296fe583",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/9a95cd89e836/app/game/systems/companionResidence.ts",
+      "bytes": 160057,
+      "sha256": "61562f96c30b9a6541ce58c0b00bb32312b9c92fe79273dd14e1947457e77250",
+      "git_blob_sha1": "bebd3dbe9e4549d1367cbe8f1329f4a8fce07437",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/9a95cd89e836/scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 21079,
+      "sha256": "a2e771ab0217b91ee77d46f492fca7b7f7ad9c09a5409620d4ba8419cf5622dd",
+      "git_blob_sha1": "f4503fd4f85159c27ec66b1c7b114b45842f8d8b",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/ca73ac7f3d23/app/game/HuntCanvas.tsx",
+      "bytes": 1033827,
+      "sha256": "b4b70b4ed8642c75750397cf4aa7badaa33bfcfa1e8015edfa0486b292afd5f0",
+      "git_blob_sha1": "d3e075096e09cfc01f5286d85bacd2dab7195fb1",
+      "equals_local_and_initial_source": true
+    },
+    {
+      "path": "files/ca73ac7f3d23/app/game/systems/huntAnatomyPoseV282.ts",
+      "bytes": 8939,
+      "sha256": "c75c810d8ae2fa2ad8181169253cd5b2fcf98acd3a61653d5c619f51684a1647",
+      "git_blob_sha1": "87b4893e17cb596d444a0caf028c507f4161e4a6",
+      "equals_local_and_initial_source": true
+    }
+  ],
+  "changed_objects": [
+    {
+      "path": "MANIFEST.json",
+      "mode": "100644",
+      "bytes": 4506,
+      "sha256": "1bdb3c6f4ba718fd04eecb4d138b6272b1b139787100e9bc99b738a866af1f1b",
+      "git_blob_sha1": "3bbaa17fcffaceb21d019be30eb8c72bc6976ba3",
+      "local_path": "/workspace/scratch/f11ad19fed5f/backup/MANIFEST.json",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "bytes": 6849,
+      "sha256": "508436febfe9e9874a1cae4f1fb3d49824bb86f953586be1862408a7d19d09e0",
+      "git_blob_sha1": "40313c802adfde6f57c06758cd6830110db889d0",
+      "local_path": "/workspace/scratch/f11ad19fed5f/backup/README.md",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "Yautja_Versions_Intermediaires_20261210.zip",
+      "mode": "100644",
+      "bytes": 601286,
+      "sha256": "44f6f6385dad1707aef148221acff1167587510d99cd6070c9221dd9fdf948d0",
+      "git_blob_sha1": "c7f195e64b657a0095847b062657c5f99f3743b2",
+      "local_path": "/workspace/scratch/f11ad19fed5f/backup/Yautja_Versions_Intermediaires_20261210.zip",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "proofs/intermediate-manifest.json",
+      "mode": "100644",
+      "bytes": 8645,
+      "sha256": "3c51434bab758f242d64b6d18c32802ed6c3162e026aab8e554f97ba8a3fd8ab",
+      "git_blob_sha1": "aab0955f2e98ed41e13f5b70cb3f048d4853eb50",
+      "local_path": "/workspace/scratch/f11ad19fed5f/backup/intermediate-manifest.json",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "proofs/temporary-backup-content-comparison.json",
+      "mode": "100644",
+      "bytes": 99233,
+      "sha256": "1ff9bbefff44a7c2a82e21942927b8c4e1d8d566f4620c93d8d3c64596515b7a",
+      "git_blob_sha1": "aa81ef27f61f11747b8e68f4a56e14804009940f",
+      "local_path": "/workspace/scratch/f11ad19fed5f/audit/temporary-backup-content-comparison.json",
+      "local_bytes_equal": true
+    },
+    {
+      "path": "proofs/temporary-backup-copies-removal.json",
+      "mode": "100644",
+      "bytes": 10042,
+      "sha256": "d1d3b4c64229fb23b8d1835de6491f25b7e3fa70e5431957aa50204bbf7c2bd2",
+      "git_blob_sha1": "bc3de821ee2a1db8045391d0d64b1957e21fd951",
+      "local_path": "/workspace/scratch/f11ad19fed5f/audit/temporary-backup-copies-removal.json",
+      "local_bytes_equal": true
+    }
+  ],
+  "all_six_changed_paths_exactly_expected": true,
+  "global_manifest_has_matching_fourth_archive": true,
+  "all_nonempty_initial_source_versions_covered": true,
+  "initial_source_members": 81,
+  "previously_covered_source_members": 70,
+  "newly_covered_source_members": 9,
+  "empty_placeholders_not_source_versions": 2,
+  "initial_index_preserved": {
+    "path": "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot-initial-index.json",
+    "bytes": 66140,
+    "sha256": "42532947fe88d7bb5cb010a638ad7381c216edb2655068ba24853f2005c26790",
+    "git_blob_sha1": "fc81a15a3cc76cd387e069d02479c2f3f725d431"
+  },
+  "secret_scan_of_prepared_identical_archive": {
+    "method": "Static pattern scan of all nine original source payloads",
+    "categories": [
+      "private_key",
+      "github_token",
+      "openai_token",
+      "aws_access_key",
+      "literal_bearer",
+      "signed_url",
+      "npm_auth_token"
+    ],
+    "findings": [],
+    "boundary": "No matching token or key pattern found; this is a bounded heuristic scan."
+  },
+  "deletion_performed": false
+}

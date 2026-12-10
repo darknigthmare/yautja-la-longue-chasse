@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "REMOVED_INITIAL_SNAPSHOT_AND_FOURTH_LOCAL_ZIP_AFTER_IMMUTABLE_REMOTE_READBACK",
+  "startedAtUtc": "2026-12-10T09:25:37.339286+00:00",
+  "finishedAtUtc": "2026-12-10T09:25:37.340394+00:00",
+  "authorization": "Explicit parent instruction to remove only these two ZIP copies after independent remote readback of commit d064211.",
+  "readbackReceipt": "audit/github-intermediate-readback.json",
+  "remoteCommit": "d064211e6f910593c9ac7b34373da7f5596d6b05",
+  "remoteTree": "406b576ced58674f5f25ac8040a013e9ed096ce8",
+  "removed": [
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot-initial.zip",
+      "relativePath": "audit/wip-snapshot-initial.zip",
+      "bytes": 3531385,
+      "allocatedBytes": 3534848,
+      "sha256": "f35faae2e18f49e62e6e90883019502351908bdae5c61daec5683c64a90f8c20"
+    },
+    {
+      "path": "/workspace/scratch/f11ad19fed5f/backup/Yautja_Versions_Intermediaires_20261210.zip",
+      "relativePath": "backup/Yautja_Versions_Intermediaires_20261210.zip",
+      "bytes": 601286,
+      "allocatedBytes": 602112,
+      "sha256": "44f6f6385dad1707aef148221acff1167587510d99cd6070c9221dd9fdf948d0"
+    }
+  ],
+  "removedAllocatedBytes": 4136960,
+  "filesystemBefore": {
+    "total": 20957446144,
+    "used": 8137367552,
+    "free": 11729559552
+  },
+  "filesystemAfter": {
+    "total": 20957446144,
+    "used": 8133230592,
+    "free": 11733696512
+  },
+  "measuredFreeIncreaseBytes": 4136960,
+  "sourceCoverage": {
+    "previouslyCoveredInitialSourceMembers": 70,
+    "newlyCoveredIntermediateSourceMembers": 9,
+    "emptyInitialPlaceholders": 2,
+    "allNonemptyInitialSourceVersionsPublishedAndVerified": true
+  },
+  "preservedFiles": {
+    "/workspace/scratch/f11ad19fed5f/backup/MANIFEST.json": "1bdb3c6f4ba718fd04eecb4d138b6272b1b139787100e9bc99b738a866af1f1b",
+    "/workspace/scratch/f11ad19fed5f/backup/README.md": "508436febfe9e9874a1cae4f1fb3d49824bb86f953586be1862408a7d19d09e0",
+    "/workspace/scratch/f11ad19fed5f/backup/verify_backups.py": "052583315615812d04f63be9cce514e5ba910e3f879445c8d5aaa6883c200ff4",
+    "/workspace/scratch/f11ad19fed5f/backup/intermediate-manifest.json": "3c51434bab758f242d64b6d18c32802ed6c3162e026aab8e554f97ba8a3fd8ab",
+    "/workspace/scratch/f11ad19fed5f/backup/intermediate-README.md": "910e4a1737c45ddc03a614f0079a21d17b1785d443ae5a661ddbde8842257c7b",
+    "/workspace/scratch/f11ad19fed5f/backup/intermediate-archive.json": "96c188bc2b75470577bb808b445071e996b5f6f8a3d0cb85742fe879125c8bb9",
+    "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot-initial-index.json": "42532947fe88d7bb5cb010a638ad7381c216edb2655068ba24853f2005c26790",
+    "/workspace/scratch/f11ad19fed5f/audit/github-intermediate-readback.json": "7bec6a2d100613cfcac8a5a2cebf18ff2fe284e4819fb0052280f5671513822d"
+  },
+  "initialManifestPreserved": {
+    "path": "/workspace/scratch/f11ad19fed5f/audit/wip-snapshot-initial-index.json",
+    "bytes": 66140,
+    "sha256": "42532947fe88d7bb5cb010a638ad7381c216edb2655068ba24853f2005c26790",
+    "git_blob_sha1": "fc81a15a3cc76cd387e069d02479c2f3f725d431"
+  },
+  "backupProofsPreserved": true,
+  "metadataRepositoryPreserved": true,
+  "previousWorkspacesUntouched": true,
+  "accounting": {
+    "category": "Removal of two temporary ZIP copies created during this turn",
+    "additionalInitialWorkspaceGainBytes": 0,
+    "doNotAddToInitialDependencyDeduplicationGain": true
+  },
+  "otherDeletion": false
+}
