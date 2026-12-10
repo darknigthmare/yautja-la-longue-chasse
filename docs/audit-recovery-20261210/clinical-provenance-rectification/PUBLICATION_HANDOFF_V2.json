@@ -1,0 +1,167 @@
+{
+  "status": "READY_FOR_ROOT_PUBLICATION_REVIEW_NO_COMMIT_CREATED",
+  "preparedAtUtc": "2026-12-10T08:23:03.364270+00:00",
+  "expectedAuditParent": "f5e70c2884ebc88cf7a4badb3cd155f3171ead3d",
+  "intendedRemoteBranch": "audit/reprise-envois-github-2-20261210",
+  "localBranch": "audit/fix-clinical-provenance-20261210",
+  "mutationScope": "Only new versioned audit files and supporting provenance/verification artifacts; original tracked files unchanged",
+  "files": [
+    {
+      "path": "docs/audit-final-20261210/README.md",
+      "bytes": 1297,
+      "sha256": "d62b505a7a3b3873978cd0330832ecf3d33c608255421819b10bb12f3b7cac49",
+      "gitBlob": "9dd9b5a7542ffe2ab1215dc8cf9d6d6de7eac7cb"
+    },
+    {
+      "path": "docs/audit-final-20261210/revision-2/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "bytes": 79980,
+      "sha256": "2700a5e670167c05741d8395725ba5796862a04e1ff02450f7d66ccf0b9685fe",
+      "gitBlob": "b81c6f6b5cfbc2b0f5337479a11dc4ccd20a0962"
+    },
+    {
+      "path": "docs/audit-final-20261210/revision-2/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "bytes": 167760,
+      "sha256": "1ed54309e549c0abb1fd6381526ecd76800b2fa03301348b1b092bdd865f7498",
+      "gitBlob": "1b931b01829a1bc022b96b693d2844481325d2e8"
+    },
+    {
+      "path": "docs/audit-final-20261210/revision-2/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "bytes": 98945,
+      "sha256": "ed0172142c46b21b45a15646a09d22f4aba8bba714902ee144e3f4b5de4ed06f",
+      "gitBlob": "58f1e38d3713f1c9074cd3f7949ce9b000c1b099"
+    },
+    {
+      "path": "docs/audit-final-20261210/revision-2/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "bytes": 11410,
+      "sha256": "9dcb1973a5ccae1879331d633c81cb4af6faf36ae2eb8ceeba57712fe6fdcb4a",
+      "gitBlob": "86a73458d25dd28402e4d8b41bbd39ddd14e253c"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/build-audit-relay-v2.py",
+      "bytes": 37643,
+      "sha256": "99880672a76e29ba03a19a85d8832323556c764f41c46c133f0647d103ef668f",
+      "gitBlob": "08817177980e6dee51a660f615a08e780b2cc499"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/EXPORTED_REVISION_V2_READBACK.json",
+      "bytes": 1956,
+      "sha256": "e5ad0a14eaa73a89186923c0a380e76699111ce894f2f9ed921388e6e1243cf5",
+      "gitBlob": "ecf381f99800c383dc8a8aab6a520769035143bb"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/FINAL_EDITORIAL_OVERLAY_V3.json",
+      "bytes": 95180,
+      "sha256": "29f3f433836123c2662850842cc79f3788e01b6662ed914347fd4df487e79173",
+      "gitBlob": "804fab84e2ec0a7d8d3b965489ceede25a6a5a6f"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/FINAL_EXPORT_VERIFICATION_V2.json",
+      "bytes": 11410,
+      "sha256": "9dcb1973a5ccae1879331d633c81cb4af6faf36ae2eb8ceeba57712fe6fdcb4a",
+      "gitBlob": "86a73458d25dd28402e4d8b41bbd39ddd14e253c"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/INDEPENDENT_GENERATOR_OVERLAY_REVIEW.json",
+      "bytes": 1573,
+      "sha256": "41716d304d437d8a145b502d81f8aec26716ee261765edbb31266c47e65d14f7",
+      "gitBlob": "72509db51b6c218994fc64e3aba9611efbbac6fc"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/OVERLAY_V3_PREPARATION_RECEIPT.json",
+      "bytes": 2569,
+      "sha256": "1958590635a9cdc1cef056617d908832f202c7f75d9529e102d0b460e5cc8c2c",
+      "gitBlob": "bfdfec0274c3c6114bc72cbb29c8ebd13e67481f"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/PROVENANCE_TESTS.log",
+      "bytes": 1731,
+      "sha256": "20d6e13342c04c842d63bdb10a47d3d5a32ce64b64b36beabdb675ca80cf8153",
+      "gitBlob": "0d84fc957f98ab38649479e12267a59cc33320ce"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/PROVENANCE_TEST_RESULTS.json",
+      "bytes": 547,
+      "sha256": "c0da8b53de7494a6f32c768bb5d8df34890b1104e47367db99967b99fdb61074",
+      "gitBlob": "9b379421cdce6d2e6126e420e3e535965f3498c9"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/README.md",
+      "bytes": 6130,
+      "sha256": "6a3c84c47f459d44a6096973c69a283438dff2326cbe11b474c5cc3da0a1374b",
+      "gitBlob": "5d4db5e18abb52968f9f54696314f08e6df08c7d"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/STRUCTURAL_AND_PROVENANCE_CHECK_V2.json",
+      "bytes": 9529,
+      "sha256": "c73fa641939932fcf2c821c618a1d9df12d4a22e6c0d218c0c8814b4904d8540",
+      "gitBlob": "a0e32fd79b53501d6bfb5aa928a0120e1280f230"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/WORKBOOK_IMPORT_COMPATIBILITY.json",
+      "bytes": 1010,
+      "sha256": "57aa5964c22cca2d7360313c2b935aab50f0c67e9807b5c0d63691174f653f7c",
+      "gitBlob": "ca06ef76e6491ba922912d29b988875c6ff6ce00"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/WORKBOOK_VISUAL_REVIEW.json",
+      "bytes": 1850,
+      "sha256": "7ba1cc11b33a166e52d8e170c1797994a3ccde15a609fc52065d34ad6767c928",
+      "gitBlob": "82c2d5cb7b4f699de2dae86bd33a6acb0ba72134"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/verify-exported-revision-v2.py",
+      "bytes": 8214,
+      "sha256": "dc131d033a1b6e2adebebb303cc303de8cea7981a65678c4cf1135d52b0c7d5e",
+      "gitBlob": "f36e82fa809b6fca14a664901e304ef436e03860"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/workbook-review/01-priorities.png",
+      "bytes": 190486,
+      "sha256": "c13d13387c0b409e5ade900378a1b11f1a73115c1c3c5b1e5b66dc33e7c86ee5",
+      "gitBlob": "020717aa33e6ca93bdc3dbef339ee5c132103814"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/workbook-review/02-clinical-provenance.png",
+      "bytes": 143431,
+      "sha256": "4a259e323307c95e686cc4517ec0adea4dd522c2043a71df6c3f99729b19782d",
+      "gitBlob": "659b729d3b3683253b2c4432fb0dc8fc0b790f6e"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/clinical-provenance-rectification/workbook-review/03-erratum.png",
+      "bytes": 131783,
+      "sha256": "b0d973e1b8e6eb62cba7c56d8f9345bd403f23ea2745f375d27706406d6203e1",
+      "gitBlob": "51aa6020e27c834c098770866aae1f7472ee5162"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/prepare-final-editorial-overlay-v3.py",
+      "bytes": 16887,
+      "sha256": "1c06a772cd0bc0f525bf75a9c065752d143dee8fceb040bfa1910fb93e13f967",
+      "gitBlob": "52ede51733ef17884b7f8892abad658292492e71"
+    },
+    {
+      "path": "docs/audit-recovery-20261210/test-audit-clinical-provenance-v2.py",
+      "bytes": 9853,
+      "sha256": "01a7779c330fb41e17313f339725c8b164186e5f802aa1165006e3a4ef4081dd",
+      "gitBlob": "58d9b6ff1f6829538b997f336707b5144e5674bb"
+    }
+  ],
+  "fileCountExcludingThisManifest": 23,
+  "bytesExcludingThisManifest": 1031174,
+  "manifestExcludedFromOwnHashList": true,
+  "signedAccessUrlScan": {
+    "status": "PASS",
+    "findings": [],
+    "scope": "New text files and every XML/relationships member of new XLSX archives"
+  },
+  "verification": {
+    "clinicalProvenanceRegressionTests": 10,
+    "independentGeneratorReview": "INDEPENDENT_GENERATOR_OVERLAY_REVIEW.json",
+    "exportedBytesReadback": "EXPORTED_REVISION_V2_READBACK.json",
+    "workbookVisualReview": "WORKBOOK_VISUAL_REVIEW.json"
+  },
+  "newGameExecutionPerformed": false,
+  "newArtisticCertification": false,
+  "nativeExcelApplicationExecuted": false,
+  "committed": false,
+  "published": false
+}

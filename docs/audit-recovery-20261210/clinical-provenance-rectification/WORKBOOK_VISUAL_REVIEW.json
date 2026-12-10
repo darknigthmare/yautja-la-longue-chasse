@@ -1,0 +1,49 @@
+{
+  "status": "PASS_ARTIFACT_TOOL_READ_AND_RENDER_SCOPED_VIEWS",
+  "reviewedAtUtc": "2026-12-10T08:22:38.089348+00:00",
+  "workbook": "docs/audit-final-20261210/revision-2/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+  "workbookSha256": "2700a5e670167c05741d8395725ba5796862a04e1ff02450f7d66ccf0b9685fe",
+  "reader": "Bundled @oai/artifact-tool SpreadsheetFile.importXlsx and workbook.render",
+  "importedSheets": 6,
+  "inspectedViews": [
+    {
+      "path": "workbook-review/01-priorities.png",
+      "range": "A1:G5",
+      "bytes": 190486,
+      "sha256": "c13d13387c0b409e5ade900378a1b11f1a73115c1c3c5b1e5b66dc33e7c86ee5",
+      "visuallyInspected": true
+    },
+    {
+      "path": "workbook-review/02-clinical-provenance.png",
+      "range": "A336:G354",
+      "bytes": 143431,
+      "sha256": "4a259e323307c95e686cc4517ec0adea4dd522c2043a71df6c3f99729b19782d",
+      "visuallyInspected": true
+    },
+    {
+      "path": "workbook-review/03-erratum.png",
+      "range": "A37:G56",
+      "bytes": 131783,
+      "sha256": "b0d973e1b8e6eb62cba7c56d8f9345bd403f23ea2745f375d27706406d6203e1",
+      "visuallyInspected": true
+    }
+  ],
+  "observations": [
+    "Opening priorities retain the established layout and complete text in the viewed rows",
+    "Current clinical source, checkout, run, job and receipt are legible and agree with the 113 receipt",
+    "Erratum distinguishes prior mixed values from corrected values without clipping the inspected labels or references"
+  ],
+  "worksheetOrderAndErrorCacheCheck": {
+    "status": "PASS",
+    "worksheetParts": 6
+  },
+  "formulaCheck": {
+    "status": "PASS",
+    "scope": "Résultat 09-12!A21:G399",
+    "newFormulas": 0
+  },
+  "nativeExcelApplicationExecuted": false,
+  "finalWorkbookFormulaCachesUnchanged": true,
+  "newGameExecutionPerformed": false,
+  "newArtisticCertification": false
+}

@@ -1,0 +1,15 @@
+test_archive_resolution_uses_digest_and_preserves_original_path (__main__.ClinicalProvenanceRegression.test_archive_resolution_uses_digest_and_preserves_original_path) ... ok
+test_bound_receipt_restores_actual_source_run_job_and_counts (__main__.ClinicalProvenanceRegression.test_bound_receipt_restores_actual_source_run_job_and_counts) ... ok
+test_changed_counts_or_limit_cannot_be_substituted (__main__.ClinicalProvenanceRegression.test_changed_counts_or_limit_cannot_be_substituted) ... ok
+test_full_overlay_preserves_historical_qualification_and_priorities (__main__.ClinicalProvenanceRegression.test_full_overlay_preserves_historical_qualification_and_priorities) ... ok
+test_latest_observation_must_agree_with_current_record (__main__.ClinicalProvenanceRegression.test_latest_observation_must_agree_with_current_record) ... ok
+test_mapping_cannot_modify_original_observations (__main__.ClinicalProvenanceRegression.test_mapping_cannot_modify_original_observations) ... ok
+test_published_failure_is_reproduced_and_atomic_replacement_removes_it (__main__.ClinicalProvenanceRegression.test_published_failure_is_reproduced_and_atomic_replacement_removes_it) ... ok
+test_receipt_identity_disagreement_is_rejected (__main__.ClinicalProvenanceRegression.test_receipt_identity_disagreement_is_rejected) ... ok
+test_revision_requires_a_review_of_the_actual_generator (__main__.ClinicalProvenanceRegression.test_revision_requires_a_review_of_the_actual_generator) ... ok
+test_stale_fields_and_extra_legacy_assertions_are_rejected (__main__.ClinicalProvenanceRegression.test_stale_fields_and_extra_legacy_assertions_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.457s
+
+OK

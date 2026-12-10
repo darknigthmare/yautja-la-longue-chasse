@@ -1,0 +1,51 @@
+{
+  "status": "PASS_EXPORTED_CLINICAL_PROVENANCE_AND_HISTORICAL_PRESERVATION",
+  "verifiedAtUtc": "2026-12-10T08:21:02.474261+00:00",
+  "method": "Independent reads of exported JSON, Markdown and ZIP/XML; generator not imported.",
+  "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "runId": 48479631360,
+  "jobId": 148923709024,
+  "historicalSheetsPreserved": 5,
+  "historicalFormulasPreserved": 5,
+  "historicalNativeHyperlinksPreserved": 90,
+  "tenPrioritiesUnchanged": true,
+  "fourPreviouslyPublishedArtifactsUnchanged": true,
+  "currentClinicalFieldsAgreeAcrossJsonMarkdownWorkbook": true,
+  "unchangedHistoricalZipParts": [
+    "xl/theme/theme1.xml",
+    "xl/sharedStrings.xml",
+    "xl/worksheets/sheet1.xml",
+    "xl/worksheets/sheet2.xml",
+    "xl/worksheets/sheet3.xml",
+    "xl/worksheets/sheet4.xml",
+    "xl/worksheets/sheet5.xml",
+    "_rels/.rels",
+    "xl/worksheets/_rels/sheet3.xml.rels",
+    "xl/worksheets/_rels/sheet5.xml.rels"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/audit-final-20261210/revision-2/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "bytes": 79980,
+      "sha256": "2700a5e670167c05741d8395725ba5796862a04e1ff02450f7d66ccf0b9685fe"
+    },
+    {
+      "path": "docs/audit-final-20261210/revision-2/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "bytes": 98945,
+      "sha256": "ed0172142c46b21b45a15646a09d22f4aba8bba714902ee144e3f4b5de4ed06f"
+    },
+    {
+      "path": "docs/audit-final-20261210/revision-2/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "bytes": 167760,
+      "sha256": "1ed54309e549c0abb1fd6381526ecd76800b2fa03301348b1b092bdd865f7498"
+    },
+    {
+      "path": "docs/audit-final-20261210/revision-2/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "bytes": 11410,
+      "sha256": "9dcb1973a5ccae1879331d633c81cb4af6faf36ae2eb8ceeba57712fe6fdcb4a"
+    }
+  ],
+  "newGameExecutionPerformed": false,
+  "newArtisticCertification": false,
+  "nativeExcelApplicationExecuted": false
+}

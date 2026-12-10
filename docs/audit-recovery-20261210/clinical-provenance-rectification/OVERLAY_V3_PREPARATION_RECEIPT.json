@@ -1,0 +1,58 @@
+{
+  "status": "EDITORIAL_OVERLAY_PREPARED_NOT_EXPORTED",
+  "baseSha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+  "generatorSha256": "99880672a76e29ba03a19a85d8832323556c764f41c46c133f0647d103ef668f",
+  "factsSha256": "f0299b5a880d56cf2998abd7eeeb966d8f2acb49b1a2687a86045aa1b45c7d71",
+  "helperSha256": "1c06a772cd0bc0f525bf75a9c065752d143dee8fceb040bfa1910fb93e13f967",
+  "proposalSha256": "29f3f433836123c2662850842cc79f3788e01b6662ed914347fd4df487e79173",
+  "proposalBytes": 95180,
+  "changedPriorityRanks": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    9
+  ],
+  "historical19cQualificationUnchanged": true,
+  "rankTitleNextLoreUnchanged": true,
+  "acceptanceUnchangedExceptPinnedPriority3Boundary": true,
+  "clinicalAccessCodeReviewIncluded": true,
+  "clinicalExecutionReplacedAtomically": true,
+  "currentReceiptIdentityVerified": true,
+  "archivedEvidenceResolutions": [
+    {
+      "historicalPath": "/vercel/sandbox/qualification-pr311-113fd49e/v112-mounted/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json",
+      "archivePath": "final-closure/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json",
+      "bytes": 14104,
+      "sha256": "551394ddc380e955297e362ae3b2859d67ac5c0038192e3fb3b345d22faf31fc"
+    },
+    {
+      "historicalPath": "/vercel/sandbox/qualification-pr311-113fd49e/modular/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "archivePath": "evidence98c-113/qualification113/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "bytes": 7418,
+      "sha256": "b4c45b37c6d004296aa3139ec2f522a50d002f8c14bb19a24f193e9ead023aee"
+    },
+    {
+      "historicalPath": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json",
+      "archivePath": "final-closure/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json",
+      "bytes": 8416,
+      "sha256": "5ea451f24b29c4627ad05aa732413ecaa31e4ddc4f2b25a5cac5194b801003d8"
+    },
+    {
+      "historicalPath": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_FINAL_RECEIPT.json",
+      "archivePath": "final-closure/CLINICAL_113_FINAL_RECEIPT.json",
+      "bytes": 7449,
+      "sha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877"
+    },
+    {
+      "historicalPath": "/vercel/sandbox/clinical-access-code-review-113fd49e.json",
+      "archivePath": "final-closure/CLINICAL_ACCESS_CODE_REVIEW_113.json",
+      "bytes": 14207,
+      "sha256": "0e842cae274211ac94703c72f7eb3b42e786d6b244c9e7992511b84c4f13507a"
+    }
+  ],
+  "independentRevisionReviewPending": true,
+  "newGameExecutionPerformed": false,
+  "fourFinalReportsRendered": false
+}

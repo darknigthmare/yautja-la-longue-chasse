@@ -1,0 +1,18 @@
+{
+  "status": "PASS_BOUNDED_CONTENT_TYPES_COMPATIBILITY_DIAGNOSIS",
+  "recordedAtUtc": "2026-12-10T08:17:34.072196+00:00",
+  "originalWorkbookSha256": "9cbb4463df268cbfe39e0e2272532f39d68dd9060244b945b4d82d5c3853e3a6",
+  "originalImport": "FAILED in System.IO.Packaging.ZipPackage.ContentTypeHelper.ParseContentTypesFile: Xml_UserException line 2 position 2",
+  "copyWorkbookSha256": "620f46bc0c6d67a1e274f82397d6ec84595dff5bf993d2d25bf1c68266126e45",
+  "changedZipParts": [
+    "[Content_Types].xml"
+  ],
+  "contentTypeElementsAndAttributesIdentical": true,
+  "fiveHistoricalSheetsAndAllOtherZipPartsByteIdentical": true,
+  "copyArtifactToolImport": "PASS six sheets parsed",
+  "openingCaptureSha256": "608593abc56358d56f65c3217e45f77c04fa518ceaf12742491a150515b89254",
+  "openingCaptureVisuallyInspected": true,
+  "nativeExcelApplicationExecuted": false,
+  "gameExecutionPerformed": false,
+  "scope": "A namespace-serialization compatibility repair on a diagnostic copy, not a native Excel certification."
+}

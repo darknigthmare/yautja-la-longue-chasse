@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "recordedAtUtc": "2026-12-10T08:17:03.036434+00:00",
+  "command": [
+    "python3",
+    "docs/audit-recovery-20261210/test-audit-clinical-provenance-v2.py"
+  ],
+  "exitCode": 0,
+  "tests": 10,
+  "logSha256": "20d6e13342c04c842d63bdb10a47d3d5a32ce64b64b36beabdb675ca80cf8153",
+  "scope": "Clinical audit provenance and historical workbook preservation only",
+  "newGameExecutionPerformed": false,
+  "newArtisticCertification": false,
+  "testSourceSha256": "01a7779c330fb41e17313f339725c8b164186e5f802aa1165006e3a4ef4081dd"
+}

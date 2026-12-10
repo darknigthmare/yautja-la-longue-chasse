@@ -1,0 +1,29 @@
+{
+  "status": "PASS_GENERATOR_OVERLAY_PROVENANCE_REVIEW",
+  "reviewedBy": "root",
+  "reviewedAtUtc": "2026-12-10T08:18:13.530975+00:00",
+  "generatorSha256": "99880672a76e29ba03a19a85d8832323556c764f41c46c133f0647d103ef668f",
+  "overlayHelperSha256": "1c06a772cd0bc0f525bf75a9c065752d143dee8fceb040bfa1910fb93e13f967",
+  "newGameExecutionClaimed": false,
+  "reviewedChanges": [
+    "Atomic replacement of clinical.currentVerifiedExecution instead of recursive partial patch",
+    "Complete current record rebuilt from original113 receipt and matching schema mapping",
+    "Actual checkout, run, job, artifact, metrics and evidence limits cross-checked against immutable receipts",
+    "Original evidence paths retained; archive copies resolved by SHA256",
+    "Historical19c qualification and superseded mixed record explicitly preserved",
+    "Content types package namespace serialized without prefix; historical worksheet payloads unchanged",
+    "Revised export requires review of exact revised generator and helper digests"
+  ],
+  "independentChecks": {
+    "regressionTestsRun": 10,
+    "passed": 10,
+    "originalReceiptSha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877",
+    "runId": 48479631360,
+    "jobId": 148923709024,
+    "actualCheckoutCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f"
+  },
+  "limits": [
+    "Generator/source review and regression checks only; final export must still be inspected",
+    "No new browser gameplay execution, artwork certification, production deployment or native Excel application execution"
+  ]
+}
