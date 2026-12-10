@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ground262",
+    "flight": {
+      "phase": "grounded",
+      "altitude": 0,
+      "groundElevation": 0,
+      "verticalSpeed": 0,
+      "airspeed": 0,
+      "bank": 0,
+      "held": false,
+      "mountedTicks": 48,
+      "flights": 0,
+      "flightTicks": 0,
+      "flightDistance": 0,
+      "landings": 0,
+      "hardLandings": 0,
+      "currentTicks": 0,
+      "currentId": null
+    },
+    "model": "canopy_glider",
+    "ticks": 120,
+    "sha256": "ef6cb80faf06beae2b3d97ee4216aced1e2d54bc49a779e09293cc368cd4fc33",
+    "resources": {
+      "x": 47569.51110403174,
+      "y": 31705.891108841857,
+      "energy": 69.46800000000054,
+      "condition": 90,
+      "distance": 88.98333333337649
+    }
+  },
+  {
+    "id": "historical238",
+    "model": "canopy_glider",
+    "ticks": 120,
+    "sha256": "8ed551d518d3111d863e071fed0a43f3344d4bfdd1e2a6b83f4cc45a5d4b31f8",
+    "resources": {
+      "x": 47569.51110403174,
+      "y": 31705.891108841857,
+      "energy": 69.46800000000054,
+      "condition": 90,
+      "distance": 88.98333333337649
+    },
+    "flight": null
+  },
+  {
+    "id": "other-model",
+    "flight": null,
+    "model": "clan_hoverbike",
+    "ticks": 120,
+    "sha256": "7fe051eafd6342a231bd541a65d806a9457b4b548b858ff5659402fd0d9b5535",
+    "resources": {
+      "x": 47533.53079826024,
+      "y": 31738.297857735823,
+      "energy": 69.46000000000055,
+      "condition": 90,
+      "distance": 136.11599999997753
+    }
+  },
+  {
+    "id": "exercise262",
+    "flight": {
+      "phase": "grounded",
+      "altitude": 0,
+      "groundElevation": 0,
+      "verticalSpeed": 0,
+      "airspeed": 0,
+      "bank": 0,
+      "held": false,
+      "mountedTicks": 48,
+      "flights": 1,
+      "flightTicks": 1327,
+      "flightDistance": 1589.2651666682875,
+      "landings": 1,
+      "hardLandings": 0,
+      "currentTicks": 223,
+      "currentId": null
+    },
+    "model": "canopy_glider",
+    "ticks": 1500,
+    "sha256": "543c756133dcb1f18b272d3cb1ca99d4b3669dfe8c626ca67b2985fc9a3cdcd4",
+    "resources": {
+      "x": 37478.04287614297,
+      "y": 50163.16098844235,
+      "energy": 70,
+      "condition": 74.19999999999999,
+      "distance": 1589.2651666682875
+    }
+  }
+]

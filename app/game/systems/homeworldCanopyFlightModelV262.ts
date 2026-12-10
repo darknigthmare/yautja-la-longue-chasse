@@ -29,7 +29,7 @@ const point = (p: TerrainPointV231, angle: number, distance: number) => ({ x: p.
 export const createCanopyFlightV262 = (): CanopyFlightStateV262 => ({ phase: 'grounded', altitude: 0, groundElevation: 0,
   verticalSpeed: 0, airspeed: 0, bank: 0, held: false, mountedTicks: canopyArt.transitionTicks, flights: 0, flightTicks: 0, flightDistance: 0,
   landings: 0, hardLandings: 0, currentTicks: 0, currentId: null });
-export const canopyFlightEnabledV262 = (s: Partial<OpenWorldStateV225>) => s.canopyFlightVersion === 262 &&
+export const canopyFlightEnabledV262 = (s: Partial<OpenWorldStateV225>) => (s.canopyFlightVersion === 262 || s.canopyFlightVersion === 263) &&
   s.worldVersion === 231 && s.roadNetworkVersion === 237 && s.traversalMobilityVersion === 238 &&
   s.modelId === 'canopy_glider' && !s.isMount;
 export const canopyAirborneV262 = (s: Partial<OpenWorldStateV225>): boolean => canopyFlightEnabledV262(s) &&

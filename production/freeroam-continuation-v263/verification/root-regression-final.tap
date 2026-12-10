@@ -1,0 +1,386 @@
+TAP version 13
+# Subtest: all 16 launch hints occupy real clear terrace rims with a sufficient physical drop
+ok 1 - all 16 launch hints occupy real clear terrace rims with a sufficient physical drop
+  ---
+  duration_ms: 1452.320412
+  type: 'test'
+  ...
+# Subtest: the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable
+ok 2 - the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable
+  ---
+  duration_ms: 882.540293
+  type: 'test'
+  ...
+# Subtest: a ground raider cannot bite or be rammed by a glider flying above its contact envelope
+ok 3 - a ground raider cannot bite or be rammed by a glider flying above its contact envelope
+  ---
+  duration_ms: 45.440102
+  type: 'test'
+  ...
+# Subtest: launch bit belongs only to its opted-in replay and all recording limits remain enforced
+ok 4 - launch bit belongs only to its opted-in replay and all recording limits remain enforced
+  ---
+  duration_ms: 0.606189
+  type: 'test'
+  ...
+# Subtest: full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields
+ok 5 - full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields
+  ---
+  duration_ms: 77.654438
+  type: 'test'
+  ...
+# Subtest: a real flight trajectory reproduces from its fixed exercise seed using only recorded commands
+ok 6 - a real flight trajectory reproduces from its fixed exercise seed using only recorded commands
+  ---
+  duration_ms: 2140.853743
+  type: 'test'
+  ...
+# Subtest: wing-only obstacle blocks flight even when the centre and a perpendicular frame clear it
+ok 7 - wing-only obstacle blocks flight even when the centre and a perpendicular frame clear it
+  ---
+  duration_ms: 0.602908
+  type: 'test'
+  ...
+# Subtest: four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership
+ok 8 - four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership
+  ---
+  duration_ms: 2560.845003
+  type: 'test'
+  ...
+# Subtest: V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance
+ok 9 - V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance
+  ---
+  duration_ms: 146.479687
+  type: 'test'
+  ...
+# Subtest: a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear
+ok 10 - a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear
+  ---
+  duration_ms: 49.757915
+  type: 'test'
+  ...
+# Subtest: dismounting restores real pedestrian motion while the parked glider retains its resources
+ok 11 - dismounting restores real pedestrian motion while the parked glider retains its resources
+  ---
+  duration_ms: 30.174773
+  type: 'test'
+  ...
+# Subtest: the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle
+ok 12 - the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle
+  ---
+  duration_ms: 1111.895293
+  type: 'test'
+  ...
+# Subtest: V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected
+ok 13 - V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected
+  ---
+  duration_ms: 82.14372
+  type: 'test'
+  ...
+# Subtest: real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy
+ok 14 - real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy
+  ---
+  duration_ms: 58.401052
+  type: 'test'
+  ...
+# Subtest: guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes
+ok 15 - guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes
+  ---
+  duration_ms: 90.925107
+  type: 'test'
+  ...
+# Subtest: mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route
+ok 16 - mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route
+  ---
+  duration_ms: 31.054344
+  type: 'test'
+  ...
+# Canopy V262 focused runtime loaded; esbuild service released.
+# Checking ownership
+# Checking interruptions
+# Checking replay
+# Checking dorsal selections
+# Checking clearance
+# Checking instances
+# Checking checkpoint settlement
+# Checking anatomy matrix
+# {"kind":"canopy-carry-anatomy-v262","bodies":89,"poses":3204,"maximumContactError":1.797546735911271e-13}
+# Subtest: V262 carry: actual approach, ownership, rigid resource owner and placement/remount
+ok 17 - V262 carry: actual approach, ownership, rigid resource owner and placement/remount
+  ---
+  duration_ms: 1387.042906
+  type: 'test'
+  ...
+# Subtest: V262 carry: held button cannot repeat; interruption restores exactly one owner
+ok 18 - V262 carry: held button cannot repeat; interruption restores exactly one owner
+  ---
+  duration_ms: 79.413569
+  type: 'test'
+  ...
+# Subtest: V262 carry: opt-in flags, original replay and paused/reloaded gestures are deterministic
+ok 19 - V262 carry: opt-in flags, original replay and paused/reloaded gestures are deterministic
+  ---
+  duration_ms: 408.447775
+  type: 'test'
+  ...
+# Subtest: V262 carry: dorsal gear, Feral medicomp and modular backpack remain selected
+ok 20 - V262 carry: dorsal gear, Feral medicomp and modular backpack remain selected
+  ---
+  duration_ms: 172.791402
+  type: 'test'
+  ...
+# Subtest: V262 carry: dangerous ground, walls, threats, transport direction and airborne manipulation are refused
+ok 21 - V262 carry: dangerous ground, walls, threats, transport direction and airborne manipulation are refused
+  ---
+  duration_ms: 20.325783
+  type: 'test'
+  ...
+# Subtest: V262 carry: a loaded harness is placed outside before entering any instance
+ok 22 - V262 carry: a loaded harness is placed outside before entering any instance
+  ---
+  duration_ms: 24.684701
+  type: 'test'
+  ...
+# Subtest: V262 carry: persisted checkpoint and return settle one original vehicle, with no duplicated reward
+ok 23 - V262 carry: persisted checkpoint and return settle one original vehicle, with no duplicated reward
+  ---
+  duration_ms: 667.189542
+  type: 'test'
+  ...
+# Subtest: V262 carry: six bodies and all modular variants conserve source scale, limb lengths and two hand contacts
+ok 24 - V262 carry: six bodies and all modular variants conserve source scale, limb lengths and two hand contacts
+  ---
+  duration_ms: 35372.403918
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+ok 25 - V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+  ---
+  duration_ms: 1214.798833
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+ok 26 - V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+  ---
+  duration_ms: 1.002056
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+ok 27 - V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+  ---
+  duration_ms: 0.483407
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+ok 28 - V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+  ---
+  duration_ms: 0.691489
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+ok 29 - V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+  ---
+  duration_ms: 0.486251
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+ok 30 - V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+  ---
+  duration_ms: 0.381704
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+ok 31 - V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+  ---
+  duration_ms: 2.123873
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+ok 32 - V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+  ---
+  duration_ms: 148.04258
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+ok 33 - V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+  ---
+  duration_ms: 0.399501
+  type: 'test'
+  ...
+# Subtest: the City PHG reference exposes only its exact existing wrist launcher and preserves its source identity
+ok 34 - the City PHG reference exposes only its exact existing wrist launcher and preserves its source identity
+  ---
+  duration_ms: 4.266134
+  type: 'test'
+  ...
+# Subtest: City selection restores appearance on three bodies without granting equipment or altering inventory
+ok 35 - City selection restores appearance on three bodies without granting equipment or altering inventory
+  ---
+  duration_ms: 11.039456
+  type: 'test'
+  ...
+# Subtest: City's sole master retains its bytes, native aperture and placement without becoming a modular kit
+ok 36 - City's sole master retains its bytes, native aperture and placement without becoming a modular kit
+  ---
+  duration_ms: 146.571348
+  type: 'test'
+  ...
+# Subtest: stale source registrations fail closed and one missing reference becomes one existing-model link
+ok 37 - stale source registrations fail closed and one missing reference becomes one existing-model link
+  ---
+  duration_ms: 3.816978
+  type: 'test'
+  ...
+# Subtest: nine historical source records expose eight exact existing models without replacing their provenance
+ok 38 - nine historical source records expose eight exact existing models without replacing their provenance
+  ---
+  duration_ms: 1.556873
+  type: 'test'
+  ...
+# Subtest: the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+ok 39 - the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+  ---
+  duration_ms: 23.486749
+  type: 'test'
+  ...
+# Subtest: reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+ok 40 - reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+  ---
+  duration_ms: 0.625461
+  type: 'test'
+  ...
+# Subtest: duplicate or stale source registrations fail closed without borrowing a similarly named model
+ok 41 - duplicate or stale source registrations fail closed without borrowing a similarly named model
+  ---
+  duration_ms: 0.362345
+  type: 'test'
+  ...
+# Subtest: the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+ok 42 - the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+  ---
+  duration_ms: 1534.540607
+  type: 'test'
+  ...
+# Subtest: current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+ok 43 - current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+  ---
+  duration_ms: 4.105643
+  type: 'test'
+  ...
+# Subtest: 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+ok 44 - 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+  ---
+  duration_ms: 1075.942046
+  type: 'test'
+  ...
+# Subtest: every linked model survives save normalization with the existing body, inventory and loadout intact
+ok 45 - every linked model survives save normalization with the existing body, inventory and loadout intact
+  ---
+  duration_ms: 68.732722
+  type: 'test'
+  ...
+# Subtest: Warrior's axe and flail remain explicit alternatives and can restore a changed model
+ok 46 - Warrior's axe and flail remain explicit alternatives and can restore a changed model
+  ---
+  duration_ms: 0.347713
+  type: 'test'
+  ...
+# Subtest: a source-only action and invalid cross-source models never choose a first matching weapon
+ok 47 - a source-only action and invalid cross-source models never choose a first matching weapon
+  ---
+  duration_ms: 0.306191
+  type: 'test'
+  ...
+# Subtest: an unregistered sheath is not promoted by its role alone
+ok 48 - an unregistered sheath is not promoted by its role alone
+  ---
+  duration_ms: 0.23942
+  type: 'test'
+  ...
+# Subtest: the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+ok 49 - the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+  ---
+  duration_ms: 1.054937
+  type: 'test'
+  ...
+# Subtest: the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+ok 50 - the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+  ---
+  duration_ms: 54.803521
+  type: 'test'
+  ...
+# Subtest: folded and deployed references share one model without forcing its pose or adding duplicate inventory
+ok 51 - folded and deployed references share one model without forcing its pose or adding duplicate inventory
+  ---
+  duration_ms: 0.672051
+  type: 'test'
+  ...
+# Subtest: selecting a locked family's art does not bypass the existing campaign equip gate
+ok 52 - selecting a locked family's art does not bypass the existing campaign equip gate
+  ---
+  duration_ms: 0.316316
+  type: 'test'
+  ...
+# Subtest: coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+ok 53 - coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+  ---
+  duration_ms: 3.854059
+  type: 'test'
+  ...
+# Subtest: the lesson runs from one real terrain edge and its exact recorded inputs reproduce current use and safe landing
+ok 54 - the lesson runs from one real terrain edge and its exact recorded inputs reproduce current use and safe landing
+  ---
+  duration_ms: 1539.399119
+  type: 'test'
+  ...
+# Subtest: catalogue and existing hunt proof never grant ownership by reading, and unrelated regional visits are insufficient
+ok 55 - catalogue and existing hunt proof never grant ownership by reading, and unrelated regional visits are insufficient
+  ---
+  duration_ms: 0.592207
+  type: 'test'
+  ...
+# Subtest: the explicit command grants one hull with replayed wear and leaves campaign progress, wallet and previous ledger fields intact
+ok 56 - the explicit command grants one hull with replayed wear and leaves campaign progress, wallet and previous ledger fields intact
+  ---
+  duration_ms: 0.450255
+  type: 'test'
+  ...
+# Subtest: duplicate, stale, foreign-owner, missing-permit, wrong-rank and nonzero-cost claims are refused without state changes
+ok 57 - duplicate, stale, foreign-owner, missing-permit, wrong-rank and nonzero-cost claims are refused without state changes
+  ---
+  duration_ms: 1.09432
+  type: 'test'
+  ...
+# Subtest: commands are bounded before replay and reject unsafe controls and client-declared success
+ok 58 - commands are bounded before replay and reject unsafe controls and client-declared success
+  ---
+  duration_ms: 29.061469
+  type: 'test'
+  ...
+# Subtest: failed or inconsistent persistence acknowledgements never report a successful hand-over
+ok 59 - failed or inconsistent persistence acknowledgements never report a successful hand-over
+  ---
+  duration_ms: 0.260861
+  type: 'test'
+  ...
+# Subtest: receipt and real hull survive a ledger round trip, while malformed and future receipts stay protected
+ok 60 - receipt and real hull survive a ledger round trip, while malformed and future receipts stay protected
+  ---
+  duration_ms: 0.676134
+  type: 'test'
+  ...
+# Subtest: the earned hull enables a normal owned departure with flight and carry, and maintenance keeps its receipt
+ok 61 - the earned hull enables a normal owned departure with flight and carry, and maintenance keeps its receipt
+  ---
+  duration_ms: 2.201148
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76726.054966

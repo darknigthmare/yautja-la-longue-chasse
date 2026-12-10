@@ -20,7 +20,8 @@ const REQUIRED_FIREARMS_V251 = [...HISTORICAL_FIREARMS, "emissary2-neca-rifle-vi
 const bundle = await build({
   stdin: { contents: `
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
-    export { defaultSave } from "./app/game/save.ts";
+    export { defaultSave, normalizeSave } from "./app/game/save.ts";
+    export * from "./app/game/hunterOfficialArsenalReferencesV263.ts";
     export { applyHunterMorphologyProfileV185 } from "./app/game/hunterMorphologyProfilesV185.ts";
     export { applyHunterOfficialVariantV181 } from "./app/game/hunterOfficialVariantsV181.ts";
     export { WEAPONS, WEAPON_BY_ID, HUNT_HONOR_CODE } from "./app/game/data.ts";
@@ -40,6 +41,7 @@ const bundle = await build({
     export * from "./app/game/hunterMuzzleFlashV258.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterRig.ts";
+    export { hunterWristbladeRegistrationMatrix } from "./app/game/hunterVisuals.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
     export * from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/visionCanvas.ts";
@@ -1097,4 +1099,86 @@ test("Oni's wrist-mounted chain launches at its rendered native emitter on eithe
     assert.equal(f.state.projectiles[0].weaponModelId, "oni-chain-whip-phg");
     assert.equal(f.state.projectiles[0].recovery, "none", "the wrist housing is never thrown or recovered as ammunition");
   }
+});
+
+// Exercise the new source path through the existing firing implementation;
+// the reference bridge must not manufacture a separate weapon or muzzle.
+test("V263 Anubis catalogue choice fires from its visible native aperture after save reload", t => {
+  const spec = m.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V263.find(row => row.modelId === "anubis-eye-of-ra-phg");
+  let cases = 0;
+  for (const body of ["classic-jungle-screen", "super-berserker-screen", "hornhead-life-and-death"])
+    for (const facing of [-1, 1]) for (const localAim of [-.5, 0, .5]) for (const pose of ["idle", "run"]) {
+      const angle = facing > 0 ? localAim : Math.PI - localAim;
+      const f = fixture(spec.weaponId, undefined, true, facing, angle), base = m.defaultSave();
+      const bodyAppearance = m.applyHunterMorphologyProfileV185(base.appearance, body);
+      const chosen = m.applyHunterOfficialVariantV181(bodyAppearance, spec.referenceId, spec.modelId);
+      f.appearance = m.normalizeSave(JSON.parse(JSON.stringify({ ...base, appearance: chosen }))).appearance;
+      f.visual = m.producedArsenalVisualFor(f.appearance, spec.weaponId);
+      assert.equal(f.visual.id, spec.assetId);
+      f.assets.hunterProducedArsenal = { [f.visual.id]: {
+        id: f.visual.id, naturalWidth: f.visual.width, naturalHeight: f.visual.height,
+      } };
+      loadNativeParts(f);
+      f.state.elapsed = .29; f.state.player.velocityX = pose === "run" ? facing * 120 : 0;
+      const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, angle, undefined, f.appearance);
+      const canvas = canvasRecorder();
+      runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+      const markup = previewMarkup(f, { rigFrame: frame, pose, facing, aiming: true });
+      const sourceMatrix = fixedAssemblyMatrix(canvas.draws, f, markup, "produced-weapon-energy-rifle");
+      const aperture = point(sourceMatrix, f.visual.muzzle);
+      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+      assert.equal(f.state.projectiles.length, 1);
+      pointClose(f.state.projectiles[0], aperture, 1e-8, `${body}:${pose}:${facing}: actual launch point`);
+      directionClose({ x: f.state.projectiles[0].velocityX, y: f.state.projectiles[0].velocityY }, angle);
+      cases++;
+    }
+  t.diagnostic(`${cases} actual catalogue/reload/DOM/Canvas/projectile cases across three anatomies, two poses and both facings`);
+});
+
+test("V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment", t => {
+  let cases = 0;
+  for (const modelId of ["viper-wrist-gauntlet-left-neca", "viper-wrist-gauntlet-right-neca", "clan-leader-tentacle-neca"])
+    for (const facing of [-1, 1]) for (const pose of ["run", "climb"]) {
+      const spec = m.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V263.find(row => row.modelId === modelId);
+      const f = fixture(spec.weaponId, undefined, false, facing), base = m.defaultSave();
+      const body = m.applyHunterMorphologyProfileV185(base.appearance, "hornhead-life-and-death");
+      f.appearance = m.applyHunterOfficialVariantV181(body, spec.referenceId, spec.modelId);
+      f.loadout.weaponIds = [spec.weaponId]; f.state.player.activeWeaponSlot = 0;
+      f.state.player.bladeExtension = 1; f.state.player.gauntletOpen = 1;
+      f.state.player.climbing = pose === "climb";
+      f.visual = m.producedArsenalVisualFor(f.appearance, spec.weaponId);
+      f.assets.hunterProducedArsenal = { [f.visual.id]: {
+        id: f.visual.id, naturalWidth: f.visual.width, naturalHeight: f.visual.height,
+      } };
+      const kit = loadNativeParts(f);
+      f.assets.hunterUserVariants = Object.fromEntries(m.userHunterVariantParts(f.appearance)
+        .map(part => [part.id, { id: part.id }]));
+      const frame = m.solveHunterRig({ pose, phase: .37, facing }), canvas = canvasRecorder();
+      assert.equal(runtime.drawUserHunterInHunt(canvas.context, f.state, f.loadout, f.appearance, f.assets, frame, 1, false), true);
+      const draws = canvas.draws.filter(draw => kit.parts.some(part => part.src === draw.image.id));
+      assert.equal(draws.length, kit.parts.length, `${modelId}: one complete assembly, no master duplicate`);
+      assert.equal(canvas.draws.some(draw => draw.image.id === f.visual.id), false);
+      const markup = previewMarkup(f, { rigFrame: m.retargetUserHunterRigFrame(f.appearance, frame),
+        pose, phase: .37, facing, bladesExtended: true, gauntletOpen: true });
+      const slot = spec.weaponId === "wristblades" ? `produced-wristblades-${modelId}` : "produced-weapon-whip";
+      for (const part of kit.parts) {
+        const draw = draws.find(item => item.image.id === part.src);
+        const dom = domSourceMatrix(markup, `${slot}-${part.id}`, {
+          id: part.src, width: part.sourceRect.width, height: part.sourceRect.height,
+        });
+        matrixClose(dom, draw.matrix, .0005, `${modelId}:${pose}:${facing}:${part.id}`);
+      }
+      const root = kit.parts.find(part => part.parentId === null);
+      const sourceMatrix = m.multiplyAffine(draws.find(draw => draw.image.id === root.src).matrix,
+        { a: 1, b: 0, c: 0, d: 1, e: -root.sourceRect.x, f: -root.sourceRect.y });
+      const owner = modelId === "viper-wrist-gauntlet-right-neca" ? "armBackLower" : "armFrontLower";
+      const target = m.retargetUserHunterRigFrame(f.appearance, frame);
+      const ownerMatrix = m.relativeBoneMatrix(target, bind, owner);
+      const socket = spec.weaponId === "wristblades"
+        ? point(m.producedArsenalWristbladeRegistration(f.visual, "classic", 1), f.visual.registration.rigPivot)
+        : f.visual.registration.rigPivot;
+      pointClose(point(sourceMatrix, f.visual.pivot), point(ownerMatrix, socket), 1e-8, `${modelId}: anatomical owner socket`);
+      cases++;
+    }
+  t.diagnostic(`${cases} real modular Hunt/DOM assemblies with a source-specific forearm owner`);
 });

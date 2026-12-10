@@ -8,6 +8,7 @@ import { CANOPY_GLIDER_ART_V260,
 import { CANOPY_WING_RIG_V261, canopyWingSourceReadyV261 } from './canopyWingRigV261';
 import { canopyWingImageV262 } from './canopyWingRasterV262';
 import { drawCanopyCarriedV262 } from './homeworldCanopyCarryPresentationV262';
+import { drawCanopyCarriedV263, CANOPY_COMPACT_RIG_V263 } from './homeworldCanopyCarryPresentationV263';
 import { canopyIsCarriedV262, canopyPickupPointV262 } from './systems/homeworldCanopyCarryModelV262';
 import { traversalTransportPilotVisibilityV252 } from './homeworldTraversalProfilesV252';
 import { traversalOccupantLayersV253 } from './homeworldTraversalOccupantV253';
@@ -1099,6 +1100,8 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   canvas.dataset.canopyFlightHeightV262 = canopyGroundClearanceV262(s).toFixed(3);
   canvas.dataset.canopyCarrySourceV262 = '';
   canvas.dataset.canopyCarryContactErrorV262 = '';
+  canvas.dataset.canopyCompactSourceV263 = '';
+  canvas.dataset.canopyCompactProgressV263 = '';
   canvas.dataset.modularPlayerV246 = visual ? visual.appearance.userVariant?.variantId ?? visual.appearance.bodyMorphId : 'legacy';
   const utilityStation = s.mode === 'vehicle' ? traversalUtilityStationV261(s.modelId, s.mode) : null;
   const utilityReady = traversalUtilityImageReadyV261(utilityStation, utilityStation ? sprite(utilityStation.art.src) : null);
@@ -1131,12 +1134,19 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
       const ground = s.canopyCarryV262.gesture?.ground;
       const groundPoint = ground ? { x: p.x + (ground.x - s.x) * zoom,
         y: p.y + (ground.y - s.y) * zoom * .8 - (sampleRoadTerrainV237(ground).elevation - sampleRoadTerrainV237(s).elevation) * zoom * .6 } : p;
-      const result = drawCanopyCarriedV262(context, visual, { ...p, heading: s.heading, speed: s.speed,
-        distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion }, s.canopyCarryV262, groundPoint,
-      sprite(CANOPY_WING_RIG_V261.source));
+      const motion = { ...p, heading: s.heading, speed: s.speed,
+        distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion };
+      const result: ReturnType<typeof drawCanopyCarriedV262> & { compact?: boolean; compactProgress?: number } = s.canopyFlightVersion === 263
+        ? drawCanopyCarriedV263(context, visual, motion, s.canopyCarryV262, groundPoint,
+          sprite(CANOPY_WING_RIG_V261.source), sprite(CANOPY_COMPACT_RIG_V263.auxiliary))
+        : drawCanopyCarriedV262(context, visual, motion, s.canopyCarryV262, groundPoint, sprite(CANOPY_WING_RIG_V261.source));
       canvas.dataset.canopyCarrySourceV262 = result.sourceReady ? 'original-harness' : 'missing-source';
       canvas.dataset.canopyCarryContactErrorV262 = result.contactError.toFixed(4);
-      report(result.selected, result.ready, result.contactError, 'canopy-carry-v262'); return;
+      if ('compact' in result) {
+        canvas.dataset.canopyCompactSourceV263 = result.compact ? 'native-articulated-pack' : 'legacy-complete-fallback';
+        canvas.dataset.canopyCompactProgressV263 = String(result.compactProgress);
+      }
+      report(result.selected, result.ready, result.contactError, s.canopyFlightVersion === 263 ? 'canopy-carry-v263' : 'canopy-carry-v262'); return;
     }
     const result = drawTraversalFootHunterV246(context, visual, { ...p, heading: s.heading, speed: s.speed,
       distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion }); report(result.selected, result.ready);
@@ -1504,7 +1514,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     }
     g.restore();
   });
-  if (s.canopyFlightVersion === 262) for (const site of canopyLaunchSitesV262()) {
+  if (s.canopyFlightVersion === 262 || s.canopyFlightVersion === 263) for (const site of canopyLaunchSitesV262()) {
     if (!inBounds(site, bounds, 160)) continue;
     const p = project(site, site.elevation), end = project({ x: site.x + Math.cos(site.heading) * 55, y: site.y + Math.sin(site.heading) * 55 }, site.elevation);
     g.save(); g.strokeStyle = '#b7eee0'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 22 * zoom, 11 * zoom, 0, 0, Math.PI * 2); g.moveTo(p.x, p.y); g.lineTo(end.x, end.y); g.stroke();

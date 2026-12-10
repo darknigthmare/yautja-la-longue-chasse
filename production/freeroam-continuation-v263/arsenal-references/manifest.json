@@ -1,0 +1,926 @@
+{
+  "version": 263,
+  "checkedAt": "2026-12-10T22:10:16.470073+00:00",
+  "baseCommit": "062d30f021debca899d7c9244111a1809ca74f0f",
+  "scope": "Owned files for root staging and review; no commit or push performed by this agent.",
+  "sourceFiles": [
+    {
+      "path": "app/game/data/officialArsenalReferenceLinksV263.json",
+      "sha256": "058bc8098ce435372588b35acba9597c53198c8ebcf08c37ac08290ce6458b22",
+      "bytes": 15905
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV263.ts",
+      "sha256": "74c472cf426a82c07b8045a9231a3a6ebc5d773746b452665e78420752e39f3e",
+      "bytes": 2841
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "sha256": "b6a946ac08519bdf534c7dc400e9aa650050af5882425e8e3b0c1b9ba52be7c9",
+      "bytes": 4281
+    },
+    {
+      "path": "tests/hunter-official-arsenal-references-v263.test.mjs",
+      "sha256": "61f0ddfd9511dd9d42f237185f7f058d6f36e510fec55ee82bc9fc24e1edc391",
+      "bytes": 11454
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "sha256": "b073394d8fa24643a92d389f338cd0c4bd7f12209afcd17ec4aa905df90b350b",
+      "bytes": 80930
+    },
+    {
+      "path": "tests/hunter-city-reference-v262.test.mjs",
+      "sha256": "8bfd737bbdf3c509bc0079138acbf1298a6dc6125f126b26f410630b9562b1b8",
+      "bytes": 6939
+    },
+    {
+      "path": "tests/hunter-official-arsenal-references-v260.test.mjs",
+      "sha256": "f4f63e2aab17d848b9b71a0db0a019d6f833ce2f0c763d0c7cf492f3a7c34108",
+      "bytes": 9155
+    },
+    {
+      "path": "tests/hunter-official-arsenal-v251.test.mjs",
+      "sha256": "5872714b6af907122994bb7e0ab893ce6bb6fd4fa94991b3098d4ed3633647ff",
+      "bytes": 12348
+    },
+    {
+      "path": "tests/browser/official-arsenal-v263.fixture.tsx",
+      "sha256": "9d998ecbbe28e8c378fd5f404151a2102146e223d0f1369766ce6dda0dacb122",
+      "bytes": 4931
+    },
+    {
+      "path": "scripts/qa-official-arsenal-v263.mjs",
+      "sha256": "88f63a8571c8444952735af698a0d930b73d283040515c61bb57cac1db6d406d",
+      "bytes": 22217
+    },
+    {
+      "path": "scripts/audit-official-arsenal-v263.mjs",
+      "sha256": "34650f92762e2ee3a1088abc10c8e3067c1d7be3b89c21a9b58cc5bce07f8dbd",
+      "bytes": 4473
+    },
+    {
+      "path": "docs/official-arsenal-references-v263.md",
+      "sha256": "24d8938c45cee7a9cab2a057625d276f1fc959b340449cb4ef3955d3c9bded6b",
+      "bytes": 21650
+    },
+    {
+      "path": "docs/customisation-yautja-v249-coverage.csv",
+      "sha256": "6ad8ae2d7f772dd1251e5016a964703f8d00cb3c354a4d9e317d291115d3c5de",
+      "bytes": 1305
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/asset-object-verification.json",
+      "sha256": "4bb0ad0e95d9cb81b5851e7bbb76abeff130f32b7f2d6c6f70537b774da3b265",
+      "bytes": 13333
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/audit-after.json",
+      "sha256": "8490dbcfc06aa9eae0aa42739f8cfa7601bd4464363c7bb5e374fceec6bb0218",
+      "bytes": 188233
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/audit-after.log",
+      "sha256": "a4686119b9f26b886dd133a06c5ca2863a2b4e00847328f1219cb77d6765819b",
+      "bytes": 505
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/audit-before.json",
+      "sha256": "eff7c52ad433021eccaccfa791186b6199e4115160730ba17b3e0f167ec2eea1",
+      "bytes": 436393
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/auxiliary-asset-restoration.json",
+      "sha256": "693fdf9d19f8cea31f509a0b42e926a6094fb65b14143d32c48fa5500cec6d6a",
+      "bytes": 495
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-42-04-592Z/report.json",
+      "sha256": "efb3d85d2c724bddbf4fc8cde46ef265f34923a49f45fd29f5fd717fe7881ab2",
+      "bytes": 108635
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-47-35-998Z/failure.jpg",
+      "sha256": "ea9d6778f83ce6417d123cf7d970d1fe1246ef2342d1c7ad633ec186d10733df",
+      "bytes": 128065
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-47-35-998Z/native-arme-phganubis-anubis-eye-of-ra.jpg",
+      "sha256": "4a8aabaa19bf82bdabbc16aee0921d631799ad0adad3f4517face81d57368554",
+      "bytes": 125870
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-47-35-998Z/report.json",
+      "sha256": "bf353efc7a68720b304d4f205f976affb2d9ae38cefa1e25e328205ced496d4f",
+      "bytes": 133816
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-49-01-780Z/native-arme-necadek-neca-dek-fouet-de-razor-grass.jpg",
+      "sha256": "27f192dc0ee6acb64463d06dfe60a67a6c457f8dfaccf938f62b79ce89bfc2c1",
+      "bytes": 151350
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-49-01-780Z/native-arme-phganubis-anubis-eye-of-ra.jpg",
+      "sha256": "4a8aabaa19bf82bdabbc16aee0921d631799ad0adad3f4517face81d57368554",
+      "bytes": 125870
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-49-01-780Z/native-official-v181-arme-witch-drone.jpg",
+      "sha256": "fb05ec4e7fadc7b01eac22b97aa1aa99d0729478779c3b50b024ae77c7400b29",
+      "bytes": 127754
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-49-01-780Z/report.json",
+      "sha256": "d4c3fbb3c0f9ef3aaa149f30f7d4ed37038022a31df721101b843c6240a45052",
+      "bytes": 150792
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/failure.jpg",
+      "sha256": "81b487bbd4a8007ba154d20bc84a380d6ecb2e0f2af9c65ba20261c3e0ca8333",
+      "bytes": 148442
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-arme-phganubis-anubis-eye-of-ra.jpg",
+      "sha256": "c7315eebb787c67575ebade3d75558605f6a0c94dddc2cc96b078b0bb082a689",
+      "bytes": 126267
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-clan-leader-tentacle-neca-climb--1.jpg",
+      "sha256": "42643cc78be2b3e56ae4d6254223ab78d2fcb3f09f3cb41b27d5db1465ed6182",
+      "bytes": 148384
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-clan-leader-tentacle-neca-climb-1.jpg",
+      "sha256": "81b487bbd4a8007ba154d20bc84a380d6ecb2e0f2af9c65ba20261c3e0ca8333",
+      "bytes": 148442
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-clan-leader-tentacle-neca-run--1.jpg",
+      "sha256": "b2285d1e9fc723021e70105811d35cab8084ae336f655f7e88a82a75fee31255",
+      "bytes": 145190
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-clan-leader-tentacle-neca-run-1.jpg",
+      "sha256": "08830e1f9908df09a8b2ebc1593c19d0745ce035a0df3b9243aaca03780835a5",
+      "bytes": 145186
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche.jpg",
+      "sha256": "72065021916dd63b0e09d5900131066bf3b4fb9ea2d777631867624a92315a3d",
+      "bytes": 123364
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/modular-v182-viper-bras-gauche-viper-gauntlet-lame-gauche.jpg",
+      "sha256": "4d3878062d786e108cffc2004aff2f40422f84948c3e0018c6b09d1222c05f7e",
+      "bytes": 136985
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-anubis-eye-of-ra-phg-climb--1.jpg",
+      "sha256": "e68d7717c3ca82557ef7a17aaa30f28a64a2cf3dc13309bfc59811790f2760e7",
+      "bytes": 130582
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-anubis-eye-of-ra-phg-climb-1.jpg",
+      "sha256": "ac04592ce7b6284adc6858a69ae02918a234536cbc45ced37a2de7d024f7840c",
+      "bytes": 130530
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-anubis-eye-of-ra-phg-run--1.jpg",
+      "sha256": "8c24fafa572b49f56ff4ce0826e4b2dccf3965fc1a2ec4a635a7e40804b3e692",
+      "bytes": 131302
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-anubis-eye-of-ra-phg-run-1.jpg",
+      "sha256": "3bc7ee999efbb94f09fe8f269f5f0e303433eb65e6d36361f4c20bc295688791",
+      "bytes": 130981
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-arme-necadek-neca-dek-fouet-de-razor-grass.jpg",
+      "sha256": "27f192dc0ee6acb64463d06dfe60a67a6c457f8dfaccf938f62b79ce89bfc2c1",
+      "bytes": 151350
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-arme-phganubis-anubis-eye-of-ra.jpg",
+      "sha256": "4a8aabaa19bf82bdabbc16aee0921d631799ad0adad3f4517face81d57368554",
+      "bytes": 125870
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable.jpg",
+      "sha256": "760194df0b6e176cb3556ecad8b89b4d1b9a47f54a64a02b1c3940070ffd2b48",
+      "bytes": 134004
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-official-v181-arme-witch-drone.jpg",
+      "sha256": "fb05ec4e7fadc7b01eac22b97aa1aa99d0729478779c3b50b024ae77c7400b29",
+      "bytes": 127754
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche.jpg",
+      "sha256": "1507dee88aae81925380ce9fd7368d7432b605304c9fabfb6af69a56904fd434",
+      "bytes": 123890
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc.jpg",
+      "sha256": "a69cd9415c56a9f9309ce0ca2bcba97e434b4ea25e00aea0fc957e106b09d573",
+      "bytes": 132940
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-kwei-bouclier-kwei-bouclier.jpg",
+      "sha256": "c16905a7a9cc11c98d0090178b75bfb62de246a766e21c3c2ffce9eb27d237dc",
+      "bytes": 128288
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-viper-bras-droit-viper-gauntlet-lame-droit.jpg",
+      "sha256": "34a7267dcc5b238ab6b5b9c33159bf2cad39b535af5a1391d8b4dd8c1b0a4fde",
+      "bytes": 127998
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v182-viper-bras-gauche-viper-gauntlet-lame-gauche.jpg",
+      "sha256": "9ed35b40699f8bc73c7c64f176f8efee47df1afee4bea2836d593667923e3465",
+      "bytes": 158908
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/native-v185-feral-prey-screen-gauntlet-feral-camo-reveal-gauntlet-a-attaches.jpg",
+      "sha256": "d12ff0c9092eb7e27c9f911d2b12596a1fa68a14f7dd2a1a80248f43a44e043d",
+      "bytes": 107306
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/report.json",
+      "sha256": "4e0d687e206ff4b08ae237d22190fb471518f6cdf78157423e10cec17e41202f",
+      "bytes": 560735
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-arme-phganubis-anubis-eye-of-ra.jpg",
+      "sha256": "1d23e71a150ec85df5d6026764fdfc9ff9caeb9ac12aed8f9c1b15408eeb25eb",
+      "bytes": 121901
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche.jpg",
+      "sha256": "8da59c75ddd83d8efb8cfa21f3ca51082f590641753727848f86303bae4f779d",
+      "bytes": 121083
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-v182-viper-bras-gauche-viper-gauntlet-lame-gauche.jpg",
+      "sha256": "876ec36949a3b69892fb427bdb7f4147e7061fa3a3a8fb9489a2d30e97bd6597",
+      "bytes": 131369
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-viper-wrist-gauntlet-left-neca-climb--1.jpg",
+      "sha256": "106545f75b496269410809f9d3b9b2a9e73bd62f9df8c92d5c118a5c8ee407fd",
+      "bytes": 99273
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-viper-wrist-gauntlet-left-neca-climb-1.jpg",
+      "sha256": "7c23dd9694da68ab41ae525421cf85f6f688629c257433dbb6de3c5ba9c1da74",
+      "bytes": 99306
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-viper-wrist-gauntlet-left-neca-run--1.jpg",
+      "sha256": "ed6d5d853f5d222383da32ef69f17dece7a96097379d5f2523aa4b4e6b1a9f77",
+      "bytes": 105828
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/super-viper-wrist-gauntlet-left-neca-run-1.jpg",
+      "sha256": "e5d593ddd82f8dbba2bf5e4820db35e70f72e4a4362b0ae9b4e2c023623f01e2",
+      "bytes": 105640
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/latest-report.json",
+      "sha256": "4e0d687e206ff4b08ae237d22190fb471518f6cdf78157423e10cec17e41202f",
+      "bytes": 560735
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/attempts/2026-12-10T22-08-05-281Z/native-v182-viper-bras-droit-viper-gauntlet-lame-droit.jpg",
+      "sha256": "34a7267dcc5b238ab6b5b9c33159bf2cad39b535af5a1391d8b4dd8c1b0a4fde",
+      "bytes": 127998
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/attempts/2026-12-10T22-08-05-281Z/report.json",
+      "sha256": "5dbcdaf87439b2f156aefd13af181b35e475b7e313d0f1aa8ee719d848e048c2",
+      "bytes": 120538
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/latest-report.json",
+      "sha256": "5dbcdaf87439b2f156aefd13af181b35e475b7e313d0f1aa8ee719d848e048c2",
+      "bytes": 120538
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary.log",
+      "sha256": "7ad06c39123894f58d12554adbc67c99cb83469677ed94685eee34fd37ef6815",
+      "bytes": 284
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-corrected-runner.log",
+      "sha256": "be399ef9fcd5e3ed9c50b4f24263c9fbb81afe5cb452e58a8146ec6285312316",
+      "bytes": 931
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-final.log",
+      "sha256": "0851e671ab38c1e3bab183f6143d4de0f1b99ff22839687cb668378c70fb90ed",
+      "bytes": 404
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-initial.log",
+      "sha256": "ac6fbd0c11d19341a3ed82b5911332f018800dc1c99053b3deab13c877dae8d3",
+      "bytes": 650
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-reconciliation.json",
+      "sha256": "45cd2520cd768ce2d7a529da7d1031e992c1c6b1e2753832e346b235ff9c80f0",
+      "bytes": 4327
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-segmented.log",
+      "sha256": "a76b275d444cd8ee06f3687a010f182ef7e2316cb1b8a8f366645bde36c22777",
+      "bytes": 7006
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/inspection-source-bytes.json",
+      "sha256": "37dbf03f4abab2b77848e535e52d4e7edecb0dae1eb6dd01667da4d52e4f68a7",
+      "bytes": 5794
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-aim-final.tap",
+      "sha256": "e19e227272d4eafe03e0231beaf17a66cb59a7c831e4e5115fede1c0088343bc",
+      "bytes": 801
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-aim-initial.tap",
+      "sha256": "a48780bf404fde9c620510cfa494b1161e8ef7b13845a133bb7031745e25e7cb",
+      "bytes": 1551
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-reference-tests-final.tap",
+      "sha256": "462c5c4cc4dfb0490028925569af774a6f63802846457c8d562892ed0a22687b",
+      "bytes": 1821
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-reference-tests-initial.tap",
+      "sha256": "a05f997cd49fd523978588c6b8f645edf3c30f70f8af6bba3706a08ff68f4449",
+      "bytes": 877
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/non-model-references.json",
+      "sha256": "2c6887dadeb47e1a8121c4a35acfb20f0c5fdefac9162b09e2d974f8ad3dbaa8",
+      "bytes": 4271
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/validation.json",
+      "sha256": "4c770dbf29db31cac066a6ea58943aceefbd7544368253709db61a502f716665",
+      "bytes": 18014
+    },
+    {
+      "path": "production/freeroam-continuation-v263/arsenal-references/visual-inspection.json",
+      "sha256": "bb293d25eb823b671740caf212149d849bb2c405989c25adaecb51d840b4177b",
+      "bytes": 9401
+    }
+  ],
+  "evidenceFileCount": 61,
+  "manifestSelfHashExcluded": true,
+  "referencesAdded": 10,
+  "newPhysicalModels": 0,
+  "newAssets": 0,
+  "technicalModelRecordCount": 236,
+  "links": [
+    {
+      "referenceId": "arme-phganubis-anubis-eye-of-ra",
+      "slot": "arme",
+      "modelId": "anubis-eye-of-ra-phg",
+      "assetId": "anubis-eye-of-ra-phg",
+      "assetSha256": "c62501467cdd01ff1ebbdfd820acbdbd9c89584f517bdf3f0e0edbe5de1b1a94",
+      "sourceReferenceId": "anubis-eye-of-ra-phg-reference",
+      "referenceSourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+      "assetSourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+      "primaryEvidenceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+      "weaponId": "energy-rifle",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1774,
+        "height": 887,
+        "pivot": {
+          "x": 587,
+          "y": 678
+        },
+        "muzzle": {
+          "x": 1586,
+          "y": 266
+        },
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 130,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Édition PHG Anubis et Eye of Ra attestée par IllFonic. Le profil et la poignée du master existant restent une adaptation générée non certifiée ; aucune nouvelle famille, statistique ou acquisition."
+    },
+    {
+      "referenceId": "official-v181-arme-witch-drone",
+      "slot": "arme",
+      "modelId": "witch-scout-drone-phg",
+      "assetId": "witch-scout-drone-phg",
+      "assetSha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "sourceReferenceId": "witch-scout-drone-phg-reference",
+      "referenceSourceUrl": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "assetSourceUrl": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "primaryEvidenceUrl": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "weaponId": "recon-drone",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1536,
+        "height": 1024,
+        "pivot": {
+          "x": 1008,
+          "y": 507
+        },
+        "registration": {
+          "anchor": "companion",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 65,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Drone PHG Witch existant, avec ses six appendices et son déploiement de reconnaissance. La vue de face reprojetée ne certifie pas le profil 1:1 ; le camouflage est un effet de gameplay, pas un second modèle."
+    },
+    {
+      "referenceId": "arme-necadek-neca-dek-fouet-de-razor-grass",
+      "slot": "arme",
+      "modelId": "dek-whip-neca",
+      "assetId": "dek-razor-grass-whip-extended-neca",
+      "assetSha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "sourceReferenceId": "v182-dek-arme-dek-fouet-razor-grass-deploye",
+      "referenceSourceUrl": "https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure",
+      "assetSourceUrl": "https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure",
+      "primaryEvidenceUrl": "https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-dek-bone-bison-armor-7-inch-scale-action-figure",
+      "weaponId": "whip",
+      "state": "extended",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1372,
+        "height": 1147,
+        "pivot": {
+          "x": 85,
+          "y": 655
+        },
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 180,
+          "rotationDegrees": 86.394,
+          "status": "working-placement"
+        }
+      },
+      "note": "Même fouet de razor grass NECA Ultimate Dek : le modèle possède déjà les états enroulé et déployé. Cette référence expose le master déployé sans forcer cet état en jeu ni compter les deux poses comme deux armes."
+    },
+    {
+      "referenceId": "gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
+      "slot": "gauntlet",
+      "modelId": "lasershot-wrist-shield-neca",
+      "assetId": "lasershot-wrist-shield-neca",
+      "assetSha256": "1c26a31eb6dcb0d25c18ba03412fc3e5f63d879e9aa45d6a27145cedb86f2c42",
+      "sourceReferenceId": "lasershot-wrist-shield-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1",
+      "assetSourceUrl": "https://necaonline.com/2019/05/predator-7-scale-action-figure-ultimate-lasershot-predator/",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1",
+      "weaponId": "wrist-shield",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1254,
+        "height": 1254,
+        "pivot": {
+          "x": 534,
+          "y": 607
+        },
+        "registration": {
+          "anchor": "wrist-shield",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 125,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Bouclier détachable de l’édition Ultimate Lasershot NECA, confirmé par la page fabricant. L’émetteur et son champ visible appartiennent au même équipement existant ; le champ ou sa couleur ne crée pas un modèle supplémentaire."
+    },
+    {
+      "referenceId": "v185-feral-prey-screen-gauntlet-feral-camo-reveal-gauntlet-a-attaches",
+      "slot": "gauntlet",
+      "modelId": "feral-gauntlet-neca",
+      "assetId": "feral-gauntlet-neca",
+      "assetSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "sourceReferenceId": "feral-gauntlet-2024-native",
+      "referenceSourceUrl": "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+      "assetSourceUrl": "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+      "primaryEvidenceUrl": "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+      "weaponId": "wrist-gauntlet",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1076,
+        "height": 1462,
+        "pivot": {
+          "x": 470,
+          "y": 760
+        },
+        "registration": {
+          "anchor": "wrist-gauntlet",
+          "rigPivot": {
+            "x": 200,
+            "y": 200
+          },
+          "longSideRigPx": 76,
+          "rotationDegrees": -26,
+          "status": "working-placement"
+        }
+      },
+      "note": "Gauntlet à attaches de la boîte NECA Feral Camo Reveal 2024 : même source native que le kit existant. Son montage de travail reste à l’avant-bras gauche, sans certifier le côté canonique ni les surfaces cachées. La finition Camo Reveal ne constitue ni une nouvelle anatomie ni un nouveau modèle d’équipement."
+    },
+    {
+      "referenceId": "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+      "slot": "bras-droit",
+      "modelId": "viper-wrist-gauntlet-right-neca",
+      "assetId": "viper-wrist-gauntlet-right-neca",
+      "assetSha256": "7b8937ed679ad58b471a634a1b7619d6ed15d4f3ce1b0026576e3bb075026792",
+      "sourceReferenceId": "viper-wrist-gauntlet-right-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "assetSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "weaponId": "wristblades",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1536,
+        "height": 1024,
+        "pivot": {
+          "x": 635,
+          "y": 548
+        },
+        "registration": {
+          "anchor": "wrist-blades",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 110,
+          "rotationDegrees": 0,
+          "status": "working-placement",
+          "wristSide": "right"
+        }
+      },
+      "note": "NECA Series 12 montre des gantelets à lames aux deux avant-bras. Ce choix réutilise le master et l’ancrage droits existants ; il ne crée pas une nouvelle géométrie. La famille wristblades possède une sélection à la fois : choisir le côté droit remplace le choix gauche."
+    },
+    {
+      "referenceId": "v182-viper-bras-gauche-viper-gauntlet-lame-gauche",
+      "slot": "bras-gauche",
+      "modelId": "viper-wrist-gauntlet-left-neca",
+      "assetId": "viper-wrist-gauntlet-left-neca",
+      "assetSha256": "310d5bdfb20e3b54f203215b17347ba31800956288506eeb15f55c40283e8807",
+      "sourceReferenceId": "viper-wrist-gauntlet-left-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "assetSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "weaponId": "wristblades",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 2172,
+        "height": 724,
+        "pivot": {
+          "x": 900,
+          "y": 391
+        },
+        "registration": {
+          "anchor": "wrist-blades",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 110,
+          "rotationDegrees": 0,
+          "status": "working-placement",
+          "wristSide": "left"
+        }
+      },
+      "note": "NECA Series 12 montre des gantelets à lames aux deux avant-bras. Ce choix réutilise le master et l’ancrage gauches existants ; il ne crée pas une nouvelle géométrie. La famille wristblades possède une sélection à la fois : choisir le côté gauche remplace le choix droit."
+    },
+    {
+      "referenceId": "v182-kwei-bouclier-kwei-bouclier",
+      "slot": "bouclier",
+      "modelId": "kwei-shield-badlands",
+      "assetId": "kwei-shield-badlands",
+      "assetSha256": "f1a8d8bcbd2a66325b7bcdca5b415f5630ebb4177a9091345f79efe6626f799d",
+      "sourceReferenceId": "kwei-shield-badlands-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+      "assetSourceUrl": "https://store.necaonline.com/collections/predator/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+      "primaryEvidenceUrl": "https://store.necaonline.com/collections/predator/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+      "weaponId": "wrist-shield",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1254,
+        "height": 1254,
+        "pivot": {
+          "x": 627,
+          "y": 900
+        },
+        "registration": {
+          "anchor": "wrist-shield",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 120,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Bouclier de la même édition NECA Ultimate Kwei / Badlands. La source fabricant montre un prototype ; le kit conserve son pivot et ses deux ailes existants. Les angles de fermeture restent une adaptation de jeu, sans fidélité cinématographique 1:1 certifiée."
+    },
+    {
+      "referenceId": "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+      "slot": "arme-secondaire",
+      "modelId": "cleopatra-ancient-disc-phg",
+      "assetId": "cleopatra-ancient-disc-phg",
+      "assetSha256": "03755b7a390e345da9c006074ac51cb976f8ec3148f241701e0a050d0cda5bb6",
+      "sourceReferenceId": "cleopatra-ancient-disc-phg-reference",
+      "referenceSourceUrl": "https://predator.illfonic.com/",
+      "assetSourceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+      "primaryEvidenceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+      "weaponId": "smart-disc",
+      "state": "default",
+      "identityKind": "existing-appearance",
+      "placement": {
+        "width": 1536,
+        "height": 1024,
+        "pivot": {
+          "x": 768,
+          "y": 502
+        },
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 85,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Apparence Cleopatra du Smart Disc, décrite comme skin par IllFonic sur PlayStation Blog. Elle réutilise le master et le kit déjà produits ; ce raccord ne crée ni une nouvelle identité physique d’arme, ni un déblocage, ni un modèle à compter en plus."
+    },
+    {
+      "referenceId": "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+      "slot": "bras-gauche",
+      "modelId": "clan-leader-tentacle-neca",
+      "assetId": "clan-leader-tentacle-neca",
+      "assetSha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae",
+      "sourceReferenceId": "clan-leader-tentacle-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+      "assetSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+      "weaponId": "whip",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1774,
+        "height": 887,
+        "pivot": {
+          "x": 82,
+          "y": 580
+        },
+        "registration": {
+          "anchor": "wrist-gauntlet",
+          "rigPivot": {
+            "x": 205,
+            "y": 220
+          },
+          "longSideRigPx": 225,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Tentacule NECA Deluxe Clan Leader existant : la source fabricant autorise un montage aux poignets ou aux épaules. Ce raccord couvre seulement l’adaptateur gauche actuellement fonctionnel. Les trois autres emplacements ne sont pas couverts, et les groupes de maillons animés ne prétendent pas reproduire une mécanique canonique mesurée."
+    }
+  ],
+  "coverage": {
+    "referenceCount": 408,
+    "runtimeModuleCount": 72,
+    "modularReferenceCount": 6,
+    "arsenalReferenceCount": 69,
+    "accessoryReferenceCount": 5,
+    "tintStudyCount": 13,
+    "materialStudyCount": 15,
+    "referenceOnlyCount": 228,
+    "producedStudyCount": 5,
+    "missingArtCount": 223
+  },
+  "counterInterpretation": {
+    "rawMissingReferenceCount": 223,
+    "identifiedNonModelReferenceCount": 4,
+    "remainingUnclassifiedOrPhysicalReferenceCount": 219,
+    "uniquePhysicalModelCount": null,
+    "note": "Remaining catalogue references include anatomy, accessories, equipment and effects. Neither the raw count nor the unclassified remainder is a count of unique models or sprites to produce.",
+    "nonModelReferences": [
+      {
+        "referenceId": "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+        "slot": "plasmacaster",
+        "label": "City Hunter — effet d'explosion du canon",
+        "sourceTitle": "NECA · Ultimate City Hunter (Predator 2)",
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+        "media": "figurine",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "visual-effect",
+        "reason": "La référence fabricant désigne un blast de bouche fourni avec la figurine ; cet effet ne constitue pas un nouveau canon physique.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      },
+      {
+        "referenceId": "plasmacaster-phg39-emissary-teinte-de-plasmacaster",
+        "slot": "plasmacaster",
+        "label": "Emissary — teinte de plasmacaster",
+        "sourceTitle": "IllFonic · Patch 2.39",
+        "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316",
+        "media": "jeu",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "color-appearance",
+        "reason": "Une teinte ne crée pas une géométrie ou une identité d’équipement. La page citée ne démontre pas un master distinct de canon Emissary.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      },
+      {
+        "referenceId": "gauntlet-phgoni-oni-systeme-de-furtivite",
+        "slot": "gauntlet",
+        "label": "Oni — système de furtivité",
+        "sourceTitle": "IllFonic · Oni Predator",
+        "sourceUrl": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+        "media": "jeu",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "gameplay-effect",
+        "reason": "La source décrit des modifications de camouflage ; elle ne démontre pas un gauntlet physique autonome.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      },
+      {
+        "referenceId": "plasmacaster-phgjotun-jotun-kit-sans-plasma-avance",
+        "slot": "plasmacaster",
+        "label": "Jotun — kit sans plasma avancé",
+        "sourceTitle": "IllFonic · Jotun Predator",
+        "sourceUrl": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+        "media": "jeu",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "equipment-absence",
+        "reason": "Le refus de plasma avancé décrit une pratique ou une absence d’équipement, sans objet physique supplémentaire à illustrer.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      }
+    ],
+    "linkedAppearance": {
+      "referenceId": "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+      "modelId": "cleopatra-ancient-disc-phg",
+      "classification": "existing-smart-disc-appearance",
+      "sourceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+      "requiresNewPhysicalModel": false
+    }
+  },
+  "nonModelReferences": [
+    {
+      "referenceId": "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+      "slot": "plasmacaster",
+      "label": "City Hunter — effet d'explosion du canon",
+      "sourceTitle": "NECA · Ultimate City Hunter (Predator 2)",
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+      "media": "figurine",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "visual-effect",
+      "reason": "La référence fabricant désigne un blast de bouche fourni avec la figurine ; cet effet ne constitue pas un nouveau canon physique.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    },
+    {
+      "referenceId": "plasmacaster-phg39-emissary-teinte-de-plasmacaster",
+      "slot": "plasmacaster",
+      "label": "Emissary — teinte de plasmacaster",
+      "sourceTitle": "IllFonic · Patch 2.39",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316",
+      "media": "jeu",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "color-appearance",
+      "reason": "Une teinte ne crée pas une géométrie ou une identité d’équipement. La page citée ne démontre pas un master distinct de canon Emissary.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    },
+    {
+      "referenceId": "gauntlet-phgoni-oni-systeme-de-furtivite",
+      "slot": "gauntlet",
+      "label": "Oni — système de furtivité",
+      "sourceTitle": "IllFonic · Oni Predator",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+      "media": "jeu",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "gameplay-effect",
+      "reason": "La source décrit des modifications de camouflage ; elle ne démontre pas un gauntlet physique autonome.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    },
+    {
+      "referenceId": "plasmacaster-phgjotun-jotun-kit-sans-plasma-avance",
+      "slot": "plasmacaster",
+      "label": "Jotun — kit sans plasma avancé",
+      "sourceTitle": "IllFonic · Jotun Predator",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+      "media": "jeu",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "equipment-absence",
+      "reason": "Le refus de plasma avancé décrit une pratique ou une absence d’équipement, sans objet physique supplémentaire à illustrer.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    }
+  ],
+  "linkedNonModelAppearance": {
+    "referenceId": "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+    "modelId": "cleopatra-ancient-disc-phg",
+    "classification": "existing-smart-disc-appearance",
+    "sourceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+    "requiresNewPhysicalModel": false
+  },
+  "otherEffectsNotCountedAsNewModels": [
+    "Feral Camo Reveal translucent finish",
+    "Witch drone cloaking",
+    "Lasershot shield field color",
+    "Dek whip coiled/extended states",
+    "Viper left/right placement adaptations"
+  ],
+  "completeBrowserReceiptStatus": "FAIL_PRESERVED",
+  "completeBrowserFunctionalResults": {
+    "selectionsAndReloads": 30,
+    "additionalViews": 12
+  },
+  "auxiliaryReconciliationStatus": "PASS_TARGETED_RECONCILIATION",
+  "validation": "production/freeroam-continuation-v263/arsenal-references/validation.json",
+  "unchangedHistoricalAuxiliaryObject": {
+    "checkedAt": "2026-12-10T21:56:52.708Z",
+    "path": "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "gitSha": "095d9d544c483a4eaaf851df08a14fb02947d459",
+    "sha256": "7f34274e8ab31c940da46db97cbb513cbae36ab2c3418f3af2fb4d7bdb1af795",
+    "bytes": 1863733,
+    "role": "Historical Ahab study thumbnail encountered before Viper catalogue filter settles; not a V263 model.",
+    "source": "Exact HEAD object read from original promisor; no source image or runtime change."
+  },
+  "sourceFreeze": {
+    "productionFiles": [
+      {
+        "path": "app/game/data/officialArsenalReferenceLinksV263.json",
+        "sha256": "058bc8098ce435372588b35acba9597c53198c8ebcf08c37ac08290ce6458b22",
+        "bytes": 15905
+      },
+      {
+        "path": "app/game/hunterOfficialArsenalReferencesV263.ts",
+        "sha256": "74c472cf426a82c07b8045a9231a3a6ebc5d773746b452665e78420752e39f3e",
+        "bytes": 2841
+      },
+      {
+        "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+        "sha256": "b6a946ac08519bdf534c7dc400e9aa650050af5882425e8e3b0c1b9ba52be7c9",
+        "bytes": 4281
+      }
+    ],
+    "dependencySourceCount": 845,
+    "postRunChanges": []
+  },
+  "notOwned": "Canopy, utility crew, shared renderer, world, ledger and Garage files are owned by the other agents and intentionally absent from sourceFiles."
+}

@@ -1,0 +1,20 @@
+{
+  "totals": {
+    "referenceCount": 408,
+    "runtimeModuleCount": 72,
+    "modularReferenceCount": 6,
+    "arsenalReferenceCount": 69,
+    "accessoryReferenceCount": 5,
+    "tintStudyCount": 13,
+    "materialStudyCount": 15,
+    "referenceOnlyCount": 228,
+    "producedStudyCount": 5,
+    "missingArtCount": 223
+  },
+  "recoveredReferences": 10,
+  "existingModelRecords": 236,
+  "newPhysicalModels": 0,
+  "newAssets": 0,
+  "identifiedNonModelReferences": 4,
+  "unclassifiedOrPhysicalReferences": 219
+}

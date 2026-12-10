@@ -93,8 +93,8 @@ test("stale source registrations fail closed and one missing reference becomes o
     assert.deepEqual(api.hunterOfficialCityReferenceLinksV262(api.PRODUCED_ARSENAL, [{ ...spec, ...delta }]), []);
   const totals = api.hunterCustomizationCoverageTotalsV258();
   assert.equal(totals.referenceCount, 408);
-  assert.equal(totals.arsenalReferenceCount, 59);
-  assert.equal(totals.referenceOnlyCount, 238);
+  assert.equal(totals.arsenalReferenceCount, 69);
+  assert.equal(totals.referenceOnlyCount, 228);
   assert.equal(totals.producedStudyCount, 5);
-  assert.equal(totals.missingArtCount, 233);
+  assert.equal(totals.missingArtCount, 223);
 });

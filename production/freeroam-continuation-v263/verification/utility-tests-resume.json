@@ -1,0 +1,28 @@
+{
+  "version": 263,
+  "status": "PASS",
+  "checks": [
+    "native-paid-repair-and-secondary-chassis",
+    "recharge-and-one-native-module",
+    "native-refusals-and-uncertain-receipts",
+    "owner-clocks-pause-reduced-motion-no-rewards",
+    "native-modular-anatomy-fixed-feet-measured-hands",
+    "source-identity-contact-alpha-failure"
+  ],
+  "poses": 808,
+  "maximumContactErrorSourcePixels": 4.687428401686771e-13,
+  "maximumFootMotionSourcePixels": 4.099037227506403e-13,
+  "maximumBoneLengthChange": 0,
+  "sources": [
+    {
+      "id": "mobile_forge",
+      "sha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "sha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "artStatus": "generated-unvalidated"
+    }
+  ]
+}

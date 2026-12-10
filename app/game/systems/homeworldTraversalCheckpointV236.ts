@@ -1,3 +1,4 @@
+import { canopyPassiveTravelV263 } from './homeworldCanopyGroundV263';
 import { canopyCarryBackBlockedV262 } from './homeworldCanopyCarryEquipmentV262';
 import { emptyEndgameV213 } from './endgameV213';
 import type { SaveGame } from '../types';
@@ -95,7 +96,7 @@ export function traversalCompanionsV236(save: SaveGame, includeArtIdentity = fal
  * V242 remains the compatibility default; the Garage opts into later content.
  * Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { canopyFlightVersion?: 262; canopyCarryVersion?: 262; rulesVersion?: 2; companionMotionVersion?: 246; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { rulesVersion: 2, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
+  content: { canopyFlightVersion?: 262 | 263; canopyCarryVersion?: 262; rulesVersion?: 2; companionMotionVersion?: 246; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { rulesVersion: 2, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
@@ -109,7 +110,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
   if (save.mobilityV1?.active || save.mountRidesV156?.active || (foot && isMount)) return null;
   if (!foot && (!mobilityDefinition(modelId) || (isMount
     ? !mount || mount.bond < 50 || mount.injury >= 50 || save.mountsV153?.session
-    : !vehicle || vehicle.condition < 25 || vehicle.energy < 10 || !!save.mobilityV1?.recoveryDebt))) return null;
+    : !vehicle || vehicle.condition < 25 || (vehicle.energy < 10 && !canopyPassiveTravelV263({ ...content, worldVersion: 231, modelId, isMount })) || !!save.mobilityV1?.recoveryDebt))) return null;
   return {
     ownerCreatedAt: save.createdAt, modelId, isMount,
     energy: foot ? 100 : isMount ? 100 - mount!.fatigue : vehicle!.energy,
@@ -118,8 +119,8 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
     mobilityRevision: !foot && !isMount ? save.mobilityV1!.revision : null,
     mountsRevision: isMount ? save.mountsV153!.revision : null,
     setup: {
-      ...(content.canopyFlightVersion === 262 && modelId === 'canopy_glider' && !isMount
-        ? { canopyFlightVersion: 262 as const } : {}),
+      ...((content.canopyFlightVersion === 262 || content.canopyFlightVersion === 263) && modelId === 'canopy_glider' && !isMount
+        ? { canopyFlightVersion: content.canopyFlightVersion } : {}),
       ...(content.canopyCarryVersion === 262 && modelId === 'canopy_glider' && !isMount
         ? { canopyCarryVersion: 262 as const, canopyCarryBackBlockedV262: canopyCarryBackBlockedV262(save.appearance, save.loadout.weaponIds) } : {}),
       ...(content.rulesVersion === 2 ? { rulesVersion: 2 as const } : {}),
@@ -150,6 +151,7 @@ function validBaseline(value: unknown): value is TraversalBaselineV236 {
       !validTravelSetupV227(value.setup)) return false;
   const setup = value.setup;
   return (setup.canopyCarryVersion !== 262 || value.modelId === 'canopy_glider' && !value.isMount) &&
+    (setup.canopyFlightVersion === undefined || value.modelId === 'canopy_glider' && !value.isMount) &&
     setup.worldVersion === 231 && setup.explorationVersion === 232 &&
     setup.companions.every(c => c.id.length <= 128 && c.name.length <= 128 &&
       (c.aptitude === undefined || Object.hasOwn(HOUND_APTITUDES_V147, c.aptitude))) &&

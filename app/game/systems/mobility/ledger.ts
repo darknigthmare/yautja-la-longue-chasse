@@ -1,3 +1,4 @@
+import { canopyPassiveTravelV263 } from '../homeworldCanopyGroundV263';
 import { mobilityDefinition, mobilityRankIndex, MOBILITY_MODULES, SAND_SKIMMER_MODEL, TROPHY_CARRIER_MODEL, emptyMobilityLevels, type MobilityLevels, type MobilityModule } from './catalogue.ts';
 import { createMobilityCourse, isMobilityRoute, validMobilityCourse, validMobilityInput, stepMobilityCourse, mobilityCoursePassed, parkedAtDepot, type MobilityCourseState, type MobilityInput, type MobilityRoute } from './course.ts';
 import type { SaveGame } from '../../types';
@@ -630,7 +631,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     if(state.recoveryDebt>0)return refuse('Règle le remorquage avant une nouvelle sortie.');
     const owned=state.owned.find(v=>v.id===command.modelId);
     if(!owned||!mobilityDefinition(command.modelId))return refuse('Engin non possédé.');
-    if(owned.condition<25||owned.energy<10)return refuse('Répare et recharge cet engin avant de repartir.');
+    if(owned.condition<25||(owned.energy<10&&!canopyPassiveTravelV263({...command.setup,modelId:command.modelId,isMount:false})))return refuse('Répare et recharge cet engin avant de repartir.');
     if(!validTravelSetupV227(command.setup)||!validTravelSegmentsV227(command.segments,command.setup))return refuse('Relevé de traversée invalide.');
     const end=replayOpenTravelV227(command.modelId,{energy:owned.energy,condition:owned.condition},command.setup,command.segments,owned.upgrades);
     const transport=traversalTransportResourcesV238(end);

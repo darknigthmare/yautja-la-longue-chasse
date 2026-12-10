@@ -1,11 +1,11 @@
 'use client';
 
-import { canopyAirborneV262, canopyGroundClearanceV262, canopyLaunchActionV262, canopyLaunchSitesV262 } from './systems/homeworldCanopyFlightV262';
+import { canopyFlightEnabledV262, canopyAirborneV262, canopyGroundClearanceV262, canopyLaunchActionV262, canopyLaunchSitesV262 } from './systems/homeworldCanopyFlightV262';
 import { canopyCarryActionV262, canopyIsCarriedV262 } from './systems/homeworldCanopyCarryV262';
 import { canopyCarryBackBlockedV262 } from './systems/homeworldCanopyCarryEquipmentV262';
 import { CANOPY_TRAINING_V262, canopyTrainingInputV262 } from './systems/mobility/canopyTrainingV262';
 import { needsCompanionResumeV251 } from './systems/homeworldCompanionResumeV251';
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV94 } from './systems/pageActivityV94';
 import { mobilityDefinition, type MobilityLevels } from './systems/mobility/catalogue';
 import { MobilityHeldControls } from './systems/mobility/controls';
@@ -24,12 +24,10 @@ import { explorationSitesV232, explorationProgressV232 } from './systems/homewor
 import { explorationKnowledgeV240, explorationFeedbackV240, explorationFeedbackLabelV240, EXPLORATION_FEEDBACK_TICKS_V240, type ExplorationFeedbackV240 } from './systems/homeworldExplorationKnowledgeV240';
 import { regionDistrictsV231, terrainDistrictApproachV231 } from './systems/homeworldTerrainV231';
 import type { TraversalResumeV236 } from './systems/homeworldTraversalCheckpointV236';
-import { advanceTraversalRouteV236, planTraversalRouteV236, type TraversalRouteV236 } from './systems/homeworldTraversalNavigationV236';
-import { planTraversalMultimodalV239, type TraversalMultimodalRouteV239 } from './systems/homeworldTraversalMultimodalV239';
-import { advanceInstanceAwareTraversalV242, planInstanceAwareTraversalV242 } from './systems/homeworldInstanceAwareNavigationV242';
+import { advanceNavigationCacheV263, EMPTY_NAVIGATION_CACHE_V263, isCurrentNavigationV263 as isCurrentNavigation, navigationProgressV263 as navigationProgress } from './systems/homeworldNavigationCacheV263';
 import { cloneTraversalNavigationIntentV239, type TraversalNavigationIntentV239 } from './systems/homeworldTraversalNavigationIntentV239';
 import { roadNetworkAtV237, roadNetworkRoutesV237, roadNetworkMidpointV237, ROAD_NETWORK_STYLES_V237 } from './systems/homeworldRoadNetworkV237';
-import { advanceTraversalTransportRouteV238, parkedTransportWaypointV238 } from './systems/homeworldTraversalTransportGuidanceV238';
+import { parkedTransportWaypointV238 } from './systems/homeworldTraversalTransportGuidanceV238';
 import { activeInstanceZoneV241, instanceEntrancesV241, instanceInteractionV241, instanceZoneMetadataV241, instanceZoneV241 } from './systems/homeworldInstancesV241';
 import { advanceInstanceRouteV241, cloneInstanceNavigationIntentV241, planInstanceRouteV241, type InstanceNavigationIntentV241, type InstanceWaypointV241, type InstanceRouteV241 } from './systems/homeworldInstanceNavigationV241';
 import { instanceAssetsStateV241, releaseInstanceAssetsV241, requestInstanceAssetsV241, retryInstanceAssetsV241, subscribeInstanceAssetsV241 } from './homeworldInstanceAssetsV241';
@@ -61,11 +59,6 @@ const HUNT_KEYS: Readonly<Record<string, HuntAction>> = { KeyX: 'melee', KeyC: '
 const EMPTY_DISCOVERIES: readonly string[] = [];
 const SITE_KINDS = { camp: 'Halte', vista: 'Panorama', cache: 'Cache', archive: 'Mémoire du clan' } as const;
 const HOUND_ORDERS = [['recall', 'Rappeler'], ['track', 'Pister'], ['drive', 'Rabattre'], ['attack', 'Attaquer']] as const;
-type TraversalNavigation = TraversalRouteV236 | TraversalMultimodalRouteV239;
-const isCurrentNavigation = (route: TraversalNavigation): route is TraversalMultimodalRouteV239 => 'version' in route && route.version === 237;
-const navigationProgress = (route: TraversalNavigation, state: OpenWorldStateV225) =>
-  isCurrentNavigation(route) ? state.huntsVersion === 242 ? advanceInstanceAwareTraversalV242(route, state)
-    : advanceTraversalTransportRouteV238(route, state) : advanceTraversalRouteV236(route, state);
 const ROAD_LEGEND = [
   { kind: 'vehicle-road', title: 'Voie large', description: 'À pied, véhicule et monture', modes: ['foot', 'vehicle', 'mount'] },
   { kind: 'foot-trail', title: 'Sentier étroit', description: 'À pied uniquement', modes: ['foot'] },
@@ -126,9 +119,6 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const coversViewport = immersive || expanded;
   const [mapTab, setMapTab] = useState<'atlas' | 'journal'>('atlas');
   const [mapRegion, setMapRegion] = useState<HomeworldRegionIdV68 | null>(null);
-  const [navigation, setNavigation] = useState<TraversalNavigation | null>(null);
-  const plannedRoute = useRef<TraversalNavigation | null>(null);
-  const routeOrigin = useRef<{ key: string; x: number; y: number; tick: number } | null>(null);
   const [zoom, setZoom] = useState(1);
   const viewRef = useRef<TraversalViewV231>({ zoom: 1 });
   const mapRef = useRef<HTMLCanvasElement>(null);
@@ -138,7 +128,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const recoveryOpen = checkpointFailed || returnFailed;
   const showMap = mapOpen && !recoveryOpen;
   const dialogOpen = menuOpen || mapOpen || recoveryOpen;
-  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { canopyFlightVersion: 262, canopyCarryVersion: 262,
+  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { canopyFlightVersion: 263, canopyCarryVersion: 262,
     canopyCarryBackBlockedV262: playerVisualV246 ? canopyCarryBackBlockedV262(playerVisualV246.appearance, playerVisualV246.weaponIds) : false, isMount, energy, condition, companions, convoy, expeditions, net, mountBond, rulesVersion: 2, companionMotionVersion: 246, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
     ...(huntsSetupV242 ? { huntsVersion: 242, huntsSetupV242 } : {}),
     ...(huntsSetupV242 && huntContentSetupV243 ? { huntContentVersion: 243, huntContentSetupV243 } : {}),
@@ -205,15 +195,21 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const gateAttemptRef = useRef<HomeworldRegionIdV68 | null>(null);
   const checkpointTick = useRef(initial.tick);
   const checkpointCallback = useRef(onCheckpoint);
-  checkpointCallback.current = onCheckpoint;
-  const exitCallback = useRef(onExit); exitCallback.current = onExit;
-  const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;
+  const exitCallback = useRef(onExit);
+  const regionCallback = useRef(onEnterRegion);
+  // Publish callbacks after commit and before the next animation frame. An
+  // abandoned render cannot change the live outing writer.
+  useLayoutEffect(() => {
+    checkpointCallback.current = onCheckpoint;
+    exitCallback.current = onExit;
+    regionCallback.current = onEnterRegion;
+  }, [onCheckpoint, onExit, onEnterRegion]);
   const [sessionRunId] = useState(restored?.runId ?? runId);
   const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion,
     ...(initial.companionMotionVersion === 246 ? { companionMotionVersion: 246 as const } : {}),
     ...(initial.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
     ...(initial.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
-    ...(initial.canopyFlightVersion === 262 ? { canopyFlightVersion: 262 as const } : {}),
+    ...((initial.canopyFlightVersion === 262 || initial.canopyFlightVersion === 263) ? { canopyFlightVersion: initial.canopyFlightVersion } : {}),
     ...(initial.canopyCarryVersion === 262 ? { canopyCarryVersion: 262 as const,
       canopyCarryBackBlockedV262: !!initial.canopyCarryV262?.backBlocked } : {}),
     ...(initial.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
@@ -225,6 +221,16 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     ...(initial.rulesVersion === 2 ? { rulesVersion: 2 as const } : {}) }));
   const discoveries = useMemo(() => [...new Set([...knownDiscoveries, ...hud.discovered])], [knownDiscoveries, hud.discovered]);
   const knowledge = useMemo(() => explorationKnowledgeV240(hud, knownDiscoveries), [hud, knownDiscoveries]);
+  const [navigationCache, setNavigationCache] = useState(() =>
+    advanceNavigationCacheV263(EMPTY_NAVIGATION_CACHE_V263, initial, intent.target, !!activeInstanceZoneV241(initial)));
+  const navigationCacheRef = useRef(navigationCache);
+  const navigation = navigationCache.route;
+  const updateNavigation = useCallback((state: OpenWorldStateV225, target: TraversalWaypointV231 | null) => {
+    const next = advanceNavigationCacheV263(navigationCacheRef.current, state, target, !!activeInstanceZoneV241(state));
+    if (next !== navigationCacheRef.current) {
+      navigationCacheRef.current = next; setNavigationCache(next);
+    }
+  }, []);
   const routeProgress = useMemo(() => navigation && (navigation.status === 'ready' || navigation.status === 'arrived')
     ? navigationProgress(navigation, hud) : null, [navigation, hud]);
   const summary = useCallback((s: OpenWorldStateV225): OpenWorldExitV225 => {
@@ -254,7 +260,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     const previous = intentRef.current;
     const chosen = cloneTraversalNavigationIntentV239({ version: 239, target: next,
       interrupted: next?.transportId ? previous.target?.transportId ? previous.interrupted : previous.target : null });
-    intentRef.current = chosen; setIntent(chosen);
+    intentRef.current = chosen; setIntent(chosen); updateNavigation(stateRef.current, chosen.target);
     // Choosing or clearing a destination while the map is paused must survive a reload at the same tick.
     preserve();
   };
@@ -328,32 +334,6 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   // The recorder and latest callback live in refs; the initial setup belongs to this outing.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    if (waypoint?.transportId && !hud.mobilityV238?.parked) {
-      const restoredIntent = cloneTraversalNavigationIntentV239({ version: 239, target: intentRef.current.interrupted, interrupted: null });
-      intentRef.current = restoredIntent; setIntent(restoredIntent); preserve();
-    }
-  }, [waypoint, hud.mobilityV238?.parked, preserve]);
-
-  useEffect(() => {
-    if (!waypoint || initial.worldVersion !== 231 || activeZone) {
-      plannedRoute.current = null; routeOrigin.current = null; setNavigation(null); return;
-    }
-    const key = `${hud.roadNetworkVersion ?? 236}:${hud.mode}:${waypoint.siteId ?? `${waypoint.x}:${waypoint.y}`}:${!!hud.convoy?.loaded && !hud.convoy.delivered}:${hud.condition > 0}:${hud.energy > 0}:${hud.health > 0}`;
-    const previous = routeOrigin.current, route = plannedRoute.current;
-    const changed = !previous || previous.key !== key;
-    const moved = previous && Math.hypot(previous.x - hud.x, previous.y - hud.y) > 80;
-    const progress = route && (route.status === 'ready' || route.status === 'arrived') ? navigationProgress(route, hud) : null;
-    const shouldReplan = moved && previous && hud.tick - previous.tick >= Math.round(1 / OPEN_WORLD_V225.step)
-      && (!progress || progress.status === 'off-network');
-    if (!changed && !shouldReplan) return;
-    const next = hud.roadNetworkVersion === 237
-      ? (hud.huntsVersion === 242 ? planInstanceAwareTraversalV242 : planTraversalMultimodalV239)(hud, waypoint, route && isCurrentNavigation(route) ? route.multimodalV239 : undefined)
-      : planTraversalRouteV236(hud, waypoint, { radius: hud.mode === 'foot' ? 10 : 20, targetId: waypoint.siteId });
-    routeOrigin.current = { key, x: hud.x, y: hud.y, tick: hud.tick };
-    plannedRoute.current = next; setNavigation(next);
-  }, [waypoint, hud, initial.worldVersion, activeZone]);
 
   useEffect(() => {
     const route = navigation && (navigation.status === 'ready' || navigation.status === 'arrived') && routeProgress?.status !== 'off-network' ? navigation.points : [];
@@ -532,6 +512,13 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           if (previousView && acceptedKnowledge) viewRef.current.explorationV240 = { ...previousView, knowledge: acceptedKnowledge, feedback };
         }
         stateRef.current = r.state; events.push(...r.events); acc -= OPEN_WORLD_V225.step;
+        // Returning to a parked transport restores the interrupted destination
+        // in the accepted simulation event, before the same-frame checkpoint.
+        if (intentRef.current.target?.transportId && !r.state.mobilityV238?.parked) {
+          const nextIntent = cloneTraversalNavigationIntentV239({ version: 239, target: intentRef.current.interrupted, interrupted: null });
+          intentRef.current = nextIntent; setIntent(nextIntent);
+          updateNavigation(r.state, nextIntent.target);
+        }
         const nextZone = activeInstanceZoneV241(r.state);
         if (previousZoneId !== (nextZone?.id ?? null)) {
           const nextIntent = nextZone ? { zoneId: nextZone.id, target: null } : null;
@@ -541,7 +528,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           if (nextZone) requestInstanceAssetsV241(nextZone.id, nextZone.kind); else releaseInstanceAssetsV241();
           if (r.state.huntsVersion === 242 && nextZone?.region && (nextZone.kind === 'cave' || nextZone.kind === 'elite-wilds')) requestHuntAssetsV242(nextZone.region);
           else releaseHuntAssetsV242();
-          setHud(r.state); acc = 0;
+          setHud(r.state); updateNavigation(r.state, intentRef.current.target); acc = 0;
         }
         if (recording.limit) { requestReturn(recording.limit); return; }
       }
@@ -575,7 +562,9 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       if (events.some(event => event.type === 'quest' && ['discovered', 'act', 'choice', 'complete', 'dialogue', 'take'].includes(event.action)) && !preserve()) return;
       if (checkpointCallback.current && stateRef.current.tick - checkpointTick.current >= Math.round(5 / OPEN_WORLD_V225.step) && !preserve()) return;
       drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current);
-      if (++frame % 6 === 0 || events.length > 0) setHud(stateRef.current);
+      if (++frame % 6 === 0 || events.length > 0) {
+        setHud(stateRef.current); updateNavigation(stateRef.current, intentRef.current.target);
+      }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -641,7 +630,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const roadNetworkEnabled = hud.roadNetworkVersion === 237;
   const mobilityAction = traversalMobilityActionV238(hud);
   const canopyCarryAction = canopyCarryActionV262(hud);
-  const canopyFlightEnabled = hud.canopyFlightVersion === 262 && !activeZone;
+  const canopyFlightEnabled = canopyFlightEnabledV262(hud) && !activeZone;
   const canopyAirborne = canopyAirborneV262(hud);
   const canopyLaunchAction = canopyLaunchActionV262(hud);
   const nearestCanopyLaunch = canopyFlightEnabled && !canopyAirborne ? [...canopyLaunchSitesV262()]
@@ -688,12 +677,13 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     data-hunt-bosses-down={activeZone ? hud.huntsV242?.zones[activeZone.id]?.enemies.filter(enemy => enemy.role !== 'guard' && enemy.hp <= 0).length ?? 0 : 0}
     data-hunt-energy={hud.mode === 'foot' ? hud.energy : hud.mobilityV238?.footEnergy ?? 0}
     data-instance-destination={localWaypoint?.label ?? ''} data-instance-route={localRoute?.status ?? ''}
-    data-open-world-version={initial.worldVersion ?? 225} data-open-world-paused={paused} data-open-world-x={hud.x} data-open-world-y={hud.y} data-open-world-tick={hud.tick}
+    data-open-world-version={initial.worldVersion ?? 225} data-open-world-paused={paused} data-open-world-x={hud.x} data-open-world-y={hud.y} data-open-world-heading={hud.heading} data-open-world-tick={hud.tick}
     data-road-network-version={hud.roadNetworkVersion ?? ''} data-road-network-mode={hud.mode} data-road-network-kind={currentRoad?.kind ?? ''}
     data-road-access-blocked={!!hud.roadAccessBlock}
     data-traversal-mobility-version={hud.traversalMobilityVersion ?? ''} data-transport-parked={!!parked}
     data-transport-parked-x={parked?.x ?? ''} data-transport-parked-y={parked?.y ?? ''}
     data-transport-energy={traversalTransportResourcesV238(hud).energy} data-transport-condition={traversalTransportResourcesV238(hud).condition}
+    data-canopy-flight-version={hud.canopyFlightVersion ?? ""}
     data-canopy-flight-v262={hud.canopyFlightV262?.phase ?? ""}
     data-canopy-altitude-v262={canopyGroundClearanceV262(hud).toFixed(2)}
     data-canopy-possession-v262={hud.canopyCarryVersion === 262 ? canopyIsCarriedV262(hud) ? 'carried' : hud.mobilityV238?.parked ? 'parked' : 'ridden' : ''}
@@ -776,7 +766,9 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         <span>{canopyAirborne ? `${hud.canopyFlightV262?.phase === 'stalled' ? 'Décrochage' : 'Plané'} · ${Math.round(canopyGroundClearanceV262(hud))} u au-dessus du sol · ${Math.round(hud.canopyFlightV262!.airspeed)} u/s`
           : canopyLaunchAction.reason ?? 'Hauteur et trajectoire dégagées : lancement possible.'}</span>
         <small>{canopyAirborne ? 'Avancer : piquer · Reculer : arrondir · Frein : ralentir · Énergie inchangée. Évite l’eau, les failles et les obstacles à l’atterrissage.'
-          : 'Le Canopy prend le vent depuis une hauteur ; il ne décolle pas d’un sol plat.'}</small>
+          : hud.canopyFlightVersion === 263
+            ? 'Au sol, gauche/droite orientent le harnais. Pour avancer, descends puis porte-le ; le Canopy prend le vent depuis une hauteur.'
+            : 'Le Canopy prend le vent depuis une hauteur ; il ne décolle pas d’un sol plat.'}</small>
         {canopyAirborne && hud.canopyFlightV262?.currentId && <strong>Courant ascendant</strong>}
         {canopyTrainingV262 && <strong>Courant : {((hud.canopyFlightV262?.currentTicks ?? 0) / 60).toFixed(1)} / 2 s · atterrissages : {hud.canopyFlightV262?.landings ?? 0} · temps restant : {Math.max(0, Math.ceil((CANOPY_TRAINING_V262.maximumTicks - (hud.tick - initial.tick)) / 60))} s</strong>}
         {nearestCanopyLaunch && !canopyTrainingV262 && <button type="button" data-open-world-control="canopy-launch-route-v262" disabled={suspended}
@@ -860,7 +852,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         {hud.mode === 'foot' ? 'Remonter' : 'Descendre'} <kbd>F</kbd>
       </button>}
     </div>
-    <p className={styles.quickHelp}>{canopyTrainingV262 ? 'ZQSD / flèches · Espace freiner · Prendre le vent pour décoller · Échap pour présenter le vol' : <>ZQSD / flèches · E interagir{mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') ? ' · F transport' : ''} · Maj accélérer · Espace freiner</>}</p>
+    <p className={styles.quickHelp}>{canopyTrainingV262 ? 'ZQSD / flèches · Espace freiner · Prendre le vent pour décoller · Échap pour présenter le vol' : canopyFlightEnabled && hud.canopyFlightVersion === 263 && hud.mode === 'vehicle'
+      ? canopyAirborne ? 'Gauche/droite : virer · Avancer/reculer : incliner · Espace : freiner · Prendre les courants pour remonter'
+        : 'Gauche/droite : orienter · F : descendre · Porter le Canopy pour avancer · Prendre le vent depuis une hauteur'
+      : <>ZQSD / flèches · E interagir{mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') ? ' · F transport' : ''} · Maj accélérer · Espace freiner</>}</p>
     {waitingForInstance && !dialogOpen && <div className={styles.instanceLoading} role={assetError ? 'alert' : 'status'}>
       <span className={styles.eyebrow}>{activeZone?.label}</span>
       <h2>{assetError ? 'Le passage attend son chargement' : 'Entrée dans le lieu'}</h2>

@@ -5,6 +5,7 @@ import { GOLDEN_ANGEL_SCABBARD_V252, goldenAngelScabbardReferenceV252,
 import { hunterOfficialEquipmentArsenalLinksV258, type HunterOfficialEquipmentSourceBridgeV258 } from "./hunterOfficialEquipmentArsenalV258";
 import { hunterOfficialArsenalReferenceLinksV260, type HunterOfficialArsenalReferenceV260 } from "./hunterOfficialArsenalReferencesV260";
 import { hunterOfficialCityReferenceLinksV262 } from "./hunterOfficialCityReferenceV262";
+import { hunterOfficialArsenalReferenceLinksV263 } from "./hunterOfficialArsenalReferencesV263";
 
 export interface HunterOfficialArsenalLinkV251 {
   readonly referenceId: string;
@@ -34,7 +35,8 @@ for (const entry of PRODUCED_ARSENAL) {
 for (const link of hunterOfficialEquipmentArsenalLinksV258()) {
   byReference.set(link.referenceId, Object.freeze([...(byReference.get(link.referenceId) ?? []), Object.freeze(link)]));
 }
-for (const link of [...hunterOfficialArsenalReferenceLinksV260(), ...hunterOfficialCityReferenceLinksV262()]) {
+for (const link of [...hunterOfficialArsenalReferenceLinksV260(), ...hunterOfficialCityReferenceLinksV262(),
+  ...hunterOfficialArsenalReferenceLinksV263()]) {
   // An exact source link owns the reference if a future catalogue adds it.
   if (!byReference.has(link.referenceId)) byReference.set(link.referenceId, Object.freeze([Object.freeze(link)]));
 }

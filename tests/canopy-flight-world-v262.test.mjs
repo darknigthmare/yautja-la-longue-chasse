@@ -34,7 +34,7 @@ test('a ground raider cannot bite or be rammed by a glider flying above its cont
  const low=W.stepOpenWorldV225(elevated(40),idle).state;assert.ok(low.condition<100,'low flight is still vulnerable to ground contact');
 });
 test('launch bit belongs only to its opted-in replay and all recording limits remain enforced',()=>{
- assert.equal(W.validTravelSetupV227(setup),true);assert.equal(W.validTravelSetupV227({...setup,canopyFlightVersion:263}),false);
+ assert.equal(W.validTravelSetupV227(setup),true);assert.equal(W.validTravelSetupV227({...setup,canopyFlightVersion:264}),false);
  assert.equal(W.validTravelSetupV227({...setup,roadNetworkVersion:undefined}),false);
  assert.equal(W.validTravelSegmentsV227([[0,0,16384,1]],setup),true);
  assert.equal(W.validTravelSegmentsV227([[0,0,16384,1]],{...setup,canopyFlightVersion:undefined}),false);
