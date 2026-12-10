@@ -1,0 +1,35 @@
+{
+  "sha": "b1d5d76626326cf749312f274d951b87055be869",
+  "node_id": "C_kwDOTcpPaNoAKGIxZDVkNzY2MjYzMjZjZjc0OTMxMmYyNzRkOTUxYjg3MDU1YmU4Njk",
+  "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/b1d5d76626326cf749312f274d951b87055be869",
+  "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/b1d5d76626326cf749312f274d951b87055be869",
+  "author": {
+    "name": "darknigthmare",
+    "email": "chuckykill@hotmail.fr",
+    "date": "2026-12-10T05:05:43Z"
+  },
+  "committer": {
+    "name": "darknigthmare",
+    "email": "chuckykill@hotmail.fr",
+    "date": "2026-12-10T05:05:43Z"
+  },
+  "tree": {
+    "sha": "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/d9a0053b34b926e1fe9b3c8848b0216aaa3029a2"
+  },
+  "message": "Prepare immutable source-light delivery from 98c71781c27bed31c3e8173d0b4a30a98a91471d\n\nOriginal assets remain in the canonical source. No production or project settings are changed.",
+  "parents": [
+    {
+      "sha": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/98c71781c27bed31c3e8173d0b4a30a98a91471d",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/98c71781c27bed31c3e8173d0b4a30a98a91471d"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

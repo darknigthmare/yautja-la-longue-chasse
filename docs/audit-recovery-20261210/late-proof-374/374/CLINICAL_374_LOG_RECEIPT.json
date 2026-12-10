@@ -1,0 +1,30 @@
+{
+  "status": "OFFICIAL_MEDICAL_JOB_AND_LOG_SUCCESS",
+  "head": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "runId": 48463094130,
+  "jobId": 148868141423,
+  "nodeTests": 47,
+  "stationChecks": 19,
+  "injuryReturnChecks": 12,
+  "reportsPrintedInOfficialLog": [
+    {
+      "passed": true,
+      "checks": 19,
+      "errors": [],
+      "missingAssets": 0,
+      "report": "/home/runner/work/_temp/player-prosthetics-v1/report.json"
+    },
+    {
+      "passed": true,
+      "checks": 12,
+      "errors": [],
+      "report": "/home/runner/work/_temp/player-prosthetics-hunt-return-v1/report.json"
+    }
+  ],
+  "logBytes": 98633,
+  "logSha256": "61b7b6e98f0b58bca0bac390620f1df305c5f0744e401076121178b94fe7ade4",
+  "artifactDownloaded": false,
+  "capturesRechecked": false,
+  "priorSuccessTransferred": false,
+  "scope": "New exact-head official verdict and log; prior 8c captures remain separate historical evidence."
+}

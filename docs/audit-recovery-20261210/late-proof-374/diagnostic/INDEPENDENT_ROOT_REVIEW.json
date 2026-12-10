@@ -1,0 +1,39 @@
+{
+  "schema": "yautja.isles-diagnostic-root-review.v1",
+  "status": "PASS_STATIC_ROOT_REVIEW_DIAGNOSTIC_ONLY",
+  "recordedAtUtc": "2026-12-10T04:06:06.315602+00:00",
+  "source": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "tree": "8f7b2676b903b737f438675345d47e5c717dcbec",
+  "files": [
+    {
+      "path": "scripts/qa-isles-multiclient-v272.mjs",
+      "file": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/after/scripts/qa-isles-multiclient-v272.mjs",
+      "bytes": 38215,
+      "gitBlob": "189c27bf4fbe2070a38e6eb9373b5c7dda739490",
+      "sha256": "618af1fd5431216c862473ae9225c943121001383422f7821f2f3f7ed2146579"
+    },
+    {
+      "path": ".github/workflows/isles-local-handshake-diagnostic-37489611.yml",
+      "file": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/after/.github/workflows/isles-local-handshake-diagnostic-37489611.yml",
+      "bytes": 3426,
+      "gitBlob": "636fbe16576a2bb48cb21337d40de699d8d82f79",
+      "sha256": "7c784271d25da785668fd59a918c1363a2d3511014556971f91defa407405114"
+    }
+  ],
+  "secondaryReviewSha256": "dafd909a4722a70130233f708616c106b2e942d4827ebc5799e5e22621b41226",
+  "review": [
+    "Read complete diff and dedicated workflow. Only passive bounded browser/service observers, real localRoom and failure URL/phase added. Application and service sources unchanged.",
+    "All 59 original assertion calls and lines, 21 check() call sites and timeout literals remain. There is one shared checks.push helper; an initial review script incorrectly counted that helper as21 sites and stopped before writing any receipt. This corrected review counts actual check() calls.",
+    "Native job reproduced with only multiclient matrix selection and branch-limited push trigger. contents:read; no persisted checkout credentials; artifact retained always.",
+    "WebSocket sends/closes/reconnects are not injected. Service observer uses independent buffers. Diagnostic limits affect only retained observations, not transport budgets.",
+    "Local Git metadata diff proves one recipe modification and one new workflow, with62442 other entries unchanged. Browser execution is pending and any result belongs to the diagnostic head."
+  ],
+  "hypothesis": "Handshake timeout remains unproven; distinguish actual open/welcome/hello/close and localRoom state without inventing a terminal reason.",
+  "executionPlan": {
+    "branch": "qualification/isles-local-handshake-37489611",
+    "command": "node scripts/qa-isles-continuation-v277.mjs --case=multiclient",
+    "runs": 1,
+    "willNotUpdatePr311": true,
+    "workflowWillNotBeMergedIntoCanonicalCandidate": true
+  }
+}

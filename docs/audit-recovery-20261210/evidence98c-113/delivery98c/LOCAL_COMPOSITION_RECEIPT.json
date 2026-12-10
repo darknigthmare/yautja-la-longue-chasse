@@ -1,0 +1,250 @@
+{
+  "schema": "yautja.source-light-local-composition.v2",
+  "status": "LOCAL_TREE_COMPOSED_NOT_PUBLISHED_NOT_BUILT",
+  "recordedAtUtc": "2026-12-10T04:44:12.179421+00:00",
+  "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "sourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+  "deliveryTree": "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2",
+  "deliveryParent": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "historicalComparisonSource": "5ad1aa6bbfe389fdac1cfac634b539079493d74b",
+  "historicalPreviewResultsTransferred": false,
+  "sourceCommitObjectSha256": "5b1a50118197410ca71bc9676c13aff91dd7ca6907ab81436a7a0897f620100e",
+  "deliveryParentObjectSha256": "5b1a50118197410ca71bc9676c13aff91dd7ca6907ab81436a7a0897f620100e",
+  "producer": {
+    "path": "scripts/native-asset-origin-v1.mjs",
+    "gitBlob": "8f4f54f56c06dd953966800c696905e8f2761d4f",
+    "sha256": "00ca39ee228fc8190242eb527fd1117b166494bfada034cbaca2ad6656278e33",
+    "unchangedNativeCreationAndValidationExecuted": true
+  },
+  "manifest": {
+    "gitBlob": "dabc43f6de0865496e484a8fcb3b75daf6f14777",
+    "file": "native-asset-origin-v1.json",
+    "bytes": 2838630,
+    "sha256": "0d50614d954e0fc1a4ddb7f4b3c78dde29487710d1423dc8fba23d0e90ba4297"
+  },
+  "ignore": {
+    "gitBlob": "1fc49715f1997dc370555f0c8cf550c5175f923a",
+    "sha256": "de43fbe890aef2cfca1ddc0db8f3269d535e36adfe923504e88678051809d8cc",
+    "bytes": 2130
+  },
+  "entries": {
+    "source": 62443,
+    "delivery": 31406,
+    "removed": 31038,
+    "native": 16512,
+    "externalBitmaps": 15403,
+    "retainedNative": 1109,
+    "nativeDeltaFromHistoricalSource": 0
+  },
+  "buildInputs": [
+    {
+      "path": "scripts/build-production-v94.mjs",
+      "mode": "100644",
+      "sourceBlob": "5ce682e1afb65aa113bb8bb859563455c1d41350",
+      "historicalBlob": "5ce682e1afb65aa113bb8bb859563455c1d41350",
+      "bytes": 11338,
+      "sha256": "da6d17b88f6adb20bf836e6dadb08b5a4ff82d06ee38674ed9d6b1eb27e26601",
+      "changed": false
+    },
+    {
+      "path": "scripts/ensure-self-contained-git-v89.mjs",
+      "mode": "100644",
+      "sourceBlob": "821e94e1766b11c5ac05b6845c02038dba05f97d",
+      "historicalBlob": "821e94e1766b11c5ac05b6845c02038dba05f97d",
+      "bytes": 19558,
+      "sha256": "a63e8867ae4604ae41e4b024f34f4dbe9530c4c51f4a9a9a7e2da9ca2469e83c",
+      "changed": false
+    },
+    {
+      "path": "scripts/prepare-installed-dlc.mjs",
+      "mode": "100644",
+      "sourceBlob": "0cf6e3e0ad34a070f21874cf0d86f911454c6b1b",
+      "historicalBlob": "0cf6e3e0ad34a070f21874cf0d86f911454c6b1b",
+      "bytes": 1754,
+      "sha256": "69fa64fa2679d576f1fde7c3bdc9985a2ce4836f9f594c9f285f243bf0615b27",
+      "changed": false
+    },
+    {
+      "path": "scripts/prepare-archive-dlc-runtime.mjs",
+      "mode": "100644",
+      "sourceBlob": "1361da5e59256095af4bb9659e0c355e297ec016",
+      "historicalBlob": "1361da5e59256095af4bb9659e0c355e297ec016",
+      "bytes": 21475,
+      "sha256": "a8c6e48bba68c2fac68af8654ea6568c3dd132305adcdc5699c08ed5853f7476",
+      "changed": false
+    },
+    {
+      "path": "scripts/build-audio-manifest.mjs",
+      "mode": "100644",
+      "sourceBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+      "historicalBlob": "269f6db700c79f5a5bb7fa90fd9c7f4b8ea933a2",
+      "bytes": 7503,
+      "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
+      "changed": true
+    },
+    {
+      "path": "scripts/prepare-pit-dlc-web.mjs",
+      "mode": "100644",
+      "sourceBlob": "1cbf95dfe94f63819b31aa729a99bfa959eb1689",
+      "historicalBlob": "1cbf95dfe94f63819b31aa729a99bfa959eb1689",
+      "bytes": 4251,
+      "sha256": "d0e85a0bdc65bdb306fcff2eb9a4728dbef25a3c82c1c4fc45a5fdf9e9817d31",
+      "changed": false
+    },
+    {
+      "path": "scripts/verify-pit-built-css-v61.mjs",
+      "mode": "100644",
+      "sourceBlob": "7778fcccf96bac89040368428f66c851aef43a60",
+      "historicalBlob": "7778fcccf96bac89040368428f66c851aef43a60",
+      "bytes": 6224,
+      "sha256": "f063dafa888856b032cc35bcbfa624be423687fed16572a089757c78de50a198",
+      "changed": false
+    },
+    {
+      "path": "scripts/vercel-native-origin-v89.mjs",
+      "mode": "100644",
+      "sourceBlob": "9424a7fb5b7de5584a8707fff8d92613f50dd840",
+      "historicalBlob": "9424a7fb5b7de5584a8707fff8d92613f50dd840",
+      "bytes": 16509,
+      "sha256": "05dd0059e1420a41a4caa6a5ad99e52a440ae54bfb957d3aae290a95858636a2",
+      "changed": false
+    },
+    {
+      "path": "scripts/compact-vercel-static-v87.mjs",
+      "mode": "100644",
+      "sourceBlob": "328a411e112358b9df25b4fe906b4e3c3f61fe94",
+      "historicalBlob": "328a411e112358b9df25b4fe906b4e3c3f61fe94",
+      "bytes": 15693,
+      "sha256": "b3d57049f9b63d19d5b7abdf07ff65e65e1fcdd9c8608b79a63aeacded4fe659",
+      "changed": false
+    },
+    {
+      "path": "scripts/game-build-identity.ts",
+      "mode": "100644",
+      "sourceBlob": "4fde7e4c555608bcf45d3b726df7874d61fd530a",
+      "historicalBlob": "4fde7e4c555608bcf45d3b726df7874d61fd530a",
+      "bytes": 829,
+      "sha256": "bdf02cdc5a6db1cc9c02f53ff75f3416564e29601a3a72878ebc275e5f547d6f",
+      "changed": false
+    },
+    {
+      "path": "scripts/native-asset-origin-v1.mjs",
+      "mode": "100644",
+      "sourceBlob": "8f4f54f56c06dd953966800c696905e8f2761d4f",
+      "historicalBlob": "8f4f54f56c06dd953966800c696905e8f2761d4f",
+      "bytes": 10034,
+      "sha256": "00ca39ee228fc8190242eb527fd1117b166494bfada034cbaca2ad6656278e33",
+      "changed": false
+    }
+  ],
+  "buildIdentityToHistoricalPreview": false,
+  "reviewedApplicationDelta": [
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "before": [
+        "100644",
+        "blob",
+        "482ad6f2000b3de463a73bc9385968e23b849010"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "a5cdac26aec1a3b62141924e7b00035c6180585e"
+      ]
+    },
+    {
+      "path": "app/game/isles/islesFrameSchedulerV277.ts",
+      "before": [
+        "100644",
+        "blob",
+        "2bdce35efe6ba910539b9bbd4e14ef1b6c1d6471"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "8c6ff3f331e712d74dce0a0519fe6313071bec56"
+      ]
+    }
+  ],
+  "allOtherAppEntriesIdenticalToHistoricalSource": true,
+  "appIdentityToHistoricalPreview": false,
+  "approvedAudioDelta": {
+    "before": [
+      "100644",
+      "blob",
+      "269f6db700c79f5a5bb7fa90fd9c7f4b8ea933a2"
+    ],
+    "after": [
+      "100644",
+      "blob",
+      "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe"
+    ]
+  },
+  "unchangedFromCurrentCanonical": {
+    "app": true,
+    "dependenciesAndConfigs": true,
+    "allRetainedFiles": true,
+    "allElevenBuildInputs": true
+  },
+  "localTreeSerializationReproducedSource": true,
+  "changedLocalTreeObjects": 459,
+  "operations": {
+    "fetch": false,
+    "checkout": false,
+    "indexMutation": false,
+    "refMutation": false,
+    "commitCreated": false,
+    "remotePublication": false,
+    "build": false,
+    "httpSmoke": false,
+    "imageBlobRead": false
+  },
+  "limits": [
+    "Native identities are compared as Git paths/modes/object IDs; image bytes are not read.",
+    "Existing build and HTTP receipts remain historical; this is not a READY or new-build receipt.",
+    "No new PIT preflight was run. Any reuse requires a separate identity check of all 482 inputs.",
+    "Project/provider settings and final main ancestry are outside this local composition."
+  ],
+  "files": [
+    {
+      "file": "commit-api-plan.json",
+      "bytes": 324,
+      "sha256": "5ba06201050720c96fc97c861717cb8479b4d4f7708bd4a5b0870457ee1c5b14"
+    },
+    {
+      "file": "delivery-diff.json",
+      "bytes": 6342994,
+      "sha256": "51bcacca70b4982688ff0381ebce6fb949002fcd764245e78751cc86e5c0840f"
+    },
+    {
+      "file": "delivery.vercelignore",
+      "bytes": 2130,
+      "sha256": "de43fbe890aef2cfca1ddc0db8f3269d535e36adfe923504e88678051809d8cc"
+    },
+    {
+      "file": "ignore-blob-api.json",
+      "bytes": 2254,
+      "sha256": "88672dbc52c55d3b4210e02ab865c12605555b1bdee151f5d56d166b3ef89ca4"
+    },
+    {
+      "file": "manifest-blob-api.json",
+      "bytes": 3784884,
+      "sha256": "e61d76c12b692c03397148c41af40e5d2a9fc5089f8e2e8ecb9e6b173fbf0ef3"
+    },
+    {
+      "file": "native-asset-origin-v1.json",
+      "bytes": 2838630,
+      "sha256": "0d50614d954e0fc1a4ddb7f4b3c78dde29487710d1423dc8fba23d0e90ba4297"
+    },
+    {
+      "file": "native-asset-origin-v1.mjs",
+      "bytes": 10034,
+      "sha256": "00ca39ee228fc8190242eb527fd1117b166494bfada034cbaca2ad6656278e33"
+    },
+    {
+      "file": "tree-api-plan.json",
+      "bytes": 555674,
+      "sha256": "9314c524acd14879f7e9cd60e3c8534e339913f124fa308662b888a7faabcfa7"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/runtime-audio-mimicry-20261209.test.mjs"
+  ],
+  "exitCode": 1,
+  "timeout": false,
+  "durationSeconds": 1.769,
+  "logBytes": 6539,
+  "logSha256": "e08844d43011166ce7782deaa494a577f69e5c6de792126c44555c38bf5267a0",
+  "summary": [
+    "# tests 10",
+    "# pass 9",
+    "# fail 1",
+    "# cancelled 0",
+    "# skipped 0"
+  ]
+}

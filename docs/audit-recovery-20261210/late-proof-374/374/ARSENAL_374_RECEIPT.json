@@ -1,0 +1,21 @@
+{
+  "status": "OFFICIAL_JOB_LOG_SUCCESS",
+  "head": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "tree": "165bf7972c67467d4b13b71ea3b0afb86ba17835",
+  "actualCheckout": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "syntheticMerge": "5d0bf501c80c7f0d70164cfd36898204e885894d",
+  "syntheticMergeTree": "165bf7972c67467d4b13b71ea3b0afb86ba17835",
+  "runId": 48463094392,
+  "jobId": 148868141266,
+  "totals": {
+    "tests": 626,
+    "pass": 626,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "logBytes": 127025,
+  "logSha256": "54ba5458f3a458770802c6da797a70072998242aa6c3e922ce3f4189a2f0a638",
+  "rerun": false,
+  "priorSuccessTransferred": false
+}

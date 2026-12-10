@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "PLAN_ONLY_NO_FINAL_EXPORT",
+  "preparedAtUtc": "2026-12-10T02:41:42.868311+00:00",
+  "branch": "audit/reprise-envois-github-2-20261210",
+  "branchBase": "OBSERVED_FINAL_MAIN_COMMIT_REQUIRED",
+  "pullRequestToCreate": false,
+  "runtimeOrDeploymentMutationPlanned": false,
+  "export": {
+    "command": "python3",
+    "args": [
+      "/vercel/sandbox/audit-recovery/build-audit-relay-v1.py",
+      "--base-workbook",
+      "/vercel/sandbox/audit-recovery/git-base/AUDIT_PRIORITES_YAUTJA_REPRISE2_20261209.xlsx",
+      "--base-report",
+      "/vercel/sandbox/audit-recovery/git-base/REPRISE_ENVOIS_GITHUB_2_20261209.md",
+      "--data",
+      "/vercel/sandbox/audit-recovery/reconstructed-audit-prepared-data.json",
+      "--merge-info",
+      "/vercel/sandbox/audit-recovery/final-merge-facts.json",
+      "--export",
+      "--output-dir",
+      "/vercel/sandbox/audit-recovery/final-output",
+      "--receipt",
+      "/vercel/sandbox/audit-recovery/final-verification-receipt.json"
+    ]
+  },
+  "optionalStructuralCheck": {
+    "command": "python3",
+    "args": [
+      "/vercel/sandbox/audit-recovery/build-audit-relay-v1.py",
+      "--base-workbook",
+      "/vercel/sandbox/audit-recovery/git-base/AUDIT_PRIORITES_YAUTJA_REPRISE2_20261209.xlsx",
+      "--base-report",
+      "/vercel/sandbox/audit-recovery/git-base/REPRISE_ENVOIS_GITHUB_2_20261209.md",
+      "--data",
+      "/vercel/sandbox/audit-recovery/reconstructed-audit-prepared-data.json",
+      "--merge-info",
+      "/vercel/sandbox/audit-recovery/final-merge-facts.json",
+      "--check-only",
+      "--receipt",
+      "/vercel/sandbox/audit-recovery/FINAL_FACTS_STRUCTURAL_CHECK.json"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "plannedGitPath": "docs/audit-final-20261210/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.md",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "plannedGitPath": "docs/audit-final-20261210/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.json",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "plannedGitPath": "docs/audit-final-20261210/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    },
+    {
+      "name": "VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "plannedGitPath": "docs/audit-final-20261210/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    }
+  ],
+  "requiredBeforePublication": [
+    "Final facts supplied and reviewed",
+    "Independent generator review passed",
+    "Actual four-file export completes",
+    "Actual output bytes rehashed",
+    "Public content scan clean",
+    "Final main parent observed",
+    "Only planned documentation paths changed"
+  ],
+  "excludedFromPublicPublication": [
+    "Raw preparatory tar.gz",
+    "Signed download responses",
+    "Session transport payloads",
+    "Any token or credential",
+    "Original user workbook"
+  ],
+  "existingUserLibraryVersionsReplaced": false
+}

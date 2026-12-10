@@ -1,0 +1,200 @@
+{
+  "schema": "yautja.protected-preview-http.v1",
+  "status": "PASS_EXACT_PROTECTED_PREVIEW_HTTP_AND_NATIVE_BYTES",
+  "startedAtUtc": "2026-12-10T05:23:20.928867+00:00",
+  "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "deploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+  "previewUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app",
+  "readyReceipt": {
+    "file": "PROVIDER_READY_RECEIPT.json",
+    "sha256": "64a53217c3ccbb4f60407412bc68b88bb61941addab31974c7214e30a5d2f9f8"
+  },
+  "expectations": {
+    "file": "SAMPLE_EXPECTATIONS_NOT_HTTP_EXECUTED.json",
+    "sha256": "d0218f7d337acb5ff18649f1c822df1e77cafaae4933d556b7e1954ff6be5b0d"
+  },
+  "requests": [
+    {
+      "requestedPath": "/",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 18213,
+      "sha256": "46356a713ed57f8326db6c5e0a779dda14ba071ee2a4072aa710ba638a39469f",
+      "kind": "HTML"
+    },
+    {
+      "requestedPath": "/_next/static/css/f930c089a6afe197.css",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/_next/static/css/f930c089a6afe197.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 126429,
+      "sha256": "5645006fac61068d682188da0b0f00dd5cb6af047e0f2de64791cf8893728399",
+      "kind": "CSS"
+    },
+    {
+      "requestedPath": "/game/assets/v3/actors/yautja/hunter/masks/city.webp",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/game/assets/v3/actors/yautja/hunter/masks/city.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "contentEncoding": null,
+      "bytes": 7558,
+      "sha256": "e0ea4eac05c424de857dcac3a03b2303b80cd3d8374e2a190f67bcc69de9f416",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 7558,
+      "expectedSha256": "e0ea4eac05c424de857dcac3a03b2303b80cd3d8374e2a190f67bcc69de9f416",
+      "expectedGitBlob": "da938d56af79f911f827abb484d5c6ed560b783d",
+      "actualGitBlob": "da938d56af79f911f827abb484d5c6ed560b783d",
+      "matchesCanonicalNativeFile": true
+    },
+    {
+      "requestedPath": "/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "contentEncoding": null,
+      "bytes": 279879,
+      "sha256": "9c07c3210d53ae582bf9555c8cb3b8f882cc6d9edb32fdfed6479f3b2d4658c8",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 279879,
+      "expectedSha256": "9c07c3210d53ae582bf9555c8cb3b8f882cc6d9edb32fdfed6479f3b2d4658c8",
+      "expectedGitBlob": "e0371c019d778e76b352bc0e1042549b6e5bafb2",
+      "actualGitBlob": "e0371c019d778e76b352bc0e1042549b6e5bafb2",
+      "matchesCanonicalNativeFile": true
+    },
+    {
+      "requestedPath": "/game/user-pack/v56/source/Amengi female.png",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/game/user-pack/v56/source/Amengi%20female.png",
+      "status": 200,
+      "contentType": "image/png",
+      "contentEncoding": null,
+      "bytes": 1763273,
+      "sha256": "2fc0d62cd4c21f2abf07b7a529942cfe7eb1dc0e41ff9e721e96c47b7f07473f",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 1763273,
+      "expectedSha256": "2fc0d62cd4c21f2abf07b7a529942cfe7eb1dc0e41ff9e721e96c47b7f07473f",
+      "expectedGitBlob": "45b1aa20a924139b4a8d686bc7ce12698d2740f2",
+      "actualGitBlob": "45b1aa20a924139b4a8d686bc7ce12698d2740f2",
+      "matchesCanonicalNativeFile": true
+    },
+    {
+      "requestedPath": "/game/childhood/v3/clan-canopy-grounds.webp",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/game/childhood/v3/clan-canopy-grounds.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "contentEncoding": null,
+      "bytes": 529712,
+      "sha256": "2bbb5d40b5e337a2f9b593b522aa713134c8c3dc771ff2fcb268c40ef6595c0a",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 529712,
+      "expectedSha256": "2bbb5d40b5e337a2f9b593b522aa713134c8c3dc771ff2fcb268c40ef6595c0a",
+      "expectedGitBlob": "d62e05d6d4ce4fe44449e1d900a358fba6032384",
+      "actualGitBlob": "d62e05d6d4ce4fe44449e1d900a358fba6032384",
+      "matchesCanonicalNativeFile": true
+    },
+    {
+      "requestedPath": "/game/childhood/v3/manifest.json",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/game/childhood/v3/manifest.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 12441,
+      "sha256": "f4865cd3b2f728f8c0d257ffd4ac30a441963dc198f406135283c3d796dfee37",
+      "kind": "JSON",
+      "expectedBytes": 12441,
+      "expectedSha256": "f4865cd3b2f728f8c0d257ffd4ac30a441963dc198f406135283c3d796dfee37",
+      "expectedGitBlob": "b40712995d063ee0885369175543af6639e81f67",
+      "actualGitBlob": "b40712995d063ee0885369175543af6639e81f67",
+      "jsonParsed": true,
+      "matchesCanonicalNativeFile": true
+    },
+    {
+      "requestedPath": "/game/dlc/the-pit/catalogue.json",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/game/dlc/the-pit/catalogue.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 694364,
+      "sha256": "b2d1c3b5b780168bdd2ef6f5d5408df422f41d61777b2b0f6ac675fe828f66cf",
+      "kind": "JSON",
+      "expectedBytes": 694364,
+      "expectedSha256": "b2d1c3b5b780168bdd2ef6f5d5408df422f41d61777b2b0f6ac675fe828f66cf",
+      "expectedGitBlob": "25daf7c7a60598814757f386308ae3eba71ba6a3",
+      "actualGitBlob": "25daf7c7a60598814757f386308ae3eba71ba6a3",
+      "jsonParsed": true,
+      "matchesCanonicalNativeFile": true
+    },
+    {
+      "requestedPath": "/game/dlc/the-pit/status.json",
+      "finalUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app/game/dlc/the-pit/status.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "contentEncoding": null,
+      "bytes": 16441,
+      "sha256": "c2c53f5f901113fa3c6a0da44d0752cd70a135ebb3c850bbf11ea2a53175265a",
+      "kind": "JSON",
+      "expectedBytes": 16441,
+      "expectedSha256": "c2c53f5f901113fa3c6a0da44d0752cd70a135ebb3c850bbf11ea2a53175265a",
+      "expectedGitBlob": "dc89973c050f0df07e008bad8f85e8f17b247136",
+      "actualGitBlob": "dc89973c050f0df07e008bad8f85e8f17b247136",
+      "jsonParsed": true,
+      "matchesCanonicalNativeFile": true
+    }
+  ],
+  "authentication": {
+    "method": "Connector-authorized temporary share URL and origin-scoped in-memory cookie",
+    "shareUrlRecorded": false,
+    "cookiesRecorded": false,
+    "protectionChanged": false,
+    "sameOriginRedirects": 1
+  },
+  "limits": [
+    "Nine logical resource GETs; authentication redirects may add transport requests.",
+    "No browser gameplay, frame rate or artistic 1:1 qualification.",
+    "Four image byte identities are checked; no fresh image decoder runs here.",
+    "No final admission, main merge or production promotion is inferred from this preview.",
+    "No earlier preview result is relabelled with these identities."
+  ],
+  "logicalGetCount": 9,
+  "http200Count": 9,
+  "matchedNativeFiles": 7,
+  "parsedJsonFiles": 3,
+  "matchedImageFiles": 4,
+  "freshImageDecodes": 0,
+  "htmlLanguage": "fr",
+  "servedBadge": "b1d5d766",
+  "version": "1.6.1",
+  "jsonStructures": [
+    {
+      "path": "/game/childhood/v3/manifest.json",
+      "rootType": "dict",
+      "rootKeys": [
+        "version",
+        "scope",
+        "assets"
+      ]
+    },
+    {
+      "path": "/game/dlc/the-pit/catalogue.json",
+      "rootType": "dict",
+      "rootKeys": [
+        "schemaVersion",
+        "gameId",
+        "contentVersion",
+        "packs"
+      ]
+    },
+    {
+      "path": "/game/dlc/the-pit/status.json",
+      "rootType": "dict",
+      "rootKeys": [
+        "schemaVersion",
+        "packs"
+      ]
+    }
+  ],
+  "finishedAtUtc": "2026-12-10T05:23:24.918332+00:00"
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "yautja.qualified-source-light-http-inputs.v1",
+  "status": "TEMPLATE_NOT_EXECUTABLE",
+  "deliveryCommit": null,
+  "nativeOriginCommit": null,
+  "mergedMainCommit": null,
+  "deploymentId": null,
+  "previewState": null,
+  "newBuildExecuted": false,
+  "sampleFiles": [
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/masks/city.webp",
+      "bytes": 7558,
+      "sha256": "e0ea4eac05c424de857dcac3a03b2303b80cd3d8374e2a190f67bcc69de9f416",
+      "gitBlob": "da938d56af79f911f827abb484d5c6ed560b783d"
+    },
+    {
+      "path": "/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "bytes": 279879,
+      "sha256": "9c07c3210d53ae582bf9555c8cb3b8f882cc6d9edb32fdfed6479f3b2d4658c8",
+      "gitBlob": "e0371c019d778e76b352bc0e1042549b6e5bafb2"
+    },
+    {
+      "path": "/game/user-pack/v56/source/Amengi female.png",
+      "bytes": 1763273,
+      "sha256": "2fc0d62cd4c21f2abf07b7a529942cfe7eb1dc0e41ff9e721e96c47b7f07473f",
+      "gitBlob": "45b1aa20a924139b4a8d686bc7ce12698d2740f2"
+    },
+    {
+      "path": "/game/childhood/v3/clan-canopy-grounds.webp",
+      "bytes": 529712,
+      "sha256": "2bbb5d40b5e337a2f9b593b522aa713134c8c3dc771ff2fcb268c40ef6595c0a",
+      "gitBlob": "d62e05d6d4ce4fe44449e1d900a358fba6032384"
+    },
+    {
+      "path": "/game/childhood/v3/manifest.json",
+      "bytes": 12441,
+      "sha256": "f4865cd3b2f728f8c0d257ffd4ac30a441963dc198f406135283c3d796dfee37",
+      "gitBlob": "b40712995d063ee0885369175543af6639e81f67"
+    },
+    {
+      "path": "/game/dlc/the-pit/catalogue.json",
+      "bytes": 694364,
+      "sha256": "b2d1c3b5b780168bdd2ef6f5d5408df422f41d61777b2b0f6ac675fe828f66cf",
+      "gitBlob": "25daf7c7a60598814757f386308ae3eba71ba6a3"
+    },
+    {
+      "path": "/game/dlc/the-pit/status.json",
+      "bytes": 16441,
+      "sha256": "c2c53f5f901113fa3c6a0da44d0752cd70a135ebb3c850bbf11ea2a53175265a",
+      "gitBlob": "dc89973c050f0df07e008bad8f85e8f17b247136"
+    }
+  ],
+  "sourceComposition": {
+    "path": null,
+    "sha256": null
+  },
+  "qualifiedPreviewVerification": {
+    "path": null,
+    "sha256": null
+  },
+  "providerObservation": {
+    "path": null,
+    "sha256": null
+  },
+  "mainObservation": {
+    "path": null,
+    "sha256": null
+  },
+  "sourceMainBuildIdentity": {
+    "path": null,
+    "sha256": null
+  }
+}

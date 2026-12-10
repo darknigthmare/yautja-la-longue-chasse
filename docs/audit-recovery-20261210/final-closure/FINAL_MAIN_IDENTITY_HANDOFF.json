@@ -1,0 +1,33 @@
+{
+  "status": "FINAL_MAIN_METADATA_FETCH_AND_IDENTITY_PASS",
+  "observedAtUtc": "2026-12-10T06:15:28.635796+00:00",
+  "fetch": {
+    "command": [
+      "git",
+      "fetch",
+      "--filter=blob:none",
+      "--no-tags",
+      "--no-write-fetch-head",
+      "origin",
+      "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+    ],
+    "exitCode": 0,
+    "depthOptionUsed": false,
+    "fetchHeadWritten": false,
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity": {
+    "path": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+    "bytes": 19329,
+    "sha256": "807681c4039b65245382c1ca4bce8ac5e7444facf9920147df4327285039abc9",
+    "main": {
+      "requested": true,
+      "verified": true,
+      "commit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "tree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+      "admittedHeadAncestor": true,
+      "entireTreeIdenticalToAdmittedHead": true
+    }
+  },
+  "productionActionPerformed": false
+}

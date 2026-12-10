@@ -1,0 +1,213 @@
+{
+  "status": "OFFICIAL_ISLES_113_NATIVE_MULTICLIENT_PASS",
+  "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "sourceTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+  "runId": 48479631524,
+  "jobId": 148923710129,
+  "receiverJobId": 148923710072,
+  "sourceCheckoutEvidence": "Both official job logs print exact 113fd49e from git log -1 --format=%H.",
+  "multiclient": {
+    "passed": 21,
+    "expected": 21,
+    "errors": 0,
+    "warnings": 0,
+    "crashes": 0
+  },
+  "receiver": {
+    "passed": 13,
+    "expected": 13,
+    "evidence": "Official completed job log, no duplicate receiver artifact downloaded."
+  },
+  "artifact": {
+    "artifactId": 16370266845,
+    "artifactBytes": 2344534,
+    "artifactSha256": "f580537451b830988f9aa8fb878b02c898761c293d08956a0d64a6740de0f549",
+    "apiDigest": "sha256:f580537451b830988f9aa8fb878b02c898761c293d08956a0d64a6740de0f549"
+  },
+  "reportSha256": "30f59bc410c34eee0d143eaee6e273836491102c677bd896d30adf10a7c221bb",
+  "sourceRehash": {
+    "files": 970,
+    "bytes": 21388319,
+    "missing": []
+  },
+  "nativeAssetOidChecks": 153,
+  "captureCount": 16,
+  "serviceObservations": [
+    {
+      "socket": 1,
+      "upgradeAt": 1796880560022,
+      "helloAt": 1796880560279,
+      "upgradeToHelloMs": 257,
+      "counts": {
+        "hello": 1,
+        "appearance": 1,
+        "presentation": 87,
+        "input": 87,
+        "vocal": 2
+      },
+      "dropped": 0,
+      "events": [
+        {
+          "event": "received-close-frame",
+          "at": 1796880582965,
+          "nowMs": 103241.566445,
+          "code": null,
+          "reason": ""
+        },
+        {
+          "event": "end",
+          "at": 1796880582967,
+          "nowMs": 103243.592114
+        },
+        {
+          "event": "close",
+          "at": 1796880582967,
+          "nowMs": 103243.701199,
+          "hadError": false,
+          "destroyed": true,
+          "bytesRead": 44787,
+          "bytesWritten": 203487,
+          "roomSize": 1
+        }
+      ]
+    },
+    {
+      "socket": 2,
+      "upgradeAt": 1796880572314,
+      "helloAt": 1796880572361,
+      "upgradeToHelloMs": 47,
+      "counts": {
+        "hello": 1,
+        "appearance": 1,
+        "presentation": 29,
+        "input": 29
+      },
+      "dropped": 0,
+      "events": [
+        {
+          "event": "received-close-frame",
+          "at": 1796880584255,
+          "nowMs": 104531.776713,
+          "code": null,
+          "reason": ""
+        },
+        {
+          "event": "end",
+          "at": 1796880584255,
+          "nowMs": 104532.263436
+        },
+        {
+          "event": "close",
+          "at": 1796880584256,
+          "nowMs": 104532.363036,
+          "hadError": false,
+          "destroyed": true,
+          "bytesRead": 15486,
+          "bytesWritten": 121440,
+          "roomSize": 0
+        }
+      ]
+    },
+    {
+      "socket": 3,
+      "upgradeAt": 1796880580855,
+      "helloAt": 1796880580864,
+      "upgradeToHelloMs": 9,
+      "counts": {
+        "hello": 1
+      },
+      "dropped": 0,
+      "events": [
+        {
+          "event": "received-close-frame",
+          "at": 1796880581752,
+          "nowMs": 102028.888002,
+          "code": null,
+          "reason": ""
+        },
+        {
+          "event": "end",
+          "at": 1796880581754,
+          "nowMs": 102030.448291
+        },
+        {
+          "event": "close",
+          "at": 1796880581754,
+          "nowMs": 102030.843436,
+          "hadError": false,
+          "destroyed": true,
+          "bytesRead": 441,
+          "bytesWritten": 13506,
+          "roomSize": 2
+        }
+      ]
+    }
+  ],
+  "transportObservations": [
+    {
+      "url": "http://127.0.0.1:34261/?hunter=a&transport=local&localUrl=ws%3A%2F%2F127.0.0.1%3A37143%2Fisles",
+      "localRoomAfterCleanup": null,
+      "dropped": 0,
+      "sockets": 1,
+      "events": [
+        {
+          "socket": 1,
+          "event": "open",
+          "at": 1796880560277,
+          "nowMs": 2241.3000000000175,
+          "phase": "local-runtime",
+          "readyState": 1
+        },
+        {
+          "socket": 1,
+          "event": "close",
+          "at": 1796880583035,
+          "nowMs": 24999.300000000017,
+          "phase": "local-document",
+          "code": 1000,
+          "reason": "",
+          "wasClean": true,
+          "readyState": 3
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:34261/?hunter=b&transport=local&localUrl=ws%3A%2F%2F127.0.0.1%3A37143%2Fisles",
+      "localRoomAfterCleanup": null,
+      "dropped": 0,
+      "sockets": 1,
+      "events": [
+        {
+          "socket": 1,
+          "event": "open",
+          "at": 1796880572359,
+          "nowMs": 11486.299999999988,
+          "phase": "local-runtime",
+          "readyState": 1
+        },
+        {
+          "socket": 1,
+          "event": "close",
+          "at": 1796880584305,
+          "nowMs": 23432.5,
+          "phase": "local-document",
+          "code": 1000,
+          "reason": "",
+          "wasClean": true,
+          "readyState": 3
+        }
+      ]
+    }
+  ],
+  "ledger": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/isles/SOURCE_ASSET_CAPTURE_LEDGER.json",
+    "bytes": 281069,
+    "sha256": "3e986a9eb63b566b1fc5fc16db14577518a551a0f2adb7ac245645d557f25a2e"
+  },
+  "limitations": [
+    "Source hashes and asset Git identities are checked; no new bitmap downloaded from source.",
+    "No local browser or runtime was re-executed.",
+    "This receipt does not transfer success to earlier heads or certify the whole campaign."
+  ],
+  "runtimeReexecuted": false
+}

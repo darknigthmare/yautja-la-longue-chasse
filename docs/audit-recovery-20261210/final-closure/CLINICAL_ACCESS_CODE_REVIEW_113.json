@@ -1,0 +1,426 @@
+{
+  "schema": "yautja.player-medical-access-code-review.v1",
+  "status": "EXACT_SOURCE_CODE_REVIEW_COMPLETE_NO_NEW_GAMEPLAY_EXECUTION",
+  "reviewedAt": "2026-12-10T06:44:20.790024+00:00",
+  "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "sharedTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+  "method": "Read exact Git objects with --no-lazy-fetch and protocol.allow=never. No application change, new test, replay, fetch or deployment.",
+  "homeworld": {
+    "buildingId": "clan-lodge",
+    "buildingDisplayedName": "Maison des délégations",
+    "district": "clans",
+    "outsideInteraction": "Entrer · Maison des délégations",
+    "insideServiceId": "medbay-service",
+    "insideServiceDisplayedName": "Maison des soins",
+    "npcDisplayedName": "Soigneuse des délégations",
+    "route": [
+      "Entrer dans la Maison des délégations.",
+      "Marcher jusqu’au point physique Maison des soins.",
+      "Interagir avec ce point puis choisir Accéder au service."
+    ],
+    "panelEyebrow": "Maison des soins · chambre de reconstruction",
+    "panelHeading": "Retrouver la chasse",
+    "presence": "The saved location must belong to this save owner and the native actor must be near the original service point inside clan-lodge. Merely opening a menu does not establish presence.",
+    "youthRestriction": {
+      "displayedLabel": "Formation préalable requise",
+      "condition": "A save with a prologue remains in youth appearance/access mode until getChronicleRank(prologue.chronicle) is blooded, adjutant, elite, elder or ancient.",
+      "servicesLocked": [
+        "armory",
+        "customization",
+        "training",
+        "medbay",
+        "pit"
+      ],
+      "legacyWithoutPrologue": "Existing adult access remains available when prologue is absent.",
+      "notUniversalEarlyCampaignAccess": true
+    },
+    "evidenceBoundary": "The current station browser proof begins at the declared interior entrance and walks to the real service. The exterior building entry path was established by code reading here; it was not a newly executed exterior journey."
+  },
+  "ship": {
+    "roomId": "medical-bay",
+    "roomDisplayedName": "Baie médicale",
+    "route": [
+      "Depuis le débrief, Retour au vaisseau.",
+      "Ouvrir Plan du vaisseau puis choisir Baie médicale.",
+      "Depuis Passerelle de navigation : ascenseur nord vers Galerie des trophées, puis porte est vers Baie médicale.",
+      "Confirmer les passages de porte réels pendant la marche guidée.",
+      "Rejoindre le poste si nécessaire, puis Utiliser · Baie médicale."
+    ],
+    "panelEyebrow": "Infirmerie du vaisseau",
+    "panelHeading": "Retrouver la chasse",
+    "controls": "Use the displayed interaction binding or its button; keyboard bindings can be customized.",
+    "presence": "The native actor must approach the medical station; every intervention rechecks the real position.",
+    "careScope": "Essential free treatment and reconstruction are available onboard. Elective replacement requires the clan workshop.",
+    "evidenceBoundary": "This native walking/door/service chain was actually executed in the distinct official 113 medical run; no new run was made for this note."
+  },
+  "careLabels": [
+    "Restaurer les fonctions · gratuit",
+    "Poser une reconstruction · gratuit"
+  ],
+  "youthAnatomicalCrossCheck": {
+    "ordinaryHuntInputGate": "GameClient disables playerTraumaEnabledV1 unless evaluateClanShipAccess allows autonomous operations and the first jungle-vey is already completed.",
+    "independentSettlementGate": "GameClient passes protectedEncounter=true when the same clan-ship rank gate refuses access, and during the first incomplete jungle-vey.",
+    "settlementConsequence": "settlePlayerProstheticsHuntV1 ignores anatomical evidence in a protected encounter and playerTraumaFromFailedHuntV1 returns no generic incapacity for a protected encounter.",
+    "rankRelation": "evaluateClanShipAccess uses the same blooded/adjutant/elite/elder/ancient rank list; a valid campaign locked by the youth medical gate is protected against the ordinary native anatomical event.",
+    "otherWritersRead": "Amengi rejects anatomical evidence outright; Reserve and capture writers author torso severe-incapacitation records rather than severing evidence.",
+    "establishedConclusion": "No native pre-Blooded limb-loss write is established along these reviewed campaign paths. The ordinary hunt is protected both before the hit observer and at settlement.",
+    "remainingPriority3Criterion": "Do not infer universal access for every possible non-anatomical youth incapacity, imported save, future scene or future medical writer. Their early-care/recovery route remains a specific coverage criterion until individually established.",
+    "noPostQualificationCodeChange": true
+  },
+  "officialMedicalProof": {
+    "runId": 48479631360,
+    "jobId": 148923709024,
+    "receiptPath": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_FINAL_RECEIPT.json",
+    "receiptSha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877",
+    "counts": {
+      "node": 47,
+      "station": 19,
+      "nativeReturn": 12
+    },
+    "notNewExecution": true
+  },
+  "sources": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 714375,
+      "sha256": "f928ff06e4cb15e2d42e2b86c06c839f8f5af6988da8f2d6edbc910af013f8ea",
+      "gitBlob": "99d5d67c3f0a89ad24776af1b8bd572671b3f069",
+      "anchors": [
+        {
+          "text": "const protectedMedicalEncounterV1",
+          "lines": [
+            6395
+          ]
+        },
+        {
+          "text": "playerTraumaEnabledV1={evaluateClanShipAccess",
+          "lines": [
+            10568
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1029972,
+      "sha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa",
+      "gitBlob": "34321ec6e850b90062c0e0fb9df59e8accafa16b",
+      "anchors": [
+        {
+          "text": "observePlayerAnatomicalTraumaV1({ enabled: state.playerTraumaEnabledV1",
+          "lines": [
+            10788
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/HomeworldHub.tsx",
+      "bytes": 255132,
+      "sha256": "af05e791c5d8b78b56ccdd48914d53e8a06858535242765e4c7b82ebb41f4d25",
+      "gitBlob": "228b9c22d763d8333ab551efd1979a24a6c8402a",
+      "anchors": [
+        {
+          "text": "youthServiceLocked",
+          "lines": [
+            1868,
+            2468
+          ]
+        },
+        {
+          "text": "Formation préalable requise",
+          "lines": [
+            2468
+          ]
+        },
+        {
+          "text": "Accéder au service",
+          "lines": [
+            2468
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/homeworldCity.ts",
+      "bytes": 54066,
+      "sha256": "e1dd6fad296039ddbbcea2835177556ec9e14342b0deacbeaaa21f8819ddecd0",
+      "gitBlob": "a53b15bf4f0a89edbb0e585ab6aff4242fee6119",
+      "anchors": [
+        {
+          "text": "Maison des délégations",
+          "lines": [
+            264
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/homeworldInteriorsV64.ts",
+      "bytes": 16012,
+      "sha256": "7a536e7f5873b893de4f9f2d12f4ac91c9e982932316f99a5e9a3b60f7f682c8",
+      "gitBlob": "c0da3777eb4054993a2d10008e10892fa46a9777",
+      "anchors": [
+        {
+          "text": "Maison des délégations",
+          "lines": [
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/homeworld.ts",
+      "bytes": 34950,
+      "sha256": "965135e2e055afd9fda4900908c8303f53ed7fe21ea16dc5461cc34728d459d2",
+      "gitBlob": "7a8a018965a2eb54a0e4acccc57eff1d1404e2e4",
+      "anchors": [
+        {
+          "text": "Maison des soins",
+          "lines": [
+            160
+          ]
+        },
+        {
+          "text": "Soigneuse des délégations",
+          "lines": [
+            98
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/homeworldAccessV69.ts",
+      "bytes": 1807,
+      "sha256": "f755bd229595cf1875c1acbc03bf767d63a6ba4d1e5a96d3350687d04091b2ea",
+      "gitBlob": "865eb85017447e609d20f01e35260d3e30a53c57",
+      "anchors": [
+        {
+          "text": "usesHomeworldYouthAppearanceV69",
+          "lines": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/clanShipOperations.ts",
+      "bytes": 79533,
+      "sha256": "fbd7231dd9e52f28109971f0ad1b3a11539c319eb086b7bf10c6d2db12faad66",
+      "gitBlob": "3bc43e2a465a76ab168c8b8a820dfbe6bf89221a",
+      "anchors": [
+        {
+          "text": "export function evaluateClanShipAccess",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/ShipInterior25D.tsx",
+      "bytes": 46083,
+      "sha256": "99b0171a2c64522c669e80c67455d5b9362d108e828c8149cbd0315340de5f57",
+      "gitBlob": "3dabd141940a298fdf0af4a6938c5076299a8ff6",
+      "anchors": [
+        {
+          "text": "Plan du vaisseau",
+          "lines": [
+            511,
+            596
+          ]
+        },
+        {
+          "text": "Rejoindre le poste",
+          "lines": [
+            592,
+            621
+          ]
+        },
+        {
+          "text": "Utiliser ·",
+          "lines": [
+            472
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/shipInterior25d.ts",
+      "bytes": 22737,
+      "sha256": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1",
+      "gitBlob": "493756371c98c90824fd33285840b044790d62fb",
+      "anchors": [
+        {
+          "text": "Baie médicale",
+          "lines": [
+            69
+          ]
+        },
+        {
+          "text": "Galerie des trophées",
+          "lines": [
+            69
+          ]
+        },
+        {
+          "text": "Passerelle de navigation",
+          "lines": [
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/ProstheticsWorkshopPanelV1.tsx",
+      "bytes": 10892,
+      "sha256": "f576bd0778d65d7bba4dba85b62bcd7cb3a0150c847c4fdddad7ad2a4c46c6b2",
+      "gitBlob": "1b236b1fa8887a3b7cdf7476f0b95e3f43286136",
+      "anchors": [
+        {
+          "text": "Retrouver la chasse",
+          "lines": [
+            65
+          ]
+        },
+        {
+          "text": "Infirmerie du vaisseau",
+          "lines": [
+            64
+          ]
+        },
+        {
+          "text": "Maison des soins · chambre de reconstruction",
+          "lines": [
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "bytes": 30723,
+      "sha256": "7e7d641aa410c495b6b0e4ab561192d3e04d95c08a887fd39e62ffbf7671f6ec",
+      "gitBlob": "e822464366ccc469170b32c2836a68d41fb8ede3",
+      "anchors": [
+        {
+          "text": "export function settlePlayerProstheticsHuntV1",
+          "lines": [
+            431
+          ]
+        },
+        {
+          "text": "export function playerTraumaFromFailedHuntV1",
+          "lines": [
+            421
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/playerProstheticsAccessV1.ts",
+      "bytes": 2181,
+      "sha256": "2c7f36680a8d813c49122eb701c80ddd21d6b0813e998e4a20bc7517c41d431d",
+      "gitBlob": "9db48101ab9b021baacdaf7a995df7a591670e9d",
+      "anchors": [
+        {
+          "text": "medbay-service",
+          "lines": [
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/playerProstheticsCombatV1.ts",
+      "bytes": 4277,
+      "sha256": "dfc7cb56cb19607befa505faa4a4c762c5b4f937678b757b1bc7e5f805d6c5f0",
+      "gitBlob": "842f5111cb2365954ad4df3e0d01ce9a1a4713db",
+      "anchors": [
+        {
+          "text": "guardian-blade",
+          "lines": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/amengiPlayerMedicalV1.ts",
+      "bytes": 2934,
+      "sha256": "45e3bd38db4b8d8c38c30838b2233008fff0d45c523125cade245d7372400784",
+      "gitBlob": "90f3939afc31c5d65125c6db293a3526a1abe196",
+      "anchors": [
+        {
+          "text": "if (result.playerAnatomicalTraumaV1 !== undefined) return null;",
+          "lines": [
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/reserveHuntMedicalV1.ts",
+      "bytes": 4875,
+      "sha256": "9861d30f4544299de86e765fabf147cc822a1ac8cd1e7b38dfbfa8d6140dac49",
+      "gitBlob": "37f7e7bd895f2f5f4dbdaf98a69c829d21b80f19",
+      "anchors": [
+        {
+          "text": "slot: 'torso'",
+          "lines": [
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/systems/reserveCaptureExpeditionV2.ts",
+      "bytes": 51257,
+      "sha256": "e039a4110e7b93e849f16f48d6acd56ad4490b7967b12f9c79d4545eefa66bc6",
+      "gitBlob": "3067e4309c628337793ea88167fd5c32159490f4",
+      "anchors": [
+        {
+          "text": "slot: 'torso'",
+          "lines": [
+            469
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs",
+      "bytes": 16155,
+      "sha256": "8c4fa256fe890f0314e9531ead6171606837870b3e06413f502e699cb6725d7d",
+      "gitBlob": "ad5e3d5975caf0d44bd1f1ded089bc5d67fa2138",
+      "anchors": [
+        {
+          "text": "Accéder au service",
+          "lines": [
+            203
+          ]
+        }
+      ]
+    },
+    {
+      "path": "scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+      "bytes": 13069,
+      "sha256": "468a757f9c0f7e4c129429ec726f06cf25328a90d126c58d893cf4d46d8e62ed",
+      "gitBlob": "868a905d2c26db430bde2b0ed3bd868cd19354fd",
+      "anchors": [
+        {
+          "text": "Retour au vaisseau",
+          "lines": [
+            108
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "This is a derived code-reading note; the official medical receipt, ZIP, source proof and package index remain unchanged.",
+    "It does not certify final prosthetic art or additional weapon functionality.",
+    "It does not create or presume a production READY or public HTTP result."
+  ]
+}

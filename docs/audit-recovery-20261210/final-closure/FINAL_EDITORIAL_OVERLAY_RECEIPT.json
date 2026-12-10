@@ -1,0 +1,23 @@
+{
+  "status": "EDITORIAL_OVERLAY_PREPARED_NOT_EXPORTED",
+  "baseSha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+  "generatorSha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+  "factsSha256": "f0299b5a880d56cf2998abd7eeeb966d8f2acb49b1a2687a86045aa1b45c7d71",
+  "helperSha256": "305965d3474b52f6e23f91178023ab739ae09281032d652a0856bc7378541a63",
+  "proposalSha256": "32b7bf33c40ca6b45de1a83b7d87d5d31ffef7821056d35fd063ea7cb37d154f",
+  "proposalBytes": 81708,
+  "changedPriorityRanks": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    9
+  ],
+  "historical19cQualificationUnchanged": true,
+  "rankTitleNextLoreUnchanged": true,
+  "acceptanceUnchangedExceptPinnedPriority3Boundary": true,
+  "clinicalAccessCodeReviewIncluded": true,
+  "newGameExecutionPerformed": false,
+  "fourFinalReportsRendered": false
+}

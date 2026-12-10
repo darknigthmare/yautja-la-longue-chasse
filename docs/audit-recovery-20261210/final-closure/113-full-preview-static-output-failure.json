@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-12-10 05:52:28 UTC",
+  "deployment": {
+    "id": "dpl_4J6M6zkZsQmaEw2x8W2X5qs4Cw87",
+    "url": "yautja-la-longue-chasse-numwnio8o-darknigthmares-projects.vercel.app",
+    "state": "ERROR",
+    "readyState": "ERROR",
+    "target": null,
+    "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "errorCode": "BUILD_UTILS_SPAWN_1"
+  },
+  "failure": {
+    "text": "Static compaction refused: Final static copy requires 13486007470 free bytes; available 12089651200 after disposable build cleanup",
+    "at": "2026-12-10T05:49:26.064Z",
+    "requiredBytes": 13486007470,
+    "availableBytes": 12089651200,
+    "deficitBytes": 1396356270
+  },
+  "schema": "yautja.provider-full-preview-failure.v1",
+  "status": "OBSERVED_FULL_SOURCE_PREVIEW_ERROR_STATIC_VOLUME",
+  "events": {
+    "path": "/vercel/sandbox/delivery-observations/113-full-preview-final-50-events.json.gz",
+    "returned": 50,
+    "entireLogClaimed": false,
+    "sha256": "b63b2365de0ee639b041bc6d4622c3764568f2c32f192d35d2f8b32c07451ee4",
+    "decodedSha256": "986907517b2cdf197b0358708d76fb8bdb24c3dfab32f8d76b83075b53139b06"
+  },
+  "qualifiedDeliveryPreview": {
+    "deploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+    "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+    "originCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "status": "READY_IN_DISTINCT_VERIFIED_RECEIPT",
+    "proof": "/vercel/sandbox/delivery-98c71781-live/READY_BUILD_HTTP_CHECKPOINT_v2.json"
+  },
+  "limits": [
+    "This automatic complete-repository preview is distinct from the qualified source-light H77 preview.",
+    "No production status is inferred from this preview failure.",
+    "No quota, project setting, volume guard or deployment protection was changed.",
+    "The current public alias requires its own fresh observation after the authorized delivery."
+  ]
+}

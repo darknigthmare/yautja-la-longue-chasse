@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "status": "DATED_OBSERVATIONS_NOT_FINAL_QUALIFICATION",
+  "preparedAtUtc": "2026-12-10T02:43:50.486834+00:00",
+  "reportedBy": "Root read-only observations; no new independent run or deployment by this file.",
+  "head": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "ci": {
+    "observedAtUtc": "2026-12-10T02:41:49Z",
+    "successfulWorkflows": 27,
+    "expectedWorkflows": 53,
+    "failedWorkflows": 0,
+    "globalVerdict": "IN_PROGRESS",
+    "medicalRun": 48457031065,
+    "medicalStatus": "SUCCESS",
+    "medicalExactArtifactCollection": "IN_PROGRESS_BY_CLINICAL_REVIEWER"
+  },
+  "automaticFullRepositoryPreview": {
+    "deploymentId": "dpl_Du4ArRNbLtjcgTAs3FoRWcTz4WGX",
+    "source": "8c4884c3543992c72fa6905b91fb41707157ac89",
+    "url": "https://yautja-la-longue-chasse-lr59t2kvy-darknigthmares-projects.vercel.app",
+    "status": "BUILDING",
+    "lastObservedStage": "Clone started at 2026-12-10T02:30:26Z; only three log lines, no compilation observed yet."
+  },
+  "qualifiedSourceLightPreview": {
+    "deploymentId": "dpl_88dnyNuNdXS7EYU1hicJ7sKfEHDz",
+    "source": "5aee587b8bc5b5b17b9938b85f5f1b35acd31662",
+    "nativeOrigin": "5ad1aa6bbfe389fdac1cfac634b539079493d74b",
+    "status": "READY",
+    "url": "https://yautja-la-longue-chasse-o73nppje7-darknigthmares-projects.vercel.app"
+  },
+  "newProductionClaimed": false
+}

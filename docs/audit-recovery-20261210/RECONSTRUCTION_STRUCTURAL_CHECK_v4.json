@@ -1,0 +1,153 @@
+{
+  "historicalSheetsPreservedByteExact": 5,
+  "historicalFormulasPreserved": 5,
+  "historicalFormulaExpressionsAndCachedValues": [
+    {
+      "sheet": "Priorités",
+      "cell": "C5",
+      "formula": "COUNTA('Campagne source'!C6:C73)",
+      "formulaAttributes": {},
+      "cachedValue": "68"
+    },
+    {
+      "sheet": "Priorités",
+      "cell": "E5",
+      "formula": "COUNTIFS('Campagne source'!E6:E73,\"Raccordé\")",
+      "formulaAttributes": {},
+      "cachedValue": "67"
+    },
+    {
+      "sheet": "Priorités",
+      "cell": "C6",
+      "formula": "COUNTIFS('Campagne source'!E6:E73,\"Mission partielle\")",
+      "formulaAttributes": {},
+      "cachedValue": "1"
+    },
+    {
+      "sheet": "Priorités",
+      "cell": "E6",
+      "formula": "COUNT(B10:B19)",
+      "formulaAttributes": {},
+      "cachedValue": "10"
+    },
+    {
+      "sheet": "Actualisation",
+      "cell": "C5",
+      "formula": "COUNTA(B35:B60)",
+      "formulaAttributes": {},
+      "cachedValue": "26"
+    }
+  ],
+  "historicalNativeHyperlinksPreserved": 90,
+  "historicalStyleIndicesAndDefinitionsPreserved": true,
+  "newSheet": "Résultat 09-12",
+  "newSheetActive": true,
+  "freezePane": "C3",
+  "priorityRanksNumeric": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "autoFilter": "A2:G12",
+  "worksheetRows": 332,
+  "addedNativeHyperlinks": 64,
+  "unchangedOriginalZipParts": [
+    {
+      "path": "xl/theme/theme1.xml",
+      "bytes": 3554,
+      "sha256": "b07930cca8aa367bbd98107c3fd75cb7a84b28ffe5823ab7fed4feba28ca55d7"
+    },
+    {
+      "path": "xl/sharedStrings.xml",
+      "bytes": 115,
+      "sha256": "188ef751ff00440752511a2b19781b8f4c4f53a52560765fc3c0cbef1fb25e4f"
+    },
+    {
+      "path": "xl/worksheets/sheet1.xml",
+      "bytes": 8706,
+      "sha256": "5b22cf9f2e1bddba2e85ca514bfd814db71b3113cd2b21aac56b7c81a75270c5"
+    },
+    {
+      "path": "xl/worksheets/sheet2.xml",
+      "bytes": 11137,
+      "sha256": "288cca24be1d5ac1d6833764479b0cf0396af168fae7b85d985b67db84f31d18"
+    },
+    {
+      "path": "xl/worksheets/sheet3.xml",
+      "bytes": 40036,
+      "sha256": "6364632bbfb7a19f4fdd9db4373e896a21fefff986783f9171343023a78a6cbf"
+    },
+    {
+      "path": "xl/worksheets/sheet4.xml",
+      "bytes": 24166,
+      "sha256": "d996ab939ef84b0f6029747c1202ab0131282d1efdf5d55032c20e371861a8bd"
+    },
+    {
+      "path": "xl/worksheets/sheet5.xml",
+      "bytes": 40697,
+      "sha256": "ecc1e3fafbb26e750a7f363bd71d1d98e93b72a12c9240a771bea0c129bf7322"
+    },
+    {
+      "path": "_rels/.rels",
+      "bytes": 296,
+      "sha256": "91f6f9eea4bf96876b3d8b915cc4bbc4c04690eae443ae5c7e74a05836e31ca5"
+    },
+    {
+      "path": "xl/worksheets/_rels/sheet3.xml.rels",
+      "bytes": 24538,
+      "sha256": "06321ba48d13bb0c58f000f7bb78ae7ab20f322d1b64d6d46bf0de77dc336036"
+    },
+    {
+      "path": "xl/worksheets/_rels/sheet5.xml.rels",
+      "bytes": 3080,
+      "sha256": "77ebea628b5b3df5bc9dea9020dc4da067f61078d4902abed3f526255654ca3f"
+    }
+  ],
+  "worksheetPayloadBytesPreserved": true,
+  "compressedZipArchiveBytesNotClaimedIdentical": true,
+  "nativeExcelApplicationExecuted": false,
+  "formulaRecalculationPerformed": false,
+  "schemaVersion": 2,
+  "status": "PASS_STRUCTURAL_RECONSTRUCTION_CHECK_ONLY",
+  "generatedAtUtc": "2026-12-10T02:30:17.388123+00:00",
+  "scopeStatus": "PREPARATOIRE_33_FUSIONNEES_4_EN_QUALIFICATION",
+  "baselineWorkbookSha256": "2d6181d9a28c80040068dc357b0bb79b2ee7eec317fdde29bc03ab493b5241ae",
+  "baselineWorkbookGitBlob": "3b4f4c1891de9ea174b667e2406530208bc78092",
+  "baselineReportGitBlob": "887888d7c1835b8169e839f5d375278dd6d2cc50",
+  "baselineReportPreservedVerbatim": true,
+  "generatorSha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+  "generatorGitBlob": "ca777e66f747cb0112da604ed9984b42fb63f411",
+  "inputDataSha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+  "mergeInfoSha256": null,
+  "artifactsWritten": false,
+  "finalExport": false,
+  "newGameExecutionPerformed": false,
+  "newArtisticCertification": false,
+  "newDeploymentPerformed": false,
+  "librarySavePerformed": false,
+  "artifacts": [
+    {
+      "name": "AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "bytes": 59101,
+      "sha256": "ebae58073180be58338aa6809086247df2994c4a2f1de7c3d1662febba967c8c"
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.md",
+      "bytes": 61135,
+      "sha256": "2b1358c05b0f8631b1c438644f5051209f211cea62d6b25c0fe4f43f7fdd6156"
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.json",
+      "bytes": 98183,
+      "sha256": "bca87c85393d5f8f45c9cf4bd034065e4480d0ee3bdc62242fea23ccf065013f"
+    }
+  ],
+  "claim": "Structure and preservation only. In check-only mode the three prospective documents exist in memory only; no final deliverable is written."
+}

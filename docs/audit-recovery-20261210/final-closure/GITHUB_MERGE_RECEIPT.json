@@ -1,0 +1,111 @@
+{
+  "schema": "yautja.final-main-merge.v1",
+  "status": "MERGED_QUALIFIED_TREE_ALL_SOURCE_PRS_CLOSED",
+  "mergeResult": {
+    "sha": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "commit": {
+    "sha": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "node_id": "C_kwDOTcpPaNoAKGM4MzQ1Zjc0YTAxZWY0OTFmMTE0NWZkMjBkNzFmNzJjMGNmMDQ3NjY",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "author": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-10T06:11:48Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-10T06:11:48Z"
+    },
+    "tree": {
+      "sha": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/1c8af6f0dd23d99e4f868a30f59582c4b3cfc118"
+    },
+    "message": "Merge PR #311: qualified PHG, life progression, biomasks and trophies\n\nIntegrate the four remaining source PRs after 53 successful workflows and 70 successful jobs on 113fd49e. Preserve all 37 source heads and all raw admission evidence. The qualified source-light delivery is tracked separately from the full-repository Vercel volume refusal.",
+    "parents": [
+      {
+        "sha": "5aae5e8f6d365f3fe7b0d2855f8054d42dde92e9",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/5aae5e8f6d365f3fe7b0d2855f8054d42dde92e9",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/5aae5e8f6d365f3fe7b0d2855f8054d42dde92e9"
+      },
+      {
+        "sha": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/113fd49ef7154a796a44e48d518799c0e2e1127f",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/113fd49ef7154a796a44e48d518799c0e2e1127f"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGkKkCRC1aQ7uu5UhlAAA2ZYQADTAmf8Bbb6PkuehL/zhf2lR\nhfIN+jQHfr3wjSiC7Xf2kN+jcR+Z+5IOh5ZKg5ZBZKFkQz6OUxeX+Zr4tm6xbbZR\nN8dJuIQGLDVsQc5TdAxgXNGNcG4F/UnCNBh7XxrukBzppknouMX2tguKSJGoHNBQ\nsk517+RFenFSuqakkUsryW8JjYxl5TFe7mW2kZDsLgOSfvhZRnvIxr6rxR8NmxTL\noC3Nm37Qzd2ObS2bHSxNXHLl+Gt5cJf6d53Tk8JtH6qo9qSDMtzEFJAqL4im3Iam\nLCJWOaJJ437zZcV9nlPVvuLaPlFMfRqU0oS0+NR+JNjPRGKzpWSxCE0+uQQBmbkX\nxF8lCu9fU9QCIJSQLVNBs2fNDCuPLoo5ezcBqAjlm+umnn/6jWVapPwwkRFupBoG\nL+G6m22tdN0124A56zVQNMxsY+GGL8mBHYZ6qqZ4kQ1QQZURqn8KGq1PS/SdK53V\nssPJr8apWbzNJesj8na42T/obwt4PIBAEzc+NR2QqpZduE/KR4cFBQpBfcR3GApP\nriA1rVn5FaHa4ucPOomc+xI3r9o3hUBWhhoNF25kQ5Gaqqn6cDd3wKKvrgYNVgKQ\nT3RgNW9zPI6n4nWXOKiei2CR5a65zUXUZtE00OnEgFAmM4hxBanHjL2/P1/S39R5\nN9aSpf7hY1hiNVR5qAH9\n=zIMP\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 1c8af6f0dd23d99e4f868a30f59582c4b3cfc118\nparent 5aae5e8f6d365f3fe7b0d2855f8054d42dde92e9\nparent 113fd49ef7154a796a44e48d518799c0e2e1127f\nauthor darknigthmare <chuckykill@hotmail.fr> 1796883108 +0100\ncommitter GitHub <noreply@github.com> 1796883108 +0100\n\nMerge PR #311: qualified PHG, life progression, biomasks and trophies\n\nIntegrate the four remaining source PRs after 53 successful workflows and 70 successful jobs on 113fd49e. Preserve all 37 source heads and all raw admission evidence. The qualified source-light delivery is tracked separately from the full-repository Vercel volume refusal.",
+      "verified_at": "2026-12-10T06:11:49Z"
+    }
+  },
+  "mainBranch": {
+    "name": "main",
+    "commit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "protected": false
+  },
+  "sourcePrs": [
+    {
+      "number": 307,
+      "state": "closed",
+      "merged": true,
+      "head": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
+      "mergeCommit": "5ad1aa6bbfe389fdac1cfac634b539079493d74b",
+      "mergedAt": "2026-12-10T06:11:50Z",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/307"
+    },
+    {
+      "number": 308,
+      "state": "closed",
+      "merged": true,
+      "head": "636432384922ca3858512948148b37dfa4bb7f83",
+      "mergeCommit": "e3192cd9d9ca2841e8af7a5a24dc6cc6f70c9e5d",
+      "mergedAt": "2026-12-10T06:11:50Z",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/308"
+    },
+    {
+      "number": 309,
+      "state": "closed",
+      "merged": true,
+      "head": "07b90735663adae2a94fa65cdc34b1321772ec35",
+      "mergeCommit": "e3192cd9d9ca2841e8af7a5a24dc6cc6f70c9e5d",
+      "mergedAt": "2026-12-10T06:11:50Z",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/309"
+    },
+    {
+      "number": 310,
+      "state": "closed",
+      "merged": true,
+      "head": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+      "mergeCommit": "e3192cd9d9ca2841e8af7a5a24dc6cc6f70c9e5d",
+      "mergedAt": "2026-12-10T06:11:50Z",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/310"
+    },
+    {
+      "number": 311,
+      "state": "closed",
+      "merged": true,
+      "head": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+      "mergeCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "mergedAt": "2026-12-10T06:11:48Z",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/311"
+    }
+  ],
+  "openPrs": [],
+  "ci": {
+    "head": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "workflows": 53,
+    "jobs": 70,
+    "success": true,
+    "receipt": "/vercel/sandbox/qualification-pr311-113fd49e/final-ci-receipt.json",
+    "sha256": "63cf0b711bfb5e6d7217371fcc50e8d2439c970b1a6aab7ba639504fdc626f78"
+  },
+  "observedAtUtc": "2026-12-10T06:13:35.478513+00:00"
+}

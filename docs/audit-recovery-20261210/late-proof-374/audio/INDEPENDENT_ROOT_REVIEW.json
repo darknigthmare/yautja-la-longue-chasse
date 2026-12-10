@@ -1,0 +1,70 @@
+{
+  "status": "PASS_INDEPENDENT_ROOT_REVIEW",
+  "recordedAtUtc": "2026-12-10T03:53:49.559581+00:00",
+  "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "verifiedFiles": [
+    {
+      "path": "after/scripts/build-audio-manifest.mjs",
+      "bytes": 7503,
+      "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5"
+    },
+    {
+      "path": "after/tests/audio-manifest.test.mjs",
+      "bytes": 9533,
+      "sha256": "e14faef39954089302fc82238f3652e30cdb84e474581dfcff33494d89665095"
+    },
+    {
+      "path": "fix.patch",
+      "bytes": 5256,
+      "sha256": "29f49c66e610f34c10c3c0efbb10dae6e662f6d975d20be0e598cfbf9d528c75"
+    },
+    {
+      "path": "PATCH_METADATA.json",
+      "bytes": 1796,
+      "sha256": "390b9dcfb3951db56d861948c86082b8efeb2d2022b3b39f6a9f3c3f45b6bd3c"
+    },
+    {
+      "path": "TEST_RESULTS.json",
+      "bytes": 2413,
+      "sha256": "f5409a730bb683b09bbd122286f74120e554b6cece6ec36aba833df8e5384581"
+    },
+    {
+      "path": "old-producer-negative.tap",
+      "bytes": 1917,
+      "sha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b"
+    },
+    {
+      "path": "atomic-producer-full.tap",
+      "bytes": 1973,
+      "sha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c"
+    },
+    {
+      "path": "NEXT_CANDIDATE_SCOPE.json",
+      "bytes": 1422,
+      "sha256": "e014754ca30bfc46ced831393a9ecea55d72538e051cbdee32db6bf1309951cc"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "scripts/build-audio-manifest.mjs",
+      "beforeBytes": 7242,
+      "afterBytes": 7503,
+      "afterGitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+      "afterSha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5"
+    },
+    {
+      "path": "tests/audio-manifest.test.mjs",
+      "beforeBytes": 5773,
+      "afterBytes": 9533,
+      "afterGitBlob": "836b46f93c0f5528153509bdd9ceace148ada68a",
+      "afterSha256": "e14faef39954089302fc82238f3652e30cdb84e474581dfcff33494d89665095"
+    }
+  ],
+  "review": {
+    "producer": "Same-directory exclusive temporary write, atomic rename, finally cleanup; unchanged manifest computation, serialization and watcher. The temporary suffix is already ignored by the watcher.",
+    "tests": "Original five tests byte-preserved; real filesystem half-write barrier proves old complete snapshot until publish; controlled rename refusal preserves prior bytes and mtime and cleans temporary file. Filesystem patches restored in finally.",
+    "executedEvidence": "Read negative TAP (2 expected failures), positive TAP (7 passes, 0 skipped), and both syntax results; their bytes were hashed again. No additional test run performed by this review.",
+    "scope": "Two already-declared source paths, no native audio mutation. Official fresh CI and a new production build are still required."
+  },
+  "knownLimit": "This review does not qualify browser gameplay, a full CI head, or a deployment."
+}

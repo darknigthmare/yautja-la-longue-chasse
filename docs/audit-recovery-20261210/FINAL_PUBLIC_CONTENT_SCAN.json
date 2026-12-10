@@ -1,0 +1,651 @@
+{
+  "status": "PASS_NO_ACCESS_SECRET_FOUND",
+  "generatedAt": "2026-12-10T07:10:40.093507+00:00",
+  "filesScanned": 128,
+  "files": [
+    {
+      "path": "docs/audit-recovery-20261210/build-audit-relay-v1.py",
+      "sha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+      "bytes": 28198
+    },
+    {
+      "path": "docs/audit-recovery-20261210/prepared-data-20261210.json",
+      "sha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+      "bytes": 97067
+    },
+    {
+      "path": "docs/audit-recovery-20261210/FINAL_FACTS_TEMPLATE_NOT_EXECUTABLE.json",
+      "sha256": "aa0fdc3c382cbd1d152f7115d7c386c869f1097df64463ac84f5693ef455b09c",
+      "bytes": 2323
+    },
+    {
+      "path": "docs/audit-recovery-20261210/RECONSTRUCTION_STRUCTURAL_CHECK_v4.json",
+      "sha256": "112e8cc110328163b208aeea09c5efee3ad7dd320370778a38225f1e5aab80bb",
+      "bytes": 4832
+    },
+    {
+      "path": "docs/audit-recovery-20261210/INDEPENDENT_GENERATOR_REVIEW_FINAL.json",
+      "sha256": "df87c58c39a19108ab7caf2d5a512072398e01bdd966160513143298c94c6f47",
+      "bytes": 5159
+    },
+    {
+      "path": "docs/audit-recovery-20261210/checkpoint-8c4884c3.json",
+      "sha256": "89fc8e595f0d4765e0381a5636598e7af600f46a4d38dadeb660832394ddf7a2",
+      "bytes": 832
+    },
+    {
+      "path": "docs/audit-recovery-20261210/README.md",
+      "sha256": "6f38c29e8fa93fcd61c77df7dbf83ddde026524c4dd16da6b986bb3d1a4adb36",
+      "bytes": 6190
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-export-plan.json",
+      "sha256": "ce7d6b2b4aaacf9726fc03725e53d96622059ea8e92f9d7322b1abf7d33508c0",
+      "bytes": 3708
+    },
+    {
+      "path": "docs/audit-recovery-20261210/dated-observations-8c4884c3.json",
+      "sha256": "38f2a0bcdca2b1cd6b381ee0f16ce5cdc1f6e2b44a7c53145eb5ffe21b6d2971",
+      "bytes": 1364
+    },
+    {
+      "path": "docs/audit-recovery-20261210/admission-protocols/PROVENANCE.json",
+      "sha256": "d919139bce892f473f68869e186d63f840c803d78db0ef0e6a3b02e0c1a21484",
+      "bytes": 2720
+    },
+    {
+      "path": "docs/audit-recovery-20261210/admission-protocols/README.md",
+      "sha256": "adfe77c11e5aa5110f0792b82ee918e68fb389758e607e7c15a5177b11c02147",
+      "bytes": 1238
+    },
+    {
+      "path": "docs/audit-recovery-20261210/admission-protocols/admit-metadata.py",
+      "sha256": "1f29ae3afe857a737935b25e5f74c28af1f8607f9597647170e9b2df9f0808e1",
+      "bytes": 11044
+    },
+    {
+      "path": "docs/audit-recovery-20261210/admission-protocols/compose-admission-recovery.py",
+      "sha256": "fa24b91362357c4a74f567bd565bc75403684830498e6c9706fe111572ce3d73",
+      "bytes": 6596
+    },
+    {
+      "path": "docs/audit-recovery-20261210/admission-protocols/review-secondary-reconstructed.py",
+      "sha256": "ab25f56fcdbd9bb8946d046547ebbb1bdf10a0286ddf8ae18ca953a0fd86c671",
+      "bytes": 15246
+    },
+    {
+      "path": "docs/audit-recovery-20261210/admission-protocols/root-review.py",
+      "sha256": "08fe392b0dc4f1364dde7c3f85dea9f3a65651d1f61aaa346ffd49c4673f4b10",
+      "bytes": 8042
+    },
+    {
+      "path": "docs/audit-recovery-20261210/prepare-final-editorial-overlay.py",
+      "sha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679",
+      "bytes": 9097
+    },
+    {
+      "path": "docs/audit-recovery-20261210/EDITORIAL_TRANSITION_PLAN.json",
+      "sha256": "7b77f7223650be9640af2ea2d14a7f80917c13f73ae7af40c64e01a8464eb561",
+      "bytes": 2529
+    },
+    {
+      "path": "docs/audit-recovery-20261210/PUBLIC_DELIVERY_VERIFIER_STATIC_REVIEW.json",
+      "sha256": "2f6da08a74f3baef1f051cf32100765dc5cb32f6e8b1e8c4a07929f7ea1a3a0a",
+      "bytes": 1994
+    },
+    {
+      "path": "docs/audit-recovery-20261210/SCOPED_CLINICAL_8C_NOT_APPLIED.json",
+      "sha256": "8d8f97be0ad52e4ba408daa869d965a709d5d63e7b7c35d25299656c55407ef5",
+      "bytes": 1197
+    },
+    {
+      "path": "docs/audit-recovery-20261210/SCOPED_LATEST_UPDATES_NOT_APPLIED.json",
+      "sha256": "85db380687e2bed73f01ddd324589a62c665593843d0592563ffe8f9153a2900",
+      "bytes": 1614
+    },
+    {
+      "path": "docs/audit-recovery-20261210/SCOPED_V112_MOUNTED_8C_NOT_APPLIED.json",
+      "sha256": "453d49fb8f8d5515369968f04fd48cea0ccf3b453c32ba66615da7add6129597",
+      "bytes": 1221
+    },
+    {
+      "path": "docs/audit-recovery-20261210/INDEPENDENT_EDITORIAL_HELPER_REVIEW.json",
+      "sha256": "d8367517d84d7aa653bab4518faa0940960fe780344ad4e0d21f87496c108fb4",
+      "bytes": 2777
+    },
+    {
+      "path": "docs/audit-recovery-20261210/public-content-scan.json",
+      "sha256": "ee06fe6a0cdd9cef639653fa13edfc94351be8e42ecc34c3860badb5a9395099",
+      "bytes": 5013
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/374/ARSENAL_374_RECEIPT.json",
+      "sha256": "ff7d1f50973b2f293cbdc9a88350c11677e127d6e22b2c8a376de6d894f46536",
+      "bytes": 661
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json",
+      "sha256": "014bc70704c232bc8c65ecf25ed441587516f1182fc34ed75301dd4198bcf171",
+      "bytes": 9075
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/374/CLINICAL_374_LOG_RECEIPT.json",
+      "sha256": "e8a4b5f9627f8dbb5a01bf7a20f42d4e70aa08394f405aeaf120b275929d82c2",
+      "bytes": 918
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/374/ISLES_RECEIVER_374_RECEIPT.json",
+      "sha256": "28f04ea7d7ebd8bef0e8794bd7c2e35a6090527718279cfe56f5da3aedc443fb",
+      "bytes": 382
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/374/V112_MOUNTED_374_LOG_RECEIPT.json",
+      "sha256": "48da379f83e3b0f33f6922554ab0f4f9417efb584b611c87a54733c2f1154c71",
+      "bytes": 3095
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/374/V112_NATIVE_374_RECEIPT.json",
+      "sha256": "6e7ede9b351f7b7c2dbf405b1533d735fd677ea5c7ff27de4e0351652d697b47",
+      "bytes": 661
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/audio/INDEPENDENT_ROOT_REVIEW.json",
+      "sha256": "37f9ce9eff62b8be6104c75ded4538de05fe8245fcc09635a25fa01a8f48aaa9",
+      "bytes": 2955
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/audio/PATCH_METADATA.json",
+      "sha256": "390b9dcfb3951db56d861948c86082b8efeb2d2022b3b39f6a9f3c3f45b6bd3c",
+      "bytes": 1796
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/audio/TEST_RESULTS.json",
+      "sha256": "f5409a730bb683b09bbd122286f74120e554b6cece6ec36aba833df8e5384581",
+      "bytes": 2413
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/audio/atomic-producer-full.tap",
+      "sha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c",
+      "bytes": 1973
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/audio/fix.patch",
+      "sha256": "29f49c66e610f34c10c3c0efbb10dae6e662f6d975d20be0e598cfbf9d528c75",
+      "bytes": 5256
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/audio/old-producer-negative.tap",
+      "sha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b",
+      "bytes": 1917
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+      "sha256": "7ca10ee7a9f95a04c79cea9846ab1a439e6f4bf7531927e5a4a76b8e93f1b44d",
+      "bytes": 1727
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json",
+      "sha256": "b0fca58488801c2a6cfdd06cb5d28e2715d5620e4dbaf9a5a9bd26df55f457f1",
+      "bytes": 2327
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json",
+      "sha256": "9abf5475d04179d0ee22b476e348e248293d0c6b54f1d03a5680acb2f7a3ce7d",
+      "bytes": 492
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json",
+      "sha256": "0583ae50c98aeb43ada7969283757a91279b06ff4eb3fa0773811537b806979b",
+      "bytes": 1569
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json",
+      "sha256": "8ac366f37c0e66f7d616e4b6a90aeb21394768dab8d793b86aaeb969d032e381",
+      "bytes": 2377
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md",
+      "sha256": "f3955b9e348f357368fc0a654bd68ed8f478d8428402c5de572f64bdcc9f6b3c",
+      "bytes": 2497
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/README.md",
+      "sha256": "c774dfe1eaaeb72c2b610328e0cfdd48e0cfc1ca23915b23372ce7458a29f0d1",
+      "bytes": 4467
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/compose-source-light-next-v1.py",
+      "sha256": "b0256304782112d75423ecd825c639526e27ca986ce9dee73bbe8515e73bd9d1",
+      "bytes": 13370
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/delivery.vercelignore",
+      "sha256": "de43fbe890aef2cfca1ddc0db8f3269d535e36adfe923504e88678051809d8cc",
+      "bytes": 2130
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/prepare-three-tree-api-plan-v1.py",
+      "sha256": "74f9b208af5f9041be75060b61b214dcb0b881bf8e7749713b907eed2ef20778",
+      "bytes": 10684
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/verify-public-delivery-next-v1.py",
+      "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4",
+      "bytes": 8731
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_REVIEW.json",
+      "sha256": "dafd909a4722a70130233f708616c106b2e942d4827ebc5799e5e22621b41226",
+      "bytes": 6654
+    },
+    {
+      "path": "docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json",
+      "sha256": "e12051b3c9b7108898391ca0f202cf79bcff76cd68dad36f1df33367bc9d9363",
+      "bytes": 2631
+    },
+    {
+      "path": "docs/audit-recovery-20261210/LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json",
+      "sha256": "179a518f9b4b4b7645020066b3686060432c82d1eb7fc3fe158eae2643dc0c11",
+      "bytes": 29745
+    },
+    {
+      "path": "docs/audit-recovery-20261210/FINAL_FACTS_SINGLE_INPUT_TEMPLATE_v2.json",
+      "sha256": "a0cd5e2cf09a13a428424dfad9605838770824c868147453c980d6d124bd5fc4",
+      "bytes": 3384
+    },
+    {
+      "path": "docs/audit-recovery-20261210/FINALIZATION_FIELDS_AND_COMMANDS_v2.md",
+      "sha256": "436d5eb26de56cad687db69f00f227fd96ded8762e202d226addce7b7a7880dd",
+      "bytes": 7110
+    },
+    {
+      "path": "docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v4.json",
+      "sha256": "8f4f9b8fa89c0b50e0d615e10bbbb1d47a6911ece29aa0f062828a3e73f40e8c",
+      "bytes": 11154
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/compose-source-light-next-v2.py",
+      "sha256": "c1792aff45d055dc5d1f8f12cde0b38baecbff1f2b58a7c4fe5a372966c1d7fc",
+      "bytes": 14918
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/prepare-three-tree-api-plan-v2.py",
+      "sha256": "464fef0262fb681a40bd1fa064399fcd1fafe42f860795e5b0a06b9c8a13e494",
+      "bytes": 10684
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json",
+      "sha256": "e419a40b0c25bd316c135f7943eaddc92591ad3b4c84f85d3bc7236c8f7e1b6a",
+      "bytes": 1507
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/LOCAL_COMPOSITION_RECEIPT.json",
+      "sha256": "ce4b99704ff335ac5ef1c00b2fc54ae31615dd9d77185e79a1d70bae1804e3e8",
+      "bytes": 8661
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/THREE_TREE_EQUIVALENCE_RECEIPT.json",
+      "sha256": "622cf757df4e2d779f4e5909b4425bcfaa5b955e1bd14f4013f401e0e0e87b8a",
+      "bytes": 1036
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/DELIVERY_B1D5_GITHUB_COMMIT.json",
+      "sha256": "d337383d90b8d61f4f26a5d169e1b25289c8f0e882343f967de27fc92919b50d",
+      "bytes": 1536
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/verify-source-delivery-identity-98c-113.py",
+      "sha256": "3bd71f421923565005e95196e2b46422c5a5db848ccc9270aecaf502f24fa0e6",
+      "bytes": 8460
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/SOURCE_98C_113_DELIVERY_IDENTITY.json",
+      "sha256": "b5a653f93b734fcb187bf4ba95232a7b6eb87ad4cdf1b4ca19ac32d62a93a86d",
+      "bytes": 19185
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/INDEPENDENT_IDENTITY_CODE_REVIEW.json",
+      "sha256": "c97f892d6d01c35d66e60333b72a105917c5ef8a325f98ce505a0e875741b180",
+      "bytes": 2355
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/PROVIDER_READY_RECEIPT.json",
+      "sha256": "64a53217c3ccbb4f60407412bc68b88bb61941addab31974c7214e30a5d2f9f8",
+      "bytes": 1552
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/BUILD_PHASE_98C_COMPLETION_RECEIPT.json",
+      "sha256": "67fc26e33d782ff00d0c7fa355510a14b6297cd3fec87503acdb007bde3ad1d2",
+      "bytes": 4015
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/build-phase-since-051400-events.json.gz",
+      "sha256": "c91c57348e3de0c563bb1b928c37d19fc55913570e08d64d61949f1e53a31faa",
+      "bytes": 4753
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/PREVIEW_HTTP_RECEIPT.json",
+      "sha256": "dded8602471e171d38d533953d166d831a96c543302b0a56f3aebbe0ec2a3d19",
+      "bytes": 8436
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/verify-protected-preview-98c-v1.py",
+      "sha256": "de01e2fd2c3122a40a8a4dbae3879824e5a90702222a9d47da768280eb78feac",
+      "bytes": 8794
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/ROOT_HTTP_APPROVAL_RECEIPT.json",
+      "sha256": "9d08a145e1402fb3f42d31cce5e9a251b30e8439ec55b05e2be2cbab7f0b9414",
+      "bytes": 835
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/production-plan/PUBLIC_DELIVERY_HANDOFF.md",
+      "sha256": "c9f6dcbd355da6e59d1459169c630303c95754b45fa2034a3113609177c7647b",
+      "bytes": 3476
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/production-plan/QUALIFIED_DELIVERY_ATTESTATION_TEMPLATE.json",
+      "sha256": "fbd9bea7ad261e94c4e4380fc9af34fb0b72aa6bfd04b2eaec10f11899eb6012",
+      "bytes": 4009
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+      "sha256": "c240dcd3de85b4320e212e19f975b684a66e02b4fdb52c21dbbdb831a8a2071d",
+      "bytes": 9020
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json",
+      "sha256": "72a3ce510d56446b3e49a53a374a835e85e86a186d11f9cf7e2400d051018f28",
+      "bytes": 2923
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/FINAL_FACTS_CURRENT_113_PENDING_v3.json",
+      "sha256": "81b7c2280c07d9fb5cd6943d04fc2bb18f94778801c689dc65be9cd60f239dca",
+      "bytes": 6264
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/qualification113/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "sha256": "b4c45b37c6d004296aa3139ec2f522a50d002f8c14bb19a24f193e9ead023aee",
+      "bytes": 7418
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/qualification113/ISLES_113_FINAL_RECEIPT.json",
+      "sha256": "8833be5f1776f71f3be4de74d0e06352b384946923448d5c080ced1b599b8ebe",
+      "bytes": 5570
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/qualification113/P0_P1_113_FINAL_RECEIPT.json",
+      "sha256": "d27ced2536564c6bae3819db25b0463e0045e60277d31f6952e064c10984c621",
+      "bytes": 19287
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/qualification113/GAMECLIENT_113_FINAL_RECEIPT.json",
+      "sha256": "3ef3c4ed21b09426a64d1600e86b119a6fe68105d196301fa33b9f358c79d3e5",
+      "bytes": 3315
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/FILE_MAP.json",
+      "sha256": "2da74048ac928b46a570eaf4c86dac90f8e32003e60f2dc61d4e9a87c8c65332",
+      "bytes": 1632
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/HANDOFF.json",
+      "sha256": "451be5a76bee34dca192bf20f4c811ca85a69564c23a8948e707a86af89b195f",
+      "bytes": 6380
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/PUBLICATION_RECEIPT.json",
+      "sha256": "cdba76f60224f0828d5a009ae7679bf0c5f43f199b9d20da3767751bdba8a3fe",
+      "bytes": 3373
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/INDEPENDENT_REVIEW.json",
+      "sha256": "89da32ef77001c333481261130029b543ba5447d57a729afd8470c278cf43134",
+      "bytes": 3581
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/REPRODUCTION_RECEIPT.json",
+      "sha256": "338fbd874f689b9206328e4ae408aba720231a6cd89293ccf50ff1ee1e5fe844",
+      "bytes": 1281
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/TEST_RESULTS.json",
+      "sha256": "c86200d7801c2c7c63b98d9b58f0f607aebe726014947d5a0aa27dc739258155",
+      "bytes": 461
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/WORKFLOW_PREFLIGHT_TEST_RESULTS.json",
+      "sha256": "c8afa4c5e6ad527651b5298821992feaf063feb805c57af11b0f4b772a455c1e",
+      "bytes": 432
+    },
+    {
+      "path": "docs/audit-recovery-20261210/PUBLIC_EVIDENCE_URL_MAP_v5.json",
+      "sha256": "eaff3cebc293b618b3193aefbe1d65886e56016cd84731d0ddb3d2e3a919978f",
+      "bytes": 43606
+    },
+    {
+      "path": "docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v5.json",
+      "sha256": "6977e8b8109e7669b2bdfed0b82cc24d206f5ff5d7e5500edfec18f86948de2d",
+      "bytes": 1948
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/GITHUB_MERGE_RECEIPT.json",
+      "sha256": "d2e676586a5d42117131911e63b785e45b34847f6ea1003f85d9317ef783b42c",
+      "bytes": 5948
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/final-ci-receipt.json",
+      "sha256": "63cf0b711bfb5e6d7217371fcc50e8d2439c970b1a6aab7ba639504fdc626f78",
+      "bytes": 116634
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+      "sha256": "807681c4039b65245382c1ca4bce8ac5e7444facf9920147df4327285039abc9",
+      "bytes": 19329
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_MAIN_IDENTITY_HANDOFF.json",
+      "sha256": "7907028d1610126ae929560078a0159e229e929f43482d5000f07f3ae57bf1ec",
+      "bytes": 1031
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/CLINICAL_113_FINAL_RECEIPT.json",
+      "sha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877",
+      "bytes": 7449
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json",
+      "sha256": "5ea451f24b29c4627ad05aa732413ecaa31e4ddc4f2b25a5cac5194b801003d8",
+      "bytes": 8416
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/CLINICAL_8C_FINAL_RECEIPT_HISTORICAL.json",
+      "sha256": "c99ef8a2bcc26a6a16edb1fe67f6e81fb5a8c07f6b2ce5da5c00a1f735eb67fb",
+      "bytes": 6429
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_FACTS_v5_INDEPENDENT_CLINICAL_REVIEW.json",
+      "sha256": "a662cff2412ae7d6125bf463119880fb4dc6231965398d2ac1cccb0e2f215e8f",
+      "bytes": 2040
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json",
+      "sha256": "551394ddc380e955297e362ae3b2859d67ac5c0038192e3fb3b345d22faf31fc",
+      "bytes": 14104
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/NATIVE_113_FINAL_RECEIPT.json",
+      "sha256": "268c59bd7ef83bd5c83de71de0211001daa91a6282ff77e01d5269f8f86f104a",
+      "bytes": 4247
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/source-merge-identity.json",
+      "sha256": "c867a7bd8703cdb18398af35c9a532366ac497832b02d3e1b84814055adb58f5",
+      "bytes": 493
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/ADMISSION_113_PUBLICATION_RECEIPT.json",
+      "sha256": "6818b835fe46d2e84744b64be85adc95ad00cdddc901de5057126d3b83b0402e",
+      "bytes": 4854
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/pr311-body-113fd49e.md",
+      "sha256": "7f2cb14797ebc608c7afcb0393160fba9b1ba27011ac73c4803eec035de40ea6",
+      "bytes": 4710
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/113-full-preview-static-output-failure.json",
+      "sha256": "e62144dff9b0f9e9057337aca8695febb939abd9e1a4867ad50a0b2c881f4024",
+      "bytes": 1867
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/PRODUCTION_OPERATIONS_PUBLIC_RECEIPT.json",
+      "sha256": "40a8091aeb6fc29d36a3b0cc03fde3887fc4b2150446edc16dc12f72e0bd6c88",
+      "bytes": 2612
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v5.json",
+      "sha256": "c15026284f7481c647e2a0ec08dbd0e86a52196a405be6220398b3744b607446",
+      "bytes": 23463
+    },
+    {
+      "path": "docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v6.json",
+      "sha256": "5cbc96e993883f9484c72dda20c356bc61f96b97164deba8ccde76f8841d1dc5",
+      "bytes": 1289
+    },
+    {
+      "path": "docs/audit-recovery-20261210/PUBLIC_EVIDENCE_URL_MAP_v6.json",
+      "sha256": "47568fa349bd9c5c6c69d4c4a6eb626ec7972efbe4f87a599edb62c0eb3d7913",
+      "bytes": 52695
+    },
+    {
+      "path": "docs/audit-recovery-20261210/checkpoint-publication-manifest-v5.json",
+      "sha256": "ad0bb14ef8dd381788b47451ec32bbc6e4c2af8f4b8798924e78d7ccd1db66a3",
+      "bytes": 52932
+    },
+    {
+      "path": "docs/audit-recovery-20261210/checkpoint-publication-manifest-v6.json",
+      "sha256": "37b21c762eefb8ee7eac9cadcd0676e645833429f9e7ae7260842a624969577a",
+      "bytes": 65024
+    },
+    {
+      "path": "docs/audit-recovery-20261210/tools/compose-final-audit-tree-v2.py",
+      "sha256": "f7e1cd6aebbfb7d5297ec7c3e680fc1034cfe58d32ab8694a11eea74c7f958d2",
+      "bytes": 9295
+    },
+    {
+      "path": "docs/audit-recovery-20261210/tools/COMPOSER_V2_INDEPENDENT_STATIC_REVIEW.json",
+      "sha256": "1965697b4ce9eec4e1b777ce24b69370bb63dbb00fc6465c550e422d1c055177",
+      "bytes": 1535
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/CLINICAL_ACCESS_CODE_REVIEW_113.json",
+      "sha256": "0e842cae274211ac94703c72f7eb3b42e786d6b244c9e7992511b84c4f13507a",
+      "bytes": 14207
+    },
+    {
+      "path": "docs/audit-recovery-20261210/prepare-final-editorial-overlay-v2.py",
+      "sha256": "305965d3474b52f6e23f91178023ab739ae09281032d652a0856bc7378541a63",
+      "bytes": 11718
+    },
+    {
+      "path": "docs/audit-recovery-20261210/EDITORIAL_HELPER_V2_INDEPENDENT_REVIEW.json",
+      "sha256": "8f0b574c84950e5c252ec6da34be68b9d52aeaac19e2cfe909c5caceb2a2d2e8",
+      "bytes": 2439
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_FACTS_PRE_PRODUCTION_v6.json",
+      "sha256": "73bb9842be951b44f9a3252a2eeafd2bffeefb7b94dc6ba6771023594d94dc1e",
+      "bytes": 30098
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_FACTS_OBSERVED.json",
+      "sha256": "f0299b5a880d56cf2998abd7eeeb966d8f2acb49b1a2687a86045aa1b45c7d71",
+      "bytes": 34056
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_EDITORIAL_OVERLAY.json",
+      "sha256": "32b7bf33c40ca6b45de1a83b7d87d5d31ffef7821056d35fd063ea7cb37d154f",
+      "bytes": 81708
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_EDITORIAL_OVERLAY_RECEIPT.json",
+      "sha256": "d6203e592d63a0c1a72756661f0052be85a1bad09f0b9f1e098210228e9d92cc",
+      "bytes": 854
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/FINAL_GENERATOR_VERIFICATION_RECEIPT.json",
+      "sha256": "d941a48571bd05e1cc9d8c74e83cfc950db19bf252a97ed6e2d960d0e129c408",
+      "bytes": 4913
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/PRODUCTION_PROVIDER_FINAL.json",
+      "sha256": "3cf5220f18eb64e27f97b61e1d701ff91ec51a17d5ff68faad5e94fed082a04e",
+      "bytes": 2548
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/PRODUCTION_BUILD_FINAL.json",
+      "sha256": "2ee4773f1aac3c130da42c6f8b10bc678463abd752ba8cdcd8671a2cbfeb2e02",
+      "bytes": 9871
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/QUALIFIED_DELIVERY_ATTESTATION_FINAL.json",
+      "sha256": "c23cb6e5a5456979f3fb8a435698248efd654ab6a3098b8f99aa511037bb5d3a",
+      "bytes": 4618
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/QUALIFIED_DELIVERY_ATTESTATION_INDEPENDENT_REVIEW.json",
+      "sha256": "c5b8444bbe5ecab83c940f10b90c563cb4f1c3a547b1517461e630319e3c130c",
+      "bytes": 5689
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/PUBLIC_HTTP_RECEIPT.json",
+      "sha256": "30bce15959492a386ec5a919ef98e18bf072507f5c01715a304c9999243ddecc",
+      "bytes": 8818
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/PUBLIC_HTTP_INDEPENDENT_REVIEW.json",
+      "sha256": "bd4f83fa1b6f01e678af036fddb308294ea5543a88dc1b6defcd8beae2de1d1c",
+      "bytes": 2209
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/verify-public-delivery-98c.py",
+      "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4",
+      "bytes": 8731
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/INDEPENDENT_FINAL_EXPORT_REVIEW.json",
+      "sha256": "44e5336d6692a495a0d1837efccb9cfac2b583c042a21eb7dc7245576c668623",
+      "bytes": 4656
+    },
+    {
+      "path": "docs/audit-recovery-20261210/PUBLIC_FINAL_EVIDENCE_URL_MAP.json",
+      "sha256": "3d8a1cb7a858726f22d1582ccb5948933dec3a1873c7f3cd35d03ef7aecab67a",
+      "bytes": 74588
+    },
+    {
+      "path": "docs/audit-final-20261210/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "sha256": "9cbb4463df268cbfe39e0e2272532f39d68dd9060244b945b4d82d5c3853e3a6",
+      "bytes": 76718
+    },
+    {
+      "path": "docs/audit-final-20261210/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "sha256": "7a9e30b5a8a979fc7c9ba8bfb8f4d7309524c22efeeb6ce3d9d0d862143bf4ce",
+      "bytes": 153056
+    },
+    {
+      "path": "docs/audit-final-20261210/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "sha256": "bc14412d74fd896234d254e37e6a4f77326ac8b9cf5b7e1ad476138c7a559681",
+      "bytes": 94377
+    },
+    {
+      "path": "docs/audit-final-20261210/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "sha256": "d941a48571bd05e1cc9d8c74e83cfc950db19bf252a97ed6e2d960d0e129c408",
+      "bytes": 4913
+    }
+  ],
+  "findings": [],
+  "scope": "All text files, decompressed text logs and XLSX XML/rels. Code identifiers describing authentication are not credential values. No image or artifact ZIP duplicates.",
+  "finalReportBytes": 329064,
+  "original111BlobsVerified": true
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "yautja.production-operations-public-summary.v1",
+  "status": "CREATION_ACCEPTED_DUPLICATE_CANCELLED_PUBLIC_CUTOVER_STILL_PENDING",
+  "recordedAt": "2026-12-10T06:23:03.033956+00:00",
+  "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "request": {
+    "deploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+    "target": "production",
+    "withLatestCommit": false
+  },
+  "creation": {
+    "id": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+    "url": "yautja-la-longue-chasse-kk3wmrv9a-darknigthmares-projects.vercel.app",
+    "state": "INITIALIZING",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "createdAt": 1796883383696,
+    "sourceCommit": "b1d5d76626326cf749312f274d951b87055be869"
+  },
+  "duplicateBeforeCancellation": {
+    "id": "dpl_EwYxFELDjTT8Fb8uRrfLfCDjmUix",
+    "url": "yautja-la-longue-chasse-b8o5dvswx-darknigthmares-projects.vercel.app",
+    "state": "BUILDING",
+    "readyState": "BUILDING",
+    "target": "production",
+    "createdAt": 1796883114472,
+    "sourceCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+  },
+  "duplicateAfterCancellation": {
+    "id": "dpl_EwYxFELDjTT8Fb8uRrfLfCDjmUix",
+    "url": "yautja-la-longue-chasse-b8o5dvswx-darknigthmares-projects.vercel.app",
+    "state": "CANCELED",
+    "readyState": "CANCELED",
+    "target": "production",
+    "createdAt": 1796883114472,
+    "sourceCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+  },
+  "previousProduction": {
+    "id": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+    "url": "yautja-la-longue-chasse-kk3wmrv9a-darknigthmares-projects.vercel.app",
+    "state": "BUILDING",
+    "readyState": "BUILDING",
+    "target": "production",
+    "createdAt": 1796883383696,
+    "sourceCommit": "b1d5d76626326cf749312f274d951b87055be869"
+  },
+  "publicAliasBeforeCutover": {
+    "alias": "yautja-la-longue-chasse.vercel.app",
+    "deploymentId": "dpl_76fdZPbgr9LcwYRty9Btzbhamwem"
+  },
+  "originalPrivateReceipt": {
+    "bytes": 7544,
+    "sha256": "4b821342d800dabbe9117b0cc3e58b3cac1f42e0db8287d67fd4036eddefe110",
+    "published": false
+  },
+  "minimization": [
+    "Team, project, creator and provider account objects are omitted.",
+    "No credential, signed share URL, cookie or authorization value is retained."
+  ],
+  "limits": [
+    "This receipt attests accepted creation and cancellation ordering, not production READY or public HTTP success.",
+    "The earlier public production remains a distinct observation until fresh alias evidence is recorded."
+  ]
+}

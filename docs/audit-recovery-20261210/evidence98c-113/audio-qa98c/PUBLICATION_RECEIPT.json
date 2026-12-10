@@ -1,0 +1,77 @@
+{
+  "schema": "yautja.audio-producer-transition-publication.v1",
+  "status": "SOURCE_PUBLISHED_CANDIDATE_PENDING_NOT_ADMITTED",
+  "sourceCommit": {
+    "sha": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "node_id": "C_kwDOTcpPaNoAKGRhY2E5ODBkMDcxY2E0M2UxYjFhMjY1NmJkN2QzNGYzOTEzNmRjOWM",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "author": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-10T05:09:30Z"
+    },
+    "committer": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-10T05:09:30Z"
+    },
+    "tree": {
+      "sha": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/f1c36db381509c92dde9bda0440c2c8874a5e3e6"
+    },
+    "message": "Qualify the atomic audio producer without changing admitted recordings\n\nPreserve all historical producer receipts and bind the current writer to its exact source commit. Reproduce the same 81-slot manifest from the same 41 recordings in both current consumers. Add rejection contracts for altered provenance.",
+    "parents": [
+      {
+        "sha": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/98c71781c27bed31c3e8173d0b4a30a98a91471d",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/98c71781c27bed31c3e8173d0b4a30a98a91471d"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref": {
+    "ref": "refs/heads/qualification/runtime-candidate-20261209-consolidation-25",
+    "node_id": "REF_kwDOTcpPaNoARHJlZnMvaGVhZHMvcXVhbGlmaWNhdGlvbi9ydW50aW1lLWNhbmRpZGF0ZS0yMDI2MTIwOS1jb25zb2xpZGF0aW9uLTI1",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/refs/heads/qualification/runtime-candidate-20261209-consolidation-25",
+    "object": {
+      "sha": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/daca980d071ca43e1b1a2656bd7d34f39136dc9c"
+    }
+  },
+  "tree": {
+    "sha": "f1c36db381509c92dde9bda0440c2c8874a5e3e6"
+  },
+  "blobs": [
+    {
+      "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "sha": "6545a98d4d34e69783cff47dd806b8bed67b2271"
+    },
+    {
+      "path": "scripts/materialize-bible-runtime-20261203.mjs",
+      "sha": "f968e3f46d495395c90838e0533380d663b888fc"
+    },
+    {
+      "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+      "sha": "dd07fb85d8954af78f18814df3522284fcd1f541"
+    },
+    {
+      "path": ".github/workflows/hunt-closure-v112.yml",
+      "sha": "f481cb8751f5e6d0ca41fe3b37a63d82d1b4e407"
+    }
+  ],
+  "previousAdmissionHead": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "previousCandidateFailurePreserved": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "reviewFiles": [
+    "INDEPENDENT_ROOT_REVIEW.json",
+    "INDEPENDENT_REVIEW.json",
+    "HANDOFF.json"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_INDEPENDENT_EDITORIAL_HELPER_STATIC_REVIEW",
+  "reviewedAtUtc": "2026-12-10T03:13:35.124552+00:00",
+  "helper": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/prepare-final-editorial-overlay.py",
+    "bytes": 9097,
+    "sha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679"
+  },
+  "reviewedPreviously": "c5ced48d4cf76b9cde0bc9d996783a838d727d1977161f26a9b5562efdb7899f",
+  "resolvedFindings": [
+    "Historical qualification19c is compared before and after proposal preparation; the receipt no longer asserts preservation without a guard.",
+    "The actual referenced proof file is read and its SHA256, run, source and available checkout identity are checked; clinical counters and reloads are compared to its exact fields."
+  ],
+  "fixedPhaseTransitionRanks": [
+    1,
+    2,
+    6,
+    8,
+    9
+  ],
+  "invariants": [
+    "MERGED and SUCCESS are required; the pinned reviewed generator validates the complete final-facts gate.",
+    "Only the five exact phase phrases are replaced automatically; artistic candidate status is not globally rewritten.",
+    "Rank, title, next milestone, acceptance and lore remain equal to the base priorities.",
+    "Any independently supplied new observation has its own source-bound receipt and run URL.",
+    "A clinical execution on8c remains labelled8c when the final head differs; relationToFinalHead is explicit and no new final-source execution is claimed.",
+    "The previous current clinical evidence is retained in history.",
+    "The helper writes only a proposal and its receipt to fresh paths; it does not render the four reports."
+  ],
+  "medicalReceiptInterfaceChecked": {
+    "path": "/vercel/sandbox/qualification-pr311-8c-medical/CLINICAL_8C_FINAL_RECEIPT.json",
+    "sha256": "c99ef8a2bcc26a6a16edb1fe67f6e81fb5a8c07f6b2ce5da5c00a1f735eb67fb",
+    "sourceCommit": "8c4884c3543992c72fa6905b91fb41707157ac89",
+    "actualCheckedOutHead": "8c4884c3543992c72fa6905b91fb41707157ac89",
+    "runId": 48457031065,
+    "matchedFields": {
+      "nativeTestsPassed": 47,
+      "shipAndClanChecksPassed": 19,
+      "injuryReturnCareReloadChecksPassed": 12,
+      "verifiedSourceEntries": 2609,
+      "verifiedSourceBytes": 65780459,
+      "verifiedCaptures": 3,
+      "shipAndClanReloads": 2,
+      "injuryChainReloads": 1
+    }
+  },
+  "limits": [
+    "Static code review and read-only inspection of an existing proof; the helper has not been executed here.",
+    "No final facts are invented and no final report, game run, build, merge or deployment is performed by this review.",
+    "General free-text observations still require factual editorial review; a hash/source envelope does not certify every sentence."
+  ],
+  "remainingBlockers": []
+}

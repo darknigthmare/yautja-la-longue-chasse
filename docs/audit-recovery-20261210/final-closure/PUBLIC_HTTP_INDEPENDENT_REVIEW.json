@@ -1,0 +1,45 @@
+{
+  "schema": "yautja.public-http-independent-receipt-review.v1",
+  "status": "PASS_EXACT_PUBLIC_HTTP_RECEIPT_REVIEW",
+  "reviewedAt": "2026-12-10T07:03:30.873978+00:00",
+  "reviewer": "prosthesis_lore",
+  "receipt": {
+    "path": "/vercel/sandbox/production-cutover-plan-98c71781/PUBLIC_HTTP_RECEIPT.json",
+    "bytes": 8818,
+    "sha256": "30bce15959492a386ec5a919ef98e18bf072507f5c01715a304c9999243ddecc"
+  },
+  "attestationSha256": "c23cb6e5a5456979f3fb8a435698248efd654ab6a3098b8f99aa511037bb5d3a",
+  "verifier": {
+    "path": "/vercel/sandbox/production-cutover-plan-98c71781/verify-public-delivery-98c.py",
+    "bytes": 8731,
+    "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4"
+  },
+  "observedExecution": {
+    "startedAt": "2026-12-10T07:01:57.652660+00:00",
+    "finishedAt": "2026-12-10T07:01:59.069585+00:00",
+    "http200": 9,
+    "nativePins": 7,
+    "parsedJson": 3,
+    "imageByteComparisons": 4,
+    "freshImageDecodes": 0,
+    "servedBadge": "b1d5d766",
+    "version": "1.6.1",
+    "htmlLanguage": "fr"
+  },
+  "publicUrl": "https://yautja-la-longue-chasse.vercel.app",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "nativeOriginCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "deploymentId": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+  "observations": [
+    "All nine requests and final URLs use the canonical public domain without query tokens or authentication redirects.",
+    "The verifier uses ordinary urllib requests with only User-Agent and Accept-Encoding headers, without supplied authentication or cookies.",
+    "Every one of the seven response byte sizes, SHA256 hashes and computed Git blob IDs equals the independently reviewed immutable pin.",
+    "Provider READY/production and actual alias assignment are supported by the separate already rehashed provider receipt, not inferred from HTTP alone."
+  ],
+  "limits": [
+    "This independent review did not issue any HTTP request or replay the verifier.",
+    "No fresh image decode or gameplay execution is claimed.",
+    "Only one of six childhood backgrounds is sampled; full-game coverage is not inferred."
+  ]
+}

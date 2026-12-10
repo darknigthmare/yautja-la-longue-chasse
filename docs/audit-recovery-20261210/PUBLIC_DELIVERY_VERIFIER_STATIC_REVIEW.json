@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "STATIC_REVIEW_FAVORABLE_FOR_BOUNDED_PUBLIC_CHECK",
+  "reviewedAtUtc": "2026-12-10T02:55:37.185614+00:00",
+  "path": "/vercel/sandbox/production-cutover-plan-8c4884c3/verify-public-delivery.py",
+  "bytes": 6410,
+  "sha256": "6ecf2eda9b3133819773eaa1f44c12cdf21aaee67b7d7e29f77bbb43310db5fb",
+  "previousUnexecutedDraftSha256": "f8600681834fce338d7673af168571a97f15afb1881f812890847be9ccd8325b",
+  "syntax": "PASS_AST_PARSE_ONLY",
+  "assertionExpressionsPreserved": 15,
+  "sevenImmutablePinsPreserved": true,
+  "getFunctionUnchanged": true,
+  "logicalFetches": 9,
+  "nativeFiles": 7,
+  "imageByteComparisons": 4,
+  "freshImageDecodes": 0,
+  "parsedJsonFiles": 3,
+  "identityAttributionFixed": [
+    "deploymentIdProvidedByCoordinator",
+    "mergedMainCommitProvidedByCoordinator"
+  ],
+  "positiveChecks": [
+    "Fixed public HTTPS alias and pinned delivery/native-origin arguments.",
+    "HTML French language, short build badge and expected version checked.",
+    "CSS is requested from the public alias, MIME and nonempty body checked.",
+    "Each of seven native files must match exact length, SHA256 and Git blob.",
+    "Three JSON files parsed; four image byte identities rely explicitly on prior decoding.",
+    "Failure writes a dated failure receipt and raises; no overwrite of existing receipt."
+  ],
+  "limits": [
+    "No HTTP request executed by this review.",
+    "Deployment ID and main identity require separate fresh Vercel/GitHub receipts; the HTML badge does not establish those identities.",
+    "Nine logical retrievals; urllib follows standard redirects, so this is not a strict transport-level count if redirects occur.",
+    "Expected hashes were checked for literal preservation from the draft; this review did not fetch or decode the native files.",
+    "Whole-game behavior, art 1:1, performance and hardware remain outside scope."
+  ],
+  "blockingDefectFound": false,
+  "publicRequestsExecuted": 0,
+  "publicationPerformed": false
+}

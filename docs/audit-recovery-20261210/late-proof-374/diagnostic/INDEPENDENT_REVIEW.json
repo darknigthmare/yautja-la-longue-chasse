@@ -1,0 +1,138 @@
+{
+  "status": "INDEPENDENT_INSTRUMENTATION_REVIEW_PASS",
+  "recordedAtUtc": "2026-12-10T04:05:44.463716+00:00",
+  "reviewKind": "Static independent source and Git tree review; no browser, recipe, tests or network traffic executed",
+  "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "proposedTree": "8f7b2676b903b737f438675345d47e5c717dcbec",
+  "gitNoLazyFetch": true,
+  "files": {
+    "HANDOFF.json": {
+      "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/HANDOFF.json",
+      "bytes": 2089,
+      "sha256": "061f742cb083f1ba645fefed5c54e941911d007a94bb2adb25dd02f8da59fc2d",
+      "gitBlob": "fcd1a18223c112df00d2bec381dde4773bbe5282"
+    },
+    "fix.patch": {
+      "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/fix.patch",
+      "bytes": 14511,
+      "sha256": "e959f884fe8e1564cb1d7cb898e2062e9b689eab9482c86e21e7be4a72278687",
+      "gitBlob": "617ea5932cabd7545a29929a5ab0680df37fab1c"
+    },
+    "PUBLICATION_PLAN.json": {
+      "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/PUBLICATION_PLAN.json",
+      "bytes": 1816,
+      "sha256": "37c11fafdda31f6f0714aed3a5e7fed8498ad174e4e644ce1cb39a515b7990b8",
+      "gitBlob": "f545afd4b07c6643087fc2f561e50c542cd04d99"
+    },
+    "after/scripts/qa-isles-multiclient-v272.mjs": {
+      "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/after/scripts/qa-isles-multiclient-v272.mjs",
+      "bytes": 38215,
+      "sha256": "618af1fd5431216c862473ae9225c943121001383422f7821f2f3f7ed2146579",
+      "gitBlob": "189c27bf4fbe2070a38e6eb9373b5c7dda739490"
+    },
+    "after/.github/workflows/isles-local-handshake-diagnostic-37489611.yml": {
+      "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/after/.github/workflows/isles-local-handshake-diagnostic-37489611.yml",
+      "bytes": 3426,
+      "sha256": "7c784271d25da785668fd59a918c1363a2d3511014556971f91defa407405114",
+      "gitBlob": "636fbe16576a2bb48cb21337d40de699d8d82f79"
+    }
+  },
+  "originalSourcesRead": {
+    "scripts/qa-isles-runtime-observer-v272.mjs": {
+      "bytes": 12922,
+      "sha256": "8cb0508556a767df6d717c576942ce27b04b06c32e6c047fda276996e9fc5670",
+      "gitBlob": "711b7ab24a749b278a94cf727954257b2e448a76"
+    },
+    "scripts/serve-isles-room-v1.mjs": {
+      "bytes": 11166,
+      "sha256": "06da4e0c73f9eafea07856e7c9f0b3b0497d708775b359f6e2323791c4d11bea",
+      "gitBlob": "67546e71c00851a9d7136ed91a2ffaf79fc6dcec"
+    },
+    "app/game/isles/islesNetClientV1.ts": {
+      "bytes": 9523,
+      "sha256": "27a14974ca3d5b1ae491e3eaa36dd81ad96ab2ba2790e89d7a13ba07b905b662",
+      "gitBlob": "f11ef06c844e4459625f57634b74660cb6b345e0"
+    },
+    "app/game/isles/islesRoomV1.ts": {
+      "bytes": 23831,
+      "sha256": "cb2615c16700b14d2a32bc2e2867bc4c43834a4653b78defd332e677102f9d61",
+      "gitBlob": "3c8fd12c23977d8d19bed6c2ab85e917199448ff"
+    },
+    "app/game/data/islesNetConfigV1.json": {
+      "bytes": 285,
+      "sha256": "f8790ab0db55ceae33f3c5dd2c3696545bd52759c5555336a92408f6bafbe29c",
+      "gitBlob": "4c632a909511806c0a429938976eeaa371f75b20"
+    }
+  },
+  "sourceGuards": {
+    "beforeRecipeMatchesGit": true,
+    "checks": 21,
+    "assertionCalls": 59,
+    "assertionLinesByteIdentical": true,
+    "checkExpressionsByteIdentical": true,
+    "explicitTimeoutLiteralsUnchanged": [
+      "timeout:240000",
+      "timeout:240000",
+      "timeout:240000",
+      "timeout:240000",
+      "timeout:240000"
+    ],
+    "applicationChanges": 0,
+    "serverChanges": 0,
+    "nativeJobIdenticalExceptScenarioMatrix": true,
+    "previousMatrix": [
+      "receiver",
+      "multiclient"
+    ],
+    "diagnosticMatrix": [
+      "multiclient"
+    ],
+    "treeDiff": [
+      "A\t.github/workflows/isles-local-handshake-diagnostic-37489611.yml",
+      "M\tscripts/qa-isles-multiclient-v272.mjs"
+    ]
+  },
+  "wrapperReview": {
+    "diagnosticFirst": "The diagnostic class defines its own onmessage getter/setter and delegates to the native descriptor. The existing runtime observer therefore obtains a valid descriptor from its immediate parent.",
+    "runtimeObserverFirst": "The diagnostic class obtains the existing observer descriptor and delegates to it. Its setter preserves the original tracing wrapper and the native handler installation.",
+    "transportPreserved": "Both constructors use super(...args); diagnostic send/close are inherited; no synthetic messages, retries, clocks or timer changes are introduced.",
+    "eventListeners": "Native open/message/close/error listeners observe actual events. Browser trace retains the first32 and latest64 entries within96 total.",
+    "runtimeCompatibilityNotExecuted": true
+  },
+  "serverObserverReview": {
+    "nativeDecoder": "decodeFramesV1 creates payload with Buffer.from before unmasking. Observer Buffer.concat and copied upgrade head keep buffers independent of production processing.",
+    "realRoomMethod": "app/game/isles/islesRoomV1.ts exports size: () => seats.size; service.room.size() is a real method.",
+    "passive": "Additional upgrade/data/end/close/error listeners do not call send/write/end/destroy, change service timers, replace parsers or mutate room state.",
+    "limits": {
+      "sockets": 16,
+      "eventsPerSocket": 96,
+      "bufferBytes": 65536,
+      "observerErrors": 8
+    },
+    "recorded": "Upgrade time, received hello/protocol, last input, frame counts, socket closure/error and browser native close code/reason/wasClean."
+  },
+  "failureCollection": {
+    "localRoomAdded": true,
+    "urlAndPhaseAdded": true,
+    "runtimeUnavailableRetainsTransportTrace": true,
+    "finallyCollectsLocalTransportBeforeBrowserClose": true,
+    "reportPassFailRuleUnchanged": true
+  },
+  "workflow": {
+    "branchOnly": "qualification/isles-local-handshake-37489611",
+    "permissions": {
+      "contents": "read"
+    },
+    "persistCredentials": false,
+    "target": "node scripts/qa-isles-continuation-v277.mjs --case=multiclient",
+    "noProductionDeploy": true
+  },
+  "limits": [
+    "This is permission to run an isolated diagnostic, not a successful browser execution or full qualification.",
+    "The hello10s expiry hypothesis remains unproven until actual events are recorded; idle30s and backpressure closure are alternative existing paths.",
+    "Observation adds bounded CPU/memory work; zero timing overhead is not claimed.",
+    "Server cleanup events may occur after finishedAt and must be distinguished from the initiating failure by timestamps.",
+    "No application, native artwork, audio bytes, transport authority, retry policy, assertion or acceptance threshold was changed."
+  ],
+  "blockingFindings": []
+}

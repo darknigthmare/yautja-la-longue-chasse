@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_INDEPENDENT_RECONSTRUCTED_GENERATOR_REVIEW",
+  "generator": {
+    "path": "/vercel/sandbox/audit-recovery/build-audit-relay-v1.py",
+    "bytes": 28198,
+    "sha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+    "gitBlob": "ca777e66f747cb0112da604ed9984b42fb63f411",
+    "implementationIdentity": "Explicit new implementation after loss of the former environment; no identity with the unavailable generator claimed."
+  },
+  "method": {
+    "originalVersionReadEntirely": "529e518d5c6c8276fdcb766a74406222381aa27e3af1ea616aa9d9036e4998cf",
+    "unchangedOriginalPrefixCharacters": 18333,
+    "finalChangedSectionReadEntirely": true,
+    "finalCheckReceiptHashRecomputed": true,
+    "currentInputDataHashRecomputed": true,
+    "generatorExecutedByReviewer": false
+  },
+  "actualFinalStructuralCheck": {
+    "path": "/vercel/sandbox/audit-recovery/RECONSTRUCTION_STRUCTURAL_CHECK_v4.json",
+    "receiptSha256": "112e8cc110328163b208aeea09c5efee3ad7dd320370778a38225f1e5aab80bb",
+    "status": "PASS_STRUCTURAL_RECONSTRUCTION_CHECK_ONLY",
+    "generatorBytes": 28198,
+    "generatorSha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+    "dataBytes": 97067,
+    "dataSha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+    "scopeStatus": "PREPARATOIRE_33_FUSIONNEES_4_EN_QUALIFICATION",
+    "historicalSheets": 5,
+    "formulas": 5,
+    "historicalLinks": 90,
+    "newLinks": 64,
+    "rows": 332,
+    "artifactsWritten": false,
+    "finalExport": false,
+    "allowExport": false,
+    "pendingFacts": 4
+  },
+  "preservedWorkbook": {
+    "historicalSheets": 5,
+    "historicalWorksheetXml": "Byte-identical payloads and relations retained.",
+    "formulaCells": 5,
+    "cachedValues": [
+      "68",
+      "67",
+      "1",
+      "10",
+      "26"
+    ],
+    "historicalNativeHyperlinks": 90,
+    "oldStyleIndices": "Existing definitions and non-count attributes compared after append; indices unchanged.",
+    "zip": "CRC validated; every emitted ZIP part compared to its in-memory source; XML and relation parts parsed. Compressed archive byte identity is not claimed.",
+    "baselineWorkbookSha256": "2d6181d9a28c80040068dc357b0bb79b2ee7eec317fdde29bc03ab493b5241ae",
+    "baselineWorkbookGitBlob": "3b4f4c1891de9ea174b667e2406530208bc78092",
+    "baselineReportGitBlob": "887888d7c1835b8169e839f5d375278dd6d2cc50"
+  },
+  "newWorksheet": {
+    "name": "Résultat 09-12",
+    "numericRanks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "filter": "A2:G12",
+    "frozenPane": "C3",
+    "activeTab": 5,
+    "rows": 332,
+    "newNativeHyperlinks": 64
+  },
+  "resolvedFindings": [
+    {
+      "id": "FINAL_EXPORT_FACTS_REQUIRED",
+      "resolution": "Export now requires an explicit final overlay, both authorization/review flags, a non-provisional status, three current summary texts, dated and evidenced qualification/merge/deployment objects, and a real qualification source. Completed claims reject unresolved pendingFacts."
+    },
+    {
+      "id": "AUTONOMOUS_DELIVERY_IDENTITY",
+      "resolution": "A production delivery differing from main retains its actual SHA. It requires the READY qualified preview, delivery/native-origin/main identities, preview deployment link and an explicit app/build equivalence receipt. The code does not replace Vercel identity with main."
+    },
+    {
+      "id": "STALE_CURRENT_OBJECTS",
+      "resolution": "Before applying final current facts, prior summary/consolidation/candidate/deployment/provenance is archived in history.preFinalCurrentState. The three current consolidation/candidate/provenance objects are replaced explicitly; admission SHA, count consistency, CI-success claim and merge claim are checked."
+    }
+  ],
+  "historicalCurrentSeparation": {
+    "historical19cQualificationPreserved": true,
+    "originalReportAppendedVerbatimUnderHistoricalHeading": true,
+    "currentDraftStatus": "PREPARATOIRE_33_FUSIONNEES_4_EN_QUALIFICATION",
+    "currentAllowExport": false,
+    "currentPendingFacts": 4,
+    "oldFiveWorksheetDatesNotRelabelled": true
+  },
+  "decisions": {
+    "remainingCodeBlockers": [],
+    "generatorPreparationApproved": true,
+    "exportOfCurrentProvisionalDataApproved": false,
+    "finalExportRequiresActualFinalFacts": true,
+    "newGameplayOrCiPassGranted": false,
+    "newProductionStatusGranted": false
+  },
+  "limitations": {
+    "nativeExcelApplicationOpened": false,
+    "formulaRecalculation": false,
+    "browserGameplayExecuted": false,
+    "allArtworkCertified": false,
+    "finalArtifactsCreated": false,
+    "finalFilesSaved": false,
+    "oldGeneratorRecovered": false,
+    "observation": "The actual v4 check has64 new hyperlinks and332 rows; the earlier v1 had61 and329."
+  },
+  "previousReview": {
+    "path": "/vercel/sandbox/audit-recovery/INDEPENDENT_GENERATOR_REVIEW_v1.json",
+    "sha256": "5644c9d316959f2bcb6cd397f384877d328a0a27c4effb0f5b6400d486ec130f",
+    "status": "CHANGES_REQUESTED_FINAL_EXPORT_GUARD",
+    "preserved": true
+  },
+  "reviewedAtUtc": "2026-12-10T02:31:35.955107+00:00"
+}

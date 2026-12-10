@@ -1,0 +1,336 @@
+{
+  "schema": "yautja.mounted-v112-current-log-verification.v1",
+  "status": "PASS_CURRENT_MOUNTED_JOB_LOG_AND_INLINE_REPORTS",
+  "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "actualCheckout": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "runId": 48479631294,
+  "jobId": 148923709432,
+  "job": {
+    "jobId": 148923709432,
+    "runId": 48479631294,
+    "head": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-10T05:39:23Z",
+    "completedAt": "2026-12-10T05:42:40Z",
+    "htmlUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48479631294/job/148923709432",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Checkout bounded source and hunting evidence",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Node 22",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Install locked dependencies without lifecycle scripts",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Materialize exact current native source bytes before mounted browser controls",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Existing native React and hunting input browser qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Preview actual harvest carrying costs and irreversible analysis prerequisites",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Mounted hunt lifecycle, extraction bridge, real storage and mapped workshop",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Current native Atlas Worker routes and cancellation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Print compact browser reports",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Preserve bounded browser reports and captures",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 21,
+        "name": "Post Node 22",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 22,
+        "name": "Post Checkout bounded source and hunting evidence",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 23,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "expectedCharacters": 1189341,
+    "transportParts": 34
+  },
+  "recordedAtUtc": "2026-12-10T05:50:07.002462+00:00",
+  "officialLog": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/v112-mounted/official-job.log.gz",
+    "bytes": 586325,
+    "sha256": "fab954536b0385ee8c27bc619ade9a6f258aa99e435fa0664da158244ac201b0",
+    "decodedBytes": 1189343,
+    "decodedSha256": "0da721f890458f8a768431ead34f2656be51bbe1caae2191aa9da3b8baa72491",
+    "encoding": "UTF-8",
+    "gzipRoundTripVerified": true
+  },
+  "checkoutEvidence": [
+    "[command]/usr/bin/git checkout --progress --force 113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "HEAD is now at 113fd49 Admit the exact runtime after atomic audio and Isles startup corrections"
+  ],
+  "separateSyntheticMergeEvidence": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/source-merge-identity.json",
+    "bytes": 493,
+    "sha256": "c867a7bd8703cdb18398af35c9a532366ac497832b02d3e1b84814055adb58f5"
+  },
+  "scenarios": {
+    "mechanicsControlsGuide": {
+      "passed": 22,
+      "checks": [
+        {
+          "name": "native selects save all three glyph timing preferences",
+          "status": "PASS"
+        },
+        {
+          "name": "press, hold and toggle confirmation choices remain available",
+          "status": "PASS"
+        },
+        {
+          "name": "keyboard Space toggles grip without pointer precision; aim persists separately",
+          "status": "PASS"
+        },
+        {
+          "name": "controller reassignment swaps actions and preserves twelve unique bindings",
+          "status": "PASS"
+        },
+        {
+          "name": "field guide opens with the keyboard and reflects remapped jump labels",
+          "status": "PASS"
+        },
+        {
+          "name": "guide distinguishes exhausted grip, corpse harvesting and extraction",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit reset restores a complete serializable profile",
+          "status": "PASS"
+        },
+        {
+          "name": "390px layout fits horizontally and announces scoring/time consequences",
+          "status": "PASS"
+        },
+        {
+          "name": "real accessibility controls, remapping, readable guide and narrow viewport",
+          "status": "PASS"
+        },
+        {
+          "name": "guide immediate extraction cue reflects the actual remapped controller action",
+          "status": "PASS"
+        },
+        {
+          "name": "guide opens and closes by native Enter/Space; eleven steps reach the workshop and stay keyboard reachable",
+          "status": "PASS"
+        },
+        {
+          "name": "390px viewport with 200% root text preserves wrapped guide content and the final conservation step",
+          "status": "PASS"
+        },
+        {
+          "name": "field guide native disclosure, remapped cue and 200% text",
+          "status": "PASS"
+        },
+        {
+          "name": "denied write leaves the actual conservation panel and stock unconfirmed",
+          "status": "PASS"
+        },
+        {
+          "name": "actual panel drives all four persistent manual stages exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "free sharpening and explicit counted reserve preserve possession",
+          "status": "PASS"
+        },
+        {
+          "name": "actual corpse menu starts, interrupts and completes the native flaying operation",
+          "status": "PASS"
+        },
+        {
+          "name": "keyboard: fixture keyboard/pointer or actual gamepad polling feeds the real canopy pendulum",
+          "status": "PASS"
+        },
+        {
+          "name": "touch: fixture keyboard/pointer or actual gamepad polling feeds the real canopy pendulum",
+          "status": "PASS"
+        },
+        {
+          "name": "gamepad: fixture keyboard/pointer or actual gamepad polling feeds the real canopy pendulum",
+          "status": "PASS"
+        },
+        {
+          "name": "default: real gamepad opens, navigates, activates and closes the actual corpse menu while simulation continues",
+          "status": "PASS"
+        },
+        {
+          "name": "remapped: real gamepad opens, navigates, activates and closes the actual corpse menu while simulation continues",
+          "status": "PASS"
+        }
+      ],
+      "errors": [],
+      "scope": "Procedural-fallback canvas with the native empty AssetBank contract, actual React components and hunt source functions; no minimum artwork count or art qualification is claimed by this controls fixture; fixture keyboard/pointer adapters, actual gamepad polling and stepGame/DOM routing with an emulated pad, localStorage acknowledgement and immutable Git resources served without substitutions; no whole-component input lifecycle, full campaign or physical-device qualification"
+    },
+    "harvestPreview": {
+      "passed": 18,
+      "summary": {
+        "passed": true,
+        "browserExecuted": true,
+        "checks": 18,
+        "captures": 18,
+        "output": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-harvest-preview-20261109"
+      },
+      "evidenceLevel": "Official current recipe summary; per-capture artifact not downloaded."
+    },
+    "lifecycleDurableWorkshop": {
+      "passed": 12,
+      "checks": [
+        {
+          "name": "mounted briefing owns input and freezes the native simulation until consent",
+          "status": "PASS"
+        },
+        {
+          "name": "actual window keyboard handlers and rAF move, then release the hunter",
+          "status": "PASS"
+        },
+        {
+          "name": "actual pointer capture controls, release and pointer cancellation clear held touch",
+          "status": "PASS"
+        },
+        {
+          "name": "mounted polling handles an emulated controller and native disconnection without stale held input",
+          "status": "PASS"
+        },
+        {
+          "name": "injected blur event reaches the actual listener, pauses, emits its checkpoint callback and clears keyboard state until explicit resume",
+          "status": "PASS"
+        },
+        {
+          "name": "actual unmount cancels the frame and removes old native listeners",
+          "status": "PASS"
+        },
+        {
+          "name": "mounted native menu analyzes, flays and harvests one finite physical source during rAF simulation",
+          "status": "PASS"
+        },
+        {
+          "name": "native extraction segment boards through actual input and settles the harvested identity through the unmodified GameClient callback",
+          "status": "PASS"
+        },
+        {
+          "name": "real storage refusal and readback recovery drive the actual station callbacks without double debit",
+          "status": "PASS"
+        },
+        {
+          "name": "native station completes remaining manual phases and survives a fresh document load from production save bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "native workshop remains usable at 390 px and its exit button supports Tab and Enter",
+          "status": "PASS"
+        },
+        {
+          "name": "actual menu hook navigates and confirms with standard bindings, then uses saved workshop remaps",
+          "status": "PASS"
+        }
+      ],
+      "errors": [],
+      "scope": "Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy observed with bounded wall/game clocks and exact completion receipts; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified."
+    },
+    "atlas": {
+      "explicitPassingConsoleChecks": 14,
+      "names": [
+        "Actual module Worker returns a cargo-aware route and the atlas draws confirmed independent lot polygons",
+        "An actual deferred Worker result is discarded after confirmed ground placements change",
+        "An old owner response cannot display a route after another campaign slot is selected",
+        "A floor change invalidates the pending native Worker and its late response",
+        "User cancellation terminates a pending actual worker and cannot be undone by its delayed response",
+        "Parent suspension and unmount stop work instead of publishing a hidden route",
+        "Existing guide becomes off-route and removes the old polyline after a real parent placement update",
+        "A native response released before the cancellation frame cannot revive the route after close button",
+        "A native response released before the cancellation frame cannot revive the route after Escape",
+        "A native response released before the cancellation frame cannot revive the route after external parent closure",
+        "Closing and reopening before an animation frame does not revive the old native request",
+        "Committed parent suspension rejects native delivery before the deferred UI frame",
+        "An intentional recalculation from the closed guide still accepts the next native response",
+        "A390px atlas keeps its register and cancellation controls inside the viewport"
+      ],
+      "evidenceLevel": "Fourteen explicit PASS labels in the current official log; no fifteen-check claim without its artifact report."
+    }
+  },
+  "explicitCurrentPassingChecks": 66,
+  "inlineReports": [
+    {
+      "path": "/vercel/sandbox/qualification-pr311-113fd49e/v112-mounted/lifecycle-official-inline-report.json",
+      "bytes": 132256,
+      "sha256": "2ed9d4831e5d113c40323a11f78819508970c0f2cfe4329fc8aa653a67e1c842"
+    },
+    {
+      "path": "/vercel/sandbox/qualification-pr311-113fd49e/v112-mounted/controls-guide-official-inline-report.json",
+      "bytes": 4850,
+      "sha256": "43559e9f8d83a3d6ec8d599532c525800ee92cb932dc5aa59f5711c92016e8ce"
+    }
+  ],
+  "artifact": {
+    "id": 16370606461,
+    "downloaded": false,
+    "crcIndependentlyVerified": false,
+    "reportedZipSha256": "55a37ee20b0ff5578956b1b56c7013dec7f09a9d25daba13e593e5abe2963d7d",
+    "reportedCapturesNotDownloadedOrRehashed": true
+  },
+  "privateAccessPatternMatches": 0,
+  "limits": [
+    "No prior-head results are added or relabelled.",
+    "The two ground recipes remain reviewed/admitted but were not invoked in this job.",
+    "Fresh screenshot pixels and archive CRC were not checked here; no duplicate ZIP or PNG was downloaded.",
+    "No whole campaign, physical controller or artistic1:1 qualification is inferred.",
+    "The artifact name uses the synthetic mergeSHA; actual checkout and both inline reports explicitly use113."
+  ]
+}

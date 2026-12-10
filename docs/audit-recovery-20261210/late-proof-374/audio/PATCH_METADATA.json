@@ -1,0 +1,48 @@
+{
+  "status": "PATCH_PREPARED_NOT_PUBLISHED_NOT_QUALIFIED",
+  "preparedAtUtc": "2026-12-10T03:35:37.976755+00:00",
+  "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "files": [
+    {
+      "original": {
+        "path": "scripts/build-audio-manifest.mjs",
+        "bytes": 7242,
+        "sha256": "184da3a50d2459571c61bed0e8595bbde438f1fe6339c34ff4464d76a5e5c7f6",
+        "gitBlob": "269f6db700c79f5a5bb7fa90fd9c7f4b8ea933a2"
+      },
+      "proposed": {
+        "path": "scripts/build-audio-manifest.mjs",
+        "bytes": 7503,
+        "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
+        "gitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe"
+      }
+    },
+    {
+      "original": {
+        "path": "tests/audio-manifest.test.mjs",
+        "bytes": 5773,
+        "sha256": "744b8a7625fe1057a0effeca3bc03d4c4c2ca1d6260efd73ad549841f0886db8",
+        "gitBlob": "25c932b5f7313020b5b959a9aa12028f65e67b19"
+      },
+      "proposed": {
+        "path": "tests/audio-manifest.test.mjs",
+        "bytes": 9533,
+        "sha256": "e14faef39954089302fc82238f3652e30cdb84e474581dfcff33494d89665095",
+        "gitBlob": "836b46f93c0f5528153509bdd9ceace148ada68a"
+      }
+    }
+  ],
+  "fixtureSource": {
+    "path": "app/game/sound.ts",
+    "bytes": 55835,
+    "sha256": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db",
+    "gitBlob": "44df195efb746332cb29c919deca7f434cfc0f14"
+  },
+  "existingFiveTestsPreservedByteExactPrefix": true,
+  "newTests": 2,
+  "manifestComputationAndWatcherBodiesByteIdentical": true,
+  "jsonSerializationUnchanged": true,
+  "noAudioPayloadChanged": true,
+  "gitWorkingTreeModified": false,
+  "scope": "Same-directory atomic manifest publication and deterministic reader/publication failure regressions only."
+}

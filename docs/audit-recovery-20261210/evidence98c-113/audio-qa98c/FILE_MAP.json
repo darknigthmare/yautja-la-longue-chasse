@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "paths": [
+    {
+      "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "mode": "100644",
+      "sourceBlob": "fbe7acd1d8db98e203ef9dcc9641d855027346ad",
+      "blob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+      "sourceBytes": 8115,
+      "bytes": 12835,
+      "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+      "explicitlyDeclared": true
+    },
+    {
+      "path": "scripts/materialize-bible-runtime-20261203.mjs",
+      "mode": "100644",
+      "sourceBlob": "897391bb5a8e0a6e6f1693ca41ff311948bdb9d0",
+      "blob": "f968e3f46d495395c90838e0533380d663b888fc",
+      "sourceBytes": 18850,
+      "bytes": 20877,
+      "sha256": "c13cc99e32a170e28309015e96428716758763085c7e54e04067e86112aabae5",
+      "explicitlyDeclared": true
+    },
+    {
+      "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+      "mode": "100644",
+      "sourceBlob": "97531265ed85cdd3f7d059ac344bd1148ac7cb17",
+      "blob": "dd07fb85d8954af78f18814df3522284fcd1f541",
+      "sourceBytes": 8870,
+      "bytes": 14345,
+      "sha256": "c99057589212340db6b540e52e3591991252bd52ce7f8a33f847c4d9e2543f6a",
+      "explicitlyDeclared": true
+    },
+    {
+      "path": ".github/workflows/hunt-closure-v112.yml",
+      "mode": "100644",
+      "sourceBlob": "59096a19479ac5fbbeacb9f3db6d4e071c32b24b",
+      "blob": "f481cb8751f5e6d0ca41fe3b37a63d82d1b4e407",
+      "sourceBytes": 24715,
+      "bytes": 26077,
+      "sha256": "46d2240e5f39df02f24ce1a1317d61a51655d64157e55160ed44884ec048ea74",
+      "explicitlyDeclared": true
+    }
+  ]
+}

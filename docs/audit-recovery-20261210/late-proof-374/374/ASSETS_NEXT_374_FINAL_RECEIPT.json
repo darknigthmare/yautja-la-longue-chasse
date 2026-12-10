@@ -1,0 +1,280 @@
+{
+  "status": "OFFICIAL_NEXT_BUILD_SMOKE_AND_EQUIPMENT_JOB_SUCCESS",
+  "head": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "runId": 48463094189,
+  "jobId": 148868147651,
+  "logBytes": 402682,
+  "logSha256": "0b4fcda1d06d557c2e9753713254080ca7a29535b5ac88afb5d83a9e752e68aa",
+  "summaries": [
+    {
+      "passed": true,
+      "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+      "checks": 1,
+      "captures": 0,
+      "selectedAssets": 6,
+      "mode": "materialization-only",
+      "substituteAssets": false,
+      "nativeGameClient": false,
+      "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-environment-prop-raccords-20261120/materialization.json",
+      "failure": null
+    },
+    {
+      "result": "PASS_CURRENT_SOURCE_INPUTS",
+      "sourceRef": "37489611d3ee77a2b94f36bac95ec333829efda4",
+      "files": 6317,
+      "bytes": 202332378,
+      "inventorySha256": "c21daa130dbebd858c41480989787c8184df9e6d9ee767af46984a9c9433e219",
+      "currentSourceCovered": true,
+      "runtimeExecuted": false,
+      "historicalInventoryRewritten": false
+    },
+    {
+      "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+      "files": 1641,
+      "bytes": 501813356,
+      "pitCataloguePacks": 201,
+      "pitInstalledInputPacks": 201
+    },
+    {
+      "scope": "Compiled Next server, versioned main menu with four sections, client JS and five protected QA routes; no complete-game/asset qualification",
+      "buildId": "tW9_IuyRjGKtDKtWGWxC7",
+      "checks": 14,
+      "status": "PASS"
+    },
+    {
+      "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+      "mode": "production-assets",
+      "buildId": "tW9_IuyRjGKtDKtWGWxC7",
+      "checks": 4,
+      "passed": true
+    },
+    {
+      "passed": true,
+      "classification": "BOUNDED_NATIVE_GAMECLIENT_ASSET_RACCORDS_PASS",
+      "browserExecuted": true,
+      "checks": 12,
+      "captures": 14,
+      "failure": null,
+      "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-asset-raccords-20261120/report.json"
+    },
+    {
+      "passed": true,
+      "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+      "checks": 8,
+      "captures": 5,
+      "selectedAssets": 6,
+      "mode": "limited-canvas",
+      "substituteAssets": false,
+      "nativeGameClient": false,
+      "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-environment-prop-raccords-20261120/report.json",
+      "failure": null
+    },
+    {
+      "result": "PASS_CURRENT_SOURCE_INPUTS",
+      "sourceRef": "37489611d3ee77a2b94f36bac95ec333829efda4",
+      "files": 6317,
+      "bytes": 202332378,
+      "inventorySha256": "c21daa130dbebd858c41480989787c8184df9e6d9ee767af46984a9c9433e219",
+      "currentSourceCovered": true,
+      "runtimeExecuted": false,
+      "historicalInventoryRewritten": false
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-10T03:20:57Z",
+      "completed_at": "2026-12-10T03:20:57Z"
+    },
+    {
+      "name": "Checkout the exact source head",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-10T03:20:57Z",
+      "completed_at": "2026-12-10T03:22:02Z"
+    },
+    {
+      "name": "Node 22",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-10T03:22:02Z",
+      "completed_at": "2026-12-10T03:22:06Z"
+    },
+    {
+      "name": "Materialize exact official current inputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-10T03:22:06Z",
+      "completed_at": "2026-12-10T03:22:44Z"
+    },
+    {
+      "name": "Install the unchanged dependency lock without lifecycle scripts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-10T03:22:44Z",
+      "completed_at": "2026-12-10T03:22:58Z"
+    },
+    {
+      "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-10T03:22:58Z",
+      "completed_at": "2026-12-10T03:23:27Z"
+    },
+    {
+      "name": "Prepare exact GameClient resources without claiming a browser pass",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-10T03:23:27Z",
+      "completed_at": "2026-12-10T03:23:53Z"
+    },
+    {
+      "name": "Prepare only the physical support images resolved by current production exports",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-10T03:23:53Z",
+      "completed_at": "2026-12-10T03:24:00Z"
+    },
+    {
+      "name": "Fingerprint the current source before qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-10T03:24:00Z",
+      "completed_at": "2026-12-10T03:24:02Z"
+    },
+    {
+      "name": "Generate Next types and check the whole application",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-10T03:24:02Z",
+      "completed_at": "2026-12-10T03:25:51Z"
+    },
+    {
+      "name": "Strict lint of changed presentation, registry, test and QA sources",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-10T03:25:51Z",
+      "completed_at": "2026-12-10T03:26:53Z"
+    },
+    {
+      "name": "Execute current parent rendering, real selectors and adjacent regressions",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-10T03:26:53Z",
+      "completed_at": "2026-12-10T03:27:32Z"
+    },
+    {
+      "name": "Materialize exact DLC inputs and every declared native PIT pack",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-10T03:27:32Z",
+      "completed_at": "2026-12-10T03:27:53Z"
+    },
+    {
+      "name": "Build the actual Next production application",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-10T03:27:53Z",
+      "completed_at": "2026-12-10T03:31:12Z"
+    },
+    {
+      "name": "Smoke the compiled Next HTTP server and required resources",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-10T03:31:12Z",
+      "completed_at": "2026-12-10T03:31:17Z"
+    },
+    {
+      "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-10T03:31:17Z",
+      "completed_at": "2026-12-10T03:31:21Z"
+    },
+    {
+      "name": "Play the real GameClient equipment continuity journeys",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-10T03:31:21Z",
+      "completed_at": "2026-12-10T03:32:29Z"
+    },
+    {
+      "name": "Render actual rigid support plans and record flexible binding metadata separately",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-10T03:32:29Z",
+      "completed_at": "2026-12-10T03:32:32Z"
+    },
+    {
+      "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-10T03:32:32Z",
+      "completed_at": "2026-12-10T03:32:38Z"
+    },
+    {
+      "name": "Fingerprint final source and reject tracked changes from verification",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-10T03:32:38Z",
+      "completed_at": "2026-12-10T03:32:40Z"
+    },
+    {
+      "name": "Preserve raw receipts, dated historical regression failures and original captures",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-10T03:32:40Z",
+      "completed_at": "2026-12-10T03:32:42Z"
+    },
+    {
+      "name": "Post Node 22",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 41,
+      "started_at": "2026-12-10T03:32:42Z",
+      "completed_at": "2026-12-10T03:32:42Z"
+    },
+    {
+      "name": "Post Checkout the exact source head",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 42,
+      "started_at": "2026-12-10T03:32:42Z",
+      "completed_at": "2026-12-10T03:32:42Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 43,
+      "started_at": "2026-12-10T03:32:42Z",
+      "completed_at": "2026-12-10T03:32:42Z"
+    }
+  ],
+  "rerun": false,
+  "priorSuccessTransferred": false,
+  "externalVercelStatusNotIncluded": true
+}

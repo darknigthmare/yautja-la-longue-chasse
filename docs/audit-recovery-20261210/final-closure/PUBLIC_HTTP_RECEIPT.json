@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SERVED_PUBLIC_BUILD_AND_IMMUTABLE_FILES",
+  "startedAtUtc": "2026-12-10T07:01:57.652660+00:00",
+  "attestation": {
+    "file": "/vercel/sandbox/production-cutover-plan-98c71781/QUALIFIED_DELIVERY_ATTESTATION_FINAL.json",
+    "sha256": "c23cb6e5a5456979f3fb8a435698248efd654ab6a3098b8f99aa511037bb5d3a",
+    "proofFiles": {
+      "sourceComposition": {
+        "path": "/vercel/sandbox/delivery-98c71781/LOCAL_COMPOSITION_RECEIPT.json",
+        "bytes": 8661,
+        "sha256": "ce4b99704ff335ac5ef1c00b2fc54ae31615dd9d77185e79a1d70bae1804e3e8"
+      },
+      "qualifiedPreviewVerification": {
+        "path": "/vercel/sandbox/delivery-98c71781-live/protected-http-20261210/PREVIEW_HTTP_RECEIPT.json",
+        "bytes": 8436,
+        "sha256": "dded8602471e171d38d533953d166d831a96c543302b0a56f3aebbe0ec2a3d19"
+      },
+      "providerObservation": {
+        "path": "/vercel/sandbox/production-56n4/PROVIDER_MAIN_ALIAS_FINAL_RECEIPT.json",
+        "bytes": 2548,
+        "sha256": "3cf5220f18eb64e27f97b61e1d701ff91ec51a17d5ff68faad5e94fed082a04e"
+      },
+      "mainObservation": {
+        "path": "/vercel/sandbox/final-main-c8345f74/GITHUB_MERGE_RECEIPT.json",
+        "bytes": 5948,
+        "sha256": "d2e676586a5d42117131911e63b785e45b34847f6ea1003f85d9317ef783b42c"
+      },
+      "sourceMainBuildIdentity": {
+        "path": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+        "bytes": 19329,
+        "sha256": "807681c4039b65245382c1ca4bce8ac5e7444facf9920147df4327285039abc9"
+      }
+    },
+    "providerAndGitMetadataRequireIndependentCoordinatorReview": true
+  },
+  "publicUrl": "https://yautja-la-longue-chasse.vercel.app",
+  "deploymentIdProvidedByCoordinator": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "nativeOriginCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "mergedMainCommitProvidedByCoordinator": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "requests": [
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 18077,
+      "sha256": "bd303a3bb4c3c3c935e7169826479e974763b2144b7c7f62a624991ab5a16303",
+      "kind": "HTML"
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/_next/static/css/f930c089a6afe197.css",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/_next/static/css/f930c089a6afe197.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 126429,
+      "sha256": "5645006fac61068d682188da0b0f00dd5cb6af047e0f2de64791cf8893728399",
+      "kind": "CSS"
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/game/assets/v3/actors/yautja/hunter/masks/city.webp",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/game/assets/v3/actors/yautja/hunter/masks/city.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 7558,
+      "sha256": "e0ea4eac05c424de857dcac3a03b2303b80cd3d8374e2a190f67bcc69de9f416",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 7558,
+      "expectedSha256": "e0ea4eac05c424de857dcac3a03b2303b80cd3d8374e2a190f67bcc69de9f416",
+      "expectedGitBlob": "da938d56af79f911f827abb484d5c6ed560b783d",
+      "actualGitBlob": "da938d56af79f911f827abb484d5c6ed560b783d",
+      "matchesQualifiedNativeFile": true
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/game/assets/badlands/recovery-20261204/references/njohrr-hot-toys-up2.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 279879,
+      "sha256": "9c07c3210d53ae582bf9555c8cb3b8f882cc6d9edb32fdfed6479f3b2d4658c8",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 279879,
+      "expectedSha256": "9c07c3210d53ae582bf9555c8cb3b8f882cc6d9edb32fdfed6479f3b2d4658c8",
+      "expectedGitBlob": "e0371c019d778e76b352bc0e1042549b6e5bafb2",
+      "actualGitBlob": "e0371c019d778e76b352bc0e1042549b6e5bafb2",
+      "matchesQualifiedNativeFile": true
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/game/user-pack/v56/source/Amengi%20female.png",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/game/user-pack/v56/source/Amengi%20female.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bytes": 1763273,
+      "sha256": "2fc0d62cd4c21f2abf07b7a529942cfe7eb1dc0e41ff9e721e96c47b7f07473f",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 1763273,
+      "expectedSha256": "2fc0d62cd4c21f2abf07b7a529942cfe7eb1dc0e41ff9e721e96c47b7f07473f",
+      "expectedGitBlob": "45b1aa20a924139b4a8d686bc7ce12698d2740f2",
+      "actualGitBlob": "45b1aa20a924139b4a8d686bc7ce12698d2740f2",
+      "matchesQualifiedNativeFile": true
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/game/childhood/v3/clan-canopy-grounds.webp",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/game/childhood/v3/clan-canopy-grounds.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 529712,
+      "sha256": "2bbb5d40b5e337a2f9b593b522aa713134c8c3dc771ff2fcb268c40ef6595c0a",
+      "kind": "IMAGE_BYTES",
+      "expectedBytes": 529712,
+      "expectedSha256": "2bbb5d40b5e337a2f9b593b522aa713134c8c3dc771ff2fcb268c40ef6595c0a",
+      "expectedGitBlob": "d62e05d6d4ce4fe44449e1d900a358fba6032384",
+      "actualGitBlob": "d62e05d6d4ce4fe44449e1d900a358fba6032384",
+      "matchesQualifiedNativeFile": true
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/game/childhood/v3/manifest.json",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/game/childhood/v3/manifest.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 12441,
+      "sha256": "f4865cd3b2f728f8c0d257ffd4ac30a441963dc198f406135283c3d796dfee37",
+      "kind": "JSON",
+      "expectedBytes": 12441,
+      "expectedSha256": "f4865cd3b2f728f8c0d257ffd4ac30a441963dc198f406135283c3d796dfee37",
+      "expectedGitBlob": "b40712995d063ee0885369175543af6639e81f67",
+      "actualGitBlob": "b40712995d063ee0885369175543af6639e81f67",
+      "jsonParsed": true,
+      "matchesQualifiedNativeFile": true
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/game/dlc/the-pit/catalogue.json",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/game/dlc/the-pit/catalogue.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 694364,
+      "sha256": "b2d1c3b5b780168bdd2ef6f5d5408df422f41d61777b2b0f6ac675fe828f66cf",
+      "kind": "JSON",
+      "expectedBytes": 694364,
+      "expectedSha256": "b2d1c3b5b780168bdd2ef6f5d5408df422f41d61777b2b0f6ac675fe828f66cf",
+      "expectedGitBlob": "25daf7c7a60598814757f386308ae3eba71ba6a3",
+      "actualGitBlob": "25daf7c7a60598814757f386308ae3eba71ba6a3",
+      "jsonParsed": true,
+      "matchesQualifiedNativeFile": true
+    },
+    {
+      "requestedUrl": "https://yautja-la-longue-chasse.vercel.app/game/dlc/the-pit/status.json",
+      "finalUrl": "https://yautja-la-longue-chasse.vercel.app/game/dlc/the-pit/status.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 16441,
+      "sha256": "c2c53f5f901113fa3c6a0da44d0752cd70a135ebb3c850bbf11ea2a53175265a",
+      "kind": "JSON",
+      "expectedBytes": 16441,
+      "expectedSha256": "c2c53f5f901113fa3c6a0da44d0752cd70a135ebb3c850bbf11ea2a53175265a",
+      "expectedGitBlob": "dc89973c050f0df07e008bad8f85e8f17b247136",
+      "actualGitBlob": "dc89973c050f0df07e008bad8f85e8f17b247136",
+      "jsonParsed": true,
+      "matchesQualifiedNativeFile": true
+    }
+  ],
+  "limits": [
+    "Nine HTTP GET requests; not a whole-game or performance test.",
+    "Image bytes match the immutable historical samples, whose native inventory equality is checked in the new composition; no fresh image decoder is run here.",
+    "Only one of the six childhood backgrounds is sampled.",
+    "Distinct delivery, native-origin and merged-main identities are retained.",
+    "Deployment and merged-main identifiers are supplied context; HTTP alone does not verify alias assignment or merge ancestry. Use the separate fresh Vercel and GitHub receipts."
+  ],
+  "http200Count": 9,
+  "matchedNativeFiles": 7,
+  "parsedJsonFiles": 3,
+  "matchedImageFiles": 4,
+  "freshImageDecodes": 0,
+  "htmlLanguage": "fr",
+  "servedBadge": "b1d5d766",
+  "version": "1.6.1",
+  "finishedAtUtc": "2026-12-10T07:01:59.069585+00:00"
+}

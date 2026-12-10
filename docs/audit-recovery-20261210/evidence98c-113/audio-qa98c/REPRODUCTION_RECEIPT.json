@@ -1,0 +1,34 @@
+{
+  "status": "EXACT_PRODUCER_TRANSITION_REPRODUCED",
+  "inputSourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "inputSourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+  "inputSourceParent": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "reviewedHelper": {
+    "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+    "gitBlob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+    "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+    "notYetPublished": true
+  },
+  "recordings": 41,
+  "recordingBytes": 6311041,
+  "manifest": {
+    "path": "public/audio/manifest.json",
+    "bytes": 22528,
+    "sha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+    "gitBlob": "32ff533597e5b74250fbb72455bc0f21e64501e1"
+  },
+  "previousAndAtomicProducerBothReproduced": true,
+  "reproductionWriteMode": false,
+  "files": {
+    "historicalReceipt": {
+      "path": "HISTORICAL_AUDIO_RECEIPT_REPRODUCED.json",
+      "bytes": 6830,
+      "sha256": "9e2bb3b6b7b19d88bb32d8340704a6d7f78d5ee83aef1f251b6627f0fe5c68cf"
+    },
+    "producerTransition": {
+      "path": "ATOMIC_PRODUCER_TRANSITION_REPRODUCED.json",
+      "bytes": 9101,
+      "sha256": "576f95c2f50a02af7afe0d5d0fbc858300e27656bd3f1c5a933c82af350d37a8"
+    }
+  }
+}

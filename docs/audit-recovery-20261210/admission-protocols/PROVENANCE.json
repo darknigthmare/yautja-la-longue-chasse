@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "EXACT_COPIES_OF_RECONSTRUCTED_PROTOCOLS",
+  "recordedAtUtc": "2026-12-10T02:55:37.181457+00:00",
+  "usedForSource": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
+  "publishedAdmission": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "originalLostScriptsRecovered": false,
+  "newExecutionPerformed": false,
+  "files": [
+    {
+      "sourcePath": "/vercel/sandbox/recovery-tools/root-review.py",
+      "copyPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/root-review.py",
+      "name": "root-review.py",
+      "bytes": 8042,
+      "sha256": "08fe392b0dc4f1364dde7c3f85dea9f3a65651d1f61aaa346ffd49c4673f4b10",
+      "gitBlob": "e327116c66e559699f71ec4ffbf6bed2e8cdb000",
+      "copyExact": true,
+      "syntax": "PASS",
+      "provenance": "Reconstructed and used for bb237 according to coordinator; not recovered originals of lost scripts."
+    },
+    {
+      "sourcePath": "/vercel/sandbox/recovery-tools/admit-metadata.py",
+      "copyPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/admit-metadata.py",
+      "name": "admit-metadata.py",
+      "bytes": 11044,
+      "sha256": "1f29ae3afe857a737935b25e5f74c28af1f8607f9597647170e9b2df9f0808e1",
+      "gitBlob": "aabc97f8426356b569b5076e583d0440ce9a7022",
+      "copyExact": true,
+      "syntax": "PASS",
+      "provenance": "Reconstructed and used for bb237 according to coordinator; not recovered originals of lost scripts."
+    },
+    {
+      "sourcePath": "/vercel/sandbox/recovery-tools/compose-admission-recovery.py",
+      "copyPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/compose-admission-recovery.py",
+      "name": "compose-admission-recovery.py",
+      "bytes": 6596,
+      "sha256": "fa24b91362357c4a74f567bd565bc75403684830498e6c9706fe111572ce3d73",
+      "gitBlob": "b9864a9f3ffeffcacbe74ad6b462c095575fe8be",
+      "copyExact": true,
+      "syntax": "PASS",
+      "provenance": "Reconstructed and used for bb237 according to coordinator; not recovered originals of lost scripts."
+    },
+    {
+      "sourcePath": "/vercel/sandbox/candidate-bb237/review-secondary-reconstructed.py",
+      "copyPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/review-secondary-reconstructed.py",
+      "name": "review-secondary-reconstructed.py",
+      "bytes": 15246,
+      "sha256": "ab25f56fcdbd9bb8946d046547ebbb1bdf10a0286ddf8ae18ca953a0fd86c671",
+      "gitBlob": "b71baa7d11866244902586a754abc0a17ece0e5f",
+      "copyExact": true,
+      "syntax": "PASS",
+      "provenance": "Reconstructed and used for bb237 according to coordinator; not recovered originals of lost scripts."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PASS_ACTUAL_BYTES_NO_SIGNED_URL_OR_ACCESS_TOKEN_MATCH",
+  "preparedAtUtc": "2026-12-10T05:42:58.782145+00:00",
+  "scannedFiles": 83,
+  "findings": [],
+  "benignKeywordMentions": [
+    {
+      "path": "docs/audit-recovery-20261210/INDEPENDENT_GENERATOR_REVIEW_FINAL.json",
+      "mentions": 1,
+      "classification": "Words in verification code, limits or prior scan reports; no access value matched."
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json",
+      "mentions": 1,
+      "classification": "Words in verification code, limits or prior scan reports; no access value matched."
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/DELIVERY_B1D5_GITHUB_COMMIT.json",
+      "mentions": 1,
+      "classification": "Words in verification code, limits or prior scan reports; no access value matched."
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/verify-protected-preview-98c-v1.py",
+      "mentions": 2,
+      "classification": "Words in verification code, limits or prior scan reports; no access value matched."
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/preview98c/ROOT_HTTP_APPROVAL_RECEIPT.json",
+      "mentions": 1,
+      "classification": "Words in verification code, limits or prior scan reports; no access value matched."
+    },
+    {
+      "path": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/PUBLICATION_RECEIPT.json",
+      "mentions": 1,
+      "classification": "Words in verification code, limits or prior scan reports; no access value matched."
+    }
+  ],
+  "zipPngIncluded": false,
+  "finalFourReportsScanned": false,
+  "limits": [
+    "The four final reports must be scanned again after they are generated.",
+    "The scan checks embedded access values, not the mere occurrence of words describing authentication."
+  ]
+}

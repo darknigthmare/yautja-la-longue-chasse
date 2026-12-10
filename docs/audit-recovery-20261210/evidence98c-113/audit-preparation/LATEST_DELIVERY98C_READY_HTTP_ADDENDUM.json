@@ -1,0 +1,68 @@
+{
+  "schema": "yautja.audit-ready-preview-addendum.v1",
+  "generatedAt": "2026-12-10T05:24:29.952478+00:00",
+  "status": "PREPARATORY_FINAL_MERGE_AND_PUBLIC_PRODUCTION_PENDING",
+  "supersedesObservationOnly": {
+    "file": "/vercel/sandbox/audit-recovery/publication-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+    "field": "delivery.lastObservation",
+    "previousValue": "BUILDING"
+  },
+  "delivery": {
+    "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+    "deploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+    "previewUrl": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app"
+  },
+  "previewStatus": "READY",
+  "providerEvidence": {
+    "path": "/vercel/sandbox/delivery-98c71781-live/PROVIDER_READY_RECEIPT.json",
+    "bytes": 1552,
+    "sha256": "64a53217c3ccbb4f60407412bc68b88bb61941addab31974c7214e30a5d2f9f8"
+  },
+  "httpEvidence": {
+    "path": "/vercel/sandbox/delivery-98c71781-live/protected-http-20261210/PREVIEW_HTTP_RECEIPT.json",
+    "bytes": 8436,
+    "sha256": "dded8602471e171d38d533953d166d831a96c543302b0a56f3aebbe0ec2a3d19"
+  },
+  "scope": {
+    "logicalGetCount": 9,
+    "http200Count": 9,
+    "matchedNativeFiles": 7,
+    "parsedJsonFiles": 3,
+    "matchedImageFiles": 4,
+    "freshImageDecodes": 0,
+    "htmlLanguage": "fr",
+    "servedBadge": "b1d5d766",
+    "version": "1.6.1"
+  },
+  "qaToBuildInputIdentity": {
+    "status": "EXACT_FOUR_PATH_DELTA_VERIFIED_FROM_GIT",
+    "from": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "to": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "paths": [
+      ".github/workflows/hunt-closure-v112.yml",
+      "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "scripts/materialize-bible-runtime-20261203.mjs",
+      "tests/runtime-audio-mimicry-20261209.test.mjs"
+    ],
+    "applicationBuildNativeBytesUnchanged": true,
+    "networkFetchExecuted": false,
+    "scope": "Only four QA/provenance paths changed; all other tree entries unchanged. This is identity, not a new build or browser execution."
+  },
+  "qaTransitionEvidence": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+    "bytes": 9020,
+    "sha256": "c240dcd3de85b4320e212e19f975b684a66e02b4fdb52c21dbbdb831a8a2071d"
+  },
+  "limits": [
+    "READY and HTTP checks concern the exact preview b1d5/origin98c, not production.",
+    "Identity to daca is a Git comparison, not a new build or browser execution.",
+    "Four image payloads match previously decoded bytes; no fresh decoding claimed.",
+    "No full gameplay route or artistic 1:1 certification implied.",
+    "Build-events API response currently archived is partial and explicitly marked incomplete."
+  ],
+  "finalReportsWritten": false,
+  "libraryMutated": false,
+  "historicalFilesRemoved": 0,
+  "newPITPreflightExecuted": false
+}

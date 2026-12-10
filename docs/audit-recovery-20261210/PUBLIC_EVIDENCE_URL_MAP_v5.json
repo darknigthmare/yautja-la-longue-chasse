@@ -1,0 +1,509 @@
+{
+  "schema": "yautja.planned-evidence-urls.v1",
+  "branch": "audit/reprise-envois-github-2-20261210",
+  "published": false,
+  "finalPublicationCommit": null,
+  "entries": [
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/build-audit-relay-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/build-audit-relay-v1.py",
+      "sha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/build-audit-relay-v1.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/reconstructed-audit-prepared-data.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/prepared-data-20261210.json",
+      "sha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/prepared-data-20261210.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/FINAL_FACTS_TEMPLATE_NOT_EXECUTABLE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/FINAL_FACTS_TEMPLATE_NOT_EXECUTABLE.json",
+      "sha256": "aa0fdc3c382cbd1d152f7115d7c386c869f1097df64463ac84f5693ef455b09c",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/FINAL_FACTS_TEMPLATE_NOT_EXECUTABLE.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/RECONSTRUCTION_STRUCTURAL_CHECK_v4.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/RECONSTRUCTION_STRUCTURAL_CHECK_v4.json",
+      "sha256": "112e8cc110328163b208aeea09c5efee3ad7dd320370778a38225f1e5aab80bb",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/RECONSTRUCTION_STRUCTURAL_CHECK_v4.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/INDEPENDENT_GENERATOR_REVIEW_FINAL.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/INDEPENDENT_GENERATOR_REVIEW_FINAL.json",
+      "sha256": "df87c58c39a19108ab7caf2d5a512072398e01bdd966160513143298c94c6f47",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/INDEPENDENT_GENERATOR_REVIEW_FINAL.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/LATEST_REMOTE_STATE_8c4884c3.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/checkpoint-8c4884c3.json",
+      "sha256": "89fc8e595f0d4765e0381a5636598e7af600f46a4d38dadeb660832394ddf7a2",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/checkpoint-8c4884c3.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/PUBLICATION_AND_EXPORT_PROTOCOL.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/README.md",
+      "sha256": "6f38c29e8fa93fcd61c77df7dbf83ddde026524c4dd16da6b986bb3d1a4adb36",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/README.md"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/final-export-plan.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-export-plan.json",
+      "sha256": "ce7d6b2b4aaacf9726fc03725e53d96622059ea8e92f9d7322b1abf7d33508c0",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/final-export-plan.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/dated-observations-8c4884c3.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/dated-observations-8c4884c3.json",
+      "sha256": "38f2a0bcdca2b1cd6b381ee0f16ce5cdc1f6e2b44a7c53145eb5ffe21b6d2971",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/dated-observations-8c4884c3.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/PROVENANCE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/PROVENANCE.json",
+      "sha256": "d919139bce892f473f68869e186d63f840c803d78db0ef0e6a3b02e0c1a21484",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/admission-protocols/PROVENANCE.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/README.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/README.md",
+      "sha256": "adfe77c11e5aa5110f0792b82ee918e68fb389758e607e7c15a5177b11c02147",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/admission-protocols/README.md"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/admit-metadata.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/admit-metadata.py",
+      "sha256": "1f29ae3afe857a737935b25e5f74c28af1f8607f9597647170e9b2df9f0808e1",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/admission-protocols/admit-metadata.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/compose-admission-recovery.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/compose-admission-recovery.py",
+      "sha256": "fa24b91362357c4a74f567bd565bc75403684830498e6c9706fe111572ce3d73",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/admission-protocols/compose-admission-recovery.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/review-secondary-reconstructed.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/review-secondary-reconstructed.py",
+      "sha256": "ab25f56fcdbd9bb8946d046547ebbb1bdf10a0286ddf8ae18ca953a0fd86c671",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/admission-protocols/review-secondary-reconstructed.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/admission-protocols/root-review.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/root-review.py",
+      "sha256": "08fe392b0dc4f1364dde7c3f85dea9f3a65651d1f61aaa346ffd49c4673f4b10",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/admission-protocols/root-review.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/prepare-final-editorial-overlay.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/prepare-final-editorial-overlay.py",
+      "sha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/prepare-final-editorial-overlay.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/EDITORIAL_TRANSITION_PLAN.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/EDITORIAL_TRANSITION_PLAN.json",
+      "sha256": "7b77f7223650be9640af2ea2d14a7f80917c13f73ae7af40c64e01a8464eb561",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/EDITORIAL_TRANSITION_PLAN.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/PUBLIC_DELIVERY_VERIFIER_STATIC_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_DELIVERY_VERIFIER_STATIC_REVIEW.json",
+      "sha256": "2f6da08a74f3baef1f051cf32100765dc5cb32f6e8b1e8c4a07929f7ea1a3a0a",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/PUBLIC_DELIVERY_VERIFIER_STATIC_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/SCOPED_CLINICAL_8C_NOT_APPLIED.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_CLINICAL_8C_NOT_APPLIED.json",
+      "sha256": "8d8f97be0ad52e4ba408daa869d965a709d5d63e7b7c35d25299656c55407ef5",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/SCOPED_CLINICAL_8C_NOT_APPLIED.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/SCOPED_LATEST_UPDATES_NOT_APPLIED.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_LATEST_UPDATES_NOT_APPLIED.json",
+      "sha256": "85db380687e2bed73f01ddd324589a62c665593843d0592563ffe8f9153a2900",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/SCOPED_LATEST_UPDATES_NOT_APPLIED.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/SCOPED_V112_MOUNTED_8C_NOT_APPLIED.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_V112_MOUNTED_8C_NOT_APPLIED.json",
+      "sha256": "453d49fb8f8d5515369968f04fd48cea0ccf3b453c32ba66615da7add6129597",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/SCOPED_V112_MOUNTED_8C_NOT_APPLIED.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/INDEPENDENT_EDITORIAL_HELPER_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/INDEPENDENT_EDITORIAL_HELPER_REVIEW.json",
+      "sha256": "d8367517d84d7aa653bab4518faa0940960fe780344ad4e0d21f87496c108fb4",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/INDEPENDENT_EDITORIAL_HELPER_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/public-content-scan.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/public-content-scan.json",
+      "sha256": "ee06fe6a0cdd9cef639653fa13edfc94351be8e42ecc34c3860badb5a9395099",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/public-content-scan.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/ARSENAL_374_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/ARSENAL_374_RECEIPT.json",
+      "sha256": "ff7d1f50973b2f293cbdc9a88350c11677e127d6e22b2c8a376de6d894f46536",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/374/ARSENAL_374_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json",
+      "sha256": "014bc70704c232bc8c65ecf25ed441587516f1182fc34ed75301dd4198bcf171",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/CLINICAL_374_LOG_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/CLINICAL_374_LOG_RECEIPT.json",
+      "sha256": "e8a4b5f9627f8dbb5a01bf7a20f42d4e70aa08394f405aeaf120b275929d82c2",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/374/CLINICAL_374_LOG_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/ISLES_RECEIVER_374_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/ISLES_RECEIVER_374_RECEIPT.json",
+      "sha256": "28f04ea7d7ebd8bef0e8794bd7c2e35a6090527718279cfe56f5da3aedc443fb",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/374/ISLES_RECEIVER_374_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/V112_MOUNTED_374_LOG_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/V112_MOUNTED_374_LOG_RECEIPT.json",
+      "sha256": "48da379f83e3b0f33f6922554ab0f4f9417efb584b611c87a54733c2f1154c71",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/374/V112_MOUNTED_374_LOG_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/V112_NATIVE_374_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/V112_NATIVE_374_RECEIPT.json",
+      "sha256": "6e7ede9b351f7b7c2dbf405b1533d735fd677ea5c7ff27de4e0351652d697b47",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/374/V112_NATIVE_374_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/INDEPENDENT_ROOT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/INDEPENDENT_ROOT_REVIEW.json",
+      "sha256": "37f9ce9eff62b8be6104c75ded4538de05fe8245fcc09635a25fa01a8f48aaa9",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/audio/INDEPENDENT_ROOT_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/PATCH_METADATA.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/PATCH_METADATA.json",
+      "sha256": "390b9dcfb3951db56d861948c86082b8efeb2d2022b3b39f6a9f3c3f45b6bd3c",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/audio/PATCH_METADATA.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/TEST_RESULTS.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/TEST_RESULTS.json",
+      "sha256": "f5409a730bb683b09bbd122286f74120e554b6cece6ec36aba833df8e5384581",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/audio/TEST_RESULTS.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/atomic-producer-full.tap",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/atomic-producer-full.tap",
+      "sha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/audio/atomic-producer-full.tap"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/fix.patch",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/fix.patch",
+      "sha256": "29f49c66e610f34c10c3c0efbb10dae6e662f6d975d20be0e598cfbf9d528c75",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/audio/fix.patch"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/old-producer-negative.tap",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/old-producer-negative.tap",
+      "sha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/audio/old-producer-negative.tap"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+      "sha256": "7ca10ee7a9f95a04c79cea9846ab1a439e6f4bf7531927e5a4a76b8e93f1b44d",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json",
+      "sha256": "b0fca58488801c2a6cfdd06cb5d28e2715d5620e4dbaf9a5a9bd26df55f457f1",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json",
+      "sha256": "9abf5475d04179d0ee22b476e348e248293d0c6b54f1d03a5680acb2f7a3ce7d",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json",
+      "sha256": "0583ae50c98aeb43ada7969283757a91279b06ff4eb3fa0773811537b806979b",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json",
+      "sha256": "8ac366f37c0e66f7d616e4b6a90aeb21394768dab8d793b86aaeb969d032e381",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md",
+      "sha256": "f3955b9e348f357368fc0a654bd68ed8f478d8428402c5de572f64bdcc9f6b3c",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/README.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/README.md",
+      "sha256": "c774dfe1eaaeb72c2b610328e0cfdd48e0cfc1ca23915b23372ce7458a29f0d1",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/README.md"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/compose-source-light-next-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/compose-source-light-next-v1.py",
+      "sha256": "b0256304782112d75423ecd825c639526e27ca986ce9dee73bbe8515e73bd9d1",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/compose-source-light-next-v1.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/delivery.vercelignore",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/delivery.vercelignore",
+      "sha256": "de43fbe890aef2cfca1ddc0db8f3269d535e36adfe923504e88678051809d8cc",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/delivery.vercelignore"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/prepare-three-tree-api-plan-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/prepare-three-tree-api-plan-v1.py",
+      "sha256": "74f9b208af5f9041be75060b61b214dcb0b881bf8e7749713b907eed2ef20778",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/prepare-three-tree-api-plan-v1.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/verify-public-delivery-next-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/verify-public-delivery-next-v1.py",
+      "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/delivery-tools/verify-public-delivery-next-v1.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_REVIEW.json",
+      "sha256": "dafd909a4722a70130233f708616c106b2e942d4827ebc5799e5e22621b41226",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json",
+      "sha256": "e12051b3c9b7108898391ca0f202cf79bcff76cd68dad36f1df33367bc9d9363",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json",
+      "sha256": "179a518f9b4b4b7645020066b3686060432c82d1eb7fc3fe158eae2643dc0c11",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_SINGLE_INPUT_TEMPLATE_v2.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/FINAL_FACTS_SINGLE_INPUT_TEMPLATE_v2.json",
+      "sha256": "a0cd5e2cf09a13a428424dfad9605838770824c868147453c980d6d124bd5fc4",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/FINAL_FACTS_SINGLE_INPUT_TEMPLATE_v2.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/FINALIZATION_FIELDS_AND_COMMANDS_v2.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/FINALIZATION_FIELDS_AND_COMMANDS_v2.md",
+      "sha256": "436d5eb26de56cad687db69f00f227fd96ded8762e202d226addce7b7a7880dd",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/FINALIZATION_FIELDS_AND_COMMANDS_v2.md"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/PUBLIC_CONTENT_SCAN_v4.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v4.json",
+      "sha256": "8f4f9b8fa89c0b50e0d615e10bbbb1d47a6911ece29aa0f062828a3e73f40e8c",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v4.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/source-light-next-delivery-plan/tools/compose-source-light-next-v2.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/compose-source-light-next-v2.py",
+      "sha256": "c1792aff45d055dc5d1f8f12cde0b38baecbff1f2b58a7c4fe5a372966c1d7fc",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery-tools/compose-source-light-next-v2.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/source-light-next-delivery-plan/tools/prepare-three-tree-api-plan-v2.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/prepare-three-tree-api-plan-v2.py",
+      "sha256": "464fef0262fb681a40bd1fa064399fcd1fafe42f860795e5b0a06b9c8a13e494",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery-tools/prepare-three-tree-api-plan-v2.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/source-light-next-delivery-plan/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json",
+      "sha256": "e419a40b0c25bd316c135f7943eaddc92591ad3b4c84f85d3bc7236c8f7e1b6a",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery-tools/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781/LOCAL_COMPOSITION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/LOCAL_COMPOSITION_RECEIPT.json",
+      "sha256": "ce4b99704ff335ac5ef1c00b2fc54ae31615dd9d77185e79a1d70bae1804e3e8",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery98c/LOCAL_COMPOSITION_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781/three-tree-api/THREE_TREE_EQUIVALENCE_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/THREE_TREE_EQUIVALENCE_RECEIPT.json",
+      "sha256": "622cf757df4e2d779f4e5909b4425bcfaa5b955e1bd14f4013f401e0e0e87b8a",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery98c/THREE_TREE_EQUIVALENCE_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/DELIVERY_B1D5_GITHUB_COMMIT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/DELIVERY_B1D5_GITHUB_COMMIT.json",
+      "sha256": "d337383d90b8d61f4f26a5d169e1b25289c8f0e882343f967de27fc92919b50d",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery98c/DELIVERY_B1D5_GITHUB_COMMIT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/verify-source-delivery-identity-98c-113.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/verify-source-delivery-identity-98c-113.py",
+      "sha256": "3bd71f421923565005e95196e2b46422c5a5db848ccc9270aecaf502f24fa0e6",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery98c/verify-source-delivery-identity-98c-113.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_98C_113_DELIVERY_IDENTITY.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/SOURCE_98C_113_DELIVERY_IDENTITY.json",
+      "sha256": "b5a653f93b734fcb187bf4ba95232a7b6eb87ad4cdf1b4ca19ac32d62a93a86d",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery98c/SOURCE_98C_113_DELIVERY_IDENTITY.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/INDEPENDENT_IDENTITY_CODE_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/INDEPENDENT_IDENTITY_CODE_REVIEW.json",
+      "sha256": "c97f892d6d01c35d66e60333b72a105917c5ef8a325f98ce505a0e875741b180",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/delivery98c/INDEPENDENT_IDENTITY_CODE_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/PROVIDER_READY_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/PROVIDER_READY_RECEIPT.json",
+      "sha256": "64a53217c3ccbb4f60407412bc68b88bb61941addab31974c7214e30a5d2f9f8",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/preview98c/PROVIDER_READY_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/BUILD_PHASE_98C_COMPLETION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/BUILD_PHASE_98C_COMPLETION_RECEIPT.json",
+      "sha256": "67fc26e33d782ff00d0c7fa355510a14b6297cd3fec87503acdb007bde3ad1d2",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/preview98c/BUILD_PHASE_98C_COMPLETION_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/build-phase-since-051400-events.json.gz",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/build-phase-since-051400-events.json.gz",
+      "sha256": "c91c57348e3de0c563bb1b928c37d19fc55913570e08d64d61949f1e53a31faa",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/preview98c/build-phase-since-051400-events.json.gz"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/protected-http-20261210/PREVIEW_HTTP_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/PREVIEW_HTTP_RECEIPT.json",
+      "sha256": "dded8602471e171d38d533953d166d831a96c543302b0a56f3aebbe0ec2a3d19",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/preview98c/PREVIEW_HTTP_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/verify-protected-preview-98c-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/verify-protected-preview-98c-v1.py",
+      "sha256": "de01e2fd2c3122a40a8a4dbae3879824e5a90702222a9d47da768280eb78feac",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/preview98c/verify-protected-preview-98c-v1.py"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/ROOT_HTTP_APPROVAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/ROOT_HTTP_APPROVAL_RECEIPT.json",
+      "sha256": "9d08a145e1402fb3f42d31cce5e9a251b30e8439ec55b05e2be2cbab7f0b9414",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/preview98c/ROOT_HTTP_APPROVAL_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/PUBLIC_DELIVERY_HANDOFF.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/production-plan/PUBLIC_DELIVERY_HANDOFF.md",
+      "sha256": "c9f6dcbd355da6e59d1459169c630303c95754b45fa2034a3113609177c7647b",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/production-plan/PUBLIC_DELIVERY_HANDOFF.md"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/QUALIFIED_DELIVERY_ATTESTATION_TEMPLATE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/production-plan/QUALIFIED_DELIVERY_ATTESTATION_TEMPLATE.json",
+      "sha256": "fbd9bea7ad261e94c4e4380fc9af34fb0b72aa6bfd04b2eaec10f11899eb6012",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/production-plan/QUALIFIED_DELIVERY_ATTESTATION_TEMPLATE.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+      "sha256": "c240dcd3de85b4320e212e19f975b684a66e02b4fdb52c21dbbdb831a8a2071d",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json",
+      "sha256": "72a3ce510d56446b3e49a53a374a835e85e86a186d11f9cf7e2400d051018f28",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_CURRENT_113_PENDING_v3.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/FINAL_FACTS_CURRENT_113_PENDING_v3.json",
+      "sha256": "81b7c2280c07d9fb5cd6943d04fc2bb18f94778801c689dc65be9cd60f239dca",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audit-preparation/FINAL_FACTS_CURRENT_113_PENDING_v3.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/modular/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "sha256": "b4c45b37c6d004296aa3139ec2f522a50d002f8c14bb19a24f193e9ead023aee",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/qualification113/MODULAR_RUNTIME_113_FINAL_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/isles/ISLES_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/ISLES_113_FINAL_RECEIPT.json",
+      "sha256": "8833be5f1776f71f3be4de74d0e06352b384946923448d5c080ced1b599b8ebe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/qualification113/ISLES_113_FINAL_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/p0p1/P0_P1_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/P0_P1_113_FINAL_RECEIPT.json",
+      "sha256": "d27ced2536564c6bae3819db25b0463e0045e60277d31f6952e064c10984c621",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/qualification113/P0_P1_113_FINAL_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/v112-gameclient/GAMECLIENT_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/GAMECLIENT_113_FINAL_RECEIPT.json",
+      "sha256": "3ef3c4ed21b09426a64d1600e86b119a6fe68105d196301fa33b9f358c79d3e5",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/qualification113/GAMECLIENT_113_FINAL_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/FILE_MAP.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/FILE_MAP.json",
+      "sha256": "2da74048ac928b46a570eaf4c86dac90f8e32003e60f2dc61d4e9a87c8c65332",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/FILE_MAP.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/HANDOFF.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/HANDOFF.json",
+      "sha256": "451be5a76bee34dca192bf20f4c811ca85a69564c23a8948e707a86af89b195f",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/HANDOFF.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/PUBLICATION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/PUBLICATION_RECEIPT.json",
+      "sha256": "cdba76f60224f0828d5a009ae7679bf0c5f43f199b9d20da3767751bdba8a3fe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/PUBLICATION_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/INDEPENDENT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/INDEPENDENT_REVIEW.json",
+      "sha256": "89da32ef77001c333481261130029b543ba5447d57a729afd8470c278cf43134",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/INDEPENDENT_REVIEW.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/REPRODUCTION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/REPRODUCTION_RECEIPT.json",
+      "sha256": "338fbd874f689b9206328e4ae408aba720231a6cd89293ccf50ff1ee1e5fe844",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/REPRODUCTION_RECEIPT.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/TEST_RESULTS.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/TEST_RESULTS.json",
+      "sha256": "c86200d7801c2c7c63b98d9b58f0f607aebe726014947d5a0aa27dc739258155",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/TEST_RESULTS.json"
+    },
+    {
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/WORKFLOW_PREFLIGHT_TEST_RESULTS.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/WORKFLOW_PREFLIGHT_TEST_RESULTS.json",
+      "sha256": "c8afa4c5e6ad527651b5298821992feaf063feb805c57af11b0f4b772a455c1e",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/WORKFLOW_PREFLIGHT_TEST_RESULTS.json"
+    }
+  ],
+  "limits": [
+    "Branch URLs are planned locations, not a publication claim. Exact file hashes are preserved. Final publication commit must be supplied by root after upload."
+  ]
+}

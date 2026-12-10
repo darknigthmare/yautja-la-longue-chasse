@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: atomic manifest publication preserves a complete snapshot during a paused partial write
+not ok 1 - atomic manifest publication preserves a complete snapshot during a paused partial write
+  ---
+  duration_ms: 12.654773
+  type: 'test'
+  location: '/vercel/sandbox/audio-manifest-atomic-fix-37489611/negative/tests/audio-manifest.test.mjs:79:1'
+  failureType: 'testCodeFailure'
+  error: 'Unterminated string in JSON at position 319 (line 12 column 23)'
+  code: 'ERR_TEST_FAILURE'
+  name: 'SyntaxError'
+  stack: |-
+    JSON.parse (<anonymous>)
+    file:///vercel/sandbox/audio-manifest-atomic-fix-37489611/negative/tests/audio-manifest.test.mjs:109:27
+    async fixture (file:///vercel/sandbox/audio-manifest-atomic-fix-37489611/negative/tests/audio-manifest.test.mjs:11:9)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: atomic manifest publication keeps the old file and removes temporary bytes when rename fails
+not ok 2 - atomic manifest publication keeps the old file and removes temporary bytes when rename fails
+  ---
+  duration_ms: 8.257988
+  type: 'test'
+  location: '/vercel/sandbox/audio-manifest-atomic-fix-37489611/negative/tests/audio-manifest.test.mjs:128:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async file:///vercel/sandbox/audio-manifest-atomic-fix-37489611/negative/tests/audio-manifest.test.mjs:147:5
+    async fixture (file:///vercel/sandbox/audio-manifest-atomic-fix-37489611/negative/tests/audio-manifest.test.mjs:11:9)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.818052

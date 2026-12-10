@@ -1,0 +1,698 @@
+{
+  "schema": "yautja.source-delivery-identity.98c-113.v1",
+  "status": "PASS_METADATA_IDENTITY_WITH_MERGED_MAIN",
+  "observedAtUtc": "2026-12-10T06:15:28.552552+00:00",
+  "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "sourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+  "candidateCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "candidateTree": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
+  "admittedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "admittedTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "deliveryTree": "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2",
+  "main": {
+    "requested": true,
+    "verified": true,
+    "commit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "tree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+    "admittedHeadAncestor": true,
+    "entireTreeIdenticalToAdmittedHead": true
+  },
+  "identity": {
+    "application": {
+      "files": 2813,
+      "sha256OfModeBlobMap": "4e4c95b0d5fdd8a5a52cf8a221f22b5197bce2514887ed939a62d18d886380cc",
+      "identicalInOriginAdmissionDelivery": true
+    },
+    "publicCanonical": {
+      "files": 20638,
+      "sha256OfModeBlobMap": "4c88a5930f45fc3020c7895e8d0b49593197f8de689ef05db413b3290cbf18d7",
+      "identicalInOriginCandidateAdmission": true
+    },
+    "dependenciesAndConfigs": {
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "next.config.ts",
+        "vercel.json",
+        "tsconfig.json",
+        "postcss.config.mjs",
+        "next-env.d.ts"
+      ],
+      "identical": true
+    },
+    "buildInputs": {
+      "files": 11,
+      "paths": [
+        "scripts/build-production-v94.mjs",
+        "scripts/ensure-self-contained-git-v89.mjs",
+        "scripts/prepare-installed-dlc.mjs",
+        "scripts/prepare-archive-dlc-runtime.mjs",
+        "scripts/build-audio-manifest.mjs",
+        "scripts/prepare-pit-dlc-web.mjs",
+        "scripts/verify-pit-built-css-v61.mjs",
+        "scripts/vercel-native-origin-v89.mjs",
+        "scripts/compact-vercel-static-v87.mjs",
+        "scripts/game-build-identity.ts",
+        "scripts/native-asset-origin-v1.mjs"
+      ],
+      "identicalInOriginAdmissionDelivery": true
+    },
+    "native": {
+      "files": 16512,
+      "externalBitmaps": 15403,
+      "retained": 1109,
+      "manifestGitBlob": "dabc43f6de0865496e484a8fcb3b75daf6f14777",
+      "allManifestModesAndBlobsMatchOriginAndAdmission": true,
+      "retainedModesAndBlobsMatchDelivery": true
+    },
+    "allRetainedOriginFilesMatchDelivery": true,
+    "expectedProjectionReproduced": true,
+    "sourceEntries": 62443,
+    "admissionEntries": 62483,
+    "deliveryEntries": 31406
+  },
+  "qaDelta": [
+    {
+      "path": ".github/workflows/hunt-closure-v112.yml",
+      "before": [
+        "100644",
+        "blob",
+        "59096a19479ac5fbbeacb9f3db6d4e071c32b24b"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "f481cb8751f5e6d0ca41fe3b37a63d82d1b4e407"
+      ]
+    },
+    {
+      "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "before": [
+        "100644",
+        "blob",
+        "fbe7acd1d8db98e203ef9dcc9641d855027346ad"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "6545a98d4d34e69783cff47dd806b8bed67b2271"
+      ]
+    },
+    {
+      "path": "scripts/materialize-bible-runtime-20261203.mjs",
+      "before": [
+        "100644",
+        "blob",
+        "897391bb5a8e0a6e6f1693ca41ff311948bdb9d0"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "f968e3f46d495395c90838e0533380d663b888fc"
+      ]
+    },
+    {
+      "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+      "before": [
+        "100644",
+        "blob",
+        "97531265ed85cdd3f7d059ac344bd1148ac7cb17"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "dd07fb85d8954af78f18814df3522284fcd1f541"
+      ]
+    }
+  ],
+  "admissionDelta": [
+    {
+      "path": "docs/qa/current-integration-20261208/README.md",
+      "before": [
+        "100644",
+        "blob",
+        "5991aec4e931013b6da15294fb78f4ff3ed2f3d7"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "1c4e822b846fa4d0d77027ba2bf850f9e762054f"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "before": [
+        "100644",
+        "blob",
+        "09d34f5bfcd374ee5c44f81bb6804756bc46d35e"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "21afb3c942654bad9de318edbf4736e587faa0ef"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
+      "before": [
+        "100644",
+        "blob",
+        "fbf3fd685dbe921f964f14c19cf4352effbc7138"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "4070508b7420a1f3e6d6725db8d0e350a6a3939c"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/candidate-review.json",
+      "before": [
+        "100644",
+        "blob",
+        "7eb6fbd0b36ae244f4e673f251f6dcb76ba2f2df"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "081fe0a57d1f9a2524c3aed40cdabd261f9bbc51"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/consolidation-regressions.log",
+      "before": [
+        "100644",
+        "blob",
+        "7e7d369f7c73b572bc6452b4393d776e2cdadda5"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "8e8e4489ec82d316259c568333732c4f7d734812"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/current-source-check.log",
+      "before": [
+        "100644",
+        "blob",
+        "ce98d7b2ba615f5c37df90f58a90f6f891e6fa4e"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "5f9dd8ac666f3ef5dc6642b515f20e59877a2300"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/README.md",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "5991aec4e931013b6da15294fb78f4ff3ed2f3d7"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/admission.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "09d34f5bfcd374ee5c44f81bb6804756bc46d35e"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/ancestry-f10d72cb-addendum.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "4973659a701b299b75012fea6690ba99d8d0efd4"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/candidate-git-byte-review.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "fbf3fd685dbe921f964f14c19cf4352effbc7138"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/candidate-review.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "7eb6fbd0b36ae244f4e673f251f6dcb76ba2f2df"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/consolidation-regressions.log",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "7e7d369f7c73b572bc6452b4393d776e2cdadda5"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/current-source-check.log",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "ce98d7b2ba615f5c37df90f58a90f6f891e6fa4e"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/incoming-pr307-5cbc1dbf.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "814b7e5e52a26bb929bdf3c84d900257bf9ba02e"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-11ddb605.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "83389ca8e3501099d2de95a3573685bea55c21e6"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-1c60a7b9.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "f77d48b5bec8fbcf48ce6307c109b5449e8f0ed5"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-1e3f1ed4.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "569fa283b4ac8cb388e6294f5dc4aa71d242a8e8"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-2bb340e4.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "f25831ff4e2db5319830c00551f180da49d7d8d6"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-5397f06e.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "9a0e64805c8627863a644cfc764dc9032095c133"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-5ad1aa6b.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "263ed2726d284911f30ac53a82abd1f8cb0b813f"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-75986d47.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "6b80232249d9777ce08e6924ba8bc12c3cd3e321"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-9a09e65a.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "3ca6dd2f28c17080e13f39b2bf1e584900c5c51f"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-b03ae7f0.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "688160a1eb34e342bd2f8e7846b0738a24289dd3"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-bb237ada.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "ecff2ff51fb699f841c1be6a953954d7e5129435"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-artifact-f33a2902.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "288d1847e24654d44c26059aa9d871aba7e72f4f"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-job.log.gz",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "6d8695b63cfbff86faa462b6ace49bdcf8f63fe4"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-job.receipt.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "aea1072f0467d62eeb7c81641a1debb578b00a2f"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/official-jobs.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "f8cd4893aa3a03ada2758e4902b55083206f752c"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/previous-admission-archive.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "c1d8185cd3716cf468d07e2819cf9f9d58e03851"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/recovery-proof-attachment.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "c17c9d1764f61625b50f1c3eb0b2c76dacc85bf0"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/recovery-provenance.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "c9ba8b28a1c95d2bae1edd04f31be01f19382c96"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/recovery-published-admission.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "e30865c16755bbf4b8ac963b6d24431cd261954f"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/recovery-spec.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "e2a6aceebe2c589d089f9493dcf1bdc9193b3d81"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/remote-evidence.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "fee6beb978006b934f98b0cbbcb66699bfe88c1d"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/root-review.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "b97d16002a3fae466ed946022f7e6c418896a453"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/runtime-generator-receipt.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "c4effaa855b6dd9428ded43c0c86b883390cdd89"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/runtime-generator.log",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "f79aa338e2d1e4cd978f5d8783c67d8c68b80d67"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/runtime-inputs.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "84b8fd02c4a8da542bd69dc113bf7998e6922ad3"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/runtime-reproduction.log",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "8ea8974b44ebebe5835c2d8dadfcb4f3086c6d54"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/secondary-current-source-check.log",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "5bc031ece2d157880ae034cf616d11c721be7389"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/secondary-delta-git-byte-checks.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "ac2f7fbabbe75f29d9b43ef87ec9a0653ca1c1fc"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/secondary-generator-receipt.json",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "c55e12f831cee19a0e4dc71c0da09cbc888c8a2f"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/secondary-runtime-reproduction.log",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "40695cfc8caa51bdea01dcb66c84e8db4795498d"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/secondary-source-inputs.json.gz",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "f2a4c98a6fd5927c7dac2fc5381aca2f2886f177"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/history/b03ae7f0/source-check-recovery.log",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "5bc031ece2d157880ae034cf616d11c721be7389"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-daca980d.zip",
+      "before": null,
+      "after": [
+        "100644",
+        "blob",
+        "c2bccb0aa06d3f7ab175a7aa41a2119a7da7a264"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+      "before": [
+        "100644",
+        "blob",
+        "c1d8185cd3716cf468d07e2819cf9f9d58e03851"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "f15210d4da3919b474b3ba78cd96fb7234a23682"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/remote-evidence.json",
+      "before": [
+        "100644",
+        "blob",
+        "fee6beb978006b934f98b0cbbcb66699bfe88c1d"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "f41a0927fea32a4c87c659048cc617f959fe960b"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/root-review.json",
+      "before": [
+        "100644",
+        "blob",
+        "b97d16002a3fae466ed946022f7e6c418896a453"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "06a7568922792b50871d9e504cc0955499b18a2c"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "before": [
+        "100644",
+        "blob",
+        "c4effaa855b6dd9428ded43c0c86b883390cdd89"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "2287c942d88a90d3a9c786cbcaccceac302cb625"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator.log",
+      "before": [
+        "100644",
+        "blob",
+        "f79aa338e2d1e4cd978f5d8783c67d8c68b80d67"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "bf295e0f57064a17725ec66ac9e0b01aa45547af"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "before": [
+        "100644",
+        "blob",
+        "84b8fd02c4a8da542bd69dc113bf7998e6922ad3"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "0a0b9564592ef029549f930abaf7eed107316787"
+      ]
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "before": [
+        "100644",
+        "blob",
+        "8ea8974b44ebebe5835c2d8dadfcb4f3086c6d54"
+      ],
+      "after": [
+        "100644",
+        "blob",
+        "485b6f7c136e0b9a4990721b1ad2f42c94bfe7cd"
+      ]
+    }
+  ],
+  "proofInputs": [
+    {
+      "path": "/vercel/sandbox/delivery-98c71781/LOCAL_COMPOSITION_RECEIPT.json",
+      "bytes": 8661,
+      "sha256": "ce4b99704ff335ac5ef1c00b2fc54ae31615dd9d77185e79a1d70bae1804e3e8"
+    },
+    {
+      "path": "/vercel/sandbox/audio-producer-transition-98c71781/FILE_MAP.json",
+      "bytes": 1632,
+      "sha256": "2da74048ac928b46a570eaf4c86dac90f8e32003e60f2dc61d4e9a87c8c65332"
+    },
+    {
+      "path": "/vercel/sandbox/delivery-98c71781/native-asset-origin-v1.json",
+      "bytes": 2838630,
+      "sha256": "0d50614d954e0fc1a4ddb7f4b3c78dde29487710d1423dc8fba23d0e90ba4297"
+    },
+    {
+      "path": "/vercel/sandbox/production-cutover-plan-98c71781/DELIVERY_B1D5_GITHUB_COMMIT.json",
+      "bytes": 1536,
+      "sha256": "d337383d90b8d61f4f26a5d169e1b25289c8f0e882343f967de27fc92919b50d"
+    }
+  ],
+  "operations": {
+    "networkFetch": false,
+    "checkout": false,
+    "indexMutation": false,
+    "refMutation": false,
+    "build": false,
+    "http": false,
+    "imageBlobRead": false
+  },
+  "limits": [
+    "Git object identities and modes are compared; no original image payload is read here.",
+    "Delivery intentionally externalizes immutable native bitmaps and excludes the three reviewed source prefixes.",
+    "This is source/build-input identity, not a new CI, build, gameplay or artistic qualification.",
+    "No main merge is claimed unless the optional actual main commit was explicitly supplied and checked.",
+    "The delivery commit metadata came from the exact GitHub API response; its referenced tree was checked using local Git objects."
+  ]
+}

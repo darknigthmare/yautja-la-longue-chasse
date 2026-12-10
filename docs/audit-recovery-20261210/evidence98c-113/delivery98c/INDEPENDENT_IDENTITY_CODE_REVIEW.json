@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "INDEPENDENT_STATIC_IDENTITY_PROTOCOL_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-10T05:37:24.289211+00:00",
+  "script": {
+    "path": "/vercel/sandbox/production-cutover-plan-98c71781/verify-source-delivery-identity-98c-113.py",
+    "bytes": 8460,
+    "sha256": "3bd71f421923565005e95196e2b46422c5a5db848ccc9270aecaf502f24fa0e6"
+  },
+  "existingExecutionReceipt": {
+    "path": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_98C_113_DELIVERY_IDENTITY.json",
+    "bytes": 19185,
+    "sha256": "b5a653f93b734fcb187bf4ba95232a7b6eb87ad4cdf1b4ca19ac32d62a93a86d",
+    "status": "PASS_METADATA_IDENTITY_ADMISSION_ONLY_MAIN_PENDING"
+  },
+  "observations": {
+    "full8460ByteCodeRead": true,
+    "sourceCandidateAdmissionAndDeliveryPinsDistinct": true,
+    "noLazyFetchOrNetworkProtocolAllowed": true,
+    "exactFourQaDeltaCheckedAgainstFrozenFileMap": true,
+    "fiftyThreeAdmissionPathsConfined": true,
+    "allRetainedSourceEntriesExactlyProjected": true,
+    "manifestSourceAndNativeModesBlobsExact": true,
+    "bitmapSetUsesReviewedPngWebpJpgSuffixes": true,
+    "deliveryCommitMetadataRequiresOriginParent": true,
+    "mainOptionRequiresEntireAdmittedTreeAndHeadAncestry": true,
+    "receiptMainStillPending": true
+  },
+  "existingReceiptCounts": {
+    "app": 2813,
+    "publicCanonical": 20638,
+    "configs": 7,
+    "buildInputs": 11,
+    "distinctBuildInputs": 11,
+    "native": {
+      "files": 16512,
+      "externalBitmaps": 15403,
+      "retained": 1109,
+      "manifestGitBlob": "dabc43f6de0865496e484a8fcb3b75daf6f14777",
+      "allManifestModesAndBlobsMatchOriginAndAdmission": true,
+      "retainedModesAndBlobsMatchDelivery": true
+    }
+  },
+  "reviewLimits": [
+    "Static independent review of code and its existing pinned receipt; the verifier was not executed again.",
+    "Git metadata identity does not itself repeat a build, test native bitmap payloads, certify artwork or establish production deployment.",
+    "Main merge remains unclaimed until a real main SHA is supplied and checked.",
+    "Prior .jpeg suffix diagnostic remains separate; no canonical source or delivery projection changed during this review."
+  ],
+  "operations": {
+    "verifierExecuted": false,
+    "gitFetch": false,
+    "http": false,
+    "build": false,
+    "sourceMutation": false,
+    "deployment": false
+  }
+}

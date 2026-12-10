@@ -1,0 +1,134 @@
+{
+  "status": "TEMPLATE_NOT_EXECUTABLE_FUTURE_FACTS_REQUIRED",
+  "summary": {
+    "consolidation": null,
+    "qualification": null,
+    "deployment": null,
+    "clinical": null
+  },
+  "consolidation": {
+    "mergedSourceCount": null,
+    "pendingSourceCount": null,
+    "retainedSourceCount": 37,
+    "currentMain": null,
+    "integrationPR": 311,
+    "currentAdmittedHead": null,
+    "globalSuccessClaimed": false,
+    "finalMergeClaimed": false
+  },
+  "latestCandidate": {
+    "sourceCommit": null,
+    "tree": null,
+    "officialGeneratorRun": null,
+    "officialGeneratorStatus": null,
+    "officialArtifact": {
+      "id": null,
+      "bytes": null,
+      "sha256": null
+    },
+    "independentReviews": [],
+    "admissionHead": null
+  },
+  "sourceHeadsProvenance": {
+    "count": 37,
+    "merged": null,
+    "pending": null,
+    "admission": null,
+    "ancestryEvidence": null
+  },
+  "finalQualification": {
+    "status": null,
+    "sourceCommit": null,
+    "observedAtUtc": null,
+    "evidence": null,
+    "workflows": {
+      "success": null,
+      "failure": null,
+      "pending": null,
+      "cancelled": null,
+      "total": null
+    },
+    "jobs": {
+      "success": null,
+      "failure": null,
+      "pending": null,
+      "cancelled": null,
+      "total": null
+    }
+  },
+  "finalMerge": {
+    "status": null,
+    "mainCommit": null,
+    "mainTree": null,
+    "qualifiedHead": null,
+    "observedAtUtc": null,
+    "evidence": null
+  },
+  "finalDeployment": {
+    "status": null,
+    "observedAtUtc": null,
+    "evidence": null,
+    "newProductionPromoted": null,
+    "publicProduction": {
+      "sourceCommit": null,
+      "deploymentId": null,
+      "status": null,
+      "url": null
+    },
+    "qualifiedPreview": {
+      "status": null,
+      "sourceCommit": null,
+      "canonicalSourceCommit": null,
+      "deploymentId": null,
+      "url": null,
+      "evidence": null
+    },
+    "productionSourceIdentity": {
+      "deliveryCommit": null,
+      "nativeOriginCommit": null,
+      "mainCommit": null,
+      "qualifiedPreviewDeploymentId": null,
+      "appInputsIdentical": null,
+      "buildInputsIdentical": null,
+      "evidence": null
+    },
+    "publicHttpVerification": {
+      "status": null,
+      "observedAtUtc": null,
+      "receipt": null,
+      "sha256": null,
+      "scope": null
+    }
+  },
+  "latestMedicalObservation": {
+    "status": null,
+    "sourceCommit": null,
+    "actualCheckout": null,
+    "runId": null,
+    "jobId": null,
+    "evidenceMode": null,
+    "nodeTests": null,
+    "stationChecks": null,
+    "injuryReturnChecks": null,
+    "sourceEntriesIndependentlyRehashed": null,
+    "capturesIndependentlyRehashed": null,
+    "evidence": null,
+    "limitations": null
+  },
+  "qualifiedPriorityObservations": [],
+  "finalClinicalExecution": null,
+  "history": {
+    "qualification374EvidencePlan": "LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json"
+  },
+  "finalization": {
+    "allowExport": false,
+    "independentGeneratorReviewPassed": false,
+    "pendingFacts": [
+      "Canonical corrected source, official inventory and admission reviews",
+      "Final exact-head integration CI verdict, including audio and The Isles",
+      "Observed main merge and all 37 ancestries",
+      "New source-light delivery build and fresh public deployment observation",
+      "Actual latest clinical evidence level and editorial update reviewed"
+    ]
+  }
+}

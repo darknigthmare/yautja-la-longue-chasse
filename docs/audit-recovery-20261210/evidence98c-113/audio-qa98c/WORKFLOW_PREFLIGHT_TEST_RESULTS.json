@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=the actual GameClient workflow preflight",
+    "tests/runtime-audio-mimicry-20261209.test.mjs"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 0.376,
+  "logSha256": "1a5c189c28c0c7cd024248f3b856b3a32e13d71174311cb35c75772e47c5e702",
+  "summary": [
+    "# tests 1",
+    "# pass 1",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0"
+  ]
+}

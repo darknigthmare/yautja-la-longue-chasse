@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "OFFICIAL_MOUNTED_JOB_SUCCESS_LOG_VERIFIED",
+  "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "actualCheckout": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "runId": 48463094297,
+  "jobId": 148868141780,
+  "jobConclusion": "success",
+  "counts": {
+    "mechanicsReportPass": 22,
+    "harvestSummaryPass": 18,
+    "lifecycleReportPass": 12,
+    "atlasConsolePass": 14,
+    "explicitlyLoggedChecks": 66
+  },
+  "atlas": {
+    "stepConclusion": "success",
+    "reportProduced": true,
+    "reportArtifactDownloaded": false,
+    "limit": "Quatorze lignes PASS sont imprimées dans le journal Atlas. Le rapport JSON de l'artefact n'a pas été téléchargé ; aucun quinzième contrôle non imprimé n'est ajouté au compteur."
+  },
+  "limits": [
+    "Aucun transfert des anciens résultats 8c.",
+    "Aucune capture téléchargée ou rehashée pendant cette collecte.",
+    "Aucun rehash indépendant des entrées source ; l'identité de checkout et les runtimeCommit proviennent du journal officiel.",
+    "Les deux recettes ground ne sont pas exécutées par ce job.",
+    "Les jobs GameClient et natif ainsi que la CI globale sont hors du périmètre de ce reçu."
+  ],
+  "scopes": [
+    "Procedural-fallback canvas with the native empty AssetBank contract, actual React components and hunt source functions; no minimum artwork count or art qualification is claimed by this controls fixture; fixture keyboard/pointer adapters, actual gamepad polling and stepGame/DOM routing with an emulated pad, localStorage acknowledgement and immutable Git resources served without substitutions; no whole-component input lifecycle, full campaign or physical-device qualification",
+    "Mounted HuntCanvas and native rAF/window/pointer/pad lifecycle, injected blur to its real listener, active pointer cancellation and held-confirm reconnect protection; real death, analysis, flay and anatomy observed with bounded wall/game clocks and exact completion receipts; Apex/mission prerequisites seeded solely before actual shuttle segment; exact GameClient callbacks AST-extracted with fixture session admission, real browser save writer/load/reconciliation and mounted conservation panel with actual useMenuGamepad navigation with default and persisted workshop confirm/back remapping; 390 px native panel and keyboard exit. Hunt checkpoint payloads are captured in memory; campaign persistence uses actual browser storage. Entire GameClient, complete campaign, real controller/phone and art remain unqualified."
+  ],
+  "errors": {
+    "mechanics": [],
+    "lifecycle": []
+  },
+  "publicRunUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48463094297",
+  "recordedAtUtc": "2026-12-10T03:44:23.309397+00:00",
+  "log": {
+    "file": "official-job.log.gz",
+    "decodedBytes": 1279703,
+    "decodedSha256": "1441f462bcbc0f9e09c66d38af285c00bd19a6816e347b6815c36c4dbfcbb4c2",
+    "compressedBytes": 595556,
+    "compressedSha256": "d1194f69810286f9572359e0c1f1f9ae416d53bd0aef06e57fe1bbd0b4ba4d7a",
+    "gzipRoundtripVerified": true
+  }
+}

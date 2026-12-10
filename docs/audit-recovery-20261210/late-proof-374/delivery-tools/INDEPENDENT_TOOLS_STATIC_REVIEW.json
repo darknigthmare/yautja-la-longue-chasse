@@ -1,0 +1,38 @@
+{
+  "schema": "yautja.source-light-tools-static-review.v1",
+  "status": "PASS_STATIC_ROOT_REVIEW_NOT_EXECUTED",
+  "reviewedAtUtc": "2026-12-10T03:59:23.712596+00:00",
+  "files": [
+    {
+      "path": "tools/compose-source-light-next-v1.py",
+      "bytes": 13370,
+      "sha256": "b0256304782112d75423ecd825c639526e27ca986ce9dee73bbe8515e73bd9d1"
+    },
+    {
+      "path": "tools/verify-public-delivery-next-v1.py",
+      "bytes": 8731,
+      "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4"
+    },
+    {
+      "path": "native-asset-origin-v1.mjs",
+      "bytes": 10034,
+      "sha256": "00ca39ee228fc8190242eb527fd1117b166494bfada034cbaca2ad6656278e33"
+    }
+  ],
+  "scope": [
+    "Read both Python tools and the exact native producer in full. The producer CLI arguments match its native --source/--output contract and uses cwd as repository root.",
+    "Tree serializer must reconstruct the canonical source tree exactly before writing immutable local objects. Explicit network denial, no checkout/index/ref mutation. Exactly the documented exclusions and two distribution-specific files.",
+    "Canonical/native inventory and 11 build inputs are checked. All files retained in the distribution preserve canonical modes and object identities.",
+    "HTTP helper pins a separately reviewed attestation and existing proof file hashes. Nine HTTP GETs, complete delivery badge, French language, CSS, seven native byte identities and three JSON parses remain required.",
+    "Fresh provider metadata, actual build READY, final main ancestry and source-main build identity must still be independently verified by coordinator. The helper alone does not establish those facts."
+  ],
+  "executionConditions": [
+    "Future canonical source must include reviewed audio blob ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe; confirm that exact object in composition receipt.",
+    "If an Isles application fix changes app against 5ad, the current composer intentionally refuses. Review a bounded policy revision against that exact app delta before execution.",
+    "No source composition, new build, HTTP smoke or production claim is created by this static review."
+  ],
+  "limits": [
+    "The prior 5aee/5ad preview remains historical. No previous PASS transferred.",
+    "Image metadata equality is used; this review decodes no images and runs no gameplay."
+  ]
+}

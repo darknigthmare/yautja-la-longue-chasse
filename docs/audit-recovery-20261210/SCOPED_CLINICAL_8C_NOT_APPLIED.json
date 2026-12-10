@@ -1,0 +1,28 @@
+{
+  "status": "SUCCESS",
+  "source": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "qualifiedHead": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "executedSourceCommit": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "sourceBindingVerified": true,
+  "runId": 48457031065,
+  "jobId": 148847650571,
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48457031065",
+  "receiptSha256": "c99ef8a2bcc26a6a16edb1fe67f6e81fb5a8c07f6b2ce5da5c00a1f735eb67fb",
+  "receiptPath": "/vercel/sandbox/qualification-pr311-8c-medical/CLINICAL_8C_FINAL_RECEIPT.json",
+  "nativeTestsPassed": 47,
+  "shipAndClanChecksPassed": 19,
+  "shipAndClanReloads": 2,
+  "injuryReturnCareReloadChecksPassed": 12,
+  "injuryChainReloads": 1,
+  "browserErrors": 0,
+  "missingAssets": 0,
+  "verifiedSourceEntries": 2609,
+  "verifiedSourceBytes": 65780459,
+  "verifiedCaptures": 3,
+  "limits": [
+    "Actual 8c execution; not a new execution on b03 or later heads.",
+    "Declared pre-impact checkpoint, anatomical loss retained, free medical prosthesis, movement resumed.",
+    "No restored weapon-specific ability or new art certification."
+  ],
+  "coordinatorMustSetRelationToFinalHeadIfDifferent": true
+}

@@ -1,0 +1,686 @@
+{
+  "schema": "yautja.late-qualification-publication-plan.v1",
+  "status": "HISTORICAL_FACTS_PREPARED_NOT_FINAL_EXPORT",
+  "recordedAtUtc": "2026-12-10T04:13:33.767226+00:00",
+  "currentFinalHead": null,
+  "qualification374": {
+    "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "tree": "165bf7972c67467d4b13b71ea3b0afb86ba17835",
+    "sourceProducerCommit": "b03ae7f07c028d9daf3003eae094c79560a99623",
+    "status": "COMPLETE_WITH_TWO_FAILURES",
+    "observedAtUtc": "2026-12-10T04:02:35.263Z",
+    "workflows": {
+      "total": 53,
+      "success": 51,
+      "failure": 2,
+      "active": 0,
+      "cancelled": 0
+    },
+    "jobs": {
+      "total": 70,
+      "success": 68,
+      "failure": 2,
+      "active": 0,
+      "cancelled": 0
+    },
+    "sourceReceipt": {
+      "path": "/vercel/sandbox/qualification-pr311-37489611/final-ci-receipt.json",
+      "bytes": 98757,
+      "sha256": "00ee6e02b2407d58c90b1ce92cea0efa43f8c13bbb8926d8f750d9533c3fc078"
+    },
+    "boundedJobResults": [
+      {
+        "scope": "Médical réellement rejoué, preuve par journal",
+        "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+        "runId": 48463094130,
+        "jobId": 148868141423,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48463094130",
+        "counts": {
+          "node": 47,
+          "station": 19,
+          "injuryReturn": 12
+        },
+        "capturesRechecked": false,
+        "artifactDownloaded": false,
+        "limit": "Ne remplace pas les 2 609 sources et 3 captures vérifiées de 8c par un rehash qui n’a pas eu lieu."
+      },
+      {
+        "scope": "Arsenal",
+        "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+        "actualCheckout": "37489611d3ee77a2b94f36bac95ec333829efda4",
+        "runId": 48463094392,
+        "jobId": 148868141266,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48463094392",
+        "counts": {
+          "tests": 626,
+          "pass": 626,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "scope": "V112 natif",
+        "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+        "actualCheckout": "5d0bf501c80c7f0d70164cfd36898204e885894d",
+        "runId": 48463094297,
+        "jobId": 148868141691,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48463094297",
+        "counts": {
+          "tests": 510,
+          "pass": 510,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "checkoutRelation": "Fusion synthétique, arbre identique à la tête selon le reçu global ; aucune identité de commit substituée."
+      },
+      {
+        "scope": "V112 monté",
+        "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+        "runId": 48463094297,
+        "jobId": 148868141780,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48463094297",
+        "counts": {
+          "mechanicsReportPass": 22,
+          "harvestSummaryPass": 18,
+          "lifecycleReportPass": 12,
+          "atlasConsolePass": 14,
+          "explicitlyLoggedChecks": 66
+        },
+        "limits": [
+          "Aucun transfert des anciens résultats 8c.",
+          "Aucune capture téléchargée ou rehashée pendant cette collecte.",
+          "Aucun rehash indépendant des entrées source ; l'identité de checkout et les runtimeCommit proviennent du journal officiel.",
+          "Les deux recettes ground ne sont pas exécutées par ce job.",
+          "Les jobs GameClient et natif ainsi que la CI globale sont hors du périmètre de ce reçu."
+        ],
+        "atlas": {
+          "stepConclusion": "success",
+          "reportProduced": true,
+          "reportArtifactDownloaded": false,
+          "limit": "Quatorze lignes PASS sont imprimées dans le journal Atlas. Le rapport JSON de l'artefact n'a pas été téléchargé ; aucun quinzième contrôle non imprimé n'est ajouté au compteur."
+        }
+      },
+      {
+        "scope": "The Isles receiver",
+        "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+        "runId": 48463094392,
+        "jobId": 148868141744,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48463094392",
+        "nodeChecks": 16,
+        "browserChecks": 13,
+        "limit": "Distinct du multiclient, qui échoue à 14/21 sur la même tête."
+      },
+      {
+        "scope": "Build Next, HTTP et raccords bornés",
+        "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+        "runId": 48463094189,
+        "jobId": 148868147651,
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48463094189",
+        "summaries": [
+          {
+            "passed": true,
+            "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+            "checks": 1,
+            "captures": 0,
+            "selectedAssets": 6,
+            "mode": "materialization-only",
+            "substituteAssets": false,
+            "nativeGameClient": false,
+            "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-environment-prop-raccords-20261120/materialization.json",
+            "failure": null
+          },
+          {
+            "result": "PASS_CURRENT_SOURCE_INPUTS",
+            "sourceRef": "37489611d3ee77a2b94f36bac95ec333829efda4",
+            "files": 6317,
+            "bytes": 202332378,
+            "inventorySha256": "c21daa130dbebd858c41480989787c8184df9e6d9ee767af46984a9c9433e219",
+            "currentSourceCovered": true,
+            "runtimeExecuted": false,
+            "historicalInventoryRewritten": false
+          },
+          {
+            "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+            "files": 1641,
+            "bytes": 501813356,
+            "pitCataloguePacks": 201,
+            "pitInstalledInputPacks": 201
+          },
+          {
+            "scope": "Compiled Next server, versioned main menu with four sections, client JS and five protected QA routes; no complete-game/asset qualification",
+            "buildId": "tW9_IuyRjGKtDKtWGWxC7",
+            "checks": 14,
+            "status": "PASS"
+          },
+          {
+            "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+            "mode": "production-assets",
+            "buildId": "tW9_IuyRjGKtDKtWGWxC7",
+            "checks": 4,
+            "passed": true
+          },
+          {
+            "passed": true,
+            "classification": "BOUNDED_NATIVE_GAMECLIENT_ASSET_RACCORDS_PASS",
+            "browserExecuted": true,
+            "checks": 12,
+            "captures": 14,
+            "failure": null,
+            "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-asset-raccords-20261120/report.json"
+          },
+          {
+            "passed": true,
+            "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+            "checks": 8,
+            "captures": 5,
+            "selectedAssets": 6,
+            "mode": "limited-canvas",
+            "substituteAssets": false,
+            "nativeGameClient": false,
+            "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-environment-prop-raccords-20261120/report.json",
+            "failure": null
+          },
+          {
+            "result": "PASS_CURRENT_SOURCE_INPUTS",
+            "sourceRef": "37489611d3ee77a2b94f36bac95ec333829efda4",
+            "files": 6317,
+            "bytes": 202332378,
+            "inventorySha256": "c21daa130dbebd858c41480989787c8184df9e6d9ee767af46984a9c9433e219",
+            "currentSourceCovered": true,
+            "runtimeExecuted": false,
+            "historicalInventoryRewritten": false
+          }
+        ],
+        "limit": "Ce build CI n’est pas le build Vercel de la future distribution source-light et ne certifie pas toute la campagne."
+      }
+    ],
+    "failures": [
+      {
+        "run": 48463094150,
+        "job": 148868140543,
+        "file": "tests/audio-manifest.test.mjs",
+        "observed": "1287/1288 overall; watcher test reads incomplete JSON during direct file replacement",
+        "fixQualifiedByThisHead": false,
+        "proofSha256": "3cbf029afb73efb7f052ae78cd8d128d94bb69ee2d44eddf18084120b0705072"
+      },
+      {
+        "run": 48463094392,
+        "job": 148868141568,
+        "observed": "14/21; timeout240000ms waiting native hunterReady and localRoom.status open; both hunters ready in failure state, localRoom not recorded",
+        "proofSha256": "b839718c2da43b958adb0dca0d08a37bc444ded10bd383ee7d8a9d0a823c7635"
+      }
+    ],
+    "noGlobalSuccessClaimed": true,
+    "noProofTransferredToFutureHead": true
+  },
+  "atomicAudioFix": {
+    "baseSourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "status": "PROPOSED_AND_LOCALLY_TESTED_AWAITING_CANONICAL_QUALIFICATION",
+    "files": [
+      {
+        "original": {
+          "path": "scripts/build-audio-manifest.mjs",
+          "bytes": 7242,
+          "sha256": "184da3a50d2459571c61bed0e8595bbde438f1fe6339c34ff4464d76a5e5c7f6",
+          "gitBlob": "269f6db700c79f5a5bb7fa90fd9c7f4b8ea933a2"
+        },
+        "proposed": {
+          "path": "scripts/build-audio-manifest.mjs",
+          "bytes": 7503,
+          "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
+          "gitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe"
+        }
+      },
+      {
+        "original": {
+          "path": "tests/audio-manifest.test.mjs",
+          "bytes": 5773,
+          "sha256": "744b8a7625fe1057a0effeca3bc03d4c4c2ca1d6260efd73ad549841f0886db8",
+          "gitBlob": "25c932b5f7313020b5b959a9aa12028f65e67b19"
+        },
+        "proposed": {
+          "path": "tests/audio-manifest.test.mjs",
+          "bytes": 9533,
+          "sha256": "e14faef39954089302fc82238f3652e30cdb84e474581dfcff33494d89665095",
+          "gitBlob": "836b46f93c0f5528153509bdd9ceace148ada68a"
+        }
+      }
+    ],
+    "originalFiveTestsPreserved": true,
+    "jsonComputationAndWatcherUnchanged": true,
+    "serializationUnchanged": true,
+    "nativeAudioPayloadChanged": false,
+    "testRuns": [
+      {
+        "name": "old-producer-negative",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-name-pattern=atomic manifest publication",
+          "tests/audio-manifest.test.mjs"
+        ],
+        "exitCode": 1,
+        "counts": {
+          "tests": 2,
+          "suites": 0,
+          "pass": 0,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logBytes": 1917,
+        "logSha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b"
+      },
+      {
+        "name": "atomic-producer-full",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/audio-manifest.test.mjs"
+        ],
+        "exitCode": 0,
+        "counts": {
+          "tests": 7,
+          "suites": 0,
+          "pass": 7,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logBytes": 1973,
+        "logSha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c"
+      }
+    ],
+    "limits": [
+      "Local Node test fixture audio is synthetic and is not claimed to be a production recording.",
+      "No app/build/CI/production deployment is qualified by this small test run.",
+      "Native audio asset bytes and manifest content-generation code were not modified."
+    ],
+    "newBuildRequired": true,
+    "historicalPreview5adBuildIdentityToCorrectedSource": false
+  },
+  "islesDiagnostic": {
+    "sourceCommit": "4e8c7565c1753e4cc61f2de9a03f606dbf353c38",
+    "parentSourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/4e8c7565c1753e4cc61f2de9a03f606dbf353c38",
+    "runId": 48469429116,
+    "runUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48469429116",
+    "status": "INDEPENDENTLY_REVIEWED_DIAGNOSTIC_VERDICT_NOT_IMPORTED",
+    "meaning": "Instrumentation passive du handshake local, sans correction applicative démontrée ni promotion des 21 contrôles.",
+    "publicationReceipt": {
+      "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/PUBLICATION_RECEIPT.json",
+      "bytes": 3101,
+      "sha256": "47c3d11b2adc370f9a3587fb21dfc531e9f5a4801b4eb46695eb5a8c97c627e9"
+    },
+    "optionalAutomaticPreviewCancelled": true,
+    "actionsCancelledByThisPreviewAction": false,
+    "productionChanged": false
+  },
+  "deliveryObservations374": {
+    "fullPreviewStatus": "ERROR",
+    "reason": "Static compaction volume guard",
+    "requiredBytes": 13486006772,
+    "availableBytes": 12332052480,
+    "deficitBytes": 1153954292,
+    "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "proof": {
+      "path": "/vercel/sandbox/delivery-observations/374-volume-and-diagnostic-preview.json",
+      "bytes": 11222,
+      "sha256": "03b03feebcb760584ff72b9a5da971f600be4b6814cb154a2e18f7348ce2db3d"
+    },
+    "activePublicSiteNotDeclaredBroken": true,
+    "newSourceLightRequired": true,
+    "old5adPreview": "READY historique conservé, pas équivalence du build après le futur correctif audio."
+  },
+  "sourceLightTools": {
+    "status": "PREPARED_AND_STATICALLY_REVIEWED_NO_FUTURE_COMPOSITION",
+    "optimizedTreeRequests": 3,
+    "historicalEquivalenceOnly": "5ad/5aee ; 1 109 entrées / 1 remplacement / 6 entrées racine",
+    "futureSourceCommit": null,
+    "futureDeliveryCommit": null,
+    "newBuildExecuted": false
+  },
+  "publicationPolicy": {
+    "additiveOnly": true,
+    "oldFilesRemoved": false,
+    "finalReportsGenerated": false,
+    "libraryChanged": false,
+    "zipOrPngCopiesIncluded": false,
+    "rawProviderAndGitHubApiBodiesCopied": false,
+    "proposedEvidenceFiles": 25,
+    "proposedEvidenceBytes": 90758
+  },
+  "copiedEvidence": [
+    {
+      "original": {
+        "path": "/vercel/sandbox/qualification-pr311-37489611/medical/CLINICAL_374_LOG_RECEIPT.json",
+        "bytes": 918,
+        "sha256": "e8a4b5f9627f8dbb5a01bf7a20f42d4e70aa08394f405aeaf120b275929d82c2"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/CLINICAL_374_LOG_RECEIPT.json",
+        "bytes": 918,
+        "sha256": "e8a4b5f9627f8dbb5a01bf7a20f42d4e70aa08394f405aeaf120b275929d82c2"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/374/CLINICAL_374_LOG_RECEIPT.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/qualification-pr311-37489611/successes/arsenal/receipt.json",
+        "bytes": 661,
+        "sha256": "ff7d1f50973b2f293cbdc9a88350c11677e127d6e22b2c8a376de6d894f46536"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/ARSENAL_374_RECEIPT.json",
+        "bytes": 661,
+        "sha256": "ff7d1f50973b2f293cbdc9a88350c11677e127d6e22b2c8a376de6d894f46536"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/374/ARSENAL_374_RECEIPT.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/qualification-pr311-37489611/v112-native/receipt.json",
+        "bytes": 661,
+        "sha256": "6e7ede9b351f7b7c2dbf405b1533d735fd677ea5c7ff27de4e0351652d697b47"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/V112_NATIVE_374_RECEIPT.json",
+        "bytes": 661,
+        "sha256": "6e7ede9b351f7b7c2dbf405b1533d735fd677ea5c7ff27de4e0351652d697b47"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/374/V112_NATIVE_374_RECEIPT.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/qualification-pr311-37489611/v112-mounted/MOUNTED_V112_374_LOG_RECEIPT.json",
+        "bytes": 3095,
+        "sha256": "48da379f83e3b0f33f6922554ab0f4f9417efb584b611c87a54733c2f1154c71"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/V112_MOUNTED_374_LOG_RECEIPT.json",
+        "bytes": 3095,
+        "sha256": "48da379f83e3b0f33f6922554ab0f4f9417efb584b611c87a54733c2f1154c71"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/374/V112_MOUNTED_374_LOG_RECEIPT.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/qualification-pr311-37489611/successes/assets-next/ASSETS_NEXT_374_FINAL_RECEIPT.json",
+        "bytes": 9075,
+        "sha256": "014bc70704c232bc8c65ecf25ed441587516f1182fc34ed75301dd4198bcf171"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json",
+        "bytes": 9075,
+        "sha256": "014bc70704c232bc8c65ecf25ed441587516f1182fc34ed75301dd4198bcf171"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/qualification-pr311-37489611/successes/the-isles/receiver/receipt.json",
+        "bytes": 382,
+        "sha256": "28f04ea7d7ebd8bef0e8794bd7c2e35a6090527718279cfe56f5da3aedc443fb"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/374/ISLES_RECEIVER_374_RECEIPT.json",
+        "bytes": 382,
+        "sha256": "28f04ea7d7ebd8bef0e8794bd7c2e35a6090527718279cfe56f5da3aedc443fb"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/374/ISLES_RECEIVER_374_RECEIPT.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/PATCH_METADATA.json",
+        "bytes": 1796,
+        "sha256": "390b9dcfb3951db56d861948c86082b8efeb2d2022b3b39f6a9f3c3f45b6bd3c"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/PATCH_METADATA.json",
+        "bytes": 1796,
+        "sha256": "390b9dcfb3951db56d861948c86082b8efeb2d2022b3b39f6a9f3c3f45b6bd3c"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/audio/PATCH_METADATA.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/TEST_RESULTS.json",
+        "bytes": 2413,
+        "sha256": "f5409a730bb683b09bbd122286f74120e554b6cece6ec36aba833df8e5384581"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/TEST_RESULTS.json",
+        "bytes": 2413,
+        "sha256": "f5409a730bb683b09bbd122286f74120e554b6cece6ec36aba833df8e5384581"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/audio/TEST_RESULTS.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/INDEPENDENT_ROOT_REVIEW.json",
+        "bytes": 2955,
+        "sha256": "37f9ce9eff62b8be6104c75ded4538de05fe8245fcc09635a25fa01a8f48aaa9"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/INDEPENDENT_ROOT_REVIEW.json",
+        "bytes": 2955,
+        "sha256": "37f9ce9eff62b8be6104c75ded4538de05fe8245fcc09635a25fa01a8f48aaa9"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/audio/INDEPENDENT_ROOT_REVIEW.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/old-producer-negative.tap",
+        "bytes": 1917,
+        "sha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/old-producer-negative.tap",
+        "bytes": 1917,
+        "sha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/audio/old-producer-negative.tap"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/atomic-producer-full.tap",
+        "bytes": 1973,
+        "sha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/atomic-producer-full.tap",
+        "bytes": 1973,
+        "sha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/audio/atomic-producer-full.tap"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/fix.patch",
+        "bytes": 5256,
+        "sha256": "29f49c66e610f34c10c3c0efbb10dae6e662f6d975d20be0e598cfbf9d528c75"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/audio/fix.patch",
+        "bytes": 5256,
+        "sha256": "29f49c66e610f34c10c3c0efbb10dae6e662f6d975d20be0e598cfbf9d528c75"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/audio/fix.patch"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/INDEPENDENT_REVIEW.json",
+        "bytes": 6654,
+        "sha256": "dafd909a4722a70130233f708616c106b2e942d4827ebc5799e5e22621b41226"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_REVIEW.json",
+        "bytes": 6654,
+        "sha256": "dafd909a4722a70130233f708616c106b2e942d4827ebc5799e5e22621b41226"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_REVIEW.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/isles-local-transport-diagnostics-37489611/INDEPENDENT_ROOT_REVIEW.json",
+        "bytes": 2631,
+        "sha256": "e12051b3c9b7108898391ca0f202cf79bcff76cd68dad36f1df33367bc9d9363"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json",
+        "bytes": 2631,
+        "sha256": "e12051b3c9b7108898391ca0f202cf79bcff76cd68dad36f1df33367bc9d9363"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/INDEPENDENT_TOOLS_STATIC_REVIEW.json",
+        "bytes": 2377,
+        "sha256": "8ac366f37c0e66f7d616e4b6a90aeb21394768dab8d793b86aaeb969d032e381"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json",
+        "bytes": 2377,
+        "sha256": "8ac366f37c0e66f7d616e4b6a90aeb21394768dab8d793b86aaeb969d032e381"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json",
+        "bytes": 1569,
+        "sha256": "0583ae50c98aeb43ada7969283757a91279b06ff4eb3fa0773811537b806979b"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json",
+        "bytes": 1569,
+        "sha256": "0583ae50c98aeb43ada7969283757a91279b06ff4eb3fa0773811537b806979b"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/three-tree-historical-reference/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+        "bytes": 1727,
+        "sha256": "7ca10ee7a9f95a04c79cea9846ab1a439e6f4bf7531927e5a4a76b8e93f1b44d"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+        "bytes": 1727,
+        "sha256": "7ca10ee7a9f95a04c79cea9846ab1a439e6f4bf7531927e5a4a76b8e93f1b44d"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/compose-source-light-next-v1.py",
+        "bytes": 13370,
+        "sha256": "b0256304782112d75423ecd825c639526e27ca986ce9dee73bbe8515e73bd9d1"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/compose-source-light-next-v1.py",
+        "bytes": 13370,
+        "sha256": "b0256304782112d75423ecd825c639526e27ca986ce9dee73bbe8515e73bd9d1"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/compose-source-light-next-v1.py"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/verify-public-delivery-next-v1.py",
+        "bytes": 8731,
+        "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/verify-public-delivery-next-v1.py",
+        "bytes": 8731,
+        "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/verify-public-delivery-next-v1.py"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/prepare-three-tree-api-plan-v1.py",
+        "bytes": 10684,
+        "sha256": "74f9b208af5f9041be75060b61b214dcb0b881bf8e7749713b907eed2ef20778"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/prepare-three-tree-api-plan-v1.py",
+        "bytes": 10684,
+        "sha256": "74f9b208af5f9041be75060b61b214dcb0b881bf8e7749713b907eed2ef20778"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/prepare-three-tree-api-plan-v1.py"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/HTTP_PARAMETERIZATION_REVIEW.json",
+        "bytes": 492,
+        "sha256": "9abf5475d04179d0ee22b476e348e248293d0c6b54f1d03a5680acb2f7a3ce7d"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json",
+        "bytes": 492,
+        "sha256": "9abf5475d04179d0ee22b476e348e248293d0c6b54f1d03a5680acb2f7a3ce7d"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json",
+        "bytes": 2327,
+        "sha256": "b0fca58488801c2a6cfdd06cb5d28e2715d5620e4dbaf9a5a9bd26df55f457f1"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json",
+        "bytes": 2327,
+        "sha256": "b0fca58488801c2a6cfdd06cb5d28e2715d5620e4dbaf9a5a9bd26df55f457f1"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/delivery.vercelignore",
+        "bytes": 2130,
+        "sha256": "de43fbe890aef2cfca1ddc0db8f3269d535e36adfe923504e88678051809d8cc"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/delivery.vercelignore",
+        "bytes": 2130,
+        "sha256": "de43fbe890aef2cfca1ddc0db8f3269d535e36adfe923504e88678051809d8cc"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/delivery.vercelignore"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/README.md",
+        "bytes": 4467,
+        "sha256": "c774dfe1eaaeb72c2b610328e0cfdd48e0cfc1ca23915b23372ce7458a29f0d1"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/README.md",
+        "bytes": 4467,
+        "sha256": "c774dfe1eaaeb72c2b610328e0cfdd48e0cfc1ca23915b23372ce7458a29f0d1"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/README.md"
+    },
+    {
+      "original": {
+        "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/OPTIMIZED_TREE_PLAN_README.md",
+        "bytes": 2497,
+        "sha256": "f3955b9e348f357368fc0a654bd68ed8f478d8428402c5de572f64bdcc9f6b3c"
+      },
+      "copy": {
+        "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md",
+        "bytes": 2497,
+        "sha256": "f3955b9e348f357368fc0a654bd68ed8f478d8428402c5de572f64bdcc9f6b3c"
+      },
+      "relativeCopy": "publication-preparation/late-proof-plan-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md"
+    }
+  ]
+}

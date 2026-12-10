@@ -1,0 +1,203 @@
+{
+  "status": "OFFICIAL_MODULAR_RUNTIME_113_PASS",
+  "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "runId": 48479631524,
+  "jobId": 148923710082,
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48479631524",
+  "totalTests": 634,
+  "passed": 634,
+  "failed": 0,
+  "skipped": 0,
+  "groups": [
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/weapon-model-gameplay.test.mjs tests/weapon-model-checkpoint.test.mjs tests/weapon-model-laser-mine.test.mjs tests/weapon-model-world-collision.test.mjs tests/weapon-model-recovery-physics.test.mjs tests/weapon-model-reaction-physics.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/produced-arsenal-aim.test.mjs tests/produced-arsenal.test.mjs tests/produced-arsenal-render.test.mjs tests/produced-arsenal-save.test.mjs tests/produced-arsenal-wrist-side.test.mjs tests/hunt-melee-combat.test.mjs tests/platform-collision.test.mjs tests/modular-weapons.test.mjs tests/modular-weapon-inspection.test.mjs tests/modular-weapon-catalogue-reuse.test.mjs tests/modular-weapon-melee-pose.test.mjs tests/modular-weapon-melee-render.test.mjs tests/modular-weapon-action-preview.test.mjs",
+      "counts": {
+        "tests": 231,
+        "pass": 231,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/hunt-hound-motion-v4.test.mjs tests/hunt-hound-art-v1.test.mjs tests/hound-tracking-v4.test.mjs tests/hunting-hounds-v147.test.mjs tests/hound-leash-v1.test.mjs tests/hunt-scout-target-v4.test.mjs tests/hunt-scout-orders-v4.test.mjs tests/hunt-scout-v1.test.mjs tests/hunt-scout-view-v1.test.mjs tests/hunt-support-native-v4.test.mjs tests/hunt-support-native-v1.test.mjs tests/hunt-field-gadgets-native-v1.test.mjs tests/hunt-field-gadget-bridge-v1.test.mjs tests/field-gadgets-v1.test.mjs",
+      "counts": {
+        "tests": 199,
+        "pass": 199,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "command": "node scripts/test-phg-continuation-v276.mjs",
+      "counts": {
+        "tests": 189,
+        "pass": 189,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "command": "node --test --test-reporter=spec tests/isles-frame-scheduler-v277.test.mjs",
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-10T05:27:10Z",
+      "completed_at": "2026-12-10T05:27:11Z"
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-10T05:27:11Z",
+      "completed_at": "2026-12-10T05:27:38Z"
+    },
+    {
+      "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-10T05:27:38Z",
+      "completed_at": "2026-12-10T05:27:41Z"
+    },
+    {
+      "name": "Install repository locked dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-10T05:27:41Z",
+      "completed_at": "2026-12-10T05:27:52Z"
+    },
+    {
+      "name": "Verify native catalogue previews",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-10T05:27:52Z",
+      "completed_at": "2026-12-10T05:28:02Z"
+    },
+    {
+      "name": "Lint the PHG continuation and campaign integration",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-10T05:28:02Z",
+      "completed_at": "2026-12-10T05:29:02Z"
+    },
+    {
+      "name": "Check the combat and arsenal UI dependency graphs in separate processes",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-10T05:29:02Z",
+      "completed_at": "2026-12-10T05:30:10Z"
+    },
+    {
+      "name": "Exercise model mechanics, native combat, checkpoints, rendering and ownership",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-10T05:30:10Z",
+      "completed_at": "2026-12-10T05:31:05Z"
+    },
+    {
+      "name": "Exercise scout orders, hound tracking and motion, field gadgets and native support saves",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-10T05:31:05Z",
+      "completed_at": "2026-12-10T05:31:21Z"
+    },
+    {
+      "name": "Exercise PHG mimicry devices, durable programmes, thermal payloads and campaign writes",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-10T05:31:21Z",
+      "completed_at": "2026-12-10T05:33:38Z"
+    },
+    {
+      "name": "Exercise long-frame scheduling and cancellation without changing network budgets",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-10T05:33:38Z",
+      "completed_at": "2026-12-10T05:33:38Z"
+    },
+    {
+      "name": "Verify the generated gameplay register matches production code",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12,
+      "started_at": "2026-12-10T05:33:38Z",
+      "completed_at": "2026-12-10T05:33:39Z"
+    },
+    {
+      "name": "Build the portable native arsenal package",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13,
+      "started_at": "2026-12-10T05:33:39Z",
+      "completed_at": "2026-12-10T05:33:43Z"
+    },
+    {
+      "name": "Attach the portable package to this validated run",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-10T05:33:43Z",
+      "completed_at": "2026-12-10T05:33:46Z"
+    },
+    {
+      "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27,
+      "started_at": "2026-12-10T05:33:46Z",
+      "completed_at": "2026-12-10T05:33:46Z"
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 28,
+      "started_at": "2026-12-10T05:33:46Z",
+      "completed_at": "2026-12-10T05:33:46Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 29,
+      "started_at": "2026-12-10T05:33:46Z",
+      "completed_at": "2026-12-10T05:33:46Z"
+    }
+  ],
+  "log": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/modular/weapon-runtime-official-job.log.gz",
+    "bytes": 128280,
+    "textSha256": "a42629c79488e7b36c38abfa90c3b02857171f09eec912f72975fafb18d0a683",
+    "gzipSha256": "51dcfa19ff4745a6c9733cdf2f331718032e332b1d486668eeb93326ba5318dc"
+  },
+  "note": "634 includes the 15 current scheduler contracts; the older 626-test result belongs to prior sources.",
+  "runtimeReexecuted": false
+}

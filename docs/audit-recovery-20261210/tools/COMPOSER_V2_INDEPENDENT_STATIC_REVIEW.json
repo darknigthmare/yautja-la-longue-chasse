@@ -1,0 +1,45 @@
+{
+  "schema": "yautja.audit-composer-independent-static-review.v2",
+  "status": "STATIC_CODE_REVIEW_PASS",
+  "reviewedAt": "2026-12-10T06:42:45.483140+00:00",
+  "reviewer": "prosthesis_lore",
+  "script": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/compose-final-audit-tree-v2.py",
+    "bytes": 9295,
+    "sha256": "f7e1cd6aebbfb7d5297ec7c3e680fc1034cfe58d32ab8694a11eea74c7f958d2"
+  },
+  "previousReview": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/COMPOSER_INDEPENDENT_STATIC_REVIEW.json",
+    "sha256": "0761d0425e4d20bb53b166ef2caf1775a70912ee80d20c27114fdf63159e97b3"
+  },
+  "delta": [
+    "Pins the exact v5 baseline manifest SHA256 ad0bb14ef8dd381788b47451ec32bbc6e4c2af8f4b8798924e78d7ccd1db66a3 and its 85 rows.",
+    "Records the same baseline identity and count in the plan receipt; schema becomes v2."
+  ],
+  "independentStaticChecks": {
+    "oldGuards": 28,
+    "newGuards": 30,
+    "allOldGuardsIdentical": true,
+    "nonMainHelpersIdentical": [
+      "sha",
+      "git_object",
+      "require",
+      "git",
+      "target_path",
+      "local_file",
+      "parse_tree",
+      "tree_oid"
+    ]
+  },
+  "execution": {
+    "composerExecuted": false,
+    "treeComposed": false,
+    "exportsCreated": false,
+    "networkOrGitMutations": false
+  },
+  "remainingConditions": [
+    "Review actual final reports and evidence after export.",
+    "Independently review the actual composed tree and compare provider tree SHA before commit."
+  ],
+  "productionReadyClaimed": false
+}

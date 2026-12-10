@@ -1,0 +1,234 @@
+{
+  "schema": "yautja.audit-additive-preparation.audio98c-delivery.v1",
+  "generatedAt": "2026-12-10T05:21:15.596807+00:00",
+  "status": "PREPARATORY_NO_FINAL_EXPORT",
+  "currentConsolidation": {
+    "mergedSources": 33,
+    "pendingSources": 4,
+    "main": "5aae5e8f6d365f3fe7b0d2855f8054d42dde92e9",
+    "rootObservedOpenPrs": [
+      307,
+      308,
+      309,
+      310,
+      311
+    ],
+    "rootObservedAt": "2026-12-10T05:08:00Z",
+    "finalMergeClaimed": false
+  },
+  "historical374": {
+    "head": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "workflows": {
+      "success": 51,
+      "failure": 2,
+      "active": 0,
+      "cancelled": 0
+    },
+    "failedScopes": [
+      "atomic audio publication race",
+      "The Isles local WebSocket handshake during heavy GPU rendering"
+    ],
+    "preservePriorReceipts": true,
+    "noGlobalPassClaimed": true
+  },
+  "source98c": {
+    "commit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "tree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+    "atomicAudioProducer": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+    "islesAppChanges": [
+      "app/game/IslesModeV1.tsx",
+      "app/game/isles/islesFrameSchedulerV277.ts"
+    ],
+    "old5adBuildIdentityBroken": true,
+    "candidateFailure": "Historical QA producer pin refused changed audio producer; retained as historical failure."
+  },
+  "audioQaTransition": {
+    "commit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "changedPaths": [
+      {
+        "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+        "mode": "100644",
+        "sourceBlob": "fbe7acd1d8db98e203ef9dcc9641d855027346ad",
+        "blob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+        "sourceBytes": 8115,
+        "bytes": 12835,
+        "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+        "explicitlyDeclared": true
+      },
+      {
+        "path": "scripts/materialize-bible-runtime-20261203.mjs",
+        "mode": "100644",
+        "sourceBlob": "897391bb5a8e0a6e6f1693ca41ff311948bdb9d0",
+        "blob": "f968e3f46d495395c90838e0533380d663b888fc",
+        "sourceBytes": 18850,
+        "bytes": 20877,
+        "sha256": "c13cc99e32a170e28309015e96428716758763085c7e54e04067e86112aabae5",
+        "explicitlyDeclared": true
+      },
+      {
+        "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+        "mode": "100644",
+        "sourceBlob": "97531265ed85cdd3f7d059ac344bd1148ac7cb17",
+        "blob": "dd07fb85d8954af78f18814df3522284fcd1f541",
+        "sourceBytes": 8870,
+        "bytes": 14345,
+        "sha256": "c99057589212340db6b540e52e3591991252bd52ce7f8a33f847c4d9e2543f6a",
+        "explicitlyDeclared": true
+      },
+      {
+        "path": ".github/workflows/hunt-closure-v112.yml",
+        "mode": "100644",
+        "sourceBlob": "59096a19479ac5fbbeacb9f3db6d4e071c32b24b",
+        "blob": "f481cb8751f5e6d0ca41fe3b37a63d82d1b4e407",
+        "sourceBytes": 24715,
+        "bytes": 26077,
+        "sha256": "46d2240e5f39df02f24ce1a1317d61a51655d64157e55160ed44884ec048ea74",
+        "explicitlyDeclared": true
+      }
+    ],
+    "sourceInputs": 3037,
+    "declarationUnchanged": true,
+    "uniqueCasesPassed": 10,
+    "originalCasesRetained": 6,
+    "newCases": 4,
+    "firstInvocation": {
+      "pass": 9,
+      "fail": 1,
+      "reason": "Missing historical object in isolated fixture; original failure retained."
+    },
+    "targetedReplay": {
+      "pass": 1,
+      "fail": 0
+    },
+    "singleGlobal10of10Claimed": false,
+    "historicalModulePrefixByteIdentical": 8115,
+    "historicalRawProofsRewritten": false,
+    "newCandidateVerdict": "Root reports official candidate SUCCESS; final admission and complete CI still pending."
+  },
+  "qaToBuildInputIdentity": {
+    "status": "EXACT_FOUR_PATH_DELTA_VERIFIED_FROM_GIT",
+    "from": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "to": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "paths": [
+      ".github/workflows/hunt-closure-v112.yml",
+      "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "scripts/materialize-bible-runtime-20261203.mjs",
+      "tests/runtime-audio-mimicry-20261209.test.mjs"
+    ],
+    "applicationBuildNativeBytesUnchanged": true,
+    "networkFetchExecuted": false,
+    "scope": "Only four QA/provenance paths changed; all other tree entries unchanged. This is identity, not a new build or browser execution."
+  },
+  "delivery": {
+    "commit": "b1d5d76626326cf749312f274d951b87055be869",
+    "originCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "tree": "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2",
+    "branch": "qualification/source-light-98c71781-20261210",
+    "deploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+    "url": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app",
+    "lastObservation": "BUILDING",
+    "lastObservedAt": "2026-12-10T05:19:22Z",
+    "milestonesObserved": [
+      "Next compiled successfully in 2.4 min",
+      "TypeScript completed in 2.8 min",
+      "Static generation 16/16 completed"
+    ],
+    "readyClaimed": false,
+    "httpExecuted": false,
+    "productionClaimed": false,
+    "old5adPreviewNotRelabelled": true
+  },
+  "proofs": [
+    {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-98c/FILE_MAP.json",
+      "bytes": 1632,
+      "sha256": "2da74048ac928b46a570eaf4c86dac90f8e32003e60f2dc61d4e9a87c8c65332"
+    },
+    {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-98c/HANDOFF.json",
+      "bytes": 6380,
+      "sha256": "451be5a76bee34dca192bf20f4c811ca85a69564c23a8948e707a86af89b195f"
+    },
+    {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-98c/PUBLICATION_RECEIPT.json",
+      "bytes": 3373,
+      "sha256": "cdba76f60224f0828d5a009ae7679bf0c5f43f199b9d20da3767751bdba8a3fe"
+    },
+    {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-98c/INDEPENDENT_REVIEW.json",
+      "bytes": 3581,
+      "sha256": "89da32ef77001c333481261130029b543ba5447d57a729afd8470c278cf43134"
+    },
+    {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-98c/REPRODUCTION_RECEIPT.json",
+      "bytes": 1281,
+      "sha256": "338fbd874f689b9206328e4ae408aba720231a6cd89293ccf50ff1ee1e5fe844"
+    },
+    {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-98c/TEST_RESULTS.json",
+      "bytes": 461,
+      "sha256": "c86200d7801c2c7c63b98d9b58f0f607aebe726014947d5a0aa27dc739258155"
+    },
+    {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/late-proof-plan-98c/WORKFLOW_PREFLIGHT_TEST_RESULTS.json",
+      "bytes": 432,
+      "sha256": "c8afa4c5e6ad527651b5298821992feaf063feb805c57af11b0f4b772a455c1e"
+    }
+  ],
+  "additionalPublicationInputs": [
+    {
+      "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/compose-source-light-next-v2.py",
+      "bytes": 14918,
+      "sha256": "c1792aff45d055dc5d1f8f12cde0b38baecbff1f2b58a7c4fe5a372966c1d7fc"
+    },
+    {
+      "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/prepare-three-tree-api-plan-v2.py",
+      "bytes": 10684,
+      "sha256": "464fef0262fb681a40bd1fa064399fcd1fafe42f860795e5b0a06b9c8a13e494"
+    },
+    {
+      "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/BOUNDED_POLICY_V2_PREPARATION_RECEIPT.json",
+      "bytes": 2738,
+      "sha256": "31a814e7c7a2a0c26df5d2026149d07c7277493cbaf50b1dfcce7a29944f83ab"
+    },
+    {
+      "path": "/vercel/sandbox/source-light-next-delivery-plan/tools/TOOLS_BOUNDED_V2_CHECKPOINT.json",
+      "bytes": 1560,
+      "sha256": "0756ac2cecf94ee0b5c23fd662833a927c2d523f29a29baa0ac121113053a96f"
+    },
+    {
+      "path": "/vercel/sandbox/source-light-next-delivery-plan/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json",
+      "bytes": 1507,
+      "sha256": "e419a40b0c25bd316c135f7943eaddc92591ad3b4c84f85d3bc7236c8f7e1b6a"
+    },
+    {
+      "path": "/vercel/sandbox/delivery-98c71781/LOCAL_COMPOSITION_RECEIPT.json",
+      "bytes": 8661,
+      "sha256": "ce4b99704ff335ac5ef1c00b2fc54ae31615dd9d77185e79a1d70bae1804e3e8"
+    },
+    {
+      "path": "/vercel/sandbox/delivery-98c71781/three-tree-api/THREE_TREE_EQUIVALENCE_RECEIPT.json",
+      "bytes": 1036,
+      "sha256": "622cf757df4e2d779f4e5909b4425bcfaa5b955e1bd14f4013f401e0e0e87b8a"
+    },
+    {
+      "path": "/vercel/sandbox/delivery-98c71781/ROOT_PUBLICATION_HANDOFF.json",
+      "bytes": 4418,
+      "sha256": "6a02b09daccd095846068fbab09e2957364be62c2a40b5b7ab68ae54d89169d9"
+    }
+  ],
+  "pendingFacts": [
+    "Fresh READY and protected preview HTTP receipt",
+    "Official latest admission and full CI",
+    "Actual merge of four pending sources",
+    "Actual public production observation after authorized delivery"
+  ],
+  "invariants": {
+    "oldFilesRemoved": 0,
+    "historicalWorkbookUntouched": true,
+    "finalReportsWritten": false,
+    "libraryMutated": false,
+    "settingsChanged": false,
+    "newPITPreflightClaimed": false
+  }
+}

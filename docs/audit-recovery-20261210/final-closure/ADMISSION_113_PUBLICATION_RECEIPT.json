@@ -1,0 +1,132 @@
+{
+  "schema": "yautja.admission-github-publication.v1",
+  "status": "PUBLISHED_PR_CI_PENDING_NOT_MERGED",
+  "commit": {
+    "sha": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "node_id": "C_kwDOTcpPaNoAKDExM2ZkNDllZjcxNTRhNzk2YTQ0ZTQ4ZDUxODc5OWMwZTJlMTEyN2Y",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "author": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-10T05:26:54Z"
+    },
+    "committer": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-10T05:26:54Z"
+    },
+    "tree": {
+      "sha": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/1c8af6f0dd23d99e4f868a30f59582c4b3cfc118"
+    },
+    "message": "Admit the exact runtime after atomic audio and Isles startup corrections\n\nPreserve the official daca candidate and raw receipts, both independent byte reviews, and all previous admission evidence unchanged. Retain all 37 source contributions. Application CI, native browser journeys, production delivery and visual fidelity remain separate qualification steps.",
+    "parents": [
+      {
+        "sha": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/daca980d071ca43e1b1a2656bd7d34f39136dc9c"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "treeResponse": {
+    "sha": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118"
+  },
+  "refResponse": {
+    "success": true
+  },
+  "blobResponses": [
+    {
+      "path": "docs/qa/current-integration-20261208/README.md",
+      "sha": "1c4e822b846fa4d0d77027ba2bf850f9e762054f",
+      "bytes": 2807
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "sha": "21afb3c942654bad9de318edbf4736e587faa0ef",
+      "bytes": 42846
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
+      "sha": "4070508b7420a1f3e6d6725db8d0e350a6a3939c",
+      "bytes": 2461
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/candidate-review.json",
+      "sha": "081fe0a57d1f9a2524c3aed40cdabd261f9bbc51",
+      "bytes": 32618
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/consolidation-regressions.log",
+      "sha": "8e8e4489ec82d316259c568333732c4f7d734812",
+      "bytes": 10187
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/current-source-check.log",
+      "sha": "5f9dd8ac666f3ef5dc6642b515f20e59877a2300",
+      "bytes": 300
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-daca980d.zip",
+      "sha": "c2bccb0aa06d3f7ab175a7aa41a2119a7da7a264",
+      "bytes": 1310737
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+      "sha": "f15210d4da3919b474b3ba78cd96fb7234a23682",
+      "bytes": 12952
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/remote-evidence.json",
+      "sha": "f41a0927fea32a4c87c659048cc617f959fe960b",
+      "bytes": 17401
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/root-review.json",
+      "sha": "06a7568922792b50871d9e504cc0955499b18a2c",
+      "bytes": 7988
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "sha": "2287c942d88a90d3a9c786cbcaccceac302cb625",
+      "bytes": 1437
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator.log",
+      "sha": "bf295e0f57064a17725ec66ac9e0b01aa45547af",
+      "bytes": 262
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "sha": "0a0b9564592ef029549f930abaf7eed107316787",
+      "bytes": 1296281
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "sha": "485b6f7c136e0b9a4990721b1ad2f42c94bfe7cd",
+      "bytes": 184
+    }
+  ],
+  "pr": {
+    "number": 311,
+    "head": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "base": "5aae5e8f6d365f3fe7b0d2855f8054d42dde92e9",
+    "mergeable": true,
+    "draft": true
+  },
+  "syntheticMerge": {
+    "sha": "7f92c65f31bb15f6de02fe6b7f0ace0ebc12a7fe",
+    "tree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+    "parents": [
+      "5aae5e8f6d365f3fe7b0d2855f8054d42dde92e9",
+      "113fd49ef7154a796a44e48d518799c0e2e1127f"
+    ]
+  }
+}

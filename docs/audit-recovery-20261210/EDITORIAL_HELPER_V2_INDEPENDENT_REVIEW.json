@@ -1,0 +1,49 @@
+{
+  "schema": "yautja.final-editorial-helper-independent-review.v2",
+  "status": "STATIC_DELTA_REVIEW_PASS_NOT_EXECUTED",
+  "reviewedAt": "2026-12-10T06:50:19.952668+00:00",
+  "reviewer": "prosthesis_lore",
+  "helper": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/prepare-final-editorial-overlay-v2.py",
+    "bytes": 11718,
+    "sha256": "305965d3474b52f6e23f91178023ab739ae09281032d652a0856bc7378541a63"
+  },
+  "baselineHelper": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/prepare-final-editorial-overlay.py",
+    "bytes": 9097,
+    "sha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679"
+  },
+  "factsReviewed": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v6.json",
+    "bytes": 30098,
+    "sha256": "73bb9842be951b44f9a3252a2eeafd2bffeefb7b94dc6ba6771023594d94dc1e"
+  },
+  "observations": [
+    "Full 5327-character patch reviewed with main-function context.",
+    "All non-main helper ASTs are unchanged; existing clinical execution evidence guards remain unchanged.",
+    "The added code rehashes the exact access note and pins its size, status, qualified source and merged main.",
+    "Only priority 3 observation and acceptance receive fixed additive access/youth-boundary text; rank/title/next/lore remain under equality guards.",
+    "The previous acceptance equality is replaced with exact equality to the old string plus the single fixed priority-3 suffix; all other acceptance strings remain exact.",
+    "Source-reference and transition history additions identify static code evidence without claiming a new game execution.",
+    "Historical qualification19c equality remains guarded before and after the editorial proposal.",
+    "Final qualification, merge, deployment, clinical counters and pending-export flags in v6 equal the previously reviewed v5 values."
+  ],
+  "unchangedHelpers": [
+    "sha",
+    "proof"
+  ],
+  "factsFieldsComparedExactly": [
+    "finalClinicalExecution",
+    "finalQualification",
+    "finalMerge",
+    "finalDeployment",
+    "finalization"
+  ],
+  "limitations": {
+    "helperExecuted": false,
+    "fourExportsGenerated": false,
+    "newClinicalExecution": false,
+    "productionReadyOrPublicHttpClaimed": false
+  },
+  "remainingWork": "Actual final production facts, final proposal, four exports and full publication tree still require their own review."
+}

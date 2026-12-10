@@ -1,0 +1,606 @@
+{
+  "status": "MAIN_MERGED_AND_ALL_ACTIONS_SUCCESS_PUBLIC_PRODUCTION_BUILD_PENDING",
+  "summary": {
+    "consolidation": "Les 37 sources retenues sont fusionnées dans main c8345f74. La PR 311 et les quatre PR sources 307–310 sont fermées comme fusionnées ; aucune PR ne reste ouverte au relevé GitHub de 06:13:35 UTC.",
+    "qualification": "La tête admise 113fd49e a réussi ses 53 workflows GitHub Actions et ses 70 jobs. L’arbre complet du main fusionné est identique à cet arbre qualifié. Les preuves cliniques et les parcours natifs restent attribués à leur exécution réelle 113 ; aucun ancien résultat n’est réétiqueté.",
+    "deployment": "L’aperçu H77 de la distribution b1d5 est READY, avec un build réel et neuf GET protégés réussis. Son identité avec le main fusionné est vérifiée. La nouvelle production 56n4, créée depuis cet aperçu, est en construction ; la livraison publique et ses neuf GET publics restent à constater.",
+    "clinical": "Sur 113fd49e, 47 tests natifs, 19 interactions vaisseau/clan et 12 contrôles blessure–retour–soins–reload réussissent ; 2 609 entrées sources et 3 captures sont vérifiées. Le bras perdu reste anatomiquement absent, une prothèse médicale gratuite est enregistrée à l’infirmerie et le mouvement reprend après reload. Aucun rétablissement spécifique d’une capacité d’arme ni validation artistique 1:1 n’est revendiqué."
+  },
+  "consolidation": {
+    "mergedSourceCount": 37,
+    "pendingSourceCount": 0,
+    "retainedSourceCount": 37,
+    "currentMain": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "integrationPR": 311,
+    "currentAdmittedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "globalSuccessClaimed": true,
+    "finalMergeClaimed": true
+  },
+  "latestCandidate": {
+    "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "tree": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
+    "officialGeneratorRun": 48477372179,
+    "officialGeneratorStatus": "SUCCESS",
+    "officialArtifact": {
+      "id": 16368139198,
+      "bytes": 1310737,
+      "sha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a"
+    },
+    "independentReviews": [
+      {
+        "path": "/vercel/sandbox/admission-daca/root-review.json",
+        "bytes": 7988,
+        "sha256": "1d19754ee2d7acf1554b71674dd38e67ecf57f98e9a73ea37aae9b5a6e296d11"
+      },
+      {
+        "path": "/vercel/sandbox/admission-daca/candidate-review.json",
+        "bytes": 32618,
+        "sha256": "b5b1f533cb3073ae88a8f5d3f48beb9e9f7ae9944a2517bd939f952ab3ddafec"
+      }
+    ],
+    "admissionHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "inventory": {
+      "files": 6686,
+      "bytes": 1296281,
+      "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+      "gitBlob": "0a0b9564592ef029549f930abaf7eed107316787",
+      "entryBytes": 2760850042
+    },
+    "declaration": {
+      "declaredFiles": 3037,
+      "allCovered": true,
+      "allCurrentAppFilesCovered": true
+    },
+    "admissionState": "ADMITTED_AND_MAIN_MERGED"
+  },
+  "sourceHeadsProvenance": {
+    "count": 37,
+    "merged": 37,
+    "pending": 0,
+    "admission": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "ancestryEvidence": {
+      "path": "/vercel/sandbox/final-main-c8345f74/GITHUB_MERGE_RECEIPT.json",
+      "bytes": 5948,
+      "sha256": "d2e676586a5d42117131911e63b785e45b34847f6ea1003f85d9317ef783b42c"
+    },
+    "mainIdentityEvidence": {
+      "path": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+      "bytes": 19329,
+      "sha256": "807681c4039b65245382c1ca4bce8ac5e7444facf9920147df4327285039abc9"
+    },
+    "sourceHeads": [
+      {
+        "number": 231,
+        "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/231"
+      },
+      {
+        "number": 252,
+        "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/252"
+      },
+      {
+        "number": 264,
+        "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/264"
+      },
+      {
+        "number": 265,
+        "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/265"
+      },
+      {
+        "number": 266,
+        "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/266"
+      },
+      {
+        "number": 267,
+        "head": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267"
+      },
+      {
+        "number": 268,
+        "head": "582cfbdae292e6f0556a55760891b437371b55db",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/268"
+      },
+      {
+        "number": 269,
+        "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/269"
+      },
+      {
+        "number": 270,
+        "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/270"
+      },
+      {
+        "number": 278,
+        "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/278"
+      },
+      {
+        "number": 279,
+        "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/279"
+      },
+      {
+        "number": 280,
+        "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/280"
+      },
+      {
+        "number": 281,
+        "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/281"
+      },
+      {
+        "number": 282,
+        "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/282"
+      },
+      {
+        "number": 283,
+        "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/283"
+      },
+      {
+        "number": 284,
+        "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/284"
+      },
+      {
+        "number": 285,
+        "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/285"
+      },
+      {
+        "number": 287,
+        "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/287"
+      },
+      {
+        "number": 288,
+        "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/288"
+      },
+      {
+        "number": 289,
+        "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/289"
+      },
+      {
+        "number": 290,
+        "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/290"
+      },
+      {
+        "number": 292,
+        "head": "f42716b0187e5d555828020953809e407c070e6e",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/292"
+      },
+      {
+        "number": 293,
+        "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/293"
+      },
+      {
+        "number": 294,
+        "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/294"
+      },
+      {
+        "number": 295,
+        "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/295"
+      },
+      {
+        "number": 296,
+        "head": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/296"
+      },
+      {
+        "number": 298,
+        "head": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/298"
+      },
+      {
+        "number": 299,
+        "head": "a17400c39c648524de5febb160fbd6954a6adaec",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/299"
+      },
+      {
+        "number": 300,
+        "head": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/300"
+      },
+      {
+        "number": 301,
+        "head": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/301"
+      },
+      {
+        "number": 302,
+        "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/302"
+      },
+      {
+        "number": 303,
+        "head": "5995d718ede15852bba072e5a8230fa580f45224",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/303"
+      },
+      {
+        "number": 304,
+        "head": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/304"
+      },
+      {
+        "number": 307,
+        "head": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/307"
+      },
+      {
+        "number": 308,
+        "head": "636432384922ca3858512948148b37dfa4bb7f83",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/308"
+      },
+      {
+        "number": 309,
+        "head": "07b90735663adae2a94fa65cdc34b1321772ec35",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/309"
+      },
+      {
+        "number": 310,
+        "head": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+        "retainedInAncestry": true,
+        "pullRequestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/310"
+      }
+    ],
+    "versionedAdmissionUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/113fd49ef7154a796a44e48d518799c0e2e1127f/docs/qa/current-integration-20261208/admission.json"
+  },
+  "finalQualification": {
+    "status": "SUCCESS",
+    "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "observedAtUtc": "2026-12-10T06:10:29.782Z",
+    "evidence": {
+      "path": "/vercel/sandbox/qualification-pr311-113fd49e/final-ci-receipt.json",
+      "bytes": 116634,
+      "sha256": "63cf0b711bfb5e6d7217371fcc50e8d2439c970b1a6aab7ba639504fdc626f78"
+    },
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/311/checks",
+    "workflows": {
+      "success": 53,
+      "failure": 0,
+      "pending": 0,
+      "cancelled": 0,
+      "total": 53
+    },
+    "jobs": {
+      "success": 70,
+      "failure": 0,
+      "pending": 0,
+      "cancelled": 0,
+      "total": 70
+    },
+    "scope": "All actually triggered Actions and jobs for the exact admitted head; Vercel statuses are tracked separately."
+  },
+  "finalMerge": {
+    "status": "MERGED",
+    "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "mainTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+    "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "observedAtUtc": "2026-12-10T06:13:35.478513+00:00",
+    "evidence": {
+      "path": "/vercel/sandbox/final-main-c8345f74/GITHUB_MERGE_RECEIPT.json",
+      "bytes": 5948,
+      "sha256": "d2e676586a5d42117131911e63b785e45b34847f6ea1003f85d9317ef783b42c"
+    },
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "openPullRequestsAtObservation": 0
+  },
+  "finalDeployment": {
+    "status": "PRODUCTION_BUILD_PENDING",
+    "observedAtUtc": null,
+    "evidence": null,
+    "newProductionPromoted": false,
+    "publicProduction": {
+      "sourceCommit": null,
+      "deploymentId": null,
+      "status": null,
+      "url": null
+    },
+    "qualifiedPreview": {
+      "status": "READY",
+      "sourceCommit": "b1d5d76626326cf749312f274d951b87055be869",
+      "canonicalSourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+      "deploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+      "url": "https://yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app",
+      "evidence": {
+        "path": "/vercel/sandbox/delivery-98c71781-live/protected-http-20261210/PREVIEW_HTTP_RECEIPT.json",
+        "bytes": 8436,
+        "sha256": "dded8602471e171d38d533953d166d831a96c543302b0a56f3aebbe0ec2a3d19"
+      }
+    },
+    "productionSourceIdentity": {
+      "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+      "nativeOriginCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+      "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "qualifiedPreviewDeploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+      "appInputsIdentical": true,
+      "buildInputsIdentical": true,
+      "evidence": {
+        "path": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+        "bytes": 19329,
+        "sha256": "807681c4039b65245382c1ca4bce8ac5e7444facf9920147df4327285039abc9"
+      }
+    },
+    "publicHttpVerification": {
+      "status": null,
+      "observedAtUtc": null,
+      "receipt": null,
+      "sha256": null,
+      "scope": null
+    },
+    "pendingProductionDeployment": {
+      "deploymentId": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+      "sourceCommit": "b1d5d76626326cf749312f274d951b87055be869",
+      "fromQualifiedPreviewDeploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+      "target": "production",
+      "status": "BUILDING_AT_COORDINATOR_OBSERVATION",
+      "createdAtUtc": "2026-12-10T06:16:23Z",
+      "withLatestCommit": false,
+      "evidenceMode": "Coordinator reports accepted creation; fresh final provider and alias receipts still required."
+    }
+  },
+  "latestMedicalObservation": {
+    "status": "SUCCESS",
+    "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "actualCheckout": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "runId": 48479631360,
+    "jobId": 148923709024,
+    "evidenceMode": "OFFICIAL_EXECUTION_AND_SOURCE_AND_CAPTURE_REHASH_VERIFIED",
+    "nodeTests": 47,
+    "stationChecks": 19,
+    "injuryReturnChecks": 12,
+    "sourceEntriesIndependentlyRehashed": 2609,
+    "capturesIndependentlyRehashed": 3,
+    "evidence": {
+      "path": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_FINAL_RECEIPT.json",
+      "bytes": 7449,
+      "sha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877"
+    },
+    "limitations": [
+      "One declared native pre-impact Guardian encounter; the fixture has no anatomical trauma before the played strike. This is not an entire campaign qualification.",
+      "The first station journey includes declared injured saves; the second separately plays the injury, return, physical treatment and movement.",
+      "No new Next production, artwork calibration or physical controller qualification is implied.",
+      "The three prosthesis catalogue models remain reference-only; movement recovery does not prove a reconstructed weapon capability or a complete modular visual.",
+      "The audio producer transition and The Isles qualification belong to their separate reports."
+    ]
+  },
+  "qualifiedPriorityObservations": [
+    {
+      "status": "SUCCESS",
+      "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+      "executedSourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+      "sourceBindingVerified": true,
+      "runId": 48479631294,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48479631294",
+      "receiptPath": "/vercel/sandbox/qualification-pr311-113fd49e/v112-mounted/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json",
+      "receiptSha256": "551394ddc380e955297e362ae3b2859d67ac5c0038192e3fb3b345d22faf31fc",
+      "rank": 2,
+      "observed": "Le rig existant propose 32 chorégraphies paramétrées pour huit familles. Sur 113fd49e, les recettes V112 réussissent 18 contrôles de prélèvement et 12 de cycle de chasse et d’atelier, dans leurs hôtes déclarés. Les 22 contrôles de mécanique et les 14 PASS Atlas explicitement imprimés sont conservés séparément. Cela ne vaut pas 32 nouvelles planches de sprites ni une qualification visuelle intégrale."
+    },
+    {
+      "status": "SUCCESS",
+      "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+      "executedSourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+      "sourceBindingVerified": true,
+      "runId": 48479631524,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48479631524",
+      "receiptPath": "/vercel/sandbox/qualification-pr311-113fd49e/modular/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "receiptSha256": "b4c45b37c6d004296aa3139ec2f522a50d002f8c14bb19a24f193e9ead023aee",
+      "rank": 8,
+      "observed": "La récupération de dispositifs et ses 35 tests locaux historiques sont conservées. Le jeu inclut la récupération physique du Smart Disc et la préécoute mimicry séparée du writer. Sur 113fd49e, le job modulaire réussit 634 tests ; le batch de 231 couvre notamment les suites de visée et de poignet, et 15 contrats couvrent le scheduler et son armement. Cette preuve ne certifie ni le port artistique 1:1 ni toute la chaîne perte–réparation."
+    }
+  ],
+  "finalClinicalExecution": {
+    "status": "SUCCESS",
+    "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "executedSourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "sourceBindingVerified": true,
+    "runId": 48479631360,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48479631360",
+    "receiptPath": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json",
+    "receiptSha256": "5ea451f24b29c4627ad05aa732413ecaa31e4ddc4f2b25a5cac5194b801003d8",
+    "nativeTestsPassed": 47,
+    "shipAndClanChecksPassed": 19,
+    "injuryReturnCareReloadChecksPassed": 12,
+    "verifiedSourceEntries": 2609,
+    "verifiedSourceBytes": 65783145,
+    "verifiedCaptures": 3,
+    "shipAndClanReloads": 2,
+    "injuryChainReloads": 1,
+    "browserErrors": 0,
+    "missingAssets": 0,
+    "originalClinicalReceipt": {
+      "path": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_FINAL_RECEIPT.json",
+      "bytes": 7449,
+      "sha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877"
+    },
+    "evidenceScope": [
+      "One declared native pre-impact Guardian encounter; the fixture has no anatomical trauma before the played strike. This is not an entire campaign qualification.",
+      "The first station journey includes declared injured saves; the second separately plays the injury, return, physical treatment and movement.",
+      "No new Next production, artwork calibration or physical controller qualification is implied.",
+      "The three prosthesis catalogue models remain reference-only; movement recovery does not prove a reconstructed weapon capability or a complete modular visual.",
+      "The audio producer transition and The Isles qualification belong to their separate reports."
+    ]
+  },
+  "history": {
+    "qualification374EvidencePlan": "LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json",
+    "audio98cPreparation": "LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+    "newPreview98c": "LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json",
+    "clinical8cAnd19cRetainedWithoutRelabelling": true,
+    "priorPendingFacts113Preserved": {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_CURRENT_113_PENDING_v4.json",
+      "bytes": 12407,
+      "sha256": "f0b71bbc86feec1718aef87f48a0c07e32644f85d8e60af66ab8c8f4fc289738"
+    },
+    "finalFactsV5BeforeAccessClarification": {
+      "path": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v5.json",
+      "sha256": "c15026284f7481c647e2a0ec08dbd0e86a52196a405be6220398b3744b607446",
+      "scope": "Observed CI, merge and clinical executions unchanged; only exact-source access routes and remaining youth-care boundary added."
+    }
+  },
+  "finalization": {
+    "allowExport": false,
+    "independentGeneratorReviewPassed": true,
+    "pendingFacts": [
+      "Fresh READY and public production/alias observation for the accepted source-light deployment.",
+      "Nine public GETs against the actual public alias.",
+      "Final editorial and independent structural/content review before export/publication."
+    ]
+  },
+  "generatedAt": "2026-12-10T06:47:14.102672+00:00",
+  "admissionToPreviewIdentity": {
+    "path": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_98C_113_DELIVERY_IDENTITY.json",
+    "bytes": 19185,
+    "sha256": "b5a653f93b734fcb187bf4ba95232a7b6eb87ad4cdf1b4ca19ac32d62a93a86d"
+  },
+  "currentMountedEvidence": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/v112-mounted/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json",
+    "bytes": 14104,
+    "sha256": "551394ddc380e955297e362ae3b2859d67ac5c0038192e3fb3b345d22faf31fc"
+  },
+  "currentArsenalEvidence": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/modular/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+    "bytes": 7418,
+    "sha256": "b4c45b37c6d004296aa3139ec2f522a50d002f8c14bb19a24f193e9ead023aee"
+  },
+  "currentFullRepositoryPreviewFailure": {
+    "path": "/vercel/sandbox/delivery-observations/113-full-preview-static-output-failure.json",
+    "bytes": 1867,
+    "sha256": "e62144dff9b0f9e9057337aca8695febb939abd9e1a4867ad50a0b2c881f4024"
+  },
+  "clinicalAccessBoundary": {
+    "reviewPath": "/vercel/sandbox/clinical-access-code-review-113fd49e.json",
+    "reviewSha256": "0e842cae274211ac94703c72f7eb3b42e786d6b244c9e7992511b84c4f13507a",
+    "reviewBytes": 14207,
+    "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "kind": "EXACT_SOURCE_CODE_REVIEW_NOT_NEW_EXECUTION",
+    "plannedEvidenceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/final-closure/CLINICAL_ACCESS_CODE_REVIEW_113.json"
+  },
+  "clinical": {
+    "currentAccessCodeReview": {
+      "status": "EXACT_SOURCE_CODE_REVIEW_COMPLETE_NO_NEW_GAMEPLAY_EXECUTION",
+      "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+      "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "homeworld": {
+        "buildingId": "clan-lodge",
+        "buildingDisplayedName": "Maison des délégations",
+        "district": "clans",
+        "outsideInteraction": "Entrer · Maison des délégations",
+        "insideServiceId": "medbay-service",
+        "insideServiceDisplayedName": "Maison des soins",
+        "npcDisplayedName": "Soigneuse des délégations",
+        "route": [
+          "Entrer dans la Maison des délégations.",
+          "Marcher jusqu’au point physique Maison des soins.",
+          "Interagir avec ce point puis choisir Accéder au service."
+        ],
+        "panelEyebrow": "Maison des soins · chambre de reconstruction",
+        "panelHeading": "Retrouver la chasse",
+        "presence": "The saved location must belong to this save owner and the native actor must be near the original service point inside clan-lodge. Merely opening a menu does not establish presence.",
+        "youthRestriction": {
+          "displayedLabel": "Formation préalable requise",
+          "condition": "A save with a prologue remains in youth appearance/access mode until getChronicleRank(prologue.chronicle) is blooded, adjutant, elite, elder or ancient.",
+          "servicesLocked": [
+            "armory",
+            "customization",
+            "training",
+            "medbay",
+            "pit"
+          ],
+          "legacyWithoutPrologue": "Existing adult access remains available when prologue is absent.",
+          "notUniversalEarlyCampaignAccess": true
+        },
+        "evidenceBoundary": "The current station browser proof begins at the declared interior entrance and walks to the real service. The exterior building entry path was established by code reading here; it was not a newly executed exterior journey."
+      },
+      "ship": {
+        "roomId": "medical-bay",
+        "roomDisplayedName": "Baie médicale",
+        "route": [
+          "Depuis le débrief, Retour au vaisseau.",
+          "Ouvrir Plan du vaisseau puis choisir Baie médicale.",
+          "Depuis Passerelle de navigation : ascenseur nord vers Galerie des trophées, puis porte est vers Baie médicale.",
+          "Confirmer les passages de porte réels pendant la marche guidée.",
+          "Rejoindre le poste si nécessaire, puis Utiliser · Baie médicale."
+        ],
+        "panelEyebrow": "Infirmerie du vaisseau",
+        "panelHeading": "Retrouver la chasse",
+        "controls": "Use the displayed interaction binding or its button; keyboard bindings can be customized.",
+        "presence": "The native actor must approach the medical station; every intervention rechecks the real position.",
+        "careScope": "Essential free treatment and reconstruction are available onboard. Elective replacement requires the clan workshop.",
+        "evidenceBoundary": "This native walking/door/service chain was actually executed in the distinct official 113 medical run; no new run was made for this note."
+      },
+      "youthAnatomicalCrossCheck": {
+        "ordinaryHuntInputGate": "GameClient disables playerTraumaEnabledV1 unless evaluateClanShipAccess allows autonomous operations and the first jungle-vey is already completed.",
+        "independentSettlementGate": "GameClient passes protectedEncounter=true when the same clan-ship rank gate refuses access, and during the first incomplete jungle-vey.",
+        "settlementConsequence": "settlePlayerProstheticsHuntV1 ignores anatomical evidence in a protected encounter and playerTraumaFromFailedHuntV1 returns no generic incapacity for a protected encounter.",
+        "rankRelation": "evaluateClanShipAccess uses the same blooded/adjutant/elite/elder/ancient rank list; a valid campaign locked by the youth medical gate is protected against the ordinary native anatomical event.",
+        "otherWritersRead": "Amengi rejects anatomical evidence outright; Reserve and capture writers author torso severe-incapacitation records rather than severing evidence.",
+        "establishedConclusion": "No native pre-Blooded limb-loss write is established along these reviewed campaign paths. The ordinary hunt is protected both before the hit observer and at settlement.",
+        "remainingPriority3Criterion": "Do not infer universal access for every possible non-anatomical youth incapacity, imported save, future scene or future medical writer. Their early-care/recovery route remains a specific coverage criterion until individually established.",
+        "noPostQualificationCodeChange": true
+      },
+      "limits": [
+        "This is a derived code-reading note; the official medical receipt, ZIP, source proof and package index remain unchanged.",
+        "It does not certify final prosthetic art or additional weapon functionality.",
+        "It does not create or presume a production READY or public HTTP result."
+      ],
+      "evidence": {
+        "reviewPath": "/vercel/sandbox/clinical-access-code-review-113fd49e.json",
+        "reviewSha256": "0e842cae274211ac94703c72f7eb3b42e786d6b244c9e7992511b84c4f13507a",
+        "reviewBytes": 14207,
+        "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+        "kind": "EXACT_SOURCE_CODE_REVIEW_NOT_NEW_EXECUTION",
+        "plannedEvidenceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/audit/reprise-envois-github-2-20261210/docs/audit-recovery-20261210/final-closure/CLINICAL_ACCESS_CODE_REVIEW_113.json"
+      }
+    }
+  }
+}

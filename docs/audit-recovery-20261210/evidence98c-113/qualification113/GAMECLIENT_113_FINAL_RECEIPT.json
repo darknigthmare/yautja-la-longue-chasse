@@ -1,0 +1,61 @@
+{
+  "status": "OFFICIAL_GAMECLIENT_113_PASS",
+  "runId": 48479631294,
+  "jobId": 148923709184,
+  "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "executionCheckout": "7f92c65f31bb15f6de02fe6b7f0ace0ebc12a7fe",
+  "executionTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+  "identityReceipt": "../source-merge-identity.json",
+  "checks": [
+    "PASS field fixture retains the canonical insertion, authored enemies, geometry and hazards",
+    "PASS native menu presents real worn-tool duration and finite stock before field work",
+    "PASS interrupting a native started flay leaves its unique stock and tool-use ledger unchanged",
+    "PASS a real in-progress flay is written, claimed and restored by GameClient in a new document",
+    "PASS resumed native flay completes exactly once and the next physical part is harvested once",
+    "PASS a field deposit survives durable reload without a tool debit or premature honor",
+    "PASS native field details stay inside 390px and 320px viewports",
+    "PASS native boarding settles the exact field piece, tool wear and three honor points",
+    "PASS the real station completes conservation while preserving the same delivered identity and quality",
+    "PASS a fresh campaign document preserves the mounted part and does not pay harvest honor again",
+    "PASS canopy starts at canonical insertion with original enemies and hazards without a seeded grasp",
+    "PASS near the real entry tree the compact HUD exposes its mapped controls and authored landmarks",
+    "PASS native entry-tree release lands on the first authored rest before exhaustion",
+    "PASS actual pendulum snapshot survives sidecar claim and a new document without an extra impulse",
+    "PASS alternating native direction pumps the restored pendulum with bounded energy and readable controls",
+    "PASS released free flight preserves its positive reattach grace across a new document",
+    "PASS resumed tangent flight catches the next authored vine through real controls without a boost"
+  ],
+  "result": {
+    "passed": true,
+    "classification": "BOUNDED_NATIVE_DURABLE_PASS",
+    "checks": 17,
+    "captures": 17,
+    "failure": null,
+    "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-skinning-canopy-20261109/report.json"
+  },
+  "audioProducerTransition": {
+    "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "currentProducer": {
+      "path": "scripts/build-audio-manifest.mjs",
+      "bytes": 7503,
+      "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
+      "gitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+      "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d"
+    },
+    "slots": 81,
+    "recordings": 41,
+    "reproducedExactBytes": true
+  },
+  "log": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/v112-gameclient/official-job.log.gz",
+    "bytes": 55418,
+    "sha256": "ed47682f20cb847dcd267c3ff00ebd202444684c30ab041663328ab343a542e1",
+    "gzipSha256": "30393a9692c6cbb020bc6ec26567d67517c192e245d8f9a26738dafd1f796cdf"
+  },
+  "artifactDownloaded": false,
+  "runtimeReexecuted": false,
+  "limitations": [
+    "Counts are read from the current official job log.",
+    "No previous screenshot or previous-head PASS is reassigned to this run."
+  ]
+}

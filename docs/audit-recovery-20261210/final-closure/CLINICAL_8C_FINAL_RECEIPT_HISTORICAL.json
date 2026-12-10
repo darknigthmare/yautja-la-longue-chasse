@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "status": "CLINICAL_8C_OFFICIAL_EXECUTION_VERIFIED_PASS",
+  "reviewedAtUtc": "2026-12-10T02:53:09.523246+00:00",
+  "sourceCommit": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "actualCheckedOutHead": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "sourceTree": "a7c7b7f4cfad1396e5f578e87f6691642d14b3bb",
+  "runId": 48457031065,
+  "jobId": 148847650571,
+  "artifactId": 16360425915,
+  "workflowUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48457031065",
+  "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48457031065/job/148847650571",
+  "zip": {
+    "file": "official-artifact.zip",
+    "bytes": 2540158,
+    "sha256": "0252e7a82e7a0efc1a7e4ddb5cda08527fbd67d78d84af10ec0d5b2996f949ec",
+    "apiDigestMatches": true,
+    "crc": "PASS"
+  },
+  "nodeTests": {
+    "tests": 47,
+    "suites": 0,
+    "pass": 47,
+    "fail": 0,
+    "skipped": 0
+  },
+  "stationJourney": {
+    "checks": 19,
+    "passed": 19,
+    "documentReloads": 2,
+    "errors": 0,
+    "missingAssets": 0,
+    "checkNames": [
+      "The real GameClient opens the declared ship campaign",
+      "Native walking and confirmed doors reach the medical room",
+      "The physical medical station opens the real reconstruction panel",
+      "The overlay preserves the ship observation while suspending movement",
+      "The existing injury has a free usable medical treatment",
+      "Treatment and receipt persist without charging marks or honor",
+      "Ship medical care cannot perform a consented elective clan operation",
+      "The medical result survives a complete browser reload",
+      "Clan: actual GameClient restores the declared interior entrance",
+      "Clan: original animation loading completes before avatar movement",
+      "Clan: the physician has not been reached by fixture injection",
+      "Clan: keyboard walking reaches the actual medical point",
+      "Clan: native dialogue opens the reconstruction station",
+      "Clan: restorative treatment is free and written at the observed station",
+      "Clan: a healthy limb can receive the actual elective operation",
+      "Clan: elective operation and payment share one saved result",
+      "Clan: leaving the station removes the medical UI",
+      "Clan: treatment and elective receipt survive full reload",
+      "No browser runtime exception"
+    ]
+  },
+  "nativeHuntReturnJourney": {
+    "checks": 12,
+    "passed": 12,
+    "documentReloads": 1,
+    "errors": 0,
+    "missingAssets": 0,
+    "checkNames": [
+      "The initial campaign and native checkpoint contain no anatomical trauma",
+      "The declared pre-impact bodies produce real vacuum contact with no structural barrier",
+      "GameClient admits and claims the uninjured native checkpoint",
+      "The live Guardian strike spends Second Wind and records the right arm",
+      "The native return atomically settles exactly one wound and one mission attempt",
+      "The actual serious injury is repairable with no money",
+      "Native walking and confirmed doors carry the injured hunter to the medical bay",
+      "The real physician offers reconstruction for the same missing arm at zero marks",
+      "Reconstruction preserves the anatomical loss and restores function without cultural or financial loss",
+      "The exact played wound and free medical receipt survive a full document reload",
+      "The recovered hunter resumes actual movement after reload",
+      "No browser runtime exception during injury, return, treatment and reload"
+    ]
+  },
+  "observedClinicalResult": {
+    "injuryOrigin": "Native live Guardian strike spends Second Wind after a declared pre-impact checkpoint. No anatomical trauma is present before play.",
+    "nativeReturn": "Exactly one right-arm wound and one mission attempt are settled atomically.",
+    "location": "Native walking and confirmed doors reach the physical ship medical bay.",
+    "limbBefore": {
+      "slot": "right-arm",
+      "condition": "missing",
+      "stabilized": false,
+      "prosthesis": null
+    },
+    "limbAfter": {
+      "slot": "right-arm",
+      "condition": "missing",
+      "stabilized": true,
+      "prosthesis": {
+        "modelId": "clan-arm",
+        "reason": "medical",
+        "installedAt": "2026-12-10T02:38:42.741Z",
+        "damaged": false
+      }
+    },
+    "traumaCount": 1,
+    "restorativeCost": "Zero marks; no loss of honor, rank or traditionalist standing in the observed reconstruction.",
+    "afterReload": "Same wound and medical receipt retained; actual movement resumes.",
+    "weaponCapabilityClaimed": false
+  },
+  "sourceVerification": {
+    "file": "SOURCE_VERIFIED.json",
+    "sha256": "dcca8e579dda29c81622c6338728bf8c64fdaa8a8b642b908b9fa53909bef35f",
+    "files": 2609,
+    "bytes": 65780459,
+    "localGitBlobs": 2606,
+    "smallExactGitHubBlobs": 3,
+    "captureFiles": 3
+  },
+  "comparisonTo19c": {
+    "sourceCommit": "19c9127b7605ca4ecb853d49be5691644b03191e",
+    "previousReportedCounts": {
+      "node": 47,
+      "station": 19,
+      "huntReturn": 12
+    },
+    "sameCountOfChecks": true,
+    "all2609RecordedGitInputsIdentical": true,
+    "current8cExecutedSeparately": true,
+    "previousPassReassigned": false,
+    "countsSummedAcrossSources": false
+  },
+  "limits": [
+    "Late mission availability, low health, risk mode, initial body contact and a pending telegraph are declared encounter fixtures.",
+    "The anatomical injury is absent from both campaign and checkpoint before browser play.",
+    "This encounter does not establish a complete hunt, a full campaign, production hydration or artistic fidelity.",
+    "The19 station/clan interactions start from declared campaign injuries; that scenario is not itself a played hunt.",
+    "The medical browser uses the original bundled GameClient with production React, not the deployed Next document.",
+    "Repair state and subsequent movement are observed. No arm-specific weapon capability restoration is certified by this journey.",
+    "No whole campaign, global art fidelity, production deployment or new universal lore rule is certified.",
+    "The original ZIP retains the three PNGs; no duplicate PNGs were extracted."
+  ],
+  "records": {
+    "station": "station-report.json",
+    "huntReturn": "hunt-return-report.json",
+    "context": "ci-context.json",
+    "jobLog": "official-job-148847650571.log.gz",
+    "initialPartialSourceRehashPreserved": true
+  }
+}

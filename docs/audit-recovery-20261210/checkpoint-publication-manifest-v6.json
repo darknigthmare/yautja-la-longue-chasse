@@ -1,0 +1,1114 @@
+{
+  "schemaVersion": 6,
+  "status": "MAIN_AND_CI_CLOSED_AUDIT_PUBLICATION_PENDING_DELIVERY_AND_OUTPUTS",
+  "preparedAtUtc": "2026-12-10T02:43:50.486834+00:00",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "audit/reprise-envois-github-2-20261210",
+  "parentCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "parentConstraint": "Exact observed main commit after final integration merge.",
+  "newPullRequest": false,
+  "filesToPublish": [
+    {
+      "localRelativePath": "build-audit-relay-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/build-audit-relay-v1.py",
+      "mode": "100644",
+      "bytes": 28198,
+      "sha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+      "gitBlob": "ca777e66f747cb0112da604ed9984b42fb63f411",
+      "purpose": "Reconstructed generator, independently reviewed."
+    },
+    {
+      "localRelativePath": "reconstructed-audit-prepared-data.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/prepared-data-20261210.json",
+      "mode": "100644",
+      "bytes": 97067,
+      "sha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+      "gitBlob": "7cf40e99a798ff9cdadfa47c7f02915bcc5b1be2",
+      "purpose": "Self-contained dated preparation and preserved historical semantic model."
+    },
+    {
+      "localRelativePath": "FINAL_FACTS_TEMPLATE_NOT_EXECUTABLE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/FINAL_FACTS_TEMPLATE_NOT_EXECUTABLE.json",
+      "mode": "100644",
+      "bytes": 2323,
+      "sha256": "aa0fdc3c382cbd1d152f7115d7c386c869f1097df64463ac84f5693ef455b09c",
+      "gitBlob": "70c6a766dc5ec901a267f13b86ab5b32d6443241",
+      "purpose": "Non-executable final facts contract."
+    },
+    {
+      "localRelativePath": "RECONSTRUCTION_STRUCTURAL_CHECK_v4.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/RECONSTRUCTION_STRUCTURAL_CHECK_v4.json",
+      "mode": "100644",
+      "bytes": 4832,
+      "sha256": "112e8cc110328163b208aeea09c5efee3ad7dd320370778a38225f1e5aab80bb",
+      "gitBlob": "a6b83a84d5c93f8658e4080435b04a612b6c1233",
+      "purpose": "Actual in-memory structural and preservation check."
+    },
+    {
+      "localRelativePath": "INDEPENDENT_GENERATOR_REVIEW_FINAL.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/INDEPENDENT_GENERATOR_REVIEW_FINAL.json",
+      "mode": "100644",
+      "bytes": 5159,
+      "sha256": "df87c58c39a19108ab7caf2d5a512072398e01bdd966160513143298c94c6f47",
+      "gitBlob": "fb3a17d5ae8e5c26f26197eb1b3c23e47fee79f4",
+      "purpose": "Independent final reconstruction review."
+    },
+    {
+      "localRelativePath": "LATEST_REMOTE_STATE_8c4884c3.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/checkpoint-8c4884c3.json",
+      "mode": "100644",
+      "bytes": 832,
+      "sha256": "89fc8e595f0d4765e0381a5636598e7af600f46a4d38dadeb660832394ddf7a2",
+      "gitBlob": "9fa072ec08c3a7e81fe40676eb9d921463348f08",
+      "purpose": "Dated admission checkpoint; not a final CI result."
+    },
+    {
+      "localRelativePath": "publication-preparation/PUBLICATION_AND_EXPORT_PROTOCOL.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/README.md",
+      "mode": "100644",
+      "bytes": 6190,
+      "sha256": "6f38c29e8fa93fcd61c77df7dbf83ddde026524c4dd16da6b986bb3d1a4adb36",
+      "gitBlob": "95f68bbdf51eebbd035afc6a7e833dde043cbd32",
+      "purpose": "Publication and export protocol."
+    },
+    {
+      "localRelativePath": "publication-preparation/final-export-plan.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-export-plan.json",
+      "mode": "100644",
+      "bytes": 3708,
+      "sha256": "ce7d6b2b4aaacf9726fc03725e53d96622059ea8e92f9d7322b1abf7d33508c0",
+      "gitBlob": "93dbefa1613e036fa5a3ed9583d83bc93586f3ff",
+      "purpose": "Structured final export command and output plan."
+    },
+    {
+      "localRelativePath": "publication-preparation/dated-observations-8c4884c3.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/dated-observations-8c4884c3.json",
+      "mode": "100644",
+      "bytes": 1364,
+      "sha256": "38f2a0bcdca2b1cd6b381ee0f16ce5cdc1f6e2b44a7c53145eb5ffe21b6d2971",
+      "gitBlob": "33415163d1d67111074191acdd1f404e314134fe",
+      "purpose": "New automatic preview and partial CI kept separate from qualified preview."
+    },
+    {
+      "localRelativePath": "publication-preparation/admission-protocols/PROVENANCE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/PROVENANCE.json",
+      "mode": "100644",
+      "bytes": 2720,
+      "sha256": "d919139bce892f473f68869e186d63f840c803d78db0ef0e6a3b02e0c1a21484",
+      "gitBlob": "b6cda2b7fc5f824b63e65c50010d15836f3416bd",
+      "purpose": "Reconstructed admission protocol used for bb237; no recovered-original claim or new execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/admission-protocols/README.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/README.md",
+      "mode": "100644",
+      "bytes": 1238,
+      "sha256": "adfe77c11e5aa5110f0792b82ee918e68fb389758e607e7c15a5177b11c02147",
+      "gitBlob": "55cb77791b2f07619ab8227af209b79ce676366d",
+      "purpose": "Reconstructed admission protocol used for bb237; no recovered-original claim or new execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/admission-protocols/admit-metadata.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/admit-metadata.py",
+      "mode": "100644",
+      "bytes": 11044,
+      "sha256": "1f29ae3afe857a737935b25e5f74c28af1f8607f9597647170e9b2df9f0808e1",
+      "gitBlob": "aabc97f8426356b569b5076e583d0440ce9a7022",
+      "purpose": "Reconstructed admission protocol used for bb237; no recovered-original claim or new execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/admission-protocols/compose-admission-recovery.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/compose-admission-recovery.py",
+      "mode": "100644",
+      "bytes": 6596,
+      "sha256": "fa24b91362357c4a74f567bd565bc75403684830498e6c9706fe111572ce3d73",
+      "gitBlob": "b9864a9f3ffeffcacbe74ad6b462c095575fe8be",
+      "purpose": "Reconstructed admission protocol used for bb237; no recovered-original claim or new execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/admission-protocols/review-secondary-reconstructed.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/review-secondary-reconstructed.py",
+      "mode": "100644",
+      "bytes": 15246,
+      "sha256": "ab25f56fcdbd9bb8946d046547ebbb1bdf10a0286ddf8ae18ca953a0fd86c671",
+      "gitBlob": "b71baa7d11866244902586a754abc0a17ece0e5f",
+      "purpose": "Reconstructed admission protocol used for bb237; no recovered-original claim or new execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/admission-protocols/root-review.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/root-review.py",
+      "mode": "100644",
+      "bytes": 8042,
+      "sha256": "08fe392b0dc4f1364dde7c3f85dea9f3a65651d1f61aaa346ffd49c4673f4b10",
+      "gitBlob": "e327116c66e559699f71ec4ffbf6bed2e8cdb000",
+      "purpose": "Reconstructed admission protocol used for bb237; no recovered-original claim or new execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/prepare-final-editorial-overlay.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/prepare-final-editorial-overlay.py",
+      "mode": "100644",
+      "bytes": 9097,
+      "sha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679",
+      "gitBlob": "23548341d3a4f51ca0b17e15594a7f4e8a477584",
+      "purpose": "Prepared editorial mechanism or scoped evidence; no final report export or new game execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/EDITORIAL_TRANSITION_PLAN.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/EDITORIAL_TRANSITION_PLAN.json",
+      "mode": "100644",
+      "bytes": 2529,
+      "sha256": "7b77f7223650be9640af2ea2d14a7f80917c13f73ae7af40c64e01a8464eb561",
+      "gitBlob": "02e79df9e41abd0ebd8342eb41069262be367056",
+      "purpose": "Prepared editorial mechanism or scoped evidence; no final report export or new game execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/PUBLIC_DELIVERY_VERIFIER_STATIC_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_DELIVERY_VERIFIER_STATIC_REVIEW.json",
+      "mode": "100644",
+      "bytes": 1994,
+      "sha256": "2f6da08a74f3baef1f051cf32100765dc5cb32f6e8b1e8c4a07929f7ea1a3a0a",
+      "gitBlob": "dcfe656b74d7b381040aeeb301232603c08c5095",
+      "purpose": "Prepared editorial mechanism or scoped evidence; no final report export or new game execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/SCOPED_CLINICAL_8C_NOT_APPLIED.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_CLINICAL_8C_NOT_APPLIED.json",
+      "mode": "100644",
+      "bytes": 1197,
+      "sha256": "8d8f97be0ad52e4ba408daa869d965a709d5d63e7b7c35d25299656c55407ef5",
+      "gitBlob": "154c4db553477309489e17d1dc2c397b3a1cdf9e",
+      "purpose": "Prepared editorial mechanism or scoped evidence; no final report export or new game execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/SCOPED_LATEST_UPDATES_NOT_APPLIED.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_LATEST_UPDATES_NOT_APPLIED.json",
+      "mode": "100644",
+      "bytes": 1614,
+      "sha256": "85db380687e2bed73f01ddd324589a62c665593843d0592563ffe8f9153a2900",
+      "gitBlob": "f3a880d9766ba5112e2bfa844b135d66ccaf8e5a",
+      "purpose": "Prepared editorial mechanism or scoped evidence; no final report export or new game execution."
+    },
+    {
+      "localRelativePath": "publication-preparation/SCOPED_V112_MOUNTED_8C_NOT_APPLIED.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_V112_MOUNTED_8C_NOT_APPLIED.json",
+      "mode": "100644",
+      "purpose": "Scoped actual evidence or independent static editorial review; does not change current final facts.",
+      "bytes": 1221,
+      "sha256": "453d49fb8f8d5515369968f04fd48cea0ccf3b453c32ba66615da7add6129597",
+      "gitBlob": "e0cba876dfce405adcc82be66fadff9f257e189d"
+    },
+    {
+      "localRelativePath": "publication-preparation/INDEPENDENT_EDITORIAL_HELPER_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/INDEPENDENT_EDITORIAL_HELPER_REVIEW.json",
+      "mode": "100644",
+      "purpose": "Scoped actual evidence or independent static editorial review; does not change current final facts.",
+      "bytes": 2777,
+      "sha256": "d8367517d84d7aa653bab4518faa0940960fe780344ad4e0d21f87496c108fb4",
+      "gitBlob": "b92a2679b0c76d2c0b7fa972e0ae6c702984edb5"
+    },
+    {
+      "localRelativePath": "publication-preparation/public-content-scan.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/public-content-scan.json",
+      "mode": "100644",
+      "bytes": 5013,
+      "sha256": "ee06fe6a0cdd9cef639653fa13edfc94351be8e42ecc34c3860badb5a9395099",
+      "gitBlob": "16fa6113173c5c16bdf71dcd247ce18fff18b757",
+      "purpose": "Prepared-public-content scan; actual final reports remain to be scanned."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/374/ARSENAL_374_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/ARSENAL_374_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 661,
+      "sha256": "ff7d1f50973b2f293cbdc9a88350c11677e127d6e22b2c8a376de6d894f46536",
+      "gitBlob": "0b629bf56020e2ddcddaa2c59d341d3793a83b04",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/ASSETS_NEXT_374_FINAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 9075,
+      "sha256": "014bc70704c232bc8c65ecf25ed441587516f1182fc34ed75301dd4198bcf171",
+      "gitBlob": "ed0e0dbe743417fbf2ed81f4cb582735b02f84a3",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/374/CLINICAL_374_LOG_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/CLINICAL_374_LOG_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 918,
+      "sha256": "e8a4b5f9627f8dbb5a01bf7a20f42d4e70aa08394f405aeaf120b275929d82c2",
+      "gitBlob": "28c522d2a3dd0c53ebfdb91e7bc83b73b7655573",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/374/ISLES_RECEIVER_374_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/ISLES_RECEIVER_374_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 382,
+      "sha256": "28f04ea7d7ebd8bef0e8794bd7c2e35a6090527718279cfe56f5da3aedc443fb",
+      "gitBlob": "aba04832b36a4055403cb093656318ec2cdf9b11",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/374/V112_MOUNTED_374_LOG_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/V112_MOUNTED_374_LOG_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 3095,
+      "sha256": "48da379f83e3b0f33f6922554ab0f4f9417efb584b611c87a54733c2f1154c71",
+      "gitBlob": "a5c941b6a05b27210743e92f9bec7a3f50bb1879",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/374/V112_NATIVE_374_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/374/V112_NATIVE_374_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 661,
+      "sha256": "6e7ede9b351f7b7c2dbf405b1533d735fd677ea5c7ff27de4e0351652d697b47",
+      "gitBlob": "3fc3ce0191739daf68f07749f5b39fcd9bba7f10",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/audio/INDEPENDENT_ROOT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/INDEPENDENT_ROOT_REVIEW.json",
+      "mode": "100644",
+      "bytes": 2955,
+      "sha256": "37f9ce9eff62b8be6104c75ded4538de05fe8245fcc09635a25fa01a8f48aaa9",
+      "gitBlob": "e31fbda2c5dcaf4782d66e0b968963da89102840",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/audio/PATCH_METADATA.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/PATCH_METADATA.json",
+      "mode": "100644",
+      "bytes": 1796,
+      "sha256": "390b9dcfb3951db56d861948c86082b8efeb2d2022b3b39f6a9f3c3f45b6bd3c",
+      "gitBlob": "faa03500fd148d010e47a5eb5a950233077cd35e",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/audio/TEST_RESULTS.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/TEST_RESULTS.json",
+      "mode": "100644",
+      "bytes": 2413,
+      "sha256": "f5409a730bb683b09bbd122286f74120e554b6cece6ec36aba833df8e5384581",
+      "gitBlob": "885015383721c40415e551790e1092c0669e8a0c",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/audio/atomic-producer-full.tap",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/atomic-producer-full.tap",
+      "mode": "100644",
+      "bytes": 1973,
+      "sha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c",
+      "gitBlob": "593f20a8c847556b46c11b1c04f7f5602629a973",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/audio/fix.patch",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/fix.patch",
+      "mode": "100644",
+      "bytes": 5256,
+      "sha256": "29f49c66e610f34c10c3c0efbb10dae6e662f6d975d20be0e598cfbf9d528c75",
+      "gitBlob": "6e12961e47063862aff75b385e841d51b3a257f8",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/audio/old-producer-negative.tap",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/audio/old-producer-negative.tap",
+      "mode": "100644",
+      "bytes": 1917,
+      "sha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b",
+      "gitBlob": "d49a90073632c82b182e59bbb7f0ed723d2c13e6",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 1727,
+      "sha256": "7ca10ee7a9f95a04c79cea9846ab1a439e6f4bf7531927e5a4a76b8e93f1b44d",
+      "gitBlob": "1be7f1f4e8fb7ae749db226cd1001bae94ec73db",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_ATTESTATION_TEMPLATE_NOT_EXECUTABLE.json",
+      "mode": "100644",
+      "bytes": 2327,
+      "sha256": "b0fca58488801c2a6cfdd06cb5d28e2715d5620e4dbaf9a5a9bd26df55f457f1",
+      "gitBlob": "9457c063a6a68916ca79e4486c9a5fdbdbdfa074",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/HTTP_PARAMETERIZATION_REVIEW.json",
+      "mode": "100644",
+      "bytes": 492,
+      "sha256": "9abf5475d04179d0ee22b476e348e248293d0c6b54f1d03a5680acb2f7a3ce7d",
+      "gitBlob": "ea0fcba375dc39d954ed43929d329149c9b27fd0",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_THREE_TREE_STATIC_REVIEW.json",
+      "mode": "100644",
+      "bytes": 1569,
+      "sha256": "0583ae50c98aeb43ada7969283757a91279b06ff4eb3fa0773811537b806979b",
+      "gitBlob": "603744c91e93da3e66d20a1bcfaf3ca17e06c575",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/INDEPENDENT_TOOLS_STATIC_REVIEW.json",
+      "mode": "100644",
+      "bytes": 2377,
+      "sha256": "8ac366f37c0e66f7d616e4b6a90aeb21394768dab8d793b86aaeb969d032e381",
+      "gitBlob": "94a3c1688d82459af9c302ede76233d1902a2445",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/OPTIMIZED_TREE_PLAN_README.md",
+      "mode": "100644",
+      "bytes": 2497,
+      "sha256": "f3955b9e348f357368fc0a654bd68ed8f478d8428402c5de572f64bdcc9f6b3c",
+      "gitBlob": "61d900668fb746f9d81f7da0c6eeee5b300ecfac",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/README.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/README.md",
+      "mode": "100644",
+      "bytes": 4467,
+      "sha256": "c774dfe1eaaeb72c2b610328e0cfdd48e0cfc1ca23915b23372ce7458a29f0d1",
+      "gitBlob": "fd3fe1558b7a317a4bf3712226464006f7af1e2b",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/compose-source-light-next-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/compose-source-light-next-v1.py",
+      "mode": "100644",
+      "bytes": 13370,
+      "sha256": "b0256304782112d75423ecd825c639526e27ca986ce9dee73bbe8515e73bd9d1",
+      "gitBlob": "61c18cdbdddf7197a8d735f908ecb046747f2e2b",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/delivery.vercelignore",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/delivery.vercelignore",
+      "mode": "100644",
+      "bytes": 2130,
+      "sha256": "de43fbe890aef2cfca1ddc0db8f3269d535e36adfe923504e88678051809d8cc",
+      "gitBlob": "1fc49715f1997dc370555f0c8cf550c5175f923a",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/prepare-three-tree-api-plan-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/prepare-three-tree-api-plan-v1.py",
+      "mode": "100644",
+      "bytes": 10684,
+      "sha256": "74f9b208af5f9041be75060b61b214dcb0b881bf8e7749713b907eed2ef20778",
+      "gitBlob": "3624de4831512e9fdac35507658df184c34b0d69",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/delivery-tools/verify-public-delivery-next-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/delivery-tools/verify-public-delivery-next-v1.py",
+      "mode": "100644",
+      "bytes": 8731,
+      "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4",
+      "gitBlob": "c0c0ee427c5a4faab48ac483e2df605169eec2fc",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_REVIEW.json",
+      "mode": "100644",
+      "bytes": 6654,
+      "sha256": "dafd909a4722a70130233f708616c106b2e942d4827ebc5799e5e22621b41226",
+      "gitBlob": "bda5dd4e7330257209e4aa758471cbae8bc8d84a",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/late-proof-plan-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/late-proof-374/diagnostic/INDEPENDENT_ROOT_REVIEW.json",
+      "mode": "100644",
+      "bytes": 2631,
+      "sha256": "e12051b3c9b7108898391ca0f202cf79bcff76cd68dad36f1df33367bc9d9363",
+      "gitBlob": "97af7d2c41dc54b9c98a5570bae32ec153e2df0f",
+      "purpose": "Dated 374 evidence, bounded audio/diagnostic review, or prepared delivery tooling; no final qualification implied."
+    },
+    {
+      "localRelativePath": "publication-preparation/LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/LATE_374_AND_DELIVERY_EVIDENCE_PLAN.json",
+      "mode": "100644",
+      "bytes": 29745,
+      "sha256": "179a518f9b4b4b7645020066b3686060432c82d1eb7fc3fe158eae2643dc0c11",
+      "gitBlob": "c74a69e643191b7118e3bfb4622168ba042c2ad4",
+      "purpose": "Additive late evidence plan or explicitly incomplete final-facts contract."
+    },
+    {
+      "localRelativePath": "publication-preparation/FINAL_FACTS_SINGLE_INPUT_TEMPLATE_v2.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/FINAL_FACTS_SINGLE_INPUT_TEMPLATE_v2.json",
+      "mode": "100644",
+      "bytes": 3384,
+      "sha256": "a0cd5e2cf09a13a428424dfad9605838770824c868147453c980d6d124bd5fc4",
+      "gitBlob": "309a322273e7495563148bd67aca59ecb6d0a755",
+      "purpose": "Additive late evidence plan or explicitly incomplete final-facts contract."
+    },
+    {
+      "localRelativePath": "publication-preparation/FINALIZATION_FIELDS_AND_COMMANDS_v2.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/FINALIZATION_FIELDS_AND_COMMANDS_v2.md",
+      "mode": "100644",
+      "bytes": 7110,
+      "sha256": "436d5eb26de56cad687db69f00f227fd96ded8762e202d226addce7b7a7880dd",
+      "gitBlob": "4282a6654ec322c39942991952212c1f31bafb84",
+      "purpose": "Additive late evidence plan or explicitly incomplete final-facts contract."
+    },
+    {
+      "localRelativePath": "publication-preparation/PUBLIC_CONTENT_SCAN_v4.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v4.json",
+      "mode": "100644",
+      "bytes": 11154,
+      "sha256": "8f4f9b8fa89c0b50e0d615e10bbbb1d47a6911ece29aa0f062828a3e73f40e8c",
+      "gitBlob": "a7bda7d85f8c0e863733c285b57eaa53d53c1a8c",
+      "purpose": "Scan of actual planned bytes; final reports must be scanned again after generation."
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery-tools/compose-source-light-next-v2.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/compose-source-light-next-v2.py",
+      "mode": "100644",
+      "bytes": 14918,
+      "sha256": "c1792aff45d055dc5d1f8f12cde0b38baecbff1f2b58a7c4fe5a372966c1d7fc",
+      "gitBlob": "4b4142c64c01e619b26eedeeac52a1a40582e6f9",
+      "purpose": "Reviewed bounded producer for the new audio and two Isles application blobs.",
+      "originLocalPath": "/vercel/sandbox/source-light-next-delivery-plan/tools/compose-source-light-next-v2.py"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery-tools/prepare-three-tree-api-plan-v2.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/prepare-three-tree-api-plan-v2.py",
+      "mode": "100644",
+      "bytes": 10684,
+      "sha256": "464fef0262fb681a40bd1fa064399fcd1fafe42f860795e5b0a06b9c8a13e494",
+      "gitBlob": "e0a39e2517bef1a284f0e4733ffb00e7d5cf1139",
+      "purpose": "Exact three-tree API projection; no settings changes.",
+      "originLocalPath": "/vercel/sandbox/source-light-next-delivery-plan/tools/prepare-three-tree-api-plan-v2.py"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery-tools/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery-tools/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json",
+      "mode": "100644",
+      "bytes": 1507,
+      "sha256": "e419a40b0c25bd316c135f7943eaddc92591ad3b4c84f85d3bc7236c8f7e1b6a",
+      "gitBlob": "412a518d940be79a81ce2049a4a839b2833fe244",
+      "purpose": "Independent static review of the bounded new delivery policy.",
+      "originLocalPath": "/vercel/sandbox/source-light-next-delivery-plan/INDEPENDENT_BOUNDED_POLICY_V2_REVIEW.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery98c/LOCAL_COMPOSITION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/LOCAL_COMPOSITION_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 8661,
+      "sha256": "ce4b99704ff335ac5ef1c00b2fc54ae31615dd9d77185e79a1d70bae1804e3e8",
+      "gitBlob": "516e38df1197dabf4253ab2a17fc952c07434071",
+      "purpose": "Exact local source98c-to-delivery projection; historical preparation state retained.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781/LOCAL_COMPOSITION_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery98c/THREE_TREE_EQUIVALENCE_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/THREE_TREE_EQUIVALENCE_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 1036,
+      "sha256": "622cf757df4e2d779f4e5909b4425bcfaa5b955e1bd14f4013f401e0e0e87b8a",
+      "gitBlob": "9e5392b1ffb2e7e1d429c6dd24ac5a6731afcd64",
+      "purpose": "Three published tree identities reproduce the reviewed projection.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781/three-tree-api/THREE_TREE_EQUIVALENCE_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery98c/DELIVERY_B1D5_GITHUB_COMMIT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/DELIVERY_B1D5_GITHUB_COMMIT.json",
+      "mode": "100644",
+      "bytes": 1536,
+      "sha256": "d337383d90b8d61f4f26a5d169e1b25289c8f0e882343f967de27fc92919b50d",
+      "gitBlob": "f59dcf022bbfa6c469e0bed4cc93554a3b55bc71",
+      "purpose": "Exact GitHub commit metadata tying b1d5 to the delivery tree and source98c parent.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/DELIVERY_B1D5_GITHUB_COMMIT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery98c/verify-source-delivery-identity-98c-113.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/verify-source-delivery-identity-98c-113.py",
+      "mode": "100644",
+      "bytes": 8460,
+      "sha256": "3bd71f421923565005e95196e2b46422c5a5db848ccc9270aecaf502f24fa0e6",
+      "gitBlob": "4a01bd1cd71eed082e808b5927fdf7b67bd9e2a9",
+      "purpose": "Metadata-only comparison; optional main requires exact admitted tree and ancestry.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/verify-source-delivery-identity-98c-113.py"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery98c/SOURCE_98C_113_DELIVERY_IDENTITY.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/SOURCE_98C_113_DELIVERY_IDENTITY.json",
+      "mode": "100644",
+      "bytes": 19185,
+      "sha256": "b5a653f93b734fcb187bf4ba95232a7b6eb87ad4cdf1b4ca19ac32d62a93a86d",
+      "gitBlob": "a6c38632478a550ded5690b5d97cbd468f3406cb",
+      "purpose": "Application, build and native identity verified through admitted113; main still pending.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_98C_113_DELIVERY_IDENTITY.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/delivery98c/INDEPENDENT_IDENTITY_CODE_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/delivery98c/INDEPENDENT_IDENTITY_CODE_REVIEW.json",
+      "mode": "100644",
+      "bytes": 2355,
+      "sha256": "c97f892d6d01c35d66e60333b72a105917c5ef8a325f98ce505a0e875741b180",
+      "gitBlob": "97be78f3331abf13fb65d44b74d62580bd23767a",
+      "purpose": "Independent read-only review of identity code and its receipt.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/INDEPENDENT_IDENTITY_CODE_REVIEW.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/preview98c/PROVIDER_READY_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/PROVIDER_READY_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 1552,
+      "sha256": "64a53217c3ccbb4f60407412bc68b88bb61941addab31974c7214e30a5d2f9f8",
+      "gitBlob": "ac180d37b90fa6b0b352624371e68be5a0b11be3",
+      "purpose": "Exact H77/b1d5 preview READY observation.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/PROVIDER_READY_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/preview98c/BUILD_PHASE_98C_COMPLETION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/BUILD_PHASE_98C_COMPLETION_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 4015,
+      "sha256": "67fc26e33d782ff00d0c7fa355510a14b6297cd3fec87503acdb007bde3ad1d2",
+      "gitBlob": "ff2dabcd198899ec449078ed482d91f113ed7ccb",
+      "purpose": "Actual build phase, native origin validation and compaction; precise time window.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/BUILD_PHASE_98C_COMPLETION_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/preview98c/build-phase-since-051400-events.json.gz",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/build-phase-since-051400-events.json.gz",
+      "mode": "100644",
+      "bytes": 4753,
+      "sha256": "c91c57348e3de0c563bb1b928c37d19fc55913570e08d64d61949f1e53a31faa",
+      "gitBlob": "6133715aba0eeb31cb3c8370144186ae60fde06b",
+      "purpose": "Small lossless provider build-event window; no ZIP or image duplication.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/build-phase-since-051400-events.json.gz"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/preview98c/PREVIEW_HTTP_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/PREVIEW_HTTP_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 8436,
+      "sha256": "dded8602471e171d38d533953d166d831a96c543302b0a56f3aebbe0ec2a3d19",
+      "gitBlob": "9a7b9d1fbec00de0e5ead8f5075fbe78efb4412c",
+      "purpose": "Nine protected GETs, seven native hashes, no fresh image decoding.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/protected-http-20261210/PREVIEW_HTTP_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/preview98c/verify-protected-preview-98c-v1.py",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/verify-protected-preview-98c-v1.py",
+      "mode": "100644",
+      "bytes": 8794,
+      "sha256": "de01e2fd2c3122a40a8a4dbae3879824e5a90702222a9d47da768280eb78feac",
+      "gitBlob": "4228b290334f132231b8aa134753ec18d2b42d2b",
+      "purpose": "Reviewed exact protected-preview HTTP verifier; no access values embedded.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/verify-protected-preview-98c-v1.py"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/preview98c/ROOT_HTTP_APPROVAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/preview98c/ROOT_HTTP_APPROVAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 835,
+      "sha256": "9d08a145e1402fb3f42d31cce5e9a251b30e8439ec55b05e2be2cbab7f0b9414",
+      "gitBlob": "71780a94b7388fb1fa73c020e68f73273a76ada4",
+      "purpose": "Scope approval before the protected-preview execution.",
+      "originLocalPath": "/vercel/sandbox/delivery-98c71781-live/ROOT_HTTP_APPROVAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/production-plan/PUBLIC_DELIVERY_HANDOFF.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/production-plan/PUBLIC_DELIVERY_HANDOFF.md",
+      "mode": "100644",
+      "bytes": 3476,
+      "sha256": "c9f6dcbd355da6e59d1459169c630303c95754b45fa2034a3113609177c7647b",
+      "gitBlob": "bbdf40be2a5253285d660f53b0833da45a222180",
+      "purpose": "Preparation only: main, public provider and public GETs remain explicitly required.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/PUBLIC_DELIVERY_HANDOFF.md"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/production-plan/QUALIFIED_DELIVERY_ATTESTATION_TEMPLATE.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/production-plan/QUALIFIED_DELIVERY_ATTESTATION_TEMPLATE.json",
+      "mode": "100644",
+      "bytes": 4009,
+      "sha256": "fbd9bea7ad261e94c4e4380fc9af34fb0b72aa6bfd04b2eaec10f11899eb6012",
+      "gitBlob": "abb97577e0bcdecc04499f7be188fed21b4da59c",
+      "purpose": "Non-executable template with unresolved main and public provider proof paths.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/QUALIFIED_DELIVERY_ATTESTATION_TEMPLATE.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audit-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json",
+      "mode": "100644",
+      "bytes": 9020,
+      "sha256": "c240dcd3de85b4320e212e19f975b684a66e02b4fdb52c21dbbdb831a8a2071d",
+      "gitBlob": "eaa9915bbaa9d631675b320fadcfbd3f682154f2",
+      "purpose": "Dated preparation preserving374 failure and the four audio QA paths.",
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/LATEST_AUDIO_DELIVERY_98C_PREPARATION_PLAN.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audit-preparation/LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json",
+      "mode": "100644",
+      "bytes": 2923,
+      "sha256": "72a3ce510d56446b3e49a53a374a835e85e86a186d11f9cf7e2400d051018f28",
+      "gitBlob": "718748d145d9ae909079591fb806d8235cd3da4f",
+      "purpose": "Additive READY/HTTP update; previous observations unchanged.",
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/LATEST_DELIVERY98C_READY_HTTP_ADDENDUM.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audit-preparation/FINAL_FACTS_CURRENT_113_PENDING_v3.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audit-preparation/FINAL_FACTS_CURRENT_113_PENDING_v3.json",
+      "mode": "100644",
+      "bytes": 6264,
+      "sha256": "81b7c2280c07d9fb5cd6943d04fc2bb18f94778801c689dc65be9cd60f239dca",
+      "gitBlob": "fddbd79c5b99644343c1b42b4fd2edcfa594ccfb",
+      "purpose": "Dated intermediate facts; explicitly non-exportable while CI/merge/production are pending.",
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_CURRENT_113_PENDING_v3.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/qualification113/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/MODULAR_RUNTIME_113_FINAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 7418,
+      "sha256": "b4c45b37c6d004296aa3139ec2f522a50d002f8c14bb19a24f193e9ead023aee",
+      "gitBlob": "cf64734dc2f94e9d38b22745ab295b826a98978f",
+      "purpose": "634 real Node cases on113; distinct from historical626.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/modular/MODULAR_RUNTIME_113_FINAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/qualification113/ISLES_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/ISLES_113_FINAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 5570,
+      "sha256": "8833be5f1776f71f3be4de74d0e06352b384946923448d5c080ced1b599b8ebe",
+      "gitBlob": "da6ddac7a9ad1645eab0707daaf537ae4aafc6cf",
+      "purpose": "21+13 real browser checks on113 with declared source verification.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/isles/ISLES_113_FINAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/qualification113/P0_P1_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/P0_P1_113_FINAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 19287,
+      "sha256": "d27ced2536564c6bae3819db25b0463e0045e60277d31f6952e064c10984c621",
+      "gitBlob": "c2ac835b3809962a51bfe2061eed867b186549b5",
+      "purpose": "Actual1290 tests across103 suites including7 atomic-audio cases; no cross-workflow summation.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/p0p1/P0_P1_113_FINAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/qualification113/GAMECLIENT_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/qualification113/GAMECLIENT_113_FINAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 3315,
+      "sha256": "3ef3c4ed21b09426a64d1600e86b119a6fe68105d196301fa33b9f358c79d3e5",
+      "gitBlob": "f6812817d5a732c7b64e6d0dc574bb6a57b6cf93",
+      "purpose": "17 current native GameClient checks; log verdict, no new screenshot collection.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/v112-gameclient/GAMECLIENT_113_FINAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audio-qa98c/FILE_MAP.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/FILE_MAP.json",
+      "mode": "100644",
+      "bytes": 1632,
+      "sha256": "2da74048ac928b46a570eaf4c86dac90f8e32003e60f2dc61d4e9a87c8c65332",
+      "gitBlob": "4c354a71d54bdf031a0ffeea712bf0bdb08f02ad",
+      "purpose": "Four-path additive audio QA transition; original failed preparation and targeted replay preserved.",
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/FILE_MAP.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audio-qa98c/HANDOFF.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/HANDOFF.json",
+      "mode": "100644",
+      "bytes": 6380,
+      "sha256": "451be5a76bee34dca192bf20f4c811ca85a69564c23a8948e707a86af89b195f",
+      "gitBlob": "f70eb991f19418722116c5aba722a8514b3adf8f",
+      "purpose": "Four-path additive audio QA transition; original failed preparation and targeted replay preserved.",
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/HANDOFF.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audio-qa98c/PUBLICATION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/PUBLICATION_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 3373,
+      "sha256": "cdba76f60224f0828d5a009ae7679bf0c5f43f199b9d20da3767751bdba8a3fe",
+      "gitBlob": "4367d1e1e73a97cfa2bcfe98362b573b7bc6cb25",
+      "purpose": "Four-path additive audio QA transition; original failed preparation and targeted replay preserved.",
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/PUBLICATION_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audio-qa98c/INDEPENDENT_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/INDEPENDENT_REVIEW.json",
+      "mode": "100644",
+      "bytes": 3581,
+      "sha256": "89da32ef77001c333481261130029b543ba5447d57a729afd8470c278cf43134",
+      "gitBlob": "a9e26f3cc65c409100fe4917640c5cefd54897e3",
+      "purpose": "Four-path additive audio QA transition; original failed preparation and targeted replay preserved.",
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/INDEPENDENT_REVIEW.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audio-qa98c/REPRODUCTION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/REPRODUCTION_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 1281,
+      "sha256": "338fbd874f689b9206328e4ae408aba720231a6cd89293ccf50ff1ee1e5fe844",
+      "gitBlob": "1df2fa250bfaf8e22d2f6d42b26e2467c5c97d83",
+      "purpose": "Four-path additive audio QA transition; original failed preparation and targeted replay preserved.",
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/REPRODUCTION_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audio-qa98c/TEST_RESULTS.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/TEST_RESULTS.json",
+      "mode": "100644",
+      "bytes": 461,
+      "sha256": "c86200d7801c2c7c63b98d9b58f0f607aebe726014947d5a0aa27dc739258155",
+      "gitBlob": "3e1087b3c2f69edd50adaebf78d338c6e1bbfc83",
+      "purpose": "Four-path additive audio QA transition; original failed preparation and targeted replay preserved.",
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/TEST_RESULTS.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/evidence98c-113/audio-qa98c/WORKFLOW_PREFLIGHT_TEST_RESULTS.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/evidence98c-113/audio-qa98c/WORKFLOW_PREFLIGHT_TEST_RESULTS.json",
+      "mode": "100644",
+      "bytes": 432,
+      "sha256": "c8afa4c5e6ad527651b5298821992feaf063feb805c57af11b0f4b772a455c1e",
+      "gitBlob": "a3002f7bb5127cec74812be7a8fbb104cccb6ed1",
+      "purpose": "Four-path additive audio QA transition; original failed preparation and targeted replay preserved.",
+      "originLocalPath": "/vercel/sandbox/audio-producer-transition-98c71781/WORKFLOW_PREFLIGHT_TEST_RESULTS.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/PUBLIC_EVIDENCE_URL_MAP_v5.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_EVIDENCE_URL_MAP_v5.json",
+      "mode": "100644",
+      "bytes": 43606,
+      "sha256": "eaff3cebc293b618b3193aefbe1d65886e56016cd84731d0ddb3d2e3a919978f",
+      "gitBlob": "741053302e05dd86daa7297048907226b5061515",
+      "purpose": "Planned public evidence URLs; original file hashes retained, publication not claimed."
+    },
+    {
+      "localRelativePath": "publication-preparation/PUBLIC_CONTENT_SCAN_v5.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v5.json",
+      "mode": "100644",
+      "bytes": 1948,
+      "sha256": "6977e8b8109e7669b2bdfed0b82cc24d206f5ff5d7e5500edfec18f86948de2d",
+      "gitBlob": "ef0663e7b1c5af46178abdb2e579913fae13ac82",
+      "purpose": "Actual-byte scan of all planned technical inputs; final report scan still required."
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/GITHUB_MERGE_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/GITHUB_MERGE_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 5948,
+      "sha256": "d2e676586a5d42117131911e63b785e45b34847f6ea1003f85d9317ef783b42c",
+      "gitBlob": "b507813f9512ac3c48bdd61ab85490355b3faf1a",
+      "purpose": "Actual main merge, closed source PRs and zero open PRs at the dated observation.",
+      "originLocalPath": "/vercel/sandbox/final-main-c8345f74/GITHUB_MERGE_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/final-ci-receipt.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/final-ci-receipt.json",
+      "mode": "100644",
+      "bytes": 116634,
+      "sha256": "63cf0b711bfb5e6d7217371fcc50e8d2439c970b1a6aab7ba639504fdc626f78",
+      "gitBlob": "580994499ccee4b4c30ed19299d55b268524d070",
+      "purpose": "All53 actually triggered Actions and70 jobs on113 are successful; provider deployment statuses are separate.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/final-ci-receipt.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+      "mode": "100644",
+      "bytes": 19329,
+      "sha256": "807681c4039b65245382c1ca4bce8ac5e7444facf9920147df4327285039abc9",
+      "gitBlob": "357331fa5fc58b2440c03d958e41739818b70ccb",
+      "purpose": "Actual main c834 is an exact tree match to admitted113; source/build/native identity to the delivered projection.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/FINAL_MAIN_IDENTITY_HANDOFF.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/FINAL_MAIN_IDENTITY_HANDOFF.json",
+      "mode": "100644",
+      "bytes": 1031,
+      "sha256": "7907028d1610126ae929560078a0159e229e929f43482d5000f07f3ae57bf1ec",
+      "gitBlob": "a25f12bec338091f4ae25e7bff07e1e6297bca05",
+      "purpose": "Metadata-only final-main fetch and execution of the independently reviewed identity checker.",
+      "originLocalPath": "/vercel/sandbox/production-cutover-plan-98c71781/FINAL_MAIN_IDENTITY_HANDOFF.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/CLINICAL_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/CLINICAL_113_FINAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 7449,
+      "sha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877",
+      "gitBlob": "a9ea4f2cbe48ece92f9aabf41ceeafbc38a8fb50",
+      "purpose": "Current official clinical execution with2609 source entries and3 captures independently checked.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_FINAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json",
+      "mode": "100644",
+      "bytes": 8416,
+      "sha256": "5ea451f24b29c4627ad05aa732413ecaa31e4ddc4f2b25a5cac5194b801003d8",
+      "gitBlob": "f5bd19343a50ecff64d020fb9eaae7f3b10f450b",
+      "purpose": "Strict field aliases for the reviewed editorial helper; no new execution or changed original receipt.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/CLINICAL_8C_FINAL_RECEIPT_HISTORICAL.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/CLINICAL_8C_FINAL_RECEIPT_HISTORICAL.json",
+      "mode": "100644",
+      "bytes": 6429,
+      "sha256": "c99ef8a2bcc26a6a16edb1fe67f6e81fb5a8c07f6b2ce5da5c00a1f735eb67fb",
+      "gitBlob": "0795d5dad62102d9579974c3ec283448c9b5cbb2",
+      "purpose": "Historical fully verified8c execution, preserved separately from113.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-8c-medical/CLINICAL_8C_FINAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/FINAL_FACTS_v5_INDEPENDENT_CLINICAL_REVIEW.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/FINAL_FACTS_v5_INDEPENDENT_CLINICAL_REVIEW.json",
+      "mode": "100644",
+      "bytes": 2040,
+      "sha256": "a662cff2412ae7d6125bf463119880fb4dc6231965398d2ac1cccb0e2f215e8f",
+      "gitBlob": "81cfbde3551373ba70ff6705773ee98f29b1ba4a",
+      "purpose": "Independent review of the eight current clinical counts and their source identity.",
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_v5_INDEPENDENT_CLINICAL_REVIEW.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 14104,
+      "sha256": "551394ddc380e955297e362ae3b2859d67ac5c0038192e3fb3b345d22faf31fc",
+      "gitBlob": "d21241342082aaabc1275ba8cb256dd40ea9654c",
+      "purpose": "Current22+18+12+14 explicit mounted checks, with scoped log/inline evidence and no new image download.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/v112-mounted/MOUNTED_V112_113_FINAL_LOG_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/NATIVE_113_FINAL_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/NATIVE_113_FINAL_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 4247,
+      "sha256": "268c59bd7ef83bd5c83de71de0211001daa91a6282ff77e01d5269f8f86f104a",
+      "gitBlob": "bad0f9728f8743d2c2a5936c25fb56af4f4d3717",
+      "purpose": "510 current native tests, types, CPU and workbook evidence; exact synthetic-merge identity retained.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/v112-native/NATIVE_113_FINAL_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/source-merge-identity.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/source-merge-identity.json",
+      "mode": "100644",
+      "bytes": 493,
+      "sha256": "c867a7bd8703cdb18398af35c9a532366ac497832b02d3e1b84814055adb58f5",
+      "gitBlob": "295b2ff893f75c2f46251eeea6241e6683e04c82",
+      "purpose": "Exact GitHub source113 and synthetic merge7f92 tree identity.",
+      "originLocalPath": "/vercel/sandbox/qualification-pr311-113fd49e/source-merge-identity.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/ADMISSION_113_PUBLICATION_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/ADMISSION_113_PUBLICATION_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 4854,
+      "sha256": "6818b835fe46d2e84744b64be85adc95ad00cdddc901de5057126d3b83b0402e",
+      "gitBlob": "8fd55e648cb925278b0fdb5152cd8a9708d4db55",
+      "purpose": "Actual published admission commit, ref and original-source linkage.",
+      "originLocalPath": "/vercel/sandbox/admission-daca-composition/PUBLICATION_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/pr311-body-113fd49e.md",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/pr311-body-113fd49e.md",
+      "mode": "100644",
+      "bytes": 4710,
+      "sha256": "7f2cb14797ebc608c7afcb0393160fba9b1ba27011ac73c4803eec035de40ea6",
+      "gitBlob": "1f14bb6a8fe9d048a7fbbfbfd721bd6ce309de94",
+      "purpose": "Reviewed integration description on the final qualified head.",
+      "originLocalPath": "/vercel/sandbox/recovery-tools/pr311-body-113fd49e.md"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/113-full-preview-static-output-failure.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/113-full-preview-static-output-failure.json",
+      "mode": "100644",
+      "bytes": 1867,
+      "sha256": "e62144dff9b0f9e9057337aca8695febb939abd9e1a4867ad50a0b2c881f4024",
+      "gitBlob": "0bb2024d591c2fb928fb514a592bea56bc8c5ea6",
+      "purpose": "Separate full-repository preview volume failure; no inference about the public site.",
+      "originLocalPath": "/vercel/sandbox/delivery-observations/113-full-preview-static-output-failure.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/PRODUCTION_OPERATIONS_PUBLIC_RECEIPT.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/PRODUCTION_OPERATIONS_PUBLIC_RECEIPT.json",
+      "mode": "100644",
+      "bytes": 2612,
+      "sha256": "40a8091aeb6fc29d36a3b0cc03fde3887fc4b2150446edc16dc12f72e0bd6c88",
+      "gitBlob": "4dcec53a07f42193bff41c75410fa5e13f562ae4",
+      "purpose": "Minimized accepted production creation/cancellation evidence; final public cutover still pending.",
+      "originLocalPath": "/vercel/sandbox/final-main-c8345f74/PRODUCTION_OPERATIONS_PUBLIC_RECEIPT.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/final-closure-evidence/FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v5.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v5.json",
+      "mode": "100644",
+      "bytes": 23463,
+      "sha256": "c15026284f7481c647e2a0ec08dbd0e86a52196a405be6220398b3744b607446",
+      "gitBlob": "625d659a672a1ad0435f8857b6d51bfe8e14d8a1",
+      "purpose": "Dated merged-main facts awaiting public production; historical preparation input only.",
+      "originLocalPath": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v5.json"
+    },
+    {
+      "localRelativePath": "publication-preparation/PUBLIC_CONTENT_SCAN_v6.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_CONTENT_SCAN_v6.json",
+      "mode": "100644",
+      "bytes": 1289,
+      "sha256": "5cbc96e993883f9484c72dda20c356bc61f96b97164deba8ccde76f8841d1dc5",
+      "gitBlob": "c8d9f3778268baf7856ab2c38816cc96224a218b",
+      "purpose": "New closure-proof credential scan, preserving the earlier85 blobs."
+    },
+    {
+      "localRelativePath": "publication-preparation/PUBLIC_EVIDENCE_URL_MAP_v6.json",
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_EVIDENCE_URL_MAP_v6.json",
+      "mode": "100644",
+      "bytes": 52695,
+      "sha256": "47568fa349bd9c5c6c69d4c4a6eb626ec7972efbe4f87a599edb62c0eb3d7913",
+      "gitBlob": "447e4e421fcd4e4e346903013a975a313db8b023",
+      "purpose": "Complete planned links for known proof files; final delivery and outputs remain pending."
+    }
+  ],
+  "manifestSelfPath": "docs/audit-recovery-20261210/checkpoint-publication-manifest-v6.json",
+  "selfHashExcludedToAvoidCircularHash": true,
+  "existingBaselineInputs": [
+    {
+      "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_REPRISE2_20261209.xlsx",
+      "bytes": 37664,
+      "sha256": "2d6181d9a28c80040068dc357b0bb79b2ee7eec317fdde29bc03ab493b5241ae",
+      "gitBlob": "3b4f4c1891de9ea174b667e2406530208bc78092",
+      "publicationStrategy": "Reference and verify existing Git blob; do not copy or modify."
+    },
+    {
+      "path": "docs/audit-global-20261209/REPRISE_ENVOIS_GITHUB_2_20261209.md",
+      "bytes": 27975,
+      "sha256": "775aa1f83d24c05339e2957f058025b30d03ca270f707a1024923fe457404fa3",
+      "gitBlob": "887888d7c1835b8169e839f5d375278dd6d2cc50",
+      "publicationStrategy": "Reference and verify existing Git blob; do not copy or modify."
+    },
+    {
+      "path": "docs/audit-global-20261209/AUDIT_REPRISE_ENVOIS_GITHUB_2_20261209.json",
+      "bytes": 29478,
+      "sha256": "857d1bfa60313b557f0f56cde0eb69dc5a58144a7860554262bfb6761a1d10cc",
+      "gitBlob": "3ee76b208c7e4ef52e3000f8f7c712344c499d51",
+      "publicationStrategy": "Reference and verify existing Git blob; do not copy or modify."
+    },
+    {
+      "path": "docs/audit-global-20261209/ACTUALISATION_26_PR_DATA_20261209.json",
+      "bytes": 25958,
+      "sha256": "13cb873fe081b9fc89ff84059e93afe4a56078c0b235da28452cc155807e3b8e",
+      "gitBlob": "dd64ee57c578d3de4a3a2e51a4067d1cc264c470",
+      "publicationStrategy": "Reference and verify existing Git blob; do not copy or modify."
+    },
+    {
+      "path": "docs/audit-global-20261209/VERIFICATION_AUDIT_REPRISE2_20261209.json",
+      "bytes": 2899,
+      "sha256": "99ae45fc7d4d3c228c8b3cb22a0701121d94c77445c31f2a9631ad9f3f840bb0",
+      "gitBlob": "a871af1eb0d129c46ba6ae393a16e3bab16fb88c",
+      "publicationStrategy": "Reference and verify existing Git blob; do not copy or modify."
+    }
+  ],
+  "finalReports": [
+    {
+      "name": "AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "plannedGitPath": "docs/audit-final-20261210/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.md",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "plannedGitPath": "docs/audit-final-20261210/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.json",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "plannedGitPath": "docs/audit-final-20261210/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    },
+    {
+      "name": "VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "localPath": "/vercel/sandbox/audit-recovery/final-output/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "plannedGitPath": "docs/audit-final-20261210/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null,
+      "created": false
+    }
+  ],
+  "rawRecoveryArchivePublication": false,
+  "snapshotRetainsRawCheckpoint": "snap_MC9gAz6SkccJfFfPXh1GDqOZfht7",
+  "publishPreparedDataAsHistoricalInputNotCurrentFinalState": true,
+  "sourceCodeOrDeploymentChanges": false,
+  "existingLibraryVersionsReplaced": false,
+  "lastPreparedAtUtc": "2026-12-10T06:29:40.936604+00:00",
+  "previousPreparedManifestSha256": "ad0bb14ef8dd381788b47451ec32bbc6e4c2af8f4b8798924e78d7ccd1db66a3",
+  "editorialHelperReview": {
+    "status": "STATIC_REVIEW_FAVORABLE_NOT_EXECUTED",
+    "sha256": "d8367517d84d7aa653bab4518faa0940960fe780344ad4e0d21f87496c108fb4",
+    "helperSha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679"
+  },
+  "previousManifestRetainedByteIdentical": true,
+  "lateQualificationHeadHistoricalOnly": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "futureFinalHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "lateEvidenceAdded": 29,
+  "factsFileToFillOnce": "FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v5.json",
+  "existingFinalDataAndGeneratorUnchanged": true,
+  "newSourceLightOrigin": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "admissionHeadUnderQualification": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "lateEvidence98c113Added": 31,
+  "finalRuntimeQualificationClaimed": true,
+  "mainMergeClaimed": true,
+  "productionClaimed": false,
+  "previous85PublishedBlobsPreserved": true,
+  "finalWorkflowCount": 53,
+  "finalJobCount": 70,
+  "sourceHeadCount": 37,
+  "pendingFinalEvidence": [
+    {
+      "kind": "production-provider-final",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/PRODUCTION_PROVIDER_FINAL.json",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null
+    },
+    {
+      "kind": "reviewed-production-attestation",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/QUALIFIED_DELIVERY_ATTESTATION_FINAL.json",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null
+    },
+    {
+      "kind": "public-http-nine-get",
+      "plannedGitPath": "docs/audit-recovery-20261210/final-closure/PUBLIC_HTTP_RECEIPT.json",
+      "bytes": null,
+      "sha256": null,
+      "gitBlob": null
+    }
+  ]
+}

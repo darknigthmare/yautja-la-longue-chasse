@@ -1,0 +1,31 @@
+{
+  "status": "PASS_NEW_CLOSURE_INPUTS_NO_ACCESS_VALUES",
+  "createdAtUtc": "2026-12-10T06:29:40.936604+00:00",
+  "files": 16,
+  "findings": [],
+  "benignKeywordMentions": [
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/GITHUB_MERGE_RECEIPT.json",
+      "mentions": 3,
+      "classification": "Literal terminology or unsigned Git verification metadata, without an embedded access value."
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/ADMISSION_113_PUBLICATION_RECEIPT.json",
+      "mentions": 1,
+      "classification": "Literal terminology or unsigned Git verification metadata, without an embedded access value."
+    },
+    {
+      "path": "docs/audit-recovery-20261210/final-closure/PRODUCTION_OPERATIONS_PUBLIC_RECEIPT.json",
+      "mentions": 1,
+      "classification": "Literal terminology or unsigned Git verification metadata, without an embedded access value."
+    }
+  ],
+  "previous85InputsStillByteIdentical": true,
+  "providerRawPrivateReceiptPublished": false,
+  "providerPublicDerivative": {
+    "path": "/vercel/sandbox/final-main-c8345f74/PRODUCTION_OPERATIONS_PUBLIC_RECEIPT.json",
+    "bytes": 2612,
+    "sha256": "40a8091aeb6fc29d36a3b0cc03fde3887fc4b2150446edc16dc12f72e0bd6c88"
+  },
+  "finalFourExportsNeedFreshScan": true
+}

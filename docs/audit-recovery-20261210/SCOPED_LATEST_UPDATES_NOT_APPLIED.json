@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "DATED_SCOPED_UPDATES_NOT_APPLIED_TO_REVIEWED_DATA",
+  "recordedAtUtc": "2026-12-10T03:04:29.232168+00:00",
+  "ci8cAt024809Utc": {
+    "success": 40,
+    "failure": 1,
+    "active": 11,
+    "queued": 1,
+    "total": 53,
+    "failureWorkflow": "Assets-raccords",
+    "runId": 48457031274
+  },
+  "sourceCorrection": {
+    "source": "b03ae7f07c028d9daf3003eae094c79560a99623",
+    "parent": "8c4884c3543992c72fa6905b91fb41707157ac89",
+    "tree": "46a9ba16c5f3ff24ee86ae7dad560eb40b0abcab",
+    "changedFiles": 2,
+    "scope": "smokeNext and declaration3037 only; no app/assets/workflow mutation.",
+    "localHttpCasesPassed": 4,
+    "qualificationNextOrGameClaimed": false,
+    "officialGenerationStatusAtReport": "PENDING"
+  },
+  "automaticFullPreview8c": {
+    "deploymentId": "dpl_Du4ArRNbLtjcgTAs3FoRWcTz4WGX",
+    "source": "8c4884c3543992c72fa6905b91fb41707157ac89",
+    "status": "ERROR",
+    "finalLogAtUtc": "2026-12-10T02:54:12Z",
+    "stage": "Static compaction refused after Next compilation",
+    "requiredFreeBytes": 13486006772,
+    "availableFreeBytes": 12095475712,
+    "deficitBytes": 1390531060,
+    "volumeGuardWeakened": false
+  },
+  "qualifiedSourceLightPreview": {
+    "deploymentId": "dpl_88dnyNuNdXS7EYU1hicJ7sKfEHDz",
+    "status": "READY",
+    "source": "5aee587b8bc5b5b17b9938b85f5f1b35acd31662",
+    "nativeOrigin": "5ad1aa6bbfe389fdac1cfac634b539079493d74b"
+  },
+  "newProductionClaimed": false,
+  "factsFrom": "Root dated read-only provider and publication observations; clinical and mounted receipts are separate actual source-bound executions."
+}

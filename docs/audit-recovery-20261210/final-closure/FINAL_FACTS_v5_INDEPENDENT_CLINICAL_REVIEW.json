@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "INDEPENDENT_CLINICAL_FINAL_FACTS_STATIC_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-10T06:24:43.205715+00:00",
+  "facts": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/FINAL_FACTS_MAIN_C834_PENDING_PRODUCTION_v5.json",
+    "bytes": 23463,
+    "sha256": "c15026284f7481c647e2a0ec08dbd0e86a52196a405be6220398b3744b607446"
+  },
+  "clinicalOriginal": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_FINAL_RECEIPT.json",
+    "bytes": 7449,
+    "sha256": "011b2a69fadf082e7b885ba52faac105f45a50535632908c6e4bad86c31bb877"
+  },
+  "clinicalSchemaMapping": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e-medical/CLINICAL_113_AUDIT_SCHEMA_MAPPING.json",
+    "bytes": 8416,
+    "sha256": "5ea451f24b29c4627ad05aa732413ecaa31e4ddc4f2b25a5cac5194b801003d8"
+  },
+  "countsVerified": {
+    "nativeTestsPassed": 47,
+    "shipAndClanChecksPassed": 19,
+    "injuryReturnCareReloadChecksPassed": 12,
+    "verifiedSourceEntries": 2609,
+    "verifiedSourceBytes": 65783145,
+    "verifiedCaptures": 3,
+    "shipAndClanReloads": 2,
+    "injuryChainReloads": 1
+  },
+  "sourceAndActualCheckout": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "runId": 48479631360,
+  "observations": [
+    "Eight counters, zero errors/assets missing and exact current provenance match the immutable clinical receipt and its factual aliases.",
+    "Latest clinical observation and evidence limitations retain the exact same current113 facts; no older PASS is transferred.",
+    "One declared Guardian encounter and reference-only prosthesis art remain explicit; no restored weapon capability is claimed.",
+    "Export remains blocked and public production is unclaimed until the separate current deployment and HTTP evidence arrive."
+  ],
+  "limits": [
+    "This review covers clinical fields and their pending-export safeguards, not all other final-facts sections.",
+    "No game test, workflow, browser, HTTP, build or export was executed."
+  ],
+  "originalsModified": false
+}

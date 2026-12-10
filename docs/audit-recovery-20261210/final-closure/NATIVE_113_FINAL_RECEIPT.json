@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "status": "V112_NATIVE_113_OFFICIAL_PASS",
+  "reviewedAtUtc": "2026-12-10T05:51:07.276403+00:00",
+  "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+  "actualCheckedOutHead": "7f92c65f31bb15f6de02fe6b7f0ace0ebc12a7fe",
+  "sourceTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+  "runId": 48479631294,
+  "jobId": 148923709402,
+  "workflowUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48479631294",
+  "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48479631294/job/148923709402",
+  "nodeTests": {
+    "tests": 510,
+    "pass": 510,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "groups": [
+      {
+        "tests": 456,
+        "suites": 0,
+        "pass": 456,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "tests": 17,
+        "suites": 0,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "tests": 19,
+        "suites": 0,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      {
+        "tests": 18,
+        "suites": 0,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    ]
+  },
+  "requiredSteps": [
+    {
+      "name": "Generate Next types and check complete application TypeScript",
+      "conclusion": "success",
+      "startedAt": "2026-12-10T05:39:11Z",
+      "completedAt": "2026-12-10T05:40:57Z"
+    },
+    {
+      "name": "Native hunting rules and transactional regressions",
+      "conclusion": "success",
+      "startedAt": "2026-12-10T05:40:57Z",
+      "completedAt": "2026-12-10T05:42:25Z"
+    },
+    {
+      "name": "Current Homeworld position recovery and dynamic motor regressions",
+      "conclusion": "success",
+      "startedAt": "2026-12-10T05:43:08Z",
+      "completedAt": "2026-12-10T05:43:37Z"
+    },
+    {
+      "name": "Existing V104 cartography approaches and V112 public-place collision reserves",
+      "conclusion": "success",
+      "startedAt": "2026-12-10T05:43:37Z",
+      "completedAt": "2026-12-10T05:43:51Z"
+    },
+    {
+      "name": "Legacy and current planet consumer version compatibility",
+      "conclusion": "success",
+      "startedAt": "2026-12-10T05:43:51Z",
+      "completedAt": "2026-12-10T05:44:04Z"
+    },
+    {
+      "name": "Independent workbook and generated resource checks",
+      "conclusion": "success",
+      "startedAt": "2026-12-10T05:44:04Z",
+      "completedAt": "2026-12-10T05:44:04Z"
+    },
+    {
+      "name": "Measure native hunting CPU and bounded ecosystem under deterministic loads",
+      "conclusion": "success",
+      "startedAt": "2026-12-10T05:44:04Z",
+      "completedAt": "2026-12-10T05:45:19Z"
+    }
+  ],
+  "completeApplicationTypesAndNextTypegen": "SUCCESS",
+  "nativeCpuAndBoundedEcosystem": "SUCCESS",
+  "independentWorkbookAndGeneratedResourceChecks": "SUCCESS",
+  "sourceBinding": {
+    "proof": "/vercel/sandbox/qualification-pr311-113fd49e/source-merge-identity.json",
+    "proofSha256": "c867a7bd8703cdb18398af35c9a532366ac497832b02d3e1b84814055adb58f5",
+    "actualCheckoutMatchesNativeLog": true,
+    "mergeTreeEqualsPrHeadTree": true,
+    "runtimeResultTransferred": false
+  },
+  "officialLog": {
+    "path": "/vercel/sandbox/qualification-pr311-113fd49e/v112-native/official-job-148923709402.log.gz",
+    "returnedUtf8Bytes": 331179,
+    "returnedUtf8Sha256": "4dd7d2010f84abb016f4419e7f49a25cc55bf6c18719c46a929cdafd9dcefa27",
+    "gzipBytes": 65845,
+    "gzipSha256": "475e35fef80963cad11d851ecd8742905b644a754c4c9af0a9e91b63f259a659"
+  },
+  "noExtraArtifactZipDownloaded": true,
+  "limits": [
+    "This receipt covers the native rules/types/CPU/workbook job; the two browser jobs retain their independently collected reports.",
+    "The actual execution checked out the synthetic merge7f92; it is related to head113 through exact tree identity, not relabelled as a head checkout.",
+    "No local test, build, physical hardware or new artistic qualification was performed for this collection.",
+    "No earlier source result is added to these510 tests."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-12-10 05:21:35 UTC",
+  "deployment": {
+    "id": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+    "url": "yautja-la-longue-chasse-6y5oariul-darknigthmares-projects.vercel.app",
+    "state": "READY",
+    "readyState": "READY",
+    "target": null,
+    "commit": "b1d5d76626326cf749312f274d951b87055be869"
+  },
+  "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "providerFieldsReported": true,
+  "limits": [
+    "Preview READY only; no production or final merge claimed.",
+    "Build events response is partial; complete build-log collection remains separate.",
+    "HTTP has not executed when this receipt is written."
+  ],
+  "eventsTruncation": {
+    "arrays": 1,
+    "omittedArrayItems": 156,
+    "objects": 0,
+    "omittedObjectKeys": 0,
+    "strings": 0,
+    "omittedStringChars": 0,
+    "depth": 0,
+    "budget": 0
+  },
+  "buildLog": {
+    "path": "/vercel/sandbox/delivery-98c71781-live/build-ready-provider-events-partial.json.gz",
+    "returnedEntries": 101,
+    "complete": false,
+    "decodedBytes": 26145,
+    "decodedSha256": "fd7038f1ecd411edf105852fdad072613cab5da4b407f90766a0986172b02bca",
+    "gzipBytes": 3027,
+    "gzipSha256": "d013f6debbd3fdd00416cea1619c843c662b08760b80135014c6f770ca373c4a"
+  },
+  "completionEvents": [
+    {
+      "at": "2026-12-10T05:20:28.089000+00:00",
+      "text": "Build Completed in /vercel/output [7m]"
+    },
+    {
+      "at": "2026-12-10T05:20:34.670000+00:00",
+      "text": "Deployment completed"
+    }
+  ]
+}

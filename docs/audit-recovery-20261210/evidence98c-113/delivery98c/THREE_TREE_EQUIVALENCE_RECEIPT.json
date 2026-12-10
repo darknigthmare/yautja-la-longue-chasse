@@ -1,0 +1,29 @@
+{
+  "schema": "yautja.source-light-three-tree-equivalence-receipt.v1",
+  "status": "PASS_LOCAL_TREE_EQUIVALENCE_API_NOT_EXECUTED",
+  "recordedAtUtc": "2026-12-10T04:44:36.470853+00:00",
+  "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "sourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+  "deliveryTree": "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2",
+  "expectedTreeResponseShas": [
+    "066176ccb007198d7c1e8046e8c3c9816cfeabe0",
+    "96f62a19d202755d394a60579635cc740f871efd",
+    "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2"
+  ],
+  "treeRequests": 3,
+  "retainedEntries": 1109,
+  "allProjectedPathsModesObjectsMatchReviewedTree": true,
+  "plan": {
+    "file": "API_THREE_TREES.json",
+    "bytes": 245035,
+    "sha256": "9a5688e11a2fcab2ba4e521187e5bb0746d2850f1d2bf9905e15b43a50fc4bda"
+  },
+  "composerSha256": "c1792aff45d055dc5d1f8f12cde0b38baecbff1f2b58a7c4fe5a372966c1d7fc",
+  "operations": {
+    "gitWrites": false,
+    "fetch": false,
+    "apiRequests": false,
+    "build": false,
+    "httpSmoke": false
+  }
+}

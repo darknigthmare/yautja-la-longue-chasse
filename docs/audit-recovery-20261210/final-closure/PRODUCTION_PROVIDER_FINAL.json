@@ -1,0 +1,56 @@
+{
+  "schema": "yautja.production-provider-main-alias-observation.v1",
+  "status": "READY_CANONICAL_ALIAS_CONFIRMED",
+  "observedAtUtc": "2026-12-10 06:58:38 UTC",
+  "deployment": {
+    "id": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+    "url": "https://yautja-la-longue-chasse-kk3wmrv9a-darknigthmares-projects.vercel.app",
+    "name": "yautja-la-longue-chasse",
+    "projectId": "prj_BIXQYu9PfyNrwR53zzG1938KUgpP",
+    "state": "READY",
+    "readyState": "READY",
+    "target": "production",
+    "source": "redeploy",
+    "createdAt": 1796883383696,
+    "buildingAt": 1796883426651,
+    "ready": 1796885864623,
+    "meta": {
+      "githubCommitRef": "qualification/source-light-98c71781-20261210",
+      "githubCommitSha": "b1d5d76626326cf749312f274d951b87055be869",
+      "githubCommitMessage": "Prepare immutable source-light delivery from 98c71781c27bed31c3e8173d0b4a30a98a91471d\n\nOriginal assets remain in the canonical source. No production or project settings are changed.",
+      "githubRepo": "yautja-la-longue-chasse",
+      "githubOrg": "darknigthmare"
+    },
+    "aliases": [
+      "yautja-la-longue-chasse.vercel.app",
+      "yautja-la-longue-chasse-darknigthmares-projects.vercel.app",
+      "yautja-la-longue-chasse-git-qual-4f92b5-darknigthmares-projects.vercel.app"
+    ]
+  },
+  "canonicalAlias": {
+    "alias": "yautja-la-longue-chasse.vercel.app",
+    "deploymentId": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+    "projectId": "prj_BIXQYu9PfyNrwR53zzG1938KUgpP",
+    "deploymentUrl": "yautja-la-longue-chasse-kk3wmrv9a-darknigthmares-projects.vercel.app",
+    "redirect": null,
+    "updatedAt": 1796885864756
+  },
+  "github": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "openPullRequests": 0,
+    "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "mainTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118"
+  },
+  "nativeOriginCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "aliasAssignment": {
+    "method": "Provider assigned the canonical alias automatically on production readiness.",
+    "manualAliasMutation": false
+  },
+  "previousHealthyProductionPreserved": "dpl_76fdZPbgr9LcwYRty9Btzbhamwem",
+  "limits": [
+    "Provider and GitHub metadata only; public HTTP verification is a separate subsequent execution.",
+    "The source-light delivery commit differs from main; the separately verified source/main/delivery identity receipt supplies that relationship."
+  ]
+}

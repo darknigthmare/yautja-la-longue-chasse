@@ -1,0 +1,18 @@
+{
+  "status": "APPROVED_FOR_NINE_GETS_AFTER_EXACT_READY",
+  "reviewer": "root",
+  "provenance": "Coordination message received 2026-12-10 before execution; root read the entire exact script.",
+  "script": {
+    "path": "/vercel/sandbox/delivery-98c71781-live/verify-protected-preview-98c-v1.py",
+    "bytes": 8794,
+    "sha256": "de01e2fd2c3122a40a8a4dbae3879824e5a90702222a9d47da768280eb78feac"
+  },
+  "allowedScope": "Nine protected-preview GETs, exact H77/b1d5 READY; same-origin redirects; share URL and cookies only in memory; no new image decoding claimed.",
+  "providerReceipt": {
+    "path": "/vercel/sandbox/delivery-98c71781-live/PROVIDER_READY_RECEIPT.json",
+    "bytes": 1552,
+    "sha256": "64a53217c3ccbb4f60407412bc68b88bb61941addab31974c7214e30a5d2f9f8"
+  },
+  "settingsChanged": false,
+  "productionPromoted": false
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "MECHANISM_PREPARED_NOT_APPLIED",
+  "preparedAtUtc": "2026-12-10T02:53:52.901913+00:00",
+  "helper": {
+    "path": "/vercel/sandbox/audit-recovery/publication-preparation/prepare-final-editorial-overlay.py",
+    "bytes": 9097,
+    "sha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679",
+    "syntax": "PASS",
+    "executed": false
+  },
+  "unchangedReviewedBaseSha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a",
+  "unchangedReviewedGeneratorSha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58",
+  "mergeWordingOnlyRanks": [
+    1,
+    2,
+    6,
+    8,
+    9
+  ],
+  "clinicalRank": 3,
+  "invariants": [
+    "Ranks and titles unchanged",
+    "Next milestone, acceptance and lore unchanged",
+    "Art candidates remain candidates even after source merge",
+    "No global replacement of candidate or 19c",
+    "New counts require a new source-bound execution",
+    "Old exact execution and wording retained in history"
+  ],
+  "newExecutionContract": {
+    "status": "SUCCESS",
+    "qualifiedHead": "Exact head of the reported execution, retained even if different from final global head.",
+    "executedSourceCommit": "ACTUAL_CHECKOUT",
+    "sourceBindingVerified": true,
+    "completeTreeIdentityVerified": "Required only when checkout differs from qualified head",
+    "treeIdentityEvidence": "Required only when checkout differs",
+    "runId": "REAL_RUN_ID",
+    "url": "Exact GitHub actions/runs URL",
+    "receiptSha256": "VERIFIED_RECEIPT_SHA256",
+    "newFinalSourceExecutionClaimed": "Must be false when execution head differs from final global head.",
+    "relationToFinalHead": "When heads differ: final head + NOT_QUALIFIED_HERE, or INPUTS_IDENTICAL_NO_NEW_EXECUTION with separate evidence.",
+    "sourceLabel": "Clinical prose always names the actual execution head; explicit priority observations must include that source when different from final head.",
+    "receiptPath": "Required local verified receipt; exact SHA256, source and run must match before use."
+  },
+  "newClinicalRequiredFields": [
+    "nativeTestsPassed",
+    "shipAndClanChecksPassed",
+    "injuryReturnCareReloadChecksPassed",
+    "verifiedSourceEntries",
+    "verifiedCaptures",
+    "browserErrors=0",
+    "missingAssets=0"
+  ],
+  "finalReportsWritten": false,
+  "currentFactsChanged": false,
+  "requiresRootReviewBeforeUse": true,
+  "clinicalCountsComparedToActualReceipt": true,
+  "historical19cBlockEqualityAssertedBeforeAndAfter": true
+}

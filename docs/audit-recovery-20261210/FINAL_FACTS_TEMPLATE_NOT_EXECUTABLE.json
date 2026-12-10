@@ -1,0 +1,87 @@
+{
+  "status": "DRAFT_FINAL_FACTS_REQUIRED",
+  "summary": {
+    "consolidation": null,
+    "qualification": null,
+    "deployment": null
+  },
+  "consolidation": {
+    "mergedSourceCount": null,
+    "pendingSourceCount": null,
+    "retainedSourceCount": 37,
+    "currentMain": null,
+    "integrationPR": 311,
+    "currentAdmittedHead": null,
+    "globalSuccessClaimed": false,
+    "finalMergeClaimed": false
+  },
+  "latestCandidate": {
+    "sourceCommit": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
+    "tree": "809f98079d904b01c96e2d32f57757434eb156ed",
+    "officialGeneratorRun": 48451057365,
+    "officialGeneratorStatus": "SUCCESS",
+    "admissionHead": null
+  },
+  "sourceHeadsProvenance": {
+    "count": 37,
+    "merged": null,
+    "pending": null,
+    "admission": null
+  },
+  "finalQualification": {
+    "status": "PENDING",
+    "sourceCommit": null,
+    "observedAtUtc": null,
+    "evidence": null,
+    "workflows": {
+      "success": null,
+      "failure": null,
+      "pending": null,
+      "total": null
+    }
+  },
+  "finalMerge": {
+    "status": "PENDING",
+    "mainCommit": null,
+    "qualifiedHead": null,
+    "observedAtUtc": null,
+    "evidence": null
+  },
+  "finalDeployment": {
+    "status": "OBSERVATION_REQUIRED",
+    "observedAtUtc": null,
+    "evidence": null,
+    "newProductionPromoted": false,
+    "publicProduction": {
+      "sourceCommit": null,
+      "deploymentId": null,
+      "status": null,
+      "url": null
+    },
+    "qualifiedPreview": {
+      "status": "READY",
+      "sourceCommit": "5aee587b8bc5b5b17b9938b85f5f1b35acd31662",
+      "canonicalSourceCommit": "5ad1aa6bbfe389fdac1cfac634b539079493d74b",
+      "deploymentId": "dpl_88dnyNuNdXS7EYU1hicJ7sKfEHDz",
+      "evidence": "served-preview-qualification.json SHA256 b97c5f6f63d0af1b3ae8f1f9f3dfd832446ecec9cbc0ffee864f0dabdacedf02"
+    },
+    "productionSourceIdentity": {
+      "deliveryCommit": null,
+      "nativeOriginCommit": null,
+      "mainCommit": null,
+      "qualifiedPreviewDeploymentId": null,
+      "appInputsIdentical": null,
+      "buildInputsIdentical": null,
+      "evidence": null
+    }
+  },
+  "finalization": {
+    "allowExport": false,
+    "independentGeneratorReviewPassed": false,
+    "pendingFacts": [
+      "Final CI verdict",
+      "Main merge identity",
+      "Fresh deployment observation"
+    ]
+  }
+}

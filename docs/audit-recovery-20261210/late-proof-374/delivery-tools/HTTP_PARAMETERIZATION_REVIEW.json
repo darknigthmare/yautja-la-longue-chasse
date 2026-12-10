@@ -1,0 +1,12 @@
+{
+  "status": "SYNTAX_AND_HTTP_ASSERTION_PRESERVATION_PASS_NOT_EXECUTED",
+  "script": "verify-public-delivery-next-v1.py",
+  "bytes": 8731,
+  "sha256": "bac95b927c9feda860d55351f2edf43d1ea634a5ef3142a83c10541490fb77e4",
+  "originalGetFunctionAstIdentical": true,
+  "originalHttpTryAssertionsAstIdentical": true,
+  "originalSevenSamplePinsUnchanged": true,
+  "oldDeliveryAndOriginCommitPinsRemoved": true,
+  "attestationAndProofsRequiredBeforeFirstGet": true,
+  "networkRequestsExecuted": 0
+}

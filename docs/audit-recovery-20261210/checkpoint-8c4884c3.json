@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "REMOTE_ADMISSION_UPDATE_NOT_FINAL_EXPORT",
+  "reportedAtUtc": "2026-12-10T02:31:45.019386+00:00",
+  "reportedBy": "Root publication receipt; no new local or browser execution by this checkpoint.",
+  "integrationPR": 311,
+  "admittedHead": "8c4884c3543992c72fa6905b91fb41707157ac89",
+  "tree": "a7c7b7f4cfad1396e5f578e87f6691642d14b3bb",
+  "parentSource": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
+  "fullCI": "PENDING",
+  "mergeMain": "PENDING",
+  "mergedSourceCount": 33,
+  "pendingSourceCount": 4,
+  "retainedSourceCount": 37,
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/311",
+  "priorExact19cQualification": {
+    "success": 52,
+    "failure": 1,
+    "total": 53,
+    "soleFailure": "The Isles multiclient 6/21"
+  },
+  "reviewedPreparedDataNotRewritten": true
+}

@@ -1,0 +1,130 @@
+{
+  "status": "PASS_NEW_DELIVERY_BUILD_PROVIDER_LOG_WINDOW",
+  "observedAtUtc": "2026-12-10T05:40:19.124234+00:00",
+  "deploymentId": "dpl_H77EnoDoniHpNxNJPfPawq1nwSxb",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "nativeOriginCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "window": {
+    "requestedSince": "2026-12-10T05:14:00Z",
+    "lastEventUtc": "2026-12-10T05:21:14.920000+00:00",
+    "events": 233,
+    "completeWithinRequestedWindow": true,
+    "entireCloneAndBuildLogClaimed": false,
+    "pagination": [
+      {
+        "page": 1,
+        "count": 100,
+        "first": 1796879648061,
+        "last": 1796879985978
+      },
+      {
+        "page": 2,
+        "count": 100,
+        "overlap": 17,
+        "added": 83,
+        "first": 1796879985977,
+        "last": 1796879985981
+      },
+      {
+        "page": 3,
+        "count": 100,
+        "overlap": 51,
+        "added": 49,
+        "first": 1796879985980,
+        "last": 1796880065850
+      },
+      {
+        "page": 4,
+        "count": 3,
+        "overlap": 2,
+        "added": 1,
+        "first": 1796880065850,
+        "last": 1796880074920
+      }
+    ],
+    "overlappingPageSuffixesExactlyMatched": true
+  },
+  "log": {
+    "path": "/vercel/sandbox/delivery-98c71781-live/build-phase-since-051400-events.json.gz",
+    "bytes": 4753,
+    "sha256": "c91c57348e3de0c563bb1b928c37d19fc55913570e08d64d61949f1e53a31faa",
+    "decodedBytes": 57092,
+    "decodedSha256": "83812c20b5e4efdad7755d967cdb05b890a83438b59ad7698abebb9b1e71ddc6"
+  },
+  "nativeOrigin": {
+    "status": "source-light-native-origin",
+    "sha": "b1d5d76626326cf749312f274d951b87055be869",
+    "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "sourceGameTree": "7f5a8d5a942c7b30ce56e8504241c2c0a95ad23b",
+    "retainedGameTree": "066176ccb007198d7c1e8046e8c3c9816cfeabe0",
+    "externalBitmapFiles": 15403,
+    "retainedFiles": 1109,
+    "verifiedOutputFiles": 1109,
+    "generatedFilesRemoved": 0,
+    "originalSourcesPreserved": true
+  },
+  "compaction": {
+    "status": "compacted",
+    "outputFiles": 5590,
+    "linkedFiles": 5235,
+    "bytesSaved": 926306045,
+    "alreadyLinked": 0,
+    "unmatchedFiles": 355,
+    "sizeMismatches": 0,
+    "hashMismatches": 0,
+    "modeMismatches": 0,
+    "filesystemMismatches": 0,
+    "linkFailures": 0,
+    "sameVolume": false,
+    "freeBytesBefore": 25199775744,
+    "freeBytesAfterLinks": 24992047104,
+    "sourceFreeBytesAfter": 24994013184,
+    "finalVolumeRoot": "/vercel/output",
+    "finalVolumeFreeBytesBefore": 25199775744,
+    "finalVolumeFreeBytesAfter": 24994013184,
+    "reclamation": {
+      "sameVolume": false,
+      "freeBytesBefore": 24994013184,
+      "freeBytesAfterCache": 24994013184,
+      "freeBytesAfter": 24994013184,
+      "requiredCopyBytes": 978427398,
+      "reserveBytes": 536870912,
+      "cache": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ephemeralClone": {
+        "files": 0,
+        "bytes": 0
+      }
+    }
+  },
+  "completionMilestones": [
+    {
+      "atUtc": "2026-12-10T05:16:35.994000+00:00",
+      "text": "✓ Compiled successfully in 2.4min"
+    },
+    {
+      "atUtc": "2026-12-10T05:19:24.620000+00:00",
+      "text": "  Finished TypeScript in 2.8min ..."
+    },
+    {
+      "atUtc": "2026-12-10T05:19:35.970000+00:00",
+      "text": "✓ Generating static pages using 1 worker (16/16) in 4.4s"
+    },
+    {
+      "atUtc": "2026-12-10T05:20:28.089000+00:00",
+      "text": "Build Completed in /vercel/output [7m]"
+    },
+    {
+      "atUtc": "2026-12-10T05:20:34.670000+00:00",
+      "text": "Deployment completed"
+    }
+  ],
+  "audioObserved": "[audio] 81 slots, 41 supplied, 0 ignored",
+  "limits": [
+    "The initial clone phase precedes this complete requested window. The earlier partial API response remains preserved.",
+    "No additional standalone PIT preflight was launched by this evidence collection.",
+    "This is a real new preview build on b1d5/origin98c, not a new production observation or gameplay run."
+  ]
+}

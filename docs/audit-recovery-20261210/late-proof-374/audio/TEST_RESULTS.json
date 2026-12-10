@@ -1,0 +1,72 @@
+{
+  "status": "PASS_TARGETED_ATOMIC_AUDIO_PUBLICATION_REGRESSIONS",
+  "recordedAtUtc": "2026-12-10T03:37:06.829838+00:00",
+  "sourceCommit": "37489611d3ee77a2b94f36bac95ec333829efda4",
+  "runs": [
+    {
+      "name": "old-producer-negative",
+      "cwd": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/negative",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=atomic manifest publication",
+        "tests/audio-manifest.test.mjs"
+      ],
+      "exitCode": 1,
+      "counts": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/old-producer-negative.tap",
+      "logBytes": 1917,
+      "logSha256": "ce0210c6d991f2a2c658f5bb246bbbb6658727220c081364d53cc7a4b1faec7b"
+    },
+    {
+      "name": "atomic-producer-full",
+      "cwd": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/after",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/audio-manifest.test.mjs"
+      ],
+      "exitCode": 0,
+      "counts": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "/vercel/sandbox/audio-manifest-atomic-fix-37489611/atomic-producer-full.tap",
+      "logBytes": 1973,
+      "logSha256": "d97ccc88b69c33d08eb7fa7733eaad5273fbfaa4835925e7d9ec5bf12ae2e83c"
+    }
+  ],
+  "syntax": [
+    {
+      "path": "scripts/build-audio-manifest.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "tests/audio-manifest.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "negativeControl": "Both added contracts fail deterministically against the original producer; no repeat-until-pass loop.",
+  "positiveControl": "The original5 tests plus2 new contracts pass once on the proposed producer.",
+  "mechanism": "Real filesystem partial-write barrier and real-file rename failure boundary. No sleep or clock change is introduced by the2 new tests.",
+  "limits": [
+    "Local Node test fixture audio is synthetic and is not claimed to be a production recording.",
+    "No app/build/CI/production deployment is qualified by this small test run.",
+    "Native audio asset bytes and manifest content-generation code were not modified."
+  ]
+}

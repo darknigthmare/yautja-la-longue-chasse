@@ -1,0 +1,143 @@
+{
+  "status": "ADDITIVE_AUDIO_TRANSITION_TARGETED_VERIFIED",
+  "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "sourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+  "expectedTree": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
+  "changedFiles": 4,
+  "newPaths": [],
+  "sourceInputsCount": 3037,
+  "declarationUnchanged": true,
+  "historicalModulePrefixByteIdentical": 8115,
+  "oldAdmissionAndGenerationModulesChanged": false,
+  "currentProducer": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+  "historicalProducer": "269f6db700c79f5a5bb7fa90fd9c7f4b8ea933a2",
+  "proof": {
+    "status": "EXACT_PRODUCER_TRANSITION_REPRODUCED",
+    "inputSourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "inputSourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+    "inputSourceParent": "37489611d3ee77a2b94f36bac95ec333829efda4",
+    "reviewedHelper": {
+      "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+      "gitBlob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+      "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+      "notYetPublished": true
+    },
+    "recordings": 41,
+    "recordingBytes": 6311041,
+    "manifest": {
+      "path": "public/audio/manifest.json",
+      "bytes": 22528,
+      "sha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+      "gitBlob": "32ff533597e5b74250fbb72455bc0f21e64501e1"
+    },
+    "previousAndAtomicProducerBothReproduced": true,
+    "reproductionWriteMode": false,
+    "files": {
+      "historicalReceipt": {
+        "path": "HISTORICAL_AUDIO_RECEIPT_REPRODUCED.json",
+        "bytes": 6830,
+        "sha256": "9e2bb3b6b7b19d88bb32d8340704a6d7f78d5ee83aef1f251b6627f0fe5c68cf"
+      },
+      "producerTransition": {
+        "path": "ATOMIC_PRODUCER_TRANSITION_REPRODUCED.json",
+        "bytes": 9101,
+        "sha256": "576f95c2f50a02af7afe0d5d0fbc858300e27656bd3f1c5a933c82af350d37a8"
+      }
+    }
+  },
+  "tests": {
+    "firstInvocation": {
+      "source": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/runtime-audio-mimicry-20261209.test.mjs"
+      ],
+      "exitCode": 1,
+      "timeout": false,
+      "durationSeconds": 1.769,
+      "logBytes": 6539,
+      "logSha256": "e08844d43011166ce7782deaa494a577f69e5c6de792126c44555c38bf5267a0",
+      "summary": [
+        "# tests 10",
+        "# pass 9",
+        "# fail 1",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    },
+    "targetedReplay": {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=the actual GameClient workflow preflight",
+        "tests/runtime-audio-mimicry-20261209.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.376,
+      "logSha256": "1a5c189c28c0c7cd024248f3b856b3a32e13d71174311cb35c75772e47c5e702",
+      "summary": [
+        "# tests 1",
+        "# pass 1",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0"
+      ]
+    },
+    "uniqueCasesPassed": 10,
+    "originalCasesRetained": 6,
+    "newCases": 4,
+    "noClaimOfSingleGlobal10of10": true,
+    "fixtureRestoration": "Only missing historical commit66e9da0125bb4b930b588a54409519bce9bd24df and its exact manifest ebe3dfc3b2c317e06a5410ffbfb4232e0273cc80 were explicitly hydrated. The capsule rejected implicit network fetch. No source changed between the two invocations.",
+    "sameFiles": [
+      {
+        "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+        "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+        "gitBlob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+        "mtimeBeforeBothInvocations": true
+      },
+      {
+        "path": "scripts/materialize-bible-runtime-20261203.mjs",
+        "sha256": "c13cc99e32a170e28309015e96428716758763085c7e54e04067e86112aabae5",
+        "gitBlob": "f968e3f46d495395c90838e0533380d663b888fc",
+        "mtimeBeforeBothInvocations": true
+      },
+      {
+        "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+        "sha256": "c99057589212340db6b540e52e3591991252bd52ce7f8a33f847c4d9e2543f6a",
+        "gitBlob": "dd07fb85d8954af78f18814df3522284fcd1f541",
+        "mtimeBeforeBothInvocations": true
+      },
+      {
+        "path": ".github/workflows/hunt-closure-v112.yml",
+        "sha256": "46d2240e5f39df02f24ce1a1317d61a51655d64157e55160ed44884ec048ea74",
+        "gitBlob": "f481cb8751f5e6d0ca41fe3b37a63d82d1b4e407",
+        "mtimeBeforeBothInvocations": true
+      }
+    ]
+  },
+  "syntaxPass": 4,
+  "sourceOrAssetsPublished": false,
+  "limits": [
+    "Next canonical source needs the official generator and full CI.",
+    "Old98c candidate failure remains preserved and unadmitted.",
+    "Content reproduction uses write:false; atomic disk behavior was separately tested in the original two-file fix."
+  ],
+  "localSetupNote": "The separate proof script first hit Node default1MiB output buffer on an original music recording; initial script/log are preserved. An8MiB bounded reader then completed exact reproduction, with no repository or gate change.",
+  "integrity": {
+    "FILE_MAP.json": "2da74048ac928b46a570eaf4c86dac90f8e32003e60f2dc61d4e9a87c8c65332",
+    "fix.patch": "70529cc1bdd8affcafa8d3c87c02867940a4f4b236a8bc071592c8af6daf871e",
+    "TEST_RESULTS.json": "c86200d7801c2c7c63b98d9b58f0f607aebe726014947d5a0aa27dc739258155",
+    "transition-tests.log": "e08844d43011166ce7782deaa494a577f69e5c6de792126c44555c38bf5267a0",
+    "WORKFLOW_PREFLIGHT_TEST_RESULTS.json": "c8afa4c5e6ad527651b5298821992feaf063feb805c57af11b0f4b772a455c1e",
+    "workflow-preflight-test.log": "1a5c189c28c0c7cd024248f3b856b3a32e13d71174311cb35c75772e47c5e702",
+    "SYNTAX_RESULTS.json": "4f2dfbf2a952fe4732ce4ef11138bfa0810938564bc40ab2c518b827639a2039",
+    "REPRODUCTION_RECEIPT.json": "338fbd874f689b9206328e4ae408aba720231a6cd89293ccf50ff1ee1e5fe844",
+    "ATOMIC_PRODUCER_TRANSITION_REPRODUCED.json": "576f95c2f50a02af7afe0d5d0fbc858300e27656bd3f1c5a933c82af350d37a8",
+    "HISTORICAL_AUDIO_RECEIPT_REPRODUCED.json": "9e2bb3b6b7b19d88bb32d8340704a6d7f78d5ee83aef1f251b6627f0fe5c68cf",
+    "RECORDINGS_REPRODUCTION_LEDGER.json": "bed893ef0c7a716e0dd5200bebcb001111fe914e5d10b5706a2fa9566b01b2ff",
+    "PUBLICATION_PLAN.json": "bbc99247c88c24fa62f2efa9245d44b2e047d36eb81d96bbe03a2c3352b898ba"
+  }
+}

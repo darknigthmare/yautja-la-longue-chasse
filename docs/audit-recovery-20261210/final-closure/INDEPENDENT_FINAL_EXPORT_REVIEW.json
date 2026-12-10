@@ -1,0 +1,142 @@
+{
+  "schema": "yautja.final-four-exports-independent-review.v1",
+  "status": "PASS_EXACT_FINAL_EXPORTS_AND_HISTORICAL_PRESERVATION",
+  "reviewedAt": "2026-12-10T07:08:24.983447+00:00",
+  "reviewer": "prosthesis_lore",
+  "artifacts": [
+    {
+      "name": "AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "path": "/vercel/sandbox/audit-recovery/final-output/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "bytes": 76718,
+      "sha256": "9cbb4463df268cbfe39e0e2272532f39d68dd9060244b945b4d82d5c3853e3a6"
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.json",
+      "path": "/vercel/sandbox/audit-recovery/final-output/AUDIT_RESULTAT_REPRISE_20261209.json",
+      "bytes": 153056,
+      "sha256": "7a9e30b5a8a979fc7c9ba8bfb8f4d7309524c22efeeb6ce3d9d0d862143bf4ce"
+    },
+    {
+      "name": "AUDIT_RESULTAT_REPRISE_20261209.md",
+      "path": "/vercel/sandbox/audit-recovery/final-output/AUDIT_RESULTAT_REPRISE_20261209.md",
+      "bytes": 94377,
+      "sha256": "bc14412d74fd896234d254e37e6a4f77326ac8b9cf5b7e1ad476138c7a559681"
+    },
+    {
+      "name": "VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "path": "/vercel/sandbox/audit-recovery/final-output/VERIFICATION_AUDIT_RESULTAT_20261209.json",
+      "bytes": 4913,
+      "sha256": "d941a48571bd05e1cc9d8c74e83cfc950db19bf252a97ed6e2d960d0e129c408"
+    }
+  ],
+  "totalBytesFourArtifacts": 329064,
+  "threeDocumentsBytesExcludingVerification": 324151,
+  "currentFacts": {
+    "sourceHeadsMerged": 37,
+    "qualifiedHead": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "workflowsSuccess": 53,
+    "jobsSuccess": 70,
+    "clinicalExecution": {
+      "sourceCommit": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+      "runId": 48479631360,
+      "node": 47,
+      "station": 19,
+      "nativeReturn": 12,
+      "sources": 2609,
+      "captures": 3
+    },
+    "production": "READY_PUBLIC_HTTP_VERIFIED",
+    "currentFieldsEqualReviewedFinalOverlay": true
+  },
+  "workbook": {
+    "historicalSheetsUnchanged": 5,
+    "finalSheets": 6,
+    "preservedFormulaCount": 5,
+    "formulasAndCaches": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C5",
+        "formula": "COUNTA('Campagne source'!C6:C73)",
+        "attributes": {},
+        "cachedValue": "68"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "formula": "COUNTIFS('Campagne source'!E6:E73,\"Raccordé\")",
+        "attributes": {},
+        "cachedValue": "67"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C6",
+        "formula": "COUNTIFS('Campagne source'!E6:E73,\"Mission partielle\")",
+        "attributes": {},
+        "cachedValue": "1"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "formula": "COUNT(B10:B19)",
+        "attributes": {},
+        "cachedValue": "10"
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C5",
+        "formula": "COUNTA(B35:B60)",
+        "attributes": {},
+        "cachedValue": "26"
+      }
+    ],
+    "preservedHyperlinks": 90,
+    "newHyperlinks": 156,
+    "originalStylesPreservedAtOriginalIndices": true,
+    "newSheet": "Résultat 09-12",
+    "newSheetActive": true,
+    "freeze": "C3",
+    "filter": "A2:G12",
+    "priorityRanksNumeric": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "priorityCellTextsEqualJson": true,
+    "rows": 743,
+    "unchangedParts": [
+      "xl/theme/theme1.xml",
+      "xl/sharedStrings.xml",
+      "xl/worksheets/sheet1.xml",
+      "xl/worksheets/sheet2.xml",
+      "xl/worksheets/sheet3.xml",
+      "xl/worksheets/sheet4.xml",
+      "xl/worksheets/sheet5.xml",
+      "_rels/.rels",
+      "xl/worksheets/_rels/sheet3.xml.rels",
+      "xl/worksheets/_rels/sheet5.xml.rels"
+    ],
+    "zipCrcPass": true
+  },
+  "documents": {
+    "allTenPriorityTitlesAndFourNarrativeFieldsPresentInMarkdown": true,
+    "allCurrentSummariesPresentInMarkdown": true,
+    "historicalBaselineMarkdownVerbatim": true,
+    "historicalQualification19cDeepEqual": true,
+    "sourceSpecificClinicalCountsKept": true,
+    "universalElectiveProhibitionNotAsserted": true,
+    "artAndWeaponFunctionLimitsPreserved": true
+  },
+  "limits": [
+    "Independent artifact reading only; no export regeneration, gameplay test, HTTP request, image decode or deployment was performed.",
+    "No Excel GUI opening or formula recalculation is claimed; XML, formula expressions and cached values were inspected.",
+    "Final publication tree and remote delivery remain separate reviews/actions."
+  ]
+}

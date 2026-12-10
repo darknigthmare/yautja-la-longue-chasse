@@ -1,0 +1,239 @@
+{
+  "status": "PRODUCTION_BUILD_READY_SOURCE_VERIFIED",
+  "deploymentId": "dpl_56n4GEENDX9LKYmHhKuPcbukz6vQ",
+  "url": "https://yautja-la-longue-chasse-kk3wmrv9a-darknigthmares-projects.vercel.app",
+  "canonicalAlias": "https://yautja-la-longue-chasse.vercel.app",
+  "providerTarget": "production",
+  "providerReadyState": "READY",
+  "providerObservedAt": "2026-12-10T06:58:11.142Z",
+  "eventsCollectedAt": "2026-12-10T06:59:15.160Z",
+  "deliveryCommit": "b1d5d76626326cf749312f274d951b87055be869",
+  "deliveryTree": "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2",
+  "runtimeOriginCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "runtimeOriginTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+  "runtimeOriginGameSubtree": "7f5a8d5a942c7b30ce56e8504241c2c0a95ad23b",
+  "retainedDeliveryGameSubtree": "066176ccb007198d7c1e8046e8c3c9816cfeabe0",
+  "mainCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "mainAndAdmissionTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+  "sourceIdentityProof": {
+    "path": "/vercel/sandbox/production-cutover-plan-98c71781/SOURCE_MAIN_DELIVERY_IDENTITY_FINAL.json",
+    "bytes": 19329,
+    "sha256": "807681c4039b65245382c1ca4bce8ac5e7444facf9920147df4327285039abc9",
+    "main": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "admission": "113fd49ef7154a796a44e48d518799c0e2e1127f",
+    "mainAndAdmissionTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
+    "source": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "sourceTree": "32484a117240992e3c8b48b4fb7f638b7ccb5f0d",
+    "delivery": "b1d5d76626326cf749312f274d951b87055be869",
+    "deliveryTree": "d9a0053b34b926e1fe9b3c8848b0216aaa3029a2",
+    "provenance": "audit_game independent final source identity receipt"
+  },
+  "build": {
+    "next": "16.3.5 webpack",
+    "node": "v24.24.0",
+    "compiledSuccessfully": true,
+    "typeScriptSuccessfully": true,
+    "staticPagesGenerated": 16,
+    "pitPacksPrepared": 201,
+    "audioSlots": 81,
+    "suppliedAudioRecords": 41,
+    "pitCssStatus": "PASS",
+    "pitCssChecks": 4,
+    "pitCssErrors": [],
+    "timeline": {
+      "cloneStart": [
+        {
+          "timestampMs": 1796883426637,
+          "utc": "2026-12-10T06:17:06.637000+00:00",
+          "text": "Cloning github.com/darknigthmare/yautja-la-longue-chasse (Branch: qualification/source-light-98c71781-20261210, Commit: b1d5d76)"
+        }
+      ],
+      "cloneEnd": [
+        {
+          "timestampMs": 1796884941872,
+          "utc": "2026-12-10T06:42:21.872000+00:00",
+          "text": "Cloning completed: 25:15.235 (m:ss.mmm)"
+        }
+      ],
+      "buildStart": [
+        {
+          "timestampMs": 1796884950841,
+          "utc": "2026-12-10T06:42:30.841000+00:00",
+          "text": "Running \"vercel build\""
+        }
+      ],
+      "nextCompile": [
+        {
+          "timestampMs": 1796885236045,
+          "utc": "2026-12-10T06:47:16.045000+00:00",
+          "text": "✓ Compiled successfully in 3.5min"
+        }
+      ],
+      "typeScript": [
+        {
+          "timestampMs": 1796885557124,
+          "utc": "2026-12-10T06:52:37.124000+00:00",
+          "text": "  Finished TypeScript in 5.3min ..."
+        }
+      ],
+      "pages": [
+        {
+          "timestampMs": 1796885579913,
+          "utc": "2026-12-10T06:52:59.913000+00:00",
+          "text": "✓ Generating static pages using 1 worker (16/16) in 9.0s"
+        }
+      ],
+      "nativeOrigin": [
+        {
+          "timestampMs": 1796885624264,
+          "utc": "2026-12-10T06:53:44.264000+00:00",
+          "text": "{\"status\":\"source-light-native-origin\",\"sha\":\"b1d5d76626326cf749312f274d951b87055be869\",\"sourceCommit\":\"98c71781c27bed31c3e8173d0b4a30a98a91471d\",\"sourceGameTree\":\"7f5a8d5a942c7b30ce56e8504241c2c0a95ad23b\",\"retainedGameTree\":\"066176ccb007198d7c1e8046e8c3c9816cfeabe0\",\"externalBitmapFiles\":15403,\"retainedFiles\":1109,\"verifiedOutputFiles\":1109,\"generatedFilesRemoved\":0,\"originalSourcesPreserved\":true}"
+        }
+      ],
+      "staticOutput": [
+        {
+          "timestampMs": 1796885828845,
+          "utc": "2026-12-10T06:57:08.845000+00:00",
+          "text": "{\"status\":\"compacted\",\"outputFiles\":5590,\"linkedFiles\":5235,\"bytesSaved\":926306045,\"alreadyLinked\":0,\"unmatchedFiles\":355,\"sizeMismatches\":0,\"hashMismatches\":0,\"modeMismatches\":0,\"filesystemMismatches\":0,\"linkFailures\":0,\"sameVolume\":false,\"freeBytesBefore\":25192685568,\"freeBytesAfterLinks\":24987414528,\"sourceFreeBytesAfter\":24987414528,\"finalVolumeRoot\":\"/vercel/output\",\"finalVolumeFreeBytesBefore\":25192685568,\"finalVolumeFreeBytesAfter\":24987414528,\"reclamation\":{\"sameVolume\":false,\"freeBytesBefore\":24987414528,\"freeBytesAfterCache\":24987414528,\"freeBytesAfter\":24987414528,\"requiredCopyBytes\":978427768,\"reserveBytes\":536870912,\"cache\":{\"files\":0,\"bytes\":0},\"ephemeralClone\":{\"files\":0,\"bytes\":0}}}"
+        }
+      ],
+      "buildCompleted": [
+        {
+          "timestampMs": 1796885851077,
+          "utc": "2026-12-10T06:57:31.077000+00:00",
+          "text": "Build Completed in /vercel/output [15m]"
+        }
+      ],
+      "deploymentCompleted": [
+        {
+          "timestampMs": 1796885864695,
+          "utc": "2026-12-10T06:57:44.695000+00:00",
+          "text": "Deployment completed"
+        }
+      ],
+      "cacheUploaded": [
+        {
+          "timestampMs": 1796885928866,
+          "utc": "2026-12-10T06:58:48.866000+00:00",
+          "text": "Build cache uploaded: 8.752s"
+        }
+      ]
+    }
+  },
+  "nativeOrigin": {
+    "status": "source-light-native-origin",
+    "sha": "b1d5d76626326cf749312f274d951b87055be869",
+    "sourceCommit": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+    "sourceGameTree": "7f5a8d5a942c7b30ce56e8504241c2c0a95ad23b",
+    "retainedGameTree": "066176ccb007198d7c1e8046e8c3c9816cfeabe0",
+    "externalBitmapFiles": 15403,
+    "retainedFiles": 1109,
+    "verifiedOutputFiles": 1109,
+    "generatedFilesRemoved": 0,
+    "originalSourcesPreserved": true
+  },
+  "staticOutput": {
+    "status": "compacted",
+    "outputFiles": 5590,
+    "linkedFiles": 5235,
+    "bytesSaved": 926306045,
+    "alreadyLinked": 0,
+    "unmatchedFiles": 355,
+    "sizeMismatches": 0,
+    "hashMismatches": 0,
+    "modeMismatches": 0,
+    "filesystemMismatches": 0,
+    "linkFailures": 0,
+    "sameVolume": false,
+    "freeBytesBefore": 25192685568,
+    "freeBytesAfterLinks": 24987414528,
+    "sourceFreeBytesAfter": 24987414528,
+    "finalVolumeRoot": "/vercel/output",
+    "finalVolumeFreeBytesBefore": 25192685568,
+    "finalVolumeFreeBytesAfter": 24987414528,
+    "reclamation": {
+      "sameVolume": false,
+      "freeBytesBefore": 24987414528,
+      "freeBytesAfterCache": 24987414528,
+      "freeBytesAfter": 24987414528,
+      "requiredCopyBytes": 978427768,
+      "reserveBytes": 536870912,
+      "cache": {
+        "files": 0,
+        "bytes": 0
+      },
+      "ephemeralClone": {
+        "files": 0,
+        "bytes": 0
+      }
+    }
+  },
+  "copyHeadroomAfterRequiredAndReserveBytes": 23472115848,
+  "providerAliases": [
+    "yautja-la-longue-chasse-git-qual-4f92b5-darknigthmares-projects.vercel.app",
+    "yautja-la-longue-chasse.vercel.app",
+    "yautja-la-longue-chasse-darknigthmares-projects.vercel.app"
+  ],
+  "logCollection": {
+    "eventCount": 256,
+    "rawPageCount": 10,
+    "chronologicalForwardPagination": true,
+    "duplicateEntriesWithinTimestampPreserved": true,
+    "lastPageBelowLimit": true,
+    "lastEvent": "Build cache uploaded: 8.752s",
+    "rawText": {
+      "bytes": 10738,
+      "sha256": "14f84c9241b1bcdce9bd041137574f7569e6f6e687f49783b3babf4c323fc335"
+    }
+  },
+  "files": {
+    "provider-ready-status.json": {
+      "path": "/vercel/sandbox/production-56n4/provider-ready-status.json",
+      "bytes": 1297,
+      "sha256": "0a995e4977b82b1156e3f34c3e0f88a11f3ab3addd88137400ec15defccb4e17"
+    },
+    "provider-ready-aliases.json": {
+      "path": "/vercel/sandbox/production-56n4/provider-ready-aliases.json",
+      "bytes": 983,
+      "sha256": "d7fe9d0a90c4b902ff5991fa67f083aa3a4a6827d8381b88ccbf23fcf08d9048"
+    },
+    "native-git.json": {
+      "path": "/vercel/sandbox/production-56n4/native-git.json",
+      "bytes": 148,
+      "sha256": "8125949bbf42bba4d77e24793991408dbe71225767942374c294755be8bd4651"
+    },
+    "native-origin.json": {
+      "path": "/vercel/sandbox/production-56n4/native-origin.json",
+      "bytes": 444,
+      "sha256": "6e6a2ef0143591f63b0a50b7e47a6f9b35c6c246e94b890ead483de4d16e89fa"
+    },
+    "static-output.json": {
+      "path": "/vercel/sandbox/production-56n4/static-output.json",
+      "bytes": 878,
+      "sha256": "102f22f530c31e6da2cf6bbfece91b15bdda70986acfd12f6a241bac8e2e5a65"
+    },
+    "pit-css.json": {
+      "path": "/vercel/sandbox/production-56n4/pit-css.json",
+      "bytes": 4587,
+      "sha256": "891733052736714626436c3b9131ece50f714ad1dba18dc05c5a59814c09f650"
+    },
+    "build-complete-events.json.gz": {
+      "path": "/vercel/sandbox/production-56n4/build-complete-events.json.gz",
+      "bytes": 5681,
+      "sha256": "016daefc2e12a6cf19e0dae32e3aad2cb40a0a96631a7ba9142fdff339758455"
+    },
+    "build-complete-pages.json.gz": {
+      "path": "/vercel/sandbox/production-56n4/build-complete-pages.json.gz",
+      "bytes": 6140,
+      "sha256": "80816e3d8b69be6702f6838b1efac7b400ac4bdc96fe4a76f1ab480dd6c911c0"
+    },
+    "build-complete.log.gz": {
+      "path": "/vercel/sandbox/production-56n4/build-complete.log.gz",
+      "bytes": 4078,
+      "sha256": "38709b9c2e7d1644238e6ce0b604030443964701f13fe7214c07d83d8511a5d4"
+    }
+  },
+  "newProductionBuildObservedIndependentlyOfPreview": true,
+  "scope": "Provider build, immutable source identity, compiled CSS, native output guard, final static copy, READY and aliases. Public HTTP and browser checks are separate root-owned evidence.",
+  "remoteMutationPerformedByThisMonitor": false
+}

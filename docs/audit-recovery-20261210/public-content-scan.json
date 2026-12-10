@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 3,
+  "status": "PASS_NO_SIGNED_URL_OR_CREDENTIAL_PATTERN",
+  "scannedAtUtc": "2026-12-10T03:14:41.116669+00:00",
+  "files": [
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/build-audit-relay-v1.py",
+      "bytes": 28198,
+      "sha256": "18925301cce66bcc1993779857092e0b238614aa3e3b9569f7b377832a2f4a58"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/prepared-data-20261210.json",
+      "bytes": 97067,
+      "sha256": "4517d8b2d7227c8ef11595aaff00da940b0ef0a1497290fd465bedfd08815a3a"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/FINAL_FACTS_TEMPLATE_NOT_EXECUTABLE.json",
+      "bytes": 2323,
+      "sha256": "aa0fdc3c382cbd1d152f7115d7c386c869f1097df64463ac84f5693ef455b09c"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/RECONSTRUCTION_STRUCTURAL_CHECK_v4.json",
+      "bytes": 4832,
+      "sha256": "112e8cc110328163b208aeea09c5efee3ad7dd320370778a38225f1e5aab80bb"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/INDEPENDENT_GENERATOR_REVIEW_FINAL.json",
+      "bytes": 5159,
+      "sha256": "df87c58c39a19108ab7caf2d5a512072398e01bdd966160513143298c94c6f47"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/checkpoint-8c4884c3.json",
+      "bytes": 832,
+      "sha256": "89fc8e595f0d4765e0381a5636598e7af600f46a4d38dadeb660832394ddf7a2"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/README.md",
+      "bytes": 6190,
+      "sha256": "6f38c29e8fa93fcd61c77df7dbf83ddde026524c4dd16da6b986bb3d1a4adb36"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/final-export-plan.json",
+      "bytes": 3708,
+      "sha256": "ce7d6b2b4aaacf9726fc03725e53d96622059ea8e92f9d7322b1abf7d33508c0"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/dated-observations-8c4884c3.json",
+      "bytes": 1364,
+      "sha256": "38f2a0bcdca2b1cd6b381ee0f16ce5cdc1f6e2b44a7c53145eb5ffe21b6d2971"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/PROVENANCE.json",
+      "bytes": 2720,
+      "sha256": "d919139bce892f473f68869e186d63f840c803d78db0ef0e6a3b02e0c1a21484"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/README.md",
+      "bytes": 1238,
+      "sha256": "adfe77c11e5aa5110f0792b82ee918e68fb389758e607e7c15a5177b11c02147"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/admit-metadata.py",
+      "bytes": 11044,
+      "sha256": "1f29ae3afe857a737935b25e5f74c28af1f8607f9597647170e9b2df9f0808e1"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/compose-admission-recovery.py",
+      "bytes": 6596,
+      "sha256": "fa24b91362357c4a74f567bd565bc75403684830498e6c9706fe111572ce3d73"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/review-secondary-reconstructed.py",
+      "bytes": 15246,
+      "sha256": "ab25f56fcdbd9bb8946d046547ebbb1bdf10a0286ddf8ae18ca953a0fd86c671"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/admission-protocols/root-review.py",
+      "bytes": 8042,
+      "sha256": "08fe392b0dc4f1364dde7c3f85dea9f3a65651d1f61aaa346ffd49c4673f4b10"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/prepare-final-editorial-overlay.py",
+      "bytes": 9097,
+      "sha256": "53dea4939d6787b5d3d2f3b30dd879985d274eacb6e28f940d3f75e777242679"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/EDITORIAL_TRANSITION_PLAN.json",
+      "bytes": 2529,
+      "sha256": "7b77f7223650be9640af2ea2d14a7f80917c13f73ae7af40c64e01a8464eb561"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/PUBLIC_DELIVERY_VERIFIER_STATIC_REVIEW.json",
+      "bytes": 1994,
+      "sha256": "2f6da08a74f3baef1f051cf32100765dc5cb32f6e8b1e8c4a07929f7ea1a3a0a"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_CLINICAL_8C_NOT_APPLIED.json",
+      "bytes": 1197,
+      "sha256": "8d8f97be0ad52e4ba408daa869d965a709d5d63e7b7c35d25299656c55407ef5"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_LATEST_UPDATES_NOT_APPLIED.json",
+      "bytes": 1614,
+      "sha256": "85db380687e2bed73f01ddd324589a62c665593843d0592563ffe8f9153a2900"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/SCOPED_V112_MOUNTED_8C_NOT_APPLIED.json",
+      "bytes": 1221,
+      "sha256": "453d49fb8f8d5515369968f04fd48cea0ccf3b453c32ba66615da7add6129597"
+    },
+    {
+      "plannedGitPath": "docs/audit-recovery-20261210/INDEPENDENT_EDITORIAL_HELPER_REVIEW.json",
+      "bytes": 2777,
+      "sha256": "d8367517d84d7aa653bab4518faa0940960fe780344ad4e0d21f87496c108fb4"
+    }
+  ],
+  "httpsOrHttpUrlOccurrences": 97,
+  "findings": [],
+  "scope": "Explicit public-text allowlist with reconstructed admission scripts and reviewed editorial mechanism. Final generated reports must be scanned again.",
+  "rawArchiveIncluded": false,
+  "finalOutputsScanned": false
+}

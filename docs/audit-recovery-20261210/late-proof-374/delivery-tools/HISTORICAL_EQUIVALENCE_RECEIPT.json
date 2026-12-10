@@ -1,0 +1,47 @@
+{
+  "schema": "yautja.three-tree-historical-equivalence-check.v1",
+  "status": "PASS_READ_ONLY_EQUIVALENCE_ON_5AD_5AEE_NOT_FUTURE_QUALIFICATION",
+  "recordedAtUtc": "2026-12-10T04:04:56.821001+00:00",
+  "sourceCommit": "5ad1aa6bbfe389fdac1cfac634b539079493d74b",
+  "historicalDeliveryCommit": "5aee587b8bc5b5b17b9938b85f5f1b35acd31662",
+  "sourceTree": "f60a8f485eb96459aa7ab17391b98231a70da3ed",
+  "expectedDeliveryTree": "27449fa919a2b11d7d48c6223d7901bd91a2dde7",
+  "allProjectedPathsModesBlobsEqualActualDelivery": true,
+  "retainedFiles": 1109,
+  "externalBitmaps": 15403,
+  "treeRequests": 3,
+  "expectedResponseShas": [
+    "066176ccb007198d7c1e8046e8c3c9816cfeabe0",
+    "96f62a19d202755d394a60579635cc740f871efd",
+    "27449fa919a2b11d7d48c6223d7901bd91a2dde7"
+  ],
+  "apiEntryCounts": [
+    1109,
+    1,
+    6
+  ],
+  "optimizer": {
+    "file": "/vercel/sandbox/source-light-next-delivery-plan/tools/prepare-three-tree-api-plan-v1.py",
+    "bytes": 10684,
+    "sha256": "74f9b208af5f9041be75060b61b214dcb0b881bf8e7749713b907eed2ef20778"
+  },
+  "reviewedComposerSha256": "b0256304782112d75423ecd825c639526e27ca986ce9dee73bbe8515e73bd9d1",
+  "plan": {
+    "file": "historical-three-tree-plan.json",
+    "bytes": 244839,
+    "sha256": "81434bc2d865fecda3ac3ccd4bdc0ef5d5727b37d5df99d222740126220216ad"
+  },
+  "operations": {
+    "gitWrites": false,
+    "fetch": false,
+    "apiCalls": false,
+    "futureComposition": false,
+    "build": false,
+    "http": false,
+    "imageBytesRead": false
+  },
+  "limitations": [
+    "Historical reference only; no new source or deployment is qualified.",
+    "The three future API responses must each match the independently calculated SHA before any commit or ref publication."
+  ]
+}

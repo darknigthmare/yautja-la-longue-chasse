@@ -1,0 +1,27 @@
+{
+  "status": "PASS_ROOT_BOUNDED_POLICY_V2_REVIEW_NOT_EXECUTED",
+  "reviewedAtUtc": "2026-12-10T04:41:52.840196+00:00",
+  "files": [
+    {
+      "path": "tools/compose-source-light-next-v2.py",
+      "sha256": "c1792aff45d055dc5d1f8f12cde0b38baecbff1f2b58a7c4fe5a372966c1d7fc"
+    },
+    {
+      "path": "tools/prepare-three-tree-api-plan-v2.py",
+      "sha256": "464fef0262fb681a40bd1fa064399fcd1fafe42f860795e5b0a06b9c8a13e494"
+    }
+  ],
+  "scope": [
+    "Complete v1 read and v2 diff reviewed. Exactly two app before/after mode/blob tuples allowed; any other app delta refuses.",
+    "Audio constrained to exact historical and corrected atomic producer blobs.",
+    "All public,desktop,build,configs,other build inputs,ignore and native producer guards retained. All retained delivery paths equal actual canonical source.",
+    "Pure serializer unchanged; optimizer changes only composer pin. Three exact server response hashes still required.",
+    "Historical app/build identity explicitly false; no old READY transfer."
+  ],
+  "source": "98c71781c27bed31c3e8173d0b4a30a98a91471d",
+  "sourceReviewSha256": "9f0c033e9596ca8c2c4f4df97c69948f1964bd23289d35811de50b056dfb4232",
+  "limits": [
+    "Composition and new build not executed.",
+    "A preview of98c is allowed as a source/build qualification, not candidate admission or production authorization. Candidate98c failed old audio provenance pin before generation; that must be repaired and final source CI must pass before merge/production."
+  ]
+}

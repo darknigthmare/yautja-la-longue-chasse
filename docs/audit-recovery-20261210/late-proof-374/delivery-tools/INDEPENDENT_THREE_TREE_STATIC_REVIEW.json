@@ -1,0 +1,27 @@
+{
+  "schema": "yautja.three-tree-api-static-review.v1",
+  "status": "PASS_STATIC_ROOT_REVIEW_FUTURE_EXECUTION_PENDING",
+  "recordedAtUtc": "2026-12-10T04:07:21.968959+00:00",
+  "files": [
+    {
+      "path": "tools/prepare-three-tree-api-plan-v1.py",
+      "bytes": 10684,
+      "sha256": "74f9b208af5f9041be75060b61b214dcb0b881bf8e7749713b907eed2ef20778"
+    },
+    {
+      "path": "three-tree-historical-reference/HISTORICAL_EQUIVALENCE_RECEIPT.json",
+      "bytes": 1727,
+      "sha256": "7ca10ee7a9f95a04c79cea9846ab1a439e6f4bf7531927e5a4a76b8e93f1b44d"
+    }
+  ],
+  "review": [
+    "Read the complete optimizer and historical receipt. Only the hash-pinned pure compose function is extracted by AST; no composer main, Git mutation or network operation runs.",
+    "Reconstructs canonical tree, native manifest coverage and reviewed target metadata; then derives game without base, public replacement from base, and six exact root edits from base.",
+    "Manifest bytes, commit object, composition receipt and source/public pins are validated. Projected paths/modes/objects must equal the already-reviewed target tree.",
+    "Three sequential server responses must equal their expected SHA; no commit or ref may be created on mismatch. Historical equivalence on5ad/5aee is not a new source build proof."
+  ],
+  "limits": [
+    "This root review ran no composition, API mutation, image decode, browser or build.",
+    "If composer changes for an actual application fix, optimizer exact hash must be updated and reviewed against that bounded change before use."
+  ]
+}
