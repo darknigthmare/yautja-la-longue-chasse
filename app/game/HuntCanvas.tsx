@@ -9,7 +9,16 @@ import { isPlayerAnatomicalTraumaV1, normalizePlayerInjuryModeV1, observePlayerA
   PLAYER_ANATOMICAL_ATTACK_V1, type PlayerAnatomicalTraumaV1 } from "./systems/playerProstheticsCombatV1";
 import type { PlayerInjuryModeV1 } from "./systems/playerProstheticsV1";
 
-import { VISION_MODES, cycleVisionMode, effectiveVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionMode, type VisionSignature } from "./visionMaterials";
+import { VISION_MODES, cycleVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionMode, type VisionRenderMode, type VisionSignature } from "./visionMaterials";
+import { biomaskVisionModeV1, biomaskVisionLabelV1 } from "./biomaskVisionV1";
+import { BIOMASK_RECOVERY_RANGE_V1, createBiomaskLifecycleV1, normalizeBiomaskLifecycleV1,
+  commandBiomaskV1, stepBiomaskV1, damageBiomaskV1, interruptBiomaskV1, biomaskWornV1,
+  biomaskOnlineV1, biomaskConditionLabelV1, type BiomaskLifecycleV1, type BiomaskContextV1,
+  isBiomaskRuntimeConsistentV1, type BiomaskResultV1, type BiomaskCommandV1, type BiomaskReasonV1 } from "./systems/biomaskLifecycleV1";
+import { sampleBiomaskPresentationV1, solveBiomaskRigV1, biomaskObjectMatrixV1, biomaskObjectFrameV1,
+  biomaskGroundMatrixV1, drawBiomaskVaporV1, drawBiomaskDamageV1, biomaskLifecycleSfxV1,
+  drawBiomaskOpticDamageV1, type BiomaskAttachmentV1 } from "./biomaskPresentationV1";
+import { biomaskLimbClipV1 } from "./biomaskLimbClipV1";
 import { createVisionCanvasContext, withVisionSignature, unwrapVisionCanvasContext, markVisionImageImmutable, markVisionProcessed, currentCanvasVision } from "./visionCanvas";
 import { registeredHunterVisionPartV269, userHunterSlotVisionV269, withHunterVisionSignalsV269, withHunterVisionPartV269, type HunterVisionPartV269, type HunterVisionSignalsV269 } from "./hunterVisionV269";
 import type { YautjaFaceIntentV269 } from "./facialMixerV269";
@@ -238,6 +247,7 @@ import { freshJumpAssistState, stepJumpAssist, predictLandingWithinBuffer, type 
 import { discoverWorldScreen, normalizeVisitedScreenIds } from "./systems/explorationMap";
 import {
   HUNTER_RIG_CANVAS,
+  invertAffine,
   multiplyAffine,
   relativeBoneMatrix,
   solveHunterRig,
@@ -715,6 +725,7 @@ type Action =
   | "weaponNext"
   | "aim"
   | "mask"
+  | "maskDrop"
   | "vision"
   | "maskFlash"
   | "yautjaClick"
@@ -791,6 +802,8 @@ interface PlayerState extends Vec2 {
   weaponAmmoLimitsV275?: [number, number];
   cloaked: boolean;
   maskOn: boolean;
+  /** One physical item. maskOn is its derived electronic availability. */
+  biomaskV1?: BiomaskLifecycleV1 | null;
   /** Cosmetic timestamps use the pause-safe hunt clock. */
   aiming: boolean;
   aimAngle: number;
@@ -1182,22 +1195,148 @@ function requestHunterMaskFlash(state: GameState, appearance: HunterAppearance, 
   return pulseHunterMask(state, state.elapsed, cause, normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash);
 }
 
-/** A native mask and a historical mask have the same diegetic controls. */
-function toggleHunterMask(state: GameState, appearance: HunterAppearance): void {
-  if (!hunterAppearanceHasMask(appearance)) {
-    state.player.maskOn = false;
-    bindHunterMask(state, {maskId: appearance.biomaskId, worn: false, now: state.elapsed});
-    announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
-    return;
+/** Anatomy/part ownership stays with the frozen appearance, including modular masks. */
+function hunterBiomaskIdV1(appearance: HunterAppearance): string | null {
+  if (!hunterAppearanceHasMask(appearance)) return null;
+  return normalizeUserHunterVariant(appearance.userVariant)
+    ? userHunterVariantParts(appearance).find(part => part.slot === "mask")?.id ?? appearance.biomaskId
+    : appearance.biomaskId;
+}
+
+function hunterBiomaskWornV1(player: PlayerState): boolean {
+  return player.biomaskV1 === undefined ? player.maskOn : biomaskWornV1(player.biomaskV1);
+}
+
+/** Recover the exact selected source-to-head fit, including a borrowed modular head. */
+function hunterBiomaskAttachmentV1(appearance: HunterAppearance, frame: HunterRigFrame): BiomaskAttachmentV1 {
+  const layer = normalizeUserHunterVariant(appearance.userVariant)
+    ? userHunterVariantLayers(appearance, frame, true).find(entry => entry.part.slot === "mask") : undefined;
+  return layer ? { placement: layer.part.placement,
+    matrix: multiplyAffine(invertAffine(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head")), layer.matrix) }
+    : hunterMaskFitV1(appearance);
+}
+
+function huntBiomaskVisionV1(state: GameState): VisionRenderMode {
+  return biomaskVisionModeV1(getSessionVisionMode(state), state.player.biomaskV1,
+    state.fieldWorkAppearanceV270);
+}
+
+function hunterBiomaskContextV1(state: GameState): BiomaskContextV1 {
+  const player = state.player, x = player.x + player.width / 2, y = player.y + player.height;
+  const requestedX = clamp(x + player.facing * 26, 10, state.world.width - 10);
+  const clearDrop = huntDeviceLineClearV275(state, { x, y: y - 10 }, { x: requestedX, y: y - 10 });
+  const dropX = clearDrop ? requestedX : x;
+  const floors = state.world.platforms.filter(platform => dropX >= platform.x && dropX <= platform.x + platform.width && platform.y >= y - 8);
+  const dropY = Math.min(state.world.floorY, ...floors.map(platform => platform.y));
+  const ground = player.biomaskV1?.ground;
+  return { x, y, facing: player.facing,
+    alive: player.health > 0 && state.phase !== "dead" && state.phase !== "finished",
+    grounded: player.grounded, climbing: player.climbing,
+    busy: !!state.mountV1 && state.mountV1.state.phase !== "on-foot" || !!state.huntRites?.operation || !!state.huntRites?.carryingCorpseId ||
+      !!state.fieldGadgetsV1?.operation || state.trophyExtracting || !!state.trophyVictory && !state.trophyVictory.complete ||
+      !!player.medicompTreatment && !player.medicompTreatment.interrupted ||
+      player.melee.phase !== "idle" || player.weaponChargeSeconds > 0 ||
+      state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure",
+    obstructed: !!ground && !huntDeviceLineClearV275(state,
+      { x, y: y - 12 }, { x: ground.x, y: ground.y - 6 }),
+    dropPosition: { x: dropX, y: Math.max(y - 8, dropY) } };
+}
+
+const BIOMASK_REFUSALS_V1: Record<BiomaskReasonV1, string> = {
+  busy: "Libère tes mains avant de manipuler le biomask.", unavailable: "Biomask indisponible.",
+  airborne: "Rejoins un appui pour manipuler le biomask.", climbing: "Quitte la prise d’escalade pour libérer tes mains.",
+  obstructed: "Un obstacle empêche de récupérer le masque.", "too-far": "Approche le masque au sol pour le récupérer.",
+  "not-on-ground": "Le masque n’est pas au sol.", "not-carried": "Récupère d’abord le masque au sol.",
+  "already-worn": "Le masque est déjà porté.", "already-stowed": "Le masque est déjà rangé.",
+  broken: "Biomask hors service : ses débris peuvent être ramenés, pas réactivés sur place.",
+  "not-worn": "Aucun masque porté.", "not-head-hit": "Le biomask n’a pas été touché.",
+  "invalid-damage": "Impact non applicable.", "invalid-clock": "Manipulation suspendue.",
+  "invalid-position": "Aucun appui valide pour cette manipulation.",
+};
+
+function applyHunterBiomaskResultV1(state: GameState, result: BiomaskResultV1): void {
+  const wasOnline = state.player.maskOn;
+  state.player.biomaskV1 = result.state;
+  state.player.maskOn = biomaskOnlineV1(result.state);
+  if (wasOnline && !state.player.maskOn) {
+    state.plasmaLock = null; state.scanPulse = 0;
+    clearHunterMask(state);
   }
-  state.player.maskOn = !state.player.maskOn;
-  bindHunterMask(state, {maskId: appearance.biomaskId, worn: state.player.maskOn, now: state.elapsed});
-  if (state.player.maskOn) requestHunterMaskFlash(state, appearance, "activation");
-  announce(state, state.player.maskOn ? "Biomask verrouillé." : "Biomask retiré.", 1.4, "routine");
-  queueSound(state, state.player.maskOn ? "mask-on" : "mask-off");
+  for (const event of result.events) {
+    const sound = biomaskLifecycleSfxV1(event);
+    if (sound) queueSound(state, sound);
+    if (event.type === "air-release" || event.type === "ground-impact")
+      emitNoise(state, "landing", event.type === "air-release" ? .16 : .23, 100,
+        { x: event.x ?? state.player.x + state.player.width / 2, y: event.y ?? state.player.y + 30 });
+    if (event.type === "boot" && state.fieldWorkAppearanceV270) requestHunterMaskFlash(state, state.fieldWorkAppearanceV270, "activation");
+    if (event.type === "failure") announce(state, "Biomask hors service — retrait d’urgence. Le masque reste récupérable.", 4, "tactical");
+    else if (event.type === "pickup") announce(state, result.state.condition > 0
+      ? "Biomask récupéré et rangé. Remets-le pour rétablir les capteurs."
+      : "Biomask cassé récupéré : état et pièces conservés.", 2.5, "routine");
+    else if (event.type === "boot") announce(state, "Biomask verrouillé · capteurs synchronisés.", 1.8, "routine");
+  }
+}
+
+function commandHunterBiomaskV1(state: GameState, command: BiomaskCommandV1): boolean {
+  if (state.paused || state.phase === "dead" || state.phase === "finished") return false;
+  const mask = state.player.biomaskV1;
+  if (!mask) {
+    state.player.maskOn = false; state.plasmaLock = null; state.scanPulse = 0; clearHunterMask(state);
+    announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine"); return false;
+  }
+  if ((command.type === "recover" || command.type === "toggle") && mask.ground) {
+    const dx = mask.ground.x - state.player.x - state.player.width / 2;
+    if (Math.hypot(dx, mask.ground.y - state.player.y - state.player.height) > Math.min(BIOMASK_RECOVERY_RANGE_V1, state.player.height * .28)) {
+      announce(state, "Approche encore : la main doit atteindre le masque.", 2, "routine"); return false;
+    }
+    if (Math.abs(dx) > 1) state.player.facing = dx < 0 ? -1 : 1;
+  }
+  const result = commandBiomaskV1(mask, command, hunterBiomaskContextV1(state));
+  applyHunterBiomaskResultV1(state, result);
+  if (!result.accepted && result.reason) announce(state, BIOMASK_REFUSALS_V1[result.reason], 2.2, "routine");
+  if (result.accepted) { state.player.aiming = false; state.plasmaLock = null; }
+  return result.accepted;
+}
+
+const BIOMASK_INTERRUPTING_ACTIONS_V1: readonly Action[] = [
+  "left", "right", "up", "down", "jump", "leap", "melee", "weapon", "aim", "heal", "gearOne", "gearTwo", "cloak",
+];
+function updateHunterBiomaskV1(state: GameState, input: InputHub, delta: number): void {
+  const mask = state.player.biomaskV1;
+  if (!mask || state.paused) return;
+  const context = hunterBiomaskContextV1(state);
+  const interrupted = mask.operation && BIOMASK_INTERRUPTING_ACTIONS_V1.some(action =>
+    input.pressed.has(action) || isHeld(input, action));
+  applyHunterBiomaskResultV1(state, interrupted
+    ? interruptBiomaskV1(mask, context) : stepBiomaskV1(mask, delta, context));
+}
+
+/** A checkpoint cannot supply another selected mask or place it outside this terrain. */
+function biomaskCheckpointMatchesV1(state: GameState, checkpoint: MissionCheckpointPayload): boolean {
+  const saved = checkpoint.player.biomaskV1;
+  if (saved === undefined) return true;
+  const expected = state.player.biomaskV1?.maskId;
+  if (saved === null) return !expected && !checkpoint.player.maskOn;
+  if (!expected || !normalizeBiomaskLifecycleV1(saved, expected)) return false;
+  return [saved.ground, saved.operation?.ground].every(point => !point ||
+    point.x >= 0 && point.x <= state.world.width && point.y >= (state.world.minY ?? 0) - 128 && point.y <= state.world.floorY + 32);
+}
+
+/** Retry returns the hunter to safety, never repairs or duplicates the physical item. */
+function biomaskForRetryV1(state: GameState): BiomaskLifecycleV1 | null | undefined {
+  const mask = state.player.biomaskV1;
+  return mask ? normalizeBiomaskLifecycleV1(mask.operation
+    ? interruptBiomaskV1(mask, hunterBiomaskContextV1(state)).state : mask) : mask;
+}
+
+/** Commands enqueue physical gestures; device availability changes at their real phase boundary. */
+function toggleHunterMask(state: GameState): void {
+  commandHunterBiomaskV1(state, { type: "toggle" });
 }
 
 interface AssetBank {
+  /** Visual compositor inspection only; never supplied to a playable hunt. */
+  bareBiomaskInspectionV1?: boolean;
   nativePredationV3?: { appearance: HunterAppearance; loadout: Loadout; assets: AssetBank };
   authoredSpritesV1?: HuntAuthoredImageBankV1;
   huntSupportV1?: HuntSupportAssetBankV1;
@@ -1511,7 +1650,7 @@ interface UiSnapshot {
     actors: { id: string; rosterId: string; x: number; y: number; health: number | null; alive: boolean; active: boolean; disposition: string }[];
   };
   leap?: { phase: string; charge: number; valid: boolean; cost: number };
-  visionMode: VisionMode;
+  visionMode: VisionRenderMode;
   scoutTargetV4?: HuntScoutTargetStateV4;
   scoutTargetPreviewsV4?: GameState["scoutTargetPreviewsV4"];
   scoutTargetBoundsV4?: HuntScoutTargetBoundsV4 | null;
@@ -1573,6 +1712,7 @@ interface UiSnapshot {
   activeWeaponSlot: 0 | 1;
   cloaked: boolean;
   maskOn: boolean;
+  biomaskV1?: BiomaskLifecycleV1 | null;
   aiming: boolean;
   climbing: boolean;
   gearSlots: [GearSlotSnapshot, GearSlotSnapshot];
@@ -2020,6 +2160,10 @@ function solvePlayerRigFrame(
   if (leapPose) Object.assign(rigInput, leapPose);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
   const finishFrame = (frame: HunterRigFrame) => appearance?.userVariant ? retargetUserHunterRigFrame(appearance, frame) : frame;
+  const maskPresentation = sampleBiomaskPresentationV1(player.biomaskV1, { reducedMotion });
+  const maskAppearance = appearance ?? state.fieldWorkAppearanceV270;
+  if (maskPresentation && maskAppearance) return solveBiomaskRigV1(rigInput, maskPresentation, finishFrame,
+    hunterBiomaskAttachmentV1(maskAppearance, finishFrame(solveHunterRig(rigInput))));
   const gadgetWork = fieldWork ? null : currentHuntFieldGadgetWorkV1(state, player);
   if (fieldWork) {
     const workAppearance = appearance ?? state.fieldWorkAppearanceV270;
@@ -2580,6 +2724,7 @@ function makeGameState(
       weaponAmmoLimitsV275: [...weaponAmmo],
       cloaked: false,
       maskOn: hunterInitialMaskState(appearance),
+      biomaskV1: createBiomaskLifecycleV1(hunterBiomaskIdV1(appearance)),
       aiming: false,
       aimAngle: 0,
       aimPoint: { x: 650, y: FLOOR_Y - 90 },
@@ -2981,7 +3126,7 @@ function updateHuntPodRecovery(state: GameState, delta: number): void {
 
 function companionPlayerState(player: PlayerState, member: HuntCompanion): PlayerState {
   const closeKitV27=companionCloseCombatKitV27(member.id,member.order);
-  return { ...player, ...member, previousY: member.y, cloaked: false, maskOn: true, aiming: false,
+  return { ...player, ...member, previousY: member.y, cloaked: false, maskOn: true, biomaskV1: undefined, aiming: false,
     medicompTreatment: undefined,
     aimAngle: member.facing > 0 ? 0 : Math.PI, aimPoint: { x: member.x + member.facing * 100, y: member.y + 45 },
     climbZoneId: null, canopySwing: null, activeWeaponSlot: closeKitV27.weaponSlot, gauntletOpen: 0,
@@ -3120,6 +3265,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
     ...player,
     aimPoint: { ...player.aimPoint },
     canopySwing: player.canopySwing ? { ...player.canopySwing } : null,
+    ...(player.biomaskV1 !== undefined ? { biomaskV1: player.biomaskV1 ? normalizeBiomaskLifecycleV1(player.biomaskV1) : null } : {}),
     ...(player.medicompTreatment ? { medicompTreatment: { ...player.medicompTreatment } } : {}),
     weaponAmmo: [...player.weaponAmmo] as [number, number],
     ...(player.weaponAmmoLimitsV275 ? { weaponAmmoLimitsV275: [...player.weaponAmmoLimitsV275] as [number, number] } : {}),
@@ -3843,6 +3989,7 @@ function deserializeActiveHuntCheckpoint(
     typeof checkpoint.player.grounded !== "boolean" ||
     typeof checkpoint.player.cloaked !== "boolean" ||
     typeof checkpoint.player.maskOn !== "boolean" ||
+    !isBiomaskRuntimeConsistentV1(checkpoint.player.biomaskV1, checkpoint.player.maskOn) ||
     typeof checkpoint.player.aiming !== "boolean" ||
     typeof checkpoint.player.climbing !== "boolean" ||
     (checkpoint.player.climbReattachSeconds !== undefined &&
@@ -4094,6 +4241,8 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
+  if (!biomaskCheckpointMatchesV1(state, checkpoint)) return { ...state, paused: true,
+    message: "Le biomask enregistré ne correspond pas à cette sortie ; reprise refusée.", messageTimer: 5 };
   if (!nativePredationCheckpointMatchesV3(state, checkpoint) || state.badBloodNativeV3 && mode === "retry")
     return { ...state, paused: true, message: "Cette rencontre ne peut pas effacer un acte enregistré.", messageTimer: 8 };
   if ((state.reserveCaptureV2 !== undefined) !== (checkpoint.reserveCaptureV2 !== undefined) ||
@@ -4151,6 +4300,11 @@ function restoreCheckpoint(
     restoredRites?.corpses??[],discoveryActorsV112(checkpoint.enemies),checkpoint.elapsed);
   if(!restoredEcosystem)return {...state,paused:true,message:"Les événements de découverte ne correspondent pas aux proies et témoins ; reprise refusée.",messageTimer:5};
   const player = clonePlayerState(checkpoint.player);
+  player.biomaskV1 = mode === "retry" ? biomaskForRetryV1(state)
+    : checkpoint.player.biomaskV1 === undefined
+      ? createBiomaskLifecycleV1(state.player.biomaskV1?.maskId, checkpoint.player.maskOn)
+      : checkpoint.player.biomaskV1 ? normalizeBiomaskLifecycleV1(checkpoint.player.biomaskV1) : null;
+  player.maskOn = biomaskOnlineV1(player.biomaskV1);
   const ammoLimits = state.player.weaponAmmoLimitsV275;
   if (ammoLimits) {
     // The departure loadout remains authoritative. Old polearms had unlimited
@@ -5068,7 +5222,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     heritageField: heritageField?.active() ? {
       x: heritageField.marker.x, readable: canReadHuntHeritageFieldV152(state, heritageField.marker),
     } : null,
-    visionMode: effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn),
+    visionMode: huntBiomaskVisionV1(state),
     smartDiscFlight: disc ? (disc.returning ? "returning" : "outbound") : null,
     wristcomp: state.wristcomp ?? EMPTY_WRISTCOMP,
     wristcompTrackUnavailable: state.trophyExtracting || (state.trophyVictory && !state.trophyVictory.complete) ||
@@ -5154,6 +5308,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     activeWeaponSlot: state.player.activeWeaponSlot,
     cloaked: state.player.cloaked,
     maskOn: state.player.maskOn,
+    biomaskV1: state.player.biomaskV1 ? normalizeBiomaskLifecycleV1(state.player.biomaskV1) : null,
     aiming: state.player.aiming,
     plasmaLock: state.plasmaLock,
     plasmaChargeSeconds: state.energyWeaponsLocked ? 0 : state.player.weaponChargeSeconds,
@@ -6255,17 +6410,18 @@ function drawAtomicBodyPart(
 ): void {
   const boneId = HUNTER_BODY_PART_BONES[partId];
   const source = coveredHead ?? assets.hunterBodyParts[partId];
+  const clip = biomaskLimbClipV1(source, partId, hunterBodyPartClipV62(appearance.bodyMorphId, partId));
   drawRegisteredLayer(
     context,
     source,
     frame,
     boneId,
-    { filter: hunterBodyPartColorV62(appearance.bodyMorphId, partId, bodyFilter(appearance)), placement: hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), clip: hunterBodyPartClipV62(appearance.bodyMorphId, partId), chromatics: { appearance, channel: "skin", piece: "skin" },
+    { filter: hunterBodyPartColorV62(appearance.bodyMorphId, partId, bodyFilter(appearance)), placement: hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), clip, chromatics: { appearance, channel: "skin", piece: "skin" },
       decalZone:partId==="head"?"face":partId==="torso"?"body":undefined,
       facialPerformanceV267: partId === "head" && !coveredHead ? facialPerformanceV267 : undefined },
   );
   if (!(partId === "head" && !coveredHead && facialPerformanceV267 && hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId))) drawSkinPatternV146(context, source, frame, boneId, appearance,
-    hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), hunterBodyPartClipV62(appearance.bodyMorphId, partId));
+    hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), clip);
   if (!hunterBodyPartHasNet(appearance.bodyMorphId, partId)) return;
   drawRegisteredLayer(
     context,
@@ -6274,7 +6430,7 @@ function drawAtomicBodyPart(
     boneId,
     {
       filter: hunterBodyPartColorV62(appearance.bodyMorphId, partId, bodyFilter(appearance)),
-      clip: hunterBodyPartClipV62(appearance.bodyMorphId, partId),
+      clip,
       chromatics: { appearance, channel: "outfit", piece: "fishnet" },
       alpha:
         appearance.armorStyleId === "feral"
@@ -6754,7 +6910,7 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
   const player: PlayerState = { ...state.player, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
     health: enemy.health, maxHealth: enemy.maxHealth, previousY: enemy.y, velocityX: enemy.velocityX, velocityY: 0,
     facing: enemy.facing, grounded: true, climbing: false, climbZoneId: null, canopySwing: null,
-    cloaked: false, maskOn: !!visual.appearance.biomaskId, aiming: false, medicompTreatment: undefined,
+    cloaked: false, maskOn: !!visual.appearance.biomaskId, biomaskV1: undefined, aiming: false, medicompTreatment: undefined,
     aimAngle: enemy.facing > 0 ? 0 : Math.PI, aimPoint: { x: enemy.x + enemy.facing * 120, y: enemy.y + 45 },
     activeWeaponSlot: 0, gauntletOpen: 0, bladeExtension: state.badBloodNativeV3?.assault ? 1 : .15,
     attackFlash: enemy.telegraph > 0 ? .15 : 0, melee: createHuntMeleeState(),
@@ -6776,6 +6932,48 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
 }
 
 /** Complete modular replacement, keeping the real equipped weapons and their existing combat transforms. */
+function drawHuntBiomaskObjectV1(context: CanvasRenderingContext2D, state: GameState, appearance: HunterAppearance,
+  assets: AssetBank, frame: HunterRigFrame, matrix: AffineMatrix): void {
+  const attachment = hunterBiomaskAttachmentV1(appearance, frame);
+  const layer = normalizeUserHunterVariant(appearance.userVariant)
+    ? userHunterVariantLayers(appearance, frame, true).find(entry => entry.part.slot === "mask") : undefined;
+  if (layer) {
+    const image = assets.hunterUserVariants[layer.part.id];
+    if (image) withHunterVisionPartV269(context, "biomask", () =>
+      drawPaintedUserHunterLayerV251(context, image, { ...layer, matrix }, appearance));
+  } else if (appearance.biomaskId) {
+    const objectFrame = biomaskObjectFrameV1(frame, matrix);
+    drawRegisteredLayer(context, assets.hunterMask, objectFrame, "head", {
+      placement: attachment.placement, chromatics: {
+        appearance: { ...appearance, chromaticsV113: maskChromaticsForAppearanceV131(appearance) },
+        channel: "biomask", piece: "biomask" }, decalZone: "biomask" });
+    drawMarksV146(context, frame, appearance, "biomask", attachment.placement, matrix);
+  }
+  drawBiomaskDamageV1(context, matrix, attachment.placement, state.player.biomaskV1?.condition ?? 100);
+}
+
+function drawHuntGroundBiomaskV1(context: CanvasRenderingContext2D, state: GameState,
+  appearance: HunterAppearance, assets: AssetBank, label = true): void {
+  const mask = state.player.biomaskV1;
+  if (mask?.location !== "ground" || !mask.ground) return;
+  // A dropped item never mirrors or bobs when its owner turns or starts walking.
+  let frame = solveHunterRig({ pose: "idle", facing: 1, phase: 0, scale: state.player.height / HUNTER_RIG_CANVAS.height });
+  if (appearance.userVariant) frame = retargetUserHunterRigFrame(appearance, frame);
+  const attachment = hunterBiomaskAttachmentV1(appearance, frame);
+  const matrix = biomaskGroundMatrixV1(frame, mask.ground, attachment);
+  drawHuntBiomaskObjectV1(context, state, appearance, assets, frame, matrix);
+  const near = Math.hypot(state.player.x + state.player.width / 2 - mask.ground.x,
+    state.player.y + state.player.height - mask.ground.y) <= 150;
+  if (label && near) {
+    const plain = unwrapVisionCanvasContext(context);
+    plain.save(); plain.font = "11px sans-serif"; plain.textAlign = "center";
+    plain.fillStyle = "#06130de6"; plain.fillRect(mask.ground.x - 78, mask.ground.y - 42, 156, 20);
+    plain.fillStyle = mask.condition > 0 ? "#c2eedb" : "#f4bd86";
+    plain.fillText(mask.condition > 0 ? "Biomask · récupérer [E]" : "Biomask cassé · récupérer [E]", mask.ground.x, mask.ground.y - 28);
+    plain.restore();
+  }
+}
+
 function drawUserHunterInHunt(
   context: CanvasRenderingContext2D,
   state: GameState,
@@ -6794,8 +6992,9 @@ function drawUserHunterInHunt(
   const fieldWork = currentHuntFieldWorkV112(state, state.player, reducedMotion);
   const suspension = currentHuntSuspensionV271(state, state.player);
   const carry = currentHuntCarcassCarryV278(state, state.player, !!assets.flayedHumanV270);
-  const handsBusy = medicomp || fieldWork || suspension || carry;
-  const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn, renderedCasterEntry ? [renderedCasterEntry.id] : [])
+  const maskPresentation = sampleBiomaskPresentationV1(state.player.biomaskV1, { reducedMotion });
+  const handsBusy = medicomp || fieldWork || suspension || carry || maskPresentation;
+  const layers = userHunterVariantLayers(appearance, frame, hunterBiomaskWornV1(state.player), renderedCasterEntry ? [renderedCasterEntry.id] : [])
     .filter(layer => !blades.some(visual => modularWeaponKit(visual.id)?.includesHousing
       && layer.part.slot === (producedArsenalWristbladeBone(visual) === "armFrontLower" ? "gauntlet-front" : "gauntlet-back")))
     .filter(layer => !replacesBackpack || layer.part.slot !== "backpack")
@@ -6809,8 +7008,19 @@ function drawUserHunterInHunt(
       drawPaintedUserHunterLayerV251(context, image, layer, appearance));
   };
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
-    draw: () => drawLayer(layer) }));
+    draw: () => { drawLayer(layer);
+      if (layer.part.slot === "mask") drawBiomaskDamageV1(context, layer.matrix, layer.part.placement, state.player.biomaskV1?.condition ?? 100);
+    } }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
+  if (maskPresentation) {
+    add(78, () => drawBiomaskVaporV1(context, frame, maskPresentation));
+    if (maskPresentation.drawCarried) {
+      add(76, () => drawHuntBiomaskObjectV1(context, state, appearance, assets, frame,
+        biomaskObjectMatrixV1(frame, maskPresentation, hunterBiomaskAttachmentV1(appearance, frame))));
+      const hand = layers.find(layer => layer.part.slot === "hand-front");
+      if (hand) add(77, () => drawLayer(hand));
+    }
+  }
   const backpack = feralBackpackV253(appearance, frame);
   if (backpack) add(backpack.z,
     () => { withHunterVisionPartV269(context, userHunterSlotVisionV269("backpack"), () =>
@@ -6969,8 +7179,8 @@ function drawHunterLayeredParts(
   performanceOwner: object = state,
 ): void {
   const player = state.player;
-  const hasPlasmaCaster = loadout.weaponIds.includes("plasma-caster");
-  const hasWristblades = loadout.weaponIds.includes("wristblades");
+  const hasPlasmaCaster = !assets.bareBiomaskInspectionV1 && loadout.weaponIds.includes("plasma-caster");
+  const hasWristblades = !assets.bareBiomaskInspectionV1 && loadout.weaponIds.includes("wristblades");
   const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
   const producedBlades = hasWristblades ? producedArsenalVisualsFor(appearance, "wristblades") : [];
   const frontBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armFrontLower");
@@ -6998,10 +7208,11 @@ function drawHunterLayeredParts(
   const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
   const medicomp = sampleMedicompV270(player.medicompTreatment, { reducedMotion });
+  const maskPresentation = sampleBiomaskPresentationV1(player.biomaskV1, { reducedMotion });
   const suspension = currentHuntSuspensionV271(state, player);
   const carry = currentHuntCarcassCarryV278(state, player, !!assets.flayedHumanV270);
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
-    { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!(fieldWork || medicomp || suspension || carry) });
+    { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!(fieldWork || medicomp || suspension || carry || maskPresentation) });
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
     (partId) => assets.hunterBodyParts[partId],
   );
@@ -7017,7 +7228,7 @@ function drawHunterLayeredParts(
   };
 
   const maskFit = hunterMaskFitV1(appearance);
-  const reorderHeadAttachments = player.maskOn && !!appearance.biomaskId && maskFit.settings.depthOffset !== 0;
+  const reorderHeadAttachments = hunterBiomaskWornV1(player) && !!appearance.biomaskId && maskFit.settings.depthOffset !== 0;
   const headAttachments: { depth: number; tieOrder: number; draw: () => void }[] = [];
   // Preserve the published immediate order for old saves. An explicit depth
   // adjustment sorts only the head's caster plates, side dreads and biomask.
@@ -7196,8 +7407,8 @@ function drawHunterLayeredParts(
 
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
-      player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
-      !player.maskOn || !hunterMaskCoversFace(appearance) ? sampleHuntFace(performanceOwner, { morph: appearance.bodyMorphId,
+      hunterBiomaskWornV1(player) && assets.hunterMask ? assets.hunterCoveredHead : null,
+      !hunterBiomaskWornV1(player) || !hunterMaskCoversFace(appearance) ? sampleHuntFace(performanceOwner, { morph: appearance.bodyMorphId,
         now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused, alive: state.phase !== "dead" }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
@@ -7206,7 +7417,7 @@ function drawHunterLayeredParts(
 
   // L'arme secondaire suit la main avant. La main est redessinée ensuite
   // pour que la poignée reste réellement prise dans les doigts.
-  if (!fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
+  if (!maskPresentation && !fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
     drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
@@ -7334,7 +7545,7 @@ function drawHunterLayeredParts(
   // Le biomask recouvre la tête du caster comme dans l'aperçu DOM
   // (mask z=70, caster z<=63).
   headAttachment(70 + maskFit.settings.depthOffset, () => {
-    if (player.maskOn && appearance.biomaskId) {
+    if (hunterBiomaskWornV1(player) && appearance.biomaskId) {
       drawRegisteredLayer(
         context,
         assets.hunterMask,
@@ -7355,9 +7566,9 @@ function drawHunterLayeredParts(
     }
   }, 1);
   // V146 earned marks: skin marks always, biomask marks only on the worn mask.
-  if (!atomicBodyReady || appearance.headStyleId === "legacy-clan" || player.maskOn && hunterMaskCoversFace(appearance)) drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
+  if (!atomicBodyReady || appearance.headStyleId === "legacy-clan" || hunterBiomaskWornV1(player) && hunterMaskCoversFace(appearance)) drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
   headAttachment(70 + maskFit.settings.depthOffset, () => {
-    if (player.maskOn && appearance.biomaskId) {
+    if (hunterBiomaskWornV1(player) && appearance.biomaskId) {
       drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
       if (assets.hunterMask && yautjaMaskHasLensesV267(appearance.biomaskId)) {
         drawHuntMaskLenses(context, state, appearance, frame, reducedMotion, 1, performanceOwner);
@@ -7365,8 +7576,18 @@ function drawHunterLayeredParts(
     }
   }, 2);
   for (const attachment of headAttachments.sort((a, b) => a.depth - b.depth || a.tieOrder - b.tieOrder)) attachment.draw();
+  if (hunterBiomaskWornV1(player)) drawBiomaskDamageV1(context,
+    multiplyAffine(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"), maskFit.matrix), maskFit.placement, player.biomaskV1?.condition ?? 100);
+  if (maskPresentation) {
+    drawBiomaskVaporV1(context, frame, maskPresentation);
+    if (maskPresentation.drawCarried) {
+      drawHuntBiomaskObjectV1(context, state, appearance, assets, frame,
+        biomaskObjectMatrixV1(frame, maskPresentation, hunterBiomaskAttachmentV1(appearance, frame)));
+      if (atomicBodyReady) drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
+    }
+  }
 
-  if (!medicomp && !fieldWork && !suspension && !carry && state.trophyCarried && state.trophyClaim) {
+  if (!maskPresentation && !medicomp && !fieldWork && !suspension && !carry && state.trophyCarried && state.trophyClaim) {
     drawClaimedTrophyLayers(context, assets, frame, state.trophyClaim, state);
   }
   // The lifted anatomy belongs in front of the knee/armor, with the gripping
@@ -7427,8 +7648,9 @@ function drawMarksV146(
   appearance: HunterAppearance,
   layer: "biomask" | "skin",
   anchor: { x: number; y: number; width: number; height: number },
+  sourceToWorld?: AffineMatrix,
 ): void {
-  withHunterVisionPartV269(context, layer, () => drawHunterMarksV146(context, frame, appearance, layer, anchor));
+  withHunterVisionPartV269(context, layer, () => drawHunterMarksV146(context, frame, appearance, layer, anchor, sourceToWorld));
 }
 
 function drawHunterMarksV146(
@@ -7437,13 +7659,15 @@ function drawHunterMarksV146(
   appearance: HunterAppearance,
   layer: "biomask" | "skin",
   anchor: { x: number; y: number; width: number; height: number },
+  sourceToWorld?: AffineMatrix,
 ): void {
   const marks = Object.entries(appearance.marksV146 ?? {}) as [HunterMarkIdV146, { color: string | null }][];
   const shown = marks.filter(([id]) => markLayerV146(id) === layer);
   if (!shown.length || typeof Path2D === "undefined") return;
   context.save();
   const head = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head");
-  applyAffine(context, layer === "biomask" ? hunterMaskMatrixV1(appearance, head) : head);
+  // Carried and grounded objects already include the per-head mask registration.
+  applyAffine(context, sourceToWorld ?? (layer === "biomask" ? hunterMaskMatrixV1(appearance, head) : head));
   context.lineCap = "round";
   context.lineJoin = "round";
   context.globalAlpha *= 0.9;
@@ -8197,7 +8421,7 @@ function renderGame(
   heavyWearV146?: CustomizationV146["heavyWear"],
   boardingDecksV16: readonly ShipBoardingDeckV1[] = [],
 ): void {
-  context = createVisionCanvasContext(context, effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn));
+  context = createVisionCanvasContext(context, huntBiomaskVisionV1(state));
   context.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
   context.clearRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
 
@@ -9676,6 +9900,7 @@ function renderGame(
     state.dropShip?.phase === "complete" ||
     (state.dropShip?.phase === "boarding" &&
       (boardingVisual?.boardingProgress ?? 0) > 0.93);
+  drawHuntGroundBiomaskV1(context, state, appearance, assets);
   if (!hunterInsideShip) {
     // A rider sits on the saddle anchor (homeworldHuntMountV1.json `saddles`), drawn at standing height and
     // clipped just below the seat so the legs hang behind the mount's near flank.
@@ -9698,7 +9923,7 @@ function renderGame(
     const renderedHunterState = riderPoseV1 && seatedRiderV1
       ? { ...state, player: { ...state.player, height: seatedRiderV1.baseHeight,
         x: riderPoseV1.riderX, y: riderPoseV1.riderY } } : state;
-    const vision = effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn);
+    const vision = huntBiomaskVisionV1(state);
     const cloakBounds = { x: renderedHunterState.player.x - renderedHunterState.player.width * 1.15, y: renderedHunterState.player.y - renderedHunterState.player.height * .6,
       width: renderedHunterState.player.width * 3.3, height: renderedHunterState.player.height * 1.85 };
     const suspension = currentHuntSuspensionV271(state);
@@ -9861,6 +10086,9 @@ function renderGame(
 
   // HUD labels and reticles retain their authored, accessible colours.
   context = unwrapVisionCanvasContext(context);
+  if (state.player.maskOn && state.player.biomaskV1) drawBiomaskOpticDamageV1(context,
+    { width: VIEW_WIDTH, height: VIEW_HEIGHT, condition: state.player.biomaskV1.condition,
+      elapsed: state.elapsed, reducedMotion });
   const fieldPin = state.wristcomp?.pin;
   if (fieldPin) {
     const x = fieldPin.x - cameraX;
@@ -10714,6 +10942,7 @@ function hurtPlayer(
   mission: MissionDefinition,
   incomingXOrPressure: number | boolean = false,
   authoredAttackIdV1?: string,
+  impactPointV1?: Vec2,
 ): void {
   // The legacy boolean denotes continuous decompression; directional weapon hits supply a coordinate.
   const continuousPressureV13 = incomingXOrPressure === true;
@@ -10740,6 +10969,15 @@ function hurtPlayer(
     else if (block.blocked) queueSound(state, "slash");
     if (amount <= 0) return;
   }
+  if (impactPointV1 && player.biomaskV1 && hunterBiomaskWornV1(player) &&
+    impactPointV1.y >= player.y - 8 && impactPointV1.y <= player.y + player.height * .34) {
+    // Only an observed head impact damages the mask. Falls, pressure, torso hits
+    // and a shield-absorbed shot never consume this item's condition.
+    applyHunterBiomaskResultV1(state, damageBiomaskV1(player.biomaskV1,
+      { amount: Math.min(60, amount * 2.5), hit: "head" }, hunterBiomaskContextV1(state)));
+  }
+  if (player.biomaskV1?.operation && player.biomaskV1.condition > 0) applyHunterBiomaskResultV1(state,
+    interruptBiomaskV1(player.biomaskV1, hunterBiomaskContextV1(state)));
   const crackedV146 = heavyHitPieceV146(amount, player.maxHealth, state.heavyWearHitsV146?.length ?? 0,
     piece => armorWearPieceIsWornV172(piece, state.harvestArmorIdV112, player.maskOn));
   if (crackedV146) state.heavyWearHitsV146 = [...(state.heavyWearHitsV146 ?? []), crackedV146];
@@ -10801,6 +11039,8 @@ function hurtPlayer(
   }
 
   player.health = 0;
+  if (player.biomaskV1?.operation) applyHunterBiomaskResultV1(state,
+    interruptBiomaskV1(player.biomaskV1, { ...hunterBiomaskContextV1(state), alive: false }));
   delete player.medicompTreatment;
   state.phase = "dead";
   hunterDeathVisionAtV269.set(state, state.elapsed);
@@ -12169,6 +12409,9 @@ function playerWeapon(
 
 function playerScan(state: GameState, mission: MissionDefinition): void {
   const player = state.player;
+  if (!player.maskOn && !(state.customLevel?.authoredScene && state.customLevel.restrictions?.equippedVision === false)) {
+    announce(state, "Le scanner demande un biomask connecté et fonctionnel.", 2); return;
+  }
   if (state.customLevel?.authoredScene) {
     if (player.scanCooldown > 0) return;
     const observed = stepAuthoredHuntV1(state, mission, 0, 'scan');
@@ -12601,6 +12844,11 @@ function interact(
   state: GameState,
   mission: MissionDefinition,
 ): void {
+  const groundMask = state.player.biomaskV1?.ground;
+  if (groundMask && Math.hypot(state.player.x + state.player.width / 2 - groundMask.x,
+    state.player.y + state.player.height - groundMask.y) <= BIOMASK_RECOVERY_RANGE_V1) {
+    commandHunterBiomaskV1(state, { type: "recover" }); return;
+  }
   if (state.badBloodNativeV3) {
     if (state.nativePredationBlockedV3 || state.paused || state.player.health <= 0) return;
     if (Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 140 &&
@@ -13060,7 +13308,7 @@ function updateAimState(
     }
   } else {
     state.plasmaLock = null;
-    if (!aimPoint) {
+    if (!aimPoint && player.maskOn) {
       const nearest = targets
         .map((enemy) => ({
           enemy,
@@ -13070,6 +13318,12 @@ function updateAimState(
           }),
         }))
         .filter((entry) => entry.range <= 920)
+        .filter(({ enemy }) => {
+          const target = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height * .42 };
+          return !huntStructuralBarrierV94(origin, target, state.world.platforms) &&
+            !state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) &&
+              sweptProjectileImpactTime(origin, target, 0, cover) !== null);
+        })
         .sort((a, b) => a.range - b.range)[0]?.enemy;
       if (nearest) aimPoint = { x: nearest.x + nearest.width / 2, y: nearest.y + nearest.height * 0.42 };
     }
@@ -13300,7 +13554,10 @@ function supportRetryPayloadV2(state: GameState, insertionCheckpoint: MissionChe
   if (!state.supportLeaseV2 && !state.fieldSupplyFlightV3) return null;
   const retry = state.lastCheckpoint ?? insertionCheckpoint;
   if (!huntSupportCheckpointMatchesV2(state, retry) || !fieldSupplyCheckpointMatchesV3(state, retry)) return null;
-  const serialized = serializeActiveHuntCheckpoint(retry, state.lastCheckpoint ? state.nextCheckpointIndex : 0);
+  const mask = biomaskForRetryV1(state);
+  const retained = { ...retry, player: { ...clonePlayerState(retry.player), biomaskV1: mask,
+    maskOn: mask === undefined ? retry.player.maskOn : biomaskOnlineV1(mask) } };
+  const serialized = serializeActiveHuntCheckpoint(retained, state.lastCheckpoint ? state.nextCheckpointIndex : 0);
   return serialized ? { snapshot: serialized, retryCheckpoint: serialized, elapsed: retry.elapsed } : null;
 }
 function requestHuntSupportExitV2(state: GameState, intent: "extraction" | "abandon"): boolean {
@@ -13412,6 +13669,7 @@ function updatePlayer(
   finish: (result: MissionResult) => void,
 ): void {
   const player = state.player;
+  updateHunterBiomaskV1(state, input, delta);
   updatePlayerWeaponMechanics(state, loadout, appearance, delta);
   const armor = effectiveArmorStats(
     loadout.armorId,
@@ -13488,7 +13746,10 @@ function updatePlayer(
       appearance,
     );
   }
-  if (consume(input, "mask")) toggleHunterMask(state, appearance);
+  if (consume(input, "mask")) toggleHunterMask(state);
+  if (consume(input, "maskDrop")) commandHunterBiomaskV1(state, { type: "drop" });
+  if (player.biomaskV1?.operation && BIOMASK_INTERRUPTING_ACTIONS_V1.some(action => input.pressed.has(action) || isHeld(input, action)))
+    applyHunterBiomaskResultV1(state, interruptBiomaskV1(player.biomaskV1, hunterBiomaskContextV1(state)));
   if (consume(input, "vision")) {
     if (state.customLevel?.restrictions?.equippedVision === false) announce(state, 'Cette mémoire se lit à vue nue ; les visions équipées sont indisponibles.', 2.4);
     else if (!player.maskOn) announce(state, "Équipe le biomask pour changer de vision.", 1.8);
@@ -16146,7 +16407,7 @@ function updateProjectiles(
             HUNT_SCOUT_PROFILES_V1[impact.scout.kind].label + " hors service : retour au clan nécessaire.", 2);
         } else if (impact.kind === "companion") hurtHuntCompanion(impact.body, projectile.damage);
         else if (impact.kind === "captive") hurtBoardingCaptiveV12(impact.body, projectile.damage);
-        else hurtPlayer(state, projectile.damage, mission, movementStart.x);
+        else hurtPlayer(state, projectile.damage, mission, movementStart.x, undefined, { x: projectile.x, y: projectile.y });
         consumed = true;
       }
     } else if (!consumed &&
@@ -17765,6 +18026,7 @@ export interface ModularHunterCanvasFrame {
   verticalVelocity?: number;
   facing?: -1 | 1;
   maskWorn?: boolean;
+  biomaskV1?: BiomaskLifecycleV1 | null;
   aiming?: boolean;
   aimAngle?: number;
   bladeExtension?: number;
@@ -17785,6 +18047,8 @@ export interface ModularHunterCanvasFrame {
 export async function createModularHunterCanvasRenderer(options: {
   appearance: HunterAppearance; loadout: Loadout; reducedMotion?: boolean;
   gauntletVariantId?: string; heavyWearV146?: CustomizationV146["heavyWear"];
+  /** Bare anatomy + selected mask for fitting QA; does not change saved equipment. */
+  showEquipment?: boolean;
 }) {
   const appearance = structuredClone(options.appearance), loadout = structuredClone(options.loadout);
   const bank = createEmptyHunterAssetBank();
@@ -17799,12 +18063,12 @@ export async function createModularHunterCanvasRenderer(options: {
       if (!image) missingAssets.push(path); if (!disposed) assign(image);
     }));
   };
-  queueProducedArsenalRuntime(appearance, loadout, bank, queue);
+  if (options.showEquipment !== false) queueProducedArsenalRuntime(appearance, loadout, bank, queue);
   queueUserHunterVariantRuntime(appearance, bank, queue);
   queue(hunterBodyFullPath(appearance.bodyMorphId), image => { bank.hunterBodyFull = image; });
   for (const id of HUNTER_BODY_PART_IDS) {
     queue(hunterBodyPartPath(appearance.bodyMorphId, id, appearance.headStyleId), image => { bank.hunterBodyParts[id] = image; });
-    if (hunterBodyPartHasNet(appearance.bodyMorphId, id)) queue(hunterNetPartPath(appearance.bodyMorphId, id), image => { bank.hunterNetParts[id] = image; });
+    if (options.showEquipment !== false && hunterBodyPartHasNet(appearance.bodyMorphId, id)) queue(hunterNetPartPath(appearance.bodyMorphId, id), image => { bank.hunterNetParts[id] = image; });
   }
   queue(hunterDreadPath(appearance.dreadStyleId), image => { bank.hunterDreads = image; });
   if (appearance.biomaskId) {
@@ -17813,28 +18077,36 @@ export async function createModularHunterCanvasRenderer(options: {
     const covered = hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId, appearance.biomaskId);
     if (open !== covered) queue(covered, image => { bank.hunterCoveredHead = image; });
   }
-  for (const [id, piece, side] of [
-    ["chest", hunterArmorPlate(appearance, "chest"), "front"], ["shoulder", hunterArmorPlate(appearance, "shoulder"), "front"],
-    ["belt", "belt", "front"], ["bracer", "bracer", "front"], ["thigh", "thigh", "front"], ["knee", "knee", "front"],
-    ["thighLower", "thigh-lower", "front"], ["shin", "shin", "front"],
-    ["thighLowerBack", "thigh-lower", "back"], ["shinBack", "shin", "back"],
-  ] as const) queue(hunterNativeArmorAsset(appearance.bodyMorphId, piece, side).src, image => { bank.hunterArmor[id] = image; });
-  for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma)) {
-    if (id !== "laser") accessory(path, image => { bank.hunterPlasma[id as HunterPlasmaAssetId] = image; });
+  if (options.showEquipment !== false) {
+    for (const [id, piece, side] of [
+      ["chest", hunterArmorPlate(appearance, "chest"), "front"], ["shoulder", hunterArmorPlate(appearance, "shoulder"), "front"],
+      ["belt", "belt", "front"], ["bracer", "bracer", "front"], ["thigh", "thigh", "front"], ["knee", "knee", "front"],
+      ["thighLower", "thigh-lower", "front"], ["shin", "shin", "front"],
+      ["thighLowerBack", "thigh-lower", "back"], ["shinBack", "shin", "back"],
+    ] as const) queue(hunterNativeArmorAsset(appearance.bodyMorphId, piece, side).src, image => { bank.hunterArmor[id] = image; });
+    for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma)) {
+      if (id !== "laser") accessory(path, image => { bank.hunterPlasma[id as HunterPlasmaAssetId] = image; });
+    }
+    for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.wristblades)) accessory(path, image => { bank.hunterWristblades[id as HunterWristbladeAssetId] = image; });
+    const gauntletColors = gauntletRigColorsV139(appearance);
+    for (const [id, fallback] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][]) {
+      tasks.push(loadGauntletRigPartV141(options.gauntletVariantId ?? "jungle-hunter", id,
+        source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage), fallback, gauntletColors)
+        .then(image => { if (!disposed) bank.hunterGauntlet[id] = image; }));
+    }
+    for (const id of HUNTER_WEAPON_VISUAL_IDS) {
+      const equipped = id === "combistick-folded" ? "combistick" : id === "arrow" ? "yautja-bow" : id;
+      if (loadout.weaponIds.includes(equipped)) queue(hunterRegisteredAssetPath("weapons", id), image => { bank.hunterWeapons[id] = image; });
+    }
+    for (const id of loadout.gearIds) queue(hunterRegisteredAssetPath("gear", id), image => { bank.hunterGear[id] = image; });
   }
-  for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.wristblades)) accessory(path, image => { bank.hunterWristblades[id as HunterWristbladeAssetId] = image; });
-  const gauntletColors = gauntletRigColorsV139(appearance);
-  for (const [id, fallback] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][]) {
-    tasks.push(loadGauntletRigPartV141(options.gauntletVariantId ?? "jungle-hunter", id,
-      source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage), fallback, gauntletColors)
-      .then(image => { if (!disposed) bank.hunterGauntlet[id] = image; }));
-  }
-  for (const id of HUNTER_WEAPON_VISUAL_IDS) {
-    const equipped = id === "combistick-folded" ? "combistick" : id === "arrow" ? "yautja-bow" : id;
-    if (loadout.weaponIds.includes(equipped)) queue(hunterRegisteredAssetPath("weapons", id), image => { bank.hunterWeapons[id] = image; });
-  }
-  for (const id of loadout.gearIds) queue(hunterRegisteredAssetPath("gear", id), image => { bank.hunterGear[id] = image; });
   await Promise.all(tasks);
+  if (options.showEquipment === false) {
+    bank.bareBiomaskInspectionV1 = true;
+    for (const group of [bank.hunterArmor, bank.hunterGauntlet, bank.hunterGear, bank.hunterWeapons,
+      bank.hunterPlasma, bank.hunterWristblades, bank.hunterNetParts, bank.hunterProducedArsenal])
+      for (const key of Object.keys(group)) (group as Record<string, HTMLImageElement | null>)[key] = null;
+  }
   const canvas = document.createElement("canvas"); canvas.width = 384; canvas.height = 512;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("Le rendu du chasseur modulaire demande Canvas 2D.");
@@ -17847,8 +18119,11 @@ export async function createModularHunterCanvasRenderer(options: {
   const defaults = defaultSave("2026-12-08T00:00:00.000Z");
   const game = makeGameState(MISSIONS[0], loadout, defaults.inventory, "hunter", appearance, true, false, "visual-compositor");
   const visualAppearance = hunterAppearanceForLoadedVariant(appearance, bank);
+  if (hunterBiomaskIdV1(visualAppearance) !== hunterBiomaskIdV1(appearance)) {
+    throw new Error("Le biomask choisi ne peut pas être remplacé par un autre masque après une erreur de chargement.");
+  }
   const player = game.player;
-  Object.assign(player, { x: 64, y: 70, width: 256, height: 384, gauntletOpen: 0 });
+  Object.assign(player, { x: 64, y: 52, width: 256, height: 384, gauntletOpen: 0 });
   let lastTime = 0;
   let lastCue: ModularHunterCanvasFrame["faceCue"];
   let lastReceipt: YautjaVocalReceipt | undefined;
@@ -17866,7 +18141,10 @@ export async function createModularHunterCanvasRenderer(options: {
       game.paused = frame.paused ?? false;
       if (frame.alive !== undefined) game.phase = frame.alive ? "tracking" : "dead";
       player.velocityX = frame.speed ?? 0; player.velocityY = frame.verticalVelocity ?? 0;
-      player.facing = frame.facing ?? 1; player.maskOn = (frame.maskWorn ?? true) && hunterAppearanceHasMask(visualAppearance);
+      player.facing = frame.facing ?? 1;
+      player.biomaskV1 = frame.biomaskV1;
+      player.maskOn = frame.biomaskV1 !== undefined ? biomaskOnlineV1(frame.biomaskV1)
+        : (frame.maskWorn ?? true) && hunterAppearanceHasMask(visualAppearance);
       bindHunterMask(game, {maskId: visualAppearance.biomaskId, worn: player.maskOn, now: seconds, opticsNow: frame.maskFlashNow});
       player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
       player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
@@ -17887,19 +18165,21 @@ export async function createModularHunterCanvasRenderer(options: {
       externalHunterFrames.set(game, frame.rigFrame ?? solveHunterRig({ pose: frame.pose, phase: frame.phase ?? seconds * (frame.pose === "run" ? 1.8 : .25),
         facing: player.facing, speed: player.velocityX, verticalVelocity: player.velocityY, scale: 1,
         aimAngle: player.aiming ? player.aimAngle : undefined, worldX: 64, worldY: 70 }));
+      if (frame.biomaskV1?.operation) externalHunterFrames.delete(game);
       context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height);
       const vision = normalizeVisionMode(frame.visionMode);
       const spectral = createVisionCanvasContext(context, vision);
       drawHunterLayered(spectral, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146,
         { mud: frame.mud, alive: frame.alive, deadFor: frame.deadFor,
           weaponHeat: frame.weaponHeat, plasmaHeat: frame.plasmaHeat });
+      drawHuntGroundBiomaskV1(spectral, game, visualAppearance, bank, false);
       markVisionProcessed(canvas, vision);
       opticsContext.setTransform(1, 0, 0, 1, 0, 0); opticsContext.clearRect(0, 0, maskOpticsCanvas.width, maskOpticsCanvas.height);
       maskOpticsIntensity = 0;
       // Other visions already include the emissive material in the spectral body
       // texture. User variant masks need their own registered optical contours.
       if (vision === "normal" && !frame.paused && frame.alive !== false && bank.hunterMask && !normalizeUserHunterVariant(visualAppearance.userVariant)) {
-        maskOpticsIntensity = drawHuntMaskLenses(opticsContext, game, visualAppearance, externalHunterFrames.get(game)!, options.reducedMotion ?? false);
+        maskOpticsIntensity = drawHuntMaskLenses(opticsContext, game, visualAppearance, externalHunterFrames.get(game) ?? solvePlayerRigFrame(game, player, undefined, undefined, visualAppearance), options.reducedMotion ?? false);
       }
     },
     dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; maskOpticsCanvas.width = 1; maskOpticsCanvas.height = 1; maskOpticsIntensity = 0; },
@@ -18506,6 +18786,7 @@ export default function HuntCanvas({
         (saved.checkpoint.playerAnatomicalTraumaV1 !== undefined && (!game.playerTraumaEnabledV1 ||
           !isPlayerAnatomicalTraumaV1(saved.checkpoint.playerAnatomicalTraumaV1, mission.id, encounterRun, game.playerInjuryModeV1))) ||
         ((game.badBloodNativeV3 || saved.checkpoint.badBloodNativeV3) && !nativePredationCheckpointMatchesV3(game, saved.checkpoint)) ||
+        !biomaskCheckpointMatchesV1(game, saved.checkpoint) ||
         !huntSupportCheckpointMatchesV2(game, saved.checkpoint) ||
         !fieldSupplyCheckpointMatchesV3(game, saved.checkpoint) ||
         !houndTrackingCheckpointMatchesV4(game, saved.checkpoint) ||
@@ -19206,7 +19487,16 @@ export default function HuntCanvas({
           setUi(snapshot(game, mission));
           return;
         }
-        runtimeAppearance = hunterAppearanceForLoadedVariant(appearance, assets);
+        const loadedAppearance = hunterAppearanceForLoadedVariant(appearance, assets);
+        if (hunterBiomaskIdV1(loadedAppearance) !== hunterBiomaskIdV1(appearance)) {
+          // A visual fallback cannot swap, remove or reactivate the physical saved item.
+          game.paused = true; assetsLoaded = false;
+          setAuthoredAssetErrorsV1(userHunterVariantParts(appearance)
+            .filter(part => !assets.hunterUserVariants[part.id]).map(part => part.src));
+          setUi(snapshot(game, mission));
+          return;
+        }
+        runtimeAppearance = loadedAppearance;
         game.fieldWorkAppearanceV270 = runtimeAppearance;
         // A restored checkpoint cannot wear a mask absent from the loaded appearance.
         if (!hunterAppearanceHasMask(runtimeAppearance)) game.player.maskOn = false;
@@ -19241,6 +19531,7 @@ export default function HuntCanvas({
       const visitedBeforeRetry = game.visitedScreenIds;
       const explorationBeforeRetry = game.exploration;
       const anatomicalTraumaBeforeRetryV1 = game.playerAnatomicalTraumaV1;
+      const biomaskBeforeRetryV1 = biomaskForRetryV1(game);
       game = game.lastCheckpoint
         ? restoreCheckpoint(game, game.lastCheckpoint)
         : makeGameState(
@@ -19266,6 +19557,9 @@ export default function HuntCanvas({
             frozenPlayerTraumaEnabledV1,
             frozenReserveCaptureV2,
           );
+      if (biomaskBeforeRetryV1 !== undefined) {
+        game.player.biomaskV1 = biomaskBeforeRetryV1; game.player.maskOn = biomaskOnlineV1(biomaskBeforeRetryV1);
+      }
       game.mimicryAvailableClipIdsV275=frozenMimicryClipIdsV275;
       game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "retry", profile: frozenMimicryProfileV276,
         currentProgram: previousMimicryProgramV275, checkpointProgram: game.mimicryProgramV275,
@@ -20231,6 +20525,8 @@ export default function HuntCanvas({
   ) : null;
 
 
+  const maskPresentationV1 = sampleBiomaskPresentationV1(ui.biomaskV1);
+  const maskManipulationDisabledV1 = ui.paused || ui.phase === "dead" || ui.phase === "finished" || !!ui.biomaskV1?.operation;
   const treatment = ui.medicompTreatment;
   const medicompPresentation = sampleMedicompV270(treatment);
   const medicompLabel = treatment?.interrupted ? "Reprendre le soin" : treatment ? "Interrompre le soin" : "Medicomp";
@@ -20297,6 +20593,10 @@ export default function HuntCanvas({
       data-hunt-pod-remaining={ui.podRecovery?.remainingSeconds ?? 0}
       data-hunt-pod-count={ui.podRecovery?.count ?? 0}
       data-hunt-pod-assets-ready={podAssetsReady}
+      data-hunt-biomask-location={ui.biomaskV1?.location ?? "absent"}
+      data-hunt-biomask-condition={ui.biomaskV1?.condition}
+      data-hunt-biomask-online={ui.maskOn}
+      data-hunt-biomask-operation={maskPresentationV1?.stage ?? "idle"}
       data-hunt-user-variant={normalizeUserHunterVariant(appearance.userVariant)?.variantId}
       data-hunt-user-variant-status={userVariantStatus}
       style={{
@@ -20366,6 +20666,28 @@ export default function HuntCanvas({
       </div> : <HuntFieldReadout classic={activeAccessibility.hudStyle === "classic"} maskOn={ui.maskOn}
         maskId={appearance.biomaskId} cloaked={ui.cloaked} clock={formatTime(ui.elapsed)}
         missionId={mission.id} playerX={ui.playerX} visits={ui.visitedScreenIds} pin={ui.wristcomp.pin} />}
+
+      {ui.biomaskV1 && <section aria-label="Biomask" className={presentationStyles.fieldLoadV112} data-biomask-lifecycle-v1>
+        <div role="status" aria-atomic="true">
+          <strong>{maskPresentationV1?.label ?? biomaskConditionLabelV1(ui.biomaskV1)}</strong>
+          {" · "}{Math.ceil(ui.biomaskV1.condition)}/100
+          {" · "}{ui.biomaskV1.location === "ground" ? "au sol, récupérable" : ui.biomaskV1.location === "stowed" ? "rangé" : ui.maskOn ? "connecté" : "déconnecté"}
+          {" · "}{biomaskVisionLabelV1(ui.visionMode, ui.maskOn)}
+        </div>
+        {maskPresentationV1 && <progress aria-label={maskPresentationV1.label}
+          max={maskPresentationV1.duration} value={maskPresentationV1.elapsed} />}
+        {!huntDialogOpen && <div>
+          <button type="button" style={styles.ghostButton} disabled={maskManipulationDisabledV1 ||
+            ui.biomaskV1.location === "stowed" && ui.biomaskV1.condition === 0}
+            onClick={() => pressAction("mask")}>
+            {ui.biomaskV1.location === "ground" ? "Récupérer le masque" : ui.biomaskV1.location === "worn" ? "Retirer et ranger" : "Remettre le masque"}
+            {" · "}{controlActionShortcut("hunt.toggleMask", activeBindings)}
+          </button>
+          <button type="button" style={styles.ghostButton} disabled={maskManipulationDisabledV1 || ui.biomaskV1.location === "ground"}
+            onClick={() => pressAction("maskDrop")}>Déposer le masque</button>
+        </div>}
+        {ui.biomaskV1.condition === 0 && <small>Capteurs hors service. Récupère le masque pour ramener ses pièces.</small>}
+      </section>}
 
       {treatment && <section aria-label="Backpack Medicomp" data-hunt-medicomp-phase={treatment.phase}
         data-hunt-medicomp-interrupted={treatment.interrupted} data-hunt-medicomp-charges={ui.medicomps}
@@ -20474,9 +20796,10 @@ export default function HuntCanvas({
           <span>{ui.checkpointLabel}</span>
           <span>
             Masque{" "}
-            {!maskAvailable ? "AUCUN" : ui.maskOn ? "ACTIF" : "RETIRÉ"}
+            {!maskAvailable ? "AUCUN" : ui.biomaskV1?.location === "ground" ? "AU SOL" : ui.maskOn ? "ACTIF"
+              : ui.biomaskV1?.location === "worn" ? "DÉCONNECTÉ" : "RETIRÉ"}
           </span>
-          <span data-hunt-vision={ui.visionMode}>Vision {VISION_MODES.find(mode => mode.id === ui.visionMode)?.label}</span>
+          <span data-hunt-vision={ui.visionMode}>{biomaskVisionLabelV1(ui.visionMode, ui.maskOn)}</span>
           <span>{ui.aiming ? "VISÉE CADRÉE" : "VISÉE LIBRE"}</span>
           <span>{ui.climbing ? "GRIMPE" : ui.grounded ? "AU SOL" : "EN L’AIR"}</span>
           <span data-predator-leap-status={ui.leap?.phase ?? "idle"}>Bond {ui.leap?.phase === "aim"
@@ -20995,7 +21318,7 @@ export default function HuntCanvas({
             onPress={() => pressAction("weapon")}
           />
           {!isAuthoredMemory && <ActionButton
-            label={`Vision · ${VISION_MODES.find(mode => mode.id === ui.visionMode)?.label}`}
+            label={biomaskVisionLabelV1(ui.visionMode, ui.maskOn)}
             shortcut={controlActionShortcut("hunt.cycleVision", activeBindings)}
             disabled={!ui.maskOn || ui.paused || ui.phase === "dead" || ui.phase === "finished"}
             onPress={() => pressAction("vision")}
@@ -21048,7 +21371,8 @@ export default function HuntCanvas({
               </kbd>
           </button>
           {(!isAuthoredMemory || maskAvailable) && <ActionButton
-            label={ui.maskOn ? "Retirer masque" : "Mettre masque"}
+            label={ui.biomaskV1?.location === "ground" ? "Récupérer masque" : ui.biomaskV1?.location === "worn" ? "Retirer masque" : "Mettre masque"}
+            disabled={!maskAvailable || maskManipulationDisabledV1 || ui.biomaskV1?.condition === 0 && ui.biomaskV1.location === "stowed"}
             shortcut={controlActionShortcut("hunt.toggleMask", activeBindings)}
             active={ui.maskOn}
             onPress={() => pressAction("mask")}

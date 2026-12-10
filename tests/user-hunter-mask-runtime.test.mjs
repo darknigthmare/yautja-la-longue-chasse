@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import test from "node:test";
 import { build } from "esbuild";
 import ts from "typescript";
+import { biomaskHuntRuntimeV1 as runtime, createBiomaskHuntFixtureV1 as fixture, huntCanvasSourceV1 as source }
+  from "./helpers/biomask-hunt-runtime-v1.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -22,52 +23,62 @@ assert.ok(masked, "the installed catalogue contains a real independently removab
 const native = { biomaskId: null, userVariant: { variantId: masked.id, partOverrides: {} } };
 const removed = variants.selectUserHunterPart({ ...native, biomaskId: "jungle" }, "mask", null);
 
-const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const nodes = [];
 (function collect(node) { nodes.push(node); ts.forEachChild(node, collect); })(ast);
 const evaluate = (code, scope = {}) => runInNewContext(ts.transpileModule(code, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText, { hunterAppearanceHasMask: variants.hunterAppearanceHasMask, ...scope });
-const functionSource = ["hunterInitialMaskState", "toggleHunterMask"].map(name => {
-  const declaration = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === name);
-  assert.ok(declaration, `production function ${name} is present`);
-  return declaration.getText(ast);
-}).join("\n");
-const announcements = [], sounds = [];
-const runtime = evaluate(`${functionSource}\n({ hunterInitialMaskState, toggleHunterMask })`, {
-  announce: (_state, text) => announcements.push(text), queueSound: (_state, sound) => sounds.push(sound),
-});
-const activate = (appearance, initial) => {
-  announcements.length = 0;
-  sounds.length = 0;
-  const state = { player: { maskOn: initial } };
-  runtime.toggleHunterMask(state, appearance);
-  return { on: state.player.maskOn, announcements: [...announcements], sounds: [...sounds] };
+const pressMask = f => {
+  f.input.pressed.add("mask");
+  runtime.updatePlayer(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance,
+    "hunter", f.input, 1 / 60, () => {});
 };
 
 test("the in-mission control removes and replaces the native mask despite a historically unmasked appearance", () => {
   assert.equal(runtime.hunterInitialMaskState(native), true);
-  assert.deepEqual(activate(native, true), { on: false, announcements: ["Biomask retiré."], sounds: ["mask-off"] });
-  assert.deepEqual(activate(native, false), { on: true, announcements: ["Biomask verrouillé."], sounds: ["mask-on"] });
+  const f = fixture(native), p = f.state.player;
+  const maskId = variants.userHunterVariantParts(native).find(part => part.slot === "mask").id;
+  assert.equal(p.maskOn, true); assert.equal(p.biomaskV1.maskId, maskId);
+  pressMask(f);
+  assert.equal(p.biomaskV1.operation.kind, "remove", "the real input path queues the modular mask gesture");
+  f.advance(.2);
+  assert.equal(p.maskOn, true, "requesting removal does not instantly disconnect a still-sealed mask");
+  f.advance(.4);
+  assert.equal(p.maskOn, false);
+  assert.equal(runtime.hunterBiomaskWornV1(p), true, "electronics shut down before the shell leaves the face");
+  f.advance(1.4);
+  assert.equal(p.biomaskV1.location, "stowed"); assert.equal(p.biomaskV1.operation, null);
+  pressMask(f);
+  assert.equal(p.biomaskV1.operation.kind, "equip");
+  f.advance(.3); assert.equal(p.maskOn, false);
+  f.advance(1.7);
+  assert.equal(p.maskOn, true); assert.equal(p.biomaskV1.location, "worn");
+  assert.equal(p.biomaskV1.maskId, maskId, "the real native part returns, not the historical biomaskId");
+  assert.ok(f.state.soundEvents.includes("mask-boot"));
   assert.equal(native.biomaskId, null, "the historical choice is preserved");
-  const handler = nodes.find(node => ts.isIfStatement(node) && node.expression.getText(ast) === 'consume(input, "mask")');
-  assert.ok(handler, "the actual gameplay action is present");
-  const state = { player: { maskOn: true } };
-  evaluate(handler.getText(ast), { state, appearance: native, input: {}, consume: () => true,
-    toggleHunterMask: runtime.toggleHunterMask });
-  assert.equal(state.player.maskOn, false, "the actual input path reaches the corrected control");
 });
 
 test("an explicitly removed native mask never becomes an invisible active historical biomask", () => {
   assert.equal(runtime.hunterInitialMaskState(removed), false);
-  for (const initial of [false, true]) assert.deepEqual(activate(removed, initial), {
-    on: false, announcements: ["Aucun biomask dans cette apparence."], sounds: [],
-  });
+  for (const appearance of [removed, { biomaskId: null }]) {
+    const f = fixture(appearance);
+    assert.equal(f.state.player.biomaskV1, null);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      pressMask(f); f.advance(2);
+      assert.equal(f.state.player.maskOn, false);
+      assert.equal(f.state.player.biomaskV1, null);
+      assert.equal(f.state.message, "Aucun biomask dans cette apparence.");
+    }
+    assert.equal(f.state.soundEvents.some(sound => sound.startsWith("mask-")), false);
+  }
   assert.equal(removed.biomaskId, "jungle");
   assert.equal(removed.userVariant.partOverrides.mask, null);
-  assert.equal(activate({ biomaskId: "jungle" }, false).on, true, "legacy masked characters still work");
-  assert.equal(activate({ biomaskId: null }, true).on, false, "absent legacy masks remain absent");
+  const legacy = fixture({ biomaskId: "jungle" });
+  pressMask(legacy); legacy.advance(2);
+  assert.equal(legacy.state.player.maskOn, false);
+  pressMask(legacy); legacy.advance(2);
+  assert.equal(legacy.state.player.maskOn, true, "legacy masked characters retain the same full lifecycle");
 });
 
 const variable = name => {

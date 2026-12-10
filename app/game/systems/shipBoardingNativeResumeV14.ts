@@ -3,6 +3,7 @@ import { ecologyV8EnemyForId } from "../ecologyV8";
 import { enemyV7ForId } from "../enemyRosterV7";
 import type { DifficultyId, HunterAppearance, Loadout, PlayerInventory } from "../types";
 import { isBoundedJsonValue, type JsonObject } from "./activeHuntSave";
+import { isBiomaskRuntimeConsistentV1 } from "./biomaskLifecycleV1";
 import { createArsenalRuntime, effectiveArmorStats, effectiveGearStats, effectiveWeaponStats } from "./arsenal";
 import { carcassGeometryV112 } from "./carcassSupportsV112";
 import { animalCorpseResponseV112, restoreCorpseDiscoveryV112 } from "./corpseDiscoveryV112";
@@ -584,6 +585,7 @@ function checkpointMatches(cp: JsonObject, state: ShipBoardingNativeResumeV14): 
         "meleeCooldown", "weaponCooldown", "weaponChargeSeconds", "scanCooldown", "healCooldown"]
         .every(key => finite((cp.player as JsonObject)[key], -1_000_000, 1_000_000)) ||
       !["cloaked", "maskOn", "aiming"].every(key => typeof (cp.player as JsonObject)[key] === "boolean") ||
+      !isBiomaskRuntimeConsistentV1(cp.player.biomaskV1, cp.player.maskOn) ||
       !int(cp.player.activeWeaponSlot, 0, 1) || ![-1, 1].includes(cp.player.facing as number)) return false;
   if (cp.trophyRitual !== null && (!isObj(cp.trophyRitual) || !Array.isArray(cp.trophyRitual.sequence) ||
       !cp.trophyRitual.sequence.every(value => typeof value === "string"))) return false;

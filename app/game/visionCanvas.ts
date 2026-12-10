@@ -1,8 +1,8 @@
-import { getVisionResponse, inferVisionSignature, visionSignatureKey, type VisionMode, type VisionSignature } from "./visionMaterials.ts";
+import { getVisionResponse, inferVisionSignature, visionSignatureKey, type VisionRenderMode, type VisionSignature } from "./visionMaterials.ts";
 import { spectralCanvasColorV271 } from "./visionPaintV271.ts";
 
 interface VisionContextState {
-  target: CanvasRenderingContext2D; proxy: CanvasRenderingContext2D; mode: VisionMode; signature?: VisionSignature;
+  target: CanvasRenderingContext2D; proxy: CanvasRenderingContext2D; mode: VisionRenderMode; signature?: VisionSignature;
   colors: Map<string, string>;
 }
 type GradientMethod = "createLinearGradient" | "createRadialGradient" | "createConicGradient";
@@ -14,7 +14,7 @@ const states = new WeakMap<CanvasRenderingContext2D, VisionContextState>();
 const gradients = new WeakMap<CanvasGradient, GradientRecord>();
 const metadata = new WeakMap<object, VisionSignature>();
 const immutableSources = new WeakSet<object>();
-const processed = new WeakMap<object, VisionMode>();
+const processed = new WeakMap<object, VisionRenderMode>();
 const sourceIds = new WeakMap<object, number>();
 let nextSourceId = 0;
 const cache = new Map<string, { canvas: HTMLCanvasElement; pixels: number }>();
@@ -30,9 +30,9 @@ const failures = new WeakSet<object>();
 export function registerVisionImage(image: CanvasImageSource, signature: VisionSignature): void { metadata.set(image, signature); }
 /** Use only for a completed raster that its producer never mutates again. */
 export function markVisionImageImmutable(image: CanvasImageSource): void { immutableSources.add(image); }
-export function markVisionProcessed(image: CanvasImageSource, mode: VisionMode): void { processed.set(image, mode); }
+export function markVisionProcessed(image: CanvasImageSource, mode: VisionRenderMode): void { processed.set(image, mode); }
 export function unwrapVisionCanvasContext(context: CanvasRenderingContext2D): CanvasRenderingContext2D { return states.get(context)?.target ?? context; }
-export function currentCanvasVision(context: CanvasRenderingContext2D): VisionMode { return states.get(context)?.mode ?? "normal"; }
+export function currentCanvasVision(context: CanvasRenderingContext2D): VisionRenderMode { return states.get(context)?.mode ?? "normal"; }
 export function withVisionSignature<T>(context: CanvasRenderingContext2D, signature: VisionSignature, paint: () => T): T {
   const state = states.get(context);
   if (!state) return paint();
@@ -175,7 +175,7 @@ function withSpectralPaint<T>(state: VisionContextState, kind: "fill" | "stroke"
 }
 
 /** Local rendering adapter: never changes the browser's Canvas prototype or saved art. */
-export function createVisionCanvasContext(target: CanvasRenderingContext2D, mode: VisionMode): CanvasRenderingContext2D {
+export function createVisionCanvasContext(target: CanvasRenderingContext2D, mode: VisionRenderMode): CanvasRenderingContext2D {
   target = unwrapVisionCanvasContext(target);
   const old = states.get(target);
   if (mode === "normal") { if (old) { old.mode = mode; old.signature = undefined; } return target; }
