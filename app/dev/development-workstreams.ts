@@ -3,10 +3,10 @@ import { devSearchMatches } from "./search";
 
 export const DEV_WORKSTREAM_REVIEW = {
   "date": "2026-12-10",
-  "reviewedAt": "2026-12-10T19:16:03Z",
-  "timeLabel": "20 h 16 (Paris)",
+  "reviewedAt": "2026-12-10T22:45:24Z",
+  "timeLabel": "23 h 45 (Paris)",
   "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "catalogueCommit": "5fe6d69a41bb23c28dec86ac16438a0f2cd3d913"
+  "catalogueCommit": "c11d3392e3ff4145c551ea18b38cd6a8dfa088f4"
 } as const;
 
 export interface DevDevelopmentWorkstream {
@@ -24,6 +24,69 @@ export interface DevDevelopmentWorkstream {
  * asserts that the latest source is composed into the reviewed candidate. */
 export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = [
   {
+    "id": "contact-radio-v1",
+    "title": "Chasse · Radio locale SYS17",
+    "summary": "Observer une transmission différée entre les membres équipés d’un même groupe, puis reprendre leur recherche depuis le point reçu.",
+    "keywords": [
+      "radio",
+      "SYS17",
+      "AUD-07",
+      "Vey",
+      "contact",
+      "observation",
+      "réception",
+      "accusé",
+      "voix",
+      "reprise"
+    ],
+    "commit": "46db4615390d97f63d8e542d63cd950cbb0260ea",
+    "status": "composed",
+    "scope": "Ce premier raccord est présent dans le candidat consulté. Les paquets locaux conservent leur observation et sa date, puis leur réception et leur accusé distincts. La reprise utilise les deux décodeurs natifs. Les cinq points SYS17 ciblés restent partiels : un seul saut, 64 paquets par sortie, aucun réseau général ni clôture d’AUD-07."
+  },
+  {
+    "id": "field-tool-service-v1",
+    "title": "Forge · Service du Flaying Tool",
+    "summary": "Confier le même outil au poste, conserver les gestes commencés et reprendre le renfort après trois gestes confirmés.",
+    "keywords": [
+      "Flaying",
+      "Tool",
+      "outil",
+      "service",
+      "dépôt",
+      "forge",
+      "travail",
+      "suspension",
+      "reprise",
+      "remise",
+      "AUD-08"
+    ],
+    "commit": "a48e3ad1453c6bbf4b63c7c9b65d82f09d2e692d",
+    "status": "composed",
+    "scope": "Ce lot est présent dans le candidat consulté. Le dépôt paie une fois deux matières, conserve trois gestes et attend la remise du même outil. Le vrai writer protège la commande, son propriétaire et les écritures rejouées. Les recettes, le renfort et ce service sont des règles originales du jeu ; AUD-08 reste ouvert."
+  },
+  {
+    "id": "arsenal-reference-links-v264",
+    "title": "Arsenal · Deux raccords exacts V264",
+    "summary": "Retrouver le canon à main Anubis Eye of Ra et le gantelet Ahab à trois lames dans le catalogue des apparences.",
+    "keywords": [
+      "V264",
+      "Anubis",
+      "Eye",
+      "Ra",
+      "Ahab",
+      "gantelet",
+      "trois",
+      "lames",
+      "PHG",
+      "NECA",
+      "référence",
+      "catalogue"
+    ],
+    "commit": "8b0e4628c42daa18d0eb6a2404ab38f711751daa",
+    "status": "composed",
+    "scope": "Ce lot est présent dans le candidat consulté. Anubis Eye of Ra et Ahab à trois lames utilisent leurs modèles et masters existants de la même édition. Exalted reste ouvert faute de preuve d’une paire complète. Aucun PNG, déblocage ou statut artistique n’est promu ; les recettes isolées gardent leur portée propre."
+  },
+  {
     "id": "residence-forge-visible",
     "title": "Foyer · Appliques forgées visibles",
     "summary": "Les originaux forgés apparaissent à leur emplacement réel dans l’intérieur de la demeure.",
@@ -37,7 +100,7 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "exposition",
       "déménagement"
     ],
-    "commit": "55624dd60c71291a89f80096990ffd2ea1c6f431",
+    "commit": "a5f44068a4dae3b0b67fb1707c5a3c7238d07260",
     "status": "composed",
     "scope": "Ce lot est présent dans le candidat consulté. Il lit le registre V149 et retire le dessin du support lorsque l’objet est porté, décroché ou emballé. Le visuel original n’ajoute ni collision, ni interaction, ni lampe de simulation. Les actions et sauvegardes de la demeure gardent leurs conditions de campagne."
   },
@@ -56,7 +119,7 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "verdict",
       "SYS06"
     ],
-    "commit": "92ee21fcdf6af15d8064e710792ae0c07cb88cc5",
+    "commit": "d2aa181d942d9c59407919be922f9cf18cd42f96",
     "status": "composed",
     "scope": "Ce lot est présent dans le candidat consulté. Ajourner ou reprendre ne prononce aucun verdict et n’ajoute aucune sanction. Un refus d’écriture conserve l’état précédent. SYS06-R1-07 reste partiel : le lieu réel d’audience, le déplacement des témoins, l’escorte et les quatre parcours originaux restent à produire."
   },
@@ -79,7 +142,7 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "gantelet",
       "V263"
     ],
-    "commit": "1fa8bc573c9738284691310dd01f8f67d7d1c3e0",
+    "commit": "77fa746374b3d3d5c439936b2ce450ea99e44974",
     "status": "composed",
     "scope": "Ce lot est présent dans le candidat consulté. Les deux liens utilisent des modèles, masters et montages déjà existants de la même édition. Choisir une apparence n’accorde aucune arme, statistique ou ressource. Aucun PNG ni statut artistique n’est ajouté ; le reste de l’arsenal garde son suivi propre."
   },
@@ -175,8 +238,8 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   },
   {
     "id": "life-paths-v9",
-    "title": "Parcours de vie · Enquête et succession V9",
-    "summary": "La suite des parcours apporte l’enquête du prototype, les décès historiques et la succession, après les routes d’enfance et les interceptions Enforcer.",
+    "title": "Parcours de vie · Recherche de Saal et succession V10",
+    "summary": "La branche poursuit l’enquête, la mémoire et la succession par la recherche spatiale de Saal.",
     "keywords": [
       "enfance",
       "naissance",
@@ -191,12 +254,16 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "décès",
       "succession",
       "V5",
-      "V9"
+      "V9",
+      "V10",
+      "Saal",
+      "spatial",
+      "mémoire"
     ],
-    "commit": "768d181085e2994785bda3c1940d8f994da8e996",
+    "commit": "c442d2d31b25d524d18fec97f795254a6fa7a916",
     "pullRequest": 315,
     "status": "draft",
-    "scope": "Le candidat consulté reprend la V5 au jalon c44faab3. Les quatre commits suivants et leur parcours V9 restent dans cette PR en brouillon. Les accès de campagne du catalogue gardent leurs conditions normales ; la présence de ce lien ne donne aucune progression ni qualification à ces suites."
+    "scope": "Le candidat consulté reprend la V5 au jalon c44faab3. Cette suite V10 reste dans la PR en brouillon ; sa recherche spatiale, sa mémoire et sa succession ne sont pas déclarées intégrées. Les accès de campagne du catalogue gardent leurs conditions normales et les preuves de branche leur périmètre propre."
   },
   {
     "id": "phg-v284",
@@ -253,8 +320,8 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   },
   {
     "id": "planetary-v1",
-    "title": "Planètes · Orbites et reconnaissances",
-    "summary": "La branche propose 92 astres dans 18 systèmes, une horloge persistante et 40 reconnaissances natives à deux voies.",
+    "title": "Planètes · Orbites, régions et camps durables",
+    "summary": "La branche développe les orbites persistantes, 120 régions et des camps durables pour les reconnaissances.",
     "keywords": [
       "planète",
       "lune",
@@ -266,17 +333,20 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "camp",
       "reprise",
       "92",
-      "18 systèmes"
+      "18 systèmes",
+      "120",
+      "régions",
+      "camp durable"
     ],
-    "commit": "b07e94055244da175d0cc0c535fdc4709c3bdb55",
+    "commit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
     "pullRequest": 322,
     "status": "draft",
-    "scope": "Cette PR en brouillon part de main et n’appartient pas au candidat consulté. Ses 40 reconnaissances ne sont pas quarante campagnes complètes ; ses stations cartographiées n’obtiennent pas implicitement de boutique ou d’intérieur. Le typage global et le build de production restent à qualifier."
+    "scope": "Cette PR en brouillon part de main et n’appartient pas au candidat consulté. Ses régions, camps persistants et reconnaissances restent sur leur branche dédiée ; leurs fiches ne deviennent pas implicitement des campagnes complètes, des boutiques ou des intérieurs. Les preuves de branche ne qualifient pas le candidat consulté."
   },
   {
     "id": "fps-native-v1",
     "title": "Vues FPS · Mobile et poste d’affût",
-    "summary": "La branche ajoute des vues FPS en pause aux chasses natives compatibles et aux Îles, avec la même simulation et les mêmes checkpoints.",
+    "summary": "La branche poursuit les vues FPS des chasses natives et des Îles avec le canon, l’acquisition réelle et l’arsenal natif.",
     "keywords": [
       "FPS",
       "première personne",
@@ -290,15 +360,15 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "mains",
       "HUD"
     ],
-    "commit": "f92ec49e46e37426de50c5a5904c5fb6d568fc7e",
+    "commit": "304340431fb143bdad4a5c0a8c1d98c317162744",
     "pullRequest": 323,
     "status": "draft",
-    "scope": "Cette PR en brouillon part de main et n’appartient pas au candidat consulté. Les contrôles de ses trois hôtes ne couvrent pas GameClient entier ni une victoire complète. Son build de source omet le prébuild DLC/audio/biomes ; les projections et atlas ne valent pas certification artistique 1:1."
+    "scope": "Cette PR en brouillon part de main et n’appartient pas au candidat consulté. Ses vues et son acquisition restent sur cette branche ; leurs essais bornés ne prouvent ni une victoire complète ni une fidélité artistique 1:1. Les accès existants du catalogue conservent le code réellement composé."
   },
   {
     "id": "integration-resume",
     "title": "Intégration · Chasse, clinique et sauvegardes",
-    "summary": "Le candidat composé réunit la qualification d9338db8, le catalogue, les appliques du foyer, les deux références V263 et l’ajournement du tribunal.",
+    "summary": "Le jalon H réunit les quatre premières continuations : audience ajournable, forge visible au foyer, références V263 et catalogue de développement.",
     "keywords": [
       "intégration",
       "fusion",
@@ -309,10 +379,10 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "récupération",
       "qualification"
     ],
-    "commit": "5fe6d69a41bb23c28dec86ac16438a0f2cd3d913",
+    "commit": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
     "pullRequest": 321,
-    "status": "draft",
-    "scope": "Le candidat consulté ajoute ces trois lots à la branche de qualification de #321. La PR #321 reste au jalon aaee37bd ; elle ne contient pas encore ces ajouts. Le run de génération d9338db8 précède cette composition : son succès ne qualifie ni ce nouveau code ni son prochain inventaire. Les suites ouvertes des PR parallèles affichées ici restent hors de cette composition."
+    "status": "composed",
+    "scope": "Ce jalon est présent dans le candidat consulté. La PR #321 contient ces quatre lots et leur inventaire admis ; elle reste distincte de main au relevé. Les corrections et suites ajoutées au candidat consulté gardent des preuves identifiées par leur vraie source. Les autres suites de PR affichées ici ne sont pas déclarées intégrées."
   }
 ];
 
