@@ -31,7 +31,10 @@ assert.ok(stopVocalsDeclaration, "the real audio, face and mask release remains 
 const previewLifecycleV277 = nativeSlice("    let publishedMimicryPreviewV277:", "    const stopVocals =");
 const presentationGateComment = source.match(/^    \/\/ (?:A|The) presentation gate never advances/m)?.[0];
 assert.ok(presentationGateComment, "the initialization guard ends at the presentation gate");
-const resumeGuard = nativeSlice("    const invalidResume =", presentationGateComment);
+const resumeDeclarations = [...source.matchAll(/^    (?:const|let) invalidResume =/gm)];
+assert.equal(resumeDeclarations.length, 1, "one real initialization resume declaration");
+const apprenticeTrialGuard = nativeSlice("    const invalidApprenticeTrialV5 =", "    game.nativeBoardingV13 =");
+const resumeGuard = nativeSlice(resumeDeclarations[0][0], presentationGateComment);
 const bundle = await build({ stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") + `
   export {makeGameState, stepGame, updateReconDrone, issueHuntScoutCommandV1, huntScoutWorldV1,
     requestHuntScoutTargetV4, clearHuntScoutTargetV4, refreshHuntScoutTargetV4,
@@ -86,6 +89,10 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     const restoredRetry = deserializeActiveHuntCheckpoint(resumeRetryCheckpoint);
     const encounterRun = Number(game.huntRites.runId.slice(mission.id.length + 1));
     const frozenReserveCaptureV2 = game.reserveCaptureV2?.config;
+    // This support fixture has no apprentice-trial owner. Still execute the
+    // actual trial initializer rather than replacing its validation result.
+    const frozenApprenticeTrialV5 = undefined;
+    ${apprenticeTrialGuard}
     let failureCalls = 0;
     const resumeFailureRef = {current: () => { failureCalls++; }};
     // The full resume slice now installs both management callbacks. Bind their
@@ -108,6 +115,12 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     const setMimicryPersistenceErrorV276 = message => { mimicryError = message; };
     const setUi = next => { publishedUi = next; };
     const window = {queueMicrotask: callback => callback()};
+    // No companion-death callbacks are installed for this campaign fixture.
+    // The real resume slice validates its known receipts and installs its
+    // actual retry callback into these host refs.
+    const companionDeathCallbacksRefV4 = {current: {known: [], write: undefined}};
+    const retryCompanionDeathRefV4 = {current: () => undefined};
+    const inputRef = {current: {pressed: new Set()}};
     ${resumeGuard}
     return {invalidResume: Boolean(invalidResume), failureCalls, game};
   }
