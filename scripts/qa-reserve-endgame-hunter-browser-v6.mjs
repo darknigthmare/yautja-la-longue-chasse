@@ -188,7 +188,7 @@ async function play(method = 'keyboard') {
 }
 
 try {
-  browser = await chromium.launch({ executablePath: process.env.RESERVE_QA_CHROMIUM ?? '/tmp/chromium', headless: true,
+  browser = await chromium.launch({ executablePath: process.env.RESERVE_QA_CHROMIUM, headless: true,
     args: ['--no-sandbox', '--disable-gpu', '--renderer-process-limit=1', '--js-flags=--max-old-space-size=512'] });
   browserVersion = browser.version();
   await open('desktop', { width: 1000, height: 980 });

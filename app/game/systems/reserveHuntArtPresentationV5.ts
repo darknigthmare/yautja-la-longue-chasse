@@ -5,6 +5,8 @@ import { HOMEWORLD_YOUTH_MOTION_ART_V74, homeworldYouthDirectionV74, homeworldYo
 import { ENEMY_V7_DEFINITIONS } from '../enemyRosterV7';
 import { RESERVE_LIVE_CAPTURE_POSE_OVERRIDES_V5 } from './reserveHuntLiveCapturePosesV5';
 import { RESERVE_ORIGINAL_FAUNA_LIVING_POSES_V6, reserveOriginalFaunaMotionV6, reserveOriginalFaunaSourcePivotV6 } from './reserveOriginalFaunaMotionV6';
+import { reserveOriginalFaunaActionsV7, selectReserveOriginalFaunaActionV7,
+  type ReserveFaunaAttackPhaseV7 } from './reserveOriginalFaunaActionsV7';
 
 export type ReserveArtPoseV5 = 'idle' | 'walk' | 'attack' | 'hurt' | 'restrained' | 'stasis' | 'dead';
 export type ReserveArtOriginV5 = NonNullable<ReserveArtV1['origin']>;
@@ -25,6 +27,9 @@ export interface ReserveHuntArtPresentationInputV5 {
   /** Projected look/motion direction, not an unprojected isometric world vector. */
   direction?: { x: number; y: number };
   attackAgeTicks?: number; attackKind?: string;
+  /** Visual ages derived from observed simulation events, never wall time. */
+  attackPhase?: ReserveFaunaAttackPhaseV7; attackWindupTicks?: number;
+  impactAgeTicks?: number; deathAgeTicks?: number;
   poseOverrides?: ReserveArtPoseOverridesV5;
 }
 export interface ReserveHuntArtPresentationV5 {
@@ -78,10 +83,24 @@ function nativeFrame(art: ReserveArtV1, frame: CombatFrameV235, referenceHeight:
     referenceHeight: bodyHeight || base?.[3] };
 }
 
+function originalFrameV7(frame: ReserveLivingPoseFrameV5, input: ReserveHuntArtPresentationInputV5,
+  nativeFacing: -1 | 1, frameIndex: number, clipId: string, animated: boolean, artisticStatus: string): ReserveHuntArtPresentationV5 {
+  return { art: { src: frame.src, kind: 'image', nativeFrame: {
+    sourceWidth: frame.sourceWidth, sourceHeight: frame.sourceHeight, rect: frame.rect } },
+    frameIndex, flipX: (input.facing * nativeFacing) as -1 | 1, pose: input.pose,
+    clipId, animated, fallback: null, origin: 'generated-original', artisticStatus,
+    pivot: frame.pivot, referenceWidth: frame.referenceBodyWidth, referenceHeight: frame.referenceBodyHeight };
+}
+
 /** Pure selection from the existing simulation tick. Missing native actions
  * remain explicitly held poses, and a living captive never selects death. */
 export function resolveReserveHuntArtPresentationV5(input: ReserveHuntArtPresentationInputV5): ReserveHuntArtPresentationV5 {
   const { art, pose, facing, reducedMotion } = input, tick = finite(input.tick);
+  const originalV7 = reserveOriginalFaunaActionsV7(art.src, art.nativeFrame?.rect), motionV7 = originalV7?.motion;
+  if (originalV7 && motionV7 && !input.poseOverrides && living(pose)) {
+    const frame = pose === 'stasis' ? motionV7.stasis : motionV7.restrained;
+    return originalFrameV7(frame, input, originalV7.nativeFacing, 0, `original-v7:${originalV7.id}:${pose}`, false, motionV7.artisticStatus);
+  }
   const extension = poseOverride(input), override = extension?.frame;
   if (override && extension) return { art: { src: override.src, kind: 'image', nativeFrame: {
     sourceWidth: override.sourceWidth, sourceHeight: override.sourceHeight, rect: override.rect } },
@@ -93,6 +112,14 @@ export function resolveReserveHuntArtPresentationV5(input: ReserveHuntArtPresent
       const base = reserveHuntArtSourceFrameV5(art);
       return base && override.referenceBodyHeight ? base.rect[2] / base.rect[3] * override.referenceBodyHeight : undefined;
     })() };
+  const actionV7 = selectReserveOriginalFaunaActionV7(originalV7, input);
+  if (originalV7 && actionV7) return originalFrameV7(actionV7.frame, input, originalV7.nativeFacing,
+    actionV7.frameIndex, `original-v7:${originalV7.id}:${actionV7.clip}`, actionV7.animated, actionV7.artisticStatus);
+  if (originalV7 && motionV7 && pose === 'walk') {
+    const frameIndex = reducedMotion ? 0 : Math.floor(tick / 30 * motionV7.fps) % motionV7.walk.length;
+    return originalFrameV7(motionV7.walk[frameIndex], input, originalV7.nativeFacing, frameIndex,
+      `original-v7:${originalV7.id}:walk`, !reducedMotion, motionV7.artisticStatus);
+  }
   const original = reserveOriginalFaunaMotionV6(art.src);
   if (original && pose === 'walk') {
     const frameIndex = reducedMotion ? 0 : Math.floor(tick / 30 * original.fps) % original.walk.length;
@@ -192,8 +219,13 @@ export function reserveHuntArtPresentationSourcesV5(input: Pick<ReserveHuntArtPr
   if (input.art.src === faunaSource) for (const facing of ['left', 'right'] as const)
     resolveClanWarFaunaV239('understory-prey', facing)?.frames.forEach(frame => paths.add(frame.src));
   if (exactYouth(input.art)) for (const entry of Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources)) paths.add(entry.src);
+  const newer = reserveOriginalFaunaActionsV7(input.art.src, input.art.nativeFrame?.rect);
   const original = reserveOriginalFaunaMotionV6(input.art.src);
-  if (original) paths.add(original.src);
-  for (const frame of Object.values((input.poseOverrides ?? defaultLivingPoses)[input.art.src]?.poses ?? {})) if (frame) paths.add(frame.src);
+  if (newer?.motion) paths.add(newer.motion.src);
+  else if (original) paths.add(original.src);
+  if (newer?.actions) paths.add(newer.actions.src);
+  if (!newer?.motion || input.poseOverrides) {
+    for (const frame of Object.values((input.poseOverrides ?? defaultLivingPoses)[input.art.src]?.poses ?? {})) if (frame) paths.add(frame.src);
+  }
   return [...paths];
 }

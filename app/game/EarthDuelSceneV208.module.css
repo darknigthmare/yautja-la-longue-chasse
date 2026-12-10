@@ -8,9 +8,12 @@
 /* Body, fitted plates, painted surfaces and wear share the same interpolation.
    Easing only the image slot would detach the other surfaces from their bones. */
 .nativeHunter .hunterRig * { transition: transform .18s ease-out; }
+.nativeHunter[data-earth-duel-net-rig="true"] .hunterRig *,
 .nativeHunter[data-earth-duel-hunter-suspended="true"] .hunterRig *,
 .nativeHunter[data-earth-duel-hunter-reduced-motion="true"] .hunterRig * { transition: none; }
 .target path { fill: #5a4a3a; stroke: #1b1f17; }
+/* Only legacy stills use .body. Original fauna use registered action cells
+   through ReserveHuntActorArtV5, without rotating/translating the whole body. */
 .body { transition: transform .2s; transform-origin: 0 0; }
 .surrendered circle, .target .surrendered path { fill: #b69b76; stroke: #1b1f17; }
 .target .surrendered .openHands { fill: none; stroke: #b69b76; stroke-width: 6; stroke-linecap: round; }

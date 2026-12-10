@@ -1,0 +1,62 @@
+{
+  "dune-alpha-before/dune-burrower-actions.png": {
+    "bytes": 2363409,
+    "sha256": "1557098a6763f2f8ffa522eb720db1b1d225055aa05f2925970b4e73b78172e2"
+  },
+  "dune-alpha-before/diagnostic.json": {
+    "bytes": 9026,
+    "sha256": "315bff4fc384e3fb9aeed7e9cf55a2b5c037a4d06610cb11b560966da7633598"
+  },
+  "dune-alpha-before/browser-preflight-failed.json": {
+    "bytes": 269072,
+    "sha256": "06337497314165cc46516390c7d118176d1a3dace445d19d7ed104963fac0faf"
+  },
+  "spore-raster-diagnostic/report.json": {
+    "bytes": 881118,
+    "sha256": "1afb3f0fa469190e9e22cdab1f23b6bf4d5f57269deb92ccdde5801cf13b441c"
+  },
+  "spore-raster-diagnostic/diagnostic-spore-bearer-frame-1-dom.png": {
+    "bytes": 37738,
+    "sha256": "af37b92c5ab9b9963df0ab466245712dfab3dabdbc2c6c88861c960d62a7e3ff"
+  },
+  "spore-raster-diagnostic/diagnostic-spore-bearer-frame-1-canvas.png": {
+    "bytes": 37633,
+    "sha256": "e77d689f03e0406b0edbadcab9a3887187eb99b4dd29148ec5b00e9be7284717"
+  },
+  "dune-raster-diagnostic-20261210/run.log": {
+    "bytes": 77144,
+    "sha256": "ad89439d903f9b88e2f6747b9274e92b844c9034361f9f2048322b2a90cae443"
+  },
+  "dune-raster-diagnostic-20261210/engine-samples.json": {
+    "bytes": 196282,
+    "sha256": "ef5d4ed57b343d4b0807c65a526944cdcfe523fa3c88de7a0089c78ad9a1e5fc"
+  },
+  "dune-raster-diagnostic-20261210/desktop-frame-2.png": {
+    "bytes": 329102,
+    "sha256": "a6b3a68b0e1173fcf0c1c37391181ebf8ded9a7c01fdb28a73874b4f4f5d184c"
+  },
+  "dune-raster-diagnostic-20261210/desktop-failure.png": {
+    "bytes": 407971,
+    "sha256": "b54e78c946b7e780e59e0a7a927fe18af922de96f421c605c2d712276510ce55"
+  },
+  "dune-raster-diagnostic-20261210/report.json": {
+    "bytes": 1573268,
+    "sha256": "0eda09058df767b662ae1d54d67b4c2c6e115449872ceec7b9415707e98562a8"
+  },
+  "dune-raster-diagnostic-20261210/diagnostic-dune-burrower-frame-5-dom.png": {
+    "bytes": 27478,
+    "sha256": "0edabad2cc75648a2af76e44ab729f8546a672bb433b4b44c7c6958a7f0861d8"
+  },
+  "dune-raster-diagnostic-20261210/comparison-mask-reproduced.png": {
+    "bytes": 37119,
+    "sha256": "ce1d6acc16638c47b09c3f2cf9c809ebf5ac28ede2cc14c86a74de07e0e5a21b"
+  },
+  "dune-raster-diagnostic-20261210/phase-diagnostic.json": {
+    "bytes": 76648,
+    "sha256": "c8f229b5e5bad3205eeffe48e642001cb157edcba5aacc7c50bd839366dc2be8"
+  },
+  "dune-raster-diagnostic-20261210/diagnostic-dune-burrower-frame-5-canvas.png": {
+    "bytes": 27355,
+    "sha256": "a66555e2d76f056b55e7137b9142d5815b93c1a4fafbff035ee899ba58fcf7cb"
+  }
+}

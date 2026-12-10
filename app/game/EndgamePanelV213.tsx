@@ -13,6 +13,7 @@ import {
 import styles from "./ClanLeaderPanelV212.module.css";
 import { ENDGAME_CAPTURE_SOURCES_V2, endgameMissionCaptureSourceV2 } from './systems/endgameCaptureSourcesV2';
 import { endgameCaptureArtV2 } from './systems/endgameCaptureArtV2';
+import { earthDuelNetWitnessV7 } from './earthDuelNetGestureV7';
 
 /** V213 — fin de jeu : réserve, Warlord, Adjudicator, Philosopher. */
 type PendingWriteV1 = { kind: "source"; command: EndgameCommandV213 } | { kind: "intake"; command: ReserveCommand };
@@ -30,11 +31,14 @@ function EndgameDuelV213({ hunt, view: encounter, type, state, hasBiomask, disab
   if (type === "arena" && state?.arena) view = endgameEncounterViewV213(state.arena.captive, view);
   const actions = earthHuntActions(view, hunt);
   const unarmed = (type === "capture" && !!state?.capture && !RESERVE_CAPTIVES_V213[state.capture.captive].worthy) || hunt.duel?.unarmedAtDecision;
+  const attempt = state?.captureIntakeV1?.active;
+  const captureWitness = type === "capture" && captive && !unarmed && (!attempt || attempt.captive === captive)
+    ? earthDuelNetWitnessV7(hunt, view, `${state?.owner}:${captive}`, attempt) : null;
   return <div data-endgame-encounter={type}>
     <p><strong>{hunt.target}</strong> · {hunt.rule}</p>
     <p role="status">{view.phase === "duel" ? earthHuntCue(hunt, view) : view.lastEvent}</p>
     <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={view.phase} target={hunt.target} opening={view.opening}
-      actions={actions} blocked={disabled} captureMethod={hunt.captureMethod}
+      actions={actions} blocked={disabled} captureMethod={hunt.captureMethod} captureWitness={captureWitness}
       targetArt={type === "capture" && captive && state?.captureIntakeV1?.active
         ? { ...endgameCaptureArtV2(captive), width: captive === 'mercenary' ? 168 : 232,
           height: captive === 'mercenary' ? 168 : 128,

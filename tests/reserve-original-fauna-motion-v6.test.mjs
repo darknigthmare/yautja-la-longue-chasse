@@ -11,6 +11,9 @@ const { resolveReserveHuntArtPresentationV5: resolve, reserveHuntArtGeometryV5: 
 } = source.load('app/game/systems/reserveHuntArtPresentationV5.ts');
 const { drawReserveHuntArtV5: draw, preloadReserveHuntArtV5: preload } = source.load('app/game/systems/reserveHuntArtCanvasV5.ts');
 const manifest = JSON.parse(readFileSync('app/game/data/reserveOriginalFaunaMotionV6.json', 'utf8'));
+const successor = JSON.parse(readFileSync('app/game/data/reserveOriginalFaunaActionsV7.json', 'utf8'));
+const actionFor = entry => successor.entries.find(row => row.id === entry.id);
+const motionFor = entry => actionFor(entry)?.motion ?? entry;
 const provenance = JSON.parse(readFileSync('docs/art/reserve-original-fauna-v6-provenance.json', 'utf8'));
 const request = (entry, extra = {}) => ({ art: artFor(entry.id), pose: 'walk', facing: 1, tick: 0, ...extra });
 const near = (a, b) => assert(Math.abs(a - b) < 1e-7, a + ' ≠ ' + b);
@@ -49,17 +52,17 @@ test('six espèces originales conservent leurs références exactes et 36 fenêt
   }
 });
 
-test('les quatre phases utilisent uniquement les ticks existants et reviennent au premier appui', () => {
+test('les marches V6 conservées ou V7 mesurées utilisent les ticks existants et reviennent au premier appui', () => {
   for (const entry of manifest.entries) {
     const samples = [0, 5, 10, 15, 20].map(tick => resolve(request(entry, { tick })));
     assert.deepEqual(samples.map(row => row.frameIndex), [0, 1, 2, 3, 0]);
     for (const [index, sample] of samples.entries()) {
-      assert.equal(sample.art.src, entry.src);
+      assert.equal(sample.art.src, motionFor(entry).src);
       assert.equal(sample.origin, 'generated-original');
       assert.equal(sample.artisticStatus, 'human-review-pending');
       assert.equal(sample.animated, true);
       assert.equal(sample.fallback, null);
-      assert.deepEqual(sample.art.nativeFrame.rect, entry.frames.walk[index % 4].rect);
+      assert.deepEqual(sample.art.nativeFrame.rect, motionFor(entry).frames.walk[index % 4].rect);
       assert.equal(sample.flipX, 1);
       assert.equal(resolve(request(entry, { facing: -1, tick: index * 5 })).flipX, -1);
     }
@@ -77,9 +80,9 @@ test('la contention et la stase restent des poses vivantes, distinctes de toute 
   for (const entry of manifest.entries) {
     for (const pose of ['restrained', 'stasis']) {
       const selected = resolve(request(entry, { pose, tick: 500 }));
-      assert.equal(selected.art.src, entry.src);
+      assert.equal(selected.art.src, motionFor(entry).src);
       assert.equal(selected.frameIndex, 0, 'Un index de cellule brute ne devient pas un état de mort.');
-      assert.deepEqual(selected.art.nativeFrame.rect, entry.frames[pose].rect);
+      assert.deepEqual(selected.art.nativeFrame.rect, motionFor(entry).frames[pose].rect);
       assert.equal(selected.animated, false);
       assert.equal(selected.fallback, null);
       assert.equal(selected.origin, 'generated-original');
@@ -88,12 +91,16 @@ test('la contention et la stase restent des poses vivantes, distinctes de toute 
       assert.equal(resolve(request(entry, { pose, poseOverrides: {} })).art.src, entry.sourceSprite);
     }
     assert.notDeepEqual(entry.frames.restrained.rect, entry.frames.stasis.rect);
-    for (const pose of ['idle', 'attack', 'hurt', 'dead']) {
-      const original = resolve(request(entry, { pose }));
-      assert.equal(original.art.src, entry.sourceSprite);
-      assert.equal(original.animated, false);
-      if (pose === 'dead') assert.equal(original.fallback, 'native-still-no-death-pose');
-      if (pose === 'attack' || pose === 'hurt') assert.equal(original.fallback, 'native-action-unavailable');
+    const idle = resolve(request(entry, { pose: 'idle' }));
+    assert.equal(idle.art.src, entry.sourceSprite);
+    assert.equal(idle.animated, false);
+    for (const [pose, frameIndex] of [['attack', 0], ['hurt', 4], ['dead', 11]]) {
+      const action = resolve(request(entry, { pose }));
+      assert.equal(action.art.src, actionFor(entry).src, 'Les actions disposent désormais de leurs dessins V7 mesurés.');
+      assert.equal(action.frameIndex, frameIndex);
+      assert.equal(action.animated, false, 'Sans âge observé, aucune nouvelle transition n’est inventée.');
+      assert.equal(action.fallback, null);
+      assert.match(action.clipId, new RegExp('^original-v7:' + entry.id + ':'));
     }
   }
 });
@@ -114,7 +121,7 @@ test('échelle uniforme, empreinte native et appui au sol restent stables pour t
 
 test('aucune identité proche ou nom de définition ne peut emprunter les nouvelles planches', () => {
   for (const entry of manifest.entries) {
-    assert.deepEqual(sources(request(entry)), [entry.sourceSprite, entry.src]);
+    assert.deepEqual(sources(request(entry)), [entry.sourceSprite, motionFor(entry).src, actionFor(entry).src]);
     const foreign = { src: '/game/qa/unrelated-creature.png', kind: 'image' };
     const selected = resolve({ ...request(entry), art: foreign, definitionId: entry.reserveDefinitionId, sourceDefinitionId: entry.id });
     assert.equal(selected.art.src, foreign.src);
@@ -132,8 +139,8 @@ test('la précharge optionnelle ne bloque jamais la reprise du corps original', 
   assert.deepEqual(loaded.map(row => row.src), [entry.sourceSprite]);
   release(null);
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(loaded.map(row => row.src), [entry.sourceSprite, entry.src]);
-  assert.equal(loaded[1].image, null);
+  assert.deepEqual(loaded.map(row => row.src), [entry.sourceSprite, motionFor(entry).src, actionFor(entry).src]);
+  assert(loaded.slice(1).every(row => row.image === null));
 });
 
 test('Canvas conserve le corps original si la nouvelle planche est indisponible', () => {

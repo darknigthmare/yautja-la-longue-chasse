@@ -95,7 +95,7 @@ test('net captures keep the exact equipped weapon stowed and blades retracted th
     const html = scene({ phase, captureMethod: 'net', opening: true });
     assert.match(rig(html), /data-pose="idle"/);
     assert.match(rig(html), /data-aiming="false"/);
-    assert.match(html, /data-earth-duel-hunter-action-art="native-hold-net-clip-unavailable"/);
+    assert.match(html, /data-earth-duel-hunter-action-art="native-hold-net-state-unavailable"/);
     assert.match(html, /data-equipment-id="combistick"[^>]*data-asset-id="native-combistick-folded"[^>]*data-carry-state="folded"/);
     assert.match(slot(html, 'wristblades'), /opacity:0/);
     assert.doesNotMatch(html, /data-rig-slot="weapon-combistick"/);
@@ -166,9 +166,10 @@ test('real capture progress supplies its exchange, carried mask and nonlethal ho
   const cue = H.currentHuntCue(hunt, state.capture.view);
   state = act(state, { type: 'capture', action: counters[cue.kind] });
   assert.ok(state.capture.view.exchange > 0);
-  const expected = earthDuelHunterPoseV6({ ...state.capture.view, captureMethod: 'net' });
   const advanced = panel(state, { ctx: { ...context, hasBiomask: false } });
-  assert.ok(advanced.includes(`data-earth-duel-hunter-sample="${expected.sample}"`));
+  assert.match(advanced, /data-earth-duel-hunter-action-art="native-net-gesture-v7"/);
+  assert.match(advanced, /data-earth-duel-net-phase="armed"/);
+  assert.match(advanced, /data-earth-duel-hunter-sample="0"/);
   assert.match(rig(advanced), /data-mask="off"/);
   assert.match(advanced, /data-hunter-face-surface="true"/);
   assert.match(slot(advanced, 'wristblades'), /opacity:0/);

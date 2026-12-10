@@ -70,6 +70,13 @@ export function reserveHuntPresentationValidV1(value: unknown, field: Pick<Reser
     && exact(actor, ['id', 'name', 'appearance', 'loadout']) && actor.id === actors[index].id && !!expeditionMember(actor.id)
     && actor.name === actors[index].name && nameValid(actor.name) && appearanceValid(actor.appearance) && loadoutValid(actor.loadout));
 }
+/** Preview exactly the appearance that a new departure will freeze. */
+export function reserveHuntAcolytePreparationV7(save: SaveGame, id: ExpeditionMemberId, name = expeditionMember(id)!.name): ReserveAcolytePresentationV1 {
+  const appearance = acolyteBracerAppearanceV24(companionWardrobeAppearanceV21(expeditionMemberAppearance(id),
+    isOriginalYautjaWardrobeEligibleV21(id) ? companionWardrobeForV21(save.companionResidence, id) : null),
+  acolyteBracerForV24(save.companionResidence, id));
+  return { id, name, appearance: normalizeHunterAppearanceV146(appearance), loadout: expeditionMemberLoadout(id) };
+}
 export function enableReserveHuntPresentationV1(field: ReserveHuntFieldV1, save: SaveGame): ReserveHuntFieldV1 {
   if (!field.hybrid || field.tick !== 0 || field.phase !== 'insertion') throw new TypeError('La tenue se fixe au départ de la chasse.');
   if (field.presentationV1) return structuredClone(field);
@@ -82,10 +89,7 @@ export function enableReserveHuntPresentationV1(field: ReserveHuntFieldV1, save:
       heavyWear: customization.heavyWear },
     acolytes: field.supports.filter(actor => actor.kind === 'acolyte').map(actor => {
       const id = actor.id as ExpeditionMemberId;
-      const appearance = acolyteBracerAppearanceV24(companionWardrobeAppearanceV21(expeditionMemberAppearance(id),
-        isOriginalYautjaWardrobeEligibleV21(id) ? companionWardrobeForV21(save.companionResidence, id) : null),
-      acolyteBracerForV24(save.companionResidence, id));
-      return { id, name: actor.name, appearance: normalizeHunterAppearanceV146(appearance), loadout: expeditionMemberLoadout(id) };
+      return reserveHuntAcolytePreparationV7(save, id, actor.name);
     }) };
   if (!reserveHuntPresentationValidV1(presentation, field)) throw new TypeError('Le paquetage de départ contient une tenue incompatible.');
   return { ...structuredClone(field), presentationV1: structuredClone(presentation) };

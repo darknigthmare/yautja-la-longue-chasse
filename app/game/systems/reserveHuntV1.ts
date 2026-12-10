@@ -9,6 +9,7 @@ import { EXPEDITION_MEMBERS, EXPEDITION_MEMBER_HEALTH, inspectExpeditionRoster, 
 import { canHoundJoinHuntV147, type HuntingHoundsV147 } from './huntingHoundsV147';
 import { inspectMountsV153, mountProfileV153, type MountsV153 } from './mobility/mountsV153';
 import { mobilityDefinition } from './mobility/catalogue';
+import { reserveHuntSupportArtV7 } from './reserveHuntSupportArtV7';
 import { RESERVE_HUNT_WORLDS_V1, RESERVE_HUNT_OFFERS_V1, RESERVE_STASIS_CAPACITY_V1,
   reserveWorldV1, reservePreyV1, reserveMarketPreyV1, reservePreyLabelV1, reserveNativePreyV1, type ReserveArtV1, type ReserveTransportV1 } from './reserveHuntCatalogueV1';
 import { createReserveHuntFieldV1, stepReserveHuntField, reserveHuntFieldValidV1, reserveHuntInputValidV1,
@@ -245,11 +246,12 @@ function supportRows(save: SaveGame, draft: ReserveHuntDraftV1, context: Reserve
       reason, selected: draft.allyIds.includes(member.id), transport: 'parachute', cargo: 1 };
   });
   const hounds: ReserveHuntSupportRowV1[] = (save.houndsV147?.hounds ?? []).map(hound => {
+    const art = reserveHuntSupportArtV7({ id: hound.id, kind: 'hound' }, save);
     const issue = canHoundJoinHuntV147(save.houndsV147!, hound.id);
     const resident = save.companionResidence?.members.find(member => member.id === hound.catalogueId);
     const reason = issue ? issue === 'dead' ? 'Cet individu est mort.' : 'Des soins au chenil sont requis.' : resident?.deployment ? 'Déjà déployé sur une autre sortie.' : null;
     return { id: hound.id, name: hound.name, role: `Chien de chasse · lien ${hound.bond}`, available: reason === null, reason,
-      selected: hound.id === draft.houndId, transport: 'pod', cargo: 2 };
+      ...(art ? { art } : {}), selected: hound.id === draft.houndId, transport: 'pod', cargo: 2 };
   });
   const mountsState = inspectMountsV153(save.mountsV153, save.createdAt).state;
   const mounts: ReserveHuntSupportRowV1[] = (mountsState?.mounts ?? []).map(mount => {

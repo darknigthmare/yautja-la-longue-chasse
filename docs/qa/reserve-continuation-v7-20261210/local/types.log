@@ -1,0 +1,34 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Checked app/game/EarthDuelHunterV6.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/EarthDuelSceneV208.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/EndgamePanelV213.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/HunterRigPreview.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/EarthDuelCaptureNetV7.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/EarthDuelFaunaV7.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/earthDuelFaunaPresentationV7.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/earthDuelNetGestureV7.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/useEarthDuelNetGestureV7.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/hunterNetThrowV7.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntActorArtV5.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntFieldV2.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntCommandV1.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveCaptivityCueV6.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntArtCanvasV5.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntArtPresentationV5.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveOriginalFaunaMotionV6.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveOriginalFaunaActionsV7.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveOriginalFaunaActionTimelineV7.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntSupportArtV7.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntPresentationV1.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntV1.ts: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-captive-readability-v6.fixture.tsx: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-endgame-hunter-v7-fixture.tsx: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-original-fauna-v7.fixture.tsx: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-original-fauna-v7.scenarios.ts: 0 syntactic, 0 semantic diagnostics
+{
+  "status": "PASS_SCOPED",
+  "checkedTargets": 26,
+  "sourceFiles": 1648,
+  "diagnostics": []
+}

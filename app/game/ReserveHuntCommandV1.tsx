@@ -19,7 +19,8 @@ import {
 import ReserveHuntTerrainMapV2 from "./ReserveHuntTerrainMapV2";
 import ReserveHuntIntakePanelV1, { type ReserveHuntCommandResponseV1 } from "./ReserveHuntIntakePanelV1";
 import { reserveHuntWorldV2 } from "./systems/reserveHuntWorldsV2";
-import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
+import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntAcolytePreparationV7, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
+import { reserveHuntSupportArtV7 } from "./systems/reserveHuntSupportArtV7";
 import { reserveHuntSupportReturnReadoutV1 } from "./systems/reserveHuntReturnReadoutV1";
 import type { ExpeditionMemberId } from "./systems/planetInsertion";
 import styles from "./ReserveHuntCommandV1.module.css";
@@ -84,14 +85,35 @@ function NativePortrait({ art, name }: { art?: ReserveArtV1; name: string }) {
       loading="lazy" decoding="async" onError={() => setFailedSrc(art.src)} />
   </span>;
 }
-function CrewGroup({ label, rows, onToggle, disabled, empty, limit }: {
+/** Nearby cards alone mount the full modular rig and decode its textures. */
+function AcolytePreparationPortraitV7({ save, row }: { save: SaveGame; row: CrewRow }) {
+  const host = useRef<HTMLSpanElement>(null), [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!host.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: "160px" });
+    observer.observe(host.current);
+    return () => observer.disconnect();
+  }, []);
+  const member = visible ? reserveHuntAcolytePreparationV7(save, row.id as ExpeditionMemberId, row.name) : null;
+  return <span ref={host} className={styles.portrait} data-reserve-preparation-acolyte-rig={row.id}>
+    {member && <HunterRigPreview appearance={member.appearance} armorId={member.loadout.armorId} weaponIds={member.loadout.weaponIds}
+      gearIds={member.loadout.gearIds} size={78} framing="contain" facing={1} pose="idle" phase={0} speed={0} bladesExtended={false} aiming={false}
+      label={`${row.name} · tenue de préparation`} />}
+  </span>;
+}
+function CrewGroup({ label, rows, onToggle, disabled, empty, limit, renderPortrait }: {
   label: string; rows: readonly CrewRow[]; onToggle: (id: string) => void; disabled: boolean; empty: string; limit?: number;
+  renderPortrait?: (row: CrewRow) => ReactNode;
 }) {
   return <section>
     <h3 className={styles.groupHeading}>{label}<span>{rows.filter(row => row.selected).length} engagé(s)</span></h3>
     {!rows.length ? <p className={styles.note}>{empty}</p> : <div className={styles.crewList}>
       {rows.map(row => <article key={row.id} className={styles.crew} data-selected={row.selected}>
-        <NativePortrait art={row.art} name={row.name} />
+        {renderPortrait ? renderPortrait(row) : <NativePortrait art={row.art} name={row.name} />}
         <div className={styles.crewDetails}><strong>{row.name}</strong><p>{row.role} · {RESERVE_TRANSPORT_LABELS_V1[row.transport]}</p>
           {row.reason && <p className={styles.warning}>{row.reason}</p>}
         </div>
@@ -142,7 +164,8 @@ function HuntDebrief({ save, view, onArchive, temporary }: { save: SaveGame; vie
       </ul></section>
       <section><h3 className={styles.groupHeading}>Retour du groupe</h3>{field.supports.length ? <ul className={styles.resultList}>
         {field.supports.map(actor => {
-          const row = [...view.allies, ...view.hounds, ...view.mounts].find(entry => entry.id === actor.id);
+          const rows = actor.kind === "acolyte" ? view.allies : actor.kind === "hound" ? view.hounds : view.mounts;
+          const row = rows.find(entry => entry.id === actor.id);
           const result = reserveHuntSupportReturnReadoutV1(field, report, actor);
           const member = actor.kind === "acolyte" ? reserveHuntAcolytePresentationV1(field, actor.id as ExpeditionMemberId) : null;
           return <li key={actor.id} data-outcome={result.outcome === "missing" ? "escaped" : result.injured ? "injured" : result.outcome === "undeployed" ? "undeployed" : "returned"}
@@ -151,7 +174,7 @@ function HuntDebrief({ save, view, onArchive, temporary }: { save: SaveGame; vie
               <HunterRigPreview appearance={member.appearance} armorId={member.loadout.armorId} weaponIds={member.loadout.weaponIds}
                 gearIds={member.loadout.gearIds} size={78} facing={1} pose="idle" phase={0} speed={0} bladesExtended={false} aiming={false}
                 label={`${actor.name} · ${field.presentationV1 ? "tenue du départ" : "tenue de l’acolyte"}`} />
-            </span> : <NativePortrait art={row?.art} name={actor.name} />}
+            </span> : <NativePortrait art={row?.art ?? reserveHuntSupportArtV7(actor, save) ?? undefined} name={actor.name} />}
             <div><strong>{actor.name}</strong><small>{actor.kind === "acolyte" ? "Acolyte" : actor.kind === "hound" ? "Chien de chasse" : "Monture"}{result.injured && result.outcome === "missing" ? " · blessé" : ""}</small>
               {result.detail && <p className={styles.debriefSupportDetail}>{result.detail}</p>}</div><span>{result.label}</span>
           </li>;
@@ -354,6 +377,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
 
           {step === "squad" && <>
             <CrewGroup label="Acolytes et compagnons de terrain" rows={view.allies} disabled={locked} limit={2}
+              renderPortrait={row => <AcolytePreparationPortraitV7 save={save} row={row} />}
               empty="Aucun acolyte disponible au registre. Recrute et affecte tes compagnons à la coque de départ avant la préparation."
               onToggle={id => configure({ allyIds: draft.allyIds.includes(id as ReserveHuntDraftV1['allyIds'][number]) ? draft.allyIds.filter(value => value !== id) : [...draft.allyIds, id as ReserveHuntDraftV1['allyIds'][number]] })} />
             <CrewGroup label="Chiens de chasse" rows={view.hounds} disabled={locked}

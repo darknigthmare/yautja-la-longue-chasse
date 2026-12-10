@@ -7,6 +7,8 @@ import { hunterAppearanceHasMask } from "./userHunterVariants";
 import type { HunterAppearance, Loadout } from "./types";
 import type { EarthFieldHuntView } from "./systems/earthFieldHunts";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
+import type { EarthDuelNetPresentationV7 } from "./earthDuelNetGestureV7";
+import type { solveHunterNetThrowV7 } from "./hunterNetThrowV7";
 import styles from "./EarthDuelSceneV208.module.css";
 
 /** Read-only presentation supplied by the campaign. It grants no equipment,
@@ -48,21 +50,26 @@ export function earthDuelHunterPoseV6({ phase, exchange = 0, captureMethod, redu
     mayReadyBlades: captureMethod !== "net" && phase === "duel" };
 }
 
-export default function EarthDuelHunterV6({ presentation, hasBiomask, phase, exchange, captureMethod, reducedMotion, blocked }: {
+export default function EarthDuelHunterV6({ presentation, hasBiomask, phase, exchange, captureMethod, reducedMotion, blocked, netPresentation, netRig }: {
   presentation: EarthDuelHunterPresentationV6; hasBiomask: boolean; phase?: EarthFieldHuntView["phase"];
   exchange?: number; captureMethod?: "net"; reducedMotion?: boolean; blocked: boolean;
+  netPresentation?: EarthDuelNetPresentationV7; netRig?: ReturnType<typeof solveHunterNetThrowV7>;
 }) {
   const geometry = earthDuelHunterGeometryV6(presentation.appearance);
   const posture = earthDuelHunterPoseV6({ phase, exchange, captureMethod, reducedMotion });
   const maskWorn = hasBiomask && hunterAppearanceHasMask(presentation.appearance);
   const { loadout } = presentation;
+  const net = captureMethod === "net" && netPresentation?.enabled && netRig;
   return <g data-earth-duel-hunter="native-rig" data-earth-duel-hunter-name={presentation.name}
     data-earth-duel-hunter-foot="170:150" data-earth-duel-hunter-stature={geometry.morphology.heightScale}
     data-earth-duel-hunter-morphology={geometry.morphology.artStatus}
-    data-earth-duel-hunter-pose="native-idle" data-earth-duel-hunter-sample={posture.sample}
-    data-earth-duel-hunter-action-art={captureMethod === "net" ? "native-hold-net-clip-unavailable" : "native-hold"}
+    data-earth-duel-hunter-pose={net ? `native-net-${netPresentation.phase}` : "native-idle"}
+    data-earth-duel-hunter-sample={net ? 0 : posture.sample}
+    data-earth-duel-hunter-action-art={net ? "native-net-gesture-v7" : captureMethod === "net" ? "native-hold-net-state-unavailable" : "native-hold"}
+    data-earth-duel-net-rig={!!net}
     data-earth-duel-hunter-stowed={posture.stowWeapons} data-earth-duel-hunter-mask-worn={maskWorn}
-    data-earth-duel-hunter-suspended={blocked} data-earth-duel-hunter-reduced-motion={!!reducedMotion}
+    data-earth-duel-hunter-suspended={netPresentation?.suspended ?? blocked}
+    data-earth-duel-hunter-reduced-motion={netPresentation?.reducedMotion ?? !!reducedMotion}
     className={styles.nativeHunter} pointerEvents="none">
     <ellipse cx={170} cy={151} rx={20 * geometry.morphology.widthScale} ry={3.5} className={styles.hunterShadow} />
     <foreignObject x={geometry.x} y={geometry.y} width={geometry.width} height={geometry.height} overflow="visible">
@@ -71,7 +78,9 @@ export default function EarthDuelHunterV6({ presentation, hasBiomask, phase, exc
         <HunterRigPreview appearance={presentation.appearance} armorId={loadout.armorId}
           weaponIds={loadout.weaponIds} gearIds={loadout.gearIds} gauntletVariantId={presentation.gauntletVariantId}
           heavyWearV146={presentation.heavyWear} size={geometry.size} facing={1} pose={posture.pose}
-          phase={posture.sample} speed={0} maskWorn={maskWorn} mountedCarry={posture.stowWeapons}
+          phase={net ? 0 : posture.sample} speed={0} maskWorn={maskWorn} mountedCarry={posture.stowWeapons}
+          rigFrame={net ? net.frame : undefined} rigFrameSource={net ? "capture-net" : undefined}
+          gripHandBones={net ? net.grippingHands : undefined}
           bladesExtended={posture.mayReadyBlades && loadout.weaponIds.includes("wristblades")} aiming={false}
           label={`${presentation.name} · équipement de campagne · ${maskWorn ? "biomasque porté" : "visage découvert"}`}
           style={{ display: "block" }} />

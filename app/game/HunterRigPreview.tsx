@@ -130,13 +130,15 @@ export interface HunterRigPreviewProps {
   worldMorphologyV246?: boolean;
   /** Shared mounted pose: contains the selected anatomy and exact contact transforms. */
   rigFrame?: HunterRigFrame;
-  rigFrameSource?: "mounted" | "locomotion";
+  rigFrameSource?: "mounted" | "locomotion" | "capture-net";
   /** Separate far limbs from the near rider around the mount raster. */
   layerVisibility?: HunterMountedLayerVisibility;
   /** Temporary registered frame for the selected modular mask; selection remains unchanged. */
   userMaskFrame?: { readonly partId: string; readonly src: string; readonly placement: HunterLayerPlacement };
   /** Registered closed hands for the currently selected native hands or modular gloves. */
   mountedGripHands?: boolean;
+  /** Selected registered grasp only; lets the throwing hand open independently. */
+  gripHandBones?: readonly ("handFront" | "handBack")[];
   /** Continuous owned profile blend supplied only by the mounted solver. */
   mountedBodyProfileAmount?: number;
   /** Keep hand weapons stowed on their own rig, freeing both hands for the saddle. */
@@ -428,6 +430,7 @@ export function HunterRigPreview({
   layerVisibility = "all",
   userMaskFrame,
   mountedGripHands = false,
+  gripHandBones,
   mountedBodyProfileAmount = 0,
   mountedCarry = false,
   dreadAngles,
@@ -571,7 +574,8 @@ export function HunterRigPreview({
   const [failedUserAssets, setFailedUserAssets] = useState<Readonly<Record<string, true>>>({});
   const selectedUserVariant = userHunterVariantById(normalizeUserHunterVariant(appearance.userVariant)?.variantId);
   const replacesBackpack = feralBackpackSelectedV253(appearance);
-  const gripHands = mountedGripHands ? mountedGripHandSelections(appearance) : [];
+  const gripHands = mountedGripHands || gripHandBones?.length
+    ? mountedGripHandSelections(appearance).filter(hand => mountedGripHands || gripHandBones?.includes(hand.bone)) : [];
   const bodyProfile = mountedBodyProfileAmount > 0 && rigFrame ? mountedBodyProfileFor(appearance) : null;
   const renderedCasterEntry = weaponIds.includes("plasma-caster") && producedCaster
     ? selectedProducedArsenal(appearance, "plasma-caster") : null;
@@ -899,7 +903,8 @@ export function HunterRigPreview({
         if (!hunterMountedBoneVisible(boneId, layerVisibility)) return [];
         const matrix = boneMatrix(boneId);
         const z = 20 + index * 2;
-        const grip = mountedGripHands && nativeMountedGripHand(appearance.bodyMorphId, partId);
+        const grip = (mountedGripHands || gripHandBones?.some(bone => bone === boneId))
+          && nativeMountedGripHand(appearance.bodyMorphId, partId);
         const path = grip ? grip.src : hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId, wornMask);
         const placement = grip ? grip.placement : hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId);
         includeFrameLayer(matrix, placement);

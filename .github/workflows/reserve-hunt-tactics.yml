@@ -11,6 +11,13 @@ on:
       - 'app/game/EarthDuelSceneV208.tsx'
       - 'app/game/EarthDuelSceneV208.module.css'
       - 'app/game/EarthDuelHunterV6.tsx'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/EarthDuelCaptureNetV7.tsx'
+      - 'app/game/EarthDuelFaunaV7.tsx'
+      - 'app/game/earthDuelFaunaPresentationV7.ts'
+      - 'app/game/earthDuelNetGestureV7.ts'
+      - 'app/game/useEarthDuelNetGestureV7.ts'
+      - 'app/game/hunterNetThrowV7.ts'
       - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
@@ -18,6 +25,8 @@ on:
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
       - 'app/game/systems/reserveOriginalFaunaMotionV6.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionsV7.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionTimelineV7.ts'
       - 'app/game/systems/reserveCaptivityCueV6.ts'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
@@ -26,9 +35,11 @@ on:
       - 'app/game/data/reserveLiveCapturePosesV5.json'
       - 'app/game/data/reserveEndgameArtV5.json'
       - 'app/game/data/reserveOriginalFaunaMotionV6.json'
+      - 'app/game/data/reserveOriginalFaunaActionsV7.json'
       - 'docs/art/reserve-live-capture-v5-provenance.json'
       - 'docs/art/reserve-endgame-v5-provenance.json'
       - 'docs/art/reserve-original-fauna-v6-provenance.json'
+      - 'docs/art/reserve-original-fauna-v7-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -94,6 +105,8 @@ on:
       - 'app/game/data/clanWarTacticalEffectsV236.json'
       - 'public/game/reserve-v5/**'
       - 'public/game/reserve-v6/**'
+      - 'public/game/reserve-v7/**'
+      - 'public/assets/mounted-grip-hands/**'
       - 'public/game/clan-war/v240/units/u01/**'
       - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
@@ -124,6 +137,16 @@ on:
       - 'scripts/qa-reserve-endgame-hunter-browser-v6.mjs'
       - 'scripts/qa-reserve-original-fauna-browser-v6.mjs'
       - 'scripts/check-reserve-continuation-v6-types.mjs'
+      - 'scripts/check-reserve-continuation-v7-types.mjs'
+      - 'scripts/measure-reserve-original-fauna-v7.py'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v7.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v7.mjs'
+      - 'tests/browser/reserve-endgame-hunter-v7-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.scenarios.ts'
+      - 'tests/reserve-earth-duel-fauna-v7.test.mjs'
+      - 'tests/reserve-endgame-net-gesture-v7.test.mjs'
+      - 'tests/reserve-original-fauna-actions-v7.test.mjs'
       - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
       - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
@@ -195,6 +218,13 @@ on:
       - 'app/game/EarthDuelSceneV208.tsx'
       - 'app/game/EarthDuelSceneV208.module.css'
       - 'app/game/EarthDuelHunterV6.tsx'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/EarthDuelCaptureNetV7.tsx'
+      - 'app/game/EarthDuelFaunaV7.tsx'
+      - 'app/game/earthDuelFaunaPresentationV7.ts'
+      - 'app/game/earthDuelNetGestureV7.ts'
+      - 'app/game/useEarthDuelNetGestureV7.ts'
+      - 'app/game/hunterNetThrowV7.ts'
       - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
@@ -202,6 +232,8 @@ on:
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
       - 'app/game/systems/reserveOriginalFaunaMotionV6.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionsV7.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionTimelineV7.ts'
       - 'app/game/systems/reserveCaptivityCueV6.ts'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
@@ -210,9 +242,11 @@ on:
       - 'app/game/data/reserveLiveCapturePosesV5.json'
       - 'app/game/data/reserveEndgameArtV5.json'
       - 'app/game/data/reserveOriginalFaunaMotionV6.json'
+      - 'app/game/data/reserveOriginalFaunaActionsV7.json'
       - 'docs/art/reserve-live-capture-v5-provenance.json'
       - 'docs/art/reserve-endgame-v5-provenance.json'
       - 'docs/art/reserve-original-fauna-v6-provenance.json'
+      - 'docs/art/reserve-original-fauna-v7-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -278,6 +312,8 @@ on:
       - 'app/game/data/clanWarTacticalEffectsV236.json'
       - 'public/game/reserve-v5/**'
       - 'public/game/reserve-v6/**'
+      - 'public/game/reserve-v7/**'
+      - 'public/assets/mounted-grip-hands/**'
       - 'public/game/clan-war/v240/units/u01/**'
       - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
@@ -308,6 +344,16 @@ on:
       - 'scripts/qa-reserve-endgame-hunter-browser-v6.mjs'
       - 'scripts/qa-reserve-original-fauna-browser-v6.mjs'
       - 'scripts/check-reserve-continuation-v6-types.mjs'
+      - 'scripts/check-reserve-continuation-v7-types.mjs'
+      - 'scripts/measure-reserve-original-fauna-v7.py'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v7.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v7.mjs'
+      - 'tests/browser/reserve-endgame-hunter-v7-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.scenarios.ts'
+      - 'tests/reserve-earth-duel-fauna-v7.test.mjs'
+      - 'tests/reserve-endgame-net-gesture-v7.test.mjs'
+      - 'tests/reserve-original-fauna-actions-v7.test.mjs'
       - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
       - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
@@ -397,6 +443,7 @@ jobs:
             /docs/art/reserve-live-capture-v5-provenance.json
             /docs/art/reserve-endgame-v5-provenance.json
             /docs/art/reserve-original-fauna-v6-provenance.json
+            /docs/art/reserve-original-fauna-v7-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -460,6 +507,7 @@ jobs:
             /docs/art/reserve-live-capture-v5-provenance.json
             /docs/art/reserve-endgame-v5-provenance.json
             /docs/art/reserve-original-fauna-v6-provenance.json
+            /docs/art/reserve-original-fauna-v7-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -489,6 +537,8 @@ jobs:
             /public/game/sprites/v4/
             /public/game/reserve-v5/
             /public/game/reserve-v6/
+            /public/game/reserve-v7/
+            /public/assets/mounted-grip-hands/
             /public/game/clan-war/v240/units/u01/
             /public/game/homeworld/v74/youth/unblooded-*.png
             /public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png
@@ -686,6 +736,9 @@ jobs:
             tests/reserve-hunt-endgame-hunter-v6.test.mjs \
             tests/reserve-captive-readability-v6.test.mjs \
             tests/reserve-original-fauna-motion-v6.test.mjs \
+            tests/reserve-earth-duel-fauna-v7.test.mjs \
+            tests/reserve-endgame-net-gesture-v7.test.mjs \
+            tests/reserve-original-fauna-actions-v7.test.mjs \
             tests/reserve-capture-v242-protection-v5.test.mjs \
             tests/reserve-hunt-native-mobility-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
@@ -747,6 +800,16 @@ jobs:
             app/game/EndgamePanelV213.tsx \
             app/game/EarthDuelSceneV208.tsx \
             app/game/EarthDuelHunterV6.tsx \
+            app/game/HunterRigPreview.tsx \
+            app/game/EarthDuelCaptureNetV7.tsx \
+            app/game/EarthDuelFaunaV7.tsx \
+            app/game/earthDuelFaunaPresentationV7.ts \
+            app/game/earthDuelNetGestureV7.ts \
+            app/game/useEarthDuelNetGestureV7.ts \
+            app/game/hunterNetThrowV7.ts \
+            app/game/systems/reserveHuntSupportArtV7.ts \
+            app/game/systems/reserveOriginalFaunaActionsV7.ts \
+            app/game/systems/reserveOriginalFaunaActionTimelineV7.ts \
             app/game/ReserveHuntIntakePanelV1.tsx \
             app/game/ReserveHuntCommandV1.tsx \
             app/game/ReserveHuntFieldV2.tsx \
@@ -808,6 +871,12 @@ jobs:
             scripts/qa-reserve-endgame-hunter-browser-v6.mjs \
             scripts/qa-reserve-original-fauna-browser-v6.mjs \
             scripts/check-reserve-continuation-v6-types.mjs \
+            scripts/check-reserve-continuation-v7-types.mjs \
+            scripts/qa-reserve-endgame-hunter-browser-v7.mjs \
+            scripts/qa-reserve-original-fauna-browser-v7.mjs \
+            tests/browser/reserve-endgame-hunter-v7-fixture.tsx \
+            tests/browser/reserve-original-fauna-v7.fixture.tsx \
+            tests/browser/reserve-original-fauna-v7.scenarios.ts \
             app/game/systems/reserveHuntDeploymentCompositionV2.ts \
             app/game/reserveArtFrameV1.ts \
             tests/game-client-reserve-capture-v2.test.mjs \
@@ -846,6 +915,9 @@ jobs:
             tests/reserve-hunt-endgame-hunter-v6.test.mjs \
             tests/reserve-captive-readability-v6.test.mjs \
             tests/reserve-original-fauna-motion-v6.test.mjs \
+            tests/reserve-earth-duel-fauna-v7.test.mjs \
+            tests/reserve-endgame-net-gesture-v7.test.mjs \
+            tests/reserve-original-fauna-actions-v7.test.mjs \
             tests/reserve-capture-v242-protection-v5.test.mjs \
             tests/reserve-hunt-native-mobility-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
@@ -954,24 +1026,24 @@ jobs:
         env:
           RESERVE_ART_QA_OUTPUT: outputs/reserve-art-v5
         run: node scripts/qa-reserve-art-browser-v5.mjs 2>&1 | tee outputs/reserve-hunt-tactics/art-v5-browser.log
-      - name: Exercise equipped Endgame hunter, mask removal and native capture commands
+      - name: Exercise articulated net casts, equipped hunters and native capture commands
         if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         timeout-minutes: 8
         env:
-          RESERVE_ENDGAME_HUNTER_QA_OUTPUT: outputs/reserve-endgame-hunter-v6
-        run: node scripts/qa-reserve-endgame-hunter-browser-v6.mjs 2>&1 | tee outputs/reserve-hunt-tactics/endgame-hunter-v6-browser.log
+          RESERVE_ENDGAME_HUNTER_QA_OUTPUT: outputs/reserve-endgame-hunter-v7
+        run: node scripts/qa-reserve-endgame-hunter-browser-v7.mjs 2>&1 | tee outputs/reserve-hunt-tactics/endgame-hunter-v7-browser.log
       - name: Exercise captive visibility without changing opaque pixels or revealing cover
         if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         timeout-minutes: 5
         env:
           RESERVE_CAPTIVE_QA_OUTPUT: outputs/reserve-captive-readability-v6
         run: node scripts/qa-reserve-captive-readability-v6.mjs 2>&1 | tee outputs/reserve-hunt-tactics/captive-readability-v6-browser.log
-      - name: Exercise six original walk cycles and living poses in both renderers
+      - name: Exercise actual fauna attacks, impacts, deaths and living poses in both renderers
         if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         timeout-minutes: 5
         env:
-          RESERVE_ORIGINAL_FAUNA_QA_OUTPUT: outputs/reserve-original-fauna-v6
-        run: node scripts/qa-reserve-original-fauna-browser-v6.mjs 2>&1 | tee outputs/reserve-hunt-tactics/original-fauna-v6-browser.log
+          RESERVE_ORIGINAL_FAUNA_QA_OUTPUT: outputs/reserve-original-fauna-v7
+        run: node scripts/qa-reserve-original-fauna-browser-v7.mjs 2>&1 | tee outputs/reserve-hunt-tactics/original-fauna-v7-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -987,8 +1059,8 @@ jobs:
             outputs/reserve-presentation-v3/
             outputs/reserve-return-v4/
             outputs/reserve-art-v5/
-            outputs/reserve-endgame-hunter-v6/
+            outputs/reserve-endgame-hunter-v7/
             outputs/reserve-captive-readability-v6/
-            outputs/reserve-original-fauna-v6/
+            outputs/reserve-original-fauna-v7/
           retention-days: 14
           if-no-files-found: warn

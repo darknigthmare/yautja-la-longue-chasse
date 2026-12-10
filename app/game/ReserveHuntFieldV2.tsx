@@ -4,7 +4,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import type { WeaponId, SaveGame } from "./types";
+import type { WeaponId } from "./types";
 import type { ReserveHuntFieldPropsV1 } from "./ReserveHuntFieldV1";
 import HunterRigPreview from "./HunterRigPreview";
 import ReserveHuntTacticalMapV2 from "./ReserveHuntTacticalMapV2";
@@ -12,6 +12,8 @@ import ReserveHuntHabitatLayerV1, { reserveHuntHabitatAssetsV1, reserveHuntHabit
 import ReserveHuntCanopyOverlayV1 from "./ReserveHuntCanopyOverlayV1";
 import ReserveHuntDeploymentSceneV1, { RESERVE_DEPLOYMENT_CARGO_ART_V1 } from "./ReserveHuntDeploymentSceneV1";
 import ReserveHuntActorArtV5, { type ReserveHuntActorArtPropsV5 } from "./ReserveHuntActorArtV5";
+import { observeReserveOriginalFaunaActionsV7, reserveOriginalFaunaFieldActionV7 } from "./systems/reserveOriginalFaunaActionTimelineV7";
+import { reserveOriginalFaunaActionsV7 } from "./systems/reserveOriginalFaunaActionsV7";
 import { useMenuGamepad } from "./useMenuGamepad";
 import { useReserveHuntDeploymentAudioV1 } from "./useReserveHuntDeploymentAudioV1";
 import { HUNTER_RIG_CANVAS, type HunterRigPose } from "./hunterRig";
@@ -22,10 +24,8 @@ import ReserveHuntEquipmentManifestV1 from "./ReserveHuntEquipmentManifestV1";
 import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import { RESERVE_HUNT_ACTIONS_V3 as ACTIONS, createReserveHuntGamepadV3, reserveHuntControlPromptV3,
   type ReserveHuntHeldControlV3 as HeldAction, type ReserveHuntInputModalityV3 } from "./systems/reserveHuntControlsV3";
-import { mobilitySourceArt } from "./systems/mobility/sourceArt";
-import companions from "./data/companionCatalogueV56.json";
-import { COMPANION_PILOT_ART } from "./companionPilotArt";
-import { reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveTransportV1 } from "./systems/reserveHuntCatalogueV1";
+import { reserveHuntSupportArtV7 as supportArt } from "./systems/reserveHuntSupportArtV7";
+import { reservePreyV1, reservePreyLabelV1, type ReserveTransportV1 } from "./systems/reserveHuntCatalogueV1";
 import { stepReserveHuntField, RESERVE_HUNT_HZ_V1, type ReserveHuntInputV1, type ReserveHuntFieldV1 as FieldState, type ReserveFieldSupportV1 } from "./systems/reserveHuntSimulationV1";
 import { RESERVE_HYBRID_PHYSICS_V2, reserveHuntAttackReadoutV2, reserveHuntCanCaptureV2, skipReserveHuntDeploymentV1, type ReserveHuntAttackReadoutV2, type ReserveSquadOrderV2 } from "./systems/reserveHuntSimulationV2";
 import { reserveHuntDeploymentActiveV1, reserveHuntDeploymentReadoutV1 } from "./systems/reserveHuntDeploymentV1";
@@ -217,13 +217,6 @@ function DropDevice({ transport, visible }: { transport: ReserveTransportV1; vis
     </>}
   </svg>;
 }
-function supportArt(actor: ReserveFieldSupportV1, save: SaveGame): ReserveArtV1 | null {
-  if (actor.kind === "mount") { const art = mobilitySourceArt(actor.id); return art ? { src: art.src, kind: "image" } : null; }
-  const hound = save.houndsV147?.hounds.find(item => item.id === actor.id), nativeId = hound?.catalogueId ?? actor.id;
-  const original = Object.hasOwn(COMPANION_PILOT_ART, nativeId) ? COMPANION_PILOT_ART[nativeId as keyof typeof COMPANION_PILOT_ART] : null;
-  const entry = companions.entries.find(item => item.id === hound?.catalogueId);
-  return original ? { src: original.src, kind: "image" } : entry ? { src: entry.imagePath, kind: "image" } : null;
-}
 function rectPoints(scene: ReserveHuntSceneV2, rect: ReserveRectV2, z = 0) {
   return [{ x: rect.x, y: rect.y }, { x: rect.x + rect.width, y: rect.y },
     { x: rect.x + rect.width, y: rect.y + rect.height }, { x: rect.x, y: rect.y + rect.height }]
@@ -335,6 +328,10 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const viewRef = useRef<HTMLDivElement>(null), firstButton = useRef<HTMLButtonElement>(null), pauseRef = useRef<HTMLDivElement>(null);
   const targetHudRef = useRef<HTMLDivElement>(null), tacticalHudRef = useRef<HTMLDivElement>(null), hintRef = useRef<HTMLDivElement>(null);
   const [snapshot, setSnapshot] = useState(initial), [paused, setPaused] = useState(true), [failure, setFailure] = useState("");
+  // Visual observations follow every canonical step, including steps React
+  // batches into one render. They never enter replay commands or the save.
+  const [faunaTimeline, setFaunaTimeline] = useState(() => observeReserveOriginalFaunaActionsV7(null, initial));
+  const faunaTimelineRef = useRef(faunaTimeline);
   const [viewport, setViewport] = useState({ width: 1200, height: 560 }), [actorSpeeds, setActorSpeeds] = useState<Record<string, number>>({});
   const [diveHudInsets, setDiveHudInsets] = useState({ top: 0, bottom: 0, tacticalTop: 0, tacticalHeight: 0 });
   const [hurtTick, setHurtTick] = useState(-100);
@@ -390,7 +387,9 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
     const candidate = skipReserveHuntDeploymentV1(field.current);
     pending.current = { type: "deployment-skip", ownerCreatedAt: latest.current.save.createdAt,
       expectedRevision: revision.current, commandId: `deployment-skip:${revision.current}:${durable.current.tick}` };
-    field.current = candidate; setSnapshot(candidate);
+    field.current = candidate;
+    faunaTimelineRef.current = observeReserveOriginalFaunaActionsV7(faunaTimelineRef.current, candidate);
+    setFaunaTimeline(faunaTimelineRef.current); setSnapshot(candidate);
     if (flush()) requestAnimationFrame(() => viewRef.current?.focus({ preventScroll: true }));
   }, [clear, deploymentAudio, flush]);
   useEffect(() => {
@@ -540,6 +539,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         if (input.dive) { setAttackIntent(input.dive); setAttackStyle("dive"); }
         field.current = stepReserveHuntField(before, input); frames.current.push(input);
         const after = field.current, next = after.hybrid!;
+        faunaTimelineRef.current = observeReserveOriginalFaunaActionsV7(faunaTimelineRef.current, after);
         if (next.habitat?.actors.player.perchId && !hybrid.habitat?.actors.player.perchId) setAttackStyle("auto");
         if (after.prey.every(prey => ["captured", "dead", "escaped"].includes(prey.status)) && !before.prey.every(prey => ["captured", "dead", "escaped"].includes(prey.status))) setDestinationSceneId(null);
         const speeds: Record<string, number> = { player: distance(after.player, before.player) * 30 };
@@ -571,7 +571,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         }
         if (changedScene || deploymentFinished) break;
       }
-      setSnapshot(field.current);
+      setFaunaTimeline(faunaTimelineRef.current); setSnapshot(field.current);
     };
     raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
   }, [assetError, assetsReady, clear, deploymentAudio, enqueueOrder, flush, pause, resume, suspend]);
@@ -849,11 +849,16 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         {scene.id === world.escape.sceneId && (() => { const point = reserveSceneProjectV2(scene, world.escape); return <div className={styles.escape} style={{ left: point.x, top: point.y }}><i /><span>VOIE D’ÉVASION</span></div>; })()}
         {localPrey.map(prey => {
           const definition = reservePreyV1(prey.definitionId)!, motion = hybrid.actors[prey.id], contact = contactById.get(prey.id)!;
-          const hit = hybrid.lastAttack?.targetId === prey.id && snapshot.tick - hybrid.lastAttack.tick < 5;
+          const originalFauna = reserveOriginalFaunaActionsV7(definition.art.src, definition.art.nativeFrame?.rect);
+          const faunaAction = originalFauna ? reserveOriginalFaunaFieldActionV7(snapshot, faunaTimeline, prey.id) : null;
+          const hit = originalFauna ? faunaAction?.pose === 'hurt'
+            : hybrid.lastAttack?.targetId === prey.id && snapshot.tick - hybrid.lastAttack.tick < 5;
           const tactical = hybrid.tactics?.prey[prey.id], attack = tactical?.attack ?? contact.windup;
-          const pose = prey.status === 'dead' ? 'dead' : prey.status === 'stunned' ? 'restrained' : prey.status === 'captured' ? 'stasis'
+          const pose = faunaAction?.pose ?? (originalFauna
+            ? prey.status === 'active' && (actorSpeeds[prey.id] ?? 0) > 1 ? 'walk' : 'idle'
+            : prey.status === 'dead' ? 'dead' : prey.status === 'stunned' ? 'restrained' : prey.status === 'captured' ? 'stasis'
             : hit ? 'hurt' : attack || !hybrid.tactics && prey.cooldown > (definition.species === 'alien' ? 30 : 50) ? 'attack'
-              : prey.status === 'active' && (actorSpeeds[prey.id] ?? 0) > 1 ? 'walk' : 'idle';
+              : prey.status === 'active' && (actorSpeeds[prey.id] ?? 0) > 1 ? 'walk' : 'idle');
           const direction = tactical ? scene.mode === 'isometric'
             ? { x: (tactical.lookX - tactical.lookY) * .72, y: (tactical.lookX + tactical.lookY) * .36 }
             : { x: tactical.lookX, y: scene.mode === 'belt' ? tactical.lookY * .48 : 0 } : undefined;
@@ -861,9 +866,9 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
           return <div key={prey.id} className={`${styles.actor} ${styles.prey} ${contact.visibility === "outline" ? styles.outlineContact : ""}`} style={{ ...actorStyle(prey), ...(contact.visibility === "outline" ? { zIndex: 5100 } : {}) }} data-prey-id={prey.id} data-prey-status={prey.status} data-prey-scene={motion.sceneId} data-enemy-intent={contact.intent} data-contact-visibility={contact.visibility} data-enemy-windup={contact.windup?.kind ?? "none"} data-actor-elevation={Math.round(motion.z)} data-prey-cover={contact.visibility === "visible" ? cover?.id : undefined}>
             <i className={styles.shadow} style={{ opacity: 1 - clamp(motion.z / 700, 0, .8) }} />
             <div className={styles.actorArt} style={{ bottom: motion.z, opacity: prey.status === "dead" ? .45 : 1, filter: hit ? "brightness(1.7)" : undefined }}>
-              <FieldArt art={definition.art} definitionId={definition.id} pose={pose} tick={snapshot.tick} reducedMotion={props.reducedMotion}
+              <FieldArt art={definition.art} definitionId={definition.id} tick={snapshot.tick} reducedMotion={props.reducedMotion}
                 facing={prey.facing} direction={direction} captivityCue={contact.visibility === "visible"} attackKind={attack?.kind} attackAgeTicks={attack ? snapshot.tick - attack.startedTick : 0}
-                width={definition.species === "human" ? 145 : 168} />
+                {...(faunaAction ?? {})} pose={pose} width={definition.species === "human" ? 145 : 168} />
               <DropDevice transport={prey.transport} visible={prey.status === "descending"} />
               {prey.status === "captured" && <div className={styles.stasisCage}><span>STASE</span></div>}
               {hit && <span className={styles.impact} data-reserve-impact={hybrid.lastAttack?.kind} />}
